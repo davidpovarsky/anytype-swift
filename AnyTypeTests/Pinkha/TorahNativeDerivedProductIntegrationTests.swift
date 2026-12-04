@@ -973,9 +973,98 @@ private enum NativeTypePreservation {
 
     struct Binding: Codable, Equatable {
         let sourceSHA: String
-        let runID: String
-        let runAttempt: String
+        let runID: String?
+        let runAttempt: String?
         let nonce: String
+        let localOrigin: LocalOrigin?
+
+        struct LocalOrigin: Codable, Equatable {
+            let kind, sessionID, parentJobID, hostID, admissionSHA256: String
+
+            init(from decoder: Decoder) throws {
+                let values = try decoder.container(keyedBy: Key.self)
+                guard Set(values.allKeys.map(\.stringValue)) ==
+                    ["kind", "sessionID", "parentJobID", "hostID", "admissionSHA256"] else {
+                    throw Binding.invalid(decoder.codingPath)
+                }
+                kind = try values.decode(String.self, forKey: Key("kind"))
+                sessionID = try values.decode(String.self, forKey: Key("sessionID"))
+                parentJobID = try values.decode(String.self, forKey: Key("parentJobID"))
+                hostID = try values.decode(String.self, forKey: Key("hostID"))
+                admissionSHA256 = try values.decode(String.self, forKey: Key("admissionSHA256"))
+                guard kind == "sentinel-local-v1", Binding.matches(sessionID, "[0-9a-f]{32}"),
+                      Binding.matches(parentJobID, "job_[0-9a-f]{12}"),
+                      Binding.matches(hostID, "host_[0-9a-f]{16}"),
+                      Binding.matches(admissionSHA256, "[0-9a-f]{64}") else {
+                    throw Binding.invalid(decoder.codingPath)
+                }
+            }
+        }
+
+        private struct Key: CodingKey {
+            let stringValue: String
+            var intValue: Int? { nil }
+            init(_ value: String) { stringValue = value }
+            init?(stringValue: String) { self.init(stringValue) }
+            init?(intValue: Int) { return nil }
+        }
+
+        init(from decoder: Decoder) throws {
+            let values = try decoder.container(keyedBy: Key.self)
+            let keys = Set(values.allKeys.map(\.stringValue))
+            let github: Set<String> = ["sourceSHA", "runID", "runAttempt", "nonce"]
+            let local: Set<String> = ["sourceSHA", "nonce", "localOrigin"]
+            guard keys == github || keys == local else { throw Self.invalid(decoder.codingPath) }
+            sourceSHA = try values.decode(String.self, forKey: Key("sourceSHA"))
+            nonce = try values.decode(String.self, forKey: Key("nonce"))
+            guard Self.matches(sourceSHA, "[0-9a-f]{40}"), Self.matches(nonce, "[0-9a-f]{32}") else {
+                throw Self.invalid(decoder.codingPath)
+            }
+            if keys == github {
+                let run = try values.decode(String.self, forKey: Key("runID"))
+                let attempt = try values.decode(String.self, forKey: Key("runAttempt"))
+                guard Self.matches(run, "[1-9][0-9]*"), Self.matches(attempt, "[1-9][0-9]*") else {
+                    throw Self.invalid(decoder.codingPath)
+                }
+                runID = run
+                runAttempt = attempt
+                localOrigin = nil
+            } else {
+                localOrigin = try values.decode(LocalOrigin.self, forKey: Key("localOrigin"))
+                runID = nil
+                runAttempt = nil
+            }
+        }
+
+        static func from(environment: [String: String]) throws -> Self {
+            let prefix = "PINKHA_TYPE_PRESERVATION_"
+            func value(_ name: String) throws -> String {
+                guard let value = environment[prefix + name], !value.isEmpty else { throw invalid() }
+                return value
+            }
+            var fields: [String: Any] = ["sourceSHA": try value("SOURCE_SHA"), "nonce": try value("NONCE")]
+            if let encoded = environment[prefix + "LOCAL_ORIGIN_BASE64"] {
+                guard environment[prefix + "RUN_ID"] == nil, environment[prefix + "RUN_ATTEMPT"] == nil,
+                      encoded.utf8.count <= 4096, let data = Data(base64Encoded: encoded) else { throw invalid() }
+                let origin = try JSONDecoder().decode(LocalOrigin.self, from: data)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.sortedKeys]
+                guard try encoder.encode(origin) == data else { throw invalid() }
+                fields["localOrigin"] = try JSONSerialization.jsonObject(with: data)
+            } else {
+                fields["runID"] = try value("RUN_ID")
+                fields["runAttempt"] = try value("RUN_ATTEMPT")
+            }
+            return try JSONDecoder().decode(Self.self, from: JSONSerialization.data(withJSONObject: fields))
+        }
+
+        private static func matches(_ value: String, _ expression: String) -> Bool {
+            value.range(of: "\\A(?:" + expression + ")\\z", options: .regularExpression) != nil
+        }
+
+        private static func invalid(_ path: [CodingKey] = []) -> DecodingError {
+            .dataCorrupted(.init(codingPath: path, debugDescription: "Invalid or mixed preservation execution origin"))
+        }
     }
 
     struct DirectoryIdentity: Codable, Equatable {
@@ -1116,18 +1205,7 @@ private enum NativeTypePreservation {
     }
 
     static func binding() throws -> Binding {
-        let env = ProcessInfo.processInfo.environment
-        func value(_ key: String) throws -> String {
-            let value = try #require(env["PINKHA_TYPE_PRESERVATION_" + key])
-            try #require(!value.isEmpty)
-            return value
-        }
-        let result = Binding(sourceSHA: try value("SOURCE_SHA"), runID: try value("RUN_ID"),
-                             runAttempt: try value("RUN_ATTEMPT"), nonce: try value("NONCE"))
-        try #require(result.sourceSHA.count == 40 && result.sourceSHA.allSatisfy(\.isHexDigit))
-        try #require(result.nonce.count == 32 && result.nonce.allSatisfy(\.isHexDigit))
-        try #require(result.runID.allSatisfy(\.isNumber) && result.runAttempt.allSatisfy(\.isNumber))
-        return result
+        try Binding.from(environment: ProcessInfo.processInfo.environment)
     }
 
     static func supportURL() throws -> URL {

@@ -1,0 +1,1020 @@
+--- a/AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift
++++ b/AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift
+@@ -973,9 +973,98 @@
+ 
+     struct Binding: Codable, Equatable {
+         let sourceSHA: String
+-        let runID: String
+-        let runAttempt: String
++        let runID: String?
++        let runAttempt: String?
+         let nonce: String
++        let localOrigin: LocalOrigin?
++
++        struct LocalOrigin: Codable, Equatable {
++            let kind, sessionID, parentJobID, hostID, admissionSHA256: String
++
++            init(from decoder: Decoder) throws {
++                let values = try decoder.container(keyedBy: Key.self)
++                guard Set(values.allKeys.map(\.stringValue)) ==
++                    ["kind", "sessionID", "parentJobID", "hostID", "admissionSHA256"] else {
++                    throw Binding.invalid(decoder.codingPath)
++                }
++                kind = try values.decode(String.self, forKey: Key("kind"))
++                sessionID = try values.decode(String.self, forKey: Key("sessionID"))
++                parentJobID = try values.decode(String.self, forKey: Key("parentJobID"))
++                hostID = try values.decode(String.self, forKey: Key("hostID"))
++                admissionSHA256 = try values.decode(String.self, forKey: Key("admissionSHA256"))
++                guard kind == "sentinel-local-v1", Binding.matches(sessionID, "[0-9a-f]{32}"),
++                      Binding.matches(parentJobID, "job_[0-9a-f]{12}"),
++                      Binding.matches(hostID, "host_[0-9a-f]{16}"),
++                      Binding.matches(admissionSHA256, "[0-9a-f]{64}") else {
++                    throw Binding.invalid(decoder.codingPath)
++                }
++            }
++        }
++
++        private struct Key: CodingKey {
++            let stringValue: String
++            var intValue: Int? { nil }
++            init(_ value: String) { stringValue = value }
++            init?(stringValue: String) { self.init(stringValue) }
++            init?(intValue: Int) { return nil }
++        }
++
++        init(from decoder: Decoder) throws {
++            let values = try decoder.container(keyedBy: Key.self)
++            let keys = Set(values.allKeys.map(\.stringValue))
++            let github: Set<String> = ["sourceSHA", "runID", "runAttempt", "nonce"]
++            let local: Set<String> = ["sourceSHA", "nonce", "localOrigin"]
++            guard keys == github || keys == local else { throw Self.invalid(decoder.codingPath) }
++            sourceSHA = try values.decode(String.self, forKey: Key("sourceSHA"))
++            nonce = try values.decode(String.self, forKey: Key("nonce"))
++            guard Self.matches(sourceSHA, "[0-9a-f]{40}"), Self.matches(nonce, "[0-9a-f]{32}") else {
++                throw Self.invalid(decoder.codingPath)
++            }
++            if keys == github {
++                let run = try values.decode(String.self, forKey: Key("runID"))
++                let attempt = try values.decode(String.self, forKey: Key("runAttempt"))
++                guard Self.matches(run, "[1-9][0-9]*"), Self.matches(attempt, "[1-9][0-9]*") else {
++                    throw Self.invalid(decoder.codingPath)
++                }
++                runID = run
++                runAttempt = attempt
++                localOrigin = nil
++            } else {
++                localOrigin = try values.decode(LocalOrigin.self, forKey: Key("localOrigin"))
++                runID = nil
++                runAttempt = nil
++            }
++        }
++
++        static func from(environment: [String: String]) throws -> Self {
++            let prefix = "PINKHA_TYPE_PRESERVATION_"
++            func value(_ name: String) throws -> String {
++                guard let value = environment[prefix + name], !value.isEmpty else { throw invalid() }
++                return value
++            }
++            var fields: [String: Any] = ["sourceSHA": try value("SOURCE_SHA"), "nonce": try value("NONCE")]
++            if let encoded = environment[prefix + "LOCAL_ORIGIN_BASE64"] {
++                guard environment[prefix + "RUN_ID"] == nil, environment[prefix + "RUN_ATTEMPT"] == nil,
++                      encoded.utf8.count <= 4096, let data = Data(base64Encoded: encoded) else { throw invalid() }
++                let origin = try JSONDecoder().decode(LocalOrigin.self, from: data)
++                let encoder = JSONEncoder()
++                encoder.outputFormatting = [.sortedKeys]
++                guard try encoder.encode(origin) == data else { throw invalid() }
++                fields["localOrigin"] = try JSONSerialization.jsonObject(with: data)
++            } else {
++                fields["runID"] = try value("RUN_ID")
++                fields["runAttempt"] = try value("RUN_ATTEMPT")
++            }
++            return try JSONDecoder().decode(Self.self, from: JSONSerialization.data(withJSONObject: fields))
++        }
++
++        private static func matches(_ value: String, _ expression: String) -> Bool {
++            value.range(of: "\\A(?:" + expression + ")\\z", options: .regularExpression) != nil
++        }
++
++        private static func invalid(_ path: [CodingKey] = []) -> DecodingError {
++            .dataCorrupted(.init(codingPath: path, debugDescription: "Invalid or mixed preservation execution origin"))
++        }
+     }
+ 
+     struct DirectoryIdentity: Codable, Equatable {
+@@ -1116,18 +1205,7 @@
+     }
+ 
+     static func binding() throws -> Binding {
+-        let env = ProcessInfo.processInfo.environment
+-        func value(_ key: String) throws -> String {
+-            let value = try #require(env["PINKHA_TYPE_PRESERVATION_" + key])
+-            try #require(!value.isEmpty)
+-            return value
+-        }
+-        let result = Binding(sourceSHA: try value("SOURCE_SHA"), runID: try value("RUN_ID"),
+-                             runAttempt: try value("RUN_ATTEMPT"), nonce: try value("NONCE"))
+-        try #require(result.sourceSHA.count == 40 && result.sourceSHA.allSatisfy(\.isHexDigit))
+-        try #require(result.nonce.count == 32 && result.nonce.allSatisfy(\.isHexDigit))
+-        try #require(result.runID.allSatisfy(\.isNumber) && result.runAttempt.allSatisfy(\.isNumber))
+-        return result
++        try Binding.from(environment: ProcessInfo.processInfo.environment)
+     }
+ 
+     static func supportURL() throws -> URL {
+--- a/Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift
++++ b/Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift
+@@ -14,7 +14,99 @@
+     private static let algorithm = "sha256-length-framed-utf8-v1"
+ 
+     private struct Binding: Codable, Equatable {
+-        let sourceSHA, runID, runAttempt, nonce: String
++        let sourceSHA: String
++        let runID: String?
++        let runAttempt: String?
++        let nonce: String
++        let localOrigin: LocalOrigin?
++
++        struct LocalOrigin: Codable, Equatable {
++            let kind, sessionID, parentJobID, hostID, admissionSHA256: String
++
++            init(from decoder: Decoder) throws {
++                let values = try decoder.container(keyedBy: Key.self)
++                guard Set(values.allKeys.map(\.stringValue)) ==
++                    ["kind", "sessionID", "parentJobID", "hostID", "admissionSHA256"] else {
++                    throw Binding.invalid(decoder.codingPath)
++                }
++                kind = try values.decode(String.self, forKey: Key("kind"))
++                sessionID = try values.decode(String.self, forKey: Key("sessionID"))
++                parentJobID = try values.decode(String.self, forKey: Key("parentJobID"))
++                hostID = try values.decode(String.self, forKey: Key("hostID"))
++                admissionSHA256 = try values.decode(String.self, forKey: Key("admissionSHA256"))
++                guard kind == "sentinel-local-v1", Binding.matches(sessionID, "[0-9a-f]{32}"),
++                      Binding.matches(parentJobID, "job_[0-9a-f]{12}"),
++                      Binding.matches(hostID, "host_[0-9a-f]{16}"),
++                      Binding.matches(admissionSHA256, "[0-9a-f]{64}") else {
++                    throw Binding.invalid(decoder.codingPath)
++                }
++            }
++        }
++
++        private struct Key: CodingKey {
++            let stringValue: String
++            var intValue: Int? { nil }
++            init(_ value: String) { stringValue = value }
++            init?(stringValue: String) { self.init(stringValue) }
++            init?(intValue: Int) { return nil }
++        }
++
++        init(from decoder: Decoder) throws {
++            let values = try decoder.container(keyedBy: Key.self)
++            let keys = Set(values.allKeys.map(\.stringValue))
++            let github: Set<String> = ["sourceSHA", "runID", "runAttempt", "nonce"]
++            let local: Set<String> = ["sourceSHA", "nonce", "localOrigin"]
++            guard keys == github || keys == local else { throw Self.invalid(decoder.codingPath) }
++            sourceSHA = try values.decode(String.self, forKey: Key("sourceSHA"))
++            nonce = try values.decode(String.self, forKey: Key("nonce"))
++            guard Self.matches(sourceSHA, "[0-9a-f]{40}"), Self.matches(nonce, "[0-9a-f]{32}") else {
++                throw Self.invalid(decoder.codingPath)
++            }
++            if keys == github {
++                let run = try values.decode(String.self, forKey: Key("runID"))
++                let attempt = try values.decode(String.self, forKey: Key("runAttempt"))
++                guard Self.matches(run, "[1-9][0-9]*"), Self.matches(attempt, "[1-9][0-9]*") else {
++                    throw Self.invalid(decoder.codingPath)
++                }
++                runID = run
++                runAttempt = attempt
++                localOrigin = nil
++            } else {
++                localOrigin = try values.decode(LocalOrigin.self, forKey: Key("localOrigin"))
++                runID = nil
++                runAttempt = nil
++            }
++        }
++
++        static func from(environment: [String: String]) throws -> Self {
++            let prefix = "PINKHA_TYPE_PRESERVATION_"
++            func value(_ name: String) throws -> String {
++                guard let value = environment[prefix + name], !value.isEmpty else { throw invalid() }
++                return value
++            }
++            var fields: [String: Any] = ["sourceSHA": try value("SOURCE_SHA"), "nonce": try value("NONCE")]
++            if let encoded = environment[prefix + "LOCAL_ORIGIN_BASE64"] {
++                guard environment[prefix + "RUN_ID"] == nil, environment[prefix + "RUN_ATTEMPT"] == nil,
++                      encoded.utf8.count <= 4096, let data = Data(base64Encoded: encoded) else { throw invalid() }
++                let origin = try JSONDecoder().decode(LocalOrigin.self, from: data)
++                let encoder = JSONEncoder()
++                encoder.outputFormatting = [.sortedKeys]
++                guard try encoder.encode(origin) == data else { throw invalid() }
++                fields["localOrigin"] = try JSONSerialization.jsonObject(with: data)
++            } else {
++                fields["runID"] = try value("RUN_ID")
++                fields["runAttempt"] = try value("RUN_ATTEMPT")
++            }
++            return try JSONDecoder().decode(Self.self, from: JSONSerialization.data(withJSONObject: fields))
++        }
++
++        private static func matches(_ value: String, _ expression: String) -> Bool {
++            value.range(of: "\\A(?:" + expression + ")\\z", options: .regularExpression) != nil
++        }
++
++        private static func invalid(_ path: [CodingKey] = []) -> DecodingError {
++            .dataCorrupted(.init(codingPath: path, debugDescription: "Invalid or mixed preservation execution origin"))
++        }
+     }
+     private struct Directory: Codable, Equatable {
+         let path, device, inode: String
+@@ -64,10 +156,7 @@
+         let installation = try JSONDecoder().decode(Installation.self, from: data)
+         let binding = installation.binding
+         try require(installation.schemaVersion == 2 && installation.status == "PASS_STOPPED_NATIVE_STORE_UNCHANGED" &&
+-                    binding.sourceSHA == env["PINKHA_TYPE_PRESERVATION_SOURCE_SHA"] &&
+-                    binding.runID == env["PINKHA_TYPE_PRESERVATION_RUN_ID"] &&
+-                    binding.runAttempt == env["PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT"] &&
+-                    binding.nonce == env["PINKHA_TYPE_PRESERVATION_NONCE"] &&
++                    binding == (try Binding.from(environment: env)) &&
+                     binding.nonce.count == 32 && binding.nonce.allSatisfy(\.isHexDigit) &&
+                     installation.baselineSHA256 == env["PINKHA_TYPE_PRESERVATION_BASELINE_SHA256"] &&
+                     !accountID.isEmpty && accountID == installation.accountID &&
+--- /dev/null
++++ b/Tools/PinkhaSimulatorGate/local_properties_origin.py
+@@ -0,0 +1,275 @@
++"""Explicit Sentinel-local provenance for the ORIGINAL properties-set lane.
++
++An observed, completed admission-parent job creates a local session. The actual
++execution job is reconciled only after it finishes. Neither identity is a CI run.
++This module does not qualify a different Kit, Heart, SDK, App or native fixture.
++"""
++import argparse
++from dataclasses import dataclass
++from datetime import datetime
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import re
++import subprocess
++import sys
++from uuid import uuid4
++
++KIND = "sentinel-local-v1"
++ADMISSION = "pinkha-properties-local-admission-v1"
++PENDING = "LANE_PASS_LOCAL_TERMINAL_PENDING"
++TERMINAL_PREFIX = "PINKHA_PROPERTIES_LOCAL_TERMINAL_V1 "
++LOCAL_ENV = "PINKHA_TYPE_PRESERVATION_LOCAL_ORIGIN_BASE64"
++GITHUB_KEYS = ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_REF", "GITHUB_ACTIONS", "GITHUB_ENV")
++INPUTS = (
++    "Tools/PinkhaSimulatorGate/local_properties_origin.py",
++    "Tools/PinkhaSimulatorGate/preflight.py",
++    "Tools/PinkhaSimulatorGate/run_wave15_acceptance.py",
++    "Tools/PinkhaSimulatorGate/run_ui27.py",
++    "Tools/PinkhaSimulatorGate/type_preservation.py",
++    "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
++    "Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift",
++)
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def decode(raw):
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            require(key not in result, "Duplicate local-provenance JSON key")
++            result[key] = value
++        return result
++    def invalid_constant(_):
++        raise ValueError("Non-JSON local-provenance constant")
++    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)
++
++
++def read(path, limit=262144):
++    require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path.absolute(),
++            "Missing or redirected original local receipt")
++    with path.open("rb") as stream:
++        raw = stream.read(limit + 1)
++    require(0 < len(raw) <= limit, "Local receipt is empty or exceeds its bound")
++    return raw
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
++
++
++def valid_origin(value):
++    require(isinstance(value, dict) and set(value) == {"kind", "sessionID", "parentJobID", "hostID", "admissionSHA256"},
++            "Unknown local-origin schema")
++    require(all(isinstance(item, str) for item in value.values()), "Local-origin fields must be strings")
++    require(value["kind"] == KIND and re.fullmatch(r"[0-9a-f]{32}", value.get("sessionID", ""))
++            and re.fullmatch(r"job_[0-9a-f]{12}", value.get("parentJobID", ""))
++            and re.fullmatch(r"host_[0-9a-f]{16}", value.get("hostID", ""))
++            and re.fullmatch(r"[0-9a-f]{64}", value.get("admissionSHA256", "")), "Malformed local-origin identity")
++    return value
++
++
++def job_record(raw, expected_job, expected_host):
++    value = decode(raw)
++    require(isinstance(value, dict) and value.get("ok") is True and isinstance(value.get("job"), dict),
++            "Original Sentinel notification is required")
++    job = value["job"]
++    require(isinstance(expected_job, str) and isinstance(expected_host, str)
++            and re.fullmatch(r"job_[0-9a-f]{12}", expected_job)
++            and re.fullmatch(r"host_[0-9a-f]{16}", expected_host or "")
++            and job.get("id") == expected_job and job.get("host") == expected_host
++            and job.get("type") == "job_result" and job.get("tool") == "script_run"
++            and job.get("source") == "script_run@" + expected_host,
++            "Observed Sentinel job/host/source differs")
++    require(job.get("status") == "succeeded" and type(job.get("exit_code")) is int and job["exit_code"] == 0
++            and job.get("output_truncated") is False and "error" in job and job["error"] is None
++            and isinstance(job.get("output"), str), "Sentinel job did not finish completely and successfully")
++    for key in ("started_at", "finished_at"):
++        require(isinstance(job.get(key), str), "Missing observed Sentinel job time")
++        stamp = datetime.fromisoformat(job[key])
++        require(stamp.tzinfo is not None, "Sentinel job time must retain its timezone")
++    require(datetime.fromisoformat(job["finished_at"]) >= datetime.fromisoformat(job["started_at"]),
++            "Sentinel job times are reversed")
++    return job
++
++
++def source_identity(app):
++    app = app.resolve(strict=True)
++    def git(*args):
++        return subprocess.check_output(["git", "-C", str(app), *args], text=True).strip()
++    subprocess.run(["git", "-C", str(app), "diff", "--quiet", "HEAD", "--"], check=True)
++    for name in INPUTS:
++        require(git("hash-object", str(app / name)) == git("rev-parse", "HEAD:" + name),
++                "Local controller input is not the committed source")
++    return dict(sourceSHA=git("rev-parse", "HEAD"), sourceTreeSHA=git("rev-parse", "HEAD^{tree}"),
++                sourceBranch=git("branch", "--show-current"), appPath=str(app),
++                controllerInputs={name: digest((app / name).read_bytes()) for name in INPUTS})
++
++
++def toolchain_identity():
++    require(platform.system() == "Darwin" and platform.machine() == "arm64", "Actual Apple silicon host required")
++    def output(*args):
++        return subprocess.check_output(args, text=True, timeout=30).strip()
++    return dict(developerDirectory=output("xcode-select", "-p") if not os.environ.get("DEVELOPER_DIR") else os.environ["DEVELOPER_DIR"],
++                xcode=output("xcodebuild", "-version"), swift=output("xcrun", "swift", "--version"),
++                simulatorSDK=output("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"),
++                simulatorSDKVersion=output("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"))
++
++
++def no_github(environment):
++    require(not any(key in environment for key in GITHUB_KEYS), "Mixed GitHub and Sentinel-local execution provenance")
++    require(not any(key in environment for key in (LOCAL_ENV, "PINKHA_TYPE_PRESERVATION_RUN_ID",
++            "PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT")), "Inherited native origin cannot become a local controller identity")
++
++
++def github_identity(environment):
++    require(LOCAL_ENV not in environment, "Mixed native local and GitHub execution provenance")
++    for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
++        require(re.fullmatch(r"[1-9][0-9]*", environment.get(key, "")), "Missing actual GitHub run identity")
++    require(re.fullmatch(r"[0-9a-f]{40}", environment.get("GITHUB_SHA", "")), "Missing actual GitHub source identity")
++    return dict(source_sha=environment["GITHUB_SHA"], run_id=environment["GITHUB_RUN_ID"],
++                run_attempt=environment["GITHUB_RUN_ATTEMPT"])
++
++
++def admission_manifest(app, evidence):
++    no_github(os.environ)
++    require(not evidence.exists(), "Local session evidence already exists")
++    return dict(protocol=ADMISSION, lane="properties-set", sessionID=uuid4().hex,
++                evidenceRoot=str(evidence.resolve()), source=source_identity(app), toolchain=toolchain_identity())
++
++
++@dataclass(frozen=True)
++class LocalExecution:
++    origin: dict
++    manifest: dict
++    parent_finished_at: str
++
++    def verify(self, app, evidence):
++        no_github(os.environ)
++        require(self.manifest["source"] == source_identity(app), "Local source/tree/controller bytes changed")
++        require(self.manifest["toolchain"] == toolchain_identity(), "Local admitted Apple toolchain changed")
++        require(self.manifest["evidenceRoot"] == str(evidence.resolve()), "Local session evidence root differs")
++
++    def simulator_name(self, device):
++        return "Pinkha-UI27-local-" + self.origin["sessionID"] + "-" + device
++
++
++def load_admission(path, expected_sha, parent_job_id, host_id):
++    raw = read(path)
++    require(re.fullmatch(r"[0-9a-f]{64}", expected_sha or "") and digest(raw) == expected_sha,
++            "Observed admission receipt bytes changed")
++    job = job_record(raw, parent_job_id, host_id)
++    manifest = decode(job["output"])
++    require(isinstance(manifest, dict) and set(manifest) == {"protocol", "lane", "sessionID", "evidenceRoot", "source", "toolchain"}
++            and manifest["protocol"] == ADMISSION and manifest["lane"] == "properties-set",
++            "Not an original properties-set admission parent")
++    require(isinstance(manifest["source"], dict) and isinstance(manifest["toolchain"], dict)
++            and isinstance(manifest["evidenceRoot"], str) and Path(manifest["evidenceRoot"]).is_absolute(),
++            "Missing local source/toolchain/evidence binding")
++    origin = valid_origin(dict(kind=KIND, sessionID=manifest["sessionID"], parentJobID=parent_job_id,
++                               hostID=host_id, admissionSHA256=expected_sha))
++    return LocalExecution(origin, manifest, job["finished_at"])
++
++
++def add_arguments(parser):
++    parser.add_argument("--local-admission", type=Path)
++    parser.add_argument("--local-admission-sha256")
++    parser.add_argument("--local-parent-job-id")
++    parser.add_argument("--local-host-id")
++
++
++def from_arguments(args, app, evidence):
++    values = [getattr(args, name, None) for name in
++              ("local_admission", "local_admission_sha256", "local_parent_job_id", "local_host_id")]
++    if all(value is None for value in values):
++        require(LOCAL_ENV not in os.environ, "Local native provenance leaked into a GitHub execution")
++        return None
++    require(all(value is not None for value in values), "Incomplete local execution admission")
++    require(app is not None, "Local admission requires the actual App checkout")
++    result = load_admission(*values)
++    result.verify(app, evidence)
++    return result
++
++
++def marker_for_bytes(raw):
++    execution = decode(raw)
++    return TERMINAL_PREFIX + canonical(dict(protocol=KIND, origin=valid_origin(execution["local_origin"]),
++        sourceSHA=execution["source_sha"], executionSHA256=digest(raw), status=execution["status"])).decode()
++
++
++def terminal_marker(execution_path):
++    return marker_for_bytes(read(execution_path, 1048576))
++
++
++def reconcile(execution_path, terminal_path, terminal_sha, execution_job_id, admission):
++    raw = read(terminal_path)
++    require(digest(raw) == terminal_sha, "Observed terminal receipt bytes changed")
++    job = job_record(raw, execution_job_id, admission.origin["hostID"])
++    require(execution_job_id != admission.origin["parentJobID"]
++            and datetime.fromisoformat(job["started_at"]) >= datetime.fromisoformat(admission.parent_finished_at),
++            "Admission parent is not a distinct completed predecessor")
++    execution_raw = read(execution_path, 1048576)
++    execution = decode(execution_raw)
++    markers = [line for line in job["output"].splitlines() if line.startswith(TERMINAL_PREFIX)]
++    require(len(markers) == 1 and markers[0] == marker_for_bytes(execution_raw),
++            "Missing, repeated, conflicting or changed actual terminal marker")
++    require(execution.get("status") == PENDING and execution.get("phase") == "COMPLETE"
++            and execution.get("local_origin") == admission.origin and execution.get("selection", {}).get("lane") == "properties-set"
++            and execution.get("source_sha") == admission.manifest["source"]["sourceSHA"]
++            and "run_id" in execution and execution["run_id"] is None
++            and "run_attempt" in execution and execution["run_attempt"] is None
++            and execution.get("full_matrix_accepted") is False and execution.get("release_accepted") is False,
++            "Only the unchanged completed original local lane may be reconciled")
++    stamps = []
++    for key in ("started_at", "finished_at"):
++        require(isinstance(execution.get(key), str), "Missing actual local execution time")
++        stamp = datetime.fromisoformat(execution[key])
++        require(stamp.tzinfo is not None, "Execution time must retain its timezone")
++        stamps.append(stamp)
++    require(datetime.fromisoformat(job["started_at"]) <= stamps[0] <= stamps[1]
++            <= datetime.fromisoformat(job["finished_at"]), "Execution was not contained in the observed Sentinel job")
++    require(execution_path.parent.resolve() == Path(admission.manifest["evidenceRoot"]), "Terminal evidence root differs")
++    return dict(status="LANE_PASS_ACCEPTANCE_REVIEW_PENDING", origin=admission.origin,
++                executionJobID=execution_job_id, terminalReceiptSHA256=terminal_sha,
++                executionSHA256=digest(execution_raw), sourceSHA=execution["source_sha"],
++                full_matrix_accepted=False, release_accepted=False)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument("--create-admission", action="store_true")
++    mode.add_argument("--reconcile", action="store_true")
++    parser.add_argument("--app", type=Path)
++    parser.add_argument("--evidence", type=Path, required=True)
++    parser.add_argument("--terminal-receipt", type=Path)
++    parser.add_argument("--terminal-receipt-sha256")
++    parser.add_argument("--execution-job-id")
++    add_arguments(parser)
++    args = parser.parse_args()
++    if args.create_admission:
++        require(args.app is not None, "Actual App checkout required")
++        print(json.dumps(admission_manifest(args.app, args.evidence), sort_keys=True))
++    else:
++        admission = from_arguments(args, args.app, args.evidence)
++        require(admission is not None and args.terminal_receipt is not None and args.execution_job_id is not None,
++                "Original admission and observed terminal receipt required")
++        result = reconcile(args.evidence / "execution.json", args.terminal_receipt,
++                           args.terminal_receipt_sha256, args.execution_job_id, admission)
++        with (args.evidence / "local-terminal-reconciliation.json").open("x") as stream:
++            stream.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
++        print(json.dumps(result, sort_keys=True))
++
++
++if __name__ == "__main__":
++    main()
+--- a/Tools/PinkhaSimulatorGate/preflight.py
++++ b/Tools/PinkhaSimulatorGate/preflight.py
+@@ -8,6 +8,7 @@
+ import re
+ import subprocess
+ import sys
++import local_properties_origin as local_origin
+ 
+ 
+ def select_pairs(inventory):
+@@ -34,6 +35,8 @@
+ def main():
+     parser = argparse.ArgumentParser(__doc__)
+     parser.add_argument('--evidence', type=Path, required=True)
++    parser.add_argument('--app', type=Path)
++    local_origin.add_arguments(parser)
+     args = parser.parse_args()
+     args.evidence.mkdir(parents=True, exist_ok=False)
+     receipt = dict(status='FAIL', phase='PREFLIGHT', ui_tests_executed=0,
+@@ -41,6 +44,12 @@
+                    run_id=os.environ.get('GITHUB_RUN_ID'), run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT'),
+                    source_sha=os.environ.get('GITHUB_SHA'))
+     try:
++        local = local_origin.from_arguments(args, args.app, args.evidence.parent)
++        if local is None:
++            receipt.update(local_origin.github_identity(os.environ))
++        else:
++            receipt.update(source_sha=local.manifest['source']['sourceSHA'], run_id=None, run_attempt=None,
++                           local_origin=local.origin)
+         if platform.system() != 'Darwin' or platform.machine() != 'arm64':
+             raise RuntimeError('Actual Apple silicon Mac is required, not a Windows or Intel substitute')
+         if sys.version_info < (3, 12):
+@@ -53,7 +62,8 @@
+         runtime, devices = select_pairs(inventory)
+         selected = {}
+         for kind, device in devices.items():
+-            name = 'Pinkha-UI27-' + str(receipt['run_id']) + '-' + kind
++            name = (local.simulator_name(kind) if local is not None
++                    else 'Pinkha-UI27-' + str(receipt['run_id']) + '-' + kind)
+             udid = subprocess.check_output(['xcrun', 'simctl', 'create', name, device['identifier'],
+                                             runtime['identifier']], text=True).strip()
+             if not re.fullmatch(r'[A-Fa-f0-9-]{36}', udid):
+@@ -64,9 +74,13 @@
+                        developer_dir=os.environ.get('DEVELOPER_DIR'),
+                        swift=subprocess.check_output(['swift', '--version'], text=True).strip(),
+                        sdks=subprocess.check_output(['xcodebuild', '-showsdks'], text=True).strip())
+-        with open(os.environ['GITHUB_ENV'], 'a') as output:
+-            for kind, selection in selected.items():
+-                output.write('PINKHA_UI27_' + kind.upper() + '_UDID=' + selection['udid'] + '\n')
++        if local is None:
++            with open(os.environ['GITHUB_ENV'], 'a') as output:
++                for kind, selection in selected.items():
++                    output.write('PINKHA_UI27_' + kind.upper() + '_UDID=' + selection['udid'] + '\n')
++        else:
++            local.verify(args.app, args.evidence.parent)
++            receipt['environment_export'] = 'LOCAL_RECEIPT_ONLY_NO_GITHUB_ENV'
+     except BaseException as error:
+         receipt.update(status='FAIL', error_type=type(error).__name__, error=str(error))
+     receipt['finished_at'] = datetime.now(timezone.utc).isoformat()
+--- a/Tools/PinkhaSimulatorGate/run_wave15_acceptance.py
++++ b/Tools/PinkhaSimulatorGate/run_wave15_acceptance.py
+@@ -25,6 +25,7 @@
+ import text_native_ack
+ import shared_editor_existing_build
+ import early_build_products
++import local_properties_origin as local_origin
+ 
+ BRANCH = "codex/chatgpt-wave15-integration-20261118"
+ CONSUMER_BRANCH = "codex/chatgpt-wave15-hanlin-consumer-20261119"
+@@ -407,6 +408,11 @@
+ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
+     require(platform.system() == "Darwin", "Actual Apple host required")
+     app, evidence, derived = args.app.resolve(), args.evidence.resolve(), args.derived.resolve()
++    local = local_origin.from_arguments(args, app, evidence)
++    require(local is None or (args.lane == "properties-set" and build_context is None
++            and sdk06_original_native is None and not getattr(args, "include_text_native_ack", False)
++            and not getattr(args, "include_shared_editor", False)),
++            "Local origin is restricted to the original properties-set lane without frozen-build adapters")
+     selection = plan(args.lane, args.device, args.language)
+     acknowledgement = None
+     if getattr(args, "include_text_native_ack", False):
+@@ -463,15 +469,20 @@
+     head = shared.git(app, "rev-parse", "HEAD")
+     from coherent_original_products import OriginalProductsContext
+     original_products = isinstance(build_context, OriginalProductsContext)
+-    if not original_products and sdk06_original_native is None:
++    if local is None and not original_products and sdk06_original_native is None:
+         require_source_identity(head, os.environ.get("GITHUB_SHA"),
+                                 shared.git(app, "branch", "--show-current"), os.environ.get("GITHUB_REF"))
+-    require(os.environ.get("GITHUB_RUN_ID", "").isdigit(), "Missing actual CI run identity")
++    execution_identity = (local_origin.github_identity(os.environ) if local is None
++                          else dict(source_sha=head, run_id=None, run_attempt=None))
+     preflight = json.loads((evidence / "preflight/preflight.json").read_text())
+     require(preflight.get("status") == "PREFLIGHT_PASS_UI_NOT_RUN"
+             and preflight.get("source_sha") == (sdk06_original_native.execution_binding["source_sha"]
+                 if sdk06_original_native is not None else (build_context.origin.control_sha if original_products else head))
+-            and preflight.get("run_id") == os.environ["GITHUB_RUN_ID"], "OS27 preflight is not from this source/run")
++            and preflight.get("run_id") == execution_identity["run_id"]
++            and preflight.get("run_attempt") == execution_identity["run_attempt"], "OS27 preflight is not from this source/run")
++    require((local is None and "local_origin" not in preflight)
++            or (local is not None and preflight.get("local_origin") == local.origin),
++            "OS27 preflight has another or mixed execution origin")
+     if original_products:
+         build_context.validate_execution_identity(app, preflight)
+     if sdk06_original_native is not None:
+@@ -480,8 +491,9 @@
+     udid = selected["udid"]
+     require(build_context is None or selected == build_context.device,
+             "Same-job lane does not use its newly created simulator")
+-    expected_name = ("Pinkha-UI27-" + os.environ["GITHUB_RUN_ID"] + "-" + args.device
+-                     if build_context is None else build_context.device["name"])
++    expected_name = (local.simulator_name(args.device) if local is not None else
++                     ("Pinkha-UI27-" + os.environ["GITHUB_RUN_ID"] + "-" + args.device
++                      if build_context is None else build_context.device["name"]))
+     require(selected["name"] == expected_name, "Refuse a non-disposable simulator")
+     installation = json.loads((evidence / "heart/heart-installation.json").read_text())
+     binding = shared.runtime_binding(app, evidence, head, args, installation)
+@@ -489,9 +501,11 @@
+     identity = shared.candidate_identity(app, matrix)
+     receipt.update(source_sha=(sdk06_original_native.execution_binding["source_sha"]
+                    if sdk06_original_native is not None else head),
+-                   run_id=os.environ["GITHUB_RUN_ID"], run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
++                   run_id=execution_identity["run_id"], run_attempt=execution_identity["run_attempt"],
+                    kit_sha=shared.KIT, **binding, selection=selection,
+                    candidate_input_hashes=identity["hashes"], runtime_installation=installation, phase="BUILD")
++    if local is not None:
++        receipt.update(local_origin=local.origin, local_terminal_reconciliation_required=True)
+     if sdk06_original_native is not None:
+         receipt.update(app_source_sha=head, **sdk06_original_native.record_fields())
+     shared.write(evidence / "selection-plan.json", selection)
+@@ -590,7 +604,8 @@
+     preservation_binding = None
+     frozen_preservation = None
+     if args.lane == "properties-set":
+-        preservation_binding = preservation.binding(head, receipt["run_id"], receipt["run_attempt"])
++        preservation_binding = preservation.binding(head, receipt["run_id"], receipt["run_attempt"],
++                                                     local=local.origin if local is not None else None)
+         receipt.update(postflight_binding=preservation_binding,
+                        postflight={"status": "NOT_RUN", "reason": "REQUIRES_PREPARATION_AND_BOTH_UI_METHODS_PASS"})
+         native_environment.update(preservation.binding_environment(preservation_binding))
+@@ -708,6 +723,8 @@
+         "source_sha": head, "run_id": receipt["run_id"], "run_attempt": receipt["run_attempt"],
+         "kit_sha": shared.KIT, **binding,
+         "candidate_inputs_sha256": hashlib.sha256(json.dumps(identity["hashes"], sort_keys=True).encode()).hexdigest()}
++    if local is not None:
++        runtime_identity["local_origin"] = local.origin
+     ui_runtime_observer = None
+     if args.lane == "hanlin-native":
+         # This UI method cold-launches its own app. Observe that actual process
+@@ -806,7 +823,9 @@
+     shared.write(evidence / "post-ui-installed-code-carriers.json", after)
+     require(before["sha256"] == after["sha256"], "Installed executable bytes changed during UI execution")
+     require(shared.git(app, "rev-parse", "HEAD") == head, "Source changed during acceptance")
+-    receipt.update(status="LANE_PASS_ACCEPTANCE_REVIEW_PENDING", phase="COMPLETE",
++    if local is not None:
++        local.verify(app, evidence)
++    receipt.update(status=local_origin.PENDING if local is not None else "LANE_PASS_ACCEPTANCE_REVIEW_PENDING", phase="COMPLETE",
+                    passed_ui_methods=result["passed"], failed_ui_methods=0, skipped_ui_methods=0,
+                    full_matrix_accepted=False, release_accepted=False,
+                    limitations=["This result covers only its named methods and actual configuration.",
+@@ -815,6 +834,9 @@
+ 
+ 
+ def main():
++    if any(value.startswith("--local-") for value in sys.argv[1:]):
++        require("--lane" in sys.argv and sys.argv[sys.argv.index("--lane") + 1] == "properties-set",
++                "Local origin cannot enter another acceptance lane")
+     if "--lane" in sys.argv and "--app" in sys.argv:
+         requested_lane = sys.argv[sys.argv.index("--lane") + 1]
+         if requested_lane in {"hanlin-selection", "miniapps-native"}:
+@@ -835,6 +857,7 @@
+     parser.add_argument("--language", choices=["en", "he"], required=True)
+     parser.add_argument("--runtime-profile", choices=shared.heart_profiles.PROFILE_NAMES, default="r14")
+     parser.add_argument("--heart-source-run-id", default="")
++    local_origin.add_arguments(parser)
+     args = parser.parse_args()
+     args.include_shared_editor = args.lane == shared_editor_existing_build.LANE
+     if args.include_shared_editor:
+@@ -859,8 +882,11 @@
+     receipt["finished_at"] = datetime.now(timezone.utc).isoformat()
+     shared.write(args.evidence / "execution.json", receipt)
+     diagnostics.emit_execution(receipt, args.lane)
+-    print(json.dumps(receipt))
+-    return 0 if receipt["status"] == "LANE_PASS_ACCEPTANCE_REVIEW_PENDING" else 1
++    if "local_origin" in receipt:
++        print(local_origin.terminal_marker(args.evidence / "execution.json"))
++    else:
++        print(json.dumps(receipt))
++    return 0 if receipt["status"] in {"LANE_PASS_ACCEPTANCE_REVIEW_PENDING", local_origin.PENDING} else 1
+ 
+ 
+ if __name__ == "__main__":
+--- /dev/null
++++ b/Tools/PinkhaSimulatorGate/test_local_properties_origin.py
+@@ -0,0 +1,200 @@
++"""Synthetic controller controls; these are NOT Sentinel, App or native acceptance."""
++import argparse
++import base64
++import copy
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest import mock
++
++import local_properties_origin as origin
++import type_preservation as preservation
++
++
++class LocalPropertiesOriginTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name).resolve()
++        self.evidence = self.root / "evidence"
++        self.evidence.mkdir()
++        self.parent = "job_111111111111"
++        self.execution_job = "job_222222222222"
++        self.host = "host_1111111111111111"
++        self.source = dict(sourceSHA="1" * 40, sourceTreeSHA="2" * 40,
++            sourceBranch="isolated-test", appPath=str(self.root),
++            controllerInputs={name: "3" * 64 for name in origin.INPUTS})
++        self.manifest = dict(protocol=origin.ADMISSION, lane="properties-set", sessionID="4" * 32,
++            evidenceRoot=str(self.evidence), source=self.source, toolchain={"xcode": "synthetic-control"})
++        self.admission_path = self.root / "admission.json"
++        self.admission_raw = self.notification(self.parent, json.dumps(self.manifest), "00:00:00", "00:01:00")
++        self.admission_path.write_bytes(self.admission_raw)
++        self.admission = origin.load_admission(self.admission_path, origin.digest(self.admission_raw), self.parent, self.host)
++        self.execution = dict(status=origin.PENDING, phase="COMPLETE", source_sha=self.source["sourceSHA"],
++            local_origin=self.admission.origin, run_id=None, run_attempt=None, selection={"lane": "properties-set"},
++            full_matrix_accepted=False, release_accepted=False,
++            started_at="2026-12-04T00:03:00+00:00", finished_at="2026-12-04T00:04:00+00:00")
++        self.execution_path = self.evidence / "execution.json"
++        self.terminal_path = self.root / "terminal.json"
++        self.reset_terminal()
++
++    def notification(self, job, output, start="00:02:00", finish="00:05:00"):
++        return json.dumps(dict(ok=True, job=dict(id=job, type="job_result", source="script_run@" + self.host,
++            tool="script_run", host=self.host, status="succeeded", exit_code=0, error=None, output_truncated=False,
++            started_at="2026-12-04T" + start + "+00:00", finished_at="2026-12-04T" + finish + "+00:00",
++            output=output))).encode()
++
++    def reset_terminal(self, marker=None):
++        self.execution_path.write_bytes(origin.canonical(self.execution))
++        raw = self.notification(self.execution_job, marker or origin.terminal_marker(self.execution_path))
++        self.terminal_path.write_bytes(raw)
++        return raw
++
++    def reconcile(self, job=None):
++        return origin.reconcile(self.execution_path, self.terminal_path, origin.digest(self.terminal_path.read_bytes()),
++                                job or self.execution_job, self.admission)
++
++    def test_legacy_binding_bytes_and_environment_remain_exact(self):
++        actual = preservation.binding("a" * 40, "123", "2", "b" * 32)
++        expected = {"sourceSHA": "a" * 40, "runID": "123", "runAttempt": "2", "nonce": "b" * 32}
++        self.assertEqual(json.dumps(actual), json.dumps(expected))
++        env = {"PINKHA_TYPE_PRESERVATION_" + key: expected[value] for key, value in
++            (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
++        self.assertEqual(json.dumps(preservation.binding_environment(actual)), json.dumps(env))
++        self.assertEqual(preservation.binding_from_environment(env), expected)
++
++    def test_local_binding_roundtrip_has_no_github_fields(self):
++        value = preservation.binding("a" * 40, None, None, "b" * 32, local=self.admission.origin)
++        self.assertEqual(set(value), {"sourceSHA", "nonce", "localOrigin"})
++        env = preservation.binding_environment(value)
++        self.assertNotIn("PINKHA_TYPE_PRESERVATION_RUN_ID", env)
++        self.assertNotIn("PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT", env)
++        self.assertEqual(preservation.binding_from_environment(env), value)
++        self.assertEqual(base64.b64decode(env[origin.LOCAL_ENV]), origin.canonical(self.admission.origin))
++
++    def test_missing_mixed_null_and_unknown_binding_fields_fail(self):
++        local = preservation.binding("a" * 40, None, None, "b" * 32, local=self.admission.origin)
++        bad = [dict(local, runID="123"), dict(local, runID=None), dict(local, localOrigin=None),
++               dict(local, runAttempt=None), dict(local, extra=True), {k: v for k, v in local.items() if k != "nonce"}]
++        for value in bad:
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                preservation.validate_binding(value)
++        env = preservation.binding_environment(local)
++        for key, value in (("PINKHA_TYPE_PRESERVATION_RUN_ID", ""), ("PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT", "0")):
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                preservation.binding_from_environment(dict(env, **{key: value}))
++        del env["PINKHA_TYPE_PRESERVATION_NONCE"]
++        with self.assertRaises(ValueError):
++            preservation.binding_from_environment(env)
++
++    def test_local_origin_is_canonical_and_strict(self):
++        value = preservation.binding("a" * 40, None, None, "b" * 32, local=self.admission.origin)
++        env = preservation.binding_environment(value)
++        bad = [dict(self.admission.origin, unknown="x"), dict(self.admission.origin, parentJobID=None),
++               dict(self.admission.origin, kind="github-actions"), dict(self.admission.origin, sessionID="bad")]
++        for variant in bad:
++            with self.subTest(variant=variant), self.assertRaises(ValueError):
++                origin.valid_origin(variant)
++        env[origin.LOCAL_ENV] = base64.b64encode(json.dumps(self.admission.origin, indent=2).encode()).decode()
++        with self.assertRaises(ValueError):
++            preservation.binding_from_environment(env)
++        with self.assertRaises(ValueError):
++            origin.decode('{"kind":"x","kind":"y"}')
++
++    def test_actual_inner_job_fields_are_required(self):
++        fixture = json.loads(self.admission_raw)
++        changes = {"status": "failed", "exit_code": 1, "error": "", "output_truncated": True,
++                   "host": "host_2222222222222222", "source": "other", "tool": "exec", "type": "other"}
++        for key, value in changes.items():
++            altered = copy.deepcopy(fixture); altered["job"][key] = value
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                origin.job_record(json.dumps(altered), self.parent, self.host)
++        del fixture["job"]["error"]
++        with self.assertRaises(ValueError):
++            origin.job_record(json.dumps(fixture), self.parent, self.host)
++
++    def test_admission_byte_pin_and_independent_job_id_fail_closed(self):
++        for sha, job in (("0" * 64, self.parent), (origin.digest(self.admission_raw), self.execution_job)):
++            with self.subTest(sha=sha, job=job), self.assertRaises(ValueError):
++                origin.load_admission(self.admission_path, sha, job, self.host)
++
++    def test_source_toolchain_and_evidence_cannot_be_rebound(self):
++        with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(origin, "source_identity", return_value=self.source), \
++                mock.patch.object(origin, "toolchain_identity", return_value=self.manifest["toolchain"]):
++            self.admission.verify(self.root, self.evidence)
++            with self.assertRaises(ValueError):
++                self.admission.verify(self.root, self.root / "another-evidence")
++            with mock.patch.object(origin, "source_identity", return_value=dict(self.source, sourceTreeSHA="9" * 40)), self.assertRaises(ValueError):
++                self.admission.verify(self.root, self.evidence)
++            with mock.patch.object(origin, "toolchain_identity", return_value={"xcode": "another"}), self.assertRaises(ValueError):
++                self.admission.verify(self.root, self.evidence)
++
++    def test_missing_and_mixed_controller_provenance_rejected(self):
++        with self.assertRaises(ValueError):
++            origin.from_arguments(argparse.Namespace(local_admission=self.admission_path), self.root, self.evidence)
++        for key in origin.GITHUB_KEYS:
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                origin.no_github({key: ""})
++        with self.assertRaises(ValueError):
++            origin.github_identity({"GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "1"})
++
++    def test_terminal_reconciliation_uses_one_immutable_snapshot(self):
++        before = self.execution_path.read_bytes()
++        with mock.patch.object(origin, "read", wraps=origin.read) as reads:
++            result = self.reconcile()
++        self.assertEqual(sum(call.args[0] == self.execution_path for call in reads.call_args_list), 1)
++        self.assertEqual(result["executionSHA256"], origin.digest(before))
++        self.assertEqual(self.execution_path.read_bytes(), before)
++        self.assertEqual(result["status"], "LANE_PASS_ACCEPTANCE_REVIEW_PENDING")
++        self.assertFalse(result["release_accepted"])
++
++    def test_old_execution_cannot_be_replayed_by_a_later_job(self):
++        marker = origin.terminal_marker(self.execution_path)
++        self.terminal_path.write_bytes(self.notification(self.execution_job, marker, "00:06:00", "00:07:00"))
++        with self.assertRaises(ValueError):
++            self.reconcile()
++
++    def test_missing_naive_reversed_or_external_execution_times_fail(self):
++        baseline = copy.deepcopy(self.execution)
++        for start, finish in ((None, baseline["finished_at"]), ("2026-12-04T00:03:00", baseline["finished_at"]),
++                              (baseline["finished_at"], baseline["started_at"]),
++                              (baseline["started_at"], "2026-12-04T00:06:00+00:00")):
++            self.execution = dict(baseline, started_at=start, finished_at=finish)
++            self.reset_terminal()
++            with self.subTest(start=start, finish=finish), self.assertRaises(ValueError):
++                self.reconcile()
++
++    def test_multiple_markers_changed_execution_or_wrong_job_fail(self):
++        marker = origin.terminal_marker(self.execution_path)
++        self.reset_terminal(marker + "\n" + marker)
++        with self.assertRaises(ValueError): self.reconcile()
++        self.reset_terminal()
++        self.execution_path.write_bytes(self.execution_path.read_bytes() + b"\n")
++        with self.assertRaises(ValueError): self.reconcile()
++        self.reset_terminal()
++        with self.assertRaises(ValueError): self.reconcile("job_333333333333")
++
++    def test_local_postflight_keeps_normal_install_and_exact_binding(self):
++        binding = preservation.binding("a" * 40, None, None, "b" * 32, local=self.admission.origin)
++        raw = origin.canonical({"binding": binding})
++        env = dict(preservation.binding_environment(binding), **{key: "0" for key in preservation.DISABLED_FLAGS})
++        env.update(PINKHA_TYPE_PRESERVATION_POSTFLIGHT="1", PINKHA_TYPE_PRESERVATION_MODE=preservation.POSTFLIGHT_MODE,
++                   PINKHA_TYPE_PRESERVATION_INSTALLATION_SHA256=origin.digest(raw),
++                   PINKHA_TYPE_PRESERVATION_INSTALLATION_BASE64=base64.b64encode(raw).decode())
++        target = dict(BlueprintName="AnytypeTests", IsAppHostedTestBundle=True, IsUITestBundle=False,
++            TestHostBundleIdentifier="io.anytype.app", TestBundlePath="__TESTHOST__/PlugIns/AnytypeTests.xctest",
++            TestHostPath="__TESTROOT__/Release-Anytype-iphonesimulator/Anytype.app", TestingEnvironmentVariables={})
++        with mock.patch.dict(os.environ, {}, clear=True):
++            preservation.configure_target(target, env)
++            self.assertEqual(target["OnlyTestIdentifiers"], [preservation.METHOD])
++            self.assertEqual(target["EnvironmentVariables"][origin.LOCAL_ENV], env[origin.LOCAL_ENV])
++            for change in (dict(target, UseDestinationArtifacts=True),
++                           dict(target, TestingEnvironmentVariables={"PINKHA_TYPE_PRESERVATION_RUN_ID": "123"})):
++                with self.subTest(change=change), self.assertRaises(ValueError):
++                    preservation.configure_target(change, env)
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- a/Tools/PinkhaSimulatorGate/type_preservation.py
++++ b/Tools/PinkhaSimulatorGate/type_preservation.py
+@@ -14,6 +14,7 @@
+ import time
+ from uuid import uuid4
+ import destination_artifacts as destination_mode
++import local_properties_origin as local_origin
+ 
+ METHOD = "TorahStage2TypePreservationTests/verifyExistingTypeRoundtrip"
+ SUITE = METHOD.split("/")[0]
+@@ -78,19 +79,57 @@
+     return json.loads(raw, object_pairs_hook=pairs)
+ 
+ 
+-def binding(source_sha, run_id, run_attempt, nonce=None):
+-    value = {"sourceSHA": source_sha, "runID": run_id, "runAttempt": run_attempt,
+-             "nonce": uuid4().hex if nonce is None else nonce}
++def binding(source_sha, run_id, run_attempt, nonce=None, *, local=None):
++    value = {"sourceSHA": source_sha, "nonce": uuid4().hex if nonce is None else nonce}
+     require(isinstance(source_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_sha), "Invalid preservation source")
+-    require(all(isinstance(x, str) and re.fullmatch(r"[1-9][0-9]*", x) for x in (run_id, run_attempt)),
+-            "Invalid preservation run identity")
++    if local is None:
++        require(all(isinstance(x, str) and re.fullmatch(r"[1-9][0-9]*", x) for x in (run_id, run_attempt)),
++                "Invalid preservation run identity")
++        value = {"sourceSHA": source_sha, "runID": run_id, "runAttempt": run_attempt, "nonce": value["nonce"]}
++    else:
++        require(run_id is None and run_attempt is None, "Mixed preservation execution origins")
++        value["localOrigin"] = local_origin.valid_origin(local)
+     require(isinstance(value["nonce"], str) and re.fullmatch(r"[0-9a-f]{32}", value["nonce"]), "Invalid preservation nonce")
+     return value
+ 
+ 
+ def binding_environment(value):
+-    return {"PINKHA_TYPE_PRESERVATION_" + key: value[field] for key, field in
+-            (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
++    validate_binding(value)
++    result = {"PINKHA_TYPE_PRESERVATION_SOURCE_SHA": value["sourceSHA"],
++              "PINKHA_TYPE_PRESERVATION_NONCE": value["nonce"]}
++    if "localOrigin" in value:
++        result[local_origin.LOCAL_ENV] = base64.b64encode(local_origin.canonical(value["localOrigin"])).decode("ascii")
++    else:
++        return {"PINKHA_TYPE_PRESERVATION_" + key: value[field] for key, field in
++                (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
++    return result
++
++
++def validate_binding(value):
++    require(isinstance(value, dict) and set(value) in
++            ({"sourceSHA", "runID", "runAttempt", "nonce"}, {"sourceSHA", "nonce", "localOrigin"}),
++            "Unknown or mixed preservation binding schema")
++    checked = binding(value.get("sourceSHA"), value.get("runID"), value.get("runAttempt"), value.get("nonce"),
++                      local=value.get("localOrigin"))
++    require(value == checked, "Invalid preservation execution binding")
++    return value
++
++
++def binding_from_environment(environment):
++    require(isinstance(environment.get("PINKHA_TYPE_PRESERVATION_SOURCE_SHA"), str)
++            and isinstance(environment.get("PINKHA_TYPE_PRESERVATION_NONCE"), str),
++            "Missing native preservation source/nonce")
++    local = None
++    if local_origin.LOCAL_ENV in environment:
++        require("PINKHA_TYPE_PRESERVATION_RUN_ID" not in environment
++                and "PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT" not in environment, "Mixed native preservation origins")
++        raw = base64.b64decode(environment[local_origin.LOCAL_ENV], validate=True)
++        local = local_origin.valid_origin(decode(raw))
++        require(raw == local_origin.canonical(local), "Noncanonical native local-origin encoding")
++    return binding(environment.get("PINKHA_TYPE_PRESERVATION_SOURCE_SHA"),
++                   environment.get("PINKHA_TYPE_PRESERVATION_RUN_ID"),
++                   environment.get("PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT"),
++                   environment.get("PINKHA_TYPE_PRESERVATION_NONCE"), local=local)
+ 
+ 
+ def directory_identity(path):
+@@ -601,14 +640,19 @@
+     require(sha256(raw_installation) == environment.get("PINKHA_TYPE_PRESERVATION_INSTALLATION_SHA256"),
+             "Postflight controlled-install environment changed")
+     installation = decode(raw_installation)
+-    expected_binding = {field: environment.get("PINKHA_TYPE_PRESERVATION_" + key) for key, field in
+-                        (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
++    expected_binding = binding_from_environment(environment)
+     require(installation.get("binding") == expected_binding, "Postflight controlled-install binding differs")
+     require(environment.get("PINKHA_TYPE_PRESERVATION_MODE") == POSTFLIGHT_MODE
+             and target.get("UseDestinationArtifacts", False) is False
+             and nonempty(target.get("TestHostPath")) and nonempty(target.get("TestBundlePath")),
+             "Simulator postflight requires normal XCTest artifacts and a pre-open proof")
+     destination_mode.validate_native_target(target)
++    identity_keys = (local_origin.LOCAL_ENV, "PINKHA_TYPE_PRESERVATION_RUN_ID", "PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT")
++    inherited = [value for key, value in target.items() if key.endswith("EnvironmentVariables")]
++    for source in [os.environ, *inherited]:
++        require(isinstance(source, dict) or source is os.environ, "Unexpected inherited environment schema")
++        require(all(key not in source or (key in environment and source[key] == environment[key]) for key in identity_keys),
++                "Inherited test provenance differs or mixes execution origins")
+     for key, value in target.items():
+         if key.endswith("CommandLineArguments"):
+             require(isinstance(value, list) and not any("PINKHA_" in str(x) for x in value),
+@@ -731,8 +775,9 @@
+     expected = execution.get("postflight_binding")
+     require(isinstance(expected, dict) and expected.get("sourceSHA") == execution.get("source_sha")
+             and expected.get("runID") == execution.get("run_id")
+-            and expected.get("runAttempt") == execution.get("run_attempt"), "Saved preservation execution binding differs")
+-    binding(expected["sourceSHA"], expected["runID"], expected["runAttempt"], expected["nonce"])
++            and expected.get("runAttempt") == execution.get("run_attempt")
++            and expected.get("localOrigin") == execution.get("local_origin"), "Saved preservation execution binding differs")
++    validate_binding(expected)
+     require(inputs.get("binding") == expected and inputs.get("baseline_sha256") == sha256(raw_baseline)
+             and inputs.get("fixture_sha256") == sha256(raw_fixture)
+             and inputs.get("simulator_udid") == udid and inputs.get("source") == "FROZEN_BEFORE_UI",

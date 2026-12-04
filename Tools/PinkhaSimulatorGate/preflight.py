@@ -8,6 +8,7 @@ import platform
 import re
 import subprocess
 import sys
+import local_properties_origin as local_origin
 
 
 def select_pairs(inventory):
@@ -34,6 +35,8 @@ def select_pairs(inventory):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--app', type=Path)
+    local_origin.add_arguments(parser)
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=False)
     receipt = dict(status='FAIL', phase='PREFLIGHT', ui_tests_executed=0,
@@ -41,6 +44,12 @@ def main():
                    run_id=os.environ.get('GITHUB_RUN_ID'), run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT'),
                    source_sha=os.environ.get('GITHUB_SHA'))
     try:
+        local = local_origin.from_arguments(args, args.app, args.evidence.parent)
+        if local is None:
+            receipt.update(local_origin.github_identity(os.environ))
+        else:
+            receipt.update(source_sha=local.manifest['source']['sourceSHA'], run_id=None, run_attempt=None,
+                           local_origin=local.origin)
         if platform.system() != 'Darwin' or platform.machine() != 'arm64':
             raise RuntimeError('Actual Apple silicon Mac is required, not a Windows or Intel substitute')
         if sys.version_info < (3, 12):
@@ -53,7 +62,8 @@ def main():
         runtime, devices = select_pairs(inventory)
         selected = {}
         for kind, device in devices.items():
-            name = 'Pinkha-UI27-' + str(receipt['run_id']) + '-' + kind
+            name = (local.simulator_name(kind) if local is not None
+                    else 'Pinkha-UI27-' + str(receipt['run_id']) + '-' + kind)
             udid = subprocess.check_output(['xcrun', 'simctl', 'create', name, device['identifier'],
                                             runtime['identifier']], text=True).strip()
             if not re.fullmatch(r'[A-Fa-f0-9-]{36}', udid):
@@ -64,9 +74,13 @@ def main():
                        developer_dir=os.environ.get('DEVELOPER_DIR'),
                        swift=subprocess.check_output(['swift', '--version'], text=True).strip(),
                        sdks=subprocess.check_output(['xcodebuild', '-showsdks'], text=True).strip())
-        with open(os.environ['GITHUB_ENV'], 'a') as output:
-            for kind, selection in selected.items():
-                output.write('PINKHA_UI27_' + kind.upper() + '_UDID=' + selection['udid'] + '\n')
+        if local is None:
+            with open(os.environ['GITHUB_ENV'], 'a') as output:
+                for kind, selection in selected.items():
+                    output.write('PINKHA_UI27_' + kind.upper() + '_UDID=' + selection['udid'] + '\n')
+        else:
+            local.verify(args.app, args.evidence.parent)
+            receipt['environment_export'] = 'LOCAL_RECEIPT_ONLY_NO_GITHUB_ENV'
     except BaseException as error:
         receipt.update(status='FAIL', error_type=type(error).__name__, error=str(error))
     receipt['finished_at'] = datetime.now(timezone.utc).isoformat()

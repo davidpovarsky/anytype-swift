@@ -1,0 +1,79 @@
+{
+  "root": "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204",
+  "scope": "COMPLETE_ORIGINAL_FILE_TYPECHECK_AND_COMPLETE_TEST_PARSE_ONLY",
+  "started_at": "2026-12-04T03:07:45.559177+00:00",
+  "inputs": [
+    {
+      "file": "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/inputs/PinkhaTypePreservationLaunchProof.swift",
+      "bytes": 16899,
+      "sha256": "d27ba96a854b146737d52224328844576a96b6e32b01756c6a0320499ce4369a"
+    },
+    {
+      "file": "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/inputs/TorahNativeDerivedProductIntegrationTests.swift",
+      "bytes": 119557,
+      "sha256": "3136a074b14bcf5f729392a1d77116917d5dd92433b7f905955c580caeb9a43e"
+    }
+  ],
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "commands": [
+    {
+      "name": "launch-proof-typecheck",
+      "command": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-typecheck",
+        "-parse-as-library",
+        "-D",
+        "PINKHA_NATIVE_DERIVED",
+        "-target",
+        "arm64-apple-ios17.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/cache",
+        "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/inputs/PinkhaTypePreservationLaunchProof.swift"
+      ],
+      "exit_code": 0,
+      "seconds": 1.557,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "complete-native-test-parse",
+      "command": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-D",
+        "PINKHA_NATIVE_DERIVED",
+        "-target",
+        "arm64-apple-ios17.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/cache",
+        "/Users/m1/builds/pinkha-final02-local-origin-1e6cf9e5-20261204/inputs/TorahNativeDerivedProductIntegrationTests.swift"
+      ],
+      "exit_code": 0,
+      "seconds": 0.066,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "sourceUnchanged": true,
+  "finished_at": "2026-12-04T03:07:48.042444+00:00",
+  "status": "PASS"
+}

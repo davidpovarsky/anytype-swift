@@ -14,6 +14,7 @@ import subprocess
 import time
 from uuid import uuid4
 import destination_artifacts as destination_mode
+import local_properties_origin as local_origin
 
 METHOD = "TorahStage2TypePreservationTests/verifyExistingTypeRoundtrip"
 SUITE = METHOD.split("/")[0]
@@ -78,19 +79,57 @@ def decode(raw):
     return json.loads(raw, object_pairs_hook=pairs)
 
 
-def binding(source_sha, run_id, run_attempt, nonce=None):
-    value = {"sourceSHA": source_sha, "runID": run_id, "runAttempt": run_attempt,
-             "nonce": uuid4().hex if nonce is None else nonce}
+def binding(source_sha, run_id, run_attempt, nonce=None, *, local=None):
+    value = {"sourceSHA": source_sha, "nonce": uuid4().hex if nonce is None else nonce}
     require(isinstance(source_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_sha), "Invalid preservation source")
-    require(all(isinstance(x, str) and re.fullmatch(r"[1-9][0-9]*", x) for x in (run_id, run_attempt)),
-            "Invalid preservation run identity")
+    if local is None:
+        require(all(isinstance(x, str) and re.fullmatch(r"[1-9][0-9]*", x) for x in (run_id, run_attempt)),
+                "Invalid preservation run identity")
+        value = {"sourceSHA": source_sha, "runID": run_id, "runAttempt": run_attempt, "nonce": value["nonce"]}
+    else:
+        require(run_id is None and run_attempt is None, "Mixed preservation execution origins")
+        value["localOrigin"] = local_origin.valid_origin(local)
     require(isinstance(value["nonce"], str) and re.fullmatch(r"[0-9a-f]{32}", value["nonce"]), "Invalid preservation nonce")
     return value
 
 
 def binding_environment(value):
-    return {"PINKHA_TYPE_PRESERVATION_" + key: value[field] for key, field in
-            (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
+    validate_binding(value)
+    result = {"PINKHA_TYPE_PRESERVATION_SOURCE_SHA": value["sourceSHA"],
+              "PINKHA_TYPE_PRESERVATION_NONCE": value["nonce"]}
+    if "localOrigin" in value:
+        result[local_origin.LOCAL_ENV] = base64.b64encode(local_origin.canonical(value["localOrigin"])).decode("ascii")
+    else:
+        return {"PINKHA_TYPE_PRESERVATION_" + key: value[field] for key, field in
+                (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
+    return result
+
+
+def validate_binding(value):
+    require(isinstance(value, dict) and set(value) in
+            ({"sourceSHA", "runID", "runAttempt", "nonce"}, {"sourceSHA", "nonce", "localOrigin"}),
+            "Unknown or mixed preservation binding schema")
+    checked = binding(value.get("sourceSHA"), value.get("runID"), value.get("runAttempt"), value.get("nonce"),
+                      local=value.get("localOrigin"))
+    require(value == checked, "Invalid preservation execution binding")
+    return value
+
+
+def binding_from_environment(environment):
+    require(isinstance(environment.get("PINKHA_TYPE_PRESERVATION_SOURCE_SHA"), str)
+            and isinstance(environment.get("PINKHA_TYPE_PRESERVATION_NONCE"), str),
+            "Missing native preservation source/nonce")
+    local = None
+    if local_origin.LOCAL_ENV in environment:
+        require("PINKHA_TYPE_PRESERVATION_RUN_ID" not in environment
+                and "PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT" not in environment, "Mixed native preservation origins")
+        raw = base64.b64decode(environment[local_origin.LOCAL_ENV], validate=True)
+        local = local_origin.valid_origin(decode(raw))
+        require(raw == local_origin.canonical(local), "Noncanonical native local-origin encoding")
+    return binding(environment.get("PINKHA_TYPE_PRESERVATION_SOURCE_SHA"),
+                   environment.get("PINKHA_TYPE_PRESERVATION_RUN_ID"),
+                   environment.get("PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT"),
+                   environment.get("PINKHA_TYPE_PRESERVATION_NONCE"), local=local)
 
 
 def directory_identity(path):
@@ -601,14 +640,19 @@ def configure_target(target, environment):
     require(sha256(raw_installation) == environment.get("PINKHA_TYPE_PRESERVATION_INSTALLATION_SHA256"),
             "Postflight controlled-install environment changed")
     installation = decode(raw_installation)
-    expected_binding = {field: environment.get("PINKHA_TYPE_PRESERVATION_" + key) for key, field in
-                        (("SOURCE_SHA", "sourceSHA"), ("RUN_ID", "runID"), ("RUN_ATTEMPT", "runAttempt"), ("NONCE", "nonce"))}
+    expected_binding = binding_from_environment(environment)
     require(installation.get("binding") == expected_binding, "Postflight controlled-install binding differs")
     require(environment.get("PINKHA_TYPE_PRESERVATION_MODE") == POSTFLIGHT_MODE
             and target.get("UseDestinationArtifacts", False) is False
             and nonempty(target.get("TestHostPath")) and nonempty(target.get("TestBundlePath")),
             "Simulator postflight requires normal XCTest artifacts and a pre-open proof")
     destination_mode.validate_native_target(target)
+    identity_keys = (local_origin.LOCAL_ENV, "PINKHA_TYPE_PRESERVATION_RUN_ID", "PINKHA_TYPE_PRESERVATION_RUN_ATTEMPT")
+    inherited = [value for key, value in target.items() if key.endswith("EnvironmentVariables")]
+    for source in [os.environ, *inherited]:
+        require(isinstance(source, dict) or source is os.environ, "Unexpected inherited environment schema")
+        require(all(key not in source or (key in environment and source[key] == environment[key]) for key in identity_keys),
+                "Inherited test provenance differs or mixes execution origins")
     for key, value in target.items():
         if key.endswith("CommandLineArguments"):
             require(isinstance(value, list) and not any("PINKHA_" in str(x) for x in value),
@@ -731,8 +775,9 @@ def validate_saved(directory, execution, udid):
     expected = execution.get("postflight_binding")
     require(isinstance(expected, dict) and expected.get("sourceSHA") == execution.get("source_sha")
             and expected.get("runID") == execution.get("run_id")
-            and expected.get("runAttempt") == execution.get("run_attempt"), "Saved preservation execution binding differs")
-    binding(expected["sourceSHA"], expected["runID"], expected["runAttempt"], expected["nonce"])
+            and expected.get("runAttempt") == execution.get("run_attempt")
+            and expected.get("localOrigin") == execution.get("local_origin"), "Saved preservation execution binding differs")
+    validate_binding(expected)
     require(inputs.get("binding") == expected and inputs.get("baseline_sha256") == sha256(raw_baseline)
             and inputs.get("fixture_sha256") == sha256(raw_fixture)
             and inputs.get("simulator_udid") == udid and inputs.get("source") == "FROZEN_BEFORE_UI",

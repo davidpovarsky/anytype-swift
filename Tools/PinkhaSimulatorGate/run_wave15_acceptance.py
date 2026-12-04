@@ -25,6 +25,7 @@ import type_preservation as preservation
 import text_native_ack
 import shared_editor_existing_build
 import early_build_products
+import local_properties_origin as local_origin
 
 BRANCH = "codex/chatgpt-wave15-integration-20261118"
 CONSUMER_BRANCH = "codex/chatgpt-wave15-hanlin-consumer-20261119"
@@ -407,6 +408,11 @@ class SelectionFailure(ValueError):
 def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     require(platform.system() == "Darwin", "Actual Apple host required")
     app, evidence, derived = args.app.resolve(), args.evidence.resolve(), args.derived.resolve()
+    local = local_origin.from_arguments(args, app, evidence)
+    require(local is None or (args.lane == "properties-set" and build_context is None
+            and sdk06_original_native is None and not getattr(args, "include_text_native_ack", False)
+            and not getattr(args, "include_shared_editor", False)),
+            "Local origin is restricted to the original properties-set lane without frozen-build adapters")
     selection = plan(args.lane, args.device, args.language)
     acknowledgement = None
     if getattr(args, "include_text_native_ack", False):
@@ -463,15 +469,20 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     head = shared.git(app, "rev-parse", "HEAD")
     from coherent_original_products import OriginalProductsContext
     original_products = isinstance(build_context, OriginalProductsContext)
-    if not original_products and sdk06_original_native is None:
+    if local is None and not original_products and sdk06_original_native is None:
         require_source_identity(head, os.environ.get("GITHUB_SHA"),
                                 shared.git(app, "branch", "--show-current"), os.environ.get("GITHUB_REF"))
-    require(os.environ.get("GITHUB_RUN_ID", "").isdigit(), "Missing actual CI run identity")
+    execution_identity = (local_origin.github_identity(os.environ) if local is None
+                          else dict(source_sha=head, run_id=None, run_attempt=None))
     preflight = json.loads((evidence / "preflight/preflight.json").read_text())
     require(preflight.get("status") == "PREFLIGHT_PASS_UI_NOT_RUN"
             and preflight.get("source_sha") == (sdk06_original_native.execution_binding["source_sha"]
                 if sdk06_original_native is not None else (build_context.origin.control_sha if original_products else head))
-            and preflight.get("run_id") == os.environ["GITHUB_RUN_ID"], "OS27 preflight is not from this source/run")
+            and preflight.get("run_id") == execution_identity["run_id"]
+            and preflight.get("run_attempt") == execution_identity["run_attempt"], "OS27 preflight is not from this source/run")
+    require((local is None and "local_origin" not in preflight)
+            or (local is not None and preflight.get("local_origin") == local.origin),
+            "OS27 preflight has another or mixed execution origin")
     if original_products:
         build_context.validate_execution_identity(app, preflight)
     if sdk06_original_native is not None:
@@ -480,8 +491,9 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     udid = selected["udid"]
     require(build_context is None or selected == build_context.device,
             "Same-job lane does not use its newly created simulator")
-    expected_name = ("Pinkha-UI27-" + os.environ["GITHUB_RUN_ID"] + "-" + args.device
-                     if build_context is None else build_context.device["name"])
+    expected_name = (local.simulator_name(args.device) if local is not None else
+                     ("Pinkha-UI27-" + os.environ["GITHUB_RUN_ID"] + "-" + args.device
+                      if build_context is None else build_context.device["name"]))
     require(selected["name"] == expected_name, "Refuse a non-disposable simulator")
     installation = json.loads((evidence / "heart/heart-installation.json").read_text())
     binding = shared.runtime_binding(app, evidence, head, args, installation)
@@ -489,9 +501,11 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     identity = shared.candidate_identity(app, matrix)
     receipt.update(source_sha=(sdk06_original_native.execution_binding["source_sha"]
                    if sdk06_original_native is not None else head),
-                   run_id=os.environ["GITHUB_RUN_ID"], run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                   run_id=execution_identity["run_id"], run_attempt=execution_identity["run_attempt"],
                    kit_sha=shared.KIT, **binding, selection=selection,
                    candidate_input_hashes=identity["hashes"], runtime_installation=installation, phase="BUILD")
+    if local is not None:
+        receipt.update(local_origin=local.origin, local_terminal_reconciliation_required=True)
     if sdk06_original_native is not None:
         receipt.update(app_source_sha=head, **sdk06_original_native.record_fields())
     shared.write(evidence / "selection-plan.json", selection)
@@ -590,7 +604,8 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     preservation_binding = None
     frozen_preservation = None
     if args.lane == "properties-set":
-        preservation_binding = preservation.binding(head, receipt["run_id"], receipt["run_attempt"])
+        preservation_binding = preservation.binding(head, receipt["run_id"], receipt["run_attempt"],
+                                                     local=local.origin if local is not None else None)
         receipt.update(postflight_binding=preservation_binding,
                        postflight={"status": "NOT_RUN", "reason": "REQUIRES_PREPARATION_AND_BOTH_UI_METHODS_PASS"})
         native_environment.update(preservation.binding_environment(preservation_binding))
@@ -708,6 +723,8 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
         "source_sha": head, "run_id": receipt["run_id"], "run_attempt": receipt["run_attempt"],
         "kit_sha": shared.KIT, **binding,
         "candidate_inputs_sha256": hashlib.sha256(json.dumps(identity["hashes"], sort_keys=True).encode()).hexdigest()}
+    if local is not None:
+        runtime_identity["local_origin"] = local.origin
     ui_runtime_observer = None
     if args.lane == "hanlin-native":
         # This UI method cold-launches its own app. Observe that actual process
@@ -806,7 +823,9 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     shared.write(evidence / "post-ui-installed-code-carriers.json", after)
     require(before["sha256"] == after["sha256"], "Installed executable bytes changed during UI execution")
     require(shared.git(app, "rev-parse", "HEAD") == head, "Source changed during acceptance")
-    receipt.update(status="LANE_PASS_ACCEPTANCE_REVIEW_PENDING", phase="COMPLETE",
+    if local is not None:
+        local.verify(app, evidence)
+    receipt.update(status=local_origin.PENDING if local is not None else "LANE_PASS_ACCEPTANCE_REVIEW_PENDING", phase="COMPLETE",
                    passed_ui_methods=result["passed"], failed_ui_methods=0, skipped_ui_methods=0,
                    full_matrix_accepted=False, release_accepted=False,
                    limitations=["This result covers only its named methods and actual configuration.",
@@ -815,6 +834,9 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
 
 
 def main():
+    if any(value.startswith("--local-") for value in sys.argv[1:]):
+        require("--lane" in sys.argv and sys.argv[sys.argv.index("--lane") + 1] == "properties-set",
+                "Local origin cannot enter another acceptance lane")
     if "--lane" in sys.argv and "--app" in sys.argv:
         requested_lane = sys.argv[sys.argv.index("--lane") + 1]
         if requested_lane in {"hanlin-selection", "miniapps-native"}:
@@ -835,6 +857,7 @@ def main():
     parser.add_argument("--language", choices=["en", "he"], required=True)
     parser.add_argument("--runtime-profile", choices=shared.heart_profiles.PROFILE_NAMES, default="r14")
     parser.add_argument("--heart-source-run-id", default="")
+    local_origin.add_arguments(parser)
     args = parser.parse_args()
     args.include_shared_editor = args.lane == shared_editor_existing_build.LANE
     if args.include_shared_editor:
@@ -859,8 +882,11 @@ def main():
     receipt["finished_at"] = datetime.now(timezone.utc).isoformat()
     shared.write(args.evidence / "execution.json", receipt)
     diagnostics.emit_execution(receipt, args.lane)
-    print(json.dumps(receipt))
-    return 0 if receipt["status"] == "LANE_PASS_ACCEPTANCE_REVIEW_PENDING" else 1
+    if "local_origin" in receipt:
+        print(local_origin.terminal_marker(args.evidence / "execution.json"))
+    else:
+        print(json.dumps(receipt))
+    return 0 if receipt["status"] in {"LANE_PASS_ACCEPTANCE_REVIEW_PENDING", local_origin.PENDING} else 1
 
 
 if __name__ == "__main__":

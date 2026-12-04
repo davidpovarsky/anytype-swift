@@ -1,0 +1,140 @@
+{
+  "sourceBase": "a5b20796b47f185a23108c3950ff9bd0bde9e65f",
+  "files": [
+    {
+      "path": "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
+      "before": {
+        "bytes": 115380,
+        "sha256": "b453fafed2e5e5737ef04524b6add7c4bf0019cf99a03c6137151039f38171ed",
+        "gitBlob": "ccdddd03e7ebe437ee701f6127f6ae1a952b9192"
+      },
+      "after": {
+        "bytes": 119557,
+        "sha256": "3136a074b14bcf5f729392a1d77116917d5dd92433b7f905955c580caeb9a43e",
+        "gitBlob": "af6b0884f7f9b8839e22da6a07d7cd72562e4d02"
+      }
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift",
+      "before": {
+        "bytes": 12247,
+        "sha256": "281eb05577036090f3809cc1fa487c0046bb03f56be5d7817cf4b15e226db4b2",
+        "gitBlob": "87bf8dce07228d5f007b41934a4e9efaa672a620"
+      },
+      "after": {
+        "bytes": 16899,
+        "sha256": "d27ba96a854b146737d52224328844576a96b6e32b01756c6a0320499ce4369a",
+        "gitBlob": "e98ccdceb91ca386ee5db409977ec33f6bcbaecb"
+      }
+    },
+    {
+      "path": "Tools/PinkhaSimulatorGate/local_properties_origin.py",
+      "before": null,
+      "after": {
+        "bytes": 14170,
+        "sha256": "c7ab356aecb19fd5083ac583eda34a8d27852a32c91f3129902e5bef6bc84222",
+        "gitBlob": "e585cb520c57636c9a537118046f4d958ba01442"
+      }
+    },
+    {
+      "path": "Tools/PinkhaSimulatorGate/preflight.py",
+      "before": {
+        "bytes": 4319,
+        "sha256": "0e1c6491e8bb30d9e97cf65cf3b820a8860d0a32237676f2c3a7613668ddee66",
+        "gitBlob": "2628b345d5743bbe1ddc0d1afaeef9fb410f3daf"
+      },
+      "after": {
+        "bytes": 5065,
+        "sha256": "65aeac8f164071f6429afff82de3bc54e8160ab425813d18a2f709cf8bb705f3",
+        "gitBlob": "f2c580a8d710d1f41c326672f4cef9c0a381a167"
+      }
+    },
+    {
+      "path": "Tools/PinkhaSimulatorGate/run_wave15_acceptance.py",
+      "before": {
+        "bytes": 55131,
+        "sha256": "48584751b8c0d5bf6bb93e225707b7b96ac616ff9aa8af3a7cb7e12628ee3fdc",
+        "gitBlob": "7f36e523f11b6ff6e0fb3ef85313e010d6fa5172"
+      },
+      "after": {
+        "bytes": 56927,
+        "sha256": "fc86d19e661dbb173c01bdb787eccdaed821606499b020e17281e9994195ca46",
+        "gitBlob": "87fe13dc718c85457dceb8adcaa700c0fa8e6166"
+      }
+    },
+    {
+      "path": "Tools/PinkhaSimulatorGate/test_local_properties_origin.py",
+      "before": null,
+      "after": {
+        "bytes": 12456,
+        "sha256": "dff4e599e6e6d659ef500d9d0df286a25ece57ddb36e107e8eed2102e7204186",
+        "gitBlob": "0816619957dbbcf16699dc51edc22c047e97ba3a"
+      }
+    },
+    {
+      "path": "Tools/PinkhaSimulatorGate/type_preservation.py",
+      "before": {
+        "bytes": 47011,
+        "sha256": "602a91987a6995f0218840744af0d88c2ea5c65d34c4edba7f030808c5007b44",
+        "gitBlob": "70cdf885f68d8fca0eb5183499282a850bc9eb29"
+      },
+      "after": {
+        "bytes": 49657,
+        "sha256": "48dfb988eb2bef010c1659c165ca3bfb83e97b43011bc72c489165e226e18c4d",
+        "gitBlob": "e20853ba961514280be4691ad706b74277813824"
+      }
+    }
+  ],
+  "forwardAndInverseVerified": true,
+  "swiftNativeExecution": "NOT_RUN",
+  "appAndSDKBuildsStarted": 0,
+  "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "sourceControls": {
+    "newMethods": 13,
+    "failed": 0,
+    "skipped": 0,
+    "toolChunk": "a83cd4",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_local_properties_origin"
+    ],
+    "scope": "Synthetic original Python controller controls only, not native/Sentinel acceptance",
+    "originalMergedOutput": {
+      "path": "python-controls-a83cd4.log",
+      "sha256": "1be09648282dc0976c553ffe8ee6c869913e57481ba1fad261ae7196030f40d1",
+      "retention": "Exact observed tool output transcribed from original chunk a83cd4; no rerun"
+    }
+  },
+  "independentReview": {
+    "agent": "/root/structural_anchors",
+    "firstHelperSHA256": "543a1956ffa4779fceb9aebc6d741a2e2916da45bbb4e566675d8ab3e1a86113",
+    "findings": [
+      {
+        "id": "LOCAL01",
+        "finding": "Terminal job did not originally contain the recorded execution interval",
+        "resolution": "Requires aware jobStart <= executionStart <= executionFinish <= jobFinish",
+        "status": "SOURCE_FIXED_CONTROL_PASSED"
+      },
+      {
+        "id": "LOCAL02",
+        "finding": "Repeated execution-file reads could disagree",
+        "resolution": "One bounded raw execution snapshot for marker, decoded fields and returned digest",
+        "status": "SOURCE_FIXED_CONTROL_PASSED"
+      }
+    ],
+    "finalReview": "CLEAR_AT_EXACT_SEVEN_SOURCE_POSTIMAGES"
+  },
+  "swiftSourceVerification": {
+    "job": "job_638dc8a5d33a",
+    "receipt": "swift/receipt.json",
+    "receiptSHA256": "b21b4772e8313fbf8a038e3f103a8d635f307ece0dbf18c5fe91a1dda4b05d82",
+    "completeOriginalLaunchProofTypecheck": "PASS",
+    "completeOriginalNativeTestGrammarParse": "PASS",
+    "nativeTestTargetTypecheck": "NOT_RUN",
+    "nativeExecution": "NOT_RUN",
+    "sourceUnchanged": true
+  }
+}
