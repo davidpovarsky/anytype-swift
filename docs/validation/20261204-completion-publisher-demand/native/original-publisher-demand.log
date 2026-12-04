@@ -1,0 +1,36 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Pre-planning 1 / 243]
+[Planning deferred tasks]
+[4 / 31]
+[6 / 15] AsyncToolsTests-product
+[7 / 18]
+[9 / 18] AsyncToolsTests-product
+[13 / 17] AsyncToolsTests-product
+[15 / 17] AsyncToolsTests-product
+Build complete! (2,07 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original async sequence publisher demand and lifecycle" started.
+◇ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() started.
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() recorded an issue at AsyncSequencePublisherTests.swift:16:9: Expectation failed: probe.events == ["subscription"]
+↳ probe.events == ["subscription"] → false
+↳   probe.events → ["subscription", "value:1", "value:2", "finished"]
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() recorded an issue at AsyncSequencePublisherTests.swift:17:9: Expectation failed: tracker.pulls == 1
+↳ tracker.pulls == 1 → false
+↳   tracker.pulls → 3
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() recorded an issue at AsyncSequencePublisherTests.swift:22:9: Expectation failed: probe.values == [1]
+↳ probe.values == [1] → false
+↳   probe.values → [1, 2]
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() recorded an issue at AsyncSequencePublisherTests.swift:23:9: Expectation failed: tracker.pulls == 2
+↳ tracker.pulls == 2 → false
+↳   tracker.pulls → 3
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() recorded an issue at AsyncSequencePublisherTests.swift:24:9: Expectation failed: probe.completionCount == 0
+↳ probe.completionCount == 0 → false
+↳   probe.completionCount → 1
+✘ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() failed after 0.419 seconds with 5 issues.
+✘ Suite "Original async sequence publisher demand and lifecycle" failed after 0.419 seconds with 5 issues.
+✘ Test run with 1 test in 1 suite failed after 0.420 seconds with 5 issues.
+Note: Some test targets reported failures:
+  - AsyncToolsTests (Swift Testing)
