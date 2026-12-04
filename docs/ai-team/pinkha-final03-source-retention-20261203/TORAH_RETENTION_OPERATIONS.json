@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "kind": "sourceRetentionMapOperations",
+  "createdUTC": "2026-12-04T00:09:39.872768+00:00",
+  "conversationID": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+  "agentID": "agent-3e090fefe0ca4926bbd03d93fdf6703a",
+  "qualification": "SOURCE_PROVENANCE_ONLY",
+  "scope": "Six existing Torah consumer/source rows. Five original remaining proposals plus one explicitly approved additional shared SearchPresenter correction. Zero new map rows. No Hanlin, ProtobufMessages, editor-row, or product edits.",
+  "referenceMap": {
+    "commit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+    "tree": "293db9b944bbd7c4542d53ac077e52c02144225e",
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "c076e4c5b1078140ae2b116ff7a042ce72aaa9ae",
+    "sha256": "b2ef3d076b005b88eb0ecdcd25a388126bc5f9b52038bcd68822ee42e3e67c2f",
+    "schemaVersion": 1,
+    "rowCount": 164,
+    "baselineCommit": "586c98bcc17dee425664224e508fc0e8df277678"
+  },
+  "originalPacket": {
+    "path": "docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json",
+    "sourceCommit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+    "gitBlob": "3aecfa54b13ceeadd3f51671ffadda6ed94a2478",
+    "bytes": 132136,
+    "sha256": "aae4ac888b37a174b2b5423ca4e816d5a68627b8916481fc61c5614e43acce3a"
+  },
+  "sourceCommit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+  "operationCount": 6,
+  "addRowCount": 0,
+  "applyContract": [
+    "Re-read the current shared map and match each row uniquely by all key fields; indices are advisory only.",
+    "Require the current keyed row to equal expectedRow / expectedRowSHA256. A changed affected row requires review; do not overwrite it.",
+    "Re-check every sourcePathsToVerify Git blob against replacementRow at the actual current source head before applying.",
+    "Replace only those exact six rows with replacementRow, preserving every other row and all top-level metadata. Unrelated concurrent rows must remain untouched.",
+    "A previously applied replacementRow is an idempotent no-op. Never append the reason or validation a second time.",
+    "This packet was checked against an in-memory copy only. The shared map is unchanged by this handoff."
+  ],
+  "digestEncoding": "SHA256 of UTF-8 json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(comma, colon)); ordinary file SHA256 is specified separately.",
+  "operations": [
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift"
+      },
+      "referenceIndexAdvisoryOnly": 40,
+      "origin": "originalPacketProposal",
+      "expectedRowSHA256": "539f744482869fd40d0a2925b4cdb980cd1c03d931bffe00e985c62f5a88faad",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "baselineBlob": "a468f25f991134984ae2963b23b649f0c8018f6f",
+        "replacementBlob": "698dc52075c73cc8f584abd458c3a46cbe075c4a",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Add an explicit authorized remove requirement; all actual repository and original test conformers retain their old behavior and implement the new authorization boundary.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahPresentationContracts.swift",
+            "gitBlob": "5181330cf926c366e4dd458dbed5281f1b39bb8d"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending."
+        ]
+      },
+      "replacementRowSHA256": "d8deccdba65661547d57ef336086cf8d0c54c1b0aca0402347177863fb90f0af",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "baselineBlob": "a468f25f991134984ae2963b23b649f0c8018f6f",
+        "replacementBlob": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Add an explicit authorized remove requirement; all actual repository and original test conformers retain their old behavior and implement the new authorization boundary. Reviewed 2026-12-04 FINAL03 source provenance: Refresh the existing Heart notes adapter and shared protocol to the integrated original T5 path. Exact canonical source identity and edition metadata now key the existing creation flow; the same related-document snapshot plus fresh current-Space association reads supplies the Notes projection. Native object/block targets and authorized unlink/readback are retained. The additive noteTarget requirement has a default document-only implementation for existing conformers. These are behavior changes in the original domain adapter, not byte-identical retention or a separate index/store.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahPresentationContracts.swift",
+            "gitBlob": "6cdaa7ef22e99d8b11536b28738c7f19a878346c"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh."
+        ]
+      },
+      "sourceReview": "Refresh the existing Heart notes adapter and shared protocol to the integrated original T5 path. Exact canonical source identity and edition metadata now key the existing creation flow; the same related-document snapshot plus fresh current-Space association reads supplies the Notes projection. Native object/block targets and authorized unlink/readback are retained. The additive noteTarget requirement has a default document-only implementation for existing conformers. These are behavior changes in the original domain adapter, not byte-identical retention or a separate index/store.",
+      "sourcePathsToVerify": [
+        "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahPresentationContracts.swift"
+      ]
+    },
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift"
+      },
+      "referenceIndexAdvisoryOnly": 42,
+      "origin": "originalPacketProposal",
+      "expectedRowSHA256": "caae7a0a21e4c94682b09c38dcd1dca8e3344a08ea6dd70dff0c72613a1c18fd",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "baselineBlob": "7f758686f68268e36e97f6455105f136204b8068",
+        "replacementBlob": "640bf7e0074d4db3e7a3cb6bc2c3af41a09b5ca7",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Add semantic-anchor source context and fresh authorized resolver; canonical link/unlink readback, request epoch, permission and source identity must succeed before saved state. Existing document/block source flows and session deactivation remain.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+            "gitBlob": "0e9d22b56bca1176a67fa57c055cd9a5f2fb6db5"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "Reviewed f42/403 owner lifecycle followup: activateDocument resumes related access; deactivateDocument synchronously retires it instead of cache invalidation. Existing selection and epoch fences are unchanged. Shared lifetime1 and Kit authority/cache/state15 methods17 cases are pending actual final-pin execution; syntax and independent source review are not runtime proof.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending."
+        ]
+      },
+      "replacementRowSHA256": "6c3538e07c2e8e09c1a79b45761c532fe40fa3b3d3846fb27e5c1761f07b29f8",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "baselineBlob": "7f758686f68268e36e97f6455105f136204b8068",
+        "replacementBlob": "e9b330fb6317b108abb6f77bf924a55617da6326",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Add semantic-anchor source context and fresh authorized resolver; canonical link/unlink readback, request epoch, permission and source identity must succeed before saved state. Existing document/block source flows and session deactivation remain. Reviewed 2026-12-04 FINAL03 source provenance: Refresh the Heart factory and original shared Session to their current integrated bytes. The factory borrows the original shared service/registry and captured active-account lifetime for exact source resolution and preparation. The shared Session now retains provider-specific search, exact stored-source restoration, original block-level note navigation, permission-gated actions, cold-open preparation, and retired-callback/reference-epoch fences. The public formatter name delegates through a typealias to the peer-owned PinkhaKit formatter, which is pinned as an additional shared source and includes new label/style behavior. The Session outside that formatter replacement is byte-identical to aec6079a598a7b9bc75e8047d797ca0848cbc078; this is a bounded source comparison, not full composed-product acceptance.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+            "gitBlob": "06f5ff492f043343afa5422687cb19560a72355d"
+          },
+          {
+            "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
+            "gitBlob": "5ccd6e9b1ea89944fc2a1266bdfe6494f7c26efa"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "Reviewed f42/403 owner lifecycle followup: activateDocument resumes related access; deactivateDocument synchronously retires it instead of cache invalidation. Existing selection and epoch fences are unchanged. Shared lifetime1 and Kit authority/cache/state15 methods17 cases are pending actual final-pin execution; syntax and independent source review are not runtime proof.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh.",
+          "The original R4/cold/T4 component receipts remain source-bound in docs/ai-team/pinkha-final03-inspector-20261203/README.md. They do not execute the later formatter implementation or establish mounted/full-App acceptance. The exact aec6079-to-current Session comparison is in TORAH_RETENTION_EVIDENCE.json; no compiler or native gate was run for this documentation task."
+        ]
+      },
+      "sourceReview": "Refresh the Heart factory and original shared Session to their current integrated bytes. The factory borrows the original shared service/registry and captured active-account lifetime for exact source resolution and preparation. The shared Session now retains provider-specific search, exact stored-source restoration, original block-level note navigation, permission-gated actions, cold-open preparation, and retired-callback/reference-epoch fences. The public formatter name delegates through a typealias to the peer-owned PinkhaKit formatter, which is pinned as an additional shared source and includes new label/style behavior. The Session outside that formatter replacement is byte-identical to aec6079a598a7b9bc75e8047d797ca0848cbc078; this is a bounded source comparison, not full composed-product acceptance.",
+      "sourcePathsToVerify": [
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift"
+      ]
+    },
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Modules/PinkhaKit/Package.swift",
+        "to": "Modules/PinkhaKit/Package.swift"
+      },
+      "referenceIndexAdvisoryOnly": 59,
+      "origin": "originalPacketProposal",
+      "expectedRowSHA256": "c0ff2f06f4c27e57f5aa8c2bee1162e19df574d35b6ee5c6d47b1d6fff87df86",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Modules/PinkhaKit/Package.swift",
+        "to": "Modules/PinkhaKit/Package.swift",
+        "baselineBlob": "eb19331cb8b675b0271f2252a5453463e3f50b88",
+        "replacementBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+        "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
+        "inheritedSourceBlob": "5f39dae4261c8dc93ff2832f19f7508e6d84e0e0",
+        "reason": "Preserve the retained PinkhaKit package and converge its sole TorahInspectorKit exact dependency revision to 511454e49450cb2581ddf77f644146ff3e30dbef for both active engines. No product or test source is changed by this dependency declaration. Reviewed unified integration: Retain all products/dependencies/test targets and exact TorahInspectorKit511454 pin; add default localization and processed shared semantic-anchor string resources. Reviewed2026-11-25 final integration: Advance the single shared TorahInspectorKit pin from511454 to reviewed9058b489e9acc271b4f8ef69e2ed24648f93b4ed, preserving products, resources and targets. Reviewed 2026-11-30 existing pin provenance: reflect the already-published 10401a6b166d7bdf54205253a4ede696b4a0187f selection of TorahInspectorKit 6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de in place of the mapped 414e0d3e95d53509381d233a23fcdd28ef24167a pin. Whole source comparison proves this revision is the only Package.swift byte change; products, targets, resources, localization and language/platform declarations remain identical. This mapping follows existing source and does not claim new package, App or UI acceptance.",
+        "sharedSources": [],
+        "validation": [
+          "The reviewed f42c1997743350993db8f3179c6b597d800d46e5 package bytes were retained from a05088b98844bba30f90b794effb8cf579e2ef08 before this one-revision convergence.",
+          "An exact before/after source comparison permits only the immutable Kit revision replacement. Historical source-bound receipts and negative drift fixtures are unchanged.",
+          "Final-pin focused Kit/Any/session/R05 component acceptance is pending; manifest agreement and resolve-only success do not establish semantic acceptance.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "Root reviewed the exact previous-to-current Git delta at9c957c01. Source preservation only: immutable prior receipts retain their own source/closure. App0c5 build12 compiled before MiniApps86 integration; changed original app/Collections1.3, native410b, callback diagnostics and final UI acceptance require their own actual run. No existing assertion, capability gate or ACK is weakened. Current owner expressly authorizes integration and these fixes.",
+          "Primary immutable path/history and complete commit 10401a6b166d7bdf54205253a4ede696b4a0187f (parent721f914f) independently bind mapped381a166034fa6b7948fd2f2e35d8b3eb880c8093 to currentda8f7c453df4dbca5691589d53b8fa3a820a6038 by the single414e→6da2 revision replacement. Current4ca92928 whole file1326B/SHA256ae573c48f9614937c320b4221e749ce48956d329f63ba04cd9491fc6cdcf95d3 matches that original publication. Approved original Main56 input authority a6e30f428982a444ae24aee979334bbf02f394f8 also names the exact6da2 pin; no resolver/compiler/test ran for this source review. All prior descriptions/validation entries, baseline blob and all other map records are preserved."
+        ]
+      },
+      "replacementRowSHA256": "dae573e9b7fdd81e3ea42971e9837a8a1e8a256630fe10970d21295808bcc84e",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Modules/PinkhaKit/Package.swift",
+        "to": "Modules/PinkhaKit/Package.swift",
+        "baselineBlob": "eb19331cb8b675b0271f2252a5453463e3f50b88",
+        "replacementBlob": "39f794e7afc4e4802c0d571d24e82e6f6825681c",
+        "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
+        "inheritedSourceBlob": "5f39dae4261c8dc93ff2832f19f7508e6d84e0e0",
+        "reason": "Preserve the retained PinkhaKit package and converge its sole TorahInspectorKit exact dependency revision to 511454e49450cb2581ddf77f644146ff3e30dbef for both active engines. No product or test source is changed by this dependency declaration. Reviewed unified integration: Retain all products/dependencies/test targets and exact TorahInspectorKit511454 pin; add default localization and processed shared semantic-anchor string resources. Reviewed2026-11-25 final integration: Advance the single shared TorahInspectorKit pin from511454 to reviewed9058b489e9acc271b4f8ef69e2ed24648f93b4ed, preserving products, resources and targets. Reviewed 2026-11-30 existing pin provenance: reflect the already-published 10401a6b166d7bdf54205253a4ede696b4a0187f selection of TorahInspectorKit 6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de in place of the mapped 414e0d3e95d53509381d233a23fcdd28ef24167a pin. Whole source comparison proves this revision is the only Package.swift byte change; products, targets, resources, localization and language/platform declarations remain identical. This mapping follows existing source and does not claim new package, App or UI acceptance. Reviewed 2026-12-04 FINAL03 source provenance: Reflect the already-integrated original TorahInspectorKit revision fc4b0aca347e6ad9f9172231b3f06d0fba184fea in place of mapped 6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de. Whole-file forward and inverse comparisons show this one revision literal is the only difference from the prior mapped Package.swift. Products, dependencies apart from that revision, targets, resources, localization, language and platform declarations are otherwise byte-identical. This is documentation of the current manifest; no manifest or dependency resolution is changed by this operation.",
+        "sharedSources": [],
+        "validation": [
+          "The reviewed f42c1997743350993db8f3179c6b597d800d46e5 package bytes were retained from a05088b98844bba30f90b794effb8cf579e2ef08 before this one-revision convergence.",
+          "An exact before/after source comparison permits only the immutable Kit revision replacement. Historical source-bound receipts and negative drift fixtures are unchanged.",
+          "Final-pin focused Kit/Any/session/R05 component acceptance is pending; manifest agreement and resolve-only success do not establish semantic acceptance.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "Root reviewed the exact previous-to-current Git delta at9c957c01. Source preservation only: immutable prior receipts retain their own source/closure. App0c5 build12 compiled before MiniApps86 integration; changed original app/Collections1.3, native410b, callback diagnostics and final UI acceptance require their own actual run. No existing assertion, capability gate or ACK is weakened. Current owner expressly authorizes integration and these fixes.",
+          "Primary immutable path/history and complete commit 10401a6b166d7bdf54205253a4ede696b4a0187f (parent721f914f) independently bind mapped381a166034fa6b7948fd2f2e35d8b3eb880c8093 to currentda8f7c453df4dbca5691589d53b8fa3a820a6038 by the single414e→6da2 revision replacement. Current4ca92928 whole file1326B/SHA256ae573c48f9614937c320b4221e749ce48956d329f63ba04cd9491fc6cdcf95d3 matches that original publication. Approved original Main56 input authority a6e30f428982a444ae24aee979334bbf02f394f8 also names the exact6da2 pin; no resolver/compiler/test ran for this source review. All prior descriptions/validation entries, baseline blob and all other map records are preserved.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh.",
+          "The complete previous da8f7c453df4dbca5691589d53b8fa3a820a6038 to current39f794e7afc4e4802c0d571d24e82e6f6825681c byte comparison and inverse are recorded in TORAH_RETENTION_EVIDENCE.json. Exactly one 6da2-to-fc4 literal replacement accounts for every changed byte. No resolver, compiler, test, or App acceptance ran for this review."
+        ]
+      },
+      "sourceReview": "Reflect the already-integrated original TorahInspectorKit revision fc4b0aca347e6ad9f9172231b3f06d0fba184fea in place of mapped 6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de. Whole-file forward and inverse comparisons show this one revision literal is the only difference from the prior mapped Package.swift. Products, dependencies apart from that revision, targets, resources, localization, language and platform declarations are otherwise byte-identical. This is documentation of the current manifest; no manifest or dependency resolution is changed by this operation.",
+      "sourcePathsToVerify": [
+        "Modules/PinkhaKit/Package.swift"
+      ]
+    },
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift"
+      },
+      "referenceIndexAdvisoryOnly": 114,
+      "origin": "originalPacketProposal",
+      "expectedRowSHA256": "90f8d681e3cb71bede02e1770c4612f647306d7d6a60e3e0a4882683280e6657",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "baselineBlob": "7ca51ec42fd9d77168ab0b776858910127a204f8",
+        "replacementBlob": "a0996697e49777c30e75206c9bec8737c92dfedb",
+        "reason": "Add semantic-anchor context title/link label through shared localized strings; original document/block labels and selection-only Apply behavior remain.",
+        "sharedSources": [],
+        "validation": [
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending."
+        ]
+      },
+      "replacementRowSHA256": "9dc4de622da8602bd2f415bf6f8a8c489f0a70f7cc7a744a4074f7dd5d05ec4d",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+        "baselineBlob": "7ca51ec42fd9d77168ab0b776858910127a204f8",
+        "replacementBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+        "reason": "Add semantic-anchor context title/link label through shared localized strings; original document/block labels and selection-only Apply behavior remain. Reviewed 2026-12-04 FINAL03 source provenance: Refresh the existing native source-search view to its integrated provider-aware presentation. The original picker and result flow now use actual provider IDs and supported reference/topic/word scopes; provider selection is included in the search task and list identity. Original localized Hebrew/English rendering and existing callbacks stay in the same view. This is a UI behavior change whose actual mounted acceptance is separate.",
+        "sharedSources": [],
+        "validation": [
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh."
+        ]
+      },
+      "sourceReview": "Refresh the existing native source-search view to its integrated provider-aware presentation. The original picker and result flow now use actual provider IDs and supported reference/topic/word scopes; provider selection is included in the search task and list identity. Original localized Hebrew/English rendering and existing callbacks stay in the same view. This is a UI behavior change whose actual mounted acceptance is separate.",
+      "sourcePathsToVerify": [
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift"
+      ]
+    },
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift"
+      },
+      "referenceIndexAdvisoryOnly": 145,
+      "origin": "originalPacketProposal",
+      "expectedRowSHA256": "11aa133b96a78e189e56e98e647101e9e0333d51ef518c88646cef13e6ab582b",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "baselineBlob": "bf6063cbc59ab5f689486d29c9dd1661b44173bc",
+        "replacementBlob": "a7d778a5827efd573800f96e14fdc60fd58b5fc7",
+        "reason": "Retain every original host binding, presentation lifetime, permissions, session action and callback while exposing the existing Notes tool after the original Commentaries, Links and Related Documents tools. The sole product change is the reviewed eight-byte .notes append; the other 5356 baseline bytes remain exact.",
+        "sharedSources": [],
+        "validation": [
+          "2026-11-28: exact primary586c98bcc17dee425664224e508fc0e8df277678 body is byte-identical to the retained pre-Notes host. Published84577c91e2949aead1d3e209ae7a45488e868edf changes only this eight-byte append, with full literal forward/inverse evidence; descendant155a0c751e2158ae9b5f0e219e1331e427c22909 retains the same host.",
+          "Original Notes source attempt failed the unchanged retention algorithm only because this baseline path had no mapping: receipt ebeba5c8eaa132052e01009d91178c39b3811b51b63ec5508296e0dfd3a5fd6c, gate8ee791586e31178497a2178e8fdecfdbd7e0a00d60951ec94459e30dce844944. Preserve all145 prior rows and the existing staged ordinary merge; see docs/validation/20261128-wave3-notes-map146-continuation/.",
+          "Source review only. New Notes/UI behavior remains NOT_RUN; original UI methods, assertions,300/900-second limits and historical closed T5 admission remain unchanged. This mapping does not prove native, visual, physical-device, optional Kit hook or originalType migration acceptance."
+        ]
+      },
+      "replacementRowSHA256": "0dce12578edebed40097b51e9999786787d5f9bf9a9b189a5b39e20327d44236",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+        "baselineBlob": "bf6063cbc59ab5f689486d29c9dd1661b44173bc",
+        "replacementBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794",
+        "reason": "Retain every original host binding, presentation lifetime, permissions, session action and callback while exposing the existing Notes tool after the original Commentaries, Links and Related Documents tools. The sole product change is the reviewed eight-byte .notes append; the other 5356 baseline bytes remain exact. Reviewed 2026-12-04 FINAL03 source provenance: Refresh the original host modifier beyond the historical eight-byte Notes append recorded above. The same Inspector host now receives the existing AI capability and actual dismissal callback, and borrows the shared-registry unified search capability when available while retaining the original legacy-search route. Existing onClose is invoked before the host dismissal callback. The original sheet and tool placement are retained; no second Inspector or chat is introduced. This later diff is substantive and is not described as only the earlier eight-byte append.",
+        "sharedSources": [],
+        "validation": [
+          "2026-11-28: exact primary586c98bcc17dee425664224e508fc0e8df277678 body is byte-identical to the retained pre-Notes host. Published84577c91e2949aead1d3e209ae7a45488e868edf changes only this eight-byte append, with full literal forward/inverse evidence; descendant155a0c751e2158ae9b5f0e219e1331e427c22909 retains the same host.",
+          "Original Notes source attempt failed the unchanged retention algorithm only because this baseline path had no mapping: receipt ebeba5c8eaa132052e01009d91178c39b3811b51b63ec5508296e0dfd3a5fd6c, gate8ee791586e31178497a2178e8fdecfdbd7e0a00d60951ec94459e30dce844944. Preserve all145 prior rows and the existing staged ordinary merge; see docs/validation/20261128-wave3-notes-map146-continuation/.",
+          "Source review only. New Notes/UI behavior remains NOT_RUN; original UI methods, assertions,300/900-second limits and historical closed T5 admission remain unchanged. This mapping does not prove native, visual, physical-device, optional Kit hook or originalType migration acceptance.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh."
+        ]
+      },
+      "sourceReview": "Refresh the original host modifier beyond the historical eight-byte Notes append recorded above. The same Inspector host now receives the existing AI capability and actual dismissal callback, and borrows the shared-registry unified search capability when available while retaining the original legacy-search route. Existing onClose is invoked before the host dismissal callback. The original sheet and tool placement are retained; no second Inspector or chat is introduced. This later diff is substantive and is not described as only the earlier eight-byte append.",
+      "sourcePathsToVerify": [
+        "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift"
+      ]
+    },
+    {
+      "operation": "replaceExistingRow",
+      "key": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift"
+      },
+      "referenceIndexAdvisoryOnly": 43,
+      "origin": "additionalObservedSharedSourceRow",
+      "expectedRowSHA256": "c7b9f60c34207ef21ea2ccf4aa95f10ad394673962c5cff80ef5007941a8e9cd",
+      "expectedRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "baselineBlob": "78ffb0306652b260c4aa130da45e48ee436264c8",
+        "replacementBlob": "744fef52142f93425f1e1f3c78e8c2f73dd0af3f",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Expose exact semantic anchor context and pass the active mutation request fence into unlink; retain existing selection and persistence state behavior.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift",
+            "gitBlob": "b52b9f4652ba319816b178dbacc4afdd0aa726c4"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "2026-11-27 Wave2 review: late reference-resolution errors require the original request ID, query and scope, matching the success path. Full original shared-controller bytes restored by the recorded inverse. One suspended-provider test method/two cases added; Apple execution remains pending."
+        ]
+      },
+      "replacementRowSHA256": "30dc6ae5caaf9c88ba58e9a5fa8116bf08a6e488f94a264859ed828b9ec9b570",
+      "replacementRow": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "baselineBlob": "78ffb0306652b260c4aa130da45e48ee436264c8",
+        "replacementBlob": "744fef52142f93425f1e1f3c78e8c2f73dd0af3f",
+        "reason": "Retain app aliases/Heart factory or protocol conformance; reuse original Torah session/search controller bodies, localization and six-state persistence contract through shared host protocols. Add active-host switching only with no open inspector/search modal so the native property sheet uses the same session instead of duplicating state. Reviewed unified integration: Expose exact semantic anchor context and pass the active mutation request fence into unlink; retain existing selection and persistence state behavior. Reviewed 2026-12-04 FINAL03 source provenance: Additional observed existing-row correction outside the original remaining sixteen proposals: the application alias remains byte-identical, but its pinned shared SearchPresenter implementation has changed. The original presenter now carries provider identity through search/open/link retirement fences and calls the throwing canonical association-selection factory so stored exact identity and malformed data follow the existing error path. Preserve the prior request-ID/query/scope error-fence evidence; the newly pinned shared source does not inherit unrelated acceptance.",
+        "sharedSources": [
+          {
+            "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift",
+            "gitBlob": "749e373d3a025935853a9f3042e0d308a8f81d21"
+          }
+        ],
+        "validation": [
+          "Original implementation/extraction diff reviewed; exact replacement blobs pinned.",
+          "Existing app test bodies are retained; import-only edits are mechanically checked.",
+          "Independent source-bound package and UIKit/native gates are required; this map does not mark parity.",
+          "2026-11-25 explicit integration review against0999d4fe and staged ce2aa421/5362a58. Only reviewed replacement/shared blobs were updated; source-retention is provenance, not semantic or UI acceptance. Shared source-link5 and prior anchor UI are scoped in original evidence; the new sources UI and combined app remain separately pending.",
+          "2026-11-27 Wave2 review: late reference-resolution errors require the original request ID, query and scope, matching the success path. Full original shared-controller bytes restored by the recorded inverse. One suspended-provider test method/two cases added; Apple execution remains pending.",
+          "2026-12-04 FINAL03 bounded review at 43b18e5daf5019261cfbaaf620aa326740bb1a25 (map164/c076e4c5b1078140ae2b116ff7a042ce72aaa9ae). Every historical baseline, inherited-source field, reason prefix and validation entry is preserved; only these six explicitly keyed existing rows are proposed. Source provenance only: no runtime, native, UI, migration, signing, offline, or cross-app acceptance is established by this map refresh."
+        ]
+      },
+      "sourceReview": "Additional observed existing-row correction outside the original remaining sixteen proposals: the application alias remains byte-identical, but its pinned shared SearchPresenter implementation has changed. The original presenter now carries provider identity through search/open/link retirement fences and calls the throwing canonical association-selection factory so stored exact identity and malformed data follow the existing error path. Preserve the prior request-ID/query/scope error-fence evidence; the newly pinned shared source does not inherit unrelated acceptance.",
+      "sourcePathsToVerify": [
+        "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+        "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift"
+      ]
+    }
+  ],
+  "reviewEvidence": "TORAH_RETENTION_EVIDENCE.json",
+  "acceptance": {
+    "newCompilerOrNativeRuns": false,
+    "newProductTests": false,
+    "mapApplied": false,
+    "semanticParityClaimed": false,
+    "fullAppOrMountedUIClaimed": false
+  }
+}
