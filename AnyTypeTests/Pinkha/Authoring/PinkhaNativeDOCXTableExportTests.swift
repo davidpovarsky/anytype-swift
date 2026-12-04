@@ -1,4 +1,5 @@
 import Foundation
+import PDFKit
 import XCTest
 import PinkhaKit
 import ZIPFoundation
@@ -252,6 +253,124 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
         XCTAssertEqual(provenance.descendants("block").compactMap { $0.attributes["id"] },
                        blocks.map(\.id), "Structural separators are not invented native blocks")
         XCTAssertEqual(provenance.descendants("table").count, 5)
+    }
+
+    func testOneOriginalSnapshotExportsCoherentEditableDOCXAndLinkedPDF() async throws {
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "table-space", objectID: "table-document",
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000084")!)
+        let sourceText = "SOURCE_CROSS_42"
+        let range = NSRange(location: 0, length: (sourceText as NSString).length)
+        let semantic = try PinkhaSemanticText(text: sourceText).capturing(anchor, range: range).after
+        let link = try XCTUnwrap(URL(string: "https://example.org/original-table?chapter=42&lang=he"))
+        let first = PinkhaAuthoringTable(columnIDs: ["physical-left", "physical-right"], rows: [
+            .init(id: "header", isHeader: true, cellBlockIDs: ["heading-he", "heading-en"]),
+            .init(id: "sparse", isHeader: false, cellBlockIDs: ["source", nil])
+        ])
+        let second = PinkhaAuthoringTable(columnIDs: ["next-column"], rows: [
+            .init(id: "next-row", isHeader: false, cellBlockIDs: ["next-cell"])
+        ])
+        let hebrew = "כּוֹתֶרֶת מָקוֹר"
+        let blocks: [PinkhaAuthoringBlock] = [
+            try root("first-table", first),
+            try cell("heading-he", hebrew, direction: .rightToLeft),
+            try cell("heading-en", "HEADER_CROSS_42", direction: .leftToRight),
+            .init(id: "source", text: semantic,
+                  inlineStyles: [.init(range: range, styles: [.bold, .underline], link: link)],
+                  direction: .leftToRight),
+            try root("next-table", second),
+            try cell("next-cell", "NEXT_CROSS_42", direction: .leftToRight),
+            .init(id: "note", text: try .init(text: "FOOTNOTE_CROSS_42"),
+                  direction: .leftToRight, footnoteAnchor: anchor)
+        ]
+        let value = snapshot(blocks)
+        let beforeParts = try await Task.detached { try PinkhaDOCXExport.parts(for: value) }.value
+        let pdfURL = try await Task.detached {
+            XCTAssertFalse(Thread.isMainThread)
+            return try PinkhaNativeDocumentExporter.export(value, format: .pdf)
+        }.value
+        defer { try? FileManager.default.removeItem(at: pdfURL.deletingLastPathComponent()) }
+        let pdfData = try Data(contentsOf: pdfURL)
+        try save(pdfData, name: "coherent-native-table.pdf")
+        let pdf = try XCTUnwrap(PDFDocument(data: pdfData))
+        XCTAssertGreaterThan(pdf.pageCount, 0)
+        var selected: [String: (PDFPage, CGRect)] = [:]
+        for token in ["HEADER_CROSS_42", sourceText, "NEXT_CROSS_42", "FOOTNOTE_CROSS_42"] {
+            let matches = pdf.findString(token, withOptions: [])
+            XCTAssertEqual(matches.count, 1, "Original cell and note text must occur exactly once")
+            let match = try XCTUnwrap(matches.first)
+            let page = try XCTUnwrap(match.pages.first)
+            XCTAssertEqual(match.pages.count, 1)
+            let bounds = match.bounds(for: page)
+            XCTAssertFalse(bounds.isNull || bounds.isEmpty)
+            selected[token] = (page, bounds)
+        }
+        let header = try XCTUnwrap(selected["HEADER_CROSS_42"])
+        let source = try XCTUnwrap(selected[sourceText])
+        let next = try XCTUnwrap(selected["NEXT_CROSS_42"])
+        XCTAssertTrue(header.0 === source.0 && source.0 === next.0)
+        XCTAssertGreaterThan(header.1.minX, header.0.bounds(for: .mediaBox).midX)
+        XCTAssertLessThan(source.1.maxX, source.0.bounds(for: .mediaBox).midX)
+        XCTAssertLessThan(source.1.maxY, header.1.minY)
+        XCTAssertLessThan(next.1.maxY, source.1.minY)
+
+        var internalLinks: [(PDFPage, PDFAnnotation, PDFDestination)] = []
+        var externalLinks: [(PDFPage, PDFAnnotation)] = []
+        for index in 0..<pdf.pageCount {
+            let page = try XCTUnwrap(pdf.page(at: index))
+            for annotation in page.annotations {
+                if let destination = annotation.destination {
+                    internalLinks.append((page, annotation, destination))
+                    XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                }
+                if annotation.url == link { externalLinks.append((page, annotation)) }
+            }
+        }
+        XCTAssertEqual(internalLinks.count, 2)
+        for (page, annotation, destination) in internalLinks {
+            let targets = internalLinks.filter {
+                $0.0 === destination.page &&
+                $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
+            }
+            XCTAssertEqual(targets.count, 1)
+            let target = try XCTUnwrap(targets.first)
+            XCTAssertTrue(target.2.page === page)
+            XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
+        }
+        XCTAssertEqual(externalLinks.count, 1)
+        let external = try XCTUnwrap(externalLinks.first)
+        XCTAssertEqual(external.0.selection(for: external.1.bounds)?.string, sourceText)
+
+        let actual = try await verified(value, name: "coherent-native-table")
+        XCTAssertEqual(actual, beforeParts, "PDF export must leave the original snapshot and DOCX projection unchanged")
+        let document = try xml(try XCTUnwrap(actual["word/document.xml"]))
+        let body = try XCTUnwrap(document.descendants("w:body").first)
+        XCTAssertEqual(body.children.map(\.name), ["w:tbl", "w:p", "w:tbl", "w:sectPr"])
+        let tables = body.descendants("w:tbl")
+        XCTAssertEqual(tables.count, 2)
+        let firstTable = try XCTUnwrap(tables.first)
+        XCTAssertEqual(firstTable.descendants("w:tc").map(\.wordText),
+                       [hebrew, "HEADER_CROSS_42", sourceText, ""])
+        XCTAssertEqual(tables.last?.wordText, "NEXT_CROSS_42")
+        XCTAssertTrue(body.descendants("w:bidiVisual").isEmpty)
+        XCTAssertEqual(body.descendants("w:footnoteReference").map { $0.attributes["w:id"] }, ["1"])
+        XCTAssertEqual(body.descendants("w:hyperlink").map(\.wordText), [sourceText])
+        let footnotes = try xml(try XCTUnwrap(actual["word/footnotes.xml"]))
+        XCTAssertEqual(footnotes.descendants("w:footnoteRef").count, 1)
+        XCTAssertTrue(footnotes.wordText.hasSuffix("FOOTNOTE_CROSS_42"))
+        let relationships = try xml(try XCTUnwrap(actual["word/_rels/document.xml.rels"]))
+        XCTAssertEqual(relationships.descendants("Relationship").filter {
+            $0.attributes["TargetMode"] == "External"
+        }.map { $0.attributes["Target"] }, [link.absoluteString])
+        let provenance = try xml(try XCTUnwrap(actual["customXml/item1.xml"]))
+        XCTAssertEqual(provenance.descendants("block").compactMap { $0.attributes["id"] }, blocks.map(\.id))
+        XCTAssertEqual(provenance.descendants("table").count, 2)
+        XCTAssertEqual(provenance.descendants("cell").count, 5)
+        XCTAssertEqual(provenance.descendants("cell").filter { $0.attributes["blockID"] == nil }.count, 1)
+        XCTAssertEqual(value.blocks.map(\.text), blocks.map(\.text))
+        XCTAssertEqual(value.blocks.map(\.inlineStyles), blocks.map(\.inlineStyles))
+        XCTAssertEqual(value.blocks[0].table, first)
+        XCTAssertEqual(value.blocks[4].table, second)
+        // PDFKit mixed Hebrew selection and mounted device/Word acceptance remain separate gates.
     }
 
     private func snapshot(_ blocks: [PinkhaAuthoringBlock], locale: String = "he-IL") -> PinkhaDocumentExportSnapshot {
