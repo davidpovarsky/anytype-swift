@@ -42,6 +42,8 @@ public final class PinkhaResearchRepository {
         let rootAssociations = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
         let existing = try sources(items, canonical: rootAssociations)
         if let match = existing.first(where: { $0.representsSameCapture(as: source) }) { return match }
+        // Refuse unsupported metadata before creating a canonical relation.
+        try validateWritableMetadata(raw, key: Self.basketKey)
         // A selected block quote stays on that original block. The basket has a
         // normal root context relation, never a second synthetic quote or a copy
         // of private/provider text hidden in customMetadata or providerPayload.

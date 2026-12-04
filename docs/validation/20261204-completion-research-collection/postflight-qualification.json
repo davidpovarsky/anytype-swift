@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-04T06:40:38.527527+00:00",
+  "base": "2e29f5024c682840fc31ea58849d650d8e684366",
+  "task": "1221156971914380",
+  "redJob": "job_5c6c312252d4",
+  "greenJob": "job_232d9339e06a",
+  "redActualExit": 1,
+  "redMethods": 2,
+  "redScenarios": 3,
+  "redFailures": 4,
+  "greenActualExit": 0,
+  "greenMethods": [
+    "testResearchCollectionKeepsNormalWritesAndUnknownDuplicateNoWrite",
+    "testResearchCollectionRefusesUnknownMetadataBeforeAssociationMutation"
+  ],
+  "greenScenarios": 3,
+  "greenFailures": 0,
+  "priorNineteenMethodsUnselected": true,
+  "sourceFiles": 165,
+  "dependencyFiles": 417,
+  "dependencyReference": {
+    "commit": "a97e4c944e4341eabd63221e87c16d27b23e16a5",
+    "path": "docs/validation/20261204-completion-bookmark-budget/dependency-files.json",
+    "manifestSHA256": "7b7f671cabbe3d1f31d164b2e0251b1ac8fd424cede03769652e3a4855394303",
+    "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+    "files": 417
+  },
+  "compiledChangedSource": [
+    {
+      "line": 66,
+      "text": "Compile PinkhaResearchRepository.swift"
+    },
+    {
+      "line": 68,
+      "text": "    builtin-SwiftPerFileCompile PinkhaResearchRepository.swift"
+    },
+    {
+      "line": 70,
+      "text": "Compiling PinkhaResearchRepository.swift"
+    },
+    {
+      "line": 72,
+      "text": "Discovering Swift tasks after 'Compiling PinkhaResearchRepository.swift'"
+    }
+  ],
+  "binaryBefore": {
+    "path": "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build-bookmark/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+    "sha256": "e8e6f05937ef6edb7dc58ad3a67c467a4c778af9cce9eed7ab6088294f1edd1e",
+    "uuid": "UUID: 91022407-18D2-33AB-B51A-5BF223D2AFE3 (arm64) /Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build-bookmark/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+    "mtimeNS": 1796366293945242806
+  },
+  "binaryAfter": {
+    "path": "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build-bookmark/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+    "sha256": "31974c9f63a5054fa7d285bafdc3ba5204ce7751d428b2055c7c0b25cf10acde",
+    "uuid": "UUID: C813E3E5-95D0-3C31-B2F5-DF906738EFE4 (arm64) /Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build-bookmark/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+    "mtimeNS": 1796366385283741761
+  },
+  "scope": "Original collect unknown root/owned row is rejected before canonical upsert and metadata CAS; known collection and unknown duplicate no-write remain compatible. Component fixture only; no cross-store atomicity/native ACL/App success claim."
+}

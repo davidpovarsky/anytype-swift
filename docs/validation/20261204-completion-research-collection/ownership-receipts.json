@@ -1,0 +1,227 @@
+{
+  "task": "1221156971914380",
+  "parentAuthorization": "Root requested this exact successor after independent intake review; prior 2e29 remains frozen.",
+  "scope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift"
+  ],
+  "asana": {
+    "own": {
+      "gid": "1221156971914380",
+      "modified_at": "2026-12-04T06:19:46.510Z"
+    },
+    "parent": {
+      "gid": "1219881052325191",
+      "modified_at": "2026-12-04T06:07:17.705Z",
+      "comments": [
+        {
+          "gid": "1221153818815290",
+          "created_at": "2026-12-04T01:31:18.353Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "PINKHA-FINAL-04 / research_workspace — מסירת מקור ושערי קבלה\n\nשולב במועמד המשותף 022445c17cc9f4e459118c9d827b052b17ccfbd5. עלה המחקר האחרון 78e488900fb502413a3cb9a431bddb89583bdb3a (tree 2ae1950cb29a57b101dbc29ee529aca127534897); אין שינוי נוסף בקוד במסירה זו.\n\nIDEA01: מומשו סל מקורות אמיתי, איסוף מהקשרים הקנוניים ומה-Transfer המקורי, סדר וקבוצות, הסרה ללא מחיקת הקשר המקורי, בחירת שימור קישור/קטע לפי מדיניות הספק, והכנסה/גרירה באמצעות המסלול המקורי. מקור ללא הרשאת שמירת קטע שומר רק TorahSourceReference מקורי, ללא provider payload או טקסט מוגן; זהות המהדורה נשמרת ב-save/reopen/dedup. 78e4889 מחייב גם sourceContext זהה בבדיקת הרשאת השימור ומשתמש ב-transferForInsertion לגרירה.\n\nנתיבים: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/{PinkhaResearchModels,PinkhaResearchRepository,PinkhaResearchMetadataStore}.swift; Anytype/Sources/Pinkha/Authoring/Research/{PinkhaResearchWorkspaceModel,PinkhaResearchWorkspaceView,PinkhaResearchSourceCaptureView}.swift; Authoring/Native/PinkhaSourceInsertionReceipt.swift.\n\nחסרי הקבלה: collect→save→cold reopen באפליקציה, drag/drop והכנסה עם readback של הבלוק והקשר המקוריים, ACL/אופליין ומעברי חשבון/חלון דרך ה-owner המושאל. מבחן UI מקורי קיים: testBasketAndAnchoredQuestionSurviveColdRelaunch; עדיין NOT_RUN.\n\nראיות: R14 PASS למבחן שימור זהות מהדורה; R18 PASS 2/2 למקור ללא שמירת תוכן מוגן ולבקרת פתיחה מחדש המושפעת, מול מקורות TorahInspectorCore המקוריים fc4b0aca347e6ad9f9172231b3f06d0fba184fea. אין stubs. קבלות Mac2: /Users/m1/builds/pinkha-final04-coreqa-961c3c70/{qa-r14.log,receipt-r14.json,qa-r18.log,receipt-r18.json}. R19: syntax בלבד PASS ל-11 קבצים שהשתנו + 14 hashes שנשמרו, כולל שני קבצי 78e4889 וששת מבחני UI; manifest bcd21faf60f603d862474786edb96f7169bb60e9ca6362747cb23cb4f73471d7. זו אינה הוכחת typecheck של האפליקציה או קבלה Native.\n\nהמשימה נשארת פתוחה. ששת מבחני PinkhaAuthoringAcceptanceUITests הם NOT_RUN; בעל המסלול המקורי FINAL02 נדרש להשלים admission והרצה על האפליקציה וה-owner האמיתי, עם ראיות חזותיות. אין קבלת שחרור, multi-client CAS או מכשיר iPad מכוח בדיקות הרכיבים.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        }
+      ]
+    }
+  },
+  "gcp": {
+    "at": "2026-12-04T06:34:58.298209+00:00",
+    "worktrees": [
+      {
+        "path": "/mnt/development/projects/agent-workspaces/pinkha-completion-research-metadata-20261204",
+        "head": {
+          "rc": 0,
+          "out": "2e29f5024c682840fc31ea58849d650d8e684366\n",
+          "err": ""
+        },
+        "branch": {
+          "rc": 0,
+          "out": "codex/pinkha-completion-research-metadata-20261204\n",
+          "err": ""
+        },
+        "status": {
+          "rc": 0,
+          "out": "",
+          "err": ""
+        },
+        "blobs": {
+          "rc": 0,
+          "out": "100644 blob dadbc17b83881b0d79b1ca22dfc0ef8a9f4b9d62\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n100644 blob e9b0b5f73b04f2212f1adfae37d1a897e70eeb23\tModules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift\n",
+          "err": ""
+        }
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/pinkha-final04-core-20261203",
+        "head": {
+          "rc": 0,
+          "out": "4279403cb837623593e27391cd9b43a6dc2887ad\n",
+          "err": ""
+        },
+        "branch": {
+          "rc": 0,
+          "out": "codex/chatgpt-wave15-final04-core-20261203\n",
+          "err": ""
+        },
+        "status": {
+          "rc": 0,
+          "out": "",
+          "err": ""
+        },
+        "blobs": {
+          "rc": 0,
+          "out": "100644 blob 1b501f9e62f77995acc2ddd358177c9022fb9b7d\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n100644 blob 8e749112706af0677e2a0c71b926e4b7a4437db2\tModules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift\n",
+          "err": ""
+        }
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/pinkha-final04-longdocs-20261203",
+        "head": {
+          "rc": 0,
+          "out": "90a16d497a506cf44bd289d2426d4993eb415b2c\n",
+          "err": ""
+        },
+        "branch": {
+          "rc": 0,
+          "out": "codex/chatgpt-wave15-final04-longdocs-20261203\n",
+          "err": ""
+        },
+        "status": {
+          "rc": 0,
+          "out": "",
+          "err": ""
+        },
+        "blobs": {
+          "rc": 0,
+          "out": "",
+          "err": ""
+        }
+      }
+    ],
+    "remote": {
+      "rc": 0,
+      "out": "43adfbace9114b080439489523cbadf3d39510be\trefs/heads/codex/chatgpt-wave15-final-20261125\n2e29f5024c682840fc31ea58849d650d8e684366\trefs/heads/codex/pinkha-completion-research-metadata-20261204\n",
+      "err": ""
+    },
+    "processes": [],
+    "heartbeat": [
+      {
+        "project": "Anytype / Pinkha",
+        "sessions": [
+          {
+            "agent_id": "completion-engine-6537eafe9cf646db8af3f54096e523ea",
+            "at": 1796365925,
+            "state": "working",
+            "stage": "Research guard published 2e29; independent original PDF completion review delivered",
+            "evidence": "Research native 2 methods/6 cases PASS, isolated source 2e29 pending root intake; PDF helper 92ad read-only review found 3 narrow guards, no duplicate native run"
+          },
+          {
+            "agent_id": "agent-a9f9e343ac4f4100948c2923a746e53a",
+            "at": 1796365876,
+            "state": "working",
+            "stage": "Published original native restoration failure6aa09438; identifying original fc4 owner/session",
+            "evidence": "Task1221156949056505 test-only28paths/tree3d3a9144 clean verified; Sources unchanged. R1twoFAIL/R2manualrow72→reopenrow1FAIL; no newPASS. Producerpair10cd+a6d unchanged. Native released. Direct original session/status/custody lookup; no restart/edit."
+          },
+          {
+            "agent_id": "pinkha-completion-export-authoring",
+            "at": 1796365872,
+            "state": "working",
+            "stage": "Revision byte comparison aa2bc published/native2PASS; depth982919 accepted unchanged",
+            "evidence": "Task1221157205901761 source d7b34f9e/test41eca154. Original3assertionFAIL -> same2new methodsPASS; metadata prefix/old10methods exact. Depth982919 4096bodyPASS no sourcefix. Root intake pending; next unowned authoring scan."
+          },
+          {
+            "agent_id": "agent-eb24396a0f4e41f7bbd1dc63a1548deb",
+            "at": 1796364925,
+            "state": "working",
+            "stage": "Bookmark and Research fixtures integrated; PDF native feasibility passed; three next scopes active",
+            "evidence": "Shared43ad/tree9d86; bookmark3PASS; CI79Research17PASS/full2PDF+signal10FAIL. Kit10cd4/10PASS. Research metadata2/6PASS publishing; footnote depth and hosted reader baseline active. PDFprototype33mapped/pixels exact, not product. Report6SENT1a23fb0d9979c5f3; next06:44:44UTC."
+          },
+          {
+            "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+            "at": 1796358556,
+            "state": "working",
+            "stage": "Drafting root-owned current App consumer script; no native execution",
+            "evidence": "Source-only operational draft uses merged9aaf capture APIs and actual failed509 argv. Root alone dispatches after genuine final SDK/catalog handoff and live fit; no new producer or resource lease."
+          },
+          {
+            "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+            "at": 1796358500,
+            "state": "working",
+            "stage": "Map existing current-App UI4,22/34,keyboard and mounted-footnote execution seams; source-only, no runtime dispatch.",
+            "evidence": "Shared9aaf; root owns fullApp/UI products+currentProperties helper; old review done; no compiler/SDK/device/source lease"
+          },
+          {
+            "agent_id": "agent-cd94bd3acbaf4889a458f07da79997df",
+            "at": 1796358172,
+            "state": "working",
+            "stage": "Publishing reviewed current Properties intake; iPad evidence merged",
+            "evidence": "shared350e6c7; PropsR3 helper7771c168 root+peer CLEAR21plus3controls; current source merge pending; SDK3aeb no catalog handoff"
+          },
+          {
+            "agent_id": "agent-bec2eca0df7442779b61c924a1d78d3c",
+            "at": 1796349072,
+            "state": "blocked",
+            "stage": "FINAL04 source/evidence integrated; original renderer paired; remaining native producers/App/PDFKit acceptance gates",
+            "evidence": "Verified shared1b008a5d tree784b; PR4merged022; authoringR19 11syntaxPASS+14retained; R18 2PASS; nativeplacement8PASS; PDFKitcopyFAIL; nativeUI6/deviceNOT_RUN. ActualDOCX/PDFdeliverables verified. No runner active."
+          },
+          {
+            "agent_id": "agent-5c80167d9a084b65baf1f707aa8bbc15",
+            "at": 1796348195,
+            "state": "working",
+            "stage": "R18 fc4 2PASS; R19 syntax 11+14 accepted; exact export files restored",
+            "evidence": "b648c3561b11 evidence; R19 bcd21faf manifest; R7DOCX/R16PDF SHA verified. PDFKit copy FAIL; native app gates remain owner."
+          },
+          {
+            "agent_id": "agent-27e612a44530488d9c675d10399b303e",
+            "at": 1796348067,
+            "state": "blocked",
+            "stage": "Source integrated022445; blocked on original native producers and App acceptance",
+            "evidence": "IDEA02/07/08/sidebar notes updated, all OPEN. NAV4a merged; R19 grammar11+14 retained. Native writer/checkpoint/created-object owner and inline consumer gates remain; no App/UI/physical PASS."
+          },
+          {
+            "agent_id": "agent-63c26db27c944b9ea45f10d965c4468d",
+            "at": 1796343559,
+            "state": "working",
+            "stage": "T7 original SDK contract reviewed; retention proof published",
+            "evidence": "92d retention:17 rows/32 refs verified; proof47b7 GitHub ACK. Hanlin73ff lacks retained native UI2 transaction supplier for Kit sync admission; no fake adapter/tests/build."
+          }
+        ]
+      },
+      {
+        "project": "Pinkha / Anytype",
+        "sessions": []
+      }
+    ]
+  },
+  "mac": {
+    "at": "2026-12-04T06:34:52.692537+00:00",
+    "peer": "/Users/m1/builds/pinkha-final02-current-20261203/source",
+    "head": {
+      "rc": 0,
+      "out": "9aaf4823e9d2687dad8ce21254e47aaf404ce616\n",
+      "err": ""
+    },
+    "status": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "blobs": {
+      "rc": 0,
+      "out": "100644 blob 1b501f9e62f77995acc2ddd358177c9022fb9b7d\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n100644 blob 8e749112706af0677e2a0c71b926e4b7a4437db2\tModules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift\n",
+      "err": ""
+    },
+    "ownedSources": {
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift": "2dcad8367b6452862d5b9894f9c914215267e22ca1fac81c40325eb8d27f037f",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift": "f9f17152eaa2e9a99c1ea78402036cb8833fa2e5a4c1decc9a91194a02fdbdcb"
+    },
+    "scripts": [],
+    "processes": []
+  },
+  "siblingRelease": "export_authoring explicitly released original Research source/test after IDEA09 integration; active later scope is revision comparison, not Research."
+}
