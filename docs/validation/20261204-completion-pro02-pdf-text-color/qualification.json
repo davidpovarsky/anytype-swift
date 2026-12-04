@@ -38,10 +38,72 @@
       "baseline": 1,
       "candidate": 3
     },
-    "status": "CORRECTED_FIXTURE_STAGED_NOT_RUN"
+    "status": "EXECUTED_WITH_RETAINED_CANDIDATE_FAILURE"
+  },
+  "nativeResults": {
+    "baseline": {
+      "assertionFailures": 0,
+      "attempt": "r2",
+      "endUTC": "2026-12-04T21:34:04.868505+00:00",
+      "executedMethods": 1,
+      "failedMethods": 0,
+      "inputCount": 96,
+      "inputsStable": true,
+      "logSHA256": "3efe1dd2311a4faad716cde1627129070d6c7c062367256fa7169bef4b13b108",
+      "passedMethods": 1
+    },
+    "candidate": {
+      "assertionFailures": 6,
+      "attempt": "r3",
+      "endUTC": "2026-12-04T21:35:44.014659+00:00",
+      "executedMethods": 3,
+      "failedMethods": 1,
+      "inputCount": 96,
+      "inputsStable": true,
+      "logSHA256": "f5b16e300bc23efc97ca0d12962a3f027a776e8d224a9e1a53ea1a5f92ba1069",
+      "passedMethods": 2
+    },
+    "colorlessFidelity": {
+      "comparedActualBytesOnBothHosts": true,
+      "comparisonSHA256": "9c41e28e6753e5f863007648fe84e7bace12f0677e4aeff23c61f29263c41c90",
+      "signatures": [
+        {
+          "bytes": 1919,
+          "exactBytesEqual": true,
+          "name": "native-foreground-colorless-modern-signature.json",
+          "sha256": "49f5916e0c126b8ac26fc5ce06293168b019dcaaa38a249ea4cfb13455b9eee5"
+        },
+        {
+          "bytes": 1811,
+          "exactBytesEqual": true,
+          "name": "native-foreground-colorless-legacy-signature.json",
+          "sha256": "4ba9cae9320324e7f3b8fa799d1a4d6bb91180463523c184a80ecf945311e0f0"
+        }
+      ],
+      "wholePDFByteEqualityClaim": false
+    },
+    "failure": {
+      "assertion": "Synthetic note label stays default",
+      "diagnosisStatus": "Original label builder explicitly sets black; native painted numeral versus PDFKit mixed-text attribution is under independent read-only investigation. No product-defect or corrected-acceptance claim.",
+      "expectedSRGB": [
+        0,
+        0,
+        0
+      ],
+      "formats": [
+        "modern",
+        "legacy"
+      ],
+      "method": "testFinalFragmentStartColorsReferenceWhileNoteLabelsKeepDefaults",
+      "observedPDFKitSRGB": [
+        24,
+        64,
+        224
+      ]
+    }
   },
   "openGates": [
-    "All three new PDF native methods and exact baseline/candidate no-color signature comparison",
+    "Resolve actual note-label PDFKit foreground assertion failure; retain source/raster/text/link/table controls and all failed attempts",
     "Coherent PDF and DOCX colored artifact acceptance",
     "Original UIKit palette and App capture/typecheck/device behavior",
     "Mixed Hebrew/Latin/numeric PDFKit copy",
@@ -57,7 +119,7 @@
     "unsupportedBackgroundRangeAndFormatRefusals": true
   },
   "primaryAPI": "https://developer.apple.com/documentation/coregraphics/cgcolor/init(srgbred:green:blue:alpha:)",
-  "recordedAtUTC": "2026-12-04T21:32:14.052761+00:00",
+  "recordedAtUTC": "2026-12-04T21:42:54.828263+00:00",
   "retainedAttempts": [
     {
       "attempt": "r1-baseline",
@@ -82,7 +144,18 @@
     "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb"
   },
   "sourceCustody": {
+    "correctedPhasePacket": {
+      "actualPhaseSourceInputsVerified": 192,
+      "bothHostsReadBack": true,
+      "bytes": 508361,
+      "gcpReadbackSHA256": "6259939dab9885ce507fe8eb8f9883adeac061e3400846435ff923f1d261dccf",
+      "regularMembers": 132,
+      "sha256": "c3be9f0e628f39def1a8976005ad6f2e1f780b51d2e16d3e6c3e9af685e7def6",
+      "uniqueSourceFiles": 97
+    },
     "correctedTestBothHostsReadBack": true,
+    "historicalR1PacketBothHostsReadBack": true,
+    "historicalR1ReadbackSHA256": "fdeb6eb36143bbdd662caafd8aeec9ef0d3e5f83f8aedf16feb21d2cc1ba467b",
     "initialBundleIsHistorical": true,
     "initialSourceBundleSHA256": "541bf2cfd8d5d392b61317eeb5f6a0e7d3ed6b6a26dafa0eaaee435efd3197b6",
     "privateEvidencePublished": false,
@@ -98,6 +171,6 @@
     "status": "CLEAR",
     "withdrawnConcern": "An initial abbreviated-diff inference assumed ascending marker insertion; complete-function review confirmed the retained reversed insertion loop. No bug reproduced and no source change was made for that withdrawn concern."
   },
-  "status": "SOURCE_REVIEW_CLEAR_CORRECTED_NATIVE_PAIR_NOT_RUN",
+  "status": "SOURCE_REVIEW_CLEAR_NATIVE_CANDIDATE_FAILURE_OPEN",
   "task": "1221186048939955"
 }
