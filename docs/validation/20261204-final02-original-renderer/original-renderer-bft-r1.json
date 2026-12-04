@@ -1,0 +1,236 @@
+{
+  "schema": "pinkha-final02-canonical-renderer-bft-v1",
+  "sourceCommit": "0ef04123d753fa1beab0931182d427620bb56e2a",
+  "sourceTree": "7cbf192c22bce1b15501d6fe1dd713ecedd00184",
+  "startedAtUTC": "2026-12-04T02:24:28.991026+00:00",
+  "status": "FAILED",
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "build-for-testing",
+    "-project",
+    "/Users/m1/builds/pinkha-final02-current-20261203/source/PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj",
+    "-scheme",
+    "PinkhaAnyOriginalEditor",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-derivedDataPath",
+    "/Users/m1/builds/pinkha-final02-original-renderer-23d3abb4-20261204/DerivedData",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/pinkha-final02-original-renderer-23d3abb4-20261204/SourcePackages",
+    "-packageCachePath",
+    "/Users/m1/builds/pinkha-final02-original-renderer-23d3abb4-20261204/PackageCache",
+    "-resultBundlePath",
+    "/Users/m1/builds/pinkha-final02-original-renderer-23d3abb4-20261204/evidence/original-renderer-bft-r1.xcresult",
+    "-skipPackageUpdates",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "1",
+    "-hideShellScriptEnvironment",
+    "ARCHS=arm64",
+    "ONLY_ACTIVE_ARCH=YES"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-managed-complete-rich-v1",
+    "PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE": "1",
+    "PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE": "1",
+    "fabricatedCIIdentity": false
+  },
+  "preparationReceiptSHA256": "7405431e51af8eb66136d00ddb9b225f5f3e05ce541b0a7c4f5039f1ec1be322",
+  "privatePackageCopyReceiptSHA256": "33dd7849eba1582a53d0cc3b3b71ff62d8e313a96e729511fcbdabf635d79baf",
+  "nativeBinary": {
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/ManagedCompleteMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+    "bytes": 362441448,
+    "sha256": "a0b9689630767a423397ad89115d95882223e62a6e77c25f8485ebf6457ef883",
+    "inode": 7969786
+  },
+  "freeBytesBefore": 99723448320,
+  "pressureBefore": "1",
+  "sourceInputs": [
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 21317,
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Package.resolved",
+      "bytes": 13374,
+      "sha256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e"
+    },
+    {
+      "path": "Dependencies/Hanlin/Package.swift",
+      "bytes": 77661,
+      "sha256": "7f95549d722c68c26fc63bd94f4ec97e81703f820e43b4dfde19b3e0ec93ad17"
+    },
+    {
+      "path": "Dependencies/Hanlin/.hanlin-sdk/installation.json",
+      "bytes": 24065,
+      "sha256": "ec3b94a8ae321435611acbe84502a71c24914ce36bb4849c45ad44fe583ceb1a"
+    },
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "bytes": 6983,
+      "sha256": "1f82db26ad279ca24f4ae99c09f4ab939ae829f520e41c8b50deadb2c707dbc6"
+    },
+    {
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "bytes": 41482,
+      "sha256": "f651728b1d8c6490b16f8cc90683b5452fe16bc4fb8755d64907ce27d8e37596"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift",
+      "bytes": 55503,
+      "sha256": "938117fb00c1576c1e52fff3f5ba91d3882634e07c52e55f0ff67b09cccc0f37"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift",
+      "bytes": 36047,
+      "sha256": "58bec7e224d315e6dd45a5f92a606d82d937ae4170b11db42f6502faf232c400"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteVectorCorpus.swift",
+      "bytes": 10055,
+      "sha256": "ac42ff93d5ff86945f94999dc7667551bb9e34f7eeb8374c3d4f9aca0d747a73"
+    }
+  ],
+  "generatedInputs": [
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/ProbeHost-Info.plist",
+      "bytes": 1514,
+      "sha256": "19ea1cf0a8141639c07f27a6b678d366f0b09d00a2af56d92cc79e78e90778c0"
+    },
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/pro02-input.json",
+      "bytes": 12655,
+      "sha256": "7e26f6bf7779c6dd404eea970ee41096e98ea9cd00261e4cb5fcdb7bfeb8361b"
+    },
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/project.pbxproj",
+      "bytes": 202049,
+      "sha256": "42aad0312850ecb241b8986e9b00d0a37243890ffd2a239a72e581adf38f587d"
+    },
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 103,
+      "sha256": "d6149a9e0b2a55db374fba8625bf521e274d7b9426a0045ce35e7ac195883bf8"
+    },
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 21317,
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "path": "PinkhaAnyOriginalEditorFinal02Rich23d3.xcodeproj/xcshareddata/xcschemes/PinkhaAnyOriginalEditor.xcscheme",
+      "bytes": 2898,
+      "sha256": "64e8a1c0c4284e84152f64aa204630e934aee9bb379df6a361921058685d8b8c"
+    }
+  ],
+  "testInvocations": 0,
+  "nativeProducerInvocations": 0,
+  "productionActivationChanged": false,
+  "runtimeAcceptance": "NOT_RUN",
+  "fullAppAcceptance": "NOT_RUN",
+  "scope": "Original generated framework and signed inert UIKit probe build-for-testing only; original false-declaration Debug native fixture. No shipping override or substitute source.",
+  "pid": 27109,
+  "pgid": 27109,
+  "exitCode": 65,
+  "timedOut": false,
+  "durationSeconds": 88.43,
+  "finishedAtUTC": "2026-12-04T02:25:57.420763+00:00",
+  "trackedStatusAfter": "",
+  "protectedAfter": [
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 21317,
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Package.resolved",
+      "bytes": 13374,
+      "sha256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e"
+    },
+    {
+      "path": "Dependencies/Hanlin/Package.swift",
+      "bytes": 77661,
+      "sha256": "7f95549d722c68c26fc63bd94f4ec97e81703f820e43b4dfde19b3e0ec93ad17"
+    },
+    {
+      "path": "Dependencies/Hanlin/.hanlin-sdk/installation.json",
+      "bytes": 24065,
+      "sha256": "ec3b94a8ae321435611acbe84502a71c24914ce36bb4849c45ad44fe583ceb1a"
+    },
+    {
+      "path": "Tools/Hanlin/application-source.json",
+      "bytes": 6983,
+      "sha256": "1f82db26ad279ca24f4ae99c09f4ab939ae829f520e41c8b50deadb2c707dbc6"
+    },
+    {
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "bytes": 41482,
+      "sha256": "f651728b1d8c6490b16f8cc90683b5452fe16bc4fb8755d64907ce27d8e37596"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift",
+      "bytes": 55503,
+      "sha256": "938117fb00c1576c1e52fff3f5ba91d3882634e07c52e55f0ff67b09cccc0f37"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift",
+      "bytes": 36047,
+      "sha256": "58bec7e224d315e6dd45a5f92a606d82d937ae4170b11db42f6502faf232c400"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteVectorCorpus.swift",
+      "bytes": 10055,
+      "sha256": "ac42ff93d5ff86945f94999dc7667551bb9e34f7eeb8374c3d4f9aca0d747a73"
+    }
+  ],
+  "protectedInputsUnchanged": true,
+  "generatedLockAfterSHA256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+  "log": {
+    "path": "/Users/m1/builds/pinkha-final02-original-renderer-23d3abb4-20261204/evidence/original-renderer-bft-r1.log",
+    "bytes": 223764,
+    "sha256": "8176bb6caa334bfd6546ae9f7a951c12de7f0b7e5e5de6962b47d7dec8ae04ec"
+  },
+  "freeBytesAfter": 98996875264,
+  "samples": [
+    {
+      "atUTC": "2026-12-04T02:25:00.444051+00:00",
+      "elapsedSeconds": 31.45,
+      "freeBytes": 99708719104,
+      "load": [
+        11.23583984375,
+        5.7412109375,
+        4.845703125
+      ],
+      "logBytes": 1060
+    },
+    {
+      "atUTC": "2026-12-04T02:25:32.360385+00:00",
+      "elapsedSeconds": 63.37,
+      "freeBytes": 99631845376,
+      "load": [
+        7.8759765625,
+        5.44677734375,
+        4.7685546875
+      ],
+      "logBytes": 21347
+    }
+  ],
+  "xctestrun": []
+}
