@@ -1,0 +1,47 @@
+{
+  "failed_script": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_524fc6d08a814c86bdf06d94a220fbbe/script.py\", line 20, in <module>\n    f=pathlib.Path(r)/'.github/workflows/pinkha-tests.yaml';f.write_text(p['workflow_candidate'])\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1049, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/agent-workspaces/pinkha-completion-ci-vectors-20261204/.github/workflows/pinkha-tests.yaml'",
+  "materialization": {
+    "head": {
+      "exit": 0,
+      "out": "8389cbebd5813efce28ede7d2d779d43f9f0b31c",
+      "err": ""
+    },
+    "status": {
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    "sparse": {
+      "exit": 0,
+      "out": "true",
+      "err": ""
+    },
+    "flag": {
+      "exit": 0,
+      "out": "S .github/workflows/pinkha-tests.yaml",
+      "err": ""
+    },
+    "blob": {
+      "exit": 0,
+      "out": "bca318a63250ef9c969aabac592acc318501ff40",
+      "err": ""
+    },
+    "entries": [
+      "Libraryfile",
+      "Gemfile.lock",
+      "LICENSE.md",
+      "PROJECT_BOARD.md",
+      "Gemfile",
+      "CLAUDE.md",
+      "GEMINI.md",
+      "Anytype",
+      "AGENTS.md",
+      "docs",
+      "Modules",
+      "README.md",
+      "crowdin.yml",
+      "Makefile",
+      "TASTE_INVARIANTS.md"
+    ]
+  }
+}

@@ -62,7 +62,17 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Run PinkhaKit Unit Tests
+        env:
+          PINKHA_CUTOVER_VECTORS: ${{ runner.temp }}/pinkha-cutover-vectors-${{ github.run_id }}-${{ github.run_attempt }}.json
         run: |
           xcodebuild -version
           swift --version
           swift test --package-path Modules/PinkhaKit
+
+      - name: Retain cutover codec vectors
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinkha-cutover-vectors-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinkha-cutover-vectors-${{ github.run_id }}-${{ github.run_attempt }}.json
+          if-no-files-found: error
