@@ -22,21 +22,15 @@ public enum PinkhaDOCXExport {
         if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
             body += try writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
         }
-        for block in blocks {
-            try Task.checkCancellation()
-            body += try writer.render(block)
-        }
+        body += try writer.renderBlocks(blocks)
         let section = "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr></w:sectPr>"
         let document = declaration + "<w:document \(namespaces)><w:body>\(body)\(section)</w:body></w:document>"
         var notes = "<w:footnote w:type=\"separator\" w:id=\"-1\"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>"
         notes += "<w:footnote w:type=\"continuationSeparator\" w:id=\"0\"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>"
         for entry in footnotes.entries {
             try Task.checkCancellation()
-            var paragraphs = ""
-            for (index, block) in entry.bodyBlocks.filter({ !tableCellIDs.contains($0.id) }).enumerated() {
-                paragraphs += try writer.render(block, isFootnote: true, noteMarker: index == 0,
-                                                   indentationRoot: entry.bodyBlocks.first)
-            }
+            let paragraphs = try writer.renderBlocks(entry.bodyBlocks.filter { !tableCellIDs.contains($0.id) },
+                                                      isFootnote: true, indentationRoot: entry.bodyBlocks.first)
             notes += "<w:footnote w:id=\"\(entry.number)\">\(paragraphs)</w:footnote>"
         }
         let footnotesXML = declaration + "<w:footnotes \(namespaces)>\(notes)</w:footnotes>"
@@ -119,6 +113,28 @@ public enum PinkhaDOCXExport {
         var maximumListLevel = 0
         var checkboxCount = 0
         var numberedSequences: [Int: (number: Int, id: Int)] = [:]
+
+        /// Word coalesces adjacent same-style tables without an intervening paragraph.
+        /// Keep this state local to one body or footnote; a native paragraph or table
+        /// citation already provides separation. The empty structural paragraph has
+        /// no source identity, run or text and does not change the canonical snapshot.
+        mutating func renderBlocks(_ blocks: [PinkhaAuthoringBlock], isFootnote: Bool = false,
+                                   indentationRoot: PinkhaAuthoringBlock? = nil) throws -> String {
+            var result = ""
+            var previousWasTable = false
+            for (index, block) in blocks.enumerated() {
+                try Task.checkCancellation()
+                let rendered = try render(block, isFootnote: isFootnote,
+                                          noteMarker: isFootnote && index == 0,
+                                          indentationRoot: indentationRoot)
+                if previousWasTable && rendered.hasPrefix("<w:tbl>") {
+                    result += "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"1\" w:lineRule=\"exact\"/></w:pPr></w:p>"
+                }
+                result += rendered
+                previousWasTable = block.table != nil
+            }
+            return result
+        }
 
         /// Table cells stay in the canonical snapshot for anchors/provenance.
         /// Only this rendering traversal places them inside the native matrix.
