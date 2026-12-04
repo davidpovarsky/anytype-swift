@@ -84,6 +84,13 @@ struct PinkhaRevisionHistoryView: View {
                             .disabled(model.busy)
                         }
                     }
+                    if model.canLoadOlderHistory {
+                        Button(title("טען מהדורות קודמות", "Load older revisions")) {
+                            run { try await model.loadOlderHistory() }
+                        }
+                        .disabled(model.busy || model.isLoadingOlderHistory)
+                        .accessibilityIdentifier("pinkha.history.loadOlder")
+                    }
                 }
                 if model.busy { ProgressView() }
             }
@@ -91,7 +98,9 @@ struct PinkhaRevisionHistoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
-                    Button { run { try await model.refresh() } } label: { Image(systemName: "arrow.clockwise") }
+                    Button {
+                        run { try await model.refresh(preservingSelection: [previous, current]) }
+                    } label: { Image(systemName: "arrow.clockwise") }
                         .disabled(model.busy)
                 }
             }
@@ -132,6 +141,9 @@ struct PinkhaRevisionHistoryView: View {
             }
         }
         .task {
+            guard !model.busy else { return }
+            model.busy = true
+            defer { model.busy = false }
             do {
                 try await model.refresh()
                 current = model.versions.first?.id ?? ""
@@ -143,10 +155,19 @@ struct PinkhaRevisionHistoryView: View {
     private func revisionPicker(_ label: String, selection: Binding<String>) -> some View {
         Picker(label, selection: selection) {
             Text(title("בחר מהדורה", "Choose a revision")).tag("")
-            ForEach(model.versions) { revision in
-                Text(revision.date, format: .dateTime.year().month().day().hour().minute()).tag(revision.id)
+            ForEach(model.comparisonChoices(selectedIDs: [previous, current])) { choice in
+                revisionLabel(choice).tag(choice.id)
             }
         }
+        .disabled(model.busy)
+    }
+
+    private func revisionLabel(_ choice: PinkhaRevisionHistoryChoice) -> Text {
+        if !choice.names.isEmpty { return Text(choice.names.joined(separator: " · ")) }
+        if let date = choice.nativeDate {
+            return Text(date, format: .dateTime.year().month().day().hour().minute())
+        }
+        return Text(choice.id)
     }
 
     private func prepareRestore(_ id: String) {
