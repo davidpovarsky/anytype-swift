@@ -1,0 +1,143 @@
+{
+  "actualRuns": [
+    {
+      "assertionFailures": 7,
+      "docxArtifacts": 5,
+      "finishedUTC": "2026-12-04T18:35:43.766210+00:00",
+      "inputCount": 92,
+      "inputManifestSHA256": "f55750da40bd27d2dcf9fc809bb64a25dde54185ffa547ac95b5d865b051c0e6",
+      "inputsStable": true,
+      "logSHA256": "3185df60edc87f6e71fbebc3b101526ccdf35a91634ad6c71a51f8c1a5ce33e7",
+      "methods": 5,
+      "phase": "baseline-r1",
+      "resultSHA256": "f2dd360d3dd5e6483d4286d2f44182bea814695fa88449b7a65035317d6b8e29",
+      "unexpectedFailures": 0
+    },
+    {
+      "assertionFailures": 0,
+      "docxArtifacts": 5,
+      "finishedUTC": "2026-12-04T18:44:39.725804+00:00",
+      "inputCount": 92,
+      "inputManifestSHA256": "36e8680af745865e425e79c6064e0b2b4cc3fda8a2182782143d747185503d8e",
+      "inputsStable": true,
+      "logSHA256": "11b8ef0e3dc8b5a01e05e01c11e30c6d875b5e61d09e606df877191d64c6a07e",
+      "methods": 5,
+      "phase": "candidate-r1",
+      "resultSHA256": "0ea675382f5dc37f6a84f655f2437e3f2ffb71a40e14221032e65a484dd098d4",
+      "unexpectedFailures": 0
+    },
+    {
+      "assertionFailures": 2,
+      "docxArtifacts": 1,
+      "finishedUTC": "2026-12-04T18:54:50.029178+00:00",
+      "inputCount": 92,
+      "inputManifestSHA256": "36e8702bac276e970e433a291550ca4dfe620a00c4429d824ba9209cf533cd94",
+      "inputsStable": true,
+      "logSHA256": "6f0af51f7d8ef6f4da3b082e9d32e0931b1f4bc3a11fa1bfe3ee09e0acd47082",
+      "methods": 1,
+      "phase": "adjacent-baseline-r1",
+      "resultSHA256": "59b0e692e87f7c8c1b647e352549d350d15894e0a5c5f2ccf0c1cbec7984df37",
+      "unexpectedFailures": 0
+    },
+    {
+      "assertionFailures": 0,
+      "docxArtifacts": 1,
+      "finishedUTC": "2026-12-04T18:58:35.635701+00:00",
+      "inputCount": 92,
+      "inputManifestSHA256": "fbad8b398c75fb911bb00853cd84e57cf1a1124a06d728578c73e82fdae179d1",
+      "inputsStable": true,
+      "logSHA256": "7e49df6f20c4797b4caec41f385c46bf386cf3f77822ab60429aa314b1edfe01",
+      "methods": 1,
+      "phase": "adjacent-fixed-r1",
+      "resultSHA256": "7ef49cfc5e91ecf69f31af298b198ad9d1f79667ba63bf35d096c2c68d99c839",
+      "unexpectedFailures": 0
+    }
+  ],
+  "closedEvidence": {
+    "allMembersReadBackOnGoogle": true,
+    "allMembersReadBackOnMac": true,
+    "bytes": 384830,
+    "encryptedArchiveUploaded": false,
+    "exactCurrentSourceInputs": 92,
+    "googleReadbackReceiptSHA256": "eeec23450d82be8070ea92d3cb20380635f33f1063255990ba0095d694879f82",
+    "googleReadbackUTC": "2026-12-04T19:09:26.560761+00:00",
+    "manifestSHA256": "32ffa5d6cdcbf414af7747815bbe7eb460b58f653ff699d87fdb60548ec219dc",
+    "nativeDOCXArtifacts": 12,
+    "regularMembers": 267,
+    "sha256": "814b98e89dcf760353776c94e4fcac7743b7f7241c9ca2cd458c017e51361f58"
+  },
+  "currentSourceCommit": "555079307280e70b1a370d40226f39873e3bb268",
+  "currentSourceTree": "dcd5b1ea380fd099e24f66c9c2e68bc6b801655c",
+  "independentSourceReview": {
+    "currentSeparatorChange": "CLEAR",
+    "initialWriter": "CLEAR except adjacent-table finding, then addressed",
+    "reviewer": "original_ui",
+    "testsRunByReviewer": false
+  },
+  "nextGate": "One new native cross-format fixture using the same immutable snapshot and both exact final writers; no replay of accepted suites",
+  "notRun": [
+    "Word/Pages rendering or editing acceptance",
+    "Full current App typecheck, mounted original table capture, device iPhone/iPad and VoiceOver",
+    "PDF table qualification in this graph; separately owned PDF qualification is not substituted for this DOCX proof",
+    "Original engine, SDK, Journal or release/TestFlight acceptance"
+  ],
+  "originalComponent": {
+    "compiler": "Apple Swift 6.4.2, arm64 macOS, explicit Xcode_27.2",
+    "description": "Retained original authoring/export package and original native document exporter/ZIP adapter",
+    "fullCurrentApp": false,
+    "inputs": 92,
+    "jobs": 1,
+    "packageSHA256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f"
+  },
+  "originalModelDependencyCommit": "e7da641bc7f680e4dec10570324dd4c9362d982a",
+  "primaryWordBehavior": "https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/232ad787-a044-4a52-851d-b4544c285aab",
+  "scope": "Editable original native table matrix in DOCX through the original native ZIP adapter",
+  "sourceBinding": {
+    "adjacentBaselineCommit": "7b8b8f2c88312439881869f774169d48dce7d648",
+    "adjacentCandidateCommit": "555079307280e70b1a370d40226f39873e3bb268",
+    "adjacentTestSHA256": "bcaf945c72e826853f74b1fb4c44f8b1c11fa2f145703596cb942bcf1e44ba93",
+    "currentWriterSHA256": "c6e2bf80e8a31ff79086cf21092b7bb9063e1d31c608a7a8677d64bf0e30925d",
+    "fiveAcceptedMethodsAndHelpersUnchangedBySingleNewMethod": true,
+    "fiveAcceptedMethodsNotReplayedAfterFocusedSeparatorChange": true,
+    "initialFiveMethodBaselineCommit": "ad7207daf8293218873fcc434c9af2f7c03b1441",
+    "initialFiveMethodCandidateCommit": "a4a564e739ff5fed8ec1ecf15a5299c124898659",
+    "initialFiveMethodTestSHA256": "50b64b6deb7460453d07aeb6f1cb5977171b7955a51678fa57fee06baee09d18",
+    "initialFiveMethodWriterSHA256": "5932005dee2661d98399ac9158572c051b7b1953e50b898a418491dcfbaa64f9",
+    "originalParagraphThroughEOFSuffix": {
+      "byteIdentical": true,
+      "bytes": 16669,
+      "sha256": "ba707fc617db297ccd7f7a17a55adbc29f79742921df6e18ee5e7b3547d94604"
+    }
+  },
+  "sourceFiles": [
+    {
+      "bytes": 23282,
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXTableExportTests.swift",
+      "sha256": "bcaf945c72e826853f74b1fb4c44f8b1c11fa2f145703596cb942bcf1e44ba93"
+    },
+    {
+      "bytes": 4262,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift",
+      "sha256": "3b16a4c8ebdc5ea44ae84e1ecc2ac6262c5247064b8590f20a5695bf1334cbc2"
+    },
+    {
+      "bytes": 33392,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "c6e2bf80e8a31ff79086cf21092b7bb9063e1d31c608a7a8677d64bf0e30925d"
+    },
+    {
+      "bytes": 7317,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "e8d2ed52d6d7a0facb8ccfab1d1df11fcf0d007029ac33160a70d03403d198d6"
+    }
+  ],
+  "utc": "2026-12-04T19:10:33.705382+00:00",
+  "verifiedBehavior": [
+    "Real editable Word table/grid/row/cell elements preserve original physical column and row order in Hebrew and English locales.",
+    "Sparse cells have an empty Word paragraph without invented native cell IDs; exact native row/column/cell identities are recorded alongside original source provenance.",
+    "Original cell runs, links, footnote markers and note contents retain their canonical placement without duplicate standalone cells.",
+    "Only the leading header prefix repeats; later native header flags retain neutral visual fill.",
+    "Long rows are allowed to flow without cantSplit, exact row heights or noWrap; Word's 63-cell limit and invalid XML source metadata fail explicitly.",
+    "An actual isolated native test reproduced adjacent-table coalescing in document and footnote; the current writer separates those outputs without source text/IDs or changing ordinary paragraphs."
+  ]
+}
