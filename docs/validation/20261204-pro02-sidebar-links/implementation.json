@@ -1,0 +1,71 @@
+{
+  "base_commit": "537a8c02812afe756d3bb6883e287e8a811dcfb9",
+  "implementation": "Original in-document link block navigation facet",
+  "source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "247b2e74815adc9189cf6d01af0a1b19216ce5ec00f4b643054187fd4d6f1ad0",
+      "bytes": 32824
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift": {
+      "sha256": "8d82a9395026cf0542a13176a0567999f870a7d6b1a23b11888f5a7878b54278",
+      "bytes": 2863
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift": {
+      "sha256": "698e398945149d1041180de8838102c566c0c7320233ba569bf014ec8ab74d43",
+      "bytes": 8302
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarLinkStateTests.swift": {
+      "sha256": "1d30a164d1b03fc1c7855ea7fecd3cccc89be97b0a7a48ef5f873f180d32b486",
+      "bytes": 5363
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift": {
+      "sha256": "75b1c8e3fd7cbd5dea48d9a31a8a7085f41da7dce6d65a7d202d835198426d66",
+      "bytes": 7267
+    }
+  },
+  "behavior": [
+    "Original BlockLinkState titleText and archive/delete flags come from existing document.detailsStorage only.",
+    "Empty and unavailable targets remain explicit; repeated targets retain distinct native block IDs in original traversal order.",
+    "Rows call unchanged original navigate(blockID); existing account/Space/document/window gates and scene layout remain unchanged.",
+    "Links use existing focused keyboard and VoiceOver rotor consumers plus a separate presentation-only scroll anchor.",
+    "Existing default facets, saved preferences and three App projection test bodies are preserved."
+  ],
+  "source_verification": {
+    "git_diff_check": "PASS",
+    "preserved_original_methods": {
+      "    func toggle(": {
+        "bytes": 398,
+        "sha256": "a114426c0c3162cb4d118694b32febc8b89c43946adad3ea19f955220d7a2249"
+      },
+      "    func navigate(": {
+        "bytes": 724,
+        "sha256": "7295a88a0081e926b7e3c4cb448884a497435e3a98ebee5ec7f08a4807652279"
+      },
+      "    func editorDidScroll(": {
+        "bytes": 734,
+        "sha256": "abf783cc4f3e663df7b07c83af7cafcc0e57d42e9ca1a9cb5e4840e42b44817b"
+      },
+      "    private func persist(": {
+        "bytes": 218,
+        "sha256": "63389cb28760f9b431dcc7e05a8854123bf31f0b1308ed9a91ad42538de3593e"
+      },
+      "/// This composition uses": {
+        "bytes": 1834,
+        "sha256": "ff31cc107029b59131283e84588e174ecabba45f6229bb5379db6f2c3d0d10ae"
+      }
+    },
+    "existing_app_test_bodies_unchanged": true
+  },
+  "acceptance": {
+    "new_core_methods": 5,
+    "new_app_projection_methods": 3,
+    "core_native_tests": "NOT_RUN",
+    "app_syntax": "NOT_RUN",
+    "whole_app_typecheck": "NOT_RUN",
+    "mounted_original_editor_navigation": "NOT_RUN",
+    "physical_iPhone_iPad": "NOT_RUN",
+    "keyboard_VoiceOver_reopen": "NOT_RUN",
+    "backlinks_index": "OUT_OF_SCOPE"
+  },
+  "note": "This immutable implementation record precedes native qualification. Later actual results must be recorded in a successor receipt, without rewriting this record."
+}

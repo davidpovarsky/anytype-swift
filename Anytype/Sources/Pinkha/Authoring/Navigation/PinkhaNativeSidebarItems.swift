@@ -1,8 +1,8 @@
 import Services
 
 /// An ephemeral projection of the verified original block traversal. Rows keep
-/// the original block ID, including repeated uses of one attachment object.
-/// This does not own a document, subscribe to files, or mutate checkboxes.
+/// the original block ID, including repeated uses of one attachment or link target.
+/// This does not own a document, fetch targets, or mutate native blocks.
 struct PinkhaNativeSidebarItems: Equatable {
     struct TaskItem: Identifiable, Equatable {
         let id: String
@@ -17,12 +17,33 @@ struct PinkhaNativeSidebarItems: Equatable {
         let state: BlockFileState
     }
 
+    /// The caller derives this small label from the original BlockLinkState.
+    /// No target content or additional provider state is retained by the sidebar.
+    struct LinkLabel: Equatable {
+        let title: String
+        let archived: Bool
+        let deleted: Bool
+    }
+
+    struct LinkItem: Identifiable, Equatable {
+        enum TargetState: Equatable {
+            case empty, unavailable, available, archived, deleted
+        }
+
+        let id: String
+        let title: String?
+        let targetState: TargetState
+    }
+
     let tasks: [TaskItem]
     let attachments: [AttachmentItem]
+    let links: [LinkItem]
 
-    init(blocks: [BlockInformation], fileName: (String) -> String?) {
+    init(blocks: [BlockInformation], linkLabel: (BlockLink) -> LinkLabel? = { _ in nil },
+         fileName: (String) -> String?) {
         var tasks: [TaskItem] = []
         var attachments: [AttachmentItem] = []
+        var links: [LinkItem] = []
         for block in blocks {
             switch block.content {
             case .text(let text) where text.contentType == .checkbox:
@@ -34,11 +55,20 @@ struct PinkhaNativeSidebarItems: Equatable {
                 let name = file.state == .done && !target.isEmpty ? fileName(target) : nil
                 attachments.append(.init(id: block.id, name: name,
                     contentType: file.contentType, state: file.state))
+            case .link(let link):
+                let label = link.targetBlockID.isEmpty ? nil : linkLabel(link)
+                let state: LinkItem.TargetState
+                if link.targetBlockID.isEmpty { state = .empty }
+                else if let label {
+                    state = label.deleted ? .deleted : (label.archived ? .archived : .available)
+                } else { state = .unavailable }
+                links.append(.init(id: block.id, title: label?.title, targetState: state))
             default:
                 break
             }
         }
         self.tasks = tasks
         self.attachments = attachments
+        self.links = links
     }
 }

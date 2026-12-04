@@ -1,0 +1,70 @@
+{
+  "source_commit": "ac7434d617b8ac30bb394e43088db063af3d2cff",
+  "source_base": "537a8c02812afe756d3bb6883e287e8a811dcfb9",
+  "source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "247b2e74815adc9189cf6d01af0a1b19216ce5ec00f4b643054187fd4d6f1ad0",
+      "bytes": 32824
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift": {
+      "sha256": "8d82a9395026cf0542a13176a0567999f870a7d6b1a23b11888f5a7878b54278",
+      "bytes": 2863
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift": {
+      "sha256": "698e398945149d1041180de8838102c566c0c7320233ba569bf014ec8ab74d43",
+      "bytes": 8302
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarLinkStateTests.swift": {
+      "sha256": "1d30a164d1b03fc1c7855ea7fecd3cccc89be97b0a7a48ef5f873f180d32b486",
+      "bytes": 5363
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift": {
+      "sha256": "75b1c8e3fd7cbd5dea48d9a31a8a7085f41da7dce6d65a7d202d835198426d66",
+      "bytes": 7267
+    }
+  },
+  "native_component": {
+    "package": "Original full Modules/PinkhaKit",
+    "compiler": "Apple Swift 6.4 (swiftlang-6.4.0.34.1), arm64-apple-macosx27.0.0",
+    "jobs": 1,
+    "started_utc": "2026-12-04T16:54:07.362340+00:00",
+    "finished_utc": "2026-12-04T16:54:51.349992+00:00",
+    "input_count": 186,
+    "source_changed": [],
+    "methods": [
+      "testDisappearingLinkListAndStaleScrollReportsKeepTheLastLiveAnchor",
+      "testLinkAnchorUsesExactNativeIDBytesForAdmissionAndReconciliation",
+      "testLinkDeletionOrKindChangeRetiresOnlyItsOwnAnchor",
+      "testLinksRoundTripSeparatelyFromOtherFacetsAndWindowPreferences",
+      "testOlderPreferencesKeepTheirFacetAndAnchorsWithoutInventingLinkState"
+    ],
+    "result": "5 PASS, 0 failures",
+    "receipt_sha256": "3fc18b234f0c821b01cd131614d0988cbc14f665ce3b4546d665619cdb3d2222",
+    "raw_log_sha256": "98d886e94f5fa743d02fe4c1486c3541dbd509011d05e59bcdfd398aa190ccac",
+    "input_manifest_sha256": "3c6e8382f71c3cbd61404248c3449fef592f49fdb67c3cc3c18519603aaa39a1"
+  },
+  "syntax": {
+    "result": "PASS",
+    "paths": [
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift",
+      "AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift"
+    ],
+    "qualification": "Swift grammar parse only; no original App typecheck or fixture execution"
+  },
+  "independent_review": {
+    "result": "CLEAR",
+    "scope": "Five exact source files, original BlockLinkState cached details contract, source order/identity, target states, trailing closure compatibility, live anchor reconciliation and invalidation. No edits or test replay by reviewer."
+  },
+  "gates": {
+    "new_original_app_projection_methods": "NOT_RUN",
+    "whole_app_typecheck": "NOT_RUN",
+    "mounted_editor_link_navigation": "NOT_RUN",
+    "iPhone_iPad": "NOT_RUN",
+    "keyboard_VoiceOver": "NOT_RUN",
+    "reopen_multiwindow": "NOT_RUN",
+    "backlinks_index": "OUT_OF_SCOPE"
+  },
+  "custody": "Exact source and actual native receipt/log/input manifest/runner preserved independently on the authorized development server and Mac build host. Encrypted archive is a separate gate; no new encrypted upload is asserted.",
+  "historical_record": "implementation.json is retained unchanged with its earlier NOT_RUN state; this successor records later actual native results."
+}
