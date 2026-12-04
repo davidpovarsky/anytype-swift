@@ -4,7 +4,8 @@ import Foundation
 /// the table collection's coordinate space. This owns no layout or scroll state.
 public enum PinkhaTableCellVisibility {
     public static func hasFinitePositiveArea(_ rect: CGRect) -> Bool {
-        rect.size.width > 0 && rect.size.height > 0
+        !rect.isNull && !rect.isInfinite
+            && rect.size.width > 0 && rect.size.height > 0
             && [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height,
                 rect.maxX, rect.maxY].allSatisfy(\.isFinite)
     }

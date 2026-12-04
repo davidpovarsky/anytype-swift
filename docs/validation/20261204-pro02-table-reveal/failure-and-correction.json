@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-12-04T17:36:57.363457+00:00",
+  "tested_source_commit": "9d5926af722a04c7c1ad41c4d59aab5bcac5564b",
+  "source_base": "e07fd493cf41087870aa6bad792304e5c190d4e6",
+  "native_attempt": {
+    "started_utc": "2026-12-04T17:29:51.055699+00:00",
+    "finished_utc": "2026-12-04T17:30:36.930710+00:00",
+    "selected_methods": 5,
+    "passed_methods": 4,
+    "failed_methods": 1,
+    "assertion_failures": 4,
+    "unexpected_failures": 0,
+    "input_count": 194,
+    "inputs_unchanged": true,
+    "exit_code": 1,
+    "log_sha256": "f8a7bc56811bb618db9576a5183811d7e11953ceb2af2dc9ee9489a331d23029",
+    "raw_receipt_sha256": "9a9dc7bb75de43d42fcc2927be842397872c1872215c66d62e717731ac562a7d"
+  },
+  "app_syntax": "NOT_RUN: not reached after failed component test command",
+  "original_app_membership_methods": "NOT_RUN: four fixtures remain with original App producer",
+  "diagnosis": {
+    "predicate": "Numeric component finiteness alone admits the CoreGraphics infinite-rectangle sentinel. The actual native CGRectInfinite has finite numeric components and positive dimensions while CGRectIsInfinite returns true.",
+    "native_readonly_diagnostic_sha256": "20b3a2bb0c14bfcde760a813bdae3de03d1ad738fbdc307bbb5e2e9b3075a3ba",
+    "diagnostic_utc": "2026-12-04T17:32:56.850407+00:00",
+    "compiler_or_test_launched_by_diagnostic": false,
+    "official_api": "https://developer.apple.com/documentation/coregraphics/cgrectisinfinite%28_%3A%29"
+  },
+  "correction": {
+    "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTableCellVisibility.swift",
+    "old_sha256": "dfa583e487f8b7aec4f89c10167152013112b6493edd784daaf25d4661f03749",
+    "new_sha256": "37ef0299acdade29286b1c8d3e5cfbd372a7ecc1c2be975897c5d9250dea915a",
+    "change": "Require !rect.isNull && !rect.isInfinite before the unchanged positive-size and numeric-finiteness checks.",
+    "verification": "NOT_RUN at this record; same five frozen tests queued after resource admission"
+  },
+  "unchanged_source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift": {
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "bytes": 19111
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeTableCellReveal.swift": {
+      "sha256": "e60cb9722ffad6bc2991b1c8bba64dbb0789176f08609d5fa901add45b3c81c3",
+      "bytes": 10785
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTableCellVisibilityTests.swift": {
+      "sha256": "5dc01f62ff66935542fc2218d87d7294c831cbe8bd13a69d978c9e798077dfb6",
+      "bytes": 4009
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeTableCellRevealTests.swift": {
+      "sha256": "67979d04411d11faeba5c8ceb94b267c287a66056240abf237b2917e32a5808b",
+      "bytes": 4451
+    }
+  },
+  "preserved_original_navigation": {
+    "prefix": {
+      "bytes": 10605,
+      "sha256": "e9079aa75af41697d42fb4080a9826980279de75e52b9cf6d87f8b06d5846099"
+    },
+    "suffix": {
+      "bytes": 6669,
+      "sha256": "d09c6ce46d0e5a9ab33985f0238e575aed9c2d9d9ca2277643ae1ad900e82c35"
+    }
+  },
+  "scope": "No original native Context, table, writer, cursor, host hook or input method changed. App typecheck, mounted table reuse/navigation, device, SDK, performance and release gates remain unrun.",
+  "private_failed_proof_dual_host_sha256": {
+    "evidence/table-reveal-stage-r1.json": "10a979cd518e349268a6726f59f6c1d60f734736946ec9366a0652d474e6e445",
+    "evidence/table-reveal-inputs-r1.json": "3dadd1d9a09042f69020333977695abe43542efb9ae00d5d7cd24455af421bad",
+    "evidence/table-reveal-test-r1.log": "f8a7bc56811bb618db9576a5183811d7e11953ceb2af2dc9ee9489a331d23029",
+    "evidence/table-reveal-test-receipt-r1.json": "9a9dc7bb75de43d42fcc2927be842397872c1872215c66d62e717731ac562a7d",
+    "evidence/table-reveal-infinite-diagnostic-r1.json": "20b3a2bb0c14bfcde760a813bdae3de03d1ad738fbdc307bbb5e2e9b3075a3ba",
+    "evidence/table-reveal-dispatch-preflight-r1.json": "d8a89104352ca373321764e66f590bf799f328bed1f508675faedf53e57bd3ca",
+    "run-table-reveal-r1.py": "9a44ddeec013879fcae557209ade5067008dccaa020beabcba5e6ac6df8ac282"
+  }
+}
