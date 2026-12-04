@@ -1,0 +1,106 @@
+{
+  "schema": "pinkha-final02-original-footnote-consumer-peer-review-v1",
+  "consumerCommit": "c8e19f8b9467a2ad43310447e58335ff92fe7f62",
+  "producerCommit": "6a7db451a963d577b293fd01d892907bef3158cd",
+  "scope": "Read-only source review; no producer/consumer edits, tests, builds or native reruns.",
+  "findings": [
+    {
+      "id": "F1",
+      "status": "SOURCE_LIFECYCLE_HOLE_NOT_RUNTIME_REPRODUCED",
+      "source": "Anytype/Sources/Pinkha/Editor/PinkhaTextBlockFootnoteDisplay.swift",
+      "blob": "d1d7d0357511fafde73b4c092c0f072aec6c0c62",
+      "lines": {
+        "suspend": [
+          63,
+          69
+        ],
+        "resumeAndActivate": [
+          71,
+          92
+        ],
+        "drawGuard": [
+          101,
+          111
+        ]
+      },
+      "finding": "suspend cancels the subscription and draw hook but retains feed and bindingID. resume activates whenever input.window is nonnil. The producer validates its own original editor/window and does not witness this consumer input's window.",
+      "sourceTrace": [
+        "Bind input in window A to current feed A.",
+        "Native willMove(toWindow:) suspends before the input leaves A.",
+        "The unchanged input/context remounts alone in window B; didMoveToWindow resumes.",
+        "activateIfMounted reinstalls feed A because B is merely nonnil. Feed A can still validate its original editor in A.",
+        "No consumer/producer guard ties this input to the feed's actual window."
+      ],
+      "productionTransferRouteFound": false,
+      "runtimeReproduced": false,
+      "scopeQualification": "The reviewed original collection setup/reconfiguration/willDisplay routes explicitly bind the current host after configuration. No actual product operation intentionally transferring an unchanged cell alone between windows was established. This is a concrete missing lifecycle fence in the published consumer contract, not evidence of a reproduced app leak.",
+      "recommendedOwnerCorrection": "Consumer owner can clear the feed and rotate bindingID on detach, then require the existing explicit native host bind. Alternatively a genuine producer-issued consumer-window witness can bind the actual input. Do not infer from a guessed scene identifier. Preserve normal same-window reattachment through the original configure/willDisplay/host paths.",
+      "owner": "FINAL02 properties_t4; root coordinates any producer change"
+    }
+  ],
+  "verifiedSourceBoundaries": [
+    {
+      "topic": "Configuration ordering",
+      "sources": [
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+          "blob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+          "lines": [
+            530,
+            531,
+            741,
+            743,
+            860,
+            869
+          ]
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController+UICollectionViewDelegate.swift",
+          "blob": "e5a02ebd4b1553196269512d61af47da7c78f16e",
+          "lines": [
+            7,
+            11
+          ]
+        }
+      ],
+      "observation": "In the required producer cohort, setup and reconfiguration apply the native configuration before configureSemanticAnchorInput; willDisplay also calls it. The consumer's one-line controller attachment patch is explicitly a root composition requirement, not already included as a product file in c8. A general configure-before-bind defect was not established."
+    },
+    {
+      "topic": "Live canonical range before storage read",
+      "source": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticAnchorUI.swift",
+      "blob": "de9029680430ebb7687cd56f14aedfecd8817a19",
+      "lines": [
+        45,
+        59
+      ],
+      "observation": "selectedAnchor validates a positive in-bounds UTF16 range and Swift String conversion, requires complete live reserved-link coverage and exact anchor/context. Consumer calls it before reading foregroundColor at range.location. No out-of-bounds source defect found in that sequence."
+    },
+    {
+      "topic": "Drawing and input state",
+      "sources": [
+        {
+          "path": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+          "blob": "cec971f022662829a12e991287df3cedbdc37b39"
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/Editor/PinkhaFootnoteGlyphPlacement.swift",
+          "blob": "6c8089371feb79cdb7983ab20a120583ea40a89c"
+        }
+      ],
+      "observation": "Original underline/super draw paths remain. Consumer rejects marked text and actual pending local changes, checks exact text/context and current canonical markup, and has a nested ordinal-draw guard. The reviewed helper only queries native glyph/selection geometry and draws a separate attributed ordinal; it does not assign text, attributes, selection, focus or Undo state. No concrete reentrancy crash is established by source review."
+    },
+    {
+      "topic": "Original feed authority",
+      "source": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteDisplayFeed.swift",
+      "blob": "48498fd8a2e1965cafa62ca48ff820b79effcef9",
+      "observation": "Feed validates original model/document/native owner/account/space/object/window identity, exact live reference text and serialized native marks. Refresh fences native blocks around snapshot/projection. These are the producer's identity/read-ownership checks; they do not establish a consumer input-window witness or replace a runtime permission gate."
+    }
+  ],
+  "remainingActualGate": "Original TextBlockLayoutManager.drawGlyphs invoking the consumer/feed in the mounted real App, including detach/remount and canonical publication, remains NOT_RUN. The owner's genuine R3 geometry 2 methods/8 cases does not exercise that original callback/feed path. No accepted geometry run was replayed.",
+  "sdkHandoffStatus": {
+    "story": "1221153459143127",
+    "evidence": "6dc479714824cbbacc446dfdff423b2b677c025f",
+    "latestReadThroughUTC": "2026-12-04T01:16:08.464Z",
+    "originalProducerReplyObserved": false
+  }
+}
