@@ -4,13 +4,16 @@ import Factory
 import Services
 
 enum PinkhaNativeBlockNavigationError: Error, LocalizedError {
-    case staleContext, missingBlock, changedStructure, disclosureUnavailable, rowUnavailable, timedOut
+    case staleContext, presentationChanged, missingBlock, changedStructure, disclosureUnavailable, rowUnavailable, timedOut
 
     var errorDescription: String? {
         switch self {
         case .staleContext:
             PinkhaAuthoringStrings.text("המסמך, החשבון או החלון השתנו. פתח שוב את ההפניה.",
                 "The document, account or window changed. Open the reference again.")
+        case .presentationChanged:
+            PinkhaAuthoringStrings.text("התצוגה שמעל העורך השתנתה. חזור למסמך ופתח שוב את ההפניה.",
+                "The presentation above the editor changed. Return to the document and open the reference again.")
         case .missingBlock:
             PinkhaAuthoringStrings.text("הבלוק אינו נמצא עוד במסמך הפתוח.",
                 "This block is no longer in the open document.")
@@ -37,6 +40,27 @@ enum PinkhaNativeBlockNavigation {
     /// A bounded operation's original UI identity, reusable across an earlier
     /// asynchronous anchor lookup. It grants no additional document authority.
     final class Context {
+        enum PresentationRequirement: Equatable {
+            /// A retained request awaiting its own sheet's actual dismissal.
+            /// The later action must create a fresh, stricter Context.
+            case documentOnly
+            /// Disclosure can run inside the same original sidebar presentation.
+            case unchanged
+            /// A reveal must start and finish with the editor uncovered.
+            case uncovered
+        }
+
+        private struct PresentationSnapshot: Equatable {
+            struct Edge: Equatable {
+                let presenter: ObjectIdentifier
+                let presented: ObjectIdentifier
+            }
+            let ancestors: [ObjectIdentifier]
+            let root: ObjectIdentifier?
+            let edges: [Edge]
+            let coversEditor: Bool
+        }
+
         let document: any BaseDocumentProtocol
         private weak var editor: EditorPageController?
         private weak var model: (any EditorPageViewModelProtocol)?
@@ -48,8 +72,10 @@ enum PinkhaNativeBlockNavigation {
         private let spaceID: String
         private let objectID: String
         private let windowID: String
+        private let presentation: PresentationSnapshot?
 
         init(editor: EditorPageController,
+             presentation requirement: PresentationRequirement = .unchanged,
              accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage()) throws {
             guard let model = editor.viewModel, let window = editor.viewIfLoaded?.window,
                   let windowID = window.windowScene?.session.persistentIdentifier,
@@ -62,6 +88,16 @@ enum PinkhaNativeBlockNavigation {
             ownerID = model.pinkhaOriginalWriteOwner.map(ObjectIdentifier.init)
             self.accountStorage = accountStorage; accountID = accountStorage.usersId
             spaceID = document.spaceId; objectID = document.objectId; self.windowID = windowID
+            switch requirement {
+            case .documentOnly:
+                presentation = nil
+            case .unchanged, .uncovered:
+                let snapshot = try Self.presentationSnapshot(editor: editor, window: window)
+                guard requirement != .uncovered || !snapshot.coversEditor else {
+                    throw PinkhaNativeBlockNavigationError.presentationChanged
+                }
+                presentation = snapshot
+            }
             _ = try validate()
         }
 
@@ -82,7 +118,57 @@ enum PinkhaNativeBlockNavigation {
                 guard let owner else { throw PinkhaNativeBlockNavigationError.staleContext }
                 try owner.validateDocument(document)
             }
+            // The original Inspector reserves presentation before UIKit has a
+            // presented controller. Observe that same session on every wake.
+            if let session = model.torahSession, session.presentationHost == .editor,
+               session.selection != nil || session.isSearchPresented || session.isInspectorPending {
+                throw PinkhaNativeBlockNavigationError.presentationChanged
+            }
+            if let presentation,
+               try Self.presentationSnapshot(editor: editor, window: window) != presentation {
+                throw PinkhaNativeBlockNavigationError.presentationChanged
+            }
             return editor
+        }
+
+        /// Capture real UIKit containment and presentation edges. A controller
+        /// presenting the editor's own container is not covering the editor;
+        /// any other presented controller is. No navigator or registry is added.
+        private static func presentationSnapshot(editor: EditorPageController,
+                                                 window: UIWindow) throws -> PresentationSnapshot {
+            var ancestors: [UIViewController] = []
+            var ancestorIDs = Set<ObjectIdentifier>()
+            var current: UIViewController? = editor
+            while let controller = current {
+                guard ancestors.count < 128, ancestorIDs.insert(ObjectIdentifier(controller)).inserted,
+                      !controller.isBeingDismissed, !controller.isBeingPresented else {
+                    throw PinkhaNativeBlockNavigationError.presentationChanged
+                }
+                ancestors.append(controller)
+                current = controller.parent
+            }
+            var seeds = ancestors
+            if let root = window.rootViewController, !ancestorIDs.contains(ObjectIdentifier(root)) {
+                seeds.append(root)
+            }
+            var visited = Set<ObjectIdentifier>()
+            var edges: [PresentationSnapshot.Edge] = []
+            var coversEditor = false
+            for seed in seeds {
+                var presenter: UIViewController? = seed
+                while let controller = presenter, visited.insert(ObjectIdentifier(controller)).inserted {
+                    guard visited.count <= 256, !controller.isBeingDismissed, !controller.isBeingPresented else {
+                        throw PinkhaNativeBlockNavigationError.presentationChanged
+                    }
+                    guard let presented = controller.presentedViewController else { break }
+                    edges.append(.init(presenter: ObjectIdentifier(controller), presented: ObjectIdentifier(presented)))
+                    if !ancestorIDs.contains(ObjectIdentifier(presented)) { coversEditor = true }
+                    presenter = presented
+                }
+            }
+            return .init(ancestors: ancestors.map(ObjectIdentifier.init),
+                         root: window.rootViewController.map(ObjectIdentifier.init),
+                         edges: edges, coversEditor: coversEditor)
         }
 
         func validate(path: [String]) throws {
@@ -106,7 +192,7 @@ enum PinkhaNativeBlockNavigation {
     }
 
     static func reveal(blockID: String, from editor: EditorPageController) async throws {
-        let context = try Context(editor: editor)
+        let context = try Context(editor: editor, presentation: .uncovered)
         let deadline = ContinuousClock().now.advanced(by: .seconds(3))
         let path = try nativePath(blockID: blockID, context: context)
         try await expandAncestors(path: path, context: context, deadline: deadline)

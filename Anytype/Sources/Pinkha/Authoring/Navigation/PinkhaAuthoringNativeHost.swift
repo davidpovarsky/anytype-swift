@@ -246,7 +246,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
         do {
             let request = NavigationRequest(blockID: blockID, expanded: expanded, epoch: navigationEpoch,
-                context: try PinkhaNativeBlockNavigation.Context(editor: editor))
+                context: try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly))
             if overlayPresented, expanded == nil {
                 pendingNavigation = request
                 hideSidebar()

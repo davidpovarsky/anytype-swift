@@ -147,6 +147,34 @@ final class PinkhaReferenceRecognitionTests: XCTestCase {
         XCTAssertNil(PinkhaReferenceRecognitionService.exactRange(text: "😀abc", citation: "abc", start: -1, end: 3))
     }
 
+    func testReturnedCitationMustMatchExactUnicodeBytesForBothOffsetEncodings() throws {
+        // Canonical equality must not accept a service-normalized citation as
+        // the exact original run. Hebrew presentation forms also differ in length.
+        let pairs = [("\u{00e9}", "e\u{0301}"), ("\u{fb2a}", "\u{05e9}\u{05c1}")]
+        for (composed, decomposed) in pairs {
+            XCTAssertEqual(composed, decomposed)
+            XCTAssertNotEqual(composed.utf16.count, decomposed.utf16.count)
+            for (original, normalized) in [(composed, decomposed), (decomposed, composed)] {
+                let prefix = "📖 "
+                let text = prefix + original
+                let expected = NSRange(location: prefix.utf16.count, length: original.utf16.count)
+                let offsets = [
+                    (prefix.unicodeScalars.count, text.unicodeScalars.count),
+                    (prefix.utf16.count, text.utf16.count)
+                ]
+                for (start, end) in offsets {
+                    XCTAssertEqual(PinkhaReferenceRecognitionService.exactRange(text: text,
+                        citation: original, start: start, end: end), expected)
+                    XCTAssertNil(PinkhaReferenceRecognitionService.exactRange(text: text,
+                        citation: normalized, start: start, end: end))
+                    XCTAssertThrowsError(try PinkhaReferenceRecognitionService.decode(
+                        response(citation: normalized, start: start, end: end, refs: ["Genesis 1:1"]),
+                        selectedText: text))
+                }
+            }
+        }
+    }
+
     func testLateCancellationCannotReturnOrCacheResult() async throws {
         let transport = RecordingRecognitionTransport(replies: [(202, ["task_id": "t-2"])] )
         let value = selection("Genesis 1:1")
