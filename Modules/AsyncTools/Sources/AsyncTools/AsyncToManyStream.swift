@@ -69,12 +69,16 @@ public final class AsyncToManyStream<T>: AsyncSequence, @unchecked Sendable wher
 
     public func finish() {
         lock.lock()
-        defer { lock.unlock() }
-        for continuation in continuations.values {
-            continuation.finish()
-        }
+        let finishedContinuations = Array(continuations.values)
         continuations.removeAll()
         lastValue = nil
+        lock.unlock()
+
+        // Termination removes the subscriber under the same nonrecursive lock.
+        // Detach the old subscriptions before invoking callbacks or allowing reuse.
+        for continuation in finishedContinuations {
+            continuation.finish()
+        }
     }
 
     private func removeContinuation(_ id: UUID) {

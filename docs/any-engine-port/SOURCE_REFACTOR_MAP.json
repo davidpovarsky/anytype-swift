@@ -2952,6 +2952,21 @@
       "validation": [
         "2026-12-04 source-only original renderer consumer: docs/validation/20261204-final02-footnote-display/source-proof.json. Native R1 (10/14 cases PASS,4 FAIL) and R2 (5/9 PASS,4 FAIL) are retained; R3 affected native geometry run is separate. Full original row/feed/App/UI acceptance is NOT_RUN. Preserve the original keyboard477f/disclosure/RTL and all historical source evidence."
       ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "to": "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "baselineBlob": "bc1d5c764d11503ddc68b25a5416c13db87b45e1",
+      "replacementBlob": "d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0",
+      "reason": "Retain the original Anytype multi-subscriber stream and repair reentrant termination: detach all existing continuations and clear replay while holding the original lock, release it, then finish those continuations. Original callback cleanup, public API, send/subscribe behavior and stream reuse are preserved.",
+      "sharedSources": [],
+      "validation": [
+        "2026-12-04 PINKHA-COMPLETION-PRO: original source blob bc1d5c764d11503ddc68b25a5416c13db87b45e1 independently matches repository baseline586c98bcc17dee425664224e508fc0e8df277678 and official anyproto/anytype-swift7f4faf14b1d14274564a182c223d408527ce028f.",
+        "Actual original AsyncTools native package reproduced _os_unfair_lock_recursive_abort in finish -> onTermination -> removeContinuation; owned test binary UUID902F01D3-4C18-37A6-AD6E-0FFEC78895C1 matches retained crash. Same regression file against replacement d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0 passed4 methods, exit0, no timeout.",
+        "Source-bound receipts, logs, manifests and commands are retained in docs/validation/20261204-completion-stream-termination at75576aa509c7717a5ac90316ffdc11713f907a93.13 source/test files and1067 dependency files verified unchanged after the accepted run; original dependency resolution unchanged.",
+        "The getter is unchanged. A separate instrumented TSan value control passed without reproducing a race; it does not establish general race freedom. No composed App, original editor, device, migration, cross-client or release acceptance is claimed by this source map."
+      ]
     }
   ],
   "integration": {
