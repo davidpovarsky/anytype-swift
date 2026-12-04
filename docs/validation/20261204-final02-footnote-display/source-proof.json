@@ -1,0 +1,214 @@
+{
+  "schema": "pinkha-final02-original-footnote-display-source-v1",
+  "status": "SOURCE_CHECKPOINT_NATIVE_GEOMETRY_IN_PROGRESS",
+  "sourceBase": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+  "sourceTree": "7d64dd7bca88c0d276d09e136474c33ca765740c",
+  "reporter": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+    "run": "chat-fc4fee4c0a5a4978b24d4539403a179f"
+  },
+  "upstream": {
+    "repository": "anyproto/anytype-swift",
+    "branch": "develop",
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f"
+  },
+  "protectedBaselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+  "originalSource": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "preimage": {
+        "bytes": 11836,
+        "sha256": "f3f82103699f7aa1f5f9d7234eb5265438ed6ecb3af290da09e53d411b34f5c4",
+        "gitBlob": "665b5645e418c533cf065753bbd12d82eead5b8a"
+      },
+      "postimage": {
+        "bytes": 11934,
+        "sha256": "0e07b6d84e20b5446eae5de48cd53b465f13e0697d487c54375c79cc54d1eec2",
+        "gitBlob": "de53ecf982b031bcf386273120dde9f0f5a1e730"
+      },
+      "upstreamDevelop": {
+        "bytes": 8647,
+        "sha256": "8b99882c26312df2c925cff0e38ef6dcd062e18ead2730a3fec0c2d3a516aa7f",
+        "gitBlob": "d825db1fa99d1d85385f3038df23883f51877a4a"
+      },
+      "protectedBaselineBlob": "304aaa7f19f7f05e62ffe437e53c167e5cadfe62"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "preimage": {
+        "bytes": 6816,
+        "sha256": "99458b14591dc9fc56b2b5438b356f4c1014bef0eb3704f3db40871e4779c3c9",
+        "gitBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0"
+      },
+      "postimage": {
+        "bytes": 7008,
+        "sha256": "d411e32599f633cd6555ef01763fde1684c4b7f22f4182d9061ee4c809793817",
+        "gitBlob": "08be986690bc4469e5a1e5968cfb7bfea51aa6f3"
+      },
+      "upstreamDevelop": {
+        "bytes": 5561,
+        "sha256": "1039f447e9a51451bee5fc4d3ab57d8e14251f80f3c58f453a5004edfc1c4e99",
+        "gitBlob": "4d8279bf06b9440569d15a9c0856d33b5993d147"
+      },
+      "protectedBaselineBlob": "92e7e878000fb2d6374d44239aa6eb27628fa378"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "preimage": {
+        "bytes": 25869,
+        "sha256": "2c36eaa481052829c9647b7f230f6a6d47af571361d7652e949f8abdb741c87a",
+        "gitBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f"
+      },
+      "postimage": {
+        "bytes": 26476,
+        "sha256": "88c1a472d127abb4d22d45485d66482be0a9dd0e47cebe55a695de578ed910b7",
+        "gitBlob": "91683a2b5c9d68e8e5707cbdcf16269129098b8d"
+      },
+      "upstreamDevelop": {
+        "bytes": 9797,
+        "sha256": "74e8282e1a1d807fae2bad9c25d95219d3de3501690a9e9103ef6b4639b92f10",
+        "gitBlob": "ae90a1f4a91e0204c4d11d2464113a729f9f1f12"
+      },
+      "protectedBaselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+      "preimage": {
+        "bytes": 6943,
+        "sha256": "2a592878ad740eb633b3bb363216fae42eb7b9dd8d8c58c255831d46a91b053f",
+        "gitBlob": "425360b0685a5f3cdec68e6943c7ca198cd1e62c"
+      },
+      "postimage": {
+        "bytes": 7152,
+        "sha256": "4b1e327cef338a826c623044216c11e93d6d59c205c52c10614f77b325d68688",
+        "gitBlob": "cec971f022662829a12e991287df3cedbdc37b39"
+      },
+      "upstreamDevelop": {
+        "bytes": 6943,
+        "sha256": "2a592878ad740eb633b3bb363216fae42eb7b9dd8d8c58c255831d46a91b053f",
+        "gitBlob": "425360b0685a5f3cdec68e6943c7ca198cd1e62c"
+      },
+      "protectedBaselineBlob": "425360b0685a5f3cdec68e6943c7ca198cd1e62c"
+    }
+  ],
+  "downstreamAndTests": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaFootnoteGlyphPlacementTests.swift",
+      "bytes": 13398,
+      "sha256": "b67c38fc609833a0d338acce3a064667ba5dad1f758d75954810889798c6fd87",
+      "gitBlob": "874195c703c1cfb8eb9b90285589acf7e850b7ef"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Editor/PinkhaFootnoteGlyphPlacement.swift",
+      "bytes": 5042,
+      "sha256": "ff1cf0ce09ac1aca34af4e5f9465632e737d011d4338c8c38a292ab342ad06d1",
+      "gitBlob": "6c8089371feb79cdb7983ab20a120583ea40a89c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Editor/PinkhaTextBlockFootnoteDisplay.swift",
+      "bytes": 5489,
+      "sha256": "a6d57b8093da52cc32a900e11d55e15f74c5524b6beb3d5cccfb147c5e021721",
+      "gitBlob": "d1d7d0357511fafde73b4c092c0f072aec6c0c62"
+    }
+  ],
+  "requiredProducer": {
+    "commit": "6a7db451a963d577b293fd01d892907bef3158cd",
+    "files": [
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteDisplayFeed.swift",
+        "gitBlob": "48498fd8a2e1965cafa62ca48ff820b79effcef9"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+        "gitBlob": "f90338cc111040ac2d0fafc7f16f63bea2ae0c68"
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDisplayV1.swift",
+        "gitBlob": "82a6ef3278b0ca55c0640a54e19fe70520c03904"
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDisplayV1Tests.swift",
+        "gitBlob": "9e8c48e45f00108a4413448228badac2d64b68c3"
+      }
+    ]
+  },
+  "requiredKeyboard": {
+    "commit": "2a11a244dd521d93f6d589460a33587f9bbe9305",
+    "contentViewGitBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f"
+  },
+  "controllerAttach": {
+    "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+    "preimageBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+    "hostProperty": "pinkhaAuthoringHost",
+    "rootCompositionRequired": true,
+    "preimage": {
+      "bytes": 39287,
+      "sha256": "f79a609ca163cbc4615d92e310a02a7ff51226633f52a4710aef7fbf1857039b",
+      "gitBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b"
+    },
+    "postimage": {
+      "bytes": 39390,
+      "sha256": "73c3c1ba469e5e9bd0012ab8addece5f304bf6912f6e20f8ab9cbfd512dfbf1f",
+      "gitBlob": "cb3a75b5e18f0944fa58d66873f36ec08f30b298"
+    },
+    "includedAsProductFile": false,
+    "forwardAndInverseVerified": true
+  },
+  "conservation": {
+    "fourOriginalForwardAndInverseByteExact": true,
+    "keyboardView477fPreimagePreserved": true,
+    "cursorConsumptionNotReenteredForFeedRefresh": true,
+    "originalSuperDrawAndUnderlinesPreserved": true,
+    "noTextOrAttributeWriteInConsumer": true,
+    "noOrdinalCharactersOrAttachmentsOrPersistedOffsets": true,
+    "authority": "Feed6a7 owns the only native snapshot/projection and validates actual owner/account/window. Consumer uses exact current text, configured document/block/input owner, IME and pending-edit fences plus original PinkhaSemanticAnchorUI."
+  },
+  "native": {
+    "R1": {
+      "job": "job_602d3dfeac6c",
+      "methods": 7,
+      "cases": 14,
+      "passedCases": 10,
+      "failedCases": 4,
+      "status": "FAILED",
+      "rawRoot": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence",
+      "sourceInputs": "r1-source-inputs.json"
+    },
+    "R2": {
+      "job": "job_a256fbb7a533",
+      "methods": 3,
+      "cases": 9,
+      "passedCases": 5,
+      "failedCases": 4,
+      "status": "FAILED",
+      "rawRoot": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence",
+      "sourceInputs": "r2-source-inputs.json"
+    },
+    "R3": {
+      "job": "job_5130a8cee87a",
+      "selectedMethods": [
+        "liveBidiPlacement(_:)",
+        "wrappedReferenceUsesItsFinalNativeFragment()"
+      ],
+      "expectedCases": 8,
+      "status": "RUNNING_NOT_ACCEPTED"
+    },
+    "componentScope": "Exact production placement helper with genuine UIKit TextKit1 in a real UIScene; not complete App, original row callback, feed or native document admission.",
+    "notEstablished": [
+      "Original layout-manager callback reentrancy/complete target typecheck",
+      "Mounted scoped-feed lifetime and native source publication",
+      "App screenshots/UI parity",
+      "VoiceOver and touch footnote activation",
+      "Physical device and full release acceptance"
+    ]
+  },
+  "nativeDiagnosis": [
+    "R1: UIKit zero-width end handle reports direction0 for pointed Hebrew; four failures retained.",
+    "R2: positive-width native highlight also reports direction0. At embedded bidi boundaries end handles jump outside the terminal glyph (English-in-Hebrew highlight304.3–316.7 versus handle248; Hebrew-in-English highlight63.3–75 versus handle108).",
+    "Final draft uses original layout resolved glyph bidi level with the terminal composed character positive-width highlight. Ambiguous/vertical geometry fails closed.",
+    "Production y + (origin - inset) removes observed association rounding without changing the exact expected coordinate assertion.",
+    "Test expected Hebrew/English directions and left/right side requirements are retained. The erroneous selection-rectangle-direction oracle is replaced with assertions on actual production direction plus independently observed native highlight geometry. Emoji RTL expectation is added, not relaxed.",
+    "Prior R1 source/test and R2 source/test bytes are retained in full; no failed receipt is replaced."
+  ]
+}

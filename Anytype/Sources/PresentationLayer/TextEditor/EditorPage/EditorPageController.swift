@@ -528,6 +528,7 @@ extension EditorPageController: EditorPageViewInput {
     /// Install navigation when a text block is displayed or reconfigured. This
     /// does not request focus, change selection, acquire a lease or call native.
     func configureSemanticAnchorInput(in cell: UICollectionViewCell) {
+        PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: pinkhaAuthoringHost?.footnoteDisplayFeed)
         guard let content = firstTextBlockContentView(in: cell) else { return }
         bindSemanticAnchorInput(content.textView.textView)
     }

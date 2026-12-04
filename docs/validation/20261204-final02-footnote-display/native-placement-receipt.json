@@ -1,0 +1,772 @@
+{
+  "schema": "pinkha-final02-footnote-native-placement-receipt-v1",
+  "status": "PASS_CURRENT_NATIVE_PLACEMENT_8_CASES_ONLY",
+  "checkpointCommit": "c8e19f8b9467a2ad43310447e58335ff92fe7f62",
+  "checkpointTree": "a60026cde217db77caa4c24e5382d4df8c86a295",
+  "reporter": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+    "run_id": "chat-fc4fee4c0a5a4978b24d4539403a179f"
+  },
+  "helper": {
+    "path": "Anytype/Sources/Pinkha/Editor/PinkhaFootnoteGlyphPlacement.swift",
+    "gitBlob": "6c8089371feb79cdb7983ab20a120583ea40a89c",
+    "sha256": "ff1cf0ce09ac1aca34af4e5f9465632e737d011d4338c8c38a292ab342ad06d1"
+  },
+  "test": {
+    "path": "AnyTypeTests/Pinkha/PinkhaFootnoteGlyphPlacementTests.swift",
+    "gitBlob": "874195c703c1cfb8eb9b90285589acf7e850b7ef",
+    "sha256": "b67c38fc609833a0d338acce3a064667ba5dad1f758d75954810889798c6fd87"
+  },
+  "root": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204",
+  "toolchain": {
+    "host": "host_4b47bdb65d00e49d",
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "xcodeVersion": "27.0",
+    "xcodeBuild": "27A266a",
+    "swiftVersion": "6.4",
+    "SDK": "iPhoneSimulator27.0",
+    "runtime": "iOS27.0/24A434",
+    "device": "48B7719C-518C-431F-A7EF-C0DFAF4F9927"
+  },
+  "scope": "Exact production placement file and original test methods on genuine UIKit TextKit1 in the accepted UIScene component host. No SDK, domain feed, document, authority, glyph-layout or storage stubs. This is not the original Anytype App target.",
+  "runs": [
+    {
+      "run": 1,
+      "files": [
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/result-r1.json",
+          "bytes": 1587,
+          "sha256": "e31b216faf27c569cfb5bf0898461632b817532bf296a38fdf7beb379c2938c0"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-summary-r1.json",
+          "bytes": 2594,
+          "sha256": "29befb77af51d32ef83e4c5936d6187d01030c52e6ca9d3edfcf86574f08485a"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-tests-r1.json",
+          "bytes": 12547,
+          "sha256": "f128967f3587886f46bcaf8e2a391cd0db2940c5b702f9a90e7c77f96d5c7c6d"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcodebuild-r1.log",
+          "bytes": 135793,
+          "sha256": "596c4ac9473c754d6fd333292fcb87992ad2a337b43daa1d542ae5b23185c331"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/command-r1.json",
+          "bytes": 748,
+          "sha256": "ee32a1d8178000b70f7a637f2f960de60a2e0aa93471eb27164fe5f706c8f72a"
+        }
+      ],
+      "result": {
+        "status": "EXECUTED_COMPONENT_ONLY",
+        "startedAt": 1796345510.2520719,
+        "finishedAt": 1796345631.2640269,
+        "exitCode": 65,
+        "timedOut": false,
+        "sourceInputsUnchanged": true,
+        "sources": [
+          {
+            "path": "Sources/PinkhaFootnoteGlyphPlacement.swift",
+            "bytes": 4397,
+            "sha256": "08808454404e22a5bc78c8d6a5a44e840f55826238acd09fbae4f1cdcacbec4d",
+            "unchanged": true
+          },
+          {
+            "path": "Tests/PinkhaFootnoteGlyphPlacementTests.swift",
+            "bytes": 12773,
+            "sha256": "5175ccd05be5916beeee1685f1215945648ff5eb5c95c0f13d3a2157b2051cdd",
+            "unchanged": true
+          },
+          {
+            "path": "Sources/NativeNavigationComponentHost.swift",
+            "bytes": 1121,
+            "sha256": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+            "unchanged": true
+          },
+          {
+            "path": "HostInfo.plist",
+            "bytes": 1425,
+            "sha256": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+            "unchanged": true
+          },
+          {
+            "path": "project.yml",
+            "bytes": 1263,
+            "sha256": "fd9a5bda148a6db2eedbd1c656d2ec9dd82937c0e729425af36ade1f6d355717",
+            "unchanged": true
+          }
+        ],
+        "shutdown": {
+          "exitCode": 149,
+          "stdout": "",
+          "stderr": "An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):\nUnable to shutdown device in current state: Shutdown\n"
+        },
+        "scope": "Actual production placement file and unchanged new tests in a genuine UIKit scene host; not original App, feed, or document owner acceptance.",
+        "fullAppFeedAcceptance": "NOT_RUN"
+      },
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+              "deviceName": "Pinkha-Final02-Navigation-302960f9-Mac1",
+              "modelName": "iPhone 18 Pro",
+              "osBuildNumber": "24A434",
+              "osVersion": "27.0",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 4,
+            "passedTests": 10,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "FootnoteGlyphPlacement · Built with macOS 27.0",
+        "expectedFailures": 0,
+        "failedTests": 2,
+        "finishTime": 1796345626.302,
+        "passedTests": 5,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796345512.107,
+        "statistics": [
+          {
+            "subtitle": "9 test runs",
+            "title": "2 tests ran with dynamic parameters"
+          }
+        ],
+        "testFailures": [
+          {
+            "failureText": "Expectation failed: edge.rtl == expected\nedge.rtl → false\nexpected → true",
+            "targetName": "FootnoteGlyphTests",
+            "testIdentifier": 1,
+            "testIdentifierString": "PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+            "testIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+            "testName": "liveBidiPlacement(_:)"
+          },
+          {
+            "failureText": "Expectation failed: value.rect.minY == edge.rect.minY\nvalue.rect.minY → 59.66666666666666\nedge.rect.minY → 59.666666666666664",
+            "targetName": "FootnoteGlyphTests",
+            "testIdentifier": 2,
+            "testIdentifierString": "PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+            "testIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+            "testName": "wrappedReferenceUsesItsFinalNativeFragment()"
+          }
+        ],
+        "title": "Test - FootnoteGlyphPlacement",
+        "topInsights": [
+          {
+            "category": "Common Failures",
+            "impact": "50% of failures",
+            "text": "3 runs of 1 test failed with Expectation failed: edge.rtl == expected"
+          },
+          {
+            "category": "Longest Test Runs",
+            "impact": "49% of duration",
+            "text": "1 longest test run with outlier durations exceeding 0.84s (three standard deviations)"
+          }
+        ],
+        "totalTestCount": 7
+      },
+      "command": [
+        "/usr/bin/xcodebuild",
+        "test",
+        "-project",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/PinkhaFootnoteGlyphComponent.xcodeproj",
+        "-scheme",
+        "FootnoteGlyphPlacement",
+        "-destination",
+        "platform=iOS Simulator,id=48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+        "-destination-timeout",
+        "60",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/derived",
+        "-resultBundlePath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/FootnoteGlyph-r1.xcresult",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "1",
+        "-disableAutomaticPackageResolution",
+        "CODE_SIGNING_ALLOWED=NO",
+        "OTHER_SWIFT_FLAGS=-j1"
+      ],
+      "passedLeafRecords": [
+        {
+          "name": "Adjacent Hebrew to English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=41646a6163656e742048656272657720746f20456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "Emoji UTF16",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456d6f6a69205554463136",
+          "result": "Passed"
+        },
+        {
+          "name": "English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "English in Hebrew",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c69736820696e20486562726577",
+          "result": "Passed"
+        },
+        {
+          "name": "nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "result": "Passed"
+        },
+        {
+          "name": "UIContentSizeCategory(rawValue: \"UICTContentSizeCategoryAccessibilityXXXL\")",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/ordinalUsesCurrentNativeFont(_:)?args=65e7caeef50cb131dcc65d610b047c991641aa923f71d032792537c3a03fbb29",
+          "result": "Passed"
+        },
+        {
+          "name": "UIContentSizeCategory(rawValue: \"UICTContentSizeCategoryL\")",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/ordinalUsesCurrentNativeFont(_:)?args=c40c85e6b87cdca0a9893c167c806a6194420b1aad26dd2f8785ef3f64c5147c",
+          "result": "Passed"
+        },
+        {
+          "name": "invalidUTF16AndUnpaintedReferenceProduceNoOrdinal()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/invalidUTF16AndUnpaintedReferenceProduceNoOrdinal()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/invalidUTF16AndUnpaintedReferenceProduceNoOrdinal()",
+          "result": "Passed"
+        },
+        {
+          "name": "actualMarkedInputSuppressesTheAdornment()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/actualMarkedInputSuppressesTheAdornment()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/actualMarkedInputSuppressesTheAdornment()",
+          "result": "Passed"
+        },
+        {
+          "name": "drawingPreservesNativeUndoRedoAndSelection()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/drawingPreservesNativeUndoRedoAndSelection()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/drawingPreservesNativeUndoRedoAndSelection()",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "files": [
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/result-r2.json",
+          "bytes": 1776,
+          "sha256": "38982ef1a4fbc49785ef16a260e9fd780accec7af5e587377358cfb1105da249"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-summary-r2.json",
+          "bytes": 1800,
+          "sha256": "73448db9ecd66569011e65344082a080eb6180daeaaaa690972e46b8206223fd"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-tests-r2.json",
+          "bytes": 10516,
+          "sha256": "0c687e1bfde59a45684e4ef5ac27f23a38596dad4a8e7b0cf54615935be80c61"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcodebuild-r2.log",
+          "bytes": 78572,
+          "sha256": "ba75866c63916d9465b0ebc9acd129afc8858c7edb1e5788eba98ad52ddcee78"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/command-r2.json",
+          "bytes": 1001,
+          "sha256": "fecd9f704b3e6bdaf41cfd79951cf757cf31c74467c070487488cc80cf629db2"
+        }
+      ],
+      "result": {
+        "status": "EXECUTED_COMPONENT_ONLY",
+        "startedAt": 1796346080.302171,
+        "finishedAt": 1796346328.4934678,
+        "exitCode": 65,
+        "timedOut": false,
+        "selectedMethods": [
+          "liveBidiPlacement(_:)",
+          "wrappedReferenceUsesItsFinalNativeFragment()",
+          "nativeInsetsAndDrawOriginAreAppliedOnce()"
+        ],
+        "sourceInputsUnchanged": true,
+        "sources": [
+          {
+            "path": "Sources/PinkhaFootnoteGlyphPlacement.swift",
+            "bytes": 4917,
+            "sha256": "0f16a4451fe13b51b85b783d1c43fee2870a9fe9948231ab787cb7cae63a10e6",
+            "unchanged": true
+          },
+          {
+            "path": "Tests/PinkhaFootnoteGlyphPlacementTests.swift",
+            "bytes": 13308,
+            "sha256": "558648ed0e2741290880ebd1917c446dc19f811ea30da93bf7861f286e9d56b8",
+            "unchanged": true
+          },
+          {
+            "path": "Sources/NativeNavigationComponentHost.swift",
+            "bytes": 1121,
+            "sha256": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+            "unchanged": true
+          },
+          {
+            "path": "HostInfo.plist",
+            "bytes": 1425,
+            "sha256": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+            "unchanged": true
+          },
+          {
+            "path": "project.yml",
+            "bytes": 1263,
+            "sha256": "fd9a5bda148a6db2eedbd1c656d2ec9dd82937c0e729425af36ade1f6d355717",
+            "unchanged": true
+          }
+        ],
+        "shutdown": {
+          "exitCode": 149,
+          "stdout": "",
+          "stderr": "An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):\nUnable to shutdown device in current state: Shutdown\n"
+        },
+        "scope": "Actual production placement file and unchanged new tests in a genuine UIKit scene host; not original App, feed, or document owner acceptance.",
+        "fullAppFeedAcceptance": "NOT_RUN",
+        "priorFailuresRetained": true
+      },
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+              "deviceName": "Pinkha-Final02-Navigation-302960f9-Mac1",
+              "modelName": "iPhone 18 Pro",
+              "osBuildNumber": "24A434",
+              "osVersion": "27.0",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 4,
+            "passedTests": 5,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "FootnoteGlyphPlacement · Built with macOS 27.0",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1796346324.094,
+        "passedTests": 2,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796346082.608,
+        "statistics": [
+          {
+            "subtitle": "7 test runs",
+            "title": "1 test ran with dynamic parameters"
+          }
+        ],
+        "testFailures": [
+          {
+            "failureText": "Expectation failed: edge.rtl == expected\nedge.rtl → false\nexpected → true",
+            "targetName": "FootnoteGlyphTests",
+            "testIdentifier": 1,
+            "testIdentifierString": "PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+            "testIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+            "testName": "liveBidiPlacement(_:)"
+          }
+        ],
+        "title": "Test - FootnoteGlyphPlacement",
+        "topInsights": [
+          {
+            "category": "Common Failures",
+            "impact": "100% of failures",
+            "text": "3 runs of 1 test failed with Expectation failed: edge.rtl == expected"
+          }
+        ],
+        "totalTestCount": 3
+      },
+      "command": [
+        "/usr/bin/xcodebuild",
+        "test",
+        "-project",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/PinkhaFootnoteGlyphComponent.xcodeproj",
+        "-scheme",
+        "FootnoteGlyphPlacement",
+        "-destination",
+        "platform=iOS Simulator,id=48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+        "-destination-timeout",
+        "60",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/derived",
+        "-resultBundlePath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/FootnoteGlyph-r2.xcresult",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/nativeInsetsAndDrawOriginAreAppliedOnce()",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "1",
+        "-disableAutomaticPackageResolution",
+        "CODE_SIGNING_ALLOWED=NO",
+        "OTHER_SWIFT_FLAGS=-j1"
+      ],
+      "passedLeafRecords": [
+        {
+          "name": "Adjacent Hebrew to English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=41646a6163656e742048656272657720746f20456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "English in Hebrew",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c69736820696e20486562726577",
+          "result": "Passed"
+        },
+        {
+          "name": "wrappedReferenceUsesItsFinalNativeFragment()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+          "result": "Passed"
+        },
+        {
+          "name": "nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/nativeInsetsAndDrawOriginAreAppliedOnce()",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "files": [
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/result-r3.json",
+          "bytes": 1725,
+          "sha256": "1c634bfa20df9d905c8246d3ff092960bb795797cfd0eb84ed87e4c935c12041"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-summary-r3.json",
+          "bytes": 1149,
+          "sha256": "d2be9518ef5461f43bb00d4de6a956620ac8efca767f76bd2a03df54fb7b573f"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcresult-tests-r3.json",
+          "bytes": 6044,
+          "sha256": "89ea57e61d8c233040182727710599bca1633b04fcadb2f5430a8cab6baed110"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/xcodebuild-r3.log",
+          "bytes": 77224,
+          "sha256": "1f152f9d7c05119100011f622862285e8a67972559f4cc5952ee9c7afb0de2f8"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/command-r3.json",
+          "bytes": 887,
+          "sha256": "94a63ad36badbbd1bfb4cdd5bdb2ddffddec56199450cd3df91db5eebe013bb6"
+        }
+      ],
+      "result": {
+        "status": "EXECUTED_COMPONENT_ONLY",
+        "startedAt": 1796346541.335095,
+        "finishedAt": 1796346580.566994,
+        "exitCode": 0,
+        "timedOut": false,
+        "selectedMethods": [
+          "liveBidiPlacement(_:)",
+          "wrappedReferenceUsesItsFinalNativeFragment()"
+        ],
+        "sourceInputsUnchanged": true,
+        "sources": [
+          {
+            "path": "Sources/PinkhaFootnoteGlyphPlacement.swift",
+            "bytes": 5042,
+            "sha256": "ff1cf0ce09ac1aca34af4e5f9465632e737d011d4338c8c38a292ab342ad06d1",
+            "unchanged": true
+          },
+          {
+            "path": "Tests/PinkhaFootnoteGlyphPlacementTests.swift",
+            "bytes": 13398,
+            "sha256": "b67c38fc609833a0d338acce3a064667ba5dad1f758d75954810889798c6fd87",
+            "unchanged": true
+          },
+          {
+            "path": "Sources/NativeNavigationComponentHost.swift",
+            "bytes": 1121,
+            "sha256": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+            "unchanged": true
+          },
+          {
+            "path": "HostInfo.plist",
+            "bytes": 1425,
+            "sha256": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+            "unchanged": true
+          },
+          {
+            "path": "project.yml",
+            "bytes": 1263,
+            "sha256": "fd9a5bda148a6db2eedbd1c656d2ec9dd82937c0e729425af36ade1f6d355717",
+            "unchanged": true
+          }
+        ],
+        "shutdown": {
+          "exitCode": 149,
+          "stdout": "",
+          "stderr": "An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):\nUnable to shutdown device in current state: Shutdown\n"
+        },
+        "scope": "Actual production placement file and unchanged new tests in a genuine UIKit scene host; not original App, feed, or document owner acceptance.",
+        "fullAppFeedAcceptance": "NOT_RUN",
+        "priorFailuresRetained": true
+      },
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+              "deviceName": "Pinkha-Final02-Navigation-302960f9-Mac1",
+              "modelName": "iPhone 18 Pro",
+              "osBuildNumber": "24A434",
+              "osVersion": "27.0",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 8,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "FootnoteGlyphPlacement · Built with macOS 27.0",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796346576.852,
+        "passedTests": 2,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796346542.896,
+        "statistics": [
+          {
+            "subtitle": "7 test runs",
+            "title": "1 test ran with dynamic parameters"
+          }
+        ],
+        "testFailures": [],
+        "title": "Test - FootnoteGlyphPlacement",
+        "topInsights": [],
+        "totalTestCount": 2
+      },
+      "command": [
+        "/usr/bin/xcodebuild",
+        "test",
+        "-project",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/PinkhaFootnoteGlyphComponent.xcodeproj",
+        "-scheme",
+        "FootnoteGlyphPlacement",
+        "-destination",
+        "platform=iOS Simulator,id=48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+        "-destination-timeout",
+        "60",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/derived",
+        "-resultBundlePath",
+        "/Users/m1/builds/pinkha-final02-footnote-glyph-20261204/evidence/FootnoteGlyph-r3.xcresult",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)",
+        "-only-testing:FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "1",
+        "-disableAutomaticPackageResolution",
+        "CODE_SIGNING_ALLOWED=NO",
+        "OTHER_SWIFT_FLAGS=-j1"
+      ],
+      "passedLeafRecords": [
+        {
+          "name": "Adjacent English to Hebrew",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=41646a6163656e7420456e676c69736820746f20486562726577",
+          "result": "Passed"
+        },
+        {
+          "name": "Adjacent Hebrew to English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=41646a6163656e742048656272657720746f20456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "Emoji UTF16",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456d6f6a69205554463136",
+          "result": "Passed"
+        },
+        {
+          "name": "English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "English in Hebrew",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=456e676c69736820696e20486562726577",
+          "result": "Passed"
+        },
+        {
+          "name": "Hebrew in English",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=48656272657720696e20456e676c697368",
+          "result": "Passed"
+        },
+        {
+          "name": "Pointed Hebrew",
+          "nodeIdentifier": null,
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/liveBidiPlacement(_:)?args=506f696e74656420486562726577",
+          "result": "Passed"
+        },
+        {
+          "name": "wrappedReferenceUsesItsFinalNativeFragment()",
+          "nodeIdentifier": "PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+          "nodeIdentifierURL": "test://com.apple.xcode/PinkhaFootnoteGlyphComponent/FootnoteGlyphTests/PinkhaFootnoteGlyphPlacementTests/wrappedReferenceUsesItsFinalNativeFragment()",
+          "result": "Passed"
+        }
+      ]
+    }
+  ],
+  "R3": {
+    "jobID": "job_5130a8cee87a",
+    "methods": 2,
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "sourceAndTestUnchangedAfterRun": true
+  },
+  "priorFailures": {
+    "R1": {
+      "jobID": "job_602d3dfeac6c",
+      "methods": 7,
+      "cases": 14,
+      "passed": 10,
+      "failed": 4
+    },
+    "R2": {
+      "jobID": "job_a256fbb7a533",
+      "methods": 3,
+      "cases": 9,
+      "passed": 5,
+      "failed": 4
+    },
+    "retainedOriginalInputs": [
+      "r1-source-inputs.json",
+      "r2-source-inputs.json"
+    ],
+    "retainedRawLogsAndXcresults": true
+  },
+  "retainedEarlierControls": {
+    "run": "R1",
+    "cases": 6,
+    "methods": [
+      "nativeInsetsAndDrawOriginAreAppliedOnce()",
+      "ordinalUsesCurrentNativeFont(_:) [2 cases]",
+      "invalidUTF16AndUnpaintedReferenceProduceNoOrdinal()",
+      "actualMarkedInputSuppressesTheAdornment()",
+      "drawingPreservesNativeUndoRedoAndSelection()"
+    ],
+    "qualification": "These are prior-source observations, not a claim that all 14 cases ran on the final helper. R2 also reran and passed the coordinate-insets control. No unnecessary unaffected rerun was made."
+  },
+  "diagnosis": {
+    "nativeObservations": [
+      {
+        "case": "English in Hebrew",
+        "terminalHighlightX": [
+          304.3333333333333,
+          316.66666666666663
+        ],
+        "endHandleX": 248,
+        "reportedSelectionDirection": 0,
+        "productionDirection": "LTR",
+        "ordinalMinX": 317.76666666666665
+      },
+      {
+        "case": "Hebrew in English",
+        "terminalHighlightX": [
+          63.333333333333336,
+          75
+        ],
+        "endHandleX": 108,
+        "reportedSelectionDirection": 0,
+        "productionDirection": "RTL",
+        "ordinalMinX": 54.041341145833336
+      },
+      {
+        "case": "Pointed Hebrew",
+        "terminalHighlightX": [
+          272,
+          283.6666666666667
+        ],
+        "endHandleX": 272.3333333333333,
+        "reportedSelectionDirection": 0,
+        "productionDirection": "RTL",
+        "ordinalMinX": 262.7080078125
+      }
+    ],
+    "observationSource": "R3 xcodebuild-r3.log FOOTNOTE_GLYPH_RECTS and FOOTNOTE_GLYPH_NATIVE records, retained at the file path and hash listed in runs.",
+    "oracleCorrection": "Native selection-rectangle writingDirection is zero even for Hebrew; zero-width end handles can use the other run's affinity. Final production uses actual resolved TextKit glyph bidi level for the terminal composed character and the sole positive-width native highlight. Tests retain explicit expected Hebrew/English sides and add an explicit RTL emoji expectation; no tolerance was widened.",
+    "coordinateCorrection": "Preserve the existing exact-coordinate assertion; compute y + (origin - inset) to avoid observed associativity rounding.",
+    "oldFailuresNotOverwritten": true
+  },
+  "lifecycleChild": {
+    "path": "Anytype/Sources/Pinkha/Editor/PinkhaTextBlockFootnoteDisplay.swift",
+    "preimage": "d1d7d0357511fafde73b4c092c0f072aec6c0c62",
+    "postimage": "b08b4d7a27696aae2ee032d01ebebaaeee769381",
+    "sha256": "75ba06536fd0b3d5e0a16155b5e7ff6bbceaf54e48fcfda821432af2c8c2d826",
+    "change": "Detach rotates bindingID and clears the weak feed before subscription/draw-callback removal. Resume needs an explicit current native-host bind.",
+    "validation": "Source review only; no lifecycle or feed runtime PASS inferred from geometry tests."
+  },
+  "layoutSafety": {
+    "inspection": "Consumer reuses the existing original layout manager and super.drawGlyphs. Its placement function does not assign text/attributes/selection, add a text container, select another layout engine, invalidate layout, call ensureLayout, or fetch native data. It reads existing layout glyph/bidi and UIKit selection geometry. Reentrancy guard rejects nested adornment draws.",
+    "notEstablished": "UIKit may internally ensure glyph/layout geometry during a read. This component does not execute the complete original TextBlockLayoutManager + live feed callback; absence of internal reentrancy/layout loops in that path is not claimed."
+  },
+  "outstanding": [
+    "Complete original App target typecheck and original draw callback runtime",
+    "Scoped live feed mount/reuse/retirement and canonical anchor integration",
+    "Native document writer/read-admission and cold reopen acceptance",
+    "VoiceOver/touch activation, app screenshots/UI parity, physical device and release acceptance"
+  ],
+  "resourceHandoff": {
+    "ownedSimulator": "Shutdown",
+    "nativeJobClosed": true,
+    "unrelatedDevicesAndAppsUntouched": true,
+    "noFurtherRunScheduled": true
+  }
+}

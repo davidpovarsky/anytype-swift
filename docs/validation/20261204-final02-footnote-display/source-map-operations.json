@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-source-map-append-operations-v1",
+  "baseCommit": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+  "sourceMapPath": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+  "expectedSourceMapBlob": "ba62813698c8e0162e5b2c6febd2122b1c44256b",
+  "baseRowCount": 165,
+  "operations": [
+    {
+      "operation": "append-history-and-update-replacement",
+      "selector": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+        "baselineBlob": "304aaa7f19f7f05e62ffe437e53c167e5cadfe62"
+      },
+      "expectedReplacementBlob": "665b5645e418c533cf065753bbd12d82eead5b8a",
+      "expectedCanonicalRowSHA256": "5be78de5890d7aa7159ada1c26586125f54f1b4ef283b346961f16c54aa19710",
+      "replacementBlob": "de53ecf982b031bcf386273120dde9f0f5a1e730",
+      "appendReason": "FINAL02 inline footnotes: retain the original native text/layout and consume the one scoped FINAL04 display feed without text, markup, focus, cursor or glyph-advance mutation.",
+      "appendValidation": [
+        "2026-12-04 source-only original renderer consumer: docs/validation/20261204-final02-footnote-display/source-proof.json. Native R1 (10/14 cases PASS,4 FAIL) and R2 (5/9 PASS,4 FAIL) are retained; R3 affected native geometry run is separate. Full original row/feed/App/UI acceptance is NOT_RUN. Preserve the original keyboard477f/disclosure/RTL and all historical source evidence."
+      ]
+    },
+    {
+      "operation": "append-history-and-update-replacement",
+      "selector": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+        "baselineBlob": "92e7e878000fb2d6374d44239aa6eb27628fa378"
+      },
+      "expectedReplacementBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+      "expectedCanonicalRowSHA256": "e376bb26ebf83703a8985feffbfa9701714bf6fcb3b4d9c15f09c8b5b2e3eb90",
+      "replacementBlob": "08be986690bc4469e5a1e5968cfb7bfea51aa6f3",
+      "appendReason": "FINAL02 inline footnotes: retain the original native text/layout and consume the one scoped FINAL04 display feed without text, markup, focus, cursor or glyph-advance mutation.",
+      "appendValidation": [
+        "2026-12-04 source-only original renderer consumer: docs/validation/20261204-final02-footnote-display/source-proof.json. Native R1 (10/14 cases PASS,4 FAIL) and R2 (5/9 PASS,4 FAIL) are retained; R3 affected native geometry run is separate. Full original row/feed/App/UI acceptance is NOT_RUN. Preserve the original keyboard477f/disclosure/RTL and all historical source evidence."
+      ]
+    },
+    {
+      "operation": "append-history-and-update-replacement",
+      "selector": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2"
+      },
+      "expectedReplacementBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f",
+      "expectedCanonicalRowSHA256": "2ab434d1ea1c1fd43099d8bf6ee6adda83fad19516c01ae3e3315777b97d4626",
+      "replacementBlob": "91683a2b5c9d68e8e5707cbdcf16269129098b8d",
+      "appendReason": "FINAL02 inline footnotes: retain the original native text/layout and consume the one scoped FINAL04 display feed without text, markup, focus, cursor or glyph-advance mutation.",
+      "appendValidation": [
+        "2026-12-04 source-only original renderer consumer: docs/validation/20261204-final02-footnote-display/source-proof.json. Native R1 (10/14 cases PASS,4 FAIL) and R2 (5/9 PASS,4 FAIL) are retained; R3 affected native geometry run is separate. Full original row/feed/App/UI acceptance is NOT_RUN. Preserve the original keyboard477f/disclosure/RTL and all historical source evidence."
+      ]
+    },
+    {
+      "operation": "append-new-row",
+      "mustNotAlreadyContain": {
+        "from": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+        "to": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift"
+      },
+      "row": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+        "to": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+        "baselineBlob": "425360b0685a5f3cdec68e6943c7ca198cd1e62c",
+        "replacementBlob": "cec971f022662829a12e991287df3cedbdc37b39",
+        "reason": "FINAL02 inline footnotes: retain the original native text/layout and consume the one scoped FINAL04 display feed without text, markup, focus, cursor or glyph-advance mutation.",
+        "validation": [
+          "2026-12-04 source-only original renderer consumer: docs/validation/20261204-final02-footnote-display/source-proof.json. Native R1 (10/14 cases PASS,4 FAIL) and R2 (5/9 PASS,4 FAIL) are retained; R3 affected native geometry run is separate. Full original row/feed/App/UI acceptance is NOT_RUN. Preserve the original keyboard477f/disclosure/RTL and all historical source evidence."
+        ]
+      }
+    }
+  ],
+  "rules": [
+    "Preserve all earlier fields, sharedSources and validations.",
+    "Apply against current exact row preimages; compose a newer row rather than overwrite it.",
+    "Controller postimage/row is composed by root after current Host/UI07 hooks, not replaced by eb3."
+  ]
+}

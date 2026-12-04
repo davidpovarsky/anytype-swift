@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-final02-paired-original-renderer-intake-v1",
+  "baseCommit": "b9b343dd56fd8522b472a132fb834459a4f7098f",
+  "baseTree": "d00546c737b1a25f3e3be515cf2f5fedce057c2c",
+  "donorCommit": "a41db7133ffb035e28fbf76fe569f8e3313c0825",
+  "donorTree": "753cafb9fd3276cd87fae3e27e549aa2c0dc9bb8",
+  "originalSourcePreimages": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "preimage": "665b5645e418c533cf065753bbd12d82eead5b8a",
+      "postimage": "de53ecf982b031bcf386273120dde9f0f5a1e730"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "preimage": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+      "postimage": "08be986690bc4469e5a1e5968cfb7bfea51aa6f3"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "preimage": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f",
+      "postimage": "91683a2b5c9d68e8e5707cbdcf16269129098b8d"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+      "preimage": "425360b0685a5f3cdec68e6943c7ca198cd1e62c",
+      "postimage": "cec971f022662829a12e991287df3cedbdc37b39"
+    }
+  ],
+  "producer": {
+    "sourceCommit": "22b259682ac3f1c7e6af8c31cd205332b5f574df",
+    "feed": "f2da4699478b3ab14d4ed539c850ad2ce50cfd5d",
+    "nativeHost": "f90338cc111040ac2d0fafc7f16f63bea2ae0c68",
+    "contract": "82a6ef3278b0ca55c0640a54e19fe70520c03904"
+  },
+  "controller": {
+    "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+    "before": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+    "after": "cb3a75b5e18f0944fa58d66873f36ec08f30b298",
+    "oneLineInverseRestoresAllBytes": true
+  },
+  "lifecycle": {
+    "before": "d1d7d0357511fafde73b4c092c0f072aec6c0c62",
+    "after": "b08b4d7a27696aae2ee032d01ebebaaeee769381",
+    "review": "Detach clears feed and rotates binding before cancellation; same-window configuration/rebinding paths stay original. This closes a source-level stale remount path; no runtime cross-window reproduction is claimed."
+  },
+  "map": {
+    "before": "649e06deddbed1f4caf179e41c98fed91c6befea",
+    "priorRows": 166,
+    "rows": 167,
+    "changedExistingRows": [
+      {
+        "index": 53,
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift"
+      },
+      {
+        "index": 50,
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift"
+      },
+      {
+        "index": 52,
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift"
+      },
+      {
+        "index": 54,
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift"
+      },
+      {
+        "index": 42,
+        "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift"
+      }
+    ],
+    "unrelatedExistingRowsRetainedExactly": 161,
+    "homeRowRetainedExactly": true,
+    "historicalFieldsRetained": true
+  },
+  "register": {
+    "before": "d7bc15f1d2f4c6f68d473d33aa3deec70e976fdc",
+    "originalBytesRetainedAsPrefix": true
+  },
+  "sourceReview": "Original TextKit1 manager is constructed by TextViewWithPlaceholder; display reads existing glyph/selection geometry and canonical link markup, without text/selection/glyph-advance writes. Bound context, input identity, pending-edit/IME, exact text/native marks and existing producer lease fences remain.",
+  "native": {
+    "R3": "2 methods / 8 cases PASS, unchanged production helper6c808 and tests874195",
+    "receiptBlob": "905fbc29c5c5549bbb8cd1354723defaa9c746b1",
+    "retainedFailures": "R1 10/14 PASS +4 failures; R2 5/9 PASS +4 failures; source-specific controls not promoted to full current14",
+    "fullApp": "NOT_RUN",
+    "feedCellCallback": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "admission": "Source integration only. Existing SDK SQLite owner gate and full original App/native acceptance remain open."
+}
