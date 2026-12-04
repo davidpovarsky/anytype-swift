@@ -84,7 +84,7 @@
     },
     "failure": {
       "assertion": "Synthetic note label stays default",
-      "diagnosisStatus": "Original label builder explicitly sets black; native painted numeral versus PDFKit mixed-text attribution is under independent read-only investigation. No product-defect or corrected-acceptance claim.",
+      "diagnosisStatus": "Confirmed original native PDFKit attributed-copy discrepancy: reverse label1 is exactly one U+0031 unit with blue foreground in both modes, while the original PDFPage/CoreGraphics/AppKit renderer paints it black. The existing assertion remains FAILED. No whitespace-oracle correction or product change is warranted.",
       "expectedSRGB": [
         0,
         0,
@@ -100,6 +100,41 @@
         64,
         224
       ]
+    },
+    "nativeDiagnostic": {
+      "bothFormatRasterPNG_SHA256": "0182644dcb1d9004930082845a2fbb5e10d74ad0b57afc0c75643b715e991eb8",
+      "bothHostsReadBack": true,
+      "bundleSHA256": "ad9212b9ee086b2c262c1530f284001e04e579a6f613d6cf12cf8625fe8f37eb",
+      "bytes": 70488,
+      "doesNotWaiveAttributedCopyFailure": true,
+      "gcpReadbackSHA256": "bc0ad6035c823c08b95a3c0738bcda3978ebd61fdcec4863e9964e0eab0bdea8",
+      "nativePDFKitReaderSHA256": "528214ec64cb89e5a06f31edff4ceb393b8e3b098b2fd0eb7a2987e40f30864c",
+      "nativePDFKitReceiptSHA256": "99b07c005e0e9da131f55d17fdf895725a37af84567e0ff0285c538f57d160e1",
+      "nativeRasterAPIs": [
+        "PDFPage.drawWithBox:toContext:",
+        "CoreGraphics CGContext",
+        "NSGraphicsContext/NSBitmapImageRep"
+      ],
+      "nativeRasterReaderSHA256": "842138122e2f4da56cce1b961e0ed0d57c36339b3aec1587191e39d560cc64c0",
+      "nativeRasterReceiptSHA256": "3bd29d1fc89a2f3a531574504dd7a8d5499b5739c6919115e6ded6f69590c1e5",
+      "noCompilerOrNewPDFGeneration": true,
+      "noteLabel1": {
+        "chromatic": 0,
+        "ink": 162,
+        "nearBlack": 98,
+        "nearBlue": 0,
+        "neutral": 162
+      },
+      "noteLabel2": {
+        "chromatic": 0,
+        "ink": 288,
+        "nearBlack": 187,
+        "nearBlue": 0,
+        "neutral": 288
+      },
+      "originalInputPDFsUnchanged": true,
+      "positiveControlNOTEONE_NearBluePixels": 1617,
+      "regularMembers": 9
     }
   },
   "openGates": [
@@ -119,7 +154,19 @@
     "unsupportedBackgroundRangeAndFormatRefusals": true
   },
   "primaryAPI": "https://developer.apple.com/documentation/coregraphics/cgcolor/init(srgbred:green:blue:alpha:)",
-  "recordedAtUTC": "2026-12-04T21:42:54.828263+00:00",
+  "priorMixedProbeInventory": {
+    "caseCounts": [
+      32,
+      4,
+      2
+    ],
+    "closedPacketSHA256": "f8208739a8c6a21caee8cfafad6a97a9442b47b39f6cac3b2a6b222f5598fc60",
+    "inventorySHA256": "a827bfeae85297c1c8236f92fbafc21e87dc49b8c63c0a424abf6fdcb16af98b",
+    "noNewRendererExperiment": true,
+    "noPriorProbeReplayed": true,
+    "perOriginalCTRunActualTextAlreadyTried": true
+  },
+  "recordedAtUTC": "2026-12-04T21:50:16.818449+00:00",
   "retainedAttempts": [
     {
       "attempt": "r1-baseline",
