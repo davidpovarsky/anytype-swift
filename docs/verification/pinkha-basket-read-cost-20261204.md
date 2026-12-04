@@ -105,3 +105,9 @@ Closed candidate evidence contains 22 regular members / 21 indexed files, indepe
 - Worker independent Mac1 readback: `e7218fb8f5a45652911a485da7573bbf1295cce3aa16ef9961c627effb043b85`.
 
 The original baseline source, timings, all earlier refused attempts and closed baseline evidence remain intact. The candidate creates transient dictionary storage proportional to the canonical array size; this run did not measure memory use. These results support the bounded private read-projection change only. Backend capacity, actual native owner/permissions, native persistence and collection transactions, mounted editor latency, shipping-device performance and broad IDEA01/QL05 acceptance remain separate open gates.
+
+### Later dual-host custody — 23:16 UTC
+
+After the preceding publication cutoff, the supported SentinelX binary `read_media` operation explicitly authorized the exact Mac1 packet, and `upload_file` accepted those unchanged bytes on Mac2. The denied temporary URL was not retried, and no trust, credential or file-access policy changed.
+
+An independent Mac2 reader verified the packet SHA256 `97276475faa47d4e1adeaa282eb25a5e11b0c531cd871f15a96fed554158fa45`, all 22 regular / 21 indexed members, the native result and the 226-input manifest. The packet is now retained on **both Mac1 and Mac2**, without another GCP full-packet copy. Mac2 readback SHA256: `5afbe140f92b809b6cce9a6cacc429033b3c3fe3ec8caa2cd4b961351dd4b19f`. This is an additional custody receipt, not another native run or a broader acceptance claim. The earlier HTTP 403 and its unknown cause remain recorded; no encrypted archive upload is asserted.
