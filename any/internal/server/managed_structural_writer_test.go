@@ -179,9 +179,11 @@ func TestStructuralHTTPExperimentalAdmissionActualBoundFixture(t *testing.T) {
 		}
 		bad[api.ControlTokenHeader] = "wrong-test-control"
 		r := doJSONH(t, router, http.MethodGet, path, "", bad)
-		require.Equal(t, http.StatusUnauthorized, r.Code, r.Body.String())
+		require.Equal(t, http.StatusForbidden, r.Code, r.Body.String())
+		require.Contains(t, r.Body.String(), `"code":"control.forbidden"`)
 	}
 	d.cancelEngine()
 	closed := doJSONH(t, router, http.MethodGet, path, "", headers)
 	require.Equal(t, http.StatusUnauthorized, closed.Code, closed.Body.String())
+	require.Contains(t, closed.Body.String(), `"code":"auth.required"`)
 }
