@@ -1,0 +1,55 @@
+{"tests": 1, "failures": 2, "errors": 0, "skipped": 0, "native_ui_executions": 0}
+test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) ... 
+  test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='iphone') ... FAIL
+  test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='ipad') ... FAIL
+
+======================================================================
+FAIL: test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='iphone')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py", line 30, in test_every_published_native_authoring_method_is_selected
+    self.assertEqual(selection["methods"], expected)
+AssertionError: Lists differ: ['Pin[114 chars]/testFootnoteNavigationAndNativeUndo', 'Pinkha[220 chars]tes'] != ['Pin[114 chars]/testReferenceRecognitionDisplaysOnlySelection[319 chars]tes']
+
+First differing element 1:
+'Pink[28 chars]/testFootnoteNavigationAndNativeUndo'
+'Pink[28 chars]/testReferenceRecognitionDisplaysOnlySelection[13 chars]sent'
+
+Second list contains 1 additional elements.
+First extra element 5:
+'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites'
+
+  ['PinkhaAuthoringAcceptanceUITests/testBasketAndAnchoredQuestionSurviveColdRelaunch',
++  'PinkhaAuthoringAcceptanceUITests/testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent',
+   'PinkhaAuthoringAcceptanceUITests/testFootnoteNavigationAndNativeUndo',
+   'PinkhaAuthoringAcceptanceUITests/testOriginalQuickCaptureDraftSurvivesColdRelaunch',
+   'PinkhaAuthoringAcceptanceUITests/testNativeExportFilesAndShareControls',
+   'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites']
+
+======================================================================
+FAIL: test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='ipad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py", line 30, in test_every_published_native_authoring_method_is_selected
+    self.assertEqual(selection["methods"], expected)
+AssertionError: Lists differ: ['Pin[114 chars]/testFootnoteNavigationAndNativeUndo', 'Pinkha[220 chars]tes'] != ['Pin[114 chars]/testReferenceRecognitionDisplaysOnlySelection[319 chars]tes']
+
+First differing element 1:
+'Pink[28 chars]/testFootnoteNavigationAndNativeUndo'
+'Pink[28 chars]/testReferenceRecognitionDisplaysOnlySelection[13 chars]sent'
+
+Second list contains 1 additional elements.
+First extra element 5:
+'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites'
+
+  ['PinkhaAuthoringAcceptanceUITests/testBasketAndAnchoredQuestionSurviveColdRelaunch',
++  'PinkhaAuthoringAcceptanceUITests/testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent',
+   'PinkhaAuthoringAcceptanceUITests/testFootnoteNavigationAndNativeUndo',
+   'PinkhaAuthoringAcceptanceUITests/testOriginalQuickCaptureDraftSurvivesColdRelaunch',
+   'PinkhaAuthoringAcceptanceUITests/testNativeExportFilesAndShareControls',
+   'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=2)
