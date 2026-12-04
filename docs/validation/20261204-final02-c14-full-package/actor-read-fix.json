@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "one imported-actor read corrected in original consumer",
+  "sourceBase": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift",
+  "beforeBlob": "4804019efff44a0444c2153c4ab14afd4118db9a",
+  "afterBlob": "a60f2fc86b8ee0b0c2d5742840b5ee7280c528af",
+  "before": "guard streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }",
+  "after": "guard await streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }",
+  "wholeFileInverseRestoresPreimage": true,
+  "originalAPIs": [
+    {
+      "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyLiveQuery.swift",
+      "blob": "72f907d5aaa744c45771439dbb3359270d36c090",
+      "semantics": "AnyStreamSession is an actor; generation is immutable public let, actor-isolated across consumer module; requireActive rejects invalidation or generation mismatch"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyApplicationSession.swift",
+      "blob": "1dae52636c3a6eb6dfe2aa88d548d6982a9d8dd0",
+      "semantics": "generation is immutable nonisolated let; perform retains original lease validation, cancellation and revoke/drain"
+    }
+  ],
+  "preserved": [
+    "AnyHostError.engineRestarted on mismatched generation",
+    "Original workspace guard and session.perform covering ownership",
+    "Original lease.validate and streamSession.requireActive before and after every callback",
+    "All native account/space/object comparison guards",
+    "Original stream actor API and SDK source",
+    "All seven original C14 methods, nine case inputs and assertions"
+  ],
+  "reason": "Actual Xcode27.2 Swift6.4.2 consumer compile error at99; no SDK visibility change/error substitution",
+  "validation": {
+    "sourceInverse": "PASS",
+    "grammarOrTypecheck": "NOT_RUN_FOR_THIS_LEAF",
+    "runtime": "NOT_RUN"
+  },
+  "coordination": {
+    "reservationStory": "1221153875547285",
+    "p0TerminalStory": "1221153875678677",
+    "journalTerminalStory": "1221154128503508"
+  },
+  "next": "Admit exact source hunk and actual51-pin module lock; resume only original C14 filter in retained private full-package cache without another resolver or extra suite."
+}
