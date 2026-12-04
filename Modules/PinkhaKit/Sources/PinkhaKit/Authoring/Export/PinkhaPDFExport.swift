@@ -429,7 +429,7 @@ public enum PinkhaPDFExport {
                     let count = CTRunGetGlyphCount(run)
                     guard count > 0 else { continue }
                     var ascent: CGFloat = 0, descent: CGFloat = 0
-                    _ = CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil)
+                    let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil))
                     var positions = [CGPoint](repeating: .zero, count: count)
                     var advances = [CGSize](repeating: .zero, count: count)
                     CTRunGetPositions(run, CFRange(location: 0, length: 0), &positions)
@@ -453,11 +453,17 @@ public enum PinkhaPDFExport {
                     if let target { context.setDestination(target as CFString, for: rect) }
                     if let url { context.setURL(url as CFURL, for: rect) }
                     if struck != 0 {
+                        // Keep the original stroke placement independent from
+                        // the shaped glyph rectangles used for annotations.
+                        let range = CTRunGetStringRange(run)
+                        let start = CTLineGetOffsetForStringIndex(line, range.location, nil)
+                        let end = CTLineGetOffsetForStringIndex(line, range.location + range.length, nil)
+                        let strokeX = origin.x + min(start, end)
                         context.setStrokeColor(CGColor(gray: 0, alpha: 1))
                         context.setLineWidth(0.6)
                         let y = box.minY + origins[index].y + ascent * 0.35
-                        context.move(to: CGPoint(x: rect.minX, y: y))
-                        context.addLine(to: CGPoint(x: rect.maxX, y: y))
+                        context.move(to: CGPoint(x: strokeX, y: y))
+                        context.addLine(to: CGPoint(x: strokeX + width, y: y))
                         context.strokePath()
                     }
                 }
