@@ -12,11 +12,17 @@ import AppKit
 /// The same authorized snapshot feeds DOCX and PDF; no rasterized document.
 public enum PinkhaPDFExport {
     public static func data(for snapshot: PinkhaDocumentExportSnapshot) throws -> Data {
+        try data(for: snapshot, legacyTags: false)
+    }
+
+    // Exercise the existing older-platform tagging path on a current native SDK.
+    // The public export entry always chooses tagging by platform availability.
+    static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
         let snapshot = try snapshot.validated()
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
-        var writer = Writer(snapshot: snapshot, projection: projection)
-        let data = try writer.render()
+        var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
+        let data = try PinkhaPDFLegacyStructure.complete(writer.render())
         try validateGeneratedStructure(data)
         return data
     }
@@ -153,6 +159,7 @@ public enum PinkhaPDFExport {
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let projection: PinkhaFootnoteProjection
+        let legacyTags: Bool
         let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
         let content = CGRect(x: 54, y: 60, width: 487.28, height: 721.89)
         var references: [Reference] = []
@@ -358,7 +365,7 @@ public enum PinkhaPDFExport {
 
         func lineRenderer(in context: CGContext) throws -> TaggedLineRenderer {
             #if compiler(>=6.4) && (os(iOS) || os(macOS))
-            if #available(iOS 27.0, macOS 27.0, *) {
+            if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
                 let document = CGPDFStructureElement(tagType: .document, attributes: .init(
                     title: snapshot.title, language: .init(identifier: snapshot.localeIdentifier)))
                 guard context.addStructureTreeRootChild(document) == 0 else { throw PinkhaDocumentExportError.exportFailed }
