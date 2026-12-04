@@ -215,8 +215,30 @@ public final class PinkhaResearchRepository {
         return envelope.value
     }
 
+    /// Keep compatible reads, but never rewrite fields this store does not understand.
+    private func validateWritableMetadata(_ raw: String?, key: String) throws {
+        guard let raw else { return }
+        let rowKeys: Set<String>
+        switch key {
+        case Self.basketKey:
+            rowKeys = ["id", "associationID", "excerpt", "sourceContext", "group", "collectedAt"]
+        case Self.questionsKey:
+            rowKeys = ["id", "spaceID", "objectID", "blockID", "anchor", "text", "kind",
+                       "state", "resolution", "createdAt", "updatedAt"]
+        default:
+            throw PinkhaResearchError.malformedMetadata
+        }
+        guard let object = try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any],
+              Set(object.keys) == ["version", "value"],
+              let rows = object["value"] as? [[String: Any]],
+              rows.allSatisfy({ Set($0.keys).isSubset(of: rowKeys) }) else {
+            throw PinkhaResearchError.malformedMetadata
+        }
+    }
+
     private func save<Value: Codable>(_ value: Value, blockID: String, key: String, expected: String?) async throws {
         try Task.checkCancellation()
+        try validateWritableMetadata(expected, key: key)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let raw = String(decoding: try encoder.encode(Envelope(version: 1, value: value)), as: UTF8.self)

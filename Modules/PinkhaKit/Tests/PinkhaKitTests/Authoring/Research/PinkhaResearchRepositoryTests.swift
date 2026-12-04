@@ -548,6 +548,107 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(reopenedStore.values, store.values)
     }
 
+    func testResearchMutationsRefuseUnknownMetadataWithoutCAS() async throws {
+        for questionPayload in [false, true] {
+            for unknownAtRoot in [false, true] {
+                let (store, _, repository) = try environment()
+                let capture = try await repository.collect(PinkhaCollectedSource(association: source()))
+                let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                    text: "קושיה קיימת", createdAt: Date(timeIntervalSince1970: 1_000))
+                try await repository.addQuestion(question)
+                let blockID = questionPayload ? "p1" : "doc"
+                let key = questionPayload ? PinkhaResearchRepository.questionsKey : PinkhaResearchRepository.basketKey
+                var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+                    with: Data(try XCTUnwrap(store.values[blockID]?[key]).utf8)) as? [String: Any])
+                let extra: [String: Any] = ["text": "הערה עתידית — שָׁלוֹם", "order": [1, 2], "enabled": false]
+                if unknownAtRoot {
+                    envelope["futureResearchNote"] = extra
+                } else {
+                    var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+                    rows[0]["futureResearchNote"] = extra
+                    envelope["value"] = rows
+                }
+                let before = String(decoding: try JSONSerialization.data(withJSONObject: envelope,
+                    options: [.sortedKeys]), as: UTF8.self)
+                store.values[blockID, default: [:]][key] = before
+                let attempts = store.writeAttempts
+
+                // Existing v1 projections remain readable; only a destructive rewrite is refused.
+                let visibleSources = try await repository.sources()
+                let visibleQuestions = try await repository.questions()
+                XCTAssertEqual(visibleSources.map(\.id), [capture.id])
+                XCTAssertEqual(visibleQuestions.map(\.id), [question.id])
+                do {
+                    if questionPayload {
+                        var updated = question
+                        updated.state = .resolved
+                        updated.resolution = "יישוב חדש"
+                        updated.updatedAt = Date(timeIntervalSince1970: 1_001)
+                        try await repository.updateQuestion(updated, expected: question)
+                    } else {
+                        try await repository.groupSource(id: capture.id, group: "קבוצה חדשה")
+                    }
+                    XCTFail("A normal mutation must not erase unknown existing metadata")
+                } catch {
+                    XCTAssertEqual(error as? PinkhaResearchError, .malformedMetadata)
+                }
+                XCTAssertEqual(store.writeAttempts, attempts, "Refuse before metadata CAS")
+                XCTAssertTrue(store.values[blockID]?[key]?.utf8.elementsEqual(before.utf8) == true,
+                              "All original metadata bytes must remain intact")
+                let afterSources = try await repository.sources()
+                let afterQuestions = try await repository.questions()
+                XCTAssertEqual(afterSources.first?.group, "")
+                XCTAssertEqual(afterQuestions.first?.state, .open)
+            }
+        }
+    }
+
+    func testResearchKnownOptionalNullsRemainReadableAndMutable() async throws {
+        for questionPayload in [false, true] {
+            let (store, associations, repository) = try environment()
+            let capture = try await repository.collect(PinkhaCollectedSource(association: source()))
+            let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                text: "קושיה קיימת", createdAt: Date(timeIntervalSince1970: 2_000))
+            try await repository.addQuestion(question)
+            let blockID = questionPayload ? "p1" : "doc"
+            let key = questionPayload ? PinkhaResearchRepository.questionsKey : PinkhaResearchRepository.basketKey
+            var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+                with: Data(try XCTUnwrap(store.values[blockID]?[key]).utf8)) as? [String: Any])
+            var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+            for field in questionPayload ? ["anchor"] : ["excerpt", "sourceContext"] {
+                rows[0][field] = NSNull()
+            }
+            envelope["value"] = rows
+            store.values[blockID, default: [:]][key] = String(decoding:
+                try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+            let attempts = store.writeAttempts
+            if questionPayload {
+                var updated = question
+                updated.state = .resolved
+                updated.resolution = "יישוב שנשמר"
+                updated.updatedAt = Date(timeIntervalSince1970: 2_001)
+                try await repository.updateQuestion(updated, expected: question)
+            } else {
+                try await repository.groupSource(id: capture.id, group: "קבוצה שנשמרה")
+            }
+            XCTAssertEqual(store.writeAttempts, attempts + 1)
+            let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+                store: store, associations: associations)
+            let sources = try await reopened.sources()
+            let questions = try await reopened.questions()
+            XCTAssertEqual(sources.map(\.id), [capture.id])
+            XCTAssertEqual(questions.map(\.id), [question.id])
+            if questionPayload {
+                XCTAssertEqual(questions.first?.state, .resolved)
+                XCTAssertEqual(questions.first?.resolution, "יישוב שנשמר")
+            } else {
+                XCTAssertEqual(sources.first?.group, "קבוצה שנשמרה")
+                XCTAssertNil(sources.first?.excerpt)
+                XCTAssertNil(sources.first?.sourceContext)
+            }
+        }
+    }
+
 }
 
 @MainActor
@@ -559,6 +660,7 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
     var readOnly = false
     var reads = 0
     var batchReads = 0
+    var writeAttempts = 0
 
     func read(blockID: String, key: String) async throws -> String? {
         reads += 1
@@ -567,6 +669,7 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
     }
 
     func compareAndSet(blockID: String, key: String, expected: String?, replacement: String?) async throws {
+        writeAttempts += 1
         guard !readOnly else { throw PinkhaResearchError.readOnly }
         guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
         guard values[blockID]?[key] == expected else { throw PinkhaResearchError.writeConflict }
