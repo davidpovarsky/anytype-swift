@@ -26,6 +26,7 @@ private final class Diagnostic {
     private var currentOutput: [Observation] = []
     private var reorderedOutput: [Observation] = []
     private var firstOutput: Double?
+    private var pendingPairEnqueued = false
 
     private func observation(_ signals: [Signal]) -> Observation {
         .init(signals: signals, seconds: ProcessInfo.processInfo.systemUptime - started)
@@ -34,6 +35,21 @@ private final class Diagnostic {
     private func send(_ signals: [Signal]) {
         sent.append(observation(signals))
         subject.send(signals)
+    }
+
+    private func enqueueAfterSeedCallbacks() {
+        guard !pendingPairEnqueued,
+              currentOutput.first?.signals == [.general],
+              reorderedOutput.first?.signals == [.general] else { return }
+        pendingPairEnqueued = true
+        // Both real throttle windows must exist before the pending sequence.
+        // Enqueue one next main-queue block so neither sink emits reentrantly.
+        // No diagnostic delay timers are needed; measured arrival must still
+        // satisfy the original unchanged 80 ms window in both subscriptions.
+        DispatchQueue.main.async { [self] in
+            send([.block])
+            send([.syncStatus])
+        }
     }
 
     func run() throws -> Data {
@@ -48,17 +64,8 @@ private final class Diagnostic {
             .sink { [self] signals in
                 let value = observation(signals)
                 currentOutput.append(value)
-                guard firstOutput == nil else { return }
-                firstOutput = value.seconds
-                // Seed the first emission before sending the two later events.
-                // A first-ever significant event may emit immediately and is
-                // insufficient to demonstrate replacement of a pending value.
-                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(10)) { [self] in
-                    send([.block])
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(20)) { [self] in
-                    send([.syncStatus])
-                }
+                if firstOutput == nil { firstOutput = value.seconds }
+                enqueueAfterSeedCallbacks()
             }
             .store(in: &subscriptions)
 
@@ -68,7 +75,10 @@ private final class Diagnostic {
             .handleEvents(receiveOutput: { [self] in reorderedReceived.append(observation($0)) })
             .filter(relevant)
             .throttle(for: .milliseconds(80), scheduler: RunLoop.main, latest: true)
-            .sink { [self] in reorderedOutput.append(observation($0)) }
+            .sink { [self] signals in
+                reorderedOutput.append(observation(signals))
+                enqueueAfterSeedCallbacks()
+            }
             .store(in: &subscriptions)
 
         send([.general])

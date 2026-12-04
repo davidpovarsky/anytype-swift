@@ -1,12 +1,12 @@
 {
-  "scope": "Diagnostic source only; native execution NOT_RUN and no product change",
+  "scope": "Revised diagnostic source only; new native execution NOT_RUN and no product change",
   "baseCommit": "4797921389811a8452d6d007017d0856c16e2588",
   "taskID": "1221184427086242",
   "diagnostic": {
     "path": "docs/validation/20261204-pro02-sidebar-updates/CombineThrottleDiagnostic.swift",
-    "sha256": "511cbc511b0a469afcd6887eca8dd8880203786356a37d9d3b919de35e98e339",
-    "bytes": 6352,
-    "nativeStatus": "NOT_RUN_RESOURCE"
+    "sha256": "d3a3d0108896646bb2ff6e40b18dd327f1457620aea6cf01b0c38eb4b1d7f352",
+    "bytes": 6640,
+    "nativeStatus": "NOT_RUN"
   },
   "originalBindings": [
     {
@@ -36,5 +36,13 @@
     "Actual significant/status arrivals must both be measured inside the original 80ms window, otherwise result is INCONCLUSIVE_TIMING",
     "Product correction and original-App regression remain pending actual diagnostic and owner graph"
   ],
-  "proposal": "Move unchanged relevant-event predicate before unchanged throttle; preserve one original stream, scheduler, rebuild and current Context/search guards."
+  "proposal": "Move unchanged relevant-event predicate before unchanged throttle; preserve one original stream, scheduler, rebuild and current Context/search guards.",
+  "previousActualAttempt": {
+    "sourceCommit": "bebb53738e6d8c1211f78abc2f708234fdf161c7",
+    "sourceSHA256": "511cbc511b0a469afcd6887eca8dd8880203786356a37d9d3b919de35e98e339",
+    "result": "INCONCLUSIVE_TIMING",
+    "receiptSHA256": "c9ad3e9ab22c299234695287265c95a97c39d0028688a0df56725c39daaf4630",
+    "rawOutputSHA256": "af617d6f8c9dd61002232facd64422bb29a722976a2624c6a9e13964257a8047"
+  },
+  "inputScheduling": "After both seed sinks have returned, one next main-queue block enqueues significant then status. No artificial input delay timers. Both original80ms/latest throttle policies, actual arrival-time oracle and result/receipt suffix are byte-identical."
 }
