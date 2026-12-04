@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "parent": "77e2ccf9cf2902c0ead170152a7312a76bea6c04",
+  "change": "Remove only the UI cancellation check after original link confirmation returned its acknowledgement. A later UI cancellation must not reclassify that acknowledged success or leave the candidate retryable. Recognition-read cancellation and every original selection/authority check are retained.",
+  "path": "Anytype/Sources/Pinkha/Authoring/ReferenceRecognition/PinkhaReferenceRecognitionView.swift",
+  "source_sha256": "d11012a064d583afc95009a7d6965471d748db419f3790705fde53f64a6f383d",
+  "source_bytes": 10369,
+  "qualification": {
+    "kind": "Exact original App source syntax parse only",
+    "exit_code": 0,
+    "started_utc": "2026-12-04T16:01:28.321464+00:00",
+    "finished_utc": "2026-12-04T16:01:28.711126+00:00",
+    "private_receipt_sha256": "c352f49ecb01cde7c999f62c33f81a0e9e8e59d3c20437f134de2dfc887fb094",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retained_core_evidence": {
+    "helper_sha256": "0a4c18aa38de8061b411a8f1cf2ff63a2b8ac52f089f643a69d3cbeb382cf822",
+    "test_sha256": "644552d03193a8e0e16f8cc15a98ddbb07d1786073fa6ec833b20e28e8d7d1ce",
+    "passed": 5,
+    "private_receipt_sha256": "4c352e47c61f4d47fac018f133afa773e143fe0455bf1ec636590fb05f2762f3",
+    "prior_package_inputs_still_unchanged": 173,
+    "core_suite_replayed": false
+  },
+  "supersedes": "Only the View source hash and its parser result in acceptance.json; the earlier receipt and five original core tests remain immutable.",
+  "private_evidence_gcp_mac_readback": "verified",
+  "not_run": [
+    "Original whole-App typecheck",
+    "Mounted native confirmation or cancellation UI",
+    "Device, VoiceOver and SDK/release acceptance"
+  ]
+}

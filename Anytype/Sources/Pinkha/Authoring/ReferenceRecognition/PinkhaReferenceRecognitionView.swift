@@ -136,7 +136,6 @@ struct PinkhaReferenceRecognitionView: View {
             do {
                 guard currentSelection() == selection else { throw PinkhaRecognitionError.staleSelection }
                 try await confirm(candidate, selection)
-                try Task.checkCancellation()
                 guard interaction.finish(request) else { return }
                 linked.insert(candidate.id)
             } catch {
