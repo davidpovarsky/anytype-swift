@@ -191,6 +191,9 @@ public struct PinkhaOpenQuestion: Codable, Sendable, Equatable, Identifiable {
 
 /// A view over the same original objects, not a research document store.
 public struct PinkhaResearchBoardProjection: Sendable {
+    /// Topic choices are independent of text search, so searching a linked
+    /// document's title does not discard the source that supplied its backlinks.
+    public let topicSources: [PinkhaCollectedSource]
     public let sources: [PinkhaCollectedSource]
     public let questions: [PinkhaOpenQuestion]
     public let documents: [TorahRelatedDocument]
@@ -198,14 +201,48 @@ public struct PinkhaResearchBoardProjection: Sendable {
     public let limitations: [TorahRelatedDocumentsLimitation]
 
     public init(spaceID: String, sources: [PinkhaCollectedSource],
-                questions: [PinkhaOpenQuestion], related: TorahRelatedDocumentsSnapshot?) {
-        self.sources = sources
-        self.questions = questions.filter { $0.spaceID == spaceID }
+                questions: [PinkhaOpenQuestion], related: TorahRelatedDocumentsSnapshot?,
+                query: String = "", group: String = "", includesResolved: Bool = true) {
+        let terms = query.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        topicSources = Self.sources(inTopic: group, from: sources)
+        // Keep the basket's original native order, including distinct captures.
+        self.sources = topicSources.filter {
+            Self.matches([$0.association.labelHe, $0.association.labelEn ?? "",
+                          $0.association.canonicalKey, $0.group, $0.excerpt?.text ?? ""], terms: terms)
+        }
+        self.questions = questions.filter {
+            $0.spaceID == spaceID && (includesResolved || $0.state == .open)
+                && Self.matches([$0.text, $0.resolution], terms: terms)
+        }
         var seen = Set<String>()
         self.documents = (related?.documents ?? []).filter {
             $0.spaceID == spaceID && seen.insert($0.id).inserted
+                && Self.matches([$0.title, $0.snippet ?? "", $0.sourceReference], terms: terms)
+        }.sorted {
+            let order = $0.title.compare($1.title, options: [.caseInsensitive, .diacriticInsensitive, .numeric])
+            if order != .orderedSame { return order == .orderedAscending }
+            return $0.id.utf8.lexicographicallyPrecedes($1.id.utf8)
         }
+        // Filtering is a presentation operation; it never upgrades coverage.
         self.coverage = related?.coverage
         self.limitations = related?.limitations ?? []
+    }
+
+    public static func sources(inTopic group: String, from sources: [PinkhaCollectedSource]) -> [PinkhaCollectedSource] {
+        sources.filter { group.isEmpty || $0.group == group }
+    }
+
+    public static func activeSource(preferredID: UUID?, inTopic group: String,
+                                    from sources: [PinkhaCollectedSource]) -> PinkhaCollectedSource? {
+        let choices = Self.sources(inTopic: group, from: sources)
+        return choices.first { $0.id == preferredID } ?? choices.first
+    }
+
+    private static func matches(_ fields: [String], terms: [String]) -> Bool {
+        terms.allSatisfy { term in
+            fields.contains {
+                $0.range(of: term, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+            }
+        }
     }
 }
