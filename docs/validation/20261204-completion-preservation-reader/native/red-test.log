@@ -1,0 +1,137 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[1 / 14] PinkhaKit_PinkhaKit
+[6 / 16]
+[8 / 18] PinkhaAnyEngine
+[10 / 29] PinkhaAnyEngine
+[12 / 29] PinkhaAnyEngine
+[14 / 30] PinkhaAnyEngine
+[17 / 30] PinkhaAnyEngine
+[19 / 30] PinkhaAnyEngine
+[20 / 30] PinkhaAnyEngine
+[22 / 30] PinkhaAnyEngine
+[25 / 34] PinkhaAnyEngine
+[26 / 35] PinkhaAnyEngine
+[33 / 53] PinkhaAnyIntegration
+[34 / 53] PinkhaKit
+[35 / 54] PinkhaAnyIntegration
+[36 / 54] PinkhaKit
+[39 / 54] PinkhaAnyIntegration
+[40 / 55] PinkhaKit
+[43 / 55] PinkhaKit
+[44 / 55] PinkhaKit
+[45 / 55] PinkhaKit
+[46 / 55] PinkhaKit
+[46 / 55] PinkhaAnyIntegration
+[49 / 58]
+[50 / 59] PinkhaKit
+[52 / 70] PinkhaAnyIntegration
+[55 / 71] PinkhaAnyHost
+[57 / 71] PinkhaAnyIntegration
+[58 / 71] PinkhaAnyIntegration
+[59 / 71] PinkhaAnyIntegration
+[60 / 71] PinkhaAnyIntegration
+[61 / 71] PinkhaAnyIntegration
+[62 / 71] PinkhaAnyIntegration
+[63 / 71] PinkhaAnyIntegration
+[63 / 71] PinkhaAnyHost
+[66 / 82] PinkhaAnyHost
+[67 / 82] PinkhaAnyHost
+[68 / 82] PinkhaAnyHost
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[69 / 82] PinkhaAnyHost
+[70 / 82] PinkhaAnyHost
+[71 / 82] PinkhaAnyHost
+[72 / 82] PinkhaAnyHost
+[73 / 82] PinkhaAnyHost
+[74 / 82] PinkhaAnyHost
+[77 / 88] PinkhaAnyHostTests-product
+[80 / 99] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeBookmarkTests.swift:110:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m108 |[0;0m             guard current == component else { throw AnyDestinationMigrationError.changedSource }
+[0;36m109 |[0;0m         }
+[0;36m110 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m111 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m112 |[0;0m             payloads: { _ in throw BookmarkNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[83 / 99] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:47:22: [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m45 |[0;0m             var journal: AnyStructuralIntentJournal? = try reopen()
+ [0;36m46 |[0;0m             try journal!.reserve(objectID: objectID, operationID: operationID, kind: kind, request: request)
+ [0;36m47 |[0;0m             weak var firstOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m48 |[0;0m             journal = nil
+ [0;36m49 |[0;0m             XCTAssertNil(firstOwner, "Cold open must reacquire the original lock after releasing its owner")
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:83:22: [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m81 |[0;0m             }
+ [0;36m82 |[0;0m             try journal!.mark("pending", operationID: operationID)
+ [0;36m83 |[0;0m             weak var boundOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m84 |[0;0m             journal = nil
+ [0;36m85 |[0;0m             XCTAssertNil(boundOwner)
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[87 / 99] PinkhaAnyHostTests-product
+[90 / 99] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeTorahQuoteJournalTests.swift:62:18: [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m60 |[0;0m         try journal!.observe(stored, role: "torah-quote/commit", operationID: operationID)
+ [0;36m61 |[0;0m         try journal!.mark("pending", operationID: operationID)
+ [0;36m62 |[0;0m         weak var originalOwner = journal
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m63 |[0;0m         journal = nil
+ [0;36m64 |[0;0m         XCTAssertNil(originalOwner, "Reopen must reacquire the original journal lock after the old owner is released")
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[91 / 99] PinkhaAnyHostTests-product
+[92 / 99] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeIdentityTests.swift:146:30: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m144 |[0;0m                 "spaceID": .string(space), "typeID": .string(type), "exactNativeQueryCount": .integer(1)]))
+[0;36m145 |[0;0m         }
+[0;36m146 |[0;0m         let descriptorRows = try bindings.map { binding -> AnyJSON in
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m147 |[0;0m             .object(["propertyID": .string(binding.propertyID), "nativeContract": .string(binding.nativeContract),
+[0;36m148 |[0;0m                      "nativeDescriptorSHA256": .string(binding.nativeDescriptorSHA256),
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeTypeOrderTests.swift:104:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m102 |[0;0m         }
+[0;36m103 |[0;0m         try require(plan.binding.workspace == workspace && plan.items.count == 6)
+[0;36m104 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m105 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m106 |[0;0m             payloads: { _ in throw TypeOrderNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[94 / 99] PinkhaAnyHostTests-product
+[95 / 99] PinkhaAnyHostTests-product
+[97 / 99] PinkhaAnyHostTests-product
+[99 / 99] PinkhaAnyHostTests-product
+[101 / 104]
+[103 / 110] pinkha-any-host-probe-product
+[106 / 110] pinkha-any-host-probe-product
+[108 / 110] pinkha-any-host-probe-product
+[108 / 110] PinkhaAnyHost-product
+[110 / 111] pinkha-any-host-probe-product
+Build complete! (76,43 secs)
+error: Process '/Applications/Xcode.app/Contents/Developer/usr/bin/xctest -XCTest PinkhaAnyHostTests.NativeDirectCapturePreservationTests/testDirectArchiveRestoresValidDataSlicesWithoutChangingBytes /Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build/out/Products/Debug/PinkhaAnyHostTests.xctest' exited with unexpected signal code 5
+Test Suite 'Selected tests' started at 2026-12-04 06:11:22.614.
+Test Suite 'PinkhaAnyHostTests.xctest' started at 2026-12-04 06:11:22.615.
+Test Suite 'NativeDirectCapturePreservationTests' started at 2026-12-04 06:11:22.615.
+Test Case '-[PinkhaAnyHostTests.NativeDirectCapturePreservationTests testDirectArchiveRestoresValidDataSlicesWithoutChangingBytes]' started.
+Note: Some test targets reported failures:
+  - PinkhaAnyHostTests (XCTest)

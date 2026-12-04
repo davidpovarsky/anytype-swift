@@ -142,6 +142,101 @@ final class NativeDirectCapturePreservationTests: XCTestCase, @unchecked Sendabl
         }
     }
 
+
+    /// Foundation Data slices retain their source indices. The envelope is still
+    /// the exact original synthetic capture; no source or write authority is added.
+    func testDirectArchiveRestoresValidDataSlicesWithoutChangingBytes() throws {
+        let f = try fixture(withDefinition: true), original = try archive(f)
+        for offset in [64, 1, 4_096] {
+            let sliced = dataSlice(original.bytes, offset: offset)
+            let restored = try AnyHeartNativePreservationArchive.restore(sliced, expected: original.binding)
+            XCTAssertEqual(restored.bundle.manifestBytes, f.bundle.manifestBytes)
+            XCTAssertEqual(restored.originalMemberCount, original.originalMemberCount)
+            XCTAssertEqual(restored.recoveredMemberCount, 0)
+            XCTAssertNil(restored.recoveredDefinitions)
+            for member in f.bundle.verifiedMembers {
+                XCTAssertEqual(try restored.capturedMemberData(member), f.members[member.path])
+            }
+            let reopened = try AnyHeartNativePreservationArchive(restoring: sliced, expected: original.binding)
+            XCTAssertEqual(reopened.bytes, original.bytes)
+            XCTAssertEqual(reopened.sha256, original.sha256)
+            XCTAssertEqual(reopened.binding, original.binding)
+            XCTAssertFalse(reopened.permitsDestinationWrites)
+            XCTAssertFalse(restored.grantsSourceSession)
+            XCTAssertFalse(restored.restoresAnAccount)
+        }
+    }
+
+    func testDirectArchiveDataSlicesPreserveBindingAndPayloadRefusals() throws {
+        let original = try archive(fixture(withDefinition: true))
+        var corrupted = original.bytes
+        corrupted[corrupted.index(before: corrupted.endIndex)] ^= 1
+        let foreign = try AnyHeartNativePreservationArchive.Binding(
+            expectedAccountID: "foreign-account", expectedSpaceID: space,
+            capturedManifestSHA256: original.binding.captureManifestSHA256,
+            sourceWitnessSHA256: original.binding.sourceWitnessSHA256)
+        let cases: [(Data, AnyHeartNativePreservationArchive.Binding, AnyHeartNativePreservationError)] = [
+            (original.bytes, foreign, .binding),
+            (corrupted, original.binding, .member),
+            (original.bytes + Data([0]), original.binding, .malformedArchive),
+            (Data(original.bytes.dropLast()), original.binding, .member)
+        ]
+        for (bytes, binding, expected) in cases {
+            XCTAssertThrowsError(try AnyHeartNativePreservationArchive.restore(
+                dataSlice(bytes, offset: 64), expected: binding)) {
+                XCTAssertEqual($0 as? AnyHeartNativePreservationError, expected)
+            }
+        }
+    }
+
+    func testArchiveDataSlicesPreserveBothVersionHeaderBounds() throws {
+        let captured = try archive(fixture()).binding
+        let recovered = try AnyHeartNativePreservationArchive.Binding(
+            expectedAccountID: account, expectedSpaceID: space,
+            captureManifestSHA256: hash("capture"), sourceWitnessSHA256: hash("witness"),
+            recoveredManifestSHA256: hash("recovery"))
+        for (version, binding) in [(1, recovered), (2, captured)] {
+            // Deliberately malformed inert envelope, not a synthetic native v1
+            // capture: it declares a 64-byte header but retains only two bytes.
+            var envelope = Data("PINKHA-HEART-SOURCE-\(version)\u{0}".utf8)
+            envelope.append(contentsOf: [0, 0, 0, 0, 0, 0, 0, 64])
+            envelope.append(Data("{}".utf8))
+            XCTAssertThrowsError(try AnyHeartNativePreservationArchive.restore(
+                dataSlice(envelope, offset: 64), expected: binding)) {
+                XCTAssertEqual($0 as? AnyHeartNativePreservationError, .limit)
+            }
+        }
+        // Valid header bytes with an invalid closed member census must remain
+        // a binding refusal in the historical decoder, at a nonzero index too.
+        let header = try encode(.object([
+            "contract": .string(AnyHeartNativePreservationArchive.contract),
+            "accountID": .string(account), "spaceID": .string(space),
+            "captureManifestSHA256": .string(recovered.captureManifestSHA256),
+            "sourceWitnessSHA256": .string(recovered.sourceWitnessSHA256),
+            "recoveredManifestSHA256": .string(try XCTUnwrap(recovered.recoveredManifestSHA256)),
+            "members": .array([])
+        ]))
+        var envelope = Data("PINKHA-HEART-SOURCE-1\u{0}".utf8)
+        for shift in stride(from: 56, through: 0, by: -8) {
+            envelope.append(UInt8((UInt64(header.count) >> UInt64(shift)) & 255))
+        }
+        envelope.append(header)
+        XCTAssertThrowsError(try AnyHeartNativePreservationArchive.restore(
+            dataSlice(envelope, offset: 64), expected: recovered)) {
+            XCTAssertEqual($0 as? AnyHeartNativePreservationError, .binding)
+        }
+    }
+
+    private func dataSlice(_ bytes: Data, offset: Int) -> Data {
+        var carrier = Data(repeating: 0xa5, count: offset)
+        carrier.append(bytes)
+        carrier.append(0x5a)
+        let sliced: Data = carrier[offset..<(offset + bytes.count)]
+        XCTAssertEqual(sliced.startIndex, offset)
+        XCTAssertEqual(sliced, bytes)
+        return sliced
+    }
+
     func testDirectCaptureRequiresExplicitCompleteDescriptorCensus() throws {
         let empty = try fixture()
         XCTAssertEqual(try self.archive(empty).recoveredMemberCount, 0)

@@ -1,0 +1,144 @@
+{
+  "scans": [
+    {
+      "root": "/Users/m1/Library/Logs/DiagnosticReports",
+      "candidateCount": 0
+    },
+    {
+      "root": "/Library/Logs/DiagnosticReports",
+      "candidateCount": 30
+    }
+  ],
+  "hits": [
+    {
+      "filename": "xctest-2026-12-04-061125.ips",
+      "sha256": "fb6306ff79f19f4dfffb2a356496e0a9da9b427bf9497a52f4ef6cade27c2c35",
+      "process": "xctest",
+      "captureTime": "2026-12-04 06:11:22.6931 +0100",
+      "exception": {
+        "codes": "0x0000000000000001, 0x0000000184cae840",
+        "rawCodes": [
+          1,
+          6522857536
+        ],
+        "type": "EXC_BREAKPOINT",
+        "signal": "SIGTRAP"
+      },
+      "termination": {
+        "flags": 0,
+        "code": 5,
+        "namespace": "SIGNAL",
+        "indicator": "Trace/BPT trap: 5",
+        "byProc": "exc handler",
+        "byPid": 973
+      },
+      "faultFrames": [
+        {
+          "imageOffset": 4995136,
+          "symbol": "Data._Representation.subscript.getter",
+          "symbolLocation": 804,
+          "imageIndex": 30
+        },
+        {
+          "imageOffset": 13128260,
+          "sourceLine": 366,
+          "sourceFile": "AnyHeartNativePreservationArchive.swift",
+          "symbol": "static AnyHeartNativePreservationArchive.restoreCaptured(_:expected:)",
+          "imageIndex": 27,
+          "symbolLocation": 1480
+        },
+        {
+          "imageOffset": 13098928,
+          "sourceLine": 271,
+          "sourceFile": "AnyHeartNativePreservationArchive.swift",
+          "symbol": "static AnyHeartNativePreservationArchive.restore(_:expected:)",
+          "imageIndex": 27,
+          "symbolLocation": 660
+        },
+        {
+          "imageOffset": 7144008,
+          "sourceLine": 152,
+          "sourceFile": "NativeDirectCapturePreservationTests.swift",
+          "symbol": "NativeDirectCapturePreservationTests.testDirectArchiveRestoresValidDataSlicesWithoutChangingBytes()",
+          "imageIndex": 27,
+          "symbolLocation": 696
+        },
+        {
+          "imageOffset": 7150268,
+          "sourceFile": "/<compiler-generated>",
+          "symbol": "@objc NativeDirectCapturePreservationTests.testDirectArchiveRestoresValidDataSlicesWithoutChangingBytes()",
+          "symbolLocation": 56,
+          "imageIndex": 27
+        },
+        {
+          "imageOffset": 394868,
+          "symbol": "__invoking___",
+          "symbolLocation": 148,
+          "imageIndex": 31
+        },
+        {
+          "imageOffset": 394496,
+          "symbol": "-[NSInvocation invoke]",
+          "symbolLocation": 424,
+          "imageIndex": 31
+        },
+        {
+          "imageOffset": 130240,
+          "symbol": "+[XCTFailableInvocation invokeErrorConventionInvocation:completion:]",
+          "symbolLocation": 96,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 130136,
+          "symbol": "__90+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]_block_invoke",
+          "symbolLocation": 28,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 128484,
+          "symbol": "__81+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]_block_invoke",
+          "symbolLocation": 360,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 61204,
+          "symbol": "__49+[XCTSwiftErrorObservation observeErrorsInBlock:]_block_invoke",
+          "symbolLocation": 36,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 629100,
+          "symbol": "specialized static XCTSwiftErrorObservation._observeErrors(in:)",
+          "symbolLocation": 192,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 629196,
+          "symbol": "@objc static XCTSwiftErrorObservation._observeErrors(in:)",
+          "symbolLocation": 32,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 60944,
+          "symbol": "+[XCTSwiftErrorObservation observeErrorsInBlock:]",
+          "symbolLocation": 208,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 127876,
+          "symbol": "+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]",
+          "symbolLocation": 228,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 129620,
+          "symbol": "+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]",
+          "symbolLocation": 176,
+          "imageIndex": 2
+        }
+      ]
+    }
+  ],
+  "actualSwiftTestExit": 1,
+  "actualTestProcessSignal": 5
+}

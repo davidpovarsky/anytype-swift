@@ -1,0 +1,46 @@
+{
+  "stage": "fixed-decoder-data-slice-regressions",
+  "base": "75892506cf853c5ed288d6cf04f1762a9044d428",
+  "started": "2026-12-04T05:15:38.738849+00:00",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "1",
+    "--filter",
+    "NativeDirectCapturePreservationTests/test.*DataSlices"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/pinkha-completion-engine-f3d749a0/clang-module-cache"
+  },
+  "sourceManifestSHA256": "54651baa1a8140890cea05300e6c75517f402c98759cd59501d344088440fb8f",
+  "dependencies": {
+    "TorahInspectorKit": {
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+      "trackedStatus": ""
+    },
+    "swift-asn1": {
+      "head": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+      "tree": "e160b9a1dc315f9281399f854bcb457f33f14b43",
+      "trackedStatus": ""
+    },
+    "swift-crypto": {
+      "head": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+      "tree": "a7f04f6f742d32ab075c8435ce140c13fc3eab87",
+      "trackedStatus": ""
+    }
+  },
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+}

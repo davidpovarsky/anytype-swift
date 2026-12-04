@@ -276,11 +276,11 @@ public struct AnyHeartNativePreservationArchive: Sendable {
         }
         guard data.count <= maximumBytes, data.count >= magic.count + 8,
               data.prefix(magic.count) == magic else { throw AnyHeartNativePreservationError.malformedArchive }
-        var cursor = magic.count
+        var cursor = data.startIndex + magic.count
         var headerLength: UInt64 = 0
         for byte in data[cursor..<(cursor + 8)] { headerLength = (headerLength << 8) | UInt64(byte) }
         cursor += 8
-        guard headerLength <= 4 * 1024 * 1024, headerLength <= UInt64(data.count - cursor) else {
+        guard headerLength <= 4 * 1024 * 1024, headerLength <= UInt64(data.endIndex - cursor) else {
             throw AnyHeartNativePreservationError.limit
         }
         let headerBytes = data.subdata(in: cursor..<(cursor + Int(headerLength))); cursor += Int(headerLength)
@@ -303,7 +303,7 @@ public struct AnyHeartNativePreservationArchive: Sendable {
         for value in declared {
             guard let row = value.object, Set(row.keys) == ["path", "bytes", "sha256"],
                   let name = value["path"]?.string, path(name),
-                  let count = value["bytes"]?.integer, count >= 0, count <= Int64(data.count - cursor),
+                  let count = value["bytes"]?.integer, count >= 0, count <= Int64(data.endIndex - cursor),
                   let hash = value["sha256"]?.string, hash.count == 64,
                   rawNames.insert(Data(name.utf8)).inserted,
                   members[name] == nil, previous.map({ $0.lexicographicallyPrecedes(Data(name.utf8)) }) ?? true else {
@@ -314,7 +314,7 @@ public struct AnyHeartNativePreservationArchive: Sendable {
             guard AnyContentDigest.sha256(body) == hash else { throw AnyHeartNativePreservationError.member }
             members[name] = body
         }
-        guard cursor == data.count else { throw AnyHeartNativePreservationError.malformedArchive }
+        guard cursor == data.endIndex else { throw AnyHeartNativePreservationError.malformedArchive }
         func require(_ path: String) throws -> Data {
             guard let value = members[path] else { throw AnyHeartNativePreservationError.member }
             return value
@@ -361,11 +361,11 @@ public struct AnyHeartNativePreservationArchive: Sendable {
               data.prefix(capturedMagic.count) == capturedMagic else {
             throw AnyHeartNativePreservationError.malformedArchive
         }
-        var cursor = capturedMagic.count
+        var cursor = data.startIndex + capturedMagic.count
         var headerLength: UInt64 = 0
         for byte in data[cursor..<(cursor + 8)] { headerLength = (headerLength << 8) | UInt64(byte) }
         cursor += 8
-        guard headerLength <= 4 * 1024 * 1024, headerLength <= UInt64(data.count - cursor) else {
+        guard headerLength <= 4 * 1024 * 1024, headerLength <= UInt64(data.endIndex - cursor) else {
             throw AnyHeartNativePreservationError.limit
         }
         let headerBytes = data.subdata(in: cursor..<(cursor + Int(headerLength))); cursor += Int(headerLength)
@@ -389,7 +389,7 @@ public struct AnyHeartNativePreservationArchive: Sendable {
             try Task.checkCancellation()
             guard let row = value.object, Set(row.keys) == ["path", "bytes", "sha256"],
                   let name = value["path"]?.string, path(name), name.hasPrefix("capture/"),
-                  let count = value["bytes"]?.integer, count >= 0, count <= Int64(data.count - cursor),
+                  let count = value["bytes"]?.integer, count >= 0, count <= Int64(data.endIndex - cursor),
                   let hash = value["sha256"]?.string, hash.count == 64,
                   rawNames.insert(Data(name.utf8)).inserted,
                   members[name] == nil, previous.map({ $0.lexicographicallyPrecedes(Data(name.utf8)) }) ?? true else {
@@ -400,7 +400,7 @@ public struct AnyHeartNativePreservationArchive: Sendable {
             guard AnyContentDigest.sha256(body) == hash else { throw AnyHeartNativePreservationError.member }
             members[name] = body
         }
-        guard cursor == data.count, let manifest = members["capture/manifest.json"],
+        guard cursor == data.endIndex, let manifest = members["capture/manifest.json"],
               AnyContentDigest.sha256(manifest) == expected.captureManifestSHA256 else {
             throw AnyHeartNativePreservationError.malformedArchive
         }
