@@ -5,6 +5,9 @@ import ZIPFoundation
 #if canImport(FoundationXML)
 import FoundationXML
 #endif
+#if canImport(PDFKit)
+import PDFKit
+#endif
 #if canImport(Anytype)
 @testable import Anytype
 #endif
@@ -73,6 +76,56 @@ final class PinkhaNativeDocumentExporterTests: XCTestCase {
             let directory = URL(fileURLWithPath: root)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try FileManager.default.copyItem(at: output, to: directory.appendingPathComponent("pinkha-native-export.docx"))
+        }
+    }
+
+
+    func testActualDOCXAndPDFRetainVerifiedDafRangeInRealFootnote() async throws {
+        // Exact public /api/ref/Berakhot%2015b-16a response captured 2026-12-04.
+        // SHA256 58e19b19ef49289192618b6134041d72e5eb289f70d8921635e7f22f64a2ecbe.
+        let resolverPayload = #"{"is_ref": true, "normalized": "Berakhot 15b-16a", "hebrew": "ברכות ט״ו ב-ט״ז א", "url_ref": "Berakhot.15b-16a", "index_title": "Berakhot", "node_type": "JaggedArrayNode", "navigation_refs": {"shortest_path_to_root": ["Berakhot"], "first_available_section_ref": "Berakhot 15b-16a", "prev_section_ref": "Berakhot 15a", "next_section_ref": "Berakhot 16b"}, "depth": 2, "address_types": ["Talmud", "Integer"], "section_names": ["Daf", "Line"], "start_indexes": [30], "start_labels": ["15b"], "end_indexes": [31], "end_labels": ["16a"]}"#
+        let space = "formatter-acceptance", object = "verified-range-export"
+        let item = TorahAssociationItem(id: "verified-reference", kind: .ref, role: .sourceQuote,
+            providerID: "sefaria", externalID: "Berakhot 15b-16a", canonicalKey: "Berakhot 15b-16a",
+            labelHe: "ברכות ט״ו ב-ט״ז א", labelEn: "Berakhot 15b-16a", providerPayload: resolverPayload)
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: space, objectID: object)
+        let body = try PinkhaSemanticText(text: "עיון ובְּרָכָה").capturing(anchor, range: NSRange(location: 0, length: 4)).after
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: space, objectID: object,
+            title: "מראי מקומות מאומתים", localeIdentifier: "he-IL", blocks: [
+                .init(id: "body", text: body, direction: .rightToLeft),
+                try .init(id: "note", text: .init(text: "מראה מקום מאומת"), direction: .rightToLeft,
+                          footnoteAnchor: anchor, citations: [item])
+            ])
+        let docx = try await Task.detached { try PinkhaNativeDocumentExporter.export(snapshot, format: .docx) }.value
+        defer { try? FileManager.default.removeItem(at: docx.deletingLastPathComponent()) }
+        let readback = docx.deletingLastPathComponent().appendingPathComponent("readback")
+        try FileManager.default.createDirectory(at: readback, withIntermediateDirectories: true)
+        try FileManager.default.unzipItem(at: docx, to: readback)
+        let main = try String(contentsOf: readback.appendingPathComponent("word/document.xml"), encoding: .utf8)
+        let notes = try String(contentsOf: readback.appendingPathComponent("word/footnotes.xml"), encoding: .utf8)
+        let source = try String(contentsOf: readback.appendingPathComponent("customXml/item1.xml"), encoding: .utf8)
+        XCTAssertEqual(main.components(separatedBy: "<w:footnoteReference ").count - 1, 1)
+        XCTAssertEqual(notes.components(separatedBy: "<w:footnoteRef/>").count - 1, 1)
+        XCTAssertTrue(notes.contains("ברכות ט״ו ע״ב-ט״ז ע״א"))
+        XCTAssertTrue(main.contains("בְּרָכָה"))
+        XCTAssertTrue(source.contains("canonicalKey=\"Berakhot 15b-16a\""))
+        for xml in [main, notes, source] { XCTAssertTrue(XMLParser(data: Data(xml.utf8)).parse()) }
+
+        let pdfURL = try await Task.detached { try PinkhaNativeDocumentExporter.export(snapshot, format: .pdf) }.value
+        defer { try? FileManager.default.removeItem(at: pdfURL.deletingLastPathComponent()) }
+        #if canImport(PDFKit)
+        let pdf = try XCTUnwrap(PDFDocument(url: pdfURL))
+        let copied = try XCTUnwrap(pdf.string)
+        XCTAssertTrue(copied.contains("בְּרָכָה"))
+        XCTAssertTrue(copied.contains("מראה מקום מאומת"))
+        XCTAssertTrue(copied.contains("ברכות ט״ו ע״ב-ט״ז ע״א"))
+        #endif
+        XCTAssertTrue(item.providerPayload!.utf8.elementsEqual(resolverPayload.utf8))
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: docx, to: directory.appendingPathComponent("pinkha-formatted-reference.docx"))
+            try FileManager.default.copyItem(at: pdfURL, to: directory.appendingPathComponent("pinkha-formatted-reference.pdf"))
         }
     }
 

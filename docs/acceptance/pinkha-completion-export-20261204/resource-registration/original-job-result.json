@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_b41d46f1a34d",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796358140.084324,
+    "started_at": "2026-12-04T04:22:20.146037+00:00",
+    "finished_at": "2026-12-04T04:22:22.241572+00:00",
+    "duration_s": 2.1,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 90,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7021d34ef957466bacde5a78d7e89994/script.py\", line 28, in <module>\n    fixtures=sorted((pkg/\"Tests/PinkhaKitTests/Authoring/Fixtures\").iterdir());assert len(fixtures)==7\nAssertionError"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "defaultLocalization" : "en",
+  "dependencies" : [
+    {
+      "sourceControl" : [
+        {
+          "identity" : "torahinspectorkit",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/davidpovarsky/TorahInspectorKit.git"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name" : "PinkhaKit",
+  "packageKind" : {
+    "root" : [
+      "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/source/Modules/PinkhaKit"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "ios",
+      "version" : "17.0"
+    },
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "14.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "PinkhaKit",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "PinkhaKit"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : null,
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "TorahInspectorCore",
+            "TorahInspectorKit",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PinkhaKit",
+      "packageAccess" : true,
+      "path" : "Sources/PinkhaKit",
+      "resources" : [
+        {
+          "path" : "Editor/Resources",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "swiftLanguageMode" : {
+              "_0" : "6"
+            }
+          },
+          "tool" : "swift"
+        }
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "PinkhaKit",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TorahInspectorCore",
+            "TorahInspectorKit",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PinkhaKitTests",
+      "packageAccess" : true,
+      "path" : "Tests/PinkhaKitTests",
+      "resources" : [
+        {
+          "path" : "Torah/Fixtures",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        },
+        {
+          "path" : "Authoring/Fixtures",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "swiftLanguageMode" : {
+              "_0" : "6"
+            }
+          },
+          "tool" : "swift"
+        }
+      ],
+      "type" : "test"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "6.0.0"
+  },
+  "traits" : [
+
+  ]
+}

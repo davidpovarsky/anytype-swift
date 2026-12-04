@@ -1,0 +1,141 @@
+{
+  "checkedAtUTC": "2026-12-04T04:24:50.264249+00:00",
+  "sourceCommit": "97f96e6a774b4e1714d954f83a29c3045c0dc564",
+  "testTarget": "PinkhaKitTests",
+  "beforeDeclaredResources": [
+    {
+      "path": "Torah/Fixtures",
+      "rule": {
+        "process": {}
+      }
+    }
+  ],
+  "afterDeclaredResources": [
+    {
+      "path": "Torah/Fixtures",
+      "rule": {
+        "process": {}
+      }
+    },
+    {
+      "path": "Authoring/Fixtures",
+      "rule": {
+        "process": {}
+      }
+    }
+  ],
+  "beforeResourceCount": 16,
+  "afterResourceCount": 21,
+  "newAuthoringResources": [
+    {
+      "path": "Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaBavliRange20261204.json",
+      "sha256": "58e19b19ef49289192618b6134041d72e5eb289f70d8921635e7f22f64a2ecbe"
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaGenesisRange20261204.json",
+      "sha256": "792575866ef2458488cbc6a802b043f2dfc5598ac3edfaf6637170807f24f333"
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaLineRange20261204.json",
+      "sha256": "4cf72a854306309feeabd1e64d1574047cbff499fa4fa684bb79a4e5d164fd9c"
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaMishnehTorah20261204.json",
+      "sha256": "50d495d870465f07397873a1345a4458768e32e98484cd6f64a44f2e99b11699"
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaSameDafRange20261204.json",
+      "sha256": "abac27a9a7b03e51780f55b0e804ae74b7e6f5e968357fe07a3b627c2014c7ae"
+    }
+  ],
+  "originalPDFFixturesPreserved": [
+    {
+      "path": "Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringLegacyTagsPublic20261203.pdf",
+      "sha256": "75f22309598dfb279c71ac908f92cc9eb42317fffe1fd2dfeec14ece9758f035"
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringStructuredTagsPublic20261204.pdf",
+      "sha256": "99532d08f5fbd9addadb2e63aed2e449a238ee03b14a64643edd4a980ec0d5ec"
+    }
+  ],
+  "unchangedSourceFiles": 162,
+  "changedFiles": [
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "before": "01e6c644312899b424102ec26cc6f8efb0eeb24a51f102928dc105c179641b6d",
+      "after": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"
+    }
+  ],
+  "onlyResourceDeclarationChanged": true,
+  "commands": [
+    {
+      "phase": "before",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+        "--package-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/scratch",
+        "dump-package"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.998265459,
+      "stdoutSHA256": "518e51b80d3dd1be5881d88e0fa82fc0c53c08e6aa1dd7f603be147f3bbacf23",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "before",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+        "--package-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/scratch",
+        "describe",
+        "--type",
+        "json"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.2244950000000001,
+      "stdoutSHA256": "f2e5d9fe7b0b4bb0f32a7c32e4dacc21e9899807fc04c18fca205dbd922df9c9",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "after",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+        "--package-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/scratch",
+        "dump-package"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.564121375,
+      "stdoutSHA256": "ab27d2097b55df6fee8ad54ad7f2958b1a09db73ff5799af908fd9883fa17897",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "after",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+        "--package-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-completion-export-f3d749a0/package-resource-admission/scratch",
+        "describe",
+        "--type",
+        "json"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.22906537500000024,
+      "stdoutSHA256": "b434134a4369299ffecd2d5a921838104d631a381117afe7e4e309a4a3392157",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "originalJob": "job_b41d46f1a34d",
+  "originalWrapperExit": 1,
+  "originalWrapperFailure": "Bookkeeping asserted seven files in Authoring/Fixtures; actual source has five JSON there and two existing PDFs in Torah/Fixtures. All four SwiftPM commands had already completed with exit0. Original failure retained; only saved output verification corrected.",
+  "commandsReplayed": 0,
+  "scope": "Actual original-package manifest/resource discovery; no product compilation or test execution"
+}
