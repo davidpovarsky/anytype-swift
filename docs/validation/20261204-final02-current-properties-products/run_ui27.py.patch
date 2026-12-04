@@ -1,0 +1,41 @@
+--- a/Tools/PinkhaSimulatorGate/run_ui27.py
++++ b/Tools/PinkhaSimulatorGate/run_ui27.py
+@@ -452,11 +452,18 @@
+         getattr(args, "heart_source_run_id", ""))
+ 
+ 
+-def observe_running_runtime(pid, evidence, built, source, *, command_timeout=lambda: None, metadata=None):
++def observe_running_runtime(pid, evidence, built, source, *, command_timeout=lambda: None, metadata=None,
++                            current_runtime=None):
+     """Map one supplied live PID. This function never launches or activates an app."""
+     if type(pid) is not int or pid <= 1:
+         raise ValueError('Actual app process ID is missing')
+-    marker = heart_profiles.verify_binding(source)
++    if current_runtime is None:
++        marker = heart_profiles.verify_binding(source)
++    else:
++        from current_properties_products import CurrentPropertiesProducts
++        if type(current_runtime) is not CurrentPropertiesProducts:
++            raise ValueError('Only a sealed actual current original product context may verify this runtime')
++        marker = current_runtime.verify_runtime_binding(source)
+     installed = Path(source['installed_app'])
+     runtime = installed / 'Frameworks/ProtobufMessages.framework/ProtobufMessages'
+     identity = read_process_identity(pid, installed / 'Anytype', command_timeout=command_timeout)
+@@ -486,7 +493,7 @@
+     return record
+ 
+ 
+-def live_runtime(udid, evidence, built, language='en', *, source_identity):
++def live_runtime(udid, evidence, built, language='en', *, source_identity, current_runtime=None):
+     if language not in {'en', 'he'}:
+         raise ValueError('Unsupported UI app language')
+     source = installed_runtime_source(udid, evidence, built, source_identity)
+@@ -496,7 +503,7 @@
+         env={**os.environ, 'SIMCTL_CHILD_PINKHA_UI27_ROUTE_OBSERVATION': '1',
+              'SIMCTL_CHILD_PINKHA_UI27_STARTUP_OBSERVATION': '1'})
+     pid = int(re.search(r':\s*(\d+)', launch).group(1))
+-    return observe_running_runtime(pid, evidence, built, source, metadata=dict(
++    return observe_running_runtime(pid, evidence, built, source, current_runtime=current_runtime, metadata=dict(
+         requested_app_language=language, route_observation_requested=True, launch_started_at=launch_started_at))
+ 
+ 

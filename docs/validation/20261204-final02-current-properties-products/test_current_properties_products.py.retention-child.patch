@@ -1,0 +1,42 @@
+--- review-r2/test_current_properties_products.py
++++ review-r3/test_current_properties_products.py
+@@ -284,6 +284,39 @@
+         with self.assertRaises(ValueError):
+             current.original(reference)
+ 
++    def test_retained_command_log_and_filelist_must_still_exist_with_original_bytes(self):
++        for role in ("command", "log", "filelist"):
++            path = self.root / (role + ".raw"); path.write_bytes(b"original retained bytes\n")
++            ref = current.reference(path); pair = dict(original=ref, retained=ref)
++            self.assertEqual(current.retained_bytes(pair), b"original retained bytes\n")
++            path.write_bytes(b"changed retained bytes\n")
++            with self.subTest(role=role, change="modified"), self.assertRaises(ValueError):
++                current.retained_bytes(pair)
++            path.unlink()
++            with self.subTest(role=role, change="missing"), self.assertRaises(ValueError):
++                current.retained_bytes(pair)
++
++    def test_readback_rejects_a_filelist_witness_from_another_target(self):
++        path = self.root / "target.SwiftFileList"; path.write_bytes(b"/source/Whole.swift\n")
++        ref = current.reference(path)
++        record = dict(fileList=dict(original=ref, retained=ref), invocation={}, sources={})
++        raw_log = ("/Xcode/swiftc -module-name DifferentTarget @" + str(path) + "\n").encode()
++        with self.assertRaises(ValueError):
++            current.verify_compiler_record("AnytypeTests", record, raw_log, self.app, self.derived,
++                                           {"AnytypeTests": ["Whole.swift"]}, {})
++
++    def test_seal_readback_rejects_missing_target_evidence_before_product_access(self):
++        value = dict(schema=current.BUILD_SCHEMA, status="PRODUCT_CAPTURED_TESTS_NOT_RUN", role="native",
++            testsExecuted=0, nativeAcceptance=False, uiAcceptance=False, releaseAcceptance=False,
++            products=str(self.derived / "Build/Products"), sourceSHA="1" * 40)
++        inputs = dict(source={"appPath": str(self.app), "sourceSHA": "1" * 40}, derived=str(self.derived))
++        for compiler in (None, {"Anytype": {}}, {"DifferentTarget": {}}):
++            candidate = dict(value)
++            if compiler is not None:
++                candidate["compiler"] = compiler
++            with self.subTest(compiler=compiler), self.assertRaises(ValueError):
++                current.verify_build_witness(candidate, inputs)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
