@@ -200,7 +200,19 @@ enum PinkhaNativeBlockNavigation {
         let context = try Context(editor: editor, presentation: .uncovered, validateTarget: validateTarget)
         let deadline = ContinuousClock().now.advanced(by: .seconds(3))
         let path = try nativePath(blockID: blockID, context: context)
+        let tableID = try PinkhaNativeTableCellReveal.tableID(
+            blockID: blockID, path: path, container: context.document.infoContainer)
         try await expandAncestors(path: path, context: context, deadline: deadline)
+        if let tableID {
+            _ = try await waitForRow(blockID: tableID, path: path, context: context, deadline: deadline)
+            try context.validate(path: path)
+            editor.revealBlock(blockId: tableID)
+            try context.validate(path: path)
+            try await PinkhaNativeTableCellReveal.reveal(blockID: blockID, tableID: tableID,
+                path: path, context: context, deadline: deadline)
+            try context.validate(path: path)
+            return
+        }
         _ = try await waitForRow(blockID: blockID, path: path, context: context, deadline: deadline)
         try context.validate(path: path)
         editor.revealBlock(blockId: blockID)

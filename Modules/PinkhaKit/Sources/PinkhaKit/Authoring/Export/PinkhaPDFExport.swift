@@ -269,7 +269,10 @@ public enum PinkhaPDFExport {
                     destinationKey: "pinkha-footnote-\(entry.number)",
                     targetKey: "pinkha-footnote-reference-\(entry.number)"
                 ], range: NSRange(location: 0, length: String(entry.number).utf16.count))
-                for block in entry.bodyBlocks { text.append(attributed(block, footnote: true, relativeTo: root)) }
+                text.append(first)
+                alignListContinuations(text, block: root, footnote: true,
+                    prefixLength: "\(entry.number). ".utf16.count + listPrefix(root.style).utf16.count)
+                for block in entry.bodyBlocks.dropFirst() { text.append(attributed(block, footnote: true, relativeTo: root)) }
                 notes[entry.number] = text
             }
             let output = NSMutableData()
@@ -403,10 +406,38 @@ public enum PinkhaPDFExport {
                 text.addAttribute(keepWithNextKey, value: true, range: NSRange(location: 0, length: text.length))
             default: break
             }
+            alignListContinuations(text, block: block, footnote: footnote, prefixLength: prefix.utf16.count)
             return text
         }
 
-        func paragraphStyle(rtl: Bool, alignment: PinkhaAuthoringAlignment, footnote: Bool, quote: Bool) -> CTParagraphStyle {
+        /// The original editor places the marker beside one text view. Keep
+        /// wrapped lines and later source paragraphs in that same content column.
+        /// Measure the existing prefix with its actual font, including note numbers.
+        func alignListContinuations(_ text: NSMutableAttributedString, block: PinkhaAuthoringBlock,
+                                    footnote: Bool, prefixLength: Int) {
+            switch block.style {
+            case .bullet, .numbered, .checkbox: break
+            default: return
+            }
+            let prefix = text.attributedSubstring(from: NSRange(location: 0, length: prefixLength))
+            let width = CGFloat(CTLineGetTypographicBounds(CTLineCreateWithAttributedString(prefix), nil, nil, nil))
+            let source = text.string as NSString
+            var start = 0
+            while start < source.length {
+                var end = 0
+                source.getParagraphStart(nil, end: &end, contentsEnd: nil, for: NSRange(location: start, length: 0))
+                // ParagraphLayout retains the throwing progress guard.
+                guard end > start else { break }
+                let paragraph = paragraphStyle(rtl: block.direction.isRightToLeft(locale: snapshot.locale),
+                    alignment: block.alignment, footnote: footnote, quote: false,
+                    firstLineIndent: start == 0 ? 0 : width, continuationIndent: width)
+                text.addAttribute(paragraphKey, value: paragraph, range: NSRange(location: start, length: end - start))
+                start = end
+            }
+        }
+
+        func paragraphStyle(rtl: Bool, alignment: PinkhaAuthoringAlignment, footnote: Bool, quote: Bool,
+                            firstLineIndent: CGFloat = 0, continuationIndent: CGFloat = 0) -> CTParagraphStyle {
             var direction: CTWritingDirection = rtl ? .rightToLeft : .leftToRight
             var textAlignment: CTTextAlignment
             switch alignment {
@@ -418,23 +449,27 @@ public enum PinkhaPDFExport {
             }
             var spacing: CGFloat = footnote ? 5 : 8
             var lineSpacing: CGFloat = footnote ? 1.5 : 3
-            var head: CGFloat = quote ? 18 : 0
+            var head: CGFloat = quote ? 18 : continuationIndent
             var tail: CGFloat = quote ? -18 : 0
+            var firstLine = firstLineIndent
             return withUnsafePointer(to: &direction) { directionPtr in
                 withUnsafePointer(to: &textAlignment) { alignmentPtr in
                     withUnsafePointer(to: &spacing) { spacingPtr in
                         withUnsafePointer(to: &lineSpacing) { linePtr in
                             withUnsafePointer(to: &head) { headPtr in
                                 withUnsafePointer(to: &tail) { tailPtr in
-                                    let settings = [
-                                        CTParagraphStyleSetting(spec: .baseWritingDirection, valueSize: MemoryLayout<CTWritingDirection>.size, value: directionPtr),
-                                        CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: alignmentPtr),
-                                        CTParagraphStyleSetting(spec: .paragraphSpacing, valueSize: MemoryLayout<CGFloat>.size, value: spacingPtr),
-                                        CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size, value: linePtr),
-                                        CTParagraphStyleSetting(spec: .headIndent, valueSize: MemoryLayout<CGFloat>.size, value: headPtr),
-                                        CTParagraphStyleSetting(spec: .tailIndent, valueSize: MemoryLayout<CGFloat>.size, value: tailPtr)
-                                    ]
-                                    return CTParagraphStyleCreate(settings, settings.count)
+                                    withUnsafePointer(to: &firstLine) { firstPtr in
+                                        let settings = [
+                                            CTParagraphStyleSetting(spec: .baseWritingDirection, valueSize: MemoryLayout<CTWritingDirection>.size, value: directionPtr),
+                                            CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: alignmentPtr),
+                                            CTParagraphStyleSetting(spec: .paragraphSpacing, valueSize: MemoryLayout<CGFloat>.size, value: spacingPtr),
+                                            CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size, value: linePtr),
+                                            CTParagraphStyleSetting(spec: .headIndent, valueSize: MemoryLayout<CGFloat>.size, value: headPtr),
+                                            CTParagraphStyleSetting(spec: .tailIndent, valueSize: MemoryLayout<CGFloat>.size, value: tailPtr),
+                                            CTParagraphStyleSetting(spec: .firstLineHeadIndent, valueSize: MemoryLayout<CGFloat>.size, value: firstPtr)
+                                        ]
+                                        return CTParagraphStyleCreate(settings, settings.count)
+                                    }
                                 }
                             }
                         }

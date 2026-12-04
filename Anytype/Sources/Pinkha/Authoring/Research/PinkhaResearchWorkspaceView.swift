@@ -16,6 +16,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var editingQuestion: PinkhaOpenQuestion?
     @State private var groupingSource: PinkhaCollectedSource?
     @State private var showsComparison = false
+    @State private var relatedRetryTask: Task<Void, Never>?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -124,8 +125,16 @@ struct PinkhaResearchWorkspaceView: View {
                 PinkhaResearchSourceCaptureView(transfer: transfer, model: model)
             }
             .task { await model.reload() }
-            .task(id: model.activeSource?.id) { await model.reloadRelated() }
-            .onDisappear { model.cancelPendingSourceDrop() }
+            .task(id: model.relatedSelectionIdentity) { await model.reloadRelated() }
+            .onReceive(NotificationCenter.default.publisher(for: .torahInspectorRelatedDocumentsAccessDidChange)) {
+                model.relatedAccessDidChange($0)
+            }
+            .onDisappear {
+                relatedRetryTask?.cancel()
+                relatedRetryTask = nil
+                model.cancelRelatedLoad()
+                model.cancelPendingSourceDrop()
+            }
             .accessibilityIdentifier("pinkha-research-workspace")
         }
     }
@@ -291,10 +300,21 @@ struct PinkhaResearchWorkspaceView: View {
                     set: { model.selectedSourceID = $0 })) {
                     ForEach(model.topicSources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
                 }
-                if model.relatedIsLoading { ProgressView() }
+                if model.relatedIsLoading {
+                    ProgressView()
+                    if model.activeRelated != nil {
+                        AnytypeText(tr("מוצגות התוצאות האחרונות בזמן הרענון", "Showing previous results while refreshing"),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-related-previous-results")
+                    }
+                }
                 if let error = model.activeRelatedError {
                     researchError(error)
-                    Button(tr("נסה שוב", "Retry")) { Task { await model.reloadRelated(force: true) } }
+                    Button(tr("נסה שוב", "Retry")) {
+                        relatedRetryTask?.cancel()
+                        relatedRetryTask = Task { await model.reloadRelated(force: true) }
+                    }
                 }
                 if let snapshot = model.activeRelated {
                     if snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty {
