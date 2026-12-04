@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewedBaseCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "reviewedMapBlob": "e6b19610be969326be377222e1a33249b799b11c",
+  "reviewedEntryCount": 164,
+  "instructions": "Add exactly this new row only if neither from nor to already matches its path. If an owner integrated a row meanwhile, rebase this provenance instead of appending a duplicate or overwriting current data. Do not replace the entire source map.",
+  "operation": {
+    "op": "append",
+    "guard": {
+      "pathAbsent": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift"
+    },
+    "entry": {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+      "to": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+      "baselineBlob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+      "replacementBlob": "db9e372eea4d6b3cc435b01514392be70fd0d476",
+      "inheritedSourceCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+      "inheritedSourceBlob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+      "reason": "Give the original Chat Activity sheet's existing overflow Menu the existing localized More name, expose its existing title as an accessibility heading, and hide decorative call-status glyphs while retaining the combined localized status text. Preserve the original sheet, all visible layout/styles/actions, raw activity JSON and user text. No catalogue or generated localization changes.",
+      "sharedSources": [
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/UI.xcstrings",
+          "gitBlob": "e439720df26033c7dd4a0ba18d09ebfb3ceb81d2"
+        },
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/Workspace.xcstrings",
+          "gitBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36"
+        },
+        {
+          "path": "Modules/Loc/Sources/Loc/Generated/Strings.swift",
+          "gitBlob": "59734004d96d3f55be78513515413aaa108bb608"
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+          "gitBlob": "80a5052bc210f4279b5d0dce95f96c91251b344e"
+        }
+      ],
+      "validation": [
+        "Protected586c98bcc17dee425664224e508fc0e8df277678, current3b0111ed90daf797d00e28042f10c2feaece17f0 and fresh official upstream7f4faf14b1d14274564a182c223d408527ce028f have identical original sheet09ec669f; original SHA25699b020a4ea8215634a04d98c67b43423c9d52605b9ccd9efdb0688bcf605f4a8.",
+        "Three literal additive modifier hunks (+3/-0,140UTF8bytes) reverse to every original byte. Candidate SHA25600990d77e923b2b98ecd814ea52a53e55895246fa552c75448f48597ebfec993. See docs/validation/20261204-final02-ui07-activity/source-proof.json.",
+        "Workspace catalogue is byte-identical to accepted202d977d536f23aa90cf691c530ec26b510570cd:616/616 Hebrew keys,18 Chat.Activity keys,23 text forms and15 format placeholders retained. Existing localized More is English More/Hebrew עוד. Generated accessors and user content untouched.",
+        "Source-only validation. Original-App compiled plural formatting, VoiceOver reading/rotor/actions, mixed bidi, UI and physical-device acceptance remain NOT_RUN. No new resolver/build or substituted UI test; existing original ChatActivityTextTests remain unchanged.",
+        "Publication base re-read at shared b843d8e5d95603e060c621065b41a34adc58a6f9: original sheet still09ec669f and source map stille6b19610/164 rows with no matching activity-sheet row. Integrate the single additive row against the fresh current map."
+      ]
+    }
+  },
+  "initialAuditedBaseCommit": "3b0111ed90daf797d00e28042f10c2feaece17f0"
+}
