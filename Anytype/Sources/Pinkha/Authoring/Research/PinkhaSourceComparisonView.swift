@@ -39,13 +39,23 @@ struct PinkhaSourceComparisonView: View {
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
     private var left: PinkhaCollectedSource? { sources.first { $0.id == leftID } }
     private var right: PinkhaCollectedSource? { sources.first { $0.id == rightID } }
-    private var leftRequestID: String { "\(leftID?.uuidString ?? "")|\(leftRetryGeneration)" }
-    private var rightRequestID: String { "\(rightID?.uuidString ?? "")|\(rightRetryGeneration)" }
+    private struct ReadRequestID: Equatable {
+        let input: PinkhaSourceComparisonInput?
+        let retry: Int
+    }
+
+    private var leftRequestID: ReadRequestID {
+        .init(input: left.map(PinkhaSourceComparisonInput.init), retry: leftRetryGeneration)
+    }
+
+    private var rightRequestID: ReadRequestID {
+        .init(input: right.map(PinkhaSourceComparisonInput.init), retry: rightRetryGeneration)
+    }
     private var leftDocument: TorahTextDocument? {
-        leftPane.sourceID == leftID ? leftPane.document : nil
+        leftPane.matches(left) ? leftPane.document : nil
     }
     private var rightDocument: TorahTextDocument? {
-        rightPane.sourceID == rightID ? rightPane.document : nil
+        rightPane.matches(right) ? rightPane.document : nil
     }
     private var hasAlignedSegments: Bool {
         guard let leftDocument, let rightDocument,
@@ -166,7 +176,7 @@ struct PinkhaSourceComparisonView: View {
     @ViewBuilder
     private func pane(state: PinkhaSourceComparisonPane, source: PinkhaCollectedSource?,
                       visible: Binding<String?>, id: String, retry: @escaping () -> Void) -> some View {
-        let document = state.sourceID == source?.id ? state.document : nil
+        let document = state.matches(source) ? state.document : nil
         if let document {
             VStack(alignment: .leading, spacing: 8) {
                 Button {
@@ -220,7 +230,7 @@ struct PinkhaSourceComparisonView: View {
         } else if let source {
             VStack(spacing: 12) {
                 AnytypeText(source.title(prefersHebrew: he), style: .uxTitle2Semibold)
-                if state.sourceID != source.id || state.isLoading {
+                if !state.matches(source) || state.isLoading {
                     ProgressView(tr("טוען מקור", "Loading source"))
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-loading")
                 } else if let error = state.error {
@@ -246,7 +256,7 @@ struct PinkhaSourceComparisonView: View {
         leftVisibleSegment = nil
         await leftPane.load(source)
         guard !Task.isCancelled, leftRequestID == request,
-              leftPane.sourceID == source?.id else { return }
+              leftPane.matches(source) else { return }
         leftVisibleSegment = source?.excerpt?.canonicalRef ?? leftPane.document?.segments.first?.id
     }
 
@@ -257,7 +267,7 @@ struct PinkhaSourceComparisonView: View {
         rightVisibleSegment = nil
         await rightPane.load(source)
         guard !Task.isCancelled, rightRequestID == request,
-              rightPane.sourceID == source?.id else { return }
+              rightPane.matches(source) else { return }
         rightVisibleSegment = source?.excerpt?.canonicalRef ?? rightPane.document?.segments.first?.id
     }
 
@@ -265,7 +275,9 @@ struct PinkhaSourceComparisonView: View {
                       source: PinkhaCollectedSource?, segmentRef: String?) {
         do {
             let currentID = pane === leftPane ? leftID : rightID
+            let currentSource = pane === leftPane ? left : right
             guard let source, currentID == source.id, pane.sourceID == source.id,
+                  pane.matches(source), pane.matches(currentSource),
                   pane.document == document, !pane.isLoading else {
                 throw PinkhaResearchError.missingItem
             }

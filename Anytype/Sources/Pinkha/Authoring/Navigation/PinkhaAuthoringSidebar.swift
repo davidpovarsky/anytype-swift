@@ -13,6 +13,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var tasks: [PinkhaNativeSidebarItems.TaskItem] = []
     @Published private(set) var attachments: [PinkhaNativeSidebarItems.AttachmentItem] = []
     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
+    @Published private(set) var searchState = PinkhaDocumentSearchState()
+    @Published private(set) var searchFailure: String?
     @Published var state: PinkhaSidebarState { didSet { if state != oldValue { persist() } } }
 
     private let document: any BaseDocumentProtocol
@@ -21,6 +23,9 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private let jump: (String) -> Void
     private let isCurrent: () -> Bool
     private let canNavigate: (String) -> Bool
+    private let makeSearchContext: (@MainActor () throws -> PinkhaNativeBlockNavigation.Context)?
+    private var searchTask: Task<Void, Never>?
+    private var displayedSearchContext: PinkhaNativeBlockNavigation.Context?
     private let changeChapter: ((String, Bool) -> Void)?
     private var observing = true
     private var outline: PinkhaDocumentOutline?
@@ -35,12 +40,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     init(document: some BaseDocumentProtocol, accountID: String, windowID: String,
          preferences: UserDefaults = .standard, isCurrent: @escaping () -> Bool = { true },
          canNavigate: @escaping (String) -> Bool = { _ in true },
+         makeSearchContext: (@MainActor () throws -> PinkhaNativeBlockNavigation.Context)? = nil,
          changeChapter: ((String, Bool) -> Void)? = nil, jump: @escaping (String) -> Void) {
         self.document = document
         self.preferences = preferences
         self.jump = jump
         self.isCurrent = isCurrent
         self.canNavigate = canNavigate
+        self.makeSearchContext = makeSearchContext
         self.changeChapter = changeChapter
         let key = accountID.isEmpty || windowID.isEmpty ? nil : PinkhaSidebarState.preferenceKey(accountID: accountID,
             spaceID: document.spaceId, objectID: document.objectId, windowID: windowID)
@@ -60,6 +67,96 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }) else { return }
             self?.rebuild()
         }.store(in: &subscriptions)
+    }
+
+
+    deinit { searchTask?.cancel() }
+
+    var supportsDocumentSearch: Bool {
+        makeSearchContext != nil && PinkhaNativeDocumentSearch.supports(document)
+    }
+
+    func updateDocumentSearchQuery(_ query: String) {
+        guard searchState.updateQuery(query) else { return }
+        searchTask?.cancel(); searchTask = nil
+        displayedSearchContext = nil
+        searchFailure = nil
+    }
+
+    func cancelDocumentSearch(clearQuery: Bool = false) {
+        searchTask?.cancel(); searchTask = nil
+        displayedSearchContext = nil
+        searchFailure = nil
+        if clearQuery { searchState.reset() }
+        else { searchState.invalidateResults() }
+    }
+
+    func submitDocumentSearch() {
+        guard observing, isCurrent(), document.isOpened else { return }
+        guard supportsDocumentSearch, let makeSearchContext else {
+            searchFailure = PinkhaNativeDocumentSearch.Failure.unavailable.errorDescription
+            return
+        }
+        guard let request = searchState.begin() else { return }
+        searchTask?.cancel()
+        displayedSearchContext = nil
+        searchFailure = nil
+        do {
+            let context = try makeSearchContext()
+            guard context.document === document else { throw PinkhaNativeBlockNavigationError.staleContext }
+            _ = try context.validate()
+            let document = self.document
+            searchTask = Task { @MainActor [weak self] in
+                do {
+                    let response = try await PinkhaNativeDocumentSearch.search(
+                        query: request.query, document: document, context: context)
+                    guard let self, self.searchState.isCurrent(request) else { return }
+                    guard self.observing, self.isCurrent(), document.isOpened else {
+                        self.cancelDocumentSearch()
+                        return
+                    }
+                    _ = try context.validate()
+                    if self.searchState.finish(request, candidates: response.candidates,
+                                               liveTextBlockIDs: response.liveTextBlockIDs) {
+                        self.displayedSearchContext = context
+                        self.searchTask = nil
+                    }
+                } catch {
+                    guard let self, self.searchState.isCurrent(request) else { return }
+                    self.searchTask = nil
+                    self.displayedSearchContext = nil
+                    if error is CancellationError || !self.observing || !self.isCurrent() {
+                        self.searchState.invalidateResults()
+                    } else if self.searchState.fail(request) {
+                        self.searchFailure = PinkhaAuthoringMessages.message(for: error)
+                    }
+                }
+            }
+        } catch {
+            if searchState.fail(request) { searchFailure = PinkhaAuthoringMessages.message(for: error) }
+        }
+    }
+
+    func navigateDocumentSearchMatch(_ id: String) {
+        guard observing, isCurrent(), document.isOpened, searchState.phase == .results,
+              let match = searchState.matches.first(where: { $0.id.utf8.elementsEqual(id.utf8) }),
+              let context = displayedSearchContext else { return }
+        do {
+            _ = try context.validate()
+            guard context.document === document,
+                  orderedBlockIDs.contains(where: { $0.utf8.elementsEqual(match.blockID.utf8) }) else {
+                throw PinkhaNativeBlockNavigationError.changedStructure
+            }
+            let path = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer).path(to: match.blockID)
+            guard let block = path.last, block.id.utf8.elementsEqual(match.blockID.utf8),
+                  case .text = block.content else { throw PinkhaNativeBlockNavigationError.missingBlock }
+            _ = try context.validate()
+            navigate(match.blockID)
+        } catch {
+            cancelDocumentSearch()
+            searchFailure = PinkhaAuthoringMessages.message(for: error)
+        }
     }
 
     func toggle(_ blockID: String) {
@@ -88,7 +185,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         guard observing, isCurrent(), document.isOpened else { return }
         let liveIDs: Set<String>
         switch facet {
-        case .outline: return
+        case .outline, .search: return
         case .tasks: liveIDs = taskBlockIDs
         case .attachments: liveIDs = attachmentBlockIDs
         case .links: liveIDs = linkBlockIDs
@@ -119,6 +216,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func invalidate() {
+        cancelDocumentSearch(clearQuery: true)
         observing = false
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
@@ -130,6 +228,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     private func rebuild() {
         guard observing, isCurrent(), document.isOpened else { return }
+        cancelDocumentSearch()
         let blocks: [BlockInformation]
         do {
             blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
@@ -282,31 +381,169 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
         .background(Color.Background.primary)
         .accessibilityIdentifier("pinkha.authoring.sidebar")
-        .onChange(of: model.state.page) { _, _ in keyboardFocusedID = nil }
-        .onChange(of: model.state.documentFacet) { _, _ in keyboardFocusedID = nil }
-        .onDisappear { keyboardFocusedID = nil }
+        .onChange(of: model.state.page) { _, page in
+            keyboardFocusedID = nil
+            if page != .document { model.cancelDocumentSearch() }
+        }
+        .onChange(of: model.state.documentFacet) { _, facet in
+            keyboardFocusedID = nil
+            if facet != .search { model.cancelDocumentSearch() }
+        }
+        .onDisappear {
+            keyboardFocusedID = nil
+            model.cancelDocumentSearch()
+        }
     }
 
     private var documentContents: some View {
         VStack(spacing: 0) {
-            Picker(text("תוכן המסמך", "Document contents"), selection: $model.state.documentFacet) {
-                Text(text("כותרות", "Outline")).tag(PinkhaSidebarDocumentFacet.outline)
-                Text(text("משימות", "Tasks")).tag(PinkhaSidebarDocumentFacet.tasks)
-                Text(text("קבצים", "Files")).tag(PinkhaSidebarDocumentFacet.attachments)
-                Text(text("קישורים", "Links")).tag(PinkhaSidebarDocumentFacet.links)
+            ViewThatFits(in: .horizontal) {
+                documentFacetPicker.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                documentFacetPicker.pickerStyle(.menu)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .pickerStyle(.segmented)
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
-            .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
 
             switch model.state.documentFacet {
             case .outline: outline
             case .tasks: tasks
             case .attachments: attachments
             case .links: links
+            case .search: documentSearch
             }
         }
+    }
+
+
+    private var documentFacetPicker: some View {
+        Picker(text("תוכן המסמך", "Document contents"), selection: $model.state.documentFacet) {
+            Text(text("כותרות", "Outline")).tag(PinkhaSidebarDocumentFacet.outline)
+            Text(text("משימות", "Tasks")).tag(PinkhaSidebarDocumentFacet.tasks)
+            Text(text("קבצים", "Files")).tag(PinkhaSidebarDocumentFacet.attachments)
+            Text(text("קישורים", "Links")).tag(PinkhaSidebarDocumentFacet.links)
+            Text(text("חיפוש", "Search")).tag(PinkhaSidebarDocumentFacet.search)
+        }
+        .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
+    }
+
+    private var documentSearch: some View {
+        let matches = model.searchState.matches
+        let items = matches.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.excerpt) }
+        let ids = items.map(\.id)
+        return VStack(spacing: 0) {
+            if model.supportsDocumentSearch {
+                HStack(spacing: 8) {
+                    TextField(text("חיפוש במסמך", "Search this document"), text: Binding(
+                        get: { model.searchState.query },
+                        set: { model.updateDocumentSearchQuery($0) }
+                    ))
+                    .textFieldStyle(.roundedBorder)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                    .onSubmit { model.submitDocumentSearch() }
+                    .accessibilityLabel(text("חיפוש במסמך", "Search this document"))
+                    .accessibilityIdentifier("pinkha.authoring.search.query")
+                    Button { model.submitDocumentSearch() } label: {
+                        Image(systemName: model.searchState.phase == .refreshRequired ? "arrow.clockwise" : "magnifyingglass")
+                            .frame(width: 44, height: 44)
+                    }
+                    .disabled(!model.searchState.hasQuery || model.searchState.activeRequest != nil)
+                    .accessibilityLabel(model.searchState.phase == .refreshRequired
+                        ? text("רענון החיפוש", "Refresh search") : text("חיפוש", "Search"))
+                    .accessibilityIdentifier("pinkha.authoring.search.submit")
+                    if !model.searchState.query.isEmpty {
+                        Button { model.updateDocumentSearchQuery("") } label: {
+                            Image(systemName: "xmark.circle").frame(width: 44, height: 44)
+                        }
+                        .accessibilityLabel(text("ניקוי החיפוש", "Clear search"))
+                    }
+                }
+                .padding(.horizontal, 12)
+                Text(text("התוצאות משקפות את המסמך השמור. ייתכן שעריכות חדשות יופיעו לאחר זמן קצר.",
+                          "Results reflect the saved document. Recent changes may take time to appear."))
+                    .font(.caption)
+                    .foregroundStyle(Color.Text.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            documentSearchStatus
+                            ForEach(matches) { match in
+                                Button { model.navigateDocumentSearchMatch(match.id) } label: {
+                                    Text(searchExcerpt(match))
+                                        .multilineTextAlignment(.leading)
+                                        .foregroundStyle(Color.Text.primary)
+                                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(match.excerpt)
+                                .accessibilityHint(text("מעבר לבלוק בעורך", "Go to block in editor"))
+                                .accessibilityIdentifier("pinkha.authoring.search.match.\(match.id)")
+                                .pinkhaSidebarKeyboardRow(id: match.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                    proxy.scrollTo($0, anchor: .center)
+                                }
+                                .accessibilityRotorEntry(id: match.id, in: rotorNamespace)
+                                .id(match.id)
+                            }
+                        }
+                    }
+                    .pinkhaSidebarRotor(text("תוצאות החיפוש במסמך", "Document search results"),
+                                        items: items, namespace: rotorNamespace) {
+                        proxy.scrollTo($0, anchor: .center)
+                    }
+                }
+            } else {
+                Text(PinkhaNativeDocumentSearch.Failure.unavailable.errorDescription ?? "")
+                    .foregroundStyle(Color.Text.secondary)
+                    .padding()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    @ViewBuilder
+    private var documentSearchStatus: some View {
+        if let failure = model.searchFailure ?? model.error {
+            Text(failure).foregroundStyle(Color.Text.secondary).padding()
+        } else {
+            switch model.searchState.phase {
+            case .idle:
+                Text(text("הזן טקסט ולחץ על חיפוש.", "Enter text, then choose Search."))
+                    .foregroundStyle(Color.Text.secondary).padding()
+            case .loading:
+                ProgressView(text("מחפש במסמך…", "Searching document…")).padding()
+            case .refreshRequired:
+                Text(text("התוכן או התצוגה השתנו. רענן את החיפוש.",
+                          "The content or view changed. Refresh the search."))
+                    .foregroundStyle(Color.Text.secondary).padding()
+            case .results:
+                if model.searchState.matches.isEmpty {
+                    Text(text("לא הוחזרו קטעי טקסט עבור החיפוש הזה.",
+                              "No text excerpts were returned for this search."))
+                        .foregroundStyle(Color.Text.secondary).padding()
+                }
+            case .failed:
+                Text(text("החיפוש לא הושלם. אפשר לנסות שוב.", "The search did not complete. You can try again."))
+                    .foregroundStyle(Color.Text.secondary).padding()
+            }
+        }
+    }
+
+    private func searchExcerpt(_ match: PinkhaDocumentSearchState.Match) -> AttributedString {
+        var text = AttributedString(match.excerpt)
+        for range in match.highlights {
+            if let range = Range<AttributedString.Index>(range, in: text) {
+                text[range].backgroundColor = Color.Light.sky
+            }
+        }
+        return text
     }
 
     private var tasks: some View {

@@ -39,10 +39,14 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
                   block.indentationPoints.isFinite else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
-            for span in block.inlineStyles {
-                try PinkhaSemanticText.validate(span.range, in: block.text.text, nonempty: true)
-                if let url = span.link, !["https", "http", "mailto", "anytype", "pinkha-anchor"].contains(url.scheme?.lowercased() ?? "") {
-                    throw PinkhaDocumentExportError.unsupportedLink
+            if !block.inlineStyles.isEmpty {
+                let ranges = PinkhaSemanticText.UTF16RangeValidator(block.text.text)
+                for span in block.inlineStyles {
+                    // Preserve the original per-span range-then-URL failure order.
+                    try ranges.validate(span.range, nonempty: true)
+                    if let url = span.link, !["https", "http", "mailto", "anytype", "pinkha-anchor"].contains(url.scheme?.lowercased() ?? "") {
+                        throw PinkhaDocumentExportError.unsupportedLink
+                    }
                 }
             }
             if let anchor = block.footnoteAnchor,

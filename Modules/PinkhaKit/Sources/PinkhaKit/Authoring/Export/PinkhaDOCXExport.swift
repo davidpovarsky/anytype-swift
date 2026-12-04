@@ -161,19 +161,30 @@ public enum PinkhaDOCXExport {
             }
 
             let references = isFootnote ? [] : footnotes.entries.filter { $0.referenceBlockID == block.id }
-            var boundaries = Set([0, block.text.text.utf16.count])
-            for span in block.inlineStyles { boundaries.insert(span.range.location); boundaries.insert(NSMaxRange(span.range)) }
+            let nativeText = block.text.text as NSString
+            var boundaries = Set([0, nativeText.length])
+            var starts: [Int: [Int]] = [:]
+            var ends: [Int: [Int]] = [:]
+            for (index, span) in block.inlineStyles.enumerated() {
+                let end = NSMaxRange(span.range)
+                boundaries.insert(span.range.location)
+                boundaries.insert(end)
+                starts[span.range.location, default: []].append(index)
+                ends[end, default: []].append(index)
+            }
             for reference in references { boundaries.insert(reference.referenceUTF16Offset) }
             let offsets = boundaries.sorted()
+            var active = InlineState()
             for (start, end) in zip(offsets, offsets.dropFirst()) {
+                // Validated nonempty spans leave before the next spans enter.
+                // An enclosing duplicate trait/link remains active until its own end.
+                for index in ends[start] ?? [] { active.change(block.inlineStyles[index], by: -1) }
+                for index in starts[start] ?? [] { active.change(block.inlineStyles[index], by: 1) }
                 let range = NSRange(location: start, length: end - start)
-                let text = (block.text.text as NSString).substring(with: range)
-                let spans = block.inlineStyles.filter { NSIntersectionRange($0.range, range).length == range.length }
-                let styles = spans.reduce(into: PinkhaAuthoringInlineStyle()) { $0.formUnion($1.styles) }
-                var rendered = try run(text, styles: styles)
-                let activeLinks = Set(spans.compactMap(\.link).filter { !PinkhaSemanticTextAnchor.isReservedMarkerURL($0) })
-                guard activeLinks.count <= 1 else { throw PinkhaDocumentExportError.invalidSnapshot }
-                if let url = activeLinks.first {
+                let text = nativeText.substring(with: range)
+                var rendered = try run(text, styles: active.styles)
+                guard active.links.count <= 1 else { throw PinkhaDocumentExportError.invalidSnapshot }
+                if let url = active.links.keys.first {
                     let id = links[url.absoluteString] ?? "link\(links.count + 1)"
                     links[url.absoluteString] = id
                     rendered = "<w:hyperlink r:id=\"\(id)\">\(rendered)</w:hyperlink>"
@@ -187,6 +198,37 @@ public enum PinkhaDOCXExport {
                 content += try run(" (" + block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ") + ")", styles: [.italic])
             }
             return "<w:p><w:pPr>\(properties)</w:pPr>\(content)</w:p>"
+        }
+
+        /// Each span contributes twice, independent of the number of text runs.
+        /// Count individual option bits so overlapping and future traits preserve
+        /// the exact union, including the high bit of the existing Int raw value.
+        private struct InlineState {
+            private var counts: [Int: Int] = [:]
+            private var raw: UInt = 0
+            var links: [URL: Int] = [:]
+            var styles: PinkhaAuthoringInlineStyle { .init(rawValue: Int(bitPattern: raw)) }
+
+            mutating func change(_ span: PinkhaAuthoringSpan, by delta: Int) {
+                var bits = UInt(bitPattern: span.styles.rawValue)
+                while bits != 0 {
+                    let bit = bits.trailingZeroBitCount
+                    let mask = UInt(1) << bit
+                    let count = (counts[bit] ?? 0) + delta
+                    if count == 0 {
+                        counts.removeValue(forKey: bit)
+                        raw &= ~mask
+                    } else {
+                        counts[bit] = count
+                        raw |= mask
+                    }
+                    bits &= bits &- 1
+                }
+                guard let url = span.link, !PinkhaSemanticTextAnchor.isReservedMarkerURL(url) else { return }
+                let count = (links[url] ?? 0) + delta
+                if count == 0 { links.removeValue(forKey: url) }
+                else { links[url] = count }
+            }
         }
 
         private mutating func registerListLevel(_ level: Int) throws {

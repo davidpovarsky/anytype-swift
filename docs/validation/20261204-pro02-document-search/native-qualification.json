@@ -1,0 +1,84 @@
+{
+  "prepared_utc": "2026-12-04T18:30:20.792686+00:00",
+  "tested_commit": "934ef8edbf1970d17c780fe35220f10733a65d38",
+  "implementation_commit": "0d03c451bc0c0e5b3a3bf042d473321a10946065",
+  "base_commit": "a62be8ec44e2a530db9d5defecf9ffe80ca3b7f0",
+  "source_sha256": {
+    "AnyTypeTests/Pinkha/PinkhaNativeDocumentSearchTests.swift": "f49d892bf01ccc8477cf022eb84364425d9d7904610030aea780fed98d1fb387",
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": "b87ebe1860e032fdf79a5a048761a67d54d6334ad36a8ce9797afa012609460e",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift": "85cf92254b15de73ef93517efb8d6d5ead3eaf65ec4c62414c48e6ef84481f00",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": "c507471ed246976a653ea0df06f79dd85fd829c86486317220d2aaf290d982f3",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentSearch.swift": "2399c733249668c97b131a3079a7f29e6904c886987da861f414481c017ee79d",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift": "c5082cb439bfa284936dd8b74bed90c74ac17637ea0f9261fdc6b3329586b201",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift": "b83ca0b958dbd11cbdd2bde6288b85fa745b590f5694b84563f4be6a98fc1f5a",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697"
+  },
+  "native_component": {
+    "status": "PASS",
+    "started_utc": "2026-12-04T18:27:17.766159+00:00",
+    "finished_utc": "2026-12-04T18:28:05.997510+00:00",
+    "original_package": "Modules/PinkhaKit",
+    "selected_class": "PinkhaDocumentSearchStateTests",
+    "selected_methods": [
+      "testContentChangesRetirePendingAndDisplayedMatchesWithoutLosingQuery",
+      "testExplicitAdmissionAndByteExactQueryRetirement",
+      "testLateFailureCannotRetireNewerRequestAndBlankQueryDoesNotRun",
+      "testProjectionKeepsOriginalSnippetsAndRepeatedBlocksButRejectsUnknownAndByteAliasedIDs",
+      "testSearchFacetRoundTripPreservesLegacyDefaultsWithoutPersistingQuery",
+      "testUTF16RangesRejectSurrogateSplitsAndInvalidBoundsWhileRetainingPointedHebrew"
+    ],
+    "methods_executed": 6,
+    "assertion_failures": 0,
+    "unexpected_failures": 0,
+    "jobs": 1,
+    "toolchain": "Apple Swift6.4 swiftlang-6.4.0.34.1, arm64 macOS",
+    "input_count": 197,
+    "inputs_changed": [],
+    "raw_log_sha256": "6dcb5412912882c8df5dfb9417e069fec1e6da1b1e7415ae1423ac3c0b91f24b",
+    "raw_receipt_sha256": "4f89ca9bf3ccdf83883fbdf509fbd2b29c465601dd2c640f6d767a1d86a9b602",
+    "input_manifest_sha256": "b527e51c3c630106ab1b1d24024c44ed65383889cf15455dad551a199587b533",
+    "runner_sha256": "3ef30e6505710865d4fc4dda75c77bc869911f026f71d9f00582f5e6b8275ece"
+  },
+  "historical_failure": {
+    "status": "RETAINED",
+    "source_commit": "0d03c451bc0c0e5b3a3bf042d473321a10946065",
+    "finished_utc": "2026-12-04T18:11:15.448949+00:00",
+    "methods_executed": 6,
+    "methods_passed": 5,
+    "methods_failed": 1,
+    "assertion_failures": 1,
+    "raw_log_sha256": "d693b5ae0a71748a19816ac47262b00de92b2e36b5bf6448e16596845cacc644",
+    "raw_receipt_sha256": "01d61fa381f6d86165ce366d874f628ba3e2797b92ba472a5759eb582d58a28d",
+    "same_test_file_sha256": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697",
+    "correction_record": "failure-and-correction.json"
+  },
+  "app_grammar": {
+    "status": "PASS",
+    "exit_code": 0,
+    "input_count": 5,
+    "scope": "Exact Sidebar, NativeHost, Coordinator, new native Search consumer and App fixture source grammar only."
+  },
+  "original_app_fixture": {
+    "methods": 2,
+    "status": "NOT_RUN",
+    "scope": "Original Services/protobuf native request and metadata fixtures; no replacement graph."
+  },
+  "peer_source_review": {
+    "status": "CLEAR",
+    "reviewer": "research_inspector",
+    "native_consumer_sha256": "2399c733249668c97b131a3079a7f29e6904c886987da861f414481c017ee79d",
+    "core_sha256": "b83ca0b958dbd11cbdd2bde6288b85fa745b590f5694b84563f4be6a98fc1f5a",
+    "scope": "Exact current Context/owner admission, unchanged original performRead RPC envelope with only ObjectSearchWithMeta, and UTF16 scalar-boundary correction. Source review does not execute the App."
+  },
+  "custody": {
+    "status": "Two host SHA256 readback verified",
+    "scope": "Failed and green logs, full source manifests, runners, staging/preflight records and immutable source snapshots on GCP and Mac. No Windows dependency; raw host records remain private.",
+    "encrypted_archive": "NOT_CLAIMED: preceding closed UI packet encountered shared Drive quota403; no repeat attempted."
+  },
+  "acceptance_limits": [
+    "Only six selected component methods executed; no accepted suite replay.",
+    "App grammar is not App typecheck or execution.",
+    "No real native Search RPC, mounted Search, keyboard/VoiceOver, iPhone/iPad, SDK or release acceptance.",
+    "Original producer, owner, Context, service, host hooks and native writers were not edited; only prior two downstream six-line Context suppliers are part of this leaf."
+  ]
+}

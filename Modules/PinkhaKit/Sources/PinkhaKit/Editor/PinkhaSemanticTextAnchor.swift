@@ -248,23 +248,37 @@ public struct PinkhaSemanticText: Sendable, Equatable {
         return (text as NSString).substring(with: range)
     }
 
+    /// The original scalar-range rules over one immutable UTF16 projection.
+    /// Export may reuse this value within one block; no range or text is persisted.
+    struct UTF16RangeValidator {
+        private let units: [UInt16]
+        var count: Int { units.count }
+
+        init(_ text: String) { units = Array(text.utf16) }
+
+        func validate(_ range: NSRange, nonempty: Bool) throws {
+            guard range.location >= 0, range.length >= (nonempty ? 1 : 0),
+                  range.location <= units.count, range.length <= units.count - range.location else {
+                throw PinkhaSemanticTextAnchorError.invalidRange
+            }
+            let end = range.location + range.length
+            func scalarBoundary(_ offset: Int) -> Bool {
+                offset == 0 || offset == units.count ||
+                !(0xD800...0xDBFF).contains(units[offset - 1]) || !(0xDC00...0xDFFF).contains(units[offset])
+            }
+            guard scalarBoundary(range.location), scalarBoundary(end) else {
+                throw PinkhaSemanticTextAnchorError.invalidRange
+            }
+        }
+    }
+
     public static func validate(_ range: NSRange, in text: String, nonempty: Bool = false,
                                 graphemeBoundaries: Bool = false) throws {
-        let units = Array(text.utf16)
-        guard range.location >= 0, range.length >= (nonempty ? 1 : 0),
-              range.location <= units.count, range.length <= units.count - range.location else {
-            throw PinkhaSemanticTextAnchorError.invalidRange
-        }
-        let end = range.location + range.length
-        func scalarBoundary(_ offset: Int) -> Bool {
-            offset == 0 || offset == units.count ||
-            !(0xD800...0xDBFF).contains(units[offset - 1]) || !(0xDC00...0xDFFF).contains(units[offset])
-        }
-        guard scalarBoundary(range.location), scalarBoundary(end) else {
-            throw PinkhaSemanticTextAnchorError.invalidRange
-        }
+        let validator = UTF16RangeValidator(text)
+        try validator.validate(range, nonempty: nonempty)
         if graphemeBoundaries {
-            let boundaries = Set(text.indices.map { $0.utf16Offset(in: text) } + [units.count])
+            let end = range.location + range.length
+            let boundaries = Set(text.indices.map { $0.utf16Offset(in: text) } + [validator.count])
             guard boundaries.contains(range.location), boundaries.contains(end) else {
                 throw PinkhaSemanticTextAnchorError.invalidRange
             }

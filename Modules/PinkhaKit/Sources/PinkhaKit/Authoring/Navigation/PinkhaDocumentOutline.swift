@@ -81,7 +81,7 @@ public enum PinkhaSidebarPage: String, Sendable, Codable, CaseIterable {
 }
 
 public enum PinkhaSidebarDocumentFacet: String, Sendable, Codable, CaseIterable {
-    case outline, tasks, attachments, links
+    case outline, tasks, attachments, links, search
 }
 
 /// Presentation preferences only: no manuscript text or document hierarchy.
@@ -148,7 +148,7 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
                                                    liveBlockIDs: Set<String>) {
         guard let id, Self.containsExactID(id, in: liveBlockIDs) else { return }
         switch facet {
-        case .outline: return
+        case .outline, .search: return
         case .tasks: taskScrollAnchorID = id
         case .attachments: attachmentScrollAnchorID = id
         case .links: linkScrollAnchorID = id

@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-04T17:37:42.164816+00:00",
+  "baseline1": {
+    "kind": "Compiler spawn resource failure",
+    "nativeTests": 0,
+    "rawLogSHA256": "36ec94c0f639a89c2c622d9ed668d62469e53e33a6d5c30305f9595e15d1217b"
+  },
+  "baseline2": {
+    "kind": "New test compile failure: makeIterator unavailable from async context",
+    "nativeTests": 0,
+    "rawLogSHA256": "6686cd4a14d6cab7c8c4a9cb6461f0ecebc2ac3015e777e5d75fb77e45d87453"
+  },
+  "correction": "Move unchanged DirectoryEnumerator readback into a synchronous helper, as required by actual Swift6.4.2 compile diagnostic; no assertion removed or weakened.",
+  "earlierTestSHA256": "0f3cc5d76d8bdf69d7a95911cc5d7424620fbeac3d1e7d413eb0ba3766ca474e",
+  "phase": "New test compile correction; product source unchanged",
+  "testSHA256": "dd6a5908b416778133a4ea1029c4ed92d35409fe05d9c6c727c132d006f93387"
+}
