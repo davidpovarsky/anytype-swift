@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-04T00:12:19.649450+00:00",
+  "qualification": "SOURCE_PROVENANCE_ONLY",
+  "sourceParent": "ba70c3c4118b7eb1bb747c3cc34c048edda40902",
+  "referenceShared": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+  "mapPath": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+  "beforeMapBlob": "c076e4c5b1078140ae2b116ff7a042ce72aaa9ae",
+  "afterMapBlob": "e6b19610be969326be377222e1a33249b799b11c",
+  "beforeMapSHA256": "b2ef3d076b005b88eb0ecdcd25a388126bc5f9b52038bcd68822ee42e3e67c2f",
+  "afterMapSHA256": "872e193e2501c239c57416ac11ef108ad2ee2b4486400e4a4c6b030cccb4d77e",
+  "rowsBefore": 164,
+  "rowsAfter": 164,
+  "changedRows": 17,
+  "unchangedRows": 147,
+  "addedRows": 0,
+  "removedRows": 0,
+  "topLevelMetadataUnchanged": true,
+  "historicalRowFieldsAndValidationPreserved": true,
+  "exactInverseVerified": true,
+  "inputPackets": [
+    {
+      "path": "docs/ai-team/FINAL03_HANLIN_RETENTION_OPERATIONS_20261204.json",
+      "gitBlob": "70f104be9ab75c0da1f619b40512e75a4e71d177",
+      "sha256": "1bb48ae64cf40c4d629dde0846fd7dd7b6f39e45be29c9dbad6a7105499903cb"
+    },
+    {
+      "path": "docs/ai-team/pinkha-final03-source-retention-20261203/TORAH_RETENTION_OPERATIONS.json",
+      "gitBlob": "3b6c95d741162101224762c61c173845b8db3ee1",
+      "sha256": "0bdb21934805f4082a6ce8c5f0f40fbabaed6ec6d0c822ef44865c1493a257c8"
+    }
+  ],
+  "operations": [
+    {
+      "owner": "Hanlin",
+      "index": 14,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAccountOwner.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "beforeRowSHA256": "042df0cea7c470cdeb9d3f7d7431355dc1be18087baf23370feb45d5de5b5cf1",
+      "afterRowSHA256": "34c7c06bf9055ae71971634999cb60fc4dad0fd9e20a45fd88eebda90b4de836",
+      "beforeKind": "move",
+      "afterKind": "move"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 16,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "beforeRowSHA256": "14a34843aa66ea80f9ecef554242e951d1bbae008a5ab6436d7ded64bb29568a",
+      "afterRowSHA256": "598cac2e8301999846c5401848aa8de97df83d127ffc24b0a077acb1dc443988",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 19,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinHostAdapter.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+      "beforeRowSHA256": "fcf39fd27011e24ccd3c12d4657197ffa69a06b070d9e23686793768e91dbdbb",
+      "afterRowSHA256": "d778b206e57f2a249bd2b0e0643cf78003f03110bf2656d16d36e9ae7ada4941",
+      "beforeKind": "move",
+      "afterKind": "move"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 21,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "beforeRowSHA256": "1e8db930958574dfa7a5997dc5a06fb86561630aa7e078c2670dbaf51b61db60",
+      "afterRowSHA256": "e82025320bf4414c2887c1b17b314889c976d32014446718b1d452826ed2f53d",
+      "beforeKind": "import_only",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 23,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "beforeRowSHA256": "dbeab67d15d29e8735aceaa99f4aa6c7de6b2a6a814b46b9b5dff27fdf6e4162",
+      "afterRowSHA256": "114525e199dac5a4e93314aaf07ba26453338f335169839593ad4722290bf40f",
+      "beforeKind": "import_only",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 25,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadRace.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+      "beforeRowSHA256": "57f8a6f7f4d0bf078648a784521596f83b7388c9e27682183c66d3a00dce600f",
+      "afterRowSHA256": "35dd197500cf7b4cbc48bd476f4be20bac0160e562af2420acb9c80376d22054",
+      "beforeKind": "move",
+      "afterKind": "move"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 28,
+      "from": "Anytype/Sources/Pinkha/AI/Resources/PinkhaHanlin.xcstrings",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings",
+      "beforeRowSHA256": "17b448bcefe1a410be1fc0b6b03bdbcdb03b02e8d7be7eb412621d287d6370d2",
+      "afterRowSHA256": "9ba3ac5015be4182a2775a4fee90855f722e770f70222766c61758af0f296754",
+      "beforeKind": "move",
+      "afterKind": "move"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 29,
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "beforeRowSHA256": "ca81a21cc401345b48a8e576d2b2eabde8dd23b537d5ec15658679e277d46939",
+      "afterRowSHA256": "59e5464cd015e420fb7f59e12ccb7b78d09c6ef0984758cdc6c5fae771ac1224",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 32,
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "beforeRowSHA256": "6a55eb36b985c099b2d15927b2d4ce52f3681fef60afc19ff217434c27a5689c",
+      "afterRowSHA256": "dca52d49ad777ade6527b0aa16bc85191d529e2e24cd3ffc86d49d6062a9a647",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 62,
+      "from": "Modules/ProtobufMessages/Package.swift",
+      "to": "Modules/ProtobufMessages/Package.swift",
+      "beforeRowSHA256": "06fa98c112e345b497878d860676fe9a7766b3b61fc9dbc82889e98a1f7a9833",
+      "afterRowSHA256": "254b48d727a3c8bb9d65d2f267950727225b3a99f87a8056ece4f0336f7026e8",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Hanlin",
+      "index": 106,
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "beforeRowSHA256": "6c5370e9672416adae3c136e05e1920ad39fa4c7bb80bcc5d6e682031000d2d4",
+      "afterRowSHA256": "a725f13de79e3b290053d8b0dcdf1943ad77fcbbd52db6aade2e3c350534436b",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 40,
+      "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "beforeRowSHA256": "539f744482869fd40d0a2925b4cdb980cd1c03d931bffe00e985c62f5a88faad",
+      "afterRowSHA256": "d8deccdba65661547d57ef336086cf8d0c54c1b0aca0402347177863fb90f0af",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 42,
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "beforeRowSHA256": "caae7a0a21e4c94682b09c38dcd1dca8e3344a08ea6dd70dff0c72613a1c18fd",
+      "afterRowSHA256": "6c3538e07c2e8e09c1a79b45761c532fe40fa3b3d3846fb27e5c1761f07b29f8",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 59,
+      "from": "Modules/PinkhaKit/Package.swift",
+      "to": "Modules/PinkhaKit/Package.swift",
+      "beforeRowSHA256": "c0ff2f06f4c27e57f5aa8c2bee1162e19df574d35b6ee5c6d47b1d6fff87df86",
+      "afterRowSHA256": "dae573e9b7fdd81e3ea42971e9837a8a1e8a256630fe10970d21295808bcc84e",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 114,
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "beforeRowSHA256": "90f8d681e3cb71bede02e1770c4612f647306d7d6a60e3e0a4882683280e6657",
+      "afterRowSHA256": "9dc4de622da8602bd2f415bf6f8a8c489f0a70f7cc7a744a4074f7dd5d05ec4d",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 145,
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "beforeRowSHA256": "11aa133b96a78e189e56e98e647101e9e0333d51ef518c88646cef13e6ab582b",
+      "afterRowSHA256": "0dce12578edebed40097b51e9999786787d5f9bf9a9b189a5b39e20327d44236",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    },
+    {
+      "owner": "Torah",
+      "index": 43,
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift",
+      "beforeRowSHA256": "c7b9f60c34207ef21ea2ccf4aa95f10ad394673962c5cff80ef5007941a8e9cd",
+      "afterRowSHA256": "30dc6ae5caaf9c88ba58e9a5fa8116bf08a6e488f94a264859ed828b9ec9b570",
+      "beforeKind": "refactor",
+      "afterKind": "refactor"
+    }
+  ],
+  "sourceBlobsAtParent": {
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift": "f2edd9df6d93554d04fc350be5b586b184b03492",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift": "daa4e513314f4d2974299ef542761d86c80e068d",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift": "d62f30b65f2fbd253ff0be5d43e1aa3aabc31544",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift": "5dde77071c05195d8e9af2bd2e4aaa432e1532a3",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift": "500e7748a135859c44372037e22c4043a0860480",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift": "fa9ad2a7999d0094e78103a916c3ed61da2a923b",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings": "beb96ef3fbc9c77fbad05642b24b808629e3f6f9",
+    "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift": "42d2210cae81aa220f645205ad8a3136311bfd45",
+    "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift": "5a131df466cd4b4a1910ebad2087bf769fa2983b",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift": "7e567faa3b6bfd2af5c0c186eed1a3a77e3d0eb8",
+    "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinCreatePageTool.swift": "12d78df32355284d582203ad204325717c272d7f",
+    "Modules/ProtobufMessages/Package.swift": "e04c4e34b57012fb230d71012a566e03d5c80043",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift": "c63665796d822b3eb0196e2572a500973fb3def8",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorClient.swift": "16deb55422845ddc45ee602f02c70eeaf9272bf9",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorJSON.swift": "31048eeec68b70ecb0c6ec22713273e3bb0a26a4",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorNative.swift": "0c23ef5c0f8f7665584be029cba84fa020d430ca",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorProtobuf.swift": "2801f8f7b0d2270cbdf153c8a516bdfdc3740463",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorWire.swift": "461b0b6c24cdf462f64738cc78d4cba9944f4714",
+    "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorPublication.swift": "872f2bd952438c3d72a7581cb0f846ecc7859866",
+    "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b",
+    "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad",
+    "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahPresentationContracts.swift": "6cdaa7ef22e99d8b11536b28738c7f19a878346c",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift": "e9b330fb6317b108abb6f77bf924a55617da6326",
+    "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift": "06f5ff492f043343afa5422687cb19560a72355d",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift": "5ccd6e9b1ea89944fc2a1266bdfe6494f7c26efa",
+    "Modules/PinkhaKit/Package.swift": "39f794e7afc4e4802c0d571d24e82e6f6825681c",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift": "eb5bab72213b01a3357584256e3e514cbc2e7794",
+    "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchPresenter.swift": "744fef52142f93425f1e1f3c78e8c2f73dd0af3f",
+    "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahSourcesSearchPresenter.swift": "749e373d3a025935853a9f3042e0d308a8f81d21"
+  },
+  "productChange": false,
+  "testOrRuntimeExecution": false,
+  "scope": "All scoped source references re-read from current Git objects; no whole-map, native, UI, migration, signing, offline or cross-app acceptance is implied."
+}
