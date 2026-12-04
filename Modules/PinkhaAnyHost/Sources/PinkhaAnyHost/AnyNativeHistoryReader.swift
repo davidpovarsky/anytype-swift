@@ -22,6 +22,14 @@ public struct AnyNativeHistoryCursor: Sendable, Equatable {
     public let generation: UUID
     public let engineStartedAt: String
     let value: String
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        AnyNativeHistoryIdentity.same(lhs.workspace, rhs.workspace) &&
+        lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8) &&
+        lhs.generation == rhs.generation &&
+        lhs.engineStartedAt.utf8.elementsEqual(rhs.engineStartedAt.utf8) &&
+        lhs.value.utf8.elementsEqual(rhs.value.utf8)
+    }
 }
 
 public struct AnyNativeHistoryChange: Sendable, Equatable, Identifiable {
@@ -69,8 +77,9 @@ public struct AnyNativeHistoryPage: Sendable, Equatable {
             throw AnyNativeHistoryError.paginationChanged
         }
         let cursor = response["cursor"]?.string ?? ""
+        let repeatsPrevious = previous.map { $0.value.utf8.elementsEqual(cursor.utf8) } ?? false
         guard cursor.utf8.count <= 8192, !cursor.utf8.contains(0),
-              cursor.isEmpty || (!rows.isEmpty && cursor != previous?.value) else {
+              cursor.isEmpty || (!rows.isEmpty && !repeatsPrevious) else {
             throw AnyNativeHistoryError.paginationChanged
         }
         _ = try AnyHostCanonical.bytes(response, maximumBytes: 2 * 1024 * 1024)
@@ -97,7 +106,8 @@ public struct AnyNativeHistoryVersion: Sendable, Equatable {
 
     public init(response: AnyJSON, requestedVersion: String, workspace: AnyTorahWorkspace,
                 objectID: String) throws {
-        guard response.object != nil, response["version"]?.string == requestedVersion,
+        guard response.object != nil,
+              response["version"]?.string?.utf8.elementsEqual(requestedVersion.utf8) == true,
               let rows = response["datasets"]?.array else {
             throw AnyNativeHistoryError.malformedResponse
         }
@@ -145,7 +155,8 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
 
     public init(client: AnyHTTPClient, workspace: AnyTorahWorkspace,
                 objectID: String, allowedTypeIDs: Set<String>) throws {
-        guard client.expectedAccountID == workspace.accountID, AnyEditorBlock.validID(objectID) else {
+        guard client.expectedAccountID.utf8.elementsEqual(workspace.accountID.utf8),
+              AnyEditorBlock.validID(objectID) else {
             throw AnyHostError.wrongWorkspace
         }
         let access = try AnyHTTPTorahTargetAccess(client: client, workspace: workspace,
@@ -173,8 +184,10 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
                      authorize: @escaping @Sendable () async throws -> Void = {}) async throws -> AnyNativeHistoryPage {
         try await validate(lease)
         if let cursor {
-            guard cursor.workspace == workspace, cursor.objectID == objectID,
-                  cursor.generation == lease.generation, cursor.engineStartedAt == lease.engineStartedAt else {
+            guard AnyNativeHistoryIdentity.same(cursor.workspace, workspace),
+                  cursor.objectID.utf8.elementsEqual(objectID.utf8),
+                  cursor.generation == lease.generation,
+                  cursor.engineStartedAt.utf8.elementsEqual(lease.engineStartedAt.utf8) else {
                 throw AnyHostError.wrongWorkspace
             }
         }
@@ -203,7 +216,7 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
     private var path: [String] { ["v1", "spaces", workspace.spaceID, "objects", objectID, "history"] }
 
     private func validate(_ lease: AnyHostLease) async throws {
-        guard lease.workspace == workspace else { throw AnyHostError.wrongWorkspace }
+        guard AnyNativeHistoryIdentity.same(lease.workspace, workspace) else { throw AnyHostError.wrongWorkspace }
         try await lease.validate()
     }
 
@@ -211,7 +224,8 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
                       authorize: @escaping @Sendable () async throws -> Void) async throws -> AnyJSON {
         try await validate(lease); try await authorize()
         let before = try await currentAuthority()
-        guard before.objectID == objectID, before.spaceID == workspace.spaceID else { throw AnyHostError.wrongWorkspace }
+        guard before.objectID.utf8.elementsEqual(objectID.utf8),
+              before.spaceID.utf8.elementsEqual(workspace.spaceID.utf8) else { throw AnyHostError.wrongWorkspace }
         try await validate(lease); try await authorize()
         let result: AnyJSON
         do { result = try await request(path, query, limit) }
@@ -227,7 +241,7 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
             }
         } catch AnyEngineError.readLimit { throw AnyNativeHistoryError.viewTooLarge }
         let after = try await currentAuthority()
-        guard before == after else { throw AnyNativeDocumentPolicyError.dependenciesChanged }
+        guard AnyNativeHistoryIdentity.same(before, after) else { throw AnyNativeDocumentPolicyError.dependenciesChanged }
         try await validate(lease); try await authorize()
         return result
     }
@@ -236,5 +250,23 @@ public struct AnyNativeHistoryReader: AnyNativeHistoryReading, Sendable {
         do { return try await authority() }
         catch is CancellationError { throw CancellationError() }
         catch { throw AnyNativeHistoryError.authorityUnavailable }
+    }
+}
+
+// Native IDs and cursors are opaque bytes, including when two spellings are
+// canonically equivalent Unicode. Display-text equality cannot prove scope.
+private enum AnyNativeHistoryIdentity {
+    static func same(_ lhs: AnyTorahWorkspace, _ rhs: AnyTorahWorkspace) -> Bool {
+        lhs.accountID.utf8.elementsEqual(rhs.accountID.utf8) &&
+        lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+    }
+
+    static func same(_ lhs: AnyNativeDocumentTargetProof, _ rhs: AnyNativeDocumentTargetProof) -> Bool {
+        lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8) &&
+        lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8) &&
+        lhs.typeID.utf8.elementsEqual(rhs.typeID.utf8) &&
+        Set(lhs.collectionIDs.map { Data($0.utf8) }) == Set(rhs.collectionIDs.map { Data($0.utf8) }) &&
+        lhs.canWrite == rhs.canWrite &&
+        lhs.readinessGeneration == rhs.readinessGeneration
     }
 }

@@ -1,0 +1,253 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetching https://github.com/davidpovarsky/TorahInspectorKit.git from cache
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetched https://github.com/davidpovarsky/TorahInspectorKit.git from cache (0.01s)
+Fetched https://github.com/apple/swift-asn1.git from cache (0.01s)
+Fetched https://github.com/apple/swift-crypto.git from cache (0.01s)
+Creating working copy for https://github.com/davidpovarsky/TorahInspectorKit.git
+Creating working copy for https://github.com/apple/swift-crypto.git
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.6
+Working copy of https://github.com/davidpovarsky/TorahInspectorKit.git resolved at fc4b0aca347e6ad9f9172231b3f06d0fba184fea
+Working copy of https://github.com/apple/swift-crypto.git resolved at 3.12.3
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Provisioning 3 / 18]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[26 / 181] TorahInspectorCore
+[91 / 181] swift-crypto_Crypto
+[101 / 181]
+[106 / 181]
+[108 / 183] TorahInspectorCore
+[111 / 281]
+[115 / 281]
+[119 / 281]
+[123 / 281]
+[127 / 281]
+[131 / 281]
+[134 / 281]
+[138 / 281]
+[141 / 281]
+[142 / 281]
+[144 / 281]
+[146 / 281]
+[147 / 281]
+[148 / 281]
+[151 / 281]
+[155 / 281]
+[158 / 281]
+[162 / 281]
+[166 / 281]
+[168 / 281]
+[172 / 281]
+[175 / 281]
+[177 / 281]
+[179 / 281]
+[180 / 281]
+[183 / 281]
+[187 / 281] Crypto
+[188 / 281] TorahInspectorCore
+[189 / 281] TorahInspectorCore
+[202 / 281] TorahInspectorCore-product
+[203 / 281] TorahInspectorCore-product
+[204 / 281] TorahInspectorCore-product
+[207 / 281] TorahInspectorCore
+[208 / 281] TorahInspectorCore
+[209 / 281] PinkhaKit
+[212 / 281] Crypto
+[216 / 281] Crypto-product
+[218 / 281] PinkhaAnyEngine
+[222 / 282]
+[225 / 283] Crypto
+[227 / 294] PinkhaAnyEngine
+[228 / 329]
+[237 / 329]
+[239 / 329]
+[240 / 329]
+[242 / 329]
+[244 / 329]
+[247 / 329]
+[251 / 329]
+[253 / 329]
+[255 / 329]
+[258 / 329] PinkhaAnyEngine
+[258 / 329]
+[260 / 329] PinkhaKit
+[261 / 329] PinkhaKit
+[262 / 329] PinkhaKit
+[264 / 329] PinkhaKit
+[270 / 329] PinkhaKit
+[271 / 329] PinkhaKit-product
+[273 / 329] PinkhaKit-product
+[275 / 329] PinkhaKit
+[277 / 329] PinkhaAnyEngine
+[278 / 329] PinkhaAnyEngine
+[279 / 329] PinkhaAnyEngine
+[281 / 329] PinkhaAnyEngine
+[282 / 329] PinkhaAnyIntegration
+[283 / 329] PinkhaAnyIntegration
+[285 / 330] PinkhaKit
+[287 / 330] PinkhaKit
+[291 / 341] PinkhaAnyIntegration
+[294 / 341] PinkhaAnyIntegration
+[299 / 341] PinkhaAnyIntegration
+[300 / 341] PinkhaAnyIntegration-product
+[301 / 341] PinkhaAnyIntegration
+[302 / 341] PinkhaAnyIntegration-product
+[304 / 341] PinkhaAnyIntegration
+[305 / 341] PinkhaAnyIntegration
+[306 / 342]
+[308 / 353] PinkhaAnyHost
+[309 / 353] PinkhaAnyHost
+[310 / 353] PinkhaAnyHost
+[318 / 353] PinkhaAnyHost
+[319 / 353] PinkhaAnyHost
+[320 / 353] PinkhaAnyHost
+[321 / 353] PinkhaAnyHost
+[323 / 353] PinkhaAnyHost
+[324 / 353] PinkhaAnyHost
+[324 / 353] PinkhaAnyEngine
+[329 / 354]
+[331 / 360] pinkha-any-host-probe-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[331 / 360] PinkhaAnyHost
+[333 / 360] pinkha-any-host-probe-product
+[335 / 360] pinkha-any-host-probe-product
+[336 / 360] pinkha-any-host-probe-product
+[339 / 360] PinkhaAnyHost
+[344 / 361] PinkhaAnyHostTests-product
+[348 / 361] PinkhaAnyHostTests-product
+[351 / 378]
+[353 / 378]
+[356 / 378]
+[359 / 378] PinkhaAnyHostTests-product
+[361 / 378] PinkhaAnyHostTests-product
+[367 / 378] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeBookmarkTests.swift:110:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m108 |[0;0m             guard current == component else { throw AnyDestinationMigrationError.changedSource }
+[0;36m109 |[0;0m         }
+[0;36m110 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m111 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m112 |[0;0m             payloads: { _ in throw BookmarkNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[369 / 378] PinkhaAnyHostTests-product
+[370 / 378] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeTorahQuoteJournalTests.swift:62:18: [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m60 |[0;0m         try journal!.observe(stored, role: "torah-quote/commit", operationID: operationID)
+ [0;36m61 |[0;0m         try journal!.mark("pending", operationID: operationID)
+ [0;36m62 |[0;0m         weak var originalOwner = journal
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m63 |[0;0m         journal = nil
+ [0;36m64 |[0;0m         XCTAssertNil(originalOwner, "Reopen must reacquire the original journal lock after the old owner is released")
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[371 / 378] PinkhaAnyHostTests-product
+[372 / 378] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:47:22: [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m45 |[0;0m             var journal: AnyStructuralIntentJournal? = try reopen()
+ [0;36m46 |[0;0m             try journal!.reserve(objectID: objectID, operationID: operationID, kind: kind, request: request)
+ [0;36m47 |[0;0m             weak var firstOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m48 |[0;0m             journal = nil
+ [0;36m49 |[0;0m             XCTAssertNil(firstOwner, "Cold open must reacquire the original lock after releasing its owner")
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:83:22: [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m81 |[0;0m             }
+ [0;36m82 |[0;0m             try journal!.mark("pending", operationID: operationID)
+ [0;36m83 |[0;0m             weak var boundOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m84 |[0;0m             journal = nil
+ [0;36m85 |[0;0m             XCTAssertNil(boundOwner)
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[372 / 378] AllIncludingTests
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeIdentityTests.swift:146:30: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m144 |[0;0m                 "spaceID": .string(space), "typeID": .string(type), "exactNativeQueryCount": .integer(1)]))
+[0;36m145 |[0;0m         }
+[0;36m146 |[0;0m         let descriptorRows = try bindings.map { binding -> AnyJSON in
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m147 |[0;0m             .object(["propertyID": .string(binding.propertyID), "nativeContract": .string(binding.nativeContract),
+[0;36m148 |[0;0m                      "nativeDescriptorSHA256": .string(binding.nativeDescriptorSHA256),
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeTypeOrderTests.swift:104:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m102 |[0;0m         }
+[0;36m103 |[0;0m         try require(plan.binding.workspace == workspace && plan.items.count == 6)
+[0;36m104 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m105 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m106 |[0;0m             payloads: { _ in throw TypeOrderNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[372 / 378] PinkhaAnyHostTests-product
+[374 / 378] PinkhaAnyHostTests-product
+[376 / 378] PinkhaAnyHostTests-product
+Build complete! (112,24 secs)
+Test Suite 'Selected tests' started at 2026-12-04 04:29:33.517.
+Test Suite 'PinkhaAnyHostTests.xctest' started at 2026-12-04 04:29:33.518.
+Test Suite 'NativeHistoryReaderTests' started at 2026-12-04 04:29:33.518.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:299: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply] : failed - Byte-distinct native dependencies changed during the history read
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:299: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply] : failed - Byte-distinct native dependencies changed during the history read
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply]' failed (0.520 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:280: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : failed - Byte-distinct native proof authorized a foreign history read
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:283: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : XCTAssertEqual failed: ("2") is not equal to ("1")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:284: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : XCTAssertEqual failed: ("1") is not equal to ("0")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:280: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : failed - Byte-distinct native proof authorized a foreign history read
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:283: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : XCTAssertEqual failed: ("2") is not equal to ("1")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:284: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport] : XCTAssertEqual failed: ("1") is not equal to ("0")
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport]' failed (0.001 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:241: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertNotEqual failed: ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")") is equal to ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:244: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native continuation crossed its scope
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:241: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertNotEqual failed: ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")") is equal to ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:244: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native continuation crossed its scope
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:241: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertNotEqual failed: ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")") is equal to ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:244: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native continuation crossed its scope
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:241: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertNotEqual failed: ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")") is equal to ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "native-é", spaceID: "native-é"), objectID: "native-é", generation: 4539D3FE-82DA-48BD-B6FB-35E9CA44ECA4, engineStartedAt: "native-é", value: "opaque")")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:244: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native continuation crossed its scope
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:248: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertEqual failed: ("8") is not equal to ("0")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:249: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertEqual failed: ("4") is not equal to ("0")
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport]' failed (0.002 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:261: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native workspace crossed the lease boundary
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:261: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport] : failed - Byte-distinct native workspace crossed the lease boundary
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:265: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertEqual failed: ("4") is not equal to ("0")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:266: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport] : XCTAssertEqual failed: ("2") is not equal to ("0")
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport]' failed (0.001 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:196: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope] : XCTAssertNotEqual failed: ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "account", spaceID: "space"), objectID: "object", generation: 6F3B8D07-FA40-4C14-8A8C-C7B0B78457E1, engineStartedAt: "run", value: "cursor-é")") is equal to ("AnyNativeHistoryCursor(workspace: PinkhaAnyIntegration.AnyTorahWorkspace(accountID: "account", spaceID: "space"), objectID: "object", generation: 6F3B8D07-FA40-4C14-8A8C-C7B0B78457E1, engineStartedAt: "run", value: "cursor-é")")
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeHistoryReader.swift:74: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope] : failed: caught error: "paginationChanged"
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope]' failed (0.003 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testPagePreservesByteDistinctNativeRevisions]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeHistoryReader.swift:47: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testPagePreservesByteDistinctNativeRevisions] : failed: caught error: "malformedResponse"
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testPagePreservesByteDistinctNativeRevisions]' failed (0.002 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionPreservesByteDistinctUnknownDatasetNames]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeHistoryReader.swift:112: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionPreservesByteDistinctUnknownDatasetNames] : failed: caught error: "malformedResponse"
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionPreservesByteDistinctUnknownDatasetNames]' failed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes]' started.
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:168: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes] : XCTAssertThrowsError failed: did not throw an error
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeHistoryReaderTests.swift:168: error: -[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes] : XCTAssertThrowsError failed: did not throw an error
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes]' failed (0.000 seconds).
+Test Suite 'NativeHistoryReaderTests' failed at 2026-12-04 04:29:34.048.
+	 Executed 8 tests, with 28 failures (3 unexpected) in 0.530 (0.530) seconds
+Test Suite 'PinkhaAnyHostTests.xctest' failed at 2026-12-04 04:29:34.048.
+	 Executed 8 tests, with 28 failures (3 unexpected) in 0.530 (0.530) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 04:29:34.048.
+	 Executed 8 tests, with 28 failures (3 unexpected) in 0.530 (0.531) seconds
+Note: Some test targets reported failures:
+  - PinkhaAnyHostTests (XCTest)
