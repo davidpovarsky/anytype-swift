@@ -66,6 +66,40 @@ public enum PinkhaHeartTableNative {
         guard qualifiedGeneratedCall != nil else { throw PinkhaHeartTableDispatchError.unavailableGeneratedABI }
     }
 
+    public static func requireCaptureRecoveryAvailable() throws {
+        guard qualifiedCaptureRecoveryCall != nil else { throw PinkhaHeartTableDispatchError.unavailableGeneratedABI }
+    }
+
+    /// Separate native read entry; no writer-action case, token refresh, event
+    /// binding or guessed Lib declaration. Its generated call remains nil.
+    public static func invokeCaptureRecovery(
+        fullSessionToken: String,
+        exactCaptureInput: Data,
+        beforeNative: @escaping @Sendable () throws -> Void,
+        retainResponse: @escaping @Sendable (Data) throws -> Void,
+        retainNoResponse: @escaping @Sendable (PinkhaHeartNoResponseReason) throws -> Void
+    ) async throws -> PinkhaHeartQueuedReply {
+        let permit: InvocationDispatchPermit
+        let native: CaptureRecoveryCall
+        do {
+            guard let actual = qualifiedCaptureRecoveryCall else { throw PinkhaHeartTableDispatchError.unavailableGeneratedABI }
+            native = actual
+            guard !fullSessionToken.isEmpty, fullSessionToken.utf8.count <= 4_096, !fullSessionToken.utf8.contains(0),
+                  !exactCaptureInput.isEmpty, exactCaptureInput.count <= 16 << 10,
+                  String(data: exactCaptureInput, encoding: .utf8) != nil else { throw PinkhaHeartTableDispatchError.invalidInput }
+            guard let binding = InvocationDispatchContext.binding else { throw PinkhaHeartTableDispatchError.unqualifiedDispatch }
+            try Task.checkCancellation()
+            permit = try await binding.prepare(messageName: "PinkhaRetrieveLoadedTableRowHeaderCapture")
+        } catch {
+            do { try retainNoResponse(.notDispatched) }
+            catch let retention { throw PinkhaHeartTableRetentionFailure(originalBytes: nil, originalError: error, retentionError: retention) }
+            throw error
+        }
+        return try await dispatchCaptureRecovery(permit: permit, beforeNative: beforeNative,
+            nativeCall: { try native(fullSessionToken, exactCaptureInput) },
+            retainResponse: retainResponse, retainNoResponse: retainNoResponse)
+    }
+
     public static func invoke(
         action: PinkhaHeartTableNativeAction,
         fullSessionToken: String,
@@ -117,6 +151,25 @@ public enum PinkhaHeartTableNative {
         // A later separately reviewed artifact integration must use the ACTUAL
         // generated Lib API and qualified profile here. No handwritten symbol.
         nil
+    }
+
+    private typealias CaptureRecoveryCall = @Sendable (String, Data) throws -> Data
+    private static var qualifiedCaptureRecoveryCall: CaptureRecoveryCall? {
+        // Requires the real separately generated retrieval symbol and qualified
+        // native artifact. Source DATA or an ANY owner cannot bind this entry.
+        nil
+    }
+
+    static func dispatchCaptureRecovery(
+        permit: InvocationDispatchPermit,
+        beforeNative: @escaping @Sendable () throws -> Void,
+        nativeCall: @escaping @Sendable () throws -> Data,
+        retainResponse: @escaping @Sendable (Data) throws -> Void,
+        retainNoResponse: @escaping @Sendable (PinkhaHeartNoResponseReason) throws -> Void
+    ) async throws -> PinkhaHeartQueuedReply {
+        try await dispatchOriginal(permit: permit, committedEventBinding: nil,
+            maximumReply: (8 << 20) + 4_096, beforeNative: beforeNative, nativeCall: nativeCall,
+            retainResponse: retainResponse, retainNoResponse: retainNoResponse)
     }
 
     /// This is the production queue implementation used above. Internal tests

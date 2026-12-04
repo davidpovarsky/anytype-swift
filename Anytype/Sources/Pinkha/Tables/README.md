@@ -190,3 +190,64 @@ artifact build, profile activation, consumer change or runtime application has
 been performed for this source tranche. Genuine loaded Full-session create /
 Apply / event / drain / close acceptance remains a later qualification with the
 actual artifact and original editor. Source-only tests cannot replace it.
+# Explicit recovery of an uncertain original capture
+
+The separate native retrieval source is private `767c9babcdb370fc6cc351fbfe7242b8fec985fe`, tree
+`c82462dc9b51e17f95e3ed455083698e8c208689`; its published API-provenance counterpart is
+`e96031040ccefdaa9e45ac21c9a0142385be70f3` with that exact tree. This Swift successor is based on
+original editor `902153cd41f87b388d598d5f3a6c185857617b4c` / tree
+`15ba1824bc3b3b26808c5e37dc677c8ce7d668e8`. Source publication does not qualify a native artifact.
+
+`retrieveUncertainCaptureForDiscard(operationID:)` is an explicit original-owner read using the
+stored capture input and the same retained Full session. Its independent seventeen-field carrier
+can report available-for-discard, unavailable, or pending. An available response retains the exact
+original request with **discard-and-status-only** provenance, including when the same token made
+the original capture. It cannot enter `retainedInput`, Apply, native event publication or an ACK.
+A later status result cannot promote that provenance. The call ends after retention and reporting;
+the user/host must separately request status or discard. Missing native state is not permission to
+recapture, renew a token, create another operation, or mark an uncertain operation terminal.
+
+The four original writer actions and their transport decoder remain unchanged. The added native
+bridge uses the original prepare/queued begin/finish and cancellation-retention implementation,
+with no committed-event binding. `qualifiedCaptureRecoveryCall` is deliberately **nil**, just as
+the original writer binding remains nil. No handwritten C/Lib declaration, profile flag or source
+capability marker supplies authority. A genuine generated artifact and separately reviewed binding
+are required before either operation is available.
+
+## Same protected journal and bounded continuation
+
+No second store/core, namespace or owner is introduced. Old record bytes and APIs retain their
+existing interpretation. The additive recoverable-capture reservation forecasts the local capture,
+capture response, one lookup response and one bounded discard response under the original core lock
+before its first physical row. The future promises are durable and counted on reopen and on every
+later append. They transfer to actual attempt/chunk credits; no spent row or byte is recycled.
+An older binary that does not recognize the added record kinds refuses that scope without rewriting
+it. This source does not claim that an older host can resume newly written recovery records.
+
+The physical limits stay 32 MiB / 4,096 rows / 1 MiB per row, with 512-KiB raw chunks. The native
+retrieval response keeps its 8-MiB-plus-4-KiB bound. The exact original discard return path has no
+variable identity/model/request/event payload: its four 64-hex correlations and all seven maximum
+closed error slots total at most **1,316 compact JSON bytes**. The new discard reservation is 4 KiB,
+bound to encoder SHA-256 `a9d8ca5d0fa37671992f665043ecc967b4333cf026d6ebe2eefc496f43f6e3c2`
+and the original Page/application/service discard path. It does not change native generic caps.
+The smaller path accepts only that discard success/error shape; a larger or malformed packet stays
+uncertain, with actual returned bytes retained by the original failure boundary. It is never an ACK.
+
+Including per-chunk base64 padding, 8-KiB chunk metadata and six 64-KiB controls for each dispatch,
+one supported new capture → explicit lookup → explicit discard reserves at most **24,114,568 bytes
+and 57 operation rows**. Existing allocation/scope rows and other promises must also fit. This is a
+capacity guarantee for one admitted continuation, not a native-state, storage-health or unlimited
+retry guarantee. An explicit Apply must independently fit its original full reply allowance before
+unused recovery promises are released. If it cannot fit, the existing discard continuation remains.
+Status preserves the held discard allowance. Repeated losses require fresh explicit admission.
+
+Legacy partial captures receive no fabricated historical reserve. A new lookup and discard forecast
+must fit all retained bytes before any interruption/reservation row is written; otherwise their full
+physical checkpoint remains unchanged and read-only. Replaced-owner and physical-poison refusals
+remain in force. Unavailable/pending lookup results do not invent request bytes or revoke native
+authority independently held by the original token.
+
+All 24 earlier authored methods remain byte-exact and NOT_RUN. Ten additional decoder, actual
+protected-backend and original-queue component methods are also NOT_RUN. Their synthetic carrier
+DATA is not a native Full-session, signature, event-delivery, UIKit, Hebrew/RTL or three-app result.
+No Swift compiler, Apple environment, linked artifact/profile or product activation is qualified here.

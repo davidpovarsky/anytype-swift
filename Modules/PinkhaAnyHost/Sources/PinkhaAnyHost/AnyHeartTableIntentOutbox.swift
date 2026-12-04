@@ -74,6 +74,17 @@ public final class HeartTableRetentionTicket: Sendable {
     }
 }
 
+/// Separate process-local bookkeeping for the retrieval-only native entry.
+/// It cannot be supplied to Apply or original event publication methods.
+public final class HeartTableCaptureRecoveryTicket: Sendable {
+    public let operationID: HeartTableOperationID
+    fileprivate let outboxID: UUID
+    fileprivate let attemptID: String
+    fileprivate init(operationID: HeartTableOperationID, outboxID: UUID, attemptID: String) {
+        self.operationID = operationID; self.outboxID = outboxID; self.attemptID = attemptID
+    }
+}
+
 public struct HeartTableRetainedState: Sendable {
     public let operationID: HeartTableOperationID
     public let scope: HeartTableScope
@@ -83,6 +94,8 @@ public struct HeartTableRetainedState: Sendable {
     public let completeResponseSHA256: String?
     public let originOfferState: String
     public let nativeOutcomeMustBeRead: Bool
+    public let captureRecoveryState: HeartTableCaptureRecoveryState?
+    public let recoveredDiscardOnlyInputAvailable: Bool
 }
 
 /// Heart v2 metadata/chunks use the SAME protected file implementation, owner
@@ -171,6 +184,30 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         }
     }
 
+    /// New captures can retain one uncertain capture, one explicitly requested
+    /// lookup and one explicitly requested discard. The whole continuation is
+    /// forecast under the SAME core lock before the first physical row. A disk
+    /// failure still poisons/preserves the original store and never dispatches.
+    public func reserveRecoverableCapture(_ input: HeartTableCaptureInput) throws -> HeartTableRetentionTicket {
+        try core.withLock {
+            try core.requireAvailable()
+            guard scope.contains(input.scope) else { throw HeartTableOutboxError.wrongScope }
+            guard entries[input.operationID.rawValue] == nil, liveTickets.count < 64 else {
+                throw HeartTableOutboxError.invalidTransition
+            }
+            let id = UUID().uuidString.lowercased()
+            let rows = [Body(kind: .capture, operationID: input.operationID.rawValue, captureInput: input.originalBytes),
+                Body(kind: .recoverableCapture, operationID: input.operationID.rawValue, attemptID: id,
+                    action: .capture, inputSHA256: AnyContentDigest.sha256(input.originalBytes), inputReference: "capture-input",
+                    maximumReply: HeartTableWriterLimits.captureOrStatusReply,
+                    encoderSHA256: HeartTableWriterLimits.originalEncoderSHA256,
+                    continuationProfile: HeartTableCaptureRecoveryLimits.profile)]
+            try forecastAndAppend(rows)
+            liveTickets.insert(id)
+            return HeartTableRetentionTicket(operationID: input.operationID, action: .capture, outboxID: processID, attemptID: id)
+        }
+    }
+
     /// Exact original local selection DATA for explicit caller-driven recovery.
     /// This neither returns native capture authority nor changes any attempt.
     public func captureInput(_ operationID: HeartTableOperationID) throws -> HeartTableCaptureInput {
@@ -189,6 +226,16 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         }
     }
 
+    /// Explicit read/discard DATA includes an eligible retrieval response. This
+    /// deliberately does not widen retainedInput(), which remains capture-only.
+    public func inputForStatusOrDiscard(_ operationID: HeartTableOperationID) throws -> HeartTableDiscardOnlyInput {
+        try core.withLock {
+            try core.requireAvailable()
+            guard let entry = entries[operationID.rawValue] else { throw HeartTableOutboxError.missingRetainedInput }
+            return try readableRetained(entry).input
+        }
+    }
+
     public func unresolved() throws -> [HeartTableRetainedState] {
         try core.withLock {
             try core.requireAvailable()
@@ -202,11 +249,14 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
                 } else { offerState = last?.state == .originWithheld ? "withheld" : "not-offered" }
                 return HeartTableRetainedState(operationID: entry.capture.operationID, scope: entry.capture.scope,
                     lastAction: last?.action, state: last?.state.rawValue ?? "captured-locally",
-                    nativeRequestAvailable: (try? retained(entry)) != nil,
+                    nativeRequestAvailable: (try? readableRetained(entry)) != nil,
                     completeResponseSHA256: last?.responseComplete == true ? last?.responseSHA256 : nil,
                     originOfferState: offerState,
                     nativeOutcomeMustBeRead: entry.attempts.contains(where: { $0.action == .apply }) ||
-                        last?.state == .begun || last?.state == .partial || last?.state == .interrupted || last?.state == .noResponse)
+                        last?.isRecovery == true || last?.state == .begun || last?.state == .partial ||
+                        last?.state == .interrupted || last?.state == .noResponse,
+                    captureRecoveryState: (try? latestRecovery(entry))?.state,
+                    recoveredDiscardOnlyInputAvailable: (try? latestRecovery(entry))?.inputForDiscardOrStatus != nil)
             }
         }
     }
@@ -245,20 +295,27 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
                 }
                 inputReference = "capture-input"
             } else {
-                let original = try retained(entry)
-                guard exactInput == original.input.requestBytes else { throw HeartTableOutboxError.collision }
-                inputReference = original.attemptID
                 if action == .apply {
+                    let original = try retained(entry)
+                    guard exactInput == original.input.requestBytes else { throw HeartTableOutboxError.collision }
+                    inputReference = original.attemptID
                     guard !entry.attempts.contains(where: { $0.action == .apply }), !terminal(entry) else {
                         throw HeartTableOutboxError.invalidTransition
                     }
+                } else {
+                    let original = try readableRetained(entry)
+                    guard exactInput == original.input.requestBytes else { throw HeartTableOutboxError.collision }
+                    inputReference = original.attemptID
                 }
             }
             let id = UUID().uuidString.lowercased()
-            let reservation = Body(kind: captureRetry ? .captureRetry : .reserve, operationID: operationID.rawValue, attemptID: id,
+            let boundedDiscard = action == .discardCapture && entry.usesRecoveryProfile
+            let reservation = Body(kind: captureRetry ? .captureRetry : boundedDiscard ? .boundedDiscard : .reserve,
+                operationID: operationID.rawValue, attemptID: id,
                 action: action, inputSHA256: AnyContentDigest.sha256(exactInput), inputReference: inputReference,
-                maximumReply: HeartTableWriterLimits.maximumReply(for: action),
-                encoderSHA256: HeartTableWriterLimits.originalEncoderSHA256)
+                maximumReply: boundedDiscard ? HeartTableCaptureRecoveryLimits.fixedDiscardReply : HeartTableWriterLimits.maximumReply(for: action),
+                encoderSHA256: HeartTableWriterLimits.originalEncoderSHA256,
+                continuationProfile: boundedDiscard ? HeartTableCaptureRecoveryLimits.profile : nil)
             var rows: [Body] = []
             // A restored unfinished attempt has no live ticket in this process.
             // Only explicit status/discard may release its unused promise. Both
@@ -269,24 +326,64 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
                 rows.append(Body(kind: .interrupted, operationID: operationID.rawValue, attemptID: last.id))
             }
             rows.append(reservation)
-            var forecastEntries = entries, forecastChain = core.chain, forecastBytes = 0
-            for (offset, body) in rows.enumerated() {
-                try transition(body, entries: &forecastEntries)
-                let bytes = try Self.encode(Record(version: 2, sequence: core.sequence + offset + 1,
-                    previousSHA256: forecastChain, body: body))
-                guard bytes.count <= Self.controlBytes else { throw HeartTableOutboxError.full }
-                forecastBytes += bytes.count
-                try requireCapacity(forecastEntries, extraBytes: forecastBytes, extraRows: offset + 1)
-                forecastChain = AnyContentDigest.sha256(bytes)
-            }
-            for body in rows { try append(body) }
+            try forecastAndAppend(rows)
             liveTickets.insert(id)
             return HeartTableRetentionTicket(operationID: operationID, action: action, outboxID: processID, attemptID: id)
         }
     }
 
+    /// This is a read-only native lookup of the original pending capture. It is
+    /// never a capture retry. Legacy partial rows must fit lookup PLUS discard
+    /// before any interruption/reservation is written; their spent bytes stay.
+    public func reserveCaptureRecovery(operationID: HeartTableOperationID,
+                                       exactCaptureInput: Data) throws -> HeartTableCaptureRecoveryTicket {
+        try core.withLock {
+            try core.requireAvailable()
+            guard let entry = entries[operationID.rawValue], liveTickets.count < 64,
+                  entry.attempts.count < 64, exactCaptureInput == entry.capture.originalBytes,
+                  !entry.attempts.contains(where: { liveTickets.contains($0.id) }) else {
+                throw HeartTableOutboxError.invalidTransition
+            }
+            try requireRecoveryCandidate(entry)
+            let id = UUID().uuidString.lowercased()
+            var rows: [Body] = []
+            if let last = entry.attempts.last, !last.isSettled {
+                rows.append(Body(kind: .interrupted, operationID: operationID.rawValue, attemptID: last.id))
+            }
+            rows.append(Body(kind: .recoveryReserve, operationID: operationID.rawValue, attemptID: id,
+                inputSHA256: AnyContentDigest.sha256(exactCaptureInput), inputReference: "capture-input",
+                maximumReply: HeartTableCaptureRecoveryLimits.maximumReply,
+                encoderSHA256: HeartTableCaptureRecoveryLimits.recoveryEncoderSHA256,
+                continuationProfile: HeartTableCaptureRecoveryLimits.profile))
+            try forecastAndAppend(rows)
+            liveTickets.insert(id)
+            return HeartTableCaptureRecoveryTicket(operationID: operationID, outboxID: processID, attemptID: id)
+        }
+    }
+
+    private func forecastAndAppend(_ rows: [Body]) throws {
+        var forecastEntries = entries, forecastChain = core.chain, forecastBytes = 0
+        for (offset, body) in rows.enumerated() {
+            try transition(body, entries: &forecastEntries)
+            let bytes = try Self.encode(Record(version: 2, sequence: core.sequence + offset + 1,
+                previousSHA256: forecastChain, body: body))
+            guard bytes.count <= Self.controlBytes else { throw HeartTableOutboxError.full }
+            forecastBytes += bytes.count
+            try requireCapacity(forecastEntries, extraBytes: forecastBytes, extraRows: offset + 1)
+            forecastChain = AnyContentDigest.sha256(bytes)
+        }
+        for body in rows { try append(body) }
+    }
+
     /// Must run synchronously inside the ORIGINAL queued permit.begin interval.
     public func beginDispatch(_ ticket: HeartTableRetentionTicket) throws {
+        try core.withLock {
+            try requireLive(ticket)
+            try append(Body(kind: .begin, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID))
+        }
+    }
+
+    public func beginCaptureRecovery(_ ticket: HeartTableCaptureRecoveryTicket) throws {
         try core.withLock {
             try requireLive(ticket)
             try append(Body(kind: .begin, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID))
@@ -298,24 +395,35 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
     public func retainResponse(_ ticket: HeartTableRetentionTicket, originalBytes: Data) throws {
         try core.withLock {
             try requireLive(ticket)
-            guard let attempt = attempt(ticket), attempt.state == .begun,
-                  !originalBytes.isEmpty, originalBytes.count <= attempt.maximumReply else {
-                throw HeartTableOutboxError.invalidTransition
-            }
-            let hash = AnyContentDigest.sha256(originalBytes)
-            try append(Body(kind: .responseOpen, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID,
-                responseSHA256: hash, responseBytes: originalBytes.count))
-            var offset = 0, index = 0
-            while offset < originalBytes.count {
-                let end = min(originalBytes.count, offset + Self.chunkBytes)
-                try append(Body(kind: .responseChunk, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID,
-                    chunkIndex: index, chunk: originalBytes.subdata(in: offset..<end)))
-                offset = end; index += 1
-            }
-            try append(Body(kind: .responseCommit, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID,
-                responseSHA256: hash))
-            // Keep the live ticket until its event offer/withholding is durable.
+            try retainResponse(operationID: ticket.operationID, attemptID: ticket.attemptID, originalBytes: originalBytes)
         }
+    }
+
+    public func retainResponse(_ ticket: HeartTableCaptureRecoveryTicket, originalBytes: Data) throws {
+        try core.withLock {
+            try requireLive(ticket)
+            try retainResponse(operationID: ticket.operationID, attemptID: ticket.attemptID, originalBytes: originalBytes)
+        }
+    }
+
+    private func retainResponse(operationID: HeartTableOperationID, attemptID: String, originalBytes: Data) throws {
+        guard let attempt = entries[operationID.rawValue]?.attempts.first(where: { $0.id == attemptID }), attempt.state == .begun,
+              !originalBytes.isEmpty, originalBytes.count <= attempt.maximumReply else {
+            throw HeartTableOutboxError.invalidTransition
+        }
+        let hash = AnyContentDigest.sha256(originalBytes)
+        try append(Body(kind: .responseOpen, operationID: operationID.rawValue, attemptID: attemptID,
+            responseSHA256: hash, responseBytes: originalBytes.count))
+        var offset = 0, index = 0
+        while offset < originalBytes.count {
+            let end = min(originalBytes.count, offset + Self.chunkBytes)
+            try append(Body(kind: .responseChunk, operationID: operationID.rawValue, attemptID: attemptID,
+                chunkIndex: index, chunk: originalBytes.subdata(in: offset..<end)))
+            offset = end; index += 1
+        }
+        try append(Body(kind: .responseCommit, operationID: operationID.rawValue, attemptID: attemptID,
+            responseSHA256: hash))
+        // Keep the live ticket until its event offer/withholding is durable.
     }
 
     public func retainNoResponse(_ ticket: HeartTableRetentionTicket, reason: HeartTableNoResponseReason) throws {
@@ -323,6 +431,36 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
             try requireLive(ticket)
             try append(Body(kind: .noResponse, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID,
                 noResponseReason: reason))
+            liveTickets.remove(ticket.attemptID)
+        }
+    }
+
+    public func retainNoResponse(_ ticket: HeartTableCaptureRecoveryTicket, reason: HeartTableNoResponseReason) throws {
+        try core.withLock {
+            try requireLive(ticket)
+            try append(Body(kind: .noResponse, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID,
+                noResponseReason: reason))
+            liveTickets.remove(ticket.attemptID)
+        }
+    }
+
+    public func captureRecoveryObservation(_ ticket: HeartTableCaptureRecoveryTicket) throws -> HeartTableCaptureRecoveryObservation {
+        try core.withLock {
+            try core.requireAvailable()
+            guard ticket.outboxID == processID, let entry = entries[ticket.operationID.rawValue],
+                  let attempt = entry.attempts.first(where: { $0.id == ticket.attemptID && $0.isRecovery }) else {
+                throw HeartTableOutboxError.invalidTransition
+            }
+            return try recoveryObservation(attempt, entry: entry)
+        }
+    }
+
+    /// Settles bookkeeping after raw retention, including a refused carrier.
+    /// It has no origin event or ACK and never marks the operation terminal.
+    public func finishCaptureRecovery(_ ticket: HeartTableCaptureRecoveryTicket) throws {
+        try core.withLock {
+            try requireLive(ticket)
+            try append(Body(kind: .recoveryFinish, operationID: ticket.operationID.rawValue, attemptID: ticket.attemptID))
             liveTickets.remove(ticket.attemptID)
         }
     }
@@ -388,6 +526,13 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
     private func attempt(_ ticket: HeartTableRetentionTicket) -> Attempt? {
         entries[ticket.operationID.rawValue]?.attempts.first(where: { $0.id == ticket.attemptID })
     }
+    private func requireLive(_ ticket: HeartTableCaptureRecoveryTicket) throws {
+        try core.requireAvailable()
+        guard ticket.outboxID == processID, liveTickets.contains(ticket.attemptID),
+              entries[ticket.operationID.rawValue]?.attempts.contains(where: { $0.id == ticket.attemptID && $0.isRecovery }) == true else {
+            throw HeartTableOutboxError.invalidTransition
+        }
+    }
     private func retained(_ entry: Entry) throws -> (input: HeartTableRetainedInput, attemptID: String) {
         for attempt in entry.attempts where attempt.action == .capture && attempt.responseComplete {
             let response = try observation(attempt, entry: entry)
@@ -401,13 +546,56 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         }
         throw HeartTableOutboxError.missingRetainedInput
     }
+    private func readableRetained(_ entry: Entry) throws -> (input: HeartTableDiscardOnlyInput, attemptID: String) {
+        if let original = try? retained(entry) {
+            return (HeartTableDiscardOnlyInput(original.input), original.attemptID)
+        }
+        for attempt in entry.attempts where attempt.isRecovery && attempt.responseComplete {
+            if let recovered = try? recoveryObservation(attempt, entry: entry), let input = recovered.inputForDiscardOrStatus {
+                return (input, attempt.id)
+            }
+        }
+        throw HeartTableOutboxError.missingRetainedInput
+    }
+    private func recoveryObservation(_ attempt: Attempt, entry: Entry) throws -> HeartTableCaptureRecoveryObservation {
+        guard attempt.isRecovery, attempt.responseComplete else { throw HeartTableOutboxError.incompleteResponse }
+        return try HeartTableCaptureRecoveryObservation(originalBytes: attempt.response(), captureInput: entry.capture)
+    }
+    private func latestRecovery(_ entry: Entry) throws -> HeartTableCaptureRecoveryObservation {
+        guard let last = entry.attempts.last(where: { $0.isRecovery && $0.responseComplete }) else {
+            throw HeartTableOutboxError.incompleteResponse
+        }
+        return try recoveryObservation(last, entry: entry)
+    }
+    private func requireRecoveryCandidate(_ entry: Entry) throws {
+        // At least one actual begun/unknown capture is required. The separately
+        // proven not-dispatched route retains its existing explicit retry API.
+        guard entry.attempts.contains(where: {
+            $0.action == .capture && $0.beganNativeInterval
+        }), !entry.attempts.contains(where: { $0.action == .apply }), !terminal(entry),
+            (try? readableRetained(entry)) == nil else { throw HeartTableOutboxError.invalidTransition }
+    }
     private func observation(_ attempt: Attempt, entry: Entry) throws -> HeartTableTransportObservation {
-        guard attempt.responseComplete else { throw HeartTableOutboxError.incompleteResponse }
+        guard let action = attempt.action, attempt.responseComplete else { throw HeartTableOutboxError.incompleteResponse }
         let input: Data
-        if attempt.action == .capture { input = entry.capture.originalBytes }
-        else { input = try retained(entry).input.requestBytes }
-        return try HeartTableTransportObservation(originalBytes: attempt.response(), action: attempt.action,
+        if action == .capture { input = entry.capture.originalBytes }
+        else if action == .apply { input = try retained(entry).input.requestBytes }
+        else { input = try readableRetained(entry).input.requestBytes }
+        let response = try HeartTableTransportObservation(originalBytes: attempt.response(), action: action,
             operationID: entry.capture.operationID, exactInput: input, expectedScope: entry.capture.scope)
+        if action == .discardCapture, attempt.maximumReply == HeartTableCaptureRecoveryLimits.fixedDiscardReply {
+            // This smaller promise is tied to the exact native discard branch,
+            // not merely to the generic WriterResult decoder's wider variants.
+            switch response.result {
+            case .decoded(let result):
+                guard result.state == "capture-discarded", !result.verifiedACK,
+                      response.errors.isEmpty else { throw HeartTableDataError.invalidResult }
+            case .none:
+                guard !response.errors.isEmpty else { throw HeartTableDataError.invalidResult }
+            case .refused: break // Raw result remains visibly uncertain and nonterminal.
+            }
+        }
+        return response
     }
     private func terminal(_ entry: Entry) -> Bool {
         guard let last = entry.attempts.last, last.isSettled,
@@ -431,10 +619,16 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         }
     }
     private func requireCapacity(_ next: [String: Entry], extraBytes: Int, extraRows: Int) throws {
-        let credit = next.values.flatMap(\.attempts).reduce((bytes: 0, rows: 0)) { total, attempt in
+        let attempts = next.values.flatMap(\.attempts).reduce((bytes: 0, rows: 0)) { total, attempt in
             (total.bytes + attempt.remainingControls * Self.controlBytes + attempt.chunkCredits.reduce(0, +),
              total.rows + attempt.remainingControls + attempt.chunkCredits.count)
         }
+        let future = next.values.reduce((bytes: 0, rows: 0)) { total, entry in
+            let lookup = entry.recoveryCredit ? Self.futureCredit(maximum: HeartTableCaptureRecoveryLimits.maximumReply) : (bytes: 0, rows: 0)
+            let discard = entry.discardCredit ? Self.futureCredit(maximum: HeartTableCaptureRecoveryLimits.fixedDiscardReply) : (bytes: 0, rows: 0)
+            return (total.bytes + lookup.bytes + discard.bytes, total.rows + lookup.rows + discard.rows)
+        }
+        let credit = (bytes: attempts.bytes + future.bytes, rows: attempts.rows + future.rows)
         guard core.allocated <= ProtectedIntentJournalCore.maximumBytes,
               extraBytes <= ProtectedIntentJournalCore.maximumBytes - core.allocated,
               credit.bytes <= ProtectedIntentJournalCore.maximumBytes - core.allocated - extraBytes,
@@ -442,6 +636,12 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
               credit.rows <= ProtectedIntentJournalCore.maximumRows - core.sequence - extraRows else {
             throw HeartTableOutboxError.full
         }
+    }
+    private static func futureCredit(maximum: Int) -> (bytes: Int, rows: Int) {
+        let chunks = chunkCredits(maximum: maximum)
+        // Includes the future reservation row, separate from its six controls.
+        return (controlBytes + controlsPerDispatch * controlBytes + chunks.reduce(0, +),
+                1 + controlsPerDispatch + chunks.count)
     }
     private func rowBound(_ body: Body) -> Int {
         if body.kind == .responseChunk, let id = body.attemptID,
@@ -480,26 +680,69 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         }
         guard var entry = entries[body.operationID], let id = body.attemptID,
               UUID(uuidString: id)?.uuidString.lowercased() == id else { throw HeartTableOutboxError.invalidTransition }
-        if body.kind == .reserve || body.kind == .captureRetry {
+        if body.kind == .recoveryReserve {
+            guard body.action == nil, body.inputReference == "capture-input",
+                  body.inputSHA256 == AnyContentDigest.sha256(entry.capture.originalBytes),
+                  body.maximumReply == HeartTableCaptureRecoveryLimits.maximumReply,
+                  body.encoderSHA256 == HeartTableCaptureRecoveryLimits.recoveryEncoderSHA256,
+                  body.continuationProfile == HeartTableCaptureRecoveryLimits.profile,
+                  entry.attempts.count < 64, !entry.attempts.contains(where: { $0.id == id }),
+                  entry.attempts.last?.isSettled ?? true else { throw HeartTableOutboxError.invalidTransition }
+            try requireRecoveryCandidate(entry)
+            // Transfer a promised lookup, or admit a legacy lookup with a new
+            // complete forecast. The discard promise survives every status.
+            entry.usesRecoveryProfile = true; entry.recoveryCredit = false; entry.discardCredit = true
+            entry.attempts.append(Attempt(id: id, action: nil, inputSHA256: AnyContentDigest.sha256(entry.capture.originalBytes),
+                maximumReply: HeartTableCaptureRecoveryLimits.maximumReply,
+                remainingControls: Self.controlsPerDispatch,
+                chunkCredits: Self.chunkCredits(maximum: HeartTableCaptureRecoveryLimits.maximumReply)))
+            entries[body.operationID] = entry
+            return
+        }
+        if body.kind == .reserve || body.kind == .captureRetry || body.kind == .recoverableCapture || body.kind == .boundedDiscard {
+            let boundedDiscard = body.kind == .boundedDiscard
+            let recoverableCapture = body.kind == .recoverableCapture
             guard let action = body.action, let hash = body.inputSHA256, let reference = body.inputReference,
                   let maximum = body.maximumReply, HeartTableWire.isDigest(hash),
                   body.encoderSHA256 == HeartTableWriterLimits.originalEncoderSHA256,
-                  maximum == HeartTableWriterLimits.maximumReply(for: action), entry.attempts.count < 64,
+                  maximum == (boundedDiscard ? HeartTableCaptureRecoveryLimits.fixedDiscardReply : HeartTableWriterLimits.maximumReply(for: action)),
+                  body.continuationProfile == (boundedDiscard || recoverableCapture ? HeartTableCaptureRecoveryLimits.profile : nil),
+                  entry.attempts.count < 64,
                   !entry.attempts.contains(where: { $0.id == id }), entry.attempts.last?.isSettled ?? true else {
                 throw HeartTableOutboxError.invalidTransition
             }
             if action == .capture {
+                guard !boundedDiscard else { throw HeartTableOutboxError.invalidTransition }
                 guard reference == "capture-input", hash == AnyContentDigest.sha256(entry.capture.originalBytes),
                       body.kind == .captureRetry ? Self.canRetryNotDispatchedCapture(entry) : entry.attempts.isEmpty else {
                     throw HeartTableOutboxError.collision
                 }
             } else {
-                guard body.kind == .reserve else { throw HeartTableOutboxError.invalidTransition }
-                let original = try retained(entry)
-                guard reference == original.attemptID, hash == original.input.requestSHA256,
-                      action != .apply || (!entry.attempts.contains(where: { $0.action == .apply }) && !terminal(entry)) else {
-                    throw HeartTableOutboxError.collision
+                guard body.kind == .reserve || boundedDiscard else { throw HeartTableOutboxError.invalidTransition }
+                if action == .apply {
+                    guard !boundedDiscard else { throw HeartTableOutboxError.invalidTransition }
+                    let original = try retained(entry)
+                    guard reference == original.attemptID, hash == original.input.requestSHA256,
+                          !entry.attempts.contains(where: { $0.action == .apply }), !terminal(entry) else {
+                        throw HeartTableOutboxError.collision
+                    }
+                    // Only after the entire original Apply forecast succeeds
+                    // does this durable reservation release unused promises.
+                    entry.recoveryCredit = false; entry.discardCredit = false
+                } else {
+                    let original = try readableRetained(entry)
+                    guard reference == original.attemptID, hash == original.input.requestSHA256 else {
+                        throw HeartTableOutboxError.collision
+                    }
+                    if boundedDiscard {
+                        guard action == .discardCapture, entry.usesRecoveryProfile else { throw HeartTableOutboxError.invalidTransition }
+                        entry.discardCredit = false; entry.recoveryCredit = false
+                    }
                 }
+            }
+            if recoverableCapture {
+                guard action == .capture, !entry.usesRecoveryProfile else { throw HeartTableOutboxError.invalidTransition }
+                entry.usesRecoveryProfile = true; entry.recoveryCredit = true; entry.discardCredit = true
             }
             entry.attempts.append(Attempt(id: id, action: action, inputSHA256: hash, maximumReply: maximum,
                 remainingControls: Self.controlsPerDispatch, chunkCredits: Self.chunkCredits(maximum: maximum)))
@@ -520,7 +763,7 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         switch body.kind {
         case .begin:
             guard attempt.state == .reserved else { throw HeartTableOutboxError.invalidTransition }
-            attempt.state = .begun
+            attempt.state = .begun; attempt.beganNativeInterval = true
         case .responseOpen:
             guard attempt.state == .begun, let hash = body.responseSHA256, HeartTableWire.isDigest(hash),
                   let count = body.responseBytes, count > 0, count <= attempt.maximumReply else {
@@ -559,29 +802,44 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
             guard attempt.state == .originStarted, body.handlerReturned != nil else { throw HeartTableOutboxError.invalidTransition }
             attempt.state = .originFinished; attempt.handlerReturned = body.handlerReturned; attempt.releaseUnusedCredit()
         case .originWithhold:
-            guard attempt.state == .responded, body.withheldReason != nil else { throw HeartTableOutboxError.invalidTransition }
+            guard !attempt.isRecovery, attempt.state == .responded, body.withheldReason != nil else { throw HeartTableOutboxError.invalidTransition }
             attempt.state = .originWithheld; attempt.releaseUnusedCredit()
+        case .recoveryFinish:
+            guard attempt.isRecovery, attempt.state == .responded else { throw HeartTableOutboxError.invalidTransition }
+            attempt.state = .recoveryFinished; attempt.releaseUnusedCredit()
+            // Unavailable/pending is not terminal and cannot clear history. It
+            // only releases an unused discard promise when no bytes were given.
+            if let response = try? recoveryObservation(attempt, entry: entry), response.inputForDiscardOrStatus == nil {
+                entry.discardCredit = false
+            }
         case .interrupted:
             guard !attempt.isSettled else { throw HeartTableOutboxError.invalidTransition }
             attempt.state = .interrupted; attempt.releaseUnusedCredit()
-        case .capture, .reserve, .captureRetry:
+        case .capture, .reserve, .captureRetry, .recoverableCapture, .recoveryReserve, .boundedDiscard:
             throw HeartTableOutboxError.invalidTransition
         }
-        entry.attempts[index] = attempt; entries[body.operationID] = entry
+        entry.attempts[index] = attempt
+        if entry.usesRecoveryProfile, attempt.action == .capture, attempt.state == .originWithheld,
+           (try? retained(entry)) != nil { entry.recoveryCredit = false }
+        entries[body.operationID] = entry
     }
 
     private struct Entry {
         let capture: HeartTableCaptureInput
         var attempts: [Attempt] = []
+        var usesRecoveryProfile = false
+        var recoveryCredit = false
+        var discardCredit = false
     }
     private struct Attempt {
         let id: String
-        let action: HeartTableAction
+        let action: HeartTableAction?
         let inputSHA256: String
         let maximumReply: Int
         var remainingControls: Int
         var chunkCredits: [Int]
         var state = State.reserved
+        var beganNativeInterval = false
         var responseSHA256: String?
         var responseBytes = 0
         var receivedBytes = 0
@@ -590,10 +848,11 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         var noResponseReason: HeartTableNoResponseReason?
         var handlerReturned: Bool?
         var originOfferStarted = false
-        var isSettled: Bool { [.noResponse, .originFinished, .originWithheld, .interrupted].contains(state) }
+        var isRecovery: Bool { action == nil }
+        var isSettled: Bool { [.noResponse, .originFinished, .originWithheld, .recoveryFinished, .interrupted].contains(state) }
         mutating func releaseUnusedCredit() { remainingControls = 0; chunkCredits.removeAll() }
         func response() -> Data { chunks.reduce(into: Data()) { $0.append($1) } }
-        enum State: String { case reserved, begun, partial, responded, noResponse, originStarted, originFinished, originWithheld, interrupted }
+        enum State: String { case reserved, begun, partial, responded, noResponse, originStarted, originFinished, originWithheld, recoveryFinished, interrupted }
     }
     private struct Record: Codable {
         let version: Int
@@ -611,6 +870,7 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         var inputReference: String? = nil
         var maximumReply: Int? = nil
         var encoderSHA256: String? = nil
+        var continuationProfile: String? = nil
         var responseSHA256: String? = nil
         var responseBytes: Int? = nil
         var chunkIndex: Int? = nil
@@ -621,11 +881,15 @@ public final class AnyHeartTableIntentOutbox: @unchecked Sendable {
         enum Kind: String, Codable {
             case capture, reserve, captureRetry, begin, responseOpen, responseChunk, responseCommit
             case noResponse, originStart, originFinish, originWithhold, interrupted
+            case recoverableCapture, recoveryReserve, boundedDiscard, recoveryFinish
             var keys: Set<String> {
                 let common: Set<String> = ["kind", "operationID"]
                 switch self {
                 case .capture: return common.union(["captureInput"])
                 case .reserve, .captureRetry: return common.union(["attemptID", "action", "inputSHA256", "inputReference", "maximumReply", "encoderSHA256"])
+                case .recoverableCapture, .boundedDiscard: return common.union(["attemptID", "action", "inputSHA256", "inputReference", "maximumReply", "encoderSHA256", "continuationProfile"])
+                case .recoveryReserve: return common.union(["attemptID", "inputSHA256", "inputReference", "maximumReply", "encoderSHA256", "continuationProfile"])
+                case .recoveryFinish: return common.union(["attemptID"])
                 case .begin, .interrupted: return common.union(["attemptID"])
                 case .responseOpen: return common.union(["attemptID", "responseSHA256", "responseBytes"])
                 case .responseChunk: return common.union(["attemptID", "chunkIndex", "chunk"])

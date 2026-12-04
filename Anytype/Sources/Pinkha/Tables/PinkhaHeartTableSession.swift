@@ -176,6 +176,28 @@ final class PinkhaHeartTableSession: PinkhaNativeReadLeaseObserver {
         return [accountCapture, documentCapture, try EditorDocumentWriteCapture(lifetime)]
     }
 
+    /// The same retained original Full token and queued permit interval. This
+    /// never opens a replacement session or converts recovered DATA into Apply.
+    func dispatchCaptureRecovery(input: Data,
+                                 beforeNative: @escaping @Sendable () throws -> Void,
+                                 retainResponse: @escaping @Sendable (Data) throws -> Void,
+                                 retainNoResponse: @escaping @Sendable (PinkhaHeartNoResponseReason) throws -> Void)
+        async throws -> PinkhaHeartQueuedReply {
+        do {
+            try validateOriginalSelection()
+            guard state == .open, grant != nil else { throw EditorHeartTableError.invalidFullSession }
+        } catch {
+            do { try retainNoResponse(.notDispatched) }
+            catch let retention { throw PinkhaHeartTableRetentionFailure(originalBytes: nil,
+                originalError: error, retentionError: retention) }
+            throw error
+        }
+        guard let grant else { throw EditorHeartTableError.invalidFullSession }
+        return try await PinkhaHeartTableNative.invokeCaptureRecovery(fullSessionToken: grant.token,
+            exactCaptureInput: input, beforeNative: beforeNative, retainResponse: retainResponse,
+            retainNoResponse: retainNoResponse)
+    }
+
     func nativeReadLeaseDidRetire() { retireAndRequestCleanup() }
 
     func retire() {

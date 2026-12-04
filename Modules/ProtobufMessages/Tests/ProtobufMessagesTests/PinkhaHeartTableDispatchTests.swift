@@ -137,6 +137,55 @@ final class PinkhaHeartTableDispatchTests: XCTestCase {
         XCTAssertThrowsError(try PinkhaHeartTableNative.decodeOriginalResponseEvent(Data()))
         XCTAssertThrowsError(try PinkhaHeartTableNative.decodeOriginalResponseEvent(Data([0x80])))
     }
+    // The six original methods above stay exact. These two retrieval-only
+    // component methods are NOT_RUN and do not supply native token authority.
+    func testUnavailableRecoveryEntryNeverPreparesOrDispatches() async throws {
+        let trace = HeartDispatchTrace()
+        let binding = InvocationDispatchBinding { _ in
+            trace.append("prepare")
+            return InvocationDispatchPermit { throw HeartDispatchFixtureError.unexpected }
+        }
+        XCTAssertThrowsError(try PinkhaHeartTableNative.requireCaptureRecoveryAvailable())
+        do {
+            _ = try await InvocationDispatchContext.$binding.withValue(binding) {
+                try await PinkhaHeartTableNative.invokeCaptureRecovery(fullSessionToken: "synthetic-unqualified-token",
+                    exactCaptureInput: Data("{}".utf8), beforeNative: { trace.append("before-native") },
+                    retainResponse: { _ in trace.append("response") },
+                    retainNoResponse: { trace.append($0 == .notDispatched ? "not-dispatched" : "uncertain") })
+            }
+            XCTFail("A source-only retrieval contract cannot bind a generated Lib entry")
+        } catch { XCTAssertEqual(error as? PinkhaHeartTableDispatchError, .unavailableGeneratedABI) }
+        XCTAssertEqual(trace.values, ["not-dispatched"])
+    }
+
+    func testRecoveryQueueRetainsReturnedBytesAfterCancellationWithoutEventBinding() async throws {
+        let trace = HeartDispatchTrace()
+        let entered = expectation(description: "Original queue began the retrieval DATA producer")
+        let release = DispatchSemaphore(value: 0)
+        let raw = Data("exact retrieval carrier DATA".utf8)
+        let permit = InvocationDispatchPermit {
+            trace.append("begin")
+            return InvocationDispatchCompletion(finish: { trace.append("finish") }, failed: { trace.append("failed") })
+        }
+        let task = Task {
+            try await PinkhaHeartTableNative.dispatchCaptureRecovery(permit: permit,
+                beforeNative: { trace.append("durable-retrieval-attempt") },
+                nativeCall: {
+                    entered.fulfill()
+                    guard release.wait(timeout: .now() + 5) == .success else { throw HeartDispatchFixtureError.timeout }
+                    trace.append("returned"); return raw
+                }, retainResponse: { bytes in
+                    guard bytes == raw else { throw HeartDispatchFixtureError.unexpected }
+                    trace.append("retained")
+                }, retainNoResponse: { _ in trace.append("missing") })
+        }
+        await fulfillment(of: [entered], timeout: 2)
+        task.cancel(); release.signal()
+        let reply = try await task.value
+        XCTAssertEqual(reply.originalBytes, raw)
+        XCTAssertNil(reply.committedEventBinding, "Retrieval never obtains an event-publication lineage")
+        XCTAssertEqual(trace.values, ["begin", "durable-retrieval-attempt", "returned", "retained", "finish"])
+    }
 }
 
 private enum HeartDispatchFixtureError: Error, Equatable { case unexpected, retention, timeout }

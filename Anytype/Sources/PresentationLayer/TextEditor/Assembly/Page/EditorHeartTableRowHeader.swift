@@ -22,8 +22,15 @@ struct HeartTableHeaderOutcome: Sendable {
     let errors: [HeartTableTransportError]
 }
 
+struct HeartTableCaptureRecoveryOutcome: Sendable {
+    let operationID: HeartTableOperationID
+    let state: HeartTableCaptureRecoveryState
+    let inputAvailableForDiscardOrStatus: Bool
+}
+
 enum EditorHeartTableReport: Sendable {
     case outcome(HeartTableHeaderOutcome)
+    case captureRecovery(HeartTableCaptureRecoveryOutcome)
     case refused(operationID: HeartTableOperationID?, reason: String)
 }
 
@@ -137,8 +144,8 @@ final class EditorHeartTableRowHeaderCoordinator: EditorHeartTableRowHeaderComma
         activeOperation = input.operationID
         defer { activeOperation = nil }
         try Self.requireOriginalRow(document: document, tableID: input.scope.tableID, rowID: input.rowID)
-        try outbox.capture(input)
-        let capture = try outbox.reserveDispatch(operationID: input.operationID, action: .capture, exactInput: input.originalBytes)
+        try PinkhaHeartTableNative.requireCaptureRecoveryAvailable()
+        let capture = try outbox.reserveRecoverableCapture(input)
         _ = try await send(capture, input: input.originalBytes)
         // The native request is never rebuilt from the view model. A capture
         // failure/uncertainty leaves its same retained ID visible to recovery.
@@ -183,6 +190,50 @@ final class EditorHeartTableRowHeaderCoordinator: EditorHeartTableRowHeaderComma
         try await readRetained(operationID, action: .discardCapture, rpcName: "PinkhaDiscardLoadedTableRowHeaderCapture")
     }
 
+    /// Explicitly retrieve the existing native capture for discard/status only.
+    /// Ends after retention/reporting; never recaptures, Applies or auto-discards.
+    func retrieveUncertainCaptureForDiscard(operationID: HeartTableOperationID) async throws -> HeartTableCaptureRecoveryOutcome {
+        let document = try current()
+        guard activeOperation == nil, let outbox else { throw EditorHeartTableError.busy }
+        try PinkhaHeartTableNative.requireCaptureRecoveryAvailable()
+        let input = try outbox.captureInput(operationID)
+        guard input.scope.objectID.utf8.elementsEqual(document.objectId.utf8) else { throw HeartTableOutboxError.wrongScope }
+        activeOperation = operationID; defer { activeOperation = nil }
+        return try await owner.performRead(contextId: document.objectId, spaceId: document.spaceId,
+            rpcNames: ["PinkhaRetrieveLoadedTableRowHeaderCapture"]) { [self, outbox, input] in
+            try await self.retrieveOriginalCapture(input, outbox: outbox)
+        }
+    }
+
+    private func retrieveOriginalCapture(_ input: HeartTableCaptureInput, outbox: AnyHeartTableIntentOutbox)
+        async throws -> HeartTableCaptureRecoveryOutcome {
+        _ = try current()
+        let ticket = try outbox.reserveCaptureRecovery(operationID: input.operationID, exactCaptureInput: input.originalBytes)
+        do {
+            _ = try await session.dispatchCaptureRecovery(input: input.originalBytes,
+                beforeNative: { try outbox.beginCaptureRecovery(ticket) },
+                retainResponse: { try outbox.retainResponse(ticket, originalBytes: $0) },
+                retainNoResponse: { reason in
+                    try outbox.retainNoResponse(ticket, reason: reason == .notDispatched ? .notDispatched : .nativeReturnedWithoutPacket)
+                })
+        } catch let failure as PinkhaHeartTableRetentionFailure {
+            retainedFailure = failure
+            throw EditorHeartTableError.retentionFailed
+        }
+        let observed: HeartTableCaptureRecoveryObservation
+        do { observed = try outbox.captureRecoveryObservation(ticket) }
+        catch {
+            try outbox.finishCaptureRecovery(ticket)
+            throw error
+        }
+        try outbox.finishCaptureRecovery(ticket)
+        let result = HeartTableCaptureRecoveryOutcome(operationID: input.operationID, state: observed.state,
+            inputAvailableForDiscardOrStatus: observed.inputForDiscardOrStatus != nil)
+        _ = try current()
+        onReport(.captureRecovery(result))
+        return result
+    }
+
     func retainedStates() throws -> [HeartTableRetainedState] {
         guard let document, let outbox else { throw HeartTableOutboxError.unavailable }
         try session.accountCapture.validate()
@@ -195,10 +246,10 @@ final class EditorHeartTableRowHeaderCoordinator: EditorHeartTableRowHeaderComma
                               rpcName: String) async throws -> HeartTableHeaderOutcome {
         let document = try current()
         guard activeOperation == nil, let outbox else { throw EditorHeartTableError.busy }
-        // No original response => no fabricated native input. The future
-        // retrieval-for-discard contract is deliberately unavailable here.
-        let input: HeartTableRetainedInput
-        do { input = try outbox.retainedInput(operationID) }
+        // Includes exact retrieved DATA only for these explicit read/discard
+        // operations. runOriginalHeader still requires capture-only input.
+        let input: HeartTableDiscardOnlyInput
+        do { input = try outbox.inputForStatusOrDiscard(operationID) }
         catch HeartTableOutboxError.missingRetainedInput { throw EditorHeartTableError.uncertainCaptureReadOnly }
         guard input.scope.objectID.utf8.elementsEqual(document.objectId.utf8) else { throw HeartTableOutboxError.wrongScope }
         activeOperation = operationID; defer { activeOperation = nil }
