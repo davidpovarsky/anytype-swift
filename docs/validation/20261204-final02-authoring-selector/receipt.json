@@ -1,0 +1,46 @@
+{
+  "schema": "pinkha-original-authoring-selector-agreement-v1",
+  "atUTC": "2026-12-04T01:29:52Z",
+  "scope": "Actual original controller.plan against published original six-method UI source; no native/App execution or admission override.",
+  "sourceReadCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "beforeControllerBlob": "e796d7b865af04486b731e8812637fb00668b838",
+  "afterControllerBlob": "7f36e523f11b6ff6e0fb3ef85313e010d6fa5172",
+  "uiSourceCommit": "e6ec983534ed61ec3068e8ec2cb9d694d0b862ea",
+  "uiSourceBlob": "cdfbad7cfbeea6412b65f84503047b51f1c038ab",
+  "testBlob": "11f6f4a42cae9cba04c659310c795b030fdeb3af",
+  "testSHA256": "029c255da9126cb807090d29614939166291388f2f4ad1456214db1cffdc50b0",
+  "allOriginalControllerBytesRetainedByInverse": true,
+  "nativeUIExecutions": 0,
+  "results": [
+    {
+      "phase": "red-original",
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py",
+        "/Users/m1/builds/pinkha-final02-current-20261203/source/Tools/PinkhaSimulatorGate/run_wave15_acceptance.py",
+        "/Users/m1/builds/pinkha-final02-current-20261203/source/Tools/PinkhaSimulatorGate",
+        "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/PinkhaAuthoringAcceptanceUITests.swift"
+      ],
+      "exitCode": 1,
+      "log": "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/red-original.log",
+      "logSHA256": "dea1fe67590e8e8d839575fb694bde2b2d8ecdc9b41832ea8c1693d20779d46d",
+      "output": "{\"tests\": 1, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"native_ui_executions\": 0}\ntest_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) ... \n  test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='iphone') ... FAIL\n  test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='ipad') ... FAIL\n\n======================================================================\nFAIL: test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='iphone')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py\", line 30, in test_every_published_native_authoring_method_is_selected\n    self.assertEqual(selection[\"methods\"], expected)\nAssertionError: Lists differ: ['Pin[114 chars]/testFootnoteNavigationAndNativeUndo', 'Pinkha[220 chars]tes'] != ['Pin[114 chars]/testReferenceRecognitionDisplaysOnlySelection[319 chars]tes']\n\nFirst differing element 1:\n'Pink[28 chars]/testFootnoteNavigationAndNativeUndo'\n'Pink[28 chars]/testReferenceRecognitionDisplaysOnlySelection[13 chars]sent'\n\nSecond list contains 1 additional elements.\nFirst extra element 5:\n'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites'\n\n  ['PinkhaAuthoringAcceptanceUITests/testBasketAndAnchoredQuestionSurviveColdRelaunch',\n+  'PinkhaAuthoringAcceptanceUITests/testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent',\n   'PinkhaAuthoringAcceptanceUITests/testFootnoteNavigationAndNativeUndo',\n   'PinkhaAuthoringAcceptanceUITests/testOriginalQuickCaptureDraftSurvivesColdRelaunch',\n   'PinkhaAuthoringAcceptanceUITests/testNativeExportFilesAndShareControls',\n   'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites']\n\n======================================================================\nFAIL: test_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) (device='ipad')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py\", line 30, in test_every_published_native_authoring_method_is_selected\n    self.assertEqual(selection[\"methods\"], expected)\nAssertionError: Lists differ: ['Pin[114 chars]/testFootnoteNavigationAndNativeUndo', 'Pinkha[220 chars]tes'] != ['Pin[114 chars]/testReferenceRecognitionDisplaysOnlySelection[319 chars]tes']\n\nFirst differing element 1:\n'Pink[28 chars]/testFootnoteNavigationAndNativeUndo'\n'Pink[28 chars]/testReferenceRecognitionDisplaysOnlySelection[13 chars]sent'\n\nSecond list contains 1 additional elements.\nFirst extra element 5:\n'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites'\n\n  ['PinkhaAuthoringAcceptanceUITests/testBasketAndAnchoredQuestionSurviveColdRelaunch',\n+  'PinkhaAuthoringAcceptanceUITests/testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent',\n   'PinkhaAuthoringAcceptanceUITests/testFootnoteNavigationAndNativeUndo',\n   'PinkhaAuthoringAcceptanceUITests/testOriginalQuickCaptureDraftSurvivesColdRelaunch',\n   'PinkhaAuthoringAcceptanceUITests/testNativeExportFilesAndShareControls',\n   'PinkhaAuthoringAcceptanceUITests/testNativeLockDisablesResearchWrites']\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "phase": "green-selector",
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/test_authoring_selector_agreement.py",
+        "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/run_wave15_acceptance.after.py",
+        "/Users/m1/builds/pinkha-final02-current-20261203/source/Tools/PinkhaSimulatorGate",
+        "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/PinkhaAuthoringAcceptanceUITests.swift"
+      ],
+      "exitCode": 0,
+      "log": "/Users/m1/builds/pinkha-final02-ui27-selector-20261204/green-selector.log",
+      "logSHA256": "9f62b723cbc4930a0bc1bc25e9f5237ea64f9e8d5cad0752295c86b320648951",
+      "output": "{\"tests\": 1, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"native_ui_executions\": 0}\ntest_every_published_native_authoring_method_is_selected (__main__.AuthoringSelectorAgreement.test_every_published_native_authoring_method_is_selected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}

@@ -63,6 +63,7 @@ LANES = {
         "suite": "PinkhaAuthoringAcceptanceUITests",
         "methods": [
             "testBasketAndAnchoredQuestionSurviveColdRelaunch",
+            "testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent",
             "testFootnoteNavigationAndNativeUndo",
             "testOriginalQuickCaptureDraftSurvivesColdRelaunch",
             "testNativeExportFilesAndShareControls",
