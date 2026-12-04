@@ -69,7 +69,7 @@ struct PinkhaRevisionHistoryView: View {
                     }
                 }
                 Section(title("היסטוריה מקורית", "Native history")) {
-                    ForEach(model.versions) { revision in
+                    ForEach(model.versions, id: \.byteID) { revision in
                         HStack {
                             Button { previewRevision = PinkhaRevisionPreview(id: revision.id) } label: {
                                 Text(revision.date, format: .dateTime.year().month().day().hour().minute())
@@ -84,6 +84,13 @@ struct PinkhaRevisionHistoryView: View {
                             .disabled(model.busy)
                         }
                     }
+                    if model.canLoadOlderHistory {
+                        Button(title("טען מהדורות קודמות", "Load older revisions")) {
+                            run { try await model.loadOlderHistory() }
+                        }
+                        .disabled(model.busy || model.isLoadingOlderHistory)
+                        .accessibilityIdentifier("pinkha.history.loadOlder")
+                    }
                 }
                 if model.busy { ProgressView() }
             }
@@ -91,7 +98,9 @@ struct PinkhaRevisionHistoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
-                    Button { run { try await model.refresh() } } label: { Image(systemName: "arrow.clockwise") }
+                    Button {
+                        run { try await model.refresh(preservingSelection: [previous, current]) }
+                    } label: { Image(systemName: "arrow.clockwise") }
                         .disabled(model.busy)
                 }
             }
@@ -132,6 +141,9 @@ struct PinkhaRevisionHistoryView: View {
             }
         }
         .task {
+            guard !model.busy else { return }
+            model.busy = true
+            defer { model.busy = false }
             do {
                 try await model.refresh()
                 current = model.versions.first?.id ?? ""
@@ -141,12 +153,30 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func revisionPicker(_ label: String, selection: Binding<String>) -> some View {
-        Picker(label, selection: selection) {
-            Text(title("בחר מהדורה", "Choose a revision")).tag("")
-            ForEach(model.versions) { revision in
-                Text(revision.date, format: .dateTime.year().month().day().hour().minute()).tag(revision.id)
+        let choices = model.comparisonChoices(selectedIDs: [previous, current])
+        let byteSelection = Binding<Data>(
+            get: { Data(selection.wrappedValue.utf8) },
+            set: { key in
+                if key.isEmpty { selection.wrappedValue = "" }
+                else if let choice = choices.first(where: { $0.byteID == key }) {
+                    selection.wrappedValue = choice.id
+                }
+            })
+        return Picker(label, selection: byteSelection) {
+            Text(title("בחר מהדורה", "Choose a revision")).tag(Data())
+            ForEach(choices, id: \.byteID) { choice in
+                revisionLabel(choice).tag(choice.byteID)
             }
         }
+        .disabled(model.busy)
+    }
+
+    private func revisionLabel(_ choice: PinkhaRevisionHistoryChoice) -> Text {
+        if !choice.names.isEmpty { return Text(choice.names.joined(separator: " · ")) }
+        if let date = choice.nativeDate {
+            return Text(date, format: .dateTime.year().month().day().hour().minute())
+        }
+        return Text(choice.id)
     }
 
     private func prepareRestore(_ id: String) {

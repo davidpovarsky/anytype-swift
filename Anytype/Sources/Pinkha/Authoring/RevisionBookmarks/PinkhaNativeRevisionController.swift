@@ -4,10 +4,7 @@ import Services
 import ProtobufMessages
 import PinkhaKit
 
-struct PinkhaNativeRevision: Identifiable, Equatable {
-    let id: String
-    let date: Date
-}
+typealias PinkhaNativeRevision = PinkhaRevisionHistoryEntry
 
 /// A wrapper around the original history commands. No history files or document copies are stored here.
 @MainActor
@@ -20,7 +17,11 @@ final class PinkhaNativeRevisionController {
         fileprivate let target: ObjectViewModel
     }
 
-    var versions: [PinkhaNativeRevision] = []
+    private var historyPage = PinkhaRevisionHistoryPage()
+    private var historyGeneration = UUID()
+    var versions: [PinkhaNativeRevision] { historyPage.entries }
+    var canLoadOlderHistory: Bool { historyPage.nextCursor != nil }
+    private(set) var isLoadingOlderHistory = false
     var editions: [PinkhaRevisionBookmark] = []
     var changes: [PinkhaRevisionTextChange] = []
     var busy = false
@@ -44,15 +45,44 @@ final class PinkhaNativeRevisionController {
         self.bookmarks = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: objectID)
     }
 
-    func refresh() async throws {
+    func refresh(preservingSelection selectedIDs: [String] = []) async throws {
+        let generation = UUID()
+        historyGeneration = generation
         let owner = try requiredNativeOwner()
         let page = try await owner.performRead(contextId: objectID, spaceId: spaceID,
                                                rpcNames: ["HistoryGetVersions"]) { @MainActor [self] in
             try await history.getVersions(objectId: objectID, lastVersionId: "")
         }
         try Task.checkCancellation()
-        versions = page.map { PinkhaNativeRevision(id: $0.id, date: Date(timeIntervalSince1970: TimeInterval($0.time))) }
-        editions = try await bookmarks.list()
+        guard generation == historyGeneration else { throw CancellationError() }
+        try historyPage.replace(with: page.map {
+            PinkhaNativeRevision(id: $0.id, date: Date(timeIntervalSince1970: TimeInterval($0.time)))
+        }, preservingSelection: selectedIDs)
+        let loadedEditions = try await bookmarks.list()
+        try Task.checkCancellation()
+        guard generation == historyGeneration else { throw CancellationError() }
+        editions = loadedEditions
+    }
+
+    func loadOlderHistory() async throws {
+        guard !isLoadingOlderHistory, let cursor = historyPage.nextCursor else { return }
+        let owner = try requiredNativeOwner()
+        let generation = historyGeneration
+        isLoadingOlderHistory = true
+        defer { isLoadingOlderHistory = false }
+        let page = try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                               rpcNames: ["HistoryGetVersions"]) { @MainActor [self] in
+            try await history.getVersions(objectId: objectID, lastVersionId: cursor)
+        }
+        try Task.checkCancellation()
+        guard generation == historyGeneration else { throw CancellationError() }
+        try historyPage.append(page.map {
+            PinkhaNativeRevision(id: $0.id, date: Date(timeIntervalSince1970: TimeInterval($0.time)))
+        }, after: cursor)
+    }
+
+    func comparisonChoices(selectedIDs: [String]) -> [PinkhaRevisionHistoryChoice] {
+        historyPage.choices(bookmarks: editions, selectedIDs: selectedIDs)
     }
 
     func nameCurrentEdition(_ name: String) async throws {

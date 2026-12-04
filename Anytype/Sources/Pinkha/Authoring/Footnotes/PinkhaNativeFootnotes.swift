@@ -254,7 +254,7 @@ struct PinkhaNativeFootnotesView: View {
     let model: PinkhaNativeFootnotesController
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
-    @State private var bodyText = ""
+    @State private var draft = PinkhaFootnoteDraft()
     @State private var message: String?
     @State private var lastNumber: Int?
     @State private var navigationTask: Task<Void, Never>?
@@ -267,24 +267,18 @@ struct PinkhaNativeFootnotesView: View {
             Form {
                 if let message { Section { Text(message).foregroundStyle(.secondary) } }
                 Section(title("הוסף הערת שוליים לבחירה", "Add a footnote to the selection")) {
-                    TextEditor(text: $bodyText)
+                    TextEditor(text: $draft.text)
                         .frame(minHeight: 100)
                         .accessibilityLabel(title("תוכן ההערה", "Footnote text"))
                         .accessibilityIdentifier("pinkha.footnotes.body")
                     Button(title("שמור הערת שוליים", "Save footnote")) { addNote() }
-                        .disabled(model.isSaving || model.hasUnconfirmedSave || bodyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .disabled(isBusy || model.hasUnconfirmedSave || draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("pinkha.footnotes.create")
                     if model.hasUnconfirmedSave {
                         Button(title("בדוק את השמירה הקודמת", "Check the previous save")) {
-                            cancelNavigation()
-                            Task { @MainActor in
-                                do {
-                                    let entry = try await model.checkPendingSave()
-                                    bodyText = ""; lastNumber = entry.number; message = nil
-                                } catch { show(error) }
-                            }
+                            checkPreviousSave()
                         }
-                        .disabled(model.isSaving)
+                        .disabled(isBusy)
                     }
                     if let lastNumber {
                         Label(title("נשמרה הערה \(lastNumber)", "Footnote \(lastNumber) saved"), systemImage: "checkmark.circle")
@@ -293,7 +287,7 @@ struct PinkhaNativeFootnotesView: View {
                                "The reference is anchored to the editor selection. Numbers follow the current document order."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                if model.isSaving { ProgressView() }
+                if isBusy { ProgressView() }
                 Section(title("הערות שוליים", "Footnotes")) {
                     if model.entries.isEmpty && model.issues.isEmpty {
                         Text(title("אין הערות שוליים במסמך", "This document has no footnotes")).foregroundStyle(.secondary)
@@ -314,6 +308,7 @@ struct PinkhaNativeFootnotesView: View {
                                 }
                             }
                             .font(.subheadline)
+                            .disabled(isBusy)
                         }
                         .accessibilityIdentifier("pinkha.footnotes.note.\(entry.anchor.id.uuidString)")
                     }
@@ -328,6 +323,7 @@ struct PinkhaNativeFootnotesView: View {
                                     .font(.caption).foregroundStyle(.secondary)
                                 ForEach(issue.bodyBlockIDs, id: \.self) { blockID in
                                     Button(title("פתח את ההערה", "Open note")) { openBody(blockID) }
+                                        .disabled(isBusy)
                                 }
                             }
                         }
@@ -342,17 +338,24 @@ struct PinkhaNativeFootnotesView: View {
             .navigationTitle(title("הערות שוליים", "Footnotes"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(title("סגור", "Close")) { cancelNavigation(); dismiss() }
+                    Button(title("סגור", "Close")) {
+                        guard !isBusy else { return }
+                        cancelNavigation(); dismiss()
+                    }
+                    .disabled(isBusy)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button { cancelNavigation(); Task { await refresh() } } label: { Image(systemName: "arrow.clockwise") }
                         .accessibilityLabel(title("רענן הערות", "Refresh footnotes"))
-                        .disabled(model.isSaving)
+                        .disabled(isBusy)
                 }
             }
             .task { isPresented = true; await refresh() }
-            .refreshable { cancelNavigation(); await refresh() }
-            .onChange(of: bodyText) { _, _ in
+            .refreshable {
+                guard !isBusy else { return }
+                cancelNavigation(); await refresh()
+            }
+            .onChange(of: draft.text) { _, _ in
                 if navigationHandoff == nil { cancelNavigation() }
             }
             .onDisappear {
@@ -362,8 +365,10 @@ struct PinkhaNativeFootnotesView: View {
                 if navigationHandoff != navigationGeneration { cancelNavigation() }
             }
         }
+        .interactiveDismissDisabled(isBusy)
     }
 
+    private var isBusy: Bool { draft.isSubmitting || model.isSaving }
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
     private func title(_ he: String, _ en: String) -> String { isHebrew ? he : en }
 
@@ -374,12 +379,37 @@ struct PinkhaNativeFootnotesView: View {
     }
 
     private func addNote() {
+        guard !model.isSaving, !model.hasUnconfirmedSave else { return }
+        let submittedBody = draft.text
+        guard let submission = draft.beginSave() else { return }
         cancelNavigation()
+        message = nil; lastNumber = nil
         Task { @MainActor in
             do {
-                let entry = try await model.add(body: bodyText)
-                bodyText = ""; lastNumber = entry.number; message = nil
-            } catch { show(error) }
+                let entry = try await model.add(body: submittedBody)
+                guard draft.finish(submission, acknowledged: true) else { return }
+                lastNumber = entry.number; message = nil
+            } catch {
+                guard draft.finish(submission, acknowledged: false) else { return }
+                show(error)
+            }
+        }
+    }
+
+    private func checkPreviousSave() {
+        guard !model.isSaving, model.hasUnconfirmedSave,
+              let submission = draft.beginConfirmation() else { return }
+        cancelNavigation()
+        message = nil
+        Task { @MainActor in
+            do {
+                let entry = try await model.checkPendingSave()
+                guard draft.finish(submission, acknowledged: true) else { return }
+                lastNumber = entry.number; message = nil
+            } catch {
+                guard draft.finish(submission, acknowledged: false) else { return }
+                show(error)
+            }
         }
     }
 
@@ -397,6 +427,7 @@ struct PinkhaNativeFootnotesView: View {
     private func runNavigation(
         _ action: @escaping @MainActor (@escaping @MainActor () throws -> Void) async throws -> Void
     ) {
+        guard !isBusy else { return }
         cancelNavigation()
         guard isPresented else { return }
         let requested = navigationGeneration

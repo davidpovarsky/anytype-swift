@@ -97,6 +97,53 @@ public enum PinkhaPDFExport {
             return setter
         }
 
+        private func keepsWithNext(_ index: Int) -> Bool {
+            text.attribute(keepWithNextKey, at: ranges[index].location, effectiveRange: nil) as? Bool == true
+        }
+
+        /// Use the same original paragraph frames and advance as normal layout.
+        /// The first body line is enough; a long body may continue on later pages.
+        private func keepGroupFits(from first: Int, in box: CGRect) throws -> Bool {
+            var top = box.minY
+            var index = first
+            while index < ranges.count {
+                try Task.checkCancellation()
+                guard top < box.maxY else { return false }
+                let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY,
+                                  width: remaining.width, height: remaining.height)
+                let setter = try setter(index)
+                let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
+                                                     CGPath(rect: path, transform: nil), nil)
+                let visible = CTFrameGetVisibleStringRange(frame)
+                guard visible.length > 0 else { return false }
+                if !keepsWithNext(index) { return true }
+                guard visible.location == 0, visible.length == ranges[index].length else { return false }
+                top += try usedHeight(frame, setter: setter, localStart: 0,
+                                      visibleLength: visible.length, in: remaining)
+                index += 1
+            }
+            return true
+        }
+
+        private func usedHeight(_ frame: CTFrame, setter: CTFramesetter, localStart: Int,
+                                visibleLength: Int, in remaining: CGRect) throws -> CGFloat {
+            let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: localStart, length: visibleLength), nil,
+                CGSize(width: remaining.width, height: .greatestFiniteMagnitude), nil)
+            let lines = CTFrameGetLines(frame) as! [CTLine]
+            var origins = [CGPoint](repeating: .zero, count: lines.count)
+            CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+            var textHeight: CGFloat = 0
+            if let last = lines.last, let origin = origins.last {
+                var descent: CGFloat = 0
+                _ = CTLineGetTypographicBounds(last, nil, &descent, nil)
+                textHeight = remaining.height - origin.y + descent
+            }
+            let used = ceil(max(size.height, textHeight + paragraphSpacing))
+            guard used.isFinite && used > 0 else { throw PinkhaDocumentExportError.exportFailed }
+            return used
+        }
+
         func makePage(from offset: Int, in box: CGRect) throws -> TextPage {
             var frames: [(CTFrame, NSAttributedString)] = []
             var cursor = offset
@@ -115,26 +162,23 @@ public enum PinkhaPDFExport {
                 let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
                 let localStart = cursor - range.location
+                if localStart == 0, !frames.isEmpty, keepsWithNext(index) {
+                    let fitsCurrent = try keepGroupFits(from: index, in: remaining)
+                    if !fitsCurrent, try keepGroupFits(from: index, in: box) {
+                        // Defer only from a nonempty page, and only when the
+                        // complete group fits on a fresh page. Oversized groups
+                        // retain the original incremental layout and progress.
+                        break
+                    }
+                }
                 let frame = CTFramesetterCreateFrame(setter, CFRange(location: localStart, length: 0), CGPath(rect: path, transform: nil), nil)
                 let visible = CTFrameGetVisibleStringRange(frame)
                 guard visible.length > 0 else { break }
                 frames.append((frame, paragraph))
                 cursor += visible.length
                 if cursor < NSMaxRange(range) { break }
-                let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: localStart, length: visible.length), nil,
-                    CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
-                let lines = CTFrameGetLines(frame) as! [CTLine]
-                var origins = [CGPoint](repeating: .zero, count: lines.count)
-                CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
-                var textHeight: CGFloat = 0
-                if let last = lines.last, let origin = origins.last {
-                    var descent: CGFloat = 0
-                    _ = CTLineGetTypographicBounds(last, nil, &descent, nil)
-                    textHeight = remaining.height - origin.y + descent
-                }
-                let used = ceil(max(size.height, textHeight + paragraphSpacing))
-                guard used.isFinite && used > 0 else { throw PinkhaDocumentExportError.exportFailed }
-                top += used
+                top += try usedHeight(frame, setter: setter, localStart: localStart,
+                                      visibleLength: visible.length, in: remaining)
                 index += 1
             }
             return TextPage(frames: frames, range: CFRange(location: offset, length: cursor - offset))
@@ -334,6 +378,11 @@ public enum PinkhaPDFExport {
                 text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
             }
             text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
+            switch block.style {
+            case .title, .heading:
+                text.addAttribute(keepWithNextKey, value: true, range: NSRange(location: 0, length: text.length))
+            default: break
+            }
             return text
         }
 
@@ -482,6 +531,7 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let keepWithNextKey = NSAttributedString.Key("PinkhaPDFKeepWithNext")
     private static let destinationKey = NSAttributedString.Key("PinkhaPDFDestination")
     private static let targetKey = NSAttributedString.Key("PinkhaPDFTarget")
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
