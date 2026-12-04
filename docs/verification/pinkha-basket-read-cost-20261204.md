@@ -63,4 +63,14 @@ Closed evidence was independently read back on Mac1 and GCP; private logs and pr
 - Independent Mac1 readback: `c3834de1975668111af78d0e5d2c435a2cca80a1349bec6f5df3c722c54183c6`.
 - Independent GCP readback: `6f8e6a53afd310973beead8347804e7183d4335031fb69d04938847a0ee2ea24`.
 
-**Baseline only.** Production optimization has not been applied. Native persistence, actual owners, permissions, cold reopening, mounted editor performance and release acceptance remain open.
+**Baseline only at this qualification cutoff.** Production optimization had not been applied. Native persistence, actual owners, permissions, cold reopening, mounted editor performance and release acceptance remain open.
+
+## Private projection candidate — source only
+
+After review of the original baseline, the isolated candidate based on `07f1cd76c805a7482b18d45f4fad55bb93262dc5` changes only the private `sources(_:canonical:)` body in `PinkhaResearchRepository.swift` and this report. No caller, store, owner, metadata, save or CAS body changes.
+
+The helper creates one local dictionary containing the first canonical item for each original Swift `String` key, then projects stored entries in their original order. This deliberately preserves Swift canonical Unicode equivalence from the previous `first(where:)` predicate; it does not change identity to UTF8 byte equality. Duplicate canonical values keep the first value. Missing IDs are omitted, repeated stored captures remain repeated, and the original `PinkhaCollectedSource` initializer still validates only a matched item at that stored position. A later duplicate or unrelated invalid canonical item is never eagerly validated. Empty stored/canonical arrays return immediately inside the private helper; the public method's metadata decoding and canonical read order remain unchanged.
+
+This helper is also used by `collect()` to read existing captures before its original mutation sequence. Its entire caller, writable-metadata validation, canonical context creation, native store/CAS implementation and all write boundaries are byte-identical. Inverting the one helper replacement reconstructs the complete original Repository SHA256 `055f72960e8e4250f3f528db66eb8c0443754dd9fc2c8df1946ad05d54b157ef`.
+
+The four baseline tests remain exactly SHA256 `df3fb0036d22e5fb3c89e26381fd8080da337d6f962ad03bd62349b56e26d828`; the original capture and all other source/test bytes remain unchanged. A separate candidate run must use these same controls, normal debug settings, original dependency and exact output digests. **Candidate native execution is NOT_RUN at this source cutoff.** The earlier baseline result remains historical evidence; it is not a candidate performance or whole-product claim.

@@ -43,8 +43,16 @@ public final class PinkhaResearchRepository {
     }
 
     private func sources(_ stored: [StoredSource], canonical: [TorahAssociationItem]) throws -> [PinkhaCollectedSource] {
+        guard !stored.isEmpty, !canonical.isEmpty else { return [] }
+        // Preserve the original first(where:) String equality, including Unicode
+        // equivalence. Validation still occurs only for each used first match.
+        var firstByID: [String: TorahAssociationItem] = [:]
+        firstByID.reserveCapacity(canonical.count)
+        for item in canonical where firstByID[item.id] == nil {
+            firstByID[item.id] = item
+        }
         return try stored.compactMap { entry in
-            guard let source = canonical.first(where: { $0.id == entry.associationID }) else { return nil }
+            guard let source = firstByID[entry.associationID] else { return nil }
             return try PinkhaCollectedSource(id: entry.id, association: source, excerpt: entry.excerpt,
                 permitsExcerptRetention: entry.excerpt != nil, group: entry.group, collectedAt: entry.collectedAt,
                 sourceContext: entry.sourceContext)
