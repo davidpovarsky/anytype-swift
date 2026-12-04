@@ -20,6 +20,7 @@ public enum PinkhaRevisionError: Error, Equatable, Sendable {
 @MainActor
 public final class PinkhaRevisionBookmarkStore {
     public static let metadataKey = "pinkha.authoring.revisionBookmarks.v1"
+    private static let maximumMetadataBytes = 262_144
     private struct Envelope: Codable { let schema: Int; let bookmarks: [PinkhaRevisionBookmark] }
     private let metadata: any PinkhaResearchMetadataStore
     private let objectID: String
@@ -55,9 +56,7 @@ public final class PinkhaRevisionBookmarkStore {
             } else { entries.append(item) }
         }
         guard entries.count <= 256 else { throw PinkhaRevisionError.tooManyBookmarks }
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        let data = try encoder.encode(Envelope(schema: 1, bookmarks: entries))
-        let replacement = String(decoding: data, as: UTF8.self)
+        let replacement = try encode(entries)
         try await metadata.compareAndSet(blockID: objectID, key: Self.metadataKey, expected: raw, replacement: replacement)
         guard try await metadata.read(blockID: objectID, key: Self.metadataKey) == replacement else {
             throw PinkhaRevisionError.restoreUnconfirmed
@@ -68,14 +67,21 @@ public final class PinkhaRevisionBookmarkStore {
         let raw = try await metadata.read(blockID: objectID, key: Self.metadataKey)
         let entries = try decode(raw)
         guard entries.contains(where: { $0.id == id }) else { return }
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        let replacement = String(decoding: try encoder.encode(Envelope(schema: 1, bookmarks: entries.filter { $0.id != id })), as: UTF8.self)
+        let replacement = try encode(entries.filter { $0.id != id })
         try await metadata.compareAndSet(blockID: objectID, key: Self.metadataKey, expected: raw, replacement: replacement)
+    }
+
+    private func encode(_ entries: [PinkhaRevisionBookmark]) throws -> String {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let data = try encoder.encode(Envelope(schema: 1, bookmarks: entries))
+        // Refuse a write that the same store could not reopen.
+        guard data.count <= Self.maximumMetadataBytes else { throw PinkhaRevisionError.unsupportedMetadata }
+        return String(decoding: data, as: UTF8.self)
     }
 
     private func decode(_ raw: String?) throws -> [PinkhaRevisionBookmark] {
         guard let raw else { return [] }
-        guard let data = raw.data(using: .utf8), data.count <= 262_144,
+        guard let data = raw.data(using: .utf8), data.count <= Self.maximumMetadataBytes,
               let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               Set(object.keys) == ["schema", "bookmarks"], object["schema"] as? Int == 1,
               let values = object["bookmarks"] as? [[String: Any]],
