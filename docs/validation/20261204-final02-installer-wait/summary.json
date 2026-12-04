@@ -86,8 +86,33 @@
     "executionByThisAgent": "None: no fetch, stop, restart, native build, producer or validation bypass."
   },
   "ownerHandoff": {
-    "status": "Root reports starting one guarded hydration job6cce0d5eea5b; original32abd remains running. Subsequent job completion and unchanged original --check belong to root.",
-    "evidenceClass": "Owner report only; no hydration/install completion or native PASS claimed by this packet."
+    "status": "Root reports successful single batch hydration and normal completion of the unchanged original installer.",
+    "evidenceClass": "Owner-reported completion received through collaboration; this diagnosis agent did not rerun or independently reprobe the native installation.",
+    "hydration": {
+      "job": "6cce0d5eea5b",
+      "completedUTC": "2026-12-04T00:31:44Z",
+      "durationSeconds": 4.16,
+      "sourceAndHEADDelta": false
+    },
+    "originalInstaller": {
+      "job": "32abd",
+      "completedUTC": "2026-12-04T00:32:04Z",
+      "exitCode": 0,
+      "reportedResult": "ORIGINAL_INSTALLATION_VERIFIED",
+      "products": 16,
+      "appFiles": 643,
+      "inventoryEntries": 27522,
+      "installationMarker": {
+        "bytes": 7638524,
+        "sha256": "671f664b6663315cee82913a3d687d206fe89b0d6faaa21c2fff6383b3bcfd5e"
+      },
+      "nativeReceipt": {
+        "bytes": 4604,
+        "sha256": "5163afa244a74309f437a3a385c08e71da324bfe8aa1a2e7cc262197750820cb"
+      }
+    },
+    "ownership": "Root retained the existing installer/validator; no restart or additional SDK/native producer.",
+    "remaining": "Genuine current full App resolver/build/runtime/UI acceptance remains root-owned and is not established by this installation result."
   },
   "diagnosticLimits": [
     "Live object inventory races successful original fetches; every listed OID is pinned but some may become available after capture.",
