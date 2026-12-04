@@ -209,6 +209,12 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
                 windowID: windowID, preferences: preferences,
                 isCurrent: { [weak self] in self?.scopeIsCurrent() == true },
                 canNavigate: { [weak self] in self?.canNavigate($0) == true },
+                makeSearchContext: { [weak self] in
+                    guard let self, self.scopeIsCurrent(), let editor = self.editor else {
+                        throw PinkhaNativeBlockNavigationError.staleContext
+                    }
+                    return try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)
+                },
                 changeChapter: { [weak self] blockID, expanded in
                     self?.navigate(blockID, expanded: expanded)
                 },

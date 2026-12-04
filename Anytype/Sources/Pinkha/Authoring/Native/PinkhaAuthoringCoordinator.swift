@@ -166,6 +166,12 @@ final class PinkhaAuthoringController: ObservableObject {
             sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
                 windowID: windowID, isCurrent: isOriginalContextCurrent,
                 canNavigate: { originalDocument.infoContainer.get(id: $0) != nil },
+                makeSearchContext: { [weak editor] in
+                    guard isOriginalContextCurrent(), let editor else {
+                        throw PinkhaNativeBlockNavigationError.staleContext
+                    }
+                    return try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)
+                },
                 jump: { [target] blockID in target.navigate(blockID) })
             target.controller = self
         }

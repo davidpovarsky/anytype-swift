@@ -1,0 +1,86 @@
+{
+  "recorded_utc": "2026-12-04T18:04:49.098127+00:00",
+  "base_commit": "a62be8ec44e2a530db9d5defecf9ffe80ca3b7f0",
+  "source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "c507471ed246976a653ea0df06f79dd85fd829c86486317220d2aaf290d982f3",
+      "bytes": 44925
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift": {
+      "sha256": "85cf92254b15de73ef93517efb8d6d5ead3eaf65ec4c62414c48e6ef84481f00",
+      "bytes": 20416
+    },
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": {
+      "sha256": "b87ebe1860e032fdf79a5a048761a67d54d6334ad36a8ce9797afa012609460e",
+      "bytes": 46966
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentSearch.swift": {
+      "sha256": "36e5d0819597556dd4ce0e80ec977e36348ea289cbeec526a97b67c7a25f5050",
+      "bytes": 4537
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift": {
+      "sha256": "c5082cb439bfa284936dd8b74bed90c74ac17637ea0f9261fdc6b3329586b201",
+      "bytes": 8319
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift": {
+      "sha256": "86cc186445e49bc5d273f684a6205142da8f9ba41ae87c42b3a6f2a73b638580",
+      "bytes": 4639
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift": {
+      "sha256": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697",
+      "bytes": 7178
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeDocumentSearchTests.swift": {
+      "sha256": "f49d892bf01ccc8477cf022eb84364425d9d7904610030aea780fed98d1fb387",
+      "bytes": 2843
+    }
+  },
+  "scope": "Current stock-BaseDocument native indexed excerpts in the existing document sidebar; no local search index, provider replacement, managed-engine fallback, original native host hook or writer change.",
+  "native_provider": {
+    "service": "Services.SearchWithMetaMiddleServiceProtocol",
+    "factory": "Container.shared.searchWithMetaMiddleService()",
+    "original_command": "objectSearchWithMeta",
+    "request": "Exact current Space plus original singleton includeIdsFilter/objectID and spaceIdFilter, nondeleted filter, object limit1; original query bytes unchanged.",
+    "response": "At most one verified original document result. Meta highlight text and UTF16 ranges remain native. Live text block IDs come from the original validated full traversal.",
+    "limits": "Native metadata contains truncated excerpts, with no exhaustive occurrence count or match-completeness claim. Recent/unsaved edits can be absent. Unsupported managed document engines are explicit."
+  },
+  "ownership": {
+    "asana_child": "1221177203842995",
+    "active_native_owners_retained": true,
+    "gcp_scope_worktrees_checked": 79,
+    "actual_original_final02_source": "9aaf4823e9d2687dad8ce21254e47aaf404ce616",
+    "original_final02_host_sha256": "b7fbf7152efc00f6ab17458d6608cd63abc9ff3d5b5940d07530bb4b23f41ab1",
+    "context_supplier_sites": [
+      "PinkhaAuthoringNativeHost sidebar construction",
+      "PinkhaAuthoringController fallback sidebar construction"
+    ],
+    "supplier_only_additions_each": 6,
+    "entire_prior_site_files_restored_byte_exactly_when_additions_removed": true
+  },
+  "behavior": [
+    "Submit/Refresh explicitly captures one transient request before scheduling native read.",
+    "Query byte changes, actual document updates, facet/page disappearance and invalidation retire stale requests and excerpts.",
+    "Late old completion or failure cannot replace or clear a newer request.",
+    "Current original Context validates account, Space, document, model, owner, actual window, presentation and Inspector around native await and navigation.",
+    "Raw provider excerpt and block IDs are retained; invalid UTF16 ranges and absent/byte-aliased block IDs are rejected. Repeated excerpts of one block keep separate presentation IDs.",
+    "Keyboard/VoiceOver result navigation reuses the existing original sidebar helpers. Facet picker adapts to available width; query and excerpts are not persisted."
+  ],
+  "preservation": {
+    "original_Context_and_native_provider_bodies": "UNCHANGED",
+    "original_host_hooks": "UNCHANGED",
+    "original_sidebar_navigation_bodies": "UNCHANGED",
+    "original_sidebar_rebuild_body": "UNCHANGED apart from retiring prior search presentation",
+    "original_core_outline_and_preferences": "Only additive search facet and nonpersistent-search anchor handling; prior defaults/migration and anchors retained."
+  },
+  "qualification": {
+    "diff_check": "PASS",
+    "new_core_methods": 6,
+    "native_core": "NOT_RUN",
+    "new_original_app_fixture_methods": 2,
+    "original_app_fixture_execution": "NOT_RUN",
+    "app_source_syntax": "NOT_RUN",
+    "whole_app_typecheck_and_mounted_UI": "NOT_RUN",
+    "device_and_release": "NOT_RUN"
+  },
+  "review": "Independent read-only source review requested against these frozen hashes; no review or runtime success presumed."
+}
