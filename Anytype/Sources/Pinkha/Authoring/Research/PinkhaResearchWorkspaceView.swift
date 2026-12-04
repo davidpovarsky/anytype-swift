@@ -10,6 +10,8 @@ struct PinkhaResearchWorkspaceView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
     @State private var showsSourcePicker = false
+    @State private var sourcePickerSaving = false
+    @State private var sourcePickerError: Error?
     @State private var showsQuestionEditor = false
     @State private var editingQuestion: PinkhaOpenQuestion?
     @State private var groupingSource: PinkhaCollectedSource?
@@ -88,6 +90,7 @@ struct PinkhaResearchWorkspaceView: View {
                     .disabled(model.sources.count < 2)
                     Menu {
                         Button(tr("איסוף מקור", "Collect a source"), systemImage: "tray.and.arrow.down") {
+                            sourcePickerError = nil
                             showsSourcePicker = true
                         }
                         .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
@@ -331,31 +334,55 @@ struct PinkhaResearchWorkspaceView: View {
     private var sourcePicker: some View {
         NavigationStack {
             List {
-                if let error = model.error {
+                if let error = sourcePickerError {
                     Section { researchError(error) }
                 }
                 ForEach(model.availableSources().filter { $0.kind == .ref }) { source in
                     Button {
-                        Task {
-                            await model.collect(source)
-                            if model.error == nil { showsSourcePicker = false }
-                        }
+                        collectSource(source)
                     } label: {
                         AnytypeText(he && !source.labelHe.isEmpty ? source.labelHe : source.labelEn ?? source.canonicalKey,
                                     style: .bodyRegular)
                     }
-                    .disabled(!model.canEdit() || model.isSaving)
+                    .disabled(!model.canEdit() || model.isSaving || sourcePickerSaving)
                     .accessibilityIdentifier("pinkha-research-source-choice-\(source.id)")
+                }
+                if sourcePickerSaving {
+                    ProgressView(tr("שומר את המקור…", "Saving source…"))
+                        .accessibilityIdentifier("pinkha-research-source-saving")
                 }
             }
             .navigationTitle(tr("איסוף מקור", "Collect a source"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { showsSourcePicker = false }
+                    Button(tr("סגירה", "Close")) {
+                        guard !sourcePickerSaving else { return }
+                        showsSourcePicker = false
+                    }
+                    .disabled(sourcePickerSaving)
                 }
             }
         }
         .presentationDetents([.medium, .large])
+        .interactiveDismissDisabled(sourcePickerSaving)
+    }
+
+    private func collectSource(_ source: TorahAssociationItem) {
+        guard !sourcePickerSaving, !model.isSaving, model.canEdit() else { return }
+        // Latch admission before scheduling, and keep this modal's result local.
+        sourcePickerSaving = true
+        sourcePickerError = nil
+        Task { @MainActor in
+            defer { sourcePickerSaving = false }
+            do {
+                try await model.collect(source)
+                // The original save returned its acknowledgement. A later
+                // cancelled refresh must not turn that success into a retry.
+                showsSourcePicker = false
+            } catch {
+                sourcePickerError = error
+            }
+        }
     }
 
     private func researchError(_ error: Error) -> some View {
