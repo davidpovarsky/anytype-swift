@@ -82,3 +82,20 @@ After the native cutoff above, root review found that the Model's cached-input a
 The bounded correction constructs the same exact input for every accepted question snapshot, including an empty one. This still triggers the original association read and requires its actual acknowledgement; it does not invent empty association records or infer read success. The selected topic, snapshot generation, cancellation, original ownership validation and read envelope are unchanged.
 
 Only the App Model changes. The Core projection, seven native test methods, Coordinator and View retain their exact qualified bytes. Their historical receipts remain at the original cutoff without a replay. The changed Model's own syntax qualification is NOT_RUN at this source-only follow-up.
+
+## Corrected Model syntax qualification
+
+The exact follow-up Model `6c6ee9c3d49876e028839ff4e38f921a432954a2ee0bdd25da3e1548721f029e` at `7a81e753976c4b652b7e563981bd60f21d04edec` passed its single `swiftc -frontend -parse` invocation at **20:53:52 UTC**, exit 0, with an empty parser log. Source bytes were unchanged after execution. The earlier source-only follow-up remains historical.
+
+The prior r2 wrapper failed with a Python `NameError` while writing admission metadata, before dispatching Swift. Its literal error and exact original request are preserved. The distinct r3 corrected wrapper executed only the one Model grammar check; it did not replay Core methods or the two unchanged App consumers. Its closed evidence also explicitly distinguishes a reconstructed old-script logging copy from the exact original request. Neither artifact changes the actual parser result or source binding.
+
+Fresh measured preflight showed 49% system memory free and 67,201,523,712 free disk bytes; the final-column five-name compiler admission had no matching row. The original r1 frozen source and its 230-input manifest remain unchanged. The unchanged Core/test/dependency qualification and unchanged Coordinator/View grammar receipts are reused only at their original exact-byte cutoffs.
+
+| Follow-up evidence | SHA256 |
+| --- | --- |
+| Exact one-file grammar receipt | `4f32c1447c43021984769614c9c11c75dd1d1237a6dd4464b2088fecf1d59971` |
+| Closed 91,388-byte evidence packet | `b2ea57ec9f38f9363ffd6a4b2db996765104e4d6954d0e07071d42572ea50a55` |
+| 12-member index | `49372452ecc77d62e912073ce3c0e059e18040c5b299db43584a9e6da738d6a8` |
+| Independent dual-host receipt | `764cab681b1b2b9aee117b7e8a5a875abab018fc739cdf7157dce24e6742d182` |
+
+The Mac and development-server copies contain 13 regular files, with all 12 indexed members verified byte-for-byte and independently read back again before this publication. No encrypted archive PUT was retried. This qualifies source and syntax, not a mounted empty-question/topic interaction or full App acceptance.
