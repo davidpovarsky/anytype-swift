@@ -68,7 +68,7 @@ public struct PinkhaFootnoteProjection: Sendable {
         for (anchor, bodies) in grouped {
             try Task.checkCancellation()
             let reason: Issue.Reason?
-            if bodies.allSatisfy({ $0.text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+            if bodies.allSatisfy({ $0.image == nil && $0.text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
                 reason = .emptyNote
             } else if bodies.contains(where: { block in
                 block.text.marks.contains { grouped[$0.anchor] != nil }

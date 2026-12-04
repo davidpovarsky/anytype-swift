@@ -27,7 +27,7 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
 
     public var locale: Locale { Locale(identifier: localeIdentifier) }
 
-    public func validated(requireExportable: Bool = true) throws -> Self {
+    public func validated(requireExportable: Bool = true, supportsImages: Bool = false) throws -> Self {
         guard !spaceID.isEmpty, !objectID.isEmpty,
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaDocumentExportError.invalidSnapshot
@@ -58,8 +58,12 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
             }
         }
         try PinkhaAuthoringTable.validate(in: blocks)
+        try PinkhaAuthoringImage.validate(in: blocks)
         if requireExportable, !exportRestrictions.isEmpty {
             throw PinkhaDocumentExportError.unsupportedBlock(exportRestrictions.joined(separator: "; "))
+        }
+        if requireExportable, !supportsImages, blocks.contains(where: { $0.image != nil }) {
+            throw PinkhaDocumentExportError.unsupportedBlock("This export format has not enabled native images")
         }
         return self
     }
@@ -145,6 +149,8 @@ public struct PinkhaAuthoringBlock: Sendable {
     public let citations: [TorahAssociationItem]
     /// Original ordered table cells; nil for every existing ordinary block.
     public let table: PinkhaAuthoringTable?
+    /// Original provider bytes and native file identity; nil for ordinary blocks.
+    public let image: PinkhaAuthoringImage?
 
     public init(id: String, text: PinkhaSemanticText, style: PinkhaAuthoringBlockStyle = .paragraph,
                 inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
@@ -152,12 +158,13 @@ public struct PinkhaAuthoringBlock: Sendable {
                 alignment: PinkhaAuthoringAlignment = .automatic,
                 indentationLevel: Int = 0, indentationPoints: Double = 0,
                 footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = [],
-                table: PinkhaAuthoringTable? = nil) {
+                table: PinkhaAuthoringTable? = nil, image: PinkhaAuthoringImage? = nil) {
         self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
         self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
         self.indentationLevel = indentationLevel; self.indentationPoints = indentationPoints
         self.citations = citations
         self.table = table
+        self.image = image
     }
 
     /// Both original exporters call this after snapshot validation. A footnote
