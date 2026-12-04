@@ -745,13 +745,17 @@ private struct PinkhaAuthoringWorkspaceView: View {
 }
 
 private struct PinkhaAuthoringExportView: View {
+    private struct ExportOptions: Equatable {
+        var language = "he"
+        var style: TorahReferenceFormatStyle = .localized
+    }
+
     let controller: PinkhaAuthoringController
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
-    @State private var style: TorahReferenceFormatStyle = .localized
-    @State private var language = "he"
-    @State private var busy = false
-    @State private var url: URL?
+    @State private var options = ExportOptions()
+    @State private var didInitializeOptions = false
+    @State private var presentation = PinkhaDocumentExportPresentation<ExportOptions>()
     @State private var message: String?
     @State private var operation: Task<Void, Never>?
 
@@ -759,39 +763,61 @@ private struct PinkhaAuthoringExportView: View {
         NavigationStack {
             Form {
                 Section(tr("מראי מקומות", "Citation format")) {
-                    Picker(tr("שפת הייצוא", "Export language"), selection: $language) {
+                    Picker(tr("שפת הייצוא", "Export language"), selection: languageSelection) {
                         Text("עברית").tag("he"); Text("English").tag("en")
                     }
-                    Picker(tr("תצוגה", "Display"), selection: $style) {
+                    Picker(tr("תצוגה", "Display"), selection: styleSelection) {
                         Text(tr("לפי שפה", "Localized")).tag(TorahReferenceFormatStyle.localized)
                         Text(tr("מראה מקום קנוני", "Canonical")).tag(TorahReferenceFormatStyle.canonical)
                         Text(tr("כולל ייחוס", "Qualified")).tag(TorahReferenceFormatStyle.qualified)
                     }
                 }
+                .disabled(presentation.isExporting)
                 Section {
                     Button("DOCX") { export(.docx) }.accessibilityIdentifier("pinkha.authoring.export.docx")
                     Button("PDF") { export(.pdf) }.accessibilityIdentifier("pinkha.authoring.export.pdf")
-                    if busy { ProgressView() }
-                    if let url { ShareLink(item: url) { Label(tr("שמור או שתף", "Save or share"), systemImage: "square.and.arrow.up") } }
+                    if presentation.isExporting { ProgressView() }
+                    if let url = presentation.resultURL {
+                        ShareLink(item: url) { Label(tr("שמור או שתף", "Save or share"), systemImage: "square.and.arrow.up") }
+                    }
                     if let message { Text(message).foregroundStyle(.secondary) }
                 }
-                .disabled(busy)
+                .disabled(presentation.isExporting)
             }
             .navigationTitle(tr("ייצוא מסמך", "Export document"))
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
-            .onAppear { language = locale.language.languageCode?.identifier == "he" ? "he" : "en" }
+            .onAppear {
+                guard !didInitializeOptions else { return }
+                didInitializeOptions = true
+                updateOptions(ExportOptions(language: locale.language.languageCode?.identifier == "he" ? "he" : "en"))
+            }
         }
         .onDisappear { operation?.cancel() }
     }
 
+    private var languageSelection: Binding<String> {
+        Binding(get: { options.language }, set: { updateOptions(ExportOptions(language: $0, style: options.style)) })
+    }
+
+    private var styleSelection: Binding<TorahReferenceFormatStyle> {
+        Binding(get: { options.style }, set: { updateOptions(ExportOptions(language: options.language, style: $0)) })
+    }
+
+    private func updateOptions(_ value: ExportOptions) {
+        guard !presentation.isExporting, value != options else { return }
+        options = value
+        presentation.optionsChanged(to: value)
+        message = nil
+    }
+
     private func export(_ format: PinkhaNativeDocumentExporter.Format) {
-        guard !busy else { return }
-        busy = true; message = nil; url = nil
+        guard let request = presentation.begin(options: options) else { return }
+        message = nil
         operation = Task { @MainActor in
-            defer { busy = false }
             var produced: URL?
             do {
-                let snapshot = try await controller.snapshot(locale: Locale(identifier: language), style: style)
+                let snapshot = try await controller.snapshot(
+                    locale: Locale(identifier: request.options.language), style: request.options.style)
                 // Formatting reads the immutable snapshot; canonical source data is never rewritten.
                 let work = Task.detached(priority: .userInitiated) {
                     try PinkhaNativeDocumentExporter.export(snapshot, format: format)
@@ -802,9 +828,13 @@ private struct PinkhaAuthoringExportView: View {
                 produced = output
                 try Task.checkCancellation()
                 try controller.authorizeRead()
-                url = output
+                guard presentation.complete(request, result: output, currentOptions: options) else {
+                    try? FileManager.default.removeItem(at: output.deletingLastPathComponent())
+                    return
+                }
             } catch {
                 if let produced { try? FileManager.default.removeItem(at: produced.deletingLastPathComponent()) }
+                guard presentation.fail(request) else { return }
                 if !(error is CancellationError) { message = PinkhaAuthoringMessages.message(for: error) }
             }
         }

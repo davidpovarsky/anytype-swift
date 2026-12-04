@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "base": "1952da1373d15b33006c2b55eef3cc1a3eb10e75",
+  "scope": "Original export sheet options and share-result lifecycle only",
+  "behavior": [
+    "Capture language and citation style synchronously before scheduling the export task.",
+    "Allow one active request and freeze option controls only while that request is active.",
+    "Retire the old share result synchronously when selected options change; changing back does not resurrect the old artifact.",
+    "Keep the user's chosen options when the sheet reappears.",
+    "Accept only a matching request completion and unchanged options; preserve original native authorization, cancellation and temporary-file responsibility."
+  ],
+  "source_sha256": {
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": "c6947e090e23534714a38a5b807bb4774369f70650970b4dc114400982aedfd4",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportPresentation.swift": "090f5b8a0ed2ea74bb2e7d7d92ea15d778851f4756076a525c911b1a391269c2",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportPresentationTests.swift": "b0ade8deb8c09bffb0883356f23f12d4e178a4ea91593771d4e3197822a0f3e5"
+  },
+  "preserved_original_controller": {
+    "bytes": 41647,
+    "sha256": "abd8760cb41eed4d9a18432da66eb597f87b6bf170e900b7a9ff35821d2bfe40",
+    "byte_identical": true
+  },
+  "review": {
+    "kind": "Independent source review",
+    "reviewer": "research_inspector",
+    "result": "No blocking source finding",
+    "tests_replayed": false
+  },
+  "source_custody": {
+    "original_package_inputs": 181,
+    "prior_test_snapshot_inputs_retained_unchanged": 173,
+    "readback_utc": "2026-12-04T16:21:17.688877+00:00"
+  },
+  "qualification": {
+    "source_diff_check": "PASS",
+    "new_core_methods": 6,
+    "native_core_execution": "NOT_RUN; awaiting owned Mac execution slot",
+    "original_app_source_parse": "NOT_RUN",
+    "original_app_typecheck": "NOT_RUN",
+    "mounted_export_share_ui": "NOT_RUN",
+    "device_or_release": "NOT_RUN"
+  },
+  "note": "This receipt is an implementation/source-review milestone, not a native product acceptance claim. Later qualification will be appended separately against these exact source hashes."
+}
