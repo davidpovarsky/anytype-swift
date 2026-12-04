@@ -186,6 +186,23 @@ final class PinkhaAuthoringExportTests: XCTestCase {
     }
 
     #if canImport(PDFKit)
+    func testGeneratedPDFStructureRejectsActualDanglingLegacyReferences() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "PinkhaAuthoringLegacyTagsPublic20261203", withExtension: "pdf"))
+        let data = try Data(contentsOf: url)
+        // Unmodified R9 output: pages render, but ParentTree/IDTree target
+        // nonexistent objects. This is an actual platform-generated fixture.
+        XCTAssertThrowsError(try PinkhaPDFExport.validateGeneratedStructure(data)) {
+            XCTAssertEqual($0 as? PinkhaDocumentExportError, .exportFailed)
+        }
+    }
+
+    func testGeneratedPDFStructureAcceptsActualResolvedOriginalHierarchy() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "PinkhaAuthoringStructuredTagsPublic20261204", withExtension: "pdf"))
+        let data = try Data(contentsOf: url)
+        // Unmodified R11 output uses the public CoreGraphics structure API.
+        XCTAssertNoThrow(try PinkhaPDFExport.validateGeneratedStructure(data))
+    }
+
     func testActualPDFHasSelectableHebrewNikudNotesAndMultiplePages() throws {
         let value = try exportFixture(paragraphs: 110)
         let bytes = try PinkhaPDFExport.data(for: value)

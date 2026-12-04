@@ -16,7 +16,31 @@ public enum PinkhaPDFExport {
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection)
-        return try writer.render()
+        let data = try writer.render()
+        try validateGeneratedStructure(data)
+        return data
+    }
+
+    /// Read the actual generated PDF with the public platform parser. Some
+    /// legacy tagging implementations emit unresolved structure-tree references;
+    /// never return such a file merely because its painted pages look correct.
+    static func validateGeneratedStructure(_ data: Data) throws {
+        try Task.checkCancellation()
+        guard let provider = CGDataProvider(data: data as CFData),
+              let document = CGPDFDocument(provider), document.numberOfPages > 0,
+              let catalog = document.catalog else { throw PinkhaDocumentExportError.exportFailed }
+        var structure: CGPDFDictionaryRef?
+        guard CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &structure),
+              let structure else { throw PinkhaDocumentExportError.exportFailed }
+        var parents: CGPDFDictionaryRef?
+        guard CGPDFDictionaryGetDictionary(structure, "ParentTree", &parents),
+              parents != nil else { throw PinkhaDocumentExportError.exportFailed }
+        var identifiers: CGPDFObjectRef?
+        if CGPDFDictionaryGetObject(structure, "IDTree", &identifiers) {
+            var resolved: CGPDFDictionaryRef?
+            guard CGPDFDictionaryGetDictionary(structure, "IDTree", &resolved),
+                  resolved != nil else { throw PinkhaDocumentExportError.exportFailed }
+        }
     }
 
     private struct Reference { let offset: Int; let number: Int }
@@ -124,6 +148,7 @@ public enum PinkhaPDFExport {
     }
 
     private struct PendingNotes { let layout: ParagraphLayout; let offset: Int }
+    private typealias TaggedLineRenderer = (CTLine, String) throws -> Void
 
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
@@ -183,6 +208,7 @@ public enum PinkhaPDFExport {
             guard let context = CGContext(consumer: consumer, mediaBox: &mediaBox, metadata as CFDictionary) else {
                 throw PinkhaDocumentExportError.exportFailed
             }
+            let taggedLine = try lineRenderer(in: context)
             let layout = try ParagraphLayout(body, pageHeight: page.height, paragraphSpacing: 8)
             var offset = 0
             var pendingNotes: PendingNotes?
@@ -195,7 +221,7 @@ public enum PinkhaPDFExport {
                     let frame = try pending.layout.makePage(from: pending.offset, in: content)
                     let consumed = frame.range.length
                     guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(frame, in: context)
+                    try draw(frame, in: context, taggedLine: taggedLine)
                     let next = pending.offset + consumed
                     pendingNotes = next < pending.layout.text.length ? PendingNotes(layout: pending.layout, offset: next) : nil
                 } else {
@@ -207,7 +233,7 @@ public enum PinkhaPDFExport {
                     let bodyFrame = try layout.makePage(from: offset, in: bodyBox)
                     let visible = bodyFrame.range
                     guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(bodyFrame, in: context)
+                    try draw(bodyFrame, in: context, taggedLine: taggedLine)
                     let actualNotes = noteText(in: visible)
                     if actualNotes.length > 0 {
                         let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
@@ -223,7 +249,7 @@ public enum PinkhaPDFExport {
                         let noteFrame = try noteLayout.makePage(from: 0, in: noteBox)
                         let consumed = noteFrame.range.length
                         guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                        draw(noteFrame, in: context)
+                        try draw(noteFrame, in: context, taggedLine: taggedLine)
                         if consumed < actualNotes.length {
                             pendingNotes = PendingNotes(layout: noteLayout, offset: consumed)
                         }
@@ -330,11 +356,35 @@ public enum PinkhaPDFExport {
             }
         }
 
-        func draw(_ page: TextPage, in context: CGContext) {
-            for (frame, text) in page.frames { draw(frame, text: text, in: context) }
+        func lineRenderer(in context: CGContext) throws -> TaggedLineRenderer {
+            #if compiler(>=6.4) && (os(iOS) || os(macOS))
+            if #available(iOS 27.0, macOS 27.0, *) {
+                let document = CGPDFStructureElement(tagType: .document, attributes: .init(
+                    title: snapshot.title, language: .init(identifier: snapshot.localeIdentifier)))
+                guard context.addStructureTreeRootChild(document) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                return { line, actual in
+                    let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
+                    guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
+                    CTLineDraw(line, context)
+                    context.endMarkedContentSequence()
+                    guard element.addMarkedContentItem(content) == 0,
+                          document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                }
+            }
+            #endif
+            return { line, actual in
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                CTLineDraw(line, context)
+                CGPDFContextEndTag(context)
+            }
         }
 
-        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext) {
+        func draw(_ page: TextPage, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+            for (frame, text) in page.frames { try draw(frame, text: text, in: context, taggedLine: taggedLine) }
+        }
+
+        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
             context.saveGState()
             context.textMatrix = .identity
             let lines = CTFrameGetLines(frame) as! [CTLine]
@@ -348,11 +398,9 @@ public enum PinkhaPDFExport {
                 // combining marks, for selection and accessible extraction.
                 let range = CTLineGetStringRange(line)
                 let actual = logicalText.substring(with: NSRange(location: range.location, length: range.length))
-                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
-                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
-                context.textPosition = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
-                CTLineDraw(line, context)
-                CGPDFContextEndTag(context)
+                let origin = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+                context.textPosition = origin
+                try taggedLine(line, actual)
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
