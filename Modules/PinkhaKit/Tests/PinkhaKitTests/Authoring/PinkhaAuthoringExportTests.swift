@@ -204,6 +204,41 @@ final class PinkhaAuthoringExportTests: XCTestCase {
             try bytes.write(to: directory.appendingPathComponent("pinkha-hebrew-long-document.pdf"))
         }
     }
+
+    func testSingleLongPDFParagraphNeverFallsBackToUnshapedHebrew() throws {
+        let text = Array(repeating: "פסקה שָׁלוֹם ובְּרָכָה. English עיון בסוגיה.", count: 300).joined(separator: " ")
+        let value = snapshot(try [.init(id: "long-native-paragraph", text: .init(text: text))])
+        do {
+            let pdf = try XCTUnwrap(PDFDocument(data: PinkhaPDFExport.data(for: value)))
+            let extracted = try XCTUnwrap(pdf.string)
+            XCTAssertTrue(extracted.contains("פסקה"), "A native paragraph must retain Hebrew order when the platform accepts it")
+        } catch PinkhaDocumentExportError.unsupportedBlock(let reason) {
+            XCTAssertTrue(reason.contains("CoreText could not safely lay out the complete native paragraph"))
+        }
+    }
+
+    func testPDFContinuesActualFootnoteParagraphsAcrossPages() throws {
+        let a = try anchor()
+        let native = try PinkhaSemanticText(text: "מקור מדויק").capturing(a, range: NSRange(location: 0, length: 10)).after
+        let childIDs = (1..<30).map { "note-child-\($0)" }
+        var blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "source", text: native),
+            try .init(id: "body-end", text: .init(text: "body-end English עברית")),
+            try .init(id: "note-parent", text: .init(text: "הערת שוליים עם מקור מדויק. note-end-0"), children: childIDs, footnoteAnchor: a)
+        ]
+        for index in 1..<30 {
+            blocks.append(try .init(id: "note-child-\(index)", text: .init(text: "פסקה של הערת שוליים מתוך המסמך המקורי. The original footnote text continues. note-end-\(index)")))
+        }
+        let bytes = try PinkhaPDFExport.data(for: snapshot(blocks))
+        let pdf = try XCTUnwrap(PDFDocument(data: bytes))
+        XCTAssertGreaterThan(pdf.pageCount, 1)
+        let extracted = try XCTUnwrap(pdf.string)
+        XCTAssertTrue(extracted.contains("body-end"))
+        for index in 0..<30 { XCTAssertTrue(extracted.contains("note-end-\(index)"), "Retain footnote paragraph \(index)") }
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            try bytes.write(to: URL(fileURLWithPath: root).appendingPathComponent("pinkha-footnote-continuation.pdf"))
+        }
+    }
     #endif
 
     func testThousandNativeBlocksAndHundredFootnotesRemainOrdered() throws {

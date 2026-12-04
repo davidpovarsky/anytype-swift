@@ -22,6 +22,13 @@ enum PinkhaAuthoringCoordinator {
               !windowID.isEmpty,
               let model = editor.viewModel, model.document.isOpened,
               model.document.mode.isHandling else { return }
+        // The original Inspector reserves its child slot before UIKit has a
+        // presented controller. This also applies to the direct menu path when
+        // no inline authoring host is mounted.
+        if let session = model.torahSession {
+            guard session.selection == nil, !session.isSearchPresented,
+                  !session.isInspectorPending else { return }
+        }
         let pageNavigation = pageNavigation ?? editor.pinkhaAuthoringHost?.pageNavigation
         let controller = PinkhaAuthoringController(editor: editor, windowID: windowID)
         // End native editing through its existing delegate. Snapshot generation
