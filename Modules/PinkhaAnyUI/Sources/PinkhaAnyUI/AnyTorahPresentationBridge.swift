@@ -235,7 +235,8 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
         let identity = try await sourceIdentity(for: selection)
         return try await presentedNotes(for: selection, identity: identity).map {
             .init(id: $0.id, selectedText: selection.relationshipRef, note: $0.title,
-                  tag: $0.isUnversioned ? "Anytype · " + unversionedLabel : "Anytype")
+                  tag: $0.isUnversioned ? "Anytype · " + unversionedLabel : "Anytype",
+                  canDelete: $0.spaceReference?.canUnlink ?? true)
         }
     }
 
