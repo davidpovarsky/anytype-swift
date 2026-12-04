@@ -27,7 +27,7 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
 
     public var locale: Locale { Locale(identifier: localeIdentifier) }
 
-    public func validated(requireExportable: Bool = true) throws -> Self {
+    public func validated(requireExportable: Bool = true, supportsTextColors: Bool = false) throws -> Self {
         guard !spaceID.isEmpty, !objectID.isEmpty,
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaDocumentExportError.invalidSnapshot
@@ -37,6 +37,9 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
             guard !block.id.isEmpty, block.children.allSatisfy(ids.contains),
                   block.indentationLevel >= 0, block.indentationPoints >= 0,
                   block.indentationPoints.isFinite else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            if block.textColor != nil, block.style == .divider {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
             if !block.inlineStyles.isEmpty {
@@ -60,6 +63,12 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
         try PinkhaAuthoringTable.validate(in: blocks)
         if requireExportable, !exportRestrictions.isEmpty {
             throw PinkhaDocumentExportError.unsupportedBlock(exportRestrictions.joined(separator: "; "))
+        }
+        // Each exporter opts in only after it can preserve the new metadata.
+        // Navigation and footnote resolution still validate the same structure.
+        if requireExportable, !supportsTextColors,
+           blocks.contains(where: { $0.textColor != nil || $0.inlineStyles.contains(where: { $0.textColor != nil }) }) {
+            throw PinkhaDocumentExportError.unsupportedBlock("text color")
         }
         return self
     }
@@ -124,8 +133,11 @@ public struct PinkhaAuthoringSpan: Sendable, Equatable {
     public let range: NSRange
     public let styles: PinkhaAuthoringInlineStyle
     public let link: URL?
-    public init(range: NSRange, styles: PinkhaAuthoringInlineStyle = [], link: URL? = nil) {
-        self.range = range; self.styles = styles; self.link = link
+    /// Original native mark order determines precedence for overlapping colors.
+    public let textColor: PinkhaAuthoringTextColor?
+    public init(range: NSRange, styles: PinkhaAuthoringInlineStyle = [], link: URL? = nil,
+                textColor: PinkhaAuthoringTextColor? = nil) {
+        self.range = range; self.styles = styles; self.link = link; self.textColor = textColor
     }
 }
 
@@ -145,6 +157,8 @@ public struct PinkhaAuthoringBlock: Sendable {
     public let citations: [TorahAssociationItem]
     /// Original ordered table cells; nil for every existing ordinary block.
     public let table: PinkhaAuthoringTable?
+    /// Foreground of the original text, resolved for the export's white paper.
+    public let textColor: PinkhaAuthoringTextColor?
 
     public init(id: String, text: PinkhaSemanticText, style: PinkhaAuthoringBlockStyle = .paragraph,
                 inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
@@ -152,12 +166,13 @@ public struct PinkhaAuthoringBlock: Sendable {
                 alignment: PinkhaAuthoringAlignment = .automatic,
                 indentationLevel: Int = 0, indentationPoints: Double = 0,
                 footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = [],
-                table: PinkhaAuthoringTable? = nil) {
+                table: PinkhaAuthoringTable? = nil, textColor: PinkhaAuthoringTextColor? = nil) {
         self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
         self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
         self.indentationLevel = indentationLevel; self.indentationPoints = indentationPoints
         self.citations = citations
         self.table = table
+        self.textColor = textColor
     }
 
     /// Both original exporters call this after snapshot validation. A footnote
