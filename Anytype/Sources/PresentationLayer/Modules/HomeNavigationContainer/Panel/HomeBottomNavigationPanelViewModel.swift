@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import Services
 import UIKit
 import AnytypeCore
@@ -186,7 +187,14 @@ final class HomeBottomNavigationPanelViewModel {
     }
 
     private func participantSubscription() async {
-        for await data in participantSpacesStorage.participantSpaceViewPublisher(spaceId: info.accountSpaceId).values {
+        let spaceId = info.accountSpaceId
+        // Keep removal observable; the shared compactMap publisher omits a
+        // missing space and would retain its previous create permission.
+        let updates = participantSpacesStorage.allParticipantSpacesPublisher
+            .map { spaces in spaces.first { $0.spaceView.targetSpaceId == spaceId } }
+            .removeDuplicates()
+        for await data in updates.values {
+            guard !Task.isCancelled else { return }
             participantSpaceView = data
             updateState()
         }
@@ -223,15 +231,17 @@ final class HomeBottomNavigationPanelViewModel {
     }
     
     private func updateState() {
-        guard let participantSpaceView else {
+        // The original discussion counter may stay mounted while permissions
+        // change; creation must still follow the current participant snapshot.
+        canCreateObject = participantSpaceView?.permissions.canEdit ?? false
+
+        guard participantSpaceView != nil else {
             discussButtonHasUnread = false
             return
         }
 
         // Don't stop observing — popping back from the discussion screen should preserve the count.
         if currentData is DiscussionCoordinatorData { return }
-
-        canCreateObject = participantSpaceView.permissions.canEdit
         guard let editorData = currentData as? EditorScreenData,
               let objectId = editorData.objectId else {
             showDiscussButton = false

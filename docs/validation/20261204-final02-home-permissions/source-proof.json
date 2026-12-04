@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-final02-home-permissions-source-proof-v1",
+  "scope": "Source correction only; actual native UI remains NOT_RUN.",
+  "source": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelViewModel.swift",
+  "baseCommit": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+  "preimage": {
+    "gitBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "sha256": "8f3aa26fdc5c011dd727d255b4922a1a0181a5989869b1cdb79ed7edbbbe9655",
+    "bytes": 12366
+  },
+  "postimage": {
+    "gitBlob": "c9c97a66726e0c803bbe63bfed3d114ef63a55a6",
+    "sha256": "36ff0c5f8bdb18efe2586825666fad5b805533784cc85653c201fa7b38cad67f",
+    "bytes": 12914
+  },
+  "protectedBaseline": {
+    "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "gitBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb"
+  },
+  "officialAuditUpstream": {
+    "repository": "anyproto/anytype-swift",
+    "commit": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+    "gitBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb"
+  },
+  "hunks": [
+    {
+      "before": "import Foundation\n",
+      "after": "import Foundation\nimport Combine\n"
+    },
+    {
+      "before": "    private func participantSubscription() async {\n        for await data in participantSpacesStorage.participantSpaceViewPublisher(spaceId: info.accountSpaceId).values {\n            participantSpaceView = data\n            updateState()\n        }\n    }",
+      "after": "    private func participantSubscription() async {\n        let spaceId = info.accountSpaceId\n        // Keep removal observable; the shared compactMap publisher omits a\n        // missing space and would retain its previous create permission.\n        let updates = participantSpacesStorage.allParticipantSpacesPublisher\n            .map { spaces in spaces.first { $0.spaceView.targetSpaceId == spaceId } }\n            .removeDuplicates()\n        for await data in updates.values {\n            guard !Task.isCancelled else { return }\n            participantSpaceView = data\n            updateState()\n        }\n    }"
+    },
+    {
+      "before": "    private func updateState() {\n        guard let participantSpaceView else {\n            discussButtonHasUnread = false\n            return\n        }\n\n        // Don't stop observing — popping back from the discussion screen should preserve the count.\n        if currentData is DiscussionCoordinatorData { return }\n\n        canCreateObject = participantSpaceView.permissions.canEdit",
+      "after": "    private func updateState() {\n        // The original discussion counter may stay mounted while permissions\n        // change; creation must still follow the current participant snapshot.\n        canCreateObject = participantSpaceView?.permissions.canEdit ?? false\n\n        guard participantSpaceView != nil else {\n            discussButtonHasUnread = false\n            return\n        }\n\n        // Don't stop observing — popping back from the discussion screen should preserve the count.\n        if currentData is DiscussionCoordinatorData { return }"
+    }
+  ],
+  "inverse": "Applying these three literal hunks in reverse restores exact preimage bytes; no unrelated source changed.",
+  "observedCause": "The original participant subscription delivers permission changes, but updateState returns for DiscussionCoordinatorData before assigning canCreateObject. Separately, the original convenience publisher compactMaps absence, so later removal is not observable by this model. Nil is initially possible, but the previous publisher does not produce a later nil event.",
+  "changes": "Retain the selected immutable accountSpaceId and original canonical all-participant publisher; project Optional current-space state and deduplicate it. Keep the async MainActor loop, check cancellation before mutation, and recompute current creation visibility before the existing nil/discussion returns.",
+  "unchanged": [
+    "All native creation/search/media/camera/files/Type handlers and DefaultObjectCreationService",
+    "Discussion unread/count stream, identity fences, FIFO observer commands and retention on discussion screens",
+    "Original Home view, navigation model, Space/account identity and actual authorization services",
+    "Every original existing test/assertion, UI02/HE18/UI04 and UI07 changes"
+  ],
+  "originalExistingHomeTests": {
+    "path": "AnyTypeTests/Home/HomePathTests.swift",
+    "gitBlob": "95d78e510a5a8c5e8115d740a4f691a642ae1de6",
+    "run": "NOT_RUN; unchanged and not a permission-transition test"
+  },
+  "validation": {
+    "sourceInverse": "EXACT",
+    "nativeTypecheck": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "newRuntimeTests": 0,
+    "newBuilds": 0
+  },
+  "sourceValidationReadback": {
+    "literalInverseExact": true,
+    "changedFunctions": [
+      "participantSubscription",
+      "updateState"
+    ],
+    "unchangedFunctions": [
+      "onTapNewObject",
+      "onLongPressNewObject",
+      "onTapSearch",
+      "onTapDiscuss",
+      "startSubscriptions",
+      "updateVisibleScreen",
+      "onTapCreateObject",
+      "onAddMediaSelected",
+      "onCameraSelected",
+      "onAddFilesSelected",
+      "subscribeToDetailsChanges",
+      "typesSubscription",
+      "featuresSubscription",
+      "clearDiscussionObservation",
+      "subscribeOnMessageCount",
+      "enqueueObserverCommand",
+      "handleCreateObject",
+      "clickAddMenuAnalyticsRoute"
+    ],
+    "candidateGitBlob": "c9c97a66726e0c803bbe63bfed3d114ef63a55a6",
+    "testsExecuted": 0,
+    "patchChecks": [
+      {
+        "name": "forward",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "inverse",
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "independentSourceReview": {
+    "reviewer": "/root/structural_anchors",
+    "scope": "Three source hunks and surrounding MainActor code",
+    "finding": "No concrete Swift/MainActor/cancellation defect found. Immutable String selection, verified Optional Equatable deduplication, cancellation precedes both mutations without suspension, original discussion observer commands unchanged.",
+    "nativeAcceptance": "NOT_RUN"
+  },
+  "publicationReadback": {
+    "commit": "7b5d7015fbe4dff01b71d821eb772f9d8d0ba575",
+    "tree": "bfc457fa9c3235e3a44b0e7040d591fd3daf6d28",
+    "sourceBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "mapBlob": "ba62813698c8e0162e5b2c6febd2122b1c44256b",
+    "sourceExactPreimage": true,
+    "mapEntries": 165,
+    "existingMatchingRow": false
+  }
+}

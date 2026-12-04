@@ -1,0 +1,63 @@
+{
+  "schema": "pinkha-explicit-source-retention-operation-v1",
+  "operation": "append_change_if_absent",
+  "mapPath": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+  "reviewedBaseCommit": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+  "reviewedMapBlob": "ba62813698c8e0162e5b2c6febd2122b1c44256b",
+  "reviewedChangeCount": 165,
+  "preconditions": {
+    "mapBaselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "noExistingFromOrTo": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelViewModel.swift",
+    "currentSourceBefore": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "sourceAfterToRetain": "c9c97a66726e0c803bbe63bfed3d114ef63a55a6"
+  },
+  "append": {
+    "kind": "refactor",
+    "from": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelViewModel.swift",
+    "to": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelViewModel.swift",
+    "baselineBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "replacementBlob": "c9c97a66726e0c803bbe63bfed3d114ef63a55a6",
+    "inheritedSourceCommit": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+    "inheritedSourceBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "reason": "Keep the original Home create control synchronized with the actual selected SpacePermissions during discussion display, permission changes and space disappearance. Observe the existing canonical allParticipantSpacesPublisher as an Optional selected-space value, retaining deduplication, MainActor delivery and cancellation. Recompute creation presentation state before original nil/discussion early returns. Preserve the original Home, native discussion observation/counts, creation services, navigation and authorization.",
+    "sharedSources": [
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+        "gitBlob": "355480b972b04fad2a117e16a040f1bfeb5381cd"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+        "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/DefaultObjectCreationService/DefaultObjectCreationService.swift",
+        "gitBlob": "4bbbd92e24e002343c2eced350867fde0bc1d1f0"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+        "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelView.swift",
+        "gitBlob": "fd35fd4e34c35d374c1400a5456ff2bee86fd4f9"
+      }
+    ],
+    "validation": [
+      "Protected586c98bcc17dee425664224e508fc0e8df277678, audited official upstreamd857b23ea540be33d6faab4f7a7a1a260ab578c1 and currentd2c0f052216ded676f4f4d90be3fdbe8eaca4584 all retain identical original fadd471e. Original SHA2568f3aa26fdc5c011dd727d255b4922a1a0181a5989869b1cdb79ed7edbbbe9655.",
+      "Three exact source hunks reverse to every original byte. Candidate SHA25636ff0c5f8bdb18efe2586825666fad5b805533784cc85653c201fa7b38cad67f; no other production file, original test/assertion, shared storage or creation service changed. See docs/validation/20261204-final02-home-permissions/source-proof.json.",
+      "Actual ParticipantSpaceViewData explicitly conforms to Equatable/Hashable. Its optional projection supports the same removeDuplicates operator. The existing convenience publisher uses compactMap and omits removals; the new local projection preserves nil without altering the shared publisher API. SpacePermissions.canEdit remains the sole presentation permission source.",
+      "Source-only review. Original mounted Home/discussion role-transition and space-removal UI behavior is NOT_RUN, with full App build currently blocked separately by original SDK CSQLite PIF. No mock acceptance, new resolver/build or native job. Existing discussion counts/observation and native creation/authentication semantics remain original.",
+      "Publication readback at fresh shared7b5d7015fbe4dff01b71d821eb772f9d8d0ba575 retains exact originalfadd471e and unchanged mapba628136/165 rows without this path. No current shared source/map was overwritten."
+    ]
+  },
+  "mergePolicy": "Append only after checking the current map and current source. Preserve all existing rows, historic fields, receipt arrays and register text. If a competing row exists, stop and compose its reviewed history explicitly; do not replace the whole map.",
+  "publicationReadback": {
+    "commit": "7b5d7015fbe4dff01b71d821eb772f9d8d0ba575",
+    "tree": "bfc457fa9c3235e3a44b0e7040d591fd3daf6d28",
+    "sourceBlob": "fadd471e4f02e5f418df2a18cd9b5a3082be48fb",
+    "mapBlob": "ba62813698c8e0162e5b2c6febd2122b1c44256b",
+    "sourceExactPreimage": true,
+    "mapEntries": 165,
+    "existingMatchingRow": false
+  }
+}
