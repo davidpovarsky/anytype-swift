@@ -196,6 +196,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     @ObservedObject var model: PinkhaAuthoringSidebarModel
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
+    @FocusState private var keyboardFocusedID: String?
+    @Namespace private var rotorNamespace
     let library: Library
     var openTools: (() -> Void)?
     var close: (() -> Void)?
@@ -249,6 +251,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
         .background(Color.Background.primary)
         .accessibilityIdentifier("pinkha.authoring.sidebar")
+        .onChange(of: model.state.page) { _, _ in keyboardFocusedID = nil }
+        .onChange(of: model.state.documentFacet) { _, _ in keyboardFocusedID = nil }
+        .onDisappear { keyboardFocusedID = nil }
     }
 
     private var documentContents: some View {
@@ -272,66 +277,94 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var tasks: some View {
-        ScrollView {
-            LazyVStack(spacing: 0) {
-                facetStatus(isEmpty: model.tasks.isEmpty,
-                    empty: text("משימות המסמך יופיעו כאן", "Document tasks appear here"))
-                ForEach(model.tasks) { item in
-                    Button { model.navigate(item.id) } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: item.isChecked ? "checkmark.square" : "square")
-                                .frame(width: 24)
-                                .accessibilityHidden(true)
-                            AnytypeText(item.text.isEmpty ? Loc.untitled : item.text, style: .previewTitle2Medium)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+        let items = model.tasks.map { item in
+            PinkhaSidebarNavigationItem(id: item.id, label: item.text.isEmpty ? Loc.untitled : item.text)
+        }
+        let ids = items.map(\.id)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    facetStatus(isEmpty: model.tasks.isEmpty,
+                        empty: text("משימות המסמך יופיעו כאן", "Document tasks appear here"))
+                    ForEach(model.tasks) { item in
+                        Button { model.navigate(item.id) } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: item.isChecked ? "checkmark.square" : "square")
+                                    .frame(width: 24)
+                                    .accessibilityHidden(true)
+                                AnytypeText(item.text.isEmpty ? Loc.untitled : item.text, style: .previewTitle2Medium)
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .foregroundStyle(Color.Text.primary)
+                            .frame(minHeight: 44)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 4)
+                            .contentShape(Rectangle())
                         }
-                        .foregroundStyle(Color.Text.primary)
-                        .frame(minHeight: 44)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 4)
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityValue(item.isChecked
+                            ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
+                        .accessibilityHint(text("מעבר למשימה בעורך", "Go to task in editor"))
+                        .accessibilityIdentifier("pinkha.authoring.task.\(item.id)")
+                        .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                            proxy.scrollTo($0, anchor: .center)
+                        }
+                        .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
+                        .id(item.id)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityValue(item.isChecked
-                        ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
-                    .accessibilityHint(text("מעבר למשימה בעורך", "Go to task in editor"))
-                    .accessibilityIdentifier("pinkha.authoring.task.\(item.id)")
                 }
+            }
+            .pinkhaSidebarRotor(text("משימות המסמך", "Document tasks"), items: items, namespace: rotorNamespace) {
+                proxy.scrollTo($0, anchor: .center)
             }
         }
     }
 
     private var attachments: some View {
-        ScrollView {
-            LazyVStack(spacing: 0) {
-                facetStatus(isEmpty: model.attachments.isEmpty,
-                    empty: text("קובצי המסמך יופיעו כאן", "Document files appear here"))
-                ForEach(model.attachments) { item in
-                    Button { model.navigate(item.id) } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: attachmentIcon(item.contentType))
-                                .frame(width: 24)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 3) {
-                                AnytypeText(attachmentTitle(item), style: .previewTitle2Medium)
-                                    .foregroundStyle(Color.Text.primary)
-                                if let status = attachmentStatus(item.state) {
-                                    Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+        let items = model.attachments.map { item in
+            PinkhaSidebarNavigationItem(id: item.id, label: attachmentTitle(item))
+        }
+        let ids = items.map(\.id)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    facetStatus(isEmpty: model.attachments.isEmpty,
+                        empty: text("קובצי המסמך יופיעו כאן", "Document files appear here"))
+                    ForEach(model.attachments) { item in
+                        Button { model.navigate(item.id) } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: attachmentIcon(item.contentType))
+                                    .frame(width: 24)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    AnytypeText(attachmentTitle(item), style: .previewTitle2Medium)
+                                        .foregroundStyle(Color.Text.primary)
+                                    if let status = attachmentStatus(item.state) {
+                                        Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+                                    }
                                 }
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(minHeight: 44)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 4)
+                            .contentShape(Rectangle())
                         }
-                        .frame(minHeight: 44)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 4)
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityHint(text("מעבר לקובץ בעורך", "Go to file in editor"))
+                        .accessibilityIdentifier("pinkha.authoring.attachment.\(item.id)")
+                        .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                            proxy.scrollTo($0, anchor: .center)
+                        }
+                        .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
+                        .id(item.id)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(text("מעבר לקובץ בעורך", "Go to file in editor"))
-                    .accessibilityIdentifier("pinkha.authoring.attachment.\(item.id)")
                 }
+            }
+            .pinkhaSidebarRotor(text("קובצי המסמך", "Document files"), items: items, namespace: rotorNamespace) {
+                proxy.scrollTo($0, anchor: .center)
             }
         }
     }
@@ -374,7 +407,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var outline: some View {
-        ScrollViewReader { proxy in
+        let items = model.rows.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.heading.title) }
+        let ids = items.map(\.id)
+        return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if let error = model.error {
@@ -394,6 +429,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(text("הרחבה או קיפול של תוכן העניינים", "Expand or collapse outline") + " " + row.heading.title)
+                                .accessibilityValue(model.state.collapsedHeadingIDs.contains(row.id)
+                                    ? text("מקופל", "Collapsed") : text("מורחב", "Expanded"))
                             } else { Color.clear.frame(width: 28, height: 44) }
                             Button { model.navigate(row.id) } label: {
                                 AnytypeText(row.heading.title, style: .previewTitle2Medium)
@@ -404,6 +441,11 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(model.activeHeadingID == row.id ? .isSelected : [])
                             .accessibilityIdentifier("pinkha.authoring.heading.\(row.id)")
+                            .accessibilityAddTraits(.isHeader)
+                            .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                proxy.scrollTo($0, anchor: .center)
+                            }
+                            .accessibilityRotorEntry(id: row.id, in: rotorNamespace)
                         }
                         .padding(.leading, CGFloat(row.depth) * 16 + 8)
                         .padding(.trailing, 12)
@@ -424,6 +466,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     }
                 }
                 .scrollTargetLayout()
+            }
+            .pinkhaSidebarRotor(text("כותרות המסמך", "Document headings"), items: items, namespace: rotorNamespace) {
+                proxy.scrollTo($0, anchor: .center)
             }
             .scrollPosition(id: $model.state.outlineScrollAnchorID, anchor: .top)
             .onAppear {
