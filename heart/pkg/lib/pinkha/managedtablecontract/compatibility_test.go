@@ -64,7 +64,7 @@ func editOriginalWireFixture(t *testing.T, raw []byte, path []originalWireFixtur
 		number, kind, tag := protowire.ConsumeTag(raw)
 		require.Positive(t, tag)
 		n := protowire.ConsumeFieldValue(number, kind, raw[tag:])
-		require.NotNegative(t, n)
+		require.GreaterOrEqual(t, n, 0)
 		frame := raw[:tag+n]
 		if number == path[0].number {
 			if seen == path[0].occurrence {
@@ -91,7 +91,7 @@ func originalFixtureFrames(t *testing.T, raw []byte) [][]byte {
 		number, kind, tag := protowire.ConsumeTag(raw)
 		require.Positive(t, tag)
 		n := protowire.ConsumeFieldValue(number, kind, raw[tag:])
-		require.NotNegative(t, n)
+		require.GreaterOrEqual(t, n, 0)
 		frames = append(frames, bytes.Clone(raw[:tag+n]))
 		raw = raw[tag+n:]
 	}
