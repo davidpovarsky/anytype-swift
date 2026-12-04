@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "source_commit": "cd2de80283cee7a3fd01e92b438a7a77e07994c0",
+  "source_sha256": {
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": "c6947e090e23534714a38a5b807bb4774369f70650970b4dc114400982aedfd4",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportPresentation.swift": "090f5b8a0ed2ea74bb2e7d7d92ea15d778851f4756076a525c911b1a391269c2",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportPresentationTests.swift": "b0ade8deb8c09bffb0883356f23f12d4e178a4ea91593771d4e3197822a0f3e5"
+  },
+  "scope": "Original full PinkhaKit package; only six new export-presentation sequence tests, plus syntax parse of the exact original App source",
+  "native_core": {
+    "result": "PASS",
+    "passed": 6,
+    "failures": 0,
+    "methods": [
+      "testButtonAdmissionFreezesOptionsAndRejectsDuplicateWork",
+      "testChangedOptionsDuringWorkRejectTheLateFileAndReleaseAdmission",
+      "testFailureAndDuplicateOldResponsesCannotReleaseOrReplaceNewWork",
+      "testLanguageAndCitationChangesRetireOldFilesWithoutResurrection",
+      "testStartingAnotherFormatRetiresThePreviousResultBeforeScheduling",
+      "testUnchangedOptionsKeepTheCurrentShareResult"
+    ],
+    "started_utc": "2026-12-04T16:34:53.019398+00:00",
+    "finished_utc": "2026-12-04T16:35:50.770018+00:00",
+    "duration_seconds": 57.751,
+    "jobs": 1,
+    "selection": "PinkhaDocumentExportPresentationTests",
+    "input_count": 181,
+    "inputs_unchanged": true,
+    "input_manifest_sha256": "9256e1723aabbfa29da5a4140ea48afc9b3e8eeb42f0362a210d5a4200bf9958",
+    "raw_log_sha256": "0f51f0490350e4e751135958550d789a635b40b3b6ec455014c06bbf7abe168c",
+    "private_receipt_sha256": "f45da24dba49a7aa3441245827275c1280447d36d00d824d8210a2da8f19c9db",
+    "toolchain": "Apple Swift 6.4 (swiftlang-6.4.0.34.1), arm64-apple-macosx27.0.0"
+  },
+  "app_source": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+    "kind": "Swift frontend syntax parse only",
+    "exit_code": 0,
+    "original_controller_prefix_bytes": 41647,
+    "original_controller_prefix_sha256": "abd8760cb41eed4d9a18432da66eb597f87b6bf170e900b7a9ff35821d2bfe40",
+    "original_controller_prefix_unchanged": true
+  },
+  "historical_receipt": "implementation.json remains unchanged and correctly records the earlier source-only milestone. This successor supplies the actual later component execution evidence for those same three source hashes.",
+  "not_run": [
+    "Original whole-App typecheck",
+    "Mounted native export/options/share flow",
+    "Physical iPhone/iPad and VoiceOver",
+    "SDK and release acceptance"
+  ],
+  "private_evidence_two_host_readback_utc": "2026-12-04T16:38:25.278744+00:00"
+}
