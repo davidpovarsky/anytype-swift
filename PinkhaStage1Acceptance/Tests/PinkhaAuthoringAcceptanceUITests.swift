@@ -3,8 +3,8 @@ import PDFKit
 import XCTest
 
 /// Runs against the original Anytype app and the original disposable source fixture.
-/// These selectors require UI27 controller admission using the existing quote-drop
-/// preparation lane. No fixture, storage service, owner or startup binding is mocked.
+/// These selectors require the original UI27 controller's authoring lane and its
+/// authentic source preparation. No fixture, storage service, owner or startup binding is mocked.
 /// Tests are NOT_RUN until the controller runs the exact integrated app candidate.
 /// The original UI27 controller admits the disposable Debug bundle io.anytype.app.
 /// These tests do not change or qualify the separate signed TestFlight bundle.
@@ -266,7 +266,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         if app.state != .notRunning { app.terminate() }
         app.launch()
         try PinkhaDisposableStartupWarning.waitForNavigation(
-            app, testCase: self, spaceID: fixture.spaceId, allowedLanes: ["quote-drop"]
+            app, testCase: self, spaceID: fixture.spaceId, allowedLanes: ["authoring"]
         )
         var url = URLComponents(); url.scheme = "anytype"; url.host = "object"
         url.queryItems = [URLQueryItem(name: "spaceId", value: fixture.spaceId),
