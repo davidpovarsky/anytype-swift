@@ -52,7 +52,7 @@ final class PinkhaNativeFootnotesController {
     @ObservationIgnored private let createAnchor: @MainActor () async throws -> PinkhaSemanticTextAnchor
     @ObservationIgnored private let selectedBlockID: @MainActor () -> String?
     @ObservationIgnored private let navigate: @MainActor (String) -> Void
-    @ObservationIgnored private let navigateReference: (@MainActor (String, NSRange) -> Void)?
+    @ObservationIgnored private let navigateReference: (@MainActor (PinkhaSemanticTextAnchor, String) -> Void)?
     @ObservationIgnored private let authorize: @MainActor () throws -> Void
     @ObservationIgnored private weak var nativeOwner: EditorDocumentWriteOwner?
     @ObservationIgnored private var pendingCreation: PendingCreation?
@@ -69,7 +69,7 @@ final class PinkhaNativeFootnotesController {
          selectedBlockID: @escaping @MainActor () -> String?,
          navigate: @escaping @MainActor (String) -> Void,
          authorize: @escaping @MainActor () throws -> Void,
-         navigateReference: (@MainActor (String, NSRange) -> Void)? = nil,
+         navigateReference: (@MainActor (PinkhaSemanticTextAnchor, String) -> Void)? = nil,
          nativeOwner: EditorDocumentWriteOwner? = nil) {
         self.objectID = objectID; self.spaceID = spaceID
         self.snapshot = snapshot; self.createAnchor = createAnchor
@@ -168,20 +168,31 @@ final class PinkhaNativeFootnotesController {
         return entry
     }
 
-    func openBody(blockID: String) async throws {
+    func openBody(blockID: String,
+                  willNavigate: @MainActor () throws -> Void = {}) async throws {
         let current = try await currentSnapshot()
         guard current.blocks.contains(where: { $0.id == blockID }) else { throw PinkhaNativeFootnoteError.noteUnavailable }
+        try Task.checkCancellation()
+        _ = try requiredNativeOwner()
+        try willNavigate()
         navigate(blockID)
     }
 
-    func returnToReference(anchor: PinkhaSemanticTextAnchor) async throws {
+    func returnToReference(anchor: PinkhaSemanticTextAnchor,
+                           willNavigate: @MainActor () throws -> Void = {}) async throws {
         let value = try await currentSnapshot()
         let current = try await project(value)
         projection = current
         guard let entry = current.entries.first(where: { $0.anchor == anchor }),
-              let fragment = entry.fragments.last else { throw PinkhaNativeFootnoteError.referenceUnresolved }
-        if let navigateReference { navigateReference(fragment.blockID, fragment.range) }
-        else { navigate(fragment.blockID) }
+              let body = entry.bodyBlocks.first, let navigateReference else {
+            throw PinkhaNativeFootnoteError.referenceUnresolved
+        }
+        try Task.checkCancellation()
+        _ = try requiredNativeOwner()
+        try willNavigate()
+        // The original host resolves the canonical anchor afresh and carries
+        // its actual source text/range together through rendered selection.
+        navigateReference(anchor, body.id)
     }
 
     private func confirmPendingCreation() async throws -> PinkhaFootnoteProjection.Entry {
@@ -213,6 +224,7 @@ final class PinkhaNativeFootnotesController {
 
     private func currentSnapshot() async throws -> PinkhaDocumentExportSnapshot {
         let value = try await snapshot()
+        try Task.checkCancellation()
         guard value.spaceID == spaceID, value.objectID == objectID else { throw PinkhaNativeFootnoteError.wrongDocument }
         return try value.validated(requireExportable: false)
     }
@@ -245,6 +257,10 @@ struct PinkhaNativeFootnotesView: View {
     @State private var bodyText = ""
     @State private var message: String?
     @State private var lastNumber: Int?
+    @State private var navigationTask: Task<Void, Never>?
+    @State private var navigationGeneration: UInt64 = 0
+    @State private var navigationHandoff: UInt64?
+    @State private var isPresented = false
 
     var body: some View {
         NavigationStack {
@@ -260,6 +276,7 @@ struct PinkhaNativeFootnotesView: View {
                         .accessibilityIdentifier("pinkha.footnotes.create")
                     if model.hasUnconfirmedSave {
                         Button(title("בדוק את השמירה הקודמת", "Check the previous save")) {
+                            cancelNavigation()
                             Task { @MainActor in
                                 do {
                                     let entry = try await model.checkPendingSave()
@@ -291,9 +308,8 @@ struct PinkhaNativeFootnotesView: View {
                                 }
                                 Spacer()
                                 Button(title("חזור להפניה", "Return to reference")) {
-                                    Task { @MainActor in
-                                        do { try await model.returnToReference(anchor: entry.anchor); dismiss() }
-                                        catch { show(error) }
+                                    runNavigation { willNavigate in
+                                        try await model.returnToReference(anchor: entry.anchor, willNavigate: willNavigate)
                                     }
                                 }
                             }
@@ -325,15 +341,26 @@ struct PinkhaNativeFootnotesView: View {
             }
             .navigationTitle(title("הערות שוליים", "Footnotes"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(title("סגור", "Close")) { cancelNavigation(); dismiss() }
+                }
                 ToolbarItem(placement: .primaryAction) {
-                    Button { Task { await refresh() } } label: { Image(systemName: "arrow.clockwise") }
+                    Button { cancelNavigation(); Task { await refresh() } } label: { Image(systemName: "arrow.clockwise") }
                         .accessibilityLabel(title("רענן הערות", "Refresh footnotes"))
                         .disabled(model.isSaving)
                 }
             }
-            .task { await refresh() }
-            .refreshable { await refresh() }
+            .task { isPresented = true; await refresh() }
+            .refreshable { cancelNavigation(); await refresh() }
+            .onChange(of: bodyText) { _, _ in
+                if navigationHandoff == nil { cancelNavigation() }
+            }
+            .onDisappear {
+                isPresented = false
+                // Only the already-validated synchronous handoff is now owned
+                // by the parent's actual dismissal/navigation generation.
+                if navigationHandoff != navigationGeneration { cancelNavigation() }
+            }
         }
     }
 
@@ -347,6 +374,7 @@ struct PinkhaNativeFootnotesView: View {
     }
 
     private func addNote() {
+        cancelNavigation()
         Task { @MainActor in
             do {
                 let entry = try await model.add(body: bodyText)
@@ -356,9 +384,39 @@ struct PinkhaNativeFootnotesView: View {
     }
 
     private func openBody(_ blockID: String) {
-        Task { @MainActor in
-            do { try await model.openBody(blockID: blockID); dismiss() }
-            catch { show(error) }
+        runNavigation { willNavigate in
+            try await model.openBody(blockID: blockID, willNavigate: willNavigate)
+        }
+    }
+
+    private func cancelNavigation() {
+        navigationTask?.cancel(); navigationTask = nil
+        navigationGeneration &+= 1; navigationHandoff = nil
+    }
+
+    private func runNavigation(
+        _ action: @escaping @MainActor (@escaping @MainActor () throws -> Void) async throws -> Void
+    ) {
+        cancelNavigation()
+        guard isPresented else { return }
+        let requested = navigationGeneration
+        navigationTask = Task { @MainActor in
+            defer { if navigationGeneration == requested { navigationTask = nil } }
+            do {
+                try await action {
+                    try Task.checkCancellation()
+                    guard isPresented, navigationGeneration == requested else { throw CancellationError() }
+                    navigationHandoff = requested
+                }
+                // The host owns dismissal after handoff. Dismissing here again
+                // could close a newer presentation instead of the origin sheet.
+            } catch is CancellationError {
+                return
+            } catch {
+                guard isPresented, navigationGeneration == requested else { return }
+                navigationHandoff = nil
+                show(error)
+            }
         }
     }
 

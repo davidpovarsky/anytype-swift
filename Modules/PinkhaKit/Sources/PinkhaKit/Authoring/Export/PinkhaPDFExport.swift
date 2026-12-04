@@ -16,10 +16,139 @@ public enum PinkhaPDFExport {
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection)
-        return try writer.render()
+        let data = try writer.render()
+        try validateGeneratedStructure(data)
+        return data
+    }
+
+    /// Read the actual generated PDF with the public platform parser. Some
+    /// legacy tagging implementations emit unresolved structure-tree references;
+    /// never return such a file merely because its painted pages look correct.
+    static func validateGeneratedStructure(_ data: Data) throws {
+        try Task.checkCancellation()
+        guard let provider = CGDataProvider(data: data as CFData),
+              let document = CGPDFDocument(provider), document.numberOfPages > 0,
+              let catalog = document.catalog else { throw PinkhaDocumentExportError.exportFailed }
+        var structure: CGPDFDictionaryRef?
+        guard CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &structure),
+              let structure else { throw PinkhaDocumentExportError.exportFailed }
+        var parents: CGPDFDictionaryRef?
+        guard CGPDFDictionaryGetDictionary(structure, "ParentTree", &parents),
+              parents != nil else { throw PinkhaDocumentExportError.exportFailed }
+        var identifiers: CGPDFObjectRef?
+        if CGPDFDictionaryGetObject(structure, "IDTree", &identifiers) {
+            var resolved: CGPDFDictionaryRef?
+            guard CGPDFDictionaryGetDictionary(structure, "IDTree", &resolved),
+                  resolved != nil else { throw PinkhaDocumentExportError.exportFailed }
+        }
     }
 
     private struct Reference { let offset: Int; let number: Int }
+
+    private struct TextPage {
+        let frames: [(CTFrame, NSAttributedString)]
+        let range: CFRange
+    }
+
+    /// Keep CoreText's work limit enabled. Its nonoptional convenience
+    /// framesetter can fall back to unshaped glyphs for a large document.
+    /// Each typesetter here owns a complete original paragraph, including
+    /// when that paragraph continues on another page; bidi context is intact.
+    private final class ParagraphLayout {
+        let text: NSAttributedString
+        let pageHeight: CGFloat
+        let paragraphSpacing: CGFloat
+        let ranges: [NSRange]
+        var setters: [Int: CTFramesetter] = [:]
+
+        init(_ text: NSAttributedString, pageHeight: CGFloat, paragraphSpacing: CGFloat) throws {
+            self.text = text
+            self.pageHeight = pageHeight
+            self.paragraphSpacing = paragraphSpacing
+            let string = text.string as NSString
+            var ranges: [NSRange] = []
+            var start = 0
+            while start < string.length {
+                try Task.checkCancellation()
+                var end = 0
+                string.getParagraphStart(nil, end: &end, contentsEnd: nil, for: NSRange(location: start, length: 0))
+                guard end > start else { throw PinkhaDocumentExportError.exportFailed }
+                ranges.append(NSRange(location: start, length: end - start))
+                start = end
+            }
+            self.ranges = ranges
+        }
+
+        private func setter(_ index: Int) throws -> CTFramesetter {
+            if let cached = setters[index] { return cached }
+            try Task.checkCancellation()
+            let paragraph = text.attributedSubstring(from: ranges[index])
+            guard let typesetter = CTTypesetterCreateWithAttributedStringAndOptions(paragraph, nil) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("CoreText could not safely lay out the complete native paragraph at UTF-16 offset \(ranges[index].location).")
+            }
+            let setter = CTFramesetterCreateWithTypesetter(typesetter)
+            setters[index] = setter
+            return setter
+        }
+
+        func makePage(from offset: Int, in box: CGRect) throws -> TextPage {
+            var frames: [(CTFrame, NSAttributedString)] = []
+            var cursor = offset
+            var top = box.minY
+            var low = 0, high = ranges.count
+            while low < high {
+                let middle = (low + high) / 2
+                if NSMaxRange(ranges[middle]) <= cursor { low = middle + 1 } else { high = middle }
+            }
+            var index = low
+            while index < ranges.count && top < box.maxY {
+                try Task.checkCancellation()
+                let range = ranges[index]
+                let paragraph = text.attributedSubstring(from: range)
+                let setter = try setter(index)
+                let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
+                let localStart = cursor - range.location
+                let frame = CTFramesetterCreateFrame(setter, CFRange(location: localStart, length: 0), CGPath(rect: path, transform: nil), nil)
+                let visible = CTFrameGetVisibleStringRange(frame)
+                guard visible.length > 0 else { break }
+                frames.append((frame, paragraph))
+                cursor += visible.length
+                if cursor < NSMaxRange(range) { break }
+                let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: localStart, length: visible.length), nil,
+                    CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
+                let lines = CTFrameGetLines(frame) as! [CTLine]
+                var origins = [CGPoint](repeating: .zero, count: lines.count)
+                CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+                var textHeight: CGFloat = 0
+                if let last = lines.last, let origin = origins.last {
+                    var descent: CGFloat = 0
+                    _ = CTLineGetTypographicBounds(last, nil, &descent, nil)
+                    textHeight = remaining.height - origin.y + descent
+                }
+                let used = ceil(max(size.height, textHeight + paragraphSpacing))
+                guard used.isFinite && used > 0 else { throw PinkhaDocumentExportError.exportFailed }
+                top += used
+                index += 1
+            }
+            return TextPage(frames: frames, range: CFRange(location: offset, length: cursor - offset))
+        }
+
+        func height(width: CGFloat) throws -> CGFloat {
+            var height: CGFloat = 0
+            for index in ranges.indices {
+                try Task.checkCancellation()
+                let size = CTFramesetterSuggestFrameSizeWithConstraints(try setter(index), CFRange(location: 0, length: 0), nil,
+                    CGSize(width: width, height: .greatestFiniteMagnitude), nil)
+                guard size.height.isFinite else { throw PinkhaDocumentExportError.exportFailed }
+                height += ceil(size.height + paragraphSpacing)
+            }
+            return height
+        }
+    }
+
+    private struct PendingNotes { let layout: ParagraphLayout; let offset: Int }
+    private typealias TaggedLineRenderer = (CTLine, String) throws -> Void
 
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
@@ -48,10 +177,12 @@ public enum PinkhaPDFExport {
                     shift += String(entry.number).utf16.count
                 }
                 for entry in matching.reversed() {
-                    let marker = NSAttributedString(string: String(entry.number), attributes: [
-                        fontKey: font(size: 8), .baselineOffset: 5,
-                        colorKey: CGColor(gray: 0, alpha: 1)
-                    ])
+                    let position = prefix + entry.referenceUTF16Offset
+                    var attributes = text.attributes(at: min(position, text.length - 1), effectiveRange: nil)
+                    attributes[fontKey] = font(size: 8)
+                    attributes[.baselineOffset] = 5
+                    attributes[.link] = nil
+                    let marker = NSAttributedString(string: String(entry.number), attributes: attributes)
                     text.insert(marker, at: prefix + entry.referenceUTF16Offset)
                 }
                 body.append(text)
@@ -77,31 +208,32 @@ public enum PinkhaPDFExport {
             guard let context = CGContext(consumer: consumer, mediaBox: &mediaBox, metadata as CFDictionary) else {
                 throw PinkhaDocumentExportError.exportFailed
             }
-            let framesetter = CTFramesetterCreateWithAttributedString(body)
+            let taggedLine = try lineRenderer(in: context)
+            let layout = try ParagraphLayout(body, pageHeight: page.height, paragraphSpacing: 8)
             var offset = 0
-            var pendingNotes: NSAttributedString?
+            var pendingNotes: PendingNotes?
             var pageNumber = 0
-            while offset < body.length || (pendingNotes?.length ?? 0) > 0 {
+            while offset < body.length || pendingNotes != nil {
                 try Task.checkCancellation()
                 pageNumber += 1
                 context.beginPDFPage(nil)
-                if let pending = pendingNotes, pending.length > 0 {
-                    let frame = makeFrame(pending, range: CFRange(location: 0, length: 0), box: content)
-                    let consumed = CTFrameGetVisibleStringRange(frame).length
+                if let pending = pendingNotes {
+                    let frame = try pending.layout.makePage(from: pending.offset, in: content)
+                    let consumed = frame.range.length
                     guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(frame, text: pending, in: context)
-                    pendingNotes = consumed < pending.length ? pending.attributedSubstring(from: NSRange(location: consumed, length: pending.length - consumed)) : nil
+                    try draw(frame, in: context, taggedLine: taggedLine)
+                    let next = pending.offset + consumed
+                    pendingNotes = next < pending.layout.text.length ? PendingNotes(layout: pending.layout, offset: next) : nil
                 } else {
-                    let initial = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: content)
-                    let initialRange = CTFrameGetVisibleStringRange(initial)
-                    let candidateNotes = noteText(in: initialRange)
-                    let reserve = candidateNotes.length == 0 ? 0 : min(content.height * 0.45, height(candidateNotes, width: content.width) + 8)
+                    let initial = try layout.makePage(from: offset, in: content)
+                    let candidateNotes = noteText(in: initial.range)
+                    let reserve = candidateNotes.length == 0 ? 0 : min(content.height * 0.45, try ParagraphLayout(candidateNotes, pageHeight: page.height, paragraphSpacing: 5).height(width: content.width) + 8)
                     let bodyBox = CGRect(x: content.minX, y: content.minY, width: content.width,
                                          height: content.height - (reserve > 0 ? reserve + 18 : 0))
-                    let bodyFrame = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: bodyBox)
-                    let visible = CTFrameGetVisibleStringRange(bodyFrame)
+                    let bodyFrame = try layout.makePage(from: offset, in: bodyBox)
+                    let visible = bodyFrame.range
                     guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(bodyFrame, text: body, in: context)
+                    try draw(bodyFrame, in: context, taggedLine: taggedLine)
                     let actualNotes = noteText(in: visible)
                     if actualNotes.length > 0 {
                         let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
@@ -113,12 +245,13 @@ public enum PinkhaPDFExport {
                         context.addLine(to: CGPoint(x: content.maxX, y: page.height - noteBox.minY + 6))
                         context.strokePath()
                         context.restoreGState()
-                        let noteFrame = makeFrame(actualNotes, range: CFRange(location: 0, length: 0), box: noteBox)
-                        let consumed = CTFrameGetVisibleStringRange(noteFrame).length
+                        let noteLayout = try ParagraphLayout(actualNotes, pageHeight: page.height, paragraphSpacing: 5)
+                        let noteFrame = try noteLayout.makePage(from: 0, in: noteBox)
+                        let consumed = noteFrame.range.length
                         guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                        draw(noteFrame, text: actualNotes, in: context)
+                        try draw(noteFrame, in: context, taggedLine: taggedLine)
                         if consumed < actualNotes.length {
-                            pendingNotes = actualNotes.attributedSubstring(from: NSRange(location: consumed, length: actualNotes.length - consumed))
+                            pendingNotes = PendingNotes(layout: noteLayout, offset: consumed)
                         }
                     }
                     offset += visible.length
@@ -151,7 +284,6 @@ public enum PinkhaPDFExport {
             }
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
             let paragraph = paragraphStyle(rtl: rtl, alignment: block.alignment, footnote: footnote, quote: block.style == .quote)
-            let directions = [NSNumber(value: rtl ? CTWritingDirection.rightToLeft.rawValue : CTWritingDirection.leftToRight.rawValue)]
             let prefix = listPrefix(block.style)
             let baseStyles: PinkhaAuthoringInlineStyle
             switch block.style {
@@ -161,7 +293,7 @@ public enum PinkhaPDFExport {
             default: baseStyles = []
             }
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
-                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph, writingDirectionKey: directions,
+                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph,
                 colorKey: CGColor(gray: 0, alpha: 1)
             ])
             var boundaries = Set([0, block.text.text.utf16.count])
@@ -181,9 +313,9 @@ public enum PinkhaPDFExport {
             }
             if !block.citations.isEmpty {
                 let citations = block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ")
-                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph, writingDirectionKey: directions]))
+                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
             }
-            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph, writingDirectionKey: directions]))
+            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
             return text
         }
 
@@ -224,22 +356,35 @@ public enum PinkhaPDFExport {
             }
         }
 
-        func makeFrame(_ text: NSAttributedString, range: CFRange, box: CGRect) -> CTFrame {
-            makeFrame(CTFramesetterCreateWithAttributedString(text), range: range, box: box)
+        func lineRenderer(in context: CGContext) throws -> TaggedLineRenderer {
+            #if compiler(>=6.4) && (os(iOS) || os(macOS))
+            if #available(iOS 27.0, macOS 27.0, *) {
+                let document = CGPDFStructureElement(tagType: .document, attributes: .init(
+                    title: snapshot.title, language: .init(identifier: snapshot.localeIdentifier)))
+                guard context.addStructureTreeRootChild(document) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                return { line, actual in
+                    let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
+                    guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
+                    CTLineDraw(line, context)
+                    context.endMarkedContentSequence()
+                    guard element.addMarkedContentItem(content) == 0,
+                          document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                }
+            }
+            #endif
+            return { line, actual in
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                CTLineDraw(line, context)
+                CGPDFContextEndTag(context)
+            }
         }
 
-        func makeFrame(_ framesetter: CTFramesetter, range: CFRange, box: CGRect) -> CTFrame {
-            let rect = CGRect(x: box.minX, y: page.height - box.maxY, width: box.width, height: box.height)
-            return CTFramesetterCreateFrame(framesetter, range, CGPath(rect: rect, transform: nil), nil)
+        func draw(_ page: TextPage, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+            for (frame, text) in page.frames { try draw(frame, text: text, in: context, taggedLine: taggedLine) }
         }
 
-        func height(_ text: NSAttributedString, width: CGFloat) -> CGFloat {
-            let setter = CTFramesetterCreateWithAttributedString(text)
-            return ceil(CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: 0, length: 0), nil,
-                                                                    CGSize(width: width, height: .greatestFiniteMagnitude), nil).height)
-        }
-
-        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext) {
+        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
             context.saveGState()
             context.textMatrix = .identity
             let lines = CTFrameGetLines(frame) as! [CTLine]
@@ -253,11 +398,9 @@ public enum PinkhaPDFExport {
                 // combining marks, for selection and accessible extraction.
                 let range = CTLineGetStringRange(line)
                 let actual = logicalText.substring(with: NSRange(location: range.location, length: range.length))
-                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
-                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
-                context.textPosition = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
-                CTLineDraw(line, context)
-                CGPDFContextEndTag(context)
+                let origin = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+                context.textPosition = origin
+                try taggedLine(line, actual)
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
@@ -297,10 +440,11 @@ public enum PinkhaPDFExport {
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
     private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
-    private static let writingDirectionKey = NSAttributedString.Key(kCTWritingDirectionAttributeName as String)
 
     private static func font(size: CGFloat, styles: PinkhaAuthoringInlineStyle = []) -> CTFont {
-        let base = CTFontCreateWithName((styles.contains(.code) ? "Menlo" : "Arial") as CFString, size, nil)
+        // Helvetica's native Hebrew fallback preserves pointed-word geometry
+        // and selectable Unicode; Arial introduces gaps within pointed words.
+        let base = CTFontCreateWithName((styles.contains(.code) ? "Menlo" : "Helvetica") as CFString, size, nil)
         var traits: CTFontSymbolicTraits = []
         if styles.contains(.bold) { traits.insert(.boldTrait) }
         if styles.contains(.italic) { traits.insert(.italicTrait) }

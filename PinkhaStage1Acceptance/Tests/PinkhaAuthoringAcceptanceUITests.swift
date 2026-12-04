@@ -97,6 +97,48 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try requireBody(anchorID, text: anchorText, hittable: true)
     }
 
+    func testReferenceRecognitionDisplaysOnlySelectionAndCancelsConsent() throws {
+        try launchSourceDocument()
+        let privateText = "Unpublished native draft " + UUID().uuidString
+        let privateID = try createBody(privateText)
+        let excerptText = "Genesis"
+        let excerptID = try createBody(excerptText)
+        body(excerptID).doubleTap()
+        // Use the original UITextView selection gesture; do not inject a range.
+        try openTool("references")
+        let excerpt = app.staticTexts.matching(NSPredicate(format: "label == %@", excerptText)).firstMatch
+        try require(excerpt.waitForExistence(timeout: 30) && excerpt.isHittable,
+                    "The References sheet did not display the actual selected word")
+        let privateLabels = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", privateText))
+        try require(privateLabels.allElementsBoundByIndex.allSatisfy { !$0.isHittable },
+                    "A neighboring unpublished paragraph leaked into the selected excerpt display")
+        try tap("pinkha.recognition.discover")
+        let consent = app.staticTexts["Send the selected excerpt to Sefaria?"]
+        let send = app.buttons["Send this excerpt"]
+        try require(consent.waitForExistence(timeout: 20) && send.waitForExistence(timeout: 20)
+                    && send.isHittable && send.isEnabled,
+                    "Recognition did not require the original explicit external-service consent")
+        attachEvidence("authoring-recognition-excerpt-consent")
+        try tapLabel("Cancel")
+        try require(send.waitForNonExistence(timeout: 20), "The original consent dialog did not cancel")
+        let candidates = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "pinkha.recognition.candidate."
+        ))
+        try require(candidates.count == 0, "Cancelling consent must not display a recognized candidate")
+        try require(app.buttons["pinkha.recognition.discover"].isEnabled,
+                    "Cancelling consent left the original recognition control busy")
+        attachEvidence("authoring-recognition-cancelled")
+        try closeTool(title: "References")
+        try requireBody(privateID, text: privateText)
+        try requireBody(excerptID, text: excerptText)
+        try launchSourceDocument()
+        try requireBody(privateID, text: privateText)
+        try requireBody(excerptID, text: excerptText)
+        attachEvidence("authoring-recognition-cancelled-cold-reopen")
+        // This proves the real selection/consent/cancel UI and original block persistence.
+        // Live API traffic, candidate confirmation and native link receipts are separate gates.
+    }
+
     func testFootnoteNavigationAndNativeUndo() throws {
         try launchSourceDocument()
         let anchorText = "Footnote reference " + UUID().uuidString

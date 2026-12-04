@@ -22,8 +22,11 @@ public enum TorahAssociationDisplayFormatter {
 
     public static func label(for item: TorahAssociationItem, locale: Locale,
                              style: TorahReferenceFormatStyle, customLabel: String? = nil) -> String {
-        if let label = nonempty(customLabel) ?? nonempty(item.customMetadata?[customLabelKey]) { return label }
         let fallback = item.canonicalKey.isEmpty ? item.externalID : item.canonicalKey
+        // An explicit canonical export is an identity label, even when the
+        // native association has a user-defined display title.
+        if style == .canonical { return fallback }
+        if let label = nonempty(customLabel) ?? nonempty(item.customMetadata?[customLabelKey]) { return label }
         switch style {
         case .canonical:
             return fallback

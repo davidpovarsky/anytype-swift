@@ -13,6 +13,7 @@ final class EditorPageController: UIViewController {
     let bottomNavigationManager: any EditorBottomNavigationManagerProtocol
     private(set) lazy var dataSource = makeCollectionViewDataSource()
     private(set) weak var firstResponderView: UIView?
+    weak var pinkhaAuthoringHost: PinkhaAuthoringNativeHostModel?
     private weak var pinkhaHanlinRouteOwner: SpaceHubCoordinatorViewModel?
     // A later Chat or a detached/rebound editor cannot complete an earlier native return.
     var pinkhaHanlinPresentationID: UUID?

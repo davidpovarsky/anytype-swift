@@ -1,0 +1,46 @@
+{
+  "schema": "pinkha-final02-authoring-host-retention-operations-v1",
+  "baseCommit": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+  "expectedExistingRows": 162,
+  "operation": "update-two-existing-rows-only",
+  "operations": [
+    {
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift"
+      },
+      "expectedReplacementBlob": "9efd2f80d55832889bdc9e09c8b44368dba183e5",
+      "setReplacementBlob": "f0d0f93f82e0c46be9979ab73e7448100e4f8a79",
+      "preserveFields": [
+        "baselineBlob",
+        "inheritedSourceCommit",
+        "inheritedSourceBlob",
+        "sharedSources"
+      ],
+      "appendReason": " FINAL02 native authoring host seam: add only a weak presentation-state reference to the downstream SwiftUI host; original controller, document, focus, MiniApps, Hanlin and navigation ownership remain unchanged.",
+      "appendValidation": [
+        "Exact c2ab7fbb preimage and protected-baseline provenance retained. One weak-property insertion / one container wrapper is the entire source delta. Source-only dependency on FINAL04 PinkhaAuthoringNativeHost implementation; full App/typecheck/native/UI acceptance remains NOT_RUN.",
+        "Clean three-way against 4cf10365 preserves current PRO02 provider and onNativeEditorChange callbacks. Two inverse three-way merges restore every byte of both parents; see docs/validation/20261203-final02-authoring-host-hooks/source-merge-proof.json. This verifies source retention, not upstream provider qualification."
+      ]
+    },
+    {
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift"
+      },
+      "expectedReplacementBlob": "6240f3c7895dcfd94c298f841b0876ea4f4b7932",
+      "setReplacementBlob": "edbb76d0cbeb04af0a41f3ca5f9632a6d01988e8",
+      "preserveFields": [
+        "baselineBlob",
+        "inheritedSourceCommit",
+        "inheritedSourceBlob",
+        "sharedSources"
+      ],
+      "appendReason": " FINAL02 native authoring host seam: wrap the same existing EditorSwiftUIViewContainer with the downstream PinkhaAuthoringNativeHost; retain the original StateObject/factory, controller identity and all existing view modifiers/lifecycle callbacks.",
+      "appendValidation": [
+        "Exact c2ab7fbb preimage and protected-baseline provenance retained. One weak-property insertion / one container wrapper is the entire source delta. Source-only dependency on FINAL04 PinkhaAuthoringNativeHost implementation; full App/typecheck/native/UI acceptance remains NOT_RUN.",
+        "Clean three-way against 4cf10365 preserves current PRO02 provider and onNativeEditorChange callbacks. Two inverse three-way merges restore every byte of both parents; see docs/validation/20261203-final02-authoring-host-hooks/source-merge-proof.json. This verifies source retention, not upstream provider qualification."
+      ]
+    }
+  ]
+}

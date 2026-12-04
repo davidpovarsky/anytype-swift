@@ -140,7 +140,9 @@ final class PinkhaResearchWorkspaceModel {
         defer { if relatedGeneration == generation { relatedIsLoading = false } }
         do {
             let snapshot = try await readNative { [inspectorRepository] in
-                try await inspectorRepository.relatedDocuments(for: source.selection, forceRefresh: force)
+                // T5 queries the original canonical relation; it does not fetch an edition's text.
+                try await inspectorRepository.relatedDocuments(
+                    for: TorahAssociationInspectorSelection.resolve(source.association), forceRefresh: force)
             }
             try Task.checkCancellation()
             guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
@@ -154,6 +156,14 @@ final class PinkhaResearchWorkspaceModel {
             guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
             relatedError = error
         }
+    }
+
+    func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
+        do {
+            let selection = try source.selection
+            if related { openRelated(selection) }
+            else { openSource(selection) }
+        } catch { self.error = error }
     }
 
     func collect(_ item: TorahAssociationItem) async {
@@ -176,7 +186,7 @@ final class PinkhaResearchWorkspaceModel {
                 labelEn: transfer.canonicalRef, createdAt: transfer.retrievedAt)
             _ = try await self.repository.collect(PinkhaCollectedSource(
                 association: item, excerpt: permitsExcerptRetention ? transfer : nil,
-                permitsExcerptRetention: permitsExcerptRetention))
+                permitsExcerptRetention: permitsExcerptRetention, sourceContext: transfer.sourceContext))
         }
     }
 
@@ -193,6 +203,7 @@ final class PinkhaResearchWorkspaceModel {
                 && stored.text.utf8.elementsEqual(transfer.text.utf8)
                 && Data((stored.versionTitle ?? "").utf8) == Data((transfer.versionTitle ?? "").utf8)
                 && Data((stored.license ?? "").utf8) == Data((transfer.license ?? "").utf8)
+                && stored.sourceContext == transfer.sourceContext
         }
     }
 
@@ -202,12 +213,13 @@ final class PinkhaResearchWorkspaceModel {
               let retainedAt = item.createdAt ?? item.updatedAt else {
             return nil
         }
+        guard let selection = try? TorahAssociationInspectorSelection.resolve(item) else { return nil }
         func value(_ key: String) -> String? { metadata[key].flatMap { $0.isEmpty ? nil : $0 } }
         return TorahSourceTransfer(providerID: item.providerID, canonicalRef: item.canonicalKey,
             hebrewRef: item.labelHe.isEmpty ? nil : item.labelHe, sectionRef: value("sectionRef"),
             text: text, versionTitle: value("versionTitle"), license: value("license"),
             direction: value("direction"), rawProviderPayload: item.providerPayload ?? "{}",
-            retrievedAt: retainedAt)
+            retrievedAt: retainedAt, sourceContext: selection.expectedSource ?? selection.sourceContext)
     }
 
     func remove(_ source: PinkhaCollectedSource) async {
@@ -247,8 +259,10 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func quote(_ source: PinkhaCollectedSource) async {
-        guard let excerpt = source.excerpt else { return }
-        await mutate(requiredPermissions: [.editRelationValues]) { try await self.insertSource(excerpt) }
+        guard source.excerpt != nil else { return }
+        await mutate(requiredPermissions: [.editRelationValues]) {
+            try await self.insertSource(source.transferForInsertion())
+        }
     }
 
     private func mutate(requiredPermissions: Set<EditorDocumentWritePermission> = [],
