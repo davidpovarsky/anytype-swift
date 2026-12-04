@@ -16,13 +16,36 @@ The actual Object.Search error contract contains only null, unknownError and bad
 
 This change does not infer transient permission from these errors or from cancellation. Every failed or cancelled native refresh clears previous rows. It does not claim offline result retention after a failed native read, and adds no error-string classification or permission decision.
 
-## Verification status
+## Verification
 
-Implementation is prepared. The five new methods in `PinkhaResearchRelatedLoadStateTests` and exact App grammar parses are **NOT_RUN** at this source checkpoint.
+Implementation source: `ddad391227edd9587f00795c13f37afba34cc0ae`.
 
-The new tests cover preserved original snapshot/coverage while loading, byte-distinct identities and changed selection with a stable UUID, same-source invalidation with late completion, failure/cancellation clearing, and exact current-Space/resolved-selection acceptance.
+On 2026-12-04 at 17:44:55 UTC, the original full PinkhaKit package completed **five new selected methods with zero failures** using Apple Swift 6.4.2 on arm64 macOS. The package build took 43.06 seconds; selected XCTest execution took 0.003 seconds. Previously accepted suites were not selected again.
 
-Original package tests will be run in an isolated native graph. App grammar, package execution and mounted App acceptance will be reported separately. No native-owner replacement or fake T5 service is used. Original repository authority, full App, VoiceOver, physical devices, SDK and release acceptance remain open.
+| New method | Result |
+| --- | --- |
+| `testSameSourceRefreshKeepsOriginalRecordsAndCoverageUntilCompletion` | PASS |
+| `testByteDistinctNativeIdentitiesAndChangedSelectionNeverSharePreviousRows` | PASS |
+| `testAccessInvalidationRetiresInFlightResultsAndCannotEraseANewRead` | PASS |
+| `testEveryFailedOrCancelledReadDiscardsPreviousRowsWithoutAssumingPermission` | PASS |
+| `testExactSpaceAndResolvedIdentityAreRequiredEvenForEmptyResults` | PASS |
+
+The original TorahInspectorCore dependency remained clean at `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`. All **208 actual input files** had identical hashes before and after execution; the consumer source tree also remained clean.
+
+The two exact App files separately passed `swiftc -frontend -parse` with exit code 0. These grammar checks are not App typechecking or mounted UI acceptance. The tests exercise the genuinely used transient presentation state, not a replacement native owner, authority service or SDK.
+
+| Evidence | SHA256 |
+| --- | --- |
+| Native receipt | `b17054f9db02074ba7d65d68c6c51c656a565bae5adf615b2d70bab1fb2fdc73` |
+| Input manifest | `bba6e95f9880a628b676912dd339d8cb8f301b0d1c354dfc6a6c2e26b6ccc21c` |
+| Native log | `f97b4737c9fd19976710145ba84d6abf83767e9dae31841cccda977a86cab527` |
+| Separate App grammar receipt | `18be26c2ffb5ffe6c8d67475d7ef9217d6290ff799e82f519d6709a7a0ea7c1a` |
+| Private evidence bundle (14278 bytes; 7 members) | `e6d85af2b66aa6413f606ce9a6e98eb84c86e302e4a6cf0a3523a65e1ccf721b` |
+| Bundle manifest | `fc1214dd62619e31318d66aed626eaa613114fcbfd0a670c00d916185e9710b6` |
+
+The private bundle and all members were independently read and hash-verified on both authorized development hosts at 17:46:24 UTC. Raw private logs are retained outside the public repository. Encrypted archive upload is not claimed by this receipt.
+
+Original repository authority, full App typechecking, mounted loading/error/retry UI, VoiceOver, physical devices, SDK and release acceptance remain open. No entire-project completion or release follows from this component qualification.
 
 ## Source SHA256
 
