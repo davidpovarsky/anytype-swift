@@ -18,6 +18,12 @@ struct PinkhaSourceComparisonView: View {
     @State private var navigationError: Error?
     @State private var leftRetryGeneration = 0
     @State private var rightRetryGeneration = 0
+    @State private var choosingPane: ChoosingPane?
+
+    private enum ChoosingPane: String, Identifiable {
+        case first, second
+        var id: String { rawValue }
+    }
 
     init(sources: [PinkhaCollectedSource], repository: TorahInspectorRepository,
          openSource: @escaping (TorahInspectorSelection) -> Void) {
@@ -52,9 +58,8 @@ struct PinkhaSourceComparisonView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 HStack {
-                    sourcePicker(selection: $leftID, label: tr("מקור ראשון", "First source"))
-                    Spacer()
-                    sourcePicker(selection: $rightID, label: tr("מקור שני", "Second source"))
+                    sourcePicker(source: left, pane: .first, label: tr("מקור ראשון", "First source"))
+                    sourcePicker(source: right, pane: .second, label: tr("מקור שני", "Second source"))
                 }
                 .padding()
                 if let navigationError {
@@ -117,18 +122,45 @@ struct PinkhaSourceComparisonView: View {
                 if synchronizesScroll, let id, leftDocument?.segments.contains(where: { $0.id == id }) == true,
                    leftVisibleSegment != id { leftVisibleSegment = id }
             }
+            .sheet(item: $choosingPane) { pane in
+                PinkhaSourceComparisonChoiceView(sources: sources,
+                    selection: pane == .first ? $leftID : $rightID,
+                    title: pane == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source"))
+            }
             .accessibilityIdentifier("pinkha-source-comparison")
         }
     }
 
-    private func sourcePicker(selection: Binding<UUID?>, label: String) -> some View {
-        Picker(label, selection: selection) {
-            ForEach(sources) { source in
-                Text(source.title(prefersHebrew: he)).tag(Optional(source.id))
+    private func sourcePicker(source: PinkhaCollectedSource?, pane: ChoosingPane, label: String) -> some View {
+        let choice = source.map { PinkhaSourceComparisonChoice(source: $0, locale: locale) }
+        return Button {
+            choosingPane = pane
+        } label: {
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    AnytypeText(label, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                    AnytypeText(choice?.referenceTitle ?? tr("בחר מקור", "Choose a source"), style: .bodyRegular)
+                    if let choice {
+                        AnytypeText(choice.versionTitle
+                            ?? tr("שם המהדורה אינו זמין", "Edition title unavailable"),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption)
+                    .accessibilityHidden(true)
             }
+            .foregroundStyle(Color.Text.primary)
         }
-        .pickerStyle(.menu)
+        .buttonStyle(.plain)
         .accessibilityLabel(label)
+        .accessibilityValue(choice.map {
+            [$0.referenceTitle, $0.versionTitle ?? tr("שם המהדורה אינו זמין", "Edition title unavailable"),
+             $0.providerID].joined(separator: ", ")
+        } ?? "")
+        .accessibilityIdentifier("pinkha-comparison-\(pane.rawValue)-choose")
     }
 
     @ViewBuilder

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "createdAtUTC": "2026-12-04T16:19:39Z",
+  "sourceBase": "1952da1373d15b33006c2b55eef3cc1a3eb10e75",
+  "isolatedBranch": "codex/chatgpt-wave15-pro02-export-indentation-20261204",
+  "integration": "NOT_INTAKEN; requires the coordinated DOCX leaf and real native qualification",
+  "upstreamDevelopObserved": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "sourceFiles": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 6844,
+      "sha256": "8d1e75b05817a5776046c49d757056d08b50e4c59b8d6fe6a1c2138c217c6449"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "bytes": 27720,
+      "sha256": "0c8506b4c1a2fe29b417b287f1fe274ab1ce79fd17bf65fd41feb22e7f34491a"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "bytes": 34656,
+      "sha256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "bytes": 65983,
+      "sha256": "cfed2261d4dfc41d60664da8ee109c154147cd449ffc93138c45824338c90cb9"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaExportIndentationTests.swift",
+      "bytes": 3060,
+      "sha256": "ad0b5f6b15229d5c6a65e232a7d15102ae561343c3a9327a17b8dc83ecc52ce9"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeIndentationExportTests.swift",
+      "bytes": 5003,
+      "sha256": "88d734f23478b7a9c128de00f7377e6451f3ea0d8ca6c40777c31d7388e70d0f"
+    }
+  ],
+  "pairedDOCX": {
+    "owner": "parent root agent",
+    "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "a9252263a03cb3921f35e6916796282d0532e8251b25307cede825af5428b9cb",
+    "includedInThisLeaf": false
+  },
+  "nativeStaging": {
+    "status": "NOT_RUN",
+    "archiveFile": "indentation-original-component-baseline-20261204.tar.gz",
+    "bytes": 293439,
+    "sha256": "9955ef093f4e71feb92bd5bdbaa6dfbc5e568cc9ad1e5ce2d4edbf42b34b5c84",
+    "regularMembers": 94,
+    "inputCount": 89,
+    "donorInputCount": 88,
+    "donorSHA256": "1e142771172685f5fdd6aa195ca2f23c369721f509393016122d6ba0497dc5da",
+    "manifestSHA256": "b9a50584460d0c32c7dabd8d16487fb622baed658d09cbf1e60ec7e3e2cffead",
+    "receiptSHA256": "434c3e5f4d2fadedb95ff853aa4d733c194269b5de564056832f5dd53b205aa5",
+    "baselinePDFSHA256": "3d63b411328cc1c55883252c82f05ac730d5e90ed4a5d5093d610bd1312cd5f1",
+    "candidatePDFSHA256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08"
+  },
+  "validation": {
+    "gitDiffCheck": {
+      "exitCode": 0
+    },
+    "independentSourceReview": "No source-level blocker in the model, native mapper, paired DOCX implementation or paired DOCX tests; this is not native acceptance.",
+    "rendererSection": {
+      "startAnchor": "        func lineRenderer",
+      "endAnchor": "        func listPrefix",
+      "bytes": 6472,
+      "baselineEqualsCandidate": true,
+      "sha256": "a121b3bb6429fe9af306decd6b624856d9bafb909134ad27a34d581c8b5fc027"
+    },
+    "swiftSyntax": {
+      "status": "NOT_RUN"
+    },
+    "focusedOriginalComponentTests": {
+      "status": "NOT_RUN",
+      "methodsPrepared": 5,
+      "filter": "PinkhaExportIndentationTests|PinkhaAuthoringExportTests/testPDFNativeIndentation"
+    },
+    "appNativeProjectionTests": {
+      "status": "NOT_RUN",
+      "methodsPrepared": 2
+    },
+    "reason": "Native hosts returned Resource temporarily unavailable before process execution. No new indentation compiler, parser or test process was launched."
+  },
+  "openGates": [
+    "Native baseline and candidate runs on the original component graph",
+    "Real PDFKit geometry, selection, pagination, links and structure results",
+    "Native application projection fixtures",
+    "Coordinated DOCX qualification and intake",
+    "Full application and device acceptance",
+    "Existing mixed Hebrew/Latin/numeric continuation-copy gate remains open"
+  ]
+}

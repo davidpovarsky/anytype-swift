@@ -261,6 +261,14 @@ enum PinkhaNativeExportSnapshot {
             container.add(info)
         }
         _ = IndentationBuilder.build(container: container, id: scope.objectID)
+        // The complete native tree above is unique, cycle-checked and bounded
+        // to 255 ancestors before the original layout's recursive walk.
+        // Use every content block so closed toggles still export their body.
+        let nativeInfos = try ordered.map { block in
+            guard let info = container.get(id: block.id) else { throw Failure.invalidStructure }
+            return info
+        }
+        let indentations = exportIndentations(in: nativeInfos)
 
         var restrictions: [String] = []
         func requireExportSupport(_ element: String) throws {
@@ -293,6 +301,7 @@ enum PinkhaNativeExportSnapshot {
             }
             let values = citations[block.id] ?? []
             let children = visibleChildren[block.id] ?? []
+            let indentation = indentations[block.id] ?? (level: 0, points: 0)
             switch content {
             case .text(let text):
                 if !text.color.isEmpty || !block.backgroundColor.isEmpty {
@@ -306,14 +315,17 @@ enum PinkhaNativeExportSnapshot {
                     style: try style(text, info: info, requireExportSupport: requireExportSupport),
                     inlineStyles: spans, children: children,
                     direction: presentation.direction, alignment: presentation.alignment,
+                    indentationLevel: indentation.level, indentationPoints: indentation.points,
                     footnoteAnchor: try noteAnchor(block, scope: scope), citations: values)
             case .div:
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), style: .divider,
-                    children: children, footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
+                    children: children, indentationLevel: indentation.level, indentationPoints: indentation.points,
+                    footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
             case .link(let link):
                 if forNavigation {
                     try requireExportSupport(String(localized: "linked document requires an export snapshot"))
                     return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                        indentationLevel: indentation.level, indentationPoints: indentation.points,
                         footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
                 }
                 guard let target = links[link.targetBlockID] else { throw Failure.unavailableDocument }
@@ -323,15 +335,26 @@ enum PinkhaNativeExportSnapshot {
                     inlineStyles: [.init(range: NSRange(location: 0, length: target.title.utf16.count),
                                          link: target.url)], children: children,
                     direction: presentation.direction, alignment: presentation.alignment,
+                    indentationLevel: indentation.level, indentationPoints: indentation.points,
                     footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
             default:
                 // A source attached to native structural chrome remains visible
                 // at that exact position, without fabricating document text.
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                    indentationLevel: indentation.level, indentationPoints: indentation.points,
                     footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
             }
         }
         return (blocks, Array(Set(restrictions)).sorted())
+    }
+
+    /// Input is the complete, validated native tree after IndentationBuilder.
+    /// Match the original editor's content-only dictionary; a meta parent ends
+    /// its ancestry walk. Original padding stays authoritative, with no copied
+    /// constants or toggle-state read; text and numbering remain unchanged.
+    static func exportIndentations(in blocks: [BlockInformation]) -> [String: (level: Int, points: Double)] {
+        EditorCollectionFlowLayout.blockLayoutDetails(blockInfos: blocks.filter { $0.kind == .block })
+            .mapValues { (level: $0.indentations.count, points: Double($0.indentations.totalIndentation)) }
     }
 
     static func style(_ text: Anytype_Model_Block.Content.Text,

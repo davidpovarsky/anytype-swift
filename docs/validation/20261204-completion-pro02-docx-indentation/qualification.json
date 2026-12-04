@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "FIVE_ORIGINAL_NATIVE_DOCX_COMPONENT_METHODS_PASS",
+  "sourceBase": "1952da1373d15b33006c2b55eef3cc1a3eb10e75",
+  "source": {
+    "writer": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "a9252263a03cb3921f35e6916796282d0532e8251b25307cede825af5428b9cb"
+    },
+    "tests": {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXIndentationTests.swift",
+      "sha256": "db53c73847704f410b02994d2ccc093d3179d35acc4411d21775e02925a0a962"
+    },
+    "coordinatedModel": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "8d1e75b05817a5776046c49d757056d08b50e4c59b8d6fe6a1c2138c217c6449"
+    },
+    "coordinatedPDF": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "sha256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08"
+    }
+  },
+  "behavior": [
+    "Original native ancestor geometry is represented by logical leading Word paragraph indentation, with existing quote and list insets retained.",
+    "Numbered list contexts are tracked independently by native ancestor level; a parent sequence resumes after nested children, and explicit restarts/gaps remain distinct.",
+    "Footnote blocks use their own native root as geometry origin and retain a separate numbering context.",
+    "Unsupported Word list definition levels beyond 0...8 or indentation outside the actual page width are refused explicitly.",
+    "Existing rich text, links, checked controls, footnote references and provenance are preserved."
+  ],
+  "nativeQualification": {
+    "host": "Scaleway Mac 2",
+    "toolchain": "Xcode 27.2; Apple Swift 6.4.2; arm64 macOS 27",
+    "package": "Unchanged original retained authoring component package, original PinkhaNativeDocumentExporter and ZIPFoundation sources",
+    "packageSHA256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f",
+    "originalAdapterSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "originalDonorArchiveSHA256": "1e142771172685f5fdd6aa195ca2f23c369721f509393016122d6ba0497dc5da",
+    "inputCount": 89,
+    "inputFilesStableDuringEachRun": true,
+    "changedInputsBetweenRuns": [
+      "Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+    ],
+    "baseline": {
+      "writerSHA256": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864",
+      "methods": 5,
+      "failedMethods": 4,
+      "assertionFailures": 34,
+      "unexpectedFailures": 0,
+      "flatMethodPassed": true,
+      "logSHA256": "edb0fb5ad2630c834b8b9080aaf85871019afc6e68319cefd0050282d09fa5d3"
+    },
+    "candidate": {
+      "methods": 5,
+      "failures": 0,
+      "startedUTC": "2026-12-04T16:22:48.841411+00:00",
+      "finishedUTC": "2026-12-04T16:22:54.448314+00:00",
+      "logSHA256": "bc5493fa70908a815d6120e2bb0fe54b0bd61c60ce7076646e07d2ea5f792a2c"
+    },
+    "sameTestBytes": true,
+    "oldAcceptedSuitesSelected": false,
+    "privateAcceptanceSHA256": "ffb7dc4cef16f8929aa35fa7286d6436b37e346cb2bbc3f3cefc7b6043fe3515"
+  },
+  "artifactReadback": {
+    "actualDOCXFiles": 14,
+    "baseline": 8,
+    "candidate": 6,
+    "zipCRC": "PASS",
+    "allXMLPartsParse": "PASS",
+    "flatRTLAndLTR": {
+      "uncompressedPartsPerFile": 14,
+      "allUncompressedPartsByteEqual": true,
+      "zipContainerByteEqual": false
+    }
+  },
+  "custody": {
+    "closedArchiveSHA256": "eb2f22afd310698b152972937b9a298808df5575a8289f86311ecb92695b8fac",
+    "bytes": 317742,
+    "regularMembers": 125,
+    "payloadManifestSHA256": "d9ec64a1250db1616c69a8e9056cf60de1bf204c5ded41489b2f28739a2c86d3",
+    "gcpAndMacReadback": "VERIFIED",
+    "encryptedPutUTC": "2026-12-04T16:31:48.171139+00:00",
+    "independentRestoreUTC": "2026-12-04T16:32:47.926514+00:00",
+    "restoredPayloadHashesVerified": 124
+  },
+  "sourceReview": "Two independent reviewers checked original native ancestry and citation/footnote consumers; original inline text/provenance helpers are unchanged. Source review adds no new runtime citation combination claim.",
+  "notRun": [
+    "Whole App native snapshot mapping and original SDK consumer integration",
+    "Microsoft Word or Pages visual roundtrip",
+    "Mounted original iPhone/iPad UI, VoiceOver and keyboard journeys",
+    "Release/TestFlight gates"
+  ]
+}

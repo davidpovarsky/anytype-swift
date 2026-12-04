@@ -32,7 +32,8 @@ public enum PinkhaDOCXExport {
             try Task.checkCancellation()
             var paragraphs = ""
             for (index, block) in entry.bodyBlocks.enumerated() {
-                paragraphs += try writer.paragraph(block, isFootnote: true, noteMarker: index == 0)
+                paragraphs += try writer.paragraph(block, isFootnote: true, noteMarker: index == 0,
+                                                   indentationRoot: entry.bodyBlocks.first)
             }
             notes += "<w:footnote w:id=\"\(entry.number)\">\(paragraphs)</w:footnote>"
         }
@@ -95,11 +96,18 @@ public enum PinkhaDOCXExport {
         let snapshot: PinkhaDocumentExportSnapshot
         let footnotes: PinkhaFootnoteProjection
         var links: [String: String] = [:]
-        var numberedStarts: [Int] = []
+        var numberedStarts: [(level: Int, start: Int)] = []
+        var maximumListLevel = 0
         var checkboxCount = 0
-        var numberedSequence: (number: Int, id: Int)? = nil
+        var numberedSequences: [Int: (number: Int, id: Int)] = [:]
 
-        mutating func paragraph(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false, noteMarker: Bool = false) throws -> String {
+        mutating func paragraph(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false, noteMarker: Bool = false,
+                                indentationRoot: PinkhaAuthoringBlock? = nil) throws -> String {
+            let indentation = block.exportIndentation(relativeTo: indentationRoot)
+            if noteMarker { numberedSequences.removeAll(keepingCapacity: true) }
+            // A child list must not terminate its ancestor's editable sequence.
+            // Returning to a shallower block closes only the deeper contexts.
+            numberedSequences = numberedSequences.filter { $0.key <= indentation.level }
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
             var properties = ""
             var nextNumberedSequence: (number: Int, id: Int)? = nil
@@ -111,25 +119,28 @@ public enum PinkhaDOCXExport {
                 properties += "<w:pStyle w:val=\"Heading\(level)\"/><w:keepNext/><w:outlineLvl w:val=\"\(level - 1)\"/>"
             case .quote: properties += "<w:pStyle w:val=\"Quote\"/>"
             case .code: properties += "<w:pStyle w:val=\"Code\"/>"
-            case .bullet: properties += "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>"
+            case .bullet:
+                try registerListLevel(indentation.level)
+                properties += "<w:numPr><w:ilvl w:val=\"\(indentation.level)\"/><w:numId w:val=\"1\"/></w:numPr>"
             case .numbered(let start):
                 guard start > 0 else { throw PinkhaDocumentExportError.invalidSnapshot }
-                // Native ordinals describe the current items, not new lists.
-                // Only adjacent consecutive items share an editable instance;
-                // each real footnote starts its own independent sequence.
+                try registerListLevel(indentation.level)
+                // Native ordinals are retained. Consecutive items at this depth
+                // share an editable instance across deeper children; a real
+                // restart, same-depth interruption, or new footnote starts anew.
                 let id: Int
-                if !noteMarker, let previous = numberedSequence,
+                if let previous = numberedSequences[indentation.level],
                    previous.number < Int.max, start == previous.number + 1 {
                     id = previous.id
                 } else {
-                    numberedStarts.append(start)
+                    numberedStarts.append((indentation.level, start))
                     id = numberedStarts.count + 1
                 }
                 nextNumberedSequence = (start, id)
-                properties += "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"\(id)\"/></w:numPr>"
+                properties += "<w:numPr><w:ilvl w:val=\"\(indentation.level)\"/><w:numId w:val=\"\(id)\"/></w:numPr>"
             case .divider: properties += "<w:pBdr><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"6\" w:color=\"808080\"/></w:pBdr>"
             }
-            numberedSequence = nextNumberedSequence
+            numberedSequences[indentation.level] = nextNumberedSequence
             if isFootnote && !properties.contains("<w:pStyle") { properties = "<w:pStyle w:val=\"FootnoteText\"/>" + properties }
             let alignment: String
             switch block.alignment {
@@ -140,6 +151,7 @@ public enum PinkhaDOCXExport {
             case .justified: alignment = "both"
             }
             if rtl { properties += "<w:bidi/>" }
+            properties += try indentationProperties(indentation, style: block.style)
             properties += "<w:jc w:val=\"\(alignment)\"/>"
             var content = noteMarker ? "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space=\"preserve\"> </w:t></w:r>" : ""
             if case .checkbox(let checked) = block.style {
@@ -177,6 +189,45 @@ public enum PinkhaDOCXExport {
             return "<w:p><w:pPr>\(properties)</w:pPr>\(content)</w:p>"
         }
 
+        private mutating func registerListLevel(_ level: Int) throws {
+            // Word supports nine level definitions (MS-OI29500 2.1.280).
+            // A deeper native list must not become a flattened or unreadable file.
+            guard (0...8).contains(level) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("DOCX lists support at most nine nested levels")
+            }
+            maximumListLevel = max(maximumListLevel, level)
+        }
+
+        private func indentationProperties(_ indentation: (level: Int, points: Double),
+                                           style: PinkhaAuthoringBlockStyle) throws -> String {
+            // Flat documents keep their existing serialized paragraph properties.
+            guard indentation.level != 0 || indentation.points != 0 else { return "" }
+            let inset: Int
+            let trailing: Int
+            let hanging: String
+            switch style {
+            case .bullet, .numbered:
+                inset = 360; trailing = 0; hanging = " w:hanging=\"240\""
+            case .quote:
+                inset = 360; trailing = 360; hanging = ""
+            default:
+                inset = 0; trailing = 0; hanging = ""
+            }
+            let nativeTwips = (indentation.points * 20).rounded()
+            // Match the actual A4 section's width and margins above. Refuse an
+            // inset outside the text area before converting a Double to Int.
+            let contentWidth = 11906 - 1134 - 1134
+            guard nativeTwips.isFinite, nativeTwips >= 0,
+                  nativeTwips + Double(inset + trailing) < Double(contentWidth) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("DOCX indentation exceeds the page text area")
+            }
+            let leading = Int(nativeTwips) + inset
+            let end = trailing == 0 ? "" : " w:end=\"\(trailing)\""
+            // Logical edges keep Hebrew and English indentation independent of
+            // explicit paragraph alignment. Existing quote/list insets remain.
+            return "<w:ind w:start=\"\(leading)\"\(end)\(hanging)/>"
+        }
+
         /// Keep the checkbox's single-character control separate from the native
         /// text runs, hyperlinks and footnote anchors. Older readers retain the
         /// visible symbol when ignoring the Office 2010 extension.
@@ -210,12 +261,23 @@ public enum PinkhaDOCXExport {
             return "<w:r>\(properties.isEmpty ? "" : "<w:rPr>\(properties)</w:rPr>")\(pieces)</w:r>"
         }
 
+        private func levels(numbered: Bool) -> String {
+            (0...maximumListLevel).map { level in
+                let format = numbered ? "decimal" : "bullet"
+                let label = numbered ? "%\(level + 1)." : "•"
+                return "<w:lvl w:ilvl=\"\(level)\"><w:start w:val=\"1\"/>" +
+                    "<w:numFmt w:val=\"\(format)\"/><w:lvlText w:val=\"\(label)\"/>" +
+                    "<w:pPr><w:ind w:left=\"\(360 + level * 400)\" w:hanging=\"240\"/></w:pPr></w:lvl>"
+            }.joined()
+        }
+
         var numberingXML: String {
-            declaration + "<w:numbering xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
-            "<w:abstractNum w:abstractNumId=\"0\"><w:lvl w:ilvl=\"0\"><w:start w:val=\"1\"/><w:numFmt w:val=\"bullet\"/><w:lvlText w:val=\"•\"/><w:pPr><w:ind w:left=\"360\" w:hanging=\"240\"/></w:pPr></w:lvl></w:abstractNum>" +
-            "<w:abstractNum w:abstractNumId=\"1\"><w:lvl w:ilvl=\"0\"><w:start w:val=\"1\"/><w:numFmt w:val=\"decimal\"/><w:lvlText w:val=\"%1.\"/><w:pPr><w:ind w:left=\"360\" w:hanging=\"240\"/></w:pPr></w:lvl></w:abstractNum>" +
-            "<w:num w:numId=\"1\"><w:abstractNumId w:val=\"0\"/></w:num>" + numberedStarts.enumerated().map { index, start in
-                "<w:num w:numId=\"\(index + 2)\"><w:abstractNumId w:val=\"1\"/><w:lvlOverride w:ilvl=\"0\"><w:startOverride w:val=\"\(start)\"/></w:lvlOverride></w:num>"
+            let type = maximumListLevel == 0 ? "" : "<w:multiLevelType w:val=\"multilevel\"/>"
+            return declaration + "<w:numbering xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
+            "<w:abstractNum w:abstractNumId=\"0\">\(type)\(levels(numbered: false))</w:abstractNum>" +
+            "<w:abstractNum w:abstractNumId=\"1\">\(type)\(levels(numbered: true))</w:abstractNum>" +
+            "<w:num w:numId=\"1\"><w:abstractNumId w:val=\"0\"/></w:num>" + numberedStarts.enumerated().map { index, item in
+                "<w:num w:numId=\"\(index + 2)\"><w:abstractNumId w:val=\"1\"/><w:lvlOverride w:ilvl=\"\(item.level)\"><w:startOverride w:val=\"\(item.start)\"/></w:lvlOverride></w:num>"
             }.joined() + "</w:numbering>"
         }
     }
