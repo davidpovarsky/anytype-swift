@@ -7,20 +7,38 @@
     "Synthetic list and note labels retain their original default black; source note/table text retains its foreground"
   ],
   "coherentBase": "ccfb56ec3704304c0b0b6b0b849e73f89292e768",
+  "fixtureCorrection": {
+    "changes": [
+      "Three ordered table header cells [earlier,cell-left,cell-right] with unique earlier-column",
+      "Move the unchanged earlier block immediately after the table root so anchor fragments occupy consecutive indices1/2",
+      "Expected modern TH count2 to3"
+    ],
+    "patchSHA256": "b90846694354dea324cc32252acd461e0dd104d4179bee5b40f91cb0fe3b392b",
+    "productFixClaim": false,
+    "review": {
+      "exactTestSHA256": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb",
+      "reviewer": "original_ui",
+      "status": "CLEAR"
+    },
+    "unchanged": "All original source strings, IDs, marks, colors, ranges, other assertions, both Writers, projection, resolver and validation guards"
+  },
   "formatVersion": 1,
   "nativePlan": {
     "acceptedSuitesReplayed": false,
     "admission": "Exclusive team slot plus unchanged exact full-comm foreign compiler gate, >=20% memory and >=5GiB free disk; preserve every refusal",
-    "baselineManifestSHA256": "7c7831ac6841e2f205343ea2a1ca15a109608efbb596c1dbb29279a336772df1",
+    "baselineManifestSHA256": "0831e05bf625d9f1c2a1cfbab794872e36e8cf621e60d812f7e453f52739e4f8",
     "baselinePDFSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c",
-    "candidateManifestSHA256": "a56cfecfd2a4142c6c875c30911893fbd6fcb0764f5374ef70119a902e755ac6",
+    "candidateManifestSHA256": "0457e648026f947d1454039b7290341c1a4b9290f1191f3bd6eb6f326dcf4d35",
     "candidatePDFSHA256": "f7fd2c4313a6dbcb750cef490e506f79d58883d4a49eca1967008d0b3cd8f5c5",
     "colorlessFidelityMustBeComparedAfterExecution": true,
     "inputCountPerPhase": 96,
     "onlyPhaseSourceDifference": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
-    "runnerSHA256": "8cc58fcf0701d4e285319101477e227bf1618a9400a044bd3a40a7f909dc51d5",
-    "selectedNewMethods": 3,
-    "status": "STAGED_NOT_RUN"
+    "runnerSHA256": "941d24186ae5ed85b61552f33d2994fd89825842a0a3258cceda8d2654c56e17",
+    "selectedNewMethods": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "status": "CORRECTED_FIXTURE_STAGED_NOT_RUN"
   },
   "openGates": [
     "All three new PDF native methods and exact baseline/candidate no-color signature comparison",
@@ -39,18 +57,36 @@
     "unsupportedBackgroundRangeAndFormatRefusals": true
   },
   "primaryAPI": "https://developer.apple.com/documentation/coregraphics/cgcolor/init(srgbred:green:blue:alpha:)",
-  "recordedAtUTC": "2026-12-04T21:11:25.056762+00:00",
+  "recordedAtUTC": "2026-12-04T21:32:14.052761+00:00",
+  "retainedAttempts": [
+    {
+      "attempt": "r1-baseline",
+      "closedEvidenceSHA256": "70ab49838936beda74e1d81fe58fc314334c808035ab730d3f6a3f0677e3a59b",
+      "diagnosis": "Constructed fragments occupied original flat indices0 and2, separated by the empty table root at1. The unchanged original resolver correctly requires adjacent blocks; no valid-content production defect was established.",
+      "endUTC": "2026-12-04T21:22:24.485903+00:00",
+      "error": "unresolvedFootnotes before PDF generation",
+      "evidenceBytes": 351166,
+      "evidenceRegularMembers": 104,
+      "executedMethods": 1,
+      "failures": 1,
+      "inputsStable": 96,
+      "logSHA256": "3081826ec7ff930e6e34fa59c98107c02e056bdb7e1859a40089786e8f674ea9",
+      "sourceCommit": "6ac1467c6009e8303d6578f7e5551f8a4234cf48",
+      "testSHA256": "0c642d03d19a7ab26cd1d8c613caac96203b9278ff2d1f4de907b0484406cb90",
+      "unexpectedFailures": 1
+    }
+  ],
   "sharedIntakeAllowed": false,
   "source": {
     "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "f7fd2c4313a6dbcb750cef490e506f79d58883d4a49eca1967008d0b3cd8f5c5",
-    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0c642d03d19a7ab26cd1d8c613caac96203b9278ff2d1f4de907b0484406cb90"
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb"
   },
   "sourceCustody": {
-    "bothHostsReadBack": true,
-    "bundleSHA256": "541bf2cfd8d5d392b61317eeb5f6a0e7d3ed6b6a26dafa0eaaee435efd3197b6",
-    "bytes": 41801,
+    "correctedTestBothHostsReadBack": true,
+    "initialBundleIsHistorical": true,
+    "initialSourceBundleSHA256": "541bf2cfd8d5d392b61317eeb5f6a0e7d3ed6b6a26dafa0eaaee435efd3197b6",
     "privateEvidencePublished": false,
-    "regularMembers": 8
+    "stagingSHA256": "b4dad2d2b961bfb35381c35f08c17e42789fc813e38247b2f033d78e428b9bac"
   },
   "sourceParents": {
     "originalForegroundContract": "df88968212588238b5ed350b7de40a598183eb9a",
@@ -62,6 +98,6 @@
     "status": "CLEAR",
     "withdrawnConcern": "An initial abbreviated-diff inference assumed ascending marker insertion; complete-function review confirmed the retained reversed insertion loop. No bug reproduced and no source change was made for that withdrawn concern."
   },
-  "status": "SOURCE_REVIEW_CLEAR_NATIVE_NOT_RUN",
+  "status": "SOURCE_REVIEW_CLEAR_CORRECTED_NATIVE_PAIR_NOT_RUN",
   "task": "1221186048939955"
 }

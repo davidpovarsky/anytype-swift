@@ -129,7 +129,7 @@ final class PinkhaPDFTextColorExportTests: XCTestCase {
             if #available(macOS 27.0, iOS 27.0, *), !legacy {
                 XCTAssertEqual(roles.filter { $0 == "Table" }.count, 1)
                 XCTAssertEqual(roles.filter { $0 == "TR" }.count, 1)
-                XCTAssertEqual(roles.filter { $0 == "TH" }.count, 2)
+                XCTAssertEqual(roles.filter { $0 == "TH" }.count, 3)
             }
             #endif
             let logical = (tags["actualText"] as? [String] ?? []).joined()
@@ -175,12 +175,12 @@ final class PinkhaPDFTextColorExportTests: XCTestCase {
             .init(anchor: first, range: NSRange(location: 0, length: 6)),
             .init(anchor: second, range: NSRange(location: 7, length: 5))
         ])
-        let table = PinkhaAuthoringTable(columnIDs: ["physical-left", "physical-right"],
-            rows: [.init(id: "header", isHeader: true, cellBlockIDs: ["cell-left", "cell-right"])])
+        let table = PinkhaAuthoringTable(columnIDs: ["earlier-column", "physical-left", "physical-right"],
+            rows: [.init(id: "header", isHeader: true, cellBlockIDs: ["earlier", "cell-left", "cell-right"])])
         return snapshot([
-            .init(id: "earlier", text: earlier, direction: .leftToRight, textColor: colored ? red : nil),
             try .init(id: "table", text: .init(text: ""), children: table.materializedCellBlockIDs,
                       direction: .rightToLeft, table: table),
+            .init(id: "earlier", text: earlier, direction: .leftToRight, textColor: colored ? red : nil),
             .init(id: "cell-left", text: final, inlineStyles: [
                 .init(range: NSRange(location: 0, length: 2), styles: .bold, textColor: colored ? green : nil),
                 .init(range: NSRange(location: 2, length: 4), textColor: colored ? blue : nil),
