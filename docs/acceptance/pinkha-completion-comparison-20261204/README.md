@@ -102,8 +102,14 @@ All receipts, logs, before/after manifests and package readback are retained und
 
 reused-search-readback.json preserves the older original search evidence: two hits but only one actually opened edition. Its Ta'amei text SHA matches the new text. It does not establish the Miqra open or a replayable two-edition transfer. The older Maktabah-provider run is not relabeled as current Anytype-provider acceptance.
 
-Accepted R14/R18 controls, provider search/continuation, export tests and other existing suites were not replayed. No manual full CI or App build was dispatched.
+The focused native runs did not replay accepted R14/R18 controls, provider search/continuation, export tests or other old methods. The existing automatic full workflow subsequently ran its full gate as recorded below. No manual full CI or App build was dispatched.
 
 Broader IDEA09 remains open: physical two-pane interaction, scrolling, Hebrew/RTL layout, device acceptance, original native storage and full App gates remain with their owners. This is not T7 completion or acceptance of the legacy expanded-source path. Original PDFKit copy failure and older-toolchain PDF structure failure remain unchanged.
 
 Publication is branch-only; root owns shared intake and release. Automatic CI is observed separately without a premature green claim.
+
+## Automatic CI79 observation after publication
+
+The unchanged automatic workflow ran on commit 4a84312ad46df0b55bfd0de13cf8dae085cca523 (run 47276622002, job 144851822074), using Xcode 26.4.1 / Swift 6.3.1. The actual full PinkhaKit package compiled and loaded both real package fixtures. The new Research method passed in 0.024 seconds; the entire Research class passed 17/17. XCTest executed 90 methods with two unexpected failures, both original PDFExport.swift:37 exportFailed guards. A separate Swift Testing helper subsequently exited with signal 10; no complete Swift Testing count is inferred.
+
+The existing vector export method passed and its upload step succeeded, reporting artifact 15813118176 (6344 bytes). This lane did not independently download that archive. Full CI79 remains FAILURE. No native selective test, network capture, or manual workflow was repeated. Full decoded job log SHA-256: bea257b18bcb4d3fb38b48dd9462fb2950317c3a3d53c1a67519fe3e94f39030. Raw response metadata, minimal excerpts and exact assessment are retained in ci-79/.
