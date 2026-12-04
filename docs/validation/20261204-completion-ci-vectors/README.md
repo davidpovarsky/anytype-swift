@@ -27,3 +27,13 @@ Primary API references: https://docs.github.com/en/actions/reference/workflows-a
 ## Retained preparation failure
 
 The initial source write failed before mutation because the new worktree inherited the repository's sparse checkout and omitted the workflow. The exact original blob and clean index were re-read. Only this worktree's target skip-worktree flag and file were materialized; no shared sparse configuration or peer checkout changed. Original traceback and readback are retained in `operational-error.json`.
+
+## Actual automatic CI #78 — scoped admission PASS, full suite FAIL
+
+Source `0d10bd299212deae389e86244f4faa4d29687e2a`; run47273576634, attempt1, job144841815809. The unchanged original `testExportActualSharedCodecVectorsForIndependentNativeCoverage` now passed in the actual full PinkhaKit package. The final artifact step succeeded after the failed unit-test step. No manual dispatch or Mac suite was run.
+
+Artifact15812915042 (`pinkha-cutover-vectors-47273576634-1`) was actually downloaded and opened. Exact6344-byte ZIP SHA256 `d7f2ebff49ca1a8cd41645b651de730316095e5af72ac0ad42339c304dabb2fb` matches GitHub's artifact digest. Its28673-byte JSON SHA256 `e6c8a47abb2e1dca7702c5630e5f4259c48afc557caa673ff23f7e3b5eae46a2` contains the exact nine named vectors emitted by the existing test, with nonempty base64-decoded wire/canonical values. This proves CI output admission and retention, not independent native codec acceptance.
+
+Full XCTest remains89methods/2unexpectedPDFfailures at original `PinkhaPDFExport.swift:37`; separate Swift Testing helper still exits signal10 without a certified completed method count. These failures are retained. BaselineCI77's missing-vector-path failure is absent. Raw decoded job log SHA256 `04b21f510ae5336af29e82f89ae955601059df78d238d28534426dba36c57b83` and exact artifact bytes/API responses/readback are under `ci-78/`.
+
+Independent read-only peer review of exact workflow blob490de5f7 was CLEAR before publication: existing test writes atomically to the same explicitly owned path; temporary parent exists; run/attempt isolates output; failure retention and missing-file error preserve acceptance. All existing workflow values were retained. This evidence-only successor changes no workflow/source/tests and therefore requests no additional automatic run under the existing path filters.
