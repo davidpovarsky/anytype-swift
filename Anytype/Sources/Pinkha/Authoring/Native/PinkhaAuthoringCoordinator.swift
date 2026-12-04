@@ -296,7 +296,15 @@ final class PinkhaAuthoringController: ObservableObject {
                 try self.authorizeWrite()
             }, openQuestion: { [weak self] in self?.openQuestion($0) },
             openDocument: { [weak self] in self?.openObject($0.objectID, spaceID: $0.spaceID, blockID: $0.blockID) },
-            nativeOwner: nativeOwner)
+            nativeOwner: nativeOwner,
+            readQuestionTopics: { [weak self] in
+                guard let self else { throw Failure.staleDocument }
+                try self.authorizeRead()
+                let records = try await self.associations.listAssociationRecords(
+                    objectId: self.document.objectId, spaceId: self.document.spaceId)
+                try self.authorizeRead()
+                return records
+            })
     }
 
     func openSource(_ selection: TorahInspectorSelection, related: Bool) {
