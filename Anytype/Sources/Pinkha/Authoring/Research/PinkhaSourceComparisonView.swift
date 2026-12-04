@@ -19,6 +19,7 @@ struct PinkhaSourceComparisonView: View {
     @State private var error: Error?
     @State private var isLoading = false
     @State private var retryGeneration = 0
+    @State private var loadedRequestID: String?
 
     init(sources: [PinkhaCollectedSource], repository: TorahInspectorRepository,
          openSource: @escaping (TorahInspectorSelection) -> Void) {
@@ -116,9 +117,7 @@ struct PinkhaSourceComparisonView: View {
         if let document {
             VStack(alignment: .leading, spacing: 8) {
                 Button {
-                    openSource(.init(providerID: document.providerID, canonicalRef: document.canonicalRef,
-                                     preferredSegmentRef: visible.wrappedValue))
-                    dismiss()
+                    open(document: document, source: source, segmentRef: visible.wrappedValue)
                 } label: {
                     AnytypeText(he ? document.hebrewRef ?? document.canonicalRef : document.canonicalRef,
                                 style: .uxTitle2Semibold)
@@ -152,10 +151,7 @@ struct PinkhaSourceComparisonView: View {
                             .id(segment.id)
                             .contextMenu {
                                 Button(tr("פתיחת קטע", "Open segment")) {
-                                    openSource(.init(providerID: document.providerID,
-                                        canonicalRef: document.sectionRef,
-                                        preferredSegmentRef: segment.canonicalRef))
-                                    dismiss()
+                                    open(document: document, source: source, segmentRef: segment.canonicalRef)
                                 }
                             }
                         }
@@ -178,6 +174,7 @@ struct PinkhaSourceComparisonView: View {
         guard let left, let right else { return }
         let generation = requestID
         isLoading = true
+        loadedRequestID = nil
         error = nil
         leftDocument = nil
         rightDocument = nil
@@ -191,6 +188,7 @@ struct PinkhaSourceComparisonView: View {
             guard requestID == generation else { return }
             leftDocument = documents.0
             rightDocument = documents.1
+            loadedRequestID = generation
             leftVisibleSegment = left.excerpt?.canonicalRef ?? documents.0.segments.first?.id
             rightVisibleSegment = right.excerpt?.canonicalRef ?? documents.1.segments.first?.id
             if !hasAlignedSegments { synchronizesScroll = false }
@@ -201,9 +199,21 @@ struct PinkhaSourceComparisonView: View {
         }
     }
 
+    private func open(document: TorahTextDocument, source: PinkhaCollectedSource?,
+                      segmentRef: String?) {
+        do {
+            guard loadedRequestID == requestID, let source else {
+                throw PinkhaResearchError.missingItem
+            }
+            let selection = try source.readingSelection(document: document,
+                                                       preferredSegmentRef: segmentRef)
+            openSource(selection)
+            dismiss()
+        } catch { self.error = error }
+    }
+
     private func document(for source: PinkhaCollectedSource) async throws -> TorahTextDocument {
         if let captured = source.capturedDocument { return captured }
-        return try await repository.document(for: source.association.canonicalKey,
-                                             providerID: source.association.providerID)
+        return try await repository.document(for: source.selection)
     }
 }

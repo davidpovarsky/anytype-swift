@@ -140,7 +140,9 @@ final class PinkhaResearchWorkspaceModel {
         defer { if relatedGeneration == generation { relatedIsLoading = false } }
         do {
             let snapshot = try await readNative { [inspectorRepository] in
-                try await inspectorRepository.relatedDocuments(for: source.selection, forceRefresh: force)
+                // T5 queries the original canonical relation; it does not fetch an edition's text.
+                try await inspectorRepository.relatedDocuments(
+                    for: TorahAssociationInspectorSelection.resolve(source.association), forceRefresh: force)
             }
             try Task.checkCancellation()
             guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
@@ -154,6 +156,14 @@ final class PinkhaResearchWorkspaceModel {
             guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
             relatedError = error
         }
+    }
+
+    func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
+        do {
+            let selection = try source.selection
+            if related { openRelated(selection) }
+            else { openSource(selection) }
+        } catch { self.error = error }
     }
 
     func collect(_ item: TorahAssociationItem) async {

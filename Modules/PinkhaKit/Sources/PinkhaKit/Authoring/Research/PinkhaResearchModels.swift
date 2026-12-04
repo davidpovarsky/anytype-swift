@@ -22,6 +22,12 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
                   excerpt.canonicalRef.utf8.elementsEqual(association.canonicalKey.utf8) else {
                 throw PinkhaResearchError.invalidSource
             }
+            if let context = excerpt.sourceContext {
+                try context.validate()
+                guard context.providerID.utf8.elementsEqual(excerpt.providerID.utf8) else {
+                    throw PinkhaResearchError.invalidSource
+                }
+            }
         }
         self.id = id
         self.association = association
@@ -39,6 +45,7 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
             && bytes(excerpt?.text) == bytes(other.excerpt?.text)
             && bytes(excerpt?.license) == bytes(other.excerpt?.license)
             && bytes(excerpt?.sectionRef) == bytes(other.excerpt?.sectionRef)
+            && excerpt?.sourceContext == other.excerpt?.sourceContext
     }
 
     public func title(prefersHebrew: Bool) -> String {
@@ -47,10 +54,52 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
     }
 
     public var selection: TorahInspectorSelection {
-        TorahInspectorSelection(providerID: association.providerID,
-                                canonicalRef: excerpt?.sectionRef ?? association.canonicalKey,
-                                preferredSegmentRef: excerpt?.canonicalRef,
-                                displayMetadata: .init(english: association.labelEn, hebrew: association.labelHe))
+        get throws { try readingSelection() }
+    }
+
+    /// The original stored identity and actual provider read supply edition context.
+    /// Display titles are never promoted to edition IDs or replacement source ranges.
+    public func readingSelection(document: TorahTextDocument? = nil,
+                                 preferredSegmentRef: String? = nil) throws -> TorahInspectorSelection {
+        let stored = try TorahAssociationInspectorSelection.resolve(association)
+        if let document {
+            guard document.providerID.utf8.elementsEqual(association.providerID.utf8) else {
+                throw PinkhaResearchError.invalidSource
+            }
+            if let captured = excerpt?.sourceContext,
+               document.resolvedSource != captured {
+                throw PinkhaResearchError.invalidSource
+            }
+            if let preferredSegmentRef,
+               !document.segments.contains(where: {
+                   $0.canonicalRef.utf8.elementsEqual(preferredSegmentRef.utf8)
+               }) {
+                throw PinkhaResearchError.invalidSource
+            }
+        }
+        let context = excerpt?.sourceContext ?? document?.resolvedSource
+            ?? stored.expectedSource ?? stored.sourceContext
+        if let context {
+            try context.validate()
+            guard context.providerID.utf8.elementsEqual(association.providerID.utf8) else {
+                throw PinkhaResearchError.invalidSource
+            }
+        } else if excerpt != nil {
+            // Older retained quotes remain visible, but their version title cannot
+            // authorize a fresh read of that edition through the default provider.
+            throw PinkhaResearchError.sourceEditionUnavailable
+        }
+        let reference = document?.canonicalRef
+            ?? (context != nil ? excerpt?.canonicalRef : nil) ?? stored.canonicalRef
+        let segment = preferredSegmentRef ?? excerpt?.canonicalRef
+            ?? (document == nil ? stored.preferredSegmentRef : nil)
+        return TorahInspectorSelection(providerID: association.providerID,
+            canonicalRef: reference, preferredSegmentRef: segment,
+            displayMetadata: stored.displayMetadata,
+            expectedSource: context.flatMap {
+                $0.canonicalRef.utf8.elementsEqual(reference.utf8) ? $0 : nil
+            },
+            sourceContext: context)
     }
 
     /// A captured version is displayed from its actual licensed excerpt. Refetching the
@@ -64,7 +113,7 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
                              text: excerpt.text, ordinal: 0)],
             version: .init(language: "", versionTitle: excerpt.versionTitle ?? "",
                            license: excerpt.license, direction: excerpt.direction),
-            rawProviderPayload: excerpt.rawProviderPayload)
+            rawProviderPayload: excerpt.rawProviderPayload, resolvedSource: excerpt.sourceContext)
     }
 }
 

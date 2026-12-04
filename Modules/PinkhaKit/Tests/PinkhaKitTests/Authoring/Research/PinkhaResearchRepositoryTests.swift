@@ -132,6 +132,72 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(loaded[1].capturedDocument?.version.license, "CC-BY")
     }
 
+    func testCapturedSourceIdentitySurvivesReopenAndComparisonNavigation() async throws {
+        let (_, _, repository) = try environment()
+        func context(edition: String, generation: String = "installation-1",
+                     ref: String = "Genesis 1") -> TorahSourceReference {
+            .init(providerID: "sefaria", stableBookID: "Genesis", editionID: edition,
+                  profileID: "original-profile", generationID: generation,
+                  canonicalRef: ref, sectionRef: "Genesis 1")
+        }
+        func captured(_ provenance: TorahSourceReference?) throws -> PinkhaCollectedSource {
+            let transfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+                hebrewRef: "בראשית א:א", sectionRef: "Genesis 1", text: "בְּרֵאשִׁית",
+                versionTitle: "Same displayed title", license: "CC-BY", direction: "rtl",
+                sourceContext: provenance)
+            return try PinkhaCollectedSource(association: source(), excerpt: transfer,
+                                             permitsExcerptRetention: true)
+        }
+        let firstContext = context(edition: "edition-A")
+        let secondContext = context(edition: "edition-B")
+        let first = try captured(firstContext)
+        let second = try captured(secondContext)
+        _ = try await repository.collect(first)
+        _ = try await repository.collect(second)
+        _ = try await repository.collect(captured(firstContext))
+        let reopened = try await repository.sources()
+        // Identical displayed titles/text do not merge distinct original editions.
+        XCTAssertEqual(reopened.map(\.id), [first.id, second.id])
+        XCTAssertEqual(reopened.map { $0.excerpt?.sourceContext }, [firstContext, secondContext])
+
+        for item in reopened {
+            let document = try XCTUnwrap(item.capturedDocument)
+            let provenance = try XCTUnwrap(item.excerpt?.sourceContext)
+            XCTAssertEqual(document.resolvedSource, provenance)
+            XCTAssertEqual(document.segments.first?.text, "בְּרֵאשִׁית")
+            let basket = try item.selection
+            let header = try item.readingSelection(document: document)
+            let segment = try item.readingSelection(document: document,
+                                                     preferredSegmentRef: document.segments.first?.id)
+            for selection in [basket, header, segment] {
+                XCTAssertTrue(selection.requiresExactSource)
+                XCTAssertEqual(selection.canonicalRef, "Genesis 1:1")
+                XCTAssertEqual(selection.preferredSegmentRef, "Genesis 1:1")
+                XCTAssertEqual(selection.sourceContext, provenance)
+                // The actual read was a section. No segment range or identity is invented.
+                XCTAssertNil(selection.expectedSource)
+            }
+        }
+
+        let exactContext = context(edition: "edition-A", ref: "Genesis 1:1")
+        let exact = try captured(exactContext).selection
+        XCTAssertEqual(exact.expectedSource, exactContext)
+        XCTAssertEqual(exact.sourceContext, exactContext)
+        XCTAssertFalse(first.representsSameCapture(as: try captured(context(
+            edition: "edition-A", generation: "installation-2"))))
+        let nfc = try captured(context(edition: "caf\u{00E9}"))
+        let nfd = try captured(context(edition: "cafe\u{0301}"))
+        XCTAssertFalse(nfc.representsSameCapture(as: nfd))
+        XCTAssertThrowsError(try first.readingSelection(document: second.capturedDocument)) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .invalidSource)
+        }
+        let legacy = try captured(nil)
+        XCTAssertEqual(legacy.capturedDocument?.segments.first?.text, "בְּרֵאשִׁית")
+        XCTAssertThrowsError(try legacy.selection) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .sourceEditionUnavailable)
+        }
+    }
+
     func testCaptureKeepsExactNiqqudBytesAndLicenseProvenance() async throws {
         let (_, _, repository) = try environment()
         let firstText = "א\u{05B7}\u{05BC}"

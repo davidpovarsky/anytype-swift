@@ -126,9 +126,9 @@ struct PinkhaResearchWorkspaceView: View {
             ForEach(model.filteredSources) { source in
                 sourceRow(source)
                     .contextMenu {
-                        Button(tr("פתיחת מקור", "Open source")) { model.openSource(source.selection) }
+                        Button(tr("פתיחת מקור", "Open source")) { model.openCollectedSource(source) }
                         Button(tr("איפה כבר כתבתי על זה?", "Where have I written about this?")) {
-                            model.openRelated(source.selection)
+                            model.openCollectedSource(source, related: true)
                         }
                         if source.excerpt != nil {
                             Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
@@ -155,7 +155,7 @@ struct PinkhaResearchWorkspaceView: View {
     private func sourceRow(_ source: PinkhaCollectedSource) -> some View {
         let row = Button {
             model.selectedSourceID = source.id
-            model.openSource(source.selection)
+            model.openCollectedSource(source)
         } label: {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "text.book.closed")
@@ -274,7 +274,7 @@ struct PinkhaResearchWorkspaceView: View {
                         .accessibilityIdentifier("pinkha-study-related-\(document.id)")
                     }
                 }
-                Button(tr("כל הקישורים למקור", "All links to source")) { model.openRelated(source.selection) }
+                Button(tr("כל הקישורים למקור", "All links to source")) { model.openCollectedSource(source, related: true) }
             }
         } header: {
             AnytypeText(tr("מסמכים מקושרים", "Linked documents"), style: .caption1Regular)
@@ -346,6 +346,9 @@ enum PinkhaResearchErrorText {
                 return hebrew ? "המקום במסמך השתנה. רענן כדי להמשיך." : "This location changed. Refresh to continue."
             case .excerptRetentionNotAllowed:
                 return hebrew ? "ניתן לשמור קישור למקור." : "You can save a source link."
+            case .sourceEditionUnavailable:
+                return hebrew ? "הקטע שנאסף נשמר, אך אין לו זהות מהדורה שניתן לפתוח מחדש. בחר את המהדורה המקורית דרך ספק המקור."
+                    : "The collected excerpt is preserved, but its edition identity cannot be reopened. Select the original edition through the source provider."
             default:
                 break
             }
