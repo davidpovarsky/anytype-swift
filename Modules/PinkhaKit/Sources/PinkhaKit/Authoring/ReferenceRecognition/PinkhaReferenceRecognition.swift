@@ -251,14 +251,14 @@ public actor PinkhaReferenceRecognitionService {
         if end <= scalars.count {
             let lower = scalars.index(scalars.startIndex, offsetBy: start)
             let upper = scalars.index(scalars.startIndex, offsetBy: end)
-            if String(scalars[lower..<upper]) == citation,
+            if String(scalars[lower..<upper]).utf8.elementsEqual(citation.utf8),
                let lowerIndex = lower.samePosition(in: text), let upperIndex = upper.samePosition(in: text) {
                 return NSRange(lowerIndex..<upperIndex, in: text)
             }
         }
         guard end <= text.utf16.count else { return nil }
         let range = NSRange(location: start, length: end - start)
-        guard let swiftRange = Range(range, in: text), String(text[swiftRange]) == citation else { return nil }
+        guard let swiftRange = Range(range, in: text), text[swiftRange].utf8.elementsEqual(citation.utf8) else { return nil }
         return range
     }
 }

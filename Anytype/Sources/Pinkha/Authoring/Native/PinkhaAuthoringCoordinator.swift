@@ -343,6 +343,9 @@ final class PinkhaAuthoringController: ObservableObject {
         message = text
         guard let editor, editor.presentedViewController == nil,
               (try? authorizeRead()) != nil else { return }
+        if let session, session.selection != nil || session.isSearchPresented || session.isInspectorPending {
+            return
+        }
         let alert = UIAlertController(title: PinkhaAuthoringCoordinator.menuTitle, message: text, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: PinkhaAuthoringStrings.text("סגור", "Close"), style: .default))
         editor.present(alert, animated: true)
@@ -384,9 +387,13 @@ final class PinkhaAuthoringController: ObservableObject {
                 }
                 do {
                     try self.authorizeRead()
+                    let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)
                     try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor)
                     try Task.checkCancellation()
                     try self.authorizeRead()
+                    // Actor resumption follows the helper's final check. A new
+                    // presentation may have reserved the editor in between.
+                    try context.validate()
                     guard generation == self.navigationGeneration else { throw CancellationError() }
                     guard let range, let expectedText else { return }
                     guard self.document.infoContainer.get(id: blockID)?.textContent?.text.utf8.elementsEqual(expectedText.utf8) == true,
