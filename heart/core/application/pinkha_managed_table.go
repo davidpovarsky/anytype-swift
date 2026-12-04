@@ -175,3 +175,70 @@ func managedTableOriginalWriterSender(sender event.Sender) bool {
 	// Concrete identity remains closed without referencing a missing symbol.
 	return actual.Elem().Name() == "CallbackSender" || actual.Elem().Name() == "GrpcSender"
 }
+
+// RetrieveLoadedTableCapture is a separate read of an already retained slot.
+// The same original app/account/lease/Full-session gates remain held while all
+// lower loaded-owner gates run and unwind. No sender is read or invoked, and no
+// fresh capture or command can be dispatched by its distinct call type.
+func (s *Service) RetrieveLoadedTableCapture(ctx context.Context, token string, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if s == nil || ctx == nil {
+		return nil, contract.ErrUnavailable
+	}
+	if err := call.Validate(); err != nil {
+		return nil, err
+	}
+	if err := contract.ValidateToken(token); err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if !s.lock.TryRLock() {
+		return nil, contract.ErrBusy
+	}
+	defer s.lock.RUnlock()
+	if !s.appSessionsLock.TryLock() {
+		return nil, contract.ErrBusy
+	}
+	defer s.appSessionsLock.Unlock()
+	scope := call.Scope()
+	currentApp := s.app
+	wallet, err := s.loadedWitnessAccountLocked(scope.AccountID)
+	if err != nil {
+		return nil, err
+	}
+	lease, nativeSessions := s.accountLease, s.sessions
+	if err = s.validateLoadedWitnessSessionLocked(token); err != nil {
+		return nil, err
+	}
+	component := currentApp.Component(space.CName)
+	// Reuse only the actual private application binding. Its empty per-call
+	// observation is not a pending capture or permission to emit any event.
+	binding := &managedTableWriterSession{application: currentApp, sessions: nativeSessions,
+		digest: sha256.Sum256([]byte(token)), event: session.NewContext(session.WithSession(token)),
+		observation: &contract.WriterNativeCallObservation{}}
+	result, err := space.RetrieveLoadedTableCapture(ctx, component, binding, call)
+	if err != nil {
+		return nil, err
+	}
+	if err = ctx.Err(); err != nil {
+		return nil, err
+	}
+	if s.app != currentApp || s.accountLease != lease || s.sessions != nativeSessions ||
+		currentApp.Component(space.CName) != component || result == nil ||
+		result.OperationID != call.Capture().OperationID || result.CaptureInputSHA256 != call.InputSHA256() {
+		return nil, contract.ErrOwner
+	}
+	finalWallet, err := s.loadedWitnessAccountLocked(scope.AccountID)
+	if err != nil {
+		return nil, err
+	}
+	if finalWallet != wallet {
+		return nil, contract.ErrOwner
+	}
+	if err = s.validateLoadedWitnessSessionLocked(token); err != nil {
+		return nil, err
+	}
+	result.NativeOwnerAuthorized = true
+	return result, nil
+}

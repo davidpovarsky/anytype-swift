@@ -102,3 +102,50 @@ func ManageLoadedTable(ctx context.Context, component app.Component, binding con
 	}
 	return result, nil
 }
+
+// Separate read-only retrieval path. The original writer methods above remain
+// exact. This uses the same native lifetime/loaded-owner gates and has no
+// fallback to capture, history, Apply or event publication.
+func RetrieveLoadedTableCapture(ctx context.Context, component app.Component, binding contract.WriterSessionBinding, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	owner, ok := component.(*service)
+	if !ok || owner == nil || ctx == nil {
+		return nil, contract.ErrUnavailable
+	}
+	if err := call.Validate(); err != nil {
+		return nil, err
+	}
+	if !owner.mu.TryLock() {
+		return nil, contract.ErrBusy
+	}
+	defer owner.mu.Unlock()
+	if owner.ctx == nil || owner.ctx.Err() != nil || owner.isClosing.Load() ||
+		call.Scope().SpaceID == owner.techSpaceId {
+		return nil, contract.ErrUnavailable
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	controller := owner.spaceControllers[call.Scope().SpaceID]
+	if controller == nil || controller.SpaceId() != call.Scope().SpaceID || controller.Mode() != mode.ModeLoading {
+		return nil, contract.ErrUnavailable
+	}
+	process := controller.Current()
+	// This process comes only from the real private service's controller.
+	// The implementations below require their actual private loader/component.
+	reader, ok := process.(interface {
+		RetrieveLoadedTableCapture(context.Context, contract.WriterSessionBinding, contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error)
+	})
+	if !ok || reader == nil {
+		return nil, contract.ErrUnavailable
+	}
+	result, err := reader.RetrieveLoadedTableCapture(ctx, binding, call)
+	if err != nil {
+		return nil, err
+	}
+	if owner.ctx.Err() != nil || ctx.Err() != nil || owner.isClosing.Load() ||
+		owner.spaceControllers[call.Scope().SpaceID] != controller || controller.Current() != process ||
+		controller.SpaceId() != call.Scope().SpaceID || controller.Mode() != mode.ModeLoading {
+		return nil, contract.ErrOwner
+	}
+	return result, nil
+}

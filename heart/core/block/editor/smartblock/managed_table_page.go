@@ -398,3 +398,62 @@ func (sb *smartBlock) requireManagedDerivedDetails(candidate *state.State) error
 	if !proto.Equal(candidate.Details().ToProto(), sb.Doc.Details().ToProto()) { return errManagedTableApply }
 	return nil
 }
+
+// recoveryForDiscard reads the actual existing slot after native owner admission.
+// It never changes a phase, token, request, pointer, head or lease, including on
+// absence or an unresolved attempt. Its captured bytes are detached from the slot.
+func (pending *managedTablePendingCapture) recoveryForDiscard(input []byte, operationID string) (string, []byte, error) {
+	if pending == nil {
+		return contract.CaptureRetrievalUnavailable, nil, nil
+	}
+	if pending.operationID != operationID || !bytes.Equal(pending.input, input) {
+		return "", nil, contract.ErrWriterCollision
+	}
+	switch pending.phase {
+	case "captured":
+		raw, err := pending.retainedCapture(input)
+		if err != nil {
+			return "", nil, err
+		}
+		return contract.CaptureRetrievedForDiscard, raw, nil
+	case "attempted":
+		return contract.CaptureRetrievalPending, nil, nil
+	case "resolved":
+		return contract.CaptureRetrievalUnavailable, nil, nil
+	default:
+		return "", nil, contract.ErrWriterBinding
+	}
+}
+
+// RetrieveCaptureForDiscard is called only while the original loaded Page lock
+// is held. It intentionally bypasses PrepareCapture/RetainedCapture, whose old
+// capture path can create a candidate when no pending slot exists. Another
+// currently admitted Full token may read exact bytes for discard/status; the
+// original retained token and ReadyApply predicate remain untouched.
+func (bridge *ManagedTablePageBridge) RetrieveCaptureForDiscard(binding contract.WriterSessionBinding, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if err := call.Validate(); err != nil {
+		return nil, err
+	}
+	if err := bridge.RequireCurrent(binding, call.Scope()); err != nil {
+		return nil, err
+	}
+	pending := bridge.owner.managedTableCapture
+	if pending != nil && !pending.matches(bridge, binding, false) {
+		return nil, contract.ErrWriterBinding
+	}
+	state, raw, err := pending.recoveryForDiscard(call.Raw(), call.Capture().OperationID)
+	if err != nil {
+		return nil, err
+	}
+	result, err := contract.NewCaptureRecoveryResult(call, state, raw)
+	if err != nil {
+		return nil, err
+	}
+	if bridge.owner.managedTableCapture != pending {
+		return nil, contract.ErrWriterBinding
+	}
+	if err = bridge.RequireCurrent(binding, call.Scope()); err != nil {
+		return nil, err
+	}
+	return result, nil
+}

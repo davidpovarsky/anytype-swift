@@ -24,3 +24,13 @@ func (mw *Middleware) PinkhaManageLoadedTable(ctx context.Context, token string,
 	}
 	return mw.applicationService.ManageLoadedTable(ctx, token, call)
 }
+
+// Separate read-only retrieval path. The original writer methods above remain
+// exact. This uses the same native lifetime/loaded-owner gates and has no
+// fallback to capture, history, Apply or event publication.
+func (mw *Middleware) PinkhaRetrieveLoadedTableCapture(ctx context.Context, token string, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if mw == nil || mw.applicationService == nil {
+		return nil, contract.ErrUnavailable
+	}
+	return mw.applicationService.RetrieveLoadedTableCapture(ctx, token, call)
+}

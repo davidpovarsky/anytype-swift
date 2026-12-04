@@ -109,3 +109,45 @@ func ManageLoadedTable(ctx context.Context, source Space, binding contract.Write
 		!owner.aclIdentity.Equals(identity) || common.Acl() != acl || owner.Id() != scope.SpaceID { return nil, contract.ErrOwner }
 	return result, nil
 }
+
+// Separate read-only retrieval path. The original writer methods above remain
+// exact. This uses the same native lifetime/loaded-owner gates and has no
+// fallback to capture, history, Apply or event publication.
+func RetrieveLoadedTableCapture(ctx context.Context, source Space, binding contract.WriterSessionBinding, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if err := call.Validate(); err != nil {
+		return nil, err
+	}
+	if err := contract.RequireOriginalWriterSession(binding); err != nil {
+		return nil, err
+	}
+	scope := call.Scope()
+	owner, ok := source.(*space)
+	if !ok || owner == nil || ctx == nil || owner.common == nil || owner.Cache == nil || owner.aclIdentity == nil ||
+		owner.Id() != scope.SpaceID || owner.aclIdentity.Account() != scope.AccountID {
+		return nil, contract.ErrOwner
+	}
+	if !owner.currentRead.mu.TryRLock() {
+		return nil, contract.ErrBusy
+	}
+	defer owner.currentRead.mu.RUnlock()
+	if owner.currentRead.retired {
+		return nil, contract.ErrUnavailable
+	}
+	common, cache, identity := owner.common, owner.Cache, owner.aclIdentity
+	acl := common.Acl()
+	if acl == nil {
+		return nil, contract.ErrOwner
+	}
+	result, err := objectcache.RetrieveLoadedTableCapture(ctx, cache, owner, acl, binding, call)
+	if err != nil {
+		return nil, err
+	}
+	if err = ctx.Err(); err != nil {
+		return nil, err
+	}
+	if owner.currentRead.retired || owner.common != common || owner.Cache != cache || owner.aclIdentity == nil ||
+		!owner.aclIdentity.Equals(identity) || common.Acl() != acl || owner.Id() != scope.SpaceID {
+		return nil, contract.ErrOwner
+	}
+	return result, nil
+}

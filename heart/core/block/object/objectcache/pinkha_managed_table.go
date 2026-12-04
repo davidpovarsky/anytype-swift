@@ -215,3 +215,80 @@ func ManageLoadedTable(ctx context.Context, originalCache Cache, owner smartbloc
 	if err = lock(); err != nil { return nil, err }
 	return bridge.FinishReadback(binding, call, proof)
 }
+
+// RetrieveLoadedTableCapture holds the original loaded Page's own lock for one
+// direct pending-slot read. It never enters PrepareCapture/CommitCapture, a
+// loader, source history, NewState, Apply or any event path. Peek(false) leaves
+// existing cache GC/lease timestamps untouched.
+func RetrieveLoadedTableCapture(ctx context.Context, originalCache Cache, owner smartblock.Space, acl list.AclList, binding contract.WriterSessionBinding, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if err := call.Validate(); err != nil {
+		return nil, err
+	}
+	if err := contract.RequireOriginalWriterSession(binding); err != nil {
+		return nil, err
+	}
+	cache, ok := originalCache.(*objectCache)
+	scope := call.Scope()
+	if !ok || cache == nil || ctx == nil || owner == nil || acl == nil || cache.space != owner ||
+		owner.Id() != scope.SpaceID || cache.cache == nil || cache.closing == nil {
+		return nil, contract.ErrOwner
+	}
+	request := contract.Request{Contract: contract.ObservationContract, AccountID: scope.AccountID,
+		SpaceID: scope.SpaceID, ObjectID: scope.ObjectID, TableID: scope.TableID}
+	if err := request.Validate(); err != nil {
+		return nil, err
+	}
+	peeker, ok := cache.cache.(ocache.Peeker)
+	if !ok {
+		return nil, contract.ErrUnavailable
+	}
+	value, found := peeker.Peek(scope.ObjectID, false)
+	if found != ocache.PeekHit {
+		return nil, contract.ErrUnavailable
+	}
+	actual := reflect.TypeOf(value)
+	if actual == nil || actual.Kind() != reflect.Pointer || reflect.ValueOf(value).IsNil() ||
+		actual.Elem().PkgPath() != "github.com/anyproto/anytype-heart/core/block/editor" || actual.Elem().Name() != "Page" {
+		return nil, contract.ErrOwner
+	}
+	target, ok := value.(smartblock.SmartBlock)
+	if !ok || target == nil {
+		return nil, contract.ErrOwner
+	}
+	page, ok := value.(interface {
+		ManagedTableWriterBridge() (*smartblock.ManagedTablePageBridge, error)
+	})
+	if !ok {
+		return nil, contract.ErrOwner
+	}
+	tryLocker, ok := target.(interface{ TryLock() bool })
+	if !ok || !tryLocker.TryLock() {
+		return nil, contract.ErrBusy
+	}
+	defer target.Unlock()
+	if err := cache.managedTableCurrent(ctx, peeker, target, owner, request); err != nil {
+		return nil, err
+	}
+	tree := target.Tree()
+	if tree == nil || tree.AclList() != acl || tree.Id() != scope.ObjectID || target.RootId() != scope.ObjectID {
+		return nil, contract.ErrOwner
+	}
+	bridge, err := page.ManagedTableWriterBridge()
+	if err != nil {
+		return nil, err
+	}
+	result, err := bridge.RetrieveCaptureForDiscard(binding, call)
+	if err != nil {
+		return nil, err
+	}
+	if err = cache.managedTableCurrent(ctx, peeker, target, owner, request); err != nil {
+		return nil, err
+	}
+	if target.Tree() != tree || tree.AclList() != acl || tree.Id() != scope.ObjectID || target.RootId() != scope.ObjectID {
+		return nil, contract.ErrOwner
+	}
+	if err = bridge.RequireCurrent(binding, scope); err != nil {
+		return nil, err
+	}
+	return result, nil
+}

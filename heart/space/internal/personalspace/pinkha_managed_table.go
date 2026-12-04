@@ -25,3 +25,13 @@ func (p *personalLoader) ManageLoadedTable(ctx context.Context, binding contract
 	}
 	return loader.ManageLoadedTable(ctx, p.Loader, binding, call)
 }
+
+// Separate read-only retrieval path. The original writer methods above remain
+// exact. This uses the same native lifetime/loaded-owner gates and has no
+// fallback to capture, history, Apply or event publication.
+func (p *personalLoader) RetrieveLoadedTableCapture(ctx context.Context, binding contract.WriterSessionBinding, call contract.CaptureRecoveryCall) (*contract.CaptureRecoveryResult, error) {
+	if p == nil || p.Loader == nil {
+		return nil, contract.ErrUnavailable
+	}
+	return loader.RetrieveLoadedTableCapture(ctx, p.Loader, binding, call)
+}
