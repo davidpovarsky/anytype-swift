@@ -172,8 +172,9 @@ final class PinkhaResearchWorkspaceModel {
         } catch { self.error = error }
     }
 
-    func collect(_ item: TorahAssociationItem) async {
-        await mutate(requiredPermissions: [.editRelationValues]) {
+    /// Returns the original durable acknowledgement to the collection picker.
+    func collect(_ item: TorahAssociationItem) async throws {
+        try await save(requiredPermissions: [.editRelationValues]) {
             let retained = self.retainedExcerpt(from: item)
             let excerpt = retained.flatMap { self.canRetainExcerpt($0) ? $0 : nil }
             _ = try await self.repository.collect(PinkhaCollectedSource(association: item,
