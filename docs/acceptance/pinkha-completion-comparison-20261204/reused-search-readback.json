@@ -1,0 +1,278 @@
+{
+  "files": [
+    {
+      "path": "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/native-live-result.json",
+      "sha256": "01bf684df5b9c2edd3a18610552faa06d00626e622a7261cddb274996ccc5fa5",
+      "content": {
+        "check": "original Sefaria actor / public Genesis phrase continuation and exact open",
+        "consent": "CODEX-02 one public-domain phrase, first and continued page, then one exact source open; no account data",
+        "engine_git_sha": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+        "engine_tree_sha": "732e987d1a059e8aa40e7a1fe8576fa3a0567fb1",
+        "kit_candidate_sha": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "kit_use": "48 input hashes verified; provider probe uses original app engine without linking a substitute Kit adapter",
+        "original_physical_inputs_unchanged": true,
+        "original_physical_inputs_count": 15,
+        "original_symlink_inputs_count": 13,
+        "scope": "read-only production search, one continuation and one exact source open through original SefariaRemoteStore; no fixture replay, app integration, UI or production writes",
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/original-source/Tests/HQ/sefaria-exact",
+          "--scratch-path",
+          "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/swift-scratch",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "--filter",
+          "liveGenesisPhraseContinuesAndOpensExactEdition",
+          "--xunit-output",
+          "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/swift-tests.xml"
+        ],
+        "began_utc": "2026-12-03T11:09:52.426427+00:00",
+        "elapsed_seconds": 22.52,
+        "exit_code": 0,
+        "methods_passed": [
+          "liveGenesisPhraseContinuesAndOpensExactEdition"
+        ],
+        "observations": [
+          "LIVE_SEARCH_PAGE offset=0 next=1 raw=1 count=1 total=256 relation=absent ref=Genesis 1:26 source=Genesis edition=Miqra according to the Masorah",
+          "LIVE_SEARCH_PAGE offset=1 next=2 raw=1 count=1 total=256 relation=absent ref=Genesis 1:26 source=Genesis edition=Tanach with Ta'amei Hamikra",
+          "LIVE_RESULT ref=Genesis 1:26 section=Genesis 1 book=Genesis bucket=he family=hebrew edition=Tanach with Ta'amei Hamikra actual=he license=Public Domain segmentCount=1 quoteSHA256=51e1585e76b5861b65d4ca1a7d2b19e2955f9226b8806ad36f449a1d5227ccc9 wall=2.37108225 seconds",
+          "LIVE_ROUTE POST https://www.sefaria.org/api/search-wrapper 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/texts/versions/Genesis 1:26 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/ref/Genesis 1:26 200",
+          "LIVE_ROUTE POST https://www.sefaria.org/api/search-wrapper 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/texts/versions/Genesis 1:26 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/ref/Genesis 1:26 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/ref/Genesis 1:26 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/texts/versions/Genesis 1:26 200",
+          "LIVE_ROUTE GET https://www.sefaria.org/api/v3/texts/Genesis 1:26 200"
+        ],
+        "artifact_hashes": {
+          "native-live.log": "e41c9a8c1c0b3dc8182e4ae5664d6a601fe6b838f64fcb2dcad4f389d8df99c0",
+          "original-inputs.json": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+          "workspace-plan.json": "21ece3c489adb3a9aee8c63c53896e86093d99ea1b9969e43dde69cdbe9f5a75",
+          "SefariaLiveSearchOpen.swift": "2524867f995045e47216c5487fc8cc92f294f6e0b5489ca07aa14c7708050a00",
+          "swift-tests-swift-testing.xml": "2d971c88794f23b67025c0699ce25989c40b65543237f8b760e335ed293372e5"
+        },
+        "outcome": "PASS"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/SefariaLiveSearchOpen.swift",
+      "sha256": "2524867f995045e47216c5487fc8cc92f294f6e0b5489ca07aa14c7708050a00",
+      "content": "import CryptoKit\nimport Foundation\nimport Testing\n@testable import OriginalSefariaEngine\n\nstruct SefariaLiveSearchOpen {\n    @Test func liveGenesisPhraseContinuesAndOpensExactEdition() async throws {\n        let environment = ProcessInfo.processInfo.environment\n        guard environment[\"TORAH_SEFARIA_LIVE_CONSENT\"] == \"public-genesis-phrase-search-open\",\n              let workspace = environment[\"TORAH_SEFARIA_LIVE_WORKSPACE\"] else {\n            throw ConsentMissing()\n        }\n        let publicPhrase = \"ויאמר אלהים\"\n        let publicBookFilter = [\"Tanakh/Torah/Genesis\"]\n        let routeAudit = SearchRouteAudit()\n        let isolated = URLSessionConfiguration.ephemeral\n        isolated.requestCachePolicy = .reloadIgnoringLocalCacheData\n        isolated.timeoutIntervalForResource = 12\n        isolated.waitsForConnectivity = false\n        isolated.urlCache = nil\n        isolated.urlCredentialStorage = nil\n        isolated.httpShouldSetCookies = false\n        let session = URLSession(configuration: isolated, delegate: routeAudit, delegateQueue: nil)\n        defer {\n            session.finishTasksAndInvalidate()\n            for observation in routeAudit.observations { print(\"LIVE_ROUTE \\(observation)\") }\n        }\n        let cacheDirectory = URL(fileURLWithPath: workspace).appendingPathComponent(\"unused-provider-cache\")\n        let store = SefariaRemoteStore(configuration: .production, client: SefariaHTTPClient(session: session),\n            cache: SefariaDiskCache(directory: cacheDirectory))\n        let start = ContinuousClock.now\n        var stage = \"first page\"\n        do {\n            let first = try await store.exactSearch(.init(query: publicPhrase, offset: 0, limit: 1, filters: publicBookFilter))\n            let firstHit = try #require(first.hits.first)\n            let continuation = try #require(first.nextOffset)\n            print(\"LIVE_SEARCH_PAGE offset=0 next=\\(continuation) raw=\\(first.rawHitCount) count=\\(first.hits.count) total=\\(first.total) relation=\\(first.totalRelation ?? \"absent\") ref=\\(firstHit.source.canonicalRef) source=\\(firstHit.source.bookTitle) edition=\\(firstHit.source.edition.title)\")\n            #expect(continuation == first.rawHitCount && first.rawHitCount == 1)\n            #expect(firstHit.source.bookTitle == \"Genesis\")\n\n            stage = \"continuation\"\n            let second = try await store.exactSearch(.init(query: publicPhrase, offset: continuation, limit: 1, filters: publicBookFilter))\n            let secondHit = try #require(second.hits.first)\n            let selected = secondHit.source\n            print(\"LIVE_SEARCH_PAGE offset=\\(continuation) next=\\(second.nextOffset.map(String.init) ?? \"end\") raw=\\(second.rawHitCount) count=\\(second.hits.count) total=\\(second.total) relation=\\(second.totalRelation ?? \"absent\") ref=\\(selected.canonicalRef) source=\\(selected.bookTitle) edition=\\(selected.edition.title)\")\n            #expect(second.rawHitCount == 1 && second.hits.count == 1)\n            try #require(selected.bookTitle == \"Genesis\" && selected.canonicalRef != \"Genesis 1:1\")\n            #expect(selected.canonicalRef != firstHit.source.canonicalRef\n                || selected.edition.title != firstHit.source.edition.title\n                || selected.edition.language != firstHit.source.edition.language)\n            if let offset = second.nextOffset { #expect(offset == continuation + second.rawHitCount) }\n\n            stage = \"exact source open\"\n            let opened = try await store.exactText(reference: selected.canonicalRef, edition: selected.edition)\n            let segment = try #require(opened.segments.first)\n            let digest = SHA256.hash(data: Data(segment.text.utf8)).map { String(format: \"%02x\", $0) }.joined()\n            print(\"LIVE_RESULT ref=\\(opened.source.canonicalRef) section=\\(opened.source.sectionRef) book=\\(opened.source.bookTitle) bucket=\\(opened.source.edition.language) family=\\(opened.source.edition.family) edition=\\(opened.source.edition.title) actual=\\(opened.source.actualLanguage) license=\\(opened.source.license ?? \"missing\") segmentCount=\\(opened.segments.count) quoteSHA256=\\(digest) wall=\\(start.duration(to: .now))\")\n            #expect(opened.source.canonicalRef == selected.canonicalRef)\n            #expect(opened.source.sectionRef == selected.sectionRef && opened.source.bookTitle == selected.bookTitle)\n            #expect(opened.source.edition.title == selected.edition.title && opened.source.edition.language == selected.edition.language)\n            #expect(opened.source.edition.family == selected.edition.family && opened.source.actualLanguage == selected.actualLanguage)\n            #expect(opened.source.license == selected.license)\n            #expect(opened.segments.count == 1 && segment.canonicalRef == selected.canonicalRef && !segment.text.isEmpty)\n            #expect(routeAudit.observations.filter { $0 == \"POST https://www.sefaria.org/api/search-wrapper 200\" }.count == 2)\n            #expect(routeAudit.observations.filter { $0.hasPrefix(\"GET https://www.sefaria.org/api/v3/texts/\") && $0.hasSuffix(\" 200\") }.count == 1)\n        } catch {\n            print(\"LIVE_READ_FAILED stage=\\(stage) \\(type(of: error)) \\(String(describing: error)) after \\(start.duration(to: .now))\")\n            throw error\n        }\n    }\n\n    private struct ConsentMissing: Error {}\n}\n\nprivate final class SearchRouteAudit: NSObject, URLSessionTaskDelegate, @unchecked Sendable {\n    private let lock = NSLock()\n    private var records: [String] = []\n\n    var observations: [String] { lock.withLock { records } }\n\n    func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {\n        lock.withLock {\n            for transaction in metrics.transactionMetrics {\n                guard let url = transaction.request.url else { continue }\n                let status = (transaction.response as? HTTPURLResponse)?.statusCode ?? 0\n                records.append(\"\\(transaction.request.httpMethod ?? \"?\") \\(url.scheme ?? \"?\")://\\(url.host ?? \"?\")\\(url.path) \\(status)\")\n            }\n        }\n    }\n}\n"
+    },
+    {
+      "path": "/Users/m1/builds/torah-kit-sefaria-live-search-20261203/original-inputs.json",
+      "sha256": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+      "content": {
+        "source": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+        "tree": "732e987d1a059e8aa40e7a1fe8576fa3a0567fb1",
+        "repo": "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact",
+        "package": "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact",
+        "physical_inputs": [
+          {
+            "path": "Tests/HQ/sefaria-exact/Package.swift",
+            "bytes": 587,
+            "sha256": "d8c12c6868e85c6063bc01cd530fe2abffa12e1f2a05afbcd07b22cfd6a7dc32",
+            "git_blob": "38f0990edd0cf92fff3bec3b5bf350823cfe6d4f"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Tests/OriginalSefariaEngineTests/SefariaExactSourceTests.swift",
+            "bytes": 20704,
+            "sha256": "02b31a85240e6cc0867f65e80bce8cf82877915d710fc192ed27826b14c60e35",
+            "git_blob": "43ad39135119542c807c891fbf85576a529491b1"
+          },
+          {
+            "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+            "bytes": 5433,
+            "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+            "git_blob": "fe5593bf2c47ea70002c3debd2a36648ecc48c6b"
+          },
+          {
+            "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+            "bytes": 32419,
+            "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+            "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+          },
+          {
+            "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+            "bytes": 8248,
+            "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+            "git_blob": "eb32cd3d6be1ef056ca460766f412409c95f6951"
+          },
+          {
+            "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+            "bytes": 2067,
+            "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+            "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+          },
+          {
+            "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+            "bytes": 28563,
+            "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+            "git_blob": "9086d75178a668702711b51e346718381a83a22b"
+          },
+          {
+            "path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+            "bytes": 2149,
+            "sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac",
+            "git_blob": "0b79e1e5890ae7514a7adbf956ae583246f4ad2c"
+          },
+          {
+            "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+            "bytes": 16634,
+            "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+            "git_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba"
+          },
+          {
+            "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+            "bytes": 18702,
+            "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+            "git_blob": "0e2e6d99e014809bc4066f10da6a16f6d3a8537f"
+          },
+          {
+            "path": "Source/Sefaria/Domain/SefariaModels.swift",
+            "bytes": 15510,
+            "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+            "git_blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+          },
+          {
+            "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+            "bytes": 34785,
+            "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+            "git_blob": "c8bbd55bf027d0df363436a55c51142055edea84"
+          },
+          {
+            "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+            "bytes": 2368,
+            "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+            "git_blob": "e275c2dba66fe7adb10920fa533b2adb349c915d"
+          },
+          {
+            "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+            "bytes": 63054,
+            "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e",
+            "git_blob": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a"
+          },
+          {
+            "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+            "bytes": 2831,
+            "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+            "git_blob": "da1faba53fa3f37cb85187313b53f2b0ed6af489"
+          }
+        ],
+        "source_symlinks": [
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/ChavrusaTextLocalizationResolver.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+            "git_blob": "3637ac953f005448dcf91071dba1b55dcfa1fd32",
+            "sha256": "3eb5b43d464836389601ae39dd305b1c90a07acd6a698d705c8cdc6df2294f70",
+            "resolved_path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendModels.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/LibraryBackend/LibraryBackendModels.swift",
+            "git_blob": "a0403dc0fca807c0a452a00d5eeaa97dd29e0d8f",
+            "sha256": "9547ec0ecdcfdca7c8a124e10984b92cc49fa6e9c6ad1d1ac1806a3b8e0484ee",
+            "resolved_path": "Source/LibraryBackend/LibraryBackendModels.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendProtocols.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/LibraryBackend/LibraryBackendProtocols.swift",
+            "git_blob": "8200bbaf8713a833e0c07fa9e19f091cd843d505",
+            "sha256": "51223fec0321e624a7064c94a444c7e7827b0337d3232237d59669624eed63ee",
+            "resolved_path": "Source/LibraryBackend/LibraryBackendProtocols.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryPresentationPolicy+Display.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+            "git_blob": "0ffaab97fc1fd16257a89f9db0788433c124b9f9",
+            "sha256": "222049c6395fb57fb8b712afd1722852308318e6e67800c78597ca7625793b6e",
+            "resolved_path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDTOs.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Network/SefariaDTOs.swift",
+            "git_blob": "ec3c5ad37e47d675aeecae5e15c1bff3fd7fde91",
+            "sha256": "edf317873b7a18daed81ef422561a4e753d17f4fa3d63164eca480a592a14de3",
+            "resolved_path": "Source/Sefaria/Network/SefariaDTOs.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDiskCache.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Cache/SefariaDiskCache.swift",
+            "git_blob": "a756a2e0b477fedb2521df4e0adb5ecb83e55443",
+            "sha256": "01cd51faa09882a58e01abbc5ce2c014210a5ecc9630d2efa7b019149bac10ea",
+            "resolved_path": "Source/Sefaria/Cache/SefariaDiskCache.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaExportModels.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Offline/SefariaExportModels.swift",
+            "git_blob": "c12fa436cf2464e7df2504a94b67f62e27464a0f",
+            "sha256": "e4d898157cc872334de3c01192cda2fe12a04cf38ce5d644e5b91b7c80064e78",
+            "resolved_path": "Source/Sefaria/Offline/SefariaExportModels.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaHTTPClient.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Network/SefariaHTTPClient.swift",
+            "git_blob": "e6f4fbf7debcfd02bfb3bf8992de7a216dfc4a9c",
+            "sha256": "a4253c9ae3e07c54b4b073c3bbe9bebdf06f6cfb3a5baf041e61b7497e5e0e8f",
+            "resolved_path": "Source/Sefaria/Network/SefariaHTTPClient.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaModels.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Domain/SefariaModels.swift",
+            "git_blob": "09364aee873c17c8d48541b9d00d9a2be0614a59",
+            "sha256": "92314d45f33c16483fbe9316bcfe098c0d57c1d79e2771bca0cf2deb3f926617",
+            "resolved_path": "Source/Sefaria/Domain/SefariaModels.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Domain/SefariaNavigationParser.swift",
+            "git_blob": "db9b7e41c1e5a508f3007c3e1cd0980cc4a4de8b",
+            "sha256": "c67aff1b55ca2974b929c7f4d2ed3ee994ca6e0f3cee1fbc1b86cf11ee727203",
+            "resolved_path": "Source/Sefaria/Domain/SefariaNavigationParser.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNetworkConfiguration.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+            "git_blob": "3e4c55a732f1292912ab0d813fdbaf4c329c595b",
+            "sha256": "b017b3438bc95b667aaab54589cbaa418814b194fece5f26ff05b2ffa6d26a09",
+            "resolved_path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaRemoteStore.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/Sefaria/Network/SefariaRemoteStore.swift",
+            "git_blob": "7d9962a37296537cd864430a0cbfed76d232c5fb",
+            "sha256": "dbd2de4a0bb1febead8e2e71cf671ec11a0b0174036439c34430bba423587060",
+            "resolved_path": "Source/Sefaria/Network/SefariaRemoteStore.swift"
+          },
+          {
+            "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/TalmudHebrewAddressFormatter.swift",
+            "mode": "120000",
+            "target": "../../../../../Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+            "git_blob": "24007334574baa150e291a0302558cf78ea54485",
+            "sha256": "efe283cc1b644845e9cb510f308d9b7cf776837c393a3644941e3a070e22be8f",
+            "resolved_path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift"
+          }
+        ],
+        "scope": "13 original production source targets,13 relative source links,original harness Package.swift and unchanged test;15 physical inputs/28 Git path records. No copied implementation or full-app closure."
+      }
+    }
+  ]
+}

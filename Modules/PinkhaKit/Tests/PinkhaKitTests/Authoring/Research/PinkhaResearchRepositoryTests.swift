@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 @testable import PinkhaKit
 import TorahInspectorCore
 
@@ -424,6 +425,129 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(board.coverage, .indexedTargetsOnly)
         XCTAssertEqual(board.limitations, [.indexFreshnessUnverified])
     }
+    /// Replay of two actual original-provider reads retained on 2026-12-04.
+    /// The existing metadata fixture store exercises component persistence only;
+    /// this is not native Object.Show, physical UI, or live-network acceptance.
+    func testRealSefariaEditionFixturesPreserveCaptureAcrossReopenAndComparison() async throws {
+        let names = ["PinkhaSefariaGenesis126Miqra20261204", "PinkhaSefariaGenesis126Taamei20261204"]
+        let fixtures = try names.map { name in
+            let url = try XCTUnwrap(Bundle.module.url(forResource: name, withExtension: "json")
+                ?? Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
+            return try JSONDecoder().decode(ResearchRealEditionFixture.self, from: Data(contentsOf: url))
+        }
+        XCTAssertEqual(fixtures.map(\.document.version.versionTitle),
+                       ["Miqra according to the Masorah", "Tanach with Ta'amei Hamikra"])
+        XCTAssertEqual(fixtures.map(\.document.version.license), ["CC-BY-SA", "Public Domain"])
+        XCTAssertEqual(fixtures.map(\.textUTF8SHA256), [
+            "1b155366c63cdc18823e88ee73b06bb118f4a678141b8edf88e0a52fc97e1943",
+            "51e1585e76b5861b65d4ca1a7d2b19e2955f9226b8806ad36f449a1d5227ccc9"
+        ])
+        XCTAssertNotEqual(Data(fixtures[0].transfer.text.utf8), Data(fixtures[1].transfer.text.utf8))
+        XCTAssertNotEqual(fixtures[0].returnedSource.editionID, fixtures[1].returnedSource.editionID)
+        let (store, associations, repository) = try environment()
+        var captured: [PinkhaCollectedSource] = []
+        for fixture in fixtures {
+            XCTAssertEqual(fixture.fixtureFormat, 1)
+            XCTAssertEqual(fixture.coreCommit, "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
+            XCTAssertEqual(fixture.document.providerID, "sefaria")
+            XCTAssertEqual(fixture.document.canonicalRef, "Genesis 1:26")
+            XCTAssertEqual(fixture.document.resolvedSource, fixture.returnedSource)
+            XCTAssertEqual(fixture.transfer.sourceContext, fixture.returnedSource)
+            XCTAssertEqual(fixture.requestedSource, fixture.returnedSource)
+            XCTAssertEqual(fixture.document.segments.count, 1)
+            XCTAssertEqual(Data(try XCTUnwrap(fixture.document.segments.first).text.utf8),
+                           Data(fixture.transfer.text.utf8))
+            XCTAssertEqual(SHA256.hash(data: Data(fixture.transfer.text.utf8))
+                .map { String(format: "%02x", $0) }.joined(), fixture.textUTF8SHA256)
+            XCTAssertEqual(fixture.transfer.versionTitle, fixture.document.version.versionTitle)
+            XCTAssertEqual(fixture.transfer.license, fixture.document.version.license)
+            XCTAssertEqual(fixture.transfer.direction, fixture.document.version.direction)
+            XCTAssertEqual(Data(fixture.transfer.rawProviderPayload.utf8),
+                           Data(fixture.document.rawProviderPayload.utf8))
+            XCTAssertNil(fixture.returnedSource.profileID)
+            XCTAssertNil(fixture.returnedSource.generationID)
+            XCTAssertNil(fixture.returnedSource.startLine)
+            XCTAssertNil(fixture.returnedSource.endLine)
+            XCTAssertEqual(fixture.unavailableSourceFields,
+                           ["profileID", "generationID", "startLine", "endLine"])
+
+            // Compare retained provider metadata, rather than replacing an
+            // unavailable field with a label inferred from the requested title.
+            let root = try XCTUnwrap(JSONSerialization.jsonObject(
+                with: Data(fixture.document.rawProviderPayload.utf8)) as? [String: Any])
+            let versions = try XCTUnwrap(root["versions"] as? [[String: Any]])
+            XCTAssertEqual(versions.count, 1)
+            let version = try XCTUnwrap(versions.first)
+            XCTAssertEqual(version["versionTitle"] as? String, fixture.document.version.versionTitle)
+            XCTAssertEqual(version["license"] as? String, fixture.document.version.license)
+            XCTAssertEqual(version["language"] as? String, fixture.document.version.language)
+            XCTAssertEqual(version["actualLanguage"] as? String, fixture.document.version.actualLanguage)
+            XCTAssertEqual(version["languageFamilyName"] as? String, fixture.document.version.languageFamilyName)
+
+            let association = source(fixture.transfer.canonicalRef, title: fixture.transfer.hebrewRef ?? "")
+            XCTAssertThrowsError(try PinkhaCollectedSource(association: association,
+                excerpt: fixture.transfer, permitsExcerptRetention: false)) {
+                XCTAssertEqual($0 as? PinkhaResearchError, .excerptRetentionNotAllowed)
+            }
+            let item = try PinkhaCollectedSource(association: association,
+                excerpt: fixture.transfer, permitsExcerptRetention: true)
+            captured.append(try await repository.collect(item))
+            let duplicate = try await repository.collect(try PinkhaCollectedSource(
+                association: association, excerpt: fixture.transfer, permitsExcerptRetention: true))
+            XCTAssertEqual(duplicate.id, captured.last?.id)
+        }
+        XCTAssertEqual(captured.count, 2)
+        XCTAssertNotEqual(captured[0].id, captured[1].id)
+        let canonicalBefore = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        XCTAssertEqual(canonicalBefore.count, 1)
+
+        // Serialize the original metadata fixture, then instantiate a fresh
+        // repository. No provider is available during this replay.
+        let saved = try JSONEncoder().encode(store.values)
+        let reopenedStore = ResearchTestStore()
+        reopenedStore.values = try JSONDecoder().decode([String: [String: String]].self, from: saved)
+        let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+            store: reopenedStore, associations: associations)
+        let loaded = try await reopened.sources()
+        XCTAssertEqual(loaded.map(\.id), captured.map(\.id))
+        XCTAssertEqual(loaded.count, 2)
+        for (item, fixture) in zip(loaded, fixtures) {
+            let excerpt = try XCTUnwrap(item.excerpt)
+            XCTAssertEqual(excerpt, fixture.transfer)
+            XCTAssertEqual(Data(excerpt.text.utf8), Data(fixture.transfer.text.utf8))
+            XCTAssertEqual(Data(excerpt.rawProviderPayload.utf8), Data(fixture.transfer.rawProviderPayload.utf8))
+            XCTAssertEqual(item.sourceContext, fixture.returnedSource)
+            let document = try XCTUnwrap(item.capturedDocument)
+            XCTAssertEqual(document.resolvedSource, fixture.returnedSource)
+            XCTAssertEqual(document.version.versionTitle, fixture.document.version.versionTitle)
+            XCTAssertEqual(document.version.license, fixture.document.version.license)
+            XCTAssertEqual(document.version.direction, fixture.document.version.direction)
+            XCTAssertEqual(Data(try XCTUnwrap(document.segments.first).text.utf8), Data(fixture.transfer.text.utf8))
+            for selection in [try item.selection,
+                              try item.readingSelection(document: document),
+                              try item.readingSelection(document: fixture.document,
+                                  preferredSegmentRef: fixture.transfer.canonicalRef)] {
+                XCTAssertTrue(selection.requiresExactSource)
+                XCTAssertEqual(selection.canonicalRef, fixture.transfer.canonicalRef)
+                XCTAssertEqual(selection.preferredSegmentRef, fixture.transfer.canonicalRef)
+                XCTAssertEqual(selection.expectedSource, fixture.returnedSource)
+                XCTAssertEqual(selection.sourceContext, fixture.returnedSource)
+            }
+            let insertion = try item.transferForInsertion()
+            XCTAssertEqual(insertion, fixture.transfer)
+            XCTAssertEqual(Data(insertion.text.utf8), Data(fixture.transfer.text.utf8))
+            XCTAssertEqual(Data(insertion.rawProviderPayload.utf8), Data(fixture.transfer.rawProviderPayload.utf8))
+        }
+        for (item, wrong) in [(loaded[0], fixtures[1]), (loaded[1], fixtures[0])] {
+            XCTAssertThrowsError(try item.readingSelection(document: wrong.document)) {
+                XCTAssertEqual($0 as? PinkhaResearchError, .invalidSource)
+            }
+        }
+        let canonicalAfter = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        XCTAssertEqual(canonicalAfter, canonicalBefore)
+        XCTAssertEqual(reopenedStore.values, store.values)
+    }
+
 }
 
 @MainActor
@@ -496,4 +620,15 @@ private actor ResearchTestAssociations: TorahAssociationRepository {
         payload = TorahCanonicalAssociationCollectionPolicy.removing(id: associationId, from: payload,
             at: .init(spaceId: spaceId, target: target))
     }
+}
+
+private struct ResearchRealEditionFixture: Decodable {
+    let fixtureFormat: Int
+    let coreCommit: String
+    let requestedSource: TorahSourceReference
+    let returnedSource: TorahSourceReference
+    let document: TorahTextDocument
+    let transfer: TorahSourceTransfer
+    let textUTF8SHA256: String
+    let unavailableSourceFields: [String]
 }
