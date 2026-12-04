@@ -6,6 +6,7 @@ import FoundationXML
 #endif
 #if canImport(PDFKit)
 import PDFKit
+import CoreGraphics
 #endif
 
 final class PinkhaAuthoringExportTests: XCTestCase {
@@ -403,6 +404,113 @@ final class PinkhaAuthoringExportTests: XCTestCase {
             XCTAssertTrue(extracted.contains("פסקה"), "A native paragraph must retain Hebrew order when the platform accepts it")
         } catch PinkhaDocumentExportError.unsupportedBlock(let reason) {
             XCTAssertTrue(reason.contains("CoreText could not safely lay out the complete native paragraph"))
+        }
+    }
+
+
+    func testPDFFootnoteLinksResolveAcrossContinuedPagesWithoutChangingSource() throws {
+        let firstAnchor = try anchor()
+        let secondAnchor = try anchor("00000000-0000-0000-0000-000000000002")
+        let firstText = "מָקוֹר ראשון בְּרָכָה English 😀"
+        let secondText = "מקור נוסף לעיון"
+        let first = try PinkhaSemanticText(text: firstText)
+            .capturing(firstAnchor, range: (firstText as NSString).range(of: "בְּרָכָה")).after
+        let second = try PinkhaSemanticText(text: secondText)
+            .capturing(secondAnchor, range: NSRange(location: 0, length: secondText.utf16.count)).after
+        let children = (0..<50).map { "continued-note-\($0)" }
+        let sourceURL = try XCTUnwrap(URL(string: "https://www.sefaria.org/Berakhot.27b"))
+        var blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "first-source", text: first, style: .numbered(7), direction: .rightToLeft),
+            .init(id: "second-source", text: second, direction: .rightToLeft),
+            try .init(id: "first-note", text: .init(text: "פתיחה להערה ארוכה עם בְּרָכָה"),
+                      inlineStyles: [.init(range: NSRange(location: 0, length: 5), link: sourceURL)],
+                      children: children, footnoteAnchor: firstAnchor)
+        ]
+        for id in children {
+            blocks.append(try .init(id: id, text: .init(text: "פסקת המשך מתוך הערת השוליים המקורית. שָׁלוֹם ובְּרָכָה.")))
+        }
+        blocks.append(try .init(id: "second-note", text: .init(text: "הערה שניה אחרי כל פסקאות ההמשך"),
+                                footnoteAnchor: secondAnchor))
+        let value = snapshot(blocks)
+        let original = value.blocks.map(\.text)
+
+        for legacy in [false, true] {
+            let bytes = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+            if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+                let directory = URL(fileURLWithPath: root)
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                try bytes.write(to: directory.appendingPathComponent(legacy ? "footnote-navigation-legacy.pdf" : "footnote-navigation-modern.pdf"))
+            }
+            try PinkhaPDFExport.validateGeneratedStructure(bytes)
+            let pdf = try XCTUnwrap(PDFDocument(data: bytes))
+            let provider = try XCTUnwrap(CGDataProvider(data: bytes as CFData))
+            let native = try XCTUnwrap(CGPDFDocument(provider))
+            XCTAssertGreaterThan(pdf.pageCount, 1)
+            var links: [(page: PDFPage, annotation: PDFAnnotation, destination: PDFDestination, marker: String)] = []
+            var sourceLinks = 0
+            for index in 0..<pdf.pageCount {
+                let page = try XCTUnwrap(pdf.page(at: index))
+                let nativePage = try XCTUnwrap(native.page(at: index + 1))
+                let dictionary = try XCTUnwrap(nativePage.dictionary)
+                var annotations: CGPDFArrayRef?
+                guard CGPDFDictionaryGetArray(dictionary, "Annots", &annotations), let annotations else {
+                    XCTAssertTrue(page.annotations.isEmpty)
+                    continue
+                }
+                XCTAssertEqual(CGPDFArrayGetCount(annotations), page.annotations.count)
+                for position in 0..<CGPDFArrayGetCount(annotations) {
+                    var entryReference: CGPDFDictionaryRef?
+                    XCTAssertTrue(CGPDFArrayGetDictionary(annotations, position, &entryReference))
+                    let entry = try XCTUnwrap(entryReference)
+                    let annotation = page.annotations[position]
+                    if annotation.url == sourceURL { sourceLinks += 1 }
+                    var nativeDestination: CGPDFArrayRef?
+                    guard CGPDFDictionaryGetArray(entry, "Dest", &nativeDestination),
+                          let nativeDestination else { continue }
+                    let destination = try XCTUnwrap(annotation.destination)
+                    _ = try XCTUnwrap(destination.page)
+                    XCTAssertEqual(CGPDFArrayGetCount(nativeDestination), 5)
+                    var x: CGPDFReal = 0, y: CGPDFReal = 0
+                    XCTAssertTrue(CGPDFArrayGetNumber(nativeDestination, 2, &x))
+                    XCTAssertTrue(CGPDFArrayGetNumber(nativeDestination, 3, &y))
+                    XCTAssertEqual(destination.point.x, x, accuracy: 0.001)
+                    XCTAssertEqual(destination.point.y, y, accuracy: 0.001)
+                    let selected = page.selection(for: annotation.bounds)?.string ?? ""
+                    let marker = selected.filter(\.isNumber)
+                    XCTAssertTrue(["1", "2"].contains(marker), "The hotspot overlays its actual visible number: \(selected)")
+                    links.append((page, annotation, destination, marker))
+                    XCTAssertGreaterThan(annotation.bounds.width, 0)
+                    XCTAssertGreaterThan(annotation.bounds.height, 0)
+                    XCTAssertLessThan(annotation.bounds.width, 24, "The hotspot covers its number, not adjacent RTL text.")
+                    let center = CGPoint(x: annotation.bounds.midX, y: annotation.bounds.midY)
+                    XCTAssertNotNil(page.annotation(at: center), "The actual PDFKit page must hit-test the visible marker.")
+                }
+            }
+            XCTAssertEqual(links.count, 4)
+            XCTAssertEqual(sourceLinks, 1, "A note number must not inherit the first source word's external URL.")
+            for number in ["1", "2"] {
+                XCTAssertEqual(links.filter { $0.marker == number }.count, 2)
+            }
+            for link in links {
+                let targets = links.filter {
+                    $0.page === link.destination.page &&
+                    $0.annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(link.destination.point)
+                }
+                XCTAssertEqual(targets.count, 1, "The destination resolves to exactly one counterpart marker.")
+                let target = try XCTUnwrap(targets.first)
+                XCTAssertEqual(target.marker, link.marker)
+                XCTAssertTrue(target.destination.page === link.page)
+                XCTAssertTrue(link.annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.destination.point),
+                              "The note number must navigate back to the same source marker.")
+            }
+            let onward = links.filter {
+                guard let targetPage = $0.destination.page else { return false }
+                return pdf.index(for: targetPage) > pdf.index(for: $0.page)
+            }
+            XCTAssertEqual(onward.count, 1, "The later note begins on a continuation page.")
+            XCTAssertEqual(onward.first?.marker, "2")
+            XCTAssertEqual(value.blocks.map(\.text), original, "Export must preserve the exact original text and semantic marks.")
+            print("PDF_FOOTNOTE_LINKS legacy=\(legacy) pages=\(pdf.pageCount) internal=\(links.count) sourceURLs=\(sourceLinks)")
         }
     }
 

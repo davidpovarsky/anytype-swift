@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct PinkhaResearchWorkspaceView: View {
     @State var model: PinkhaResearchWorkspaceModel
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
     @State private var showsSourcePicker = false
     @State private var showsQuestionEditor = false
@@ -31,26 +32,41 @@ struct PinkhaResearchWorkspaceView: View {
                 .padding(.horizontal)
                 .padding(.vertical, 8)
 
-                List {
-                    if let error = model.error {
-                        Section {
-                            researchError(error)
-                            Button(tr("נסה שוב", "Retry")) { Task { await model.reload() } }
+                GeometryReader { geometry in
+                    if tab == 0 && geometry.size.width >= 760 && !dynamicTypeSize.isAccessibilitySize {
+                        HStack(spacing: 0) {
+                            List {
+                                loadStatus
+                                sourcesSection
+                            }
+                            .listStyle(.insetGrouped)
+                            .refreshable { await refreshBoard() }
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("pinkha-study-board-sources-column")
+
+                            List {
+                                questionsSection
+                                relatedSection
+                            }
+                            .listStyle(.insetGrouped)
+                            .refreshable { await refreshBoard() }
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("pinkha-study-board-discussion-column")
                         }
+                        .accessibilityIdentifier("pinkha-study-board-columns")
+                    } else {
+                        List {
+                            loadStatus
+                            if tab == 0 || tab == 1 { sourcesSection }
+                            if tab == 0 || tab == 2 { questionsSection }
+                            if tab == 0 { relatedSection }
+                        }
+                        .listStyle(.insetGrouped)
+                        .refreshable { await refreshBoard() }
+                        .accessibilityIdentifier("pinkha-study-board-single-column")
                     }
-                    if model.isLoading && model.sources.isEmpty && model.questions.isEmpty {
-                        ProgressView().frame(maxWidth: .infinity)
-                    }
-                    if tab == 0 || tab == 1 { sourcesSection }
-                    if tab == 0 || tab == 2 { questionsSection }
-                    if tab == 0 { relatedSection }
                 }
-                .listStyle(.insetGrouped)
                 .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
-                .refreshable {
-                    await model.reload()
-                    await model.reloadRelated(force: true)
-                }
                 .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
                     guard let generation = model.prepareSourceDrop() else { return false }
                     TorahSourceTransfer.decode(providers) { [weak model] transfer in
@@ -111,6 +127,24 @@ struct PinkhaResearchWorkspaceView: View {
         }
     }
 
+    @ViewBuilder
+    private var loadStatus: some View {
+        if let error = model.error {
+            Section {
+                researchError(error)
+                Button(tr("נסה שוב", "Retry")) { Task { await model.reload() } }
+            }
+        }
+        if model.isLoading && model.sources.isEmpty && model.questions.isEmpty {
+            ProgressView().frame(maxWidth: .infinity)
+        }
+    }
+
+    private func refreshBoard() async {
+        await model.reload()
+        await model.reloadRelated(force: true)
+    }
+
     private var sourcesSection: some View {
         Section {
             if !model.groups.isEmpty {
@@ -120,7 +154,9 @@ struct PinkhaResearchWorkspaceView: View {
                 }
             }
             if model.filteredSources.isEmpty {
-                AnytypeText(tr("אין מקורות שנאספו", "No collected sources"), style: .bodyRegular)
+                AnytypeText(model.sources.isEmpty
+                    ? tr("אין מקורות שנאספו", "No collected sources")
+                    : tr("לא נמצאו מקורות מתאימים", "No matching sources"), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
             }
             ForEach(model.filteredSources) { source in
@@ -191,7 +227,10 @@ struct PinkhaResearchWorkspaceView: View {
                 get: { model.showsResolved }, set: { model.showsResolved = $0 }))
                 .accessibilityIdentifier("pinkha-research-include-resolved")
             if model.filteredQuestions.isEmpty {
-                AnytypeText(tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
+                AnytypeText(model.hasSearchQuery
+                    ? tr("לא נמצאו קושיות מתאימות", "No matching questions")
+                    : model.showsResolved ? tr("אין קושיות בלוח", "No questions on this board")
+                    : tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
             }
             ForEach(model.filteredQuestions) { question in
@@ -234,16 +273,16 @@ struct PinkhaResearchWorkspaceView: View {
         Section {
             if let source = model.activeSource {
                 Picker(tr("מקור", "Source"), selection: Binding(
-                    get: { model.selectedSourceID ?? source.id },
+                    get: { model.activeSource?.id ?? source.id },
                     set: { model.selectedSourceID = $0 })) {
-                    ForEach(model.sources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
+                    ForEach(model.topicSources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
                 }
                 if model.relatedIsLoading { ProgressView() }
-                if let error = model.relatedError {
+                if let error = model.activeRelatedError {
                     researchError(error)
                     Button(tr("נסה שוב", "Retry")) { Task { await model.reloadRelated(force: true) } }
                 }
-                if let snapshot = model.related {
+                if let snapshot = model.activeRelated {
                     if snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty {
                         AnytypeText(snapshot.coverage == .currentDocumentOnly
                             ? tr("תוצאות מהמסמך הנוכחי", "Results from this document")
@@ -251,7 +290,9 @@ struct PinkhaResearchWorkspaceView: View {
                             style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                     }
                     if model.board.documents.isEmpty && !model.relatedIsLoading {
-                        AnytypeText(tr("לא נמצאו מסמכים מקושרים", "No linked documents found"), style: .bodyRegular)
+                        AnytypeText(model.hasSearchQuery
+                            ? tr("לא נמצאו מסמכים התואמים לחיפוש", "No linked documents match this search")
+                            : tr("לא נמצאו מסמכים מקושרים", "No linked documents found"), style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
                     ForEach(model.board.documents) { document in
@@ -275,6 +316,12 @@ struct PinkhaResearchWorkspaceView: View {
                     }
                 }
                 Button(tr("כל הקישורים למקור", "All links to source")) { model.openCollectedSource(source, related: true) }
+            } else {
+                AnytypeText(model.sources.isEmpty
+                    ? tr("יש לאסוף מקור כדי להציג מסמכים מקושרים", "Collect a source to show linked documents")
+                    : tr("לא נמצאו מקורות בנושא שנבחר", "No sources in the selected topic"),
+                    style: .bodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
             }
         } header: {
             AnytypeText(tr("מסמכים מקושרים", "Linked documents"), style: .caption1Regular)

@@ -12,6 +12,7 @@ struct PinkhaResearchQuestionEditor: View {
     @State private var state: PinkhaQuestionState
     @State private var error: Error?
     @State private var submitted: PinkhaOpenQuestion?
+    @State private var isSubmitting = false
 
     init(model: PinkhaResearchWorkspaceModel, expected: PinkhaOpenQuestion?) {
         self.model = model
@@ -52,32 +53,41 @@ struct PinkhaResearchQuestionEditor: View {
                         .foregroundStyle(Color.Text.secondary)
                 }
             }
+            .disabled(isSubmitting)
             .navigationTitle(expected == nil ? tr("קושיה חדשה", "New question") : tr("עריכת קושיה", "Edit question"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(model.isSaving)
+                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(tr("שמירה", "Save")) {
-                        Task {
-                            do {
-                                let draft = try submission()
-                                submitted = draft
-                                try await model.saveQuestion(draft, expected: expected)
-                                dismiss()
-                            } catch {
-                                self.error = error
+                        guard !isSubmitting else { return }
+                        do {
+                            let draft = try submission()
+                            submitted = draft
+                            isSubmitting = true
+                            error = nil
+                            Task {
+                                defer { isSubmitting = false }
+                                do {
+                                    try await model.saveQuestion(draft, expected: expected)
+                                    dismiss()
+                                } catch {
+                                    self.error = error
+                                }
                             }
+                        } catch {
+                            self.error = error
                         }
                     }
                     .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                              || model.isSaving || !model.canEdit())
+                              || isSubmitting || model.isSaving || !model.canEdit())
                     .accessibilityIdentifier("pinkha-question-save")
                 }
             }
         }
-        .interactiveDismissDisabled(model.isSaving)
+        .interactiveDismissDisabled(isSubmitting)
         .presentationDetents([.medium, .large])
     }
 
@@ -108,6 +118,8 @@ struct PinkhaResearchGroupEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var group: String
+    @State private var error: Error?
+    @State private var isSubmitting = false
 
     init(model: PinkhaResearchWorkspaceModel, source: PinkhaCollectedSource) {
         self.model = model
@@ -121,28 +133,44 @@ struct PinkhaResearchGroupEditor: View {
         NavigationStack {
             Form {
                 TextField(he ? "סוגיה" : "Topic", text: $group)
+                    .accessibilityIdentifier("pinkha-group-name")
                 if !model.groups.isEmpty {
                     ForEach(model.groups, id: \.self) { name in
                         Button(name) { group = name }
                     }
                 }
-                if let error = model.error {
+                if let error {
                     Text(PinkhaResearchErrorText.message(error, hebrew: he)).foregroundStyle(Color.Text.secondary)
                 }
             }
+            .disabled(isSubmitting)
             .navigationTitle(he ? "שיוך לסוגיה" : "Group by topic")
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(he ? "ביטול" : "Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(he ? "ביטול" : "Cancel") { dismiss() }.disabled(isSubmitting)
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(he ? "שמירה" : "Save") {
+                        guard !isSubmitting else { return }
+                        let submittedGroup = group.trimmingCharacters(in: .whitespacesAndNewlines)
+                        isSubmitting = true
+                        error = nil
                         Task {
-                            await model.setGroup(group.trimmingCharacters(in: .whitespacesAndNewlines), for: source)
-                            if model.error == nil { dismiss() }
+                            defer { isSubmitting = false }
+                            do {
+                                try await model.saveGroup(submittedGroup, for: source)
+                                dismiss()
+                            } catch {
+                                self.error = error
+                            }
                         }
-                    }.disabled(!model.canEdit() || model.isSaving)
+                    }
+                    .disabled(!model.canEdit() || isSubmitting || model.isSaving)
+                    .accessibilityIdentifier("pinkha-group-save")
                 }
             }
         }
+        .interactiveDismissDisabled(isSubmitting)
         .presentationDetents([.medium])
     }
 }

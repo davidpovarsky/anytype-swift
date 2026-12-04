@@ -48,4 +48,29 @@ final class PinkhaSidebarPreferencesTests: XCTestCase {
             PinkhaSidebarState.preferenceKey(accountID: "a:b", spaceID: "c", objectID: "d", windowID: "e"),
             PinkhaSidebarState.preferenceKey(accountID: "a", spaceID: "b:c", objectID: "d", windowID: "e"))
     }
+
+    func testDocumentFacetDefaultsWithoutDiscardingExistingPreferences() throws {
+        let old = Data(#"{"page":"document","collapsedHeadingIDs":["chapter"],"lastVisitedBlockID":"paragraph","isPresented":true,"outlineScrollAnchorID":"chapter"}"#.utf8)
+        let value = try JSONDecoder().decode(PinkhaSidebarState.self, from: old)
+        XCTAssertEqual(value.documentFacet, .outline)
+        XCTAssertEqual(value.collapsedHeadingIDs, ["chapter"])
+        XCTAssertEqual(value.lastVisitedBlockID, "paragraph")
+        XCTAssertEqual(value.outlineScrollAnchorID, "chapter")
+        XCTAssertTrue(value.isPresented)
+    }
+
+    func testEveryDocumentFacetRoundTripsAndKeepsOutlineState() throws {
+        for facet in PinkhaSidebarDocumentFacet.allCases {
+            var value = PinkhaSidebarState(page: .document, collapsedHeadingIDs: ["chapter"],
+                lastVisitedBlockID: "file-block", isPresented: true,
+                outlineScrollAnchorID: "chapter", documentFacet: facet)
+            let read = try JSONDecoder().decode(PinkhaSidebarState.self, from: JSONEncoder().encode(value))
+            XCTAssertEqual(read, value)
+            value.reconcile(liveHeadingIDs: ["chapter"], liveBlockIDs: ["chapter"])
+            XCTAssertEqual(value.documentFacet, facet)
+            XCTAssertEqual(value.collapsedHeadingIDs, ["chapter"])
+            XCTAssertNil(value.lastVisitedBlockID)
+            XCTAssertEqual(value.outlineScrollAnchorID, "chapter")
+        }
+    }
 }

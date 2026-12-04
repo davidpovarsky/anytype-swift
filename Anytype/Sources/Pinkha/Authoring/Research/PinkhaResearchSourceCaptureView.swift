@@ -9,6 +9,8 @@ struct PinkhaResearchSourceCaptureView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var includesText = false
+    @State private var error: Error?
+    @State private var isSubmitting = false
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ he: String, _ en: String) -> String { self.he ? he : en }
@@ -38,29 +40,40 @@ struct PinkhaResearchSourceCaptureView: View {
                             style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                     }
                 }
-                if let error = model.error {
+                if let error {
                     Section {
                         AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
                 }
             }
+            .disabled(isSubmitting)
             .navigationTitle(tr("איסוף מקור", "Collect source"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(model.isSaving)
+                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(tr("איסוף", "Collect")) {
+                        guard !isSubmitting else { return }
+                        let retainsExcerpt = includesText
+                        isSubmitting = true
+                        error = nil
                         Task {
-                            await model.collect(transfer, permitsExcerptRetention: includesText)
-                            if model.error == nil { dismiss() }
+                            defer { isSubmitting = false }
+                            do {
+                                try await model.collect(transfer, permitsExcerptRetention: retainsExcerpt)
+                                dismiss()
+                            } catch {
+                                self.error = error
+                            }
                         }
                     }
-                    .disabled(!model.canEdit() || model.isSaving)
+                    .disabled(!model.canEdit() || isSubmitting || model.isSaving)
+                    .accessibilityIdentifier("pinkha-source-capture-save")
                 }
             }
-            .interactiveDismissDisabled(model.isSaving)
+            .interactiveDismissDisabled(isSubmitting)
             .accessibilityIdentifier("pinkha-source-capture")
         }
     }

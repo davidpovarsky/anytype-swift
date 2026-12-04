@@ -12,11 +12,17 @@ import AppKit
 /// The same authorized snapshot feeds DOCX and PDF; no rasterized document.
 public enum PinkhaPDFExport {
     public static func data(for snapshot: PinkhaDocumentExportSnapshot) throws -> Data {
+        try data(for: snapshot, legacyTags: false)
+    }
+
+    // Exercise the existing older-platform tagging path on a current native SDK.
+    // The public export entry always chooses tagging by platform availability.
+    static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
         let snapshot = try snapshot.validated()
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
-        var writer = Writer(snapshot: snapshot, projection: projection)
-        let data = try writer.render()
+        var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
+        let data = try PinkhaPDFLegacyStructure.complete(writer.render())
         try validateGeneratedStructure(data)
         return data
     }
@@ -153,10 +159,12 @@ public enum PinkhaPDFExport {
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let projection: PinkhaFootnoteProjection
+        let legacyTags: Bool
         let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
         let content = CGRect(x: 54, y: 60, width: 487.28, height: 721.89)
         var references: [Reference] = []
         var notes: [Int: NSAttributedString] = [:]
+        var destinations = Set<String>()
 
         mutating func render() throws -> Data {
             let body = NSMutableAttributedString(string: "")
@@ -182,6 +190,8 @@ public enum PinkhaPDFExport {
                     attributes[fontKey] = font(size: 8)
                     attributes[.baselineOffset] = 5
                     attributes[.link] = nil
+                    attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
+                    attributes[targetKey] = "pinkha-footnote-\(entry.number)"
                     let marker = NSAttributedString(string: String(entry.number), attributes: attributes)
                     text.insert(marker, at: prefix + entry.referenceUTF16Offset)
                 }
@@ -191,7 +201,15 @@ public enum PinkhaPDFExport {
             for entry in projection.entries {
                 try Task.checkCancellation()
                 let first = attributed(entry.bodyBlocks[0], footnote: true)
-                let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: first.attributes(at: 0, effectiveRange: nil))
+                var attributes = first.attributes(at: 0, effectiveRange: nil)
+                // The note number navigates to its reference. It must not
+                // inherit an external URL from the first source word.
+                attributes[.link] = nil
+                let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: attributes)
+                text.addAttributes([
+                    destinationKey: "pinkha-footnote-\(entry.number)",
+                    targetKey: "pinkha-footnote-reference-\(entry.number)"
+                ], range: NSRange(location: 0, length: String(entry.number).utf16.count))
                 for block in entry.bodyBlocks { text.append(attributed(block, footnote: true)) }
                 notes[entry.number] = text
             }
@@ -358,7 +376,7 @@ public enum PinkhaPDFExport {
 
         func lineRenderer(in context: CGContext) throws -> TaggedLineRenderer {
             #if compiler(>=6.4) && (os(iOS) || os(macOS))
-            if #available(iOS 27.0, macOS 27.0, *) {
+            if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
                 let document = CGPDFStructureElement(tagType: .document, attributes: .init(
                     title: snapshot.title, language: .init(identifier: snapshot.localeIdentifier)))
                 guard context.addStructureTreeRootChild(document) == 0 else { throw PinkhaDocumentExportError.exportFailed }
@@ -380,11 +398,11 @@ public enum PinkhaPDFExport {
             }
         }
 
-        func draw(_ page: TextPage, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+        mutating func draw(_ page: TextPage, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
             for (frame, text) in page.frames { try draw(frame, text: text, in: context, taggedLine: taggedLine) }
         }
 
-        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+        mutating func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
             context.saveGState()
             context.textMatrix = .identity
             let lines = CTFrameGetLines(frame) as! [CTLine]
@@ -404,22 +422,48 @@ public enum PinkhaPDFExport {
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
+                    let destination = attrs[destinationKey] as? String
+                    let target = attrs[targetKey] as? String
                     let struck = (attrs[NSAttributedString.Key.strikethroughStyle] as? NSNumber)?.intValue ?? 0
-                    guard url != nil || struck != 0 else { continue }
-                    let range = CTRunGetStringRange(run)
+                    guard url != nil || destination != nil || target != nil || struck != 0 else { continue }
+                    let count = CTRunGetGlyphCount(run)
+                    guard count > 0 else { continue }
                     var ascent: CGFloat = 0, descent: CGFloat = 0
                     let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil))
-                    let start = CTLineGetOffsetForStringIndex(line, range.location, nil)
-                    let end = CTLineGetOffsetForStringIndex(line, range.location + range.length, nil)
-                    let rect = CGRect(x: box.minX + origins[index].x + min(start, end),
-                                      y: box.minY + origins[index].y - descent, width: width, height: ascent + descent)
+                    var positions = [CGPoint](repeating: .zero, count: count)
+                    var advances = [CGSize](repeating: .zero, count: count)
+                    CTRunGetPositions(run, CFRange(location: 0, length: 0), &positions)
+                    CTRunGetAdvances(run, CFRange(location: 0, length: 0), &advances)
+                    // Use shaped glyph positions, including superscript
+                    // baselines. Logical caret endpoints can cross a bidi
+                    // boundary and place a marker's hotspot on adjacent text.
+                    var minX = CGFloat.greatestFiniteMagnitude, maxX = -CGFloat.greatestFiniteMagnitude
+                    var minY = CGFloat.greatestFiniteMagnitude, maxY = -CGFloat.greatestFiniteMagnitude
+                    for (position, advance) in zip(positions, advances) {
+                        minX = min(minX, position.x, position.x + advance.width)
+                        maxX = max(maxX, position.x, position.x + advance.width)
+                        minY = min(minY, position.y)
+                        maxY = max(maxY, position.y)
+                    }
+                    let rect = CGRect(x: origin.x + minX, y: origin.y + minY - descent,
+                                      width: maxX - minX, height: maxY - minY + ascent + descent)
+                    if let destination, destinations.insert(destination).inserted {
+                        context.addDestination(destination as CFString, at: CGPoint(x: rect.minX, y: rect.maxY))
+                    }
+                    if let target { context.setDestination(target as CFString, for: rect) }
                     if let url { context.setURL(url as CFURL, for: rect) }
                     if struck != 0 {
+                        // Keep the original stroke placement independent from
+                        // the shaped glyph rectangles used for annotations.
+                        let range = CTRunGetStringRange(run)
+                        let start = CTLineGetOffsetForStringIndex(line, range.location, nil)
+                        let end = CTLineGetOffsetForStringIndex(line, range.location + range.length, nil)
+                        let strokeX = origin.x + min(start, end)
                         context.setStrokeColor(CGColor(gray: 0, alpha: 1))
                         context.setLineWidth(0.6)
                         let y = box.minY + origins[index].y + ascent * 0.35
-                        context.move(to: CGPoint(x: rect.minX, y: y))
-                        context.addLine(to: CGPoint(x: rect.maxX, y: y))
+                        context.move(to: CGPoint(x: strokeX, y: y))
+                        context.addLine(to: CGPoint(x: strokeX + width, y: y))
                         context.strokePath()
                     }
                 }
@@ -437,6 +481,8 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let destinationKey = NSAttributedString.Key("PinkhaPDFDestination")
+    private static let targetKey = NSAttributedString.Key("PinkhaPDFTarget")
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
     private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
