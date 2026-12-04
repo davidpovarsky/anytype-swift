@@ -3,6 +3,22 @@ import TorahInspectorCore
 
 @MainActor
 public final class PinkhaResearchRepository {
+    /// A user's relative-order intent, captured from the currently visible basket rows.
+    /// UUIDs identify existing captures; labels and stale array indices are not write authority.
+    public struct SourceMove: Equatable, Sendable {
+        public enum Placement: Equatable, Sendable { case before, after }
+
+        public let sourceID: UUID
+        public let neighborID: UUID
+        public let placement: Placement
+
+        public init(sourceID: UUID, neighborID: UUID, placement: Placement) {
+            self.sourceID = sourceID
+            self.neighborID = neighborID
+            self.placement = placement
+        }
+    }
+
     public static let basketKey = "pinkha.authoring.basket.v1"
     public static let questionsKey = "pinkha.authoring.questions.v1"
     public let spaceID: String
@@ -93,6 +109,30 @@ public final class PinkhaResearchRepository {
         guard let index = items.firstIndex(where: { $0.id == id }),
               destination >= 0, destination < items.count else { throw PinkhaResearchError.missingItem }
         items.insert(items.remove(at: index), at: destination)
+        try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
+    }
+
+    /// Resolve the captured neighbor against the current metadata inside the existing CAS flow.
+    /// Other rows keep their relative order, including rows hidden by a topic or search filter.
+    public func moveSource(_ move: SourceMove) async throws {
+        guard move.sourceID != move.neighborID else { throw PinkhaResearchError.invalidScope }
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        var items = try decode([StoredSource].self, raw: raw, empty: [])
+        let sourceIndices = items.indices.filter { items[$0].id == move.sourceID }
+        let neighborIndices = items.indices.filter { items[$0].id == move.neighborID }
+        guard !sourceIndices.isEmpty, !neighborIndices.isEmpty else { throw PinkhaResearchError.missingItem }
+        guard sourceIndices.count == 1, neighborIndices.count == 1 else {
+            throw PinkhaResearchError.malformedMetadata
+        }
+        let sourceIndex = sourceIndices[0]
+        let source = items.remove(at: sourceIndex)
+        guard let neighborIndex = items.firstIndex(where: { $0.id == move.neighborID }) else {
+            throw PinkhaResearchError.missingItem
+        }
+        let destination = neighborIndex + (move.placement == .after ? 1 : 0)
+        // An already accepted order needs no rewrite, including unknown future metadata.
+        guard destination != sourceIndex else { return }
+        items.insert(source, at: destination)
         try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
     }
 

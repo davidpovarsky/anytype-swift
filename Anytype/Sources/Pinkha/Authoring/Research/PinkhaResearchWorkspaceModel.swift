@@ -274,11 +274,18 @@ final class PinkhaResearchWorkspaceModel {
         await mutate { try await self.repository.removeSource(id: source.id) }
     }
 
-    func move(_ source: PinkhaCollectedSource, by offset: Int) async {
-        guard let index = sources.firstIndex(where: { $0.id == source.id }) else { return }
-        let destination = index + offset
-        guard sources.indices.contains(destination) else { return }
-        await mutate { try await self.repository.moveSource(id: source.id, to: destination) }
+    /// Called synchronously by the row action, before its asynchronous mutation starts.
+    func moveIntent(for source: PinkhaCollectedSource, by offset: Int) -> PinkhaResearchRepository.SourceMove? {
+        guard (offset == -1 || offset == 1), canEdit(), !isSaving else { return nil }
+        let visible = filteredSources
+        guard let index = visible.firstIndex(where: { $0.id == source.id }),
+              visible.indices.contains(index + offset) else { return nil }
+        return .init(sourceID: source.id, neighborID: visible[index + offset].id,
+                     placement: offset < 0 ? .before : .after)
+    }
+
+    func move(_ intent: PinkhaResearchRepository.SourceMove) async {
+        await mutate { try await self.repository.moveSource(intent) }
     }
 
     func saveGroup(_ group: String, for source: PinkhaCollectedSource) async throws {

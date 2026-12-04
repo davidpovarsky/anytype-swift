@@ -158,20 +158,21 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
     private var sourcesSection: some View {
-        Section {
+        let visible = model.filteredSources
+        return Section {
             if !model.groups.isEmpty {
                 Picker(tr("סוגיה", "Topic"), selection: Binding(get: { model.groupFilter }, set: { model.groupFilter = $0 })) {
                     Text(tr("הכול", "All")).tag("")
                     ForEach(model.groups, id: \.self) { Text($0).tag($0) }
                 }
             }
-            if model.filteredSources.isEmpty {
+            if visible.isEmpty {
                 AnytypeText(model.sources.isEmpty
                     ? tr("אין מקורות שנאספו", "No collected sources")
                     : tr("לא נמצאו מקורות מתאימים", "No matching sources"), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
             }
-            ForEach(model.filteredSources) { source in
+            ForEach(visible) { source in
                 sourceRow(source)
                     .contextMenu {
                         Button(tr("פתיחת מקור", "Open source")) { model.openCollectedSource(source) }
@@ -185,10 +186,16 @@ struct PinkhaResearchWorkspaceView: View {
                         }
                         Button(tr("שיוך לסוגיה", "Group by topic")) { groupingSource = source }
                             .disabled(!model.canEdit())
-                        Button(tr("הזזה למעלה", "Move up")) { Task { await model.move(source, by: -1) } }
-                            .disabled(!model.canEdit() || model.sources.first?.id == source.id)
-                        Button(tr("הזזה למטה", "Move down")) { Task { await model.move(source, by: 1) } }
-                            .disabled(!model.canEdit() || model.sources.last?.id == source.id)
+                        Button(tr("הזזה למעלה", "Move up")) {
+                            guard let intent = model.moveIntent(for: source, by: -1) else { return }
+                            Task { await model.move(intent) }
+                        }
+                        .disabled(!model.canEdit() || model.isSaving || visible.first?.id == source.id)
+                        Button(tr("הזזה למטה", "Move down")) {
+                            guard let intent = model.moveIntent(for: source, by: 1) else { return }
+                            Task { await model.move(intent) }
+                        }
+                        .disabled(!model.canEdit() || model.isSaving || visible.last?.id == source.id)
                         Button(tr("הסרה מהסל", "Remove from basket"), role: .destructive) {
                             Task { await model.remove(source) }
                         }.disabled(!model.canEdit())
