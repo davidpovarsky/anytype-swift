@@ -16,3 +16,11 @@ func (mw *Middleware) PinkhaObserveLoadedTable(ctx context.Context, token string
 	}
 	return mw.applicationService.ObserveLoadedTable(ctx, token, request)
 }
+
+// Separate native writer plumbing; the observation above remains unchanged.
+func (mw *Middleware) PinkhaManageLoadedTable(ctx context.Context, token string, call contract.WriterCall) (*contract.WriterTransportOutcome, error) {
+	if mw == nil || mw.applicationService == nil {
+		return nil, contract.ErrUnavailable
+	}
+	return mw.applicationService.ManageLoadedTable(ctx, token, call)
+}

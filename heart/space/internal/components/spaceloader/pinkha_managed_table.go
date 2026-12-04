@@ -45,3 +45,37 @@ func ObserveLoadedTable(ctx context.Context, component app.Component, request co
 	}
 	return result, nil
 }
+
+// Separate native writer plumbing; the observation above remains unchanged.
+func ManageLoadedTable(ctx context.Context, component app.Component, binding contract.WriterSessionBinding, call contract.WriterCall) (*contract.WriterResult, error) {
+	owner, ok := component.(*spaceLoader)
+	if !ok || owner == nil || ctx == nil {
+		return nil, contract.ErrUnavailable
+	}
+	if !owner.mx.TryLock() {
+		return nil, contract.ErrBusy
+	}
+	defer owner.mx.Unlock()
+	if owner.ctx == nil || owner.ctx.Err() != nil || owner.loading == nil ||
+		owner.space == nil || owner.status == nil || owner.status.SpaceId() != call.Scope().SpaceID {
+		return nil, contract.ErrUnavailable
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	select {
+	case <-owner.loading.loadCh:
+	default:
+		return nil, contract.ErrBusy
+	}
+	loaded, loading := owner.space, owner.loading
+	result, err := clientspace.ManageLoadedTable(ctx, loaded, binding, call)
+	if err != nil {
+		return nil, err
+	}
+	if owner.ctx.Err() != nil || ctx.Err() != nil || owner.space != loaded ||
+		owner.loading != loading || owner.status.SpaceId() != call.Scope().SpaceID {
+		return nil, contract.ErrOwner
+	}
+	return result, nil
+}

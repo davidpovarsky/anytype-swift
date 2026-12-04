@@ -272,3 +272,67 @@ func (m managedTableMetadata) matches(s *State) bool {
 		proto.Equal(s.Details().ToProto(), m.details) && proto.Equal(s.LocalDetails().ToProto(), m.local) && proto.Equal(s.store, m.store) &&
 		proto.Equal(&model.SmartBlockSnapshotBase{RelationLinks: s.PickRelationLinks()}, m.relations) && proto.Equal(&pb.Change{Content: s.changes}, m.changes)
 }
+
+// CaptureManagedTableModelComparisons uses only the existing bounded Pick walk.
+// It neither creates a child nor normalizes/copies the live document.
+func CaptureManagedTableModelComparisons(document *State) ([]byte, error) {
+	if document == nil || document.parent != nil || !managedTableOpaqueStateEmpty(document) { return nil, ErrManagedTableEffect }
+	models, parents, err := managedTableModels(document)
+	if err != nil { return nil, err }
+	if len(document.blocks) != len(models) { return nil, ErrManagedTableEffect }
+	return contract.EncodeOriginalModelComparisons(models, parents)
+}
+
+// VerifyManagedTableRecordEffect compares ONE signed record with its exact
+// retained complete preimage. It uses the original native ApplyChange for the
+// ordered row/move semantics on detached original blocks. No model is installed
+// in a loaded owner, and no NewState/Normalize/ApplyState/provider is invoked.
+// The caller must first validate the signed history, raw wire and exact intent.
+func VerifyManagedTableRecordEffect(capture contract.IntentCapture, change *pb.Change) (*ManagedTableRowHeaderEffect, error) {
+	if change == nil || change.Snapshot != nil || len(change.FileKeys) != 0 || change.IntegrationName != "" ||
+		change.ChangeType != domain.ChangeTypeUserChange.Raw() || len(change.Content) == 0 || len(change.Content) > 4097 { return nil, ErrManagedTableEffect }
+	comparisons, err := contract.DecodeOriginalModelComparisons(capture.ModelComparisons)
+	if err != nil { return nil, err }
+	blocks := make(map[string]simple.Block, len(comparisons))
+	for _, comparison := range comparisons {
+		// The original constructor must receive the existing nonempty native ID;
+		// its missing-ID allocation branch is never eligible here.
+		if comparison.Model == nil || comparison.ID == "" || comparison.Model.Id != comparison.ID { return nil, ErrManagedTableEffect }
+		blocks[comparison.ID] = simple.New(proto.Clone(comparison.Model).(*model.Block))
+	}
+	detached, ok := NewDoc(capture.ObjectID, blocks).(*State)
+	if !ok { return nil, ErrManagedTableEffect }
+	effect, err := CaptureManagedTableRowHeaderEffect(detached, capture)
+	if err != nil { return nil, err }
+	updates := 0
+	wantOrder := !slices.Equal(effect.before[effect.rowsID].ChildrenIds, effect.expected[effect.rowsID].ChildrenIds)
+	for _, content := range change.Content {
+		if content == nil { return nil, ErrManagedTableEffect }
+		if update := content.GetBlockUpdate(); update != nil {
+			if len(update.Events) != 1 || update.Events[0] == nil ||
+				update.Events[0].SpaceId != capture.SpaceID ||
+				!proto.Equal(update.Events[0].GetBlockSetTableRow(), &pb.EventBlockSetTableRow{Id: effect.rowID, IsHeader: &pb.EventBlockSetTableRowIsHeader{Value: effect.isHeader}}) { return nil, ErrManagedTableEffect }
+			updates++
+		} else if move := content.GetBlockMove(); move != nil {
+			if !wantOrder || len(move.Ids) == 0 || !slices.Contains(effect.before[effect.rowsID].ChildrenIds, move.TargetId) ||
+				(move.Position != model.Block_Top && move.Position != model.Block_Bottom) { return nil, ErrManagedTableEffect }
+			seen := map[string]bool{}
+			for _, id := range move.Ids {
+				if seen[id] || id == move.TargetId || !slices.Contains(effect.before[effect.rowsID].ChildrenIds, id) { return nil, ErrManagedTableEffect }
+				seen[id] = true
+			}
+		} else { return nil, ErrManagedTableEffect }
+	}
+	if updates != 1 { return nil, ErrManagedTableEffect }
+	// Strict original application returns an error instead of ignoring invalid
+	// moves. A valid but wrongly ordered move list also fails full-map equality.
+	if err = detached.ApplyChange(change.Content...); err != nil { return nil, err }
+	if err = effect.requireModels(detached, effect.expected); err != nil { return nil, err }
+	return effect, nil
+}
+
+// MatchesCurrentModels is independent of historical record qualification. A
+// later edit may make this false without erasing the earlier signed effect.
+func (effect *ManagedTableRowHeaderEffect) MatchesCurrentModels(document *State) bool {
+	return effect != nil && document != nil && document.parent == nil && effect.requireModels(document, effect.expected) == nil
+}

@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"slices"
 
+	"github.com/gogo/protobuf/proto"
+
 	"github.com/anyproto/anytype-heart/pkg/lib/pb/model"
 )
 
@@ -16,6 +18,38 @@ type OriginalModelComparison struct {
 	ParentID string
 	ChildrenIDs []string
 	Model *model.Block
+}
+
+// EncodeOriginalModelComparisons is used once under the original owner lock.
+// Native IDs, parent links and original model bytes are comparison DATA. This
+// encoder never replaces a block or constructs authority from a caller model.
+func EncodeOriginalModelComparisons(models map[string]*model.Block, parents map[string]string) ([]byte, error) {
+	if len(models) == 0 || len(models) > maximumIntentComparisons || len(parents) != len(models) { return nil, ErrIntent }
+	type entry struct {
+		ID string `json:"id"`
+		ParentID string `json:"parentID"`
+		ChildrenIDs []string `json:"childrenIDs"`
+		ModelProto []byte `json:"modelProto"`
+		ModelSHA256 string `json:"modelSHA256"`
+	}
+	ids := make([]string, 0, len(models))
+	for id := range models { ids = append(ids, id) }
+	slices.Sort(ids)
+	entries, total := make([]entry, 0, len(ids)), 0
+	for _, id := range ids {
+		block := models[id]
+		if block == nil || block.Id != id { return nil, ErrIntent }
+		if err := ValidateOriginalBlockModel(block); err != nil { return nil, err }
+		raw, err := proto.Marshal(block)
+		if err != nil || len(raw) > 256<<10 || total > (4<<20)-len(raw) { return nil, ErrIntent }
+		total += len(raw)
+		digest := sha256.Sum256(raw)
+		entries = append(entries, entry{id, parents[id], append([]string{}, block.ChildrenIds...), raw, hex.EncodeToString(digest[:])})
+	}
+	raw, err := json.Marshal(entries)
+	if err != nil { return nil, err }
+	if _, err = DecodeOriginalModelComparisons(raw); err != nil { return nil, err }
+	return raw, nil
 }
 
 func DecodeOriginalModelComparisons(raw []byte) ([]OriginalModelComparison, error) {

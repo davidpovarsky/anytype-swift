@@ -69,6 +69,13 @@ type Page struct {
 	objectDeleter     ObjectDeleter
 }
 
+// ManagedTableWriterBridge exposes only the original Page's embedded private
+// owner. Loaded-cache and native Full-session admission remain mandatory above.
+func (p *Page) ManagedTableWriterBridge() (*smartblock.ManagedTablePageBridge, error) {
+	if p == nil { return smartblock.OriginalManagedTablePage(nil, p) }
+	return smartblock.OriginalManagedTablePage(p.SmartBlock, p)
+}
+
 func (f *ObjectFactory) newPage(spaceId string, sb smartblock.SmartBlock) *Page {
 	store := f.objectStore.SpaceIndex(spaceId)
 	collectionComponent := collection.New(sb, f.backlinksUpdater)

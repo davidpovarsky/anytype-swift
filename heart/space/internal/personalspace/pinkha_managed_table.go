@@ -17,3 +17,11 @@ func (p *personalLoader) ObserveLoadedTable(ctx context.Context, request contrac
 	}
 	return loader.ObserveLoadedTable(ctx, p.Loader, request)
 }
+
+// Separate native writer plumbing; the observation above remains unchanged.
+func (p *personalLoader) ManageLoadedTable(ctx context.Context, binding contract.WriterSessionBinding, call contract.WriterCall) (*contract.WriterResult, error) {
+	if p == nil || p.Loader == nil {
+		return nil, contract.ErrUnavailable
+	}
+	return loader.ManageLoadedTable(ctx, p.Loader, binding, call)
+}

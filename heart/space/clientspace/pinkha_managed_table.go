@@ -84,3 +84,28 @@ func ObserveLoadedTable(ctx context.Context, source Space, request contract.Requ
 	result.Capabilities.ACLReadAuthorizedAtCapture = true
 	return result, nil
 }
+
+// ManageLoadedTable retains the original Space lifetime but deliberately does
+// NOT acquire the observation's ACL read lease. History and original Apply own
+// their tree-then-ACL locking; current writer identity is checked under the
+// native owner lock before capture/command/publication.
+func ManageLoadedTable(ctx context.Context, source Space, binding contract.WriterSessionBinding, call contract.WriterCall) (*contract.WriterResult, error) {
+	if err := call.Validate(); err != nil { return nil, err }
+	if err := contract.RequireOriginalWriterSession(binding); err != nil { return nil, err }
+	scope := call.Scope()
+	owner, ok := source.(*space)
+	if !ok || owner == nil || ctx == nil || owner.common == nil || owner.Cache == nil || owner.aclIdentity == nil ||
+		owner.Id() != scope.SpaceID || owner.aclIdentity.Account() != scope.AccountID { return nil, contract.ErrOwner }
+	if !owner.currentRead.mu.TryRLock() { return nil, contract.ErrBusy }
+	defer owner.currentRead.mu.RUnlock()
+	if owner.currentRead.retired { return nil, contract.ErrUnavailable }
+	common, cache, identity := owner.common, owner.Cache, owner.aclIdentity
+	acl := common.Acl()
+	if acl == nil { return nil, contract.ErrOwner }
+	result, err := objectcache.ManageLoadedTable(ctx, cache, owner, acl, binding, call)
+	if err != nil { return nil, err }
+	if err = ctx.Err(); err != nil { return nil, err }
+	if owner.currentRead.retired || owner.common != common || owner.Cache != cache || owner.aclIdentity == nil ||
+		!owner.aclIdentity.Equals(identity) || common.Acl() != acl || owner.Id() != scope.SpaceID { return nil, contract.ErrOwner }
+	return result, nil
+}

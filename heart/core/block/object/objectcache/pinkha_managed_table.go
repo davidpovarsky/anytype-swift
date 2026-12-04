@@ -7,12 +7,15 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"reflect"
 
 	"github.com/anyproto/any-sync/app/ocache"
 	"github.com/anyproto/any-sync/commonspace/object/acl/list"
 
 	"github.com/anyproto/anytype-heart/core/block/editor/smartblock"
+	"github.com/anyproto/anytype-heart/core/block/editor/state"
 	"github.com/anyproto/anytype-heart/core/block/editor/table"
+	"github.com/anyproto/anytype-heart/core/block/source"
 	contract "github.com/anyproto/anytype-heart/pkg/lib/pinkha/managedtablecontract"
 )
 
@@ -120,4 +123,95 @@ func (c *objectCache) managedTableCurrent(ctx context.Context, peeker ocache.Pee
 		return contract.ErrOwner
 	}
 	return nil
+}
+
+// ManageLoadedTable never calls Get/DoStateCtx or a loader. The actual Page is
+// retained by identity across history reads, but its tree/ACL locks are released
+// for those reads and acquired afresh before any command or result publication.
+func ManageLoadedTable(ctx context.Context, originalCache Cache, owner smartblock.Space, acl list.AclList, binding contract.WriterSessionBinding, call contract.WriterCall) (*contract.WriterResult, error) {
+	if err := call.Validate(); err != nil { return nil, err }
+	if err := contract.RequireOriginalWriterSession(binding); err != nil { return nil, err }
+	cache, ok := originalCache.(*objectCache)
+	scope := call.Scope()
+	if !ok || cache == nil || ctx == nil || owner == nil || acl == nil || cache.space != owner || owner.Id() != scope.SpaceID || cache.cache == nil || cache.closing == nil { return nil, contract.ErrOwner }
+	peeker, ok := cache.cache.(ocache.Peeker)
+	if !ok { return nil, contract.ErrUnavailable }
+	value, found := peeker.Peek(scope.ObjectID, false)
+	if found != ocache.PeekHit { return nil, contract.ErrUnavailable }
+	actual := reflect.TypeOf(value)
+	if actual == nil || actual.Kind() != reflect.Pointer || reflect.ValueOf(value).IsNil() ||
+		actual.Elem().PkgPath() != "github.com/anyproto/anytype-heart/core/block/editor" || actual.Elem().Name() != "Page" { return nil, contract.ErrOwner }
+	target, ok := value.(smartblock.SmartBlock)
+	if !ok || target == nil { return nil, contract.ErrOwner }
+	page, ok := value.(interface { ManagedTableWriterBridge() (*smartblock.ManagedTablePageBridge, error) })
+	if !ok { return nil, contract.ErrOwner }
+	tryLocker, ok := target.(interface { TryLock() bool })
+	if !ok { return nil, contract.ErrOwner }
+	request := contract.Request{AccountID: scope.AccountID, SpaceID: scope.SpaceID, ObjectID: scope.ObjectID, TableID: scope.TableID}
+	locked := false
+	// These closures only delimit this actual cache owner's lock. No caller
+	// callback/checker can be installed in the admission or mutation path.
+	unlock := func() { if locked { locked = false; target.Unlock() } }
+	defer unlock()
+	lock := func() error {
+		if !tryLocker.TryLock() { return contract.ErrBusy }
+		locked = true
+		if err := cache.managedTableCurrent(ctx, peeker, target, owner, request); err != nil { unlock(); return err }
+		if target.Tree() == nil || target.Tree().AclList() != acl || target.Tree().Id() != scope.ObjectID || target.RootId() != scope.ObjectID { unlock(); return contract.ErrOwner }
+		return nil
+	}
+	if err := lock(); err != nil { return nil, err }
+	bridge, err := page.ManagedTableWriterBridge()
+	if err != nil { return nil, err }
+	if err = bridge.RequireCurrent(binding, scope); err != nil { return nil, err }
+	// Both return interfaces below are deliberately ANONYMOUS and identical to
+	// the private treeSource methods' declared return types. Named interface
+	// substitution would not satisfy Go's invariant method return signatures.
+	reader, ok := bridge.Source().(interface {
+		ManagedTableWriterCompatibility(context.Context, []byte) (interface { RequireCurrent(source.Source, []byte) error }, error)
+		ManagedTableWriterReadback(context.Context, []byte) (interface {
+			RequireCurrent(source.Source, []byte) error
+			Result(source.Source, []byte, *state.State) (*contract.WriterResult, error)
+		}, error)
+	})
+	if !ok { return nil, contract.ErrOwner }
+	if call.Action() == contract.WriterDiscard {
+		return bridge.DiscardCapture(binding, call)
+	}
+	if call.Action() == contract.WriterCapture {
+		raw, existing, captureErr := bridge.PrepareCapture(binding, call)
+		if captureErr != nil { return nil, captureErr }
+		if existing { return bridge.RetainedCapture(binding, call) }
+		unlock()
+		proof, readErr := reader.ManagedTableWriterCompatibility(ctx, raw)
+		if readErr != nil { return nil, readErr }
+		if err = lock(); err != nil { return nil, err }
+		return bridge.CommitCapture(binding, call, raw, proof)
+	}
+	if call.Action() == contract.WriterApply {
+		// Retain the original private per-call DATA before any fresh attempt.
+		// Later readback/owner failures cannot erase its command/event outcome.
+		observation := binding.NativeTableCallObservation()
+		nativeContext := binding.NativeTableEventContext()
+		if !observation.CanRecord() || nativeContext == nil { return nil, contract.ErrWriterBinding }
+		ready, readyErr := bridge.ReadyApply(binding, call.Raw())
+		if readyErr != nil { return nil, readyErr }
+		if ready {
+			unlock()
+			proof, readErr := reader.ManagedTableWriterCompatibility(ctx, call.Raw())
+			if readErr != nil { return nil, readErr }
+			if err = lock(); err != nil { return nil, err }
+			// Apply may already merge the live State before a signed append
+			// fails. The retained attempted slot and subsequent signed readback
+			// determine the result; its error never grants a second attempt.
+			attempted, applyErr := bridge.Apply(binding, call.Raw(), proof)
+			observation.RecordApply(attempted, applyErr, nativeContext)
+			if !attempted { return nil, applyErr }
+		}
+	}
+	unlock()
+	proof, err := reader.ManagedTableWriterReadback(ctx, call.Raw())
+	if err != nil { return nil, err }
+	if err = lock(); err != nil { return nil, err }
+	return bridge.FinishReadback(binding, call, proof)
 }

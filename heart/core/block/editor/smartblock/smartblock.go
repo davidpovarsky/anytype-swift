@@ -278,6 +278,7 @@ type smartBlock struct {
 	managedPageDataview *managedPageDataviewHooks
 	managedPageRowHeader *managedPageRowHeaderCommand
 	managedPageText *managedPageTextHook
+	managedTableCapture *managedTablePendingCapture
 
 	recordsSub      database.Subscription
 	closeRecordsSub func()
