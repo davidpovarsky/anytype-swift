@@ -37,8 +37,20 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     private var resetSubscription: AnyCancellable?
     private var configuredBlockId: String?
     private var configuredInputOwnerIdentity: ObjectIdentifier?
+    private var keyboardInputLifetimeId = UUID()
     private var originalCellLocked = false
     private var rowTextReadOnly = false
+
+    /// A suspended keyboard action belongs to this native input binding. A
+    /// same-handler first-fill fork may change the block id without replacing
+    /// that binding; reuse, detach and a new editing session may not.
+    func keyboardInputLifetime(for input: UITextView, ownerIdentity: ObjectIdentifier, blockID: String) -> UUID? {
+        guard input === textView.textView,
+              configuredInputOwnerIdentity == ownerIdentity,
+              configuredBlockId == blockID,
+              canReceiveFocus, let window, input.window === window else { return nil }
+        return keyboardInputLifetimeId
+    }
 
     /// Read-only identity of the native text component, including nested table cells.
     /// MiniApps must not infer this from the outer collection view's table block.
@@ -85,6 +97,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
 
     override func willMove(toWindow newWindow: UIWindow?) {
         if window != nil, window !== newWindow {
+            keyboardInputLifetimeId = UUID()
             cancelPendingFocus()
         }
         super.willMove(toWindow: newWindow)
@@ -125,6 +138,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
         applyInputRestriction()
         textView.textView.isUserInteractionEnabled = state.isEditing
         if state.isLocked || rowTextReadOnly || !state.isEditing {
+            keyboardInputLifetimeId = UUID()
             cancelPendingFocus(observation: .cancelledState)
         }
     }
@@ -217,6 +231,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     }
 
     func didTakeNativeFocus() {
+        keyboardInputLifetimeId = UUID()
         recordFocus(.nativeBegan, requestId: focusContext?.focusRequestId)
         cancelPendingFocus(observation: nil)
         focusContext?.registerFocusRequest()
@@ -358,6 +373,10 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
             sameInputOwner = configuredBlockId == configuration.blockId && focusContext === configuration.focusContext
         default:
             sameInputOwner = false
+        }
+        if !sameInputOwner || focusContext !== configuration.focusContext ||
+            configuration.isExplicitTextReplacement || rowTextReadOnly {
+            keyboardInputLifetimeId = UUID()
         }
         if configuredBlockId != configuration.blockId || focusContext !== configuration.focusContext {
             cancelPendingFocus()

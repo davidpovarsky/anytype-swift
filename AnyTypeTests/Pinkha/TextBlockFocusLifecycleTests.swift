@@ -26,6 +26,8 @@ struct TextBlockFocusLifecycleTests {
         await finishMainQueueTurn()
         let input = row.textView.textView
         try #require(input.isFirstResponder)
+        let lifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId))
         input.attributedText = NSAttributedString(string: "old owner private text")
         if composing {
             input.setMarkedText("שלום", selectedRange: NSRange(location: 4, length: 0))
@@ -40,6 +42,16 @@ struct TextBlockFocusLifecycleTests {
         row.update(with: newOwner)
         #expect(input.text == "new owner pending text")
         #expect(input.markedTextRange == nil)
+        #expect(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId) == nil)
+        let replacementLifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(nextOwner), blockID: newOwner.blockId))
+        #expect(replacementLifetime != lifetime)
+        row.update(with: config)
+        let restoredLifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId))
+        #expect(restoredLifetime != lifetime,
+            "Returning to the same handler cannot revive its pre-reuse keyboard command")
     }
 
     @Test("A handler keeps input through its block fork; only an explicit replacement ends composition", .tags(.pinkhaSDK06Pending23))
@@ -59,6 +71,8 @@ struct TextBlockFocusLifecycleTests {
         await finishMainQueueTurn()
         let input = row.textView.textView
         try #require(input.isFirstResponder)
+        let lifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
         input.attributedText = NSAttributedString(string: "latest local input")
         config.initialBlockFocusPosition = nil
         config.initialFocusRequestId = nil
@@ -66,6 +80,9 @@ struct TextBlockFocusLifecycleTests {
         config.attributedString = NSAttributedString(string: "first native snapshot")
         row.update(with: config)
         #expect(input.text == "latest local input", "An identity fork retains its handler's live input")
+        #expect(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == lifetime,
+            "The native first-fill fork preserves its existing input binding")
         input.setMarkedText("שלום", selectedRange: NSRange(location: 4, length: 0))
         try #require(input.markedTextRange != nil)
         let markedBuffer = input.text
@@ -77,6 +94,60 @@ struct TextBlockFocusLifecycleTests {
         row.update(with: config)
         #expect(input.text == "chosen replacement")
         #expect(input.markedTextRange == nil)
+        let replacementLifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
+        #expect(replacementLifetime != lifetime,
+            "An explicit replacement retires keyboard commands accepted before it")
+    }
+
+    @Test("A keyboard binding is retired across native input lifetimes",
+          arguments: ["detach", "nonediting", "locked", "editorContext", "refocus"])
+    func keyboardBindingDoesNotSurviveRetiredInput(change: String) async throws {
+        let fixture = try TextBlockFocusWindow()
+        defer { fixture.close() }
+        let subjects = FocusSubjectsHolder()
+        let cursor = EditorCursorManager(focusSubjectHolder: subjects)
+        let row = TextBlockContentView(frame: .zero)
+        let owner = NSObject()
+        var config = configuration("keyboard-owner", cursor: cursor, subjects: subjects, initial: .end)
+        config.inputOwnerIdentity = ObjectIdentifier(owner)
+        row.update(with: config)
+        row.update(with: editingState())
+        fixture.attach(row)
+        await finishMainQueueTurn()
+        let input = row.textView.textView
+        try #require(input.isFirstResponder)
+        let lifetime = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
+
+        switch change {
+        case "detach":
+            row.removeFromSuperview()
+            #expect(row.keyboardInputLifetime(
+                for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == nil)
+            fixture.attach(row)
+        case "nonediting", "locked":
+            row.update(with: editingState(editing: change == "locked", locked: change == "locked"))
+            #expect(row.keyboardInputLifetime(
+                for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == nil)
+            row.update(with: editingState())
+        case "editorContext":
+            let nextSubjects = FocusSubjectsHolder()
+            let nextCursor = EditorCursorManager(focusSubjectHolder: nextSubjects)
+            var replacement = configuration(config.blockId, cursor: nextCursor, subjects: nextSubjects)
+            replacement.inputOwnerIdentity = ObjectIdentifier(owner)
+            row.update(with: replacement)
+        case "refocus":
+            try #require(input.resignFirstResponder())
+            try #require(input.becomeFirstResponder())
+        default:
+            Issue.record("Unexpected keyboard lifetime fixture")
+            return
+        }
+        let current = try #require(row.keyboardInputLifetime(
+            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
+        #expect(current != lifetime,
+            "An old deferred keyboard action cannot revive after this native input lifetime")
     }
 
     @Test("An unacknowledged local word survives stale and empty native row configurations", .tags(.pinkhaSDK06Pending23))
