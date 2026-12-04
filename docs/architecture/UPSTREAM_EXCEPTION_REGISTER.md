@@ -964,3 +964,9 @@ Current owner authorization: the user requested complete original UI, localizati
 - Localization retained: Workspace blob88765ebb byte-identical to202d; all616 Hebrew keys and existing Loc.more are preserved.
 - Validation: exact three-hunk full-file inverse and source catalogue/placeholder identity; runtime compiled plurals, VoiceOver, bidi and UI are NOT_RUN. Evidence: `docs/validation/20261204-final02-ui07-activity/`.
 - Rollback: remove only the three documented modifier additions, restoring the exact original4375-byte file. Preserve other owners' later source changes.
+
+### 2026-12-04 — FINAL02 original Home permission refresh
+
+Owner-authorized scope: the existing HomeBottomNavigationPanelViewModel only. Original/protected/current preimage `fadd471e4f02e5f418df2a18cd9b5a3082be48fb`; replacement `c9c97a66726e0c803bbe63bfed3d114ef63a55a6`. The selected SpacePermissions are recomputed before the original discussion early return, and a local Optional projection of the existing all-participant publisher makes removal observable. This keeps the original Home/navigation, counter observation and creation/auth services. No new hierarchy, UI or permission model.
+
+Original protected586c98, audited officiald857 and currentd2c0f052 source bytes match. Three literal inverse hunks restore the original. Explicit one-row append operation and evidence: `docs/validation/20261204-final02-home-permissions/`. All prior map/register history must remain. Source-only; actual mounted Home permission-transition UI and full App acceptance remain NOT_RUN. No existing assertions, capability gates or fixtures were changed.

@@ -1,0 +1,71 @@
+{
+  "schema": "pinkha-home-canonical-permission-source-v1",
+  "sourceCommit": "d2c0f052216ded676f4f4d90be3fdbe8eaca4584",
+  "dependencies": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "gitBlob": "355480b972b04fad2a117e16a040f1bfeb5381cd"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Object/DefaultObjectCreationService/DefaultObjectCreationService.swift",
+      "gitBlob": "4bbbd92e24e002343c2eced350867fde0bc1d1f0"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelView.swift",
+      "gitBlob": "fd35fd4e34c35d374c1400a5456ff2bee86fd4f9"
+    }
+  ],
+  "findings": [
+    {
+      "source": {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+        "gitBlob": "355480b972b04fad2a117e16a040f1bfeb5381cd"
+      },
+      "finding": "participantSpaceViewPublisher(spaceId:) maps allParticipantSpacesPublisher with compactMap and removeDuplicates. All-participant updates are built from canonical SpaceView+Participant and SpacePermissions. The new model-local optional mapping preserves disappearance without modifying this shared API."
+    },
+    {
+      "source": {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+        "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+      },
+      "finding": "ParticipantSpaceViewData explicitly conforms to Equatable, Identifiable and Hashable and stores the canonical SpacePermissions value; Optional equality and deduplication remain available."
+    },
+    {
+      "source": {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+        "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+      },
+      "finding": "SpacePermissions.canEdit = participantCanEdit && (!spaceView.isLegacyStream || isOwner). The fix does not invent a role test or override this native rule."
+    },
+    {
+      "source": {
+        "path": "Anytype/Sources/ServiceLayer/Object/DefaultObjectCreationService/DefaultObjectCreationService.swift",
+        "gitBlob": "4bbbd92e24e002343c2eced350867fde0bc1d1f0"
+      },
+      "finding": "DefaultObjectCreationService delegates to original ObjectActionsService.createObject with the original selected space, type and template; unchanged."
+    },
+    {
+      "source": {
+        "path": "Anytype/Sources/PresentationLayer/Modules/HomeNavigationContainer/Panel/HomeBottomNavigationPanelView.swift",
+        "gitBlob": "fd35fd4e34c35d374c1400a5456ff2bee86fd4f9"
+      },
+      "finding": "The existing HomeBottomNavigationPanelView only includes its createButton when model.canCreateObject is true; both original menu/default creation UI modes use that state."
+    }
+  ],
+  "runtimeAcceptance": {
+    "status": "NOT_RUN",
+    "cases": [
+      "Mounted original discussion: canonical edit permission true→false and false→true must update creation controls while retaining the original discussion count/observer.",
+      "Removal/reappearance of the selected space in the real all-participant publisher must hide/recompute creation controls, without borrowing another space's permissions.",
+      "Existing Home creation routes, legacy-stream rule, account/space isolation and cancellation must remain original."
+    ]
+  }
+}
