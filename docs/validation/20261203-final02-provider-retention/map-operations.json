@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "scope": "SOURCE_PROVENANCE_ONLY_NO_RUNTIME_ACCEPTANCE",
+  "reviewedCommit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+  "initialReadCommit": "bae1c508c38fbedaf8af3b3a9ef69fb9d19de992",
+  "sourceMap": {
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "06a37f0eab5b0ead3a0e69d7f307cc9d5d87a861",
+    "rowCount": 163
+  },
+  "producerLedger": {
+    "path": "docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json",
+    "gitBlob": "3aecfa54b13ceeadd3f51671ffadda6ed94a2478",
+    "sourceCommit": "0120ccfcf94afe426580d8a6117e9ff06eefba4e",
+    "sourceTree": "fce7e13b9e0be4f25343abedabc5a7ce952161e8"
+  },
+  "applyContract": "Match exact from/to, validate the expected complete row hash and actual current source blob, change only replacementBlob and append reason/validation; retain all other rows/fields/receipts. Re-review if a newer source hunk exists. Never apply a full stale map replacement.",
+  "operations": [
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "75d2c379582784298dd8b50610fdfe5284a8bba39921cf61a7eda6584f0421f1",
+        "baselineBlob": "2884859133941f7beceed98cb271c94a63af6931",
+        "replacementBlob": "b85547a6b4396edc9261b4d38182e581f725f119"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+        "gitBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+        "sha256": "2ca653ba0beef5502bb3596e8446153630cc377cd1462e021c70414af62bbe0f"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+        "sha256": "2ca653ba0beef5502bb3596e8446153630cc377cd1462e021c70414af62bbe0f"
+      },
+      "set": {
+        "replacementBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Preserve the original table text action handler while accepting the optional pasteboard service supplied by the original prepared-document provider.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement b85547a6b4396edc9261b4d38182e581f725f119 to actual 3ca2348b866e9f4f683c2775f61c81df1a7291c1 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:3ca2348b866e9f4f683c2775f61c81df1a7291c1, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:3ca2348b866e9f4f683c2775f61c81df1a7291c1. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "aa24c49f703b638d5aceef3dc95feed48bd4f5002f6fdf19abf3159deb398af8",
+        "baselineBlob": "6f91eb88f75a00fb2368041ffef669c7d454ce44",
+        "replacementBlob": "4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+        "gitBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+        "sha256": "3c8bc139c962560731b8bd717d4c496a4537f0f3b0f0823fa01df97d4f964bd6"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+        "sha256": "3c8bc139c962560731b8bd717d4c496a4537f0f3b0f0823fa01df97d4f964bd6"
+      },
+      "set": {
+        "replacementBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Preserve ordinary Heart callbacks and serial queues while accepting original prepared-document services, synchronously captured native text/keyboard/rich commands, row/document identity checks, marked-text deferral, host selection callbacks, and explicit refusal of unsupported managed routes. These refusals are not full editor parity.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1 to actual ec2b7aebcf3549da6101ffabf164f367d894ec49 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:ec2b7aebcf3549da6101ffabf164f367d894ec49, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:ec2b7aebcf3549da6101ffabf164f367d894ec49. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "6749c1c0ad1d5b00912750cc41d6ec93eaf26cbc982d5ae3c9484eb95588b7b2",
+        "baselineBlob": "92e7e878000fb2d6374d44239aa6eb27628fa378",
+        "replacementBlob": "ab3461aca8bffa1bebbd95c20b63dc1054aac679"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+        "gitBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+        "sha256": "99458b14591dc9fc56b2b5438b356f4c1014bef0eb3704f3db40871e4779c3c9"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+        "sha256": "99458b14591dc9fc56b2b5438b356f4c1014bef0eb3704f3db40871e4779c3c9"
+      },
+      "set": {
+        "replacementBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Carry the provider's explicit row text-read-only state through the original configuration with the legacy default remaining false.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement ab3461aca8bffa1bebbd95c20b63dc1054aac679 to actual 4aee5ba34aec30ff456a6ee57c0694ff8011a8f0 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:4aee5ba34aec30ff456a6ee57c0694ff8011a8f0, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:4aee5ba34aec30ff456a6ee57c0694ff8011a8f0. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "2f68d5dd304715456616271ba65461bb70b34fb79b587ea868e17e8960a9069b",
+        "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
+        "replacementBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "gitBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+        "sha256": "fbc715822329df12c038562fdfb2be575d48898fbecd3bfe27384bb2a6556173"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+        "sha256": "fbc715822329df12c038562fdfb2be575d48898fbecd3bfe27384bb2a6556173"
+      },
+      "set": {
+        "replacementBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Compose provider row-read-only restrictions with FINAL02 content-directed paragraph/marker presentation. The original lock is combined with the row restriction, pending focus is cancelled when restricted, and all FINAL02 RTL bytes are retained.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e to actual be73e2231cccdff35f85e0d016862f343aaaedbc at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:397b16d897682914873440beb55a5187f6593e79, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:397b16d897682914873440beb55a5187f6593e79. Actual current source is a composed merge, not the ledger-only proposal; the recorded forward and both inverse three-way operations reproduce all parent bytes exactly. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "appendExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "610f29eeb4afa438be93646aff37b790541e438c923dbdb811582c7a30466d86",
+        "baselineBlob": "304aaa7f19f7f05e62ffe437e53c167e5cadfe62",
+        "replacementBlob": "665b5645e418c533cf065753bbd12d82eead5b8a"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+        "gitBlob": "665b5645e418c533cf065753bbd12d82eead5b8a",
+        "sha256": "f3f82103699f7aa1f5f9d7234eb5265438ed6ecb3af290da09e53d411b34f5c4"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+        "sha256": "fbf913917a330a127d6e9dc54a7d2eaa254256939c64df6a0d749d9af7842b20"
+      },
+      "set": {},
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Bind a supplied prepared-document publication lifetime to the original block subscription, fence current document/block identity, and propagate the native row-read-only state. The original Heart semantic publication path remains present.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 7c7e18d3ea54eec5ba889d2f726d18e67e5eeec8 to actual 665b5645e418c533cf065753bbd12d82eead5b8a at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:5a2f688d3293f048e3279b7dd0bdbc252a71286c, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:5a2f688d3293f048e3279b7dd0bdbc252a71286c. The provider source5a2f688d3293f048e3279b7dd0bdbc252a71286c is retained beneath the already-published disclosure leafd19104bce69e05a7ed0e3a845a419772dbf7e956 (current665b5645e418c533cf065753bbd12d82eead5b8a, exactly20 added lines and zero deletions). This operation appends only provider provenance and does not replace the newer source blob or disclosure receipt. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "7d60bb1cdc07114229a94dcfd60769e37649f7b5d84a46f065c60ab9bd9cb58c",
+        "baselineBlob": "98e3b6cda8a4e40bba0bbc0c320e06ea53302df6",
+        "replacementBlob": "9efd2f80d55832889bdc9e09c8b44368dba183e5"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "gitBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+        "sha256": "016b9da17473f632137e3dbfab6eabea422606d0c77ba190e50c8dfb0ea1493a"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+        "sha256": "016b9da17473f632137e3dbfab6eabea422606d0c77ba190e50c8dfb0ea1493a"
+      },
+      "set": {
+        "replacementBlob": "d3c629a9dea6d234959398414bd675702cb769ae"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Preserve original controller callbacks while routing a supplied prepared presentation through its existing title, sync, Hanlin, MiniApps and appearance hooks. Managed documents do not instantiate the Heart-only semantic read coordinator.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 9efd2f80d55832889bdc9e09c8b44368dba183e5 to actual d3c629a9dea6d234959398414bd675702cb769ae at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:d3c629a9dea6d234959398414bd675702cb769ae, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:d3c629a9dea6d234959398414bd675702cb769ae. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "a90c2123b1855f2f7de0022c24af695d7a1afab34f378293d84e0eb57b3f137d",
+        "baselineBlob": "8baf1dbe2cb71db66589b0f2ac6f74908124cab3",
+        "replacementBlob": "a563a8983d08c72d642959811adf92b8f57063fe"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+        "gitBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
+        "sha256": "5bbb98ac7f446e80cb79495b874f3c9f5188514019f7b28454c2fef18b5f979b"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
+        "sha256": "5bbb98ac7f446e80cb79495b874f3c9f5188514019f7b28454c2fef18b5f979b"
+      },
+      "set": {
+        "replacementBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Compose the original prepared-document service injection and creation capability with FINAL02's qualified original write-owner binding. Optional prepared services are not replaced by another account's global provider; legacy defaults remain in the no-prepared-dependencies path.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement a563a8983d08c72d642959811adf92b8f57063fe to actual a9dcc890778c978eb79b8757bad42b9438c0d508 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:0f2dbefba8e528b21e70869a57d55b3423224ebf, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:0f2dbefba8e528b21e70869a57d55b3423224ebf. Actual current source is a composed merge, not the ledger-only proposal; the recorded forward and both inverse three-way operations reproduce all parent bytes exactly. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+        "to": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "9c84060a431e1fe746a86cf053b0a106e5cd208806f9aa31f50029d76a059761",
+        "baselineBlob": "7303378c65854f78919f833b464ad02ed263d86f",
+        "replacementBlob": "059f8ff55ad71d595b044e675e384bc7f362cba4"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+        "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+        "sha256": "0f714607d058542037eaf8896102d4ab9e9333030ac0e3b085b68d0658a34041"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+        "sha256": "0f714607d058542037eaf8896102d4ab9e9333030ac0e3b085b68d0658a34041"
+      },
+      "set": {
+        "replacementBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Retain the original action handler and native text queue while injecting prepared services/local events and forwarding captured native text/rich submissions through their existing owner. Unsupported prepared routes remain explicit refusals.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 059f8ff55ad71d595b044e675e384bc7f362cba4 to actual 6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift",
+        "to": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "eda2b836bd17099d8c5968f217148fd60b814b57b7925d8fbb603b317c634475",
+        "baselineBlob": "3e6bb92c50b550a29a34f479098bdf7c182f5057",
+        "replacementBlob": "0fdb9ad038b8430f00c9798c19002e21a287b68d"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift",
+        "gitBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0",
+        "sha256": "b93719a60eda5d7ed02553383923b111c0dde5b4ccecdba3f9a406ac72b2cdca"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0",
+        "sha256": "b93719a60eda5d7ed02553383923b111c0dde5b4ccecdba3f9a406ac72b2cdca"
+      },
+      "set": {
+        "replacementBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Inject the original prepared-document block/text/file/bookmark services and local event publisher; retain legacy defaults, original cursor order, and explicit object-type-provider refusal when unavailable.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 0fdb9ad038b8430f00c9798c19002e21a287b68d to actual d33cc40a8b03b1872ea017ae14ee9d76f647dbe0 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:d33cc40a8b03b1872ea017ae14ee9d76f647dbe0, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:d33cc40a8b03b1872ea017ae14ee9d76f647dbe0. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "e1ca6c3e7d1f31b7c84048962f3c3b763e3a587e51ad58e4d805ffa045333e23",
+        "baselineBlob": "7a32bf7fc6fb8c7fefcc10158abc166011c49c7d",
+        "replacementBlob": "6240f3c7895dcfd94c298f841b0876ea4f4b7932"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+        "sha256": "5c18263177f1fc7cc7a48ef60f392bbf208c5461963639ded900e8680fd6a144"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+        "sha256": "5c18263177f1fc7cc7a48ef60f392bbf208c5461963639ded900e8680fd6a144"
+      },
+      "set": {
+        "replacementBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Add the original consumer's native-editor attach/detach callback while retaining the same StateObject/controller, MiniApps detach, status bar, bottom panel, source host and lifecycle modifiers. This is the provider preimage for the separate FINAL04 host-wrapper hook.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 6240f3c7895dcfd94c298f841b0876ea4f4b7932 to actual ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalConsumer@02c9fc7474bb720f95502daf85d458288dc16090:ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1, inspectorConsumer@5cf2b64b151bd8dd7792e8cdbc160cc46515673d:ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1, hanlinConsumer@7f9dc22bd35eadcb47d81345a12d5039e2bd59cd:ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+        "to": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "7c3a5ea0790a0dde04d50aefe429bb8ffbbf867af9a0a9e3179e2987c8b0ce8b",
+        "baselineBlob": "995df1ccf9a3131919d89bb398bed38594cb47f8",
+        "replacementBlob": "e7d115cd681318953bc669a436b72a730114f7ea"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+        "gitBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467",
+        "sha256": "2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00"
+      },
+      "reviewedProviderSource": {
+        "gitBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467",
+        "sha256": "2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00"
+      },
+      "set": {
+        "replacementBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467"
+      },
+      "appendReason": " Reviewed 2026-12-03 original-provider source intake: Retain the provider's native PropertyListSerialization read-options spelling correction from an empty collection literal to numeric zero; pasteboard decoding and existing native formats are unchanged.",
+      "appendValidation": [
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement e7d115cd681318953bc669a436b72a730114f7ea to actual fd8185decb9bce1a3662c5ecca19bbbe4e68c467 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:fd8185decb9bce1a3662c5ecca19bbbe4e68c467, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:fd8185decb9bce1a3662c5ecca19bbbe4e68c467. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "appendRow",
+      "expectedAbsent": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift"
+      },
+      "requiredCurrentSource": {
+        "commit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+        "gitBlob": "6e240e8378dca67c064d8dfec2a682a612938c54",
+        "sha256": "c9dd597c36d9226d8a39c3b752c870e6d58ae350b147e72b79dac899df2f910d"
+      },
+      "row": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+        "baselineBlob": "d6789e13e59fd9739e0a6193ee34d43b9fea114b",
+        "replacementBlob": "6e240e8378dca67c064d8dfec2a682a612938c54",
+        "inheritedSourceCommit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+        "inheritedSourceBlob": "6e240e8378dca67c064d8dfec2a682a612938c54",
+        "reason": "Retain the original provider's prepared-document service injection in the existing EditorRouter, its weak controller/output, original ordinary routes, native captured-rich style route and prepared-presentation back callback. Unsupported prepared routes refuse before constructing Heart-specific controllers; no new navigation object or alternative Home is introduced.",
+        "sharedSources": [],
+        "validation": [
+          "2026-12-03 FINAL02: exact protected586 baseline and original-provider e835 source read; current source at 8fcff34cc736edf725ac996c63d96d10dacff039 is byte-identical to the ledger's original-provider Router blob6e240e8378dca67c064d8dfec2a682a612938c54. The complete original source delta was reviewed. The cancelled FINAL02 PageNavigation accessor draft was never committed and is absent.",
+          "Source provenance only. Explicit prepared-route refusals are retained and must not be represented as original UI/feature acceptance. Current full App/native/navigation/Properties parity remains a separate gate."
+        ]
+      }
+    }
+  ],
+  "mergeProofs": [
+    {
+      "file": "TextBlockContentView.swift",
+      "inputs": {
+        "common": {
+          "gitBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+          "sha256": "1c5794560e4323e2bb9424018bd485432e75530239a9304f714bfcc2fa67a31c"
+        },
+        "provider": {
+          "gitBlob": "397b16d897682914873440beb55a5187f6593e79",
+          "sha256": "49b953087b3a2c4ca5834227dabbb5e2c2a9b0d0a83e0aa78a46d0b113c5ce9d"
+        },
+        "ours": {
+          "gitBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
+          "sha256": "3b41546368a0df0136b82afc1d1955f05dd31b81518186d528b5c8509f94fbbc"
+        },
+        "actual": {
+          "gitBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+          "sha256": "fbc715822329df12c038562fdfb2be575d48898fbecd3bfe27384bb2a6556173"
+        }
+      },
+      "checks": [
+        {
+          "operation": "compose",
+          "returncode": 0,
+          "gitBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+          "equalsExpectedBytes": true
+        },
+        {
+          "operation": "remove-provider",
+          "returncode": 0,
+          "gitBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
+          "equalsExpectedBytes": true
+        },
+        {
+          "operation": "remove-FINAL02",
+          "returncode": 0,
+          "gitBlob": "397b16d897682914873440beb55a5187f6593e79",
+          "equalsExpectedBytes": true
+        }
+      ]
+    },
+    {
+      "file": "EditorPageViewModel.swift",
+      "inputs": {
+        "common": {
+          "gitBlob": "64d649921aa27e0704a57bb557be83742409de29",
+          "sha256": "2c7b2b4902bc962105f7338e1906411b0dc0de37fc02725f626e5c92ee39bba7"
+        },
+        "provider": {
+          "gitBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf",
+          "sha256": "f2f741ed17e1907544276837813fda744265a29dd5b798cac7d9226f66049c6d"
+        },
+        "ours": {
+          "gitBlob": "a563a8983d08c72d642959811adf92b8f57063fe",
+          "sha256": "5558da9166e7afb6ee88210aba75d08b1977e638b25ad0c1bfab5638ef735666"
+        },
+        "actual": {
+          "gitBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
+          "sha256": "5bbb98ac7f446e80cb79495b874f3c9f5188514019f7b28454c2fef18b5f979b"
+        }
+      },
+      "checks": [
+        {
+          "operation": "compose",
+          "returncode": 0,
+          "gitBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
+          "equalsExpectedBytes": true
+        },
+        {
+          "operation": "remove-provider",
+          "returncode": 0,
+          "gitBlob": "a563a8983d08c72d642959811adf92b8f57063fe",
+          "equalsExpectedBytes": true
+        },
+        {
+          "operation": "remove-FINAL02",
+          "returncode": 0,
+          "gitBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf",
+          "equalsExpectedBytes": true
+        }
+      ]
+    }
+  ],
+  "preservedSharedSources": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+      "gitBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+      "verifiedAt": "6c8f3939f9607c03573df7f868b90799ce41a265"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift",
+      "gitBlob": "0ec54dca421d293675ccef47f33d6d013e90f271",
+      "verifiedAt": "6c8f3939f9607c03573df7f868b90799ce41a265"
+    }
+  ],
+  "excludedLedgerProposals": [
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAccountOwner.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "ledgerPriorBlob": "bde96d286c6db0e2c9cde9582156984eea6fcfe2",
+      "ledgerProposedBlob": "f2edd9df6d93554d04fc350be5b586b184b03492",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "ledgerPriorBlob": "99ba54505e1935a2824ca1f43001587d89a201cf",
+      "ledgerProposedBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinHostAdapter.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+      "ledgerPriorBlob": "862fcdd097fbb11cc9e88a4c9a3c054fc5891ad8",
+      "ledgerProposedBlob": "5dde77071c05195d8e9af2bd2e4aaa432e1532a3",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "ledgerPriorBlob": "185bdd1cec0418464cdee1ec4959774fc72b3eb1",
+      "ledgerProposedBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "ledgerPriorBlob": "c1e3e00b71cca7f1d72ad723bb1a49f68d118fa9",
+      "ledgerProposedBlob": "500e7748a135859c44372037e22c4043a0860480",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadRace.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+      "ledgerPriorBlob": "355e27e6b0be3483bb432d5a52a0ed776872b7a1",
+      "ledgerProposedBlob": "fa9ad2a7999d0094e78103a916c3ed61da2a923b",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/Resources/PinkhaHanlin.xcstrings",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings",
+      "ledgerPriorBlob": "b54643471bd98fd457e3cf2592e7982b1b1b7218",
+      "ledgerProposedBlob": "beb96ef3fbc9c77fbad05642b24b808629e3f6f9",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "ledgerPriorBlob": "23499875b95265a216ec2c38223a49cbc6894668",
+      "ledgerProposedBlob": "42d2210cae81aa220f645205ad8a3136311bfd45",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "ledgerPriorBlob": "cb77c90a4aeee72a8927cfe8d8d6e117734628a9",
+      "ledgerProposedBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "ledgerPriorBlob": "698dc52075c73cc8f584abd458c3a46cbe075c4a",
+      "ledgerProposedBlob": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "ledgerPriorBlob": "640bf7e0074d4db3e7a3cb6bc2c3af41a09b5ca7",
+      "ledgerProposedBlob": "248097149da5b2639549ad196d593ff90a5450c1",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Modules/PinkhaKit/Package.swift",
+      "to": "Modules/PinkhaKit/Package.swift",
+      "ledgerPriorBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+      "ledgerProposedBlob": "39f794e7afc4e4802c0d571d24e82e6f6825681c",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Modules/ProtobufMessages/Package.swift",
+      "to": "Modules/ProtobufMessages/Package.swift",
+      "ledgerPriorBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "ledgerProposedBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "ledgerPriorBlob": "e4c8873bf7b4b8227947b488089a6fef1ba415e5",
+      "ledgerProposedBlob": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
+      "ledgerPriorBlob": "139f54ba151cfe496daa46c09b5a2fb0400f473e",
+      "ledgerProposedBlob": "444e4487204931981e0adb474a164234b912c393",
+      "disposition": "Root already composed the current prepared-presentation menu and authoring action at blob56ee275267b444355088ec7d2bf4905c03018d51; latest map row108 already reflects it. Do not replace it with ledger proposal444e4487."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "ledgerPriorBlob": "a0996697e49777c30e75206c9bec8737c92dfedb",
+      "ledgerProposedBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    },
+    {
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "ledgerPriorBlob": "a7d778a5827efd573800f96e14fdc60fd58b5fc7",
+      "ledgerProposedBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794",
+      "disposition": "Outside this bounded original-editor source review; keep the existing map until the responsible owner reviews actual current source and dependencies."
+    }
+  ],
+  "reservedConcurrentOperations": [
+    "Root owns current EditorNavigationBarHelper row108 (56ee2752) and EditorPageModuleAssembly row162 (ef26cc9a); retain these entire rows.",
+    "FINAL02 Host hooks6a6c are a separate dependency leaf. If composed, update Controller/View from provider d3c629a9/ce3fbaed to forward merged eb3a5ca0/97a723a3 with that hook provenance, preserving this provider history.",
+    "Structural sibling disclosure hookd191 is already composed at665b5645. The row53 operation appends only reviewed provider history; its replacementBlob and existing disclosure receipt remain byte-identical."
+  ],
+  "acceptance": {
+    "sourceDiffReview": "COMPLETED_FOR_12_NAMED_PATHS",
+    "historyPreservation": "VERIFIED",
+    "fullAppTypecheck": "NOT_RUN_BY_THIS_REVIEW",
+    "nativeRuntime": "NOT_RUN_BY_THIS_REVIEW",
+    "uiParity": "NOT_RUN_BY_THIS_REVIEW"
+  }
+}
