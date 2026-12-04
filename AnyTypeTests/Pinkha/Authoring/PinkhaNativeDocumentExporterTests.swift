@@ -162,6 +162,168 @@ final class PinkhaNativeDocumentExporterTests: XCTestCase {
         XCTAssertEqual(try exports(), before, "Rejected export must remove its temporary package and output directory.")
     }
 
+    func testNativeDOCXCodeParagraphRetainsComplexScriptFontAndSize() async throws {
+        let hebrew = "תָּא שְׁמַע", latin = "let value = 15", ordinary = "פסקה רגילה"
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: "complex-script-acceptance",
+            objectID: "code-paragraphs", title: "", localeIdentifier: "he-IL", blocks: [
+                .init(id: "hebrew-code", text: try .init(text: hebrew), style: .code, direction: .rightToLeft),
+                .init(id: "latin-code", text: try .init(text: latin), style: .code, direction: .leftToRight),
+                .init(id: "ordinary", text: try .init(text: ordinary), direction: .rightToLeft)
+            ])
+        let archive = try await complexScriptArchive(snapshot, name: "code-paragraphs.docx")
+        defer { try? FileManager.default.removeItem(at: archive.deletingLastPathComponent()) }
+        let main = try OOXMLReadback.read(archive.appendingPathComponent("word/document.xml"))
+        let styles = try OOXMLReadback.read(archive.appendingPathComponent("word/styles.xml"))
+        let paragraphs = main.descendants("w:p")
+        for (text, isComplex, expectedFont, expectedSize) in [
+            (hebrew, true, "Courier New", "21"),
+            (latin, false, "Courier New", "21"),
+            (ordinary, true, "Arial", "24")
+        ] {
+            let paragraph = try XCTUnwrap(paragraphs.first { Data($0.contentText.utf8) == Data(text.utf8) })
+            let run = try XCTUnwrap(paragraph.descendants("w:r").first)
+            XCTAssertEqual(run.first("w:rPr")?.first("w:rtl") != nil, isComplex)
+            let format = effectiveDOCXFormat(run: run, paragraph: paragraph, styles: styles, complex: isComplex)
+            XCTAssertEqual(format.font, expectedFont, "The actual archive must retain the intended font for \(text)")
+            XCTAssertEqual(format.halfPoints, expectedSize, "Code size must not change with the script")
+            XCTAssertEqual(Data(paragraph.contentText.utf8), Data(text.utf8))
+        }
+        XCTAssertEqual(snapshot.blocks.map { Data($0.text.text.utf8) },
+                       [hebrew, latin, ordinary].map { Data($0.utf8) })
+    }
+
+    func testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting() async throws {
+        let code = "בְּרָכָה", noteText = "הֶעָרָה בְּכְתַב קוֹד"
+        let bodyText = "טקסט " + code + " רגיל"
+        let space = "complex-script-acceptance", object = "inline-and-footnote"
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: space, objectID: object)
+        let body = try PinkhaSemanticText(text: bodyText)
+            .capturing(anchor, range: NSRange(location: 0, length: 4)).after
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: space, objectID: object,
+            title: "", localeIdentifier: "he-IL", blocks: [
+                .init(id: "body", text: body,
+                      inlineStyles: [.init(range: (bodyText as NSString).range(of: code),
+                                           styles: [.code, .bold, .italic])], direction: .rightToLeft),
+                .init(id: "note", text: try .init(text: noteText), style: .code,
+                      direction: .rightToLeft, footnoteAnchor: anchor)
+            ])
+        let archive = try await complexScriptArchive(snapshot, name: "inline-code-footnote.docx")
+        defer { try? FileManager.default.removeItem(at: archive.deletingLastPathComponent()) }
+        let main = try OOXMLReadback.read(archive.appendingPathComponent("word/document.xml"))
+        let notes = try OOXMLReadback.read(archive.appendingPathComponent("word/footnotes.xml"))
+        let styles = try OOXMLReadback.read(archive.appendingPathComponent("word/styles.xml"))
+        let paragraph = try XCTUnwrap(main.descendants("w:p").first)
+        let codeRun = try XCTUnwrap(paragraph.descendants("w:r").first { Data($0.contentText.utf8) == Data(code.utf8) })
+        let ordinaryRun = try XCTUnwrap(paragraph.descendants("w:r").first { $0.contentText == "טקסט" })
+        let inline = effectiveDOCXFormat(run: codeRun, paragraph: paragraph, styles: styles, complex: true)
+        XCTAssertEqual(inline.font, "Courier New")
+        XCTAssertEqual(inline.halfPoints, "24", "Inline code retains its surrounding paragraph's size")
+        XCTAssertNotNil(codeRun.first("w:rPr")?.first("w:rtl"))
+        XCTAssertNotNil(codeRun.first("w:rPr")?.first("w:bCs"))
+        XCTAssertNotNil(codeRun.first("w:rPr")?.first("w:iCs"))
+        let ordinary = effectiveDOCXFormat(run: ordinaryRun, paragraph: paragraph, styles: styles, complex: true)
+        XCTAssertEqual(ordinary.font, "Arial")
+        XCTAssertEqual(ordinary.halfPoints, "24")
+        XCTAssertEqual(main.descendants("w:footnoteReference").count, 1)
+        XCTAssertEqual(notes.descendants("w:footnoteRef").count, 1)
+        let note = try XCTUnwrap(notes.descendants("w:footnote").first { $0.attributes["w:id"] == "1" })
+        let noteParagraph = try XCTUnwrap(note.first("w:p"))
+        let noteRun = try XCTUnwrap(noteParagraph.descendants("w:r").first { Data($0.contentText.utf8) == Data(noteText.utf8) })
+        let noteFormat = effectiveDOCXFormat(run: noteRun, paragraph: noteParagraph, styles: styles, complex: true)
+        XCTAssertEqual(noteFormat.font, "Courier New")
+        XCTAssertEqual(noteFormat.halfPoints, "21")
+        XCTAssertEqual(Data(paragraph.contentText.utf8), Data(bodyText.utf8))
+        XCTAssertEqual(Data(noteRun.contentText.utf8), Data(noteText.utf8))
+        XCTAssertEqual(snapshot.blocks.map { Data($0.text.text.utf8) },
+                       [bodyText, noteText].map { Data($0.utf8) })
+    }
+
+    /// Reuse the original adapter/ZIP dependency and retain the actual archive
+    /// before assertions, so a failing baseline remains independently inspectable.
+    private func complexScriptArchive(_ snapshot: PinkhaDocumentExportSnapshot, name: String) async throws -> URL {
+        let output = try await Task.detached {
+            try PinkhaNativeDocumentExporter.export(snapshot, format: .docx)
+        }.value
+        do {
+            if let path = ProcessInfo.processInfo.environment["PINKHA_DOCX_COMPLEX_SCRIPT_ARTIFACTS"] {
+                let root = URL(fileURLWithPath: path)
+                try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+                try FileManager.default.copyItem(at: output, to: root.appendingPathComponent(name))
+            }
+            let extracted = output.deletingLastPathComponent().appendingPathComponent("readback")
+            try FileManager.default.createDirectory(at: extracted, withIntermediateDirectories: true)
+            try FileManager.default.unzipItem(at: output, to: extracted)
+            return extracted
+        } catch {
+            try? FileManager.default.removeItem(at: output.deletingLastPathComponent())
+            throw error
+        }
+    }
+
+    /// Resolve the actual archive's declared paragraph/run style inheritance.
+    /// This checks OOXML formatting semantics, not a claim about a Word renderer.
+    private func effectiveDOCXFormat(run: OOXMLReadback.Node, paragraph: OOXMLReadback.Node,
+                                     styles: OOXMLReadback.Node, complex: Bool)
+        -> (font: String?, halfPoints: String?) {
+        let definitions = styles.children.filter { $0.name == "w:style" }
+        var layers: [OOXMLReadback.Node] = []
+        if let defaults = styles.first("w:docDefaults")?.first("w:rPrDefault")?.first("w:rPr") {
+            layers.append(defaults)
+        }
+        var inherited: [OOXMLReadback.Node] = []
+        var styleID = paragraph.first("w:pPr")?.first("w:pStyle")?.attributes["w:val"] ?? "Normal"
+        var seen = Set<String>()
+        while seen.insert(styleID).inserted,
+              let style = definitions.first(where: { $0.attributes["w:styleId"] == styleID }) {
+            if let properties = style.first("w:rPr") { inherited.append(properties) }
+            guard let parent = style.first("w:basedOn")?.attributes["w:val"] else { break }
+            styleID = parent
+        }
+        layers.append(contentsOf: inherited.reversed())
+        if let properties = run.first("w:rPr") { layers.append(properties) }
+        var font: String?, halfPoints: String?
+        for layer in layers {
+            if let value = layer.first("w:rFonts")?.attributes[complex ? "w:cs" : "w:ascii"] { font = value }
+            if let value = layer.first(complex ? "w:szCs" : "w:sz")?.attributes["w:val"] { halfPoints = value }
+        }
+        return (font, halfPoints)
+    }
+
+    private final class OOXMLReadback: NSObject, XMLParserDelegate {
+        final class Node {
+            let name: String
+            let attributes: [String: String]
+            var children: [Node] = []
+            var text = ""
+            init(name: String, attributes: [String: String]) {
+                self.name = name; self.attributes = attributes
+            }
+            var contentText: String { text + children.map(\.contentText).joined() }
+            func first(_ name: String) -> Node? { children.first { $0.name == name } }
+            func descendants(_ name: String) -> [Node] {
+                children.flatMap { ($0.name == name ? [$0] : []) + $0.descendants(name) }
+            }
+        }
+        private var root: Node?
+        private var stack: [Node] = []
+        static func read(_ url: URL) throws -> Node {
+            let reader = OOXMLReadback()
+            let parser = XMLParser(data: try Data(contentsOf: url))
+            parser.delegate = reader
+            XCTAssertTrue(parser.parse(), "\(url.lastPathComponent): \(String(describing: parser.parserError))")
+            return try XCTUnwrap(reader.root)
+        }
+        func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+            let node = Node(name: elementName, attributes: attributeDict)
+            if let parent = stack.last { parent.children.append(node) } else { root = node }
+            stack.append(node)
+        }
+        func parser(_ parser: XMLParser, foundCharacters string: String) { stack.last?.text += string }
+        func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?) { _ = stack.popLast() }
+    }
+
     private final class DocumentTextReader: NSObject, XMLParserDelegate {
         var text = ""
         func parser(_ parser: XMLParser, foundCharacters string: String) {

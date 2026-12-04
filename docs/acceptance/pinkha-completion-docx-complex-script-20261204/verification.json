@@ -1,0 +1,93 @@
+{
+  "atUTC": "2026-12-04T08:12:17.107639+00:00",
+  "base": "5402503c9806d27212597aca3fde628b77be2f5c",
+  "branch": "codex/pinkha-completion-docx-complex-script-20261204",
+  "sourceBlob": "c4eab5b496cb02b9982c55d2349edff092f15584",
+  "testBlob": "040db46574fb1395fd213df87a0ab0e24945f799",
+  "sourceSHA256": "24d14d48064722fd90691923532471912b30db7df45fef12bb6a61bc81a95828",
+  "testSHA256": "7cdc683b7d7c7ff0b36e7e7c2020f8417caafe19a4eabd29dfbcb704a362bcf2",
+  "onlyChangedProductSourceBetweenNativeRedGreen": [
+    "Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+  ],
+  "sameTestBytesBetweenRedGreen": true,
+  "originalThreeNativeExportMethodsAndHelpersByteIdentical": true,
+  "originalThreeNativeExportMethodsNotSelected": true,
+  "quoteAndReferenceTestsNotSelected": true,
+  "nativeInputCount": 151,
+  "nativeAdapterBlob": "15df34dcd8e7d5fd2a8a499502fd365a9e7bb525",
+  "originalZIPSourceReuse": {
+    "immutableRef": "5402503c9806d27212597aca3fde628b77be2f5c",
+    "path": "docs/acceptance/pinkha-completion-docx-preservation-20261204/final-inputs.json",
+    "sha256": "b26f46e6f57d5f1e9d8413053e03637861fd62c80ba3238a39feb127ca61c544",
+    "verifiedFiles": 23,
+    "readOnlyOriginalDirectory": "/Users/m1/builds/pinkha-final04-coreqa-961c3c70/Upstream/ZIPFoundation",
+    "currentOriginalAppPin": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+  },
+  "nativeIdle": {
+    "atUTC": "2026-12-04T08:12:16.477388+00:00",
+    "root": "/Users/m1/builds/pinkha-completion-quote-source-f3d749a0",
+    "ownedProcesses": [],
+    "finalInputCount": 151,
+    "allFinalInputsMatch": true,
+    "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk2s5   460Gi   325Gi    88Gi    79%    5.1M  919M    1%   /System/Volumes/Data\n"
+  },
+  "red": {
+    "methods": 2,
+    "assertionFailures": 5,
+    "logSHA256": "5fbae7f9c6870c32f8ed64bdd6a7c3946c54abaf01213e54f9b05dc962960004"
+  },
+  "green": {
+    "methods": 2,
+    "assertionFailures": 0,
+    "logSHA256": "6564a7df293e71415af7084badbc923d758179b629d11ac9d3548993b71ccd27"
+  },
+  "artifacts": [
+    {
+      "name": "code-paragraphs.docx",
+      "artifacts": {
+        "baseline": {
+          "bytes": 9156,
+          "sha256": "65171ed3fd13e2bcc1561577b19007960f23e988d833290e7a0426064427662c",
+          "allXMLParse": true,
+          "zipCRC": "PASS"
+        },
+        "final": {
+          "bytes": 9195,
+          "sha256": "37cf087dfd3e45b45f578a13641b39616a5a0561ca6ec16f9a8f22367ac52c21",
+          "allXMLParse": true,
+          "zipCRC": "PASS"
+        }
+      },
+      "changedParts": [
+        "word/styles.xml"
+      ],
+      "allOtherPartsByteIdentical": true,
+      "changedXMLDiffOnlyExpectedComplexScriptAttributes": true
+    },
+    {
+      "name": "inline-code-footnote.docx",
+      "artifacts": {
+        "baseline": {
+          "bytes": 9582,
+          "sha256": "2db5269375f5748ac2851ec57456ad7f5c7cce9a7a366247f47f2a04aaec57b6",
+          "allXMLParse": true,
+          "zipCRC": "PASS"
+        },
+        "final": {
+          "bytes": 9640,
+          "sha256": "3d876525a3654033c636ea0aaf29b2561163db3cfbdc79ff2a2b790ee62a4331",
+          "allXMLParse": true,
+          "zipCRC": "PASS"
+        }
+      },
+      "changedParts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ],
+      "allOtherPartsByteIdentical": true,
+      "changedXMLDiffOnlyExpectedComplexScriptAttributes": true
+    }
+  ],
+  "integration": "Branch only. Root retains shared ref; maps/pins/adapter/PDF/UI/producer sources unchanged.",
+  "acceptanceLimit": "Actual original native DOCX adapter/ZIP archives plus normative OOXML style inheritance assertions. No rendered Word or native App/SDK/whole Stage3/release acceptance."
+}
