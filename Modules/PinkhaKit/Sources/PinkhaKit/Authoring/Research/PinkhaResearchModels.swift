@@ -221,7 +221,9 @@ public struct PinkhaResearchBoardProjection: Sendable {
             guard !terms.isEmpty else { return true }
             return Self.matches([$0.title(prefersHebrew: true), $0.title(prefersHebrew: false),
                                  $0.association.labelHe, $0.association.labelEn ?? "",
-                                 $0.association.canonicalKey, $0.group, $0.excerpt?.text ?? ""], terms: terms)
+                                 $0.association.canonicalKey, $0.association.providerID,
+                                 $0.excerpt?.versionTitle ?? "", $0.excerpt?.license ?? "",
+                                 $0.group, $0.excerpt?.text ?? ""], terms: terms)
         }
         self.questions = questions.filter {
             $0.spaceID == spaceID && (includesResolved || $0.state == .open)
