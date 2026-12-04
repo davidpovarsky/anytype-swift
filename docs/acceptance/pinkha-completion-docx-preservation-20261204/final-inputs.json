@@ -1,0 +1,326 @@
+{
+  "atUTC": "2026-12-04T04:55:14.813707+00:00",
+  "root": "/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation",
+  "base": "bc3d434e4a5fe8041a3249207cc9e314810c15c4",
+  "source": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "target": "Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "blob": "bfce657cbe9130d7c8c54381b72050032802f3d6",
+      "sha256": "ce9f4c64bb278e12eb46dba8c812ecb5314caa09631a253d2944902e76b45ccd"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "target": "Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift",
+      "blob": "698341c29aebbf3a8134c89f08928d867b5b2e21",
+      "sha256": "7d7ffcf5f2d18d70bdc5e67d335785f5d136442baf7f8835b96c64461d67d417"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDocumentExporterTests.swift",
+      "target": "Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift",
+      "blob": "a5211afc776737922a1e82aa1e10789b87707be5",
+      "sha256": "7c069bf8b2c30bbb11a3b6eccfece623be95419789e058c36a755c24adb47c7a"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "Package.swift",
+      "sha256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f",
+      "bytes": 608
+    },
+    {
+      "path": "Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "0236a0356785be1290876cd0292edbfb8a757429b6404b082955ac63baf74e3d",
+      "bytes": 16854
+    },
+    {
+      "path": "Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "05698761de0f8eedae3c940be2a42cbcd94420289e2c97cbc04c48501c796dc2",
+      "bytes": 5668
+    },
+    {
+      "path": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "sha256": "e6eab80a2e40cf3b92dd4fe7e6f5aed7a91792f467160b83d1b4a0bc70ec10ff",
+      "bytes": 26997
+    },
+    {
+      "path": "Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift",
+      "sha256": "395afe14574dc3ef90a1b6bcaf5be43fbc6a02767b3c5888b91cffa630fb6292",
+      "bytes": 5299
+    },
+    {
+      "path": "Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
+      "sha256": "3ed0139f08f1318861b19dcee44fe00c82087ed93862213f467390f1ab9606dd",
+      "bytes": 8386
+    },
+    {
+      "path": "Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift",
+      "sha256": "bfefc94965cfe6dbdf910452eaec3a9530854a6d5b6a09a1a9b10339c6c30274",
+      "bytes": 16150
+    },
+    {
+      "path": "Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
+      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1",
+      "bytes": 15128
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaAuthoringLegacyTagsPublic20261203.pdf",
+      "sha256": "75f22309598dfb279c71ac908f92cc9eb42317fffe1fd2dfeec14ece9758f035",
+      "bytes": 57503
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaAuthoringStructuredTagsPublic20261204.pdf",
+      "sha256": "99532d08f5fbd9addadb2e63aed2e449a238ee03b14a64643edd4a980ec0d5ec",
+      "bytes": 57310
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaFormatterSefariaBavliRange20261204.json",
+      "sha256": "58e19b19ef49289192618b6134041d72e5eb289f70d8921635e7f22f64a2ecbe",
+      "bytes": 545
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaFormatterSefariaGenesisRange20261204.json",
+      "sha256": "792575866ef2458488cbc6a802b043f2dfc5598ac3edfaf6637170807f24f333",
+      "bytes": 570
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaFormatterSefariaLineRange20261204.json",
+      "sha256": "4cf72a854306309feeabd1e64d1574047cbff499fa4fa684bb79a4e5d164fd9c",
+      "bytes": 582
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaFormatterSefariaMishnehTorah20261204.json",
+      "sha256": "50d495d870465f07397873a1345a4458768e32e98484cd6f64a44f2e99b11699",
+      "bytes": 919
+    },
+    {
+      "path": "Tests/PinkhaKitTests/Fixtures/PinkhaFormatterSefariaSameDafRange20261204.json",
+      "sha256": "abac27a9a7b03e51780f55b0e804ae74b7e6f5e968357fe07a3b627c2014c7ae",
+      "bytes": 517
+    },
+    {
+      "path": "Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporter.swift",
+      "sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+      "bytes": 1997
+    },
+    {
+      "path": "Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift",
+      "sha256": "7c069bf8b2c30bbb11a3b6eccfece623be95419789e058c36a755c24adb47c7a",
+      "bytes": 11679
+    },
+    {
+      "path": "Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift",
+      "sha256": "7d7ffcf5f2d18d70bdc5e67d335785f5d136442baf7f8835b96c64461d67d417",
+      "bytes": 30059
+    },
+    {
+      "path": "Upstream/SourceContracts/TorahInspectorCore-fc4-Package.swift",
+      "sha256": "2fd7d2fda776da4ee55a50a67d6cfd8b7171f2311304a8d836fb5e4b7ad86401",
+      "bytes": 841
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/Models.swift",
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae",
+      "bytes": 27450
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/ProviderProtocols.swift",
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273",
+      "bytes": 510
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9",
+      "bytes": 7112
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674",
+      "bytes": 10562
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4",
+      "bytes": 21086
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116",
+      "bytes": 461
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6",
+      "bytes": 21488
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8",
+      "bytes": 17551
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+      "bytes": 3444
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6",
+      "bytes": 355
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahSearch.swift",
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a",
+      "bytes": 6055
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahSourceReference.swift",
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497",
+      "bytes": 9015
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64",
+      "bytes": 4030
+    },
+    {
+      "path": "Upstream/Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729",
+      "bytes": 2005
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Package.swift",
+      "sha256": "2dd90c2f70b1f3d17a4d73bd32ac97e5fc002eecd5797586edaf170def789fff",
+      "bytes": 844
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+BackingConfiguration.swift",
+      "sha256": "0fba94a2eea3ccab2c4692909467e11df45e6e62762d1e928634afe943cac667",
+      "bytes": 6577
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+Deprecated.swift",
+      "sha256": "1824adfa6e318fcdcc5c43431633ed42c4de845f3d8575807b24bc626addc63e",
+      "bytes": 739
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+Helpers.swift",
+      "sha256": "8692e147793f0cece6b021e2502f1e62e6122004d59750d053de2d80c7dbd0e4",
+      "bytes": 17411
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+MemoryFile.swift",
+      "sha256": "41282812efbfa7bf4305b648c81c845ed18cf17144454d357230785a0d2a15b2",
+      "bytes": 5667
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+Progress.swift",
+      "sha256": "d7495fb06231681e15851f9937873844742ba360fb4e3be036bd93e12afb3efd",
+      "bytes": 2334
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+Reading.swift",
+      "sha256": "bcb2bef32eb09193957be7a59b5a605c213ae08a936ee688adb0d095ef8407d7",
+      "bytes": 6726
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift",
+      "sha256": "73fdf5d96fc5e2dfccd89c40269e5499f7539d3fb8e6663e99479dbb22f6fe29",
+      "bytes": 1129
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+Writing.swift",
+      "sha256": "202d8207cc581070051084b2c2cf00edd2235cd8590e54a725b526fa3fdb9068",
+      "bytes": 18836
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+WritingDeprecated.swift",
+      "sha256": "f1e66e8ca1a4846d1cba86206e427a6fac5ab173ad42801878e1fb20cc420691",
+      "bytes": 2477
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive+ZIP64.swift",
+      "sha256": "cb6dc58cdbc73447c4bb7de47b18b3c9d13009ef9ef6dc3d9929beb52a5477a4",
+      "bytes": 7698
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Archive.swift",
+      "sha256": "5200bd56d33478e2be2f05ba8f95caf39980db0bd92ec210ac5fa00144816683",
+      "bytes": 18660
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Data+Compression.swift",
+      "sha256": "83c1cfc0298f880aead6970e2b56e12ceec847bc8e39cd9875e08da55e0f6728",
+      "bytes": 18324
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Data+CompressionDeprecated.swift",
+      "sha256": "29ed6ffe542f6bd4fd45dcf99945b171a8cb317dca642489bed00db3c138395c",
+      "bytes": 1410
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Data+Serialization.swift",
+      "sha256": "c6ad9c0baa59493f760740c08f88f8f38bd2429d40563e762a8daeca1c5d94c2",
+      "bytes": 4854
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Date+ZIP.swift",
+      "sha256": "88edc8e6b839309df32f03b5a387cff4ba3f5151be4cf154b33810d7e235d02f",
+      "bytes": 3197
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Entry+Serialization.swift",
+      "sha256": "f47b624621dc30f7994d25963eaea2d9bdcd41f1b79bd5e2cea43621ade59262",
+      "bytes": 10500
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Entry+ZIP64.swift",
+      "sha256": "e80294a09531c8a7b01a3fac92ab9925d312c68af923f872d6d57714dffed598",
+      "bytes": 6628
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Entry.swift",
+      "sha256": "c649c25a66bda905975ce77385dbde048867e7810a2fe42da3ce5930e642a7b7",
+      "bytes": 14449
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIP.swift",
+      "sha256": "e7a9bdc67318238a049c7475dff9c587b0670045d945417336d29e5743ab2439",
+      "bytes": 18995
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift",
+      "sha256": "dbc4082819be0af06e942396152d584e010740b798da2ead51117e3094fbcd4e",
+      "bytes": 603
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/Resources/PrivacyInfo.xcprivacy",
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619",
+      "bytes": 599
+    },
+    {
+      "path": "Upstream/ZIPFoundation/Sources/ZIPFoundation/URL+ZIP.swift",
+      "sha256": "488c24c0cb76fa7b2d65004179db55497db661183c3fb46daf0d42b3dda7f572",
+      "bytes": 929
+    }
+  ],
+  "freeBytes": 65666662400,
+  "liveJobs": [
+    "88479    01:17 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme HanlinPlatform-Package -destination platform=iOS Simulator,id=8A49E3DE-96F8-4AD7-B6B7-8CBB532D232E -destination-timeout 60 -parallel-te",
+    "89297    00:00 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/caches/managed/sources/f3ecfc61acc8fc83b1d061c3/checkouts/swift-ai-sdk/Sources/A",
+    "89303    00:00 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/caches/managed/sources/f3ecfc61acc8fc83b1d061c3/checkouts/swift-ai-sdk/Sources/A"
+  ],
+  "originalDependencyPins": {
+    "TorahInspectorKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "ZIPFoundation": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+  },
+  "sourceChange": {
+    "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "blob": "89d9669ac765e4a29963d8f28a7b8359a4508097",
+    "sha256": "0236a0356785be1290876cd0292edbfb8a757429b6404b082955ac63baf74e3d",
+    "base": "bc3d434e4a5fe8041a3249207cc9e314810c15c4"
+  },
+  "changedInputsFromBaseline": [
+    "Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+  ]
+}

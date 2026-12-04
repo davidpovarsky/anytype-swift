@@ -243,6 +243,84 @@ final class PinkhaAuthoringExportTests: XCTestCase {
                      providerPayload: String(decoding: bytes, as: UTF8.self))
     }
 
+
+    func testDOCXXMLRejectsUnrepresentableSourceContent() throws {
+        let plain = PinkhaAuthoringBlock(id: "body", text: try .init(text: "before אחרי"))
+        let a = try anchor()
+        let anchored = try PinkhaSemanticText(text: "body").capturing(a, range: NSRange(location: 0, length: 4)).after
+        var invalidIdentity = source()
+        invalidIdentity.canonicalKey = "Berakhot\u{001F}27b"
+        var invalidLabel = source()
+        invalidLabel.labelEn = "before\u{FFFF}after"
+        let cases: [(String, PinkhaDocumentExportSnapshot)] = [
+            ("body vertical tab", snapshot([.init(id: "body", text: try .init(text: "לפני\u{000B}אחרי"))])),
+            ("real footnote NUL", snapshot([.init(id: "body", text: anchored), try note(a, text: "לפני\u{0000}אחרי")])),
+            ("title noncharacter", .init(spaceID: "space", objectID: "document", title: "before\u{FFFE}after",
+                                         localeIdentifier: "he-IL", blocks: [plain])),
+            ("canonical identity separator", snapshot([.init(id: "body", text: plain.text, citations: [invalidIdentity])])),
+            ("source label noncharacter", snapshot([.init(id: "body", text: plain.text, citations: [invalidLabel])]))
+        ]
+        for (context, value) in cases {
+            let originalText = value.blocks.map { Data($0.text.text.utf8) }
+            XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: value), context) {
+                XCTAssertEqual($0 as? PinkhaDocumentExportError, .invalidSnapshot, context)
+            }
+            XCTAssertEqual(value.blocks.map { Data($0.text.text.utf8) }, originalText, context)
+        }
+    }
+
+    func testDOCXXMLPreservesLegalTextWhitespaceAndBidiControls() throws {
+        let original = "בְּרָכָה 😀\tA\r\nB\nC\u{0085}\u{200F}\u{2067}RTL\u{2069}\u{FEFF}"
+        let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "",
+            localeIdentifier: "he-IL", blocks: [.init(id: "body", text: try .init(text: original))])
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        let reader = DOCXXMLReadback()
+        let parser = XMLParser(data: try XCTUnwrap(parts["word/document.xml"]))
+        parser.delegate = reader
+        XCTAssertTrue(parser.parse(), String(describing: parser.parserError))
+        XCTAssertEqual(Data(reader.text.utf8), Data(original.utf8),
+                       "Legal CR/LF/tab, niqqud, emoji and nonprinting bidi characters must round-trip exactly.")
+    }
+
+    func testDOCXXMLPreservesSourceAttributeWhitespaceExactly() throws {
+        var item = source()
+        item.labelHe = "כותרת\tראשונה\r\nשניה\nשלישית"
+        item.labelEn = "First\tline\r\nSecond\nThird"
+        let original = try JSONEncoder().encode(item)
+        let value = snapshot([.init(id: "body", text: try .init(text: "מקור"), citations: [item])])
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        let reader = DOCXXMLReadback()
+        let parser = XMLParser(data: try XCTUnwrap(parts["customXml/item1.xml"]))
+        parser.delegate = reader
+        XCTAssertTrue(parser.parse(), String(describing: parser.parserError))
+        let attributes = try XCTUnwrap(reader.sourceAttributes.first)
+        XCTAssertEqual(Data(try XCTUnwrap(attributes["labelHe"]).utf8), Data(item.labelHe.utf8))
+        XCTAssertEqual(Data(try XCTUnwrap(attributes["labelEn"]).utf8), Data(try XCTUnwrap(item.labelEn).utf8))
+        let encoder = JSONEncoder(); encoder.outputFormatting = .sortedKeys
+        XCTAssertEqual(try encoder.encode(item),
+                       try encoder.encode(JSONDecoder().decode(TorahAssociationItem.self, from: original)))
+    }
+
+    private final class DOCXXMLReadback: NSObject, XMLParserDelegate {
+        var text = ""
+        var sourceAttributes: [[String: String]] = []
+        private var insideText = false
+        func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?, attributes attributeDict: [String: String]) {
+            if elementName == "w:t" { insideText = true }
+            if elementName == "w:tab" { text += "\t" }
+            if elementName == "w:br" { text += "\n" }
+            if elementName == "source" { sourceAttributes.append(attributeDict) }
+        }
+        func parser(_ parser: XMLParser, didEndElement elementName: String,
+                    namespaceURI: String?, qualifiedName qName: String?) {
+            if elementName == "w:t" { insideText = false }
+        }
+        func parser(_ parser: XMLParser, foundCharacters string: String) {
+            if insideText { text += string }
+        }
+    }
+
     func testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection() throws {
         let value = snapshot(try [.init(id: "left-hebrew", text: .init(text: "עברית"), direction: .rightToLeft, alignment: .left)])
         let parts = try PinkhaDOCXExport.parts(for: value)

@@ -1,0 +1,94 @@
+Building for debugging...
+[Pre-planning 1 / 183]
+[Planning deferred tasks]
+[67 / 113]
+[72 / 113]
+[74 / 115] ZIPFoundation
+[79 / 212]
+[85 / 212]
+[90 / 212]
+[94 / 212]
+[98 / 212]
+[102 / 212]
+[106 / 212]
+[111 / 212]
+[114 / 212]
+[118 / 212]
+[122 / 212]
+[126 / 212]
+[131 / 212]
+[134 / 212]
+[139 / 212]
+[141 / 212]
+[144 / 212]
+[145 / 212]
+[149 / 212]
+[151 / 212] TorahInspectorCore
+[152 / 212] ZIPFoundation
+[155 / 212] ZIPFoundation
+[168 / 212] ZIPFoundation
+[170 / 212] ZIPFoundation
+[173 / 212] ZIPFoundation
+[175 / 212] TorahInspectorCore
+[176 / 212] TorahInspectorCore
+[179 / 212] TorahInspectorCore
+[181 / 212] TorahInspectorCore
+[182 / 212] TorahInspectorCore
+[184 / 212] TorahInspectorCore
+[184 / 212] PinkhaKit
+[188 / 213] PinkhaKit
+[193 / 245]
+[197 / 245]
+[200 / 245]
+[202 / 245]
+[205 / 245]
+[208 / 245]
+[211 / 245]
+[212 / 245]
+[215 / 245] PinkhaKit
+[217 / 245] PinkhaKit
+[223 / 245] PinkhaKit
+[224 / 245] PinkhaKitTests-product
+[225 / 245] PinkhaKitTests-product
+[228 / 245] PinkhaKit
+[235 / 246] PinkhaKitTests-product
+[240 / 261]
+[243 / 261]
+[244 / 261]
+[247 / 261] PinkhaKitTests-product
+[248 / 261] PinkhaKitTests-product
+[250 / 261] PinkhaKitTests-product
+[255 / 261] PinkhaKitTests-product
+[257 / 261] PinkhaKitTests-product
+Build complete! (17,51 secs)
+Test Suite 'Selected tests' started at 2026-12-04 05:52:45.336.
+Test Suite 'PinkhaKitTests.xctest' started at 2026-12-04 05:52:45.336.
+Test Suite 'PinkhaAuthoringExportTests' started at 2026-12-04 05:52:45.336.
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesLegalTextWhitespaceAndBidiControls]' started.
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:281: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesLegalTextWhitespaceAndBidiControls] : XCTAssertEqual failed: ("45 bytes") is not equal to ("45 bytes") - Legal CR/LF/tab, niqqud, emoji and nonprinting bidi characters must round-trip exactly.
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesLegalTextWhitespaceAndBidiControls]' failed (0.101 seconds).
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesSourceAttributeWhitespaceExactly]' started.
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:297: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesSourceAttributeWhitespaceExactly] : XCTAssertEqual failed: ("45 bytes") is not equal to ("46 bytes")
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:298: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesSourceAttributeWhitespaceExactly] : XCTAssertEqual failed: ("23 bytes") is not equal to ("24 bytes")
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLPreservesSourceAttributeWhitespaceExactly]' failed (0.001 seconds).
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent]' started.
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:265: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent] : XCTAssertThrowsError failed: did not throw an error - body vertical tab
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:265: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent] : XCTAssertThrowsError failed: did not throw an error - real footnote NUL
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:265: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent] : XCTAssertThrowsError failed: did not throw an error - title noncharacter
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:265: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent] : XCTAssertThrowsError failed: did not throw an error - canonical identity separator
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/PinkhaAuthoringExportTests.swift:265: error: -[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent] : XCTAssertThrowsError failed: did not throw an error - source label noncharacter
+Test Case '-[PinkhaKitTests.PinkhaAuthoringExportTests testDOCXXMLRejectsUnrepresentableSourceContent]' failed (0.002 seconds).
+Test Suite 'PinkhaAuthoringExportTests' failed at 2026-12-04 05:52:45.441.
+	 Executed 3 tests, with 8 failures (0 unexpected) in 0.104 (0.104) seconds
+Test Suite 'PinkhaNativeDocumentExporterTests' started at 2026-12-04 05:52:45.441.
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXXMLRejectionLeavesSourceAndTemporaryStorageUnchanged]' started.
+/Users/m1/builds/pinkha-completion-export-f3d749a0/docx-preservation/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:159: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXXMLRejectionLeavesSourceAndTemporaryStorageUnchanged] : failed - The original adapter returned a successful DOCX after silently deleting a source character.
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXXMLRejectionLeavesSourceAndTemporaryStorageUnchanged]' failed (0.490 seconds).
+Test Suite 'PinkhaNativeDocumentExporterTests' failed at 2026-12-04 05:52:45.930.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.490 (0.490) seconds
+Test Suite 'PinkhaKitTests.xctest' failed at 2026-12-04 05:52:45.930.
+	 Executed 4 tests, with 9 failures (0 unexpected) in 0.593 (0.594) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 05:52:45.930.
+	 Executed 4 tests, with 9 failures (0 unexpected) in 0.593 (0.595) seconds
+Note: Some test targets reported failures:
+  - PinkhaKitTests (XCTest)

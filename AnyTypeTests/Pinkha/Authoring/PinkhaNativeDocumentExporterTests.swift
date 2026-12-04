@@ -129,6 +129,39 @@ final class PinkhaNativeDocumentExporterTests: XCTestCase {
         }
     }
 
+
+    func testNativeDOCXXMLRejectionLeavesSourceAndTemporaryStorageUnchanged() async throws {
+        let original = "לפני\u{000B}אחרי"
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: "xml-acceptance", objectID: "original-export-api",
+            title: "שימור תוכן", localeIdentifier: "he-IL",
+            blocks: [.init(id: "body", text: try .init(text: original), direction: .rightToLeft)])
+        let fileManager = FileManager.default
+        let temporary = fileManager.temporaryDirectory
+        func exports() throws -> Set<String> {
+            Set(try fileManager.contentsOfDirectory(atPath: temporary.path).filter { $0.hasPrefix("pinkha-export-") })
+        }
+        let before = try exports()
+        var returned: URL?
+        do {
+            returned = try await Task.detached {
+                try PinkhaNativeDocumentExporter.export(snapshot, format: .docx)
+            }.value
+        } catch {
+            XCTAssertEqual(error as? PinkhaDocumentExportError, .invalidSnapshot)
+        }
+        if let returned {
+            defer { try? fileManager.removeItem(at: returned.deletingLastPathComponent()) }
+            if let directory = ProcessInfo.processInfo.environment["PINKHA_DOCX_PRESERVATION_ARTIFACTS"] {
+                let root = URL(fileURLWithPath: directory)
+                try fileManager.createDirectory(at: root, withIntermediateDirectories: true)
+                try fileManager.copyItem(at: returned, to: root.appendingPathComponent("baseline-truncated.docx"))
+            }
+            XCTFail("The original adapter returned a successful DOCX after silently deleting a source character.")
+        }
+        XCTAssertEqual(Data(snapshot.blocks[0].text.text.utf8), Data(original.utf8))
+        XCTAssertEqual(try exports(), before, "Rejected export must remove its temporary package and output directory.")
+    }
+
     private final class DocumentTextReader: NSObject, XMLParserDelegate {
         var text = ""
         func parser(_ parser: XMLParser, foundCharacters string: String) {
