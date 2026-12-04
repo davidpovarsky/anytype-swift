@@ -298,7 +298,8 @@ enum PinkhaNativeExportSnapshot {
                 if !text.color.isEmpty || !block.backgroundColor.isEmpty {
                     try requireExportSupport(String(localized: "text or background color"))
                 }
-                let (semantic, spans) = try textProjection(text, links: links, scope: scope,
+                let (semantic, spans) = try textProjection(text, links: links,
+                    spaceID: scope.spaceID, objectID: scope.objectID,
                     forNavigation: forNavigation, requireExportSupport: requireExportSupport)
                 let presentation = writingPresentation(document: document, info: info, text: text.text, locale: locale)
                 return PinkhaAuthoringBlock(id: block.id, text: semantic,
@@ -355,8 +356,24 @@ enum PinkhaNativeExportSnapshot {
         }
     }
 
+    /// Parse the current ORIGINAL native block with the same semantic parser as
+    /// the export snapshot. This grants no read authority and performs no RPC;
+    /// mounted consumers retain their own account/document/lifetime validation.
+    static func semanticText(in block: BlockInformation, spaceID: String,
+                             objectID: String) throws -> PinkhaSemanticText? {
+        try Task.checkCancellation()
+        guard !spaceID.isEmpty, !objectID.isEmpty, !block.id.isEmpty else {
+            throw Failure.invalidStructure
+        }
+        guard case .text = block.content else { return nil }
+        let raw = BlockInformationConverter.convert(information: block)
+        guard case .some(.text(let text)) = raw.content else { throw Failure.invalidStructure }
+        return try textProjection(text, links: [:], spaceID: spaceID, objectID: objectID,
+            forNavigation: true, requireExportSupport: { _ in }).0
+    }
+
     private static func textProjection(_ text: Anytype_Model_Block.Content.Text,
-                                       links: [String: LinkedDocument], scope: Scope,
+                                       links: [String: LinkedDocument], spaceID: String, objectID: String,
                                        forNavigation: Bool,
                                        requireExportSupport: (String) throws -> Void) throws
         -> (PinkhaSemanticText, [PinkhaAuthoringSpan]) {
@@ -390,7 +407,7 @@ enum PinkhaNativeExportSnapshot {
                 guard let url = URL(string: mark.param) else { throw Failure.invalidStructure }
                 if PinkhaSemanticTextAnchor.isReservedMarkerURL(url) {
                     let anchor = try PinkhaSemanticTextAnchor(markerURL: url)
-                    guard anchor.belongsTo(spaceID: scope.spaceID, objectID: scope.objectID) else {
+                    guard anchor.belongsTo(spaceID: spaceID, objectID: objectID) else {
                         throw Failure.invalidFootnote
                     }
                     anchors.append(.init(anchor: anchor, range: range))

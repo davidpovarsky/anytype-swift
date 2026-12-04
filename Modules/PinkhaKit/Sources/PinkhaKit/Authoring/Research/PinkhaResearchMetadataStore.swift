@@ -26,4 +26,5 @@ public enum PinkhaResearchError: Error, Sendable, Equatable {
     case writeConflict
     case readOnly
     case excerptRetentionNotAllowed
+    case sourceEditionUnavailable
 }

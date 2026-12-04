@@ -139,6 +139,17 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: missing, locale: .init(identifier: "he")), item.canonicalKey)
     }
 
+    func testCanonicalFormattingIgnoresDisplayOverridesWithoutMutatingSource() {
+        var item = source()
+        item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "כותרת אישית"]
+        let original = item
+        let locale = Locale(identifier: "he")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale), "כותרת אישית")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical), "Berakhot 27b")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical, customLabel: "תצוגה אחרת"), "Berakhot 27b")
+        XCTAssertEqual(item, original)
+    }
+
     func testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection() throws {
         let value = snapshot(try [.init(id: "left-hebrew", text: .init(text: "עברית"), direction: .rightToLeft, alignment: .left)])
         let parts = try PinkhaDOCXExport.parts(for: value)
@@ -175,6 +186,23 @@ final class PinkhaAuthoringExportTests: XCTestCase {
     }
 
     #if canImport(PDFKit)
+    func testGeneratedPDFStructureRejectsActualDanglingLegacyReferences() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "PinkhaAuthoringLegacyTagsPublic20261203", withExtension: "pdf"))
+        let data = try Data(contentsOf: url)
+        // Unmodified R9 output: pages render, but ParentTree/IDTree target
+        // nonexistent objects. This is an actual platform-generated fixture.
+        XCTAssertThrowsError(try PinkhaPDFExport.validateGeneratedStructure(data)) {
+            XCTAssertEqual($0 as? PinkhaDocumentExportError, .exportFailed)
+        }
+    }
+
+    func testGeneratedPDFStructureAcceptsActualResolvedOriginalHierarchy() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "PinkhaAuthoringStructuredTagsPublic20261204", withExtension: "pdf"))
+        let data = try Data(contentsOf: url)
+        // Unmodified R11 output uses the public CoreGraphics structure API.
+        XCTAssertNoThrow(try PinkhaPDFExport.validateGeneratedStructure(data))
+    }
+
     func testActualPDFHasSelectableHebrewNikudNotesAndMultiplePages() throws {
         let value = try exportFixture(paragraphs: 110)
         let bytes = try PinkhaPDFExport.data(for: value)
@@ -191,6 +219,42 @@ final class PinkhaAuthoringExportTests: XCTestCase {
             let directory = URL(fileURLWithPath: root)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try bytes.write(to: directory.appendingPathComponent("pinkha-hebrew-long-document.pdf"))
+        }
+    }
+
+    func testSingleLongPDFParagraphNeverFallsBackToUnshapedHebrew() throws {
+        let text = Array(repeating: "פסקה שָׁלוֹם ובְּרָכָה. English עיון בסוגיה.", count: 300).joined(separator: " ")
+        let value = snapshot(try [.init(id: "long-native-paragraph", text: .init(text: text))])
+        do {
+            let bytes = try PinkhaPDFExport.data(for: value)
+            let pdf = try XCTUnwrap(PDFDocument(data: bytes))
+            let extracted = try XCTUnwrap(pdf.string)
+            XCTAssertTrue(extracted.contains("פסקה"), "A native paragraph must retain Hebrew order when the platform accepts it")
+        } catch PinkhaDocumentExportError.unsupportedBlock(let reason) {
+            XCTAssertTrue(reason.contains("CoreText could not safely lay out the complete native paragraph"))
+        }
+    }
+
+    func testPDFContinuesActualFootnoteParagraphsAcrossPages() throws {
+        let a = try anchor()
+        let native = try PinkhaSemanticText(text: "מקור מדויק").capturing(a, range: NSRange(location: 0, length: 10)).after
+        let childIDs = (1..<30).map { "note-child-\($0)" }
+        var blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "source", text: native),
+            try .init(id: "body-end", text: .init(text: "body-end English עברית")),
+            try .init(id: "note-parent", text: .init(text: "הערת שוליים עם מקור מדויק. note-end-0"), children: childIDs, footnoteAnchor: a)
+        ]
+        for index in 1..<30 {
+            blocks.append(try .init(id: "note-child-\(index)", text: .init(text: "פסקה של הערת שוליים מתוך המסמך המקורי. The original footnote text continues. note-end-\(index)")))
+        }
+        let bytes = try PinkhaPDFExport.data(for: snapshot(blocks))
+        let pdf = try XCTUnwrap(PDFDocument(data: bytes))
+        XCTAssertGreaterThan(pdf.pageCount, 1)
+        let extracted = try XCTUnwrap(pdf.string)
+        XCTAssertTrue(extracted.contains("body-end"))
+        for index in 0..<30 { XCTAssertTrue(extracted.contains("note-end-\(index)"), "Retain footnote paragraph \(index)") }
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            try bytes.write(to: URL(fileURLWithPath: root).appendingPathComponent("pinkha-footnote-continuation.pdf"))
         }
     }
     #endif

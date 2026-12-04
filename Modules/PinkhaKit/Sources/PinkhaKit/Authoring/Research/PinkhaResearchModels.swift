@@ -6,12 +6,15 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
     public let id: UUID
     public let association: TorahAssociationItem
     public let excerpt: TorahSourceTransfer?
+    /// Original identity only; it never contains or authorizes retaining source text.
+    public let sourceContext: TorahSourceReference?
     public var group: String
     public let collectedAt: Date
 
     public init(id: UUID = UUID(), association: TorahAssociationItem,
                 excerpt: TorahSourceTransfer? = nil, permitsExcerptRetention: Bool = false,
-                group: String = "", collectedAt: Date = Date()) throws {
+                group: String = "", collectedAt: Date = Date(),
+                sourceContext: TorahSourceReference? = nil) throws {
         guard association.kind == .ref, !association.providerID.isEmpty,
               !association.canonicalKey.isEmpty, !association.externalID.isEmpty else {
             throw PinkhaResearchError.invalidSource
@@ -23,9 +26,21 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
                 throw PinkhaResearchError.invalidSource
             }
         }
+        if let sourceContext, let excerptContext = excerpt?.sourceContext,
+           sourceContext != excerptContext { throw PinkhaResearchError.invalidSource }
+        let recorded = try TorahAssociationInspectorSelection.resolve(association)
+        let context = sourceContext ?? excerpt?.sourceContext
+            ?? recorded.expectedSource ?? recorded.sourceContext
+        if let context {
+            try context.validate()
+            guard context.providerID.utf8.elementsEqual(association.providerID.utf8) else {
+                throw PinkhaResearchError.invalidSource
+            }
+        }
         self.id = id
         self.association = association
         self.excerpt = excerpt
+        self.sourceContext = context
         self.group = group
         self.collectedAt = collectedAt
     }
@@ -39,6 +54,11 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
             && bytes(excerpt?.text) == bytes(other.excerpt?.text)
             && bytes(excerpt?.license) == bytes(other.excerpt?.license)
             && bytes(excerpt?.sectionRef) == bytes(other.excerpt?.sectionRef)
+            && recordedSourceContext == other.recordedSourceContext
+    }
+
+    private var recordedSourceContext: TorahSourceReference? {
+        sourceContext ?? excerpt?.sourceContext
     }
 
     public func title(prefersHebrew: Bool) -> String {
@@ -47,10 +67,64 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
     }
 
     public var selection: TorahInspectorSelection {
-        TorahInspectorSelection(providerID: association.providerID,
-                                canonicalRef: excerpt?.sectionRef ?? association.canonicalKey,
-                                preferredSegmentRef: excerpt?.canonicalRef,
-                                displayMetadata: .init(english: association.labelEn, hebrew: association.labelHe))
+        get throws { try readingSelection() }
+    }
+
+    /// The original stored identity and actual provider read supply edition context.
+    /// Display titles are never promoted to edition IDs or replacement source ranges.
+    public func readingSelection(document: TorahTextDocument? = nil,
+                                 preferredSegmentRef: String? = nil) throws -> TorahInspectorSelection {
+        let stored = try TorahAssociationInspectorSelection.resolve(association)
+        if let document {
+            guard document.providerID.utf8.elementsEqual(association.providerID.utf8) else {
+                throw PinkhaResearchError.invalidSource
+            }
+            if excerpt != nil, let captured = recordedSourceContext,
+               document.resolvedSource != captured {
+                throw PinkhaResearchError.invalidSource
+            }
+            if let preferredSegmentRef,
+               !document.segments.contains(where: {
+                   $0.canonicalRef.utf8.elementsEqual(preferredSegmentRef.utf8)
+               }) {
+                throw PinkhaResearchError.invalidSource
+            }
+        }
+        let context = (excerpt != nil ? recordedSourceContext : nil) ?? document?.resolvedSource
+            ?? recordedSourceContext ?? stored.expectedSource ?? stored.sourceContext
+        if let context {
+            try context.validate()
+            guard context.providerID.utf8.elementsEqual(association.providerID.utf8) else {
+                throw PinkhaResearchError.invalidSource
+            }
+        } else if excerpt != nil {
+            // Older retained quotes remain visible, but their version title cannot
+            // authorize a fresh read of that edition through the default provider.
+            throw PinkhaResearchError.sourceEditionUnavailable
+        }
+        let reference = document?.canonicalRef
+            ?? (context != nil ? excerpt?.canonicalRef ?? association.canonicalKey : nil) ?? stored.canonicalRef
+        let segment = preferredSegmentRef ?? excerpt?.canonicalRef
+            ?? (document == nil ? (context != nil ? association.canonicalKey : stored.preferredSegmentRef) : nil)
+        return TorahInspectorSelection(providerID: association.providerID,
+            canonicalRef: reference, preferredSegmentRef: segment,
+            displayMetadata: stored.displayMetadata,
+            expectedSource: context.flatMap {
+                $0.canonicalRef.utf8.elementsEqual(reference.utf8) ? $0 : nil
+            },
+            sourceContext: context)
+    }
+
+    /// Quote insertion retains the same original transfer fields and real source
+    /// context. An unqualified legacy title cannot authorize a replacement read.
+    public func transferForInsertion() throws -> TorahSourceTransfer {
+        guard let excerpt else { throw PinkhaResearchError.missingItem }
+        let selection = try readingSelection()
+        return TorahSourceTransfer(providerID: excerpt.providerID, canonicalRef: excerpt.canonicalRef,
+            hebrewRef: excerpt.hebrewRef, sectionRef: excerpt.sectionRef, text: excerpt.text,
+            versionTitle: excerpt.versionTitle, license: excerpt.license, direction: excerpt.direction,
+            rawProviderPayload: excerpt.rawProviderPayload, retrievedAt: excerpt.retrievedAt,
+            sourceContext: selection.sourceContext ?? selection.expectedSource)
     }
 
     /// A captured version is displayed from its actual licensed excerpt. Refetching the
@@ -64,7 +138,7 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
                              text: excerpt.text, ordinal: 0)],
             version: .init(language: "", versionTitle: excerpt.versionTitle ?? "",
                            license: excerpt.license, direction: excerpt.direction),
-            rawProviderPayload: excerpt.rawProviderPayload)
+            rawProviderPayload: excerpt.rawProviderPayload, resolvedSource: recordedSourceContext)
     }
 }
 

@@ -28,7 +28,9 @@ struct EditorPageView: View {
     }
     
     var body: some View {
-        EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        PinkhaAuthoringNativeHost(editor: stateModel.viewController) {
+            EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        }
             .anytypeStatusBar(style: .default)
             .onAppear { onNativeEditorChange(stateModel.viewController) }
             .onDisappear {

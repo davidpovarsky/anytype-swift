@@ -17,10 +17,20 @@ enum PinkhaAuthoringCoordinator {
     static var menuTitle: String { PinkhaAuthoringStrings.text("כתיבה ולימוד", "Writing & study") }
 
     static func present(from editor: EditorPageController, pageNavigation: PageNavigation? = nil) {
-        guard editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
+        guard editor.presentedViewController == nil,
+              let windowID = editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
+              !windowID.isEmpty,
               let model = editor.viewModel, model.document.isOpened,
               model.document.mode.isHandling else { return }
-        let controller = PinkhaAuthoringController(editor: editor)
+        // The original Inspector reserves its child slot before UIKit has a
+        // presented controller. This also applies to the direct menu path when
+        // no inline authoring host is mounted.
+        if let session = model.torahSession {
+            guard session.selection == nil, !session.isSearchPresented,
+                  !session.isInspectorPending else { return }
+        }
+        let pageNavigation = pageNavigation ?? editor.pinkhaAuthoringHost?.pageNavigation
+        let controller = PinkhaAuthoringController(editor: editor, windowID: windowID)
         // End native editing through its existing delegate. Snapshot generation
         // still refuses a visible text/native-model mismatch; this is not an ack.
         editor.view.endEditing(true)
@@ -41,7 +51,7 @@ enum PinkhaAuthoringCoordinator {
 final class PinkhaAuthoringController: ObservableObject {
     enum Failure: LocalizedError {
         case staleDocument, permissionDenied, unsavedText, selectExcerpt, nativeAnchorUnavailable
-        case missingAnchor, ambiguousAnchor, insertionUnconfirmed
+        case missingAnchor, ambiguousAnchor, insertionUnconfirmed, navigationUnavailable
 
         var errorDescription: String? {
             switch self {
@@ -53,6 +63,7 @@ final class PinkhaAuthoringController: ObservableObject {
             case .missingAnchor: PinkhaAuthoringStrings.text("הקטע שאליו הפנתה ההערה נמחק. אפשר לפתוח את גוף ההערה.", "The referenced excerpt was deleted. The note body is still available.")
             case .ambiguousAnchor: PinkhaAuthoringStrings.text("נמצאו כמה עותקים של העוגן. יש לבדוק אותם במסמך.", "Multiple copies of this anchor were found. Review them in the document.")
             case .insertionUnconfirmed: PinkhaAuthoringStrings.text("לא ניתן לאמת את הוספת המקור. בדוק את המסמך לפני ניסיון נוסף.", "The source insertion could not be confirmed. Check the document before retrying.")
+            case .navigationUnavailable: PinkhaAuthoringStrings.text("לא ניתן להציג כעת את הקטע המבוקש. פתח את המסמך ונסה שוב.", "The requested excerpt cannot be displayed right now. Open the document and try again.")
             }
         }
     }
@@ -84,6 +95,13 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    /// The fallback sidebar uses the same cancellable navigation as the mounted
+    /// editor, without retaining the controller through its own callback.
+    @MainActor private final class SidebarNavigationTarget {
+        weak var controller: PinkhaAuthoringController?
+        func navigate(_ blockID: String) { controller?.navigate(blockID) }
+    }
+
     @Published var message: String?
     let document: any BaseDocumentProtocol
     let metadata: AnytypePinkhaResearchMetadataStore
@@ -94,12 +112,17 @@ final class PinkhaAuthoringController: ObservableObject {
     private weak var originalModel: (any EditorPageViewModelProtocol)?
     private let accountStorage: any BasicUserInfoStorageProtocol
     private let accountID: String
+    private let windowID: String
     private let excerpt: SelectedExcerpt?
     private let blockIDAtEntry: String?
     private let associations = AnytypeTorahAssociationRepository()
+    private var navigationTask: Task<Void, Never>?
+    private var navigationGeneration: UInt64 = 0
+    private var dismissalHandoffGeneration: UInt64?
 
-    init(editor: EditorPageController) {
+    init(editor: EditorPageController, windowID: String) {
         self.editor = editor
+        self.windowID = windowID
         let model = editor.viewModel!
         originalModel = model
         document = model.document
@@ -124,28 +147,31 @@ final class PinkhaAuthoringController: ObservableObject {
         let originalAccount = accountStorage
         let originalAccountID = accountID
         let originalOwner = nativeOwner
-        sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
-            windowID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier ?? UUID().uuidString,
-            jump: { [weak editor, weak model] blockID in
-                func isCurrent() -> Bool {
-                    guard let editor, let model, editor.viewModel === model,
-                          model.document === originalDocument, originalDocument.isOpened,
-                          originalDocument.mode.isHandling, editor.viewIfLoaded?.window != nil,
-                          !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID,
-                          originalDocument.infoContainer.get(id: blockID) != nil else { return false }
-                    if let originalOwner {
-                        guard model.pinkhaOriginalWriteOwner === originalOwner,
-                              (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
-                    }
-                    return true
-                }
-                guard isCurrent(), let editor else { return }
-                editor.dismiss(animated: true) { [weak editor] in
-                    guard isCurrent() else { return }
-                    editor?.revealBlock(blockId: blockID)
-                }
-            })
+        let isOriginalContextCurrent: () -> Bool = { [weak editor, weak model] in
+            guard let editor, let model, editor.viewModel === model,
+                  model.document === originalDocument, originalDocument.isOpened,
+                  originalDocument.mode.isHandling,
+                  editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == windowID,
+                  !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID else { return false }
+            if let originalOwner {
+                guard model.pinkhaOriginalWriteOwner === originalOwner,
+                      (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
+            }
+            return true
+        }
+        if let mountedSidebar = editor.pinkhaAuthoringHost?.sidebar {
+            sidebar = mountedSidebar
+        } else {
+            let target = SidebarNavigationTarget()
+            sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
+                windowID: windowID, isCurrent: isOriginalContextCurrent,
+                canNavigate: { originalDocument.infoContainer.get(id: $0) != nil },
+                jump: { [target] blockID in target.navigate(blockID) })
+            target.controller = self
+        }
     }
+
+    deinit { navigationTask?.cancel() }
 
     var selectedBlockID: String? {
         guard (try? authorizeRead()) != nil, let blockIDAtEntry,
@@ -158,7 +184,8 @@ final class PinkhaAuthoringController: ObservableObject {
     func authorizeRead() throws {
         try Task.checkCancellation()
         guard let editor, let originalModel, editor.viewModel === originalModel,
-              editor.viewIfLoaded?.window != nil, originalModel.document === document,
+              editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == windowID,
+              originalModel.document === document,
               !accountID.isEmpty, accountStorage.usersId == accountID,
               document.isOpened, document.mode.isHandling, document.details?.isDeleted != true else {
             throw Failure.staleDocument
@@ -183,7 +210,8 @@ final class PinkhaAuthoringController: ObservableObject {
         guard (try? authorizeRead()) != nil, let excerpt, let input = excerpt.input,
               input.markedTextRange == nil, input.selectedRange == excerpt.range,
               input.textStorage.string.utf8.elementsEqual(excerpt.text.utf8),
-              document.infoContainer.get(id: excerpt.block.id) == excerpt.block,
+              let nativeBlock = document.infoContainer.get(id: excerpt.block.id), nativeBlock == excerpt.block,
+              nativeBlock.textContent?.text.utf8.elementsEqual(excerpt.text.utf8) == true,
               let editor, Self.blockID(input: input, editor: editor) == excerpt.block.id,
               input.window === editor.viewIfLoaded?.window else { return nil }
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
@@ -284,6 +312,14 @@ final class PinkhaAuthoringController: ObservableObject {
         performAfterDismiss { [self] in editor?.viewModel.showWidgets() }
     }
 
+    /// The mounted host retains the original Library navigation and scene state.
+    /// A detached tools sheet falls back to its existing modal outline.
+    func showInlineSidebar() -> Bool {
+        guard let host = editor?.pinkhaAuthoringHost, host.pageNavigation != nil else { return false }
+        performAfterDismiss { [weak host] in host?.showSidebar() }
+        return true
+    }
+
     func linkExistingWriting() {
         performAfterDismiss { [self] in
             guard let editor else { return }
@@ -307,6 +343,9 @@ final class PinkhaAuthoringController: ObservableObject {
         message = text
         guard let editor, editor.presentedViewController == nil,
               (try? authorizeRead()) != nil else { return }
+        if let session, session.selection != nil || session.isSearchPresented || session.isInspectorPending {
+            return
+        }
         let alert = UIAlertController(title: PinkhaAuthoringCoordinator.menuTitle, message: text, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: PinkhaAuthoringStrings.text("סגור", "Close"), style: .default))
         editor.present(alert, animated: true)
@@ -321,67 +360,230 @@ final class PinkhaAuthoringController: ObservableObject {
     }
 
     func navigate(_ blockID: String) {
+        let generation = beginNavigation()
         guard document.infoContainer.get(id: blockID) != nil else { return }
-        performAfterDismiss { [weak self] in self?.editor?.revealBlock(blockId: blockID) }
+        reveal(blockID, generation: generation, reference: nil)
     }
 
-    /// The range comes from a fresh canonical-anchor resolution, never storage.
-    /// Original UIKit selection is applied only if the complete native text is
-    /// still byte-identical after dismissal/layout of the original editor.
-    func navigateReference(_ blockID: String, range: NSRange) {
-        guard let expected = document.infoContainer.get(id: blockID)?.textContent?.text,
-              Range(range, in: expected) != nil else { return }
-        performAfterDismiss { [self] in
-            guard let editor,
-                  document.infoContainer.get(id: blockID)?.textContent?.text.utf8.elementsEqual(expected.utf8) == true else { return }
-            editor.revealBlock(blockId: blockID)
-            editor.collectionView.layoutIfNeeded()
-            for cell in editor.collectionView.visibleCells {
-                guard let content = Self.textContent(in: cell, blockID: blockID) else { continue }
-                let input = content.textView.textView
-                guard input.markedTextRange == nil,
-                      input.textStorage.string.utf8.elementsEqual(expected.utf8) else { return }
-                input.selectedRange = range
-                input.scrollRangeToVisible(range)
-                UIAccessibility.post(notification: .layoutChanged, argument: input)
-                return
+    /// A child hands off identity, never a projected range detached from the
+    /// native text that produced it. The root owns cancellation and dismissal.
+    func navigateReference(_ anchor: PinkhaSemanticTextAnchor, bodyBlockID: String) {
+        navigateAnchor(anchor, bodyBlockID: bodyBlockID)
+    }
+
+    private struct ReferenceTarget {
+        let anchor: PinkhaSemanticTextAnchor
+        let range: NSRange
+        let text: String
+        let source: PinkhaNativeFootnoteSourceFence
+        let witness: PinkhaNativeFootnoteSourceFence
+        let bodyBlockID: String?
+    }
+
+    private func navigateAnchor(_ anchor: PinkhaSemanticTextAnchor, bodyBlockID: String?) {
+        let generation = beginNavigation()
+        do {
+            try authorizeRead()
+            guard let editor else { throw Failure.staleDocument }
+            // Keep the accepted presentation identity across snapshot awaits;
+            // a newly reserved Inspector must never be dismissed by this request.
+            let acceptedContext = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)
+            guard anchor.belongsTo(spaceID: document.spaceId, objectID: document.objectId) else {
+                throw Failure.staleDocument
+            }
+            if let bodyBlockID {
+                _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor,
+                    bodyBlockID: bodyBlockID, in: document)
+            }
+            // Freeze at the accepted user action, before this Task can suspend.
+            // The fence ignores disclosure state, but retains native text, marks,
+            // child order and note identity through the ensuing snapshot read.
+            let source = try PinkhaNativeFootnoteSourceFence(document: document)
+            navigationTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                do {
+                    let current = try await self.snapshot(forNavigation: true)
+                    try self.authorizeRead()
+                    try acceptedContext.validate()
+                    try source.validate(in: self.document)
+                    guard generation == self.navigationGeneration else { throw CancellationError() }
+                    let fragments: [PinkhaSemanticTextAnchorResolver.Fragment]
+                    if let bodyBlockID {
+                        let projected = try await PinkhaNativeFootnoteProjection.make(current)
+                        try self.authorizeRead()
+                        try acceptedContext.validate()
+                        try source.validate(in: self.document)
+                        guard generation == self.navigationGeneration else { throw CancellationError() }
+                        guard let body = current.blocks.first(where: { $0.id == bodyBlockID }),
+                              body.footnoteAnchor == anchor,
+                              let entry = projected.entries.first(where: {
+                                  $0.anchor == anchor && $0.bodyBlocks.contains(where: { $0.id == bodyBlockID })
+                              }) else { throw Failure.missingAnchor }
+                        fragments = entry.fragments
+                    } else {
+                        let work = Task.detached(priority: .userInitiated) {
+                            try Task.checkCancellation()
+                            return try PinkhaSemanticTextAnchorResolver.resolve(anchor,
+                                spaceID: current.spaceID, objectID: current.objectID,
+                                blocks: current.blocks.map { .init(id: $0.id, content: $0.text) })
+                        }
+                        let result = try await withTaskCancellationHandler {
+                            try await work.value
+                        } onCancel: { work.cancel() }
+                        try self.authorizeRead()
+                        try acceptedContext.validate()
+                        try source.validate(in: self.document)
+                        guard generation == self.navigationGeneration else { throw CancellationError() }
+                        switch result {
+                        case .resolved(let resolved): fragments = resolved
+                        case .missing: throw Failure.missingAnchor
+                        case .ambiguous: throw Failure.ambiguousAnchor
+                        }
+                    }
+                    // A second live copy of this anchor can lie outside the
+                    // resolved fragments. Compare the entire native projection
+                    // once, including original child order and note fields.
+                    try PinkhaNativeFootnoteSourceFence.validateProjection(current, in: self.document)
+                    guard let fragment = bodyBlockID == nil ? fragments.first : fragments.last,
+                          let block = current.blocks.first(where: { $0.id == fragment.blockID }),
+                          Range(fragment.range, in: block.text.text) != nil else {
+                        throw Failure.missingAnchor
+                    }
+                    let relevantIDs = fragments.map(\.blockID) + (bodyBlockID.map { [$0] } ?? [])
+                    let witness = try source.witness(for: relevantIDs, in: self.document)
+                    let reference = ReferenceTarget(anchor: anchor, range: fragment.range,
+                        text: block.text.text, source: source, witness: witness, bodyBlockID: bodyBlockID)
+                    // The child no longer dismisses itself. Only this actual
+                    // handoff may survive the workspace's onDismiss callback.
+                    self.navigationTask = nil
+                    self.reveal(fragment.blockID, generation: generation, reference: reference)
+                } catch is CancellationError {
+                    if generation == self.navigationGeneration { self.navigationTask = nil }
+                } catch {
+                    guard generation == self.navigationGeneration else { return }
+                    self.navigationTask = nil
+                    self.message = PinkhaAuthoringMessages.message(for: error)
+                }
+            }
+        } catch {
+            message = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    private func reveal(_ blockID: String, generation: UInt64, reference: ReferenceTarget?) {
+        performAfterDismiss(forNavigation: generation) { [self] in
+            guard generation == navigationGeneration, let editor else { return }
+            navigationTask = Task { @MainActor [weak self, weak editor] in
+                guard let self, let editor else { return }
+                defer {
+                    if generation == self.navigationGeneration {
+                        self.navigationTask = nil
+                        self.dismissalHandoffGeneration = nil
+                    }
+                }
+                do {
+                    try self.authorizeRead()
+                    let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)
+                    try await PinkhaNativeBlockNavigation.reveal(blockID: blockID, from: editor,
+                        validateTarget: {
+                            try self.authorizeRead()
+                            guard generation == self.navigationGeneration else { throw CancellationError() }
+                            if let reference {
+                                try reference.witness.validate(in: self.document)
+                                if let bodyBlockID = reference.bodyBlockID {
+                                    _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: reference.anchor,
+                                        bodyBlockID: bodyBlockID, in: self.document)
+                                }
+                            }
+                        })
+                    try Task.checkCancellation()
+                    try self.authorizeRead()
+                    // Actor resumption follows the helper's final check. A new
+                    // presentation may have reserved the editor in between.
+                    try context.validate()
+                    guard generation == self.navigationGeneration else { throw CancellationError() }
+                    guard let reference else { return }
+                    // One whole-source check after the layout wait also rejects
+                    // a newly duplicated anchor outside the small target witness.
+                    try reference.source.validate(in: self.document)
+                    let range = reference.range
+                    let expectedText = reference.text
+                    guard self.document.infoContainer.get(id: blockID)?.textContent?.text.utf8.elementsEqual(expectedText.utf8) == true,
+                          Range(range, in: expectedText) != nil else { throw Failure.staleDocument }
+                    editor.collectionView.layoutIfNeeded()
+                    for cell in editor.collectionView.visibleCells {
+                        guard let content = Self.textContent(in: cell, blockID: blockID) else { continue }
+                        let input = content.textView.textView
+                        guard input.window === editor.viewIfLoaded?.window,
+                              input.markedTextRange == nil,
+                              input.textStorage.string.utf8.elementsEqual(expectedText.utf8),
+                              PinkhaSemanticAnchorUI.selectedAnchor(in: input.textStorage, range: range,
+                                  spaceID: self.document.spaceId, objectID: self.document.objectId) == reference.anchor else {
+                            throw Failure.staleDocument
+                        }
+                        input.selectedRange = range
+                        input.scrollRangeToVisible(range)
+                        UIAccessibility.post(notification: .layoutChanged, argument: input)
+                        return
+                    }
+                    throw Failure.navigationUnavailable
+                } catch is CancellationError {
+                    // A newer navigation or retired editor owns the next action.
+                } catch {
+                    guard generation == self.navigationGeneration else { return }
+                    self.showNativeMessage(PinkhaAuthoringMessages.message(for: error))
+                }
             }
         }
+    }
+
+    @discardableResult
+    private func beginNavigation() -> UInt64 {
+        navigationTask?.cancel()
+        navigationTask = nil
+        dismissalHandoffGeneration = nil
+        navigationGeneration &+= 1
+        return navigationGeneration
+    }
+
+    func cancelPendingNavigation() { beginNavigation() }
+
+    /// Closing a sheet retires unresolved requests. The sole exception is the
+    /// explicit current action handoff that initiated its own dismissal.
+    func presentationDidDisappear() {
+        guard dismissalHandoffGeneration != navigationGeneration else { return }
+        cancelPendingNavigation()
     }
 
     private func openQuestion(_ question: PinkhaOpenQuestion) {
         guard question.spaceID == document.spaceId, question.objectID == document.objectId else { return }
         guard let anchor = question.anchor else { navigate(question.blockID); return }
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            do {
-                try self.authorizeRead()
-#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
-                let lease = try PinkhaNativeReadLifetime.shared.lease(forOpenedSpaceID: self.document.spaceId)
-                let result = try await AnytypeHeartSemanticAnchorService().resolve(anchor, lease: lease)
-                try lease.validate()
-#else
-                let current = try await self.snapshot(forNavigation: true)
-                let result = try PinkhaSemanticTextAnchorResolver.resolve(anchor, spaceID: current.spaceID,
-                    objectID: current.objectID, blocks: current.blocks.map { .init(id: $0.id, content: $0.text) })
-#endif
-                try self.authorizeRead()
-                switch result {
-                case .resolved(let fragments):
-                    guard let fragment = fragments.first else { throw Failure.missingAnchor }
-                    self.navigateReference(fragment.blockID, range: fragment.range)
-                case .missing: throw Failure.missingAnchor
-                case .ambiguous: throw Failure.ambiguousAnchor
-                }
-            } catch { self.message = PinkhaAuthoringMessages.message(for: error) }
-        }
+        navigateAnchor(anchor, bodyBlockID: nil)
     }
 
-    private func performAfterDismiss(_ action: @escaping @MainActor () -> Void) {
-        do { try authorizeRead() } catch { message = PinkhaAuthoringMessages.message(for: error); return }
+    private func performAfterDismiss(forNavigation generation: UInt64? = nil,
+                                     _ action: @escaping @MainActor () -> Void) {
+        if let generation {
+            guard generation == navigationGeneration else { return }
+        } else {
+            // Inspector, Library, another document and linking are competing
+            // user actions; an older anchor resolution must not dismiss them.
+            cancelPendingNavigation()
+        }
+        let actionGeneration = navigationGeneration
+        dismissalHandoffGeneration = actionGeneration
+        do { try authorizeRead() } catch {
+            dismissalHandoffGeneration = nil
+            message = PinkhaAuthoringMessages.message(for: error)
+            return
+        }
         editor?.dismiss(animated: true) { [self] in
-            guard (try? self.authorizeRead()) != nil else { return }
+            guard actionGeneration == navigationGeneration,
+                  (try? self.authorizeRead()) != nil else { return }
             action()
+            if generation == nil, actionGeneration == navigationGeneration {
+                dismissalHandoffGeneration = nil
+            }
         }
     }
 
@@ -455,14 +657,24 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 }
             }
             .navigationTitle(tr("כתיבה ולימוד", "Writing & study"))
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) {
+                Button(tr("סגור", "Close")) {
+                    controller.cancelPendingNavigation()
+                    dismiss()
+                }
+            } }
             .task { await controller.refreshSources() }
         }
-        .sheet(item: $destination) { destination in destinationView(destination) }
+        .sheet(item: $destination, onDismiss: { controller.presentationDidDisappear() }) { destination in
+            destinationView(destination)
+        }
+        .onDisappear { controller.presentationDidDisappear() }
     }
 
     private func item(_ destination: PinkhaAuthoringDestination, _ he: String, _ en: String, _ image: String) -> some View {
         Button {
+            controller.cancelPendingNavigation()
+            if destination == .sidebar, controller.showInlineSidebar() { return }
             if destination == .research {
                 do { research = try controller.researchModel() }
                 catch { controller.message = PinkhaAuthoringMessages.message(for: error); return }
@@ -511,7 +723,7 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 snapshot: { try await controller.snapshot(forNavigation: true) }, createAnchor: { try await controller.createAnchor() },
                 selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
                 authorize: { try controller.authorizeWrite() },
-                navigateReference: { controller.navigateReference($0, range: $1) }, nativeOwner: controller.nativeOwner))
+                navigateReference: { controller.navigateReference($0, bodyBlockID: $1) }, nativeOwner: controller.nativeOwner))
         case .sidebar:
             PinkhaAuthoringSidebarView(model: controller.sidebar) {
                 if hasLibraryNavigation {

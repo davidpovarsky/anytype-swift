@@ -30,7 +30,8 @@ public final class PinkhaResearchRepository {
         return try stored.compactMap { entry in
             guard let source = canonical.first(where: { $0.id == entry.associationID }) else { return nil }
             return try PinkhaCollectedSource(id: entry.id, association: source, excerpt: entry.excerpt,
-                permitsExcerptRetention: entry.excerpt != nil, group: entry.group, collectedAt: entry.collectedAt)
+                permitsExcerptRetention: entry.excerpt != nil, group: entry.group, collectedAt: entry.collectedAt,
+                sourceContext: entry.sourceContext)
         }
     }
 
@@ -63,11 +64,15 @@ public final class PinkhaResearchRepository {
             canonical = try await associations.upsertAssociation(context,
                 target: location.target, spaceId: spaceID)
         }
+        // The shared reference is identity only. Retain it when no allowed
+        // excerpt already carries it; never copy provider payload or quote text.
+        let storedContext = source.excerpt?.sourceContext == source.sourceContext ? nil : source.sourceContext
         items.append(StoredSource(id: source.id, associationID: canonical.id, excerpt: source.excerpt,
-                                  group: source.group, collectedAt: source.collectedAt))
+                                  sourceContext: storedContext, group: source.group, collectedAt: source.collectedAt))
         try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
         return try PinkhaCollectedSource(id: source.id, association: canonical, excerpt: source.excerpt,
-            permitsExcerptRetention: source.excerpt != nil, group: source.group, collectedAt: source.collectedAt)
+            permitsExcerptRetention: source.excerpt != nil, group: source.group, collectedAt: source.collectedAt,
+            sourceContext: source.sourceContext)
     }
 
     public func removeSource(id: UUID) async throws {
@@ -191,6 +196,8 @@ public final class PinkhaResearchRepository {
         let id: UUID
         let associationID: String
         let excerpt: TorahSourceTransfer?
+        // Optional preserves existing version-1 records that predate exact source context.
+        let sourceContext: TorahSourceReference?
         var group: String
         let collectedAt: Date
     }
