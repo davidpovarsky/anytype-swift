@@ -4,7 +4,7 @@ import Foundation
 /// existing ZIPFoundation dependency; this type does not implement a ZIP codec.
 public enum PinkhaDOCXExport {
     public static func parts(for snapshot: PinkhaDocumentExportSnapshot) throws -> [String: Data] {
-        let snapshot = try snapshot.validated()
+        let snapshot = try snapshot.validated(supportsTextColors: true)
         let containsCheckboxes = snapshot.blocks.contains {
             if case .checkbox = $0.style { return true }
             return false
@@ -304,17 +304,38 @@ public enum PinkhaDOCXExport {
                 starts[span.range.location, default: []].append(index)
                 ends[end, default: []].append(index)
             }
-            for reference in references { boundaries.insert(reference.referenceUTF16Offset) }
+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }
+            var referenceColorStarts: [Int: [Int]] = [:]
+            var referenceColorProperties: [Int: String] = [:]
+            for reference in references {
+                boundaries.insert(reference.referenceUTF16Offset)
+                if hasTextColors {
+                    // Original mounted footnote display samples the START of
+                    // the final reference fragment, while insertion stays at
+                    // its END. A later run must not supply the marker's color.
+                    guard let fragment = reference.fragments.last,
+                          fragment.blockID.utf8.elementsEqual(block.id.utf8) else {
+                        throw PinkhaDocumentExportError.unresolvedFootnotes
+                    }
+                    boundaries.insert(fragment.range.location)
+                    referenceColorStarts[fragment.range.location, default: []].append(reference.number)
+                }
+            }
             let offsets = boundaries.sorted()
             var active = InlineState()
             for (start, end) in zip(offsets, offsets.dropFirst()) {
                 // Validated nonempty spans leave before the next spans enter.
                 // An enclosing duplicate trait/link remains active until its own end.
-                for index in ends[start] ?? [] { active.change(block.inlineStyles[index], by: -1) }
-                for index in starts[start] ?? [] { active.change(block.inlineStyles[index], by: 1) }
+                for index in ends[start] ?? [] { active.change(block.inlineStyles[index], index: index, by: -1) }
+                for index in starts[start] ?? [] { active.change(block.inlineStyles[index], index: index, by: 1) }
                 let range = NSRange(location: start, length: end - start)
                 let text = nativeText.substring(with: range)
-                var rendered = try run(text, styles: active.styles)
+                let color = active.currentTextColor() ?? block.textColor
+                if let numbers = referenceColorStarts[start] {
+                    let property = color.map { "<w:color w:val=\"\($0.hexRGB)\"/>" } ?? ""
+                    for number in numbers { referenceColorProperties[number] = property }
+                }
+                var rendered = try run(text, styles: active.styles, textColor: color)
                 guard active.links.count <= 1 else { throw PinkhaDocumentExportError.invalidSnapshot }
                 if let url = active.links.keys.first {
                     let id = links[url.absoluteString] ?? "link\(links.count + 1)"
@@ -323,7 +344,14 @@ public enum PinkhaDOCXExport {
                 }
                 content += rendered
                 for note in references where note.referenceUTF16Offset == end {
-                    content += "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/></w:rPr><w:footnoteReference w:id=\"\(note.number)\"/></w:r>"
+                    let color: String
+                    if hasTextColors {
+                        guard let captured = referenceColorProperties[note.number] else {
+                            throw PinkhaDocumentExportError.unresolvedFootnotes
+                        }
+                        color = captured
+                    } else { color = "" }
+                    content += "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/>\(color)</w:rPr><w:footnoteReference w:id=\"\(note.number)\"/></w:r>"
                 }
             }
             if !block.citations.isEmpty {
@@ -339,9 +367,26 @@ public enum PinkhaDOCXExport {
             private var counts: [Int: Int] = [:]
             private var raw: UInt = 0
             var links: [URL: Int] = [:]
+            private var colors: [Int: PinkhaAuthoringTextColor] = [:]
+            private var colorHeap: [Int] = []
             var styles: PinkhaAuthoringInlineStyle { .init(rawValue: Int(bitPattern: raw)) }
 
-            mutating func change(_ span: PinkhaAuthoringSpan, by delta: Int) {
+            mutating func change(_ span: PinkhaAuthoringSpan, index: Int, by delta: Int) {
+                if let color = span.textColor {
+                    if delta > 0 {
+                        colors[index] = color
+                        colorHeap.append(index)
+                        var child = colorHeap.count - 1
+                        while child > 0 {
+                            let parent = (child - 1) / 2
+                            guard colorHeap[child] > colorHeap[parent] else { break }
+                            colorHeap.swapAt(child, parent)
+                            child = parent
+                        }
+                    } else {
+                        colors.removeValue(forKey: index)
+                    }
+                }
                 var bits = UInt(bitPattern: span.styles.rawValue)
                 while bits != 0 {
                     let bit = bits.trailingZeroBitCount
@@ -360,6 +405,28 @@ public enum PinkhaDOCXExport {
                 let count = (links[url] ?? 0) + delta
                 if count == 0 { links.removeValue(forKey: url) }
                 else { links[url] = count }
+            }
+
+            /// Last ORIGINAL mark wins, regardless of range start/end order.
+            /// Lazy max-heap removal preserves O(spans log spans) processing;
+            /// no text run scans every overlapping mark in a long document.
+            mutating func currentTextColor() -> PinkhaAuthoringTextColor? {
+                while let index = colorHeap.first {
+                    if let color = colors[index] { return color }
+                    let tail = colorHeap.removeLast()
+                    guard !colorHeap.isEmpty else { break }
+                    colorHeap[0] = tail
+                    var parent = 0
+                    while parent * 2 + 1 < colorHeap.count {
+                        let left = parent * 2 + 1
+                        let right = left + 1
+                        let child = right < colorHeap.count && colorHeap[right] > colorHeap[left] ? right : left
+                        guard colorHeap[child] > colorHeap[parent] else { break }
+                        colorHeap.swapAt(child, parent)
+                        parent = child
+                    }
+                }
+                return nil
             }
         }
 
@@ -421,13 +488,15 @@ public enum PinkhaDOCXExport {
             "<w:p><w:pPr><w:pStyle w:val=\"\(style)\"/>\(rtl ? "<w:bidi/><w:jc w:val=\"right\"/>" : "")</w:pPr>\(try run(text, styles: []))</w:p>"
         }
 
-        func run(_ text: String, styles: PinkhaAuthoringInlineStyle) throws -> String {
+        func run(_ text: String, styles: PinkhaAuthoringInlineStyle,
+                 textColor: PinkhaAuthoringTextColor? = nil) throws -> String {
             var properties = ""
             if styles.contains(.bold) { properties += "<w:b/><w:bCs/>" }
             if styles.contains(.italic) { properties += "<w:i/><w:iCs/>" }
             if styles.contains(.underline) { properties += "<w:u w:val=\"single\"/>" }
             if styles.contains(.strikethrough) { properties += "<w:strike/>" }
             if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\" w:cs=\"Courier New\"/>" }
+            if let textColor { properties += "<w:color w:val=\"\(textColor.hexRGB)\"/>" }
             if TorahAssociationDisplayFormatter.containsHebrew(text) { properties += "<w:rtl/><w:lang w:bidi=\"he-IL\"/>" }
             let pieces = try text.components(separatedBy: "\n").map { line in
                 try line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(try xml($0))</w:t>" }.joined(separator: "<w:tab/>")
