@@ -55,6 +55,44 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
         return state
     }
 
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    /// Explicit genuine Heart route. The supplied object is the already-opened
+    /// original BaseDocument, not an ANY projection or a second document lookup.
+    /// Current source refuses before session creation until the separate native
+    /// artifact supplies a qualified generated row-header binding.
+    func buildOriginalHeartTableStateModel(
+        data: EditorPageObject,
+        preparedDocument: BaseDocument,
+        onReport: @escaping @MainActor (EditorHeartTableReport) -> Void,
+        output: (any EditorPageModuleOutput)?,
+        showHeader: Bool,
+        torahSession: TorahEditorSession?
+    ) async throws -> EditorPageViewState {
+        try PreparedEditorPageDocument.validate(data: data, document: preparedDocument)
+        let coordinator = try await EditorHeartTableRowHeaderCoordinator.attach(
+            document: preparedDocument, data: data, onReport: onReport)
+        do {
+            try coordinator.validateDocument(preparedDocument)
+            let state = buildStateModel(data: data, document: preparedDocument,
+                serviceDependencies: nil, output: output, showHeader: showHeader,
+                torahSession: torahSession)
+            let controller = state.viewController
+            let model = state.model
+            try coordinator.bindMountedOwner { [weak controller, weak model, weak preparedDocument] in
+                guard let controller, let model, let preparedDocument else { return false }
+                return controller.viewIfLoaded?.window != nil
+                    && controller.viewModel === model && preparedDocument.isOpened
+            }
+            try coordinator.validateDocument(preparedDocument)
+            return state
+        } catch {
+            let original = error
+            try await coordinator.retireAndDrainThenClose()
+            throw original
+        }
+    }
+#endif
+
     private func buildStateModel(
         data: EditorPageObject,
         document: any BaseDocumentProtocol,

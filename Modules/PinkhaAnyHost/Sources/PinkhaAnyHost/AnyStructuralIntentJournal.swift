@@ -34,6 +34,85 @@ struct AnyStructuralJournalEntry: Codable, Sendable {
     }
 }
 
+/// One physical protected chain. The legacy ANY façade and the explicit Heart
+/// façade select distinct scope bytes but never open two cores for one scope.
+/// All mutable chain state and every backend access use this one original lock.
+final class ProtectedIntentJournalCore: @unchecked Sendable {
+    let lock = NSLock()
+    fileprivate let files: AnyStructuralMetadataFiles
+    var sequence = 0
+    var chain = ""
+    var allocated = 0
+    var poisoned = false
+    private let heartFamily: Bool
+    static let maximumBytes = 32 << 20
+    static let maximumRows = 4_096
+    static let maximumRowBytes = 1 << 20
+
+    fileprivate init(files: AnyStructuralMetadataFiles, heartFamily: Bool = false) {
+        self.files = files; self.heartFamily = heartFamily
+    }
+
+    static func openHeart(scopeBytes: Data, parent: URL) throws -> ProtectedIntentJournalCore {
+        let files = try AnyStructuralMetadataFiles(parent: parent, scope: AnyContentDigest.sha256(scopeBytes))
+        let result = ProtectedIntentJournalCore(files: files, heartFamily: true)
+        result.allocated = scopeBytes.count
+        return result
+    }
+
+    func withLock<Value>(_ body: () throws -> Value) rethrows -> Value {
+        lock.lock(); defer { lock.unlock() }
+        return try body()
+    }
+
+    /// Called under the single core lock, including cache-only/idempotent reads.
+    func requireAvailable() throws {
+        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        do { try files.requireOwnership() }
+        catch {
+            poisoned = true
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+    }
+
+    func readHeartRows() throws -> [(String, Data)] {
+        guard heartFamily else { throw AnyStructuralEditorError.wrongScope }
+        try requireAvailable()
+        return try files.readAll(maximumFiles: Self.maximumRows + 1)
+    }
+
+    func createHeartScope(_ bytes: Data) throws {
+        guard heartFamily, sequence == 0, allocated == bytes.count else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        try requireAvailable()
+        do { try files.append(name: "workspace.json", bytes: bytes) }
+        catch { poisoned = true; throw error }
+    }
+
+    /// Typed family logic forecasts/consumes its own credit before this write.
+    /// A failure retains the created prefix and poisons this same core; there is
+    /// no truncation, rollback, replacement row, or second storage lane.
+    func appendHeartRow(_ bytes: Data) throws {
+        guard heartFamily else { throw AnyStructuralEditorError.wrongScope }
+        try requireAvailable()
+        guard sequence < Self.maximumRows, !bytes.isEmpty, bytes.count <= Self.maximumRowBytes,
+              bytes.count <= Self.maximumBytes - allocated else { throw AnyStructuralEditorError.journalFull }
+        do {
+            try files.append(name: String(format: "%06d.json", sequence + 1), bytes: bytes)
+            sequence += 1; chain = AnyContentDigest.sha256(bytes); allocated += bytes.count
+        } catch { poisoned = true; throw error }
+    }
+
+    static func removeHeartScope(_ scope: HeartTableStorageScope, parent: URL) throws {
+        #if canImport(Darwin)
+        try AnyStructuralMetadataFiles.removeAccountData(scope.accountID, parent: parent, heartScope: scope)
+        #else
+        throw AnyStructuralEditorError.journalUnavailable
+        #endif
+    }
+}
+
 /// Private, protected caller intentions. The native Store remains authoritative.
 /// Every complete original input is durable before prepare/commit; unknown
 /// replies retain the same operation for status, including after process death.
@@ -45,13 +124,14 @@ struct AnyStructuralJournalEntry: Codable, Sendable {
 public final class AnyStructuralIntentJournal: @unchecked Sendable {
     public let workspace: AnyTorahWorkspace
     public let networkID: String
-    private let lock = NSLock()
-    private let files: AnyStructuralMetadataFiles
+    private let core: ProtectedIntentJournalCore
+    private var lock: NSLock { core.lock }
+    private var files: AnyStructuralMetadataFiles { core.files }
     private var entries: [String: AnyStructuralJournalEntry] = [:]
-    private var sequence = 0
-    private var chain = ""
-    private var allocated = 0
-    private var poisoned = false
+    private var sequence: Int { get { core.sequence } set { core.sequence = newValue } }
+    private var chain: String { get { core.chain } set { core.chain = newValue } }
+    private var allocated: Int { get { core.allocated } set { core.allocated = newValue } }
+    private var poisoned: Bool { get { core.poisoned } set { core.poisoned = newValue } }
     private static let maximumBytes = 32 << 20
     private struct Record: Codable {
         let version: Int
@@ -61,7 +141,7 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     }
 
     private init(workspace: AnyTorahWorkspace, networkID: String, files: AnyStructuralMetadataFiles) {
-        self.workspace = workspace; self.networkID = networkID; self.files = files
+        self.workspace = workspace; self.networkID = networkID; self.core = ProtectedIntentJournalCore(files: files)
     }
 
     public static func open(workspace: AnyTorahWorkspace, networkID: String) async throws -> AnyStructuralIntentJournal {
@@ -801,7 +881,7 @@ private final class AnyStructuralMetadataFiles: Sendable {
         try requireProtection(directory.appendingPathComponent("owner.lock"))
     }
 
-    static func removeAccountData(_ accountID: String, parent: URL) throws {
+    static func removeAccountData(_ accountID: String, parent: URL, heartScope: HeartTableStorageScope? = nil) throws {
         let root = parent.appendingPathComponent("AnyStructuralEditingV1", isDirectory: true)
         guard FileManager.default.fileExists(atPath: root.path) else { return }
         try requireDirectory(parent, checkMode: false); try requireDirectory(root, checkMode: true)
@@ -814,13 +894,24 @@ private final class AnyStructuralMetadataFiles: Sendable {
             guard let data = files.first(where: { $0.0 == "workspace.json" })?.1 else {
                 throw AnyStructuralJournalStorageError.corruptJournal
             }
+            // A known Heart scope is an explicit separate family. A legacy
+            // ANY account removal never interprets or deletes it by an equal
+            // account string. Unknown/malformed scopes still fail closed.
+            if let heart = try? HeartTableStorageEnvelope.decodeExact(data) {
+                guard AnyContentDigest.sha256(data) == scope else {
+                    throw AnyStructuralJournalStorageError.corruptJournal
+                }
+                guard let heartScope, heart.scope == heartScope else { continue }
+                try FileManager.default.removeItem(at: directory)
+                continue
+            }
             let scopeValue = try JSONDecoder().decode(AnyStructuralJournalScope.self, from: data)
             let workspace = scopeValue.workspace
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             guard try encoder.encode(scopeValue) == data, AnyContentDigest.sha256(data) == scope else {
                 throw AnyStructuralJournalStorageError.corruptJournal
             }
-            guard workspace.accountID.utf8.elementsEqual(accountID.utf8) else { continue }
+            guard heartScope == nil, workspace.accountID.utf8.elementsEqual(accountID.utf8) else { continue }
             try FileManager.default.removeItem(at: directory)
         }
     }

@@ -12,6 +12,9 @@ enum SimpleTableOptionType {
 @MainActor
 final class SimpleTableSelectionOptionHandler {
     var onFinishSelection: (() -> Void)?
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    var heartTableRowHeader: (any EditorHeartTableRowHeaderCommands)?
+#endif
 
     var selectedBlocksIndexPaths = [IndexPath]()
 
@@ -53,6 +56,63 @@ final class SimpleTableSelectionOptionHandler {
     }
 
     // MARK: - Private
+
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    /// Uses only original row identity/header data. This route deliberately
+    /// does not call fillSelectedRows(), derive a cell ID, or decompose a
+    /// multi-row selection into several mutations before native capture.
+    func heartHeaderMenuItem(selected: [IndexPath], table: ComputedTable) -> SelectionOptionsItemViewModel? {
+        guard heartTableRowHeader != nil,
+              let row = Self.originalSingleRow(selected: selected, cells: table.cells) else { return nil }
+        return SelectionOptionsItemViewModel(
+            id: "heart-original-row-header-\(row.id)-\(row.isHeader)",
+            title: row.isHeader ? "Remove header row" : "Make header row",
+            imageAsset: SimpleTableRowMenuItem.style.imageAsset,
+            action: { [weak self] in self?.handleHeartHeader(selected: selected, expectedRow: row) }
+        )
+    }
+
+    struct OriginalHeaderRow: Equatable {
+        let id: String
+        let isHeader: Bool
+    }
+
+    static func originalSingleRow(selected: [IndexPath], cells: [[ComputedTable.Cell]]) -> OriginalHeaderRow? {
+        guard !selected.isEmpty else { return nil }
+        var selectedRow: OriginalHeaderRow?
+        for index in selected {
+            guard cells.indices.contains(index.section),
+                  cells[index.section].indices.contains(index.row) else { return nil }
+            let cell = cells[index.section][index.row]
+            let row = OriginalHeaderRow(id: cell.rowId, isHeader: cell.isHeaderRow)
+            guard !row.id.isEmpty, selectedRow == nil || selectedRow == row else { return nil }
+            selectedRow = row
+        }
+        return selectedRow
+    }
+
+    private func handleHeartHeader(selected: [IndexPath], expectedRow: OriginalHeaderRow) {
+        guard let commands = heartTableRowHeader else { return }
+        do {
+            guard let table = ComputedTable(blockInformation: blockInformationProvider.info,
+                                           infoContainer: document.infoContainer),
+                  Self.originalSingleRow(selected: selected, cells: table.cells) == expectedRow else {
+                throw EditorHeartTableError.unsupportedSelection
+            }
+            // Reserve the original owner before creating this asynchronous UI
+            // task. Completion is reported by that same coordinator; a second
+            // selection/cursor callback cannot run after synchronous retirement.
+            let scheduled = try commands.schedule(tableID: blockInformationProvider.info.id,
+                rowID: expectedRow.id, isHeader: !expectedRow.isHeader)
+            Task { @MainActor in
+                do { _ = try await scheduled.run() }
+                catch { commands.reportRefusal(error) }
+            }
+        } catch {
+            commands.reportRefusal(error)
+        }
+    }
+#endif
 
 
     private func handleColumnAction(action: SimpleTableColumnMenuItem) async {

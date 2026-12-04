@@ -152,7 +152,7 @@ final class SimpleTableStateManager: SimpleTableStateManagerProtocol {
         guard let computedTable = ComputedTable(blockInformation: blockInformationProvider.info, infoContainer: document.infoContainer) else {
             return
         }
-        let horizontalListItems: [SelectionOptionsItemViewModel]
+        var horizontalListItems: [SelectionOptionsItemViewModel]
 
         switch selectedMenuTab {
         case .cell:
@@ -183,6 +183,13 @@ final class SimpleTableStateManager: SimpleTableStateManagerProtocol {
                 )
             }
         }
+
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        if selectedMenuTab == .row,
+           let item = selectionOptionHandler.heartHeaderMenuItem(selected: selectedBlocks, table: computedTable) {
+            horizontalListItems.append(item)
+        }
+#endif
 
         let blockIds = computedTable.cells.blockIds(for: selectedBlocks)
 

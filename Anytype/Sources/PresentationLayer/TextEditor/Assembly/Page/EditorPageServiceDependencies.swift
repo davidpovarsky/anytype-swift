@@ -48,6 +48,9 @@ struct EditorPageServiceDependencies {
     let textRowObjectLinks: EditorTextRowObjectLinkServices?
     // Nil preserves the ordinary original renderer routes and accessory.
     var hostInteraction: EditorHostInteraction? = nil
+    #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    var heartTableRowHeader: (any EditorHeartTableRowHeaderCommands)? = nil
+    #endif
     #if PINKHA_MANAGED_ORIGINAL_EDITOR
     var managedAssets: (any EditorManagedAssetMediaServices)? = nil
     #endif

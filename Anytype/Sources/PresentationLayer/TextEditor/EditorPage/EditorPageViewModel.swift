@@ -211,41 +211,67 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     func setupSubscriptions() {
         subscriptions = []
         
-        document.syncStatusDataPublisher.receiveOnMain().sink { [weak self] data in
+        observeDocumentUpdates(document.syncStatusDataPublisher) { [weak self] data in
             self?.handleSyncStatus(data: data)
         }.store(in: &subscriptions)
         
-        document.flattenBlockIds.receiveOnMain().sink { [weak self] ids in
+        observeDocumentUpdates(document.flattenBlockIds) { [weak self] ids in
             self?.handleUpdate(ids: ids)
         }.store(in: &subscriptions)
         
-        document.detailsPublisher.receiveOnMain().sink { [weak self] _ in
+        observeDocumentUpdates(document.detailsPublisher) { [weak self] _ in
             self?.handleTemplatesIfNeeded()
         }.store(in: &subscriptions)
         
-        document.permissionsPublisher.receiveOnMain().sink { [weak self] permissions in
+        observeDocumentUpdates(document.permissionsPublisher) { [weak self] permissions in
             self?.handleTemplatesIfNeeded()
+            if self?.heartTableDeliveryIsCurrent == false { return }
             self?.viewInput?.update(permissions: permissions)
+            if self?.heartTableDeliveryIsCurrent == false { return }
             self?.blocksStateManager.checkOpenedState()
         }.store(in: &subscriptions)
 
-        blocksStateManager.editorEditingStatePublisher.receiveOnMain().sink { [weak self] state in
+        observeDocumentUpdates(blocksStateManager.editorEditingStatePublisher) { [weak self] state in
             guard let self, let trailingBlockPlaceholder else { return }
             if case .editing = state { return }
             // A pending placeholder focus must not fire once the editor left editing mode.
             // An unmaterialized placeholder disappears; a materializing or materialized one
             // is (about to be) a real block, so its row stays.
             trailingBlockPlaceholder.session.invalidate()
+            guard heartTableDeliveryIsCurrent else { return }
             if !trailingBlockPlaceholder.session.isMaterialized, !trailingBlockPlaceholder.session.isMaterializing {
                 removeTrailingBlockPlaceholder()
             }
         }.store(in: &subscriptions)
         
-        headerModel.$header.receiveOnMain().sink { [weak self] value in
+        observeDocumentUpdates(headerModel.$header) { [weak self] value in
             guard let headerModel = value else { return }
             self?.updateHeaderIfNeeded(headerModel: headerModel)
         }.store(in: &subscriptions)
         
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        // Capture before either original main-queue operator loses TaskLocal
+        // state. The existing semantic filter still applies to the same values.
+        let scopedBlockUpdates = document.resetBlocksPublisher.map {
+            (blockIds: $0, publication: EditorHeartTableEventPublication.current)
+        }
+#if PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+        let blockUpdates = scopedBlockUpdates.pinkhaReceiveSemanticUpdates(
+            spaceID: document.spaceId, objectID: document.objectId, ownerIsCurrent: { [weak self] in
+                self?.heartTableMountedOwnerIsCurrent == true
+            })
+#else
+        let blockUpdates = scopedBlockUpdates.receiveOnMain().eraseToAnyPublisher()
+#endif
+        blockUpdates.sink { [weak self] update in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                withHeartTableDelivery(update.publication) {
+                    handleHeartTableBlockReset(blockIds: update.blockIds)
+                }
+            }
+        }.store(in: &subscriptions)
+#else
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         let blockUpdates = document.resetBlocksPublisher.pinkhaReceiveSemanticUpdates(
             spaceID: document.spaceId, objectID: document.objectId, ownerIsCurrent: { [weak self] in
@@ -264,6 +290,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             modelsHolder.updateItems(items)
             viewInput?.reconfigure(items: items)
         }.store(in: &subscriptions)
+#endif
         
         // TODO: Use subscription when ready
         Task {
@@ -274,6 +301,62 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             viewInput?.update(webBannerVisible: isVisible)
         }
     }
+
+    /// Keep the original main-queue scheduling and original bodies for ordinary
+    /// emissions. Heart events carry a passive lifetime witness into the sink.
+    private func observeDocumentUpdates<Updates: Publisher>(
+        _ updates: Updates,
+        receiveValue: @escaping @MainActor (Updates.Output) -> Void
+    ) -> AnyCancellable where Updates.Failure == Never {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        return updates.pinkhaSinkHeartTableUpdates(
+            spaceID: document.spaceId, objectID: document.objectId,
+            mountedOwnerIsCurrent: { [weak self] in self?.heartTableMountedOwnerIsCurrent == true },
+            receiveValue: receiveValue)
+#else
+        return updates.receiveOnMain().sink { value in
+            MainActor.assumeIsolated { receiveValue(value) }
+        }
+#endif
+    }
+
+    private var heartTableDeliveryIsCurrent: Bool {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        guard let publication = EditorHeartTableEventPublication.current else { return true }
+        guard heartTableMountedOwnerIsCurrent else { return false }
+        do { try publication.validateForOffer(); return true }
+        catch { return false }
+#else
+        return true
+#endif
+    }
+
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    private var heartTableMountedOwnerIsCurrent: Bool {
+        guard let editor = viewInput as? EditorPageController else { return false }
+        return editor.viewIfLoaded?.window != nil && editor.viewModel === self && document.isOpened
+    }
+
+    /// The optional value is captured before a scheduling hop. An expired
+    /// nonnil witness must never fall through to the ordinary unfenced path.
+    private func withHeartTableDelivery(
+        _ publication: EditorHeartTableEventPublication?, _ body: () -> Void
+    ) {
+        guard let publication else { body(); return }
+        guard heartTableMountedOwnerIsCurrent else { return }
+        publication.withCurrentMainDelivery(spaceID: document.spaceId, objectID: document.objectId, body)
+    }
+
+    private func handleHeartTableBlockReset(blockIds: Set<String>) {
+        guard heartTableDeliveryIsCurrent else { return }
+        let filtered = Set(blockIds).intersection(modelsHolder.blocksMapping.keys)
+        let items = blockBuilder.buildEditorItems(infos: Array(filtered), ignoreCache: true)
+        guard heartTableDeliveryIsCurrent else { return }
+        modelsHolder.updateItems(items)
+        guard heartTableDeliveryIsCurrent else { return }
+        viewInput?.reconfigure(items: items)
+    }
+#endif
     
     private func setupLoadingState() {
         let shimmeringBlockViewModel = blockBuilder.buildShimeringItem()
@@ -288,20 +371,24 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     }
     
     private func handleUpdate(ids: [String]) {
+        guard heartTableDeliveryIsCurrent else { return }
         let idsSet = Set(ids)
         // Rows whose forked id was undone rebind back to the restored block before the build
         // below consults the fork chain.
         forkRebinder.rebindUndoneForks(presentIds: idsSet)
+        guard heartTableDeliveryIsCurrent else { return }
         // An Enter-created row keeps UIKit's native animated insert and caret move except at
         // the bottom edge, where the insert competes with the caret-visibility scroll and
         // renders as a jump — only there the unanimated one-commit pipeline takes over.
         let keyboardInsertedIds = keyboardInsertedBlocksStorage.consume(in: ids)
         let needsBottomHandling = !keyboardInsertedIds.isEmpty && viewInput?.isFirstResponderNearBottom() == true
+        guard heartTableDeliveryIsCurrent else { return }
         // The synchronous focus handoff pairs with the unanimated apply: only at the bottom
         // edge. Elsewhere the row's deferred initial focus moves the caret, and grabbing
         // first responder mid animated apply would fight the insert animation.
         let enterFocusHandoffs = needsBottomHandling ? enterRowFocusHandoffs(for: keyboardInsertedIds) : []
         var blocksViewModels = blockBuilder.buildEditorItems(infos: ids, ignoreCache: false)
+        guard heartTableDeliveryIsCurrent else { return }
         if let trailingBlockPlaceholder {
             if idsSet.contains(trailingBlockPlaceholder.session.blockId) {
                 // The created block reached the document under the same id the placeholder
@@ -322,7 +409,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             modelsHolder.items = blocksViewModels
         }
 
-        guard document.isOpened else { return }
+        guard document.isOpened, heartTableDeliveryIsCurrent else { return }
 
         // Skip re-applying a full-section snapshot when nothing structurally changed.
         // `flattenBlockIds` is id-deduped, but a no-op emission still pays a full
@@ -333,12 +420,26 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             return
         }
 
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        let publication = EditorHeartTableEventPublication.current
+#endif
         viewInput?.update(changes: difference, allModels: modelsHolder.items, isRealData: true, animated: !needsBottomHandling) { [weak self] in
             guard let self else { return }
-            cursorManager.handleGeneralUpdate(with: modelsHolder.items, type: document.details?.type)
-            initialScrollToBlockIfNeeded()
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+            withHeartTableDelivery(publication) { finishDocumentSnapshotUpdate() }
+#else
+            finishDocumentSnapshotUpdate()
+#endif
         }
+        guard heartTableDeliveryIsCurrent else { return }
         finishEnterRowFocusHandoffs(enterFocusHandoffs)
+    }
+
+    private func finishDocumentSnapshotUpdate() {
+        guard heartTableDeliveryIsCurrent else { return }
+        cursorManager.handleGeneralUpdate(with: modelsHolder.items, type: document.details?.type)
+        guard heartTableDeliveryIsCurrent else { return }
+        initialScrollToBlockIfNeeded()
     }
 
     /// A pending focus for a just-arrived keyboard-inserted id means the caret is about to
@@ -356,13 +457,16 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private func finishEnterRowFocusHandoffs(_ handoffs: [(blockId: String, position: BlockFocusPosition)]) {
         guard !handoffs.isEmpty, let viewInput else { return }
         for handoff in handoffs {
+            guard heartTableDeliveryIsCurrent else { return }
             // Cell not on screen: the deferred initial focus covers it.
             guard viewInput.takeFocus(blockId: handoff.blockId, position: handoff.position) else { continue }
+            guard heartTableDeliveryIsCurrent else { return }
             viewInput.revealBlock(blockId: handoff.blockId)
         }
     }
     
     private func initialScrollToBlockIfNeeded() {
+        guard heartTableDeliveryIsCurrent else { return }
         guard
             !didScrollToInitialBlock,
             let blockId = configuration.blockId,
@@ -370,6 +474,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         
         let item = modelsHolder.items[index]
         viewInput?.scrollToItem(item)
+        guard heartTableDeliveryIsCurrent else { return }
         didScrollToInitialBlock = true
     }
     
@@ -397,19 +502,31 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     
     // iOS 14 bug fix applying header section while editing
     private func updateHeaderIfNeeded(headerModel: ObjectHeader) {
+        guard heartTableDeliveryIsCurrent else { return }
         guard modelsHolder.header != headerModel else {
             return
         }
 
         viewInput?.update(header: headerModel)
+        guard heartTableDeliveryIsCurrent else { return }
         modelsHolder.header = headerModel
     }
     
     private func handleTemplatesIfNeeded() {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        let publication = EditorHeartTableEventPublication.current
+#endif
         Task { @MainActor in
+            guard heartTableDeliveryIsCurrent else { return }
             guard document.permissions.canApplyTemplates, let details = document.details, details.isSelectTemplate else {
                 await templatesSubscriptionService?.stopSubscription()
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+                withHeartTableDelivery(publication) {
+                    viewInput?.update(details: document.details, templatesCount: 0)
+                }
+#else
                 viewInput?.update(details: document.details, templatesCount: 0)
+#endif
                 return
             }
             
@@ -418,6 +535,16 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
                 objectType: details.type,
                 spaceId: document.spaceId
             ) { [weak self] details in
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+                // A service callback may run in another task long after this
+                // subscription was requested. Preserve a nonnil retired witness.
+                if let publication {
+                    await EditorHeartTableEventPublication.$current.withValue(publication) {
+                        await self?.handleTemplateSubscription(details: details)
+                    }
+                    return
+                }
+#endif
                 await self?.handleTemplateSubscription(details: details)
             }
         }
@@ -429,6 +556,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             networkId: networkID(),
             isHidden: data.layout == .participant
         )
+        guard heartTableDeliveryIsCurrent else { return }
         viewInput?.update(syncStatusData: data)
     }
     
@@ -566,7 +694,13 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     }
     
     private func handleTemplateSubscription(details: [ObjectDetails]) {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        withHeartTableDelivery(EditorHeartTableEventPublication.current) {
+            viewInput?.update(details: document.details, templatesCount: details.count)
+        }
+#else
         viewInput?.update(details: document.details, templatesCount: details.count)
+#endif
     }
 }
 

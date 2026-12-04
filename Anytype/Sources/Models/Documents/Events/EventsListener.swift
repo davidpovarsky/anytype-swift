@@ -102,6 +102,15 @@ actor EventsListener: EventsListenerProtocol {
     }
     
     private func handle(events: EventsBunch) {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        if let publication = events.heartTablePublication {
+            guard let updates = publication.withCurrentDocumentState(spaceID: spaceId, objectID: objectId, {
+                makeUpdates(events: events)
+            }) else { return }
+            EditorHeartTableEventPublication.$current.withValue(publication) { receiveUpdates(updates) }
+            return
+        }
+#endif
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         if let fence = events.pinkhaSemanticPublication {
             guard let updates = fence.withCurrentDocumentState(spaceID: spaceId, objectID: objectId, {

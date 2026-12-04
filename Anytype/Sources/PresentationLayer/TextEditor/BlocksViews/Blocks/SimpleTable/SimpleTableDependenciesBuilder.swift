@@ -24,6 +24,9 @@ final class SimpleTableDependenciesBuilder {
     private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let defaultObjectService: any DefaultObjectCreationServiceProtocol
     private let typesService: any TypesServiceProtocol
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    private let heartTableRowHeader: (any EditorHeartTableRowHeaderCommands)?
+#endif
     
     weak var mainEditorSelectionManager: (any SimpleTableSelectionHandler)?
     
@@ -47,6 +50,10 @@ final class SimpleTableDependenciesBuilder {
         }
         self.defaultObjectService = serviceDependencies?.defaultObjectCreationService ?? Container.shared.defaultObjectCreationService()
         self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        self.heartTableRowHeader = serviceDependencies?.heartTableRowHeader
+            ?? (document as? BaseDocument)?.heartTableRowHeader
+#endif
         self.document = document
         self.router = router
         self.handler = handler
@@ -70,6 +77,9 @@ final class SimpleTableDependenciesBuilder {
             blockInformationProvider: blockInformationProvider,
             actionHandler: handler
         )
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        selectionOptionHandler.heartTableRowHeader = heartTableRowHeader
+#endif
 
         let stateManager = SimpleTableStateManager(
             document: document,

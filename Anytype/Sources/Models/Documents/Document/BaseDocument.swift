@@ -5,7 +5,25 @@ import AnytypeCore
 import Foundation
 import PinkhaKit
 
-final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
+final class BaseDocument: BaseDocumentProtocol, EditorDocumentWriteLifetimeProviding, @unchecked Sendable {
+    let editorWriteLifetime = EditorDocumentWriteLifetime(isAvailable: false)
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+    // The actual document retains this exact attachment through close failure.
+    // It is released only after owned native/session drain and token closure.
+    @MainActor private(set) var heartTableRowHeader: EditorHeartTableRowHeaderCoordinator?
+
+    @MainActor
+    func attachHeartTableRowHeader(_ value: EditorHeartTableRowHeaderCoordinator) throws {
+        guard heartTableRowHeader == nil else { throw EditorHeartTableError.alreadyAttached }
+        try value.owner.validateDocument(self)
+        heartTableRowHeader = value
+    }
+
+    @MainActor
+    func detachHeartTableRowHeader(_ value: EditorHeartTableRowHeaderCoordinator) {
+        if heartTableRowHeader === value { heartTableRowHeader = nil }
+    }
+#endif
     
     // MARK: - State from Containers
     
@@ -97,6 +115,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     }
     
     deinit {
+        editorWriteLifetime.markUnavailable()
         guard mode.isHandling, isOpened, basicUserInfoStorage.usersId.isNotEmpty else { return }
         Task.detached(priority: .userInitiated) { [objectLifecycleService, objectId, spaceId] in
             try await objectLifecycleService.close(contextId: objectId, spaceId: spaceId)
@@ -148,7 +167,16 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     
     @MainActor
     func close() async throws {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        if let heartTableRowHeader {
+            let closing = editorWriteLifetime.beginClosing()
+            defer { closing.cancel() }
+            try await heartTableRowHeader.retireAndDrainThenClose()
+            await editorWriteLifetime.waitForOperationsToDrain()
+        }
+#endif
         guard mode.isHandling, isOpened, basicUserInfoStorage.usersId.isNotEmpty else { return }
+        editorWriteLifetime.markUnavailable()
         try await objectLifecycleService.close(contextId: objectId, spaceId: spaceId)
         isOpened = false
     }
@@ -193,11 +221,22 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     
     private func setup() {
         eventsListener.setOnUpdateReceice({ [weak self] updates in
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+            let heartPublication = EditorHeartTableEventPublication.current
+#endif
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
             let fence = PinkhaHeartSemanticAnchorPublication.current
 #endif
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+                if let heartPublication {
+                    heartPublication.withCurrentMainDelivery(spaceID: self.spaceId, objectID: self.objectId) {
+                        self.triggerSync(updates: updates)
+                    }
+                    return
+                }
+#endif
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
                 if let fence {
                     fence.withCurrentMainDelivery(spaceID: self.spaceId, objectID: self.objectId) {
@@ -246,6 +285,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         
         // Notify only when document is set to prevent invalid initial state
         guard isOpened else { return }
+        guard heartTablePublicationIsCurrent() else { return }
         
         var docUpdates = updates.flatMap { update -> [BaseDocumentUpdate] in
             switch update {
@@ -265,26 +305,42 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         }
         
         let permissioUpdates = triggerUpdatePermissions(updates: updates)
+        guard heartTablePublicationIsCurrent() else { return }
         docUpdates.append(contentsOf: permissioUpdates)
         
         let relationUpdates = triggerUpdateRelations(updates: updates, permissionsChanged: permissioUpdates.isNotEmpty)
+        guard heartTablePublicationIsCurrent() else { return }
         docUpdates.append(contentsOf: relationUpdates)
         
         if updates.contains(where: { $0 == .general || $0.isBlock }) {
             let newChildren = makeChildren()
             if newChildren != children {
                 children = newChildren
+                guard heartTablePublicationIsCurrent() else { return }
                 docUpdates.append(.children)
             }
         }
         
         if updates.contains(.close) {
+            editorWriteLifetime.markUnavailable()
             isOpened = false
         }
         
         if docUpdates.isNotEmpty {
+            guard heartTablePublicationIsCurrent() else { return }
             syncSubject.send(docUpdates)
         }
+    }
+
+    /// A synchronous original @Published subscriber can retire the attachment.
+    /// Revalidate between publications without changing the ordinary nil path.
+    private func heartTablePublicationIsCurrent() -> Bool {
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1
+        if let publication = EditorHeartTableEventPublication.current {
+            return publication.withCurrentDocumentState(spaceID: spaceId, objectID: objectId) { true } == true
+        }
+#endif
+        return true
     }
     
     @MainActor
@@ -293,6 +349,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         // Start subscription before document is marked as opened
         setupSubscriptions()
         isOpened = true
+        if mode.isHandling { editorWriteLifetime.confirmOpened() }
         triggerSync(updates: [.general])
     }
 
@@ -368,6 +425,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     }
     
     private func triggerUpdateRelations(updates: [DocumentUpdate], permissionsChanged: Bool) -> [BaseDocumentUpdate] {
+        guard heartTablePublicationIsCurrent() else { return [] }
         guard let details else { return [] }
         
         var updatesForRelations: [DocumentUpdate] = [.general, .relationDetails, .details(id: objectId)]
@@ -388,6 +446,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         }
 
         guard let newRelations = buildRelations(details: details) else { return [] }
+        guard heartTablePublicationIsCurrent() else { return [] }
         
         let dependedObjectIds = newRelations.all.flatMap(\.dependedObjects)
         parsedRelationDependedDetailsEvents = dependedObjectIds.map { .details(id: $0) }
@@ -513,6 +572,9 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         )
         
         if permissions != newPermissios {
+            if EditorDocumentWritePermission.revokesAdmission(from: permissions, to: newPermissios) {
+                editorWriteLifetime.invalidate()
+            }
             permissions = newPermissios
             return [.permissions]
         }
