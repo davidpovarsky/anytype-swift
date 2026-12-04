@@ -732,6 +732,144 @@ final class PinkhaAuthoringExportTests: XCTestCase {
     }
 
 
+
+    func testPDFNativeIndentationKeepsOriginalHierarchyInBothDirections() throws {
+        let url = try XCTUnwrap(URL(string: "https://example.org/original-nested-source"))
+        for rtl in [false, true] {
+            let direction: PinkhaAuthoringDirection = rtl ? .rightToLeft : .leftToRight
+            func block(_ id: String, _ word: String, style: PinkhaAuthoringBlockStyle = .paragraph,
+                       level: Int = 0, points: Double = 0, children: [String] = [], linked: Bool = false) throws -> PinkhaAuthoringBlock {
+                let text = word + " בְּרָכָה English 😀"
+                return try .init(id: id, text: .init(text: text), style: style,
+                    inlineStyles: linked ? [.init(range: (text as NSString).range(of: word), styles: .underline, link: url)] : [],
+                    children: children, direction: direction, indentationLevel: level, indentationPoints: points)
+            }
+            let blocks = try [
+                block("root", "שורשרשימה", style: .numbered(1), children: ["child"]),
+                block("child", "ילדרשימה", style: .numbered(1), level: 1, points: 20, children: ["grandchild"], linked: true),
+                block("grandchild", "נכדרשימה", style: .numbered(1), level: 2, points: 40),
+                block("outer", "המשךשורש", style: .numbered(2)),
+                block("plain", "פסקתייחוס"),
+                block("quote", "אבציטוט", style: .quote, children: ["quote-child"]),
+                block("quote-child", "ילדציטוט", level: 1, points: 48),
+                block("task", "משימתייחוס", style: .checkbox(true), children: ["task-child"]),
+                block("task-child", "משימהמקוננת", style: .checkbox(true), level: 1, points: 20)
+            ]
+            let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document",
+                title: "", localeIdentifier: rtl ? "he" : "en", blocks: blocks)
+            let source = value.blocks.map(\.text)
+            for legacy in [false, true] {
+                let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+                try saveCheckboxPDF(data, name: "native-indentation-\(rtl ? "rtl" : "ltr")-\(legacy ? "legacy" : "modern")")
+                try PinkhaPDFExport.validateGeneratedStructure(data)
+                let pdf = try XCTUnwrap(PDFDocument(data: data))
+                XCTAssertEqual(pdf.pageCount, 1)
+                let page = try XCTUnwrap(pdf.page(at: 0))
+                func leading(_ word: String) throws -> CGFloat {
+                    let matches = pdf.findString(word, withOptions: [])
+                    XCTAssertEqual(matches.count, 1)
+                    let selection = try XCTUnwrap(matches.first)
+                    XCTAssertTrue(selection.pages.first === page)
+                    let bounds = selection.bounds(for: page)
+                    return rtl ? bounds.maxX : bounds.minX
+                }
+                let sign: CGFloat = rtl ? -1 : 1
+                let root = try leading("שורשרשימה")
+                XCTAssertEqual(try leading("ילדרשימה") - root, sign * 20, accuracy: 0.75)
+                XCTAssertEqual(try leading("נכדרשימה") - root, sign * 40, accuracy: 0.75)
+                XCTAssertEqual(try leading("המשךשורש") - root, 0, accuracy: 0.75)
+                XCTAssertEqual(try leading("ילדציטוט") - leading("פסקתייחוס"), sign * 48, accuracy: 0.75)
+                XCTAssertEqual(try leading("משימהמקוננת") - leading("משימתייחוס"), sign * 20, accuracy: 0.75)
+                let links = page.annotations.filter { $0.url == url }
+                XCTAssertEqual(links.count, 1)
+                let link = try XCTUnwrap(links.first)
+                XCTAssertTrue((page.selection(for: link.bounds)?.string ?? "").contains("ילדרשימה"))
+                XCTAssertEqual(pdf.findString("☑", withOptions: []).count, 2)
+                let actual = try checkboxActualText(data)
+                for block in blocks { XCTAssertTrue(actual.contains(block.text.text)) }
+                XCTAssertEqual(value.blocks.map(\.text), source)
+                print("PDF_NATIVE_INDENT rtl=\(rtl) legacy=\(legacy) pages=\(pdf.pageCount) levels=0,1,2,0 quote=48 checkbox=20 links=1")
+            }
+        }
+    }
+
+    func testPDFNativeIndentationNormalizesLongFootnoteSubtreesAndRejectsUnusableWidth() throws {
+        let a = try anchor()
+        let bodyText = "הפניהמקורית נשארת בתוך הפסקה המקורית."
+        let marked = try PinkhaSemanticText(text: bodyText)
+            .capturing(a, range: (bodyText as NSString).range(of: "הפניהמקורית")).after
+        let longNote = "תחילתהערהמקוננת " +
+            String(repeating: "תוכן הערה מקורי ממשיך בשורות ארוכות עם עברית מנוקדת בְּרָכָה. ", count: 200) +
+            "סיוםהערהמקוננת"
+        let blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "body", text: marked, direction: .rightToLeft, indentationLevel: 1, indentationPoints: 20),
+            try .init(id: "note", text: .init(text: "שורשהערה"), children: ["note-child", "note-reset"],
+                direction: .rightToLeft, indentationLevel: 3, indentationPoints: 68, footnoteAnchor: a),
+            try .init(id: "note-child", text: .init(text: longNote), children: ["note-grandchild"],
+                direction: .rightToLeft, indentationLevel: 4, indentationPoints: 88),
+            try .init(id: "note-grandchild", text: .init(text: "נכדהערהמקורית"),
+                direction: .rightToLeft, indentationLevel: 5, indentationPoints: 108),
+            try .init(id: "note-reset", text: .init(text: "בדיקתאפסמקורית"),
+                direction: .rightToLeft, indentationLevel: 0, indentationPoints: 0)
+        ]
+        let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document",
+            title: "", localeIdentifier: "he", blocks: blocks)
+        let source = blocks.map(\.text)
+        for legacy in [false, true] {
+            let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+            try saveCheckboxPDF(data, name: "native-indentation-notes-\(legacy ? "legacy" : "modern")")
+            try PinkhaPDFExport.validateGeneratedStructure(data)
+            let pdf = try XCTUnwrap(PDFDocument(data: data))
+            XCTAssertGreaterThan(pdf.pageCount, 1)
+            XCTAssertLessThan(pdf.pageCount, 20)
+            func rightEdge(_ word: String) throws -> CGFloat {
+                let matches = pdf.findString(word, withOptions: [])
+                XCTAssertEqual(matches.count, 1)
+                let selection = try XCTUnwrap(matches.first), page = try XCTUnwrap(selection.pages.first)
+                return selection.bounds(for: page).maxX
+            }
+            let zero = try rightEdge("בדיקתאפסמקורית")
+            XCTAssertEqual(try rightEdge("תחילתהערהמקוננת") - zero, -20, accuracy: 0.75)
+            XCTAssertEqual(try rightEdge("נכדהערהמקורית") - zero, -40, accuracy: 0.75)
+            XCTAssertEqual(pdf.findString("סיוםהערהמקוננת", withOptions: []).count, 1)
+            var links: [(PDFPage, PDFAnnotation, PDFDestination)] = []
+            for index in 0..<pdf.pageCount {
+                let page = try XCTUnwrap(pdf.page(at: index))
+                for annotation in page.annotations {
+                    if let destination = annotation.destination {
+                        links.append((page, annotation, destination))
+                        XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                    }
+                }
+            }
+            XCTAssertEqual(links.count, 2)
+            for (page, annotation, destination) in links {
+                let targets = links.filter {
+                    $0.0 === destination.page && $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
+                }
+                XCTAssertEqual(targets.count, 1)
+                let target = try XCTUnwrap(targets.first)
+                XCTAssertTrue(target.2.page === page)
+                XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
+            }
+            let actual = try checkboxActualText(data)
+            XCTAssertTrue(actual.contains("שורשהערה"))
+            XCTAssertTrue(actual.contains("סיוםהערהמקוננת"))
+            XCTAssertTrue(actual.contains("נכדהערהמקורית"))
+            XCTAssertEqual(value.blocks.map(\.text), source)
+            print("PDF_NATIVE_INDENT_NOTES legacy=\(legacy) pages=\(pdf.pageCount) normalized=0,20,40,0 links=2")
+        }
+        let oversized = try PinkhaAuthoringBlock(id: "too-deep", text: .init(text: "מקור"),
+            indentationLevel: 30, indentationPoints: 600)
+        let refused = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document",
+            title: "", localeIdentifier: "he", blocks: [oversized])
+        XCTAssertThrowsError(try PinkhaPDFExport.data(for: refused)) {
+            guard let error = $0 as? PinkhaDocumentExportError, case .unsupportedBlock = error else {
+                return XCTFail("Unusable native indentation must be rejected explicitly, not flattened: \($0)")
+            }
+        }
+    }
+
     func testPDFKeepsHeadingWithFollowingNativeParagraph() throws {
         let url = try XCTUnwrap(URL(string: "https://example.org/original-heading"))
         let firstWord = "ראשיתגוף"
