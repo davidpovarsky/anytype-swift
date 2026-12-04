@@ -1,0 +1,1009 @@
+{
+  "startedUTC": "2026-12-04T03:40:53.316253+00:00",
+  "status": "INPUTS_QUALIFIED_NO_NATIVE_DISPATCH",
+  "scope": "Qualify unchanged transferred stock App and existing runner; no build, native boot or peer mutation",
+  "sourceCommit": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-x",
+        "-k",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/inputs/stock-anytype-7f4faf14-xcode27.0-simulator.zip",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/AppProducts"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-x",
+        "-k",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/inputs/stock-runner-existing-products.zip",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/TestProducts"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/AppProducts/Anytype.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/TestProducts/Debug-iphonesimulator/StockReferenceUITests-Runner.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "runtimes",
+        "-j"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"runtimes\" : [\n    {\n      \"isAvailable\" : true,\n      \"version\" : \"27.0\",\n      \"isInternal\" : false,\n      \"buildversion\" : \"24A434\",\n      \"supportedArchitectures\" : [\n        \"arm64\"\n      ],\n      \"supportedDeviceTypes\" : [\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro.simdevicetype\",\n          \"name\" : \"iPhone 18 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 18 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro.simdevicetype\",\n          \"name\" : \"iPhone 17 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 17 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17e.simdevicetype\",\n          \"name\" : \"iPhone 17e\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17e\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Air.simdevicetype\",\n          \"name\" : \"iPhone Air\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-Air\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17.simdevicetype\",\n          \"name\" : \"iPhone 17\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Pro.simdevicetype\",\n          \"name\" : \"iPhone 16 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 16 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16e.simdevicetype\",\n          \"name\" : \"iPhone 16e\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16e\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16.simdevicetype\",\n          \"name\" : \"iPhone 16\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Plus.simdevicetype\",\n          \"name\" : \"iPhone 16 Plus\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Plus\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Pro.simdevicetype\",\n          \"name\" : \"iPhone 15 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 15 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15.simdevicetype\",\n          \"name\" : \"iPhone 15\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Plus.simdevicetype\",\n          \"name\" : \"iPhone 15 Plus\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Plus\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Pro.simdevicetype\",\n          \"name\" : \"iPhone 14 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 14 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14.simdevicetype\",\n          \"name\" : \"iPhone 14\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Plus.simdevicetype\",\n          \"name\" : \"iPhone 14 Plus\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Plus\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone SE (3rd generation).simdevicetype\",\n          \"name\" : \"iPhone SE (3rd generation)\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 Pro.simdevicetype\",\n          \"name\" : \"iPhone 13 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 13 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13.simdevicetype\",\n          \"name\" : \"iPhone 13\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 mini.simdevicetype\",\n          \"name\" : \"iPhone 13 mini\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-mini\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 Pro.simdevicetype\",\n          \"name\" : \"iPhone 12 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 12 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12.simdevicetype\",\n          \"name\" : \"iPhone 12\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 mini.simdevicetype\",\n          \"name\" : \"iPhone 12 mini\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-mini\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone SE (2nd generation).simdevicetype\",\n          \"name\" : \"iPhone SE (2nd generation)\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-SE--2nd-generation-\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11 Pro.simdevicetype\",\n          \"name\" : \"iPhone 11 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 11 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11.simdevicetype\",\n          \"name\" : \"iPhone 11\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M5) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro 13-inch (M5) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M5).simdevicetype\",\n          \"name\" : \"iPad Pro 13-inch (M5)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M5) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro 11-inch (M5) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M5).simdevicetype\",\n          \"name\" : \"iPad Pro 11-inch (M5)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M4) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro 11-inch (M4) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M4).simdevicetype\",\n          \"name\" : \"iPad Pro 11-inch (M4)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M4) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro 13-inch (M4) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M4).simdevicetype\",\n          \"name\" : \"iPad Pro 13-inch (M4)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M4).simdevicetype\",\n          \"name\" : \"iPad Air 13-inch (M4)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M4\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M4).simdevicetype\",\n          \"name\" : \"iPad Air 11-inch (M4)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M4\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (A16).simdevicetype\",\n          \"name\" : \"iPad (A16)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-A16\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M3).simdevicetype\",\n          \"name\" : \"iPad Air 13-inch (M3)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M3\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M3).simdevicetype\",\n          \"name\" : \"iPad Air 11-inch (M3)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M2).simdevicetype\",\n          \"name\" : \"iPad Air 11-inch (M2)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M2\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M2).simdevicetype\",\n          \"name\" : \"iPad Air 13-inch (M2)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M2\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (A17 Pro).simdevicetype\",\n          \"name\" : \"iPad mini (A17 Pro)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (4th generation) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro (11-inch) (4th generation) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (4th generation).simdevicetype\",\n          \"name\" : \"iPad Pro (11-inch) (4th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-8GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (6th generation) (16GB).simdevicetype\",\n          \"name\" : \"iPad Pro (12.9-inch) (6th generation) (16GB)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-16GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (6th generation).simdevicetype\",\n          \"name\" : \"iPad Pro (12.9-inch) (6th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-8GB\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (10th generation).simdevicetype\",\n          \"name\" : \"iPad (10th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-10th-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air (5th generation).simdevicetype\",\n          \"name\" : \"iPad Air (5th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-5th-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (6th generation).simdevicetype\",\n          \"name\" : \"iPad mini (6th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-6th-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (3rd generation).simdevicetype\",\n          \"name\" : \"iPad Pro (11-inch) (3rd generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-3rd-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (5th generation).simdevicetype\",\n          \"name\" : \"iPad Pro (12.9-inch) (5th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-5th-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (9th generation).simdevicetype\",\n          \"name\" : \"iPad (9th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air (4th generation).simdevicetype\",\n          \"name\" : \"iPad Air (4th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air--4th-generation-\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (2nd generation).simdevicetype\",\n          \"name\" : \"iPad Pro (11-inch) (2nd generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch---2nd-generation-\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (4th generation).simdevicetype\",\n          \"name\" : \"iPad Pro (12.9-inch) (4th generation)\",\n          \"productFamily\" : \"iPad\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---4th-generation-\"\n        }\n      ],\n      \"identifier\" : \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\",\n      \"platform\" : \"iOS\",\n      \"bundlePath\" : \"\\/private\\/var\\/run\\/com.apple.security.cryptexd\\/mnt\\/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/Runtimes\\/iOS 27.0.simruntime\",\n      \"runtimeRoot\" : \"\\/private\\/var\\/run\\/com.apple.security.cryptexd\\/mnt\\/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/Runtimes\\/iOS 27.0.simruntime\\/Contents\\/Resources\\/RuntimeRoot\",\n      \"lastUsage\" : {\n        \"arm64\" : \"2026-12-04T03:40:09Z\"\n      },\n      \"name\" : \"iOS 27.0\"\n    },\n    {\n      \"isAvailable\" : true,\n      \"version\" : \"27.0\",\n      \"isInternal\" : false,\n      \"buildversion\" : \"24R362\",\n      \"supportedArchitectures\" : [\n        \"arm64\"\n      ],\n      \"supportedDeviceTypes\" : [\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 12 (46mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 12 (46mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-12-46mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 12 (42mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 12 (42mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-12-42mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 4 (49mm).simdevicetype\",\n          \"name\" : \"Apple Watch Ultra 4 (49mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-4-49mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 11 (46mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 11 (46mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-46mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 11 (42mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 11 (42mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-42mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 10 (46mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 10 (46mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-46mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 10 (42mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 10 (42mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-42mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 9 (45mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 9 (45mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-9-45mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 9 (41mm).simdevicetype\",\n          \"name\" : \"Apple Watch Series 9 (41mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-9-41mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 3 (49mm).simdevicetype\",\n          \"name\" : \"Apple Watch Ultra 3 (49mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-3-49mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 2 (49mm).simdevicetype\",\n          \"name\" : \"Apple Watch Ultra 2 (49mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-2-49mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE 3 (44mm).simdevicetype\",\n          \"name\" : \"Apple Watch SE 3 (44mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-44mm\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE 3 (40mm).simdevicetype\",\n          \"name\" : \"Apple Watch SE 3 (40mm)\",\n          \"productFamily\" : \"Apple Watch\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-40mm\"\n        }\n      ],\n      \"identifier\" : \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\",\n      \"platform\" : \"watchOS\",\n      \"bundlePath\" : \"\\/private\\/var\\/run\\/com.apple.security.cryptexd\\/mnt\\/watchOS_24R362\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/Runtimes\\/watchOS 27.0.simruntime\",\n      \"runtimeRoot\" : \"\\/private\\/var\\/run\\/com.apple.security.cryptexd\\/mnt\\/watchOS_24R362\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/Runtimes\\/watchOS 27.0.simruntime\\/Contents\\/Resources\\/RuntimeRoot\",\n      \"lastUsage\" : {\n        \"arm64\" : \"0001-01-01T00:00:00Z\"\n      },\n      \"name\" : \"watchOS 27.0\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devicetypes",
+        "-j"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"devicetypes\" : [\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\",\n      \"modelIdentifier\" : \"iPhone19,2\",\n      \"minRuntimeVersionString\" : \"27.0.0\",\n      \"minRuntimeVersion\" : 1769472,\n      \"name\" : \"iPhone 18 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone19,3\",\n      \"minRuntimeVersionString\" : \"27.0.0\",\n      \"minRuntimeVersion\" : 1769472,\n      \"name\" : \"iPhone 18 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Duo.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-Duo\",\n      \"modelIdentifier\" : \"iPhone19,4\",\n      \"minRuntimeVersionString\" : \"27.1.0\",\n      \"minRuntimeVersion\" : 1769728,\n      \"name\" : \"iPhone Duo\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro\",\n      \"modelIdentifier\" : \"iPhone18,1\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPhone 17 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone18,2\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPhone 17 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17e.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17e\",\n      \"modelIdentifier\" : \"iPhone18,5\",\n      \"minRuntimeVersionString\" : \"26.3.0\",\n      \"minRuntimeVersion\" : 1704704,\n      \"name\" : \"iPhone 17e\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Air.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-Air\",\n      \"modelIdentifier\" : \"iPhone18,4\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPhone Air\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17\",\n      \"modelIdentifier\" : \"iPhone18,3\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPhone 17\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro\",\n      \"modelIdentifier\" : \"iPhone17,1\",\n      \"minRuntimeVersionString\" : \"18.0.0\",\n      \"minRuntimeVersion\" : 1179648,\n      \"name\" : \"iPhone 16 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone17,2\",\n      \"minRuntimeVersionString\" : \"18.0.0\",\n      \"minRuntimeVersion\" : 1179648,\n      \"name\" : \"iPhone 16 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16e.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16e\",\n      \"modelIdentifier\" : \"iPhone17,5\",\n      \"minRuntimeVersionString\" : \"18.3.0\",\n      \"minRuntimeVersion\" : 1180416,\n      \"name\" : \"iPhone 16e\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16\",\n      \"modelIdentifier\" : \"iPhone17,3\",\n      \"minRuntimeVersionString\" : \"18.0.0\",\n      \"minRuntimeVersion\" : 1179648,\n      \"name\" : \"iPhone 16\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 16 Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Plus\",\n      \"modelIdentifier\" : \"iPhone17,4\",\n      \"minRuntimeVersionString\" : \"18.0.0\",\n      \"minRuntimeVersion\" : 1179648,\n      \"name\" : \"iPhone 16 Plus\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro\",\n      \"modelIdentifier\" : \"iPhone16,1\",\n      \"minRuntimeVersionString\" : \"17.0.0\",\n      \"minRuntimeVersion\" : 1114112,\n      \"name\" : \"iPhone 15 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone16,2\",\n      \"minRuntimeVersionString\" : \"17.0.0\",\n      \"minRuntimeVersion\" : 1114112,\n      \"name\" : \"iPhone 15 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15\",\n      \"modelIdentifier\" : \"iPhone15,4\",\n      \"minRuntimeVersionString\" : \"17.0.0\",\n      \"minRuntimeVersion\" : 1114112,\n      \"name\" : \"iPhone 15\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 15 Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-15-Plus\",\n      \"modelIdentifier\" : \"iPhone15,5\",\n      \"minRuntimeVersionString\" : \"17.0.0\",\n      \"minRuntimeVersion\" : 1114112,\n      \"name\" : \"iPhone 15 Plus\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro\",\n      \"modelIdentifier\" : \"iPhone15,2\",\n      \"minRuntimeVersionString\" : \"16.0.0\",\n      \"minRuntimeVersion\" : 1048576,\n      \"name\" : \"iPhone 14 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone15,3\",\n      \"minRuntimeVersionString\" : \"16.0.0\",\n      \"minRuntimeVersion\" : 1048576,\n      \"name\" : \"iPhone 14 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14\",\n      \"modelIdentifier\" : \"iPhone14,7\",\n      \"minRuntimeVersionString\" : \"16.0.0\",\n      \"minRuntimeVersion\" : 1048576,\n      \"name\" : \"iPhone 14\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 14 Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-14-Plus\",\n      \"modelIdentifier\" : \"iPhone14,8\",\n      \"minRuntimeVersionString\" : \"16.0.0\",\n      \"minRuntimeVersion\" : 1048576,\n      \"name\" : \"iPhone 14 Plus\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone SE (3rd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation\",\n      \"modelIdentifier\" : \"iPhone14,6\",\n      \"minRuntimeVersionString\" : \"15.4.0\",\n      \"minRuntimeVersion\" : 984064,\n      \"name\" : \"iPhone SE (3rd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro\",\n      \"modelIdentifier\" : \"iPhone14,2\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPhone 13 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone14,3\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPhone 13 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13\",\n      \"modelIdentifier\" : \"iPhone14,5\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPhone 13\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 13 mini.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-13-mini\",\n      \"modelIdentifier\" : \"iPhone14,4\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPhone 13 mini\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro\",\n      \"modelIdentifier\" : \"iPhone13,3\",\n      \"minRuntimeVersionString\" : \"14.1.0\",\n      \"minRuntimeVersion\" : 917760,\n      \"name\" : \"iPhone 12 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone13,4\",\n      \"minRuntimeVersionString\" : \"14.1.0\",\n      \"minRuntimeVersion\" : 917760,\n      \"name\" : \"iPhone 12 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12\",\n      \"modelIdentifier\" : \"iPhone13,2\",\n      \"minRuntimeVersionString\" : \"14.1.0\",\n      \"minRuntimeVersion\" : 917760,\n      \"name\" : \"iPhone 12\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 12 mini.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-12-mini\",\n      \"modelIdentifier\" : \"iPhone13,1\",\n      \"minRuntimeVersionString\" : \"14.1.0\",\n      \"minRuntimeVersion\" : 917760,\n      \"name\" : \"iPhone 12 mini\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone SE (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-SE--2nd-generation-\",\n      \"modelIdentifier\" : \"iPhone12,8\",\n      \"minRuntimeVersionString\" : \"13.4.1\",\n      \"minRuntimeVersion\" : 852993,\n      \"name\" : \"iPhone SE (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11 Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro\",\n      \"modelIdentifier\" : \"iPhone12,3\",\n      \"minRuntimeVersionString\" : \"13.0.0\",\n      \"minRuntimeVersion\" : 851968,\n      \"name\" : \"iPhone 11 Pro\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11 Pro Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro-Max\",\n      \"modelIdentifier\" : \"iPhone12,5\",\n      \"minRuntimeVersionString\" : \"13.0.0\",\n      \"minRuntimeVersion\" : 851968,\n      \"name\" : \"iPhone 11 Pro Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 11.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-11\",\n      \"modelIdentifier\" : \"iPhone12,1\",\n      \"minRuntimeVersionString\" : \"13.0.0\",\n      \"minRuntimeVersion\" : 851968,\n      \"name\" : \"iPhone 11\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone X\u0280.simdevicetype\",\n      \"maxRuntimeVersion\" : 1204992,\n      \"maxRuntimeVersionString\" : \"18.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-XR\",\n      \"modelIdentifier\" : \"iPhone11,8\",\n      \"minRuntimeVersionString\" : \"12.0.0\",\n      \"minRuntimeVersion\" : 786432,\n      \"name\" : \"iPhone X\u0280\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Xs.simdevicetype\",\n      \"maxRuntimeVersion\" : 1204992,\n      \"maxRuntimeVersionString\" : \"18.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-XS\",\n      \"modelIdentifier\" : \"iPhone11,2\",\n      \"minRuntimeVersionString\" : \"12.0.0\",\n      \"minRuntimeVersion\" : 786432,\n      \"name\" : \"iPhone Xs\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Xs Max.simdevicetype\",\n      \"maxRuntimeVersion\" : 1204992,\n      \"maxRuntimeVersionString\" : \"18.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-XS-Max\",\n      \"modelIdentifier\" : \"iPhone11,4\",\n      \"minRuntimeVersionString\" : \"12.0.0\",\n      \"minRuntimeVersion\" : 786432,\n      \"name\" : \"iPhone Xs Max\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone X.simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-X\",\n      \"modelIdentifier\" : \"iPhone10,6\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"iPhone X\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 8.simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-8\",\n      \"modelIdentifier\" : \"iPhone10,4\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"iPhone 8\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 8 Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-8-Plus\",\n      \"modelIdentifier\" : \"iPhone10,5\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"iPhone 8 Plus\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 7.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-7\",\n      \"modelIdentifier\" : \"iPhone9,1\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"iPhone 7\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 7 Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-7-Plus\",\n      \"modelIdentifier\" : \"iPhone9,2\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"iPhone 7 Plus\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone SE (1st generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-SE\",\n      \"modelIdentifier\" : \"iPhone8,4\",\n      \"minRuntimeVersionString\" : \"9.3.0\",\n      \"minRuntimeVersion\" : 590592,\n      \"name\" : \"iPhone SE (1st generation)\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 6s.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-6s\",\n      \"modelIdentifier\" : \"iPhone8,1\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"iPhone 6s\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 6s Plus.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-6s-Plus\",\n      \"modelIdentifier\" : \"iPhone8,2\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"iPhone 6s Plus\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (A20 Pro).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-A20-Pro\",\n      \"modelIdentifier\" : \"iPad19,2\",\n      \"minRuntimeVersionString\" : \"27.2.0\",\n      \"minRuntimeVersion\" : 1769984,\n      \"name\" : \"iPad mini (A20 Pro)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M5) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB\",\n      \"modelIdentifier\" : \"iPad17,4\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPad Pro 13-inch (M5) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M5).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB\",\n      \"modelIdentifier\" : \"iPad17,4\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPad Pro 13-inch (M5)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M5) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB\",\n      \"modelIdentifier\" : \"iPad17,2\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPad Pro 11-inch (M5) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M5).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB\",\n      \"modelIdentifier\" : \"iPad17,2\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"iPad Pro 11-inch (M5)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M4) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-16GB\",\n      \"modelIdentifier\" : \"iPad16,4\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Pro 11-inch (M4) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 11-inch (M4).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB\",\n      \"modelIdentifier\" : \"iPad16,4\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Pro 11-inch (M4)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M4) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-16GB\",\n      \"modelIdentifier\" : \"iPad16,6\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Pro 13-inch (M4) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro 13-inch (M4).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB\",\n      \"modelIdentifier\" : \"iPad16,6\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Pro 13-inch (M4)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M4).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M4\",\n      \"modelIdentifier\" : \"iPad16,11\",\n      \"minRuntimeVersionString\" : \"26.3.0\",\n      \"minRuntimeVersion\" : 1704704,\n      \"name\" : \"iPad Air 13-inch (M4)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M4).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M4\",\n      \"modelIdentifier\" : \"iPad16,9\",\n      \"minRuntimeVersionString\" : \"26.3.0\",\n      \"minRuntimeVersion\" : 1704704,\n      \"name\" : \"iPad Air 11-inch (M4)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (A16).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-A16\",\n      \"modelIdentifier\" : \"iPad15,7\",\n      \"minRuntimeVersionString\" : \"18.3.0\",\n      \"minRuntimeVersion\" : 1180416,\n      \"name\" : \"iPad (A16)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M3).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M3\",\n      \"modelIdentifier\" : \"iPad15,5\",\n      \"minRuntimeVersionString\" : \"18.3.0\",\n      \"minRuntimeVersion\" : 1180416,\n      \"name\" : \"iPad Air 13-inch (M3)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M3).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3\",\n      \"modelIdentifier\" : \"iPad15,3\",\n      \"minRuntimeVersionString\" : \"18.3.0\",\n      \"minRuntimeVersion\" : 1180416,\n      \"name\" : \"iPad Air 11-inch (M3)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 11-inch (M2).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M2\",\n      \"modelIdentifier\" : \"iPad14,9\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Air 11-inch (M2)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 13-inch (M2).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M2\",\n      \"modelIdentifier\" : \"iPad14,11\",\n      \"minRuntimeVersionString\" : \"17.4.0\",\n      \"minRuntimeVersion\" : 1115136,\n      \"name\" : \"iPad Air 13-inch (M2)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (A17 Pro).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro\",\n      \"modelIdentifier\" : \"iPad16,2\",\n      \"minRuntimeVersionString\" : \"18.1.0\",\n      \"minRuntimeVersion\" : 1179904,\n      \"name\" : \"iPad mini (A17 Pro)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (4th generation) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-16GB\",\n      \"modelIdentifier\" : \"iPad14,4\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"iPad Pro (11-inch) (4th generation) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (4th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-8GB\",\n      \"modelIdentifier\" : \"iPad14,3\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"iPad Pro (11-inch) (4th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (6th generation) (16GB).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-16GB\",\n      \"modelIdentifier\" : \"iPad14,5\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"iPad Pro (12.9-inch) (6th generation) (16GB)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (6th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-8GB\",\n      \"modelIdentifier\" : \"iPad14,5\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"iPad Pro (12.9-inch) (6th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (10th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-10th-generation\",\n      \"modelIdentifier\" : \"iPad13,18\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"iPad (10th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air (5th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-5th-generation\",\n      \"modelIdentifier\" : \"iPad13,17\",\n      \"minRuntimeVersionString\" : \"15.4.0\",\n      \"minRuntimeVersion\" : 984064,\n      \"name\" : \"iPad Air (5th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (6th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-6th-generation\",\n      \"modelIdentifier\" : \"iPad14,1\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPad mini (6th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (3rd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-3rd-generation\",\n      \"modelIdentifier\" : \"iPad13,5\",\n      \"minRuntimeVersionString\" : \"14.5.0\",\n      \"minRuntimeVersion\" : 918784,\n      \"name\" : \"iPad Pro (11-inch) (3rd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (5th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-5th-generation\",\n      \"modelIdentifier\" : \"iPad13,10\",\n      \"minRuntimeVersionString\" : \"14.5.0\",\n      \"minRuntimeVersion\" : 918784,\n      \"name\" : \"iPad Pro (12.9-inch) (5th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (9th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation\",\n      \"modelIdentifier\" : \"iPad12,2\",\n      \"minRuntimeVersionString\" : \"15.0.0\",\n      \"minRuntimeVersion\" : 983040,\n      \"name\" : \"iPad (9th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air (4th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air--4th-generation-\",\n      \"modelIdentifier\" : \"iPad13,2\",\n      \"minRuntimeVersionString\" : \"12.2.0\",\n      \"minRuntimeVersion\" : 786944,\n      \"name\" : \"iPad Air (4th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (8th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad--8th-generation-\",\n      \"modelIdentifier\" : \"iPad11,7\",\n      \"minRuntimeVersionString\" : \"13.0.0\",\n      \"minRuntimeVersion\" : 851968,\n      \"name\" : \"iPad (8th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air (3rd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air--3rd-generation-\",\n      \"modelIdentifier\" : \"iPad11,3\",\n      \"minRuntimeVersionString\" : \"12.2.0\",\n      \"minRuntimeVersion\" : 786944,\n      \"name\" : \"iPad Air (3rd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini (5th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini--5th-generation-\",\n      \"modelIdentifier\" : \"iPad11,1\",\n      \"minRuntimeVersionString\" : \"12.2.0\",\n      \"minRuntimeVersion\" : 786944,\n      \"name\" : \"iPad mini (5th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch---2nd-generation-\",\n      \"modelIdentifier\" : \"iPad8,9\",\n      \"minRuntimeVersionString\" : \"13.4.0\",\n      \"minRuntimeVersion\" : 852992,\n      \"name\" : \"iPad Pro (11-inch) (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (4th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---4th-generation-\",\n      \"modelIdentifier\" : \"iPad8,12\",\n      \"minRuntimeVersionString\" : \"13.4.0\",\n      \"minRuntimeVersion\" : 852992,\n      \"name\" : \"iPad Pro (12.9-inch) (4th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (11-inch) (1st generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch-\",\n      \"modelIdentifier\" : \"iPad8,1\",\n      \"minRuntimeVersionString\" : \"12.0.0\",\n      \"minRuntimeVersion\" : 786432,\n      \"name\" : \"iPad Pro (11-inch) (1st generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (3rd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---3rd-generation-\",\n      \"modelIdentifier\" : \"iPad8,5\",\n      \"minRuntimeVersionString\" : \"12.0.0\",\n      \"minRuntimeVersion\" : 786432,\n      \"name\" : \"iPad Pro (12.9-inch) (3rd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (7th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1204992,\n      \"maxRuntimeVersionString\" : \"18.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad--7th-generation-\",\n      \"modelIdentifier\" : \"iPad7,12\",\n      \"minRuntimeVersionString\" : \"13.0.0\",\n      \"minRuntimeVersion\" : 851968,\n      \"name\" : \"iPad (7th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (10.5-inch).simdevicetype\",\n      \"maxRuntimeVersion\" : 1139456,\n      \"maxRuntimeVersionString\" : \"17.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--10-5-inch-\",\n      \"modelIdentifier\" : \"iPad7,3\",\n      \"minRuntimeVersionString\" : \"10.3.0\",\n      \"minRuntimeVersion\" : 656128,\n      \"name\" : \"iPad Pro (10.5-inch)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1139456,\n      \"maxRuntimeVersionString\" : \"17.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---2nd-generation-\",\n      \"modelIdentifier\" : \"iPad7,1\",\n      \"minRuntimeVersionString\" : \"10.3.0\",\n      \"minRuntimeVersion\" : 656128,\n      \"name\" : \"iPad Pro (12.9-inch) (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (6th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1139456,\n      \"maxRuntimeVersionString\" : \"17.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad--6th-generation-\",\n      \"modelIdentifier\" : \"iPad7,6\",\n      \"minRuntimeVersionString\" : \"11.3.0\",\n      \"minRuntimeVersion\" : 721664,\n      \"name\" : \"iPad (6th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (9.7-inch).simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro--9-7-inch-\",\n      \"modelIdentifier\" : \"iPad6,4\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"iPad Pro (9.7-inch)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Pro (12.9-inch) (1st generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro\",\n      \"modelIdentifier\" : \"iPad6,8\",\n      \"minRuntimeVersionString\" : \"9.1.0\",\n      \"minRuntimeVersion\" : 590080,\n      \"name\" : \"iPad Pro (12.9-inch) (1st generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad (5th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1050880,\n      \"maxRuntimeVersionString\" : \"16.9.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad--5th-generation-\",\n      \"modelIdentifier\" : \"iPad6,12\",\n      \"minRuntimeVersionString\" : \"10.3.0\",\n      \"minRuntimeVersion\" : 656128,\n      \"name\" : \"iPad (5th generation)\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad Air 2.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-Air-2\",\n      \"modelIdentifier\" : \"iPad5,4\",\n      \"minRuntimeVersionString\" : \"8.0.0\",\n      \"minRuntimeVersion\" : 524288,\n      \"name\" : \"iPad Air 2\"\n    },\n    {\n      \"productFamily\" : \"iPad\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPad mini 4.simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPad-mini-4\",\n      \"modelIdentifier\" : \"iPad5,1\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"iPad mini 4\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (4th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-4th-generation-4K\",\n      \"modelIdentifier\" : \"AppleTV18,1\",\n      \"minRuntimeVersionString\" : \"27.2.0\",\n      \"minRuntimeVersion\" : 1769984,\n      \"name\" : \"Apple TV 4K (4th generation)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (4th generation) (at 1080p).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-4th-generation-1080p\",\n      \"modelIdentifier\" : \"AppleTV18,1\",\n      \"minRuntimeVersionString\" : \"27.2.0\",\n      \"minRuntimeVersion\" : 1769984,\n      \"name\" : \"Apple TV 4K (4th generation) (at 1080p)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (3rd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K\",\n      \"modelIdentifier\" : \"AppleTV14,1\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"Apple TV 4K (3rd generation)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (3rd generation) (at 1080p).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p\",\n      \"modelIdentifier\" : \"AppleTV14,1\",\n      \"minRuntimeVersionString\" : \"16.1.0\",\n      \"minRuntimeVersion\" : 1048832,\n      \"name\" : \"Apple TV 4K (3rd generation) (at 1080p)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-2nd-generation-4K\",\n      \"modelIdentifier\" : \"AppleTV11,1\",\n      \"minRuntimeVersionString\" : \"14.5.0\",\n      \"minRuntimeVersion\" : 918784,\n      \"name\" : \"Apple TV 4K (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (2nd generation) (at 1080p).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-2nd-generation-1080p\",\n      \"modelIdentifier\" : \"AppleTV11,1\",\n      \"minRuntimeVersionString\" : \"14.5.0\",\n      \"minRuntimeVersion\" : 918784,\n      \"name\" : \"Apple TV 4K (2nd generation) (at 1080p)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K.simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-4K\",\n      \"modelIdentifier\" : \"AppleTV6,2\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"Apple TV 4K\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV 4K (at 1080p).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-1080p\",\n      \"modelIdentifier\" : \"AppleTV6,2\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"Apple TV 4K (at 1080p)\"\n    },\n    {\n      \"productFamily\" : \"Apple TV\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple TV.simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-TV-1080p\",\n      \"modelIdentifier\" : \"AppleTV5,3\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple TV\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 12 (46mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-12-46mm\",\n      \"modelIdentifier\" : \"Watch8,3\",\n      \"minRuntimeVersionString\" : \"27.0.0\",\n      \"minRuntimeVersion\" : 1769472,\n      \"name\" : \"Apple Watch Series 12 (46mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 12 (42mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-12-42mm\",\n      \"modelIdentifier\" : \"Watch8,4\",\n      \"minRuntimeVersionString\" : \"27.0.0\",\n      \"minRuntimeVersion\" : 1769472,\n      \"name\" : \"Apple Watch Series 12 (42mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 4 (49mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-4-49mm\",\n      \"modelIdentifier\" : \"Watch8,1\",\n      \"minRuntimeVersionString\" : \"27.0.0\",\n      \"minRuntimeVersion\" : 1769472,\n      \"name\" : \"Apple Watch Ultra 4 (49mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 11 (46mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-46mm\",\n      \"modelIdentifier\" : \"Watch7,18\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"Apple Watch Series 11 (46mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 11 (42mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-42mm\",\n      \"modelIdentifier\" : \"Watch7,17\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"Apple Watch Series 11 (42mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 10 (46mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-46mm\",\n      \"modelIdentifier\" : \"Watch7,9\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"Apple Watch Series 10 (46mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 10 (42mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-42mm\",\n      \"modelIdentifier\" : \"Watch7,8\",\n      \"minRuntimeVersionString\" : \"11.0.0\",\n      \"minRuntimeVersion\" : 720896,\n      \"name\" : \"Apple Watch Series 10 (42mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 9 (45mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-9-45mm\",\n      \"modelIdentifier\" : \"Watch7,4\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"Apple Watch Series 9 (45mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 9 (41mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-9-41mm\",\n      \"modelIdentifier\" : \"Watch7,3\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"Apple Watch Series 9 (41mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 3 (49mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-3-49mm\",\n      \"modelIdentifier\" : \"Watch7,12\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"Apple Watch Ultra 3 (49mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra 2 (49mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-2-49mm\",\n      \"modelIdentifier\" : \"Watch7,5\",\n      \"minRuntimeVersionString\" : \"10.0.0\",\n      \"minRuntimeVersion\" : 655360,\n      \"name\" : \"Apple Watch Ultra 2 (49mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE 3 (44mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-44mm\",\n      \"modelIdentifier\" : \"Watch7,16\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"Apple Watch SE 3 (44mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE 3 (40mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-40mm\",\n      \"modelIdentifier\" : \"Watch7,13\",\n      \"minRuntimeVersionString\" : \"26.0.0\",\n      \"minRuntimeVersion\" : 1703936,\n      \"name\" : \"Apple Watch SE 3 (40mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 8 (45mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-8-45mm\",\n      \"modelIdentifier\" : \"Watch6,15\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple Watch Series 8 (45mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 8 (41mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-8-41mm\",\n      \"modelIdentifier\" : \"Watch6,14\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple Watch Series 8 (41mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Ultra (49mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-49mm\",\n      \"modelIdentifier\" : \"Watch6,18\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple Watch Ultra (49mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE (44mm) (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-44mm-2nd-generation\",\n      \"modelIdentifier\" : \"Watch6,13\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple Watch SE (44mm) (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE (40mm) (2nd generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-40mm-2nd-generation\",\n      \"modelIdentifier\" : \"Watch6,12\",\n      \"minRuntimeVersionString\" : \"9.0.0\",\n      \"minRuntimeVersion\" : 589824,\n      \"name\" : \"Apple Watch SE (40mm) (2nd generation)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 7 (45mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-7-45mm\",\n      \"modelIdentifier\" : \"Watch6,9\",\n      \"minRuntimeVersionString\" : \"8.0.0\",\n      \"minRuntimeVersion\" : 524288,\n      \"name\" : \"Apple Watch Series 7 (45mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 7 (41mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-7-41mm\",\n      \"modelIdentifier\" : \"Watch6,6\",\n      \"minRuntimeVersionString\" : \"8.0.0\",\n      \"minRuntimeVersion\" : 524288,\n      \"name\" : \"Apple Watch Series 7 (41mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 6 (44mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-6-44mm\",\n      \"modelIdentifier\" : \"Watch6,2\",\n      \"minRuntimeVersionString\" : \"6.0.0\",\n      \"minRuntimeVersion\" : 393216,\n      \"name\" : \"Apple Watch Series 6 (44mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 6 (40mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 1729280,\n      \"maxRuntimeVersionString\" : \"26.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-6-40mm\",\n      \"modelIdentifier\" : \"Watch6,1\",\n      \"minRuntimeVersionString\" : \"6.0.0\",\n      \"minRuntimeVersion\" : 393216,\n      \"name\" : \"Apple Watch Series 6 (40mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE (44mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-44mm\",\n      \"modelIdentifier\" : \"Watch5,12\",\n      \"minRuntimeVersionString\" : \"7.0.0\",\n      \"minRuntimeVersion\" : 458752,\n      \"name\" : \"Apple Watch SE (44mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch SE (40mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-40mm\",\n      \"modelIdentifier\" : \"Watch5,9\",\n      \"minRuntimeVersionString\" : \"7.0.0\",\n      \"minRuntimeVersion\" : 458752,\n      \"name\" : \"Apple Watch SE (40mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 5 (44mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-5-44mm\",\n      \"modelIdentifier\" : \"Watch5,4\",\n      \"minRuntimeVersionString\" : \"6.0.0\",\n      \"minRuntimeVersion\" : 393216,\n      \"name\" : \"Apple Watch Series 5 (44mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 5 (40mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-5-40mm\",\n      \"modelIdentifier\" : \"Watch5,3\",\n      \"minRuntimeVersionString\" : \"6.0.0\",\n      \"minRuntimeVersion\" : 393216,\n      \"name\" : \"Apple Watch Series 5 (40mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 4 (44mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-4-44mm\",\n      \"modelIdentifier\" : \"Watch4,4\",\n      \"minRuntimeVersionString\" : \"5.0.0\",\n      \"minRuntimeVersion\" : 327680,\n      \"name\" : \"Apple Watch Series 4 (44mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 4 (40mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 680704,\n      \"maxRuntimeVersionString\" : \"10.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-4-40mm\",\n      \"modelIdentifier\" : \"Watch4,3\",\n      \"minRuntimeVersionString\" : \"5.0.0\",\n      \"minRuntimeVersion\" : 327680,\n      \"name\" : \"Apple Watch Series 4 (40mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 3 (42mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 589823,\n      \"maxRuntimeVersionString\" : \"8.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-42mm\",\n      \"modelIdentifier\" : \"Watch3,4\",\n      \"minRuntimeVersionString\" : \"4.0.0\",\n      \"minRuntimeVersion\" : 262144,\n      \"name\" : \"Apple Watch Series 3 (42mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 3 (38mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 589823,\n      \"maxRuntimeVersionString\" : \"8.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm\",\n      \"modelIdentifier\" : \"Watch3,3\",\n      \"minRuntimeVersionString\" : \"4.0.0\",\n      \"minRuntimeVersion\" : 262144,\n      \"name\" : \"Apple Watch Series 3 (38mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 2 (42mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 458751,\n      \"maxRuntimeVersionString\" : \"6.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm\",\n      \"modelIdentifier\" : \"Watch2,4\",\n      \"minRuntimeVersionString\" : \"3.0.0\",\n      \"minRuntimeVersion\" : 196608,\n      \"name\" : \"Apple Watch Series 2 (42mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Watch\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Watch Series 2 (38mm).simdevicetype\",\n      \"maxRuntimeVersion\" : 458751,\n      \"maxRuntimeVersionString\" : \"6.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm\",\n      \"modelIdentifier\" : \"Watch2,3\",\n      \"minRuntimeVersionString\" : \"3.0.0\",\n      \"minRuntimeVersion\" : 196608,\n      \"name\" : \"Apple Watch Series 2 (38mm)\"\n    },\n    {\n      \"productFamily\" : \"Apple Vision\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Vision Pro.simdevicetype\",\n      \"maxRuntimeVersion\" : 4294967295,\n      \"maxRuntimeVersionString\" : \"65535.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K\",\n      \"modelIdentifier\" : \"RealityDevice14,1\",\n      \"minRuntimeVersionString\" : \"3.0.0\",\n      \"minRuntimeVersion\" : 196608,\n      \"name\" : \"Apple Vision Pro\"\n    },\n    {\n      \"productFamily\" : \"Apple Vision\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/Apple Vision Pro (at 2732x2048).simdevicetype\",\n      \"maxRuntimeVersion\" : 156416,\n      \"maxRuntimeVersionString\" : \"2.99.0\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro\",\n      \"modelIdentifier\" : \"RealityDevice14,1\",\n      \"minRuntimeVersionString\" : \"1.0.0\",\n      \"minRuntimeVersion\" : 65536,\n      \"name\" : \"Apple Vision Pro (at 2732x2048)\"\n    },\n    {\n      \"productFamily\" : \"iPhone\",\n      \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPod touch (7th generation).simdevicetype\",\n      \"maxRuntimeVersion\" : 1048575,\n      \"maxRuntimeVersionString\" : \"15.255.255\",\n      \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-\",\n      \"modelIdentifier\" : \"iPod9,1\",\n      \"minRuntimeVersionString\" : \"12.3.1\",\n      \"minRuntimeVersion\" : 787201,\n      \"name\" : \"iPod touch (7th generation)\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "appManifestVerified": {
+    "entries": 1041,
+    "sha256": "4ea303692323dc18efdcbd8b261a245b66aefa19176a98fed67455bd7177a77d",
+    "dataTypesAndModesMatch": true
+  },
+  "runnerManifestVerified": {
+    "files": 10,
+    "bytes": 1613679,
+    "manifestSHA256": "b4017943ef1cfa2a47dd2e36dcfd625622d4d7c2111e719cea269b9237be7f04",
+    "fileBytesMatch": true,
+    "sourceModes": "Not observable via source file API; destination execute access restored on the actual CFBundleExecutable files as declared in transport receipt."
+  },
+  "appMetadata": {
+    "CFBundleIdentifier": "io.anytype.app.dev",
+    "CFBundleExecutable": "Anytype",
+    "UIDeviceFamily": [
+      1,
+      2
+    ],
+    "DTXcode": "2700",
+    "DTXcodeBuild": "27A266a",
+    "DTSDKName": "iphonesimulator27.0",
+    "CFBundleDevelopmentRegion": "en",
+    "CFBundleLocalizations": null
+  },
+  "toolchainVersion": {
+    "BuildVersion": "2",
+    "CFBundleShortVersionString": "27.0",
+    "CFBundleVersion": "25183.107.5",
+    "ProductBuildVersion": "27A266a",
+    "ProjectName": "IDEApplication",
+    "SourceVersion": "25183107005000000"
+  },
+  "capacity": {
+    "freeBytes": 81412304896,
+    "processCount": 2027,
+    "activeNativeBuildRows": [],
+    "otherWorkerCount": 0
+  },
+  "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+  "availableIOSRuntimes": [
+    {
+      "isAvailable": true,
+      "version": "27.0",
+      "isInternal": false,
+      "buildversion": "24A434",
+      "supportedArchitectures": [
+        "arm64"
+      ],
+      "supportedDeviceTypes": [
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 18 Pro.simdevicetype",
+          "name": "iPhone 18 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 18 Pro Max.simdevicetype",
+          "name": "iPhone 18 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 17 Pro.simdevicetype",
+          "name": "iPhone 17 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 17 Pro Max.simdevicetype",
+          "name": "iPhone 17 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 17e.simdevicetype",
+          "name": "iPhone 17e",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone Air.simdevicetype",
+          "name": "iPhone Air",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-Air"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 17.simdevicetype",
+          "name": "iPhone 17",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 16 Pro.simdevicetype",
+          "name": "iPhone 16 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 16 Pro Max.simdevicetype",
+          "name": "iPhone 16 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 16e.simdevicetype",
+          "name": "iPhone 16e",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16e"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 16.simdevicetype",
+          "name": "iPhone 16",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 16 Plus.simdevicetype",
+          "name": "iPhone 16 Plus",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Plus"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 15 Pro.simdevicetype",
+          "name": "iPhone 15 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 15 Pro Max.simdevicetype",
+          "name": "iPhone 15 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 15.simdevicetype",
+          "name": "iPhone 15",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-15"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 15 Plus.simdevicetype",
+          "name": "iPhone 15 Plus",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-15-Plus"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14 Pro.simdevicetype",
+          "name": "iPhone 14 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14 Pro Max.simdevicetype",
+          "name": "iPhone 14 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-14-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14.simdevicetype",
+          "name": "iPhone 14",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-14"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14 Plus.simdevicetype",
+          "name": "iPhone 14 Plus",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-14-Plus"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone SE (3rd generation).simdevicetype",
+          "name": "iPhone SE (3rd generation)",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13 Pro.simdevicetype",
+          "name": "iPhone 13 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13 Pro Max.simdevicetype",
+          "name": "iPhone 13 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13.simdevicetype",
+          "name": "iPhone 13",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-13"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13 mini.simdevicetype",
+          "name": "iPhone 13 mini",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-13-mini"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12 Pro.simdevicetype",
+          "name": "iPhone 12 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12 Pro Max.simdevicetype",
+          "name": "iPhone 12 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-12-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12.simdevicetype",
+          "name": "iPhone 12",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-12"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12 mini.simdevicetype",
+          "name": "iPhone 12 mini",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-12-mini"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone SE (2nd generation).simdevicetype",
+          "name": "iPhone SE (2nd generation)",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-SE--2nd-generation-"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 11 Pro.simdevicetype",
+          "name": "iPhone 11 Pro",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 11 Pro Max.simdevicetype",
+          "name": "iPhone 11 Pro Max",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro-Max"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 11.simdevicetype",
+          "name": "iPhone 11",
+          "productFamily": "iPhone",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-11"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M5) (16GB).simdevicetype",
+          "name": "iPad Pro 13-inch (M5) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M5).simdevicetype",
+          "name": "iPad Pro 13-inch (M5)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M5) (16GB).simdevicetype",
+          "name": "iPad Pro 11-inch (M5) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M5).simdevicetype",
+          "name": "iPad Pro 11-inch (M5)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M4) (16GB).simdevicetype",
+          "name": "iPad Pro 11-inch (M4) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M4).simdevicetype",
+          "name": "iPad Pro 11-inch (M4)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M4) (16GB).simdevicetype",
+          "name": "iPad Pro 13-inch (M4) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M4).simdevicetype",
+          "name": "iPad Pro 13-inch (M4)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M4).simdevicetype",
+          "name": "iPad Air 13-inch (M4)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M4"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M4).simdevicetype",
+          "name": "iPad Air 11-inch (M4)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M4"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (A16).simdevicetype",
+          "name": "iPad (A16)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-A16"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M3).simdevicetype",
+          "name": "iPad Air 13-inch (M3)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M3"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M3).simdevicetype",
+          "name": "iPad Air 11-inch (M3)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M2).simdevicetype",
+          "name": "iPad Air 11-inch (M2)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M2"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M2).simdevicetype",
+          "name": "iPad Air 13-inch (M2)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M2"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (A17 Pro).simdevicetype",
+          "name": "iPad mini (A17 Pro)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (4th generation) (16GB).simdevicetype",
+          "name": "iPad Pro (11-inch) (4th generation) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (4th generation).simdevicetype",
+          "name": "iPad Pro (11-inch) (4th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-8GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (6th generation) (16GB).simdevicetype",
+          "name": "iPad Pro (12.9-inch) (6th generation) (16GB)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-16GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (6th generation).simdevicetype",
+          "name": "iPad Pro (12.9-inch) (6th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-8GB"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (10th generation).simdevicetype",
+          "name": "iPad (10th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-10th-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air (5th generation).simdevicetype",
+          "name": "iPad Air (5th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-5th-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (6th generation).simdevicetype",
+          "name": "iPad mini (6th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-6th-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (3rd generation).simdevicetype",
+          "name": "iPad Pro (11-inch) (3rd generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-3rd-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (5th generation).simdevicetype",
+          "name": "iPad Pro (12.9-inch) (5th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-5th-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (9th generation).simdevicetype",
+          "name": "iPad (9th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air (4th generation).simdevicetype",
+          "name": "iPad Air (4th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air--4th-generation-"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (2nd generation).simdevicetype",
+          "name": "iPad Pro (11-inch) (2nd generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch---2nd-generation-"
+        },
+        {
+          "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (4th generation).simdevicetype",
+          "name": "iPad Pro (12.9-inch) (4th generation)",
+          "productFamily": "iPad",
+          "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---4th-generation-"
+        }
+      ],
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "platform": "iOS",
+      "bundlePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime",
+      "runtimeRoot": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot",
+      "lastUsage": {
+        "arm64": "2026-12-04T03:40:09Z"
+      },
+      "name": "iOS 27.0"
+    }
+  ],
+  "iPadDeviceTypes": [
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (A20 Pro).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A20-Pro",
+      "modelIdentifier": "iPad19,2",
+      "minRuntimeVersionString": "27.2.0",
+      "minRuntimeVersion": 1769984,
+      "name": "iPad mini (A20 Pro)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M5) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB",
+      "modelIdentifier": "iPad17,4",
+      "minRuntimeVersionString": "26.0.0",
+      "minRuntimeVersion": 1703936,
+      "name": "iPad Pro 13-inch (M5) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M5).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB",
+      "modelIdentifier": "iPad17,4",
+      "minRuntimeVersionString": "26.0.0",
+      "minRuntimeVersion": 1703936,
+      "name": "iPad Pro 13-inch (M5)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M5) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB",
+      "modelIdentifier": "iPad17,2",
+      "minRuntimeVersionString": "26.0.0",
+      "minRuntimeVersion": 1703936,
+      "name": "iPad Pro 11-inch (M5) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M5).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB",
+      "modelIdentifier": "iPad17,2",
+      "minRuntimeVersionString": "26.0.0",
+      "minRuntimeVersion": 1703936,
+      "name": "iPad Pro 11-inch (M5)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M4) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-16GB",
+      "modelIdentifier": "iPad16,4",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Pro 11-inch (M4) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M4).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB",
+      "modelIdentifier": "iPad16,4",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Pro 11-inch (M4)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M4) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-16GB",
+      "modelIdentifier": "iPad16,6",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Pro 13-inch (M4) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 13-inch (M4).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB",
+      "modelIdentifier": "iPad16,6",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Pro 13-inch (M4)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M4).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M4",
+      "modelIdentifier": "iPad16,11",
+      "minRuntimeVersionString": "26.3.0",
+      "minRuntimeVersion": 1704704,
+      "name": "iPad Air 13-inch (M4)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M4).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M4",
+      "modelIdentifier": "iPad16,9",
+      "minRuntimeVersionString": "26.3.0",
+      "minRuntimeVersion": 1704704,
+      "name": "iPad Air 11-inch (M4)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (A16).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-A16",
+      "modelIdentifier": "iPad15,7",
+      "minRuntimeVersionString": "18.3.0",
+      "minRuntimeVersion": 1180416,
+      "name": "iPad (A16)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M3).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M3",
+      "modelIdentifier": "iPad15,5",
+      "minRuntimeVersionString": "18.3.0",
+      "minRuntimeVersion": 1180416,
+      "name": "iPad Air 13-inch (M3)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M3).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3",
+      "modelIdentifier": "iPad15,3",
+      "minRuntimeVersionString": "18.3.0",
+      "minRuntimeVersion": 1180416,
+      "name": "iPad Air 11-inch (M3)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 11-inch (M2).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M2",
+      "modelIdentifier": "iPad14,9",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Air 11-inch (M2)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 13-inch (M2).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M2",
+      "modelIdentifier": "iPad14,11",
+      "minRuntimeVersionString": "17.4.0",
+      "minRuntimeVersion": 1115136,
+      "name": "iPad Air 13-inch (M2)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (A17 Pro).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro",
+      "modelIdentifier": "iPad16,2",
+      "minRuntimeVersionString": "18.1.0",
+      "minRuntimeVersion": 1179904,
+      "name": "iPad mini (A17 Pro)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (4th generation) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-16GB",
+      "modelIdentifier": "iPad14,4",
+      "minRuntimeVersionString": "16.1.0",
+      "minRuntimeVersion": 1048832,
+      "name": "iPad Pro (11-inch) (4th generation) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (4th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-4th-generation-8GB",
+      "modelIdentifier": "iPad14,3",
+      "minRuntimeVersionString": "16.1.0",
+      "minRuntimeVersion": 1048832,
+      "name": "iPad Pro (11-inch) (4th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (6th generation) (16GB).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-16GB",
+      "modelIdentifier": "iPad14,5",
+      "minRuntimeVersionString": "16.1.0",
+      "minRuntimeVersion": 1048832,
+      "name": "iPad Pro (12.9-inch) (6th generation) (16GB)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (6th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-6th-generation-8GB",
+      "modelIdentifier": "iPad14,5",
+      "minRuntimeVersionString": "16.1.0",
+      "minRuntimeVersion": 1048832,
+      "name": "iPad Pro (12.9-inch) (6th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (10th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-10th-generation",
+      "modelIdentifier": "iPad13,18",
+      "minRuntimeVersionString": "16.1.0",
+      "minRuntimeVersion": 1048832,
+      "name": "iPad (10th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air (5th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-5th-generation",
+      "modelIdentifier": "iPad13,17",
+      "minRuntimeVersionString": "15.4.0",
+      "minRuntimeVersion": 984064,
+      "name": "iPad Air (5th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (6th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-6th-generation",
+      "modelIdentifier": "iPad14,1",
+      "minRuntimeVersionString": "15.0.0",
+      "minRuntimeVersion": 983040,
+      "name": "iPad mini (6th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (3rd generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-3rd-generation",
+      "modelIdentifier": "iPad13,5",
+      "minRuntimeVersionString": "14.5.0",
+      "minRuntimeVersion": 918784,
+      "name": "iPad Pro (11-inch) (3rd generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (5th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-12-9-inch-5th-generation",
+      "modelIdentifier": "iPad13,10",
+      "minRuntimeVersionString": "14.5.0",
+      "minRuntimeVersion": 918784,
+      "name": "iPad Pro (12.9-inch) (5th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (9th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation",
+      "modelIdentifier": "iPad12,2",
+      "minRuntimeVersionString": "15.0.0",
+      "minRuntimeVersion": 983040,
+      "name": "iPad (9th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air (4th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air--4th-generation-",
+      "modelIdentifier": "iPad13,2",
+      "minRuntimeVersionString": "12.2.0",
+      "minRuntimeVersion": 786944,
+      "name": "iPad Air (4th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (8th generation).simdevicetype",
+      "maxRuntimeVersion": 1729280,
+      "maxRuntimeVersionString": "26.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad--8th-generation-",
+      "modelIdentifier": "iPad11,7",
+      "minRuntimeVersionString": "13.0.0",
+      "minRuntimeVersion": 851968,
+      "name": "iPad (8th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air (3rd generation).simdevicetype",
+      "maxRuntimeVersion": 1729280,
+      "maxRuntimeVersionString": "26.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air--3rd-generation-",
+      "modelIdentifier": "iPad11,3",
+      "minRuntimeVersionString": "12.2.0",
+      "minRuntimeVersion": 786944,
+      "name": "iPad Air (3rd generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini (5th generation).simdevicetype",
+      "maxRuntimeVersion": 1729280,
+      "maxRuntimeVersionString": "26.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini--5th-generation-",
+      "modelIdentifier": "iPad11,1",
+      "minRuntimeVersionString": "12.2.0",
+      "minRuntimeVersion": 786944,
+      "name": "iPad mini (5th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (2nd generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch---2nd-generation-",
+      "modelIdentifier": "iPad8,9",
+      "minRuntimeVersionString": "13.4.0",
+      "minRuntimeVersion": 852992,
+      "name": "iPad Pro (11-inch) (2nd generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (4th generation).simdevicetype",
+      "maxRuntimeVersion": 4294967295,
+      "maxRuntimeVersionString": "65535.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---4th-generation-",
+      "modelIdentifier": "iPad8,12",
+      "minRuntimeVersionString": "13.4.0",
+      "minRuntimeVersion": 852992,
+      "name": "iPad Pro (12.9-inch) (4th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (11-inch) (1st generation).simdevicetype",
+      "maxRuntimeVersion": 1729280,
+      "maxRuntimeVersionString": "26.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--11-inch-",
+      "modelIdentifier": "iPad8,1",
+      "minRuntimeVersionString": "12.0.0",
+      "minRuntimeVersion": 786432,
+      "name": "iPad Pro (11-inch) (1st generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (3rd generation).simdevicetype",
+      "maxRuntimeVersion": 1729280,
+      "maxRuntimeVersionString": "26.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---3rd-generation-",
+      "modelIdentifier": "iPad8,5",
+      "minRuntimeVersionString": "12.0.0",
+      "minRuntimeVersion": 786432,
+      "name": "iPad Pro (12.9-inch) (3rd generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (7th generation).simdevicetype",
+      "maxRuntimeVersion": 1204992,
+      "maxRuntimeVersionString": "18.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad--7th-generation-",
+      "modelIdentifier": "iPad7,12",
+      "minRuntimeVersionString": "13.0.0",
+      "minRuntimeVersion": 851968,
+      "name": "iPad (7th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (10.5-inch).simdevicetype",
+      "maxRuntimeVersion": 1139456,
+      "maxRuntimeVersionString": "17.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--10-5-inch-",
+      "modelIdentifier": "iPad7,3",
+      "minRuntimeVersionString": "10.3.0",
+      "minRuntimeVersion": 656128,
+      "name": "iPad Pro (10.5-inch)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (2nd generation).simdevicetype",
+      "maxRuntimeVersion": 1139456,
+      "maxRuntimeVersionString": "17.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--12-9-inch---2nd-generation-",
+      "modelIdentifier": "iPad7,1",
+      "minRuntimeVersionString": "10.3.0",
+      "minRuntimeVersion": 656128,
+      "name": "iPad Pro (12.9-inch) (2nd generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (6th generation).simdevicetype",
+      "maxRuntimeVersion": 1139456,
+      "maxRuntimeVersionString": "17.99.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad--6th-generation-",
+      "modelIdentifier": "iPad7,6",
+      "minRuntimeVersionString": "11.3.0",
+      "minRuntimeVersion": 721664,
+      "name": "iPad (6th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (9.7-inch).simdevicetype",
+      "maxRuntimeVersion": 1050880,
+      "maxRuntimeVersionString": "16.9.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro--9-7-inch-",
+      "modelIdentifier": "iPad6,4",
+      "minRuntimeVersionString": "10.0.0",
+      "minRuntimeVersion": 655360,
+      "name": "iPad Pro (9.7-inch)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro (12.9-inch) (1st generation).simdevicetype",
+      "maxRuntimeVersion": 1050880,
+      "maxRuntimeVersionString": "16.9.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro",
+      "modelIdentifier": "iPad6,8",
+      "minRuntimeVersionString": "9.1.0",
+      "minRuntimeVersion": 590080,
+      "name": "iPad Pro (12.9-inch) (1st generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad (5th generation).simdevicetype",
+      "maxRuntimeVersion": 1050880,
+      "maxRuntimeVersionString": "16.9.0",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad--5th-generation-",
+      "modelIdentifier": "iPad6,12",
+      "minRuntimeVersionString": "10.3.0",
+      "minRuntimeVersion": 656128,
+      "name": "iPad (5th generation)"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Air 2.simdevicetype",
+      "maxRuntimeVersion": 1048575,
+      "maxRuntimeVersionString": "15.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-2",
+      "modelIdentifier": "iPad5,4",
+      "minRuntimeVersionString": "8.0.0",
+      "minRuntimeVersion": 524288,
+      "name": "iPad Air 2"
+    },
+    {
+      "productFamily": "iPad",
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad mini 4.simdevicetype",
+      "maxRuntimeVersion": 1048575,
+      "maxRuntimeVersionString": "15.255.255",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-4",
+      "modelIdentifier": "iPad5,1",
+      "minRuntimeVersionString": "9.0.0",
+      "minRuntimeVersion": 589824,
+      "name": "iPad mini 4"
+    }
+  ],
+  "finishedUTC": "2026-12-04T03:40:55.175019+00:00"
+}

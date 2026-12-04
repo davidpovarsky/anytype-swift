@@ -1,0 +1,127 @@
+{
+  "startedUTC": "2026-12-04T03:45:06.576711+00:00",
+  "status": "ORIGINAL_APP_INSTALLED_NO_XCTEST_DISPATCH",
+  "scope": "One isolated original stock iPad Simulator, transferred App and existing public XCTest runner; no build",
+  "host": "host_a7a5c99a2800101b",
+  "deviceName": "PINKHA-FINAL02-Stock-iPad-7f4-ce20bf8d",
+  "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "qualificationSHA256": "a088cf1a373e76dccc72fd8c927a2e8404be24c838d3ed96346190f2169705c0",
+  "currentCommand": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "install",
+    "A46DD32D-882E-459A-940A-8F403B43053D",
+    "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/AppProducts/Anytype.app"
+  ],
+  "capacity": {
+    "freeBytes": 80163782656,
+    "processCount": 2032
+  },
+  "deviceUDID": "A46DD32D-882E-459A-940A-8F403B43053D",
+  "observedDeviceState": {
+    "name": "PINKHA-FINAL02-Stock-iPad-7f4-ce20bf8d",
+    "UDID": "A46DD32D-882E-459A-940A-8F403B43053D",
+    "state": 3,
+    "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+  },
+  "finishedUTC": "2026-12-04T03:46:06.140761+00:00",
+  "sourceReceipt": {
+    "zipMember": "evidence/ipad-device-preparation.json",
+    "sha256": "02448096ed7c141b74bf1ec97afc1e3be253ca790e46cccf03b7c2f3315a4a18",
+    "scope": "Derived summary. Complete unchanged receipt, including bounded host/device inventory, is retained in the sealed raw ZIP."
+  },
+  "commandChecks": [
+    {
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,comm="
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "a23c44cbca9002e27e64ab55ced9bfbdc5aeeb4c16f90b2de96c0e9d2ed25e9c",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Full original inventory retained in raw ZIP"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "eb87667ff788013d654ceec834a6866f01ed8ce52781a7cba78e27aef0cefd28",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Full original inventory retained in raw ZIP"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "create",
+        "PINKHA-FINAL02-Stock-iPad-7f4-ce20bf8d",
+        "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3",
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "e237f5ab46b966eb7b31fbd8b16750de91b61d72f610d1000bdd211786c5accf",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "A46DD32D-882E-459A-940A-8F403B43053D\n"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "A46DD32D-882E-459A-940A-8F403B43053D"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "-b"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "9a4a34030a05df607beca30414f4a80d7957d92a62f91dac5b54bcbc4978138c",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Monitoring boot status for PINKHA-FINAL02-Stock-iPad-7f4-ce20bf8d (A46DD32D-882E-459A-940A-8F403B43053D).\n[2026-12-04 03:45:09 +0000] Status=1, isTerminal=NO, Elapsed=00:02.\n\tWaiting on BackBoard\n\n[2026-12-04 03:45:10 +0000] Status=2, isTerminal=NO, Elapsed=00:03.\n\tWaiting on Data Migration\n\t\tReason:(null)\n\t\tMigration Elapsed:00:00 seconds\n\n[2026-12-04 03:45:11 +0000] Status=2, isTerminal=NO, Elapsed=00:04.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:01 seconds\n\n[2026-12-04 03:45:13 +0000] Status=2, isTerminal=NO, Elapsed=00:05.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:02 seconds\n\n[2026-12-04 03:45:14 +0000] Status=2, isTerminal=NO, Elapsed=00:06.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:03 seconds\n\n[2026-12-04 03:45:15 +0000] Status=2, isTerminal=NO, Elapsed=00:07.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:04 seconds\n\n[2026-12-04 03:45:16 +0000] Status=2, isTerminal=NO, Elapsed=00:08.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:05 seconds\n\n[2026-12-04 03:45:17 +0000] Status=2, isTerminal=NO, Elapsed=00:09.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:06 seconds\n\n[2026-12-04 03:45:18 +0000] Status=2, isTerminal=NO, Elapsed=00:10.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:07 seconds\n\n[2026-12-04 03:45:19 +0000] Status=2, isTerminal=NO, Elapsed=00:11.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:08 seconds\n\n[2026-12-04 03:45:20 +0000] Status=2, isTerminal=NO, Elapsed=00:12.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:09 seconds\n\n[2026-12-04 03:45:21 +0000] Status=2, isTerminal=NO, Elapsed=00:13.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:10 seconds\n\n[2026-12-04 03:45:21 +0000] Status=2, isTerminal=NO, Elapsed=00:14.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:11 seconds\n\n[2026-12-04 03:45:22 +0000] Status=2, isTerminal=NO, Elapsed=00:15.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:12 seconds\n\n[2026-12-04 03:45:24 +0000] Status=2, isTerminal=NO, Elapsed=00:16.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:13 seconds\n\n[2026-12-04 03:45:25 +0000] Status=2, isTerminal=NO, Elapsed=00:17.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:14 seconds\n\n[2026-12-04 03:45:26 +0000] Status=2, isTerminal=NO, Elapsed=00:18.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:15 seconds\n\n[2026-12-04 03:45:27 +0000] Status=2, isTerminal=NO, Elapsed=00:19.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:16 seconds\n\n[2026-12-04 03:45:27 +0000] Status=2, isTerminal=NO, Elapsed=00:20.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:17 seconds\n\n[2026-12-04 03:45:28 +0000] Status=2, isTerminal=NO, Elapsed=00:21.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)\n\t\tMigration Elapsed:00:18 seconds\n\n[2026-12-04 03:45:30 +0000] Status=2, isTerminal=NO, Elapsed=00:22.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.MobileSlideShow (MobileSlideShow.migrator, concurrent after com.apple.accounts.migrator))\n\t\tMigration Elapsed:00:19 seconds\n\n[2026-12-04 03:45:31 +0000] Status=2, isTerminal=NO, Elapsed=00:23.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)\n\t\tMigration Elapsed:00:20 seconds\n\n[2026-12-04 03:45:32 +0000] Status=2, isTerminal=NO, Elapsed=00:24.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)\n\t\tMigration Elapsed:00:21 seconds\n\n[2026-12-04 03:45:34 +0000] Status=2, isTerminal=NO, Elapsed=00:26.\n\tWaiting on Data Migration\n\t\tReason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)\n\t\tMigration Elapsed:00:22 seconds\n\n[2026-12-04 03:45:35 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:27.\n\tFinished\n\n"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "appearance",
+        "light"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "install",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/AppProducts/Anytype.app"
+      ],
+      "exitCode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    }
+  ]
+}
