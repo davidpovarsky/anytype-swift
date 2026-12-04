@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "1221177540644443",
+  "base": "cd35c8b71a8ac5e233a009042d751f1d67083dcf",
+  "parents": [
+    "1576f37aa1ffa6bce59e9a25802399a4de1a4eee",
+    "d9ee42e768e41aebd3fc532c888d5d87601a010b"
+  ],
+  "recordedUTC": "2026-12-04T18:16:04.295056+00:00",
+  "scope": "SOURCE-ONLY immutable table schema dependency checkpoint; not a shared feature intake",
+  "files": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift",
+      "bytes": 4262,
+      "sha256": "3b16a4c8ebdc5ea44ae84e1ecc2ac6262c5247064b8590f20a5695bf1334cbc2"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 7317,
+      "sha256": "e8d2ed52d6d7a0facb8ccfab1d1df11fcf0d007029ac33160a70d03403d198d6"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift",
+      "bytes": 9219,
+      "sha256": "2c823e1fcd0afc504c24ad04fb9a07410670ae73c1483123a21780adf876c24b"
+    }
+  ],
+  "review": "Independent model/snapshot source review CLEAR; preserves current snapshot witness and optional initializer compatibility",
+  "nativeValidation": {
+    "methods": 5,
+    "status": "NOT_RUN"
+  },
+  "adapter": "UNCHANGED; native table content still explicitly refused",
+  "pdf": "UNCHANGED b2e349a5; table composition not yet implemented",
+  "docx": "ROOT OWNED; table emitter not part of this checkpoint",
+  "semantics": "Original physical column order, original cell IDs/text/marks, nil empty slots, source-compatible optional table argument last; no persistence or native mutation",
+  "intakeGate": "Integrate only the coherent model/native mapper/DOCX/PDF leaves after original component/artifact qualification. Do not treat this model-only checkpoint as a finished exporter."
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T19:15:33.021838+00:00",
+  "task": "1221180038844363",
+  "tested_source_commit": "225fd5e7bcf14db01a9f2969beffe0b13a3e48f9",
+  "source_files": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "sha256": "b0daf6370f560ac2bf569726b4b13f65a3b7d5268460c973cc8748c8ad9856de",
+      "bytes": 47401
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "sha256": "7f809dcfb660c6eed0f1395abddcdd45b7ace2eff1f9646b736843ae40516cf0",
+      "bytes": 21824
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "sha256": "f7d132bce741d8b198ab7e046b4bbac5ce7dba925eb65ea2a67100abcbae6409",
+      "bytes": 47063
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "sha256": "5397855c162327d4b58d0f467e5369914f9f42b74deb442473c3f8ca00040042",
+      "bytes": 5622
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "sha256": "91e6df27a8cdc584f74d8578b7171fcb94de5d5a11fb5e1793ed4a52c3573205",
+      "bytes": 4475
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "bytes": 8338
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarAssociationSelection.swift",
+      "sha256": "ade6ae4fc57e81dbae83bcff799700e35ec34e90fb24a843714faa0c3811dc29",
+      "bytes": 2447
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarAssociationSelectionTests.swift",
+      "sha256": "c72fa2caac832991374a26b9e59e6f0a3024abf763242927250f54c90c1c4c61",
+      "bytes": 8102
+    }
+  ],
+  "native_job": "job_c27a50743beb",
+  "native_started_utc": "2026-12-04T19:11:57.133608+00:00",
+  "native_finished_utc": "2026-12-04T19:12:46.333928+00:00",
+  "native_method_count": 6,
+  "native_failures": 0,
+  "native_passed_cases": [
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testByteDistinctScopeIDsAndCanonicallyEquivalentPayloadsAreNotInterchangeable]' passed (0.003 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testCurrentCanonicalSourceTopicAndWordRemainOriginalValues]' passed (0.000 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testOnlyExistingDocumentContextItemsCanBeCaptured]' passed (0.001 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testReorderingSurvivesButRemovalAmbiguityAndDifferentDocumentRetireSelection]' passed (0.000 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testSameIDCannotRetargetChangedOriginalPayloadDuringDismissal]' passed (0.000 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaSidebarAssociationSelectionTests testSourcesFacetPreservesLegacyPreferencesWithoutPersistingAssociationContent]' passed (0.000 seconds)."
+  ],
+  "input_count": 201,
+  "source_changes": [],
+  "all_native_input_hashes_match_git": true,
+  "core_command": "swift test --jobs 1 --filter PinkhaSidebarAssociationSelectionTests (original full PinkhaKit package, own retained cache)",
+  "app_grammar": {
+    "exit_code": 0,
+    "paths": [
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift"
+    ]
+  },
+  "original_dependency": {
+    "recorded_utc": "2026-12-04T19:15:02.279307+00:00",
+    "repository": "davidpovarsky/TorahInspectorKit",
+    "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "tracked_status": ""
+  },
+  "toolchain": {
+    "swift": {
+      "exit_code": 0,
+      "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\nswift-driver version: 1.168.6 "
+    },
+    "xcode": {
+      "exit_code": 0,
+      "output": "Xcode 27.0\nBuild version 27A266a\n"
+    },
+    "developer_dir": {
+      "exit_code": 0,
+      "output": "/Applications/Xcode.app/Contents/Developer\n"
+    },
+    "os": {
+      "exit_code": 0,
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n"
+    }
+  },
+  "private_evidence_sha256": {
+    "sidebar-sources-stage-r1.json": "4e1d042e4fbe779fb46da6b20a5343b275891f13f8cbc5908c049a6c4f60d1e9",
+    "sidebar-sources-preflight-r1.json": "2b154fb17d11cfb2a5ad834010f5e0f9e39980c5af4151ffb755c7743c1fbe5c",
+    "sidebar-sources-test-r1.log": "6dd7dc5ed2ed9f9034441054cdcaf912691499dbb5a93e90ee164e9ee4aa077b",
+    "sidebar-sources-test-receipt-r1.json": "5a6b15b76df9ab79a5e98da8e29979fc684355a514a31911cdfc2e8c3f5b2034",
+    "sidebar-sources-toolchain-r1.json": "77e2572a4e6c8281510eb591f9748ffc8b7338a9e2134e15fb459ea8fc9bfcf0",
+    "sidebar-sources-dependency-r1.json": "594a5bc093a63f7b4c7341cd60ccc1b8d160ce4ec095597a933e456d04851292",
+    "sidebar-sources-inputs-r1.json": "ab4be8b6e4ab036c0518d78f96178fb40bb7161546146c874915864e849493bf",
+    "sidebar-sources-dual-custody-r1.json": "f354257a97aa69f2dedba67306b18931d2ec968b7aab3e08a4826da47042f796"
+  },
+  "preserved_original_regions": {
+    "entire_original_coordinator_after_removing_two_additions": {
+      "bytes": 46966,
+      "sha256": "b87ebe1860e032fdf79a5a048761a67d54d6334ad36a8ce9797afa012609460e"
+    },
+    "host_original_mount_and_scope": {
+      "bytes": 6294,
+      "sha256": "091be58e31a306b07ce59c871ba76260cca6d07228612dfeb26add5d381ca37e"
+    },
+    "host_original_native_reveal_and_visibility": {
+      "bytes": 2903,
+      "sha256": "278871d4e21ba0b6568d87dd3b8380737a34dfe0ee81e3d49a2580b8090f6355"
+    },
+    "host_original_window_probe": {
+      "bytes": 1445,
+      "sha256": "002a2d57a746d194983560ede658283220824a52b23f67ce999ac68f5dc1a633"
+    },
+    "sidebar_original_native_rebuild": {
+      "bytes": 4919,
+      "sha256": "afeb8a288e4416a671ca88c6847b58cc5333b228d73d972683a8c595899e449b"
+    },
+    "outline_unchanged_beyond_additive_facet": {
+      "bytes": 8319,
+      "sha256": "c5082cb439bfa284936dd8b74bed90c74ac17637ea0f9261fdc6b3329586b201"
+    }
+  },
+  "review": "Independent source review CLEAR; original session projection, exact native first-item lookup and real after-dismissal route checked. Eight source hashes unchanged from review.",
+  "custody": "Source is committed and normal-published; exact native records read back on Mac and GCP. No new encrypted-archive upload is claimed.",
+  "remaining_gates": [
+    "Original App typecheck and mounted source/Inspector read",
+    "Real provider/owner RPC acceptance",
+    "Keyboard/VoiceOver and iPhone/iPad product acceptance",
+    "Full product/SDK/TestFlight release"
+  ],
+  "scope": "Original full PinkhaKit package with unchanged original TorahInspectorCore dependency; only six new canonical-association selection and sidebar preference methods selected. Five exact App files grammar parse only. Original Context/provider/session/store and native producer methods unchanged; downstream View and actual dismissal handoff only. No whole-App typecheck, real Inspector/provider RPC, mounted native UI, keyboard/VoiceOver, device, SDK or release acceptance."
+}

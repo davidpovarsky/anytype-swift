@@ -269,6 +269,13 @@ enum PinkhaNativeExportSnapshot {
             return info
         }
         let indentations = exportIndentations(in: nativeInfos)
+        var tableProjection = PinkhaNativeTableExportProjection.Projection()
+        if !forNavigation {
+            tableProjection = try PinkhaNativeTableExportProjection.build(blocks: ordered, container: container)
+            for id in tableProjection.structuralIDs where citations[id]?.isEmpty == false {
+                throw Failure.unsupportedContent("source citation attached to native table structure")
+            }
+        }
 
         var restrictions: [String] = []
         func requireExportSupport(_ element: String) throws {
@@ -280,6 +287,13 @@ enum PinkhaNativeExportSnapshot {
             guard let content = block.content else { throw Failure.invalidStructure }
             switch content {
             case .text, .div, .link: emitted.insert(block.id)
+            case .table:
+                if tableProjection.tables[block.id] != nil { emitted.insert(block.id) }
+                else { try requireExportSupport(contentDescription(content)) }
+            case .tableRow, .tableColumn:
+                if !tableProjection.structuralIDs.contains(block.id) {
+                    try requireExportSupport(contentDescription(content))
+                }
             case .smartblock, .layout, .featuredRelations, .relation, .tableOfContents, .icon:
                 if citations[block.id]?.isEmpty == false { emitted.insert(block.id) }
                 if !forNavigation, try noteAnchor(block, scope: scope) != nil { throw Failure.invalidFootnote }
@@ -295,7 +309,11 @@ enum PinkhaNativeExportSnapshot {
                 emitted.contains($0) ? [$0] : (visibleChildren[$0] ?? [])
             }
         }
-        let blocks = try ordered.filter { emitted.contains($0.id) }.map { block in
+        for id in tableProjection.tables.keys {
+            visibleChildren[id] = tableProjection.orderedCellIDs(in: id)
+        }
+        let projectionOrder = try tableProjection.ordered(ordered)
+        let blocks = try projectionOrder.filter { emitted.contains($0.id) }.map { block in
             guard let info = container.get(id: block.id), let content = block.content else {
                 throw Failure.invalidStructure
             }
@@ -317,6 +335,18 @@ enum PinkhaNativeExportSnapshot {
                     direction: presentation.direction, alignment: presentation.alignment,
                     indentationLevel: indentation.level, indentationPoints: indentation.points,
                     footnoteAnchor: try noteAnchor(block, scope: scope), citations: values)
+            case .table:
+                if forNavigation {
+                    return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                        indentationLevel: indentation.level, indentationPoints: indentation.points,
+                        footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
+                }
+                let presentation = writingPresentation(document: document, info: info, text: "", locale: locale)
+                return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                    direction: presentation.direction, alignment: presentation.alignment,
+                    indentationLevel: indentation.level, indentationPoints: indentation.points,
+                    footnoteAnchor: noteAnchor(block, scope: scope), citations: values,
+                    table: tableProjection.tables[block.id])
             case .div:
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), style: .divider,
                     children: children, indentationLevel: indentation.level, indentationPoints: indentation.points,

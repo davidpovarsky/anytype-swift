@@ -44,6 +44,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         let context: PinkhaNativeBlockNavigation.Context
     }
     private var pendingNavigation: NavigationRequest?
+    private var pendingAssociation: PinkhaNativeDocumentAssociation.Request?
     private var mountedFootnoteFeed: PinkhaNativeFootnoteDisplayFeed?
     private var footnoteInitializationError: Error?
 
@@ -122,7 +123,11 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         if toolsAfterOverlayDismissal {
             toolsAfterOverlayDismissal = false
             pendingNavigation = nil
+            pendingAssociation = nil
             presentToolsIfCurrent()
+        } else if let request = pendingAssociation {
+            pendingAssociation = nil
+            openAssociationIfCurrent(request)
         } else if let request = pendingNavigation {
             pendingNavigation = nil
             guard !inspectorPresented else { return }
@@ -133,6 +138,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     func openTools() {
         guard scopeIsCurrent(), !inspectorPresented else { return }
         navigationTask?.cancel(); navigationEpoch &+= 1; pendingNavigation = nil
+        pendingAssociation = nil
         if overlayPresented {
             toolsAfterOverlayDismissal = true
             hideSidebar()
@@ -145,6 +151,30 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         guard presented else { return }
         navigationTask?.cancel(); navigationEpoch &+= 1
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        pendingAssociation = nil
+    }
+
+    func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {
+        guard scopeIsCurrent(), !inspectorPresented else { return }
+        navigationTask?.cancel(); navigationEpoch &+= 1
+        pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        pendingAssociation = nil
+        if overlayPresented {
+            pendingAssociation = request
+            hideSidebar()
+        } else {
+            openAssociationIfCurrent(request)
+        }
+    }
+
+    private func openAssociationIfCurrent(_ request: PinkhaNativeDocumentAssociation.Request) {
+        guard scopeIsCurrent(), !inspectorPresented, let editor else { return }
+        do { try request.open(from: editor) }
+        catch {
+            guard scopeIsCurrent() else { return }
+            mountedSidebar?.reportNavigationFailure(error)
+            if !inspectorPresented, editor.presentedViewController == nil { showSidebar() }
+        }
     }
 
     private func presentToolsIfCurrent() {
@@ -275,6 +305,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         navigationTask?.cancel()
         navigationEpoch &+= 1
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        pendingAssociation = nil
         do {
             let request = NavigationRequest(blockID: blockID, expanded: expanded, epoch: navigationEpoch,
                 context: try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly))
@@ -341,6 +372,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private func detach() {
         navigationTask?.cancel(); navigationTask = nil; navigationEpoch &+= 1
         pendingNavigation = nil
+        pendingAssociation = nil
         mountedFootnoteFeed?.invalidate(); mountedFootnoteFeed = nil
         if let editor {
             for cell in editor.collectionView.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: nil) }
@@ -384,7 +416,8 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
             onOverlayDismissed: { model.overlayDidDismiss() }) {
                 if let sidebar = model.sidebar, let navigation = model.pageNavigation {
                     PinkhaAuthoringSidebarView(model: sidebar,
-                        openTools: { model.openTools() }, close: { model.hideSidebar() }) {
+                        openTools: { model.openTools() }, close: { model.hideSidebar() },
+                        openAssociation: { model.openDocumentAssociation($0) }) {
                         HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: editor.viewModel.document.spaceId),
                             context: .navigation)
                             .pageNavigation(navigation)

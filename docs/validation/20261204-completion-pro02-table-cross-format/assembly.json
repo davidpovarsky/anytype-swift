@@ -1,0 +1,93 @@
+{
+  "additionalChildRegistration": "Pending: create/read requests returned network_error; no new task identifier claimed",
+  "base": "f927cb9870707178d88fb5befd8bc57bfff8db6b",
+  "branch": "codex/chatgpt-wave15-pro02-table-cross-format-20261204",
+  "changedPaths": [
+    "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXTableExportTests.swift",
+    "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTableExportSnapshotTests.swift",
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeTableExportProjection.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFEmptyTableTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift",
+    "docs/validation/20261204-completion-pro02-docx-tables/adjacent-table-candidate.json",
+    "docs/validation/20261204-completion-pro02-docx-tables/adjacent-table-contract.json",
+    "docs/validation/20261204-completion-pro02-docx-tables/baseline-contract.json",
+    "docs/validation/20261204-completion-pro02-docx-tables/candidate-scope.json",
+    "docs/validation/20261204-completion-pro02-docx-tables/native-qualification.json",
+    "docs/validation/20261204-completion-pro02-native-table-export/model-contract.json",
+    "docs/validation/20261204-completion-pro02-native-table-export/native-pdf-table-acceptance.json"
+  ],
+  "classification": "Downstream Pinkha table integration plus root-owned native acceptance test; no upstream-owned source edit",
+  "exactQualifiedPostimages": [
+    {
+      "bytes": 29692,
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "sha256": "6fe911b4f7662ec5de5352c98598fbb4a4fb828895038add0e84d11a147dbde3"
+    },
+    {
+      "bytes": 9991,
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeTableExportProjection.swift",
+      "sha256": "2cc6b834e3b8ebfa47356a93dfd608fc91c29826f8fa03f890beebd3311ebe3c"
+    },
+    {
+      "bytes": 6799,
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTableExportSnapshotTests.swift",
+      "sha256": "ef6102af817d5944061b9bfe9af858b920f064444148542c9a119d6508e91ea2"
+    },
+    {
+      "bytes": 49793,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "sha256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f"
+    },
+    {
+      "bytes": 7317,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "e8d2ed52d6d7a0facb8ccfab1d1df11fcf0d007029ac33160a70d03403d198d6"
+    },
+    {
+      "bytes": 4262,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift",
+      "sha256": "3b16a4c8ebdc5ea44ae84e1ecc2ac6262c5247064b8590f20a5695bf1334cbc2"
+    },
+    {
+      "bytes": 9219,
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift",
+      "sha256": "2c823e1fcd0afc504c24ad04fb9a07410670ae73c1483123a21780adf876c24b"
+    },
+    {
+      "bytes": 20894,
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift",
+      "sha256": "0e5a1afda0ca3539f11d1e8f1331380104a5c8982a343c578844958c639fbdc1"
+    },
+    {
+      "bytes": 8702,
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFEmptyTableTests.swift",
+      "sha256": "abe1fb78fd01b6195110accb3bba4c4de6187b6b5df0725c7862ca3a3b2a96ff"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "c6e2bf80e8a31ff79086cf21092b7bb9063e1d31c608a7a8677d64bf0e30925d"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXTableExportTests.swift",
+      "sha256": "bcaf945c72e826853f74b1fb4c44f8b1c11fa2f145703596cb942bcf1e44ba93"
+    }
+  ],
+  "jointNativeTestStatus": "NOT_RUN",
+  "originalLiveMapUnchanged": true,
+  "ownExistingAsanaTask": "1221178121408259",
+  "ownership": "Original SDK/Go/Journal/producer/App/release ownership remains untouched.",
+  "qualifiedParents": [
+    "932dd356a3fbfe993bf39fdd0ff8b3b34ac8733f",
+    "e2707db705032e616f9e3216d0a83508b052c717"
+  ],
+  "scope": "Join exact qualified model/native mapper/PDF/DOCX sources for one new cross-format native exporter case. Existing native receipts remain source-specific and are not relabeled as this run.",
+  "upstreamDevelop": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "upstreamMergeBase": "d5650321577a209505a3277c8437b7608cff1cb9",
+  "utc": "2026-12-04T19:23:47.939691+00:00"
+}

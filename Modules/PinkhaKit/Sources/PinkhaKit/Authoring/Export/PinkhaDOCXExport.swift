@@ -13,28 +13,24 @@ public enum PinkhaDOCXExport {
 
         let footnotes = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard footnotes.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
-        let blocks = snapshot.blocks.filter { !footnotes.bodyBlockIDs.contains($0.id) }
+        let tableCellIDs = Set(snapshot.blocks.flatMap { $0.table?.materializedCellBlockIDs ?? [] })
+        let blocks = snapshot.blocks.filter { !footnotes.bodyBlockIDs.contains($0.id) && !tableCellIDs.contains($0.id) }
         guard !blocks.isEmpty || !snapshot.title.isEmpty else { throw PinkhaDocumentExportError.emptyDocument }
-        var writer = Writer(snapshot: snapshot, footnotes: footnotes)
+        var writer = Writer(snapshot: snapshot, footnotes: footnotes,
+                            blocksByID: Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) }))
         var body = ""
         if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
             body += try writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
         }
-        for block in blocks {
-            try Task.checkCancellation()
-            body += try writer.paragraph(block)
-        }
+        body += try writer.renderBlocks(blocks)
         let section = "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr></w:sectPr>"
         let document = declaration + "<w:document \(namespaces)><w:body>\(body)\(section)</w:body></w:document>"
         var notes = "<w:footnote w:type=\"separator\" w:id=\"-1\"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>"
         notes += "<w:footnote w:type=\"continuationSeparator\" w:id=\"0\"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>"
         for entry in footnotes.entries {
             try Task.checkCancellation()
-            var paragraphs = ""
-            for (index, block) in entry.bodyBlocks.enumerated() {
-                paragraphs += try writer.paragraph(block, isFootnote: true, noteMarker: index == 0,
-                                                   indentationRoot: entry.bodyBlocks.first)
-            }
+            let paragraphs = try writer.renderBlocks(entry.bodyBlocks.filter { !tableCellIDs.contains($0.id) },
+                                                      isFootnote: true, indentationRoot: entry.bodyBlocks.first)
             notes += "<w:footnote w:id=\"\(entry.number)\">\(paragraphs)</w:footnote>"
         }
         let footnotesXML = declaration + "<w:footnotes \(namespaces)>\(notes)</w:footnotes>"
@@ -70,7 +66,7 @@ public enum PinkhaDOCXExport {
                 let payload = String(decoding: try encoder.encode(item), as: UTF8.self)
                 return "<source id=\"\(try xml(item.id))\" provider=\"\(try xml(item.providerID))\" canonicalKey=\"\(try xml(item.canonicalKey))\" externalID=\"\(try xml(item.externalID))\" labelHe=\"\(try xml(item.labelHe))\" labelEn=\"\(try xml(item.labelEn ?? ""))\"><payload encoding=\"json\">\(try xml(payload))</payload></source>"
             }.joined()
-            return "<block id=\"\(try xml(block.id))\">\(sources)</block>"
+            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))</block>"
         }.joined()
         let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(try xml(snapshot.spaceID))\" objectID=\"\(try xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
         return [
@@ -87,6 +83,22 @@ public enum PinkhaDOCXExport {
         ]
     }
 
+    /// Keep exact native row/column/cell identities alongside the existing source
+    /// payload. Empty matrix positions have no fabricated native block identifier.
+    private static func tableProvenance(_ table: PinkhaAuthoringTable?) throws -> String {
+        guard let table else { return "" }
+        let columns = try table.columnIDs.map { "<column id=\"\(try xml($0))\"/>" }.joined()
+        let rows = try table.rows.map { row in
+            try Task.checkCancellation()
+            let cells = try row.cellBlockIDs.enumerated().map { index, id in
+                let block = try id.map { " blockID=\"\(try xml($0))\"" } ?? ""
+                return "<cell columnID=\"\(try xml(table.columnIDs[index]))\"\(block)/>"
+            }.joined()
+            return "<row id=\"\(try xml(row.id))\" isHeader=\"\(row.isHeader ? "true" : "false")\">\(cells)</row>"
+        }.joined()
+        return "<table>\(columns)\(rows)</table>"
+    }
+
     private static let declaration = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
     private static let namespaces = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
 
@@ -95,11 +107,131 @@ public enum PinkhaDOCXExport {
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let footnotes: PinkhaFootnoteProjection
+        let blocksByID: [String: PinkhaAuthoringBlock]
         var links: [String: String] = [:]
         var numberedStarts: [(level: Int, start: Int)] = []
         var maximumListLevel = 0
         var checkboxCount = 0
         var numberedSequences: [Int: (number: Int, id: Int)] = [:]
+
+        /// Word coalesces adjacent same-style tables without an intervening paragraph.
+        /// Keep this state local to one body or footnote; a native paragraph or table
+        /// citation already provides separation. The empty structural paragraph has
+        /// no source identity, run or text and does not change the canonical snapshot.
+        mutating func renderBlocks(_ blocks: [PinkhaAuthoringBlock], isFootnote: Bool = false,
+                                   indentationRoot: PinkhaAuthoringBlock? = nil) throws -> String {
+            var result = ""
+            var previousWasTable = false
+            for (index, block) in blocks.enumerated() {
+                try Task.checkCancellation()
+                let rendered = try render(block, isFootnote: isFootnote,
+                                          noteMarker: isFootnote && index == 0,
+                                          indentationRoot: indentationRoot)
+                if previousWasTable && rendered.hasPrefix("<w:tbl>") {
+                    result += "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"1\" w:lineRule=\"exact\"/></w:pPr></w:p>"
+                }
+                result += rendered
+                previousWasTable = block.table != nil
+            }
+            return result
+        }
+
+        /// Table cells stay in the canonical snapshot for anchors/provenance.
+        /// Only this rendering traversal places them inside the native matrix.
+        mutating func render(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false,
+                             noteMarker: Bool = false,
+                             indentationRoot: PinkhaAuthoringBlock? = nil) throws -> String {
+            guard let table = block.table else {
+                return try paragraph(block, isFootnote: isFootnote, noteMarker: noteMarker,
+                                     indentationRoot: indentationRoot)
+            }
+            // Word treats a row with more than 63 cells as invalid (MS-OI29500 17.4.78).
+            guard (1...63).contains(table.columnIDs.count) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("DOCX tables support at most 63 columns")
+            }
+            let indentation = block.exportIndentation(relativeTo: indentationRoot)
+            let inset = (indentation.points * 20).rounded()
+            let contentWidth = 11906 - 1134 - 1134
+            guard inset.isFinite, inset >= 0, inset < Double(contentWidth) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("DOCX table indentation exceeds the page text area")
+            }
+            let width = contentWidth - Int(inset)
+            let count = table.columnIDs.count
+            let minimumWidth = width / count
+            guard minimumWidth > 0 else {
+                throw PinkhaDocumentExportError.unsupportedBlock("DOCX table columns exceed the page text area")
+            }
+            let widths = (0..<count).map { minimumWidth + ($0 < width % count ? 1 : 0) }
+            let padding = min(120, max(0, (minimumWidth - 1) / 2))
+            if noteMarker { numberedSequences.removeAll(keepingCapacity: true) }
+            numberedSequences = numberedSequences.filter { $0.key < indentation.level }
+            let surroundingSequences = numberedSequences
+            defer { numberedSequences = surroundingSequences }
+
+            // A table-root note marker and canonical citations remain an ordinary
+            // original paragraph. No source text is invented for the table root.
+            var prefix = ""
+            if noteMarker || !block.citations.isEmpty {
+                prefix = try paragraph(block, isFootnote: isFootnote, noteMarker: noteMarker,
+                                       indentationRoot: indentationRoot)
+            }
+            // Keep physical columns in original order. A logical RTL leading inset
+            // leaves space on the right; bidi belongs to each original cell paragraph.
+            let leftInset = block.direction.isRightToLeft(locale: snapshot.locale) ? 0 : Int(inset)
+            let tableIndent = leftInset == 0 ? "" : "<w:tblInd w:w=\"\(leftInset)\" w:type=\"dxa\"/>"
+            let borders = ["top", "left", "bottom", "right", "insideH", "insideV"].map {
+                "<w:\($0) w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/>"
+            }.joined()
+            let properties = "<w:tblPr><w:tblW w:w=\"\(width)\" w:type=\"dxa\"/>" +
+                "<w:jc w:val=\"left\"/>\(tableIndent)<w:tblBorders>\(borders)</w:tblBorders>" +
+                "<w:tblLayout w:type=\"fixed\"/><w:tblCellMar>" +
+                "<w:top w:w=\"80\" w:type=\"dxa\"/><w:left w:w=\"\(padding)\" w:type=\"dxa\"/>" +
+                "<w:bottom w:w=\"80\" w:type=\"dxa\"/><w:right w:w=\"\(padding)\" w:type=\"dxa\"/>" +
+                "</w:tblCellMar></w:tblPr>"
+            let grid = "<w:tblGrid>" + widths.map { "<w:gridCol w:w=\"\($0)\"/>" }.joined() + "</w:tblGrid>"
+            var rows = ""
+            var leadingHeaders = true
+            for row in table.rows {
+                try Task.checkCancellation()
+                let repeats = leadingHeaders && row.isHeader
+                if !row.isHeader { leadingHeaders = false }
+                let rowProperties = repeats ? "<w:trPr><w:tblHeader/></w:trPr>" : ""
+                var cells = ""
+                for (column, id) in row.cellBlockIDs.enumerated() {
+                    try Task.checkCancellation()
+                    var content = "<w:p/>"
+                    if let id {
+                        guard let cell = blocksByID[id], cell.id.utf8.elementsEqual(id.utf8) else {
+                            throw PinkhaDocumentExportError.invalidSnapshot
+                        }
+                        let local = cell.exportIndentation(relativeTo: block)
+                        let native = (local.points * 20).rounded()
+                        let intrinsic: Int
+                        switch cell.style {
+                        case .bullet, .numbered: intrinsic = 360
+                        case .quote: intrinsic = 720
+                        default: intrinsic = 0
+                        }
+                        guard native.isFinite, native >= 0,
+                              native + Double(intrinsic) < Double(widths[column] - padding * 2) else {
+                            throw PinkhaDocumentExportError.unsupportedBlock("DOCX cell indentation exceeds its text area")
+                        }
+                        // Preserve the native ordinal, but a distinct cell must not
+                        // borrow a list sequence from another cell or surrounding text.
+                        numberedSequences.removeAll(keepingCapacity: true)
+                        content = try paragraph(cell, isFootnote: isFootnote, indentationRoot: block)
+                    }
+                    let header = row.isHeader ? "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"ECEFF1\"/>" : ""
+                    cells += "<w:tc><w:tcPr><w:tcW w:w=\"\(widths[column])\" w:type=\"dxa\"/>" +
+                        "\(header)<w:vAlign w:val=\"top\"/></w:tcPr>\(content)</w:tc>"
+                }
+                // Deliberately omit cantSplit/exact row heights. Word's documented
+                // cantSplit deviation can cut off a row taller than a page; normal
+                // editable row flow preserves long cell content (MS-OI29500 17.4.6).
+                rows += "<w:tr>\(rowProperties)\(cells)</w:tr>"
+            }
+            return prefix + "<w:tbl>\(properties)\(grid)\(rows)</w:tbl>"
+        }
 
         mutating func paragraph(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false, noteMarker: Bool = false,
                                 indentationRoot: PinkhaAuthoringBlock? = nil) throws -> String {

@@ -19,6 +19,10 @@ struct PinkhaSourceComparisonView: View {
     @State private var leftRetryGeneration = 0
     @State private var rightRetryGeneration = 0
     @State private var choosingPane: ChoosingPane?
+    @State private var showsTextDifferences = false
+    @State private var differencePresentation = PinkhaSourceComparisonDifferences.Presentation()
+
+    private typealias Differences = PinkhaSourceComparisonDifferences
 
     private enum ChoosingPane: String, Identifiable {
         case first, second
@@ -64,14 +68,31 @@ struct PinkhaSourceComparisonView: View {
             .isDisjoint(with: rightDocument.segments.map(\.canonicalRef))
     }
 
+    private var differencePair: Differences.Pair? {
+        guard let leftInput = leftRequestID.input, let rightInput = rightRequestID.input else { return nil }
+        return .init(left: leftInput, right: rightInput,
+                     leftRetry: leftRetryGeneration, rightRetry: rightRetryGeneration)
+    }
+
+    private var activeDifferences: Differences? {
+        guard showsTextDifferences, !leftPane.isLoading, !rightPane.isLoading,
+              leftDocument != nil, rightDocument != nil, let pair = differencePair else { return nil }
+        return differencePresentation.result(for: pair)
+    }
+
     var body: some View {
-        NavigationStack {
+        let comparison = activeDifferences
+        return NavigationStack {
             VStack(spacing: 0) {
                 HStack {
                     sourcePicker(source: left, pane: .first, label: tr("מקור ראשון", "First source"))
                     sourcePicker(source: right, pane: .second, label: tr("מקור שני", "Second source"))
                 }
                 .padding()
+                if showsTextDifferences {
+                    differenceStatus(comparison)
+                        .padding(.horizontal).padding(.bottom, 8)
+                }
                 if let navigationError {
                     VStack {
                         Text(PinkhaResearchErrorText.message(navigationError, hebrew: he))
@@ -81,21 +102,25 @@ struct PinkhaSourceComparisonView: View {
                 GeometryReader { geometry in
                     if geometry.size.width >= 700 {
                         HStack(spacing: 0) {
-                            pane(state: leftPane, source: left, visible: $leftVisibleSegment, id: "first") {
+                            pane(state: leftPane, source: left, visible: $leftVisibleSegment,
+                                 id: "first", differences: comparison) {
                                 leftRetryGeneration += 1
                             }
                             Divider()
-                            pane(state: rightPane, source: right, visible: $rightVisibleSegment, id: "second") {
+                            pane(state: rightPane, source: right, visible: $rightVisibleSegment,
+                                 id: "second", differences: comparison) {
                                 rightRetryGeneration += 1
                             }
                         }
                     } else {
                         VStack(spacing: 0) {
-                            pane(state: leftPane, source: left, visible: $leftVisibleSegment, id: "first") {
+                            pane(state: leftPane, source: left, visible: $leftVisibleSegment,
+                                 id: "first", differences: comparison) {
                                 leftRetryGeneration += 1
                             }
                             Divider()
-                            pane(state: rightPane, source: right, visible: $rightVisibleSegment, id: "second") {
+                            pane(state: rightPane, source: right, visible: $rightVisibleSegment,
+                                 id: "second", differences: comparison) {
                                 rightRetryGeneration += 1
                             }
                         }
@@ -113,13 +138,25 @@ struct PinkhaSourceComparisonView: View {
                         .disabled(!hasAlignedSegments)
                         .accessibilityLabel(tr("גלילה מתואמת", "Synchronized scrolling"))
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    Toggle(isOn: $showsTextDifferences) { Image(systemName: "text.magnifyingglass") }
+                        .toggleStyle(.button)
+                        .disabled(leftPane.isLoading || rightPane.isLoading
+                                  || leftDocument == nil || rightDocument == nil)
+                        .accessibilityLabel(tr("סימון הבדלי נוסח", "Mark text differences"))
+                        .accessibilityIdentifier("pinkha-comparison-differences")
+                }
             }
             // Tasks live outside the adaptive layout so rotation does not refetch.
             .task(id: leftRequestID) { await loadLeft() }
             .task(id: rightRequestID) { await loadRight() }
             .onDisappear {
+                differencePresentation.invalidate()
                 leftPane.invalidate()
                 rightPane.invalidate()
+            }
+            .onChange(of: showsTextDifferences) { _, enabled in
+                if enabled { refreshDifferences() }
             }
             .onChange(of: hasAlignedSegments) { _, aligned in
                 if !aligned { synchronizesScroll = false }
@@ -174,8 +211,79 @@ struct PinkhaSourceComparisonView: View {
     }
 
     @ViewBuilder
+    private func differenceStatus(_ comparison: Differences?) -> some View {
+        if let comparison {
+            if let reason = comparison.unavailableReason {
+                Text(differenceUnavailableText(reason))
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-comparison-differences-unavailable")
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    if comparison.languageContext == .unspecified {
+                        Text(tr("השוואת הטקסט כפי שנטען. שפת המקור לא צוינה.",
+                                "Comparing the loaded text literally. Source language unspecified."))
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-comparison-language-unspecified")
+                    }
+                    Text(comparison.changedSegmentCount == 0
+                         ? tr("בקטעים שנטענו לא נמצאו הבדלי נוסח.", "No text differences in the loaded segments.")
+                         : tr("הבדלי נוסח ב־\(comparison.changedSegmentCount) מתוך \(comparison.loadedSegmentCount) הקטעים שנטענו.",
+                              "Text differs in \(comparison.changedSegmentCount) of \(comparison.loadedSegmentCount) loaded segments."))
+                        .foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-comparison-differences-summary")
+                    if comparison.changedSegmentCount > 0 {
+                        Button(tr("ההבדל הבא", "Next difference"), action: jumpToNextDifference)
+                            .accessibilityIdentifier("pinkha-comparison-next-difference")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            Text(tr("ממתין לטעינת שני המקורות כדי להשוות.", "Waiting for both sources before comparing."))
+                .foregroundStyle(Color.Text.secondary)
+        }
+    }
+
+    private func differenceUnavailableText(_ reason: Differences.UnavailableReason) -> String {
+        switch reason {
+        case .missingProvenance:
+            tr("אין די פרטי זיהוי של המהדורות להשוואת נוסח.",
+               "Edition identity is incomplete, so text comparison is unavailable.")
+        case .incompatibleSources:
+            tr("סימון הבדלים זמין למהדורות של אותו מקור ובאותו טווח.",
+               "Difference marking requires editions of the same source and range.")
+        case .differentLanguages:
+            tr("סימון הבדלי נוסח זמין למקורות באותה שפה.",
+               "Text difference marking requires sources in the same language.")
+        case .incompatibleSegments:
+            tr("מבנה הקטעים אינו תואם באופן חד־משמעי להשוואת נוסח.",
+               "The segments do not align uniquely for text comparison.")
+        case .missingText:
+            tr("חסר טקסט באחד הקטעים, ולכן ההשוואה אינה זמינה.",
+               "Text is missing from a segment, so comparison is unavailable.")
+        }
+    }
+
+    private func refreshDifferences() {
+        guard showsTextDifferences, !leftPane.isLoading, !rightPane.isLoading,
+              let pair = differencePair, let leftDocument, let rightDocument,
+              let request = differencePresentation.request(for: pair),
+              request.pair == pair, differencePresentation.result(for: pair) == nil else { return }
+        differencePresentation.complete(request, left: leftDocument, right: rightDocument)
+    }
+
+    private func jumpToNextDifference() {
+        // Recheck the current accepted pair at the action, not the last rendered summary.
+        guard let comparison = activeDifferences,
+              let next = comparison.nextDifference(after: leftVisibleSegment ?? rightVisibleSegment) else { return }
+        leftVisibleSegment = next
+        rightVisibleSegment = next
+    }
+
+    @ViewBuilder
     private func pane(state: PinkhaSourceComparisonPane, source: PinkhaCollectedSource?,
-                      visible: Binding<String?>, id: String, retry: @escaping () -> Void) -> some View {
+                      visible: Binding<String?>, id: String, differences: Differences?,
+                      retry: @escaping () -> Void) -> some View {
         let document = state.matches(source) ? state.document : nil
         if let document {
             VStack(alignment: .leading, spacing: 8) {
@@ -203,6 +311,12 @@ struct PinkhaSourceComparisonView: View {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(document.segments) { segment in
                             VStack(alignment: .leading, spacing: 6) {
+                                if differences?.hasDifference(at: segment.canonicalRef) == true {
+                                    Label(tr("הבדל נוסח", "Different text"), systemImage: "text.magnifyingglass")
+                                        .font(.caption)
+                                        .foregroundStyle(Color.Text.secondary)
+                                        .accessibilityIdentifier("pinkha-comparison-\(id)-difference-\(segment.id)")
+                                }
                                 AnytypeText(he ? segment.hebrewRef ?? segment.canonicalRef : segment.canonicalRef,
                                             style: .caption1Regular)
                                     .foregroundStyle(Color.Text.secondary)
@@ -250,6 +364,8 @@ struct PinkhaSourceComparisonView: View {
     }
 
     private func loadLeft() async {
+        guard !Task.isCancelled else { return }
+        differencePresentation.begin(differencePair)
         let request = leftRequestID
         let source = left
         navigationError = nil
@@ -258,9 +374,12 @@ struct PinkhaSourceComparisonView: View {
         guard !Task.isCancelled, leftRequestID == request,
               leftPane.matches(source) else { return }
         leftVisibleSegment = source?.excerpt?.canonicalRef ?? leftPane.document?.segments.first?.id
+        refreshDifferences()
     }
 
     private func loadRight() async {
+        guard !Task.isCancelled else { return }
+        differencePresentation.begin(differencePair)
         let request = rightRequestID
         let source = right
         navigationError = nil
@@ -269,6 +388,7 @@ struct PinkhaSourceComparisonView: View {
         guard !Task.isCancelled, rightRequestID == request,
               rightPane.matches(source) else { return }
         rightVisibleSegment = source?.excerpt?.canonicalRef ?? rightPane.document?.segments.first?.id
+        refreshDifferences()
     }
 
     private func open(document: TorahTextDocument, pane: PinkhaSourceComparisonPane,
