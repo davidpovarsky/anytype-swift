@@ -8,6 +8,12 @@ The unchanged original footnote projection accepted a valid chain of **4,096 not
 
 No defect was reproduced. **There is no product-source correction in this change.** The original recursive projection remains Git blob `6704c1795f11cbda6f79b471770d1d46361cf798`. This result qualifies only the bounded original component case above; it is not a general stack, memory, arbitrary-depth, native UI or device performance guarantee. The stress size was not escalated after the original passed.
 
+## Original App capture boundary
+
+Read-only follow-up inspection found that the current original App export/navigation capture adapter, `Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift` (Git blob `bf9c8e7544daf14d1018e6bf57db64d31fc1da7a`), starts its traversal at root depth zero and requires `next.depth < 256` in `project`. The new 4,096-body chain is accepted by the original public snapshot validator and footnote projection, but **is not a tree currently admitted through that App capture adapter**. The original adapter limit is unchanged.
+
+The retained PASS therefore describes the exact native Mac component execution of the original projection. It does not establish App export/navigation acceptance at that depth, a deeper native editor capability, or a requirement to relax the original capture guard. No larger stress test or source correction followed this result.
+
 ## Exact source admission
 
 The native baseline is based on shared commit `43adfbace9114b080439489523cbadf3d39510be`, tree `9d86f9e668a6dc5187ceb4f484770318552c15f2`. The only product-tree change is one new method in the existing `Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDisplayV1Tests.swift`. All three existing accepted display methods remain unchanged and were not selected for this native execution.
