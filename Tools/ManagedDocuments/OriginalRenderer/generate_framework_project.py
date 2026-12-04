@@ -37,6 +37,38 @@ HISTORICAL_SOURCE_BINDINGS = {
                 "sha256": "998103f52d8c40f4979391045900a709bb569df63c5fc964b7b8122bd11df453"
             }
         ]
+    },
+    "complete-rich-v1-source-bindings-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRichRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedCompleteRichRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_COMPLETE_RICH_RUNTIME",
+        "nativeSourceCommit": "7fa218901fd30d56931903bb315c35dce34517b5",
+        "nativeSourceManifestSHA256": "1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+        "nativeSourceProfileSHA256": "ef29d0c74faec4d3b95cdf4bbc207461a593627a5e84943d53898447a87839c6",
+        "nativeArtifactPath": "Dependencies/ManagedCompleteMiddleware/Lib.xcframework",
+        "nativeBinaryOwner": "ProtobufMessages.Lib",
+        "nativeEntryPoint": "MobileStartBoundWithManagedReadPolicy",
+        "nativeEntryPointArgumentCount": 8,
+        "abiCompilationCondition": "PINKHA_MANAGED_NETWORK_RUNTIME",
+        "expectedProfileSHA256": "1a4ddddf237f82663cfbd9f7221f59e2337dba737cca39f835918baf443240cd",
+        "sourceBindings": [
+            {
+                "path": "Modules/ProtobufMessages/Package.swift",
+                "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734"
+            },
+            {
+                "path": "Modules/PinkhaAnyRuntime/Package.swift",
+                "sha256": "3b5eadcb4eac681423a96f2ebaf28509df65aca1e05e71051fede36baea8480e"
+            },
+            {
+                "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+                "sha256": "e9be88f6ebdb075c3e855c7a4f3fb6bbd147a541e10edd1bda504938f7ac4105"
+            }
+        ],
+        "sourceBindingsVersion": "complete-rich-v1-source-bindings-v1",
+        "state": "HISTORICAL_SOURCE_TUPLE_NON_EXECUTABLE",
+        "sourceCommit": "b4dddb3fea197885007cd41565407c36a63bc3bd",
+        "generatorSHA256": "f651728b1d8c6490b16f8cc90683b5452fe16bc4fb8755d64907ce27d8e37596"
     }
 }
 
@@ -109,15 +141,17 @@ NATIVE_PROFILES = {
             },
             {
                 "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
-                "sha256": "e9be88f6ebdb075c3e855c7a4f3fb6bbd147a541e10edd1bda504938f7ac4105"
+                "sha256": "93ddf5f6330f1aefc3fb509f67aa3508668a1e99ea8b289ca9e25adc3f143f2c"
             }
         ],
-        "sourceBindingsVersion": "complete-rich-v1-source-bindings-v1"
+        "sourceBindingsVersion": "complete-rich-v1-source-bindings-v2",
+        "sourceBindingsCompatibility": "Exact current shared bridge source; its nine-input ABI remains conditional and undefined by this selector. The historical sevenfa native artifact/profile and active eight-input entry are unchanged. No runtime/UI qualification is transferred."
     }
 }
 MODULE = "PinkhaAnyOriginalEditor"
 HOST = MODULE + "Probe"
 TESTS = MODULE + "Tests"
+HEART_COMPONENT_TEST_SOURCE = "AnytypeTests/ManagedOriginalEditor/HeartOriginalTableEditorTests.swift"
 
 class OpenStep:
     """Small strict reader for the existing text PBX property list."""
@@ -246,6 +280,16 @@ def main():
         raise SystemExit("complete editor native acceptance requires its exact artifact or explicit rich fixture")
     if complete_native_acceptance and "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift" not in args.test_source:
         raise SystemExit("complete editor native acceptance requires its explicit original UIKit test source")
+    # The original explicit test-source option also identifies this bounded
+    # component-only graph. It does not enable a native acceptance fixture.
+    heart_component_tests = HEART_COMPONENT_TEST_SOURCE in args.test_source
+    if heart_component_tests:
+        if args.test_source != [HEART_COMPONENT_TEST_SOURCE]:
+            raise SystemExit("Heart component generation requires only its explicit original test source")
+        if selector != "verified-unified-managed-complete-rich-v1":
+            raise SystemExit("Heart component generation requires the exact retained rich artifact selector")
+        if complete_native_acceptance:
+            raise SystemExit("Heart component generation cannot enable native acceptance fixtures")
     native_profile = dict(NATIVE_PROFILES[selector])
     def git(*arguments):
         result = subprocess.run(["git", "-C", str(repo), *arguments],
@@ -481,6 +525,10 @@ def main():
                 "FRAMEWORK_SEARCH_PATHS": ["$(inherited)", "$(BUILT_PRODUCTS_DIR)"],
                 "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks"],
             })
+            if heart_component_tests and debug and kind in {"framework", "test"}:
+                # Match the read-source condition already selected in the
+                # original Protobuf package, without adding a generated ABI.
+                settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " PINKHA_NATIVE_T2_AUTHORIZED_READ_V1"
             if complete_native_acceptance and debug and kind in {"framework", "test"}:
                 settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE"
             if rich_native_acceptance and debug and kind in {"framework", "test"}:
@@ -670,6 +718,15 @@ def main():
             **({"PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE": "1"}
                if rich_native_acceptance else {})},
         "selectedNativeProfile": native_profile,
+        **({"heartComponentCompilation": {
+            "testSource": HEART_COMPONENT_TEST_SOURCE,
+            "configuration": "Debug",
+            "targets": [MODULE, TESTS],
+            "addedSourceCondition": "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1",
+            "nativeAcceptanceFixturesEnabled": False,
+            "componentBuildAndTests": "NOT_VERIFIED_BY_GENERATOR",
+            "writerAndRecoveryABI": "NOT_VERIFIED_BY_GENERATOR",
+        }} if heart_component_tests else {}),
         "excludedOriginalEntry": "Anytype/Sources/" + excluded_entry,
         "excludedApplicationResources": excluded_app_resources,
         "probeSource": {"path": probe_path, "sha256": sha(probe_bytes)},
