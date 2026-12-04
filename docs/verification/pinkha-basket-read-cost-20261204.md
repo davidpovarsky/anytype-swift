@@ -74,3 +74,34 @@ The helper creates one local dictionary containing the first canonical item for 
 This helper is also used by `collect()` to read existing captures before its original mutation sequence. Its entire caller, writable-metadata validation, canonical context creation, native store/CAS implementation and all write boundaries are byte-identical. Inverting the one helper replacement reconstructs the complete original Repository SHA256 `055f72960e8e4250f3f528db66eb8c0443754dd9fc2c8df1946ad05d54b157ef`.
 
 The four baseline tests remain exactly SHA256 `df3fb0036d22e5fb3c89e26381fd8080da337d6f962ad03bd62349b56e26d828`; the original capture and all other source/test bytes remain unchanged. A separate candidate run must use these same controls, normal debug settings, original dependency and exact output digests. **Candidate native execution is NOT_RUN at this source cutoff.** The earlier baseline result remains historical evidence; it is not a candidate performance or whole-product claim.
+
+## Native candidate qualification — 2026-12-04
+
+Frozen candidate `485f46756dcdedb603378d33326b294167bb4c79` passed the **same four unchanged component methods** at **23:01:57 UTC**. The original full package used the same Mac1 Apple Swift 6.4.0.34.1 / macOS 27.0 SDK / Xcode 27.0 toolchain as the baseline, normal debug settings and `--jobs 1`. The original Package.swift, Package.resolved, normally resolved clean TorahInspectorKit `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`, fixture and all four test bodies were unchanged.
+
+All **226 input files** matched before and after execution. Compared with the baseline input manifest, the sole changed production input was the private Repository projection, SHA256 `54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8`. The candidate production Sources tree is `1263e7ea21ddc34a12736ddf16022d59e536f85d`. The frozen test SHA256 remains `df3fb0036d22e5fb3c89e26381fd8080da337d6f962ad03bd62349b56e26d828`.
+
+| Rows / canonical rows | Metadata UTF8 bytes | Candidate read samples (seconds) | Candidate median (seconds) | Baseline median / candidate median |
+| --- | ---: | --- | ---: | ---: |
+| 512 / 512 | 82,345 | 0.002906125, 0.002394792, 0.002503583 | 0.002503583 | 14.95461511 |
+| 2,048 / 2,048 | 330,689 | 0.009823792, 0.009466833, 0.009718667 | 0.009718667 | 62.80108725 |
+
+The measured 2,048-row median decreased from **0.610342833 seconds to 0.009718667 seconds** in these bounded component runs. The measurement surrounds only the existing public repository read. Fixture construction, output encoding, equality checks and instrumentation remain outside that interval. No wall-time threshold, special optimization flag or production instrumentation was added.
+
+Every sample retained the exact baseline output digest for its size: `0b2f6f46bdf2fa78667871c34445c98eaa54f637e4e2b9e8ef19907bc4df9b03` for 512 and `f75104b97421f95c944e6f367af138cf08df5b5c6c6d9fd4fc4c11e33a55ab29` for 2,048. The same controls passed for first-match String equivalence, canonical duplicates, missing and repeated stored IDs, payload/order, invalid-first versus unused-invalid values, error precedence and zero writes.
+
+Independent source review confirmed that reversing the one private helper replacement restores the entire original Repository. In particular, `collect()` still projects the complete existing captures before duplicate-capture return and before the original writable validation, upsert and CAS. These unchanged source boundaries are not a claim that this four-method read gate executes a real native collection transaction.
+
+### Candidate admission and evidence custody
+
+The frozen candidate runner `4f777fbd73d7c17843f600a7fa3569859b7b00a46ee570826948fcfdbb4ecd33` retained the successful baseline runner's admission function byte-for-byte. Fresh checks before resolution and test dispatch found zero matches among the 17 compiler/build names, 34–35% free memory, approximately 31.78 GB free disk, 948–962 system process slots and 671–685 per-user slots. All original thresholds and fail-closed observations remained in effect.
+
+Closed candidate evidence contains 22 regular members / 21 indexed files, independently verified on Mac1 by the worker and separately by the integrating agent. At this publication cutoff the complete candidate packet has **one verified host copy, on Mac1**. A documented temporary SentinelX download-link consumption returned HTTP 403 before transferring the packet to Mac2; its response body did not establish the reason. That route was not retried. GCP low-space protection deferred a second full-packet copy. This report does not claim dual-host candidate custody or an encrypted archive upload.
+
+- Native input manifest: `8d1a702488a342555327c5888a34b0540b7aaceda290519e4d9b89a487101fa2` (226 inputs).
+- Native result: `3456fc9b350135d4638bd9114b14f09c29e09474650e3b5b5c460f1ccb1a3088`.
+- Closed packet: `97276475faa47d4e1adeaa282eb25a5e11b0c531cd871f15a96fed554158fa45`, 187,538 bytes.
+- Manifest: `a235f16f7d9fa8a58b85c44559369f26a9dee4f69055bd8a14e534e448f84e4f`.
+- Worker independent Mac1 readback: `e7218fb8f5a45652911a485da7573bbf1295cce3aa16ef9961c627effb043b85`.
+
+The original baseline source, timings, all earlier refused attempts and closed baseline evidence remain intact. The candidate creates transient dictionary storage proportional to the canonical array size; this run did not measure memory use. These results support the bounded private read-projection change only. Backend capacity, actual native owner/permissions, native persistence and collection transactions, mounted editor latency, shipping-device performance and broad IDEA01/QL05 acceptance remain separate open gates.
