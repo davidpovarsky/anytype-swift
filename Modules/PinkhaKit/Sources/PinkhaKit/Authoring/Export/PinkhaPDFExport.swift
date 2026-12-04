@@ -18,7 +18,7 @@ public enum PinkhaPDFExport {
     // Exercise the existing older-platform tagging path on a current native SDK.
     // The public export entry always chooses tagging by platform availability.
     static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
-        let snapshot = try snapshot.validated()
+        let snapshot = try snapshot.validated(supportsTextColors: true)
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
@@ -347,7 +347,7 @@ public enum PinkhaPDFExport {
                 if block.table != nil {
                     try appendTable(block, to: body, footnote: false, blocksByID: byID)
                 } else {
-                    let (text, matching) = referencedText(block)
+                    let (text, matching) = try referencedText(block)
                     for reference in matching {
                         references.append(.init(offset: body.length + reference.offset, number: reference.number))
                     }
@@ -363,6 +363,11 @@ public enum PinkhaPDFExport {
                 // The note number navigates to its reference. It must not
                 // inherit an external URL from the first source word.
                 attributes[.link] = nil
+                if root.textColor != nil || root.inlineStyles.contains(where: { $0.textColor != nil }) {
+                    // This synthetic label keeps the original export default;
+                    // the following original note text retains its own color.
+                    attributes[colorKey] = CGColor(gray: 0, alpha: 1)
+                }
                 let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: attributes)
                 text.addAttributes([
                     destinationKey: "pinkha-footnote-\(entry.number)",
@@ -493,12 +498,13 @@ public enum PinkhaPDFExport {
         }
 
         func referencedText(_ block: PinkhaAuthoringBlock, relativeTo root: PinkhaAuthoringBlock? = nil)
-            -> (NSMutableAttributedString, [Reference]) {
+            throws -> (NSMutableAttributedString, [Reference]) {
             let text = attributed(block, footnote: false, relativeTo: root)
             let matching = projection.entries.filter { $0.referenceBlockID == block.id }
                 .sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
             // PDF prefixes remain layout only. Original semantic ranges never move.
             let prefix = listPrefix(block.style).utf16.count
+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }
             var result: [Reference] = []
             var shift = 0
             for entry in matching {
@@ -511,6 +517,18 @@ public enum PinkhaPDFExport {
                 attributes[fontKey] = font(size: 8)
                 attributes[.baselineOffset] = 5
                 attributes[.link] = nil
+                if hasTextColors {
+                    // The native reference samples the START of the final
+                    // source fragment; its insertion remains at the END.
+                    guard let fragment = entry.fragments.last,
+                          fragment.blockID.utf8.elementsEqual(block.id.utf8),
+                          fragment.range.location >= 0,
+                          fragment.range.location < block.text.text.utf16.count else {
+                        throw PinkhaDocumentExportError.unresolvedFootnotes
+                    }
+                    attributes[colorKey] = text.attribute(colorKey, at: prefix + fragment.range.location,
+                        effectiveRange: nil) ?? CGColor(gray: 0, alpha: 1)
+                }
                 attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
                 attributes[targetKey] = "pinkha-footnote-\(entry.number)"
                 text.insert(NSAttributedString(string: String(entry.number), attributes: attributes), at: position)
@@ -535,7 +553,7 @@ public enum PinkhaPDFExport {
                     if footnote {
                         cellText = attributed(cell, footnote: true, relativeTo: block)
                     } else {
-                        let (rendered, matching) = referencedText(cell, relativeTo: block)
+                        let (rendered, matching) = try referencedText(cell, relativeTo: block)
                         cellText = rendered
                         // A whole row is one pagination unit. Its original
                         // markers still use the exact shaped cell text offsets.
@@ -595,6 +613,12 @@ public enum PinkhaPDFExport {
                 let spans = block.inlineStyles.filter { NSIntersectionRange($0.range, source).length == source.length }
                 let styles = spans.reduce(into: baseStyles) { $0.formUnion($1.styles) }
                 text.addAttribute(fontKey, value: font(size: size, styles: styles), range: target)
+                // Native marks keep their original order. A later color wins
+                // over an earlier color; unrelated style/link marks do not reset it.
+                if let color = spans.reversed().compactMap(\.textColor).first ?? block.textColor {
+                    text.addAttribute(colorKey, value: CGColor(srgbRed: CGFloat(color.red) / 255,
+                        green: CGFloat(color.green) / 255, blue: CGFloat(color.blue) / 255, alpha: 1), range: target)
+                }
                 if styles.contains(.underline) { text.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
                 if styles.contains(.strikethrough) { text.addAttribute(.strikethroughStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
                 if let url = spans.compactMap(\.link).first, !PinkhaSemanticTextAnchor.isReservedMarkerURL(url) {

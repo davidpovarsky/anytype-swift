@@ -1,0 +1,223 @@
+{
+  "behavior": [
+    "Opt into original transient foreground metadata only through the existing validated snapshot boundary",
+    "Apply block and last overlapping native span color to original source text only, with the original styles/link behavior",
+    "Use original opaque UInt8 sRGB channels through native CGColor(srgbRed:green:blue:alpha:) and unchanged CoreText drawing",
+    "Sample a reference number at START of the final original fragment, keeping original END placement; unchanged reverse insertion prevents offset shifts",
+    "Synthetic list and note labels retain their original default black; source note/table text retains its foreground"
+  ],
+  "coherentBase": "ccfb56ec3704304c0b0b6b0b849e73f89292e768",
+  "fixtureCorrection": {
+    "changes": [
+      "Three ordered table header cells [earlier,cell-left,cell-right] with unique earlier-column",
+      "Move the unchanged earlier block immediately after the table root so anchor fragments occupy consecutive indices1/2",
+      "Expected modern TH count2 to3"
+    ],
+    "patchSHA256": "b90846694354dea324cc32252acd461e0dd104d4179bee5b40f91cb0fe3b392b",
+    "productFixClaim": false,
+    "review": {
+      "exactTestSHA256": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb",
+      "reviewer": "original_ui",
+      "status": "CLEAR"
+    },
+    "unchanged": "All original source strings, IDs, marks, colors, ranges, other assertions, both Writers, projection, resolver and validation guards"
+  },
+  "formatVersion": 1,
+  "nativePlan": {
+    "acceptedSuitesReplayed": false,
+    "admission": "Exclusive team slot plus unchanged exact full-comm foreign compiler gate, >=20% memory and >=5GiB free disk; preserve every refusal",
+    "baselineManifestSHA256": "0831e05bf625d9f1c2a1cfbab794872e36e8cf621e60d812f7e453f52739e4f8",
+    "baselinePDFSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c",
+    "candidateManifestSHA256": "0457e648026f947d1454039b7290341c1a4b9290f1191f3bd6eb6f326dcf4d35",
+    "candidatePDFSHA256": "f7fd2c4313a6dbcb750cef490e506f79d58883d4a49eca1967008d0b3cd8f5c5",
+    "colorlessFidelityMustBeComparedAfterExecution": true,
+    "inputCountPerPhase": 96,
+    "onlyPhaseSourceDifference": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "runnerSHA256": "941d24186ae5ed85b61552f33d2994fd89825842a0a3258cceda8d2654c56e17",
+    "selectedNewMethods": {
+      "baseline": 1,
+      "candidate": 3
+    },
+    "status": "EXECUTED_WITH_RETAINED_CANDIDATE_FAILURE"
+  },
+  "nativeResults": {
+    "baseline": {
+      "assertionFailures": 0,
+      "attempt": "r2",
+      "endUTC": "2026-12-04T21:34:04.868505+00:00",
+      "executedMethods": 1,
+      "failedMethods": 0,
+      "inputCount": 96,
+      "inputsStable": true,
+      "logSHA256": "3efe1dd2311a4faad716cde1627129070d6c7c062367256fa7169bef4b13b108",
+      "passedMethods": 1
+    },
+    "candidate": {
+      "assertionFailures": 6,
+      "attempt": "r3",
+      "endUTC": "2026-12-04T21:35:44.014659+00:00",
+      "executedMethods": 3,
+      "failedMethods": 1,
+      "inputCount": 96,
+      "inputsStable": true,
+      "logSHA256": "f5b16e300bc23efc97ca0d12962a3f027a776e8d224a9e1a53ea1a5f92ba1069",
+      "passedMethods": 2
+    },
+    "colorlessFidelity": {
+      "comparedActualBytesOnBothHosts": true,
+      "comparisonSHA256": "9c41e28e6753e5f863007648fe84e7bace12f0677e4aeff23c61f29263c41c90",
+      "signatures": [
+        {
+          "bytes": 1919,
+          "exactBytesEqual": true,
+          "name": "native-foreground-colorless-modern-signature.json",
+          "sha256": "49f5916e0c126b8ac26fc5ce06293168b019dcaaa38a249ea4cfb13455b9eee5"
+        },
+        {
+          "bytes": 1811,
+          "exactBytesEqual": true,
+          "name": "native-foreground-colorless-legacy-signature.json",
+          "sha256": "4ba9cae9320324e7f3b8fa799d1a4d6bb91180463523c184a80ecf945311e0f0"
+        }
+      ],
+      "wholePDFByteEqualityClaim": false
+    },
+    "failure": {
+      "assertion": "Synthetic note label stays default",
+      "diagnosisStatus": "Confirmed original native PDFKit attributed-copy discrepancy: reverse label1 is exactly one U+0031 unit with blue foreground in both modes, while the original PDFPage/CoreGraphics/AppKit renderer paints it black. The existing assertion remains FAILED. No whitespace-oracle correction or product change is warranted.",
+      "expectedSRGB": [
+        0,
+        0,
+        0
+      ],
+      "formats": [
+        "modern",
+        "legacy"
+      ],
+      "method": "testFinalFragmentStartColorsReferenceWhileNoteLabelsKeepDefaults",
+      "observedPDFKitSRGB": [
+        24,
+        64,
+        224
+      ]
+    },
+    "nativeDiagnostic": {
+      "bothFormatRasterPNG_SHA256": "0182644dcb1d9004930082845a2fbb5e10d74ad0b57afc0c75643b715e991eb8",
+      "bothHostsReadBack": true,
+      "bundleSHA256": "ad9212b9ee086b2c262c1530f284001e04e579a6f613d6cf12cf8625fe8f37eb",
+      "bytes": 70488,
+      "doesNotWaiveAttributedCopyFailure": true,
+      "gcpReadbackSHA256": "bc0ad6035c823c08b95a3c0738bcda3978ebd61fdcec4863e9964e0eab0bdea8",
+      "nativePDFKitReaderSHA256": "528214ec64cb89e5a06f31edff4ceb393b8e3b098b2fd0eb7a2987e40f30864c",
+      "nativePDFKitReceiptSHA256": "99b07c005e0e9da131f55d17fdf895725a37af84567e0ff0285c538f57d160e1",
+      "nativeRasterAPIs": [
+        "PDFPage.drawWithBox:toContext:",
+        "CoreGraphics CGContext",
+        "NSGraphicsContext/NSBitmapImageRep"
+      ],
+      "nativeRasterReaderSHA256": "842138122e2f4da56cce1b961e0ed0d57c36339b3aec1587191e39d560cc64c0",
+      "nativeRasterReceiptSHA256": "3bd29d1fc89a2f3a531574504dd7a8d5499b5739c6919115e6ded6f69590c1e5",
+      "noCompilerOrNewPDFGeneration": true,
+      "noteLabel1": {
+        "chromatic": 0,
+        "ink": 162,
+        "nearBlack": 98,
+        "nearBlue": 0,
+        "neutral": 162
+      },
+      "noteLabel2": {
+        "chromatic": 0,
+        "ink": 288,
+        "nearBlack": 187,
+        "nearBlue": 0,
+        "neutral": 288
+      },
+      "originalInputPDFsUnchanged": true,
+      "positiveControlNOTEONE_NearBluePixels": 1617,
+      "regularMembers": 9
+    }
+  },
+  "openGates": [
+    "Resolve actual note-label PDFKit foreground assertion failure; retain source/raster/text/link/table controls and all failed attempts",
+    "Coherent PDF and DOCX colored artifact acceptance",
+    "Original UIKit palette and App capture/typecheck/device behavior",
+    "Mixed Hebrew/Latin/numeric PDFKit copy",
+    "Legacy table hierarchy and VoiceOver/PDF-UA",
+    "Background colors and broader product/release acceptance"
+  ],
+  "parentTask": "1221184913088069",
+  "preserved": {
+    "legacyStructureHelperSHA256": "d459840d1936c883094120a732356a99ba68481bd052f873358da129d2fc6b6c",
+    "originalGridPaintAndWholeGlyphAnnotationStrikeRendererSuffix": true,
+    "originalTagRenderers": true,
+    "rootModelNativeMapperAndDOCX": true,
+    "unsupportedBackgroundRangeAndFormatRefusals": true
+  },
+  "primaryAPI": "https://developer.apple.com/documentation/coregraphics/cgcolor/init(srgbred:green:blue:alpha:)",
+  "priorMixedProbeInventory": {
+    "caseCounts": [
+      32,
+      4,
+      2
+    ],
+    "closedPacketSHA256": "f8208739a8c6a21caee8cfafad6a97a9442b47b39f6cac3b2a6b222f5598fc60",
+    "inventorySHA256": "a827bfeae85297c1c8236f92fbafc21e87dc49b8c63c0a424abf6fdcb16af98b",
+    "noNewRendererExperiment": true,
+    "noPriorProbeReplayed": true,
+    "perOriginalCTRunActualTextAlreadyTried": true
+  },
+  "recordedAtUTC": "2026-12-04T21:50:16.818449+00:00",
+  "retainedAttempts": [
+    {
+      "attempt": "r1-baseline",
+      "closedEvidenceSHA256": "70ab49838936beda74e1d81fe58fc314334c808035ab730d3f6a3f0677e3a59b",
+      "diagnosis": "Constructed fragments occupied original flat indices0 and2, separated by the empty table root at1. The unchanged original resolver correctly requires adjacent blocks; no valid-content production defect was established.",
+      "endUTC": "2026-12-04T21:22:24.485903+00:00",
+      "error": "unresolvedFootnotes before PDF generation",
+      "evidenceBytes": 351166,
+      "evidenceRegularMembers": 104,
+      "executedMethods": 1,
+      "failures": 1,
+      "inputsStable": 96,
+      "logSHA256": "3081826ec7ff930e6e34fa59c98107c02e056bdb7e1859a40089786e8f674ea9",
+      "sourceCommit": "6ac1467c6009e8303d6578f7e5551f8a4234cf48",
+      "testSHA256": "0c642d03d19a7ab26cd1d8c613caac96203b9278ff2d1f4de907b0484406cb90",
+      "unexpectedFailures": 1
+    }
+  ],
+  "sharedIntakeAllowed": false,
+  "source": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "f7fd2c4313a6dbcb750cef490e506f79d58883d4a49eca1967008d0b3cd8f5c5",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb"
+  },
+  "sourceCustody": {
+    "correctedPhasePacket": {
+      "actualPhaseSourceInputsVerified": 192,
+      "bothHostsReadBack": true,
+      "bytes": 508361,
+      "gcpReadbackSHA256": "6259939dab9885ce507fe8eb8f9883adeac061e3400846435ff923f1d261dccf",
+      "regularMembers": 132,
+      "sha256": "c3be9f0e628f39def1a8976005ad6f2e1f780b51d2e16d3e6c3e9af685e7def6",
+      "uniqueSourceFiles": 97
+    },
+    "correctedTestBothHostsReadBack": true,
+    "historicalR1PacketBothHostsReadBack": true,
+    "historicalR1ReadbackSHA256": "fdeb6eb36143bbdd662caafd8aeec9ef0d3e5f83f8aedf16feb21d2cc1ba467b",
+    "initialBundleIsHistorical": true,
+    "initialSourceBundleSHA256": "541bf2cfd8d5d392b61317eeb5f6a0e7d3ed6b6a26dafa0eaaee435efd3197b6",
+    "privateEvidencePublished": false,
+    "stagingSHA256": "b4dad2d2b961bfb35381c35f08c17e42789fc813e38247b2f033d78e428b9bac"
+  },
+  "sourceParents": {
+    "originalForegroundContract": "df88968212588238b5ed350b7de40a598183eb9a",
+    "qualifiedModernPDFHierarchy": "6185b660eb180f176c1739d21a7fee55998c3d33"
+  },
+  "sourceReview": {
+    "fixtureReview": "Actual PDFKit foreground, native painted pixels, reciprocal marker rectangles, original source witness, modern/legacy controls",
+    "reviewer": "original_ui",
+    "status": "CLEAR",
+    "withdrawnConcern": "An initial abbreviated-diff inference assumed ascending marker insertion; complete-function review confirmed the retained reversed insertion loop. No bug reproduced and no source change was made for that withdrawn concern."
+  },
+  "status": "SOURCE_REVIEW_CLEAR_NATIVE_CANDIDATE_FAILURE_OPEN",
+  "task": "1221186048939955"
+}
