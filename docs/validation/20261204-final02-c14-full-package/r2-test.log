@@ -1,0 +1,152 @@
+warning: 'hanlin': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed
+warning: 'hanlin': couldn't find pc file for sqlite3
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 262]
+[1 / 119] GoogleProvider
+[2 / 38]
+[4 / 49] PinkhaAnyUI
+[6 / 47] PinkhaAnyUI
+[10 / 47] PinkhaAnyUI
+[11 / 47] PinkhaAnyUI
+[12 / 47] PinkhaAnyUI
+[13 / 53] PinkhaAnyUI
+[15 / 53] PinkhaAnyUI
+[16 / 53] PinkhaAnyUI
+[17 / 53] PinkhaAnyUI
+[19 / 53] PinkhaAnyUI
+[20 / 53] PinkhaAnyUI
+[22 / 53] PinkhaAnyUI
+[23 / 53] PinkhaAnyUI
+[23 / 54] PinkhaAnyUI
+[24 / 54]
+[30 / 54] HanlinAgentCore-product
+[35 / 54]
+[38 / 55] PinkhaAnyUITests-product
+[40 / 74]
+[42 / 74]
+[43 / 74]
+[45 / 74]
+[47 / 74]
+[50 / 74] PinkhaAnyUITests-product
+[52 / 74] PinkhaAnyUITests-product
+[58 / 74] PinkhaAnyUITests-product
+[62 / 74] PinkhaAnyUITests-product
+/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift:511:60: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m504 |[0;0m     func start() async throws -> URL {
+[0;36m505 |[0;0m         try await withCheckedThrowingContinuation { continuation in
+[0;36m506 |[0;0m             queue.async {
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m507 |[0;0m                 guard !self.started else {
+[0;36m508 |[0;0m                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate start")); return
+[0;36m509 |[0;0m                 }
+[0;36m510 |[0;0m                 self.started = true; self.startWaiter = continuation
+[0;36m511 |[0;0m                 self.listener.stateUpdateHandler = { [weak self] state in self?.listenerState(state) }
+    [0;36m|[0;0m                                                            |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                            `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m512 |[0;0m                 self.listener.newConnectionHandler = { [weak self] connection in
+[0;36m513 |[0;0m                     guard let self else { connection.cancel(); return }
+
+/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift:512:62: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m504 |[0;0m     func start() async throws -> URL {
+[0;36m505 |[0;0m         try await withCheckedThrowingContinuation { continuation in
+[0;36m506 |[0;0m             queue.async {
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m507 |[0;0m                 guard !self.started else {
+[0;36m508 |[0;0m                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate start")); return
+    [0;36m:[0;0m
+[0;36m510 |[0;0m                 self.started = true; self.startWaiter = continuation
+[0;36m511 |[0;0m                 self.listener.stateUpdateHandler = { [weak self] state in self?.listenerState(state) }
+[0;36m512 |[0;0m                 self.listener.newConnectionHandler = { [weak self] connection in
+    [0;36m|[0;0m                                                              |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                              `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m513 |[0;0m                     guard let self else { connection.cancel(); return }
+[0;36m514 |[0;0m                     self.accept(connection)
+
+/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift:517:69: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m504 |[0;0m     func start() async throws -> URL {
+[0;36m505 |[0;0m         try await withCheckedThrowingContinuation { continuation in
+[0;36m506 |[0;0m             queue.async {
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m507 |[0;0m                 guard !self.started else {
+[0;36m508 |[0;0m                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate start")); return
+    [0;36m:[0;0m
+[0;36m515 |[0;0m                 }
+[0;36m516 |[0;0m                 self.listener.start(queue: self.queue)
+[0;36m517 |[0;0m                 self.queue.asyncAfter(deadline: .now() + 5) { [weak self] in
+    [0;36m|[0;0m                                                                     |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                     `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m518 |[0;0m                     guard let self, self.startWaiter != nil else { return }
+[0;36m519 |[0;0m                     self.fail("listener readiness deadline"); self.cancelOwnedConnections()
+
+/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift:522:70: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m504 |[0;0m     func start() async throws -> URL {
+[0;36m505 |[0;0m         try await withCheckedThrowingContinuation { continuation in
+[0;36m506 |[0;0m             queue.async {
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m507 |[0;0m                 guard !self.started else {
+[0;36m508 |[0;0m                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate start")); return
+    [0;36m:[0;0m
+[0;36m520 |[0;0m                     self.finishStart(.failure(LibraryHomeFixtureFailure.invalid("listener readiness deadline")))
+[0;36m521 |[0;0m                 }
+[0;36m522 |[0;0m                 self.queue.asyncAfter(deadline: .now() + 45) { [weak self] in
+    [0;36m|[0;0m                                                                      |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                      `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m523 |[0;0m                     guard let self, !self.stopping else { return }
+[0;36m524 |[0;0m                     self.fail("fixture lifetime deadline"); self.cancelOwnedConnections()
+
+/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift:582:69: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m573 |[0;0m     func stop() async throws {
+[0;36m574 |[0;0m         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+[0;36m575 |[0;0m             queue.async {
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m576 |[0;0m                 guard self.stopWaiter == nil, !self.stopping else {
+[0;36m577 |[0;0m                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate stop")); return
+    [0;36m:[0;0m
+[0;36m580 |[0;0m                 self.cancelOwnedConnections()
+[0;36m581 |[0;0m                 self.finishStopIfClosed()
+[0;36m582 |[0;0m                 self.queue.asyncAfter(deadline: .now() + 5) { [weak self] in
+    [0;36m|[0;0m                                                                     |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                     `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m583 |[0;0m                     guard let self, let waiter = self.stopWaiter else { return }
+[0;36m584 |[0;0m                     self.stopWaiter = nil
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[65 / 74] PinkhaAnyUITests-product
+[66 / 74] PinkhaAnyUITests-product
+[67 / 74] PinkhaAnyUITests-product
+[68 / 74] PinkhaAnyUITests-product
+[68 / 74] PinkhaAnyUI-product
+[70 / 74] AllIncludingTests
+[72 / 74] PinkhaAnyUI-product
+Build complete! (30,12 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Imported Properties publication ownership" started.
+◇ Test "A retired import read cannot publish into a closed or reopened Properties sheet" started.
+◇ Test case passing 1 argument reopen → false to "A retired import read cannot publish into a closed or reopened Properties sheet" started.
+◇ Test case passing 1 argument reopen → true to "A retired import read cannot publish into a closed or reopened Properties sheet" started.
+✔ Test "A retired import read cannot publish into a closed or reopened Properties sheet" with 2 test cases passed after 0.001 seconds.
+◇ Test "A superseded source-facts result or error cannot replace the latest read" started.
+◇ Test case passing 1 argument fails → false to "A superseded source-facts result or error cannot replace the latest read" started.
+◇ Test case passing 1 argument fails → true to "A superseded source-facts result or error cannot replace the latest read" started.
+✔ Test "A superseded source-facts result or error cannot replace the latest read" with 2 test cases passed after 0.001 seconds.
+◇ Test "Revoked mount authority clears captured values and rejects a late read" started.
+✔ Test "Revoked mount authority clears captured values and rejects a late read" passed after 0.001 seconds.
+◇ Test "A closed source does not start another read" started.
+✔ Test "A closed source does not start another read" passed after 0.001 seconds.
+◇ Test "Captured values preserve absent, null, false, zero, empty and Hebrew text separately" started.
+✔ Test "Captured values preserve absent, null, false, zero, empty and Hebrew text separately" passed after 0.001 seconds.
+◇ Test "No completed import is distinct from a denied or failed source read" started.
+✔ Test "No completed import is distinct from a denied or failed source read" passed after 0.001 seconds.
+◇ Test "Retiring Properties cancels and joins its actual source read" started.
+✔ Test "Retiring Properties cancels and joins its actual source read" passed after 0.001 seconds.
+✔ Suite "Imported Properties publication ownership" passed after 0.004 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.004 seconds.

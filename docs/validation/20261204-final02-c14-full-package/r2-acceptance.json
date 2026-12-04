@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-full-package-C14-model-acceptance",
+  "status": "PASS",
+  "scope": "Actual macOS execution of the unchanged C14 model suite after compiling the complete original PinkhaAnyUI package; no replacement package, extracted test closure, SDK stub or fixture define.",
+  "conversationID": "conv-f931f7eba54641b19f21fe164692c345",
+  "agentID": "agent-23d3abb4ad17425299209273e08e5e9e",
+  "runID": "chat-1842e3b09d06482c957543771784147b",
+  "hostID": "host_a7a5c99a2800101b",
+  "jobID": "job_d9f63b32ddcc",
+  "sourceCommit": "4c3ca9c925a3a2ac9d12a1c186cd125993c9253a",
+  "sourceTree": "8574e5b29094c0145cced6acaa082f87bf190c1b",
+  "testedCheckout": {
+    "baseCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+    "application": "only the exact source hunk and real generated lock from sourceCommit applied in place under original source lease",
+    "bridgeBlob": "a60f2fc86b8ee0b0c2d5742840b5ee7280c528af",
+    "moduleLockBlob": "14625528ab031c7244723573df952d102e7d8690",
+    "testBlob": "d96936c9289ce196155dd3f3716682c7c652b288",
+    "modelBlob": "a97fb01bd0c43e21658b6429b4e372fe42780bc4",
+    "packageManifestBlob": "fabc50ea7877e601d0c4f5755c165294768c9152",
+    "inputIdentityAfterRun": "MATCHED",
+    "assertionsChanged": false
+  },
+  "toolchain": {
+    "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "27.2 (27B52)",
+    "swift": "6.4.2",
+    "compilerTarget": "arm64-apple-macos26.0",
+    "testLibraryVersion": "2403",
+    "testLibraryReportedTarget": "arm64e-apple-macos14.0"
+  },
+  "methodsPassed": 7,
+  "casesPassed": 9,
+  "failures": 0,
+  "skipped": 0,
+  "caseEvidence": {
+    "schemaVersion": 1,
+    "observedAtUTC": "2026-12-04T01:46:23.233358+00:00",
+    "jobID": "job_d9f63b32ddcc",
+    "exitCode": 0,
+    "inputIdentityAfterRun": "MATCHED",
+    "methods": [
+      {
+        "displayName": "A retired import read cannot publish into a closed or reopened Properties sheet",
+        "caseCount": 2,
+        "result": "PASS",
+        "line": "✔ Test \"A retired import read cannot publish into a closed or reopened Properties sheet\" with 2 test cases passed after 0.001 seconds."
+      },
+      {
+        "displayName": "A superseded source-facts result or error cannot replace the latest read",
+        "caseCount": 2,
+        "result": "PASS",
+        "line": "✔ Test \"A superseded source-facts result or error cannot replace the latest read\" with 2 test cases passed after 0.001 seconds."
+      },
+      {
+        "displayName": "Revoked mount authority clears captured values and rejects a late read",
+        "caseCount": 1,
+        "result": "PASS",
+        "line": "✔ Test \"Revoked mount authority clears captured values and rejects a late read\" passed after 0.001 seconds."
+      },
+      {
+        "displayName": "A closed source does not start another read",
+        "caseCount": 1,
+        "result": "PASS",
+        "line": "✔ Test \"A closed source does not start another read\" passed after 0.001 seconds."
+      },
+      {
+        "displayName": "Captured values preserve absent, null, false, zero, empty and Hebrew text separately",
+        "caseCount": 1,
+        "result": "PASS",
+        "line": "✔ Test \"Captured values preserve absent, null, false, zero, empty and Hebrew text separately\" passed after 0.001 seconds."
+      },
+      {
+        "displayName": "No completed import is distinct from a denied or failed source read",
+        "caseCount": 1,
+        "result": "PASS",
+        "line": "✔ Test \"No completed import is distinct from a denied or failed source read\" passed after 0.001 seconds."
+      },
+      {
+        "displayName": "Retiring Properties cancels and joins its actual source read",
+        "caseCount": 1,
+        "result": "PASS",
+        "line": "✔ Test \"Retiring Properties cancels and joins its actual source read\" passed after 0.001 seconds."
+      }
+    ],
+    "methodCount": 7,
+    "caseCount": 9,
+    "failedOrSkippedLines": [],
+    "summaryLines": [
+      "◇ Test case passing 1 argument reopen → false to \"A retired import read cannot publish into a closed or reopened Properties sheet\" started.",
+      "◇ Test case passing 1 argument reopen → true to \"A retired import read cannot publish into a closed or reopened Properties sheet\" started.",
+      "◇ Test case passing 1 argument fails → false to \"A superseded source-facts result or error cannot replace the latest read\" started.",
+      "◇ Test case passing 1 argument fails → true to \"A superseded source-facts result or error cannot replace the latest read\" started.",
+      "✔ Suite \"Imported Properties publication ownership\" passed after 0.004 seconds.",
+      "✔ Test run with 7 tests in 1 suite passed after 0.004 seconds."
+    ],
+    "productCandidates": [
+      {
+        "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.swiftmodule",
+        "isDir": true,
+        "isSymlink": false
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest",
+        "isDir": true,
+        "isSymlink": false
+      }
+    ],
+    "scope": "original full-package macOS model tests; not mounted App/Properties Sheet acceptance"
+  },
+  "caseExtractionReceipt": {
+    "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/r2-case-extraction.json",
+    "bytes": 3521,
+    "sha256": "89ff31a97b78505e55c8bc0d2f4a252f9c49c8dd5ffc7acf8e50620a10b33685"
+  },
+  "execution": {
+    "schemaVersion": 1,
+    "runID": "chat-1842e3b09d06482c957543771784147b",
+    "agentID": "agent-23d3abb4ad17425299209273e08e5e9e",
+    "startedAtUTC": "2026-12-04T01:44:42.904692+00:00",
+    "scope": "same original full-package C14 filter after admitted one-token actor fix; no resolver or extra suite",
+    "sourceCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+    "sourceLeaf": "4c3ca9c925a3a2ac9d12a1c186cd125993c9253a",
+    "sourceTree": "8574e5b29094c0145cced6acaa082f87bf190c1b",
+    "sourceLease": "root exact-source admission for a60f + original resolver51 lock; root checkout/install paused until terminal",
+    "status": "TERMINAL",
+    "testStatus": "PROCESS_EXIT_ZERO_REQUIRES_COUNT_REVIEW",
+    "expectedMethods": 7,
+    "expectedCases": 9,
+    "configurationOverrides": [],
+    "r1Receipt": {
+      "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/full-package-run.json",
+      "bytes": 48041,
+      "sha256": "6a2219c50560404631689ce72f39b4d64ccf51e598d84103899c6f4472c5f31f",
+      "gitBlob": "ecf5e7d1293d7e249846f0c66fad53c08092cf9b"
+    },
+    "bridgeBefore": {
+      "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift",
+      "bytes": 22529,
+      "sha256": "23185060bc4530fb79b543a75d34f186eeb8ee6ed6c50bb1b2f4c673a33c80bf",
+      "gitBlob": "4804019efff44a0444c2153c4ab14afd4118db9a"
+    },
+    "bridgeAfter": {
+      "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift",
+      "bytes": 22535,
+      "sha256": "1a6908eb90a89117c63c91e9ac0279bb900d9704a9b00e60b5b091c41ac47ff3",
+      "gitBlob": "a60f2fc86b8ee0b0c2d5742840b5ee7280c528af"
+    },
+    "moduleLock": {
+      "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Package.resolved",
+      "bytes": 13374,
+      "sha256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e",
+      "gitBlob": "14625528ab031c7244723573df952d102e7d8690"
+    },
+    "sourceTests": [
+      {
+        "relativePath": "Modules/PinkhaAnyUI/Package.swift",
+        "gitBlob": "fabc50ea7877e601d0c4f5755c165294768c9152",
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Package.swift",
+        "bytes": 3353,
+        "sha256": "45d98bc89e842aa481ed504075c5df39b013e1b4977b654d214f84c29526e2d3"
+      },
+      {
+        "relativePath": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeImportedPropertiesPresentationTests.swift",
+        "gitBlob": "d96936c9289ce196155dd3f3716682c7c652b288",
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeImportedPropertiesPresentationTests.swift",
+        "bytes": 10899,
+        "sha256": "929ce5c8f4a7020db37d020ad9f83e0d4a45c322131f8eb38baa3700ec7c6263"
+      },
+      {
+        "relativePath": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeImportedPropertiesPresentation.swift",
+        "gitBlob": "a97fb01bd0c43e21658b6429b4e372fe42780bc4",
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeImportedPropertiesPresentation.swift",
+        "bytes": 6030,
+        "sha256": "0e91240e360be5badad1e3c07a0c33c8988d9f9a64cbcfde06fcc4a985c10f31"
+      }
+    ],
+    "sourceStatusAfterStaging": " M Modules/PinkhaAnyUI/Package.resolved\n M Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift\n",
+    "command": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-final02-current-20261203/source/Modules/PinkhaAnyUI",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build",
+      "--cache-path",
+      "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/cache",
+      "--config-path",
+      "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/config",
+      "--security-path",
+      "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/security",
+      "--force-resolved-versions",
+      "--no-parallel",
+      "-j",
+      "1",
+      "--filter",
+      "AnyNativeImportedPropertiesPresentationTests"
+    ],
+    "cwd": "/Users/m1/builds/pinkha-final02-current-20261203/source",
+    "commandStartedAtUTC": "2026-12-04T01:44:43.373523+00:00",
+    "log": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/test-c14-original-nine-r2.log",
+    "pid": 12462,
+    "processGroup": 12462,
+    "exitCode": 0,
+    "commandFinishedAtUTC": "2026-12-04T01:45:19.799358+00:00",
+    "childProcessTerminal": true,
+    "logRef": {
+      "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/test-c14-original-nine-r2.log",
+      "bytes": 13495,
+      "sha256": "0c1051ac667b5157199d71986759b2bf3e3635cbcf40954816b5ba7f2b25af58",
+      "gitBlob": "8e48f3dab496e28d6e8385d1cd6fa7b564e8eec7"
+    },
+    "inputIdentityAfterRun": "MATCHED",
+    "finishedAtUTC": "2026-12-04T01:45:19.835331+00:00",
+    "sourceStatusAtEnd": " M Modules/PinkhaAnyUI/Package.resolved\n M Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift\n",
+    "freeBytesAtEnd": 108325351424
+  },
+  "rawReceipt": {
+    "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/full-package-r2-run.json",
+    "bytes": 5152,
+    "sha256": "6f7ddce450a4609e5991012872e78bcad519f76fd0c7549fa75c99242522695d",
+    "gitBlob": "1e049389fbb9646684d078e10950abfaea97823b"
+  },
+  "rawLog": {
+    "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/test-c14-original-nine-r2.log",
+    "bytes": 13495,
+    "sha256": "0c1051ac667b5157199d71986759b2bf3e3635cbcf40954816b5ba7f2b25af58",
+    "gitBlob": "8e48f3dab496e28d6e8385d1cd6fa7b564e8eec7"
+  },
+  "binaryIdentity": {
+    "schemaVersion": 1,
+    "atUTC": "2026-12-04T01:46:57.607253+00:00",
+    "scope": "readonly post-terminal identity of actual full-package C14 XCTest binary",
+    "bundle": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest",
+    "bundleIdentifier": "pinkhaanyui.PinkhaAnyUITests",
+    "executable": {
+      "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest/Contents/MacOS/PinkhaAnyUITests",
+      "bytes": 131372416,
+      "sha256": "dc432d4f04f0f9d0745a3ea16dbcac17d90049bb5d39140de2b98d5398543eaf",
+      "mode": "0o755",
+      "isSymlink": false
+    },
+    "infoPlist": {
+      "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest/Contents/Info.plist",
+      "bytes": 1194,
+      "sha256": "e9ca5587ad5ef3936218e1c1e91c5d3f3745e3eea91bf33032d737e077d79ac5",
+      "mode": "0o644",
+      "isSymlink": false
+    },
+    "uuid": {
+      "exitCode": 0,
+      "stdout": "UUID: 0DEF4AA6-A81C-322C-BA5E-34015FFEAB9B (arm64) /Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest/Contents/MacOS/PinkhaAnyUITests\n",
+      "stderr": ""
+    },
+    "file": {
+      "exitCode": 0,
+      "stdout": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/swiftpm/build/out/Products/Debug/PinkhaAnyUITests.xctest/Contents/MacOS/PinkhaAnyUITests: Mach-O 64-bit bundle arm64\n",
+      "stderr": ""
+    },
+    "testMethodCount": 7,
+    "testCaseCount": 9,
+    "compileSourceLeaf": "4c3ca9c925a3a2ac9d12a1c186cd125993c9253a",
+    "realModuleLockSHA256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e"
+  },
+  "binaryIdentityReceipt": {
+    "path": "/Users/m1/builds/pinkha-final02-c14-23d3abb4-20261204/evidence/r2-binary-identity.json",
+    "bytes": 1699,
+    "sha256": "ff324c72ec25e5681bff017095fe63c6f35034de27375f2773fc05882be501ce",
+    "mode": "0o644",
+    "isSymlink": false
+  },
+  "priorFailure": "r1-result.json is preserved unchanged: real resolver PASS, consumer compile failure, 0 tests executed. actor-read-fix.json is the source-only receipt for the exact one-token fix before this R2 run.",
+  "scopeExcluded": [
+    "Original mounted Properties Sheet/UI interaction acceptance",
+    "Real imported-source/P0 postflight authority validation",
+    "Native document persistence, reopen and atomic save acceptance",
+    "Original full App, iPhone/iPad, physical device, VoiceOver and UI4 parity"
+  ],
+  "sourceLeaseReleased": true,
+  "noFurtherTestRunPlanned": true,
+  "retention": "All original raw logs, source input copies, lock preimages, private full-package cache and actual XCTest binary remain at the recorded Mac2 paths; no cleanup or deletion."
+}
