@@ -54,4 +54,50 @@ struct InlineMarkdownPerformanceTests {
         let tail = (projection.display as NSString).range(of: "[[tail")
         #expect(try projection.sourceRange(for: tail) == (source as NSString).range(of: "[[tail"))
     }
+
+    @Test func unicodeLongLiteralAndNestedStylesKeepExactRanges() throws {
+        let prefix = String(repeating: "אָב😀", count: 780)
+        let source = prefix + #" **שָׁלוֹם _בכתב_** \* [סוף](https://example.invalid)"#
+        let expected = prefix + " שָׁלוֹם בכתב * סוף"
+        try #require(source.utf8.count <= 8_192)
+        let started = ProcessInfo.processInfo.systemUptime
+        let projection = AnyInlineMarkdown(source)
+        let elapsed = ProcessInfo.processInfo.systemUptime - started
+        print("PINKHA_INLINE_UNICODE_SAMPLE bytes=\(source.utf8.count) seconds=\(elapsed)")
+        #expect(projection.isEditable)
+        #expect(projection.source.utf8.elementsEqual(source.utf8))
+        #expect(projection.display.utf8.elementsEqual(expected.utf8))
+
+        var end = 0
+        for run in projection.runs {
+            #expect(run.displayRange.location == end)
+            #expect(run.displayRange.length > 0)
+            end = NSMaxRange(run.displayRange)
+        }
+        #expect(end == expected.utf16.count)
+        let prefixRange = NSRange(location: 0, length: prefix.utf16.count)
+        #expect(try projection.sourceRange(for: prefixRange) == prefixRange)
+        let lastUnit = NSRange(location: prefix.utf16.count - 5, length: 5)
+        #expect(try projection.sourceRange(for: lastUnit) == lastUnit)
+
+        for text in ["שָׁלוֹם", "בכתב", "סוף"] {
+            let range = (expected as NSString).range(of: text)
+            #expect(try projection.sourceRange(for: range) == (source as NSString).range(of: text))
+        }
+        let bold = (expected as NSString).range(of: "שָׁלוֹם")
+        let nested = (expected as NSString).range(of: "בכתב")
+        let linked = (expected as NSString).range(of: "סוף")
+        let boldRuns = projection.runs.filter { NSIntersectionRange($0.displayRange, bold).length > 0 }
+        let nestedRuns = projection.runs.filter { NSIntersectionRange($0.displayRange, nested).length > 0 }
+        let linkedRuns = projection.runs.filter { NSIntersectionRange($0.displayRange, linked).length > 0 }
+        #expect(!boldRuns.isEmpty && boldRuns.allSatisfy { $0.traits == .bold })
+        #expect(!nestedRuns.isEmpty && nestedRuns.allSatisfy {
+            $0.traits.contains(.bold) && $0.traits.contains(.italic)
+        })
+        #expect(!linkedRuns.isEmpty && linkedRuns.allSatisfy {
+            $0.link?.absoluteString == "https://example.invalid"
+        })
+        let escaped = (expected as NSString).range(of: "*")
+        #expect(try projection.sourceRange(for: escaped) == (source as NSString).range(of: #"\*"#))
+    }
 }

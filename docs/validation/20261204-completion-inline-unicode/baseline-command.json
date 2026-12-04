@@ -1,0 +1,53 @@
+{
+  "stage": "original Unicode range bookkeeping",
+  "base": "4c013701230c446d4ab5c2753d73c5472e07c154",
+  "started": "2026-12-04T07:33:13.331683+00:00",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "1",
+    "--verbose",
+    "--filter",
+    "unicodeLongLiteralAndNestedStylesKeepExactRanges"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/pinkha-completion-engine-f3d749a0/clang-module-cache"
+  },
+  "sourceManifestSHA256": "682336db15fe498e3b04811009564f79469f46a69d28c7388d8179819f97f9aa",
+  "dependencyReference": {
+    "commit": "96f777ff20d1e7c34b16113f438acb7015bfa1bd",
+    "path": "docs/validation/20261204-completion-preservation-reader/green-command.json",
+    "sha256": "2a4fcaef8144372d28e458ef85e52ff53e8ff910f4a6e38d3d376d1bd178a313",
+    "dependencies": {
+      "TorahInspectorKit": {
+        "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+        "trackedStatus": ""
+      },
+      "swift-asn1": {
+        "head": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "tree": "e160b9a1dc315f9281399f854bcb457f33f14b43",
+        "trackedStatus": ""
+      },
+      "swift-crypto": {
+        "head": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+        "tree": "a7f04f6f742d32ab075c8435ce140c13fc3eab87",
+        "trackedStatus": ""
+      }
+    }
+  },
+  "resolvedSHA256": "a17a6e7e0788759f9b2e3702cd1e9f0aecfc51d60e0827189758fa4303856550",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+}
