@@ -17,6 +17,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var groupingSource: PinkhaCollectedSource?
     @State private var showsComparison = false
     @State private var relatedRetryTask: Task<Void, Never>?
+    @State private var questionTopicRetryTask: Task<Void, Never>?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -127,13 +128,18 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .task { await model.reload() }
             .task(id: model.relatedSelectionIdentity) { await model.reloadRelated() }
+            .task(id: model.questionTopicInput) { await model.reloadQuestionTopics() }
             .onReceive(NotificationCenter.default.publisher(for: .torahInspectorRelatedDocumentsAccessDidChange)) {
                 model.relatedAccessDidChange($0)
+                model.questionTopicsAccessDidChange($0)
             }
             .onDisappear {
                 relatedRetryTask?.cancel()
                 relatedRetryTask = nil
                 model.cancelRelatedLoad()
+                questionTopicRetryTask?.cancel()
+                questionTopicRetryTask = nil
+                model.cancelQuestionTopicLoad()
                 model.cancelPendingSourceDrop()
             }
             .accessibilityIdentifier("pinkha-research-workspace")
@@ -254,8 +260,9 @@ struct PinkhaResearchWorkspaceView: View {
                 }
             }
             .accessibilityIdentifier("pinkha-research-question-kind")
-            if model.filteredQuestions.isEmpty {
-                AnytypeText(model.hasSearchQuery || model.questionKindFilter != nil
+            questionTopicControls
+            if model.filteredQuestions.isEmpty && (model.questionTopicFilter == nil || model.activeQuestionTopics != nil) {
+                AnytypeText(model.hasSearchQuery || model.questionKindFilter != nil || model.questionTopicFilter != nil
                     ? tr("לא נמצאו קושיות מתאימות", "No matching questions")
                     : model.showsResolved ? tr("אין קושיות בלוח", "No questions on this board")
                     : tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
@@ -297,6 +304,66 @@ struct PinkhaResearchWorkspaceView: View {
             }
         } header: {
             AnytypeText(tr("צריך עיון", "Open questions"), style: .caption1Regular)
+        }
+    }
+
+
+    @ViewBuilder
+    private var questionTopicControls: some View {
+        if !model.questions.isEmpty || model.questionTopicFilter != nil {
+            let projection = model.activeQuestionTopics
+            let choices = projection?.choices ?? []
+            Picker(tr("נושא מקושר", "Linked topic"), selection: Binding(
+                get: { model.questionTopicFilter }, set: { model.questionTopicFilter = $0 })) {
+                Text(tr("כל הנושאים", "All topics")).tag(PinkhaResearchQuestionTopics.TopicID?.none)
+                ForEach(choices) { choice in
+                    Text(choice.label(locale: locale) + " · " + choice.id.providerID + " / " + choice.id.canonicalKey)
+                        .tag(Optional(choice.id))
+                }
+                if let selected = model.questionTopicFilter, !choices.contains(where: { $0.id == selected }) {
+                    Text(tr("הנושא שנבחר", "Selected topic") + ": " + selected.canonicalKey)
+                        .tag(Optional(selected))
+                }
+            }
+            .accessibilityIdentifier("pinkha-research-question-topic")
+            AnytypeText(tr("נושאים שכבר מקושרים למסמך, לבלוק או לקטע.",
+                           "Existing topics linked to the document, block or excerpt."), style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+            if model.questionTopicsAreLoading {
+                ProgressView(tr("טוען נושאים מקושרים", "Loading linked topics"))
+                    .accessibilityIdentifier("pinkha-research-question-topics-loading")
+            } else if let projection {
+                if projection.choices.isEmpty {
+                    AnytypeText(projection.unavailableRecordCount == 0
+                        ? tr("אין נושאים מקושרים לקושיות במסמך.", "No topics are linked to questions in this document.")
+                        : tr("אין נושאים זמינים לסינון ברשימה העדכנית.", "No topics are available for filtering in the current list."),
+                        style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+                if projection.unavailableRecordCount > 0 {
+                    AnytypeText(tr("לא ניתן להשתמש בחלק מקשרי הנושאים לסינון.",
+                                   "Some topic associations cannot be used for filtering."), style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-research-question-topics-incomplete")
+                }
+                if let selected = model.questionTopicFilter, !choices.contains(where: { $0.id == selected }) {
+                    AnytypeText(tr("הנושא שנבחר אינו זמין ברשימה העדכנית.",
+                                   "The selected topic is unavailable in the current list."), style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+            } else if !model.isLoading {
+                AnytypeText(tr("לא ניתן לטעון את הנושאים המקושרים.", "Linked topics could not be loaded."),
+                            style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-research-question-topics-unavailable")
+                if let error = model.questionTopicReadError { researchError(error) }
+                Button(tr("טען שוב נושאים", "Reload topics")) {
+                    questionTopicRetryTask?.cancel()
+                    questionTopicRetryTask = Task { await model.reloadQuestionTopics() }
+                }
+                .disabled(model.questionTopicInput == nil)
+                .accessibilityIdentifier("pinkha-research-question-topics-retry")
+            }
         }
     }
 

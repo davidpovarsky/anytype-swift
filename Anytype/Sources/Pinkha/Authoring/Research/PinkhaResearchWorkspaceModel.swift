@@ -6,7 +6,7 @@ import TorahInspectorCore
 @Observable
 @MainActor
 final class PinkhaResearchWorkspaceModel {
-    private enum Failure: Error { case missingNativeOwner }
+    private enum Failure: Error { case missingNativeOwner, missingTopicReader }
     let repository: PinkhaResearchRepository
     let inspectorRepository: TorahInspectorRepository
     let canEdit: () -> Bool
@@ -20,6 +20,7 @@ final class PinkhaResearchWorkspaceModel {
     let openDocument: (TorahRelatedDocument) -> Void
     private let retentionPolicy: ((TorahSourceTransfer) -> Bool)?
     private let nativeOwner: EditorDocumentWriteOwner?
+    private let readQuestionTopics: (@MainActor @Sendable () async throws -> [TorahStoredAssociationRecord])?
 
     private(set) var sources: [PinkhaCollectedSource] = []
     private(set) var questions: [PinkhaOpenQuestion] = []
@@ -31,6 +32,9 @@ final class PinkhaResearchWorkspaceModel {
     var groupFilter = ""
     var showsResolved = false
     var questionKindFilter: PinkhaQuestionKind?
+    var questionTopicFilter: PinkhaResearchQuestionTopics.TopicID?
+    private(set) var questionTopicInput: PinkhaResearchQuestionTopics.Input?
+    private var questionTopicLoad = PinkhaResearchQuestionTopicsLoadState()
     var pendingTransfer: TorahSourceTransfer?
     private var loadGeneration = UUID()
     private var dropGeneration = UUID()
@@ -45,7 +49,8 @@ final class PinkhaResearchWorkspaceModel {
          openQuestion: @escaping (PinkhaOpenQuestion) -> Void,
          openDocument: @escaping (TorahRelatedDocument) -> Void,
          retentionPolicy: ((TorahSourceTransfer) -> Bool)? = nil,
-         nativeOwner: EditorDocumentWriteOwner? = nil) {
+         nativeOwner: EditorDocumentWriteOwner? = nil,
+         readQuestionTopics: (@MainActor @Sendable () async throws -> [TorahStoredAssociationRecord])? = nil) {
         self.repository = repository
         self.inspectorRepository = inspectorRepository
         self.canEdit = { nativeOwner?.isRetired == false && canEdit() }
@@ -59,15 +64,37 @@ final class PinkhaResearchWorkspaceModel {
         self.openDocument = openDocument
         self.retentionPolicy = retentionPolicy
         self.nativeOwner = nativeOwner
+        self.readQuestionTopics = readQuestionTopics
     }
 
     var groups: [String] { Array(Set(sources.map(\.group).filter { !$0.isEmpty })).sorted() }
 
     var hasSearchQuery: Bool { searchText.contains { !$0.isWhitespace } }
     var filteredSources: [PinkhaCollectedSource] { board.sources }
-    var filteredQuestions: [PinkhaOpenQuestion] { board.questions }
+    var filteredQuestions: [PinkhaOpenQuestion] {
+        let visible = board.questions
+        guard let questionTopicFilter else { return visible }
+        guard let projection = activeQuestionTopics else { return [] }
+        return projection.filtering(visible, by: questionTopicFilter)
+    }
     var topicSources: [PinkhaCollectedSource] {
         PinkhaResearchBoardProjection.sources(inTopic: groupFilter, from: sources)
+    }
+
+
+
+    var activeQuestionTopics: PinkhaResearchQuestionTopics? {
+        guard let input = questionTopicInput, questionTopicLoad.input == input,
+              let nativeOwner, (try? nativeOwner.validateOwnership()) != nil else { return nil }
+        return questionTopicLoad.projection
+    }
+
+    var questionTopicsAreLoading: Bool {
+        questionTopicLoad.input == questionTopicInput && questionTopicLoad.isLoading
+    }
+
+    var questionTopicReadError: Error? {
+        questionTopicLoad.input == questionTopicInput ? questionTopicLoad.error : nil
     }
 
     var relatedSelectionIdentity: PinkhaResearchRelatedLoadState.Identity? {
@@ -124,6 +151,8 @@ final class PinkhaResearchWorkspaceModel {
         let generation = UUID()
         loadGeneration = generation
         isLoading = true
+        questionTopicInput = nil
+        questionTopicLoad.discard()
         defer { if loadGeneration == generation { isLoading = false } }
         do {
             let (newSources, newQuestions) = try await readNative { [repository] in
@@ -135,6 +164,11 @@ final class PinkhaResearchWorkspaceModel {
             guard loadGeneration == generation else { return }
             sources = newSources
             questions = newQuestions
+            // Build the exact location input once per accepted native question
+            // snapshot, not on every SwiftUI body or row read in a long document.
+            questionTopicInput = .init(
+                spaceID: repository.spaceID, objectID: repository.objectID,
+                questions: newQuestions, questionSnapshotID: generation)
             if !groupFilter.isEmpty && !sources.contains(where: { $0.group == groupFilter }) {
                 groupFilter = ""
             }
@@ -202,6 +236,43 @@ final class PinkhaResearchWorkspaceModel {
         // This original repository notification is a synchronous lifetime fence;
         // do not defer the clearing into a Task that a late read could overtake.
         relatedLoad.discard(for: relatedSelectionIdentity, error: failure)
+    }
+
+
+    func reloadQuestionTopics() async {
+        // A cancelled older task must not retire a newer presentation request.
+        guard !Task.isCancelled else { return }
+        guard let input = questionTopicInput else {
+            questionTopicLoad.discard()
+            return
+        }
+        let request = questionTopicLoad.begin(input)
+        do {
+            guard let nativeOwner else { throw Failure.missingNativeOwner }
+            guard let readQuestionTopics else { throw Failure.missingTopicReader }
+            try nativeOwner.validateOwnership()
+            let records = try await readNative { try await readQuestionTopics() }
+            try Task.checkCancellation()
+            try nativeOwner.validateOwnership()
+            guard questionTopicInput == request.input else {
+                questionTopicLoad.fail(request, error: nil)
+                return
+            }
+            questionTopicLoad.complete(request, records: records)
+        } catch {
+            questionTopicLoad.fail(request, error: error is CancellationError ? nil : error)
+        }
+    }
+
+    func cancelQuestionTopicLoad() { questionTopicLoad.discard() }
+
+    func questionTopicsAccessDidChange(_ notification: Notification) {
+        guard let sender = notification.object as? TorahInspectorRepository,
+              sender === inspectorRepository else { return }
+        let failure = (notification.userInfo?["reason"] as? String)
+            .flatMap(TorahRelatedDocumentsAccessError.init(rawValue:)) ?? .invalidated
+        // Clear synchronously; a late original read cannot publish across this fence.
+        questionTopicLoad.discard(for: questionTopicInput, error: failure)
     }
 
     func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {

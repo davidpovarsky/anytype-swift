@@ -56,6 +56,8 @@ public enum PinkhaPDFExport {
         let columns: Int
         let header: Bool
         let isEmpty: Bool
+        let tableID: String
+        let cellFrames: [Range<Int>]
     }
 
     private struct TextPage {
@@ -67,13 +69,14 @@ public enum PinkhaPDFExport {
     /// Layout only: every materialized cell uses the same complete-paragraph
     /// CoreText engine as ordinary text. A missing native cell stays missing.
     private final class TableRowLayout {
+        let tableID: String
         let id: String
         let cells: [ParagraphLayout?]
         let isHeader: Bool
         private let padding: CGFloat = 6
 
-        init(id: String, cells: [ParagraphLayout?], isHeader: Bool) {
-            self.id = id; self.cells = cells; self.isHeader = isHeader
+        init(tableID: String, id: String, cells: [ParagraphLayout?], isHeader: Bool) {
+            self.tableID = tableID; self.id = id; self.cells = cells; self.isHeader = isHeader
         }
 
         func height(width: CGFloat) throws -> CGFloat {
@@ -90,12 +93,14 @@ public enum PinkhaPDFExport {
             return ceil(height + padding * 2)
         }
 
-        func frames(in box: CGRect) throws -> [(CTFrame, NSAttributedString)] {
+        func frames(in box: CGRect) throws -> (frames: [(CTFrame, NSAttributedString)], cells: [Range<Int>]) {
             let width = box.width / CGFloat(cells.count)
             var frames: [(CTFrame, NSAttributedString)] = []
+            var cellFrames: [Range<Int>] = []
             for (column, cell) in cells.enumerated() {
                 try Task.checkCancellation()
-                guard let cell else { continue }
+                let start = frames.count
+                guard let cell else { cellFrames.append(start..<start); continue }
                 let inner = CGRect(x: box.minX + CGFloat(column) * width + padding,
                     y: box.minY + padding, width: width - padding * 2, height: box.height - padding * 2)
                 let page = try cell.makePage(from: 0, in: inner)
@@ -103,8 +108,9 @@ public enum PinkhaPDFExport {
                     throw PinkhaDocumentExportError.unsupportedBlock("Native table row \(id) cannot fit its complete cell text in the PDF page.")
                 }
                 frames.append(contentsOf: page.frames)
+                cellFrames.append(start..<frames.count)
             }
-            return frames
+            return (frames, cellFrames)
         }
     }
 
@@ -245,10 +251,15 @@ public enum PinkhaPDFExport {
                     let height = try row.height(width: remaining.width)
                     guard height <= remaining.height else { break }
                     let rowBox = CGRect(x: remaining.minX, y: remaining.minY, width: remaining.width, height: height)
-                    frames.append(contentsOf: try row.frames(in: rowBox))
+                    let start = frames.count
+                    let rendered = try row.frames(in: rowBox)
+                    frames.append(contentsOf: rendered.frames)
                     tableRows.append(.init(box: CGRect(x: rowBox.minX, y: pageHeight - rowBox.maxY,
                         width: rowBox.width, height: rowBox.height), columns: row.cells.count,
-                        header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil }))
+                        header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil },
+                        tableID: row.tableID, cellFrames: rendered.cells.map {
+                            (start + $0.lowerBound)..<(start + $0.upperBound)
+                        }))
                     cursor = NSMaxRange(range)
                     top += height
                     index += 1
@@ -303,6 +314,13 @@ public enum PinkhaPDFExport {
     private struct TaggedRenderers {
         let line: TaggedLineRenderer
         let emptyRow: (TableRowDrawing) throws -> Void
+        let tableRow: ((TableRowDrawing) throws -> [TaggedLineRenderer])?
+
+        init(line: @escaping TaggedLineRenderer,
+             emptyRow: @escaping (TableRowDrawing) throws -> Void,
+             tableRow: ((TableRowDrawing) throws -> [TaggedLineRenderer])? = nil) {
+            self.line = line; self.emptyRow = emptyRow; self.tableRow = tableRow
+        }
     }
 
     private struct Writer {
@@ -527,7 +545,7 @@ public enum PinkhaPDFExport {
                     }
                     cells.append(try ParagraphLayout(cellText, pageHeight: page.height, paragraphSpacing: footnote ? 5 : 8))
                 }
-                let layout = TableRowLayout(id: row.id, cells: cells, isHeader: row.isHeader)
+                let layout = TableRowLayout(tableID: block.id, id: row.id, cells: cells, isHeader: row.isHeader)
                 // This newline is a layout carrier, never passed to CoreText,
                 // painted, copied as source, or emitted as logical ActualText.
                 text.append(NSAttributedString(string: "\n", attributes: [
@@ -683,6 +701,33 @@ public enum PinkhaPDFExport {
                     guard element.addMarkedContentItem(content) == 0,
                           document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
                 }
+                // Keep one native table element across physical pages. Cells
+                // own their original shaped line spans in physical column order.
+                var tables: [String: CGPDFStructureElement] = [:]
+                let tableRow: (TableRowDrawing) throws -> [TaggedLineRenderer] = { row in
+                    let table: CGPDFStructureElement
+                    if let existing = tables[row.tableID] {
+                        table = existing
+                    } else {
+                        table = CGPDFStructureElement(tagType: .table)
+                        guard document.addChild(table) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                        tables[row.tableID] = table
+                    }
+                    let rowElement = CGPDFStructureElement(tagType: .tableRow)
+                    guard table.addChild(rowElement) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                    return try (0..<row.columns).map { _ in
+                        let cell = CGPDFStructureElement(tagType: row.header ? .tableHeaderCell : .tableDataCell)
+                        guard rowElement.addChild(cell) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                        return { line, actual in
+                            let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
+                            guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
+                            CTLineDraw(line, context)
+                            context.endMarkedContentSequence()
+                            guard element.addMarkedContentItem(content) == 0,
+                                  cell.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                        }
+                    }
+                }
                 return TaggedRenderers(line: line, emptyRow: { row in
                     // Empty source cells have no replacement text. Associate
                     // their real vector grid with the original native structure.
@@ -692,7 +737,7 @@ public enum PinkhaPDFExport {
                     context.endMarkedContentSequence()
                     guard element.addMarkedContentItem(content) == 0,
                           document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
-                })
+                }, tableRow: tableRow)
             }
             #endif
             let line: TaggedLineRenderer = { line, actual in
@@ -737,6 +782,38 @@ public enum PinkhaPDFExport {
                 } else {
                     Self.paintTableRow(row, in: context)
                 }
+            }
+            if let tableRow = taggers.tableRow {
+                var index = 0
+                for row in page.tableRows {
+                    guard let start = row.cellFrames.first?.lowerBound,
+                          row.cellFrames.count == row.columns,
+                          start >= index, start <= page.frames.count else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    while index < start {
+                        let (frame, text) = page.frames[index]
+                        try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                        index += 1
+                    }
+                    let cells = try tableRow(row)
+                    for (column, range) in row.cellFrames.enumerated() {
+                        guard range.lowerBound == index, range.upperBound <= page.frames.count else {
+                            throw PinkhaDocumentExportError.exportFailed
+                        }
+                        for frameIndex in range {
+                            let (frame, text) = page.frames[frameIndex]
+                            try draw(frame, text: text, in: context, taggedLine: cells[column])
+                        }
+                        index = range.upperBound
+                    }
+                }
+                while index < page.frames.count {
+                    let (frame, text) = page.frames[index]
+                    try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                    index += 1
+                }
+                return
             }
             for (frame, text) in page.frames {
                 try draw(frame, text: text, in: context, taggedLine: taggers.line)
