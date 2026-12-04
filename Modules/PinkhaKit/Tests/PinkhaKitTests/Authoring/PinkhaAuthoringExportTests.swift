@@ -731,6 +731,97 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         return text
     }
 
+
+    func testPDFKeepsHeadingWithFollowingNativeParagraph() throws {
+        let url = try XCTUnwrap(URL(string: "https://example.org/original-heading"))
+        let firstWord = "ראשיתגוף"
+        let bodyText = firstWord + " " + String(repeating: "תוכן מקורי של פסקה ארוכה בעקבות הכותרת. ", count: 70) + "סיוםגוףמקורי"
+        let cases: [(name: String, style: PinkhaAuthoringBlockStyle, chained: Bool, oversized: Bool)] = [
+            ("heading", .heading(1), false, false),
+            ("title", .title, false, false),
+            ("chain", .heading(1), true, false),
+            ("oversized", .heading(1), false, true)
+        ]
+        for item in cases {
+            let a = try anchor()
+            let marked = try PinkhaSemanticText(text: bodyText)
+                .capturing(a, range: (bodyText as NSString).range(of: firstWord)).after
+            let headingText = "כותרתלבדיקה בְּרָכָה " +
+                (item.oversized ? String(repeating: "כותרת ארוכה מאוד ממשיכה באותו רצף מקורי. ", count: 100) : "") +
+                "סיוםכותרתמקורית"
+            let count = item.oversized ? 0 : 30
+            var blocks = try (0..<count).map { index in
+                try PinkhaAuthoringBlock(id: "fill-\(index)", text: .init(text: "פסקת מילוי לפני הכותרת המקורית."))
+            }
+            blocks.append(try .init(id: "heading", text: .init(text: headingText), style: item.style,
+                                   inlineStyles: [.init(range: (headingText as NSString).range(of: "כותרתלבדיקה"), link: url)]))
+            if item.chained {
+                blocks.append(try .init(id: "subheading", text: .init(text: "כותרתמשנהמקורית"), style: .heading(2)))
+            }
+            blocks.append(.init(id: "body", text: marked))
+            blocks.append(try note(a, text: "הערה מקורית נשארת מקושרת גם אחרי מעבר הכותרת לעמוד הבא."))
+            let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document",
+                title: "", localeIdentifier: "he-IL", blocks: blocks)
+            let original = value.blocks.map(\.text)
+            for legacy in [false, true] {
+                let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+                try saveCheckboxPDF(data, name: "heading-flow-\(item.name)-\(legacy ? "legacy" : "modern")")
+                try PinkhaPDFExport.validateGeneratedStructure(data)
+                let pdf = try XCTUnwrap(PDFDocument(data: data))
+                XCTAssertGreaterThan(pdf.pageCount, 1)
+                XCTAssertLessThan(pdf.pageCount, 12, "Oversized heading groups must keep making progress without empty-page loops.")
+                let heading = try XCTUnwrap(pdf.findString("כותרתלבדיקה", withOptions: []).first)
+                let body = try XCTUnwrap(pdf.findString(firstWord, withOptions: []).first)
+                let headingPage = try XCTUnwrap(heading.pages.first), bodyPage = try XCTUnwrap(body.pages.first)
+                if !item.oversized {
+                    XCTAssertEqual(pdf.index(for: headingPage), pdf.index(for: bodyPage),
+                                   "Keep the complete heading group and the first body line together when they fit on a fresh page.")
+                    XCTAssertEqual(pdf.index(for: headingPage), 1, "The observed bottom-page heading moves to the next original page.")
+                } else {
+                    XCTAssertGreaterThan(pdf.index(for: bodyPage), pdf.index(for: headingPage))
+                }
+                if item.chained {
+                    let subheading = try XCTUnwrap(pdf.findString("כותרתמשנהמקורית", withOptions: []).first?.pages.first)
+                    XCTAssertTrue(subheading === bodyPage, "Consecutive native headings form one keep-with-next group.")
+                }
+                XCTAssertEqual(pdf.findString("סיוםכותרתמקורית", withOptions: []).count, 1)
+                XCTAssertEqual(pdf.findString("סיוםגוףמקורי", withOptions: []).count, 1)
+                var internalLinks: [(PDFPage, PDFAnnotation, PDFDestination)] = []
+                var headingLinks = 0
+                for index in 0..<pdf.pageCount {
+                    let page = try XCTUnwrap(pdf.page(at: index))
+                    for annotation in page.annotations {
+                        if annotation.url == url {
+                            headingLinks += 1
+                            XCTAssertTrue(page === headingPage)
+                            XCTAssertTrue((page.selection(for: annotation.bounds)?.string ?? "").contains("כותרתלבדיקה"))
+                        }
+                        if let destination = annotation.destination {
+                            internalLinks.append((page, annotation, destination))
+                            XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                        }
+                    }
+                }
+                XCTAssertEqual(headingLinks, 1)
+                XCTAssertEqual(internalLinks.count, 2)
+                for (page, annotation, destination) in internalLinks {
+                    let targets = internalLinks.filter {
+                        $0.0 === destination.page && $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
+                    }
+                    XCTAssertEqual(targets.count, 1)
+                    let target = try XCTUnwrap(targets.first)
+                    XCTAssertTrue(target.2.page === page)
+                    XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
+                }
+                let actual = try checkboxActualText(data)
+                XCTAssertTrue(actual.contains(headingText), "Full original heading Unicode survives native pagination and structure tagging.")
+                XCTAssertTrue(actual.contains("סיוםגוףמקורי"))
+                XCTAssertEqual(value.blocks.map(\.text), original)
+                print("PDF_HEADING_FLOW kind=\(item.name) legacy=\(legacy) pages=\(pdf.pageCount) headingPage=\(pdf.index(for: headingPage)) bodyPage=\(pdf.index(for: bodyPage)) links=2+1")
+            }
+        }
+    }
+
     #endif
 
     func testThousandNativeBlocksAndHundredFootnotesRemainOrdered() throws {

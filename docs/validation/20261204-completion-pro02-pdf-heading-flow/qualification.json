@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original native PDF title and heading keep-with-next pagination",
+  "baseCommit": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+  "productSources": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "3d63b411328cc1c55883252c82f05ac730d5e90ed4a5d5093d610bd1312cd5f1",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift": "2d8e2f57c41abe5cc5089dc9c4efc97926c75272276035a31b0f13eb7655ad9b",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift": "5c093c7f27bc6580ccbc9583f45fb5b3ab93d7e5191a0bcc9ea29f2eb6c8e0cc"
+  },
+  "nativeGraph": {
+    "description": "Original retained authoring component package, CoreText/CoreGraphics/PDFKit on Mac; one sequential job. This is not a complete Anytype App build.",
+    "inputCount": 86,
+    "sourceInputsStable": true,
+    "packageSHA256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f",
+    "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer"
+  },
+  "selectedMethod": "PinkhaAuthoringExportTests/testPDFKeepsHeadingWithFollowingNativeParagraph",
+  "rounds": {
+    "heading-flow-r0-baseline-probe": {
+      "receipt": {
+        "startUTC": "2026-12-04T15:13:01.843494+00:00",
+        "endUTC": "2026-12-04T15:14:23.824529+00:00",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaAuthoringExportTests/testPDFKeepsHeadingWithFollowingNativeParagraph"
+        ],
+        "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "exit": 1,
+        "inputsStable": true,
+        "inputCount": 86,
+        "logSHA256": "ad9615b3a1fbf9aee5586fe37c16745de0b0d8ca1944fbc3b397c7344c8a165b"
+      },
+      "receiptSHA256": "22742d3fafd6f452765b80a0de1924183d5028f0178a2c1a5f5251bf0bef9956",
+      "inputsSHA256": "5f3cb7eb8cf76ed386c0c5838a651fb0e85eaf16bcd149f9971642ad27cbc42a",
+      "artifacts": {
+        "artifacts/heading-flow-count-26.pdf": {
+          "sha256": "583ab3069635aceb5abf4cff6a63f725540d62e41613ef1f30866051878b22de",
+          "bytes": 62272
+        },
+        "artifacts/heading-flow-count-27.pdf": {
+          "sha256": "70ebfe70f2d4f2836c9b0b1070ddb6281d9f8a3f59c86f3429b9b40f8571b1af",
+          "bytes": 62486
+        },
+        "artifacts/heading-flow-count-28.pdf": {
+          "sha256": "f81af3ca045fa85aa316d42bf2bef7bd8078375e266e7882f698b654a29af3d2",
+          "bytes": 62727
+        },
+        "artifacts/heading-flow-count-29.pdf": {
+          "sha256": "6b405ba8b7223eee780053f2fc1907e2504289881860387312a74ffff6364ed7",
+          "bytes": 62836
+        },
+        "artifacts/heading-flow-count-30.pdf": {
+          "sha256": "a72edb4df01a8878e23af5af99df47280dcb0ae9291fb047ad597f7e204f6a42",
+          "bytes": 63122
+        },
+        "artifacts/heading-flow-count-31.pdf": {
+          "sha256": "289a99fd52d09661f71566b863239a183506dd508e87792f088ae9a2d8dcca6e",
+          "bytes": 63531
+        },
+        "artifacts/heading-flow-count-32.pdf": {
+          "sha256": "857e88f42901936d8862359fa309239b45b374deac691dbcac7e8ca6462ca94f",
+          "bytes": 63968
+        },
+        "artifacts/heading-flow-count-33.pdf": {
+          "sha256": "3ed60334a0779a182b648d7c5e829a0c26896c531e1f494839d5a3a60fde260f",
+          "bytes": 65242
+        },
+        "artifacts/heading-flow-count-34.pdf": {
+          "sha256": "4efb186c88e7e14de647734e8e28c4414fe1bf2e778e4d468b78ba19bb8a6b03",
+          "bytes": 65846
+        },
+        "artifacts/heading-flow-count-35.pdf": {
+          "sha256": "b819ec01c4055cce5a0e61f15a2dfeaf01923555825bcc0002c4826771d8c75b",
+          "bytes": 66255
+        },
+        "artifacts/heading-flow-count-36.pdf": {
+          "sha256": "c1e8f58c207f5415f1ce2ba931f31e23812acb1b78af25dbdef66d94ee119e6c",
+          "bytes": 66581
+        }
+      }
+    },
+    "heading-flow-r1-bound-baseline": {
+      "receipt": {
+        "startUTC": "2026-12-04T15:21:00.873577+00:00",
+        "endUTC": "2026-12-04T15:21:07.701066+00:00",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaAuthoringExportTests/testPDFKeepsHeadingWithFollowingNativeParagraph"
+        ],
+        "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "exit": 1,
+        "inputsStable": true,
+        "inputCount": 86,
+        "logSHA256": "b250f82c70c84d6f0e6a659b9f2de1b59b7ed640f36c14b7171adbb237d46549"
+      },
+      "receiptSHA256": "de1b3c00889f59f27ab8ba0c1d71e8e331b55cfdca690984a2c10baf97c0617d",
+      "inputsSHA256": "d836f7ba0f6e2c5853887bdf39898b8adf0505072f629e31465252a7306dbf4f",
+      "artifacts": {
+        "artifacts/heading-flow-chain-legacy.pdf": {
+          "sha256": "2aa520a977621b6da78b57482d13e07876a3aaa9b41adad29d0f3dc689e40390",
+          "bytes": 68865
+        },
+        "artifacts/heading-flow-chain-modern.pdf": {
+          "sha256": "74960321b9c53a4cd6776bd3089f82ddfffdac5ab92cf4bdd2070783be35a11d",
+          "bytes": 66713
+        },
+        "artifacts/heading-flow-heading-legacy.pdf": {
+          "sha256": "926d70613f4c732c34d08f0e583cf58c1478710a5b34b4af3cb75031f4b0fe4b",
+          "bytes": 68213
+        },
+        "artifacts/heading-flow-heading-modern.pdf": {
+          "sha256": "3878945cbb2b06dcf09757dd53caa8e0c1014424a50aadbbecfdf2143a2fc9a6",
+          "bytes": 66098
+        },
+        "artifacts/heading-flow-oversized-legacy.pdf": {
+          "sha256": "872b295118ad0bb294515aca2ef061e1305bf87c89dfc13a4f307ffd73980c11",
+          "bytes": 105336
+        },
+        "artifacts/heading-flow-oversized-modern.pdf": {
+          "sha256": "f759775e2f76d032125c1ef473416350afe9101132d53c0aca814370c02a6576",
+          "bytes": 100360
+        },
+        "artifacts/heading-flow-title-legacy.pdf": {
+          "sha256": "57a26bdb63453dd1eb14d00cede5163d08c5d8ae68c269a73c42e6b701878a56",
+          "bytes": 68213
+        },
+        "artifacts/heading-flow-title-modern.pdf": {
+          "sha256": "ecf21c9bbfe26fcaea4e8dc2e95541f7798ecc2ccb5855b85018bed7366cd001",
+          "bytes": 66103
+        }
+      }
+    },
+    "heading-flow-r2-candidate": {
+      "receipt": {
+        "startUTC": "2026-12-04T15:25:37.418186+00:00",
+        "endUTC": "2026-12-04T15:25:46.567514+00:00",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaAuthoringExportTests/testPDFKeepsHeadingWithFollowingNativeParagraph"
+        ],
+        "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "exit": 0,
+        "inputsStable": true,
+        "inputCount": 86,
+        "logSHA256": "017de768020c312b5308bd592a606285e35e859efdb9e82e7616d96b58dbb00c"
+      },
+      "receiptSHA256": "e3a1f8e693a37cfb7f2243e4384cbbf4681b6b968ce67a34e6482452549be4b4",
+      "inputsSHA256": "106f3a46624723482159184e42525481a50683588fe26914df1fd46f8df44a14",
+      "artifacts": {
+        "artifacts/heading-flow-chain-legacy.pdf": {
+          "sha256": "0542727930a81749c9beddc5869638e60020c8532f49db029f8a8db4cef81b1b",
+          "bytes": 70158
+        },
+        "artifacts/heading-flow-chain-modern.pdf": {
+          "sha256": "5296fb24dea073be27b473ad13c0dd99297573eef68508e56568811f54fa2018",
+          "bytes": 67608
+        },
+        "artifacts/heading-flow-heading-legacy.pdf": {
+          "sha256": "51192bcc7e3a3a4cce0f5ae19093bbcc8b524695ba02634987d2b3f0b4a6625a",
+          "bytes": 68150
+        },
+        "artifacts/heading-flow-heading-modern.pdf": {
+          "sha256": "db566eb65c3ad2cbbc5756925c4ad91653939db825333d7ec1eb034834876222",
+          "bytes": 66056
+        },
+        "artifacts/heading-flow-oversized-legacy.pdf": {
+          "sha256": "78815a9fa9aceb039a2ddb0dd84d47ea29942c6a946f8f325b53726af407cdfb",
+          "bytes": 105336
+        },
+        "artifacts/heading-flow-oversized-modern.pdf": {
+          "sha256": "3d7912d5a4cd4d9dbf93ed088f19df4fe8c78fd99d91ef45f13f1b9d3f1d6e0e",
+          "bytes": 100360
+        },
+        "artifacts/heading-flow-title-legacy.pdf": {
+          "sha256": "ae206bba1cc97899ef7b72409eb6f2b0e9679a81dfef1ec5a6cb5721dbca0db6",
+          "bytes": 69410
+        },
+        "artifacts/heading-flow-title-modern.pdf": {
+          "sha256": "13e69c0354ddd2127821b16675a8ce816fd3c4c445df239f2e648fc2d3cd6db8",
+          "bytes": 66889
+        }
+      }
+    }
+  },
+  "changedInputs": {
+    "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": [
+      "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6",
+      "3d63b411328cc1c55883252c82f05ac730d5e90ed4a5d5093d610bd1312cd5f1"
+    ]
+  },
+  "caseOutcomes": [
+    {
+      "kind": "heading",
+      "modernAndLegacy": true,
+      "before": {
+        "pages": 2,
+        "headingPage": 0,
+        "bodyPage": 1
+      },
+      "after": {
+        "pages": 2,
+        "headingPage": 1,
+        "bodyPage": 1
+      }
+    },
+    {
+      "kind": "title",
+      "modernAndLegacy": true,
+      "before": {
+        "pages": 2,
+        "headingPage": 0,
+        "bodyPage": 1
+      },
+      "after": {
+        "pages": 3,
+        "headingPage": 1,
+        "bodyPage": 1
+      }
+    },
+    {
+      "kind": "chain",
+      "modernAndLegacy": true,
+      "before": {
+        "pages": 2,
+        "headingPage": 0,
+        "bodyPage": 1
+      },
+      "after": {
+        "pages": 3,
+        "headingPage": 1,
+        "bodyPage": 1
+      }
+    },
+    {
+      "kind": "oversized",
+      "modernAndLegacy": true,
+      "before": {
+        "pages": 5,
+        "headingPage": 0,
+        "bodyPage": 3
+      },
+      "after": {
+        "pages": 5,
+        "headingPage": 0,
+        "bodyPage": 3
+      }
+    }
+  ],
+  "checks": [
+    "Full heading group and first body line on the same real PDFKit page when they fit a fresh page",
+    "Native long heading progresses across pages without blank-page loop",
+    "One original heading URL and two reciprocal footnote destinations per document",
+    "Original Hebrew and niqqud in ActualText with complete ParentTree/MCID mapping",
+    "Source text unchanged; original glyph rendering and annotation code byte-identical",
+    "Actual baseline page 1 and candidate page 2 raster reviewed at 95 DPI"
+  ],
+  "limits": [
+    "Only the new native component method was selected; accepted suites were not replayed",
+    "Separate original App adapter/UI, iPhone/iPad acceptance, Word UI, SDK and distribution gates remain outside this receipt",
+    "Known mixed Hebrew/Latin/numeric PDFKit continuation copy failure remains open",
+    "Experimental PDF outline navigation is excluded"
+  ]
+}
