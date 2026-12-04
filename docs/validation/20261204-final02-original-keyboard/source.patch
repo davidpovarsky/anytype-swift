@@ -28,7 +28,7 @@
      func didSelectSlashAction(
 --- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift
 +++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift
-@@ -792,30 +792,73 @@
+@@ -792,30 +792,78 @@
              capturedTextInput.trackAcceptedTextTask(task)
              return
          }
@@ -47,6 +47,10 @@
 +        // Freeze the accepted command before any await. A later keystroke or
 +        // selection move must not be overwritten by this command's old range.
 +        let text = NSAttributedString(attributedString: textView.attributedText)
++        // Compare the original native markup, not theme/font-size decoration.
++        // The converter enumerates a dictionary of range sets, so mark order
++        // is not meaningful. Capturing now also freezes semantic-anchor links.
++        let marks = Set(AttributedTextConverter.asMiddleware(attributedText: text).marks.marks)
 +        let selection = textView.selectedRange
 +        let generation = forkGeneration
 +        let capturedAction: CustomTextView.KeyboardAction
@@ -76,7 +80,8 @@
 +                textView.window?.isKeyWindow == true &&
 +                textView.window?.windowScene?.activationState == .foregroundActive &&
 +                textView.markedTextRange == nil && textView.selectedRange == selection &&
-+                textView.attributedText.string.utf8.elementsEqual(text.string.utf8)
++                textView.attributedText.string.utf8.elementsEqual(text.string.utf8) &&
++                Set(AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).marks.marks) == marks
 +            }
 +            guard hasCurrentCommand() else { return }
              try await textEditQueue.drain()
@@ -110,7 +115,7 @@
              viewModel.map { collectionController.reconfigure(items: [.block($0)]) }
          }
      }
-@@ -1164,13 +1207,13 @@
+@@ -1164,13 +1212,13 @@
              lineBreakModel: .byWordWrapping
          )
          

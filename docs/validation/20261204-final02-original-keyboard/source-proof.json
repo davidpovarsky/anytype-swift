@@ -25,8 +25,8 @@
     {
       "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
       "preimageBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
-      "postimageBlob": "9ef05d98c0e743078ee3f79d4c3b9b228094d93f",
-      "postimageSHA256": "c997a4809b1b38ba98e9e240d83b9c9f6fb6b13195716971194c8493e099c7a9",
+      "postimageBlob": "d969b830c989b361be1d0999d155553c02135fa3",
+      "postimageSHA256": "85eccebe8b67d0dc22be199705c686eab46fe00aacada44ea9fdfc3be3928b33",
       "upstreamBlob": "861843b0c1962e37ccd86b2a10cf60ac05e9d001"
     },
     {
@@ -56,6 +56,26 @@
       "sourceFinding": "Both original handlers' didSelectAddMention use Swift grapheme count for NSRange and cursor position; table makeAttributedString has the same count mismatch.",
       "fix": "Use mention.name.utf16.count and replacementText.utf16.count. The existing +2 is retained: original MarkStyleModifier inserts one native attachment and UIKitAnytypeText appends one space.",
       "runtimeBoundary": "The real mention callbacks are changed. The private table makeAttributedString has no callers in this source file; its correction alone is not claimed as a runtime feature."
+    },
+    {
+      "id": "KEY02",
+      "sourceFinding": "Root and RTL independent review identified that the first candidate compared only raw text; a same-string attributed/link/semantic-anchor update could pass and let the earlier attributed Enter overwrite the newer marks.",
+      "fix": "Capture the original AttributedTextConverter native marks as a Set in the delegate turn. Reconvert and compare the current native Mark set at every hasCurrentCommand fence. Native generated Mark equality is reused; set order removes only nondeterministic converter dictionary/range-set enumeration, not a mark. Presentation-only font size, kerning and paragraph decoration remain outside this native-mark predicate.",
+      "sourceDependencies": [
+        {
+          "path": "Anytype/Sources/Models/Documents/Parsers/AttributedTextConverter.swift",
+          "blob": "950f3525b0310234b23edf9e91141ff4ab4a0edf"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_Block.Content.Text.Mark.swift",
+          "blob": "b92189a4ed83b2ffb2c29852ebca5e312c29b6c5"
+        },
+        {
+          "path": "Modules/Services/Sources/Models/MiddlewareString.swift",
+          "blob": "d7a9d7e80eefbff4c2dd49a035d2eabdb361b4c0"
+        }
+      ],
+      "runtimeBoundary": "Same-string link/semantic-anchor/format change during a held original native acknowledgement must refuse the old Enter; presentation-only decoration and legitimate first-fill must remain accepted. These original App runtime cases remain NOT_RUN."
     }
   ],
   "preserved": [
@@ -69,8 +89,11 @@
   "validation": {
     "grammar": {
       "status": "PASS",
-      "files": 4,
-      "receipt": "syntax-receipt.json",
+      "currentFilesCovered": 4,
+      "initialReceipt": "syntax-receipt.json",
+      "initialImplementation": "a3ccb5b93ca57135ff4d837adc205b6ca5b76b26",
+      "changedHandlerReceipt": "markup-syntax-receipt.json",
+      "unchangedFilesNotRerun": 3,
       "scope": "Swift grammar only; no import resolution, typecheck, runtime or App acceptance"
     },
     "nativeUIKitTests": {
@@ -98,7 +121,7 @@
       "fourFileForwardAndInverseByteEquality": true,
       "capturedStructuralFacadeByteEquality": true,
       "capturedFacadeSHA256": "794d5903769aa5ee2e6ca794776cc71010ed39ef4be49a105d0e4843ab85b454",
-      "patchSHA256": "bd78bf3eddb0e419c0496243ce5e46e632aac7db84ab7a6ee9636592f1fdf908",
+      "patchSHA256": "9e98eacf9060e375442805b06d49c452bcf2e765e394f86430f6b39b89423d75",
       "commands": [
         {
           "phase": "forward-check",
@@ -126,5 +149,6 @@
         }
       ]
     }
-  }
+  },
+  "initialImplementationCommit": "a3ccb5b93ca57135ff4d837adc205b6ca5b76b26"
 }

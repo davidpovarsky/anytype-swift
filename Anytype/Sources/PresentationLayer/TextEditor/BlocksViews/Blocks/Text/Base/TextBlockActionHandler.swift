@@ -804,6 +804,10 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // Freeze the accepted command before any await. A later keystroke or
         // selection move must not be overwritten by this command's old range.
         let text = NSAttributedString(attributedString: textView.attributedText)
+        // Compare the original native markup, not theme/font-size decoration.
+        // The converter enumerates a dictionary of range sets, so mark order
+        // is not meaningful. Capturing now also freezes semantic-anchor links.
+        let marks = Set(AttributedTextConverter.asMiddleware(attributedText: text).marks.marks)
         let selection = textView.selectedRange
         let generation = forkGeneration
         let capturedAction: CustomTextView.KeyboardAction
@@ -832,7 +836,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                 textView.window?.isKeyWindow == true &&
                 textView.window?.windowScene?.activationState == .foregroundActive &&
                 textView.markedTextRange == nil && textView.selectedRange == selection &&
-                textView.attributedText.string.utf8.elementsEqual(text.string.utf8)
+                textView.attributedText.string.utf8.elementsEqual(text.string.utf8) &&
+                Set(AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).marks.marks) == marks
             }
             guard hasCurrentCommand() else { return }
             try await textEditQueue.drain()
