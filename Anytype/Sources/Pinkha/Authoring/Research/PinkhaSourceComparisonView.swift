@@ -6,6 +6,8 @@ import TorahInspectorCore
 struct PinkhaSourceComparisonView: View {
     let sources: [PinkhaCollectedSource]
     let openSource: (TorahInspectorSelection) -> Void
+    private let canInsert: () -> Bool
+    private let insertExcerpt: (@MainActor @Sendable (PinkhaSourceComparisonInsertion.Request) async throws -> Void)?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var leftID: UUID?
@@ -21,6 +23,7 @@ struct PinkhaSourceComparisonView: View {
     @State private var choosingPane: ChoosingPane?
     @State private var showsTextDifferences = false
     @State private var differencePresentation = PinkhaSourceComparisonDifferences.Presentation()
+    @State private var insertion = PinkhaSourceComparisonInsertion()
 
     private typealias Differences = PinkhaSourceComparisonDifferences
 
@@ -30,9 +33,13 @@ struct PinkhaSourceComparisonView: View {
     }
 
     init(sources: [PinkhaCollectedSource], repository: TorahInspectorRepository,
-         openSource: @escaping (TorahInspectorSelection) -> Void) {
+         openSource: @escaping (TorahInspectorSelection) -> Void,
+         canInsert: @escaping () -> Bool = { false },
+         insertExcerpt: (@MainActor @Sendable (PinkhaSourceComparisonInsertion.Request) async throws -> Void)? = nil) {
         self.sources = sources
         self.openSource = openSource
+        self.canInsert = canInsert
+        self.insertExcerpt = insertExcerpt
         _leftID = State(initialValue: sources.first?.id)
         _rightID = State(initialValue: sources.dropFirst().first?.id)
         _leftPane = State(initialValue: PinkhaSourceComparisonPane(repository: repository))
@@ -93,6 +100,20 @@ struct PinkhaSourceComparisonView: View {
                     differenceStatus(comparison)
                         .padding(.horizontal).padding(.bottom, 8)
                 }
+                if insertion.isInFlight {
+                    ProgressView(tr("מוסיף את הקטע שנאסף…", "Adding the collected excerpt…"))
+                        .accessibilityIdentifier("pinkha-comparison-inserting")
+                        .padding(.horizontal).padding(.bottom, 8)
+                }
+                if let error = insertion.error {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                        Text(tr("אפשר לסגור ולבדוק את המסמך.", "You can close this view and check the document."))
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    .accessibilityIdentifier("pinkha-comparison-insertion-error")
+                    .padding()
+                }
                 if let navigationError {
                     VStack {
                         Text(PinkhaResearchErrorText.message(navigationError, hebrew: he))
@@ -131,7 +152,13 @@ struct PinkhaSourceComparisonView: View {
             .navigationTitle(tr("השוואת מקורות", "Compare sources"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(tr("סגירה", "Close")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("סגירה", "Close")) {
+                        guard !insertion.isInFlight else { return }
+                        dismiss()
+                    }
+                    .disabled(insertion.isInFlight)
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Toggle(isOn: $synchronizesScroll) { Image(systemName: "link") }
                         .toggleStyle(.button)
@@ -151,6 +178,7 @@ struct PinkhaSourceComparisonView: View {
             .task(id: leftRequestID) { await loadLeft() }
             .task(id: rightRequestID) { await loadRight() }
             .onDisappear {
+                insertion.retire()
                 differencePresentation.invalidate()
                 leftPane.invalidate()
                 rightPane.invalidate()
@@ -174,6 +202,7 @@ struct PinkhaSourceComparisonView: View {
                     selection: pane == .first ? $leftID : $rightID,
                     title: pane == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source"))
             }
+            .interactiveDismissDisabled(insertion.isInFlight)
             .accessibilityIdentifier("pinkha-source-comparison")
         }
     }
@@ -181,6 +210,7 @@ struct PinkhaSourceComparisonView: View {
     private func sourcePicker(source: PinkhaCollectedSource?, pane: ChoosingPane, label: String) -> some View {
         let choice = source.map { PinkhaSourceComparisonChoice(source: $0, locale: locale) }
         return Button {
+            guard !insertion.isInFlight else { return }
             choosingPane = pane
         } label: {
             HStack(alignment: .top, spacing: 8) {
@@ -202,6 +232,7 @@ struct PinkhaSourceComparisonView: View {
             .foregroundStyle(Color.Text.primary)
         }
         .buttonStyle(.plain)
+        .disabled(insertion.isInFlight)
         .accessibilityLabel(label)
         .accessibilityValue(choice.map {
             [$0.referenceTitle, $0.versionTitle ?? tr("שם המהדורה אינו זמין", "Edition title unavailable"),
@@ -288,11 +319,13 @@ struct PinkhaSourceComparisonView: View {
         if let document {
             VStack(alignment: .leading, spacing: 8) {
                 Button {
+                    guard !insertion.isInFlight else { return }
                     open(document: document, pane: state, source: source, segmentRef: visible.wrappedValue)
                 } label: {
                     AnytypeText(he ? document.hebrewRef ?? document.canonicalRef : document.canonicalRef,
                                 style: .uxTitle2Semibold)
                 }
+                .disabled(insertion.isInFlight)
                 .padding(.horizontal)
                 VStack(alignment: .leading, spacing: 2) {
                     if source?.excerpt != nil {
@@ -307,6 +340,10 @@ struct PinkhaSourceComparisonView: View {
                 }
                 .foregroundStyle(Color.Text.secondary)
                 .padding(.horizontal)
+                if let source, (try? source.transferForInsertion()) != nil {
+                    transferControls(document: document, pane: state, source: source, paneID: id)
+                        .padding(.horizontal)
+                }
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(document.segments) { segment in
@@ -328,8 +365,10 @@ struct PinkhaSourceComparisonView: View {
                             .id(segment.id)
                             .contextMenu {
                                 Button(tr("פתיחת קטע", "Open segment")) {
+                                    guard !insertion.isInFlight else { return }
                                     open(document: document, pane: state, source: source, segmentRef: segment.canonicalRef)
                                 }
+                                .disabled(insertion.isInFlight)
                             }
                         }
                     }
@@ -360,6 +399,73 @@ struct PinkhaSourceComparisonView: View {
         } else {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder
+    private func transferControls(document: TorahTextDocument, pane: PinkhaSourceComparisonPane,
+                                  source: PinkhaCollectedSource, paneID: String) -> some View {
+        HStack(spacing: 12) {
+            if let insertExcerpt {
+                Button(tr("הוספת הקטע שנאסף למסמך", "Insert collected excerpt into document"),
+                       systemImage: "text.badge.plus") {
+                    insertCollectedExcerpt(document: document, pane: pane, source: source,
+                                           operation: insertExcerpt)
+                }
+                .disabled(!insertion.canBegin || !canInsert() || pane.isLoading)
+                .accessibilityIdentifier("pinkha-comparison-\(paneID)-insert")
+            }
+            Label(tr("גרירת הקטע שנאסף", "Drag collected excerpt"), systemImage: "hand.draw")
+                .font(.caption)
+                .foregroundStyle(Color.Text.secondary)
+                .onDrag {
+                    guard insertion.canBegin else { return NSItemProvider() }
+                    do {
+                        let current = try transferSource(document: document, pane: pane, source: source)
+                        return try PinkhaSourceComparisonInsertion.Request(source: current).transfer.itemProvider
+                    } catch {
+                        navigationError = error
+                        return NSItemProvider()
+                    }
+                }
+                .accessibilityLabel(tr("גרירת הקטע שנאסף למסמך", "Drag the collected excerpt into a document"))
+                .accessibilityIdentifier("pinkha-comparison-\(paneID)-drag")
+        }
+        .disabled(insertion.isInFlight)
+    }
+
+    private func transferSource(document: TorahTextDocument, pane: PinkhaSourceComparisonPane,
+                                source: PinkhaCollectedSource) throws -> PinkhaCollectedSource {
+        let currentID = pane === leftPane ? leftID : rightID
+        let currentSource = pane === leftPane ? left : right
+        guard let currentSource, currentID == source.id, pane.sourceID == source.id,
+              pane.matches(source), pane.matches(currentSource),
+              pane.document == document, !pane.isLoading else {
+            throw PinkhaResearchError.missingItem
+        }
+        return currentSource
+    }
+
+    private func insertCollectedExcerpt(
+        document: TorahTextDocument, pane: PinkhaSourceComparisonPane, source: PinkhaCollectedSource,
+        operation: @escaping @MainActor @Sendable (PinkhaSourceComparisonInsertion.Request) async throws -> Void
+    ) {
+        guard insertion.canBegin, canInsert() else { return }
+        do {
+            let current = try transferSource(document: document, pane: pane, source: source)
+            let request = try PinkhaSourceComparisonInsertion.Request(source: current)
+            guard insertion.begin(request) else { return }
+            Task { @MainActor in
+                let acknowledged = await insertion.perform(request) { request in
+                    guard canInsert() else { throw PinkhaResearchError.readOnly }
+                    let current = try transferSource(document: document, pane: pane, source: source)
+                    guard request.matches(current) else { throw PinkhaResearchError.missingItem }
+                    try await operation(request)
+                }
+                if acknowledged { dismiss() }
+            }
+        } catch {
+            navigationError = error
         }
     }
 

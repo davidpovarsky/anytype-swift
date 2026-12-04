@@ -315,6 +315,21 @@ final class PinkhaResearchWorkspaceModel {
         }
     }
 
+    /// The comparison submits one frozen original transfer, not a new excerpt.
+    /// Fresh repository input and the unchanged original native receipt both
+    /// have to agree before this throwing acknowledgement reaches the sheet.
+    func insertComparisonExcerpt(_ request: PinkhaSourceComparisonInsertion.Request) async throws {
+        try await save(requiredPermissions: [.editRelationValues]) {
+            let current = try await self.repository.sources().filter { $0.id == request.sourceID }
+            try Task.checkCancellation()
+            guard self.canEdit() else { throw PinkhaResearchError.readOnly }
+            guard current.count == 1, request.matches(current[0]) else {
+                throw PinkhaResearchError.missingItem
+            }
+            try await self.insertSource(request.transfer)
+        }
+    }
+
     /// A modal must await this result, rather than infer success from the shared
     /// error that unrelated reads can replace. Cancellation remains a failure.
     private func save(requiredPermissions: Set<EditorDocumentWritePermission> = [],
