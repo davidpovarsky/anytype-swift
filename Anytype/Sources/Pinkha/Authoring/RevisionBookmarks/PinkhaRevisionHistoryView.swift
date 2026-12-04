@@ -7,9 +7,9 @@ struct PinkhaRevisionHistoryView: View {
     @State private var model: PinkhaNativeRevisionController
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
-    @State private var editionName = ""
-    @State private var namingRevision: String?
-    @State private var showName = false
+    @State private var naming = PinkhaRevisionNamingPresentation()
+    @State private var namingMessage: String?
+    @FocusState private var namingFieldFocused: Bool
     @State private var showRestore = false
     @State private var restorePlan: PinkhaNativeRevisionController.RestorePlan?
     @State private var previewRevision: PinkhaRevisionPreview?
@@ -28,7 +28,7 @@ struct PinkhaRevisionHistoryView: View {
                 if let message { Section { Text(message).foregroundStyle(.secondary) } }
                 Section(title("מהדורות", "Editions")) {
                     Button(title("שמור מהדורה נוכחית", "Name current edition")) {
-                        namingRevision = nil; editionName = ""; showName = true
+                        presentNaming(.current)
                     }
                     .disabled(model.busy)
                     .accessibilityIdentifier("pinkha.history.nameCurrent")
@@ -83,7 +83,7 @@ struct PinkhaRevisionHistoryView: View {
                             Spacer()
                             Menu {
                                 Button(title("תן שם למהדורה", "Name edition")) {
-                                    namingRevision = revision.id; editionName = ""; showName = true
+                                    presentNaming(.revision(revision.id))
                                 }
                                 Button(title("שחזר", "Restore")) { prepareRestore(revision.id) }
                             } label: { Image(systemName: "ellipsis.circle") }
@@ -102,7 +102,12 @@ struct PinkhaRevisionHistoryView: View {
             }
             .navigationTitle(title("מהדורות והיסטוריה", "Editions and history"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(title("סגור", "Close")) {
+                        guard !naming.isSubmitting else { return }
+                        dismiss()
+                    }.disabled(naming.isSubmitting)
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         run { try await model.refresh(preservingSelection: [previous, current]) }
@@ -110,16 +115,7 @@ struct PinkhaRevisionHistoryView: View {
                         .disabled(model.busy)
                 }
             }
-            .alert(title("שם המהדורה", "Edition name"), isPresented: $showName) {
-                TextField(title("שם", "Name"), text: $editionName)
-                Button(title("שמור", "Save")) {
-                    run {
-                        if let namingRevision { try await model.nameEdition(namingRevision, name: editionName) }
-                        else { try await model.nameCurrentEdition(editionName) }
-                    }
-                }
-                Button(title("ביטול", "Cancel"), role: .cancel) {}
-            }
+            .sheet(isPresented: namingIsPresented) { namingForm }
             .confirmationDialog(title("לשחזר את המהדורה?", "Restore this edition?"),
                                 isPresented: $showRestore, titleVisibility: .visible) {
                 Button(title("שמור נקודת חזרה ושחזר", "Keep recovery point and restore"), role: .destructive) {
@@ -146,6 +142,7 @@ struct PinkhaRevisionHistoryView: View {
                 }
             }
         }
+        .interactiveDismissDisabled(naming.isSubmitting)
         .onDisappear { retireComparison() }
         .task {
             guard !model.busy else { return }
@@ -157,6 +154,113 @@ struct PinkhaRevisionHistoryView: View {
                 current = model.versions.first?.id ?? ""
                 previous = model.versions.dropFirst().first?.id ?? ""
             } catch { message = errorMessage(error) }
+        }
+    }
+
+    private var namingIsPresented: Binding<Bool> {
+        Binding(get: { naming.isPresented }, set: { presented in
+            if !presented { _ = naming.dismiss() }
+        })
+    }
+
+    private var namingForm: some View {
+        NavigationStack {
+            Form {
+                Section(title("שם המהדורה", "Edition name")) {
+                    TextField(title("שם", "Name"), text: Binding(
+                        get: { naming.name },
+                        set: { _ = naming.updateName($0) }))
+                        .focused($namingFieldFocused)
+                        .submitLabel(.done)
+                        .onSubmit { submitNaming() }
+                        .disabled(naming.isSubmitting)
+                        .accessibilityIdentifier("pinkha.history.naming.text")
+                    Text(title("עד 120 תווים. השם מתייחס למהדורה בהיסטוריה המקורית.",
+                               "Up to 120 characters. The name refers to a revision in native history."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if let target = naming.target {
+                    Section(title("מהדורה", "Revision")) {
+                        switch target {
+                        case .current:
+                            Text(title("הנוסח הנוכחי שנשמר בהיסטוריה", "Current text saved in native history"))
+                        case .revision(let id):
+                            if let choice = model.comparisonChoices(selectedIDs: [id])
+                                .first(where: { $0.byteID == Data(id.utf8) }) {
+                                revisionLabel(choice)
+                            } else {
+                                Text(id)
+                            }
+                        }
+                    }
+                }
+                if let namingMessage {
+                    Section {
+                        Text(namingMessage).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("pinkha.history.naming.error")
+                        if naming.hasFailedAcknowledgement {
+                            Text(title("השם שהקלדת נשמר כאן. אם השמירה הושלמה לפני התקלה, הוא עשוי כבר להופיע ברשימת המהדורות.",
+                                       "Your entered name is kept here. If saving finished before the error, it may already appear in the editions list."))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                if naming.isSubmitting {
+                    ProgressView(title("שומר את השם…", "Saving name…"))
+                        .accessibilityIdentifier("pinkha.history.naming.saving")
+                }
+            }
+            .navigationTitle(title("שם המהדורה", "Edition name"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(title("ביטול", "Cancel")) { _ = naming.dismiss() }
+                        .disabled(naming.isSubmitting)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(title("שמירה", "Save")) { submitNaming() }
+                        .disabled(!naming.canSubmit || model.busy)
+                        .accessibilityIdentifier("pinkha.history.naming.save")
+                }
+            }
+        }
+        .interactiveDismissDisabled(naming.isSubmitting)
+        .presentationDetents([.medium, .large])
+        .onAppear { if !naming.isSubmitting { namingFieldFocused = true } }
+        .accessibilityIdentifier("pinkha.history.naming")
+    }
+
+    private func presentNaming(_ target: PinkhaRevisionNamingPresentation.Target) {
+        guard !model.busy, naming.present(target) else { return }
+        namingMessage = nil
+    }
+
+    private func submitNaming() {
+        guard !model.busy, let request = naming.begin() else { return }
+        // Capture the exact target and text synchronously before scheduling.
+        model.busy = true
+        message = nil
+        namingMessage = nil
+        namingFieldFocused = false
+        Task { @MainActor in
+            defer { model.busy = false }
+            do {
+                try Task.checkCancellation()
+                switch request.target {
+                case .current:
+                    try await model.nameCurrentEdition(request.name)
+                case .revision(let id):
+                    try await model.nameEdition(id, name: request.name)
+                }
+                // A returned original acknowledgement is not reversed by a
+                // cancellation check after that operation has completed.
+                _ = naming.complete(request)
+            } catch {
+                if naming.fail(request) {
+                    namingMessage = errorMessage(error)
+                    namingFieldFocused = true
+                }
+            }
         }
     }
 

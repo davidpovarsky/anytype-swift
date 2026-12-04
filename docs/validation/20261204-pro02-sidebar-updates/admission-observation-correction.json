@@ -1,0 +1,50 @@
+{
+  "scope": "Admission-observation correction only; no product change or new test result",
+  "diagnosticCommit": "bebb53738e6d8c1211f78abc2f708234fdf161c7",
+  "observedAt": "2026-12-04T20:19:19.127248+00:00",
+  "withdrawnObservation": {
+    "at": "2026-12-04T20:16:13.675989+00:00",
+    "claim": "No compiler/test process observed",
+    "reason": "The macOS ps output truncated the middle comm column to /Applications/Xc when args followed it. The basename classifier therefore missed a persistent swift-build process."
+  },
+  "oldQuery": [
+    "ps",
+    "-axo",
+    "pid=,ppid=,comm=,args="
+  ],
+  "replacementQuery": [
+    "ps",
+    "-axo",
+    "pid=,comm="
+  ],
+  "replacementParsing": "Split the PID from the remaining full command path once; then compare its basename.",
+  "replacementNames": [
+    "xcodebuild",
+    "swift",
+    "swiftc",
+    "swift-frontend",
+    "swift-build",
+    "swift-test",
+    "xctest",
+    "clang",
+    "ld"
+  ],
+  "actualReadback": "The complete command-path query observed a foreign swift-build and swift-frontend. No own compiler was launched from the invalid empty observation.",
+  "retiredRunner": {
+    "sha256": "d1ff932552a14ab782f5b758a7552fc43248bd8987928f41001c8d2c34faed4a",
+    "status": "STAGED_ONLY_NEVER_EXECUTED"
+  },
+  "correctedRunner": {
+    "sha256": "b111bdb122747d67bf6764da0f43ea8f2a9647079c9303a84441912e6d85bbf3",
+    "status": "STAGED_ONLY_NOT_EXECUTED"
+  },
+  "privateDualHostAudit": {
+    "sha256": "14b9d5cef4c445d7eb5d09f95f6f09f7bcee77b1dce976e818d1fa2bd20421eb",
+    "bytes": 2417
+  },
+  "historicalLimit": "Earlier empty process observations from this same middle-column parser are not reliable proof of no competing process. This limitation alone does not establish actual overlap or change the recorded test outputs/source hashes. Prior evidence remains immutable; no accepted test was replayed.",
+  "nativeStatus": "NOT_RUN_RESOURCE",
+  "originalAppFixtureStatus": "NOT_RUN",
+  "productSidebarSHA256": "b391eb66d2aafaaa5f9223f22bace9b61d215de68b753e2be6bd9be2b83483d3",
+  "productChanged": false
+}
