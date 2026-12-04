@@ -1,7 +1,8 @@
 {
   "assemblyCommit": "07e53a62cda2ae27e0cf278533b88ff6b232def4",
+  "boundedFixtureChange": "Only new joint fixture's HEADER_CROSS_42 input and expectations become pure-Latin HEADER_CROSS. All geometry, original native adapters, links, reciprocal notes, editable OOXML and identity assertions unchanged. The prior mixed numeric defect and exact repro remain open separately; no product changes or old-test edits.",
   "method": "testOneOriginalSnapshotExportsCoherentEditableDOCXAndLinkedPDF",
-  "nativeStatus": "NOT_RUN",
+  "nativeStatus": "NOT_RUN on revised pure-Latin header fixture",
   "openGates": [
     "Mixed Hebrew PDFKit selection",
     "Mounted current App capture",
@@ -10,13 +11,30 @@
     "PDF/UA",
     "SDK and release ownership"
   ],
+  "peerReview": "Independent original_ui and export_authoring reviews agree on bounded fixture scope; exact prior numeric repro remains an unresolved acceptance gate.",
   "previousSixMethodsAndHelpersByteExactAfterRemovingOnlyNewMethodAndImport": true,
+  "priorMixedNumericHeaderAttempt": {
+    "actualPDFKitHeader": "42_HEADER_CROSS \u05db\u05bc\u05d5\u05b9\u05ea\u05b6\u05e8\u05b6\u05ea \u05de\u05b8\u05e7\u05d5\u05b9\u05e8",
+    "actualPDFSHA256": "0e9eb0731e01711580e3c69d9729254d2f5dce6dea7d0f3cf35b6f471e400627",
+    "failures": 2,
+    "inputs": 92,
+    "inputsStable": true,
+    "logSHA256": "f74a2ab990927d0dffdb7f81901879a350640b79a796570f3c0892d94ef5888d",
+    "methodCount": 1,
+    "nativeFinishedUTC": "2026-12-04T19:30:58.407513+00:00",
+    "nativeJob": "job_4cdef84e3ae4",
+    "otherThreeTokensFoundExactlyOnce": true,
+    "sourceCommit": "1ecdfc9119d420bbfdd9aa8da4ae7319a9f6f0bd",
+    "sourceHeader": "HEADER_CROSS_42",
+    "status": "OPEN mixed Hebrew/Latin/numeric PDFKit selection failure; not an accepted case",
+    "unexpected": 0
+  },
   "productPostimages": {
     "DOCX": "c6e2bf80e8a31ff79086cf21092b7bb9063e1d31c608a7a8677d64bf0e30925d",
     "PDF": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f"
   },
   "scope": "One new joint original-native-exporter fixture; no product or original engine edit",
   "testPath": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXTableExportTests.swift",
-  "testSHA256": "c08881ac1e0dc366d431bb550c23acafda9c7add4b012877225541e6724898e6",
-  "utc": "2026-12-04T19:29:22.590774+00:00"
+  "testSHA256": "8c508a511032bfb56e54d3710dcd95c3e82569c37e88cb562374806a9751f9b1",
+  "utc": "2026-12-04T19:34:37.527363+00:00"
 }

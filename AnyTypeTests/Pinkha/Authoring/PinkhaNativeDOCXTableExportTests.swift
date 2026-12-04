@@ -273,7 +273,7 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
         let blocks: [PinkhaAuthoringBlock] = [
             try root("first-table", first),
             try cell("heading-he", hebrew, direction: .rightToLeft),
-            try cell("heading-en", "HEADER_CROSS_42", direction: .leftToRight),
+            try cell("heading-en", "HEADER_CROSS", direction: .leftToRight),
             .init(id: "source", text: semantic,
                   inlineStyles: [.init(range: range, styles: [.bold, .underline], link: link)],
                   direction: .leftToRight),
@@ -294,7 +294,7 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
         let pdf = try XCTUnwrap(PDFDocument(data: pdfData))
         XCTAssertGreaterThan(pdf.pageCount, 0)
         var selected: [String: (PDFPage, CGRect)] = [:]
-        for token in ["HEADER_CROSS_42", sourceText, "NEXT_CROSS_42", "FOOTNOTE_CROSS_42"] {
+        for token in ["HEADER_CROSS", sourceText, "NEXT_CROSS_42", "FOOTNOTE_CROSS_42"] {
             let matches = pdf.findString(token, withOptions: [])
             XCTAssertEqual(matches.count, 1, "Original cell and note text must occur exactly once")
             let match = try XCTUnwrap(matches.first)
@@ -304,7 +304,7 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
             XCTAssertFalse(bounds.isNull || bounds.isEmpty)
             selected[token] = (page, bounds)
         }
-        let header = try XCTUnwrap(selected["HEADER_CROSS_42"])
+        let header = try XCTUnwrap(selected["HEADER_CROSS"])
         let source = try XCTUnwrap(selected[sourceText])
         let next = try XCTUnwrap(selected["NEXT_CROSS_42"])
         XCTAssertTrue(header.0 === source.0 && source.0 === next.0)
@@ -349,7 +349,7 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
         XCTAssertEqual(tables.count, 2)
         let firstTable = try XCTUnwrap(tables.first)
         XCTAssertEqual(firstTable.descendants("w:tc").map(\.wordText),
-                       [hebrew, "HEADER_CROSS_42", sourceText, ""])
+                       [hebrew, "HEADER_CROSS", sourceText, ""])
         XCTAssertEqual(tables.last?.wordText, "NEXT_CROSS_42")
         XCTAssertTrue(body.descendants("w:bidiVisual").isEmpty)
         XCTAssertEqual(body.descendants("w:footnoteReference").map { $0.attributes["w:id"] }, ["1"])
