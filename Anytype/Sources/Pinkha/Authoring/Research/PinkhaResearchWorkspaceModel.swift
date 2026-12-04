@@ -203,6 +203,7 @@ final class PinkhaResearchWorkspaceModel {
                 && stored.text.utf8.elementsEqual(transfer.text.utf8)
                 && Data((stored.versionTitle ?? "").utf8) == Data((transfer.versionTitle ?? "").utf8)
                 && Data((stored.license ?? "").utf8) == Data((transfer.license ?? "").utf8)
+                && stored.sourceContext == transfer.sourceContext
         }
     }
 

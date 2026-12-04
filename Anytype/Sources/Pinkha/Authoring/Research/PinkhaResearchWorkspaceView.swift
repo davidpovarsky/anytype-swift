@@ -178,8 +178,8 @@ struct PinkhaResearchWorkspaceView: View {
             .padding(.vertical, 4)
         }
         .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
-        if let excerpt = source.excerpt {
-            row.onDrag { excerpt.itemProvider }
+        if let transfer = try? source.transferForInsertion() {
+            row.onDrag { transfer.itemProvider }
         } else {
             row
         }
