@@ -93,6 +93,23 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         return request
     }
 
+    var backlinksProperty: Property.Object? {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              let context = try? makeSearchContext(), context.document === document else { return nil }
+        return try? PinkhaNativeBacklinks.property(in: context)
+    }
+
+    func prepareBacklinks(propertyID: String) throws -> PinkhaNativeBacklinks.Request {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext else {
+            throw PinkhaNativeBacklinks.Failure.unavailable
+        }
+        let context = try makeSearchContext()
+        guard context.document === document else { throw PinkhaNativeBacklinks.Failure.unavailable }
+        let request = try PinkhaNativeBacklinks.Request(propertyID: propertyID, context: context)
+        error = nil
+        return request
+    }
+
     func updateDocumentSearchQuery(_ query: String) {
         guard searchState.updateQuery(query) else { return }
         searchTask?.cancel(); searchTask = nil
@@ -349,14 +366,17 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openTools: (() -> Void)?
     var close: (() -> Void)?
     var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
+    var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
+         openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
         self.close = close
         self.openAssociation = openAssociation
+        self.openBacklinks = openBacklinks
         self.library = library()
     }
 
@@ -697,6 +717,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var links: some View {
+        VStack(spacing: 0) {
+            backlinksEntry
+            inDocumentLinks
+        }
+    }
+
+    private var inDocumentLinks: some View {
         let items = model.links.map { item in
             PinkhaSidebarNavigationItem(id: item.id, label: linkAccessibilityLabel(item))
         }
@@ -752,6 +779,43 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 proxy.scrollTo($0, anchor: .center)
             }
         }
+    }
+
+    @ViewBuilder
+    private var backlinksEntry: some View {
+        if let openBacklinks, let property = model.backlinksProperty {
+            Button {
+                do { openBacklinks(try model.prepareBacklinks(propertyID: property.id)) }
+                catch { model.reportNavigationFailure(error) }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "arrow.uturn.backward").frame(width: 24).accessibilityHidden(true)
+                    AnytypeText(Property.Object.Links.backlinks.title(with: property.selectedObjects.count),
+                        style: .previewTitle2Medium)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.forward").accessibilityHidden(true)
+                }
+                .foregroundStyle(Color.Text.primary)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(text("פתיחת רשימת הקישורים החוזרים במאפייני המסמך", "Open backlinks in document properties"))
+            .accessibilityIdentifier("pinkha.authoring.backlinks.open")
+        } else {
+            Text(text("קישורים חוזרים אינם זמינים במאפייני המסמך הפתוח.",
+                      "Backlinks are unavailable in the open document’s properties."))
+                .font(.caption)
+                .foregroundStyle(Color.Text.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .accessibilityIdentifier("pinkha.authoring.backlinks.unavailable")
+        }
+        Divider()
     }
 
     private func linkTitle(_ item: PinkhaNativeSidebarItems.LinkItem) -> String {
