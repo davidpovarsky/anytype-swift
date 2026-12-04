@@ -48,7 +48,7 @@ func NewText(
 		eventSender:    eventSender,
 	}
 
-	t.AddHook(t.flushSetTextState, smartblock.HookOnNewState, smartblock.HookOnClose, smartblock.HookOnBlockClose)
+	smartblock.RegisterOriginalPageTextHook(sb, objectStore, t, t.flushSetTextState, func() bool { return t.lastSetTextState == nil })
 	return t
 }
 

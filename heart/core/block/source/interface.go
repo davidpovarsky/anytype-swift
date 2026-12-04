@@ -106,6 +106,9 @@ type PushChangeParams struct {
 	// the creation apply fills it; attribution later widens the fill sites
 	// with zero wire change.
 	IntegrationName string
+	// ManagedTableIntent is per-apply data from the private original-owner path.
+	// It is never persisted on State or inferred for later snapshots.
+	ManagedTableIntent *pb.ManagedTableIntent
 }
 
 type IDsLister interface {

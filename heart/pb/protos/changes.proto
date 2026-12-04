@@ -29,6 +29,9 @@ message Change {
     // at key issuance (domain.MaxIntegrationNameLen). Empty for changes
     // not authored through an API key.
     string integrationName = 10;
+    // Private managed operation identity on this change only. Nil preserves the
+    // original wire. It is not a min-reader version or a write admission.
+    ManagedTableIntent managedTableIntent = 11;
 
     message Snapshot {
         // logId -> lastChangeId
@@ -199,6 +202,25 @@ message ChangeNoSnapshot {
     // integrationName mirrors Change.integrationName (the two messages share
     // wire numbers by design; 1/2/5 are historical — do not reuse).
     string integrationName = 10;
+    // Private managed operation identity on this change only. Nil preserves the
+    // original wire. It is not a min-reader version or a write admission.
+    ManagedTableIntent managedTableIntent = 11;
+}
+
+// Immutable operation identity bound inside the original signed Change.
+// Only a privately admitted single Apply may supply it; ordinary changes and
+// later unrelated snapshots carry no intent. IntegrationName remains independent.
+message ManagedTableIntent {
+    string contract = 1;
+    string operationId = 2;
+    bytes requestSha256 = 3;
+    string accountId = 4;
+    string spaceId = 5;
+    string objectId = 6;
+    string rootId = 7;
+    repeated string expectedHeadIds = 8;
+    string tableId = 9;
+    bytes operationBytes = 10;
 }
 
 message StoreChange {

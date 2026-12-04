@@ -55,8 +55,7 @@ func NewDataview(sb smartblock.SmartBlock, objectStore spaceindex.Store) Datavie
 		SmartBlock:  sb,
 		objectStore: objectStore,
 	}
-	sb.AddHook(dv.checkDVBlocks, smartblock.HookBeforeApply)
-	sb.AddHook(dv.injectActiveViews, smartblock.HookBeforeApply)
+	smartblock.RegisterOriginalPageDataviewHooks(sb, objectStore, dv, dv.checkDVBlocks, dv.injectActiveViews)
 	return dv
 }
 

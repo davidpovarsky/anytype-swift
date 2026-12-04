@@ -275,6 +275,9 @@ type smartBlock struct {
 
 	hooks     map[Hook][]HookCallback
 	hooksOnce map[string]struct{}
+	managedPageDataview *managedPageDataviewHooks
+	managedPageRowHeader *managedPageRowHeaderCommand
+	managedPageText *managedPageTextHook
 
 	recordsSub      database.Subscription
 	closeRecordsSub func()
@@ -753,6 +756,16 @@ func (sb *smartBlock) EnabledRelationAsDependentObjects() {
 }
 
 func (sb *smartBlock) Apply(s *state.State, flags ...ApplyFlag) (err error) {
+	return sb.applyWithManagedTableIntent(s, nil, nil, flags...)
+}
+
+// All ordinary Apply behavior remains in this one original body. A non-nil
+// intent is reachable only through the private consumed-once handoff.
+func (sb *smartBlock) applyWithManagedTableIntent(s *state.State, managedIntent *pb.ManagedTableIntent, managedEffect *state.ManagedTableRowHeaderEffect, flags ...ApplyFlag) (err error) {
+	if managedIntent != nil || managedEffect != nil {
+		if managedIntent == nil || managedEffect == nil || len(flags) != 0 { return errManagedTableApply }
+		if err = sb.requireManagedPageProviders(); err != nil { return err }
+	}
 	if sb.IsDeleted() {
 		return domain.ErrObjectIsDeleted
 	}
@@ -821,6 +834,7 @@ func (sb *smartBlock) Apply(s *state.State, flags ...ApplyFlag) (err error) {
 
 	if hooks {
 		if err = sb.execHooks(HookBeforeApply, ApplyInfo{State: s}); err != nil {
+			if managedIntent != nil { return err }
 			return nil
 		}
 	}
@@ -870,7 +884,15 @@ func (sb *smartBlock) Apply(s *state.State, flags ...ApplyFlag) (err error) {
 		migrationVersionUpdated = s.MigrationVersion() != parent.MigrationVersion()
 	}
 
-	msgs, act, err := state.ApplyState(sb.SpaceID(), s, sb.enableLayouts)
+	var msgs []simple.EventMessage
+	var act undo.Action
+	if managedEffect == nil {
+		msgs, act, err = state.ApplyState(sb.SpaceID(), s, sb.enableLayouts)
+	} else {
+		if err = sb.requireManagedDerivedDetails(s); err != nil { return err }
+		if err = managedEffect.PrepareOriginalApply(s); err != nil { return err }
+		msgs, act, err = state.ApplyManagedTableRowHeaderState(sb.SpaceID(), s, sb.enableLayouts, managedEffect)
+	}
 	if err != nil {
 		return
 	}
@@ -937,13 +959,14 @@ func (sb *smartBlock) Apply(s *state.State, flags ...ApplyFlag) (err error) {
 			}
 		}
 		pushChangeParams := source.PushChangeParams{
-			Time:              lastModified,
-			State:             st,
-			Changes:           changes,
-			FileChangedHashes: getChangedFileHashes(s, fileDetailsKeysFiltered, act),
-			DoSnapshot:        doSnapshot,
-			ChangeType:        changeType,
-			IntegrationName:   integrationName,
+			Time:               lastModified,
+			State:              st,
+			Changes:            changes,
+			FileChangedHashes:  getChangedFileHashes(s, fileDetailsKeysFiltered, act),
+			DoSnapshot:         doSnapshot,
+			ChangeType:         changeType,
+			IntegrationName:    integrationName,
+			ManagedTableIntent: managedIntent,
 		}
 		changeId, err = sb.source.PushChange(pushChangeParams)
 		// For read-only mode

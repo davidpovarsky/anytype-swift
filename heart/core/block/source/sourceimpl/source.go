@@ -136,12 +136,13 @@ func unmarshalChangeMode(treeChange *objecttree.Change, data []byte, needSnapsho
 	} else {
 		noSnapshotChange := change.(*pb.ChangeNoSnapshot)
 		result := &pb.Change{
-			Content:         noSnapshotChange.Content,
-			FileKeys:        noSnapshotChange.FileKeys,
-			Timestamp:       noSnapshotChange.Timestamp,
-			Version:         noSnapshotChange.Version,
-			ChangeType:      noSnapshotChange.ChangeType,
-			IntegrationName: noSnapshotChange.IntegrationName,
+			Content:            noSnapshotChange.Content,
+			FileKeys:           noSnapshotChange.FileKeys,
+			Timestamp:          noSnapshotChange.Timestamp,
+			Version:            noSnapshotChange.Version,
+			ChangeType:         noSnapshotChange.ChangeType,
+			IntegrationName:    noSnapshotChange.IntegrationName,
+			ManagedTableIntent: noSnapshotChange.ManagedTableIntent,
 		}
 		if strict {
 			if err = validateStrictStateChange(result); err != nil {
@@ -475,10 +476,11 @@ func (s *treeSource) PushChange(params source.PushChangeParams) (id string, err 
 
 func (s *treeSource) buildChange(params source.PushChangeParams) (c *pb.Change) {
 	c = &pb.Change{
-		Timestamp:       params.Time.Unix(),
-		Version:         params.State.MigrationVersion(),
-		ChangeType:      params.ChangeType.Raw(),
-		IntegrationName: params.IntegrationName,
+		Timestamp:          params.Time.Unix(),
+		Version:            params.State.MigrationVersion(),
+		ChangeType:         params.ChangeType.Raw(),
+		IntegrationName:    params.IntegrationName,
+		ManagedTableIntent: params.ManagedTableIntent,
 	}
 	if params.DoSnapshot || s.needSnapshot() || len(params.Changes) == 0 {
 		c.Snapshot = &pb.ChangeSnapshot{

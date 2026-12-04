@@ -66,6 +66,7 @@ func NewEditor(sb smartblock.SmartBlock) TableEditor {
 	}
 	if sb != nil {
 		sb.AddHook(t.cleanupTables, smartblock.HookOnBlockClose)
+		smartblock.RegisterOriginalPageRowHeader(sb, &t, t.RowSetHeader)
 	}
 	return &t
 }

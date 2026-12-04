@@ -607,6 +607,16 @@ func ApplyStateFastOne(spaceId string, s *State) (msgs []simple.EventMessage, ac
 }
 
 func (s *State) apply(spaceId string, fast, one, withLayouts bool) (msgs []simple.EventMessage, action undo.Action, err error) {
+	return s.applyWithManagedTableEffect(spaceId, fast, one, withLayouts, nil)
+}
+
+func (s *State) applyWithManagedTableEffect(spaceId string, fast, one, withLayouts bool, managed *ManagedTableRowHeaderEffect) (msgs []simple.EventMessage, action undo.Action, err error) {
+	if managed != nil {
+		if fast || one || !managed.prepared || !managed.consumed {
+			return nil, undo.Action{}, ErrManagedTableEffect
+		}
+		if err = managed.requireCandidate(s, false); err != nil { return }
+	}
 	if s.parent != nil && (s.parent.parent != nil || fast) {
 		s.intermediateApply()
 		if one {
@@ -623,6 +633,9 @@ func (s *State) apply(spaceId string, fast, one, withLayouts bool) (msgs []simpl
 			return
 		}
 	}
+	if managed != nil {
+		if err = managed.requireCandidate(s, false); err != nil { return }
+	}
 	var (
 		inUse          = make(map[string]struct{})
 		affectedIds    = make([]string, 0, len(s.blocks))
@@ -631,7 +644,9 @@ func (s *State) apply(spaceId string, fast, one, withLayouts bool) (msgs []simpl
 	)
 
 	if s.parent != nil {
-		s.parent.uniqueKeyInternal = s.uniqueKeyInternal
+		if managed == nil {
+			s.parent.uniqueKeyInternal = s.uniqueKeyInternal
+		}
 
 		// apply snippet
 		if s.Snippet() != s.parent.Snippet() {
@@ -698,7 +713,13 @@ func (s *State) apply(spaceId string, fast, one, withLayouts bool) (msgs []simpl
 					db.DetailsInit(s)
 				}
 			}
-			diff, err := orig.Diff(spaceId, b)
+			var diff []simple.EventMessage
+			var err error
+			if managed == nil {
+				diff, err = orig.Diff(spaceId, b)
+			} else {
+				diff, err = managed.comparisonDiff(spaceId, orig, b)
+			}
 			if err != nil {
 				return nil, undo.Action{}, err
 			}
@@ -775,6 +796,12 @@ func (s *State) apply(spaceId string, fast, one, withLayouts bool) (msgs []simpl
 
 	// generate changes
 	s.fillChanges(msgs)
+	if managed != nil {
+		if err = managed.beforeMerge(s, msgs); err != nil { return nil, undo.Action{}, err }
+		// This is the first write to the original parent in the managed path.
+		// The ordinary path retains its original earlier assignment.
+		s.parent.uniqueKeyInternal = s.uniqueKeyInternal
+	}
 
 	// apply to parent
 	if s.parent != nil {
