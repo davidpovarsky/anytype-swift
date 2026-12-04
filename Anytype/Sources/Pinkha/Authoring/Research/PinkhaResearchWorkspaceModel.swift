@@ -181,8 +181,9 @@ final class PinkhaResearchWorkspaceModel {
         }
     }
 
-    func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool) async {
-        await mutate(requiredPermissions: [.editRelationValues]) {
+    /// Modal callers receive the original durable acknowledgement or the actual failure.
+    func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool) async throws {
+        try await save(requiredPermissions: [.editRelationValues]) {
             guard !permitsExcerptRetention || self.canRetainExcerpt(transfer) else {
                 throw PinkhaResearchError.excerptRetentionNotAllowed
             }
@@ -239,8 +240,8 @@ final class PinkhaResearchWorkspaceModel {
         await mutate { try await self.repository.moveSource(id: source.id, to: destination) }
     }
 
-    func setGroup(_ group: String, for source: PinkhaCollectedSource) async {
-        await mutate { try await self.repository.groupSource(id: source.id, group: group) }
+    func saveGroup(_ group: String, for source: PinkhaCollectedSource) async throws {
+        try await save { try await self.repository.groupSource(id: source.id, group: group) }
     }
 
     func toggle(_ question: PinkhaOpenQuestion) async {
@@ -253,15 +254,10 @@ final class PinkhaResearchWorkspaceModel {
 
     /// Returns only after durable native acknowledgement, so the sheet retains failed drafts.
     func saveQuestion(_ submitted: PinkhaOpenQuestion, expected: PinkhaOpenQuestion?) async throws {
-        guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
-        isSaving = true
-        defer { isSaving = false }
-        guard let nativeOwner else { throw Failure.missingNativeOwner }
-        try await nativeOwner.performMutation(contextId: repository.objectID) { @MainActor [repository] in
+        try await save { @MainActor [repository] in
             if let expected { try await repository.updateQuestion(submitted, expected: expected) }
             else { try await repository.addQuestion(submitted) }
         }
-        await reload()
     }
 
     func quote(_ source: PinkhaCollectedSource) async {
@@ -271,16 +267,23 @@ final class PinkhaResearchWorkspaceModel {
         }
     }
 
-    private func mutate(requiredPermissions: Set<EditorDocumentWritePermission> = [],
-                        _ operation: @escaping @MainActor @Sendable () async throws -> Void) async {
-        guard canEdit(), !isSaving else { error = PinkhaResearchError.readOnly; return }
+    /// A modal must await this result, rather than infer success from the shared
+    /// error that unrelated reads can replace. Cancellation remains a failure.
+    private func save(requiredPermissions: Set<EditorDocumentWritePermission> = [],
+                      _ operation: @escaping @MainActor @Sendable () async throws -> Void) async throws {
+        guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
         isSaving = true
         defer { isSaving = false }
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try await nativeOwner.performMutation(contextId: repository.objectID,
+            requiredPermissions: requiredPermissions, operation: operation)
+        await reload()
+    }
+
+    private func mutate(requiredPermissions: Set<EditorDocumentWritePermission> = [],
+                        _ operation: @escaping @MainActor @Sendable () async throws -> Void) async {
         do {
-            guard let nativeOwner else { throw Failure.missingNativeOwner }
-            try await nativeOwner.performMutation(contextId: repository.objectID,
-                requiredPermissions: requiredPermissions, operation: operation)
-            await reload()
+            try await save(requiredPermissions: requiredPermissions, operation)
         } catch is CancellationError {
         } catch {
             self.error = error
