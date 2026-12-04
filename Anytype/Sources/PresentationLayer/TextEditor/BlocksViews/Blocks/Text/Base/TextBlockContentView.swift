@@ -5,7 +5,7 @@ import AnytypeCore
 import PinkhaKit
 
 
-final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, FirstResponder {
+final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, FirstResponder, PinkhaNativeFootnoteDisplayConsumerV1 {
     var isFirstResponderValueChangeHandler: ((Bool) -> Void)?
     
     // MARK: - DynamicHeightView
@@ -15,6 +15,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     private let contentView = UIView()
     private let textContainerView = PinkhaTextBlockContentContainer()
     private(set) lazy var textView = CustomTextView()
+    private lazy var pinkhaFootnoteDisplay = PinkhaTextBlockFootnoteDisplay(input: textView.textView)
     private(set) lazy var createEmptyBlockButton = EmptyToggleButtonBuilder.create { [weak self] in
         self?.actions?.createEmptyBlock()
     }
@@ -55,6 +56,10 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     /// Read-only identity of the native text component, including nested table cells.
     /// MiniApps must not infer this from the outer collection view's table block.
     var pinkhaMiniAppsBlockID: String? { configuredBlockId }
+
+    func bindPinkhaFootnoteDisplayV1(_ feed: PinkhaNativeFootnoteDisplayFeed?) {
+        pinkhaFootnoteDisplay.bind(feed)
+    }
 
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
     private var pinkhaSemanticPendingChanges: (@MainActor () -> Bool)?
@@ -97,6 +102,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
 
     override func willMove(toWindow newWindow: UIWindow?) {
         if window != nil, window !== newWindow {
+            pinkhaFootnoteDisplay.suspend()
             keyboardInputLifetimeId = UUID()
             cancelPendingFocus()
         }
@@ -106,6 +112,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     override func didMoveToWindow() {
         super.didMoveToWindow()
         guard window != nil else { return }
+        pinkhaFootnoteDisplay.resume()
         PinkhaTextDirectionUIKitAdapter.refreshAfterAttachment(in: textView.textView)
         observeFocusReadiness()
         schedulePendingFocus()
@@ -383,6 +390,9 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
         }
         configuredBlockId = configuration.blockId
         configuredInputOwnerIdentity = configuration.inputOwnerIdentity
+        pinkhaFootnoteDisplay.configure(context: configuration.pinkhaFootnoteContext,
+            blockID: configuration.blockId, inputOwner: configuration.inputOwnerIdentity,
+            hasPendingLocalChanges: configuration.hasPendingLocalTextChanges)
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         pinkhaSemanticPendingChanges = configuration.hasPendingLocalTextChanges
 #endif

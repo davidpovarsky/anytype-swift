@@ -6,6 +6,8 @@ import AnytypeCore
 /// We can use this for drawing custom attributed key, color or other text styles.
 /// - Note: `foregroundColor` from `NSAttributedString.Key` applied as secondary color.
 final class TextBlockLayoutManager: NSLayoutManager {
+    /// Optional display-only adornments supplied by the currently bound native row.
+    var pinkhaDrawFootnoteOrdinals: ((NSRange, CGPoint) -> Void)?
     /// Main color.
     ///
     /// Custom color that applyed before `foregroundColor`and `thirdColor`
@@ -52,6 +54,7 @@ final class TextBlockLayoutManager: NSLayoutManager {
         )
         
         super.drawGlyphs(forGlyphRange: glyphsToShow, at: origin)
+        pinkhaDrawFootnoteOrdinals?(glyphsToShow, origin)
     }
     
     private func drawUnderline(

@@ -1,0 +1,111 @@
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift
+@@ -208,6 +208,7 @@
+             ),
+             alignment: blockAlignment(blockText: content, info: info).asNSTextAlignment,
+             pinkhaWritingContext: pinkhaWritingContext,
++            pinkhaFootnoteContext: .init(spaceID: document.spaceId, objectID: document.objectId),
+             isCheckable: isCheckable,
+             isToggled: info.isToggled,
+             isChecked: content.checked,
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift
+@@ -51,6 +51,7 @@
+     private let focusContextIdentity: ObjectIdentifier?
+     var alignment: NSTextAlignment
+     var pinkhaWritingContext: PinkhaTextBlockWritingContext?
++    var pinkhaFootnoteContext: PinkhaTextBlockFootnoteContext?
+     @EquatableNoop var textContainerInsets: UIEdgeInsets
+     @EquatableNoop var placeholderAttributes: [NSAttributedString.Key: Any]
+     @EquatableNoop var typingAttributes: (Int) -> [NSAttributedString.Key: Any]
+@@ -68,6 +69,7 @@
+         textContainerInsets: UIEdgeInsets,
+         alignment: NSTextAlignment,
+         pinkhaWritingContext: PinkhaTextBlockWritingContext? = nil,
++        pinkhaFootnoteContext: PinkhaTextBlockFootnoteContext? = nil,
+         isCheckable: Bool,
+         isToggled: Bool,
+         isChecked: Bool,
+@@ -94,6 +96,7 @@
+         self.textContainerInsets = textContainerInsets
+         self.alignment = alignment
+         self.pinkhaWritingContext = pinkhaWritingContext
++        self.pinkhaFootnoteContext = pinkhaFootnoteContext
+         self.isCheckable = isCheckable
+         self.isToggled = isToggled
+         self.isChecked = isChecked
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
+@@ -5,7 +5,7 @@
+ import PinkhaKit
+ 
+ 
+-final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, FirstResponder {
++final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, FirstResponder, PinkhaNativeFootnoteDisplayConsumerV1 {
+     var isFirstResponderValueChangeHandler: ((Bool) -> Void)?
+     
+     // MARK: - DynamicHeightView
+@@ -15,6 +15,7 @@
+     private let contentView = UIView()
+     private let textContainerView = PinkhaTextBlockContentContainer()
+     private(set) lazy var textView = CustomTextView()
++    private lazy var pinkhaFootnoteDisplay = PinkhaTextBlockFootnoteDisplay(input: textView.textView)
+     private(set) lazy var createEmptyBlockButton = EmptyToggleButtonBuilder.create { [weak self] in
+         self?.actions?.createEmptyBlock()
+     }
+@@ -56,6 +57,10 @@
+     /// MiniApps must not infer this from the outer collection view's table block.
+     var pinkhaMiniAppsBlockID: String? { configuredBlockId }
+ 
++    func bindPinkhaFootnoteDisplayV1(_ feed: PinkhaNativeFootnoteDisplayFeed?) {
++        pinkhaFootnoteDisplay.bind(feed)
++    }
++
+ #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+     private var pinkhaSemanticPendingChanges: (@MainActor () -> Bool)?
+     var pinkhaSemanticAnchorContext: (blockID: String, owner: ObjectIdentifier)? {
+@@ -97,6 +102,7 @@
+ 
+     override func willMove(toWindow newWindow: UIWindow?) {
+         if window != nil, window !== newWindow {
++            pinkhaFootnoteDisplay.suspend()
+             keyboardInputLifetimeId = UUID()
+             cancelPendingFocus()
+         }
+@@ -106,6 +112,7 @@
+     override func didMoveToWindow() {
+         super.didMoveToWindow()
+         guard window != nil else { return }
++        pinkhaFootnoteDisplay.resume()
+         PinkhaTextDirectionUIKitAdapter.refreshAfterAttachment(in: textView.textView)
+         observeFocusReadiness()
+         schedulePendingFocus()
+@@ -383,6 +390,9 @@
+         }
+         configuredBlockId = configuration.blockId
+         configuredInputOwnerIdentity = configuration.inputOwnerIdentity
++        pinkhaFootnoteDisplay.configure(context: configuration.pinkhaFootnoteContext,
++            blockID: configuration.blockId, inputOwner: configuration.inputOwnerIdentity,
++            hasPendingLocalChanges: configuration.hasPendingLocalTextChanges)
+ #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+         pinkhaSemanticPendingChanges = configuration.hasPendingLocalTextChanges
+ #endif
+--- a/Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift
++++ b/Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift
+@@ -6,6 +6,8 @@
+ /// We can use this for drawing custom attributed key, color or other text styles.
+ /// - Note: `foregroundColor` from `NSAttributedString.Key` applied as secondary color.
+ final class TextBlockLayoutManager: NSLayoutManager {
++    /// Optional display-only adornments supplied by the currently bound native row.
++    var pinkhaDrawFootnoteOrdinals: ((NSRange, CGPoint) -> Void)?
+     /// Main color.
+     ///
+     /// Custom color that applyed before `foregroundColor`and `thirdColor`
+@@ -52,6 +54,7 @@
+         )
+         
+         super.drawGlyphs(forGlyphRange: glyphsToShow, at: origin)
++        pinkhaDrawFootnoteOrdinals?(glyphsToShow, origin)
+     }
+     
+     private func drawUnderline(

@@ -208,6 +208,7 @@ final class TextBlockViewModel: BlockViewModelProtocol {
             ),
             alignment: blockAlignment(blockText: content, info: info).asNSTextAlignment,
             pinkhaWritingContext: pinkhaWritingContext,
+            pinkhaFootnoteContext: .init(spaceID: document.spaceId, objectID: document.objectId),
             isCheckable: isCheckable,
             isToggled: info.isToggled,
             isChecked: content.checked,

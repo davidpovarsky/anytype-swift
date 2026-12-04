@@ -51,6 +51,7 @@ struct TextBlockContentConfiguration: BlockConfiguration {
     private let focusContextIdentity: ObjectIdentifier?
     var alignment: NSTextAlignment
     var pinkhaWritingContext: PinkhaTextBlockWritingContext?
+    var pinkhaFootnoteContext: PinkhaTextBlockFootnoteContext?
     @EquatableNoop var textContainerInsets: UIEdgeInsets
     @EquatableNoop var placeholderAttributes: [NSAttributedString.Key: Any]
     @EquatableNoop var typingAttributes: (Int) -> [NSAttributedString.Key: Any]
@@ -68,6 +69,7 @@ struct TextBlockContentConfiguration: BlockConfiguration {
         textContainerInsets: UIEdgeInsets,
         alignment: NSTextAlignment,
         pinkhaWritingContext: PinkhaTextBlockWritingContext? = nil,
+        pinkhaFootnoteContext: PinkhaTextBlockFootnoteContext? = nil,
         isCheckable: Bool,
         isToggled: Bool,
         isChecked: Bool,
@@ -94,6 +96,7 @@ struct TextBlockContentConfiguration: BlockConfiguration {
         self.textContainerInsets = textContainerInsets
         self.alignment = alignment
         self.pinkhaWritingContext = pinkhaWritingContext
+        self.pinkhaFootnoteContext = pinkhaFootnoteContext
         self.isCheckable = isCheckable
         self.isToggled = isToggled
         self.isChecked = isChecked
