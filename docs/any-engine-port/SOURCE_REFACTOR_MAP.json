@@ -836,8 +836,8 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
       "baselineBlob": "2884859133941f7beceed98cb271c94a63af6931",
-      "replacementBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
-      "reason": "Use the shared serial text writer for immutable table input, publication-before-suspension ownership, deferred defocus commits and explicit links. Markdown structural commands and captured text form mandatory FIFO barriers; owner generation fences every resumed step and late replies never republish stale text. Reviewed 2026-12-03 original-provider source intake: Preserve the original table text action handler while accepting the optional pasteboard service supplied by the original prepared-document provider.",
+      "replacementBlob": "37c41af3b6647d63ec1042daca0c0033a23dadf5",
+      "reason": "Use the shared serial text writer for immutable table input, publication-before-suspension ownership, deferred defocus commits and explicit links. Markdown structural commands and captured text form mandatory FIFO barriers; owner generation fences every resumed step and late replies never republish stale text. Reviewed 2026-12-03 original-provider source intake: Preserve the original table text action handler while accepting the optional pasteboard service supplied by the original prepared-document provider. FINAL02 original keyboard binding/UTF16: preserve original native input while retiring deferred structural actions after the actual input lifetime changes; use native UTF16 units for mention/link spans where applicable.",
       "sharedSources": [
         {
           "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
@@ -848,7 +848,8 @@
         "Eleven narrowly scoped actual-handler UIKit/service test methods (fourteen argument cases) cover text capture, publication ordering, coalescing, failure, defocus, row rebinding and markdown command sequencing.",
         "Changed common queue has nine focused source-bound Swift Testing methods; the separate scoped receipt records actual execution and syntax-only checks.",
         "Apple type checking, actual table-handler execution, real native table journeys and physical iPad acceptance remain separate gates.",
-        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement b85547a6b4396edc9261b4d38182e581f725f119 to actual 3ca2348b866e9f4f683c2775f61c81df1a7291c1 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:3ca2348b866e9f4f683c2775f61c81df1a7291c1, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:3ca2348b866e9f4f683c2775f61c81df1a7291c1. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement b85547a6b4396edc9261b4d38182e581f725f119 to actual 3ca2348b866e9f4f683c2775f61c81df1a7291c1 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:3ca2348b866e9f4f683c2775f61c81df1a7291c1, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:3ca2348b866e9f4f683c2775f61c81df1a7291c1. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates.",
+        "2026-12-04 FINAL02 exact source proof docs/validation/20261204-final02-original-keyboard/source-proof.json and forward/inverse patch receipt. Four files passed Xcode27.2 grammar parse only. New/affected original UIKit tests, real ordinary Heart Return/backspace/first-fill/Undo/IME and original App acceptance remain NOT_RUN; captured facade and native writer are unchanged."
       ]
     },
     {
@@ -856,8 +857,8 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
       "baselineBlob": "6f91eb88f75a00fb2368041ffef669c7d454ce44",
-      "replacementBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
-      "reason": "Serialize immutable text/caret/composition snapshots through the shared edit queue; retain dirty ownership through deferred/failing writes and drain before structural native edits. Capture structural input before the asynchronous handoff. Explicit replacements now enter the same queue before synchronous reset publication; synchronous link callbacks freeze and accept their value before launching an awaiting task, with generation-fenced completion. Reviewed 2026-12-03 original-provider source intake: Preserve ordinary Heart callbacks and serial queues while accepting original prepared-document services, synchronously captured native text/keyboard/rich commands, row/document identity checks, marked-text deferral, host selection callbacks, and explicit refusal of unsupported managed routes. These refusals are not full editor parity.",
+      "replacementBlob": "d969b830c989b361be1d0999d155553c02135fa3",
+      "reason": "Serialize immutable text/caret/composition snapshots through the shared edit queue; retain dirty ownership through deferred/failing writes and drain before structural native edits. Capture structural input before the asynchronous handoff. Explicit replacements now enter the same queue before synchronous reset publication; synchronous link callbacks freeze and accept their value before launching an awaiting task, with generation-fenced completion. Reviewed 2026-12-03 original-provider source intake: Preserve ordinary Heart callbacks and serial queues while accepting original prepared-document services, synchronously captured native text/keyboard/rich commands, row/document identity checks, marked-text deferral, host selection callbacks, and explicit refusal of unsupported managed routes. These refusals are not full editor parity. FINAL02 original keyboard binding/UTF16: preserve original native input while retiring deferred structural actions after the actual input lifetime changes; use native UTF16 units for mention/link spans where applicable.",
       "sharedSources": [
         {
           "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
@@ -872,7 +873,8 @@
         "Reviewed integration diff and exact replacement blob retained.",
         "Shared pure editor evidence: docs/validation/20261121-shared-editor-unit. Native UIKit/Properties acceptance is a separate gate and remains unclaimed by this map.",
         "The followup changes only explicit replacement acceptance/publication ordering; original receipts retain their exact earlier source scope. New source is recorded in docs/validation/20261121-shared-table-editor.",
-        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1 to actual ec2b7aebcf3549da6101ffabf164f367d894ec49 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:ec2b7aebcf3549da6101ffabf164f367d894ec49, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:ec2b7aebcf3549da6101ffabf164f367d894ec49. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1 to actual ec2b7aebcf3549da6101ffabf164f367d894ec49 at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:ec2b7aebcf3549da6101ffabf164f367d894ec49, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:ec2b7aebcf3549da6101ffabf164f367d894ec49. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates.",
+        "2026-12-04 FINAL02 exact source proof docs/validation/20261204-final02-original-keyboard/source-proof.json and forward/inverse patch receipt. Four files passed Xcode27.2 grammar parse only. New/affected original UIKit tests, real ordinary Heart Return/backspace/first-fill/Undo/IME and original App acceptance remain NOT_RUN; captured facade and native writer are unchanged. Required same-string markup-race follow-up captures and compares existing native Mark sets; changed-handler grammar receipt is markup-syntax-receipt.json. Initial a3 candidate is preserved, not relabelled as complete."
       ]
     },
     {
@@ -944,8 +946,8 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
-      "replacementBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
-      "reason": "Use the common text-render policy while respecting composing/pending input; a different handler or explicit user reset replaces stale row contents without delivering them to the incoming handler. Candidate Page154 continuation: Expose the current block and input-owner identity only while no local text changes are pending, preventing a stale selection from addressing a recycled input. Expose the original configured native block identity for MiniApps, including table cells; all input owner, direction and semantic anchor behavior remains. Retain the same editor request until its inserted input becomes visible; coalesce owned layout/attachment callbacks and preserve native refusal without a repeated-layout loop. Reviewed2026-11-27 Wave3 source preservation: Deliver the existing current request after UIKit layout, retaining lifetime/cursor/window/visibility/editability checks. Mark native attempt once, forbid layout-driven native-refusal replay, retain original diagnostics. Reviewed 2026-12-03 original-provider source intake: Compose provider row-read-only restrictions with FINAL02 content-directed paragraph/marker presentation. The original lock is combined with the row restriction, pending focus is cancelled when restricted, and all FINAL02 RTL bytes are retained.",
+      "replacementBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f",
+      "reason": "Use the common text-render policy while respecting composing/pending input; a different handler or explicit user reset replaces stale row contents without delivering them to the incoming handler. Candidate Page154 continuation: Expose the current block and input-owner identity only while no local text changes are pending, preventing a stale selection from addressing a recycled input. Expose the original configured native block identity for MiniApps, including table cells; all input owner, direction and semantic anchor behavior remains. Retain the same editor request until its inserted input becomes visible; coalesce owned layout/attachment callbacks and preserve native refusal without a repeated-layout loop. Reviewed2026-11-27 Wave3 source preservation: Deliver the existing current request after UIKit layout, retaining lifetime/cursor/window/visibility/editability checks. Mark native attempt once, forbid layout-driven native-refusal replay, retain original diagnostics. Reviewed 2026-12-03 original-provider source intake: Compose provider row-read-only restrictions with FINAL02 content-directed paragraph/marker presentation. The original lock is combined with the row restriction, pending focus is cancelled when restricted, and all FINAL02 RTL bytes are retained. FINAL02 original keyboard binding/UTF16: preserve original native input while retiring deferred structural actions after the actual input lifetime changes; use native UTF16 units for mention/link spans where applicable.",
       "sharedSources": [
         {
           "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
@@ -965,7 +967,8 @@
         "2026-11-25 App13 original preparation failed before typing because the input focus attempt preceded visible layout. Source-only independent review accepted this candidate and three new UIKit cases; actual current UIKit/F acceptance is still pending. See docs/validation/20261125-f-app13-visible-focus.",
         "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json.",
         "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping.",
-        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e to actual be73e2231cccdff35f85e0d016862f343aaaedbc at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:397b16d897682914873440beb55a5187f6593e79, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:397b16d897682914873440beb55a5187f6593e79. Actual current source is a composed merge, not the ledger-only proposal; the recorded forward and both inverse three-way operations reproduce all parent bytes exactly. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates."
+        "2026-12-03 FINAL02 bounded source-provenance review: original-provider/consumer ledger docs/ai-team/FINAL03_SOURCE_RETENTION_20261203.json blob3aecfa54b13ceeadd3f51671ffadda6ed94a2478 at source0120ccfcf94afe426580d8a6117e9ff06eefba4e; reviewed prior mapped replacement 1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e to actual be73e2231cccdff35f85e0d016862f343aaaedbc at 6c8f3939f9607c03573df7f868b90799ce41a265. Original exact source origins: originalProvider@e835feb792f7ab87f4847772fe704e22d08c7878:397b16d897682914873440beb55a5187f6593e79, torahDomain@bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893:397b16d897682914873440beb55a5187f6593e79. Actual current source is a composed merge, not the ledger-only proposal; the recorded forward and both inverse three-way operations reproduce all parent bytes exactly. Historical baseline, inheritedSource fields, sharedSources and every earlier receipt are retained. This row records source provenance only; full App typecheck, original native behavior, UI4 and supported-route parity remain separate gates.",
+        "2026-12-04 FINAL02 exact source proof docs/validation/20261204-final02-original-keyboard/source-proof.json and forward/inverse patch receipt. Four files passed Xcode27.2 grammar parse only. New/affected original UIKit tests, real ordinary Heart Return/backspace/first-fill/Undo/IME and original App acceptance remain NOT_RUN; captured facade and native writer are unchanged."
       ]
     },
     {
@@ -2851,6 +2854,41 @@
       "validation": [
         "2026-12-03 FINAL02: exact protected586 baseline and original-provider e835 source read; current source at 8fcff34cc736edf725ac996c63d96d10dacff039 is byte-identical to the ledger's original-provider Router blob6e240e8378dca67c064d8dfec2a682a612938c54. The complete original source delta was reviewed. The cancelled FINAL02 PageNavigation accessor draft was never committed and is absent.",
         "Source provenance only. Explicit prepared-route refusals are retained and must not be represented as original UI/feature acceptance. Current full App/native/navigation/Properties parity remains a separate gate."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+      "to": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+      "baselineBlob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+      "replacementBlob": "db9e372eea4d6b3cc435b01514392be70fd0d476",
+      "inheritedSourceCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+      "inheritedSourceBlob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+      "reason": "Give the original Chat Activity sheet's existing overflow Menu the existing localized More name, expose its existing title as an accessibility heading, and hide decorative call-status glyphs while retaining the combined localized status text. Preserve the original sheet, all visible layout/styles/actions, raw activity JSON and user text. No catalogue or generated localization changes.",
+      "sharedSources": [
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/UI.xcstrings",
+          "gitBlob": "e439720df26033c7dd4a0ba18d09ebfb3ceb81d2"
+        },
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/Workspace.xcstrings",
+          "gitBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36"
+        },
+        {
+          "path": "Modules/Loc/Sources/Loc/Generated/Strings.swift",
+          "gitBlob": "59734004d96d3f55be78513515413aaa108bb608"
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+          "gitBlob": "80a5052bc210f4279b5d0dce95f96c91251b344e"
+        }
+      ],
+      "validation": [
+        "Protected586c98bcc17dee425664224e508fc0e8df277678, current3b0111ed90daf797d00e28042f10c2feaece17f0 and fresh official upstream7f4faf14b1d14274564a182c223d408527ce028f have identical original sheet09ec669f; original SHA25699b020a4ea8215634a04d98c67b43423c9d52605b9ccd9efdb0688bcf605f4a8.",
+        "Three literal additive modifier hunks (+3/-0,140UTF8bytes) reverse to every original byte. Candidate SHA25600990d77e923b2b98ecd814ea52a53e55895246fa552c75448f48597ebfec993. See docs/validation/20261204-final02-ui07-activity/source-proof.json.",
+        "Workspace catalogue is byte-identical to accepted202d977d536f23aa90cf691c530ec26b510570cd:616/616 Hebrew keys,18 Chat.Activity keys,23 text forms and15 format placeholders retained. Existing localized More is English More/Hebrew עוד. Generated accessors and user content untouched.",
+        "Source-only validation. Original-App compiled plural formatting, VoiceOver reading/rotor/actions, mixed bidi, UI and physical-device acceptance remain NOT_RUN. No new resolver/build or substituted UI test; existing original ChatActivityTextTests remain unchanged.",
+        "Publication base re-read at shared b843d8e5d95603e060c621065b41a34adc58a6f9: original sheet still09ec669f and source map stille6b19610/164 rows with no matching activity-sheet row. Integrate the single additive row against the fresh current map."
       ]
     }
   ],

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "scope": "UI07 source delta and preservation; no runtime acceptance",
+  "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+  "protectedBaseline": "586c98bcc17dee425664224e508fc0e8df277678",
+  "officialUpstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "currentSource": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "before": {
+    "blob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+    "sha256": "99b020a4ea8215634a04d98c67b43423c9d52605b9ccd9efdb0688bcf605f4a8",
+    "bytes": 4375
+  },
+  "after": {
+    "blob": "db9e372eea4d6b3cc435b01514392be70fd0d476",
+    "sha256": "00990d77e923b2b98ecd814ea52a53e55895246fa552c75448f48597ebfec993",
+    "bytes": 4515
+  },
+  "literalChanges": [
+    {
+      "before": "                .lineLimit(1)\n            Spacer()\n            Menu {",
+      "after": "                .lineLimit(1)\n                .accessibilityAddTraits(.isHeader)\n            Spacer()\n            Menu {"
+    },
+    {
+      "before": "                    .frame(width: 48, height: 48)\n            }\n        }\n        .frame(height: 48)",
+      "after": "                    .frame(width: 48, height: 48)\n            }\n            .accessibilityLabel(Loc.more)\n        }\n        .frame(height: 48)"
+    },
+    {
+      "before": "                statusIcon\n                AnytypeText(label, style: .caption1Regular)",
+      "after": "                statusIcon\n                    .accessibilityHidden(true)\n                AnytypeText(label, style: .caption1Regular)"
+    }
+  ],
+  "completeInverseMatchesAllOriginalBytes": true,
+  "addedLines": 3,
+  "deletedLines": 0,
+  "classification": "UPSTREAM_OWNED — three native SwiftUI accessibility modifiers under current explicit owner execution authorization",
+  "catalogueChanges": 0,
+  "generatedSourceChanges": 0,
+  "modelOrStorageChanges": 0,
+  "nativeExecution": "NOT_RUN; root owns original App acceptance",
+  "initialAuditedSource": "3b0111ed90daf797d00e28042f10c2feaece17f0",
+  "publicationBasePreimageReverified": true
+}

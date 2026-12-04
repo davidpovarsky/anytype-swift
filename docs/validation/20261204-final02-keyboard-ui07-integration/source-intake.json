@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "adoptedLeaves": [
+    "2a11a244dd521d93f6d589460a33587f9bbe9305",
+    "96028fa257136561c63d39d7279f9927263bf944"
+  ],
+  "scope": "Exact original UIKit keyboard lifetime, native UTF16 mention ranges and original Chat Activity accessibility; source integration only.",
+  "products": [
+    {
+      "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+      "preimageBlob": "90c9efb6b0d13604305115057486b66d60a602e5",
+      "replacementBlob": "c369bb6b53d32be79455e069b3893ff9520610ca"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+      "preimageBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+      "replacementBlob": "37c41af3b6647d63ec1042daca0c0033a23dadf5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "preimageBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+      "replacementBlob": "d969b830c989b361be1d0999d155553c02135fa3"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "preimageBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+      "replacementBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+      "preimageBlob": "09ec669f8b1c2eda62e1239ea21bd8625aa0ca96",
+      "replacementBlob": "db9e372eea4d6b3cc435b01514392be70fd0d476"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/markup-syntax-receipt.json",
+      "gitBlob": "675b31a98e20fbffdab40ab1ea19c29e2cd0c82e"
+    },
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/source-map-operations.json",
+      "gitBlob": "80930ea553f35c03d496693da0d02ac7b95c2a18"
+    },
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/source-proof.json",
+      "gitBlob": "6e77cd4873edc62784c196ecc1b6dc39cb232338"
+    },
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/source.patch",
+      "gitBlob": "35e4d9a3a47023eeb131ecaaa00c9e356ac1165c"
+    },
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/syntax-receipt.json",
+      "gitBlob": "af93a75b6f2466151a50b4204faa4d7614fd6eca"
+    },
+    {
+      "path": "docs/validation/20261204-final02-original-keyboard/upstream-exception-append.md",
+      "gitBlob": "e411d60ba95b88aa42a7fa112a9601e4d1428372"
+    },
+    {
+      "path": "docs/validation/20261204-final02-ui07-activity/README.md",
+      "gitBlob": "d9f7f9a28834dfa5634e130c2a8831e6d6c1299b"
+    },
+    {
+      "path": "docs/validation/20261204-final02-ui07-activity/UPSTREAM_EXCEPTION_APPEND.md",
+      "gitBlob": "2c67454f808e3344d0214f27ce86f36a88f83f1f"
+    },
+    {
+      "path": "docs/validation/20261204-final02-ui07-activity/localization-source-proof.json",
+      "gitBlob": "40c249b2ca6c5129fb70792c87a45302667cda47"
+    },
+    {
+      "path": "docs/validation/20261204-final02-ui07-activity/source-map-operation.json",
+      "gitBlob": "fdbec718dcc2eb6f4e4e64d6c92be9ad8fa418ec"
+    },
+    {
+      "path": "docs/validation/20261204-final02-ui07-activity/source-proof.json",
+      "gitBlob": "b0ee96ab6d0de1e07ffa079db8f42bdf31fa84bf"
+    }
+  ],
+  "provenance": {
+    "mapPreimage": "e6b19610be969326be377222e1a33249b799b11c",
+    "rowsBefore": 164,
+    "rowsAfter": 165,
+    "updatedExistingRowIndices": [
+      47,
+      48,
+      52
+    ],
+    "untouchedExistingRows": 161,
+    "newRowPath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift",
+    "allProtectedBaselinesSharedSourcesAndEarlierValidationRetained": true,
+    "allOtherTopLevelFieldsRetained": true,
+    "registerPreimage": "3c8ab2c5af7a34c69973cb49a2277bda81caa598",
+    "registerHistoryRetained": true,
+    "appendSections": [
+      "## FINAL02 original Heart keyboard lifetime and UTF-16, 2026-12-04",
+      "## 2026-12-04 — UI07 original activity sheet accessibility"
+    ]
+  },
+  "guards": {
+    "allFiveProductPreimagesReadAtCurrentHead": true,
+    "allFourUI07SharedSourceBlobsVerified": true,
+    "testPreimageMatchesOriginalSource770b": true,
+    "explicitBaseTreePreservesAllOtherOwners": true
+  },
+  "acceptance": {
+    "grammar": "PASS in original scoped worker receipts; not typecheck",
+    "forwardInverseSource": "PASS in published worker evidence",
+    "ordinaryHeartKeyboardRuntime": "NOT_RUN",
+    "affectedUIKitMethods3Cases8": "NOT_RUN",
+    "UI07VoiceOverAndCompiledPluralRuntime": "NOT_RUN",
+    "fullApp": "BLOCKED on original Hanlin CSQLite dynamic target graph, actual job509364fc5594",
+    "UI4": "NOT_RUN",
+    "physicalDevice": "NOT_RUN"
+  },
+  "noRuntimeAcceptanceInheritedFromEarlierSourceTuples": true
+}

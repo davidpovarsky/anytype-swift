@@ -937,3 +937,30 @@ Internal pinkhaSetDisclosureExpanded(_:) validates the current open/handling doc
 FINAL04 retains ancestor traversal, current account/document/owner/window and cancellation checks, and waiting for the real rendered descendant before original revealBlock. True reports native expansion state only; it is not rendered visibility, completed navigation, a save acknowledgement or runtime acceptance.
 
 Exact preimage and additive forward/inverse hunk are retained in docs/validation/20261203-final02-disclosure-hook. Only this existing source-map row is updated; all other rows and inherited history are preserved. Prior mapped replacement and actual current-parent blobs differ and are explicitly recorded, without requalifying inherited provider edits. Independent RTL sibling source review found no obvious Swift/action-routing issue. No SDK/App build, native test or screenshot was run. Folded/already-expanded/refused/empty/removed/non-toggle, cursor retention and cancel/rebind journeys remain NOT_RUN. Rollback removes only this additive method and its leaf metadata, preserving parallel source and evidence.
+
+## FINAL02 original Heart keyboard lifetime and UTF-16, 2026-12-04
+
+Owner authorization: the current PINKHA-FINAL-02 task explicitly requires original UIKit structural keyboard behavior and Hebrew/UTF-16 preservation. The parent assigned these exact original files; reservation is Asana continuation story 1221152976548391. This is an existing-task authorization, not agent self-approval.
+
+Scope: TextBlockActionHandler ordinary Heart handleKeyboardAction; TextBlockContentView's existing native input binding lifecycle; the two original mention callbacks and the private table link-span length. The captured structural facade, original native keyboard handler/services, virtual materialization, first-fill replacement RPC, cursor/focus implementation, RTL/selection callbacks, storage and SDK pins remain intact.
+
+A downstream adapter cannot observe the exact private configured handler identity and lifetime at these original suspension boundaries. The additive read-only binding accessor and lifetime invalidations belong to the existing content view; they neither create another input nor grant a writer capability. The actual command retains the original attributed text/range, rejects a stale input or marked composition before dispatch, and allows the same handler's first-fill block-ID rebind.
+
+Upstream develop was read at 7f4faf14b1d14274564a182c223d408527ce028f. Exact per-file upstream, immediate preimage and postimage blobs, current-base forward/inverse patch checks and test limits are in source-proof.json. Four grammar parses passed; full App/typecheck/native dispatch and physical acceptance remain NOT_RUN. The ordinary Heart source authority handoff remains provider-owned in 1221152053579065. No native mutation already admitted by the original service is claimed to be cancellable by this guard.
+
+Rollback: after checking the latest shared file hashes and peer footnote consumer additions, reverse only the exact recorded patch hunks. Retain all existing source-map provenance and validation entries; do not replace the whole map or a composed peer content view. No persisted schema change is involved.
+
+Required source review follow-up to initial a3ccb5b93ca57135ff4d837adc205b6ca5b76b26: the command fence also captures and compares the original converter's native protobuf Mark set, so a same-string link, formatting or semantic-anchor change retires the earlier attributed command. Original Mark equality is retained and unordered converter iteration is ignored; no new parser or SDK source is introduced. The changed handler alone passed the additional grammar parse; runtime remains NOT_RUN.
+
+## 2026-12-04 — UI07 original activity sheet accessibility
+
+Current owner authorization: the user requested complete original UI, localization and VoiceOver execution; root delegated this disjoint UI07 file. This is a source milestone, not acceptance.
+
+- Original path: `Anytype/Sources/PresentationLayer/Modules/Chat/Activity/Views/ChatActivityRunSheetView.swift`.
+- Protected586c98 / current3b0111ed / official upstream7f4faf14 preimage: `09ec669f8b1c2eda62e1239ea21bd8625aa0ca96`.
+- Candidate: `db9e372eea4d6b3cc435b01514392be70fd0d476`.
+- Exception: three additive native SwiftUI accessibility modifiers on the original private header/Menu/statusIcon composition. A downstream wrapper cannot label the private Menu or remove only its sibling decorative status glyph without replacing the original sheet, which this change avoids.
+- Original behavior retained: all rendered text/layout/styles, Menu/Copy as JSON action, activity model/controller, announcement policy, reserved metadata filtering and raw user/JSON data.
+- Localization retained: Workspace blob88765ebb byte-identical to202d; all616 Hebrew keys and existing Loc.more are preserved.
+- Validation: exact three-hunk full-file inverse and source catalogue/placeholder identity; runtime compiled plurals, VoiceOver, bidi and UI are NOT_RUN. Evidence: `docs/validation/20261204-final02-ui07-activity/`.
+- Rollback: remove only the three documented modifier additions, restoring the exact original4375-byte file. Preserve other owners' later source changes.

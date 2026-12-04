@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original Heart UIKit keyboard pre-dispatch lifetime guard and original mention/table UTF-16 corrections",
+  "sourceBase": "770b21a23bc1c020f271baa62036e17f7d421643",
+  "authorization": {
+    "user": "PINKHA-FINAL-02 original UIKit and Hebrew/RTL implementation; parent explicit scoped original Heart keyboard task",
+    "reservationStory": "1221152976548391",
+    "agentID": "agent-23d3abb4ad17425299209273e08e5e9e",
+    "runID": "chat-c7b25c8baf3978bd1ba17d1c1731cd7e"
+  },
+  "upstream": {
+    "repository": "anyproto/anytype-swift",
+    "branch": "develop",
+    "head": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "tree": "2f4820e7fe82f7b4605dbb2458b61e1027d7bbe3"
+  },
+  "files": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+      "preimageBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+      "postimageBlob": "37c41af3b6647d63ec1042daca0c0033a23dadf5",
+      "postimageSHA256": "86358105c917f18364a49dfb171aa5394950a3f5f3b9166b8390088b8a506ed8",
+      "upstreamBlob": "368d53c82b506aa186d42bdcba6da7cdf159e867"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "preimageBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+      "postimageBlob": "d969b830c989b361be1d0999d155553c02135fa3",
+      "postimageSHA256": "85eccebe8b67d0dc22be199705c686eab46fe00aacada44ea9fdfc3be3928b33",
+      "upstreamBlob": "861843b0c1962e37ccd86b2a10cf60ac05e9d001"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "preimageBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+      "postimageBlob": "477f8222052c4bde3b1f0ea183e65f92bf9bdb2f",
+      "postimageSHA256": "2c36eaa481052829c9647b7f230f6a6d47af571361d7652e949f8abdb741c87a",
+      "upstreamBlob": "ae90a1f4a91e0204c4d11d2464113a729f9f1f12"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+      "preimageBlob": "90c9efb6b0d13604305115057486b66d60a602e5",
+      "postimageBlob": "c369bb6b53d32be79455e069b3893ff9520610ca",
+      "postimageSHA256": "ba693b31c9b059513c352eaae1b2276d8fb9247f24ffef6495165e6476decaa4",
+      "upstreamBlob": null
+    }
+  ],
+  "defects": [
+    {
+      "id": "KEY01",
+      "sourceFinding": "The ordinary Heart branch awaits the shared text queue, virtual materialization and identity fork before using mutable row/input state, without an actual current UI binding fence.",
+      "reproducer": "Hold an existing text acknowledgement; invoke original Return/backspace; reuse/detach the native content view or end/restart editing; release the acknowledgement. The former caller could use a different input's text with the old handler or replay an old selection.",
+      "fix": "Freeze the real accepted attributed command text and selected range; capture current native row input lifetime and fork generation; revalidate after every pre-dispatch await and before native invocation. Keep a successful Enter's permitted responder handoff separate from the final owned-row refresh."
+    },
+    {
+      "id": "UTF16-01",
+      "sourceFinding": "Both original handlers' didSelectAddMention use Swift grapheme count for NSRange and cursor position; table makeAttributedString has the same count mismatch.",
+      "fix": "Use mention.name.utf16.count and replacementText.utf16.count. The existing +2 is retained: original MarkStyleModifier inserts one native attachment and UIKitAnytypeText appends one space.",
+      "runtimeBoundary": "The real mention callbacks are changed. The private table makeAttributedString has no callers in this source file; its correction alone is not claimed as a runtime feature."
+    },
+    {
+      "id": "KEY02",
+      "sourceFinding": "Root and RTL independent review identified that the first candidate compared only raw text; a same-string attributed/link/semantic-anchor update could pass and let the earlier attributed Enter overwrite the newer marks.",
+      "fix": "Capture the original AttributedTextConverter native marks as a Set in the delegate turn. Reconvert and compare the current native Mark set at every hasCurrentCommand fence. Native generated Mark equality is reused; set order removes only nondeterministic converter dictionary/range-set enumeration, not a mark. Presentation-only font size, kerning and paragraph decoration remain outside this native-mark predicate.",
+      "sourceDependencies": [
+        {
+          "path": "Anytype/Sources/Models/Documents/Parsers/AttributedTextConverter.swift",
+          "blob": "950f3525b0310234b23edf9e91141ff4ab4a0edf"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_Block.Content.Text.Mark.swift",
+          "blob": "b92189a4ed83b2ffb2c29852ebca5e312c29b6c5"
+        },
+        {
+          "path": "Modules/Services/Sources/Models/MiddlewareString.swift",
+          "blob": "d7a9d7e80eefbff4c2dd49a035d2eabdb361b4c0"
+        }
+      ],
+      "runtimeBoundary": "Same-string link/semantic-anchor/format change during a held original native acknowledgement must refuse the old Enter; presentation-only decoration and legitimate first-fill must remain accepted. These original App runtime cases remain NOT_RUN."
+    }
+  ],
+  "preserved": [
+    "CapturedTextInput keyboard facade is byte-for-byte unchanged.",
+    "Original TextView, native keyboard handler, serial text queue, virtual materialization, first-fill replacement RPC and Undo generation remain in place.",
+    "The input lifetime does not rotate solely because a same-handler first-fill fork changes its block ID.",
+    "Existing direction/focus/semantic-anchor/MiniApps code remains intact; lifetime observation is additive.",
+    "No native SDK, source account authority, writer owner or migration capability is created by this UI guard.",
+    "No native test, original App build, physical device, UI4 or Heart storage acceptance is inferred from grammar checks."
+  ],
+  "validation": {
+    "grammar": {
+      "status": "PASS",
+      "currentFilesCovered": 4,
+      "initialReceipt": "syntax-receipt.json",
+      "initialImplementation": "a3ccb5b93ca57135ff4d837adc205b6ca5b76b26",
+      "changedHandlerReceipt": "markup-syntax-receipt.json",
+      "unchangedFilesNotRerun": 3,
+      "scope": "Swift grammar only; no import resolution, typecheck, runtime or App acceptance"
+    },
+    "nativeUIKitTests": {
+      "status": "NOT_RUN",
+      "affectedSelectors": [
+        "TextBlockFocusLifecycleTests/reusedCellDoesNotPreserveDifferentPendingOwner(composing:)",
+        "TextBlockFocusLifecycleTests/sameInputOwnerSurvivesForkAndExplicitReplacementEndsComposition()",
+        "TextBlockFocusLifecycleTests/keyboardBindingDoesNotSurviveRetiredInput(change:)"
+      ],
+      "methods": 3,
+      "argumentCases": 8,
+      "notes": "Two existing real UIKit fixture methods gain assertions without changing prior assertions; one new method covers detach, nonediting, lock, editor context and actual resign/become. Full original App harness and original dependencies required."
+    },
+    "fullApp": {
+      "status": "NOT_RUN",
+      "owner": "root"
+    },
+    "ordinaryHeartSourceAuthority": {
+      "status": "OPEN_PROVIDER_OWNED",
+      "reference": "1221152053579065",
+      "notes": "This native UI binding guard does not qualify ordinary Heart's source/write-owner route or interrupt a native mutation after it was admitted."
+    },
+    "mechanicalPatch": {
+      "status": "PASS",
+      "fourFileForwardAndInverseByteEquality": true,
+      "capturedStructuralFacadeByteEquality": true,
+      "capturedFacadeSHA256": "794d5903769aa5ee2e6ca794776cc71010ed39ef4be49a105d0e4843ab85b454",
+      "patchSHA256": "9e98eacf9060e375442805b06d49c452bcf2e765e394f86430f6b39b89423d75",
+      "commands": [
+        {
+          "phase": "forward-check",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "phase": "forward-apply",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "phase": "inverse-check",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "phase": "inverse-apply",
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "initialImplementationCommit": "a3ccb5b93ca57135ff4d837adc205b6ca5b76b26"
+}

@@ -792,30 +792,78 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             capturedTextInput.trackAcceptedTextTask(task)
             return
         }
-        if textEditQueue.hasPendingChanges, textView.attributedText.length > 0 {
-            // Snapshot in the delegate's turn, before this view could be reused.
-            // A structural key explicitly commits a deferred composition/search buffer.
+        var ancestor: UIView? = textView
+        while ancestor != nil, !(ancestor is TextBlockContentView) {
+            ancestor = ancestor?.superview
+        }
+        guard let row = ancestor as? TextBlockContentView,
+              let lifetime = row.keyboardInputLifetime(
+                for: textView, ownerIdentity: ObjectIdentifier(self), blockID: info.id),
+              textView.isFirstResponder, textView.markedTextRange == nil else { return }
+
+        // Freeze the accepted command before any await. A later keystroke or
+        // selection move must not be overwritten by this command's old range.
+        let text = NSAttributedString(attributedString: textView.attributedText)
+        // Compare the original native markup, not theme/font-size decoration.
+        // The converter enumerates a dictionary of range sets, so mark order
+        // is not meaningful. Capturing now also freezes semantic-anchor links.
+        let marks = Set(AttributedTextConverter.asMiddleware(attributedText: text).marks.marks)
+        let selection = textView.selectedRange
+        let generation = forkGeneration
+        let capturedAction: CustomTextView.KeyboardAction
+        switch action {
+        case let .enterInside(string, range):
+            capturedAction = .enterInside(string: NSAttributedString(attributedString: string), range)
+        case let .enterAtTheEnd(string, range):
+            capturedAction = .enterAtTheEnd(string: NSAttributedString(attributedString: string), range)
+        default:
+            capturedAction = action
+        }
+        if textEditQueue.hasPendingChanges, text.length > 0 {
+            // Commit the accepted search buffer through the original serial writer.
+            // Marked text was rejected above, so this cannot force an IME commit.
             enqueueTextChange(textView: textView, allowDeferral: false)
         }
-        Task { @MainActor in
+        Task { @MainActor [weak self, weak row, weak textView] in
+            guard let self, let row, let textView else { return }
+            @MainActor func ownsInput() -> Bool {
+                !Task.isCancelled && generation == forkGeneration &&
+                document.isOpened && document.mode == .handling && !document.isLocked &&
+                row.keyboardInputLifetime(for: textView, ownerIdentity: ObjectIdentifier(self), blockID: info.id) == lifetime
+            }
+            @MainActor func hasCurrentCommand() -> Bool {
+                ownsInput() && textView.isFirstResponder &&
+                textView.window?.isKeyWindow == true &&
+                textView.window?.windowScene?.activationState == .foregroundActive &&
+                textView.markedTextRange == nil && textView.selectedRange == selection &&
+                textView.attributedText.string.utf8.elementsEqual(text.string.utf8) &&
+                Set(AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).marks.marks) == marks
+            }
+            guard hasCurrentCommand() else { return }
             try await textEditQueue.drain()
+            guard hasCurrentCommand() else { return }
             if isVirtualUnmaterialized {
-                if case .delete = action {
+                if case .delete = capturedAction {
                     virtualBlockSession?.dismissAndFocusPreviousBlock()
                     return
                 }
-                try await materializeVirtualBlock(carrying: textView.attributedText)
+                try await materializeVirtualBlock(carrying: text)
+                guard hasCurrentCommand() else { return }
             }
             // A keyboard action racing ahead of the first keystroke's task can become the fork
             // initiator; carry a real focus so the caret survives either ordering. Actions that
             // set their own focus afterwards (split/merge) simply overwrite it.
-            try await forkEmptyBlockIfNeeded(carrying: textView.attributedText, focusAt: endOfTextFocus(textView.attributedText))
+            try await forkEmptyBlockIfNeeded(carrying: text, focusAt: endOfTextFocus(text))
+            guard hasCurrentCommand() else { return }
             try await keyboardHandler.handle(
                 info: info,
                 textView: textView,
-                action: action
+                action: capturedAction
             )
 
+            // A successful Enter may legitimately move first responder to its
+            // new row. Refresh only the still-owned original row, not its reuse.
+            guard ownsInput() else { return }
             viewModel.map { collectionController.reconfigure(items: [.block($0)]) }
         }
     }
@@ -1164,13 +1212,13 @@ extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccesso
             lineBreakModel: .byWordWrapping
         )
         
-        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.count))
+        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.utf16.count))
         anytypeText.appendSpace()
         
         let newAttributedString = anytypeText.attrString
                 
         try await setNewText(attributedString: newAttributedString.sendable())
-        cursorManager.focus(at: info.id, position: .at(.init(location: position + mention.name.count + 2, length: 0)))
+        cursorManager.focus(at: info.id, position: .at(.init(location: position + mention.name.utf16.count + 2, length: 0)))
     }
     
     func didSelectSlashAction(

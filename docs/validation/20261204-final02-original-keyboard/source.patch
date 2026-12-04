@@ -1,0 +1,299 @@
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift
+@@ -269,7 +269,7 @@
+         replacementText: String,
+         range: NSRange
+     ) -> NSAttributedString {
+-        let newRange = NSRange(location: range.location, length: replacementText.count)
++        let newRange = NSRange(location: range.location, length: replacementText.utf16.count)
+         let mutableAttributedString = attributedText.mutable
+         mutableAttributedString.replaceCharacters(in: range, with: replacementText)
+         
+@@ -480,14 +480,14 @@
+             lineBreakModel: .byWordWrapping
+         )
+         
+-        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.count))
++        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.utf16.count))
+         anytypeText.appendSpace()
+         
+         let newAttributedString = anytypeText.attrString
+         
+         try await setNewText(attributedString: newAttributedString.sendable())
+         guard textOwner == owner else { return }
+-        cursorManager.focus(at: owner.id, position: .at(.init(location: position + mention.name.count + 2, length: 0)))
++        cursorManager.focus(at: owner.id, position: .at(.init(location: position + mention.name.utf16.count + 2, length: 0)))
+     }
+     
+     func didSelectSlashAction(
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift
+@@ -792,30 +792,78 @@
+             capturedTextInput.trackAcceptedTextTask(task)
+             return
+         }
+-        if textEditQueue.hasPendingChanges, textView.attributedText.length > 0 {
+-            // Snapshot in the delegate's turn, before this view could be reused.
+-            // A structural key explicitly commits a deferred composition/search buffer.
++        var ancestor: UIView? = textView
++        while ancestor != nil, !(ancestor is TextBlockContentView) {
++            ancestor = ancestor?.superview
++        }
++        guard let row = ancestor as? TextBlockContentView,
++              let lifetime = row.keyboardInputLifetime(
++                for: textView, ownerIdentity: ObjectIdentifier(self), blockID: info.id),
++              textView.isFirstResponder, textView.markedTextRange == nil else { return }
++
++        // Freeze the accepted command before any await. A later keystroke or
++        // selection move must not be overwritten by this command's old range.
++        let text = NSAttributedString(attributedString: textView.attributedText)
++        // Compare the original native markup, not theme/font-size decoration.
++        // The converter enumerates a dictionary of range sets, so mark order
++        // is not meaningful. Capturing now also freezes semantic-anchor links.
++        let marks = Set(AttributedTextConverter.asMiddleware(attributedText: text).marks.marks)
++        let selection = textView.selectedRange
++        let generation = forkGeneration
++        let capturedAction: CustomTextView.KeyboardAction
++        switch action {
++        case let .enterInside(string, range):
++            capturedAction = .enterInside(string: NSAttributedString(attributedString: string), range)
++        case let .enterAtTheEnd(string, range):
++            capturedAction = .enterAtTheEnd(string: NSAttributedString(attributedString: string), range)
++        default:
++            capturedAction = action
++        }
++        if textEditQueue.hasPendingChanges, text.length > 0 {
++            // Commit the accepted search buffer through the original serial writer.
++            // Marked text was rejected above, so this cannot force an IME commit.
+             enqueueTextChange(textView: textView, allowDeferral: false)
+         }
+-        Task { @MainActor in
++        Task { @MainActor [weak self, weak row, weak textView] in
++            guard let self, let row, let textView else { return }
++            @MainActor func ownsInput() -> Bool {
++                !Task.isCancelled && generation == forkGeneration &&
++                document.isOpened && document.mode == .handling && !document.isLocked &&
++                row.keyboardInputLifetime(for: textView, ownerIdentity: ObjectIdentifier(self), blockID: info.id) == lifetime
++            }
++            @MainActor func hasCurrentCommand() -> Bool {
++                ownsInput() && textView.isFirstResponder &&
++                textView.window?.isKeyWindow == true &&
++                textView.window?.windowScene?.activationState == .foregroundActive &&
++                textView.markedTextRange == nil && textView.selectedRange == selection &&
++                textView.attributedText.string.utf8.elementsEqual(text.string.utf8) &&
++                Set(AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).marks.marks) == marks
++            }
++            guard hasCurrentCommand() else { return }
+             try await textEditQueue.drain()
++            guard hasCurrentCommand() else { return }
+             if isVirtualUnmaterialized {
+-                if case .delete = action {
++                if case .delete = capturedAction {
+                     virtualBlockSession?.dismissAndFocusPreviousBlock()
+                     return
+                 }
+-                try await materializeVirtualBlock(carrying: textView.attributedText)
++                try await materializeVirtualBlock(carrying: text)
++                guard hasCurrentCommand() else { return }
+             }
+             // A keyboard action racing ahead of the first keystroke's task can become the fork
+             // initiator; carry a real focus so the caret survives either ordering. Actions that
+             // set their own focus afterwards (split/merge) simply overwrite it.
+-            try await forkEmptyBlockIfNeeded(carrying: textView.attributedText, focusAt: endOfTextFocus(textView.attributedText))
++            try await forkEmptyBlockIfNeeded(carrying: text, focusAt: endOfTextFocus(text))
++            guard hasCurrentCommand() else { return }
+             try await keyboardHandler.handle(
+                 info: info,
+                 textView: textView,
+-                action: action
++                action: capturedAction
+             )
+ 
++            // A successful Enter may legitimately move first responder to its
++            // new row. Refresh only the still-owned original row, not its reuse.
++            guard ownsInput() else { return }
+             viewModel.map { collectionController.reconfigure(items: [.block($0)]) }
+         }
+     }
+@@ -1164,13 +1212,13 @@
+             lineBreakModel: .byWordWrapping
+         )
+         
+-        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.count))
++        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.utf16.count))
+         anytypeText.appendSpace()
+         
+         let newAttributedString = anytypeText.attrString
+                 
+         try await setNewText(attributedString: newAttributedString.sendable())
+-        cursorManager.focus(at: info.id, position: .at(.init(location: position + mention.name.count + 2, length: 0)))
++        cursorManager.focus(at: info.id, position: .at(.init(location: position + mention.name.utf16.count + 2, length: 0)))
+     }
+     
+     func didSelectSlashAction(
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
+@@ -37,8 +37,20 @@
+     private var resetSubscription: AnyCancellable?
+     private var configuredBlockId: String?
+     private var configuredInputOwnerIdentity: ObjectIdentifier?
++    private var keyboardInputLifetimeId = UUID()
+     private var originalCellLocked = false
+     private var rowTextReadOnly = false
++
++    /// A suspended keyboard action belongs to this native input binding. A
++    /// same-handler first-fill fork may change the block id without replacing
++    /// that binding; reuse, detach and a new editing session may not.
++    func keyboardInputLifetime(for input: UITextView, ownerIdentity: ObjectIdentifier, blockID: String) -> UUID? {
++        guard input === textView.textView,
++              configuredInputOwnerIdentity == ownerIdentity,
++              configuredBlockId == blockID,
++              canReceiveFocus, let window, input.window === window else { return nil }
++        return keyboardInputLifetimeId
++    }
+ 
+     /// Read-only identity of the native text component, including nested table cells.
+     /// MiniApps must not infer this from the outer collection view's table block.
+@@ -85,6 +97,7 @@
+ 
+     override func willMove(toWindow newWindow: UIWindow?) {
+         if window != nil, window !== newWindow {
++            keyboardInputLifetimeId = UUID()
+             cancelPendingFocus()
+         }
+         super.willMove(toWindow: newWindow)
+@@ -125,6 +138,7 @@
+         applyInputRestriction()
+         textView.textView.isUserInteractionEnabled = state.isEditing
+         if state.isLocked || rowTextReadOnly || !state.isEditing {
++            keyboardInputLifetimeId = UUID()
+             cancelPendingFocus(observation: .cancelledState)
+         }
+     }
+@@ -217,6 +231,7 @@
+     }
+ 
+     func didTakeNativeFocus() {
++        keyboardInputLifetimeId = UUID()
+         recordFocus(.nativeBegan, requestId: focusContext?.focusRequestId)
+         cancelPendingFocus(observation: nil)
+         focusContext?.registerFocusRequest()
+@@ -358,6 +373,10 @@
+             sameInputOwner = configuredBlockId == configuration.blockId && focusContext === configuration.focusContext
+         default:
+             sameInputOwner = false
++        }
++        if !sameInputOwner || focusContext !== configuration.focusContext ||
++            configuration.isExplicitTextReplacement || rowTextReadOnly {
++            keyboardInputLifetimeId = UUID()
+         }
+         if configuredBlockId != configuration.blockId || focusContext !== configuration.focusContext {
+             cancelPendingFocus()
+--- a/AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift
++++ b/AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift
+@@ -26,6 +26,8 @@
+         await finishMainQueueTurn()
+         let input = row.textView.textView
+         try #require(input.isFirstResponder)
++        let lifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId))
+         input.attributedText = NSAttributedString(string: "old owner private text")
+         if composing {
+             input.setMarkedText("שלום", selectedRange: NSRange(location: 4, length: 0))
+@@ -40,6 +42,16 @@
+         row.update(with: newOwner)
+         #expect(input.text == "new owner pending text")
+         #expect(input.markedTextRange == nil)
++        #expect(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId) == nil)
++        let replacementLifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(nextOwner), blockID: newOwner.blockId))
++        #expect(replacementLifetime != lifetime)
++        row.update(with: config)
++        let restoredLifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(previousOwner), blockID: config.blockId))
++        #expect(restoredLifetime != lifetime,
++            "Returning to the same handler cannot revive its pre-reuse keyboard command")
+     }
+ 
+     @Test("A handler keeps input through its block fork; only an explicit replacement ends composition", .tags(.pinkhaSDK06Pending23))
+@@ -59,6 +71,8 @@
+         await finishMainQueueTurn()
+         let input = row.textView.textView
+         try #require(input.isFirstResponder)
++        let lifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
+         input.attributedText = NSAttributedString(string: "latest local input")
+         config.initialBlockFocusPosition = nil
+         config.initialFocusRequestId = nil
+@@ -66,6 +80,9 @@
+         config.attributedString = NSAttributedString(string: "first native snapshot")
+         row.update(with: config)
+         #expect(input.text == "latest local input", "An identity fork retains its handler's live input")
++        #expect(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == lifetime,
++            "The native first-fill fork preserves its existing input binding")
+         input.setMarkedText("שלום", selectedRange: NSRange(location: 4, length: 0))
+         try #require(input.markedTextRange != nil)
+         let markedBuffer = input.text
+@@ -77,6 +94,60 @@
+         row.update(with: config)
+         #expect(input.text == "chosen replacement")
+         #expect(input.markedTextRange == nil)
++        let replacementLifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
++        #expect(replacementLifetime != lifetime,
++            "An explicit replacement retires keyboard commands accepted before it")
++    }
++
++    @Test("A keyboard binding is retired across native input lifetimes",
++          arguments: ["detach", "nonediting", "locked", "editorContext", "refocus"])
++    func keyboardBindingDoesNotSurviveRetiredInput(change: String) async throws {
++        let fixture = try TextBlockFocusWindow()
++        defer { fixture.close() }
++        let subjects = FocusSubjectsHolder()
++        let cursor = EditorCursorManager(focusSubjectHolder: subjects)
++        let row = TextBlockContentView(frame: .zero)
++        let owner = NSObject()
++        var config = configuration("keyboard-owner", cursor: cursor, subjects: subjects, initial: .end)
++        config.inputOwnerIdentity = ObjectIdentifier(owner)
++        row.update(with: config)
++        row.update(with: editingState())
++        fixture.attach(row)
++        await finishMainQueueTurn()
++        let input = row.textView.textView
++        try #require(input.isFirstResponder)
++        let lifetime = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
++
++        switch change {
++        case "detach":
++            row.removeFromSuperview()
++            #expect(row.keyboardInputLifetime(
++                for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == nil)
++            fixture.attach(row)
++        case "nonediting", "locked":
++            row.update(with: editingState(editing: change == "locked", locked: change == "locked"))
++            #expect(row.keyboardInputLifetime(
++                for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId) == nil)
++            row.update(with: editingState())
++        case "editorContext":
++            let nextSubjects = FocusSubjectsHolder()
++            let nextCursor = EditorCursorManager(focusSubjectHolder: nextSubjects)
++            var replacement = configuration(config.blockId, cursor: nextCursor, subjects: nextSubjects)
++            replacement.inputOwnerIdentity = ObjectIdentifier(owner)
++            row.update(with: replacement)
++        case "refocus":
++            try #require(input.resignFirstResponder())
++            try #require(input.becomeFirstResponder())
++        default:
++            Issue.record("Unexpected keyboard lifetime fixture")
++            return
++        }
++        let current = try #require(row.keyboardInputLifetime(
++            for: input, ownerIdentity: ObjectIdentifier(owner), blockID: config.blockId))
++        #expect(current != lifetime,
++            "An old deferred keyboard action cannot revive after this native input lifetime")
+     }
+ 
+     @Test("An unacknowledged local word survives stale and empty native row configurations", .tags(.pinkhaSDK06Pending23))

@@ -269,7 +269,7 @@ final class SimpleTablesTextBlockActionHandler: TextBlockActionHandlerProtocol, 
         replacementText: String,
         range: NSRange
     ) -> NSAttributedString {
-        let newRange = NSRange(location: range.location, length: replacementText.count)
+        let newRange = NSRange(location: range.location, length: replacementText.utf16.count)
         let mutableAttributedString = attributedText.mutable
         mutableAttributedString.replaceCharacters(in: range, with: replacementText)
         
@@ -480,14 +480,14 @@ extension SimpleTablesTextBlockActionHandler: AccessoryViewOutput {
             lineBreakModel: .byWordWrapping
         )
         
-        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.count))
+        anytypeText.apply(.mention(mention), range: .init(location: position, length: mention.name.utf16.count))
         anytypeText.appendSpace()
         
         let newAttributedString = anytypeText.attrString
         
         try await setNewText(attributedString: newAttributedString.sendable())
         guard textOwner == owner else { return }
-        cursorManager.focus(at: owner.id, position: .at(.init(location: position + mention.name.count + 2, length: 0)))
+        cursorManager.focus(at: owner.id, position: .at(.init(location: position + mention.name.utf16.count + 2, length: 0)))
     }
     
     func didSelectSlashAction(

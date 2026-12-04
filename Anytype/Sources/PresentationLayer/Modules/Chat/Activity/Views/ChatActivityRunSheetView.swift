@@ -30,6 +30,7 @@ struct ChatActivityRunSheetView: View {
             AnytypeText(ChatActivityText.runTitle(names: names, summary: run.summary), style: .uxTitle2Medium)
                 .foregroundStyle(Color.Text.primary)
                 .lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
             Menu {
                 Button {
@@ -42,6 +43,7 @@ struct ChatActivityRunSheetView: View {
                     .foregroundStyle(Color.Control.secondary)
                     .frame(width: 48, height: 48)
             }
+            .accessibilityLabel(Loc.more)
         }
         .frame(height: 48)
     }
@@ -105,6 +107,7 @@ struct ChatActivityCallRowView: View {
         if let label = ChatActivityText.status(lifecycle: item.lifecycle, isFresh: item.isFresh) {
             HStack(spacing: 4) {
                 statusIcon
+                    .accessibilityHidden(true)
                 AnytypeText(label, style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .lineLimit(1)
