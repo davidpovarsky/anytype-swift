@@ -33,6 +33,7 @@ final class PinkhaResearchWorkspaceModel {
     var searchText = ""
     var groupFilter = ""
     var showsResolved = false
+    var questionKindFilter: PinkhaQuestionKind?
     var pendingTransfer: TorahSourceTransfer?
     private var loadGeneration = UUID()
     private var dropGeneration = UUID()
@@ -83,7 +84,8 @@ final class PinkhaResearchWorkspaceModel {
 
     var board: PinkhaResearchBoardProjection {
         .init(spaceID: repository.spaceID, sources: sources, questions: questions,
-              related: activeRelated, query: searchText, group: groupFilter, includesResolved: showsResolved)
+              related: activeRelated, query: searchText, group: groupFilter, includesResolved: showsResolved,
+              questionKind: questionKindFilter)
     }
 
     var activeSource: PinkhaCollectedSource? {

@@ -229,8 +229,16 @@ struct PinkhaResearchWorkspaceView: View {
             Toggle(tr("כולל קושיות שנפתרו", "Include resolved"), isOn: Binding(
                 get: { model.showsResolved }, set: { model.showsResolved = $0 }))
                 .accessibilityIdentifier("pinkha-research-include-resolved")
+            Picker(tr("סוג הקושיה", "Question kind"), selection: Binding(
+                get: { model.questionKindFilter }, set: { model.questionKindFilter = $0 })) {
+                Text(tr("כל הסוגים", "All kinds")).tag(PinkhaQuestionKind?.none)
+                ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
+                    Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(Optional(kind))
+                }
+            }
+            .accessibilityIdentifier("pinkha-research-question-kind")
             if model.filteredQuestions.isEmpty {
-                AnytypeText(model.hasSearchQuery
+                AnytypeText(model.hasSearchQuery || model.questionKindFilter != nil
                     ? tr("לא נמצאו קושיות מתאימות", "No matching questions")
                     : model.showsResolved ? tr("אין קושיות בלוח", "No questions on this board")
                     : tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
@@ -244,6 +252,9 @@ struct PinkhaResearchWorkspaceView: View {
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 4) {
                             AnytypeText(question.text, style: .bodyRegular)
+                            AnytypeText(PinkhaResearchQuestionKindText.label(question.kind, hebrew: he),
+                                        style: .caption1Regular)
+                                .foregroundStyle(Color.Text.secondary)
                             if !question.resolution.isEmpty {
                                 AnytypeText(question.resolution, style: .caption1Regular)
                                     .foregroundStyle(Color.Text.secondary).lineLimit(3)
