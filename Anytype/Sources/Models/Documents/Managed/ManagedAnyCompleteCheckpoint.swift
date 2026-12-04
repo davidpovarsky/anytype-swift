@@ -14,6 +14,7 @@ import UnifiedDocumentsSDK
 public final class AnyManagedCompleteEditorCheckpoint {
     public var reference: UnifiedDocumentReference { payload.reference }
     public var retainedState: AnyManagedCompleteEditorRetainedState { payload.retained }
+    public var selectedWriterPolicy: AnyManagedStructuralWriterPolicy? { payload.selectedWriterPolicy }
     /// Available after release starts, including when its caller is cancelled.
     /// isReleased becomes true only after the actual original presentation drains.
     public private(set) var releasedHandoff: AnyManagedCompleteEditorHandoff?
@@ -46,6 +47,7 @@ public final class AnyManagedCompleteEditorCheckpoint {
 public final class AnyManagedCompleteEditorHandoff {
     public var reference: UnifiedDocumentReference { payload.reference }
     public var retainedState: AnyManagedCompleteEditorRetainedState { payload.retained }
+    public var selectedWriterPolicy: AnyManagedStructuralWriterPolicy? { payload.selectedWriterPolicy }
     public var isReleased: Bool { transfer.isReleased }
     public var isConsumed: Bool { transfer.isConsumed }
 
@@ -143,6 +145,9 @@ struct ManagedAnyCompleteCheckpointPayload: Sendable {
     let resolutionRequired: Bool
     let invalidationFrontier: [String]?
     let retained: AnyManagedCompleteEditorRetainedState
+    /// Derived from the immutable original read DATA. No owner, authorization
+    /// closure or captured native contract subset is exported by a handoff.
+    var selectedWriterPolicy: AnyManagedStructuralWriterPolicy? { observed.selectedWriterPolicy }
 
     var visibleCaptures: [EditorCapturedTextInput] {
         var values = drafts.values.map { ($0.revision, $0.input) }
@@ -167,6 +172,7 @@ struct ManagedAnyCompleteCheckpointPayload: Sendable {
     /// Different pending identity refuses rather than discarding either intent.
     func restoration(over current: ManagedAnyCompleteReadObservation,
                      currentPending: ManagedAnyCompletePending?) throws -> Restoration {
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRead(current, selected: selectedWriterPolicy)
         guard current.reference == reference, current.ownerGeneration == observed.ownerGeneration,
               ManagedAnyCompleteEvidence.exact(current.engineStartedAt, observed.engineStartedAt),
               ManagedAnyCompleteEvidence.exact(current.networkID, observed.networkID) else {
@@ -178,6 +184,28 @@ struct ManagedAnyCompleteCheckpointPayload: Sendable {
         if let pending, let currentPending {
             guard try ManagedAnyCompleteEvidence.same(pending.request, currentPending.request) else {
                 throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+        }
+        if let selectedWriterPolicy {
+            // A restored draft still needs its own current family. A revoked
+            // family leaves the handoff and protected journal recoverable; it
+            // never silently selects the ordinary route or replays the draft.
+            // A journal row without its original UI capture remains status
+            // DATA. Merely presenting that row does not require a writer family.
+            if richDraft != nil || pending?.richCapture != nil {
+                try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current,
+                    family: .rich, selected: selectedWriterPolicy)
+            }
+            if let request = assetDraft?.request ?? pending?.assetCapture?.request {
+                let family: AnyManagedStructuralWriterContract
+                switch request["Contract"]?.string {
+                case AnyStructuralManagedAssetContract.append: family = .assetAppend
+                case AnyStructuralManagedAssetContract.reference: family = .assetReference
+                default: throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+                }
+                guard assetPolicy == .originalNativeCapabilities else { throw AnyStructuralEditorError.unqualifiedRuntime }
+                try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current,
+                    family: family, selected: selectedWriterPolicy)
             }
         }
         let same = try ManagedAnyCompleteEvidence.same(current.read.native.original, observed.read.native.original)
@@ -217,6 +245,19 @@ struct ManagedAnyCompleteCheckpointPayload: Sendable {
         guard drafts.count <= 64, title.utf8.count <= 16_384 else {
             throw AnyManagedCompleteEditorFailure.inputLimit
         }
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+            observed: observed.selectedWriterPolicy, selected: selectedWriterPolicy)
+        if selectedWriterPolicy != nil {
+            guard mode == .richAssets, drafts.isEmpty, pending?.capture == nil, pending?.retained == nil else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+        }
+        let bases = drafts.values.map(\.base) + [richDraft?.base, assetDraft?.base,
+            pending?.capture?.base, pending?.richCapture?.base, pending?.assetCapture?.base].compactMap { $0 }
+        for base in bases {
+            try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+                observed: base.selectedWriterPolicy, selected: selectedWriterPolicy)
+        }
         var budget = ManagedAnyCompleteCheckpointBudget()
         try budget.bytes(title.utf8.count)
         try budget.observation(observed)
@@ -252,6 +293,7 @@ private struct ManagedAnyCompleteCheckpointBudget {
     }
     mutating func observation(_ value: ManagedAnyCompleteReadObservation) throws {
         try read(value.read)
+        if let policy = value.selectedWriterPolicy { try bytes(policy.rawValue.utf8.count) }
         try json(value.capabilities.original, value.richRead?.original, value.richCapabilities?.original,
                  value.assetRead?.original, value.assetAppendCapabilities?.original,
                  value.assetReferenceCapabilities?.original)

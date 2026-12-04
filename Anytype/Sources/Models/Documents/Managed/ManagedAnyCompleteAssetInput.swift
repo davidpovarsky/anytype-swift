@@ -144,14 +144,24 @@ enum ManagedAnyCompleteAssetEvidence {
                              retained: AnyStructuralManagedAssetRetainedInput,
                              current: ManagedAnyCompleteReadObservation,
                              capture: ManagedAnyCompleteAssetCapture,
-                             reference: UnifiedDocumentReference) throws -> (String, AnyJSON, AnyTorahQuoteRead) {
+                             reference: UnifiedDocumentReference,
+                             selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil) throws -> (String, AnyJSON, AnyTorahQuoteRead) {
         guard case .reference(let input) = capture.input,
               let before = capture.base.assetRead, let after = current.assetRead,
-              current.reference == reference, current.assetReferenceCapabilities?.mutationQualified == true,
+              current.reference == reference,
+              (selectedWriterPolicy != nil || current.assetReferenceCapabilities?.mutationQualified == true),
               observed.phase == .verifiedProvisional, observed.nativeFailure == nil,
               observed.currentReadError == nil, observed.operationID == input.operationID,
               let nativeCurrent = observed.current, let receipt = observed.receipt,
               let proposal = retained.proposal else { throw AnyManagedCompleteEditorFailure.invalidSavedEvidence }
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+            observed: capture.base.selectedWriterPolicy, selected: selectedWriterPolicy)
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+            observed: current.selectedWriterPolicy, selected: selectedWriterPolicy)
+        if let selectedWriterPolicy {
+            try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current,
+                family: .assetReference, selected: selectedWriterPolicy)
+        }
         try requireRetained(retained, request: input.request)
         try after.requireSameWindow(nativeCurrent); try after.requireSameWindow(current.read)
         guard receipt["Contract"]?.string == AnyStructuralManagedAssetContract.reference,

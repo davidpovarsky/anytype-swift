@@ -17,6 +17,8 @@ final class ManagedAnyCompleteOperationProvider {
     let reference: UnifiedDocumentReference
     let mode: Mode
     let assetPolicy: AnyManagedOriginalAssetPolicy
+    let selectedWriterPolicy: AnyManagedStructuralWriterPolicy?
+    private let authorizeSelectedWriter: (@Sendable () async throws -> Void)?
     private let assetEpochCID: String?
     private let workspace: AnyNativeManagedWorkspace
     private let generation: UUID
@@ -27,7 +29,15 @@ final class ManagedAnyCompleteOperationProvider {
 
     init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
          mode: Mode = .keyboard, assetEpochCID: String? = nil,
-         assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly) throws {
+         assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly,
+         selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil,
+         authorizeSelectedWriter: (@Sendable () async throws -> Void)? = nil) throws {
+        if let selectedWriterPolicy {
+            guard mode == .richAssets, selectedWriterPolicy == .experimentalV1,
+                  authorizeSelectedWriter != nil else { throw AnyStructuralEditorError.unqualifiedRuntime }
+        } else if authorizeSelectedWriter != nil { throw AnyStructuralEditorError.unqualifiedRuntime }
+        self.selectedWriterPolicy = selectedWriterPolicy
+        self.authorizeSelectedWriter = authorizeSelectedWriter
         self.mode = mode
         self.assetEpochCID = assetEpochCID; self.assetPolicy = assetPolicy
         if mode.includesAssets {
@@ -52,6 +62,84 @@ final class ManagedAnyCompleteOperationProvider {
         try requireCurrent()
         try await workspace.validate()
         try requireCurrent()
+    }
+
+    /// Both routes borrow the same service and journal. The opaque selected
+    /// owner exists only in this fully awaited callback; it is never a field,
+    /// capture, checkpoint value or detached task.
+    private func performFeatureOperation<Value: Sendable>(
+        _ body: @escaping @Sendable (AnyManagedWorkspaceService, AnyStructuralIntentJournal,
+                                    AnyManagedExperimentalStructuralOwner?) async throws -> Value
+    ) async throws -> Value {
+        if let selectedWriterPolicy {
+            guard let authorizeSelectedWriter else { throw AnyStructuralEditorError.unqualifiedRuntime }
+            return try await workspace.performSelectedEditorOperation(authorize: authorizeSelectedWriter) {
+                service, journal, selectedOwner in
+                guard selectedOwner.policy == selectedWriterPolicy else {
+                    throw AnyStructuralEditorError.unqualifiedRuntime
+                }
+                return try await body(service, journal, selectedOwner)
+            }
+        }
+        return try await workspace.performEditorOperation { service, journal in
+            try await body(service, journal, nil)
+        }
+    }
+
+    private enum StoreFeature: Sendable { case combinedRead, rich, assets }
+
+    private nonisolated static func withFeatureStore<Value: Sendable>(
+        _ feature: StoreFeature, adapter: ManagedDocumentsAdapter, service: AnyManagedWorkspaceService,
+        reference: UnifiedDocumentReference, journal: AnyStructuralIntentJournal,
+        selectedOwner: AnyManagedExperimentalStructuralOwner?,
+        _ body: @escaping @Sendable (AnyStructuralDocumentStore) async throws -> Value
+    ) async throws -> Value {
+        if let selectedOwner {
+            switch feature {
+            case .combinedRead:
+                return try await adapter.withNativeExperimentalStructuralDocument(reference, journal: journal,
+                    experimentalOwner: selectedOwner, body)
+            case .rich:
+                return try await adapter.withNativeRichDocument(reference, journal: journal,
+                    experimentalOwner: selectedOwner, body)
+            case .assets:
+                return try await adapter.withNativeStructuralAssets(reference, journal: journal,
+                    experimentalOwner: selectedOwner, body)
+            }
+        }
+        switch feature {
+        case .combinedRead, .rich:
+            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
+                journal: journal, authorize: { try await service.validate() }, body)
+        case .assets:
+            return try await adapter.withNativeStructuralAssets(reference, journal: journal, body)
+        }
+    }
+
+    /// Reobserve capability DATA before returning from the SAME selected Store
+    /// borrow. A changed response refuses delivery while its actual native ACK
+    /// and intent remain in the original journal. It never retries the operation.
+    private nonisolated static func requireSelectedCapabilitiesUnchanged(
+        service: AnyManagedWorkspaceService, adapter: ManagedDocumentsAdapter,
+        reference: UnifiedDocumentReference, complete: AnyStructuralCompleteWindowCapabilities,
+        rich: AnyStructuralRichCapabilities?, append: AnyStructuralManagedAssetAppendCapabilities?,
+        references: AnyStructuralManagedAssetReferenceCapabilities?,
+        selected: AnyManagedStructuralWriterPolicy?
+    ) async throws {
+        guard let selected else { return }
+        _ = try ManagedAnyCompleteSelectedWriterEvidence.requireCapabilities(complete: complete,
+            rich: rich, append: append, references: references, selected: selected)
+        let freshComplete = try await service.structuralCompleteWindowCapabilities(
+            objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+        let freshRich = rich != nil ? try await service.structuralRichCapabilities(
+            objectID: reference.nativeObjectID, authorize: { try await service.validate() }) : nil
+        let freshAppend = append != nil ? try await adapter.nativeStructuralAssetAppendCapabilities(reference) : nil
+        let freshReferences = references != nil ? try await adapter.nativeStructuralAssetReferenceCapabilities(reference) : nil
+        _ = try ManagedAnyCompleteSelectedWriterEvidence.requireCapabilities(complete: freshComplete,
+            rich: freshRich, append: freshAppend, references: freshReferences, selected: selected)
+        guard try ManagedAnyCompleteEvidence.same(complete.original, freshComplete.original) else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
     }
 
     func read() async throws -> ManagedAnyCompleteReadObservation {
@@ -165,7 +253,8 @@ final class ManagedAnyCompleteOperationProvider {
         try requireCurrent()
         guard let epoch = assetEpochCID else { throw AnyManagedCompleteEditorFailure.unavailable }
         let reference = reference, generation = generation, startedAt = startedAt, policy = assetPolicy
-        let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
+        let selectedPolicy = selectedWriterPolicy
+        let result: ManagedAnyCompleteReadObservation = try await performFeatureOperation { service, journal, selectedOwner in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
             let before = try await adapter.editorMode(reference)
@@ -178,10 +267,10 @@ final class ManagedAnyCompleteOperationProvider {
                 ? try await adapter.nativeStructuralAssetAppendCapabilities(reference) : nil
             let references = policy == .originalNativeCapabilities
                 ? try await adapter.nativeStructuralAssetReferenceCapabilities(reference) : nil
-            // Ordinary connect still enforces its original general writer gates.
-            // Each feature's mutation gates remain separate from typed reads.
-            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
-                journal: journal, authorize: { try await service.validate() }) { store in
+            // The selected branch uses the existing base SDK borrow for reads.
+            // Feature mutation admission remains separate inside later borrows.
+            return try await Self.withFeatureStore(.combinedRead, adapter: adapter, service: service,
+                reference: reference, journal: journal, selectedOwner: selectedOwner) { store in
                 var richPending: AnyStructuralRichRetainedInput?
                 var assetPending: AnyStructuralManagedAssetRetainedInput?
                 if let id = try await store.retainedPendingOperation() {
@@ -202,11 +291,14 @@ final class ManagedAnyCompleteOperationProvider {
                 let richObservation = try Self.joinRich(read: richRead, pending: richPending,
                     complete: complete, rich: rich, before: before, after: after,
                     reference: reference, generation: generation, startedAt: startedAt,
-                    networkID: service.networkID, requiresSameBefore: true)
+                    networkID: service.networkID, requiresSameBefore: true, selectedWriterPolicy: selectedPolicy)
                 let assetObservation = try Self.joinAssets(read: assetRead, pending: assetPending,
                     complete: complete, append: append, references: references, inspected: true,
                     before: before, after: after, reference: reference, generation: generation,
-                    startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
+                    startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true, selectedWriterPolicy: selectedPolicy)
+                try await Self.requireSelectedCapabilitiesUnchanged(service: service, adapter: adapter,
+                    reference: reference, complete: complete, rich: rich, append: append,
+                    references: references, selected: selectedPolicy)
                 return try Self.joinRichAssets(richObservation, assets: assetObservation)
             }
         }
@@ -219,6 +311,7 @@ final class ManagedAnyCompleteOperationProvider {
                                           assets: ManagedAnyCompleteReadObservation) throws
         -> ManagedAnyCompleteReadObservation {
         guard rich.reference == assets.reference, rich.ownerGeneration == assets.ownerGeneration,
+              rich.selectedWriterPolicy == assets.selectedWriterPolicy,
               ManagedAnyCompleteEvidence.exact(rich.engineStartedAt, assets.engineStartedAt),
               ManagedAnyCompleteEvidence.exact(rich.networkID, assets.networkID),
               rich.pending == nil, assets.pending == nil,
@@ -239,13 +332,15 @@ final class ManagedAnyCompleteOperationProvider {
             richRead: richRead, richCapabilities: rich.richCapabilities, richPending: rich.richPending,
             assetRead: assetRead, assetAppendCapabilities: assets.assetAppendCapabilities,
             assetReferenceCapabilities: assets.assetReferenceCapabilities,
-            assetPending: assets.assetPending, assetJournalInspected: true)
+            assetPending: assets.assetPending, assetJournalInspected: true,
+            selectedWriterPolicy: rich.selectedWriterPolicy)
     }
 
     func saveRich(_ input: AnyStructuralRichCaptureRequest,
                   base: ManagedAnyCompleteReadObservation) async throws -> ManagedAnyCompleteRichWriteObservation {
         try requireCurrent()
         guard mode.includesRich, base.reference == reference, base.ownerGeneration == generation,
+              base.selectedWriterPolicy == selectedWriterPolicy,
               ManagedAnyCompleteEvidence.exact(base.engineStartedAt, startedAt), base.richRead != nil,
               input.request["ObjectID"]?.string.map({ ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID) }) == true else {
             throw UnifiedDocumentFailure.wrongOwner
@@ -269,10 +364,11 @@ final class ManagedAnyCompleteOperationProvider {
         }
         let reference = reference, generation = generation, startedAt = startedAt
         let combined = mode == .richAssets, policy = assetPolicy
+        let selectedPolicy = selectedWriterPolicy
         #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
         let nativeAdmission = completeNativeAdmission
         #endif
-        let result: ManagedAnyCompleteRichWriteObservation = try await workspace.performEditorOperation { service, journal in
+        let result: ManagedAnyCompleteRichWriteObservation = try await performFeatureOperation { service, journal, selectedOwner in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
             let before = try await adapter.editorMode(reference)
@@ -292,13 +388,18 @@ final class ManagedAnyCompleteOperationProvider {
                 ? try await adapter.nativeStructuralAssetAppendCapabilities(reference) : nil
             let references = combined && policy == .originalNativeCapabilities
                 ? try await adapter.nativeStructuralAssetReferenceCapabilities(reference) : nil
-            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
-            if let nativeAdmission {
-                try nativeAdmission.requireRichCapabilities(rich, complete: complete, reference: reference)
-            } else { try ManagedAnyCompleteRichEvidence.requireWriter(rich) }
-            #else
-            try ManagedAnyCompleteRichEvidence.requireWriter(rich)
-            #endif
+            if let selectedPolicy {
+                try ManagedAnyCompleteSelectedWriterEvidence.requireFamily(.rich, complete: complete,
+                    rich: rich, append: append, references: references, selected: selectedPolicy)
+            } else {
+                #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+                if let nativeAdmission {
+                    try nativeAdmission.requireRichCapabilities(rich, complete: complete, reference: reference)
+                } else { try ManagedAnyCompleteRichEvidence.requireWriter(rich) }
+                #else
+                try ManagedAnyCompleteRichEvidence.requireWriter(rich)
+                #endif
+            }
             let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteRichWriteObservation = { store in
                 let observed: AnyStructuralRichOperationObservation
                 if let input {
@@ -325,12 +426,12 @@ final class ManagedAnyCompleteOperationProvider {
                     let after = try await adapter.editorMode(reference)
                     let joined = try Self.joinRich(read: read, pending: retained, complete: complete, rich: rich,
                         before: before, after: after, reference: reference, generation: generation,
-                        startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                        startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false, selectedWriterPolicy: selectedPolicy)
                     if let assetRead {
                         let assets = try Self.joinAssets(read: assetRead, pending: nil, complete: complete,
                             append: append, references: references, inspected: true,
                             before: before, after: after, reference: reference, generation: generation,
-                            startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                            startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false, selectedWriterPolicy: selectedPolicy)
                         current = try Self.joinRichAssets(joined, assets: assets)
                     } else { current = joined }
                 } else {
@@ -338,6 +439,9 @@ final class ManagedAnyCompleteOperationProvider {
                     try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
                     current = nil
                 }
+                try await Self.requireSelectedCapabilitiesUnchanged(service: service, adapter: adapter,
+                    reference: reference, complete: complete, rich: rich, append: append,
+                    references: references, selected: selectedPolicy)
                 return .init(native: observed, retained: retained, current: current)
             }
             #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
@@ -345,8 +449,8 @@ final class ManagedAnyCompleteOperationProvider {
                 return try await nativeAdmission.borrowRich(service: service, journal: journal, operation)
             }
             #endif
-            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
-                journal: journal, authorize: { try await service.validate() }, operation)
+            return try await Self.withFeatureStore(.rich, adapter: adapter, service: service,
+                reference: reference, journal: journal, selectedOwner: selectedOwner, operation)
         }
         try requireCurrent()
         return result
@@ -357,7 +461,8 @@ final class ManagedAnyCompleteOperationProvider {
         complete: AnyStructuralCompleteWindowCapabilities, rich: AnyStructuralRichCapabilities,
         before: UnifiedDocumentEditorModeObservation, after: UnifiedDocumentEditorModeObservation,
         reference: UnifiedDocumentReference, generation: UUID, startedAt: String,
-        networkID: String, requiresSameBefore: Bool
+        networkID: String, requiresSameBefore: Bool,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil
     ) throws -> ManagedAnyCompleteReadObservation {
         let original = try join(read: read.window, pending: nil, capabilities: complete,
             before: before, after: after, reference: reference, generation: generation,
@@ -371,7 +476,8 @@ final class ManagedAnyCompleteOperationProvider {
         return .init(reference: original.reference, ownerGeneration: original.ownerGeneration,
             engineStartedAt: original.engineStartedAt, networkID: original.networkID,
             capabilities: original.capabilities, read: original.read, pending: nil,
-            richRead: read, richCapabilities: rich, richPending: pending)
+            richRead: read, richCapabilities: rich, richPending: pending,
+            selectedWriterPolicy: selectedWriterPolicy)
     }
 
     private func readAssets() async throws -> ManagedAnyCompleteReadObservation {
@@ -420,7 +526,8 @@ final class ManagedAnyCompleteOperationProvider {
         append: AnyStructuralManagedAssetAppendCapabilities?, references: AnyStructuralManagedAssetReferenceCapabilities?,
         inspected: Bool, before: UnifiedDocumentEditorModeObservation, after: UnifiedDocumentEditorModeObservation,
         reference: UnifiedDocumentReference, generation: UUID, startedAt: String,
-        networkID: String, requiresSameBefore: Bool
+        networkID: String, requiresSameBefore: Bool,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil
     ) throws -> ManagedAnyCompleteReadObservation {
         let original = try join(read: read.window, pending: nil, capabilities: complete,
             before: before, after: after, reference: reference, generation: generation,
@@ -434,7 +541,7 @@ final class ManagedAnyCompleteOperationProvider {
         return .init(reference: reference, ownerGeneration: generation, engineStartedAt: startedAt,
             networkID: original.networkID, capabilities: complete, read: read.window, pending: nil,
             assetRead: read, assetAppendCapabilities: append, assetReferenceCapabilities: references,
-            assetPending: pending, assetJournalInspected: inspected)
+            assetPending: pending, assetJournalInspected: inspected, selectedWriterPolicy: selectedWriterPolicy)
     }
 
     func readAssetContent(_ record: AnyStructuralManagedAssetRecord) async throws -> Data {
@@ -474,13 +581,14 @@ final class ManagedAnyCompleteOperationProvider {
             throw AnyManagedCompleteEditorFailure.unavailable
         }
         let reference = reference, generation = generation, startedAt = startedAt
-        let combined = mode == .richAssets
+        let combined = mode == .richAssets, selectedPolicy = selectedWriterPolicy
         if let capture {
             guard capture.base.reference == reference, capture.base.ownerGeneration == generation,
+                  capture.base.selectedWriterPolicy == selectedPolicy,
                   ManagedAnyCompleteEvidence.exact(capture.base.engineStartedAt, startedAt),
                   capture.base.assetRead != nil else { throw UnifiedDocumentFailure.wrongOwner }
         }
-        let result: ManagedAnyCompleteAssetWriteObservation = try await workspace.performEditorOperation { service, journal in
+        let result: ManagedAnyCompleteAssetWriteObservation = try await performFeatureOperation { service, journal, selectedOwner in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
             let before = try await adapter.editorMode(reference)
@@ -498,7 +606,14 @@ final class ManagedAnyCompleteOperationProvider {
             let references = try await adapter.nativeStructuralAssetReferenceCapabilities(reference)
             let rich = combined ? try await service.structuralRichCapabilities(
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() }) : nil
-            let value: ManagedAnyCompleteAssetWriteObservation = try await adapter.withNativeStructuralAssets(reference, journal: journal) { store in
+            if let selectedPolicy {
+                try ManagedAnyCompleteSelectedWriterEvidence.requireFamily(
+                    contract == AnyStructuralManagedAssetContract.append ? .assetAppend : .assetReference,
+                    complete: complete, rich: rich, append: append, references: references, selected: selectedPolicy)
+            }
+            let value: ManagedAnyCompleteAssetWriteObservation = try await Self.withFeatureStore(.assets,
+                adapter: adapter, service: service, reference: reference, journal: journal,
+                selectedOwner: selectedOwner) { store in
                 if contract == AnyStructuralManagedAssetContract.append {
                     let observed: AnyStructuralManagedAssetAppendObservation
                     if let capture, case .append(let input, let source) = capture.input {
@@ -518,6 +633,9 @@ final class ManagedAnyCompleteOperationProvider {
                     }
                     let retained = try await store.retainedAssetInput(operationID: operationID)
                     try ManagedAnyCompleteAssetEvidence.requireRetained(retained, request: request)
+                    try await Self.requireSelectedCapabilitiesUnchanged(service: service, adapter: adapter,
+                        reference: reference, complete: complete, rich: rich, append: append,
+                        references: references, selected: selectedPolicy)
                     return .append(observed, retained)
                 }
                 let observed: AnyStructuralManagedAssetReferenceObservation
@@ -547,15 +665,18 @@ final class ManagedAnyCompleteOperationProvider {
                     let joined = try Self.joinAssets(read: read, pending: retained, complete: complete,
                         append: append, references: references, inspected: true, before: before, after: after,
                         reference: reference, generation: generation, startedAt: startedAt,
-                        networkID: service.networkID, requiresSameBefore: false)
+                        networkID: service.networkID, requiresSameBefore: false, selectedWriterPolicy: selectedPolicy)
                     if let richRead, let rich {
                         let richObservation = try Self.joinRich(read: richRead, pending: nil,
                             complete: complete, rich: rich, before: before, after: after,
                             reference: reference, generation: generation, startedAt: startedAt,
-                            networkID: service.networkID, requiresSameBefore: false)
+                            networkID: service.networkID, requiresSameBefore: false, selectedWriterPolicy: selectedPolicy)
                         current = try Self.joinRichAssets(richObservation, assets: joined)
                     } else { current = joined }
                 } else { current = nil }
+                try await Self.requireSelectedCapabilitiesUnchanged(service: service, adapter: adapter,
+                    reference: reference, complete: complete, rich: rich, append: append,
+                    references: references, selected: selectedPolicy)
                 return .reference(observed, retained, current)
             }
             let after = try await adapter.editorMode(reference)

@@ -502,3 +502,75 @@ asset coverage additionally needs the qualified combined artifact and ordinary
 writer path. The old 7fa fixture cannot supply that acceptance. Existing open,
 close, native save and a665 post-publication delivery fences are preserved outside
 this explicit new path.
+
+## Explicit selected-owner combined route — source only
+
+The additive `openRichAssets` overload accepts the required
+`selectedWriterPolicy: .experimentalV1` and a required, fresh
+`authorizeSelectedWriter` callback. `.disabled` refuses. All existing overloads
+and defaults remain on their ordinary route. The selected overload is limited
+to the existing combined rich/assets mount; it does not add a keyboard, table,
+relation or Heart writer entry. `assetPolicy` still defaults to `.readOnly`.
+
+Every selected operation uses the original workspace's
+`performSelectedEditorOperation(authorize:_:)`. That method borrows the same
+service and protected journal and asks the existing native binder for its opaque
+owner. The owner stays local to the fully awaited callback. Combined typed reads
+use the SDK's existing `withNativeExperimentalStructuralDocument`; rich commands
+use `withNativeRichDocument`; append/reference and named asset recovery use
+`withNativeStructuralAssets`. These are separate routes into one borrowed Store,
+not nested Stores or a retained owner. Reference mutation additionally requires
+its own family; append admission cannot authorize it. Content reads and native
+change observation retain their original routes.
+
+A read retains only the selected policy as immutable routing DATA. The original
+Document compares it with the route selected at construction before installation,
+capture revision changes and saved delivery. The shared readiness checks use the
+strict public experimental capability decoder, require the exact native policy
+and admitted family, and join the complete/rich/asset capability responses by
+full original JSON. They require the original relevant qualification/activation
+flags to remain false. They do not change those flags, construct an owner or
+turn `mutationQualified` true. Missing feature admission keeps that feature
+read-only. Existing typed service, whole-window/raw-display, native record,
+readback and a665 lifetime/attempt/invalidation fences remain in force.
+
+Before returning from the same selected Store borrow, the provider reads current
+capability DATA again and requires exact agreement. A change refuses delivery;
+any actual native ACK and immutable request remain in the original protected
+journal. There is no automatic replay, recapture, new operation ID or saved event
+from a capability marker. An asset append still reports stored/unreferenced
+bytes only; its separately captured reference is the document operation.
+
+`selectedWriterPolicy` is a read-only property on the mount, checkpoint and
+handoff. A checkpoint derives it from the immutable read already retained within
+its bounded DATA payload. It contains no authorization callback, opaque owner,
+native contract allowlist or lease. The selected `openRestoring` overload requires
+the same explicit policy and a newly supplied callback. That callback completes
+before `beginRestore`; it may also be called by the subsequent original native
+binder. Missing, failed or cancelled authorization leaves the handoff ready.
+The ordinary restore overload refuses a selected handoff before consumption.
+Current route/family refusal during restore preserves the ticket and journal;
+success still requires the original current owner, same pending intent and
+whole-window joins. Family readiness is required for retained local captures;
+historical journal rows without a UI capture remain read-only status DATA.
+The eight earlier checkpoint tests and every existing test
+body remain unchanged.
+
+Six new source-unit methods in `ManagedAnyCompleteAssetEditorTests` cover the
+production readiness joins, strict native declarations, independent families,
+raw-response drift, refusal of qualification promotion, pre-consumption callback
+failure/cancellation, and retention of exact local input when a required family
+is removed. Their synthetic DATA cannot supply a native owner, Store or ACK.
+All 24 component methods are **NOT_RUN** on this source tranche. Mounted UIKit,
+selected native owner and actual asset/rich save acceptance remain pending.
+
+This source is based on checkpoint `a82add49c4f702bf6caf1939512219e048782b3a`
+and requires the separately reviewed selected-owner APIs from coherent provider
+`b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599`, including the dormant ninth-input
+startup chain. It does
+not change Modules, a linked profile, ABI conditions, NativeAcceptance, a consumer
+or host configuration. The linked experimental profile remains absent and its
+separate ABI condition remains disabled. A genuine qualified combined Apple
+artifact and explicit owner selection are prerequisites for executing the new
+route. The existing `7fa` rich-read artifact/fixture is not asset/policy/Heart
+qualification; Linux Heart results supply no Apple or three-app acceptance.

@@ -12,8 +12,8 @@ import UnifiedDocumentsSDK
 
 /// Component tests of the actual original view models, view/preview lifecycle,
 /// immutable selection, and original document owner. The typed rows below are
-/// explicitly synthetic presentation DATA. No engine, Store, native ACK, writer
-/// capability or document-saved event is supplied by this test fixture.
+/// explicitly synthetic presentation/readiness DATA. No engine, Store, native
+/// ACK, opaque selected owner or document-saved event is supplied by this fixture.
 @MainActor
 final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
     func testOriginalFileAndImageModelsUseTypedRowsWithoutHeartFileIdentities() throws {
@@ -627,6 +627,200 @@ final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
         // boundary. It is not mounted Document or native checkpoint acceptance.
     }
 
+    /// Synthetic capability DATA exercises only the same pure readiness checks
+    /// used before capture. It supplies no opaque owner, Store or native ACK.
+    func testSelectedReadinessRequiresExplicitPolicyAndClosedNativeDeclaration() throws {
+        let f = try SelectedWriterViewData()
+        let observed = try f.observation()
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRead(observed, selected: .experimentalV1)
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(observed, selected: nil))
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(observed, selected: .disabled))
+        let unmarked = try f.observation(marker: nil)
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(unmarked, selected: .experimentalV1))
+        XCTAssertThrowsError(try ManagedAnyCompleteRichEvidence.requireWriter(XCTUnwrap(unmarked.richCapabilities)))
+        let absent = try f.observation {
+            $0.removeValue(forKey: "managedExperimentalStructuralWriterPolicy")
+            $0.removeValue(forKey: "managedExperimentalStructuralWriterAdmitted")
+            $0.removeValue(forKey: "managedExperimentalStructuralWriterContracts")
+        }
+        let partial = try f.observation { $0.removeValue(forKey: "managedExperimentalStructuralWriterAdmitted") }
+        let disabled = try f.observation {
+            $0["managedExperimentalStructuralWriterPolicy"] = .string("")
+            $0["managedExperimentalStructuralWriterAdmitted"] = .bool(false)
+            $0["managedExperimentalStructuralWriterContracts"] = .array([])
+        }
+        let notAdmitted = try f.observation {
+            $0["managedExperimentalStructuralWriterAdmitted"] = .bool(false)
+            $0["managedExperimentalStructuralWriterContracts"] = .array([])
+        }
+        let unknown = try f.observation {
+            $0["managedExperimentalStructuralWriterContracts"] = .array([
+                .string(AnyManagedStructuralWriterContract.keyboard.rawValue), .string("component-unknown-family")])
+        }
+        let duplicate = try f.observation {
+            $0["managedExperimentalStructuralWriterContracts"] = .array([
+                .string(AnyManagedStructuralWriterContract.keyboard.rawValue),
+                .string(AnyManagedStructuralWriterContract.keyboard.rawValue)])
+        }
+        for refused in [absent, partial, disabled, notAdmitted, unknown, duplicate] {
+            XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(refused, selected: .experimentalV1))
+        }
+        XCTAssertFalse(observed.capabilities.originalRuntimeQualified)
+        XCTAssertFalse(observed.capabilities.runtimeQualified)
+        XCTAssertFalse(try XCTUnwrap(observed.richCapabilities).mutationQualified)
+        XCTAssertFalse(try XCTUnwrap(observed.assetAppendCapabilities).mutationQualified)
+        XCTAssertFalse(try XCTUnwrap(observed.assetReferenceCapabilities).mutationQualified)
+    }
+
+    func testSelectedReadinessKeepsRichAppendAndReferenceFamiliesIndependent() throws {
+        let f = try SelectedWriterViewData()
+        let cases: [(contracts: [AnyManagedStructuralWriterContract], ready: [AnyManagedStructuralWriterContract])] = [
+            ([.keyboard], []), ([.keyboard, .rich], [.rich]),
+            ([.keyboard, .assetAppend], [.assetAppend]),
+            ([.keyboard, .assetReference], []),
+            ([.keyboard, .assetAppend, .assetReference], [.assetAppend, .assetReference])
+        ]
+        for entry in cases {
+            let observed = try f.observation {
+                $0["managedExperimentalStructuralWriterContracts"] = .array(entry.contracts.map { .string($0.rawValue) })
+            }
+            try ManagedAnyCompleteSelectedWriterEvidence.requireRead(observed, selected: .experimentalV1)
+            let families: [AnyManagedStructuralWriterContract] = [.rich, .assetAppend, .assetReference]
+            for family in families {
+                if entry.ready.contains(family) {
+                    XCTAssertNoThrow(try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                        family: family, selected: .experimentalV1))
+                } else {
+                    XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                        family: family, selected: .experimentalV1))
+                }
+            }
+        }
+        let unavailableAppend = try f.observation { $0["structuralManagedAssetAppendServiceAvailable"] = .bool(false) }
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(unavailableAppend,
+            family: .assetReference, selected: .experimentalV1))
+        let unavailableRich = try f.observation { $0["completeRichServiceAvailable"] = .bool(false) }
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(unavailableRich,
+            family: .rich, selected: .experimentalV1))
+        let unavailableRead = try f.observation { $0["completeRichReadServiceAvailable"] = .bool(false) }
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(unavailableRead,
+            family: .rich, selected: .experimentalV1))
+        // These are independent UI readiness values, not an append/reference
+        // operation, shared transaction or native authorization observation.
+    }
+
+    func testSelectedReadinessRejectsRawCapabilityDriftAndQualificationPromotion() throws {
+        let f = try SelectedWriterViewData()
+        var changed = try XCTUnwrap(f.original.object)
+        changed["ComponentUnrelatedField"] = .string("different native response")
+        let drift = try f.observation(richOriginal: .object(changed))
+        XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(drift, selected: .experimentalV1))
+        for key in ["runtimeQualified", "keyboardActivated", "completeWindowRuntimeQualified",
+                    "completeWindowActivated", "completeRichRuntimeQualified", "completeRichActivated",
+                    "structuralManagedAssetRuntimeQualified", "structuralManagedAssetActivated"] {
+            let promoted = try f.observation { $0[key] = .bool(true) }
+            XCTAssertThrowsError(try ManagedAnyCompleteSelectedWriterEvidence.requireRead(promoted, selected: .experimentalV1), key)
+        }
+        let observed = try f.observation()
+        let before = try ManagedAnyCompleteEvidence.bytes(observed.capabilities.original)
+        try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed, family: .rich, selected: .experimentalV1)
+        XCTAssertEqual(try ManagedAnyCompleteEvidence.bytes(observed.capabilities.original), before)
+        XCTAssertEqual(observed.capabilities.original, observed.richCapabilities?.original)
+        XCTAssertEqual(observed.capabilities.original, observed.assetAppendCapabilities?.original)
+        XCTAssertEqual(observed.capabilities.original, observed.assetReferenceCapabilities?.original)
+    }
+
+    func testSelectedRestoreAuthorizationPrecedesConsumptionAndFailureKeepsTransferReady() async throws {
+        let identity = NSObject()
+        var transfer = ManagedAnyCompleteCheckpointTransfer(workspaceIdentity: ObjectIdentifier(identity))
+        try transfer.didDrain()
+        let rejected = SelectedWriterAuthorizationProbe(refuses: true)
+        do {
+            try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(retained: .experimentalV1,
+                selected: nil, authorize: { try await rejected.authorize() })
+            XCTFail("Ordinary restore cannot consume a selected handoff")
+        } catch { }
+        let initialCalls = await rejected.calls; XCTAssertEqual(initialCalls, 0)
+        do {
+            try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(retained: .experimentalV1,
+                selected: .experimentalV1, authorize: { try await rejected.authorize() })
+            XCTFail("Caller authorization must complete before beginRestore")
+        } catch { }
+        let rejectedCalls = await rejected.calls; XCTAssertEqual(rejectedCalls, 1)
+        XCTAssertTrue(transfer.isReleased); XCTAssertFalse(transfer.isConsumed)
+        let proofOfReady = try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(identity))
+        transfer.failedRestore(proofOfReady)
+        do {
+            try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(retained: .experimentalV1,
+                selected: .experimentalV1, authorize: nil)
+            XCTFail("A retained policy is not a fresh caller callback")
+        } catch { }
+        let fresh = SelectedWriterAuthorizationProbe(refuses: false)
+        try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(retained: .experimentalV1,
+            selected: .experimentalV1, authorize: { try await fresh.authorize() })
+        let freshCalls = await fresh.calls; XCTAssertEqual(freshCalls, 1)
+        let attempt = try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(identity))
+        try transfer.completedRestore(attempt)
+        XCTAssertTrue(transfer.isConsumed)
+        // This is the production DATA gate plus original once-consumption
+        // bookkeeping, not a constructed native owner or mounted restoration.
+    }
+
+    func testSelectedRestoreCancellationAfterAuthorizationDoesNotConsumeTransfer() async throws {
+        let identity = NSObject()
+        var transfer = ManagedAnyCompleteCheckpointTransfer(workspaceIdentity: ObjectIdentifier(identity))
+        try transfer.didDrain()
+        let entered = expectation(description: "Fresh authorization entered")
+        let gate = AssetReadGate(entered: entered)
+        defer { gate.finish(Data()) }
+        let task = Task {
+            try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(retained: .experimentalV1,
+                selected: .experimentalV1, authorize: { _ = await gate.read() })
+        }
+        await fulfillment(of: [entered], timeout: 1)
+        task.cancel(); gate.finish(Data())
+        do { try await task.value; XCTFail("Cancelled authorization cannot begin consumption") }
+        catch { XCTAssertTrue(error is CancellationError) }
+        XCTAssertTrue(transfer.isReleased); XCTAssertFalse(transfer.isConsumed)
+        let attempt = try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(identity))
+        transfer.failedRestore(attempt)
+        XCTAssertFalse(transfer.isConsumed)
+    }
+
+    func testSelectedCheckpointRetainsExactInputAndPolicyWhenCurrentFamilyRefuses() throws {
+        let f = try SelectedWriterViewData(), observed = try f.observation()
+        let text = "Unsent selected e\u{301} 🌱"
+        let input = EditorCapturedTextInput(contextID: observed.reference.nativeObjectID,
+            blockID: f.combined.textID, value: .init(text: text, marks: .init()),
+            selection: .init(location: text.utf16.count, length: 0), isComposing: false)
+        let capture = ManagedAnyCompleteRichCapture(base: observed, revision: 17,
+            blockID: input.blockID, visibleInput: input, isBodyInput: true, request: nil)
+        let template = try checkpointData(observed: observed)
+        let payload = ManagedAnyCompleteCheckpointPayload(reference: template.reference, title: template.title,
+            mode: template.mode, assetPolicy: template.assetPolicy, observed: observed, drafts: [:],
+            richDraft: capture, assetDraft: nil, pending: nil, revision: 17,
+            resolutionRequired: false, invalidationFrontier: nil, retained: template.retained)
+        try payload.requireBounded()
+        XCTAssertEqual(payload.selectedWriterPolicy, .experimentalV1)
+        let ordinary = try f.observation(marker: nil)
+        XCTAssertThrowsError(try payload.restoration(over: ordinary, currentPending: nil))
+        let familyRemoved = try f.observation {
+            $0["managedExperimentalStructuralWriterContracts"] = .array([.string(AnyManagedStructuralWriterContract.keyboard.rawValue)])
+        }
+        XCTAssertNoThrow(try template.restoration(over: familyRemoved, currentPending: nil),
+            "An empty local checkpoint may still display preserved read-only components")
+        XCTAssertThrowsError(try payload.restoration(over: familyRemoved, currentPending: nil))
+        XCTAssertEqual(payload.richDraft?.revision, 17)
+        XCTAssertEqual(payload.richDraft?.visibleInput?.value.text, text)
+        XCTAssertEqual(payload.richDraft?.visibleInput?.selection, input.selection)
+        XCTAssertEqual(payload.observed.read.editor.original, observed.read.editor.original)
+        let restored = try payload.restoration(over: observed, currentPending: nil)
+        XCTAssertTrue(restored.sameWindow); XCTAssertNil(restored.pending)
+        XCTAssertEqual(payload.visibleCaptures.last?.value.text, text)
+        // No native read/write, owner, journal, recapture or saved delivery is
+        // fabricated by this component fixture or the production restoration join.
+    }
+
     /// Synthetic immutable DATA for the production restoration join only.
     /// It never initializes a Document/provider/owner or native acceptance gate.
     private func checkpointData(observed: ManagedAnyCompleteReadObservation,
@@ -902,6 +1096,66 @@ private struct CombinedViewData {
             engineStartedAt: base.observed.engineStartedAt, networkID: base.observed.networkID,
             capabilities: capabilities ?? base.observed.capabilities, read: read.window,
             pending: nil, assetRead: read, assetJournalInspected: inspected)
+    }
+}
+
+/// Synthetic DATA only for pure route/readiness joins. All original mutation
+/// qualification flags remain false; this value cannot issue an opaque owner.
+private struct SelectedWriterViewData {
+    let combined: CombinedViewData
+    let original: AnyJSON
+
+    init() throws {
+        let combined = try CombinedViewData(); self.combined = combined
+        var fields = try XCTUnwrap(combined.rich.richCapabilities?.original.object)
+        fields["activationContract"] = .string(AnyStructuralContract.activation)
+        fields["discoveryContract"] = .string(AnyStructuralContract.discovery)
+        fields["requiresExplicitEpoch"] = .bool(true); fields["inverse"] = .bool(true)
+        fields["completeRichReadContract"] = .string(AnyStructuralRichReadContract.contract)
+        fields["completeRichStyleContract"] = .string(AnyStructuralRichReadContract.styleContract)
+        fields["completeRichReadServiceAvailable"] = .bool(true)
+        fields["structuralManagedAssetAppendContract"] = .string(AnyStructuralManagedAssetContract.append)
+        fields["structuralManagedAssetReferenceContract"] = .string(AnyStructuralManagedAssetContract.reference)
+        fields["structuralManagedAssetAppendServiceAvailable"] = .bool(true)
+        fields["structuralManagedAssetReferenceServiceAvailable"] = .bool(true)
+        fields["structuralManagedAssetRuntimeQualified"] = .bool(false)
+        fields["structuralManagedAssetActivated"] = .bool(false)
+        fields["structuralManagedAssetMaximumUploadBytes"] = .integer(4 << 20)
+        fields["structuralManagedAssetMaximumEnvelopeBytes"] = .integer(1 << 20)
+        fields["structuralManagedAssetMaximumDecodedPayloadBytes"] = .integer(1 << 20)
+        fields["structuralManagedAssetMaximumHistoryBytes"] = .integer(8 << 20)
+        fields["structuralManagedAssetAllMaximumSizeUploadsSupported"] = .bool(false)
+        fields["structuralManagedAssetCrossDatasetAtomic"] = .bool(false)
+        fields["managedExperimentalStructuralWriterPolicy"] = .string(AnyManagedStructuralWriterPolicy.experimentalV1.rawValue)
+        fields["managedExperimentalStructuralWriterAdmitted"] = .bool(true)
+        let contracts: [AnyManagedStructuralWriterContract] = [.keyboard, .complete, .rich, .assetAppend, .assetReference]
+        fields["managedExperimentalStructuralWriterContracts"] = .array(contracts.map { .string($0.rawValue) })
+        original = .object(fields)
+    }
+
+    func observation(marker: AnyManagedStructuralWriterPolicy? = .experimentalV1,
+        richOriginal: AnyJSON? = nil, edit: (inout [String: AnyJSON]) -> Void = { _ in }) throws
+        -> ManagedAnyCompleteReadObservation {
+        var fields = try XCTUnwrap(original.object); edit(&fields)
+        let value = AnyJSON.object(fields)
+        let rich = combined.rich, assets = try combined.assets()
+        return .init(reference: rich.reference, ownerGeneration: rich.ownerGeneration,
+            engineStartedAt: rich.engineStartedAt, networkID: rich.networkID,
+            capabilities: try .init(value), read: rich.read, pending: nil,
+            richRead: rich.richRead, richCapabilities: try .init(richOriginal ?? value),
+            assetRead: assets.assetRead, assetAppendCapabilities: try .init(value),
+            assetReferenceCapabilities: try .init(value), assetJournalInspected: true,
+            selectedWriterPolicy: marker)
+    }
+}
+
+private actor SelectedWriterAuthorizationProbe {
+    private(set) var calls = 0
+    private let refuses: Bool
+    init(refuses: Bool) { self.refuses = refuses }
+    func authorize() throws {
+        calls += 1
+        if refuses { throw AnyManagedCompleteEditorFailure.unavailable }
     }
 }
 #endif

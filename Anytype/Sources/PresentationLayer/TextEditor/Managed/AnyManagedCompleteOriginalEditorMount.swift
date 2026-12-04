@@ -3,6 +3,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import Services
+import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyNative
 import UnifiedDocumentsSDK
@@ -63,8 +64,9 @@ private final class ManagedAnyCompleteLifetime {
 /// that body drains, a fresh user key captures its actual current native base;
 /// this mount does not automatically replay or rebase the refused gesture.
 /// Every unsupported block and opaque field remains in retainedState.currentRead.
-/// Opening requires the REAL native production qualification/activation gates;
-/// a source profile or DATA vector cannot enable this mount.
+/// Ordinary opening requires the REAL native production qualification/activation
+/// gates. The explicit selected overload separately requires its genuine bound
+/// native owner; neither a source profile nor DATA vector enables either route.
 @MainActor
 public final class AnyManagedCompleteOriginalEditorMount {
     public static let capabilities = UnifiedEditorCapabilities(
@@ -85,6 +87,8 @@ public final class AnyManagedCompleteOriginalEditorMount {
     public var usesRichEditing: Bool { lifetime.document.isRichMode }
     public var usesManagedAssets: Bool { lifetime.document.isAssetMode }
     public var permitsAssetAppend: Bool { lifetime.assetMedia?.canAppend ?? false }
+    /// The caller's explicit route selection, never native owner authority.
+    public var selectedWriterPolicy: AnyManagedStructuralWriterPolicy? { provider.selectedWriterPolicy }
 
     public let reference: UnifiedDocumentReference
     public var viewController: UIViewController { state.viewController }
@@ -187,6 +191,28 @@ public final class AnyManagedCompleteOriginalEditorMount {
             onAssetEvent: onAssetEvent, onAssetChange: onAssetChange)
     }
 
+    /// Explicit selected-owner route on the same original mounted editor. The
+    /// workspace must supply its genuinely bound native owner on every borrow;
+    /// this overload creates no owner, profile, activation or writer exception.
+    public static func openRichAssets(
+        workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference, epochCID: String,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy,
+        authorizeSelectedWriter: @escaping @Sendable () async throws -> Void,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
+            mode: .richAssets, assetEpochCID: epochCID, assetPolicy: assetPolicy,
+            selectedWriterPolicy: selectedWriterPolicy, authorizeSelectedWriter: authorizeSelectedWriter)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange,
+            onAssetEvent: onAssetEvent, onAssetChange: onAssetChange)
+    }
+
     /// Restore local input on the SAME authenticated workspace. Opening reads
     /// its current original journal/window; it does not submit, recapture,
     /// reconcile, acknowledge or claim saved. A failed attempt leaves the opaque
@@ -199,6 +225,41 @@ public final class AnyManagedCompleteOriginalEditorMount {
         onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
         onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
     ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(observed: handoff.selectedWriterPolicy, selected: nil)
+        return try await restore(workspace: workspace, handoff: handoff, host: host,
+            selectedWriterPolicy: nil, authorizeSelectedWriter: nil, onAssetEvent: onAssetEvent,
+            onSaved: onSaved, onChange: onChange, onAssetChange: onAssetChange)
+    }
+
+    /// A fresh caller callback is required before beginning consumption. The
+    /// handoff retains policy DATA only. Failed authorization leaves it ready;
+    /// later owner/read/family failures retain the original recoverable ticket.
+    public static func openRestoring(
+        workspace: AnyNativeManagedWorkspace, handoff: AnyManagedCompleteEditorHandoff,
+        host: AnyManagedOriginalEditorHost,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy,
+        authorizeSelectedWriter: @escaping @Sendable () async throws -> Void,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(
+            retained: handoff.selectedWriterPolicy, selected: selectedWriterPolicy, authorize: authorizeSelectedWriter)
+        return try await restore(workspace: workspace, handoff: handoff, host: host,
+            selectedWriterPolicy: selectedWriterPolicy, authorizeSelectedWriter: authorizeSelectedWriter,
+            onAssetEvent: onAssetEvent, onSaved: onSaved, onChange: onChange, onAssetChange: onAssetChange)
+    }
+
+    private static func restore(
+        workspace: AnyNativeManagedWorkspace, handoff: AnyManagedCompleteEditorHandoff,
+        host: AnyManagedOriginalEditorHost, selectedWriterPolicy: AnyManagedStructuralWriterPolicy?,
+        authorizeSelectedWriter: (@Sendable () async throws -> Void)?,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void,
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
         let attempt = try handoff.beginRestore(workspace: workspace)
         var created: AnyManagedCompleteOriginalEditorMount?
         do {
@@ -210,7 +271,8 @@ public final class AnyManagedCompleteOriginalEditorMount {
             let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace,
                 reference: payload.reference, mode: payload.mode,
                 assetEpochCID: payload.mode.includesAssets ? payload.observed.read.editor.epochCID : nil,
-                assetPolicy: payload.assetPolicy)
+                assetPolicy: payload.assetPolicy, selectedWriterPolicy: selectedWriterPolicy,
+                authorizeSelectedWriter: authorizeSelectedWriter)
             let mount = try await assemble(reference: payload.reference, workspace: workspace, provider: provider,
                 host: host, displayTitle: payload.title, onSaved: onSaved, onChange: onChange,
                 onAssetEvent: onAssetEvent, onAssetChange: onAssetChange, restoring: payload)

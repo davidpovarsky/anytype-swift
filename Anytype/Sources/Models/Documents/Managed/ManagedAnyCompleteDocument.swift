@@ -157,6 +157,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     let isRichMode: Bool
     let isAssetMode: Bool
     let assetPolicy: AnyManagedOriginalAssetPolicy
+    let selectedWriterPolicy: AnyManagedStructuralWriterPolicy?
     #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
     private let completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
     #endif
@@ -206,6 +207,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
         isRichMode = provider.mode.includesRich
         isAssetMode = provider.mode.includesAssets; assetPolicy = provider.assetPolicy
+        selectedWriterPolicy = provider.selectedWriterPolicy
         self.onAssetEvent = onAssetEvent
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         completeNativeAdmission = provider.completeNativeAdmission
@@ -252,11 +254,18 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                   value.pending == nil, value.assetDraft == nil, value.richDraft == nil, value.drafts.isEmpty,
                   !value.operation.isDispatching, !value.operation.isReconciling,
                   let observed = value.observation, observed.assetRead != nil,
-                  observed.assetJournalInspected,
-                  (append ? observed.assetAppendCapabilities?.mutationQualified == true
-                          : observed.assetReferenceCapabilities?.mutationQualified == true) else {
+                  observed.assetJournalInspected else {
                 throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
             }
+            let ready: Bool
+            if let selectedWriterPolicy {
+                ready = (try? ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                    family: append ? .assetAppend : .assetReference, selected: selectedWriterPolicy)) != nil
+            } else {
+                ready = append ? observed.assetAppendCapabilities?.mutationQualified == true
+                               : observed.assetReferenceCapabilities?.mutationQualified == true
+            }
+            guard ready else { throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution }
             return observed
         }
     }
@@ -303,6 +312,14 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
             }
             try read.requireSameWindow(current.read)
+            try ManagedAnyCompleteSelectedWriterEvidence.requireRead(base, selected: selectedWriterPolicy)
+            try ManagedAnyCompleteSelectedWriterEvidence.requireRead(current, selected: selectedWriterPolicy)
+            if let selectedWriterPolicy {
+                let family: AnyManagedStructuralWriterContract
+                switch input { case .append: family = .assetAppend; case .reference: family = .assetReference }
+                try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(base, family: family, selected: selectedWriterPolicy)
+                try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current, family: family, selected: selectedWriterPolicy)
+            }
             value.revision += 1
             let capture = ManagedAnyCompleteAssetCapture(base: base, revision: value.revision, input: input)
             value.assetDraft = capture
@@ -408,7 +425,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 }
             }
             let verified = try ManagedAnyCompleteAssetEvidence.requireSaved(native, retained: retained,
-                current: current, capture: capture, reference: reference)
+                current: current, capture: capture, reference: reference, selectedWriterPolicy: selectedWriterPolicy)
             return try deliveryFence.publishThenComplete(lifetime: editorWriteLifetime,
                 publish: { try install(current, resolving: retained.operationID, publish: true) },
                 current: savedDeliveryState) {
@@ -487,6 +504,13 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     private func requireAssetObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
+        if let selectedWriterPolicy {
+            guard assetPolicy == .originalNativeCapabilities else { throw AnyStructuralEditorError.unqualifiedRuntime }
+            if (try? ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                family: .assetAppend, selected: selectedWriterPolicy)) != nil { return }
+            return try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                family: .assetReference, selected: selectedWriterPolicy)
+        }
         guard assetPolicy == .originalNativeCapabilities, observed.assetRead != nil,
               observed.assetAppendCapabilities?.mutationQualified == true ||
                 observed.assetReferenceCapabilities?.mutationQualified == true else {
@@ -495,6 +519,10 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     private func requireRichObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
+        if let selectedWriterPolicy {
+            return try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(observed,
+                family: .rich, selected: selectedWriterPolicy)
+        }
         guard let rich = observed.richCapabilities, observed.richRead != nil else {
             throw AnyManagedCompleteEditorFailure.unavailable
         }
@@ -571,6 +599,12 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 throw AnyManagedCompleteEditorFailure.wrongDocument
             }
             try requireRichObservationWriter(base)
+            if let selectedWriterPolicy {
+                // A coalesced local draft retains its original base; that base
+                // cannot override a newly observed family refusal for this row.
+                try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current,
+                    family: .rich, selected: selectedWriterPolicy)
+            }
             try rich.requireSameWindow(current.read)
             let operation: AnyStructuralRichOperation?
             if let command {
@@ -696,11 +730,11 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                     capture: capture, reference: reference)
             } else {
                 verified = try ManagedAnyCompleteRichEvidence.requireSaved(observed,
-                    capture: capture, reference: reference)
+                    capture: capture, reference: reference, selectedWriterPolicy: selectedWriterPolicy)
             }
             #else
             verified = try ManagedAnyCompleteRichEvidence.requireSaved(observed,
-                capture: capture, reference: reference)
+                capture: capture, reference: reference, selectedWriterPolicy: selectedWriterPolicy)
             #endif
             guard let current = observed.current, let request = capture.request,
                   !withState({ $0.retired || $0.richDraft != nil || $0.assetDraft != nil || !$0.drafts.isEmpty }) else {
@@ -1283,6 +1317,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let result = try withState { value -> (ManagedAnyCompleteCheckpointPayload, ManagedAnyCompleteCheckpointFence) in
             guard !value.operation.isDispatching, !value.operation.isReconciling,
                   let observed = value.observation else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+                observed: observed.selectedWriterPolicy, selected: selectedWriterPolicy)
             let payload = ManagedAnyCompleteCheckpointPayload(reference: reference, title: displayTitle,
                 mode: provider.mode, assetPolicy: assetPolicy, observed: observed,
                 drafts: value.drafts, richDraft: value.richDraft, assetDraft: value.assetDraft,
@@ -1317,7 +1353,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     func restoreCheckpoint(_ payload: ManagedAnyCompleteCheckpointPayload) throws {
         try Task.checkCancellation(); try payload.requireBounded()
         guard reference == payload.reference, provider.mode == payload.mode,
-              assetPolicy == payload.assetPolicy, textTasks.isEmpty, readTask == nil else {
+              assetPolicy == payload.assetPolicy, selectedWriterPolicy == payload.selectedWriterPolicy,
+              textTasks.isEmpty, readTask == nil else {
             throw AnyManagedCompleteEditorFailure.wrongDocument
         }
         let token = try checkpointLifetimeToken()
@@ -1405,6 +1442,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     private func install(_ observed: ManagedAnyCompleteReadObservation,
                          resolving operationID: String?, publish: Bool) throws {
         guard observed.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRead(observed, selected: selectedWriterPolicy)
         let projection = try ManagedAnyCompleteProjection(read: observed.read,
             reference: reference, title: displayTitle, richRead: observed.richRead, assetRead: observed.assetRead)
         try withState(changing: true) { value in
