@@ -1,0 +1,44 @@
+{
+  "schema": "pinkha-original-hanlin-object-cache-hydration-v1",
+  "startedAtUTC": "2026-12-04T00:31:40Z",
+  "sourceRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "scope": "One bounded fetch of exact immutable missing original Git blob OIDs into our consumer cache. No source, ref, validator, SDK producer or native build change; the running original installer must still validate everything.",
+  "missingListSHA256": "3f134591845b02a093f55928654d8343e93001cb2046d3580d7421d97a2bda7a",
+  "requestedOIDCount": 1927,
+  "sourceBefore": {
+    "Scripts/SDK/install.py": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+    "Scripts/SDK/native_artifacts.py": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+    "Package.swift": "7f95549d722c68c26fc63bd94f4ec97e81703f820e43b4dfde19b3e0ec93ad17"
+  },
+  "status": "ORIGINAL_OBJECT_FETCH_COMPLETE",
+  "nativeOrRuntimeAcceptance": false,
+  "argv": [
+    "git",
+    "-C",
+    "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "fetch.writeCommitGraph=false",
+    "-c",
+    "fetch.negotiationAlgorithm=noop",
+    "fetch",
+    "origin",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "--no-recurse-submodules",
+    "--filter=blob:none",
+    "--stdin"
+  ],
+  "exitCode": 0,
+  "sourceAfter": {
+    "Scripts/SDK/install.py": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+    "Scripts/SDK/native_artifacts.py": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+    "Package.swift": "7f95549d722c68c26fc63bd94f4ec97e81703f820e43b4dfde19b3e0ec93ad17"
+  },
+  "headAfter": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "finishedAtUTC": "2026-12-04T00:31:44Z",
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

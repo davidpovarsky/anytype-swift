@@ -1,0 +1,64 @@
+{
+  "schema": "pinkha-original-hanlin-consumer-install/1",
+  "sourceCommit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+  "sdkRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "startedAt": 1796342631.319357,
+  "freeBytesBefore": 158961971200,
+  "load": [
+    3.783203125,
+    33.53173828125,
+    111.09130859375
+  ],
+  "scope": "Existing unchanged original application-v1 consumer installer. No SDK/native producer or compiler. Cache inputs copied read-only by COW to owned path and independently hash-verified. Existing R4 source remains untouched.",
+  "status": "ORIGINAL_INSTALLATION_VERIFIED",
+  "priorFailure": "R1 private cache intake rejected all zip names due to incorrectly escaped filename regex; no original installer launched. Receipt and empty owned cache retained. Assertions and original installer unchanged.",
+  "cacheReceiptSHA256": "88138ef97f693194cb112c5fd4468e4fde42d6037cbc5d1a342f316d3d05fc42",
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "Tools/Hanlin/prepare_sdk.py",
+    "--mode",
+    "application-v1",
+    "--source",
+    "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source",
+    "--application-contract",
+    "Tools/Hanlin/application-source.json",
+    "--application-cache",
+    "/Users/m1/builds/pinkha-final02-current-20261203/native-cache-r2"
+  ],
+  "pid": 40362,
+  "exit": 0,
+  "logSHA256": "ff532ed2adc82a998c427051b4b0973dc7dbe3f23697480d71eff54ea9d4ffb6",
+  "applicationReceipt": {
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/.hanlin-sdk/pinkha-application-source.json",
+    "sha256": "671f664b6663315cee82913a3d687d206fe89b0d6faaa21c2fff6383b3bcfd5e",
+    "bytes": 7638524
+  },
+  "products": [
+    "HanlinAgentActivityCore",
+    "HanlinAgentActivityUI",
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPersistenceAdapters",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "applicationSourceCount": 643,
+  "inventoryCount": 27522,
+  "nativeInstallation": {
+    "bytes": 4604,
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/.hanlin-sdk/native-artifacts-installed.json",
+    "sha256": "5163afa244a74309f437a3a385c08e71da324bfe8aa1a2e7cc262197750820cb"
+  },
+  "trackedStatusAfter": "",
+  "donorSDKStatusAfter": "",
+  "finishedAt": 1796344324.08707
+}
