@@ -178,6 +178,10 @@ final class PinkhaNativeDOCXInlinePerformanceTests: XCTestCase {
         let extracted = temporary.appendingPathComponent("inline-readback", isDirectory: true)
         try FileManager.default.createDirectory(at: extracted, withIntermediateDirectories: true)
         try FileManager.default.unzipItem(at: url, to: extracted)
+        return try readArchiveParts(from: extracted)
+    }
+
+    private func readArchiveParts(from extracted: URL) throws -> [String: Data] {
         let root = extracted.resolvingSymlinksInPath().standardizedFileURL
         var parts: [String: Data] = [:]
         let enumerator = try XCTUnwrap(FileManager.default.enumerator(at: root,
