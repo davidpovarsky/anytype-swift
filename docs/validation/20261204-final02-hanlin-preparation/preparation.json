@@ -1,0 +1,391 @@
+{
+  "schema": "pinkha-original-hanlin-current-application-preparation-review/1",
+  "status": "READ_ONLY_PREPARATION_CONTRACT_REVIEW_COMPLETE",
+  "observedAtUTC": "2026-12-04 00:05:47 UTC",
+  "sourceCommit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+  "sourceTree": "293db9b944bbd7c4542d53ac077e52c02144225e",
+  "owner": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+    "agent_kind": "chatgpt",
+    "conversation_title": "PINKHA-FINAL-02 — Original editor, Hebrew & RTL"
+  },
+  "heartbeatRun": "chat-6d9deaedad6a4227a76c9319a6de6f0b",
+  "scope": "Read original committed consumer, original Hanlin installer/catalog/graph, SDK and native runtime selectors. No installer, SDK producer, compiler, device or runtime execution in this scope.",
+  "handoffStories": [
+    {
+      "task": "1220972745449584",
+      "story": "1221152057588961",
+      "read": "complete original FINAL03 installer handoff"
+    },
+    {
+      "task": "1220972745449584",
+      "story": "1221152283625892",
+      "read": "complete root preparation/cache-lease coordination"
+    }
+  ],
+  "deviceInventory": {
+    "commit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+    "path": "docs/validation/20261203-final02-device-inventory/preparation.json",
+    "blob": "87a661257fe6821ce5f5b02afa2e2b7c448ad3a7",
+    "reusedWithoutDeviceRerun": true,
+    "physicalGate": "NOT_RUN_NO_PHYSICAL_DEVICE_IDENTIFIED"
+  },
+  "currentCohort": {
+    "unifiedDocumentsSDK": {
+      "version": "0.1.6",
+      "authority": "actual ContractVersion.swift",
+      "nativeCapabilities": "discovered separately; version literal does not activate mutation capabilities"
+    },
+    "torahInspectorKit": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "constraint": "one exact revision in original Hanlin and consumer graph; source override is not provenance"
+    },
+    "hanlin": {
+      "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+      "basisRevision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "mode": "application-v1",
+      "schema": "pinkha-hanlin-original-application-source-v2",
+      "products": [
+        "HanlinAgentActivityCore",
+        "HanlinAgentActivityUI",
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPersistenceAdapters",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "ready": true,
+      "runtimeAcceptance": false,
+      "destination": "Dependencies/Hanlin"
+    },
+    "richNative": {
+      "selector": "PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-complete-rich-v1",
+      "linkedBuild": "AnyEmbeddedBuild.pinkhaUnifiedManagedCompleteRichV1",
+      "anyCommit": "7fa218901fd30d56931903bb315c35dce34517b5",
+      "sourceManifestSHA256": "1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+      "anyBuildDate": "2026-12-03",
+      "heartVersion": "pinkha-unified-managed-complete-rich-v1-1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+      "anyRuntimeVersion": "any v0.6.0-pinkha.unified.managed.complete.rich.1-1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7 (commit 7fa218901fd30d56931903bb315c35dce34517b5, built 2026-12-03)",
+      "path": "Dependencies/ManagedCompleteMiddleware/Lib.xcframework",
+      "entryPoint": "MobileStartBoundWithManagedReadPolicy",
+      "managedReadPolicy": "pinkha-managed-read-acl-v1",
+      "actualBinaryAcquisitionOrQualification": "NOT_VERIFIED_IN_THIS_SCOPE"
+    },
+    "oldDualNative": {
+      "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+      "anyCommit": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+      "anyBuildDate": "2026-11-28",
+      "anyVersion": "v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+      "path": "Dependencies/Middleware/Lib.xcframework",
+      "compatibility": "Valid only within its own ordinary-dual preparation/acceptance scope. Exact combined-runtime version equality prevents treating it as the current rich7fa binary."
+    },
+    "frozenRootRun": "Existing c2ab/49d/full9e R4 retains its own tuple; no result transfers to current73ff/fc4/SDK0.1.6/rich7fa."
+  },
+  "sourceAcquisition": {
+    "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source",
+    "receipt": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/sdk73ff-canonical-acquisition/SOURCE.json",
+    "receiptBytes": 2093,
+    "receiptSHA256": "f0b436643d37785be57e6aa96cf278577c21b6376f41df3734b08b34e948c918",
+    "reportedState": "GENUINE_CANONICAL_BOOTSTRAP_SOURCE_ONLY",
+    "fullInstallerRun": false,
+    "borrowedCache": false,
+    "authority": "Original-owner handoff; read-only source contract verified here. No host acquisition rerun."
+  },
+  "nativeArchiveInputs": {
+    "owner": "FINAL05-NATIVE",
+    "reportedPath": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/native-cache-ready",
+    "status": "Owner reports20 staged checksum-named archives; not an installed Pinkha16 profile",
+    "lease": "Root coordinates existing owner; use root-owned absolute cache or explicit owner-authorized reuse",
+    "catalogCommit": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "catalogBlob": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+    "catalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+    "catalogSourceCommit": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "artifactCount": 15,
+    "supportArtifactCount": 5,
+    "requiredTargets": [
+      "ReactNativeHeaders",
+      "React",
+      "ReactNativeDependencies",
+      "hermesvm",
+      "ExpoModulesJSI",
+      "ExpoModulesCore",
+      "ExpoModulesWorklets",
+      "ExpoUI",
+      "ExpoAsset",
+      "ExpoBrownfield",
+      "Libffi",
+      "TNSWidgets",
+      "NSCWinterTC",
+      "NodeMobile",
+      "Python"
+    ],
+    "missingTargets": [],
+    "originalCatalogAcceptance": {
+      "appleBuild": "reuse-producer-evidence; this exporter does not build or test runtimes",
+      "nativeSlices": "validated-existing-binaries",
+      "ordinaryVersionDependency": "requires original host acceptance; prepared Expo header paths and host build phases need integration"
+    },
+    "cacheFilenameRule": "<checksum>-<archive>.zip",
+    "currentHostArchiveBytesInspected": false
+  },
+  "originalGraph": {
+    "blob": "03fd7e56466fd71932896ac87bb6586af340ec29",
+    "sha256": "da571f409bf9a3a18feb4ba058fa06cb9a0534d36b82aeee5370a7a51af50b5c",
+    "fullProducts": 56,
+    "fullTargets": 127,
+    "applicationModule": "AI_Hanlin",
+    "applicationSourceCount": 643,
+    "manifestInputCount": 26,
+    "retainedPackages": [
+      {
+        "name": "HanlinNodeBridge",
+        "identity": "node",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node",
+        "packageName": "HanlinNodeBridge",
+        "manifestSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "targets": [
+          "HanlinNodeBridge"
+        ],
+        "dependencies": [
+          {
+            "name": "HanlinNodeMobileBinary",
+            "identity": "nodemobile",
+            "path": "Vendor/NodeMobile"
+          }
+        ]
+      },
+      {
+        "name": "HanlinExpoLibffi",
+        "identity": "artifacts",
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts",
+        "packageName": "HanlinExpoLibffi",
+        "manifestSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "targets": [
+          "Libffi"
+        ],
+        "dependencies": []
+      },
+      {
+        "name": "HanlinExpoNativeCore",
+        "identity": "sources",
+        "path": "Packages/HanlinExpoNativeAPI/Sources",
+        "packageName": "HanlinExpoNativeCore",
+        "manifestSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "targets": [
+          "HanlinExpoWorklets",
+          "HanlinExpoNativeAPICore"
+        ],
+        "dependencies": [
+          {
+            "name": "HanlinExpoLibffi",
+            "identity": "artifacts",
+            "path": "Packages/HanlinExpoNativeAPI/Artifacts"
+          }
+        ]
+      },
+      {
+        "name": "HanlinNodeMobileBinary",
+        "identity": "nodemobile",
+        "path": "Vendor/NodeMobile",
+        "packageName": "HanlinNodeMobileBinary",
+        "manifestSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "targets": [
+          "NodeMobile"
+        ],
+        "dependencies": []
+      }
+    ],
+    "localPackageEdgesRemaining": 2,
+    "localPackageEdgesInClosure": 4,
+    "consumerGraphRule": "v2 verifies exact immutable original graph; retained original local packages are legitimate. Do not apply old v1 zero-edge expectations or transplant Maktabah14 metadata."
+  },
+  "invocations": {
+    "cwd": "Root-owned isolated current Pinkha checkout with this descriptor and an absent or exactly matching managed Dependencies/Hanlin",
+    "install": "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer python3 Tools/Hanlin/prepare_sdk.py --mode application-v1 --source /Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source --application-contract Tools/Hanlin/application-source.json --application-cache <ROOT-owned-absolute-native-cache>",
+    "validate": "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer python3 Tools/Hanlin/prepare_sdk.py --mode application-v1 --application-contract Tools/Hanlin/application-source.json --check",
+    "execution": "NOT_RUN",
+    "artifactSelectorForSubsequentResolutionAndBuild": "PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-complete-rich-v1 only after original owner supplies/admit matching rich7fa artifact; not an installer permission or runtime acceptance"
+  },
+  "failClosedChecks": [
+    "Require ready:true, canonical repository, full revision, HanlinSDK/destination, exact unique sorted products including HanlinApplication, immutable original generated graph and bootstrap identities.",
+    "Require the existing destination be a genuine non-symlink canonical Git checkout at exact73ff; mismatched9e or unmanaged destinations fail before install.",
+    "Require root Git already ignores Dependencies/Hanlin; do not let the original installer make an unreviewed host-source .gitignore edit.",
+    "Read exact73ff bootstrap bytes through git show; verify byte count, SHA256 and Git blob. Run a private unchanged original installer with private lock containing exact revision/products and explicit owned absolute native cache.",
+    "Do not pass --source-cache. Original installer owns an independent canonical checkout, sparse selected source closure and unchanged generated profile, preserving original local package boundaries.",
+    "Original installer calls swift package dump-package; selected products exactly match lock. Actual source and resources are materialized; generated closure is unchanged after materialization.",
+    "Original native installer validates published catalog/source input hashes, selected targets/support dependencies, exact archive checksums, archive safety and native slice identities. It does not produce new binaries.",
+    "Require original installer state installed, exactHEAD/lock/generated hashes, original native verify-source and installed-native receipt checks, actual original manifests and required source blobs.",
+    "Require physical application source/context presence and exact original generated graph; hash full physical source/resources/native inventory including modes/symlinks and tracked original Git identities.",
+    "Create .hanlin-sdk/pinkha-application-source.json only after all checks; read back exactly. Existing marker causes complete reinspection and equality check, never silent overwrite.",
+    "Installation receipt means ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY; complete current SwiftPM import/build and runtime/authoring/UI/permissions acceptance remain separate."
+  ],
+  "runtimeFlags": {
+    "appReleaseConfigurations": [
+      "Release-Anytype",
+      "Release-Nightly",
+      "Release-MiniAppsOwner"
+    ],
+    "appSwiftConditions": [
+      "PINKHA_DUAL_ENGINE_RUNTIME",
+      "PINKHA_NATIVE_DERIVED",
+      "PINKHA_NATIVE_T5_LOOKUP_V1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1",
+      "PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1"
+    ],
+    "richSelectorDefines": [
+      "PINKHA_DUAL_ENGINE_RUNTIME",
+      "PINKHA_MANAGED_UNIFIED_RUNTIME (ProtobufMessages)",
+      "PINKHA_MANAGED_NETWORK_RUNTIME",
+      "PINKHA_MANAGED_COMPLETE_RUNTIME",
+      "PINKHA_MANAGED_COMPLETE_RICH_RUNTIME"
+    ],
+    "nativeRuntimeArchitecture": "One unified ProtobufMessages Lib, no second AnyLib in rich selection.",
+    "startupFence": "AnyEmbeddedRuntime requires build == .linked and bridge version exactly equal to PinkhaUnifiedRuntimeProfile.anyRuntimeVersion before start.",
+    "forbiddenCombinedFixture": "PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE=1 is rejected with combined runtime.",
+    "nonCombinedPage154Selector": "Manual non-combined Page154 environment hash is 2f76212f9fcd749aeb9e806b941e0fd0b54eba17e5cc842adb81c7eb3bae0f38, not an arbitrary Boolean; combined selection enables canonical source directly.",
+    "unrelatedAcceptanceSelectors": "PINKHA_ANY_AUTHORIZED_READ_ACCEPTANCE=candidate-v10 is a separate candidate; PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE=1 specifically requires verified-unified-managed-structural-v1 and is not a rich/runtime activation switch.",
+    "unchangedActivation": "Hanlin descriptor runtimeAcceptance remainsfalse. SDK0.1.6 does not activate source/native capability gates; no flags modified in this review.",
+    "legacyToolBoundary": "Tools/AnyEnginePort/prepare_native_runtime.py recognizes older v0.5 prepared manifest trios, not the current combined rich7fa cohort; not recommended for new native admission."
+  },
+  "preparationChecklist": [
+    "Freeze current root checkout and record source/descriptor/product graph identities; retain previous R4 unchanged.",
+    "Use an admitted owned absolute archive cache and current canonical bootstrap source. Do not treat acquired source or20archive cache as an installed profile.",
+    "Run original application-v1 install and --check; retain actual installation, native-installation, generated-profile and full-inventory receipts.",
+    "Confirm one current Torahfc4 resolution and actual Hanlin16 source/native closure. Do not use stale Kit6da locks as current resolution proof.",
+    "Independently acquire/admit exact managed-complete-rich7fa Lib/source-manifest tuple from existing native owner before rich-runtime build. Keep package selector consistent in resolution/build/run.",
+    "Run root-owned complete actual App acceptance. Existing native3+10 component results retain their original scope without rerun. Current installation/build/runtime results are not supplied by this read-only review."
+  ],
+  "sourceReferences": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Tools/Hanlin/prepare_sdk.py",
+      "blob": "ac58286168c4ca314eb7672dc0b4b8f99a76eaea"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Tools/Hanlin/application_source.py",
+      "blob": "48ddf8e1908f251ad8c5d1c5295ce4cc4e83845e"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Tools/Hanlin/application-source.json",
+      "blob": "0d768b0c2e328824ab431230eb6a23ddee619d8b"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ContractVersion.swift",
+      "blob": "dec5c7f3f93f6dd94ecb0eee3250a0735e757694"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/UnifiedDocumentsSDK/TABLES-RELATIONS-V1.md",
+      "blob": "356f3fb254cb02c9ab57b1527f71f86e6ac580d1"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/PinkhaKit/Package.swift",
+      "blob": "39f794e7afc4e4802c0d571d24e82e6f6825681c"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "blob": "93665ff9ce27ffac72c6ba83a048368e02db15b0"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/PinkhaAnyRuntime/Package.swift",
+      "blob": "7db3ee9bb35fd7f566d9c6818790d5ab9b2368cb"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "blob": "e04c4e34b57012fb230d71012a566e03d5c80043"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRichRuntimeProfile.swift",
+      "blob": "4fe8cd193144bce75f8f81273357de2ad335a870"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+      "blob": "a8598587cdd0dea945b0c1c863b4270340ff6373"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Modules/PinkhaAnyRuntime/Sources/PinkhaAnyRuntime/AnyEmbeddedRuntime.swift",
+      "blob": "80edf889846c753a3746d61ec25dccd306279b76"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "revision": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "blob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "path": "Scripts/SDK/install.py",
+      "blob": "019f556042a1bc44a934657a7def750649e7022d"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "path": "Scripts/SDK/native_artifacts.py",
+      "blob": "d5067d0760864aaef2e571ae314757c36afd5df5"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "blob": "03fd7e56466fd71932896ac87bb6586af340ec29"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "path": "docs/native-artifacts.json",
+      "blob": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987"
+    }
+  ],
+  "acceptance": {
+    "installer": "NOT_RUN_IN_THIS_SCOPE",
+    "nativeProducer": "NOT_RUN_NO_NEW_PRODUCER",
+    "fullApp": "NOT_RUN_IN_THIS_SCOPE",
+    "currentRichNativeBinary": "NOT_VERIFIED_IN_THIS_SCOPE",
+    "runtimeFlagsModified": false,
+    "productSourceModified": false,
+    "peerCacheModified": false,
+    "deviceReruns": 0
+  },
+  "retainedLookupFailure": {
+    "operation": "read-only remote git grep",
+    "timeoutSeconds": 25,
+    "scriptID": "ecedd10b92424af6803c91ee08896901",
+    "effect": "No source/cache/build changes; exact GitHub source reads completed instead. Not an SDK failure."
+  }
+}
