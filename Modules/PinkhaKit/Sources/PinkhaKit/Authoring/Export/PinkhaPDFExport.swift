@@ -51,9 +51,61 @@ public enum PinkhaPDFExport {
 
     private struct Reference { let offset: Int; let number: Int }
 
+    private struct TableRowDrawing {
+        let box: CGRect
+        let columns: Int
+        let header: Bool
+        let isEmpty: Bool
+    }
+
     private struct TextPage {
         let frames: [(CTFrame, NSAttributedString)]
+        let tableRows: [TableRowDrawing]
         let range: CFRange
+    }
+
+    /// Layout only: every materialized cell uses the same complete-paragraph
+    /// CoreText engine as ordinary text. A missing native cell stays missing.
+    private final class TableRowLayout {
+        let id: String
+        let cells: [ParagraphLayout?]
+        let isHeader: Bool
+        private let padding: CGFloat = 6
+
+        init(id: String, cells: [ParagraphLayout?], isHeader: Bool) {
+            self.id = id; self.cells = cells; self.isHeader = isHeader
+        }
+
+        func height(width: CGFloat) throws -> CGFloat {
+            let columnWidth = width / CGFloat(cells.count)
+            let innerWidth = columnWidth - padding * 2
+            guard innerWidth.isFinite, innerWidth > 0 else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native table columns leave no text width in the PDF page.")
+            }
+            var height: CGFloat = 16
+            for cell in cells {
+                try Task.checkCancellation()
+                if let cell { height = max(height, try cell.height(width: innerWidth)) }
+            }
+            return ceil(height + padding * 2)
+        }
+
+        func frames(in box: CGRect) throws -> [(CTFrame, NSAttributedString)] {
+            let width = box.width / CGFloat(cells.count)
+            var frames: [(CTFrame, NSAttributedString)] = []
+            for (column, cell) in cells.enumerated() {
+                try Task.checkCancellation()
+                guard let cell else { continue }
+                let inner = CGRect(x: box.minX + CGFloat(column) * width + padding,
+                    y: box.minY + padding, width: width - padding * 2, height: box.height - padding * 2)
+                let page = try cell.makePage(from: 0, in: inner)
+                guard page.range.length == cell.text.length else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("Native table row \(id) cannot fit its complete cell text in the PDF page.")
+                }
+                frames.append(contentsOf: page.frames)
+            }
+            return frames
+        }
     }
 
     /// Keep CoreText's work limit enabled. Its nonoptional convenience
@@ -124,6 +176,9 @@ public enum PinkhaPDFExport {
                     CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top))
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY,
                                   width: remaining.width, height: remaining.height)
+                if let row = tableRow(index) {
+                    return try row.height(width: remaining.width) <= remaining.height
+                }
                 let setter = try setter(index)
                 let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
                                                      CGPath(rect: path, transform: nil), nil)
@@ -156,26 +211,54 @@ public enum PinkhaPDFExport {
             return used
         }
 
-        func makePage(from offset: Int, in box: CGRect) throws -> TextPage {
-            var frames: [(CTFrame, NSAttributedString)] = []
-            var cursor = offset
-            var top = box.minY
+        private func tableRow(_ index: Int) -> TableRowLayout? {
+            text.attribute(tableRowKey, at: ranges[index].location, effectiveRange: nil) as? TableRowLayout
+        }
+
+        private func paragraphIndex(at offset: Int) -> Int {
             var low = 0, high = ranges.count
             while low < high {
                 let middle = (low + high) / 2
-                if NSMaxRange(ranges[middle]) <= cursor { low = middle + 1 } else { high = middle }
+                if NSMaxRange(ranges[middle]) <= offset { low = middle + 1 } else { high = middle }
             }
-            var index = low
-            while index < ranges.count && top < box.maxY {
+            return low
+        }
+
+        func tableRowRange(at offset: Int) -> CFRange? {
+            let index = paragraphIndex(at: offset)
+            guard index < ranges.count, ranges[index].location == offset, tableRow(index) != nil else { return nil }
+            return CFRange(location: offset, length: ranges[index].length)
+        }
+
+        func makePage(from offset: Int, in box: CGRect, until endOffset: Int? = nil) throws -> TextPage {
+            var frames: [(CTFrame, NSAttributedString)] = []
+            var tableRows: [TableRowDrawing] = []
+            var cursor = offset
+            var top = box.minY
+            var index = paragraphIndex(at: offset)
+            while index < ranges.count && top < box.maxY && cursor < (endOffset ?? text.length) {
                 try Task.checkCancellation()
                 let range = ranges[index]
-                let paragraph = text.attributedSubstring(from: range)
-                let setter = try setter(index)
                 let available = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
                 let remaining = try paragraphBox(index, in: available)
+                if let row = tableRow(index) {
+                    let height = try row.height(width: remaining.width)
+                    guard height <= remaining.height else { break }
+                    let rowBox = CGRect(x: remaining.minX, y: remaining.minY, width: remaining.width, height: height)
+                    frames.append(contentsOf: try row.frames(in: rowBox))
+                    tableRows.append(.init(box: CGRect(x: rowBox.minX, y: pageHeight - rowBox.maxY,
+                        width: rowBox.width, height: rowBox.height), columns: row.cells.count,
+                        header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil }))
+                    cursor = NSMaxRange(range)
+                    top += height
+                    index += 1
+                    continue
+                }
+                let paragraph = text.attributedSubstring(from: range)
+                let setter = try setter(index)
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
                 let localStart = cursor - range.location
-                if localStart == 0, !frames.isEmpty, keepsWithNext(index) {
+                if localStart == 0, (!frames.isEmpty || !tableRows.isEmpty), keepsWithNext(index) {
                     let fitsCurrent = try keepGroupFits(from: index, in: available)
                     if !fitsCurrent, try keepGroupFits(from: index, in: box) {
                         // Defer only from a nonempty page, and only when the
@@ -194,7 +277,7 @@ public enum PinkhaPDFExport {
                                       visibleLength: visible.length, in: remaining)
                 index += 1
             }
-            return TextPage(frames: frames, range: CFRange(location: offset, length: cursor - offset))
+            return TextPage(frames: frames, tableRows: tableRows, range: CFRange(location: offset, length: cursor - offset))
         }
 
         func height(width: CGFloat) throws -> CGFloat {
@@ -202,6 +285,10 @@ public enum PinkhaPDFExport {
             for index in ranges.indices {
                 try Task.checkCancellation()
                 let box = try paragraphBox(index, in: CGRect(x: 0, y: 0, width: width, height: 1))
+                if let row = tableRow(index) {
+                    height += try row.height(width: box.width)
+                    continue
+                }
                 let size = CTFramesetterSuggestFrameSizeWithConstraints(try setter(index), CFRange(location: 0, length: 0), nil,
                     CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
                 guard size.height.isFinite else { throw PinkhaDocumentExportError.exportFailed }
@@ -213,6 +300,10 @@ public enum PinkhaPDFExport {
 
     private struct PendingNotes { let layout: ParagraphLayout; let offset: Int }
     private typealias TaggedLineRenderer = (CTLine, String) throws -> Void
+    private struct TaggedRenderers {
+        let line: TaggedLineRenderer
+        let emptyRow: (TableRowDrawing) throws -> Void
+    }
 
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
@@ -226,34 +317,24 @@ public enum PinkhaPDFExport {
 
         mutating func render() throws -> Data {
             let body = NSMutableAttributedString(string: "")
-            let blocks = snapshot.blocks.filter { !projection.bodyBlockIDs.contains($0.id) }
+            let byID = Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) })
+            let cellIDs = Set(snapshot.blocks.flatMap { $0.table?.materializedCellBlockIDs ?? [] })
+            let blocks = snapshot.blocks.filter { !projection.bodyBlockIDs.contains($0.id) && !cellIDs.contains($0.id) }
             if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
                 let title = try PinkhaAuthoringBlock(id: "export-title", text: PinkhaSemanticText(text: snapshot.title), style: .title)
                 body.append(attributed(title, footnote: false))
             }
             for block in blocks {
                 try Task.checkCancellation()
-                let text = attributed(block, footnote: false)
-                let matching = projection.entries.filter { $0.referenceBlockID == block.id }.sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
-                // PDF list prefixes are layout only and do not mutate source.
-                let prefix = listPrefix(block.style).utf16.count
-                var shift = 0
-                for entry in matching {
-                    references.append(.init(offset: body.length + prefix + entry.referenceUTF16Offset + shift, number: entry.number))
-                    shift += String(entry.number).utf16.count
+                if block.table != nil {
+                    try appendTable(block, to: body, footnote: false, blocksByID: byID)
+                } else {
+                    let (text, matching) = referencedText(block)
+                    for reference in matching {
+                        references.append(.init(offset: body.length + reference.offset, number: reference.number))
+                    }
+                    body.append(text)
                 }
-                for entry in matching.reversed() {
-                    let position = prefix + entry.referenceUTF16Offset
-                    var attributes = text.attributes(at: min(position, text.length - 1), effectiveRange: nil)
-                    attributes[fontKey] = font(size: 8)
-                    attributes[.baselineOffset] = 5
-                    attributes[.link] = nil
-                    attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
-                    attributes[targetKey] = "pinkha-footnote-\(entry.number)"
-                    let marker = NSAttributedString(string: String(entry.number), attributes: attributes)
-                    text.insert(marker, at: prefix + entry.referenceUTF16Offset)
-                }
-                body.append(text)
             }
             guard body.length > 0 else { throw PinkhaDocumentExportError.emptyDocument }
             for entry in projection.entries {
@@ -272,7 +353,19 @@ public enum PinkhaPDFExport {
                 text.append(first)
                 alignListContinuations(text, block: root, footnote: true,
                     prefixLength: "\(entry.number). ".utf16.count + listPrefix(root.style).utf16.count)
-                for block in entry.bodyBlocks.dropFirst() { text.append(attributed(block, footnote: true, relativeTo: root)) }
+                if root.table != nil {
+                    // A genuine table note starts with the original note number
+                    // and any table-level citations, then its whole native rows.
+                    try appendTable(root, to: text, footnote: true, relativeTo: root,
+                                    blocksByID: byID, includeCitations: false)
+                }
+                for block in entry.bodyBlocks.dropFirst() where !cellIDs.contains(block.id) {
+                    if block.table != nil {
+                        try appendTable(block, to: text, footnote: true, relativeTo: root, blocksByID: byID)
+                    } else {
+                        text.append(attributed(block, footnote: true, relativeTo: root))
+                    }
+                }
                 notes[entry.number] = text
             }
             let output = NSMutableData()
@@ -288,7 +381,7 @@ public enum PinkhaPDFExport {
             guard let context = CGContext(consumer: consumer, mediaBox: &mediaBox, metadata as CFDictionary) else {
                 throw PinkhaDocumentExportError.exportFailed
             }
-            let taggedLine = try lineRenderer(in: context)
+            let taggers = try tagRenderers(in: context)
             let layout = try ParagraphLayout(body, pageHeight: page.height, paragraphSpacing: 8)
             var offset = 0
             var pendingNotes: PendingNotes?
@@ -300,22 +393,50 @@ public enum PinkhaPDFExport {
                 if let pending = pendingNotes {
                     let frame = try pending.layout.makePage(from: pending.offset, in: content)
                     let consumed = frame.range.length
-                    guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    try draw(frame, in: context, taggedLine: taggedLine)
+                    guard consumed > 0 else {
+                        context.endPDFPage()
+                        if pending.layout.tableRowRange(at: pending.offset) != nil {
+                            throw PinkhaDocumentExportError.unsupportedBlock("The original native table row does not fit on a fresh PDF page.")
+                        }
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    try draw(frame, in: context, taggers: taggers)
                     let next = pending.offset + consumed
                     pendingNotes = next < pending.layout.text.length ? PendingNotes(layout: pending.layout, offset: next) : nil
                 } else {
                     let initial = try layout.makePage(from: offset, in: content)
+                    if initial.range.length == 0, layout.tableRowRange(at: offset) != nil {
+                        context.endPDFPage()
+                        throw PinkhaDocumentExportError.unsupportedBlock("The original native table row does not fit on a fresh PDF page.")
+                    }
                     let candidateNotes = noteText(in: initial.range)
-                    let reserve = candidateNotes.length == 0 ? 0 : min(content.height * 0.45, try ParagraphLayout(candidateNotes, pageHeight: page.height, paragraphSpacing: 5).height(width: content.width) + 8)
-                    let bodyBox = CGRect(x: content.minX, y: content.minY, width: content.width,
+                    var reserve = try noteReserve(for: candidateNotes)
+                    var bodyBox = CGRect(x: content.minX, y: content.minY, width: content.width,
                                          height: content.height - (reserve > 0 ? reserve + 18 : 0))
-                    let bodyFrame = try layout.makePage(from: offset, in: bodyBox)
+                    var bodyFrame = try layout.makePage(from: offset, in: bodyBox)
+                    if bodyFrame.range.length == 0, let firstRow = layout.tableRowRange(at: offset) {
+                        // Later rows' notes cannot prevent a page-fitting first
+                        // row from making progress. Reserve only this row's notes.
+                        reserve = try noteReserve(for: noteText(in: firstRow))
+                        bodyBox.size.height = content.height - (reserve > 0 ? reserve + 18 : 0)
+                        bodyFrame = try layout.makePage(from: offset, in: bodyBox,
+                                                       until: firstRow.location + firstRow.length)
+                        if bodyFrame.range.length == 0 {
+                            // The whole row fits a full page, but not together
+                            // with its note. Its original note continues next page.
+                            reserve = 0
+                            bodyFrame = try layout.makePage(from: offset, in: content,
+                                                           until: firstRow.location + firstRow.length)
+                        }
+                    }
                     let visible = bodyFrame.range
                     guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    try draw(bodyFrame, in: context, taggedLine: taggedLine)
+                    try draw(bodyFrame, in: context, taggers: taggers)
                     let actualNotes = noteText(in: visible)
-                    if actualNotes.length > 0 {
+                    if actualNotes.length > 0, reserve == 0 {
+                        pendingNotes = PendingNotes(layout: try ParagraphLayout(actualNotes,
+                            pageHeight: page.height, paragraphSpacing: 5), offset: 0)
+                    } else if actualNotes.length > 0 {
                         let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
                                              width: content.width, height: reserve)
                         context.saveGState()
@@ -329,7 +450,7 @@ public enum PinkhaPDFExport {
                         let noteFrame = try noteLayout.makePage(from: 0, in: noteBox)
                         let consumed = noteFrame.range.length
                         guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                        try draw(noteFrame, in: context, taggedLine: taggedLine)
+                        try draw(noteFrame, in: context, taggers: taggers)
                         if consumed < actualNotes.length {
                             pendingNotes = PendingNotes(layout: noteLayout, offset: consumed)
                         }
@@ -345,6 +466,76 @@ public enum PinkhaPDFExport {
             context.closePDF()
             guard output.length > 0 else { throw PinkhaDocumentExportError.exportFailed }
             return output as Data
+        }
+
+        func noteReserve(for notes: NSAttributedString) throws -> CGFloat {
+            guard notes.length > 0 else { return 0 }
+            return min(content.height * 0.45,
+                try ParagraphLayout(notes, pageHeight: page.height, paragraphSpacing: 5).height(width: content.width) + 8)
+        }
+
+        func referencedText(_ block: PinkhaAuthoringBlock, relativeTo root: PinkhaAuthoringBlock? = nil)
+            -> (NSMutableAttributedString, [Reference]) {
+            let text = attributed(block, footnote: false, relativeTo: root)
+            let matching = projection.entries.filter { $0.referenceBlockID == block.id }
+                .sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
+            // PDF prefixes remain layout only. Original semantic ranges never move.
+            let prefix = listPrefix(block.style).utf16.count
+            var result: [Reference] = []
+            var shift = 0
+            for entry in matching {
+                result.append(.init(offset: prefix + entry.referenceUTF16Offset + shift, number: entry.number))
+                shift += String(entry.number).utf16.count
+            }
+            for entry in matching.reversed() {
+                let position = prefix + entry.referenceUTF16Offset
+                var attributes = text.attributes(at: min(position, text.length - 1), effectiveRange: nil)
+                attributes[fontKey] = font(size: 8)
+                attributes[.baselineOffset] = 5
+                attributes[.link] = nil
+                attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
+                attributes[targetKey] = "pinkha-footnote-\(entry.number)"
+                text.insert(NSAttributedString(string: String(entry.number), attributes: attributes), at: position)
+            }
+            return (text, result)
+        }
+
+        mutating func appendTable(_ block: PinkhaAuthoringBlock, to text: NSMutableAttributedString,
+                                  footnote: Bool, relativeTo root: PinkhaAuthoringBlock? = nil,
+                                  blocksByID: [String: PinkhaAuthoringBlock], includeCitations: Bool = true) throws {
+            guard let table = block.table else { throw PinkhaDocumentExportError.invalidSnapshot }
+            if includeCitations, !block.citations.isEmpty {
+                text.append(attributed(block, footnote: footnote, relativeTo: root))
+            }
+            for row in table.rows {
+                try Task.checkCancellation()
+                var cells: [ParagraphLayout?] = []
+                for id in row.cellBlockIDs {
+                    guard let id else { cells.append(nil); continue }
+                    guard let cell = blocksByID[id] else { throw PinkhaDocumentExportError.invalidSnapshot }
+                    let cellText: NSAttributedString
+                    if footnote {
+                        cellText = attributed(cell, footnote: true, relativeTo: block)
+                    } else {
+                        let (rendered, matching) = referencedText(cell, relativeTo: block)
+                        cellText = rendered
+                        // A whole row is one pagination unit. Its original
+                        // markers still use the exact shaped cell text offsets.
+                        for reference in matching {
+                            references.append(.init(offset: text.length, number: reference.number))
+                        }
+                    }
+                    cells.append(try ParagraphLayout(cellText, pageHeight: page.height, paragraphSpacing: footnote ? 5 : 8))
+                }
+                let layout = TableRowLayout(id: row.id, cells: cells, isHeader: row.isHeader)
+                // This newline is a layout carrier, never passed to CoreText,
+                // painted, copied as source, or emitted as logical ActualText.
+                text.append(NSAttributedString(string: "\n", attributes: [
+                    tableRowKey: layout,
+                    indentationKey: block.exportIndentation(relativeTo: root).points,
+                    rightToLeftKey: block.direction.isRightToLeft(locale: snapshot.locale)
+                ]))
+            }
         }
 
         func noteText(in range: CFRange) -> NSAttributedString {
@@ -478,13 +669,13 @@ public enum PinkhaPDFExport {
             }
         }
 
-        func lineRenderer(in context: CGContext) throws -> TaggedLineRenderer {
+        func tagRenderers(in context: CGContext) throws -> TaggedRenderers {
             #if compiler(>=6.4) && (os(iOS) || os(macOS))
             if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
                 let document = CGPDFStructureElement(tagType: .document, attributes: .init(
                     title: snapshot.title, language: .init(identifier: snapshot.localeIdentifier)))
                 guard context.addStructureTreeRootChild(document) == 0 else { throw PinkhaDocumentExportError.exportFailed }
-                return { line, actual in
+                let line: TaggedLineRenderer = { line, actual in
                     let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
                     guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
                     CTLineDraw(line, context)
@@ -492,18 +683,64 @@ public enum PinkhaPDFExport {
                     guard element.addMarkedContentItem(content) == 0,
                           document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
                 }
+                return TaggedRenderers(line: line, emptyRow: { row in
+                    // Empty source cells have no replacement text. Associate
+                    // their real vector grid with the original native structure.
+                    let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: ""))
+                    guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
+                    Self.paintTableRow(row, in: context)
+                    context.endMarkedContentSequence()
+                    guard element.addMarkedContentItem(content) == 0,
+                          document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                })
             }
             #endif
-            return { line, actual in
+            let line: TaggedLineRenderer = { line, actual in
                 let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
                 CGPDFContextBeginTag(context, .span, properties as CFDictionary)
                 CTLineDraw(line, context)
                 CGPDFContextEndTag(context)
             }
+            return TaggedRenderers(line: line, emptyRow: { row in
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: ""]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                Self.paintTableRow(row, in: context)
+                CGPDFContextEndTag(context)
+            })
         }
 
-        mutating func draw(_ page: TextPage, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
-            for (frame, text) in page.frames { try draw(frame, text: text, in: context, taggedLine: taggedLine) }
+        private static func paintTableRow(_ row: TableRowDrawing, in context: CGContext) {
+            context.saveGState()
+            if row.header {
+                // Preserve the native header flag with a neutral print fill;
+                // it does not add bold or alter the original cell formatting.
+                context.setFillColor(CGColor(gray: 0.94, alpha: 1))
+                context.fill(row.box)
+            }
+            context.setStrokeColor(CGColor(gray: 0.55, alpha: 1))
+            context.setLineWidth(0.5)
+            context.stroke(row.box)
+            for column in 1..<row.columns {
+                let x = row.box.minX + row.box.width * CGFloat(column) / CGFloat(row.columns)
+                context.move(to: CGPoint(x: x, y: row.box.minY))
+                context.addLine(to: CGPoint(x: x, y: row.box.maxY))
+            }
+            context.strokePath()
+            context.restoreGState()
+        }
+
+        mutating func draw(_ page: TextPage, in context: CGContext, taggers: TaggedRenderers) throws {
+            for row in page.tableRows {
+                try Task.checkCancellation()
+                if row.isEmpty {
+                    try taggers.emptyRow(row)
+                } else {
+                    Self.paintTableRow(row, in: context)
+                }
+            }
+            for (frame, text) in page.frames {
+                try draw(frame, text: text, in: context, taggedLine: taggers.line)
+            }
         }
 
         mutating func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
@@ -586,6 +823,7 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let tableRowKey = NSAttributedString.Key("PinkhaPDFTableRow")
     private static let indentationKey = NSAttributedString.Key("PinkhaPDFIndentation")
     private static let rightToLeftKey = NSAttributedString.Key("PinkhaPDFRightToLeft")
     private static let keepWithNextKey = NSAttributedString.Key("PinkhaPDFKeepWithNext")

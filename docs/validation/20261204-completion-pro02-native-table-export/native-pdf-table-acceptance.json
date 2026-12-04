@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "feature": "Original Anytype SimpleTable export projection and native PDF tables",
+  "sourceModelCheckpoint": "e7da641bc7f680e4dec10570324dd4c9362d982a",
+  "qualifiedUTC": "2026-12-04T18:59:34.270146+00:00",
+  "scope": {
+    "model": "Transient ordered matrix with exact original identities, sparse cells and header flags; strict validation and source compatibility.",
+    "nativeProjection": "Original ComputedTable and frozen read-only Anytype snapshot; preserves original source text, marks, account/revision/ACL fences and unsupported-content refusal.",
+    "pdf": "Original CoreText/CoreGraphics table geometry, physical column order, complete-paragraph shaping, whole-row pagination, explicit oversized-row refusal, original external links and reciprocal footnotes.",
+    "emptyTables": "Real empty-row grid vectors are marked with empty ActualText through original native tag APIs; no source text or identities are invented."
+  },
+  "postimages": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "bytes": 29692,
+      "sha256": "6fe911b4f7662ec5de5352c98598fbb4a4fb828895038add0e84d11a147dbde3"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeTableExportProjection.swift",
+      "bytes": 9991,
+      "sha256": "2cc6b834e3b8ebfa47356a93dfd608fc91c29826f8fa03f890beebd3311ebe3c"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTableExportSnapshotTests.swift",
+      "bytes": 6799,
+      "sha256": "ef6102af817d5944061b9bfe9af858b920f064444148542c9a119d6508e91ea2"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "bytes": 49793,
+      "sha256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 7317,
+      "sha256": "e8d2ed52d6d7a0facb8ccfab1d1df11fcf0d007029ac33160a70d03403d198d6"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift",
+      "bytes": 4262,
+      "sha256": "3b16a4c8ebdc5ea44ae84e1ecc2ac6262c5247064b8590f20a5695bf1334cbc2"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift",
+      "bytes": 9219,
+      "sha256": "2c823e1fcd0afc504c24ad04fb9a07410670ae73c1483123a21780adf876c24b"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift",
+      "bytes": 20894,
+      "sha256": "0e5a1afda0ca3539f11d1e8f1331380104a5c8982a343c578844958c639fbdc1"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFEmptyTableTests.swift",
+      "bytes": 8702,
+      "sha256": "abe1fb78fd01b6195110accb3bba4c4de6187b6b5df0725c7862ca3a3b2a96ff"
+    }
+  ],
+  "nativeQualification": {
+    "toolchain": "Xcode 27.2 / Swift 6.4.2",
+    "graph": "Original PinkhaKit export component with original upstream components and native document exporter adapter; no production stubs.",
+    "core": {
+      "methods": 5,
+      "status": "PASS",
+      "round": "r1-baseline",
+      "logSHA256": "ebeca214174c93c66c2777578647a9d0a65b3d84b5b41f99b6bc9464e80780e0",
+      "replayed": false
+    },
+    "pdf": {
+      "methods": 4,
+      "status": "PASS",
+      "round": "r5-candidate",
+      "inputCount": 93,
+      "inputsStable": true,
+      "logSHA256": "6ffe3cfa8796a7bcc038a8ec9221b502ce001a0a9f4eb3d1dad81abefeb0df62",
+      "writerSHA256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f",
+      "artifacts": [
+        {
+          "path": "table-columns-modern.pdf",
+          "bytes": 28281,
+          "sha256": "e6f0fa4c5a5d7fb7ae65434a1b5b09c4b86a88bb92247697892d6a055d744162"
+        },
+        {
+          "path": "table-note-legacy.pdf",
+          "bytes": 21661,
+          "sha256": "732870d2843584edaddac48a01609e1229aa25bc84582b7842a094604ad2f1d2"
+        },
+        {
+          "path": "empty-table-1-modern.pdf",
+          "bytes": 6291,
+          "sha256": "f0f68e4be4e6d18439101cca86e3bef010fc04fd5c36f3a2709890a46c877859"
+        },
+        {
+          "path": "table-deferred-note-legacy.pdf",
+          "bytes": 36476,
+          "sha256": "478a14225a957792a6aeb3eff460068b7de6060bc3f02062020b78e45db4ef45"
+        },
+        {
+          "path": "table-columns-legacy.pdf",
+          "bytes": 28891,
+          "sha256": "4af0464c77b5486c7edb06a812c7d7710fefbba940a6c9358aed9a32e71df1f6"
+        },
+        {
+          "path": "table-note-modern.pdf",
+          "bytes": 21069,
+          "sha256": "2591c168f3fc131bd8c2382b02af1dfe97c4c248ecffbeae4789307ef628cd2c"
+        },
+        {
+          "path": "empty-table-1-legacy.pdf",
+          "bytes": 6785,
+          "sha256": "9b3d207d5eb5d25ea48c758f7ea5a593ec9d31bbf6f608fe9e2de81c09eade24"
+        },
+        {
+          "path": "table-deferred-note-modern.pdf",
+          "bytes": 33523,
+          "sha256": "891d3da2da859956ad0773299dc2f12170f29246ce107888f5cb9073be86acb9"
+        },
+        {
+          "path": "table-pagination-modern.pdf",
+          "bytes": 80685,
+          "sha256": "b02d462e27ac43cde3bc3a36081e97a06f998d1ffe55dbcff86e39c9504b4b4a"
+        },
+        {
+          "path": "empty-table-30-modern.pdf",
+          "bytes": 10533,
+          "sha256": "fea784c0ebebf971db3b50fb3e27698d60969624ee4e07e42e9af92f3bf0dcf7"
+        },
+        {
+          "path": "table-pagination-legacy.pdf",
+          "bytes": 88654,
+          "sha256": "e7a087eace35499d4716c6b03359c2dafff37bef821f6225e3b0dee953e293b8"
+        },
+        {
+          "path": "empty-table-30-legacy.pdf",
+          "bytes": 11828,
+          "sha256": "655af0b898d740ede60b7cc50386d62cd9a8c5cfc5597e74e9456a4b3f0fcb64"
+        }
+      ]
+    },
+    "app": {
+      "grammarFiles": 3,
+      "grammarStatus": "PASS",
+      "fixtureMethods": 4,
+      "fixtureStatus": "NOT_RUN",
+      "reason": "Original whole-App/SDK build acceptance remains under existing owner gates."
+    },
+    "causalIsolation": "PDF graph retains root's qualified pre-table DOCX writer 985d4d2cae56fd1691f038cfb84479bcec6aa9dafb2273558622cab7128385c9. Coherent final DOCX/PDF assembly is a separate gate."
+  },
+  "retainedHistory": [
+    {
+      "round": "r0-baseline",
+      "status": "NOT_RUN_RESOURCE",
+      "reason": "Frozen no-foreign-compiler admission failed; no own test launched."
+    },
+    {
+      "round": "r1-baseline",
+      "coreMethodsPassed": 5,
+      "pdfMethods": 3,
+      "pdfAssertionsFailed": 194,
+      "fixtureReaderFailuresIncluded": 6,
+      "logSHA256": "ebeca214174c93c66c2777578647a9d0a65b3d84b5b41f99b6bc9464e80780e0"
+    },
+    {
+      "round": "r2-baseline",
+      "pdfMethods": 3,
+      "pdfAssertionsFailed": 192,
+      "fixtureReaderFailures": 0,
+      "reason": "Bounded original dictionary/array reader correction; same corrected tests retained for candidate.",
+      "logSHA256": "8d2e052d20855ca4a67ea6a7d07c57d81f4eb85d888d3a80fd5d48c41a2bd15f"
+    },
+    {
+      "round": "r3-candidate",
+      "pdfMethods": 3,
+      "status": "PASS",
+      "writerSHA256": "26c633837e25e09583118265ad6d4d6c1cce56e3bb14780d85b1c9b51133ef86",
+      "logSHA256": "c65babe0c26246b2940e980e4d7b4c78d0e49e445ae6a565bc62379ceda4ee74"
+    },
+    {
+      "round": "r4-empty-baseline",
+      "pdfMethods": 1,
+      "expectedExportFailures": 4,
+      "status": "FAIL",
+      "logSHA256": "ed2e208c2e66ae46f2c56b30480ddd4a40db9294d37a15dc75d6b189157f7022"
+    },
+    {
+      "round": "r5-candidate",
+      "pdfMethods": 4,
+      "status": "PASS",
+      "reason": "Changed shared page drawing wrapper justified the three existing focused methods alongside the one new empty-grid method.",
+      "logSHA256": "6ffe3cfa8796a7bcc038a8ec9221b502ce001a0a9f4eb3d1dad81abefeb0df62"
+    }
+  ],
+  "peerReview": "Independent exact-source review cleared model, native projection, PDF layout/progress, fixture correction and bounded empty-vector tagging delta; review is not App execution.",
+  "visualObservation": "Final modern columns page 1 and empty 30-row table page 2 were opened at 120 DPI. Header fill, physical columns, native checkbox/ordinal, original footnote and empty-grid continuation were visible without observed clipping on these inspected pages.",
+  "custody": {
+    "archiveSHA256": "06ea3c799b759485f8056cfc1b5d73cbd85ee5fcb3002b398b8b7f048fa896be",
+    "archiveBytes": 1134555,
+    "regularMembers": 177,
+    "generatedPDFs": 38,
+    "originalUpstreamPDFFixtures": 2,
+    "finalSourceInputs": 93,
+    "verification": "Identical closed archive on Mac and GCP; every member and every source input hash read back on both hosts.",
+    "gcpReadbackUTC": "2026-12-04T19:11:41.675605+00:00",
+    "encryptedArchive": "PENDING_AVAILABILITY; prior shared quota failure retained, no new upload attempted for this packet."
+  },
+  "openGates": [
+    "Original whole-App native table projection fixture execution and iPhone/iPad product acceptance",
+    "Full Table/TR/TH/TD accessible structure, PDF/UA and assistive-technology acceptance",
+    "Coherent final table DOCX/PDF assembly and real Word UI acceptance",
+    "Existing mixed Hebrew/Latin/numeric PDFKit continuation-copy defect",
+    "Existing valid 12430 UTF16 single-paragraph CoreText work-limit refusal",
+    "Encrypted archive availability"
+  ],
+  "completionClaim": "Scoped native model/PDF feature qualification only; broad authoring and Stage3 tasks remain open."
+}
