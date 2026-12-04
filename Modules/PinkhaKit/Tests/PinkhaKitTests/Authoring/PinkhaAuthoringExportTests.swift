@@ -536,6 +536,201 @@ final class PinkhaAuthoringExportTests: XCTestCase {
             try bytes.write(to: URL(fileURLWithPath: root).appendingPathComponent("pinkha-footnote-continuation.pdf"))
         }
     }
+
+    func testPDFCheckboxStateDirectionAndRichLinksPreserveOriginalText() throws {
+        let cases: [(checked: Bool, direction: PinkhaAuthoringDirection, text: String, linked: String)] = [
+            (false, .rightToLeft, "משימהפתוחה בְּרָכָה English 😀", "משימהפתוחה"),
+            (true, .rightToLeft, "משימהסגורה שָׁלוֹם English 😀", "משימהסגורה"),
+            (false, .leftToRight, "OpenTask 😀 with Hebrew בְּרָכָה", "OpenTask"),
+            (true, .leftToRight, "CompletedTask 😀 with Hebrew שָׁלוֹם", "CompletedTask")
+        ]
+        let blocks = try cases.enumerated().map { index, item in
+            let range = (item.text as NSString).range(of: item.linked)
+            return PinkhaAuthoringBlock(
+                id: "checkbox-\(index)", text: try .init(text: item.text), style: .checkbox(item.checked),
+                inlineStyles: [.init(range: range, styles: [.bold, .underline],
+                                     link: URL(string: "https://example.org/task/\(index)")!)],
+                direction: item.direction
+            )
+        }
+        let value = snapshot(blocks)
+        let originalText = blocks.map(\.text), originalStyles = blocks.map(\.inlineStyles)
+        for legacy in [false, true] {
+            let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+            try saveCheckboxPDF(data, name: legacy ? "checkbox-rich-legacy" : "checkbox-rich-modern")
+            try PinkhaPDFExport.validateGeneratedStructure(data)
+            let pdf = try XCTUnwrap(PDFDocument(data: data))
+            XCTAssertEqual(pdf.pageCount, 1)
+            let page = try XCTUnwrap(pdf.page(at: 0))
+            XCTAssertEqual(pdf.findString("☐", withOptions: []).count, 2)
+            XCTAssertEqual(pdf.findString("☑", withOptions: []).count, 2)
+            XCTAssertEqual(page.annotations.count, cases.count)
+            for (index, item) in cases.enumerated() {
+                let url = try XCTUnwrap(URL(string: "https://example.org/task/\(index)"))
+                let annotation = try XCTUnwrap(page.annotations.first { $0.url == url })
+                let selected = page.selection(for: annotation.bounds)?.string ?? ""
+                XCTAssertTrue(selected.contains(item.linked), "The link still covers the original source word: \(selected)")
+                XCTAssertFalse(selected.contains("☐") || selected.contains("☑"), "The layout prefix is outside original link ranges.")
+                let symbol = item.checked ? "☑" : "☐"
+                let markers = pdf.findString(symbol, withOptions: []).filter {
+                    abs($0.bounds(for: page).midY - annotation.bounds.midY) < 8
+                }
+                XCTAssertEqual(markers.count, 1, "Exactly one state glyph appears on this native text line.")
+                if let bounds = markers.first?.bounds(for: page) {
+                    XCTAssertGreaterThan(bounds.width, 0)
+                    if item.direction == .rightToLeft {
+                        XCTAssertGreaterThan(bounds.minX, annotation.bounds.maxX - 1)
+                    } else {
+                        XCTAssertLessThan(bounds.maxX, annotation.bounds.minX + 1)
+                    }
+                }
+            }
+            let actual = try checkboxActualText(data)
+            XCTAssertEqual(actual.filter { $0 == "☐" }.count, 2)
+            XCTAssertEqual(actual.filter { $0 == "☑" }.count, 2)
+            for item in cases { XCTAssertTrue(actual.contains(item.text)) }
+            XCTAssertEqual(value.blocks.map(\.text), originalText)
+            XCTAssertEqual(value.blocks.map(\.inlineStyles), originalStyles)
+            print("PDF_CHECKBOX_RICH legacy=\(legacy) states=4 directions=RTL,LTR sourceLinks=4")
+        }
+    }
+
+    func testPDFCheckboxFootnoteOffsetsSurviveLongBodyAndContinuedNotes() throws {
+        let firstAnchor = try anchor()
+        let secondAnchor = try anchor("00000000-0000-0000-0000-000000000002")
+        let firstText = "משימה עם בְּרָכָה ומקור מדויק 😀"
+        let secondText = "CompletedTask with an exact source 😀"
+        let first = try PinkhaSemanticText(text: firstText)
+            .capturing(firstAnchor, range: (firstText as NSString).range(of: "בְּרָכָה")).after
+        let second = try PinkhaSemanticText(text: secondText)
+            .capturing(secondAnchor, range: (secondText as NSString).range(of: "exact source")).after
+        let longText = String(repeating: "כתיבה ארוכה שומרת על המשימה המקורית ועל סימון התיבה. ", count: 160) + "סיוםמשימהארוכה"
+        let children = (0..<45).map { "checkbox-note-child-\($0)" }
+        let sourceURL = try XCTUnwrap(URL(string: "https://www.sefaria.org/Berakhot.27b"))
+        var blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "unchecked-reference", text: first, style: .checkbox(false), direction: .rightToLeft),
+            .init(id: "checked-reference", text: second, style: .checkbox(true), direction: .leftToRight),
+            try .init(id: "long-checkbox", text: .init(text: longText), style: .checkbox(true), direction: .rightToLeft),
+            try .init(id: "checked-note", text: .init(text: "פתיחה להערה ארוכה עם בְּרָכָה"), style: .checkbox(true),
+                      inlineStyles: [.init(range: NSRange(location: 0, length: 5), link: sourceURL)],
+                      children: children, footnoteAnchor: firstAnchor)
+        ]
+        for id in children {
+            blocks.append(try .init(id: id, text: .init(text: "פסקת המשך מתוך הערת השוליים המקורית. שָׁלוֹם ובְּרָכָה.")))
+        }
+        blocks.append(try .init(id: "unchecked-note", text: .init(text: "הערה שניה אחרי כל פסקאות ההמשך"),
+                                style: .checkbox(false), footnoteAnchor: secondAnchor))
+        let value = snapshot(blocks)
+        let originalText = value.blocks.map(\.text), originalStyles = value.blocks.map(\.inlineStyles)
+        for legacy in [false, true] {
+            let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+            try saveCheckboxPDF(data, name: legacy ? "checkbox-notes-legacy" : "checkbox-notes-modern")
+            try PinkhaPDFExport.validateGeneratedStructure(data)
+            let pdf = try XCTUnwrap(PDFDocument(data: data))
+            XCTAssertGreaterThan(pdf.pageCount, 2)
+            XCTAssertEqual(pdf.findString("☐", withOptions: []).count, 2)
+            XCTAssertEqual(pdf.findString("☑", withOptions: []).count, 3)
+            XCTAssertEqual(pdf.findString("סיוםמשימהארוכה", withOptions: []).count, 1)
+            var links: [(page: PDFPage, annotation: PDFAnnotation, destination: PDFDestination, marker: String)] = []
+            var externalCount = 0
+            for index in 0..<pdf.pageCount {
+                let page = try XCTUnwrap(pdf.page(at: index))
+                for annotation in page.annotations {
+                    if annotation.url == sourceURL {
+                        externalCount += 1
+                        let selected = page.selection(for: annotation.bounds)?.string ?? ""
+                        XCTAssertTrue(selected.contains("פתיחה"))
+                        XCTAssertFalse(selected.contains("☑") || selected.contains("☐"))
+                    }
+                    guard let destination = annotation.destination else { continue }
+                    let selected = page.selection(for: annotation.bounds)?.string ?? ""
+                    let marker = selected.filter(\.isNumber)
+                    XCTAssertTrue(["1", "2"].contains(marker))
+                    XCTAssertFalse(selected.contains("☑") || selected.contains("☐"))
+                    XCTAssertLessThan(annotation.bounds.width, 24)
+                    links.append((page, annotation, destination, marker))
+                }
+            }
+            XCTAssertEqual(links.count, 4)
+            XCTAssertEqual(externalCount, 1)
+            for link in links {
+                let matches = links.filter {
+                    $0.page === link.destination.page &&
+                    $0.annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(link.destination.point)
+                }
+                XCTAssertEqual(matches.count, 1)
+                let target = try XCTUnwrap(matches.first)
+                XCTAssertEqual(target.marker, link.marker)
+                XCTAssertTrue(target.destination.page === link.page)
+                XCTAssertTrue(link.annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.destination.point))
+            }
+            XCTAssertTrue(links.contains { link in
+                link.marker == "2" && link.destination.page.map { pdf.index(for: $0) > pdf.index(for: link.page) } == true
+            }, "The second checkbox note still resolves across continuation pages.")
+            let actual = try checkboxActualText(data)
+            XCTAssertEqual(actual.filter { $0 == "☐" }.count, 2)
+            XCTAssertEqual(actual.filter { $0 == "☑" }.count, 3)
+            XCTAssertTrue(actual.contains("סיוםמשימהארוכה"))
+            XCTAssertEqual(value.blocks.map(\.text), originalText)
+            XCTAssertEqual(value.blocks.map(\.inlineStyles), originalStyles)
+            print("PDF_CHECKBOX_NOTES legacy=\(legacy) pages=\(pdf.pageCount) checkboxes=5 reciprocalLinks=4 sourceLinks=1")
+        }
+    }
+
+    private func saveCheckboxPDF(_ data: Data, name: String) throws {
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try data.write(to: directory.appendingPathComponent(name + ".pdf"))
+        }
+    }
+
+    private func checkboxActualText(_ data: Data) throws -> String {
+        let provider = try XCTUnwrap(CGDataProvider(data: data as CFData))
+        let document = try XCTUnwrap(CGPDFDocument(provider))
+        let catalog = try XCTUnwrap(document.catalog)
+        var root: CGPDFDictionaryRef?, logical: CGPDFDictionaryRef?, children: CGPDFArrayRef?
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &root))
+        let structure = try XCTUnwrap(root)
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(structure, "K", &logical))
+        XCTAssertTrue(CGPDFDictionaryGetArray(try XCTUnwrap(logical), "K", &children))
+        let items = try XCTUnwrap(children)
+        var text = ""
+        for index in 0..<CGPDFArrayGetCount(items) {
+            var item: CGPDFDictionaryRef?, actual: CGPDFStringRef?
+            XCTAssertTrue(CGPDFArrayGetDictionary(items, index, &item))
+            XCTAssertTrue(CGPDFDictionaryGetString(try XCTUnwrap(item), "ActualText", &actual))
+            text += try XCTUnwrap(CGPDFStringCopyTextString(try XCTUnwrap(actual))) as String
+        }
+        var parents: CGPDFDictionaryRef?, rows: CGPDFArrayRef?
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(structure, "ParentTree", &parents))
+        XCTAssertTrue(CGPDFDictionaryGetArray(try XCTUnwrap(parents), "Nums", &rows))
+        let numbers = try XCTUnwrap(rows)
+        XCTAssertEqual(CGPDFArrayGetCount(numbers), document.numberOfPages * 2)
+        for index in 0..<document.numberOfPages {
+            let page = try XCTUnwrap(document.page(at: index + 1)?.dictionary)
+            var key = CGPDFInteger(-1), rowKey = CGPDFInteger(-1), row: CGPDFArrayRef?
+            XCTAssertTrue(CGPDFDictionaryGetInteger(page, "StructParents", &key))
+            XCTAssertTrue(CGPDFArrayGetInteger(numbers, index * 2, &rowKey))
+            XCTAssertEqual(key, rowKey)
+            XCTAssertTrue(CGPDFArrayGetArray(numbers, index * 2 + 1, &row))
+            let entries = try XCTUnwrap(row)
+            for mcid in 0..<CGPDFArrayGetCount(entries) {
+                var object: CGPDFObjectRef?
+                XCTAssertTrue(CGPDFArrayGetObject(entries, mcid, &object))
+                if CGPDFObjectGetType(try XCTUnwrap(object)) == .null { continue }
+                var item: CGPDFDictionaryRef?, owningPage: CGPDFDictionaryRef?, identifier = CGPDFInteger(-1)
+                XCTAssertTrue(CGPDFArrayGetDictionary(entries, mcid, &item))
+                let element = try XCTUnwrap(item)
+                XCTAssertTrue(CGPDFDictionaryGetDictionary(element, "Pg", &owningPage))
+                XCTAssertEqual(owningPage, page)
+                XCTAssertTrue(CGPDFDictionaryGetInteger(element, "K", &identifier))
+                XCTAssertEqual(identifier, mcid)
+            }
+        }
+        return text
+    }
+
     #endif
 
     func testThousandNativeBlocksAndHundredFootnotesRemainOrdered() throws {
