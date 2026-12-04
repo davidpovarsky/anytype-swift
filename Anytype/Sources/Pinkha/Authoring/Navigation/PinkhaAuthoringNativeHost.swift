@@ -44,6 +44,8 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         let context: PinkhaNativeBlockNavigation.Context
     }
     private var pendingNavigation: NavigationRequest?
+    private var mountedFootnoteFeed: PinkhaNativeFootnoteDisplayFeed?
+    private var footnoteInitializationError: Error?
 
     init(accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(),
          preferences: UserDefaults = .standard) {
@@ -59,6 +61,17 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
 
     var pageNavigation: PageNavigation? {
         scopeIsCurrent() && mountedSidebar != nil ? observedNavigation : nil
+    }
+
+    var footnoteDisplayFeed: PinkhaNativeFootnoteDisplayFeed? {
+        guard scopeIsCurrent(), let mountedFootnoteFeed, mountedFootnoteFeed.isCurrent else { return nil }
+        return mountedFootnoteFeed
+    }
+
+    /// Diagnostic state only; a consumer must not infer native UI acceptance.
+    var footnoteDisplayError: Error? {
+        guard scopeIsCurrent() else { return nil }
+        return mountedFootnoteFeed?.lastFailure ?? footnoteInitializationError
     }
 
     var inspectorPresented: Bool {
@@ -216,6 +229,18 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
                 .sink { [weak self] _ in self?.updateActiveHeading() }
                 .store(in: &scrollSubscriptions)
         }
+        if mountedFootnoteFeed?.isCurrent != true {
+            mountedFootnoteFeed?.invalidate(); mountedFootnoteFeed = nil
+            do {
+                mountedFootnoteFeed = try .init(editor: editor, accountStorage: accountStorage,
+                    isCurrent: { [weak self] in self?.scopeIsCurrent() == true })
+                footnoteInitializationError = nil
+            } catch {
+                // Original lifetime/permission failure remains explicit; never
+                // create a substitute owner merely to supply an ordinal.
+                footnoteInitializationError = error
+            }
+        }
         updateActiveHeading()
     }
 
@@ -291,6 +316,8 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private func updateActiveHeading() {
         guard scopeIsCurrent(), let editor, let sidebar = mountedSidebar else { return }
         let collection = editor.collectionView
+        let feed = footnoteDisplayFeed
+        for cell in collection.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: feed) }
         let inset = collection.adjustedContentInset
         let visible = CGRect(x: collection.contentOffset.x + inset.left,
             y: collection.contentOffset.y + inset.top,
@@ -308,6 +335,11 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private func detach() {
         navigationTask?.cancel(); navigationTask = nil; navigationEpoch &+= 1
         pendingNavigation = nil
+        mountedFootnoteFeed?.invalidate(); mountedFootnoteFeed = nil
+        if let editor {
+            for cell in editor.collectionView.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: nil) }
+        }
+        footnoteInitializationError = nil
         subscriptions.removeAll(); scrollSubscriptions.removeAll()
         sidebarSubscription = nil
         if editor?.pinkhaAuthoringHost === self { editor?.pinkhaAuthoringHost = nil }
