@@ -125,6 +125,65 @@ final class PinkhaRevisionBookmarksTests: XCTestCase {
                       "A normal removal must preserve the exact prior names and native revisions")
     }
 
+
+    func testRevisionComparisonDetectsByteDistinctCanonicalText() throws {
+        let cases: [(String, String, String)] = [
+            ("Hebrew presentation form", "\u{fb2a}", "\u{05e9}\u{05c1}"),
+            ("Hebrew niqqud order", "\u{05e9}\u{05c1}\u{05b8}", "\u{05e9}\u{05b8}\u{05c1}"),
+            ("Latin composed accent", "\u{00e9}", "e\u{0301}")
+        ]
+        for (label, previous, current) in cases {
+            XCTAssertEqual(previous, current, label + ": these are canonically equivalent Swift strings")
+            XCTAssertFalse(previous.utf8.elementsEqual(current.utf8), label + ": native bytes differ")
+            let before = [PinkhaRevisionTextBlock(id: "native-block", text: previous)]
+            let after = [PinkhaRevisionTextBlock(id: "native-block", text: current)]
+            let changes = try PinkhaRevisionComparison.changes(before: before, after: after)
+            XCTAssertEqual(changes.count, 1, label + ": byte-distinct native revision text must be visible")
+            if let change = changes.first {
+                XCTAssertEqual(change.id, "native-block")
+                XCTAssertTrue(change.before?.utf8.elementsEqual(previous.utf8) == true)
+                XCTAssertTrue(change.after?.utf8.elementsEqual(current.utf8) == true)
+                XCTAssertFalse(change.moved)
+            }
+            XCTAssertTrue(try PinkhaRevisionComparison.changes(before: before, after: before).isEmpty,
+                          label + ": byte-identical text is unchanged")
+            XCTAssertTrue(before[0].text.utf8.elementsEqual(previous.utf8))
+            XCTAssertTrue(after[0].text.utf8.elementsEqual(current.utf8))
+        }
+    }
+
+    func testRevisionComparisonPreservesEmptyAndMovedNativeChanges() throws {
+        let previous = "\u{fb2a}", current = "\u{05e9}\u{05c1}"
+        let before: [PinkhaRevisionTextBlock] = [
+            .init(id: "removed-empty", text: ""),
+            .init(id: "a", text: previous),
+            .init(id: "b", text: "שָׁלוֹם 📖"),
+            .init(id: "unchanged-empty", text: "")
+        ]
+        let after: [PinkhaRevisionTextBlock] = [
+            .init(id: "added-empty", text: ""),
+            .init(id: "b", text: "שָׁלוֹם 📖"),
+            .init(id: "a", text: current),
+            .init(id: "unchanged-empty", text: "")
+        ]
+        let changes = try PinkhaRevisionComparison.changes(before: before, after: after)
+        XCTAssertEqual(changes.map(\.id), ["added-empty", "b", "a", "removed-empty"])
+        let added = try XCTUnwrap(changes.first)
+        XCTAssertNil(added.before)
+        XCTAssertEqual(added.after, "")
+        XCTAssertFalse(added.moved)
+        let removed = try XCTUnwrap(changes.last)
+        XCTAssertEqual(removed.before, "")
+        XCTAssertNil(removed.after)
+        XCTAssertFalse(removed.moved)
+        let changed = try XCTUnwrap(changes.first { $0.id == "a" })
+        XCTAssertTrue(changed.before?.utf8.elementsEqual(previous.utf8) == true)
+        XCTAssertTrue(changed.after?.utf8.elementsEqual(current.utf8) == true)
+        XCTAssertTrue(changed.moved)
+        XCTAssertTrue(try XCTUnwrap(changes.first { $0.id == "b" }).moved)
+        XCTAssertFalse(changes.contains { $0.id == "unchanged-empty" })
+    }
+
     private struct MetadataBudgetFixture {
         let bookmarks: [PinkhaRevisionBookmark]
         let addition: PinkhaRevisionBookmark

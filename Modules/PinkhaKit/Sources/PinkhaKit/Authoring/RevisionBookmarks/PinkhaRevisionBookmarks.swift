@@ -125,7 +125,18 @@ public enum PinkhaRevisionComparison {
         return ids.compactMap { id in
             let lhs = old[id]; let rhs = new[id]
             let moved = lhs != nil && rhs != nil && oldOrder[id] != newOrder[id]
-            guard lhs?.1 != rhs?.1 || moved else { return nil }
+            // Native revision text may differ only in its Unicode encoding.
+            // Preserve those changes, including Hebrew presentation forms and niqqud order.
+            let sameText: Bool
+            switch (lhs?.1, rhs?.1) {
+            case let (.some(previous), .some(current)):
+                sameText = previous.utf8.elementsEqual(current.utf8)
+            case (nil, nil):
+                sameText = true
+            default:
+                sameText = false
+            }
+            guard !sameText || moved else { return nil }
             return PinkhaRevisionTextChange(id: id, before: lhs?.1, after: rhs?.1, moved: moved)
         }
     }

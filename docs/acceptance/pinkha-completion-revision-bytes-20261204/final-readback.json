@@ -1,0 +1,80 @@
+{
+  "receipt": {
+    "startedUTC": "2026-12-04T06:26:28.622810+00:00",
+    "finishedUTC": "2026-12-04T06:26:31.841387+00:00",
+    "sourceBase": "43adfbace9114b080439489523cbadf3d39510be",
+    "command": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-completion-revision-bytes-f3d749a0",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-completion-revision-bytes-f3d749a0/.build",
+      "--jobs",
+      "2",
+      "--filter",
+      "PinkhaRevisionBookmarksTests/(testRevisionComparisonDetectsByteDistinctCanonicalText|testRevisionComparisonPreservesEmptyAndMovedNativeChanges)"
+    ],
+    "exitCode": 0,
+    "versions": {
+      "xcode": "Xcode 27.2\nBuild version 27B52\n",
+      "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "inputManifestSHA256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3",
+    "logSHA256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319",
+    "inputsUnchanged": true
+  },
+  "atUTC": "2026-12-04T06:27:10.388489+00:00",
+  "ownedProcesses": [],
+  "logTail": [
+    "Building for debugging...",
+    "[1 / 5]",
+    "[2 / 6] PinkhaKit",
+    "[3 / 7] PinkhaKit",
+    "[7 / 11] PinkhaKit",
+    "[10 / 11] PinkhaKitTests-product",
+    "Build complete! (1,26 secs)",
+    "Test Suite 'Selected tests' started at 2026-12-04 07:26:31.734.",
+    "Test Suite 'PinkhaKitTests.xctest' started at 2026-12-04 07:26:31.735.",
+    "Test Suite 'PinkhaRevisionBookmarksTests' started at 2026-12-04 07:26:31.735.",
+    "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' started.",
+    "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' passed (0.001 seconds).",
+    "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' started.",
+    "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' passed (0.000 seconds).",
+    "Test Suite 'PinkhaRevisionBookmarksTests' passed at 2026-12-04 07:26:31.736.",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds",
+    "Test Suite 'PinkhaKitTests.xctest' passed at 2026-12-04 07:26:31.736.",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds",
+    "Test Suite 'Selected tests' passed at 2026-12-04 07:26:31.736.",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.003) seconds"
+  ],
+  "files": [
+    {
+      "name": "final-inputs.json",
+      "sha256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3",
+      "bytes": 2817
+    },
+    {
+      "name": "final-receipt.json",
+      "sha256": "8c397568cd5838d7eeedba418ceaecb8e509e07df66de12920666495d9adda3d",
+      "bytes": 1084
+    },
+    {
+      "name": "final.log",
+      "sha256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319",
+      "bytes": 1349
+    },
+    {
+      "name": "final-launch.json",
+      "sha256": "2c2463c179d63e05b69ea4aa646134209cd5fdc461240aa8fe2e16328bc92f69",
+      "bytes": 59
+    },
+    {
+      "name": "final-native-pid.json",
+      "sha256": "c17379818db266a83bd0bb18e7187613913ab768b9d7708854eca631d9d94ef5",
+      "bytes": 59
+    }
+  ]
+}
