@@ -1,0 +1,51 @@
+{
+  "scope": "SOURCE_BEHAVIOR_REVIEW_ONLY",
+  "sourceCommit": "e9c102fdcc2504e0ae25901a65860656508610dd",
+  "dependencyFiles": [
+    {
+      "path": "Modules/Services/Sources/Models/Block/BlockContainer/InfoContainer+ModelHelpers.swift",
+      "sha": "7733dad9b58d5020feb2e13e83443c40e2eff052",
+      "sha256": "99489463b225260e5296cd75e97ac6b93474f376bac050d3b4a30802bf669005"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Block/BlockInformation/BlockInformation.swift",
+      "sha": "ac2af74481be084641d2634661587345040c6e9c",
+      "sha256": "d5c1ca7aaffc194f8cbf17bde7478aaa4d003ce5e7c4caf5cf055fbdceac2462"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Block/BlockInformation/BlockInfromationExtension.swift",
+      "sha": "2d3a8a25f89be442ad39bed5c04410e26af5ef27",
+      "sha256": "269616ac6766a39c084b2ca08b8527d590d4d130daf2ea35ce143832869b5b9e"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Block/Common/ToggleStorage.swift",
+      "sha": "8c1ea40e79a70c3da0b01f7a6717d7352e67176b",
+      "sha256": "67df03c64cd739f3cbd65ddaf020667683b5f1cea02e45259168dae18828786e"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Block/BlockContainer/ChildrenInfoTreeBuilder.swift",
+      "sha": "13c32b7f58a9b5fb8a8204e8d27294b1a4810422",
+      "sha256": "d35f5a96424379ebe3d2ac7e71eb3349d3032806ad0d144cb32f50b69724a0b2"
+    }
+  ],
+  "observations": [
+    "Ephemeral traversal follows exact original childrenIds and sibling order, fails on missing/repeated/identity-mismatched nodes, and does not write hierarchy.",
+    "Navigation Context preserves actual model/document/window/account and optional original write-owner identity; every await path checks cancellation and current context.",
+    "Expansion calls only the existing TextBlockViewModel.pinkhaSetDisclosureExpanded seam; no configuration getter/cursor request/new ToggleStorage is introduced.",
+    "waitForRow observes the actual original diffable row and valid layout; reveal then calls original revealBlock and validates visible frame/index. Timeout does not imply success.",
+    "Original BlockInformation.isToggled reads current ToggleStorage; original ChildrenInfoTreeBuilder excludes meta and closed descendants, resolving a possible stale struct interpretation without a source change.",
+    "Footnote lookup retains exact original snapshot/projection/owner checks and false return for non-footnote anchors; actual native reveal now handles the resolved body.",
+    "Host and Sidebar retain actual scene PageNavigation and original HomeWidgetsCoordinatorView; the same EditorSwiftUIViewContainer and StateObject remain.",
+    "Actual Host includes isInspectorPending. Canonical Coordinator direct entry still omits the same guard at this reviewed source; requested from existing FINAL04 owner."
+  ],
+  "runtimeNotEstablished": [
+    "Folded row reveal and chapter rendering",
+    "Current full App typecheck",
+    "IME/focus/selection preservation while navigating",
+    "Compact Sheet handoff and interactive gestures",
+    "Multiwindow/account lifecycle UI",
+    "Original Home/Library/UI parity"
+  ],
+  "testsExecutedByReview": 0,
+  "productFilesWrittenByReview": 0
+}

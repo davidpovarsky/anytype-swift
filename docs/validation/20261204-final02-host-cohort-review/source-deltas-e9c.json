@@ -1,0 +1,102 @@
+{
+  "scope": "SOURCE_REVIEW_ONLY_NO_RUNTIME_ACCEPTANCE",
+  "currentCommit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+  "candidateCommit": "e9c102fdcc2504e0ae25901a65860656508610dd",
+  "mergeBase": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+  "changes": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigation.swift",
+      "beforeBlob": "2510c87c4c6678fad7b2c66de2054c6e5de93ff1",
+      "afterBlob": "1232ca5000500338a61257ae146fd2ee2897f7c1",
+      "status": "modified"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "beforeBlob": "6adcee53dab31eb327fcccc81722e35f4fce93cc",
+      "afterBlob": "db7cfe93a94818db62e428b1f365bd5711f69ecf",
+      "status": "modified"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "beforeBlob": null,
+      "afterBlob": "d558677293797d9a1a7c8a2685ee8e12e5a279f5",
+      "status": "added"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "beforeBlob": "9f1a5d1a9edcc019af2b3d75740bada5150fb900",
+      "afterBlob": "2a3b9a90a09e9e2444da7ed493dab4c060c50803",
+      "status": "modified"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "beforeBlob": null,
+      "afterBlob": "1273adcde80b4114764852edcbd18fdaa22f9e98",
+      "status": "added"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "beforeBlob": null,
+      "afterBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "status": "added"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "beforeBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+      "afterBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+      "status": "modified"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "beforeBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+      "afterBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d",
+      "status": "modified"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "beforeBlob": "e82ea37cbf1c09676c4f425fcdaa11c4a4ed68e5",
+      "afterBlob": "7c713c255b2a25702192fe48819953dee08fd163",
+      "status": "modified"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
+      "beforeBlob": "5ccd6e9b1ea89944fc2a1266bdfe6494f7c26efa",
+      "afterBlob": "9dbc1441338b2481fa3163bc8d945d9ee4b3bf66",
+      "status": "modified"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "beforeBlob": "286692fe7f29a4e4a5a230f84e421e5b7405dac7",
+      "afterBlob": "bfd9907fd4d20562f3c949dfc8b8c18a9a458553",
+      "status": "modified"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarPreferencesTests.swift",
+      "beforeBlob": null,
+      "afterBlob": "4bbd66628dd936f48763c61e1651b1596be5560c",
+      "status": "added"
+    }
+  ],
+  "alreadyIdenticalSourcePaths": [
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+    "PinkhaStage1Acceptance/PinkhaStage1Acceptance.xcodeproj/project.pbxproj",
+    "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift"
+  ],
+  "excludedIntake": [
+    "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+  ],
+  "confirmedRemainingFinding": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+    "blob": "db7cfe93a94818db62e428b1f365bd5711f69ecf",
+    "entry": "PinkhaAuthoringCoordinator.present(from:pageNavigation:)",
+    "issue": "Does not check the actual editor-host Torah session reservation, including isInspectorPending; direct original menu can invoke this without an installed Host.",
+    "owner": "FINAL04",
+    "journalStory": "1221152700757949"
+  },
+  "acceptance": {
+    "appTypecheck": "NOT_RUN_BY_THIS_REVIEW",
+    "nativeRuntime": "NOT_RUN_BY_THIS_REVIEW",
+    "uiParity": "NOT_RUN_BY_THIS_REVIEW"
+  }
+}
