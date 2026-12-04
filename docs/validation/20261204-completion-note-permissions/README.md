@@ -26,3 +26,7 @@ Both complete changed Swift source files passed the real Xcode 27.0 / Apple Swif
 `git diff --check` passed. Root independently reviewed the original canonical/native `canUnlink` definitions, both mutation authorization guards, the exact Kit production changes, regression tests and native output. The two consumer source edits comprise four inserted lines and two removed lines.
 
 Grammar parsing is not target compilation or runtime acceptance. Actual current App typechecking, original native menus, save/reopen, physical-device interaction and the release gates remain open. The focused Kit permission suite was reused without an unchanged duplicate run.
+
+## Existing source provenance row
+
+The existing Heart Notes row in `docs/any-engine-port/SOURCE_REFACTOR_MAP.json` now pins the actual dependent adapter blob `d9aca78ef33309aa007be366a2b0f32dbacc31af`. Only that row changed: its historical baseline, reason prefix and prior validation entries remain, and all other rows and top-level metadata are identical. This dependent-branch refresh is not installed in the shared branch before coherent consumer adoption. Original Kit successor `6316c2ddd89c98a363508df3c1723c93f9bea25f` also contains the independently reviewed Notes invalidation fix; its five methods / twelve native cases passed. No previously completed test was rerun for metadata.
