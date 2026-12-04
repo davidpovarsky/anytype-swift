@@ -26,6 +26,7 @@ import text_native_ack
 import shared_editor_existing_build
 import early_build_products
 import local_properties_origin as local_origin
+import current_properties_products
 
 BRANCH = "codex/chatgpt-wave15-integration-20261118"
 CONSUMER_BRANCH = "codex/chatgpt-wave15-hanlin-consumer-20261119"
@@ -413,6 +414,11 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
             and sdk06_original_native is None and not getattr(args, "include_text_native_ack", False)
             and not getattr(args, "include_shared_editor", False)),
             "Local origin is restricted to the original properties-set lane without frozen-build adapters")
+    current_products = current_properties_products.from_arguments(args, app, evidence, local, shared)
+    if current_products is not None:
+        require(build_context is None and sdk06_original_native is None,
+                "Current original product intake cannot mix other build adapters")
+        build_context = current_products
     selection = plan(args.lane, args.device, args.language)
     acknowledgement = None
     if getattr(args, "include_text_native_ack", False):
@@ -495,14 +501,17 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
                      ("Pinkha-UI27-" + os.environ["GITHUB_RUN_ID"] + "-" + args.device
                       if build_context is None else build_context.device["name"]))
     require(selected["name"] == expected_name, "Refuse a non-disposable simulator")
-    installation = json.loads((evidence / "heart/heart-installation.json").read_text())
-    binding = shared.runtime_binding(app, evidence, head, args, installation)
+    installation = (current_products.inputs["native"] if current_products is not None else
+                    json.loads((evidence / "heart/heart-installation.json").read_text()))
+    binding = (current_products.runtime_binding() if current_products is not None else
+               shared.runtime_binding(app, evidence, head, args, installation))
+    kit_sha = current_products.kit_revision if current_products is not None else shared.KIT
     matrix = json.loads((app / "Tools/PinkhaSimulatorGate/required-coverage.json").read_text())
     identity = shared.candidate_identity(app, matrix)
     receipt.update(source_sha=(sdk06_original_native.execution_binding["source_sha"]
                    if sdk06_original_native is not None else head),
                    run_id=execution_identity["run_id"], run_attempt=execution_identity["run_attempt"],
-                   kit_sha=shared.KIT, **binding, selection=selection,
+                   kit_sha=kit_sha, **binding, selection=selection,
                    candidate_input_hashes=identity["hashes"], runtime_installation=installation, phase="BUILD")
     if local is not None:
         receipt.update(local_origin=local.origin, local_terminal_reconciliation_required=True)
@@ -566,9 +575,13 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     else:
         require(derived == build_context.derived, "Same-job native product directory differs")
         build_context.verify(app, head, identity, flags, configuration_name)
-        receipt["build_mode"] = (build_context.record_build_mode() if original_products else "SAME_JOB_FROZEN_BUILD")
+        receipt["build_mode"] = (build_context.record_build_mode() if original_products or current_products is not None
+                                 else "SAME_JOB_FROZEN_BUILD")
     if sdk06_original_native is not None:
         receipt.update(native_build_flags=flags, **sdk06_original_native.record_fields())
+    elif current_products is not None:
+        receipt.update(original_native_build_succeeded=True, native_build_flags=flags,
+                       **current_products.record_fields())
     elif original_products:
         receipt.update(original_native_build_succeeded=True, native_builds_this_run=0, native_build_flags=flags,
                        **build_context.origin.record_fields(), **build_context.build_reference())
@@ -584,20 +597,20 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     shared.verify_runtime_copies(built, binding['native_marker'].encode(), evidence)
     if sdk06_original_native is not None:
         receipt["original_kit_binding"] = sdk06_original_native.verify_kit()
-    elif original_products:
+    elif original_products or current_products is not None:
         receipt["original_kit_binding"] = build_context.verify_kit()
     else:
         checkouts = derived / "SourcePackages/checkouts"
         kit = next(p for p in checkouts.iterdir() if p.name.casefold() == "torahinspectorkit")
         require(shared.git(kit, "rev-parse", "HEAD") == shared.KIT, "Actual Kit checkout differs")
     lock = json.loads((app / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_text())
-    require(next(p["state"]["revision"] for p in lock["pins"] if p["identity"] == "torahinspectorkit") == shared.KIT,
+    require(next(p["state"]["revision"] for p in lock["pins"] if p["identity"] == "torahinspectorkit") == kit_sha,
             "Actual Kit lock differs")
     shared.write(evidence / "actual-package-pins.json", lock)
     before = shared.code_carriers(built)
     shared.write(evidence / "built-code-carriers.json", before)
     native_configuration = (sdk06_original_native.native_configuration if sdk06_original_native is not None
-                            else (build_context.native_configuration if original_products
+                            else (build_context.native_configuration if original_products or current_products is not None
                             else shared.test_configuration(derived / "Build/Products", "AnytypeTests")))
     receipt["phase"] = "PREPARATION"
     native_environment = preparation_environment(args.lane, head, receipt["run_id"], receipt["run_attempt"])
@@ -706,7 +719,8 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     else:
         require(ui_derived == build_context.ui_derived, "Same-job UI runner directory differs")
         build_context.verify(app, head, identity, flags, configuration_name)
-        receipt["ui_build_mode"] = (build_context.record_build_mode() if original_products else "SAME_JOB_FROZEN_BUILD")
+        receipt["ui_build_mode"] = (build_context.record_build_mode() if original_products or current_products is not None
+                                    else "SAME_JOB_FROZEN_BUILD")
     if sdk_selector_plan is not None or sdk_tagged_plan is not None or sdk06_original_native is not None:
         from sdk06_qualified_continuation import capture_later_ui
         receipt["ui_early_products"] = capture_later_ui(ui_derived, evidence,
@@ -721,7 +735,7 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
     shared.write(evidence / "execution.json", receipt)
     runtime_identity = {
         "source_sha": head, "run_id": receipt["run_id"], "run_attempt": receipt["run_attempt"],
-        "kit_sha": shared.KIT, **binding,
+        "kit_sha": kit_sha, **binding,
         "candidate_inputs_sha256": hashlib.sha256(json.dumps(identity["hashes"], sort_keys=True).encode()).hexdigest()}
     if local is not None:
         runtime_identity["local_origin"] = local.origin
@@ -734,10 +748,11 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
         receipt["live_runtime_before_ui"] = {"status": "ACTUAL_UI_PROCESS_OBSERVATION_REQUIRED",
                                             "extra_app_launches": 0}
     else:
-        live = shared.live_runtime(udid, evidence, built, args.language, source_identity=runtime_identity)
+        live = shared.live_runtime(udid, evidence, built, args.language, source_identity=runtime_identity,
+                                  **({"current_runtime": current_products} if current_products is not None else {}))
         receipt["live_runtime_before_ui"] = live
     shared.install_ui_runner(udid, ui_derived / "Build/Products", app, evidence, configuration=configuration_name)
-    configuration = (build_context.ui_configuration if original_products
+    configuration = (build_context.ui_configuration if original_products or current_products is not None
                      else shared.test_configuration(ui_derived / "Build/Products", "PinkhaStage1AcceptanceUITests"))
     environment.update(PINKHA_UI27_APP_LANGUAGE=args.language, PINKHA_UI27_SELECTION_SCOPE="WAVE15_ACCEPTANCE")
     if args.lane == "inspector":
@@ -858,6 +873,7 @@ def main():
     parser.add_argument("--runtime-profile", choices=shared.heart_profiles.PROFILE_NAMES, default="r14")
     parser.add_argument("--heart-source-run-id", default="")
     local_origin.add_arguments(parser)
+    current_properties_products.add_arguments(parser)
     args = parser.parse_args()
     args.include_shared_editor = args.lane == shared_editor_existing_build.LANE
     if args.include_shared_editor:

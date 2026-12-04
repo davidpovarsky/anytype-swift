@@ -1,0 +1,130 @@
+--- review-r2/current_properties_products.py
++++ review-r3/current_properties_products.py
+@@ -121,6 +121,16 @@
+     require(reference(source) == before and result["sha256"] == before["sha256"]
+             and result["bytes"] == before["bytes"], "Original capture changed while retaining it")
+     return dict(original=before, retained=result)
++
++
++def retained_bytes(pair, *, maximum=64 * 1024 * 1024):
++    require(isinstance(pair, dict) and set(pair) == {"original", "retained"},
++            "Original evidence custody pair is missing")
++    raw = original(pair["retained"], maximum=maximum)
++    require(pair["original"]["bytes"] == len(raw)
++            and pair["original"]["sha256"] == origin.digest(raw),
++            "Retained bytes no longer match their original compiler evidence")
++    return raw
+ 
+ 
+ def inventory(root):
+@@ -743,11 +753,90 @@
+                 require(source_path.is_relative_to(derived / "Build/Intermediates.noindex"),
+                         "Compiler input is neither original source nor this build's real generated source")
+                 item["generated"] = True
++                item["retainedSource"] = retained(source_path, output,
++                    "generated-sources/" + target + "-" + str(len(sources)) + ".swift")
+             sources[name] = item
+         require(consumed == set(memberships[target]), "Compiler did not consume the complete current original target membership")
+         records[target] = dict(fileList=retained(path, output, target + ".SwiftFileList"),
+                                invocation=invocation, sources=sources)
+     return records
++
++
++def verify_compiler_record(target, record, log_raw, app, derived, memberships, toolchain):
++    require(set(record) == {"fileList", "invocation", "sources"}, "Incomplete retained target compiler witness")
++    rows = parse_filelist(retained_bytes(record["fileList"], maximum=8 * 1024 * 1024))
++    invocation = compiler_invocation(log_raw, target, Path(record["fileList"]["original"]["path"]))
++    invocation["toolchainBinding"] = compiler_toolchain(invocation, target, toolchain)
++    require(record["invocation"] == invocation and set(record["sources"]) == set(rows),
++            "Retained compiler invocation/whole source list changed or names another target")
++    expected = {name.casefold(): name for name in memberships[target]}
++    consumed = set()
++    for name in rows:
++        row = record["sources"][name]
++        require(row.get("path") == name, "Retained compiler source path differs")
++        path = Path(name)
++        if "repositoryPath" in row:
++            require(set(row) == {"path", "bytes", "sha256", "repositoryPath"}
++                    and path.is_relative_to(app), "Malformed retained original repository source")
++            canonical_name = expected.get(path.relative_to(app).as_posix().casefold())
++            require(canonical_name is not None and row["repositoryPath"] == canonical_name,
++                    "Retained compiler source is not in the exact original target")
++            require(reference(path) == {key: row[key] for key in ("path", "bytes", "sha256")}
++                    and git(app, "hash-object", str(path)) == git(app, "rev-parse", "HEAD:" + canonical_name),
++                    "Retained compiled original source bytes changed")
++            consumed.add(canonical_name)
++        else:
++            require(set(row) == {"path", "bytes", "sha256", "generated", "retainedSource"}
++                    and row["generated"] is True and path.is_relative_to(derived / "Build/Intermediates.noindex"),
++                    "Retained generated source is missing or outside the real compiler output")
++            raw = retained_bytes(row["retainedSource"])
++            require(row["retainedSource"]["original"] == {key: row[key] for key in ("path", "bytes", "sha256")}
++                    and row["bytes"] == len(raw) and row["sha256"] == origin.digest(raw),
++                    "Retained generated compiler source bytes changed")
++    require(consumed == set(memberships[target]), "Retained compiler evidence lost part of the whole original target")
++
++
++def verify_build_witness(value, inputs):
++    """Revisit the ORIGINAL retained evidence at sealing AND later intake.
++
++    The Sentinel terminal remains the execution authority. Keeping build.json
++    alone is insufficient if its actual command/log/FileList/source bytes vanish.
++    """
++    require(value.get("schema") == BUILD_SCHEMA and value.get("status") == "PRODUCT_CAPTURED_TESTS_NOT_RUN"
++            and type(value.get("testsExecuted")) is int and value["testsExecuted"] == 0
++            and value.get("nativeAcceptance") is False and value.get("uiAcceptance") is False
++            and value.get("releaseAcceptance") is False, "Incomplete or acceptance-inflated original build witness")
++    role = value["role"]
++    require(role in ("native", "ui"), "Unknown original product role")
++    app = Path(inputs["source"]["appPath"])
++    derived = Path(inputs["derived"])
++    if role == "ui":
++        derived = derived.with_name(derived.name + "-ui")
++    require(value["products"] == str(derived / "Build/Products")
++            and value["sourceSHA"] == inputs["source"]["sourceSHA"], "Retained original source/product location differs")
++    targets = {"Anytype", "AnytypeTests"} if role == "native" else {"PinkhaStage1AcceptanceUITests"}
++    require(set(value.get("compiler", {})) == targets, "Missing or foreign original target compiler evidence")
++    command = decode(retained_bytes(value["command"]))
++    log_raw = retained_bytes(value["log"], maximum=1024 * 1024 * 1024)
++    require(command["log"] == value["log"]["original"]
++            and value["flags"] == validate_build_command(command, role, inputs, derived, log_raw)
++            and value["commandStartedAt"] == command["started_at"]
++            and value["commandFinishedAt"] == command["finished_at"],
++            "Retained original command/log/flags or observed times changed")
++    for target in sorted(targets):
++        verify_compiler_record(target, value["compiler"][target], log_raw, app, derived,
++                               inputs["targetSources"], inputs["toolchain"])
++    products = Path(value["products"])
++    require(inventory(products) == value["inventory"], "Complete original products changed after capture")
++    descriptor = Path(value["descriptor"]["path"])
++    require(descriptor.parent == products, "Original descriptor is outside its captured product root")
++    target = "AnytypeTests" if role == "native" else "PinkhaStage1AcceptanceUITests"
++    built = products / value["bundleRelativePath"]
++    require(descriptor_binding(original(value["descriptor"]), products, target, built,
++                               products / value["testBundleRelativePath"]) == value["descriptorBinding"],
++            "Retained original descriptor target/host/bundle binding changed")
++    import run_ui27 as shared
++    require(shared.code_carriers(built) == value["codeCarriers"], "Retained original product code carriers changed")
+ 
+ 
+ def capture_build(args):
+@@ -836,8 +925,7 @@
+             "One actual producer job must retain one identical original terminal receipt")
+     verify_inputs(inputs)
+     for value in (native, ui):
+-        require(inventory(Path(value["products"])) == value["inventory"], "Complete original products changed before sealing")
+-        original(value["descriptor"])
++        verify_build_witness(value, inputs)
+     value = dict(schema=SEAL_SCHEMA, status="CURRENT_ORIGINAL_PRODUCTS_ONLY_TESTS_NOT_RUN",
+                  sourceSHA=native["sourceSHA"], inputs=native["inputs"], producers=records,
+                  testsExecuted=0, nativeAcceptance=False, uiAcceptance=False, releaseAcceptance=False)
+@@ -1023,8 +1111,7 @@
+         require(timestamp(job["finished_at"]) <= timestamp(local.parent_finished_at)
+                 and value["inputs"] == seal_value["inputs"] and value["role"] == role,
+                 "Actual original products did not precede this local admission")
+-        require(inventory(Path(value["products"])) == value["inventory"], "Original products changed before local intake")
+-        original(value["descriptor"])
++        verify_build_witness(value, inputs)
+         builds[role] = value
+     require((not same_job or seal_value["producers"]["native"]["terminal"] == seal_value["producers"]["ui"]["terminal"])
+             and builds["native"]["flags"] == builds["ui"]["flags"],

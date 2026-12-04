@@ -1,0 +1,14 @@
+{
+  "scope": "Actual synthetic Python controller test failure; no App/native execution",
+  "toolChunkID": "8b2db5",
+  "returncode": 1,
+  "testMethodsExecuted": 16,
+  "errors": 1,
+  "selector": "test_actual_declared_native_and_ui_argv_contract",
+  "errorType": "ValueError",
+  "error": "Duplicate or unsupported build-setting channel can change original compilation",
+  "cause": "Validated generic/platform=iOS Simulator destination was accidentally classified as a build-setting assignment",
+  "sourceFix": "Exclude the already-validated destination token from build-setting extraction",
+  "originalPositiveAssertionsUnchanged": true,
+  "subsequentControlRun": "controls-r2/result.json"
+}
