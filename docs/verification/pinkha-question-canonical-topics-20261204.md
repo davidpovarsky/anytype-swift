@@ -32,3 +32,7 @@ Only three existing consumers change: Coordinator's additive read supplier, the 
 Prepared methods cover the original canonical codec and document/block/semantic targets; exact-byte provider/key/scope separation; malformed/future/foreign/ambiguous records; original board filter intersection and ordering; actual location/read-generation identity; superseded and duplicate completion; and failure/cancellation/retirement. Constructed negative records are explicit controls, not provider observations or real native-owner substitutes.
 
 Mounted App topic reads, permissions/account/window transitions, accessibility, iPhone/iPad and release acceptance remain open. The bounded Core methods and grammar checks cannot close those original product gates.
+
+## Source review follow-up
+
+The exact question-location input is constructed once when the original question reload accepts its snapshot, and cleared synchronously when that reload starts. Repeated SwiftUI View/row reads reuse this same immutable input. This preserves the original successful snapshot UUID and all location/cancellation semantics while avoiding repeated location-Set construction in a long document. The Core projection, seven prepared test methods, Coordinator supplier and View are unchanged. Native qualification remains pending.

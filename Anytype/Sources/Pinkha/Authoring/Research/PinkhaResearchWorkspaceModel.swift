@@ -33,7 +33,7 @@ final class PinkhaResearchWorkspaceModel {
     var showsResolved = false
     var questionKindFilter: PinkhaQuestionKind?
     var questionTopicFilter: PinkhaResearchQuestionTopics.TopicID?
-    private var questionSnapshotID: UUID?
+    private(set) var questionTopicInput: PinkhaResearchQuestionTopics.Input?
     private var questionTopicLoad = PinkhaResearchQuestionTopicsLoadState()
     var pendingTransfer: TorahSourceTransfer?
     private var loadGeneration = UUID()
@@ -82,11 +82,6 @@ final class PinkhaResearchWorkspaceModel {
     }
 
 
-    var questionTopicInput: PinkhaResearchQuestionTopics.Input? {
-        guard let questionSnapshotID, !questions.isEmpty else { return nil }
-        return .init(spaceID: repository.spaceID, objectID: repository.objectID,
-                     questions: questions, questionSnapshotID: questionSnapshotID)
-    }
 
     var activeQuestionTopics: PinkhaResearchQuestionTopics? {
         guard let input = questionTopicInput, questionTopicLoad.input == input,
@@ -156,7 +151,7 @@ final class PinkhaResearchWorkspaceModel {
         let generation = UUID()
         loadGeneration = generation
         isLoading = true
-        questionSnapshotID = nil
+        questionTopicInput = nil
         questionTopicLoad.discard()
         defer { if loadGeneration == generation { isLoading = false } }
         do {
@@ -169,7 +164,11 @@ final class PinkhaResearchWorkspaceModel {
             guard loadGeneration == generation else { return }
             sources = newSources
             questions = newQuestions
-            questionSnapshotID = generation
+            // Build the exact location input once per accepted native question
+            // snapshot, not on every SwiftUI body or row read in a long document.
+            questionTopicInput = newQuestions.isEmpty ? nil : .init(
+                spaceID: repository.spaceID, objectID: repository.objectID,
+                questions: newQuestions, questionSnapshotID: generation)
             if !groupFilter.isEmpty && !sources.contains(where: { $0.group == groupFilter }) {
                 groupFilter = ""
             }
