@@ -63,6 +63,8 @@ public final class PinkhaResearchRepository {
             // labels, provenance, semantic anchors or unknown relation fields.
             canonical = existing
         } else {
+            // Refuse cancellation before the first external collection write.
+            try Task.checkCancellation()
             canonical = try await associations.upsertAssociation(context,
                 target: location.target, spaceId: spaceID)
         }

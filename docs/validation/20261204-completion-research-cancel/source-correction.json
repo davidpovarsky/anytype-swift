@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-04T07:15:59.462192+00:00",
+  "productSHA256": "ab55ec2df8988f88ec46726d294017f34684020434c5f0c245704d9a7d9ebfaa",
+  "productBlob": "f52a94b7dbed82f2c78e92bd0e73487c87e73c04",
+  "wholeOriginalSourceRestoredByInverse": true,
+  "testUnchanged": true,
+  "manifestSHA256": "3164845932826651e8b32dfc2b64892a271d7e7e169f698196682aefc8ce7f00",
+  "packetSHA256": "7a3acc774161ead4206cdb5fbe47db294065af8b03b2feb04db18d66be87cb0a",
+  "diff": "diff --git a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\nindex eedb435ac6..f52a94b7db 100644\n--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n+++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n@@ -63,6 +63,8 @@ public final class PinkhaResearchRepository {\n             // labels, provenance, semantic anchors or unknown relation fields.\n             canonical = existing\n         } else {\n+            // Refuse cancellation before the first external collection write.\n+            try Task.checkCancellation()\n             canonical = try await associations.upsertAssociation(context,\n                 target: location.target, spaceId: spaceID)\n         }\n"
+}

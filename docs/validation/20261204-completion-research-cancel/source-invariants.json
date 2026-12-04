@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-04T07:21:19.039799+00:00",
+  "base": "5402503c9806d27212597aca3fde628b77be2f5c",
+  "originalProductBlob": "eedb435ac643a90d9c335ec0c9b67596cd87ee58",
+  "fixedProductBlob": "f52a94b7dbed82f2c78e92bd0e73487c87e73c04",
+  "productSHA256": "ab55ec2df8988f88ec46726d294017f34684020434c5f0c245704d9a7d9ebfaa",
+  "testBlob": "9c33ddf7647e85017b9e0da5834b79275e0f2d21",
+  "testSHA256": "c59fc697b1524988a4f0618ef7defd80b8c530a594f967c143379a2941fd9a29",
+  "wholeOriginalProductRestoredByInverse": true,
+  "allOld21MethodsAndFixtureBytesRetained": true,
+  "newMethods": 2,
+  "scenarios": 3,
+  "archiveSHA256": "c022533e53f55710627ce8682d36420864b456c060d297df0c7ac8f5fb8480cc",
+  "archiveBytes": 30437,
+  "sourceDiff": "diff --git a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\nindex eedb435ac6..f52a94b7db 100644\n--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n+++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift\n@@ -63,6 +63,8 @@ public final class PinkhaResearchRepository {\n             // labels, provenance, semantic anchors or unknown relation fields.\n             canonical = existing\n         } else {\n+            // Refuse cancellation before the first external collection write.\n+            try Task.checkCancellation()\n             canonical = try await associations.upsertAssociation(context,\n                 target: location.target, spaceId: spaceID)\n         }\n",
+  "independentSourceReview": {
+    "reviewer": "/root/export_authoring",
+    "observedUTC": "2026-12-04T07:21:10Z",
+    "result": "CLEAR",
+    "scope": "Independent source and test review only; no native rerun or independent receipt-validation claim.",
+    "sourceBlob": "f52a94b7dbed82f2c78e92bd0e73487c87e73c04",
+    "testBlob": "9c33ddf7647e85017b9e0da5834b79275e0f2d21",
+    "testSHA256": "c59fc697b1524988a4f0618ef7defd80b8c530a594f967c143379a2941fd9a29",
+    "findings": "Current-task cancellation is checked immediately before the first canonical upsert after suspended reads. Duplicate no-write acknowledgement and later CAS flow remain exact. Owned attempts alone are cancelled; original data/counters/reopening are asserted. No concrete code defect found."
+  }
+}
