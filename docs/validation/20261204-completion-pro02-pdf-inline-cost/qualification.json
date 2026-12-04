@@ -1,13 +1,80 @@
 {
   "acceptance": {
-    "actualPDFs": "pending native",
-    "originalGuardErrorOrder": "fixture assertions only, pending native",
-    "pixelTextAnnotationsStructureSignatures": "pending native; exact baseline/candidate comparison required before optimization acceptance",
-    "sourceImmutability": "fixture assertions only, pending native"
+    "actualPDFs": "Six stress PDFs and one modern control PDF retained; legacy control returned no verified export.",
+    "originalGuardErrorOrder": "The two final range-before-URL error-order assertions after the paired control loop were NOT_REACHED because legacy export threw. No error-order acceptance is claimed.",
+    "pixelTextAnnotationsStructureSignatures": "Actual stress and modern control signatures retained; no candidate or baseline/candidate equivalence exists.",
+    "sourceImmutability": "All 95 captured compiled inputs remained byte-identical; stress and modern control snapshot checks passed."
   },
   "agent": "agent-f87e755c608d446f94959595e2df6989",
-  "atUTC": "2026-12-04T22:10:49.488805+00:00",
+  "atUTC": "2026-12-04T22:58:48.798457+00:00",
   "base": "f1dd886063636608c6928251d5da453c0c8d962a",
+  "baseline": {
+    "control": "Modern artifact and signature completed. Legacy export threw at the unchanged original contentIDs scanner guard before returning Data; no legacy artifact exists.",
+    "custody": {
+      "actualArtifacts": 15,
+      "actualSourceCopies": 95,
+      "archiveBytes": 1320613,
+      "bothHostsVerified": true,
+      "encryptedArchiveAttempt": false,
+      "gcpReadbackSHA256": "c5b62d2fcf948c7a600832f370ca53e36c5f4e325359e09f21a36e40e712b819",
+      "indexedMembers": 127,
+      "macClosureSHA256": "f909ac874df9b0f07f584e2c9d4d22e978dcd4a6f93cbf986a6646ce3cb64527",
+      "privateArchiveSHA256": "d4317cf7709b93ff55971cf0ee0a108afd3e6d765d87be873c6cf13c62a62234",
+      "regularMembers": 128
+    },
+    "exitCode": 1,
+    "finishedAtUTC": "2026-12-04T22:36:29.495000+00:00",
+    "inputCount": 95,
+    "inputManifestSHA256": "131856f0f54dec4e5c8bd00ca409875b59282772a4eb61dc56109008967f8c45",
+    "inputsStable": true,
+    "job": "job_63bb8e09a1cb",
+    "legacyFailure": {
+      "cause": "UNDETERMINED",
+      "error": "PinkhaDocumentExportError.exportFailed",
+      "function": "PinkhaPDFLegacyStructure.contentIDs",
+      "helperSHA256": "d459840d1936c883094120a732356a99ba68481bd052f873358da129d2fc6b6c",
+      "modernLiteralObservation": "Retained modern artifact exposes Image subtypes and no Form literal; this does not establish the failing legacy operator.",
+      "originalGuardLine": 196
+    },
+    "measurements": {
+      "measurementSHA256": "b403b58348b944178daccba670f034c42384a95401d0d7f9ba2da0e7c4073b22",
+      "median1024": 0.321953292,
+      "median4096": 4.628129625,
+      "medianRatioForFourTimesSpans": 14.375158571138325,
+      "scope": "Complete original PDF export, not separately timed attributed construction; Debug component diagnostic only.",
+      "seconds1024": [
+        0.389575541,
+        0.317667917,
+        0.321953292
+      ],
+      "seconds4096": [
+        4.724524042,
+        4.353930542,
+        4.628129625
+      ],
+      "speedupClaim": false
+    },
+    "methods": {
+      "executed": 2,
+      "failed": 1,
+      "passed": 1,
+      "unexpectedFailures": 1
+    },
+    "rawLogSHA256": "25a5b8e15c84c9faa04937014880c8e7e6b6d21bf8966c4bc9a8a08e75427084",
+    "runnerSHA256": "4670c823e8e13260e5899e9646f462ac575fc6f4039a7fd9702d54062f0d8c3c",
+    "sourceBindingSHA256": "bf3b20e9b9a4638fde2d970eaab259167343a917882016abe790e456caa86596",
+    "sourceCommit": "26e6c3339c28d45eebf78fa782e9a412382179cf",
+    "startedAtUTC": "2026-12-04T22:35:21.547000+00:00",
+    "stress": "All six original exports passed exact source tokens, exact original page folios, ActualText, links and source immutability; per-size signatures repeat exactly across three iterations.",
+    "testSHA256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209",
+    "toolchain": {
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "target": "arm64-apple-macosx27.0"
+    },
+    "writerSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c"
+  },
+  "candidateImplemented": false,
   "diagnostic": {
     "hardBreaks": "explicit original fixture content every eight tokens; production unchanged",
     "repetitions": 3,
@@ -39,7 +106,7 @@
   ],
   "nativeAdmission": {
     "classification": "Exact basename of the full final comm field; 17 original compiler/build/test wrappers; fail closed on timeout, nonzero or malformed rows; retain raw output.",
-    "compilerLaunched": false,
+    "compilerLaunched": true,
     "historicalFiveNameReceiptsUnchanged": true,
     "ps": [
       "ps",
@@ -77,14 +144,17 @@
     "state": "STAGED_ONLY_NOT_DISPATCHED",
     "testSHA256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209"
   },
+  "optimizationAccepted": false,
   "productChanged": false,
   "retainedOpen": [
     "foreground PDFKit note-label attribution failure on frozen157872; no dependency on unaccepted color model",
     "mixed Hebrew/Latin/numeric PDFKit copy",
     "single-paragraph 12430-UTF16 work-limit refusal",
     "legacy table hierarchy and device VoiceOver/PDF-UA",
-    "full App, Word UI, SDK and TestFlight"
+    "full App, Word UI, SDK and TestFlight",
+    "Original legacy PDF control exportFailed at contentIDs guard196 on valid synthetic fixture; cause not yet established."
   ],
+  "retainedPreNativeQualificationSHA256": "366659606faf03cb1416d80c94805361dc99a060fdc547fbf6097f11e0805b40",
   "retainedSourceCheckpoint": {
     "commit": "6978eafbc69aaad239f6baca9d206ecd8607f6c2",
     "nativeRun": false,
@@ -96,7 +166,7 @@
     "PDF inline attributed construction only if meaningful actual baseline plus review",
     "new focused fixture and evidence"
   ],
-  "state": "SOURCE_ONLY_BASELINE_NOT_RUN",
+  "state": "BASELINE_STRESS_PASS_CONTROL_LEGACY_FAILURE_OPEN",
   "task": "1221187382055521",
   "testSHA256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209",
   "writerSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c"
