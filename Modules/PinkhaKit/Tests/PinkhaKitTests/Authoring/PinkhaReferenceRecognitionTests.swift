@@ -195,6 +195,82 @@ final class PinkhaReferenceRecognitionTests: XCTestCase {
         catch { XCTAssertEqual(error as? PinkhaRecognitionError, .serviceFailure) }
     }
 
+
+    func testByteDistinctCanonicalReferencesKeepSeparateAmbiguousCandidates() throws {
+        let pairs = [
+            ("Commentary \u{00e9} 1:1", "Commentary e\u{0301} 1:1"),
+            ("Commentary \u{fb2a} 1:1", "Commentary \u{05e9}\u{05c1} 1:1")
+        ]
+        for (composed, decomposed) in pairs {
+            XCTAssertEqual(composed, decomposed, "Swift's canonical equality is not provider identity")
+            XCTAssertNotEqual(Data(composed.utf8), Data(decomposed.utf8))
+            let expected = [composed, decomposed].sorted {
+                $0.utf8.lexicographicallyPrecedes($1.utf8)
+            }.map { Data($0.utf8) }
+            for refs in [[composed, decomposed, composed], [decomposed, composed, decomposed]] {
+                let parsed = try PinkhaReferenceRecognitionService.decode(
+                    response(citation: "שם", start: 0, end: 2, refs: refs), selectedText: "שם")
+                XCTAssertEqual(parsed.count, 2, "Only a byte-identical duplicate may be removed")
+                XCTAssertEqual(parsed.map { Data($0.canonicalReference.utf8) }, expected)
+                XCTAssertTrue(parsed.allSatisfy(\.isAmbiguous), "Two distinct returned options remain ambiguous")
+                XCTAssertEqual(Set(parsed.map(\.id)).count, 2)
+                XCTAssertTrue(parsed.allSatisfy { $0.utf16Range == NSRange(location: 0, length: 2) })
+                XCTAssertTrue(parsed.allSatisfy { Data($0.citation.utf8) == Data("שם".utf8) })
+            }
+        }
+    }
+
+    func testCandidateIdentityDoesNotAliasIndependentLinkedState() throws {
+        let composed = "Commentary \u{00e9} 1:1"
+        let decomposed = "Commentary e\u{0301} 1:1"
+        let a = PinkhaReferenceCandidate(citation: "שם", canonicalReference: composed,
+            hebrewReference: nil, utf16Range: NSRange(location: 0, length: 2), isAmbiguous: true)
+        let b = PinkhaReferenceCandidate(citation: "שם", canonicalReference: decomposed,
+            hebrewReference: nil, utf16Range: NSRange(location: 0, length: 2), isAmbiguous: true)
+        let later = PinkhaReferenceCandidate(citation: "שם", canonicalReference: composed,
+            hebrewReference: nil, utf16Range: NSRange(location: 3, length: 2), isAmbiguous: true)
+        let same = PinkhaReferenceCandidate(citation: "שם", canonicalReference: composed,
+            hebrewReference: nil, utf16Range: NSRange(location: 0, length: 2), isAmbiguous: true)
+        XCTAssertEqual(a.id, same.id)
+        XCTAssertNotEqual(a.id, b.id, "Native ForEach and linked state must retain distinct candidates")
+        XCTAssertEqual(Set([a.id, b.id, later.id]).count, 3)
+        XCTAssertEqual(Set([a, b]).count, 2)
+        let linked = Set([a.id])
+        XCTAssertFalse(linked.contains(b.id))
+        XCTAssertFalse(linked.contains(later.id))
+        XCTAssertEqual(Data(a.canonicalReference.utf8), Data(composed.utf8))
+        XCTAssertEqual(Data(b.canonicalReference.utf8), Data(decomposed.utf8))
+    }
+
+    func testReferenceLabelsMatchExactReturnedCanonicalBytes() throws {
+        let composed = "Commentary \u{00e9} 1:1"
+        let decomposed = "Commentary e\u{0301} 1:1"
+        var body: [String: Any] = [
+            "results": [["startChar": 0, "endChar": 2, "text": "שם",
+                         "refs": [decomposed], "linkFailed": false]],
+            "refData": [composed: ["heRef": "כותרת של מזהה אחר"]]
+        ]
+        let mismatched = try PinkhaReferenceRecognitionService.decode(["body": body], selectedText: "שם")
+        XCTAssertEqual(mismatched.count, 1)
+        XCTAssertNil(mismatched.first?.hebrewReference, "A canonically equal key is not the requested provider key")
+        body["refData"] = [decomposed: ["heRef": "הכותרת המקורית"]]
+        let matching = try PinkhaReferenceRecognitionService.decode(["body": body], selectedText: "שם")
+        XCTAssertEqual(matching.first?.hebrewReference, "הכותרת המקורית")
+
+        // JSON keys remain distinct in the original Foundation response object.
+        // Converting this nested metadata to [String: ...] would collapse them.
+        let raw = #"{"body":{"results":[{"startChar":0,"endChar":2,"text":"שם","refs":["Commentary \u00e9 1:1","Commentary e\u0301 1:1"],"linkFailed":false}],"refData":{"Commentary \u00e9 1:1":{"heRef":"אפשרות א"},"Commentary e\u0301 1:1":{"heRef":"אפשרות ב"}}}}"#
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        let originalBody = try XCTUnwrap(json["body"] as? NSDictionary)
+        let originalMetadata = try XCTUnwrap(originalBody["refData"] as? NSDictionary)
+        XCTAssertEqual(originalMetadata.count, 2, "The original response contains two exact metadata keys")
+        let decoded = try PinkhaReferenceRecognitionService.decode(json, selectedText: "שם")
+        XCTAssertEqual(decoded.count, 2)
+        let byBytes = Dictionary(uniqueKeysWithValues: decoded.map { (Data($0.canonicalReference.utf8), $0) })
+        XCTAssertEqual(byBytes[Data(composed.utf8)]?.hebrewReference, "אפשרות א")
+        XCTAssertEqual(byBytes[Data(decomposed.utf8)]?.hebrewReference, "אפשרות ב")
+    }
+
     private func selection(_ text: String) -> PinkhaReferenceSelection {
         .init(spaceID: "s", objectID: "o", blockID: "b", revision: "r1", text: text)
     }
