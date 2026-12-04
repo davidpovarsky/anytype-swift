@@ -1,0 +1,74 @@
+{
+  "head": "21678e808f5db659603abf039cdb3ff979288c34",
+  "runID": 47270507040,
+  "runNumber": 77,
+  "jobID": 144831698584,
+  "conclusion": "failure",
+  "url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/47270507040",
+  "observedToolchain": {
+    "xcode": "26.4.1",
+    "swift": "6.3.1",
+    "swiftlang": "6.3.1.1.2",
+    "clang": "2100.0.123.102"
+  },
+  "nativeAcceptanceIsSeparate": {
+    "xcode": "27.2",
+    "swift": "6.4.2",
+    "methods": 4,
+    "failures": 0
+  },
+  "xctest": {
+    "methods": 89,
+    "failures": 3,
+    "unexpectedFailures": 2
+  },
+  "changedDOCXMethods": "All three new core DOCX methods PASS in the actual full PinkhaKit target.",
+  "otherScopedAcceptance": "All four formatter methods PASS, including actual provider fixtures across locales/styles and real DOCX parts. Existing DOCX footnote/RTL/rich-run method PASS.",
+  "failures": [
+    {
+      "test": "testActualPDFHasSelectableHebrewNikudNotesAndMultiplePages",
+      "file": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "line": 37,
+      "error": "exportFailed",
+      "sourceBlob": "5b594fff2ad8580185e54bc19b178bb9e6d9f1a4"
+    },
+    {
+      "test": "testPDFContinuesActualFootnoteParagraphsAcrossPages",
+      "file": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "line": 37,
+      "error": "exportFailed",
+      "sourceBlob": "5b594fff2ad8580185e54bc19b178bb9e6d9f1a4"
+    },
+    {
+      "test": "testExportActualSharedCodecVectorsForIndependentNativeCoverage",
+      "file": "Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift",
+      "line": 141,
+      "error": "explicit owned vector artifact path is required"
+    }
+  ],
+  "swiftTesting": {
+    "result": "helper exited with unexpected signal code 10",
+    "completeTestCount": "not established",
+    "separateFromXCTestFailures": true
+  },
+  "pdfSourceInference": "Swift6.3.1 excludes #if compiler(>=6.4), so this run uses the original CGPDFContextBeginTag fallback. Original line37 requires a resolved StructTreeRoot ParentTree dictionary; it failed. The log does not show the actual generated PDF object graph, so missing vs unresolved dictionary is not further asserted. This is separate from the earlier Xcode27.2 mixed-identifier PDFKit text extraction failure.",
+  "workflow": {
+    "path": ".github/workflows/pinkha-tests.yaml",
+    "blob": "bca318a63250ef9c969aabac592acc318501ff40",
+    "pushPaths": [
+      "Modules/PinkhaKit/**",
+      "Anytype/Sources/Pinkha/**",
+      ".github/workflows/pinkha-tests.yaml"
+    ],
+    "successorScope": "docs/acceptance only; existing push path filter excludes these evidence updates",
+    "changed": false
+  },
+  "rerun": false,
+  "manualDispatch": false,
+  "evidenceTransfer": {
+    "operation": "Initial CI evidence staging",
+    "result": "spawn E2BIG",
+    "kind": "command argument size; no process started; no source/evidence mutation",
+    "recovery": "Use authorized RDC file write and stdin transfer for exact CI log, not shell argv"
+  }
+}

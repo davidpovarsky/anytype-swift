@@ -60,3 +60,21 @@ This records the data-loss defect in an actual archive.
 - The original PDFKit mixed-identifier selectable-text failure is still open and untouched. These DOCX results do not resolve it.
 
 Current file-level ownership was checked against Asana, canonical Heartbeat (sessions sorted by at), actual clean FINAL04/FINAL02 linked source and live processes. Explicit original FINAL04 handoff—not report age—supported the isolated scope; root reserved this encoder and its two existing tests.
+
+## Existing automatic CI #77 — full result retained
+
+After publication, the existing workflow ran on source `21678e808f5db659603abf039cdb3ff979288c34`: [Pinkha Tests #77](https://github.com/davidpovarsky/anytype-swift/actions/runs/47270507040), job `144831698584`. It built the actual full PinkhaKit target with Xcode **26.4.1 / Swift 6.3.1**, then **FAILED**. No rerun was requested.
+
+All three new DOCX methods passed in that full target. The existing DOCX footnote/rich-run/RTL case and all four formatter methods also passed, including the real provider fixture table and DOCX parts. Actual resource registration therefore succeeded for these cases.
+
+The full XCTest result was **89 methods, 3 failures (2 unexpected)**:
+
+1. The existing selectable Hebrew PDF test threw `exportFailed` at the original PDF renderer's line37.
+2. The existing 30-marker footnote continuation PDF test threw the same error before reaching its extraction assertions.
+3. The existing shared-codec vector artifact test required an explicit owned output path that this CI environment did not provide.
+
+After XCTest, the separate Swift Testing helper exited with **signal10**. Its completed test count is not established. This is recorded independently from the three XCTest failures; the full suite is not green.
+
+The unchanged original PDF source uses `#if compiler(>=6.4)` for the macOS27 structure-element API. This run's Swift6.3.1 therefore compiles its legacy `CGPDFContextBeginTag` fallback. Line37 requires a resolved `StructTreeRoot.ParentTree` dictionary. The log proves that guard failed, but contains no generated PDF artifact to distinguish absent from unresolved structure. No PDF renderer file or assertion was changed, and no duplicate PDF suite was run. The original Mac2 mixed-identifier extraction defect remains separately open.
+
+Raw job log, exact workflow/job responses, minimal affected-test excerpts and the source-based assessment are retained in `ci-77/`. This evidence-only successor changes no CI configuration; the existing workflow's path filters exclude `docs/acceptance/**`, so it does not request another build.
