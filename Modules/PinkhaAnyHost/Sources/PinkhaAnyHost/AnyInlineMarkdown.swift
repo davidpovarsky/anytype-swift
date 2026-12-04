@@ -621,6 +621,15 @@ public struct AnyInlineMarkdown: Sendable, Equatable {
         var runs: [Run] = []
         var containers: [Container] = []
         var unsupported: String?
+        private struct ClosingSearch: Hashable {
+            let marker: [UInt16]
+            let end: Int
+        }
+        private struct ClosingResult {
+            let start: Int
+            let match: Int?
+        }
+        private var closingSearches: [ClosingSearch: ClosingResult] = [:]
         init(source: String) {
             units = Array(source.utf16)
             if source.utf8.count > 65_536 { unsupported = "oversizedInlineText" }
@@ -628,13 +637,25 @@ public struct AnyInlineMarkdown: Sendable, Equatable {
         func matches(_ marker: [UInt16], at i: Int, end: Int) -> Bool {
             i + marker.count <= end && Array(units[i..<i + marker.count]) == marker
         }
-        func closing(_ marker: [UInt16], after start: Int, end: Int) -> Int? {
+        mutating func closing(_ marker: [UInt16], after start: Int, end: Int) -> Int? {
+            let query = ClosingSearch(marker: marker, end: end)
+            // Later suffixes share the result unless they begin inside an escape
+            // pair or beyond the previously found delimiter. Nested bounds differ.
+            if let cached = closingSearches[query], start >= cached.start,
+               cached.match.map({ start <= $0 }) ?? true,
+               start == cached.start || start == 0 || units[start - 1] != 92 {
+                return cached.match
+            }
             var i = start
             while i + marker.count <= end {
                 if units[i] == 92 { i += min(2, end - i); continue }
-                if matches(marker, at: i, end: end) { return i }
+                if matches(marker, at: i, end: end) {
+                    closingSearches[query] = ClosingResult(start: start, match: i)
+                    return i
+                }
                 i += 1
             }
+            closingSearches[query] = ClosingResult(start: start, match: nil)
             return nil
         }
         mutating func emit(_ start: Int, _ end: Int, text: String? = nil,

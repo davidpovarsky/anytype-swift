@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-04T07:02:43.040067+00:00",
+  "base": "5402503c9806d27212597aca3fde628b77be2f5c",
+  "baseline": {
+    "bytes": 8192,
+    "seconds": 9.963174374999653,
+    "functionalMethodsPassed": 2
+  },
+  "green": {
+    "bytes": 8192,
+    "seconds": 0.0327546250045998,
+    "functionalMethodsPassed": 2
+  },
+  "interpretation": "Both runs passed functional preservation assertions; baseline demonstrates a single synchronous 8 KiB projection stall. Observed elapsed values are not a timing-only test threshold, statistical benchmark, or full App/UI acceptance.",
+  "sameNewTestBytes": true,
+  "onlyProductSourceChanged": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyInlineMarkdown.swift",
+  "sourceFilesStable": 568,
+  "dependencyReference": {
+    "commit": "96f777ff20d1e7c34b16113f438acb7015bfa1bd",
+    "path": "docs/validation/20261204-completion-preservation-reader/green-command.json",
+    "sha256": "2a4fcaef8144372d28e458ef85e52ff53e8ff910f4a6e38d3d376d1bd178a313",
+    "dependencies": {
+      "TorahInspectorKit": {
+        "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+        "trackedStatus": ""
+      },
+      "swift-asn1": {
+        "head": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "tree": "e160b9a1dc315f9281399f854bcb457f33f14b43",
+        "trackedStatus": ""
+      },
+      "swift-crypto": {
+        "head": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+        "tree": "a7f04f6f742d32ab075c8435ce140c13fc3eab87",
+        "trackedStatus": ""
+      }
+    }
+  },
+  "actualCompilerLines": [
+    {
+      "line": 116,
+      "text": "Compile AnyInlineMarkdown.swift"
+    },
+    {
+      "line": 118,
+      "text": "    builtin-SwiftPerFileCompile AnyInlineMarkdown.swift"
+    }
+  ],
+  "binaryUUIDBefore": "UUID: 86B364A4-552C-3ACD-84B5-1306A864DC5C (arm64) /Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build/out/Products/Debug/PinkhaAnyHostTests.xctest/Contents/MacOS/PinkhaAnyHostTests",
+  "binaryUUIDAfter": "UUID: A29C4F55-7BF3-3B59-85FD-EDCC50639543 (arm64) /Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build/out/Products/Debug/PinkhaAnyHostTests.xctest/Contents/MacOS/PinkhaAnyHostTests",
+  "oldTestsSelected": false,
+  "nativeAcceptanceOptionsPresent": false
+}
