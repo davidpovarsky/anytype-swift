@@ -60,9 +60,11 @@ final class PinkhaTextBlockFootnoteDisplay {
         invalidateDisplay()
     }
 
-    /// The weak feed may be reattached by the same native cell on remount;
-    /// no subscription or drawn adornment survives a detached input.
+    /// Detachment retires this binding. A remounted row must be explicitly
+    /// rebound by its current native host before it may display a feed again.
     func suspend() {
+        bindingID = UUID()
+        feed = nil
         subscription = nil
         (input?.layoutManager as? TextBlockLayoutManager)?.pinkhaDrawFootnoteOrdinals = nil
         invalidateDisplay()
