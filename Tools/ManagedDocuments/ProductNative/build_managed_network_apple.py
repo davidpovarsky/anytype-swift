@@ -119,7 +119,14 @@ def swift_probe(path):
         "  let _ = Lib.ServicePinkhaSemanticAnchorCapture\n"
         "  _ = version; _ = capture\n}\n")
 
-def main():
+def main(*, packet=source_packet, source_commit=SOURCE_COMMIT,
+         profile_name="verified-unified-managed-network-v1",
+         build_root_prefix="notebook-managed-network-v1-",
+         heart_version_prefix="pinkha-unified-managed-network-v1-",
+         any_version_prefix="v0.5.0-pinkha.unified.managed.network.1-",
+         runtime_wrapper="runtime_managed_network_go.py", extra_tool_files=(), entrypoint=None):
+    # Explicit source identity only; original producer/default entry stays intact.
+    source_packet, SOURCE_COMMIT = packet, source_commit
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--slice", choices=("simulator", "device"), required=True)
@@ -131,10 +138,12 @@ def main():
     args = parser.parse_args()
     require(platform.system() == "Darwin" and platform.machine() == "arm64", "actual_apple_silicon_required")
     root, controller = args.root, Path(__file__).resolve().parent
+    selected_entrypoint = Path(__file__ if entrypoint is None else entrypoint).resolve(strict=True)
+    require(selected_entrypoint.parent == controller, "owned_source_entrypoint_required")
     require(source_packet.digest(controller / "build_managed_structural_apple.py") == STRUCTURAL_CONTROLLER_SHA256,
             "retained_structural_controller_changed")
     require(root.is_dir() and root.resolve() == root and root.parent == Path("/Users/m1/builds")
-            and root.name.startswith("notebook-managed-network-v1-"), "fresh_owned_managed_build_root_required")
+            and root.name.startswith(build_root_prefix), "fresh_owned_managed_build_root_required")
     require(re.fullmatch(r"[0-9a-f]{40}", args.controller_sha), "exact_controller_commit_required")
     require(1 <= args.go_jobs <= 2, "bounded_go_parallelism_required")
     require(source_packet.digest(controller / "build_pro02_apple.py") == RETAINED_CONTROLLER_SHA256,
@@ -151,11 +160,12 @@ def main():
     source = root / "source"
     manifest = source_packet.load_manifest()
     require(manifest["sourceAuthority"]["aggregateGitCommit"] == SOURCE_COMMIT, "native_snapshot_changed")
-    receipt = {"status": "FAIL", "profile": "verified-unified-managed-network-v1",
+    receipt = {"status": "FAIL", "profile": profile_name,
                "sourceManifestSHA256": source_packet.MANIFEST_SHA,
                "nativeSourceCommit": SOURCE_COMMIT, "slice": args.slice,
                "suppliedControllerCommit": args.controller_sha,
                "controllerSHA256": source_packet.digest(Path(__file__)),
+               "entrypointSHA256": source_packet.digest(selected_entrypoint),
                "retainedControllerSHA256": RETAINED_CONTROLLER_SHA256,
                "commands": [], "runtimeAcceptance": "NOT_RUN", "productAcceptance": "NOT_RUN",
                "sourceUnchanged": None}
@@ -244,8 +254,8 @@ def main():
         receipt["phaseBudget"] = {"estimatedAdditionalBytes": ESTIMATED_PHASE_ADDITIONAL, "admissionMarginBytes": ADMISSION_MARGIN, "emergencyFreeBytes": EMERGENCY_FREE}
         require(receipt["freeBytesBefore"] >= ESTIMATED_PHASE_ADDITIONAL + ADMISSION_MARGIN,
                 "combined_slice_disk_budget_unavailable")
-        heart_version = "pinkha-unified-managed-network-v1-" + source_packet.MANIFEST_SHA
-        any_version = "v0.5.0-pinkha.unified.managed.network.1-" + source_packet.MANIFEST_SHA
+        heart_version = heart_version_prefix + source_packet.MANIFEST_SHA
+        any_version = any_version_prefix + source_packet.MANIFEST_SHA
         bindings = {
             "github.com/anyproto/anytype-heart/util/vcs.GitSummary": heart_version,
             "github.com/anyproto/anytype-heart/util/vcs.GitCommit": SOURCE_COMMIT,
@@ -266,14 +276,14 @@ def main():
                       "qualified-mvs.json", "qualified-workspace.sum", "materialize_pro02.py", "pro02-profile.json",
                       "materialize_source_binding.py", "source-binding-profile.json",
                       "materialize_managed_structural.py", "managed-structural-profile.json",
-                      "materialize_managed_network.py", "managed-network-profile.json")
+                      "materialize_managed_network.py", "managed-network-profile.json") + tuple(extra_tool_files)
         if prepared.exists():
             prior = json.loads(prepared.read_bytes())
             require(prior["sourceManifestSHA256"] == source_packet.MANIFEST_SHA, "prepared_source_changed")
             for name in tool_files:
                 require(source_packet.digest(tools / name) == source_packet.digest(controller / name),
                         "prepared_controller_file_changed:" + name)
-            require(source_packet.digest(tools / "go") == source_packet.digest(controller / "runtime_managed_network_go.py"),
+            require(source_packet.digest(tools / "go") == source_packet.digest(controller / runtime_wrapper),
                     "prepared_generated_launcher_changed")
             receipt["nativeDependencies"] = prior["nativeDependencies"]
         else:
@@ -281,7 +291,7 @@ def main():
             workspace.mkdir(mode=0o700)
             for name in tool_files:
                 shutil.copyfile(controller / name, tools / name)
-            shutil.copyfile(controller / "runtime_managed_network_go.py", tools / "go")
+            shutil.copyfile(controller / runtime_wrapper, tools / "go")
             (tools / "go").chmod(0o755)
             native_paths = [source / p for p in module_graph.NATIVE_PREFIXES.values()]
             (workspace / "go.work").write_text("go 1.27.4\n\nuse (\n" +
