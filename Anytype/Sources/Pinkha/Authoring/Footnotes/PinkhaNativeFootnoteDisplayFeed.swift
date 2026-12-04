@@ -22,16 +22,6 @@ final class PinkhaNativeFootnoteDisplayFeed {
         let originalMarks: Data
     }
 
-    /// Temporary original-input fence, discarded when this one refresh ends.
-    /// Native marks/fields use their EXISTING protobuf codec, never a new parser.
-    private struct BlockFence: Equatable {
-        let id: Data
-        let children: [Data]
-        let text: Data?
-        let marks: Data?
-        let note: Data?
-    }
-
     private weak var editor: EditorPageController?
     private weak var model: (any EditorPageViewModelProtocol)?
     private weak var window: UIWindow?
@@ -73,8 +63,8 @@ final class PinkhaNativeFootnoteDisplayFeed {
         hostIsCurrent = isCurrent
         _ = try validate()
         subscription = document.syncPublisher
-            .filter { updates in updates.contains { $0 != .syncStatus } }
             .receiveOnMain()
+            .filter { updates in updates.contains { $0 != .syncStatus } }
             .sink { [weak self] _ in self?.requestRefresh() }
         requestRefresh()
     }
@@ -87,7 +77,7 @@ final class PinkhaNativeFootnoteDisplayFeed {
               (try? validate()) != nil, let item = cached[blockID],
               item.value.matches(blockID: blockID, currentText: currentText),
               let block = document.infoContainer.get(id: blockID),
-              block.id.utf8.elementsEqual(blockID.utf8), let text = block.textContent,
+              block.id.utf8.elementsEqual(blockID.utf8), case .text(let text) = block.content,
               text.text.utf8.elementsEqual(currentText.utf8),
               let marks = try? text.marks.serializedData(), marks == item.originalMarks else { return nil }
         return item.value
@@ -143,27 +133,36 @@ final class PinkhaNativeFootnoteDisplayFeed {
         let owner = try validate(requested)
         let original = try PinkhaNativeBlockTraversal(rootID: objectID, container: document.infoContainer).orderedBlocks
         // A document without native note-body markers needs no snapshot RPC.
-        guard original.contains(where: { $0.fields[PinkhaFootnoteMetadata.key] != nil }) else {
+        guard original.contains(where: {
+            guard let value = $0.fields[PinkhaFootnoteMetadata.key] else { return false }
+            if case .nullValue = value.kind { return false }
+            return true
+        }) else {
             _ = try validate(requested)
             readyGeneration = requested; lastFailure = nil
             return
         }
-        let before = try Self.fence(original)
+        let before = try PinkhaNativeFootnoteSourceFence(blocks: original)
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document,
             accountStorage: accountStorage, forNavigation: true, nativeOwner: owner)
         _ = try validate(requested)
         guard snapshot.spaceID.utf8.elementsEqual(spaceID.utf8),
-              snapshot.objectID.utf8.elementsEqual(objectID.utf8),
-              try currentFence() == before else { throw PinkhaNativeBlockNavigationError.staleContext }
+              snapshot.objectID.utf8.elementsEqual(objectID.utf8) else { throw PinkhaNativeBlockNavigationError.staleContext }
+        try before.validate(in: document)
+        try PinkhaNativeFootnoteSourceFence.validateProjection(snapshot, in: document)
         let projected = try await Self.project(snapshot)
         _ = try validate(requested)
-        guard try currentFence() == before else { throw PinkhaNativeBlockNavigationError.staleContext }
+        try before.validate(in: document)
         var next: [String: CachedDisplay] = [:]
         for (id, value) in projected {
             try Task.checkCancellation()
-            guard let block = document.infoContainer.get(id: id), let text = block.textContent,
+            guard let block = document.infoContainer.get(id: id), case .text(let text) = block.content,
                   value.matches(blockID: block.id, currentText: text.text) else {
                 throw PinkhaNativeBlockNavigationError.staleContext
+            }
+            for mark in value.marks {
+                try PinkhaNativeFootnoteSourceFence.validateBody(anchor: mark.anchor,
+                    bodyBlockID: mark.bodyBlockID, in: document)
             }
             next[id] = .init(value: value, originalMarks: try text.marks.serializedData())
         }
@@ -188,20 +187,6 @@ final class PinkhaNativeFootnoteDisplayFeed {
         }
         try nativeOwner.validateDocument(document)
         return nativeOwner
-    }
-
-    private func currentFence() throws -> [BlockFence] {
-        try Self.fence(PinkhaNativeBlockTraversal(rootID: objectID, container: document.infoContainer).orderedBlocks)
-    }
-
-    private static func fence(_ blocks: [BlockInformation]) throws -> [BlockFence] {
-        try blocks.map { block in
-            try Task.checkCancellation()
-            return .init(id: Data(block.id.utf8), children: block.childrenIds.map { Data($0.utf8) },
-                text: block.textContent.map { Data($0.text.utf8) },
-                marks: try block.textContent?.marks.serializedData(),
-                note: try block.fields[PinkhaFootnoteMetadata.key]?.serializedData())
-        }
     }
 
     nonisolated private static func project(_ snapshot: PinkhaDocumentExportSnapshot) async throws

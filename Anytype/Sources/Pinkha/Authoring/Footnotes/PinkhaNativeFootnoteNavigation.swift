@@ -38,6 +38,12 @@ enum PinkhaNativeFootnoteNavigationError: Error, LocalizedError {
 /// the existing Torah Inspector; an invalid owned note throws instead of misrouting.
 @MainActor
 enum PinkhaNativeFootnoteNavigation {
+    private struct Proof {
+        let note: PinkhaFootnoteProjection.Entry
+        let source: PinkhaNativeFootnoteSourceFence
+        let completeSource: PinkhaNativeFootnoteSourceFence
+    }
+
     static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool {
         let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
         let model = try mountedModel(editor)
@@ -46,22 +52,36 @@ enum PinkhaNativeFootnoteNavigation {
         }
         let objectID = model.document.objectId
         let spaceID = model.document.spaceId
-        let note = try await entry(anchor: anchor, from: editor)
+        let proof = try await proof(anchor: anchor, from: editor)
         try Task.checkCancellation()
         try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
-        guard let note else { return false }
-        guard let body = note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
-        try await PinkhaNativeBlockNavigation.reveal(blockID: body.id, from: editor)
+        guard let proof else { return false }
+        guard let body = proof.note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
+        let document = model.document
+        try await PinkhaNativeBlockNavigation.reveal(blockID: body.id, from: editor) {
+            try proof.source.validate(in: document)
+            try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
+        }
         try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
+        // The final consumed=true decision must remain unique across the whole
+        // current tree, even if an original publication is still queued.
+        try proof.completeSource.validate(in: document)
+        try proof.source.validate(in: document)
+        try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
         return true
     }
 
-    /// The existing accessory can display this current number/body projection.
-    /// This result is ephemeral and must never be persisted as a second note model.
+    /// Read-only lookup. Inline ordinals use the scoped live display feed; this
+    /// returned projection is not an enduring rendering or navigation authority.
     static func entry(anchor: PinkhaSemanticTextAnchor,
                       from editor: EditorPageController) async throws -> PinkhaFootnoteProjection.Entry? {
+        try await proof(anchor: anchor, from: editor)?.note
+    }
+
+    private static func proof(anchor: PinkhaSemanticTextAnchor,
+                              from editor: EditorPageController) async throws -> Proof? {
         let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
         let model = try mountedModel(editor)
         guard let owner = model.pinkhaOriginalWriteOwner else {
@@ -74,29 +94,47 @@ enum PinkhaNativeFootnoteNavigation {
             throw PinkhaNativeFootnoteNavigationError.wrongDocument
         }
         try Task.checkCancellation()
+        let original = try PinkhaNativeBlockTraversal(rootID: objectID, container: document.infoContainer).orderedBlocks
+        let source = try PinkhaNativeFootnoteSourceFence(blocks: original)
+        let hasNativeBody = try original.contains { block in
+            guard let value = block.fields[PinkhaFootnoteMetadata.key] else { return false }
+            if case .nullValue = value.kind { return false }
+            guard case .stringValue(let marker) = value.kind else {
+                throw PinkhaNativeFootnoteNavigationError.bodyUnavailable
+            }
+            return try PinkhaFootnoteMetadata.decode(marker, spaceID: spaceID, objectID: objectID) == anchor
+        }
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document, forNavigation: true,
                                                                      nativeOwner: owner)
         try Task.checkCancellation()
         try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
+        try source.validate(in: document)
+        try PinkhaNativeFootnoteSourceFence.validateProjection(snapshot, in: document)
         guard snapshot.spaceID == spaceID, snapshot.objectID == objectID else {
             throw PinkhaNativeFootnoteNavigationError.wrongDocument
         }
         // A Torah/open-question anchor without a native note body must not consume
         // its source tap, including when unrelated notes need review elsewhere.
-        guard snapshot.blocks.contains(where: { $0.footnoteAnchor == anchor }) else { return nil }
+        let hasSnapshotBody = snapshot.blocks.contains(where: { $0.footnoteAnchor == anchor })
+        guard hasNativeBody == hasSnapshotBody else { throw PinkhaNativeBlockNavigationError.changedStructure }
+        guard hasSnapshotBody else { return nil }
         let projection = try await PinkhaNativeFootnoteProjection.make(snapshot)
         try Task.checkCancellation()
         try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         try owner.validateOwnership()
+        try source.validate(in: document)
         if let issue = projection.issues.first(where: { $0.anchor == anchor }) {
             throw PinkhaNativeFootnoteNavigationError.unresolvedFootnote(issue.reason)
         }
-        guard let note = projection.entries.first(where: { $0.anchor == anchor }) else {
+        guard let note = projection.entries.first(where: { $0.anchor == anchor }),
+              let body = note.bodyBlocks.first else {
             throw PinkhaNativeFootnoteNavigationError.bodyUnavailable
         }
-        return note
+        try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
+        let witness = try source.witness(for: [body.id] + note.fragments.map(\.blockID), in: document)
+        return .init(note: note, source: witness, completeSource: source)
     }
 
     private static func mountedModel(_ editor: EditorPageController) throws -> any EditorPageViewModelProtocol {

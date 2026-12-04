@@ -73,10 +73,12 @@ enum PinkhaNativeBlockNavigation {
         private let objectID: String
         private let windowID: String
         private let presentation: PresentationSnapshot?
+        private let validateTarget: @MainActor () throws -> Void
 
         init(editor: EditorPageController,
              presentation requirement: PresentationRequirement = .unchanged,
-             accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage()) throws {
+             accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(),
+             validateTarget: @escaping @MainActor () throws -> Void = {}) throws {
             guard let model = editor.viewModel, let window = editor.viewIfLoaded?.window,
                   let windowID = window.windowScene?.session.persistentIdentifier,
                   !windowID.isEmpty, !accountStorage.usersId.isEmpty else {
@@ -87,6 +89,7 @@ enum PinkhaNativeBlockNavigation {
             owner = model.pinkhaOriginalWriteOwner
             ownerID = model.pinkhaOriginalWriteOwner.map(ObjectIdentifier.init)
             self.accountStorage = accountStorage; accountID = accountStorage.usersId
+            self.validateTarget = validateTarget
             spaceID = document.spaceId; objectID = document.objectId; self.windowID = windowID
             switch requirement {
             case .documentOnly:
@@ -128,6 +131,7 @@ enum PinkhaNativeBlockNavigation {
                try Self.presentationSnapshot(editor: editor, window: window) != presentation {
                 throw PinkhaNativeBlockNavigationError.presentationChanged
             }
+            try validateTarget()
             return editor
         }
 
@@ -191,8 +195,9 @@ enum PinkhaNativeBlockNavigation {
         }
     }
 
-    static func reveal(blockID: String, from editor: EditorPageController) async throws {
-        let context = try Context(editor: editor, presentation: .uncovered)
+    static func reveal(blockID: String, from editor: EditorPageController,
+                       validateTarget: @escaping @MainActor () throws -> Void = {}) async throws {
+        let context = try Context(editor: editor, presentation: .uncovered, validateTarget: validateTarget)
         let deadline = ContinuousClock().now.advanced(by: .seconds(3))
         let path = try nativePath(blockID: blockID, context: context)
         try await expandAncestors(path: path, context: context, deadline: deadline)
@@ -231,17 +236,19 @@ enum PinkhaNativeBlockNavigation {
 
         // The original renderer decides which children become rows. Observe its
         // actual model publication; a successful action alone is not row readiness.
-        let descendants = try PinkhaNativeBlockTraversal(rootID: blockID,
-            container: context.document.infoContainer).orderedBlocks.dropFirst()
-        let descendantIDs = Set(descendants.map(\.id))
-        let expectedIDs = Set(block.flatChildrenTree(container: context.document.infoContainer)
-            .map(\.id).filter { !$0.utf8.elementsEqual(blockID.utf8) })
         while true {
             try context.validate(path: path)
             try requireTime(deadline)
-            guard context.document.infoContainer.get(id: blockID)?.isToggled == expanded else {
+            guard let current = context.document.infoContainer.get(id: blockID), current.isToggled == expanded else {
                 throw PinkhaNativeBlockNavigationError.changedStructure
             }
+            // Native descendants or their own disclosures can change while the
+            // renderer publishes. Compare against THIS wake's actual subtree.
+            let descendants = try PinkhaNativeBlockTraversal(rootID: blockID,
+                container: context.document.infoContainer).orderedBlocks.dropFirst()
+            let descendantIDs = Set(descendants.map(\.id))
+            let expectedIDs = Set(current.flatChildrenTree(container: context.document.infoContainer)
+                .map(\.id).filter { !$0.utf8.elementsEqual(blockID.utf8) })
             let visible = Set(context.document.children.map(\.id))
             let rendered = Set(editor.dataSource.snapshot().itemIdentifiers.map(\.blockId))
             let hidden = descendantIDs.subtracting(expectedIDs)
