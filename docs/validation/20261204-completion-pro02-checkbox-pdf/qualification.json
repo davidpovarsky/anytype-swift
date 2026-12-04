@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "Native PDF checkbox export in the coordinated authoring component",
+  "baseCommit": "dd19435a2dde55a10188a3ed2af12498fb7f6bdc",
+  "source": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift": "187de324f2efcc7ab6f57816fd3330a108ba32e10676520fa1465d29ec847995"
+  },
+  "coordinatedDependencies": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift": "2d8e2f57c41abe5cc5089dc9c4efc97926c75272276035a31b0f13eb7655ad9b",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864"
+  },
+  "nativeToolchain": "Xcode 27.2 / Swift 6.4.2 / macOS 27",
+  "filter": "PinkhaAuthoringExportTests/testPDFCheckbox",
+  "methods": [
+    "testPDFCheckboxStateDirectionAndRichLinksPreserveOriginalText",
+    "testPDFCheckboxFootnoteOffsetsSurviveLongBodyAndContinuedNotes"
+  ],
+  "baseline": {
+    "status": "FAIL",
+    "tests": 2,
+    "failures": 24,
+    "rawLogSHA256": "bed13527d08ca45eaac8dde5649a2d9eb09bdbc1dfb34ab24708d710a3e40fa6",
+    "inputs": 86,
+    "inputsStable": true,
+    "manifestSHA256": "0598a546398409807853984cd93dd3dc522304493b0ff11361c504ff8f7bfb50"
+  },
+  "candidate": {
+    "status": "PASS",
+    "tests": 2,
+    "failures": 0,
+    "startUTC": "2026-12-04T14:55:38.571975+00:00",
+    "endUTC": "2026-12-04T14:55:43.336033+00:00",
+    "rawLogSHA256": "818d4b7e345bd4c0a3813385007440a222a679bdcdc9850cf6a7c41c3e3de1dd",
+    "receiptSHA256": "d9096d70a28f9d98036733ce30d9ed279a7a8a084a6879e1b8073ae3036a52d4",
+    "inputs": 86,
+    "inputsStable": true,
+    "manifestSHA256": "59e91cbb6bf8d6a10b2ec9ea4def58b905a287d0a4098b783d13ec051481b169",
+    "artifacts": [
+      {
+        "name": "checkbox-notes-legacy.pdf",
+        "sha256": "dc74984e75e8ee27d2698965078d5b6b99fef267d2fd2748f10adaf4f65b4a12",
+        "bytes": 198156
+      },
+      {
+        "name": "checkbox-notes-modern.pdf",
+        "sha256": "b44bc28e6ac6de094fb24a1a3dac8bc1f66baa53043e5e2adb34eb942d2b98fc",
+        "bytes": 191954
+      },
+      {
+        "name": "checkbox-rich-legacy.pdf",
+        "sha256": "1d785159b503deb396c3594fc40c96883268cfd0132147428a931bbe4b06b110",
+        "bytes": 79363
+      },
+      {
+        "name": "checkbox-rich-modern.pdf",
+        "sha256": "22157f38613f723bec552cdfa0dbfeb4268fd7df1a7c8f3b1992fa3780f5d89e",
+        "bytes": 78837
+      }
+    ]
+  },
+  "baselineToCandidateInputChanges": [
+    {
+      "path": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "before": "d9fc3cfd913c058723fd65d422bcaee5b53995d16e8ec730c855edcdca95d5c8",
+      "after": "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6"
+    }
+  ],
+  "openGates": [
+    "Native application converter/UI and real device acceptance are separate",
+    "Original PDFKit mixed Hebrew/Latin/numeric continuation extraction remains FAIL",
+    "Experimental heading outline navigation remains FAIL and is excluded",
+    "Whole application, SDK and release acceptance are not claimed"
+  ]
+}

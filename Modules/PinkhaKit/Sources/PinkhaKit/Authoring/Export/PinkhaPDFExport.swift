@@ -475,6 +475,7 @@ public enum PinkhaPDFExport {
             switch style {
             case .bullet: "• "
             case .numbered(let number): "\(number). "
+            case .checkbox(let checked): checked ? "☑ " : "☐ "
             case .divider: "────────────────────────"
             default: ""
             }

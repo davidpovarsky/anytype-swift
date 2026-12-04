@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "scope": "Coordinated original checkbox snapshot, PDF and editable DOCX export",
+  "base": "9022ff4972af5caeea0e90b620ebaa9522456671",
+  "conversation": "conv-cce8f3d8842c413da6bb0f3840d8b95c",
+  "sources": [
+    {
+      "head": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+      "scope": "Original checked bool and read-only block style; native unsupported-content guards preserved",
+      "coreMethods": 3,
+      "coreResult": "PASS",
+      "rawLogSHA256": "e9c54700ca24914f0fb295e4570d78da02507d7d8f448c03807e077bbba282c8",
+      "sourceManifestSHA256": "82fc079f3bad6b70d2e984a6b72eedec8127744ad6d8fd6a3f43d7384a423ccb",
+      "nativeAppMethods": 3,
+      "nativeAppResult": "NOT_RUN; source syntax only"
+    },
+    {
+      "head": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+      "scope": "Original CoreText/CG checkbox prefix with unchanged native text/mark offsets",
+      "methods": 2,
+      "result": "PASS",
+      "priorOriginalWriter": "2 methods /24 missing-state assertion failures retained",
+      "rawLogSHA256": "818d4b7e345bd4c0a3813385007440a222a679bdcdc9850cf6a7c41c3e3de1dd",
+      "artifacts": "Four real modern/legacy PDFs; one and five pages; native glyph/destination/structure readback"
+    },
+    {
+      "head": "ddee8d79e3b5d845387240bf94b7269d018f4758",
+      "scope": "Word single-character checkbox controls, true checked state, rich text and body/note boundaries",
+      "methods": 3,
+      "result": "PASS",
+      "rawLogSHA256": "40280151051b60f237cb6cebfc24a67a0f4b03f5b334d109d89704247e3967f8",
+      "artifacts": "Five real native DOCX archives; CRC/XML and state-roundtrip readback",
+      "closedEvidenceSHA256": "1e142771172685f5fdd6aa195ca2f23c369721f509393016122d6ba0497dc5da",
+      "custody": "Two project hosts plus existing encrypted archive upload and independent restore verified"
+    }
+  ],
+  "sharedQualifiedInputs": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift": "2d8e2f57c41abe5cc5089dc9c4efc97926c75272276035a31b0f13eb7655ad9b",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864"
+  },
+  "acceptance": "Three distinct native component runs over the same three coordinated production inputs. Not a combined full current App test suite.",
+  "openGates": [
+    "Native App bridge/runtime, original iPhone/iPad and SDK acceptance",
+    "Word layout and interactive editing",
+    "Existing mixed-text PDFKit continuation-copy failure",
+    "Experimental PDF heading-bookmark navigation failure",
+    "TestFlight and production"
+  ],
+  "review": "Root read all changed production/tests, exact source hashes and actual native receipts; independent DOCX peer review clear. No original native engine or writer ownership transferred.",
+  "exactPostimages": [
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeCheckboxExportTests.swift",
+      "source": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+      "blob": "d1609deff574170f8c439cb38a0dc9f37262b3bd",
+      "sha256": "0b5ba3abde579dca9a014be1659cc5d24062671fb4eef8119e15836250c65b0f"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXCheckboxTests.swift",
+      "source": "ddee8d79e3b5d845387240bf94b7269d018f4758",
+      "blob": "12edc78a9a3be7873d5dcf443a5f45c3629800dd",
+      "sha256": "9c6b20e63fdb2e6e5da4beff721a0845c935f27f441d1a50fd5e58a4e2ce1026"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "source": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+      "blob": "4ebaa208ba4bfcaf0b0d697c3fd139f1f5534148",
+      "sha256": "e898d715d82c12c59e8642063df8f52b6c094b0035bca0c2a79f4cdbaa4f8d95"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "source": "ddee8d79e3b5d845387240bf94b7269d018f4758",
+      "blob": "71a328d8312336ebcea88add94b72be819c88994",
+      "sha256": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "source": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+      "blob": "92c08bb5c5cfcbe2ac607f439280332a6b44fb86",
+      "sha256": "2d8e2f57c41abe5cc5089dc9c4efc97926c75272276035a31b0f13eb7655ad9b"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "source": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+      "blob": "4467454265c3d2f2d24abd33bc594840e63213dd",
+      "sha256": "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "source": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+      "blob": "654d26d49d4f434a827c0810d99a4eab63194343",
+      "sha256": "187de324f2efcc7ab6f57816fd3330a108ba32e10676520fa1465d29ec847995"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaCheckboxExportSnapshotTests.swift",
+      "source": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+      "blob": "eb2c93e64096403854a5b57659fa120da2fc8497",
+      "sha256": "0c623c704af4481b6f2ece39b59ca4ebf6c07c2518ad9512dd7073cc0b49d63a"
+    },
+    {
+      "path": "docs/validation/20261204-completion-pro02-checkbox-pdf/README.md",
+      "source": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+      "blob": "b7bc6cc4ef6fefd8d6fc92558b1460a8fa0552ac",
+      "sha256": "51785b811326f1fced77b5896e6c8a13f826fb30583f6a2f4b8caff52ac6cbba"
+    },
+    {
+      "path": "docs/validation/20261204-completion-pro02-checkbox-pdf/qualification.json",
+      "source": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+      "blob": "1e849576b9bfad43487dd2df50502574b153ebfe",
+      "sha256": "678610ed276ad657ad16264d513105883f087aca469e1518545c7c9835a6fdc3"
+    },
+    {
+      "path": "docs/validation/20261204-completion-pro02-docx-checkbox/README.md",
+      "source": "ddee8d79e3b5d845387240bf94b7269d018f4758",
+      "blob": "e9f592cce7b0f9f9753f2d94001f995c578a7bb8",
+      "sha256": "4b1ac28458490ff7bad4c46fd2063363af6d55fc73875c9eb92180e7536b02bf"
+    },
+    {
+      "path": "docs/validation/20261204-completion-pro02-docx-checkbox/qualification.json",
+      "source": "ddee8d79e3b5d845387240bf94b7269d018f4758",
+      "blob": "e0e4a7fd9cd4ced94f8210b76a457675143bc938",
+      "sha256": "e919487df3a96ddc119a96c04344d1f3f18234038d59f9cc569cd93ee7c20599"
+    }
+  ],
+  "sourceMapChanges": 0
+}

@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "scope": "Original native DOCX checkbox export component",
+  "baseCommit": "6ef325f7348675e2b85e8d46f89df340195af732",
+  "source": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift": "769a655b725b7db0ac96a6106a301ab32d76e4446ac84a4cbed2a9aff7d76864",
+    "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXCheckboxTests.swift": "9c6b20e63fdb2e6e5da4beff721a0845c935f27f441d1a50fd5e58a4e2ce1026"
+  },
+  "coordinatedDependencies": {
+    "modelCommit": "8ef68abac39efe82e23029655ff2cb5d7849daa3",
+    "modelSHA256": "2d8e2f57c41abe5cc5089dc9c4efc97926c75272276035a31b0f13eb7655ad9b",
+    "pdfCommit": "1756a4c42d3fb0cd039b8e9ddef8c40b3138eeb1",
+    "pdfSHA256": "9f1834ca8a1989596d5cf9fc9cb3948dd8cf4bdae19e5708c2d8ade1075505b6"
+  },
+  "native": {
+    "toolchain": "Xcode 27.2 / Swift 6.4.2, macOS arm64",
+    "originalPackageSHA256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f",
+    "originalNativeAdapterSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "inputCount": 88,
+    "inputsStable": true,
+    "filter": "PinkhaNativeDOCXCheckboxTests",
+    "methods": [
+      "testEditableControlsPreserveBothStatesDirectionsAndRichText",
+      "testFootnoteControlsPreserveAnchorsAndInterruptOrderedLists",
+      "testToggleRoundTripChangesOnlyCheckboxStateAndFallbackCharacter"
+    ],
+    "tests": 3,
+    "failures": 0,
+    "startUTC": "2026-12-04T15:04:48.827857Z",
+    "endUTC": "2026-12-04T15:04:52.232023Z",
+    "rawLogSHA256": "40280151051b60f237cb6cebfc24a67a0f4b03f5b334d109d89704247e3967f8",
+    "qualification": "Original exporter component graph plus exact coordinated model/PDF/DOCX inputs; not the complete current App"
+  },
+  "retainedAttempts": [
+    {
+      "phase": "fixed-r1",
+      "outcome": "TEST_FIXTURE_COMPILE_FAILURE",
+      "reason": "Swift 6 disallows DirectoryEnumerator iteration directly in an async context; moved unchanged archive reading to synchronous helper",
+      "rawLogSHA256": "10e6b610db4e87dc8dd5079894196382cae7c922d3c3a637d4a43ae8746ba5c7",
+      "testsRun": 0
+    },
+    {
+      "phase": "fixed-r2",
+      "outcome": "TEST_FIXTURE_READBACK_FAILURE",
+      "reason": "Relative path derived from unequal macOS temporary symlink prefixes; normalized URL path components",
+      "rawLogSHA256": "0961d11b66d9805f43c63168c2eab0012b2049fc0bbe5dd4bc4ce7304bc49338",
+      "testsRun": 3,
+      "failures": 3
+    }
+  ],
+  "productWriterUnchangedAcrossAttempts": true,
+  "artifacts": {
+    "checkbox-footnotes.docx": {
+      "bytes": 11688,
+      "sha256": "042d3a4ed18ebc21d39a0bf81728ce0ae14d50fefc3707883f24e093964009b5",
+      "members": [
+        "[Content_Types].xml",
+        "customXml/",
+        "customXml/item1.xml",
+        "_rels/",
+        "_rels/.rels",
+        "word/",
+        "word/document.xml",
+        "word/settings.xml",
+        "word/numbering.xml",
+        "word/styles.xml",
+        "word/_rels/",
+        "word/_rels/document.xml.rels",
+        "word/_rels/footnotes.xml.rels",
+        "word/footnotes.xml"
+      ],
+      "controls": [
+        {
+          "part": "word/document.xml",
+          "checked": "1",
+          "text": "☑",
+          "id": "1"
+        },
+        {
+          "part": "word/footnotes.xml",
+          "checked": "0",
+          "text": "☐",
+          "id": "2"
+        },
+        {
+          "part": "word/footnotes.xml",
+          "checked": "1",
+          "text": "☑",
+          "id": "3"
+        }
+      ]
+    },
+    "checkbox-rich.docx": {
+      "bytes": 11852,
+      "sha256": "2fc2bd72f60cead80765529f4353f48e5a8b2c1be154fe814430a767ea9d242d",
+      "members": [
+        "[Content_Types].xml",
+        "customXml/",
+        "customXml/item1.xml",
+        "_rels/",
+        "_rels/.rels",
+        "word/",
+        "word/document.xml",
+        "word/settings.xml",
+        "word/numbering.xml",
+        "word/styles.xml",
+        "word/_rels/",
+        "word/_rels/document.xml.rels",
+        "word/_rels/footnotes.xml.rels",
+        "word/footnotes.xml"
+      ],
+      "controls": [
+        {
+          "part": "word/document.xml",
+          "checked": "1",
+          "text": "☑",
+          "id": "1"
+        },
+        {
+          "part": "word/document.xml",
+          "checked": "0",
+          "text": "☐",
+          "id": "2"
+        },
+        {
+          "part": "word/document.xml",
+          "checked": "0",
+          "text": "☐",
+          "id": "3"
+        },
+        {
+          "part": "word/document.xml",
+          "checked": "1",
+          "text": "☑",
+          "id": "4"
+        }
+      ]
+    },
+    "checkbox-toggle-off-again.docx": {
+      "bytes": 9705,
+      "sha256": "12aa0177b5ac556753d5f4d4e095ce89ce11d642f961c312d2fdb392f7349e08",
+      "members": [
+        "[Content_Types].xml",
+        "customXml/",
+        "customXml/item1.xml",
+        "_rels/",
+        "_rels/.rels",
+        "word/",
+        "word/document.xml",
+        "word/settings.xml",
+        "word/numbering.xml",
+        "word/styles.xml",
+        "word/_rels/",
+        "word/_rels/document.xml.rels",
+        "word/_rels/footnotes.xml.rels",
+        "word/footnotes.xml"
+      ],
+      "controls": [
+        {
+          "part": "word/document.xml",
+          "checked": "0",
+          "text": "☐",
+          "id": "1"
+        }
+      ]
+    },
+    "checkbox-toggle-off.docx": {
+      "bytes": 9705,
+      "sha256": "12aa0177b5ac556753d5f4d4e095ce89ce11d642f961c312d2fdb392f7349e08",
+      "members": [
+        "[Content_Types].xml",
+        "customXml/",
+        "customXml/item1.xml",
+        "_rels/",
+        "_rels/.rels",
+        "word/",
+        "word/document.xml",
+        "word/settings.xml",
+        "word/numbering.xml",
+        "word/styles.xml",
+        "word/_rels/",
+        "word/_rels/document.xml.rels",
+        "word/_rels/footnotes.xml.rels",
+        "word/footnotes.xml"
+      ],
+      "controls": [
+        {
+          "part": "word/document.xml",
+          "checked": "0",
+          "text": "☐",
+          "id": "1"
+        }
+      ]
+    },
+    "checkbox-toggle-on.docx": {
+      "bytes": 9705,
+      "sha256": "49b71aa7e503dd63b943ab740e52eb971467b6b67933f9dfc574312c71cfb067",
+      "members": [
+        "[Content_Types].xml",
+        "customXml/",
+        "customXml/item1.xml",
+        "_rels/",
+        "_rels/.rels",
+        "word/",
+        "word/document.xml",
+        "word/settings.xml",
+        "word/numbering.xml",
+        "word/styles.xml",
+        "word/_rels/",
+        "word/_rels/document.xml.rels",
+        "word/_rels/footnotes.xml.rels",
+        "word/footnotes.xml"
+      ],
+      "controls": [
+        {
+          "part": "word/document.xml",
+          "checked": "1",
+          "text": "☑",
+          "id": "1"
+        }
+      ]
+    }
+  },
+  "privateEvidence": {
+    "bytes": 318801,
+    "sha256": "1e142771172685f5fdd6aa195ca2f23c369721f509393016122d6ba0497dc5da",
+    "acceptanceSHA256": "726a0bb1cbcb0bd971fd09af0145b5bbd7021b8270d18cc3d869a0040f6a67ae",
+    "secondServerReadback": "VERIFIED",
+    "encryptedArchiveUpload": "VERIFIED",
+    "encryptedArchiveIndependentRestore": "VERIFIED 2026-12-04T15:15:44Z",
+    "earlierArchiveQuotaFailure": "retained separately; no source discarded"
+  },
+  "openGates": [
+    "Original App adapter tests are source/parser-only until original App admission",
+    "Word interactive control behavior and visual layout",
+    "iPhone/iPad, full App, SDK and TestFlight"
+  ]
+}
