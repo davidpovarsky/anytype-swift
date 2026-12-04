@@ -88,10 +88,12 @@ public enum PinkhaDOCXExport {
         let footnotes: PinkhaFootnoteProjection
         var links: [String: String] = [:]
         var numberedStarts: [Int] = []
+        var numberedSequence: (number: Int, id: Int)? = nil
 
         mutating func paragraph(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false, noteMarker: Bool = false) throws -> String {
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
             var properties = ""
+            var nextNumberedSequence: (number: Int, id: Int)? = nil
             switch block.style {
             case .paragraph: break
             case .title: properties += "<w:pStyle w:val=\"Title\"/><w:keepNext/>"
@@ -103,10 +105,22 @@ public enum PinkhaDOCXExport {
             case .bullet: properties += "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>"
             case .numbered(let start):
                 guard start > 0 else { throw PinkhaDocumentExportError.invalidSnapshot }
-                numberedStarts.append(start)
-                properties += "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"\(numberedStarts.count + 1)\"/></w:numPr>"
+                // Native ordinals describe the current items, not new lists.
+                // Only adjacent consecutive items share an editable instance;
+                // each real footnote starts its own independent sequence.
+                let id: Int
+                if !noteMarker, let previous = numberedSequence,
+                   previous.number < Int.max, start == previous.number + 1 {
+                    id = previous.id
+                } else {
+                    numberedStarts.append(start)
+                    id = numberedStarts.count + 1
+                }
+                nextNumberedSequence = (start, id)
+                properties += "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"\(id)\"/></w:numPr>"
             case .divider: properties += "<w:pBdr><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"6\" w:color=\"808080\"/></w:pBdr>"
             }
+            numberedSequence = nextNumberedSequence
             if isFootnote && !properties.contains("<w:pStyle") { properties = "<w:pStyle w:val=\"FootnoteText\"/>" + properties }
             let alignment: String
             switch block.alignment {
