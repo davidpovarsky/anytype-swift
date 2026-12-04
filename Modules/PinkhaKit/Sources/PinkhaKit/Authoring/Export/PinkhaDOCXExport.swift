@@ -12,7 +12,7 @@ public enum PinkhaDOCXExport {
         var writer = Writer(snapshot: snapshot, footnotes: footnotes)
         var body = ""
         if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
-            body += writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
+            body += try writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
         }
         for block in blocks {
             try Task.checkCancellation()
@@ -32,8 +32,8 @@ public enum PinkhaDOCXExport {
         }
         let footnotesXML = declaration + "<w:footnotes \(namespaces)>\(notes)</w:footnotes>"
         let rels = declaration + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
-        let relationships = writer.links.map { url, id in
-            "<Relationship Id=\"\(id)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"\(xml(url))\" TargetMode=\"External\"/>"
+        let relationships = try writer.links.map { url, id in
+            "<Relationship Id=\"\(id)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"\(try xml(url))\" TargetMode=\"External\"/>"
         }.sorted().joined()
         let contentTypes = declaration + """
         <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -61,11 +61,11 @@ public enum PinkhaDOCXExport {
                 // provenance and unknown fields. No parallel source codec.
                 let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
                 let payload = String(decoding: try encoder.encode(item), as: UTF8.self)
-                return "<source id=\"\(xml(item.id))\" provider=\"\(xml(item.providerID))\" canonicalKey=\"\(xml(item.canonicalKey))\" externalID=\"\(xml(item.externalID))\" labelHe=\"\(xml(item.labelHe))\" labelEn=\"\(xml(item.labelEn ?? ""))\"><payload encoding=\"json\">\(xml(payload))</payload></source>"
+                return "<source id=\"\(try xml(item.id))\" provider=\"\(try xml(item.providerID))\" canonicalKey=\"\(try xml(item.canonicalKey))\" externalID=\"\(try xml(item.externalID))\" labelHe=\"\(try xml(item.labelHe))\" labelEn=\"\(try xml(item.labelEn ?? ""))\"><payload encoding=\"json\">\(try xml(payload))</payload></source>"
             }.joined()
-            return "<block id=\"\(xml(block.id))\">\(sources)</block>"
+            return "<block id=\"\(try xml(block.id))\">\(sources)</block>"
         }.joined()
-        let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(xml(snapshot.spaceID))\" objectID=\"\(xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
+        let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(try xml(snapshot.spaceID))\" objectID=\"\(try xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
         return [
             "[Content_Types].xml": Data(contentTypes.utf8),
             "_rels/.rels": Data(rootRelationships.utf8),
@@ -129,7 +129,7 @@ public enum PinkhaDOCXExport {
                 let text = (block.text.text as NSString).substring(with: range)
                 let spans = block.inlineStyles.filter { NSIntersectionRange($0.range, range).length == range.length }
                 let styles = spans.reduce(into: PinkhaAuthoringInlineStyle()) { $0.formUnion($1.styles) }
-                var rendered = run(text, styles: styles)
+                var rendered = try run(text, styles: styles)
                 let activeLinks = Set(spans.compactMap(\.link).filter { !PinkhaSemanticTextAnchor.isReservedMarkerURL($0) })
                 guard activeLinks.count <= 1 else { throw PinkhaDocumentExportError.invalidSnapshot }
                 if let url = activeLinks.first {
@@ -143,16 +143,16 @@ public enum PinkhaDOCXExport {
                 }
             }
             if !block.citations.isEmpty {
-                content += run(" (" + block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ") + ")", styles: [.italic])
+                content += try run(" (" + block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ") + ")", styles: [.italic])
             }
             return "<w:p><w:pPr>\(properties)</w:pPr>\(content)</w:p>"
         }
 
-        func plainParagraph(_ text: String, style: String, rtl: Bool) -> String {
-            "<w:p><w:pPr><w:pStyle w:val=\"\(style)\"/>\(rtl ? "<w:bidi/><w:jc w:val=\"right\"/>" : "")</w:pPr>\(run(text, styles: []))</w:p>"
+        func plainParagraph(_ text: String, style: String, rtl: Bool) throws -> String {
+            "<w:p><w:pPr><w:pStyle w:val=\"\(style)\"/>\(rtl ? "<w:bidi/><w:jc w:val=\"right\"/>" : "")</w:pPr>\(try run(text, styles: []))</w:p>"
         }
 
-        func run(_ text: String, styles: PinkhaAuthoringInlineStyle) -> String {
+        func run(_ text: String, styles: PinkhaAuthoringInlineStyle) throws -> String {
             var properties = ""
             if styles.contains(.bold) { properties += "<w:b/><w:bCs/>" }
             if styles.contains(.italic) { properties += "<w:i/><w:iCs/>" }
@@ -160,8 +160,8 @@ public enum PinkhaDOCXExport {
             if styles.contains(.strikethrough) { properties += "<w:strike/>" }
             if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\"/>" }
             if TorahAssociationDisplayFormatter.containsHebrew(text) { properties += "<w:rtl/><w:lang w:bidi=\"he-IL\"/>" }
-            let pieces = text.components(separatedBy: "\n").map { line in
-                line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(xml($0))</w:t>" }.joined(separator: "<w:tab/>")
+            let pieces = try text.components(separatedBy: "\n").map { line in
+                try line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(try xml($0))</w:t>" }.joined(separator: "<w:tab/>")
             }.joined(separator: "<w:br/>")
             return "<w:r>\(properties.isEmpty ? "" : "<w:rPr>\(properties)</w:rPr>")\(pieces)</w:r>"
         }
@@ -176,15 +176,22 @@ public enum PinkhaDOCXExport {
         }
     }
 
-    private static func xml(_ value: String) -> String {
-        String(String.UnicodeScalarView(value.unicodeScalars.filter {
+    private static func xml(_ value: String) throws -> String {
+        // XML 1.0 cannot represent every valid Swift string. Reject an export
+        // that would otherwise silently delete native document or source data.
+        guard value.unicodeScalars.allSatisfy({
             $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
             (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
-        })).replacingOccurrences(of: "&", with: "&amp;")
+        }) else { throw PinkhaDocumentExportError.invalidSnapshot }
+        return value.replacingOccurrences(of: "&", with: "&amp;")
             .replacingOccurrences(of: "<", with: "&lt;")
             .replacingOccurrences(of: ">", with: "&gt;")
             .replacingOccurrences(of: "\"", with: "&quot;")
             .replacingOccurrences(of: "'", with: "&apos;")
+            // References survive XML line-ending and attribute normalization.
+            .replacingOccurrences(of: "\t", with: "&#9;")
+            .replacingOccurrences(of: "\n", with: "&#10;")
+            .replacingOccurrences(of: "\r", with: "&#13;")
     }
 
     private static var styles: String {

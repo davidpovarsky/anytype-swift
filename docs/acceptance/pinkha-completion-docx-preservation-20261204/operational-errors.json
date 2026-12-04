@@ -1,0 +1,16 @@
+{
+  "preflight": {
+    "oraclePID": 1204611,
+    "result": "AssertionError before staging",
+    "cause": "Python argv matched its own docx-preservation/swift-test text",
+    "correction": "Excluded python3 -c and matched actual executable token; actual baseline started once at04:52:25UTC"
+  },
+  "provenanceRead": {
+    "oraclePID": 1208338,
+    "result": "git show path error128",
+    "incorrectPath": "Anytype/Sources/Pinkha/Authoring/PinkhaNativeDocumentExporter.swift",
+    "verifiedActualPath": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+    "sourceMutation": false,
+    "correctedRead": 1209090
+  }
+}
