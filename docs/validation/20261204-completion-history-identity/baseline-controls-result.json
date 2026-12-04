@@ -1,0 +1,27 @@
+{
+  "stage": "baseline-ascii-contract-controls",
+  "base": "440c5d5664e9cb03827e5496dc0c34c815a12e52",
+  "started": "2026-12-04T03:31:42.618266+00:00",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-completion-engine-f3d749a0/spm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "2",
+    "--filter",
+    "NativeHistoryReaderTests/(testNonASCIIRevisionIDsRemainRejected|testNonASCIIDatasetNamesRemainRejected)"
+  ],
+  "test_sha256": "90170309a0f238cf9242b2ee55c8281296e74e314ddb85b03405d66eb20556ea",
+  "reason": "Two initial acceptance fixtures exceeded original ASCII ID contract; corrected to rejection controls. Initial red preserved. Six genuine failing methods unchanged.",
+  "exit_code": 0,
+  "finished": "2026-12-04T03:31:47.358522+00:00",
+  "log_sha256": "fe652d120224e7a74b289e11bdd0c64b30f254fc0e3523ca2c614a26d39ecd26"
+}

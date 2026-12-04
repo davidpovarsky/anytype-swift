@@ -1,0 +1,139 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+warning: 'pinkhaanyhost': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] PinkhaAnyHost
+[3 / 7] PinkhaAnyHost
+[8 / 10] PinkhaAnyHost
+[11 / 20] PinkhaAnyHost
+[12 / 20] PinkhaAnyHost
+[13 / 20] PinkhaAnyHost
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[15 / 20] PinkhaAnyHost
+[16 / 20] PinkhaAnyHost
+[17 / 20] PinkhaAnyHost
+[18 / 20] PinkhaAnyHost
+[20 / 21] PinkhaAnyHost
+[21 / 24] PinkhaAnyHostTests-product
+[24 / 35] PinkhaAnyHostTests-product
+[25 / 35] PinkhaAnyHostTests-product
+[26 / 35] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:47:22: [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m45 |[0;0m             var journal: AnyStructuralIntentJournal? = try reopen()
+ [0;36m46 |[0;0m             try journal!.reserve(objectID: objectID, operationID: operationID, kind: kind, request: request)
+ [0;36m47 |[0;0m             weak var firstOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'firstOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m48 |[0;0m             journal = nil
+ [0;36m49 |[0;0m             XCTAssertNil(firstOwner, "Cold open must reacquire the original lock after releasing its owner")
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralCompleteWindowJournalTests.swift:83:22: [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m81 |[0;0m             }
+ [0;36m82 |[0;0m             try journal!.mark("pending", operationID: operationID)
+ [0;36m83 |[0;0m             weak var boundOwner = journal
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mweak variable 'boundOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m84 |[0;0m             journal = nil
+ [0;36m85 |[0;0m             XCTAssertNil(boundOwner)
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[27 / 35] PinkhaAnyHostTests-product
+[28 / 35] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeTorahQuoteJournalTests.swift:62:18: [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m60 |[0;0m         try journal!.observe(stored, role: "torah-quote/commit", operationID: operationID)
+ [0;36m61 |[0;0m         try journal!.mark("pending", operationID: operationID)
+ [0;36m62 |[0;0m         weak var originalOwner = journal
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'originalOwner' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m63 |[0;0m         journal = nil
+ [0;36m64 |[0;0m         XCTAssertNil(originalOwner, "Reopen must reacquire the original journal lock after the old owner is released")
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[29 / 35] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeBookmarkTests.swift:110:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m108 |[0;0m             guard current == component else { throw AnyDestinationMigrationError.changedSource }
+[0;36m109 |[0;0m         }
+[0;36m110 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m111 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m112 |[0;0m             payloads: { _ in throw BookmarkNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[30 / 35] PinkhaAnyHostTests-product
+[31 / 35] PinkhaAnyHostTests-product
+[32 / 35] PinkhaAnyHostTests-product
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeIdentityTests.swift:146:30: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m144 |[0;0m                 "spaceID": .string(space), "typeID": .string(type), "exactNativeQueryCount": .integer(1)]))
+[0;36m145 |[0;0m         }
+[0;36m146 |[0;0m         let descriptorRows = try bindings.map { binding -> AnyJSON in
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m147 |[0;0m             .object(["propertyID": .string(binding.propertyID), "nativeContract": .string(binding.nativeContract),
+[0;36m148 |[0;0m                      "nativeDescriptorSHA256": .string(binding.nativeDescriptorSHA256),
+
+/Users/m1/builds/pinkha-completion-engine-f3d749a0/source/Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyDestinationNativeTypeOrderTests.swift:104:24: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m102 |[0;0m         }
+[0;36m103 |[0;0m         try require(plan.binding.workspace == workspace && plan.items.count == 6)
+[0;36m104 |[0;0m         let executor = try AnyDestinationMigrationExecutor(client: client, journalDirectory: journal)
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m105 |[0;0m         let progress = try await executor.execute(plan: plan,
+[0;36m106 |[0;0m             payloads: { _ in throw TypeOrderNativeFailure.unexpectedPayload },
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[34 / 35] PinkhaAnyHostTests-product
+[38 / 38] PinkhaAnyHostTests-product
+[40 / 44] pinkha-any-host-probe-product
+[43 / 50] pinkha-any-host-probe-product
+[45 / 50] pinkha-any-host-probe-product
+[47 / 50] pinkha-any-host-probe-product
+[49 / 50] pinkha-any-host-probe-product
+Build complete! (27,26 secs)
+Test Suite 'Selected tests' started at 2026-12-04 04:33:00.535.
+Test Suite 'PinkhaAnyHostTests.xctest' started at 2026-12-04 04:33:00.536.
+Test Suite 'NativeHistoryReaderTests' started at 2026-12-04 04:33:00.536.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityChangeRejectsTheHistoricalReply]' passed (0.001 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctAuthorityScopeIsRejectedBeforeTransport]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testCursorCannotCrossObjectAccountSpaceGenerationOrRun]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testCursorCannotCrossObjectAccountSpaceGenerationOrRun]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testDenialBeforeAndAfterReadNeverReturnsPayload]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testDenialBeforeAndAfterReadNeverReturnsPayload]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testDuplicateAndStalledPagesAreExplicitFailures]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testDuplicateAndStalledPagesAreExplicitFailures]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testMissingTruncatedOversizeAndPermissionRemainDistinct]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testMissingTruncatedOversizeAndPermissionRemainDistinct]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNativeDocumentGenerationChangeRejectsHistoricalReply]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNativeDocumentGenerationChangeRejectsHistoricalReply]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNonASCIIDatasetNamesRemainRejected]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNonASCIIDatasetNamesRemainRejected]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNonASCIIRevisionIDsRemainRejected]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testNonASCIIRevisionIDsRemainRejected]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testReaderKeepsNativeOrderOpaqueFieldsAndReaderAuthority]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testReaderKeepsNativeOrderOpaqueFieldsAndReaderAuthority]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testRevokedSessionDoesNotDeliverAReplyThatIgnoresCancellation]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testRevokedSessionDoesNotDeliverAReplyThatIgnoresCancellation]' passed (0.000 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionAndRecordBoundsDoNotPretendDataIsEmpty]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionAndRecordBoundsDoNotPretendDataIsEmpty]' passed (0.001 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionKeepsUnknownDatasetsBlockTypesAndIntegerValues]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionKeepsUnknownDatasetsBlockTypesAndIntegerValues]' passed (0.001 seconds).
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes]' started.
+Test Case '-[PinkhaAnyHostTests.NativeHistoryReaderTests testVersionRequiresExactNativeRevisionBytes]' passed (0.000 seconds).
+Test Suite 'NativeHistoryReaderTests' passed at 2026-12-04 04:33:00.543.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'PinkhaAnyHostTests.xctest' passed at 2026-12-04 04:33:00.543.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 04:33:00.544.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds

@@ -158,14 +158,154 @@ final class NativeHistoryReaderTests: XCTestCase, @unchecked Sendable {
         await closing.value
     }
 
+
+    func testVersionRequiresExactNativeRevisionBytes() throws {
+        let workspace = try workspace()
+        let revisions = ["revision-\u{00e9}", "revision-e\u{0301}"]
+        for index in revisions.indices {
+            let requested = revisions[index], returned = revisions[1 - index]
+            let response: AnyJSON = .object(["version": .string(returned), "datasets": .array([])])
+            XCTAssertThrowsError(try AnyNativeHistoryVersion(response: response, requestedVersion: requested,
+                                                              workspace: workspace, objectID: "object")) {
+                XCTAssertEqual($0 as? AnyNativeHistoryError, .malformedResponse)
+            }
+            let exact = try AnyNativeHistoryVersion(response: response, requestedVersion: returned,
+                                                      workspace: workspace, objectID: "object")
+            XCTAssertEqual(Data(exact.version.utf8), Data(returned.utf8))
+        }
+    }
+
+    func testNonASCIIRevisionIDsRemainRejected() throws {
+        let workspace = try workspace()
+        for revision in ["revision-\u{00e9}", "revision-e\u{0301}"] {
+            XCTAssertThrowsError(try AnyNativeHistoryPage(response: page([change(revision)]),
+                workspace: workspace, objectID: "object", lease: lease(workspace), previous: nil)) {
+                XCTAssertEqual($0 as? AnyNativeHistoryError, .malformedResponse)
+            }
+        }
+    }
+
+    func testOpaqueCursorAdvancesByBytesAndEqualityRetainsItsScope() throws {
+        let workspace = try workspace(), lease = lease(workspace)
+        let first = "cursor-\u{00e9}", second = "cursor-e\u{0301}"
+        let previous = AnyNativeHistoryCursor(workspace: workspace, objectID: "object",
+            generation: lease.generation, engineStartedAt: lease.engineStartedAt, value: first)
+        let next = AnyNativeHistoryCursor(workspace: workspace, objectID: "object",
+            generation: lease.generation, engineStartedAt: lease.engineStartedAt, value: second)
+        XCTAssertNotEqual(previous, next)
+        XCTAssertEqual(previous, previous)
+        let value = try AnyNativeHistoryPage(response: page([change("v")], cursor: second),
+            workspace: workspace, objectID: "object", lease: lease, previous: previous)
+        XCTAssertEqual(Data(try XCTUnwrap(value.next).value.utf8), Data(second.utf8))
+        XCTAssertEqual(value.next, next)
+    }
+
+    func testNonASCIIDatasetNamesRemainRejected() throws {
+        let workspace = try workspace()
+        for name in ["future-\u{00e9}", "future-e\u{0301}"] {
+            let response: AnyJSON = .object(["version": .string("v"), "datasets": .array([
+                .object(["dataset": .string(name), "records": .array([])])
+            ])])
+            XCTAssertThrowsError(try AnyNativeHistoryVersion(response: response, requestedVersion: "v",
+                                                              workspace: workspace, objectID: "object")) {
+                XCTAssertEqual($0 as? AnyNativeHistoryError, .malformedResponse)
+            }
+        }
+    }
+
+    func testByteDistinctCursorScopeIsRejectedBeforeAuthorityOrTransport() async throws {
+        let first = "native-\u{00e9}", second = "native-e\u{0301}"
+        let workspace = try workspace(account: first, space: first)
+        let lease = lease(workspace, engineStartedAt: first)
+        let proof = try historyProof(workspace, objectID: first)
+        let wire = HistoryWire(workspace: workspace, response: page([]), proofs: [proof])
+        let current = AnyNativeHistoryCursor(workspace: workspace, objectID: first,
+            generation: lease.generation, engineStartedAt: first, value: "opaque")
+        let contexts: [AnyNativeHistoryCursor] = [
+            .init(workspace: try self.workspace(account: second, space: first), objectID: first,
+                  generation: lease.generation, engineStartedAt: first, value: "opaque"),
+            .init(workspace: try self.workspace(account: first, space: second), objectID: first,
+                  generation: lease.generation, engineStartedAt: first, value: "opaque"),
+            .init(workspace: workspace, objectID: second, generation: lease.generation,
+                  engineStartedAt: first, value: "opaque"),
+            .init(workspace: workspace, objectID: first, generation: lease.generation,
+                  engineStartedAt: second, value: "opaque")
+        ]
+        for cursor in contexts {
+            XCTAssertNotEqual(current, cursor)
+            do {
+                _ = try await reader(workspace, wire, objectID: first).page(after: cursor, lease: lease)
+                XCTFail("Byte-distinct native continuation crossed its scope")
+            } catch { XCTAssertEqual(error as? AnyHostError, .wrongWorkspace) }
+        }
+        let calls = await wire.snapshot()
+        XCTAssertEqual(calls.authority, 0)
+        XCTAssertEqual(calls.requests.count, 0)
+    }
+
+    func testByteDistinctLeaseScopeIsRejectedBeforeAuthorityOrTransport() async throws {
+        let first = "native-\u{00e9}", second = "native-e\u{0301}"
+        let workspace = try workspace(account: first, space: first)
+        let wire = HistoryWire(workspace: workspace, response: page([]))
+        let contexts = [try self.workspace(account: second, space: first),
+                        try self.workspace(account: first, space: second)]
+        for context in contexts {
+            do {
+                _ = try await reader(workspace, wire).page(lease: lease(context))
+                XCTFail("Byte-distinct native workspace crossed the lease boundary")
+            } catch { XCTAssertEqual(error as? AnyHostError, .wrongWorkspace) }
+        }
+        let calls = await wire.snapshot()
+        XCTAssertEqual(calls.authority, 0)
+        XCTAssertEqual(calls.requests.count, 0)
+    }
+
+    func testByteDistinctAuthorityScopeIsRejectedBeforeTransport() async throws {
+        let first = "native-\u{00e9}", second = "native-e\u{0301}"
+        let workspace = try workspace(space: first)
+        let proofs = [
+            try historyProof(workspace, objectID: second),
+            try historyProof(self.workspace(space: second), objectID: first)
+        ]
+        for proof in proofs {
+            let wire = HistoryWire(workspace: workspace, response: page([]), proofs: [proof])
+            do {
+                _ = try await reader(workspace, wire, objectID: first).page(lease: lease(workspace))
+                XCTFail("Byte-distinct native proof authorized a foreign history read")
+            } catch { XCTAssertEqual(error as? AnyHostError, .wrongWorkspace) }
+            let calls = await wire.snapshot()
+            XCTAssertEqual(calls.authority, 1)
+            XCTAssertEqual(calls.requests.count, 0)
+        }
+    }
+
+    func testByteDistinctAuthorityChangeRejectsTheHistoricalReply() async throws {
+        let workspace = try workspace()
+        let first = "native-\u{00e9}", second = "native-e\u{0301}"
+        let cases = [
+            [try historyProof(workspace, typeID: first), try historyProof(workspace, typeID: second)],
+            [try historyProof(workspace, collections: [first]), try historyProof(workspace, collections: [second])]
+        ]
+        for proofs in cases {
+            let wire = HistoryWire(workspace: workspace, response: page([change("private")]), proofs: proofs)
+            do {
+                _ = try await reader(workspace, wire).page(lease: lease(workspace))
+                XCTFail("Byte-distinct native dependencies changed during the history read")
+            } catch { XCTAssertEqual(error as? AnyNativeDocumentPolicyError, .dependenciesChanged) }
+            let calls = await wire.snapshot()
+            XCTAssertEqual(calls.authority, 2)
+            XCTAssertEqual(calls.requests.count, 1)
+        }
+    }
+
     private func workspace(account: String = "account", space: String = "space") throws -> AnyTorahWorkspace {
         try .init(accountID: account, spaceID: space)
     }
-    private func lease(_ workspace: AnyTorahWorkspace) -> AnyHostLease {
-        .init(workspace: workspace, generation: UUID(), engineStartedAt: "run", check: {})
+    private func lease(_ workspace: AnyTorahWorkspace, engineStartedAt: String = "run") -> AnyHostLease {
+        .init(workspace: workspace, generation: UUID(), engineStartedAt: engineStartedAt, check: {})
     }
-    private func reader(_ workspace: AnyTorahWorkspace, _ wire: HistoryWire) -> AnyNativeHistoryReader {
-        .init(workspace: workspace, objectID: "object", request: { try await wire.request($0, $1, $2) },
+    private func reader(_ workspace: AnyTorahWorkspace, _ wire: HistoryWire, objectID: String = "object") -> AnyNativeHistoryReader {
+        .init(workspace: workspace, objectID: objectID, request: { try await wire.request($0, $1, $2) },
               authority: { try await wire.authority() })
     }
     private func change(_ id: String, time: Int64 = 1) -> AnyJSON {
@@ -178,23 +318,26 @@ final class NativeHistoryReaderTests: XCTestCase, @unchecked Sendable {
     }
 }
 
-private func historyProof(_ workspace: AnyTorahWorkspace, generation: String = String(repeating: "a", count: 64)) throws -> AnyNativeDocumentTargetProof {
+private func historyProof(_ workspace: AnyTorahWorkspace, objectID: String = "object", typeID: String = "document",
+                          collections: [String] = [], generation: String = String(repeating: "a", count: 64)) throws -> AnyNativeDocumentTargetProof {
     try .init(response: .object([
         "contract": .string("pinkha-torah-native-v1"), "version": .integer(1),
         "policy": .string("canonical-editor-module-v1"), "spaceId": .string(workspace.spaceID),
-        "objectId": .string("object"), "typeId": .string("document"), "eligible": .bool(true),
-        "canonicalEditorDataset": .string("editor_blocks"), "collections": .array([]), "canWrite": .bool(false),
+        "objectId": .string(objectID), "typeId": .string(typeID), "eligible": .bool(true),
+        "canonicalEditorDataset": .string("editor_blocks"), "collections": .array(collections.map(AnyJSON.string)), "canWrite": .bool(false),
         "readiness": .object(["version": .integer(1), "state": .string("ready-local-snapshot"), "generation": .string(generation)])
-    ]), workspace: workspace, objectID: "object", intent: .read)
+    ]), workspace: workspace, objectID: objectID, intent: .read)
 }
 
 private actor HistoryWire {
     enum Mode: Sendable, Equatable { case stable, denyBefore, denyAfter, changeAfter }
     struct Request: Sendable { let path: [String]; let query: [String: String]; let limit: Int }
     let workspace: AnyTorahWorkspace, response: AnyJSON, mode: Mode, failure: AnyEngineError?
+    let proofs: [AnyNativeDocumentTargetProof]
     var requests: [Request] = [], authorityCount = 0
-    init(workspace: AnyTorahWorkspace, response: AnyJSON, mode: Mode = .stable, failure: AnyEngineError? = nil) {
-        self.workspace = workspace; self.response = response; self.mode = mode; self.failure = failure
+    init(workspace: AnyTorahWorkspace, response: AnyJSON, mode: Mode = .stable, failure: AnyEngineError? = nil,
+         proofs: [AnyNativeDocumentTargetProof] = []) {
+        self.workspace = workspace; self.response = response; self.mode = mode; self.failure = failure; self.proofs = proofs
     }
     func request(_ path: [String], _ query: [String: String], _ limit: Int) throws -> AnyJSON {
         requests.append(.init(path: path, query: query, limit: limit))
@@ -206,6 +349,7 @@ private actor HistoryWire {
         if mode == .denyBefore || (mode == .denyAfter && authorityCount > 1) {
             throw TorahAssociationRepositoryError.permissionDenied
         }
+        if !proofs.isEmpty { return proofs[min(authorityCount - 1, proofs.count - 1)] }
         return try historyProof(workspace, generation: String(repeating: mode == .changeAfter && authorityCount > 1 ? "b" : "a", count: 64))
     }
     func snapshot() -> (requests: [Request], authority: Int) { (requests, authorityCount) }
