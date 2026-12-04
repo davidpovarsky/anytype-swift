@@ -1,0 +1,132 @@
+{
+  "scope": "Official upstream Anytype runtime-reference preparation; no Pinkha runtime acceptance",
+  "recordedAtUTC": "2026-12-04T01:42:21.505455+00:00",
+  "owner": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-3f207138a47e451d920578e7d22b2bda",
+    "run_id": "chat-ce20bf8dd1664b8998c41a14e0dea8df"
+  },
+  "host": {
+    "name": "scaleway-mac",
+    "host_id": "host_4b47bdb65d00e49d",
+    "root": "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204"
+  },
+  "officialSource": {
+    "repository": "anyproto/anytype-swift",
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "tree": "2f4820e7fe82f7b4605dbb2458b61e1027d7bbe3",
+    "libraryfileBlob": "f47b9384a77f5c5601913e6eb034483841dd4faf",
+    "nativeVersion": "v0.51.14-nightly.20261201.1",
+    "trackedSourceModified": false
+  },
+  "officialNative": {
+    "releaseId": 464226219,
+    "assetId": 815533576,
+    "version": "v0.51.14-nightly.20261201.1",
+    "heartCommit": "3c36870464e8da53cb31c064a92154e9b62e4da3",
+    "bytes": 175712715,
+    "sha256": "81666bf58f2a1f0e657b3cc60210b215d99cf67211ea1a62f2c2ebdafd98b745",
+    "memberCount": 49,
+    "uncompressedFileBytes": 651297485,
+    "archivePath": "inputs/ios_framework_v0.51.14-nightly.20261201.1.tar.gz",
+    "url": "https://github.com/anyproto/anytype-heart/releases/download/v0.51.14-nightly.20261201.1/ios_framework_v0.51.14-nightly.20261201.1.tar.gz",
+    "destination": "source/Dependencies/Middleware",
+    "simulatorLibraryPath": "Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+    "originalBytesRetained": true
+  },
+  "preparation": {
+    "jobId": "job_799765ef837f",
+    "result": null,
+    "archiveSHAAndSizeMatched": true,
+    "archivePathsAndTypesValidated": true,
+    "originalMavenScriptInvoked": false,
+    "nativeProducerStarted": false,
+    "sourceGeneratorsRun": false
+  },
+  "build": {
+    "jobId": "job_f5035b7a7b3e",
+    "receipt": {
+      "source": "7f4faf14b1d14274564a182c223d408527ce028f",
+      "tree": "2f4820e7fe82f7b4605dbb2458b61e1027d7bbe3",
+      "startedAtUTC": "2026-12-04T01:37:41.770269+00:00",
+      "controllerPID": 18821,
+      "freeBytesBefore": 53213638656,
+      "packageLockSHA256Before": "35338ef792329f6e31f5579dc5faa09c2a7462defb8ee63201ef24bbb8980bc8",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "-project",
+        "Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/DerivedData",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/SourcePackages",
+        "-packageCachePath",
+        "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/PackageCache",
+        "-disableAutomaticPackageResolution",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-scmProvider",
+        "system",
+        "-jobs",
+        "1",
+        "-resultBundlePath",
+        "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-app-build-r1.xcresult",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGN_STYLE=Manual",
+        "DEVELOPMENT_TEAM=",
+        "PROVISIONING_PROFILE_SPECIFIER=",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "build"
+      ],
+      "environmentOverrides": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "GIT_TERMINAL_PROMPT": "0",
+        "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/DerivedData/ModuleCache.noindex",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/ModuleCache",
+        "XDG_CACHE_HOME": "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/XDGCache"
+      },
+      "status": "RUNNING",
+      "scope": "Official unchanged Anytype App simulator build only; runtime NOT_RUN",
+      "entitlementsPreserved": true,
+      "xcodebuildPID": 18826
+    },
+    "latestObserved": {
+      "atUTC": "2026-12-04T01:42:21.505455+00:00",
+      "status": "RUNNING",
+      "exitCode": null,
+      "freeBytes": 46131572736,
+      "logBytes": 2357956,
+      "errors": [],
+      "lastActions": [
+        "SwiftCompile normal arm64 /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.BlockBookmark.CreateAndFetch.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')",
+        "SwiftCompile normal arm64 /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.BlockBookmark.Fetch.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')",
+        "SwiftCompile normal arm64 /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.BlockBookmark.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')",
+        "SwiftCompile normal arm64 /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.BlockDataview.CreateFromExistingObject.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')",
+        "SwiftCompile normal arm64 Compiling\\ Anytype_Rpc.Object.SetBreadcrumbs.swift,\\ Anytype_Rpc.Object.SetDetails.swift,\\ Anytype_Rpc.Object.SetInternalFlags.swift,\\ Anytype_Rpc.Object.SetIsArchived.swift,\\ Anytype_Rpc.Object.SetIsFavorite.swift,\\ Anytype_Rpc.Object.SetLayout.swift,\\ Anytype_Rpc.Object.SetObjectType.swift,\\ Anytype_Rpc.Object.SetSource.swift,\\ Anytype_Rpc.Object.ShareByLink.swift,\\ Anytype_Rpc.Object.Show.swift,\\ Anytype_Rpc.Object.SubscribeIds.swift,\\ Anytype_Rpc.Object.ToCollection.swift,\\ Anytype_Rpc.Object.ToSet.swift,\\ Anytype_Rpc.Object.Undo.swift,\\ Anytype_Rpc.Object.UndoRedoCounter.swift,\\ Anytype_Rpc.Object.swift,\\ Anytype_Rpc.ObjectCollection.Add.swift,\\ Anytype_Rpc.ObjectCollection.Remove.swift,\\ Anytype_Rpc.ObjectCollection.Sort.swift,\\ Anytype_Rpc.ObjectCollection.swift,\\ Anytype_Rpc.ObjectRelation.Add.swift,\\ Anytype_Rpc.ObjectRelation.AddFeatured.swift,\\ Anytype_Rpc.ObjectRelation.Delete.swift,\\ Anytype_Rpc.ObjectRelation.ListAvailable.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetBreadcrumbs.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetDetails.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetInternalFlags.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetIsArchived.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetIsFavorite.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetLayout.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetObjectType.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SetSource.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.ShareByLink.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.Show.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.SubscribeIds.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.ToCollection.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.ToSet.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.Undo.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.UndoRedoCounter.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectCollection.Add.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectCollection.Remove.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectCollection.Sort.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectCollection.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectRelation.Add.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectRelation.AddFeatured.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectRelation.Delete.swift /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/source/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.ObjectRelation.ListAvailable.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')"
+      ],
+      "active": [
+        "18826 18821   0.0  85264       04:40 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "23659 20331  99.8 426960       00:05 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+      ]
+    },
+    "status": "RUNNING_AT_CHECKPOINT"
+  },
+  "runtime": {
+    "status": "NOT_RUN",
+    "screenshots": [],
+    "acceptedComparisons": []
+  },
+  "boundaries": [
+    "Original app source, entitlements, target membership and features are unchanged.",
+    "Simulator-only ad-hoc signing overrides do not change product entitlement source.",
+    "Private SourcePackages, package cache, DerivedData and compiler cache; jobs=1.",
+    "No Pinkha/SDK producer, release/upload, credential/keychain mutation, existing simulator mutation or acceptance claim."
+  ]
+}

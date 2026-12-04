@@ -1,0 +1,832 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/UIAutomationSessionDerivedData/Build/Products/stock-ed8a2a450676448fb6a627055d37a08e.xctestrun -destination "platform=iOS Simulator,id=E925ADC8-4E5F-498E-8DD8-6981C3BFC21C" -destination-timeout 90 -jobs 1 -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-ed8a2a450676448fb6a627055d37a08e.xcresult "-only-testing:StockReferenceUITests/StockReferenceUITests/testInteractiveSession" test-without-building
+
+Writing result bundle at path:
+	/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-ed8a2a450676448fb6a627055d37a08e.xcresult
+
+2026-12-04 03:51:55.243216+0100 StockReferenceUITests-Runner[55207:54344268] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-04 03:51:58.052.
+Test Suite 'StockReferenceUITests.xctest' started at 2026-12-04 03:51:58.053.
+Test Suite 'StockReferenceUITests' started at 2026-12-04 03:51:58.053.
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' started.
+    t =     0.00s Start Test at 2026-12-04 03:51:58.057
+    t =     0.34s Set Up
+    t =     0.36s Open io.anytype.app.dev
+    t =     0.36s     Launch io.anytype.app.dev
+    t =     0.45s         Setting up automation session
+objc[55207]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1041d0398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104fa8310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     6.42s         Wait for io.anytype.app.dev to idle
+    t =     8.75s Wait for io.anytype.app.dev to become Running Foreground
+STOCK_REFERENCE_SESSION_READY /Users/m1/Library/Developer/CoreSimulator/Devices/E925ADC8-4E5F-498E-8DD8-6981C3BFC21C/data/Containers/Data/Application/7B3884DE-B81F-4989-BA83-583EEF76524B/Documents/StockReferenceSession-stock-ed8a2a450676448fb6a627055d37a08e
+STOCK_REFERENCE_SESSION_ACTION 000-home-resumed inspect
+    t =    32.71s Find the Application 'io.anytype.app.dev'
+    t =    32.84s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    33.05s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    33.11s Find the Application 'io.anytype.app.dev'
+    t =    33.32s Added attachment named 'stock-original-home-resumed-en-light'
+STOCK_REFERENCE_SESSION_COMPLETED 000-home-resumed
+STOCK_REFERENCE_SESSION_ACTION 001-open-space-native-point tapPoint
+    t =    40.10s Tap Application 'io.anytype.app.dev'[0.50, 0.23]
+    t =    40.10s     Wait for io.anytype.app.dev to idle
+    t =    40.10s     Find the Application 'io.anytype.app.dev'
+    t =    40.12s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    40.20s     Synthesize event
+    t =    40.20s         Find the Application 'io.anytype.app.dev'
+    t =    40.22s         Find the Application 'io.anytype.app.dev'
+    t =    40.23s         Find the Application 'io.anytype.app.dev'
+    t =    40.69s     Wait for io.anytype.app.dev to idle
+    t =    41.57s Find the Application 'io.anytype.app.dev'
+    t =    41.60s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    42.24s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    42.40s Find the Application 'io.anytype.app.dev'
+    t =    42.54s Added attachment named 'stock-original-first-space-open'
+STOCK_REFERENCE_SESSION_COMPLETED 001-open-space-native-point
+STOCK_REFERENCE_SESSION_ACTION 002-space-ready inspect
+    t =    52.89s Find the Application 'io.anytype.app.dev'
+    t =    52.93s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    53.29s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    53.36s Find the Application 'io.anytype.app.dev'
+    t =    53.50s Added attachment named 'stock-original-space-home-stable'
+STOCK_REFERENCE_SESSION_COMPLETED 002-space-ready
+STOCK_REFERENCE_SESSION_ACTION 003-create-object tapPoint
+    t =    63.90s Tap Application 'io.anytype.app.dev'[0.88, 0.93]
+    t =    64.02s     Wait for io.anytype.app.dev to idle
+    t =    64.07s     Find the Application 'io.anytype.app.dev'
+    t =    64.61s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    64.83s     Synthesize event
+    t =    64.85s         Find the Application 'io.anytype.app.dev'
+    t =    64.88s         Find the Application 'io.anytype.app.dev'
+    t =    64.94s         Find the Application 'io.anytype.app.dev'
+    t =    65.38s     Wait for io.anytype.app.dev to idle
+    t =    68.06s Find the Application 'io.anytype.app.dev'
+    t =    68.14s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    68.57s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    68.66s Find the Application 'io.anytype.app.dev'
+    t =    68.87s Added attachment named 'stock-original-object-create'
+STOCK_REFERENCE_SESSION_COMPLETED 003-create-object
+STOCK_REFERENCE_SESSION_ACTION 004-create-page tapPoint
+    t =    75.33s Tap Application 'io.anytype.app.dev'[0.63, 0.76]
+    t =    75.33s     Wait for io.anytype.app.dev to idle
+    t =    75.34s     Find the Application 'io.anytype.app.dev'
+    t =    75.39s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    75.44s     Synthesize event
+    t =    75.44s         Find the Application 'io.anytype.app.dev'
+    t =    75.47s         Find the Application 'io.anytype.app.dev'
+    t =    75.51s         Find the Application 'io.anytype.app.dev'
+    t =    75.82s     Wait for io.anytype.app.dev to idle
+    t =    77.21s Find the Application 'io.anytype.app.dev'
+    t =    77.26s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    77.66s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    77.74s Find the Application 'io.anytype.app.dev'
+    t =    77.89s Added attachment named 'stock-original-page-new'
+STOCK_REFERENCE_SESSION_COMPLETED 004-create-page
+STOCK_REFERENCE_SESSION_ACTION 005-type-title typeFocused
+    t =    91.80s Type 'Pinkha Native Refe...' into Application 'io.anytype.app.dev'
+    t =    91.80s     Wait for io.anytype.app.dev to idle
+    t =    91.80s     Find the Application 'io.anytype.app.dev'
+    t =    91.83s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    91.86s     Synthesize event
+    t =    91.86s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    92.49s     Wait for io.anytype.app.dev to idle
+    t =    92.50s Find the Application 'io.anytype.app.dev'
+    t =    92.52s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    92.78s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    92.83s Find the Application 'io.anytype.app.dev'
+    t =    92.95s Added attachment named 'stock-original-editor-title'
+STOCK_REFERENCE_SESSION_COMPLETED 005-type-title
+STOCK_REFERENCE_SESSION_ACTION 006-title-return typeFocused
+    t =    98.88s Type '
+' into Application 'io.anytype.app.dev'
+    t =    98.89s     Wait for io.anytype.app.dev to idle
+    t =    98.89s     Find the Application 'io.anytype.app.dev'
+    t =    98.91s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    98.95s     Synthesize event
+    t =    98.95s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    99.20s     Wait for io.anytype.app.dev to idle
+    t =    99.63s Find the Application 'io.anytype.app.dev'
+    t =    99.66s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =    99.94s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   100.00s Find the Application 'io.anytype.app.dev'
+    t =   100.12s Added attachment named 'stock-original-title-return'
+STOCK_REFERENCE_SESSION_COMPLETED 006-title-return
+STOCK_REFERENCE_SESSION_ACTION 007-type-hebrew typeFocused
+    t =   106.64s Type 'שָׁלוֹם עולם 👩🏽‍💻...' into Application 'io.anytype.app.dev'
+    t =   106.64s     Wait for io.anytype.app.dev to idle
+    t =   106.65s     Find the Application 'io.anytype.app.dev'
+    t =   106.67s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   106.71s     Synthesize event
+    t =   106.71s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   107.37s     Wait for io.anytype.app.dev to idle
+    t =   107.37s Find the Application 'io.anytype.app.dev'
+    t =   107.40s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   107.68s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   107.74s Find the Application 'io.anytype.app.dev'
+    t =   107.86s Added attachment named 'stock-original-hebrew-pointed-emoji'
+STOCK_REFERENCE_SESSION_COMPLETED 007-type-hebrew
+STOCK_REFERENCE_SESSION_ACTION 008-hebrew-return typeFocused
+    t =   138.18s Type '
+' into Application 'io.anytype.app.dev'
+    t =   138.19s     Wait for io.anytype.app.dev to idle
+    t =   138.19s     Find the Application 'io.anytype.app.dev'
+    t =   138.40s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   138.57s     Synthesize event
+    t =   138.57s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   138.83s     Wait for io.anytype.app.dev to idle
+    t =   138.96s Find the Application 'io.anytype.app.dev'
+    t =   138.99s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   139.59s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   139.67s Find the Application 'io.anytype.app.dev'
+    t =   139.82s Added attachment named 'stock-original-hebrew-return'
+STOCK_REFERENCE_SESSION_COMPLETED 008-hebrew-return
+STOCK_REFERENCE_SESSION_ACTION 009-type-english typeFocused
+    t =   147.84s Type 'English block 123 ...' into Application 'io.anytype.app.dev'
+    t =   147.84s     Wait for io.anytype.app.dev to idle
+    t =   147.84s     Find the Application 'io.anytype.app.dev'
+    t =   147.90s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   147.93s     Synthesize event
+    t =   147.93s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   148.74s     Wait for io.anytype.app.dev to idle
+    t =   148.74s Find the Application 'io.anytype.app.dev'
+    t =   148.77s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   149.10s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   149.16s Find the Application 'io.anytype.app.dev'
+    t =   149.29s Added attachment named 'stock-original-english-second-block'
+STOCK_REFERENCE_SESSION_COMPLETED 009-type-english
+STOCK_REFERENCE_SESSION_ACTION 010-original-block-actions tapPoint
+    t =   165.89s Tap Application 'io.anytype.app.dev'[0.36, 0.97]
+    t =   165.89s     Wait for io.anytype.app.dev to idle
+    t =   165.89s     Find the Application 'io.anytype.app.dev'
+    t =   165.95s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   165.99s     Synthesize event
+    t =   165.99s         Find the Application 'io.anytype.app.dev'
+    t =   166.02s         Find the Application 'io.anytype.app.dev'
+    t =   166.05s         Find the Application 'io.anytype.app.dev'
+    t =   166.37s     Wait for io.anytype.app.dev to idle
+    t =   166.37s Find the Application 'io.anytype.app.dev'
+    t =   166.40s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   166.71s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   166.78s Find the Application 'io.anytype.app.dev'
+    t =   166.92s Added attachment named 'stock-original-block-actions'
+STOCK_REFERENCE_SESSION_COMPLETED 010-original-block-actions
+STOCK_REFERENCE_SESSION_ACTION 011-open-block-menu tapPoint
+    t =   175.72s Tap Application 'io.anytype.app.dev'[0.36, 0.60]
+    t =   175.72s     Wait for io.anytype.app.dev to idle
+    t =   175.73s     Find the Application 'io.anytype.app.dev'
+    t =   175.77s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   175.81s     Synthesize event
+    t =   175.81s         Find the Application 'io.anytype.app.dev'
+    t =   175.84s         Find the Application 'io.anytype.app.dev'
+    t =   175.87s         Find the Application 'io.anytype.app.dev'
+    t =   176.18s     Wait for io.anytype.app.dev to idle
+    t =   176.44s Find the Application 'io.anytype.app.dev'
+    t =   176.54s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   176.93s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   176.99s Find the Application 'io.anytype.app.dev'
+    t =   177.10s Added attachment named 'stock-original-block-menu'
+STOCK_REFERENCE_SESSION_COMPLETED 011-open-block-menu
+STOCK_REFERENCE_SESSION_ACTION 012-select-native-blocks tapPoint
+    t =   185.69s Tap Application 'io.anytype.app.dev'[0.15, 0.10]
+    t =   185.73s     Wait for io.anytype.app.dev to idle
+    t =   185.74s     Find the Application 'io.anytype.app.dev'
+    t =   185.92s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   185.98s     Synthesize event
+    t =   185.99s         Find the Application 'io.anytype.app.dev'
+    t =   186.01s         Find the Application 'io.anytype.app.dev'
+    t =   186.03s         Find the Application 'io.anytype.app.dev'
+    t =   186.35s     Wait for io.anytype.app.dev to idle
+    t =   187.26s Find the Application 'io.anytype.app.dev'
+    t =   187.33s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   187.56s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   187.62s Find the Application 'io.anytype.app.dev'
+    t =   187.84s Added attachment named 'stock-original-native-block-selection'
+STOCK_REFERENCE_SESSION_COMPLETED 012-select-native-blocks
+STOCK_REFERENCE_SESSION_ACTION 013-copy-native-blocks tapPoint
+    t =   195.71s Tap Application 'io.anytype.app.dev'[0.49, 0.88]
+    t =   195.71s     Wait for io.anytype.app.dev to idle
+    t =   195.71s     Find the Application 'io.anytype.app.dev'
+    t =   195.74s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   195.77s     Synthesize event
+    t =   195.77s         Find the Application 'io.anytype.app.dev'
+    t =   195.79s         Find the Application 'io.anytype.app.dev'
+    t =   195.81s         Find the Application 'io.anytype.app.dev'
+    t =   196.12s     Wait for io.anytype.app.dev to idle
+    t =   196.85s Find the Application 'io.anytype.app.dev'
+    t =   196.89s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   197.13s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   197.18s Find the Application 'io.anytype.app.dev'
+    t =   197.31s Added attachment named 'stock-original-copy-selected-blocks'
+STOCK_REFERENCE_SESSION_COMPLETED 013-copy-native-blocks
+STOCK_REFERENCE_SESSION_ACTION 014-background-return backgroundAndReturn
+    t =   240.86s Pressing Home button
+    t =   241.35s Wait for io.anytype.app.dev to become Running Background
+    t =   245.90s Open io.anytype.app.dev
+    t =   245.91s     Activate io.anytype.app.dev
+    t =   246.36s         Wait for io.anytype.app.dev to idle
+    t =   246.54s Wait for io.anytype.app.dev to become Running Foreground
+    t =   246.55s Find the Application 'io.anytype.app.dev'
+    t =   246.61s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   246.85s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   246.90s Find the Application 'io.anytype.app.dev'
+    t =   247.04s Added attachment named 'stock-original-editor-background-return'
+STOCK_REFERENCE_SESSION_COMPLETED 014-background-return
+STOCK_REFERENCE_SESSION_ACTION 015-open-original-more tapPoint
+    t =   254.59s Tap Application 'io.anytype.app.dev'[0.91, 0.10]
+    t =   254.59s     Wait for io.anytype.app.dev to idle
+    t =   254.60s     Find the Application 'io.anytype.app.dev'
+    t =   254.62s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   254.68s     Synthesize event
+    t =   254.68s         Find the Application 'io.anytype.app.dev'
+    t =   254.70s         Find the Application 'io.anytype.app.dev'
+    t =   254.73s         Find the Application 'io.anytype.app.dev'
+    t =   255.08s     Wait for io.anytype.app.dev to idle
+    t =   256.27s Find the Application 'io.anytype.app.dev'
+    t =   256.31s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   256.59s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   256.65s Find the Application 'io.anytype.app.dev'
+    t =   256.78s Added attachment named 'stock-original-object-menu'
+STOCK_REFERENCE_SESSION_COMPLETED 015-open-original-more
+STOCK_REFERENCE_SESSION_ACTION 016-open-properties tapPoint
+    t =   263.03s Tap Application 'io.anytype.app.dev'[0.48, 0.11]
+    t =   263.03s     Wait for io.anytype.app.dev to idle
+    t =   263.03s     Find the Application 'io.anytype.app.dev'
+    t =   263.06s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   263.09s     Synthesize event
+    t =   263.10s         Find the Application 'io.anytype.app.dev'
+    t =   263.12s         Find the Application 'io.anytype.app.dev'
+    t =   263.15s         Find the Application 'io.anytype.app.dev'
+    t =   263.46s     Wait for io.anytype.app.dev to idle
+    t =   264.84s Find the Application 'io.anytype.app.dev'
+    t =   264.90s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   265.17s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   265.23s Find the Application 'io.anytype.app.dev'
+    t =   265.35s Added attachment named 'stock-original-properties-sheet'
+STOCK_REFERENCE_SESSION_COMPLETED 016-open-properties
+STOCK_REFERENCE_SESSION_ACTION 017-property-settings tapPoint
+    t =   273.68s Tap Application 'io.anytype.app.dev'[0.93, 0.12]
+    t =   273.69s     Wait for io.anytype.app.dev to idle
+    t =   273.69s     Find the Application 'io.anytype.app.dev'
+    t =   273.72s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   273.75s     Synthesize event
+    t =   273.75s         Find the Application 'io.anytype.app.dev'
+    t =   273.78s         Find the Application 'io.anytype.app.dev'
+    t =   273.81s         Find the Application 'io.anytype.app.dev'
+    t =   274.12s     Wait for io.anytype.app.dev to idle
+    t =   274.49s Find the Application 'io.anytype.app.dev'
+    t =   274.56s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   274.99s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   275.08s Find the Application 'io.anytype.app.dev'
+    t =   275.22s Added attachment named 'stock-original-properties-settings'
+STOCK_REFERENCE_SESSION_COMPLETED 017-property-settings
+STOCK_REFERENCE_SESSION_ACTION 018-add-property-picker tapPoint
+    t =   282.27s Tap Application 'io.anytype.app.dev'[0.92, 0.42]
+    t =   282.27s     Wait for io.anytype.app.dev to idle
+    t =   282.28s     Find the Application 'io.anytype.app.dev'
+    t =   282.34s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   282.39s     Synthesize event
+    t =   282.40s         Find the Application 'io.anytype.app.dev'
+    t =   282.44s         Find the Application 'io.anytype.app.dev'
+    t =   282.48s         Find the Application 'io.anytype.app.dev'
+    t =   282.81s     Wait for io.anytype.app.dev to idle
+    t =   283.14s Find the Application 'io.anytype.app.dev'
+    t =   283.21s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   283.85s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   283.98s Find the Application 'io.anytype.app.dev'
+    t =   284.14s Added attachment named 'stock-original-add-property-picker'
+STOCK_REFERENCE_SESSION_COMPLETED 018-add-property-picker
+STOCK_REFERENCE_SESSION_ACTION 019-add-text-property tapPoint
+    t =   294.27s Tap Application 'io.anytype.app.dev'[0.30, 0.37]
+    t =   294.27s     Wait for io.anytype.app.dev to idle
+    t =   294.28s     Find the Application 'io.anytype.app.dev'
+    t =   294.33s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   294.40s     Synthesize event
+    t =   294.40s         Find the Application 'io.anytype.app.dev'
+    t =   294.46s         Find the Application 'io.anytype.app.dev'
+    t =   294.52s         Find the Application 'io.anytype.app.dev'
+    t =   294.86s     Wait for io.anytype.app.dev to idle
+    t =   295.62s Find the Application 'io.anytype.app.dev'
+    t =   295.69s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   296.28s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   296.41s Find the Application 'io.anytype.app.dev'
+    t =   296.59s Added attachment named 'stock-original-text-property-create'
+STOCK_REFERENCE_SESSION_COMPLETED 019-add-text-property
+STOCK_REFERENCE_SESSION_ACTION 020-name-property type
+    t =   307.04s Waiting 20.0s for TextField (Element at index 1) to exist
+    t =   308.12s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =   308.12s         Checking existence of `TextField (Element at index 1)`
+    t =   308.21s Tap TextField (Element at index 1)
+    t =   308.21s     Wait for io.anytype.app.dev to idle
+    t =   308.21s     Find the TextField (Element at index 1)
+    t =   308.28s     Check for interrupting elements affecting "Untitled" TextField
+    t =   308.35s     Synthesize event
+    t =   308.71s     Wait for io.anytype.app.dev to idle
+    t =   309.19s Type 'Reference Note' into "Untitled" TextField
+    t =   309.19s     Wait for io.anytype.app.dev to idle
+    t =   309.20s     Find the "Untitled" TextField
+    t =   309.28s     Check for interrupting elements affecting "Untitled" TextField
+    t =   309.35s     Synthesize event
+    t =   309.79s     Wait for io.anytype.app.dev to idle
+    t =   309.83s Find the Application 'io.anytype.app.dev'
+    t =   309.91s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   310.58s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   310.79s Find the Application 'io.anytype.app.dev'
+    t =   310.97s Added attachment named 'stock-original-property-name'
+STOCK_REFERENCE_SESSION_COMPLETED 020-name-property
+STOCK_REFERENCE_SESSION_ACTION 021-create-property-confirm tapPoint
+    t =   321.82s Tap Application 'io.anytype.app.dev'[0.50, 0.91]
+    t =   321.82s     Wait for io.anytype.app.dev to idle
+    t =   321.82s     Find the Application 'io.anytype.app.dev'
+    t =   321.91s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   321.98s     Synthesize event
+    t =   321.98s         Find the Application 'io.anytype.app.dev'
+    t =   322.03s         Find the Application 'io.anytype.app.dev'
+    t =   322.09s         Find the Application 'io.anytype.app.dev'
+    t =   322.44s     Wait for io.anytype.app.dev to idle
+    t =   322.44s Find the Application 'io.anytype.app.dev'
+    t =   322.51s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   323.15s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   323.29s Find the Application 'io.anytype.app.dev'
+    t =   323.46s Added attachment named 'stock-original-property-created'
+STOCK_REFERENCE_SESSION_COMPLETED 021-create-property-confirm
+STOCK_REFERENCE_SESSION_ACTION 022-create-property-visible tapPoint
+    t =   333.04s Tap Application 'io.anytype.app.dev'[0.50, 0.58]
+    t =   333.04s     Wait for io.anytype.app.dev to idle
+    t =   333.05s     Find the Application 'io.anytype.app.dev'
+    t =   333.13s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   333.20s     Synthesize event
+    t =   333.20s         Find the Application 'io.anytype.app.dev'
+    t =   333.26s         Find the Application 'io.anytype.app.dev'
+    t =   333.32s         Find the Application 'io.anytype.app.dev'
+    t =   333.66s     Wait for io.anytype.app.dev to idle
+    t =   334.64s Find the Application 'io.anytype.app.dev'
+    t =   334.70s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   335.19s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   335.29s Find the Application 'io.anytype.app.dev'
+    t =   335.43s Added attachment named 'stock-original-property-submit'
+STOCK_REFERENCE_SESSION_COMPLETED 022-create-property-visible
+STOCK_REFERENCE_SESSION_ACTION 023-close-property-settings drag
+    t =   349.57s Press Application 'io.anytype.app.dev'[0.50, 0.10] for 0.1 seconds, then drag to Application 'io.anytype.app.dev'[0.50, 0.82] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   349.57s     Wait for io.anytype.app.dev to idle
+    t =   349.58s     Find the Application 'io.anytype.app.dev'
+    t =   349.64s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   349.70s     Synthesize event
+    t =   349.70s         Find the Application 'io.anytype.app.dev'
+    t =   349.74s         Find the Application 'io.anytype.app.dev'
+    t =   349.78s         Find the Application 'io.anytype.app.dev'
+    t =   349.82s         Find the Application 'io.anytype.app.dev'
+    t =   349.86s         Find the Application 'io.anytype.app.dev'
+    t =   351.53s     Wait for io.anytype.app.dev to idle
+    t =   351.88s Find the Application 'io.anytype.app.dev'
+    t =   351.93s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   352.21s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   352.27s Find the Application 'io.anytype.app.dev'
+    t =   352.39s Added attachment named 'stock-original-property-settings-dismiss'
+STOCK_REFERENCE_SESSION_COMPLETED 023-close-property-settings
+STOCK_REFERENCE_SESSION_ACTION 024-property-value-open tapPoint
+    t =   362.56s Tap Application 'io.anytype.app.dev'[0.51, 0.28]
+    t =   362.64s     Wait for io.anytype.app.dev to idle
+    t =   362.64s     Find the Application 'io.anytype.app.dev'
+    t =   362.93s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   363.03s     Synthesize event
+    t =   363.03s         Find the Application 'io.anytype.app.dev'
+    t =   363.06s         Find the Application 'io.anytype.app.dev'
+    t =   363.09s         Find the Application 'io.anytype.app.dev'
+    t =   363.41s     Wait for io.anytype.app.dev to idle
+    t =   364.78s Find the Application 'io.anytype.app.dev'
+    t =   364.88s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   365.35s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   365.44s Find the Application 'io.anytype.app.dev'
+    t =   365.66s Added attachment named 'stock-original-property-value-edit'
+STOCK_REFERENCE_SESSION_COMPLETED 024-property-value-open
+STOCK_REFERENCE_SESSION_ACTION 025-native-paste tapPoint
+    t =   379.68s Tap Application 'io.anytype.app.dev'[0.88, 0.57]
+    t =   379.68s     Wait for io.anytype.app.dev to idle
+    t =   379.69s     Find the Application 'io.anytype.app.dev'
+    t =   379.73s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   379.78s     Synthesize event
+    t =   379.78s         Find the Application 'io.anytype.app.dev'
+    t =   379.82s         Find the Application 'io.anytype.app.dev'
+    t =   379.87s         Find the Application 'io.anytype.app.dev'
+    t =   380.19s     Wait for io.anytype.app.dev to idle
+    t =   384.21s Find the Application 'io.anytype.app.dev'
+    t =   384.28s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   384.66s Requesting snapshot of accessibility hierarchy for app with pid 55363
+    t =   384.75s Find the Application 'io.anytype.app.dev'
+    t =   384.89s Added attachment named 'stock-original-native-property-paste'
+STOCK_REFERENCE_SESSION_COMPLETED 025-native-paste
+STOCK_REFERENCE_SESSION_ACTION 026-cold-relaunch-he relaunch
+    t =   407.76s Terminate io.anytype.app.dev:55363
+    t =   408.81s Open io.anytype.app.dev
+    t =   408.81s     Launch io.anytype.app.dev
+    t =   408.87s         Setting up automation session
+    t =   412.37s         Wait for io.anytype.app.dev to idle
+    t =   414.82s Wait for io.anytype.app.dev to become Running Foreground
+    t =   414.82s Find the Application 'io.anytype.app.dev'
+    t =   414.88s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   415.57s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   415.62s Find the Application 'io.anytype.app.dev'
+    t =   415.73s Added attachment named 'stock-original-reopen-he-request'
+STOCK_REFERENCE_SESSION_COMPLETED 026-cold-relaunch-he
+STOCK_REFERENCE_SESSION_ACTION 027-reopen-search tapPoint
+    t =   431.55s Tap Application 'io.anytype.app.dev'[0.43, 0.93]
+    t =   431.58s     Wait for io.anytype.app.dev to idle
+    t =   431.59s     Find the Application 'io.anytype.app.dev'
+    t =   431.78s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   431.89s     Synthesize event
+    t =   431.89s         Find the Application 'io.anytype.app.dev'
+    t =   431.90s         Find the Application 'io.anytype.app.dev'
+    t =   431.92s         Find the Application 'io.anytype.app.dev'
+    t =   432.27s     Wait for io.anytype.app.dev to idle
+    t =   435.10s Find the Application 'io.anytype.app.dev'
+    t =   435.23s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   435.81s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   435.92s Find the Application 'io.anytype.app.dev'
+    t =   436.10s Added attachment named 'stock-original-find-saved-page'
+STOCK_REFERENCE_SESSION_COMPLETED 027-reopen-search
+STOCK_REFERENCE_SESSION_ACTION 028-search-saved-title typeFocused
+    t =   451.62s Type 'Pinkha Native Refe...' into Application 'io.anytype.app.dev'
+    t =   451.62s     Wait for io.anytype.app.dev to idle
+    t =   451.62s     Find the Application 'io.anytype.app.dev'
+    t =   451.69s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   451.75s     Synthesize event
+    t =   451.75s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   452.39s     Wait for io.anytype.app.dev to idle
+    t =   452.39s Find the Application 'io.anytype.app.dev'
+    t =   452.44s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   452.90s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   452.99s Find the Application 'io.anytype.app.dev'
+    t =   453.12s Added attachment named 'stock-original-search-saved-page'
+STOCK_REFERENCE_SESSION_COMPLETED 028-search-saved-title
+STOCK_REFERENCE_SESSION_ACTION 029-open-saved-page tapPoint
+    t =   461.72s Tap Application 'io.anytype.app.dev'[0.50, 0.17]
+    t =   461.72s     Wait for io.anytype.app.dev to idle
+    t =   461.73s     Find the Application 'io.anytype.app.dev'
+    t =   461.78s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   461.82s     Synthesize event
+    t =   461.82s         Find the Application 'io.anytype.app.dev'
+    t =   461.85s         Find the Application 'io.anytype.app.dev'
+    t =   461.88s         Find the Application 'io.anytype.app.dev'
+    t =   462.20s     Wait for io.anytype.app.dev to idle
+    t =   463.38s Find the Application 'io.anytype.app.dev'
+    t =   463.65s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   464.10s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   464.16s Find the Application 'io.anytype.app.dev'
+    t =   464.29s Added attachment named 'stock-original-page-cold-reopened'
+STOCK_REFERENCE_SESSION_COMPLETED 029-open-saved-page
+STOCK_REFERENCE_SESSION_ACTION 030-back-from-search-result tapPoint
+    t =   481.96s Tap Application 'io.anytype.app.dev'[0.09, 0.10]
+    t =   481.96s     Wait for io.anytype.app.dev to idle
+    t =   481.96s     Find the Application 'io.anytype.app.dev'
+    t =   482.00s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   482.71s     Synthesize event
+    t =   482.77s         Find the Application 'io.anytype.app.dev'
+    t =   483.08s         Find the Application 'io.anytype.app.dev'
+    t =   483.13s         Find the Application 'io.anytype.app.dev'
+    t =   483.61s     Wait for io.anytype.app.dev to idle
+    t =   485.88s Find the Application 'io.anytype.app.dev'
+    t =   486.01s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   486.55s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   486.60s Find the Application 'io.anytype.app.dev'
+    t =   486.78s Added attachment named 'stock-original-search-result-back'
+STOCK_REFERENCE_SESSION_COMPLETED 030-back-from-search-result
+STOCK_REFERENCE_SESSION_ACTION 031-open-exact-saved-page tap
+    t =   499.25s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   500.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   500.34s         Checking existence of `Button (Element at index 0)`
+    t =   500.39s Find the Button (Element at index 0)
+    t =   500.46s Tap "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =   500.46s     Wait for io.anytype.app.dev to idle
+    t =   500.46s     Find the "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =   500.49s     Check for interrupting elements affecting "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =   500.54s     Synthesize event
+    t =   500.83s     Wait for io.anytype.app.dev to idle
+    t =   501.23s Find the Application 'io.anytype.app.dev'
+    t =   501.26s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   501.47s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   501.51s Find the Application 'io.anytype.app.dev'
+    t =   501.63s Added attachment named 'stock-original-exact-page-reopened'
+STOCK_REFERENCE_SESSION_COMPLETED 031-open-exact-saved-page
+STOCK_REFERENCE_SESSION_ACTION 032-editor-dark-reopened inspect
+    t =   521.89s Find the Application 'io.anytype.app.dev'
+    t =   521.91s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   522.10s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   522.14s Find the Application 'io.anytype.app.dev'
+    t =   522.27s Added attachment named 'stock-original-editor-dark-he-request'
+STOCK_REFERENCE_SESSION_COMPLETED 032-editor-dark-reopened
+STOCK_REFERENCE_SESSION_ACTION 033-focus-hebrew-block tap
+    t =   573.69s Waiting 20.0s for TextView (Element at index 1) to exist
+    t =   574.77s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (Element at index 1)`
+    t =   574.77s         Checking existence of `TextView (Element at index 1)`
+    t =   574.83s Find the TextView (Element at index 1)
+    t =   574.91s Tap "שָׁלולם 👩🏽‍💻 — בדיקת עברית" TextView
+    t =   574.91s     Wait for io.anytype.app.dev to idle
+    t =   574.91s     Find the "שָׁלולם 👩🏽‍💻 — בדיקת עברית" TextView
+    t =   574.93s     Check for interrupting elements affecting "שָׁלולם 👩🏽‍💻 — בדיקת עברית" TextView
+    t =   574.96s     Synthesize event
+    t =   575.25s     Wait for io.anytype.app.dev to idle
+    t =   575.69s Find the Application 'io.anytype.app.dev'
+    t =   575.72s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   576.06s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   576.14s Find the Application 'io.anytype.app.dev'
+    t =   576.27s Added attachment named 'stock-original-hebrew-focus-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 033-focus-hebrew-block
+STOCK_REFERENCE_SESSION_ACTION 034-open-original-style tap
+    t =   584.84s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   585.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   585.92s         Checking existence of `Button (Element at index 0)`
+    t =   585.96s Find the Button (Element at index 0)
+    t =   586.01s Tap "Style" Button
+    t =   586.01s     Wait for io.anytype.app.dev to idle
+    t =   586.01s     Find the "Style" Button
+    t =   586.05s     Check for interrupting elements affecting "Style" Button
+    t =   586.08s     Synthesize event
+    t =   586.37s     Wait for io.anytype.app.dev to idle
+    t =   586.48s Find the Application 'io.anytype.app.dev'
+    t =   586.54s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   586.94s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   587.00s Find the Application 'io.anytype.app.dev'
+    t =   587.13s Added attachment named 'stock-original-style-menu-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 034-open-original-style
+STOCK_REFERENCE_SESSION_ACTION 035-hebrew-bulleted-list tapPoint
+    t =   614.23s Tap Application 'io.anytype.app.dev'[0.39, 0.82]
+    t =   614.31s     Wait for io.anytype.app.dev to idle
+    t =   614.34s     Find the Application 'io.anytype.app.dev'
+    t =   614.64s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   614.82s     Synthesize event
+    t =   614.82s         Find the Application 'io.anytype.app.dev'
+    t =   614.85s         Find the Application 'io.anytype.app.dev'
+    t =   614.89s         Find the Application 'io.anytype.app.dev'
+    t =   615.26s     Wait for io.anytype.app.dev to idle
+    t =   616.14s Find the Application 'io.anytype.app.dev'
+    t =   616.22s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   616.65s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   616.74s Find the Application 'io.anytype.app.dev'
+    t =   616.92s Added attachment named 'stock-original-hebrew-bullet-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 035-hebrew-bulleted-list
+STOCK_REFERENCE_SESSION_ACTION 036-dismiss-style drag
+    t =   645.57s Press Application 'io.anytype.app.dev'[0.50, 0.70] for 0.1 seconds, then drag to Application 'io.anytype.app.dev'[0.50, 0.95] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   645.58s     Wait for io.anytype.app.dev to idle
+    t =   645.58s     Find the Application 'io.anytype.app.dev'
+    t =   645.64s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   645.68s     Synthesize event
+    t =   645.69s         Find the Application 'io.anytype.app.dev'
+    t =   645.72s         Find the Application 'io.anytype.app.dev'
+    t =   645.75s         Find the Application 'io.anytype.app.dev'
+    t =   645.78s         Find the Application 'io.anytype.app.dev'
+    t =   645.82s         Find the Application 'io.anytype.app.dev'
+    t =   646.67s     Wait for io.anytype.app.dev to idle
+    t =   646.68s Find the Application 'io.anytype.app.dev'
+    t =   646.72s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   647.44s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   647.53s Find the Application 'io.anytype.app.dev'
+    t =   647.68s Added attachment named 'stock-original-bullet-edit-ready'
+STOCK_REFERENCE_SESSION_COMPLETED 036-dismiss-style
+STOCK_REFERENCE_SESSION_ACTION 037-bullet-return typeFocused
+    t =   666.43s Type '
+' into Application 'io.anytype.app.dev'
+    t =   666.47s     Wait for io.anytype.app.dev to idle
+    t =   666.48s     Find the Application 'io.anytype.app.dev'
+    t =   666.67s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   666.78s     Synthesize event
+    t =   666.79s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   667.10s     Wait for io.anytype.app.dev to idle
+    t =   667.77s Find the Application 'io.anytype.app.dev'
+    t =   667.81s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   668.25s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   668.34s Find the Application 'io.anytype.app.dev'
+    t =   668.49s Added attachment named 'stock-original-bullet-return'
+STOCK_REFERENCE_SESSION_COMPLETED 037-bullet-return
+STOCK_REFERENCE_SESSION_ACTION 038-empty-bullet-backspace typeFocused
+    t =   677.86s Type '' into Application 'io.anytype.app.dev'
+    t =   677.86s     Wait for io.anytype.app.dev to idle
+    t =   677.86s     Find the Application 'io.anytype.app.dev'
+    t =   677.91s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   677.95s     Synthesize event
+    t =   677.96s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   678.21s     Wait for io.anytype.app.dev to idle
+    t =   678.45s Find the Application 'io.anytype.app.dev'
+    t =   678.50s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   678.91s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   679.00s Find the Application 'io.anytype.app.dev'
+    t =   679.15s Added attachment named 'stock-original-empty-bullet-backspace'
+STOCK_REFERENCE_SESSION_COMPLETED 038-empty-bullet-backspace
+STOCK_REFERENCE_SESSION_ACTION 039-empty-block-merge typeFocused
+    t =   687.42s Type '' into Application 'io.anytype.app.dev'
+    t =   687.43s     Wait for io.anytype.app.dev to idle
+    t =   687.43s     Find the Application 'io.anytype.app.dev'
+    t =   687.49s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   687.54s     Synthesize event
+    t =   687.54s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   687.80s     Wait for io.anytype.app.dev to idle
+    t =   688.05s Find the Application 'io.anytype.app.dev'
+    t =   688.10s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   688.48s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   688.56s Find the Application 'io.anytype.app.dev'
+    t =   688.70s Added attachment named 'stock-original-empty-block-merge'
+STOCK_REFERENCE_SESSION_COMPLETED 039-empty-block-merge
+STOCK_REFERENCE_SESSION_ACTION 040-open-undo tap
+    t =   705.54s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   706.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   706.60s         Checking existence of `Button (Element at index 0)`
+    t =   706.67s Find the Button (Element at index 0)
+    t =   706.72s Tap "UndoRedo" Button
+    t =   706.72s     Wait for io.anytype.app.dev to idle
+    t =   706.72s     Find the "UndoRedo" Button
+    t =   706.77s     Check for interrupting elements affecting "UndoRedo" Button
+    t =   706.81s     Synthesize event
+    t =   707.11s     Wait for io.anytype.app.dev to idle
+    t =   707.20s Find the Application 'io.anytype.app.dev'
+    t =   707.24s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   707.68s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   707.74s Find the Application 'io.anytype.app.dev'
+    t =   707.87s Added attachment named 'stock-original-undo-redo-controls'
+STOCK_REFERENCE_SESSION_COMPLETED 040-open-undo
+STOCK_REFERENCE_SESSION_ACTION 041-native-undo tap
+    t =   715.15s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   716.23s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   716.23s         Checking existence of `Button (Element at index 0)`
+    t =   716.26s Find the Button (Element at index 0)
+    t =   716.31s Tap "Undo" Button
+    t =   716.31s     Wait for io.anytype.app.dev to idle
+    t =   716.31s     Find the "Undo" Button
+    t =   716.34s     Check for interrupting elements affecting "Undo" Button
+    t =   716.37s     Synthesize event
+    t =   716.67s     Wait for io.anytype.app.dev to idle
+    t =   716.91s Find the Application 'io.anytype.app.dev'
+    t =   716.94s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   717.26s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   717.33s Find the Application 'io.anytype.app.dev'
+    t =   717.46s Added attachment named 'stock-original-native-undo-result'
+STOCK_REFERENCE_SESSION_COMPLETED 041-native-undo
+STOCK_REFERENCE_SESSION_ACTION 042-native-redo tap
+    t =   724.27s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   725.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   725.38s         Checking existence of `Button (Element at index 0)`
+    t =   725.62s Find the Button (Element at index 0)
+    t =   725.73s Tap "Redo" Button
+    t =   725.73s     Wait for io.anytype.app.dev to idle
+    t =   725.74s     Find the "Redo" Button
+    t =   725.77s     Check for interrupting elements affecting "Redo" Button
+    t =   725.94s     Synthesize event
+    t =   726.24s     Wait for io.anytype.app.dev to idle
+    t =   726.24s Find the Application 'io.anytype.app.dev'
+    t =   726.32s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   726.67s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   726.74s Find the Application 'io.anytype.app.dev'
+    t =   727.02s Added attachment named 'stock-original-native-redo-result'
+STOCK_REFERENCE_SESSION_COMPLETED 042-native-redo
+STOCK_REFERENCE_SESSION_ACTION 043-close-undo-popup tapPoint
+    t =   738.01s Tap Application 'io.anytype.app.dev'[0.50, 0.50]
+    t =   738.01s     Wait for io.anytype.app.dev to idle
+    t =   738.02s     Find the Application 'io.anytype.app.dev'
+    t =   738.06s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   738.10s     Synthesize event
+    t =   738.10s         Find the Application 'io.anytype.app.dev'
+    t =   738.13s         Find the Application 'io.anytype.app.dev'
+    t =   738.15s         Find the Application 'io.anytype.app.dev'
+    t =   738.46s     Wait for io.anytype.app.dev to idle
+    t =   738.94s Find the Application 'io.anytype.app.dev'
+    t =   738.99s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   739.43s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   739.55s Find the Application 'io.anytype.app.dev'
+    t =   739.70s Added attachment named 'stock-original-redo-settled'
+STOCK_REFERENCE_SESSION_COMPLETED 043-close-undo-popup
+STOCK_REFERENCE_SESSION_ACTION 044-property-input-diagnostic-menu tap
+    t =   748.09s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   749.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   749.16s         Checking existence of `Button (Element at index 0)`
+    t =   749.23s Find the Button (Element at index 0)
+    t =   749.32s Tap "x24/More" Button
+    t =   749.32s     Wait for io.anytype.app.dev to idle
+    t =   749.33s     Find the "x24/More" Button
+    t =   749.37s     Check for interrupting elements affecting "x24/More" Button
+    t =   749.41s     Synthesize event
+    t =   749.71s     Wait for io.anytype.app.dev to idle
+    t =   750.00s Find the Application 'io.anytype.app.dev'
+    t =   750.12s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   750.56s Requesting snapshot of accessibility hierarchy for app with pid 57916
+STOCK_REFERENCE_SESSION_COMPLETED 044-property-input-diagnostic-menu
+STOCK_REFERENCE_SESSION_ACTION 045-open-properties-menu-settled tap
+    t =   763.12s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   764.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   764.20s         Checking existence of `Button (Element at index 0)`
+    t =   764.25s Find the Button (Element at index 0)
+    t =   764.30s Tap "x24/More" Button
+    t =   764.30s     Wait for io.anytype.app.dev to idle
+    t =   764.31s     Find the "x24/More" Button
+    t =   764.34s     Check for interrupting elements affecting "x24/More" Button
+    t =   764.38s     Synthesize event
+    t =   764.70s     Wait for io.anytype.app.dev to idle
+    t =   766.67s Find the Application 'io.anytype.app.dev'
+    t =   766.72s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   767.04s Requesting snapshot of accessibility hierarchy for app with pid 57916
+STOCK_REFERENCE_SESSION_COMPLETED 045-open-properties-menu-settled
+STOCK_REFERENCE_SESSION_ACTION 046-open-saved-properties tap
+    t =   775.16s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   776.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   776.24s         Checking existence of `Button (Element at index 0)`
+    t =   776.30s Find the Button (Element at index 0)
+    t =   776.36s Tap "Properties" Button
+    t =   776.36s     Wait for io.anytype.app.dev to idle
+    t =   776.36s     Find the "Properties" Button
+    t =   776.39s     Check for interrupting elements affecting "Properties" Button
+    t =   776.42s     Synthesize event
+    t =   776.72s     Wait for io.anytype.app.dev to idle
+    t =   778.08s Find the Application 'io.anytype.app.dev'
+    t =   778.14s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   778.42s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   778.48s Find the Application 'io.anytype.app.dev'
+    t =   778.61s Added attachment named 'stock-original-properties-cold-reopened'
+STOCK_REFERENCE_SESSION_COMPLETED 046-open-saved-properties
+STOCK_REFERENCE_SESSION_ACTION 047-open-property-diagnostic-field tapPoint
+    t =   799.94s Tap Application 'io.anytype.app.dev'[0.64, 0.28]
+    t =   800.05s     Wait for io.anytype.app.dev to idle
+    t =   800.07s     Find the Application 'io.anytype.app.dev'
+    t =   800.44s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   800.61s     Synthesize event
+    t =   800.61s         Find the Application 'io.anytype.app.dev'
+    t =   800.64s         Find the Application 'io.anytype.app.dev'
+    t =   800.67s         Find the Application 'io.anytype.app.dev'
+    t =   801.03s     Wait for io.anytype.app.dev to idle
+    t =   802.15s Find the Application 'io.anytype.app.dev'
+    t =   802.22s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   802.68s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   802.77s Find the Application 'io.anytype.app.dev'
+    t =   802.96s Added attachment named 'stock-original-property-diagnostic-before'
+STOCK_REFERENCE_SESSION_COMPLETED 047-open-property-diagnostic-field
+STOCK_REFERENCE_SESSION_ACTION 048-clear-qa-property tap
+    t =   822.65s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   823.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   823.73s         Checking existence of `Button (Element at index 0)`
+    t =   823.83s Find the Button (Element at index 0)
+    t =   823.89s Tap "Clear" Button
+    t =   823.89s     Wait for io.anytype.app.dev to idle
+    t =   823.89s     Find the "Clear" Button
+    t =   823.94s     Check for interrupting elements affecting "Clear" Button
+    t =   823.98s     Synthesize event
+    t =   824.27s     Wait for io.anytype.app.dev to idle
+    t =   824.99s Find the Application 'io.anytype.app.dev'
+    t =   825.04s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   825.43s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   825.51s Find the Application 'io.anytype.app.dev'
+    t =   825.66s Added attachment named 'stock-original-property-input-empty'
+STOCK_REFERENCE_SESSION_COMPLETED 048-clear-qa-property
+STOCK_REFERENCE_SESSION_ACTION 049-same-input-property typeFocused
+    t =   834.92s Type 'שָׁלוֹם עולם 👩🏽‍💻...' into Application 'io.anytype.app.dev'
+    t =   834.92s     Wait for io.anytype.app.dev to idle
+    t =   834.93s     Find the Application 'io.anytype.app.dev'
+    t =   834.99s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   835.04s     Synthesize event
+    t =   835.04s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   835.70s     Wait for io.anytype.app.dev to idle
+    t =   835.70s Find the Application 'io.anytype.app.dev'
+    t =   835.75s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   836.13s Requesting snapshot of accessibility hierarchy for app with pid 57916
+    t =   836.22s Find the Application 'io.anytype.app.dev'
+    t =   836.36s Added attachment named 'stock-original-same-hebrew-property-input'
+STOCK_REFERENCE_SESSION_COMPLETED 049-same-input-property
+STOCK_REFERENCE_SESSION_ACTION 050-control-relaunch-en relaunch
+    t =   877.10s Terminate io.anytype.app.dev:57916
+    t =   878.18s Open io.anytype.app.dev
+    t =   878.18s     Launch io.anytype.app.dev
+    t =   878.89s         Setting up automation session
+    t =   883.43s         Wait for io.anytype.app.dev to idle
+    t =   886.15s Wait for io.anytype.app.dev to become Running Foreground
+    t =   886.15s Find the Application 'io.anytype.app.dev'
+    t =   886.20s Requesting snapshot of accessibility hierarchy for app with pid 60739
+    t =   887.01s Requesting snapshot of accessibility hierarchy for app with pid 60739
+STOCK_REFERENCE_SESSION_COMPLETED 050-control-relaunch-en
+STOCK_REFERENCE_SESSION_ACTION 051-control-search tap
+    t =   903.74s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   905.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   905.03s         Checking existence of `Button (Element at index 0)`
+    t =   905.45s Find the Button (Element at index 0)
+/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/control/UIAutomationSession/StockReferenceUITests.swift:201: error: -[StockReferenceUITests.StockReferenceUITests testInteractiveSession] : XCTAssertTrue failed
+    t =   906.15s Tear Down
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' failed (906.411 seconds).
+2026-12-04 04:07:04.468158+0100 StockReferenceUITests-Runner[55207:54344268] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-04 04:07:04.473531+0100 StockReferenceUITests-Runner[55207:54395178] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-04 04:07:07.054231+0100 StockReferenceUITests-Runner[60960:54399223] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-04 04:07:09.967.
+Test Suite 'StockReferenceUITests.xctest' started at 2026-12-04 04:07:09.969.
+Test Suite 'StockReferenceUITests.xctest' passed at 2026-12-04 04:07:09.969.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 04:07:09.972.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+2026-12-04 04:07:28.564 xcodebuild[54948:54342034] [MT] IDETestOperationsObserverDebug: 963.272 elapsed -- Testing started completed.
+2026-12-04 04:07:28.564 xcodebuild[54948:54342034] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 04:07:28.564 xcodebuild[54948:54342034] [MT] IDETestOperationsObserverDebug: 963.272 sec, +963.272 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-ed8a2a450676448fb6a627055d37a08e.xcresult
+
+Failing tests:
+	StockReferenceUITests.testInteractiveSession()
+
+** TEST EXECUTE FAILED **
+
+Testing started

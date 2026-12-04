@@ -1,0 +1,76 @@
+{
+  "recordedUTC": "2026-12-04T03:20:49.044240+00:00",
+  "scope": "Closed stock iPhone reference; only own evidence and simulator",
+  "session": {
+    "session": "stock-73022498806b4b099459b0fec9482a02",
+    "startedUTC": "2026-12-04T03:11:24.918429+00:00",
+    "source": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "device": "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+    "controllerPID": 62469,
+    "status": "TERMINAL",
+    "command": [
+      "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "-xctestrun",
+      "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/UIAutomationSessionDerivedData/Build/Products/stock-73022498806b4b099459b0fec9482a02.xctestrun",
+      "-destination",
+      "platform=iOS Simulator,id=E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+      "-destination-timeout",
+      "90",
+      "-jobs",
+      "1",
+      "-parallel-testing-enabled",
+      "NO",
+      "-resultBundlePath",
+      "/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-73022498806b4b099459b0fec9482a02.xcresult",
+      "-only-testing:StockReferenceUITests/StockReferenceUITests/testInteractiveSession",
+      "test-without-building"
+    ],
+    "testSourceSHA256": "08c06c9105be1941d54eae7edf96c7c5feeeeed52a1423ad9f4e78da501efed7",
+    "descriptorSHA256": "f6b0db31dbf067a5ba169978faafdf22a824ab3158115402dd265d10ae30c136",
+    "scope": "Continuous public XCUI interaction with unchanged installed stock App; only runner Documents command/results files are writable by host",
+    "xcodebuildPID": 62471,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-04T03:18:08.975348+00:00",
+    "logSHA256": "2f27fae80daac443e489156f245299329d77fa7119c4dc1d896ec61b8339c2b2"
+  },
+  "freeBytesBefore": 28196872192,
+  "sourceHead": {
+    "exitCode": 0,
+    "stdout": "7f4faf14b1d14274564a182c223d408527ce028f\n",
+    "stderr": ""
+  },
+  "trackedStatus": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "processCount": 2684,
+  "activeBuildProcesses": [
+    "64194 63101 Fri Dec  4 04:14:13 2026     /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-sdk-native-inactive-policy-20261203/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c0c23854-ipad-he-triplet-first-events-v15.xctestrun -destination platform=iOS Simulator,id=17C92147-484E-4831-9B55-31B3DB5E2C50 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-sdk-native-inactive-policy-20261203/native-ui-c0c23854-ipad-he-triplet-first-events-v15/ipad-he/result.xcresult -only-testing:LorvexMobileUITests/TaskWorkspaceIntegrationTests/testVisualTaskCompletionSurvivesRelaunch test-without-building"
+  ],
+  "iPadAdmission": "NOT_RUN_ACTIVE_PEER_QUEUE",
+  "priorSealGate": "The first packing attempt preserved native R3 inputs/results, then refused at the active-build preflight before shutdown or packaging; the observed active job belongs to Lorvex on another device.",
+  "ownedDeviceBefore": {
+    "UDID": "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+    "name": "PINKHA-FINAL02-Stock-iPhone-7f4faf14",
+    "state": 1,
+    "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"
+  },
+  "ownedShutdown": {
+    "command": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "shutdown",
+      "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C"
+    ],
+    "exitCode": 149,
+    "stdout": "",
+    "stderr": "An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):\nUnable to shutdown device in current state: Shutdown\n"
+  },
+  "ownedDeviceAfter": {
+    "UDID": "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+    "name": "PINKHA-FINAL02-Stock-iPhone-7f4faf14",
+    "state": 1
+  },
+  "freeBytesAfter": 28196835328
+}
