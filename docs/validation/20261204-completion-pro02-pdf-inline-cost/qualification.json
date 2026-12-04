@@ -28,10 +28,25 @@
     "SDK",
     "foreign source/cache/processes"
   ],
+  "fixtureSuccessor": {
+    "delta": "Each actual page must end in its exact 1-based original footer and have body content; every preceding token remains compared with all source tokens, without arbitrary filtering. Full raw signatures unchanged.",
+    "patchSHA256": "83b09bf42a05cd2c6778a09a51811a891954ef74ecc3a8f8b800020e666d2cfd",
+    "peerReview": "original_ui exact full source review plus independently bound footer-only delta CLEAR; no native run."
+  },
   "methods": [
     "testMarkedParagraphCostRetainsEverySourceTokenAndOutputSignature",
     "testOverlappingStylesFirstLinkMaskAndNativeFootnotesRemainExact"
   ],
+  "nativeAdmission": {
+    "classification": "Exact basename of the full final comm field; 17 original compiler/build/test wrappers; fail closed on timeout, nonzero or malformed rows; retain raw output.",
+    "compilerLaunched": false,
+    "historicalFiveNameReceiptsUnchanged": true,
+    "ps": [
+      "ps",
+      "-axo",
+      "pid=,comm="
+    ]
+  },
   "nativeStaging": {
     "atUTC": "2026-12-04T22:14:42.055696+00:00",
     "captureScope": "Original qualified component graph, original unchanged package/upstream/adapter; 35 product inputs mapped exactly to f1dd; 95 total with the new test. Existing test classes unselected. No full App claim.",
@@ -48,6 +63,20 @@
     "sourceBindingSHA256": "0eca47123598328ecbcd38d630aa22e0c2d88d588346a37045accd3fa2aeed34",
     "state": "STAGED_ONLY_NATIVE_NOT_RUN"
   },
+  "nativeStagingSuccessor": {
+    "atUTC": "2026-12-04T22:19:39.040820+00:00",
+    "historicalRunnerPreserved": true,
+    "host": "Mac2",
+    "inputs": 95,
+    "manifestSHA256": "131856f0f54dec4e5c8bd00ca409875b59282772a4eb61dc56109008967f8c45",
+    "productChanged": false,
+    "receiptSHA256": "c445b18f7e070e5c323b3aae2e0153f41b84e62fb66fb70b406554a502107e2b",
+    "runner": "/Users/m1/builds/pinkha-pro02-pdf-inline-cost-cce8f3d8/run-native-pdf-inline-cost-baseline-v2.py",
+    "runnerBytes": 8329,
+    "runnerSHA256": "aa23a4e5f772da14c7359465fc73b9d8326adfb401ba6c2966bebfad8a492612",
+    "state": "STAGED_ONLY_NOT_DISPATCHED",
+    "testSHA256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209"
+  },
   "productChanged": false,
   "retainedOpen": [
     "foreground PDFKit note-label attribution failure on frozen157872; no dependency on unaccepted color model",
@@ -56,6 +85,12 @@
     "legacy table hierarchy and device VoiceOver/PDF-UA",
     "full App, Word UI, SDK and TestFlight"
   ],
+  "retainedSourceCheckpoint": {
+    "commit": "6978eafbc69aaad239f6baca9d206ecd8607f6c2",
+    "nativeRun": false,
+    "oracleIssue": "Source-only review found whole-PDF token comparison also included the original untagged numeric footer. No production or measured performance defect was established.",
+    "testSHA256": "3ae3fa9a76b3197a5293445e9e89ebbdfecc262677cb2359208150b362bf80fd"
+  },
   "schema": 1,
   "scope": [
     "PDF inline attributed construction only if meaningful actual baseline plus review",
@@ -63,6 +98,6 @@
   ],
   "state": "SOURCE_ONLY_BASELINE_NOT_RUN",
   "task": "1221187382055521",
-  "testSHA256": "3ae3fa9a76b3197a5293445e9e89ebbdfecc262677cb2359208150b362bf80fd",
+  "testSHA256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209",
   "writerSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c"
 }

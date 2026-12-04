@@ -38,8 +38,15 @@ final class PinkhaPDFInlineConstructionTests: XCTestCase {
                 let pdf = try XCTUnwrap(PDFDocument(data: data))
                 XCTAssertGreaterThan(pdf.pageCount, 1, "The large source really crosses pages")
                 XCTAssertLessThan(pdf.pageCount, count / 8, "No empty-page progress loop")
-                let selectedTokens = (pdf.string ?? "").split(whereSeparator: \.isWhitespace).map(String.init)
-                XCTAssertEqual(selectedTokens, fixture.tokens, "Every original token stays selectable, once and in order")
+                var selectedTokens: [String] = []
+                for pageIndex in 0..<pdf.pageCount {
+                    let page = try XCTUnwrap(pdf.page(at: pageIndex))
+                    let pageTokens = (page.string ?? "").split(whereSeparator: \.isWhitespace).map(String.init)
+                    XCTAssertGreaterThan(pageTokens.count, 1, "Every page has original body content and its folio")
+                    XCTAssertEqual(pageTokens.last, String(pageIndex + 1), "The original final page footer is exact")
+                    selectedTokens.append(contentsOf: pageTokens.dropLast())
+                }
+                XCTAssertEqual(selectedTokens, fixture.tokens, "Every original body token stays selectable, once and in order")
                 let tags = try taggedSnapshot(data)
                 let actualTokens = (tags["actualText"] as? [String] ?? [])
                     .joined().split(whereSeparator: \.isWhitespace).map(String.init)
