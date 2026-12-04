@@ -36,3 +36,41 @@ Mounted App topic reads, permissions/account/window transitions, accessibility, 
 ## Source review follow-up
 
 The exact question-location input is constructed once when the original question reload accepts its snapshot, and cleared synchronously when that reload starts. Repeated SwiftUI View/row reads reuse this same immutable input. This preserves the original successful snapshot UUID and all location/cancellation semantics while avoiding repeated location-Set construction in a long document. The Core projection, seven prepared test methods, Coordinator supplier and View are unchanged. Native qualification remains pending.
+
+## Native qualification — 4 December 2026
+
+Frozen code: `1be56c406eeb62acc030cc622ab36851277c6b9e` (the cached-input successor of `0886df9425b11fbe426beae653a6e4b71daa89c5`). The source-only statements above retain their historical cutoff.
+
+The original full PinkhaKit package ran **exactly the seven new `PinkhaResearchQuestionTopicsTests` methods: 7 passed, 0 failed**, on Apple Swift 6.4.2 with the original clean TorahInspectorKit dependency `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`. Native execution ran from 20:27:59 to 20:28:48 UTC. All **230 captured inputs** were byte-identical before and after the run. Earlier accepted methods were not selected.
+
+The three exact App consumers each separately passed `swiftc -frontend -parse` (exit 0). This is grammar validation only. The entire job was terminal at 20:28:49 UTC; the shared native slot was then released.
+
+The admission checks recorded complete `ps -axo pid=,comm=` output and classified the five exact compiler names (`swift-frontend`, `swiftc`, `xcodebuild`, `swift-build`, `swift-test`). No matching row was present at the initial, native-test or App-parser admissions. The full command occupies the final column; the earlier middle-column truncation issue is not used here. Fresh resource measurements, the existing isolated cache pin and the exact original dependency were also verified. This evidence describes those three observed admission instants, not continuous host monitoring.
+
+### Exact source bindings
+
+| Path | SHA256 |
+| --- | --- |
+| `Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift` | `6a81e0205988f5b87d32d60547dc0d7e131bd5802fd95400b652121b6c2b52e5` |
+| `Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift` | `437506586131035f6e15cddbd6d06008750c338621b7ebaf7953ff4ec730b741` |
+| `Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift` | `416a734c47c953e95775333e4f8f91772e676bf238e90dba7f9bfb810da11ec7` |
+| `Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionTopics.swift` | `95fe175d2f26352731cc073778536526d70325b825176e4f0d1d277b0134b0c7` |
+| `Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionTopicsTests.swift` | `abd33433ecfc5c6f6ebfce0b257214f244c749a4b691176c4928514e3655542f` |
+
+### Preserved receipts
+
+| Evidence | SHA256 |
+| --- | --- |
+| Native result | `4de936a7063147103fd30ff98295335907fa689dd2695f95eee7f40426116bc3` |
+| Native log | `4bcdb4a7baba6d4d2bac99612efe57d6530cf3601d8b65c2750443cda4dc3ee8` |
+| 230-input manifest | `c9b866fbc39e9fdd74a8933b9944b2610ad1ae681e9a3c7cc7416da50d00021a` |
+| App grammar result | `65a50065c42d77ed6a548cb039e22036fe15824815265ec7fc207e7b1ce067ab` |
+| Runner | `cd342d51732b679a83c94a981cbe4a38bf2798b66bd4949326c7dcb94d1d4f0f` |
+| Admission | `3850ed8245aa763fe6e653efc1d046634b44b5c8b9b38efa8706d616cf5f6c62` |
+| Closed private evidence packet | `8a205964b8b16907f5a5039379ad6eafee4b27a2161a6c06df22b96315254c51` |
+| Packet member manifest | `ed4eb5f10a4d3fc97f92c9bfcc26db63a95e744fdcde67e23936d84cff5b8659` |
+| Independent dual-host receipt | `367a066afaf1c81e792d53ede7d7c57a2ae5c12f57e048dabbf0263953d2ae7c` |
+
+The closed packet is 140,781 bytes, with 16 regular members and 15 indexed inputs. The exact packet and every indexed member were read back on the Mac and development server; an independent second development-server read at 20:34:56 UTC verified the packet, receipt, member bytes and three compiler admissions. Private process records and operational paths remain outside the public repository. The encrypted archive was not retried after the known shared quota failure; both verified host copies are retained.
+
+Independent source review accepted the canonical projection/read envelope and the final cached-input delta. Mounted App reads, real owner/permission/account/window transitions, accessibility and iPhone/iPad product acceptance remain open. No provider, native producer, persistence, canonical identity, original save/CAS or release gate is certified by this component result.
