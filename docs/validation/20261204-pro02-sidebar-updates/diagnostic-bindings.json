@@ -1,0 +1,40 @@
+{
+  "scope": "Diagnostic source only; native execution NOT_RUN and no product change",
+  "baseCommit": "4797921389811a8452d6d007017d0856c16e2588",
+  "taskID": "1221184427086242",
+  "diagnostic": {
+    "path": "docs/validation/20261204-pro02-sidebar-updates/CombineThrottleDiagnostic.swift",
+    "sha256": "511cbc511b0a469afcd6887eca8dd8880203786356a37d9d3b919de35e98e339",
+    "bytes": 6352,
+    "nativeStatus": "NOT_RUN_RESOURCE"
+  },
+  "originalBindings": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "sha256": "b391eb66d2aafaaa5f9223f22bace9b61d215de68b753e2be6bd9be2b83483d3",
+      "contract": "receiveOnMain → RunLoop.main throttle(latest:true,80ms) → significant-event predicate → original rebuild"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocument.swift",
+      "blob": "7ba871812e4e02277a980401789d5467f749ac4f",
+      "contract": "independent syncStatusStorage callback triggers pure syncStatus update; no required significant event companion"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentUpdate.swift",
+      "blob": "37a989eb67a2ae9d49df6813d532f8de921a68ba",
+      "contract": "original native event enum; not compiled or replaced by this operator diagnostic"
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Combine/CombineExtension.swift",
+      "blob": "bd4174db18647d08e2f92ab9a5a147f710676f43",
+      "contract": "receiveOnMain is receive(on: DispatchQueue.main)"
+    }
+  ],
+  "limits": [
+    "Opaque diagnostic labels only; no BaseDocument or original App fixture execution",
+    "No Core proxy, native document, mounted sidebar, keyboard/VoiceOver or device acceptance",
+    "Actual significant/status arrivals must both be measured inside the original 80ms window, otherwise result is INCONCLUSIVE_TIMING",
+    "Product correction and original-App regression remain pending actual diagnostic and owner graph"
+  ],
+  "proposal": "Move unchanged relevant-event predicate before unchanged throttle; preserve one original stream, scheduler, rebuild and current Context/search guards."
+}
