@@ -1,0 +1,107 @@
+{
+  "base": "e07fd493cf41087870aa6bad792304e5c190d4e6",
+  "closedEvidence": {
+    "bytes": 411484,
+    "encryptedArchive": "No new upload attempted after actual Drive403 quota refusal on the current archive service; two verified authorized hosts retained.",
+    "gcpReadbackSHA256": "d604e5c9dcfa45cd400799d6fc91a1c294842705556255a15e80fca5ae3b8e3d",
+    "manifestSHA256": "ea5a5e01d33c22f03682fffdfbd05fd1b3773eced286bf23a695ee5c3c1d3e38",
+    "members": 203,
+    "readbackUTC": "2026-12-04T18:04:57.102308Z",
+    "sha256": "f4a2ab567efb8d82adf51845c033dbb90163a6763b20d57bcda8fe2d3d7479cf",
+    "sourceInputs": 90,
+    "verifiedHosts": [
+      "scaleway-mac-2",
+      "development-server"
+    ]
+  },
+  "costLimit": "Single diagnostic observations from the same selected component methods. No statistical benchmark, whole-App or device latency claim, and no functional RED/PASS claim for an output-preserving optimization.",
+  "independentReview": "Export agent CLEAR exact original scalar/bounds/grapheme/error-order equivalence, half-open events, duplicate style/link refcounts, high-bit union, marker filtering and unchanged XML/link error ordering; no reviewer test replay.",
+  "native": {
+    "baseline": {
+      "failed": 0,
+      "finishedUTC": "2026-12-04T17:41:14Z",
+      "inputsStable": true,
+      "logSHA256": "f8403f8e7d486fd9b73bce7954410ac2896a2f77d281586b3368bbefe0d41cfe",
+      "manifestSHA256": "ad14c39e0ae1ca9980a119637a561b2d939602ab566d2ef2b4f939b74dbab91b",
+      "passed": 3
+    },
+    "candidate": {
+      "failed": 0,
+      "finishedUTC": "2026-12-04T18:00:27.302298Z",
+      "inputsStable": true,
+      "logSHA256": "28736d375b02ad6aab5dc983dee9a166358ef520cd2fd5b73b09e0918606636e",
+      "manifestSHA256": "31ba28ed15c2e1b3ae33dfea5611b5afe9d955e4802dc166b198cc5d5c04da93",
+      "passed": 3,
+      "resultSHA256": "a1a0ead3de6709445ce51fe936c6aec07d6387297828eef275e3a405419e5115"
+    },
+    "compiler": "Apple Swift 6.4.2, explicit /Applications/Xcode_27.2.app/Contents/Developer",
+    "graph": "Retained original authoring/export component with original Package.swift, ZIPFoundation and native ZIP adapter, not the full current App or whole current PinkhaKit package",
+    "inputCount": 90,
+    "jobs": 1
+  },
+  "notRun": [
+    "Full current PinkhaKit/App integration and mounted editor",
+    "Word/Pages visual acceptance and physical iPhone/iPad",
+    "SDK, native writer, Journal, release and TestFlight"
+  ],
+  "observedCost": [
+    {
+      "baselineSeconds": 0.161435291,
+      "candidateSeconds": 0.015451375,
+      "spans": 1026,
+      "units": 1024,
+      "utf16": 9130
+    },
+    {
+      "baselineSeconds": 2.455669084,
+      "candidateSeconds": 0.053637792,
+      "spans": 4098,
+      "units": 4096,
+      "utf16": 39850
+    }
+  ],
+  "outputEquality": {
+    "directOOXMLParts": 30,
+    "everyComparedByteIdentical": true,
+    "nativeArchives": 2,
+    "receiptSHA256": "268ede2764480b2a2342962bca9923522cc766c803f3bddcf38c1f2b6ef445d8",
+    "uncompressedMembersPerArchive": 10
+  },
+  "ownership": "No anchor identity, store, package pin, SDK, engine or original producer scope changed. The transient export snapshot path was explicitly handed to the table-export agent only after this exact source was frozen and qualified.",
+  "priorAttempts": [
+    "Baseline-r1: original frontend failed to spawn at platform process pressure; zero tests, raw log retained.",
+    "Baseline-r2: actual Swift6.4.2 rejected the new test's async DirectoryEnumerator iteration; only moved archive reading into a synchronous test helper, then froze the exact assertions.",
+    "Fixed-r1: preflight observed foreign xcodebuild and launched no compiler; readback confirmed output directory absent. The foreign build was untouched; next fresh idle capacity admitted fixed-r2."
+  ],
+  "recordedUTC": "2026-12-04T18:07:27.262737+00:00",
+  "schema": 1,
+  "scope": "Original native DOCX long-inline projection; preserve output and validation while removing repeated full-span/text scans",
+  "sourceCommit": "1576f37aa1ffa6bce59e9a25802399a4de1a4eee",
+  "sourceFiles": [
+    {
+      "bytes": 16737,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift",
+      "sha256": "c083116d4ea6cecb309a7deb350e68a6dc23d0439a852936cba3e4d7290c516f"
+    },
+    {
+      "bytes": 7063,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "7016141be7b08697eab23150f29fb855a79829ea6f43bb4b9ec9360761be5a67"
+    },
+    {
+      "bytes": 24687,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "985d4d2cae56fd1691f038cfb84479bcec6aa9dafb2273558622cab7128385c9"
+    }
+  ],
+  "test": {
+    "methods": [
+      "testLongInlineExportPreservesSourceAndRecordsBoundedCost",
+      "testOverlappingInlineRunsKeepLinksAndFootnoteBoundaries",
+      "testOriginalRangeAndLinkRefusalsKeepTheirOrder"
+    ],
+    "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeDOCXInlinePerformanceTests.swift",
+    "sha256": "dd6a5908b416778133a4ea1029c4ed92d35409fe05d9c6c727c132d006f93387",
+    "unchangedBetweenSuccessfulBaselineAndCandidate": true
+  }
+}
