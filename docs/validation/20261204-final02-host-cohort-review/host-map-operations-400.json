@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "scope": "SOURCE_RETENTION_ONLY_NO_RUNTIME_ACCEPTANCE",
+  "reviewedCurrentCommit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+  "reviewedCandidateCommit": "40041992489b99e11eb1c7b6561615086ac6837c",
+  "sourceMap": {
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "c076e4c5b1078140ae2b116ff7a042ce72aaa9ae",
+    "rowCount": 164
+  },
+  "applyContract": "Use only these two exact from/to operations. Require complete current-row hashes and the actual composed product blobs. Re-review after any preimage change. Do not replace the shared map with a full candidate copy. Do not import the stale map/register from8898.",
+  "companionState": {
+    "actualHostBlob": "d558677293797d9a1a7c8a2685ee8e12e5a279f5",
+    "actualCoordinatorBlob": "43f2a37e1ab6dde34476575f13cbe506b0ac9e40",
+    "actualSidebarBlob": "2a3b9a90a09e9e2444da7ed493dab4c060c50803",
+    "hostPendingInspectorGuard": "PRESENT_IN_ACTUAL_SOURCE",
+    "canonicalCoordinatorPendingInspectorGuard": "PRESENT_IN_ACTUAL_SOURCE_INCLUDING_NIL_HOST",
+    "originalSessionAPI": "editor.viewModel?.torahSession",
+    "nativeAcceptance": "NOT_RUN_FOR_THIS_COHORT",
+    "resolutionStory": "1221152696979902"
+  },
+  "operations": [
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "29af105ea0173cf33420449c3b6ea7a0d6e8367e340c7139deb31c35efc20228",
+        "baselineBlob": "98e3b6cda8a4e40bba0bbc0c320e06ea53302df6",
+        "replacementBlob": "d3c629a9dea6d234959398414bd675702cb769ae"
+      },
+      "expectedOriginalSourceBeforeComposition": {
+        "commit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "gitBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+        "sha256": "016b9da17473f632137e3dbfab6eabea422606d0c77ba190e50c8dfb0ea1493a"
+      },
+      "requiredCurrentSource": {
+        "commit": "40041992489b99e11eb1c7b6561615086ac6837c",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+        "gitBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+        "sha256": "f79a609ca163cbc4615d92e310a02a7ff51226633f52a4710aef7fbf1857039b"
+      },
+      "set": {
+        "replacementBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b"
+      },
+      "appendReason": " Reviewed 2026-12-04 FINAL02/FINAL04 actual Host composition: Retain one weak reference to the existing scene-mounted authoring Host; all original prepared-provider, title, sync, Hanlin, MiniApps, focus and document callbacks remain byte-identical.",
+      "appendValidation": [
+        "Exact original-provider preimage d3c629a9dea6d234959398414bd675702cb769ae at 5b462b8ec437e3f301c7d7f77c918a68395a8b62 composes the isolated original-hook leaf6a6c786026c62beef1063855fa68e59aad4357f0 into eb3a5ca0af4e37a8840dac37a70533f7ae94e98b at actual FINAL04 source40041992489b99e11eb1c7b6561615086ac6837c (original pair unchanged from8898/e9c). Removing only the named hook restores the whole current provider preimage byte-for-byte; the result equals the previously reviewed forward merge. Existing provider provenance, protected baseline, inheritedSource fields, sharedSources and every prior receipt remain intact. The actual published Host uses the same original editor and scene PageNavigation. The actual Host and canonical Coordinator.present both preserve the existing session selection/search/pending-Inspector reservation; the exact seven-line canonical guard also covers the no-Host original-menu path (Asana1221152696979902). This resolves the earlier source finding without claiming mounted acceptance. This records source preservation only: full App typecheck, current owner admission, mounted navigation, folded-row reveal, keyboard/gestures and UI parity are separate unpassed gates."
+      ],
+      "preserveAllOtherFields": true
+    },
+    {
+      "operation": "updateExistingRow",
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift"
+      },
+      "expected": {
+        "canonicalRowSHA256": "4d86f500192a3eb57c6128e629fbcb40eebe8350d7e21ead7f6761d59d46e4e2",
+        "baselineBlob": "7a32bf7fc6fb8c7fefcc10158abc166011c49c7d",
+        "replacementBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+      },
+      "expectedOriginalSourceBeforeComposition": {
+        "commit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+        "sha256": "5c18263177f1fc7cc7a48ef60f392bbf208c5461963639ded900e8680fd6a144"
+      },
+      "requiredCurrentSource": {
+        "commit": "40041992489b99e11eb1c7b6561615086ac6837c",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+        "gitBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d",
+        "sha256": "8191016c09449338a963da072f20ae9dabe84ff6bf92b649a55f1a6673217df3"
+      },
+      "set": {
+        "replacementBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d"
+      },
+      "appendReason": " Reviewed 2026-12-04 FINAL02/FINAL04 actual Host composition: Wrap only the same existing EditorSwiftUIViewContainer in the original authoring Host. Keep the StateObject/controller identity, native provider attach/detach callback, status bar, MiniApps detach, bottom panel, source host and all existing lifecycle modifiers.",
+      "appendValidation": [
+        "Exact original-provider preimage ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1 at 5b462b8ec437e3f301c7d7f77c918a68395a8b62 composes the isolated original-hook leaf6a6c786026c62beef1063855fa68e59aad4357f0 into 97a723a308c9fe39d7086e4ca9e98f9f777fb18d at actual FINAL04 source40041992489b99e11eb1c7b6561615086ac6837c (original pair unchanged from8898/e9c). Removing only the named hook restores the whole current provider preimage byte-for-byte; the result equals the previously reviewed forward merge. Existing provider provenance, protected baseline, inheritedSource fields, sharedSources and every prior receipt remain intact. The actual published Host uses the same original editor and scene PageNavigation. The actual Host and canonical Coordinator.present both preserve the existing session selection/search/pending-Inspector reservation; the exact seven-line canonical guard also covers the no-Host original-menu path (Asana1221152696979902). This resolves the earlier source finding without claiming mounted acceptance. This records source preservation only: full App typecheck, current owner admission, mounted navigation, folded-row reveal, keyboard/gestures and UI parity are separate unpassed gates."
+      ],
+      "preserveAllOtherFields": true
+    }
+  ],
+  "sourceProofs": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "beforeBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+      "afterBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+      "wholeCurrentPreimageRecoveredByInverse": true,
+      "publishedForwardBytesMatch": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "beforeBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+      "afterBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d",
+      "wholeCurrentPreimageRecoveredByInverse": true,
+      "publishedForwardBytesMatch": true
+    }
+  ]
+}
