@@ -1,0 +1,135 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 32]
+[5 / 17] PinkhaTorahPresentationTests-product
+[6 / 17] PinkhaTorahPresentationTests-product
+[8 / 19] PinkhaTorahPresentationTests-product
+[11 / 17] PinkhaTorahPresentationTests-product
+[13 / 17] PinkhaTorahPresentationTests-product
+[15 / 17] PinkhaTorahPresentationTests-product
+Build complete! (3,15 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Quote insertion gesture, lifetime and write authority" started.
+◇ Test "A verified quote reopens the same original source address and edition" started.
+◇ Test "A legacy quote keeps its original unversioned metadata and selection" started.
+◇ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+◇ Test case passing 1 argument edition → "edition-b" to "A verified quote reopens the same original source address and edition" started.
+◇ Test case passing 1 argument problem → "provider" to "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+◇ Test case passing 1 argument problem → "section" to "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+◇ Test case passing 1 argument edition → "edition-a" to "A verified quote reopens the same original source address and edition" started.
+◇ Test case passing 1 argument problem → "invalid-book" to "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+◇ Test case passing 1 argument problem → "reference" to "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+◇ Test case passing 1 argument problem → "invalid-range" to "Invalid or nonmatching verified quote identity is rejected before text mutation" started.
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:297:9: Expectation failed: fixture.insertedBlocks.isEmpty
+↳ fixture.insertedBlocks.isEmpty → false
+↳   fixture.insertedBlocks → ["quote-1"]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:298:9: Expectation failed: fixture.insertedTransfers.isEmpty
+↳ fixture.insertedTransfers.isEmpty → false
+↳   fixture.insertedTransfers → [TorahInspectorCore.TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 3:3", hebrewRef: nil, sectionRef: Optional("Genesis 3"), text: "Exact provider text", versionTitle: Optional("Fixture"), license: Optional("CC0"), direction: Optional("rtl"), rawProviderPayload: "{}", retrievedAt: 1970-01-01 00:00:01 +0000, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis", editionID: "edition-a", profileID: Optional("original-profile"), generationID: Optional("mounted-generation"), canonicalRef: "Genesis 3:3", sectionRef: Optional("Genesis 3"), startLine: Optional(4), endLine: Optional(3))))]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:297:9: Expectation failed: fixture.insertedBlocks.isEmpty
+↳ fixture.insertedBlocks.isEmpty → false
+↳   fixture.insertedBlocks → ["quote-1"]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:298:9: Expectation failed: fixture.insertedTransfers.isEmpty
+↳ fixture.insertedTransfers.isEmpty → false
+↳   fixture.insertedTransfers → [TorahInspectorCore.TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 3:3", hebrewRef: nil, sectionRef: Optional("Genesis 3"), text: "Exact provider text", versionTitle: Optional("Fixture"), license: Optional("CC0"), direction: Optional("rtl"), rawProviderPayload: "{}", retrievedAt: 1970-01-01 00:00:01 +0000, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "sefaria", stableBookID: "", editionID: "edition-a", profileID: Optional("original-profile"), generationID: Optional("mounted-generation"), canonicalRef: "Genesis 3:3", sectionRef: Optional("Genesis 3"), startLine: Optional(3), endLine: Optional(3))))]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:297:9: Expectation failed: fixture.insertedBlocks.isEmpty
+↳ fixture.insertedBlocks.isEmpty → false
+↳   fixture.insertedBlocks → ["quote-1"]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:298:9: Expectation failed: fixture.insertedTransfers.isEmpty
+↳ fixture.insertedTransfers.isEmpty → false
+↳   fixture.insertedTransfers → [TorahInspectorCore.TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 3:3", hebrewRef: nil, sectionRef: Optional("Genesis 3"), text: "Exact provider text", versionTitle: Optional("Fixture"), license: Optional("CC0"), direction: Optional("rtl"), rawProviderPayload: "{}", retrievedAt: 1970-01-01 00:00:01 +0000, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis", editionID: "edition-a", profileID: Optional("original-profile"), generationID: Optional("mounted-generation"), canonicalRef: "Genesis 3", sectionRef: Optional("Genesis 3"), startLine: Optional(3), endLine: Optional(3))))]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:297:9: Expectation failed: fixture.insertedBlocks.isEmpty
+↳ fixture.insertedBlocks.isEmpty → false
+↳   fixture.insertedBlocks → ["quote-1"]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:298:9: Expectation failed: fixture.insertedTransfers.isEmpty
+↳ fixture.insertedTransfers.isEmpty → false
+↳   fixture.insertedTransfers → [TorahInspectorCore.TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 3:3", hebrewRef: nil, sectionRef: Optional("Genesis 3"), text: "Exact provider text", versionTitle: Optional("Fixture"), license: Optional("CC0"), direction: Optional("rtl"), rawProviderPayload: "{}", retrievedAt: 1970-01-01 00:00:01 +0000, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis", editionID: "edition-a", profileID: Optional("original-profile"), generationID: Optional("mounted-generation"), canonicalRef: "Genesis 3:4", sectionRef: Optional("Genesis 3"), startLine: Optional(3), endLine: Optional(3))))]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:297:9: Expectation failed: fixture.insertedBlocks.isEmpty
+↳ fixture.insertedBlocks.isEmpty → false
+↳   fixture.insertedBlocks → ["quote-1"]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:298:9: Expectation failed: fixture.insertedTransfers.isEmpty
+↳ fixture.insertedTransfers.isEmpty → false
+↳   fixture.insertedTransfers → [TorahInspectorCore.TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 3:3", hebrewRef: nil, sectionRef: Optional("Genesis 3"), text: "Exact provider text", versionTitle: Optional("Fixture"), license: Optional("CC0"), direction: Optional("rtl"), rawProviderPayload: "{}", retrievedAt: 1970-01-01 00:00:01 +0000, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "other-provider", stableBookID: "Genesis", editionID: "edition-a", profileID: Optional("original-profile"), generationID: Optional("mounted-generation"), canonicalRef: "Genesis 3:3", sectionRef: Optional("Genesis 3"), startLine: Optional(3), endLine: Optional(3))))]
+↳   isEmpty → false
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:299:9: Expectation failed: await fixture.store.writeCount() == 0
+↳ await fixture.store.writeCount() == 0 → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:299:9: Expectation failed: await fixture.store.writeCount() == 0
+↳ await fixture.store.writeCount() == 0 → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:299:9: Expectation failed: await fixture.store.writeCount() == 0
+↳ await fixture.store.writeCount() == 0 → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:299:9: Expectation failed: await fixture.store.writeCount() == 0
+↳ await fixture.store.writeCount() == 0 → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:299:9: Expectation failed: await fixture.store.writeCount() == 0
+↳ await fixture.store.writeCount() == 0 → <not evaluated>
+✔ Test "A legacy quote keeps its original unversioned metadata and selection" passed after 0.014 seconds.
+✘ Test "A verified quote reopens the same original source address and edition" recorded an issue with 1 argument edition → "edition-b" at SharedTorahQuoteInsertionTests.swift:257:28: Expectation failed: recorded
+↳ recorded → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:300:9: Expectation failed: try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty
+↳ try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:301:9: Expectation failed: fixture.session.persistenceState != .saved
+↳ fixture.session.persistenceState != .saved → false
+↳   fixture.session.persistenceState → .saved
+↳     some → .saved
+↳     some → .saved
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-range" at SharedTorahQuoteInsertionTests.swift:302:9: Expectation failed: fixture.session.message != nil
+↳ fixture.session.message != nil → false
+↳   fixture.session.message → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:300:9: Expectation failed: try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty
+↳ try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:301:9: Expectation failed: fixture.session.persistenceState != .saved
+↳ fixture.session.persistenceState != .saved → false
+↳   fixture.session.persistenceState → .saved
+↳     some → .saved
+↳     some → .saved
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "invalid-book" at SharedTorahQuoteInsertionTests.swift:302:9: Expectation failed: fixture.session.message != nil
+↳ fixture.session.message != nil → false
+↳   fixture.session.message → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:300:9: Expectation failed: try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty
+↳ try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:301:9: Expectation failed: fixture.session.persistenceState != .saved
+↳ fixture.session.persistenceState != .saved → false
+↳   fixture.session.persistenceState → .saved
+↳     some → .saved
+↳     some → .saved
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "section" at SharedTorahQuoteInsertionTests.swift:302:9: Expectation failed: fixture.session.message != nil
+↳ fixture.session.message != nil → false
+↳   fixture.session.message → nil
+✘ Test "A verified quote reopens the same original source address and edition" recorded an issue with 1 argument edition → "edition-a" at SharedTorahQuoteInsertionTests.swift:257:28: Expectation failed: recorded
+↳ recorded → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:300:9: Expectation failed: try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty
+↳ try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty → <not evaluated>
+✘ Test "A verified quote reopens the same original source address and edition" with 2 test cases failed after 0.016 seconds with 2 issues.
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:301:9: Expectation failed: fixture.session.persistenceState != .saved
+↳ fixture.session.persistenceState != .saved → false
+↳   fixture.session.persistenceState → .saved
+↳     some → .saved
+↳     some → .saved
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "reference" at SharedTorahQuoteInsertionTests.swift:302:9: Expectation failed: fixture.session.message != nil
+↳ fixture.session.message != nil → false
+↳   fixture.session.message → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:300:9: Expectation failed: try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty
+↳ try await fixture.repository.listAssociationRecords(objectId: "document", spaceId: "space").isEmpty → <not evaluated>
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:301:9: Expectation failed: fixture.session.persistenceState != .saved
+↳ fixture.session.persistenceState != .saved → false
+↳   fixture.session.persistenceState → .saved
+↳     some → .saved
+↳     some → .saved
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" recorded an issue with 1 argument problem → "provider" at SharedTorahQuoteInsertionTests.swift:302:9: Expectation failed: fixture.session.message != nil
+↳ fixture.session.message != nil → false
+↳   fixture.session.message → nil
+✘ Test "Invalid or nonmatching verified quote identity is rejected before text mutation" with 5 test cases failed after 0.016 seconds with 30 issues.
+✘ Suite "Quote insertion gesture, lifetime and write authority" failed after 0.016 seconds with 32 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.016 seconds with 32 issues.
+Note: Some test targets reported failures:
+  - PinkhaTorahPresentationTests (Swift Testing)

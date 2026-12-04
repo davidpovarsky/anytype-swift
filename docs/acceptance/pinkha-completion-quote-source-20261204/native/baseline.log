@@ -1,0 +1,97 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 269]
+[Planning deferred tasks]
+[74 / 288] PinkhaCompletionQuoteSourceQualification_PinkhaKit
+[89 / 288] PinkhaCompletionQuoteSourceQualification_Loc
+[136 / 288] PinkhaCompletionQuoteSourceQualification_Loc
+[181 / 288] PinkhaCompletionQuoteSourceQualification_Loc
+[194 / 288]
+[226 / 288] Loc
+[228 / 289] Loc
+[231 / 340] Loc
+[233 / 340]
+[237 / 340]
+[241 / 346]
+[246 / 346]
+[249 / 346]
+[251 / 346]
+[255 / 346]
+[258 / 346]
+[263 / 346]
+[264 / 346]
+[266 / 346]
+[267 / 346]
+[269 / 346] Loc
+[272 / 346]
+[280 / 346] TorahInspectorCore
+[281 / 346] TorahInspectorCore
+[281 / 346] Loc
+[284 / 346] TorahInspectorCore
+[290 / 346] TorahInspectorUI
+[291 / 346] TorahInspectorUI
+[294 / 346] TorahInspectorCore
+[295 / 346] TorahInspectorCore
+[296 / 346] TorahInspectorCore
+[296 / 346] PinkhaKit
+[299 / 346] Loc
+[302 / 347] TorahInspectorCore
+[306 / 386]
+[309 / 386]
+[312 / 386]
+[317 / 386]
+[320 / 386]
+[322 / 386]
+[323 / 386]
+[327 / 386]
+[330 / 386]
+[332 / 386]
+[333 / 387]
+[337 / 398] TorahInspectorUI
+[338 / 398] PinkhaKit
+[339 / 398] TorahInspectorUI
+[352 / 398] TorahInspectorUI
+[353 / 398] TorahInspectorUI
+[355 / 398] TorahInspectorUI
+[356 / 398] TorahInspectorUI
+[357 / 398] TorahInspectorUI
+[358 / 398] TorahInspectorUI
+[360 / 398] PinkhaKit
+[362 / 398] PinkhaKit
+[363 / 398] PinkhaKit
+[364 / 398] PinkhaKit
+[365 / 398] PinkhaKit
+[366 / 398] PinkhaKit
+[367 / 398] PinkhaTorahPresentation
+[368 / 398] PinkhaTorahPresentation
+[371 / 399] TorahInspectorUI
+[372 / 405] PinkhaKit
+[374 / 405] PinkhaTorahPresentation
+[376 / 405] PinkhaTorahPresentation
+[382 / 405] PinkhaTorahPresentation
+[383 / 405] PinkhaTorahPresentationTests-product
+[387 / 405] PinkhaTorahPresentation
+[394 / 406]
+[395 / 406] PinkhaTorahPresentationTests-product
+[396 / 411]
+[400 / 411] PinkhaTorahPresentationTests-product
+error: SwiftCompile normal arm64 /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaTorahPresentationTests/SharedTorahQuoteInsertionTests.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds
+    builtin-SwiftPerFileCompile SharedTorahQuoteInsertionTests.swift
+macro expansion #require:2:3: [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+`- /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaTorahPresentationTests/SharedTorahQuoteInsertionTests.swift:256:84: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m254 |[0;0m         let reopened = try JSONDecoder().decode(TorahAssociationItem.self,
+[0;36m255 |[0;0m             from: JSONEncoder().encode(item))
+[0;36m256 |[0;0m         let identity = try [4;39m#require(TorahNoteSourceIdentity.recorded(in: reopened))[0;0m
+    [0;36m|[0;0m                            `- [1;39mnote: [1;39min expansion of macro 'require' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #require [0;36m--------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(TorahNoteSourceIdentity.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.recorded(in: $1)
+[0;36m    |[0;0m  [0;36m|[0;0m   `- [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+[0;36m    |[0;0m[0;36m3 |[0;0m },reopened,expression: .__fromFunctionCall(.__fromSyntaxNode("TorahNoteSourceIdentity"),"recorded",("in",.__fromSyntaxNode("reopened"))),comments: [],isRequired: true,sourceLocation: Testing.SourceLocation.__here()).__required()
+[0;36m    +-----------------------------[0;0m[0;36m--------------------------------------[0;0m
+[0;36m257 |[0;0m         #expect(identity == (try TorahNoteSourceIdentity(source: source)))
+[0;36m258 |[0;0m         #expect(identity.persistentSource?.generationID == nil)
+Failed frontend command:
+/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/DerivedSources/test_entry_point.swift -primary-file /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaTorahPresentationTests/SharedTorahQuoteInsertionTests.swift -emit-dependencies-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.d -emit-const-values-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.swiftconstvalues -emit-reference-dependencies-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.swiftdeps -serialize-diagnostics-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.dia -emit-localized-strings -emit-localized-strings-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64 -target arm64-apple-macos26.0 -module-can-import-version SwiftUI 8.1.13.1 8.1.13 -module-can-import-version Testing 2403 0 -module-can-import-version XCTest 25435 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/PinkhaTorahPresentationTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Products/Debug -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Products/Debug -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/SDKStatCaches.noindex/macosx27.2-26B118-a0facfad118c1a7a18f0aad9463f65492381320ebe3dad37430e01b485811412.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Products/Debug/include -Xcc -I/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name PinkhaTorahPresentationTests -package-name pinkha_completion_quote_source_f3d749a0 -const-gather-protocols-file /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/PinkhaTorahPresentationTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.2 -target-sdk-version 27.2 -target-sdk-name macosx27.2 -in-process-plugin-server-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.o -debug-module-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out/Intermediates.noindex/PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/PinkhaTorahPresentationTests.swiftmodule -index-unit-output-path /PinkhaCompletionQuoteSourceQualification.build/Debug/PinkhaTorahPresentationTests-p.build/Objects-normal/arm64/SharedTorahQuoteInsertionTests.o -index-store-path /Users/m1/builds/pinkha-completion-quote-source-f3d749a0/.build/out -index-system-modules
+error: Build failed
+error: fatalError
