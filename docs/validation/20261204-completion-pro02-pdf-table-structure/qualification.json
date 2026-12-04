@@ -1,0 +1,64 @@
+{
+  "baselineCommit": "e2707db705032e616f9e3216d0a83508b052c717",
+  "baselineWriterSHA256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f",
+  "candidateScope": "Original modern CoreGraphics Table/TR/TH/TD metadata with original shaped Span content; existing availability guard only",
+  "emptyCellScope": "Absent native cells remain structural TH/TD with zero content spans; shared empty-row grid vectors retain their original Document-level content ownership; no source text or identity is invented",
+  "formatVersion": 1,
+  "independentSourceReview": "CLEAR for exact candidate9baa and fixture6f415; source review is not native acceptance",
+  "legacyHelperSHA256": "d459840d1936c883094120a732356a99ba68481bd052f873358da129d2fc6b6c",
+  "nativeAPIProbe": {
+    "closedEvidenceSHA256": "41841e7aecf1e98c910440b500e9fe0d08e4290b771857b4cf18f4c234ba34f1",
+    "legacyCase": "FAIL: original tag stack resets across pages; unchanged completion refuses",
+    "methodOverall": "FAIL",
+    "modernCase": "PASS: hierarchy, ParentTree, page/MCID ownership and unchanged completion",
+    "scope": "Separate original API feasibility, not actual product qualification"
+  },
+  "nativeProductAttempts": [
+    {
+      "atUTC": "2026-12-04T20:01:15.668053+00:00",
+      "attempt": "r2-product-baseline",
+      "closedEvidenceSHA256": "9f2e8330834d05ab9f2d8ce172e838ebbf02e126650451d8aff3c1b098b050a2",
+      "executedMethods": 0,
+      "reason": "Unchanged admission observed five foreign compiler/build processes before any native execution",
+      "sourceFixtureSHA256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
+      "status": "NOT_RUN_RESOURCE"
+    }
+  ],
+  "nextRequiredGate": "Run original Writer159 baseline and candidate9baa on unchanged fixture6f415 after genuine capacity recovery; compare every saved pixel, physical ActualText, PDFKit UTF8 and annotation/destination signature exactly",
+  "openGates": [
+    "Actual modern product hierarchy/fidelity qualification",
+    "Legacy Table/TR/TH/TD hierarchy",
+    "Mixed Hebrew/Latin/numeric PDFKit copy",
+    "Device VoiceOver and PDF-UA",
+    "Whole App acceptance"
+  ],
+  "recordedAtUTC": "2026-12-04T20:13:46.734653+00:00",
+  "sharedIntakeAllowed": false,
+  "source": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableStructureTests.swift": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0"
+  },
+  "status": "NOT_RUN_RESOURCE",
+  "unchangedRendererSections": {
+    "originalCTFrameGlyphAnnotationStrikeRenderer": {
+      "bytes": 4768,
+      "sha256": "28f82de8d23fc8a81a1ba043b4ba897705216bbd506757acb4887fe1fce394d6",
+      "unchanged": true
+    },
+    "originalGridPaintPass": {
+      "bytes": 278,
+      "sha256": "7824fa7f3703d1839c238528cad7bc094f8a13dcde1f8d95fa5b44754e98e5b8",
+      "unchanged": true
+    },
+    "originalLegacyTagClosures": {
+      "bytes": 701,
+      "sha256": "2577e72a2d829b6c0de0828b7f56b58eca365dd7f10b22d6fc6592153ea47d22",
+      "unchanged": true
+    },
+    "originalTableGridPaint": {
+      "bytes": 933,
+      "sha256": "69768b583bb4dc152e1806ec53c4b3e2118305337edfe0480a2dd1167492e9b5",
+      "unchanged": true
+    }
+  }
+}
