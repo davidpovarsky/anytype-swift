@@ -189,6 +189,25 @@ final class BlockViewModelBuilder {
         guard let info = infoContainer.get(id: blockId) else { return nil }
         let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info,
             publicationLifetime: serviceDependencies?.blockPublicationLifetime)
+
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let media = serviceDependencies?.managedAssets, let row = media.row(blockID: info.id) {
+            if row.value.presentation == .image {
+                return BlockImageViewModel(documentId: documentId, spaceId: spaceId,
+                    blockInformationProvider: blockInformationProvider, managedMedia: media,
+                    onPreview: { [weak router] row, sourceView in
+                        if router?.showManagedAssetPreview(row: row, sourceView: sourceView) != true {
+                            media.refuse("previewUnavailable")
+                        }
+                    })
+            }
+            return BlockFileViewModel(informationProvider: blockInformationProvider,
+                documentId: documentId, spaceId: spaceId, managedMedia: media,
+                onPreview: { [weak router] row in
+                    if router?.showManagedAssetPreview(row: row, sourceView: nil) != true { media.refuse("previewUnavailable") }
+                })
+        }
+        #endif
         let viewModel = makeTextBlockViewModel(
             info: info,
             blockInformationProvider: blockInformationProvider,

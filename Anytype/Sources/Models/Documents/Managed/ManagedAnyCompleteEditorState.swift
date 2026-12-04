@@ -26,7 +26,8 @@ public struct AnyManagedCompleteEditorDraft: Sendable {
     public let revision: UInt64
 }
 
-/// A current verified local-native keyboard save. It does not claim remote/global
+/// A current verified local-native document save. Asset byte append alone is
+/// never a document save. It does not claim remote/global
 /// convergence or that a later visible draft has also been saved.
 public struct AnyManagedCompleteEditorSaved: Sendable {
     public let reference: UnifiedDocumentReference
@@ -51,6 +52,13 @@ public struct AnyManagedCompleteEditorRetainedState: Sendable {
     public let richDraft: AnyManagedCompleteRichEditorDraft?
     public let retainedRichInput: AnyStructuralRichRetainedInput?
     public let lastRichObservation: AnyStructuralRichOperationObservation?
+    public let assetRead: AnyStructuralManagedAssetReferenceRead?
+    public let assetDraft: AnyManagedCompleteAssetDraft?
+    public let retainedAssetInput: AnyStructuralManagedAssetRetainedInput?
+    public let lastAssetAppend: AnyStructuralManagedAssetAppendObservation?
+    public let lastAssetReference: AnyStructuralManagedAssetReferenceObservation?
+    /// False in read-only mode: no writable Store was borrowed to inspect it.
+    public let assetJournalInspected: Bool
 }
 
 struct ManagedAnyCompleteReadObservation: Sendable {
@@ -64,17 +72,160 @@ struct ManagedAnyCompleteReadObservation: Sendable {
     let richRead: AnyStructuralRichReadObservation?
     let richCapabilities: AnyStructuralRichCapabilities?
     let richPending: AnyStructuralRichRetainedInput?
+    let assetRead: AnyStructuralManagedAssetReferenceRead?
+    let assetAppendCapabilities: AnyStructuralManagedAssetAppendCapabilities?
+    let assetReferenceCapabilities: AnyStructuralManagedAssetReferenceCapabilities?
+    let assetPending: AnyStructuralManagedAssetRetainedInput?
+    let assetJournalInspected: Bool
+    /// Immutable routing DATA from a successful selected Store borrow. This is
+    /// neither its opaque owner nor authority to enter any later native phase.
+    let selectedWriterPolicy: AnyManagedStructuralWriterPolicy?
 
     init(reference: UnifiedDocumentReference, ownerGeneration: UUID, engineStartedAt: String,
          networkID: String, capabilities: AnyStructuralCompleteWindowCapabilities,
          read: AnyTorahQuoteRead, pending: AnyStructuralCompleteRetainedInput?,
          richRead: AnyStructuralRichReadObservation? = nil,
          richCapabilities: AnyStructuralRichCapabilities? = nil,
-         richPending: AnyStructuralRichRetainedInput? = nil) {
+         richPending: AnyStructuralRichRetainedInput? = nil,
+         assetRead: AnyStructuralManagedAssetReferenceRead? = nil,
+         assetAppendCapabilities: AnyStructuralManagedAssetAppendCapabilities? = nil,
+         assetReferenceCapabilities: AnyStructuralManagedAssetReferenceCapabilities? = nil,
+         assetPending: AnyStructuralManagedAssetRetainedInput? = nil,
+         assetJournalInspected: Bool = false,
+         selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil) {
         self.reference = reference; self.ownerGeneration = ownerGeneration
         self.engineStartedAt = engineStartedAt; self.networkID = networkID
         self.capabilities = capabilities; self.read = read; self.pending = pending
         self.richRead = richRead; self.richCapabilities = richCapabilities; self.richPending = richPending
+        self.assetRead = assetRead; self.assetAppendCapabilities = assetAppendCapabilities
+        self.assetReferenceCapabilities = assetReferenceCapabilities; self.assetPending = assetPending
+        self.assetJournalInspected = assetJournalInspected
+        self.selectedWriterPolicy = selectedWriterPolicy
+    }
+}
+
+/// Presentation/capture readiness for the explicit selected route only. These
+/// pure checks never issue an owner, alter a capability or admit a Store. Each
+/// operation still enters the original selected workspace and SDK family borrow.
+enum ManagedAnyCompleteSelectedWriterEvidence {
+    static func requireRoute(observed: AnyManagedStructuralWriterPolicy?,
+                             selected: AnyManagedStructuralWriterPolicy?) throws {
+        guard observed == selected, selected != .disabled else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+    }
+
+    /// Called before the handoff's consumption state changes. A callback is
+    /// supplied anew by the restoring caller; it is never retained in the ticket.
+    /// Actual native owner admission happens independently in the later borrow.
+    static func authorizeRestore(retained: AnyManagedStructuralWriterPolicy?,
+        selected: AnyManagedStructuralWriterPolicy?,
+        authorize: (@Sendable () async throws -> Void)?) async throws {
+        try requireRoute(observed: retained, selected: selected)
+        try Task.checkCancellation()
+        if selected != nil {
+            guard let authorize else { throw AnyStructuralEditorError.unqualifiedRuntime }
+            try await authorize()
+        } else if authorize != nil { throw AnyStructuralEditorError.unqualifiedRuntime }
+        try Task.checkCancellation()
+    }
+
+    static func requireRead(_ observed: ManagedAnyCompleteReadObservation,
+                            selected: AnyManagedStructuralWriterPolicy?) throws {
+        try requireRoute(observed: observed.selectedWriterPolicy, selected: selected)
+        guard let selected else { return } // Ordinary readiness stays unchanged.
+        _ = try requireCapabilities(complete: observed.capabilities, rich: observed.richCapabilities,
+            append: observed.assetAppendCapabilities, references: observed.assetReferenceCapabilities,
+            selected: selected)
+    }
+
+    @discardableResult
+    static func requireCapabilities(complete: AnyStructuralCompleteWindowCapabilities,
+        rich: AnyStructuralRichCapabilities?, append: AnyStructuralManagedAssetAppendCapabilities?,
+        references: AnyStructuralManagedAssetReferenceCapabilities?,
+        selected: AnyManagedStructuralWriterPolicy) throws -> AnyManagedExperimentalStructuralCapabilities {
+        let original = complete.original
+        let declaration = try AnyManagedExperimentalStructuralCapabilities(original)
+        guard selected == .experimentalV1, declaration.declared,
+              declaration.policy == selected, declaration.admitted,
+              declaration.contracts.contains(.keyboard),
+              complete.serviceAvailable, complete.quoteReadServiceAvailable,
+              !complete.originalRuntimeQualified, !complete.keyboardActivated,
+              !complete.runtimeQualified, !complete.activated,
+              original["activationContract"]?.string == AnyStructuralContract.activation,
+              original["discoveryContract"]?.string == AnyStructuralContract.discovery,
+              original["requiresExplicitEpoch"]?.bool == true,
+              original["inverse"]?.bool == true else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+        // All family responses must be the same exact native capability DATA.
+        // Missing family admission leaves that feature read-only; it cannot be
+        // supplied by a different response or inferred from another feature.
+        if let rich {
+            guard !rich.runtimeQualified, !rich.activated,
+                  try ManagedAnyCompleteEvidence.same(original, rich.original) else {
+                throw AnyStructuralEditorError.unqualifiedRuntime
+            }
+        }
+        if let append {
+            guard !append.runtimeQualified, !append.activated,
+                  try ManagedAnyCompleteEvidence.same(original, append.original) else {
+                throw AnyStructuralEditorError.unqualifiedRuntime
+            }
+        }
+        if let references {
+            guard !references.runtimeQualified, !references.activated,
+                  try ManagedAnyCompleteEvidence.same(original, references.original) else {
+                throw AnyStructuralEditorError.unqualifiedRuntime
+            }
+        }
+        return declaration
+    }
+
+    static func requireFamily(_ family: AnyManagedStructuralWriterContract,
+        complete: AnyStructuralCompleteWindowCapabilities, rich: AnyStructuralRichCapabilities?,
+        append: AnyStructuralManagedAssetAppendCapabilities?,
+        references: AnyStructuralManagedAssetReferenceCapabilities?,
+        selected: AnyManagedStructuralWriterPolicy) throws {
+        let declaration = try requireCapabilities(complete: complete, rich: rich,
+            append: append, references: references, selected: selected)
+        guard declaration.contracts.contains(family) else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+        switch family {
+        case .rich:
+            guard rich?.serviceAvailable == true,
+                  complete.original["completeRichReadContract"]?.string == AnyStructuralRichReadContract.contract,
+                  complete.original["completeRichStyleContract"]?.string == AnyStructuralRichReadContract.styleContract,
+                  complete.original["completeRichReadServiceAvailable"]?.bool == true else {
+                throw AnyStructuralEditorError.unavailable
+            }
+        case .assetAppend:
+            guard append?.serviceAvailable == true else { throw AnyStructuralEditorError.unavailable }
+        case .assetReference:
+            // The existing asset SDK entry requires append admission; a
+            // reference phase also requires its own independent native family.
+            guard declaration.contracts.contains(.assetAppend), append?.serviceAvailable == true,
+                  references?.serviceAvailable == true else { throw AnyStructuralEditorError.unavailable }
+        default: throw AnyStructuralEditorError.unavailable
+        }
+    }
+
+    static func requireWriter(_ observed: ManagedAnyCompleteReadObservation,
+        family: AnyManagedStructuralWriterContract, selected: AnyManagedStructuralWriterPolicy) throws {
+        try requireRead(observed, selected: selected)
+        switch family {
+        case .rich:
+            guard observed.richRead != nil else { throw AnyStructuralEditorError.unavailable }
+        case .assetAppend, .assetReference:
+            guard observed.assetRead != nil, observed.assetJournalInspected else {
+                throw AnyStructuralEditorError.unavailable
+            }
+        default: throw AnyStructuralEditorError.unavailable
+        }
+        try requireFamily(family, complete: observed.capabilities, rich: observed.richCapabilities,
+            append: observed.assetAppendCapabilities, references: observed.assetReferenceCapabilities,
+            selected: selected)
     }
 }
 
@@ -111,9 +262,14 @@ struct ManagedAnyCompletePending: Sendable {
     var richCapture: ManagedAnyCompleteRichCapture?
     var richRetained: AnyStructuralRichRetainedInput?
     var richObservation: AnyStructuralRichOperationObservation?
+    var assetCapture: ManagedAnyCompleteAssetCapture?
+    var assetRetained: AnyStructuralManagedAssetRetainedInput?
+    var assetAppend: AnyStructuralManagedAssetAppendObservation?
+    var assetReference: AnyStructuralManagedAssetReferenceObservation?
 
     var operationID: String? {
-        request["Contract"]?.string == AnyStructuralRichContract.contract
+        [AnyStructuralRichContract.contract, AnyStructuralManagedAssetContract.append,
+         AnyStructuralManagedAssetContract.reference].contains(request["Contract"]?.string ?? "")
             ? request["OperationID"]?.string : request["Request"]?["OperationID"]?.string
     }
 }

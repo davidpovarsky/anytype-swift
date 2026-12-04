@@ -19,6 +19,11 @@ protocol EditorRouterProtocol:
     func showLinkMarkup(url: AnytypeURL?, completion: @escaping (AnytypeURL?) -> Void)
     
     func showFilePicker(model: AnytypePicker.ViewModel)
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    /// Returns presentation availability, not upload/reference permission.
+    func showManagedAssetPicker(imagesOnly: Bool) -> Bool
+    func showManagedAssetPreview(row: ManagedAnyAssetRow, sourceView: UIView?) -> Bool
+    #endif
     func showImagePicker(contentType: MediaPickerContentType, onSelect: @escaping (NSItemProvider?) -> Void)
     func showCamera(onMediaTaken: @escaping (ImagePickerMediaType) -> Void)
     func showDocumentScanner(completion: @escaping (Result<[UIImage], any Error>) -> Void)
@@ -74,3 +79,10 @@ protocol EditorRouterProtocol:
     
     func showDatePicker(onDateSelection: @escaping (Date) -> Void)
 }
+
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+extension EditorRouterProtocol {
+    func showManagedAssetPicker(imagesOnly: Bool) -> Bool { false }
+    func showManagedAssetPreview(row: ManagedAnyAssetRow, sourceView: UIView?) -> Bool { false }
+}
+#endif

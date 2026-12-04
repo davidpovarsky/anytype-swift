@@ -311,11 +311,19 @@ enum ManagedAnyCompleteRichEvidence {
 
     static func requireSaved(_ value: ManagedAnyCompleteRichWriteObservation,
                              capture: ManagedAnyCompleteRichCapture,
-                             reference: UnifiedDocumentReference) throws -> (String, AnyJSON, AnyTorahQuoteRead) {
+                             reference: UnifiedDocumentReference,
+                             selectedWriterPolicy: AnyManagedStructuralWriterPolicy? = nil) throws -> (String, AnyJSON, AnyTorahQuoteRead) {
         guard let capabilities = value.current?.richCapabilities else {
             throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
         }
-        try requireWriter(capabilities)
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+            observed: capture.base.selectedWriterPolicy, selected: selectedWriterPolicy)
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(
+            observed: value.current?.selectedWriterPolicy, selected: selectedWriterPolicy)
+        if let selectedWriterPolicy, let current = value.current {
+            try ManagedAnyCompleteSelectedWriterEvidence.requireWriter(current,
+                family: .rich, selected: selectedWriterPolicy)
+        } else { try requireWriter(capabilities) }
         return try requireSavedRecord(value, capture: capture, reference: reference)
     }
 

@@ -48,6 +48,9 @@ struct EditorPageServiceDependencies {
     let textRowObjectLinks: EditorTextRowObjectLinkServices?
     // Nil preserves the ordinary original renderer routes and accessory.
     var hostInteraction: EditorHostInteraction? = nil
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    var managedAssets: (any EditorManagedAssetMediaServices)? = nil
+    #endif
 }
 
 /// Qualified original object-link routing is separate from ordinary web links.

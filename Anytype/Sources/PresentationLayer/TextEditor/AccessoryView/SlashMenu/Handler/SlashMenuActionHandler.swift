@@ -15,6 +15,9 @@ final class SlashMenuActionHandler {
     
     private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private let managedAssets: (any EditorManagedAssetMediaServices)?
+    #endif
     
     init(
         document: some BaseDocumentProtocol,
@@ -24,6 +27,9 @@ final class SlashMenuActionHandler {
         mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        managedAssets = serviceDependencies?.managedAssets
+        #endif
         if let serviceDependencies {
             self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
         } else {
@@ -268,6 +274,23 @@ final class SlashMenuActionHandler {
         textView: UITextView?,
         blockInformation: BlockInformation
     ) async throws {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedAssets {
+            let imagesOnly: Bool
+            switch media {
+            case .file: imagesOnly = false
+            case .image: imagesOnly = true
+            default:
+                managedAssets.refuse("originalFileOnly")
+                throw AnyManagedCompleteEditorFailure.unsupportedAction("managedAssetOriginalFileOnly")
+            }
+            guard managedAssets.canAppend, router.showManagedAssetPicker(imagesOnly: imagesOnly) else {
+                managedAssets.refuse("appendUnavailable")
+                throw AnyManagedCompleteEditorFailure.unavailable
+            }
+            return
+        }
+        #endif
         let blockId = try await actionHandler.addBlock(media.blockViewsType, blockId: blockInformation.id, blockText: textView?.attributedText.sendable())
         
         switch media {

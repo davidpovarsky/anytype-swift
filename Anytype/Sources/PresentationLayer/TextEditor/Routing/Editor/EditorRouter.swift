@@ -4,6 +4,10 @@ import SafariServices
 import SwiftUI
 import FloatingPanel
 import AnytypeCore
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Combine
+import UniformTypeIdentifiers
+#endif
 
 final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordinatorOutput {
     private weak var viewController: UIViewController?
@@ -19,6 +23,12 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     private let templateService: any TemplatesServiceProtocol
 
     private var waitingViewDismiss: AnytypeDismiss?
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private let managedAssets: (any EditorManagedAssetMediaServices)?
+    private var managedPickerSubscription: AnyCancellable?
+    private var managedPickerRevocation: AnyCancellable?
+    private weak var managedPicker: UIViewController?
+    #endif
 
     init(
         viewController: UIViewController,
@@ -26,6 +36,9 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         output: (any EditorPageModuleOutput)?,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        managedAssets = serviceDependencies?.managedAssets
+        #endif
         self.navigationContext = serviceDependencies?.legacyNavigationContext ?? Container.shared.legacyNavigationContext()
         self.templatesCoordinator = serviceDependencies?.legacyTemplatesCoordinator ?? Container.shared.legacyTemplatesCoordinator()
         self.setObjectCreationSettingsCoordinator = serviceDependencies?.legacySetObjectCreationSettingsCoordinator ?? Container.shared.legacySetObjectCreationSettingsCoordinator()
@@ -122,6 +135,50 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         let vc = AnytypePicker(model)
         navigationContext.present(vc)
     }
+
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    func showManagedAssetPicker(imagesOnly: Bool) -> Bool {
+        guard let media = managedAssets, media.canAppend, managedPicker == nil else { return false }
+        let model = AnytypePicker.ViewModel(types: imagesOnly ? [.image] : [.item])
+        let controller = AnytypePicker(model)
+        managedPicker = controller
+        managedPickerSubscription = model.$resultInformation.safelyUnwrapOptionals().prefix(1).sinkOnMain { [weak self, weak media] result in
+            guard let self, let media else { return }
+            let url = URL(fileURLWithPath: result.filePath)
+            let task = Task { @MainActor in
+                guard media.canAppend else { throw AnyManagedCompleteEditorFailure.unavailable }
+                let mime = (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType?.preferredMIMEType) ?? "application/octet-stream"
+                guard !imagesOnly || mime.hasPrefix("image/") else {
+                    throw AnyManagedCompleteEditorFailure.unsupportedAction("assetOriginalImageFile")
+                }
+                // Selecting this single original file is the explicit append
+                // gesture. No placeholder or automatic reference insertion.
+                try await media.append(fileURL: url, name: url.lastPathComponent, mime: mime, consent: true)
+            }
+            media.trackTask(task)
+            self.managedPickerSubscription = nil
+        }
+        managedPickerRevocation = media.invalidated.sinkOnMain { [weak self, weak controller] in
+            self?.managedPickerSubscription = nil
+            controller?.dismiss(animated: false)
+        }
+        navigationContext.present(controller)
+        return true
+    }
+
+    func showManagedAssetPreview(row: ManagedAnyAssetRow, sourceView: UIView?) -> Bool {
+        guard let media = managedAssets, media.row(blockID: row.blockID) == row else { return false }
+        let task = Task { @MainActor [weak self, weak sourceView] in
+            let item = try await media.preview(for: row)
+            guard let self, media.row(blockID: row.blockID) == row, !Task.isCancelled else {
+                await item.close(); throw AnyManagedCompleteEditorFailure.retired
+            }
+            navigationContext.present(AnytypePreviewController(managedItem: item, sourceView: sourceView))
+        }
+        media.trackTask(task)
+        return true
+    }
+    #endif
     
     func showImagePicker(contentType: MediaPickerContentType, onSelect: @escaping (NSItemProvider?) -> Void) {
         if rejectPrepared("showImagePicker") { return }

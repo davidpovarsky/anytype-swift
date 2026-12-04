@@ -3,6 +3,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import Services
+import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyNative
 import UnifiedDocumentsSDK
@@ -29,6 +30,7 @@ private final class ManagedAnyCompleteLifetime {
     private(set) var retired = false
     var observationTask: Task<Void, Never>?
     var hostInteraction: EditorHostInteraction?
+    var assetMedia: ManagedAnyCompleteAssetMedia?
 
     init(document: ManagedAnyCompleteDocument, owner: EditorDocumentWriteOwner,
          drained: ManagedAnyCompleteDrain) {
@@ -38,6 +40,7 @@ private final class ManagedAnyCompleteLifetime {
         guard !retired else { return }
         retired = true; observationTask?.cancel()
         hostInteraction?.retire()
+        assetMedia?.retire()
         viewController?.viewIfLoaded?.isUserInteractionEnabled = false
         owner.retire(); document.retire()
     }
@@ -45,6 +48,7 @@ private final class ManagedAnyCompleteLifetime {
         await document.drain()
         await drained.wait(for: owner)
         if let observationTask { await observationTask.value }
+        await assetMedia?.drain()
     }
 }
 
@@ -60,8 +64,9 @@ private final class ManagedAnyCompleteLifetime {
 /// that body drains, a fresh user key captures its actual current native base;
 /// this mount does not automatically replay or rebase the refused gesture.
 /// Every unsupported block and opaque field remains in retainedState.currentRead.
-/// Opening requires the REAL native production qualification/activation gates;
-/// a source profile or DATA vector cannot enable this mount.
+/// Ordinary opening requires the REAL native production qualification/activation
+/// gates. The explicit selected overload separately requires its genuine bound
+/// native owner; neither a source profile nor DATA vector enables either route.
 @MainActor
 public final class AnyManagedCompleteOriginalEditorMount {
     public static let capabilities = UnifiedEditorCapabilities(
@@ -80,6 +85,10 @@ public final class AnyManagedCompleteOriginalEditorMount {
         editableNativeBlockKinds: ["paragraph", "heading", "list_item", "check_list_item", "quote"],
         readableFormats: ["native-blocks", "inline-markdown"], preservesOpaquePayloads: true)
     public var usesRichEditing: Bool { lifetime.document.isRichMode }
+    public var usesManagedAssets: Bool { lifetime.document.isAssetMode }
+    public var permitsAssetAppend: Bool { lifetime.assetMedia?.canAppend ?? false }
+    /// The caller's explicit route selection, never native owner authority.
+    public var selectedWriterPolicy: AnyManagedStructuralWriterPolicy? { provider.selectedWriterPolicy }
 
     public let reference: UnifiedDocumentReference
     public var viewController: UIViewController { state.viewController }
@@ -98,17 +107,25 @@ public final class AnyManagedCompleteOriginalEditorMount {
     private let state: EditorPageViewState
     private let hostUI: ManagedAnyHostUI
     private let onChange: @MainActor (UnifiedDocumentEditorModeObservation) -> Void
+    private let onAssetChange: (@MainActor (AnyManagedCompleteEditorRetainedState) -> Void)?
     private var registration: UUID?
     private var closed = false
     private var observing = false
+    private let checkpointIdentity = UUID()
+    private var checkpointInProgress = false
+    private var switchRelease: (checkpoint: AnyManagedCompleteEditorCheckpoint,
+                                handoff: AnyManagedCompleteEditorHandoff,
+                                drain: Task<Void, Never>)?
 
     private init(reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
                  provider: ManagedAnyCompleteOperationProvider, lifetime: ManagedAnyCompleteLifetime,
                  state: EditorPageViewState, hostUI: ManagedAnyHostUI, registration: UUID,
-                 onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void) {
+                 onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void,
+                 onAssetChange: (@MainActor (AnyManagedCompleteEditorRetainedState) -> Void)? = nil) {
         self.reference = reference; self.workspace = workspace; self.provider = provider
         self.lifetime = lifetime; self.state = state; self.hostUI = hostUI
         self.registration = registration; self.onChange = onChange
+        self.onAssetChange = onAssetChange
     }
 
     public static func open(
@@ -134,6 +151,146 @@ public final class AnyManagedCompleteOriginalEditorMount {
             reference: reference, mode: .rich)
         return try await assemble(reference: reference, workspace: workspace, provider: provider,
             host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange)
+    }
+
+    /// Original file/image/PDF views over the mutation-independent typed read.
+    /// epochCID must come from the caller's genuine native document observation;
+    /// this entry neither bootstraps a Store nor guesses an epoch. Text remains
+    /// read-only in this separate mode. The default never enters a writer Store.
+    public static func openAssets(
+        workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
+        epochCID: String, host: AnyManagedOriginalEditorHost, displayTitle: String,
+        policy: AnyManagedOriginalAssetPolicy = .readOnly,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
+            mode: .assets, assetEpochCID: epochCID, assetPolicy: policy)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: { _ in },
+            onAssetEvent: onAssetEvent, onAssetChange: onChange)
+    }
+
+    /// One original mounted editor with independently checked rich and asset
+    /// operations. This is the ordinary authenticated Store path, never a native
+    /// acceptance exception. The explicit epoch comes from a genuine current read.
+    public static func openRichAssets(
+        workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference, epochCID: String,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
+            mode: .richAssets, assetEpochCID: epochCID, assetPolicy: assetPolicy)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange,
+            onAssetEvent: onAssetEvent, onAssetChange: onAssetChange)
+    }
+
+    /// Explicit selected-owner route on the same original mounted editor. The
+    /// workspace must supply its genuinely bound native owner on every borrow;
+    /// this overload creates no owner, profile, activation or writer exception.
+    public static func openRichAssets(
+        workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference, epochCID: String,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy,
+        authorizeSelectedWriter: @escaping @Sendable () async throws -> Void,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
+            mode: .richAssets, assetEpochCID: epochCID, assetPolicy: assetPolicy,
+            selectedWriterPolicy: selectedWriterPolicy, authorizeSelectedWriter: authorizeSelectedWriter)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange,
+            onAssetEvent: onAssetEvent, onAssetChange: onAssetChange)
+    }
+
+    /// Restore local input on the SAME authenticated workspace. Opening reads
+    /// its current original journal/window; it does not submit, recapture,
+    /// reconcile, acknowledge or claim saved. A failed attempt leaves the opaque
+    /// handoff usable for a later explicit call, with the original journal intact.
+    public static func openRestoring(
+        workspace: AnyNativeManagedWorkspace, handoff: AnyManagedCompleteEditorHandoff,
+        host: AnyManagedOriginalEditorHost,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        try ManagedAnyCompleteSelectedWriterEvidence.requireRoute(observed: handoff.selectedWriterPolicy, selected: nil)
+        return try await restore(workspace: workspace, handoff: handoff, host: host,
+            selectedWriterPolicy: nil, authorizeSelectedWriter: nil, onAssetEvent: onAssetEvent,
+            onSaved: onSaved, onChange: onChange, onAssetChange: onAssetChange)
+    }
+
+    /// A fresh caller callback is required before beginning consumption. The
+    /// handoff retains policy DATA only. Failed authorization leaves it ready;
+    /// later owner/read/family failures retain the original recoverable ticket.
+    public static func openRestoring(
+        workspace: AnyNativeManagedWorkspace, handoff: AnyManagedCompleteEditorHandoff,
+        host: AnyManagedOriginalEditorHost,
+        selectedWriterPolicy: AnyManagedStructuralWriterPolicy,
+        authorizeSelectedWriter: @escaping @Sendable () async throws -> Void,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        try await ManagedAnyCompleteSelectedWriterEvidence.authorizeRestore(
+            retained: handoff.selectedWriterPolicy, selected: selectedWriterPolicy, authorize: authorizeSelectedWriter)
+        return try await restore(workspace: workspace, handoff: handoff, host: host,
+            selectedWriterPolicy: selectedWriterPolicy, authorizeSelectedWriter: authorizeSelectedWriter,
+            onAssetEvent: onAssetEvent, onSaved: onSaved, onChange: onChange, onAssetChange: onAssetChange)
+    }
+
+    private static func restore(
+        workspace: AnyNativeManagedWorkspace, handoff: AnyManagedCompleteEditorHandoff,
+        host: AnyManagedOriginalEditorHost, selectedWriterPolicy: AnyManagedStructuralWriterPolicy?,
+        authorizeSelectedWriter: (@Sendable () async throws -> Void)?,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void,
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let attempt = try handoff.beginRestore(workspace: workspace)
+        var created: AnyManagedCompleteOriginalEditorMount?
+        do {
+            let payload = handoff.payload
+            guard workspace.isCurrent, workspace.scope.generation == payload.observed.ownerGeneration,
+                  ManagedAnyCompleteEvidence.exact(workspace.scope.engineStartedAt, payload.observed.engineStartedAt) else {
+                throw UnifiedDocumentFailure.wrongOwner
+            }
+            let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace,
+                reference: payload.reference, mode: payload.mode,
+                assetEpochCID: payload.mode.includesAssets ? payload.observed.read.editor.epochCID : nil,
+                assetPolicy: payload.assetPolicy, selectedWriterPolicy: selectedWriterPolicy,
+                authorizeSelectedWriter: authorizeSelectedWriter)
+            let mount = try await assemble(reference: payload.reference, workspace: workspace, provider: provider,
+                host: host, displayTitle: payload.title, onSaved: onSaved, onChange: onChange,
+                onAssetEvent: onAssetEvent, onAssetChange: onAssetChange, restoring: payload)
+            created = mount
+            try mount.requireCurrent(); try mount.lifetime.owner.validateDocument(mount.lifetime.document)
+            try handoff.completedRestore(attempt)
+            return mount
+        } catch {
+            if let created {
+                created.lifetime.revoke(); await created.lifetime.drain()
+                if let registration = created.registration {
+                    workspace.unregister(registration); created.registration = nil
+                }
+                created.closed = true
+            }
+            handoff.failedRestore(attempt)
+            throw error
+        }
     }
 
     #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
@@ -204,10 +361,13 @@ public final class AnyManagedCompleteOriginalEditorMount {
         reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
         provider: ManagedAnyCompleteOperationProvider, host: AnyManagedOriginalEditorHost,
         displayTitle: String, onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
-        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onAssetChange: (@MainActor (AnyManagedCompleteEditorRetainedState) -> Void)? = nil,
+        restoring: ManagedAnyCompleteCheckpointPayload? = nil
     ) async throws -> AnyManagedCompleteOriginalEditorMount {
         let document = try ManagedAnyCompleteDocument(reference: reference, provider: provider,
-            displayTitle: displayTitle, onSaved: onSaved)
+            displayTitle: displayTitle, onSaved: onSaved, onAssetEvent: onAssetEvent)
         try await document.open()
         let data = EditorPageObject(objectId: reference.nativeObjectID, spaceId: reference.scope.spaceID)
         let drained = ManagedAnyCompleteDrain()
@@ -220,9 +380,18 @@ public final class AnyManagedCompleteOriginalEditorMount {
         }
         let lifetime = ManagedAnyCompleteLifetime(document: document, owner: owner, drained: drained)
         var registration: UUID?
+        var restorationPause: ManagedAnyCompleteDocument.CheckpointPause?
+        defer { if let restorationPause { document.endCheckpointPause(restorationPause) } }
         do {
             registration = try workspace.register(revoke: { lifetime.revoke() },
                                                    drain: { await lifetime.drain() })
+            if let restoring {
+                restorationPause = try document.beginCheckpointPause()
+                try await owner.withExclusiveRead(contextId: reference.nativeObjectID,
+                    spaceId: reference.scope.spaceID, rpcNames: []) {
+                    try await document.restoreCheckpoint(restoring)
+                }
+            }
             guard let actualNetworkID = document.boundNetworkID else {
                 throw AnyManagedCompleteEditorFailure.unavailable
             }
@@ -237,6 +406,9 @@ public final class AnyManagedCompleteOriginalEditorMount {
             lifetime.hostInteraction = interaction
             let unavailable = ManagedAnyUnavailableServices()
             let input = ManagedAnyCompleteInputReceiver(document: document, owner: owner, host: host)
+            let assetMedia = provider.mode.includesAssets ? ManagedAnyCompleteAssetMedia(
+                document: document, provider: provider, owner: owner, receiver: input, host: host) : nil
+            lifetime.assetMedia = assetMedia
             let presentation = EditorPreparedPresentation(
                 settingsMenu: AnyView(EmptyView()),
                 onUnsupportedAction: host.onUnsupportedAction,
@@ -244,7 +416,7 @@ public final class AnyManagedCompleteOriginalEditorMount {
                 onTitle: { host.onUnsupportedAction("documentTitleAction") },
                 onSyncStatus: { host.onUnsupportedAction("peerConvergenceStatus") },
                 onAppear: { _ in }, onDisappear: { _ in }, onHanlin: nil, onMiniApps: nil)
-            let services = EditorPageServiceDependencies(
+            var services = EditorPageServiceDependencies(
                 networkID: { actualNetworkID },
                 audioSessionService: AudioSessionService(),
                 blockService: unavailable, blockTableService: unavailable,
@@ -267,6 +439,7 @@ public final class AnyManagedCompleteOriginalEditorMount {
                 localEvents: input, localTextDrafts: input,
                 blockPublicationLifetime: document.editorWriteLifetime,
                 permitsEmptyBlockIdentityFork: false, permitsBlockCreation: false, textRowObjectLinks: nil, hostInteraction: interaction)
+            services.managedAssets = assetMedia
             let state = try EditorPageModuleAssembly().buildStateModel(
                 data: data, preparedDocument: document, owner: owner,
                 serviceDependencies: services, output: ui, showHeader: true, torahSession: nil)
@@ -275,7 +448,11 @@ public final class AnyManagedCompleteOriginalEditorMount {
             ui.presenter = state.viewController; lifetime.viewController = state.viewController
             let mount = AnyManagedCompleteOriginalEditorMount(reference: reference, workspace: workspace,
                 provider: provider, lifetime: lifetime, state: state, hostUI: ui,
-                registration: registration, onChange: onChange)
+                registration: registration, onChange: onChange, onAssetChange: onAssetChange)
+            if let restoring {
+                try document.restoreCheckpointSelection(restoring)
+                try owner.validateDocument(document)
+            }
             mount.startObserving()
             return mount
         } catch {
@@ -287,6 +464,176 @@ public final class AnyManagedCompleteOriginalEditorMount {
 
     public func retainedState() throws -> AnyManagedCompleteEditorRetainedState {
         try lifetime.document.retainedState()
+    }
+
+    /// Nonterminal DATA checkpoint through the actual original owner. Active
+    /// IME stays in the old editor; this never unmarks or invents a marked range.
+    public func checkpointDraft() async throws -> AnyManagedCompleteEditorCheckpoint {
+        try requireCurrent()
+        guard !checkpointInProgress, switchRelease == nil else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+        try requireNoMarkedInput()
+        let document = lifetime.document, owner = lifetime.owner
+        try owner.validateDocument(document)
+        let pause = try document.beginCheckpointPause()
+        checkpointInProgress = true
+        let view = lifetime.viewController?.viewIfLoaded
+        let wasInteractive = view?.isUserInteractionEnabled
+        view?.isUserInteractionEnabled = false
+        defer {
+            document.endCheckpointPause(pause); checkpointInProgress = false
+            if let wasInteractive, isCurrent, (try? owner.validateDocument(document)) != nil {
+                view?.isUserInteractionEnabled = wasInteractive
+            }
+        }
+        try await document.drainForCheckpoint(pause)
+        try requireNoMarkedInput()
+        let snapshot = try await owner.withExclusiveRead(contextId: reference.nativeObjectID,
+            spaceId: reference.scope.spaceID, rpcNames: []) {
+            try await document.checkpointSnapshot(pause)
+        }
+        try requireCurrent(); try owner.validateDocument(document)
+        try document.requireCheckpoint(snapshot.1, pause: pause)
+        try requireNoMarkedInput()
+        return .init(sourceMount: checkpointIdentity, workspace: workspace,
+                     payload: snapshot.0, fence: snapshot.1)
+    }
+
+    /// Explicitly retire ONLY this presentation after an unchanged checkpoint.
+    /// The same native workspace/journal remain owned by their original caller.
+    /// Cancellation still awaits actual drain; releasedHandoff retains its DATA.
+    public func releaseForSwitch(_ checkpoint: AnyManagedCompleteEditorCheckpoint) async throws
+        -> AnyManagedCompleteEditorHandoff {
+        guard checkpoint.sourceMount == checkpointIdentity,
+              checkpoint.workspaceIdentity == ObjectIdentifier(workspace),
+              checkpoint.matches(workspace: workspace),
+              checkpoint.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
+        if let release = switchRelease {
+            guard release.checkpoint === checkpoint else { throw AnyManagedCompleteEditorFailure.staleCapture }
+            await release.drain.value
+            try Task.checkCancellation()
+            guard release.handoff.isReleased else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            return release.handoff
+        }
+        try requireCurrent()
+        guard !checkpointInProgress, checkpoint.releasedHandoff == nil else {
+            throw AnyManagedCompleteEditorFailure.unresolvedInput
+        }
+        try requireNoMarkedInput()
+        let document = lifetime.document, owner = lifetime.owner
+        let pause = try document.beginCheckpointPause()
+        checkpointInProgress = true
+        let view = lifetime.viewController?.viewIfLoaded
+        let wasInteractive = view?.isUserInteractionEnabled
+        view?.isUserInteractionEnabled = false
+        defer {
+            document.endCheckpointPause(pause); checkpointInProgress = false
+            if let wasInteractive, isCurrent, (try? owner.validateDocument(document)) != nil {
+                view?.isUserInteractionEnabled = wasInteractive
+            }
+        }
+        try document.requireCheckpoint(checkpoint.fence, pause: pause)
+        try await document.drainForCheckpoint(pause)
+        try await owner.withExclusiveRead(contextId: reference.nativeObjectID,
+            spaceId: reference.scope.spaceID, rpcNames: []) {
+            try await document.requireCheckpoint(checkpoint.fence, pause: pause)
+        }
+        // No await between the final same-generation/version checks and revoke.
+        // Keeping retirement outside the exclusive callback lets a stale final
+        // check refuse without irreversibly retiring a still-recoverable editor.
+        try requireCurrent(); try owner.validateDocument(document)
+        try document.requireCheckpoint(checkpoint.fence, pause: pause)
+        try requireNoMarkedInput()
+        let handoff = AnyManagedCompleteEditorHandoff(workspace: workspace, payload: checkpoint.payload)
+        try checkpoint.retainRelease(handoff)
+        lifetime.revoke()
+        let drain = Task<Void, Never> { @MainActor [self] in
+            await lifetime.drain()
+            if let registration { workspace.unregister(registration); self.registration = nil }
+            closed = true
+            // This local state transition follows actual original drain, not
+            // cancellation, owner retirement alone or an inferred native ACK.
+            _ = try? handoff.didDrain()
+        }
+        switchRelease = (checkpoint, handoff, drain)
+        await drain.value
+        try Task.checkCancellation()
+        guard handoff.isReleased else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+        return handoff
+    }
+
+    private func requireNoMarkedInput() throws {
+        guard let root = lifetime.viewController?.viewIfLoaded else { return }
+        var pending: [UIView] = [root], visited = 0
+        while let view = pending.popLast() {
+            visited += 1
+            guard visited <= 4096, pending.count + view.subviews.count <= 4096 else {
+                throw AnyManagedCompleteEditorFailure.inputLimit
+            }
+            if let text = view as? UITextView, text.markedTextRange != nil {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            pending.append(contentsOf: view.subviews)
+        }
+    }
+
+    /// Reads the selected file once. Native progress is delivered as an asset
+    /// event; only storedUnreferenced is a verified append completion. This
+    /// method never inserts a reference or emits onSaved for the byte append.
+    public func appendAsset(fileURL: URL, name: String, mime: String, consent: Bool) async throws {
+        try requireCurrent()
+        guard let media = lifetime.assetMedia else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let task = Task { @MainActor in try await media.append(fileURL: fileURL, name: name, mime: mime, consent: consent) }
+        media.trackTask(task)
+        try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { task.cancel() })
+        try requireCurrent(); onAssetChange?(try lifetime.document.retainedState())
+    }
+
+    /// A separate explicit gesture after append/refresh. Native capture creates
+    /// the signed block identity; the UI supplies only an actual current anchor.
+    public func insertAssetReference(record: AnyStructuralManagedAssetRecord,
+        presentation: AnyStructuralManagedAssetPresentation, relativeTo targetID: String,
+        placement: AnyStructuralRichPlacement) async throws -> Bool {
+        try requireCurrent()
+        guard let media = lifetime.assetMedia else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let submission = try media.insert(record: record, presentation: presentation,
+            relativeTo: targetID, placement: placement)
+        return try await performAsset(submission, media: media)
+    }
+
+    public func moveAssetReference(blockID: String, relativeTo targetID: String,
+                                   placement: AnyStructuralRichPlacement) async throws -> Bool {
+        try requireCurrent()
+        guard let media = lifetime.assetMedia else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let submission = try media.move(blockID: blockID, relativeTo: targetID, placement: placement)
+        return try await performAsset(submission, media: media)
+    }
+
+    /// Removes only the structural reference; the stored binary is preserved.
+    public func removeAssetReference(blockID: String) async throws -> Bool {
+        try requireCurrent()
+        guard let media = lifetime.assetMedia else { throw AnyManagedCompleteEditorFailure.unavailable }
+        return try await performAsset(media.captureRemove(blockIDs: [blockID]), media: media)
+    }
+
+    public func recoverAsset(operationID: String, action: AnyManagedOriginalAssetRecovery) async throws {
+        try requireCurrent()
+        guard let media = lifetime.assetMedia else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let task = Task { @MainActor in try await media.recover(operationID: operationID, action: action) }
+        media.trackTask(task)
+        try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { task.cancel() })
+        try requireCurrent(); onAssetChange?(try lifetime.document.retainedState())
+    }
+
+    private func performAsset(_ submission: EditorCapturedAssetSubmission,
+                              media: ManagedAnyCompleteAssetMedia) async throws -> Bool {
+        // Track the same actual task through original owner drain. The result
+        // cell is presentation state only, not another writer or native ACK.
+        var completed = false
+        let task = Task { @MainActor in completed = try await submission.perform() }
+        media.trackTask(task)
+        try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { task.cancel() })
+        try requireCurrent(); onAssetChange?(try lifetime.document.retainedState())
+        return completed
     }
 
     #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
@@ -412,6 +759,7 @@ public final class AnyManagedCompleteOriginalEditorMount {
         try await lifetime.document.receiveMode(observed)
         try requireCurrent()
         onChange(observed)
+        if isCurrent { onAssetChange?(try lifetime.document.retainedState()) }
     }
 
     private func requireCurrent() throws {

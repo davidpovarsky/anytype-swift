@@ -1,5 +1,6 @@
 #if PINKHA_MANAGED_ORIGINAL_EDITOR
 import Foundation
+import PinkhaAnyEngine
 import PinkhaAnyHost
 import Services
 
@@ -18,6 +19,10 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func captureAcceptedText(_ input: EditorCapturedTextInput) throws -> EditorCapturedTextSubmission {
+        guard !document.isAssetMode || document.isRichMode else {
+            refuseTextAction("assetModeIsReadOnlyText")
+            throw AnyManagedCompleteEditorFailure.unsupportedAction("assetModeText")
+        }
         if document.isRichMode {
             do {
                 let capture = try document.captureRichBody(input)
@@ -35,6 +40,10 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func captureKeyboardAction(_ input: EditorCapturedKeyboardInput) throws -> EditorCapturedTextSubmission {
+        guard !document.isAssetMode else {
+            refuseTextAction("assetModeKeyboard")
+            throw AnyManagedCompleteEditorFailure.unsupportedAction("assetModeKeyboard")
+        }
         guard !document.isRichMode else {
             refuseRichCommand("keyboardUsesOriginalCompleteMode")
             throw AnyManagedCompleteEditorFailure.unsupportedAction("richKeyboardGrammar")
@@ -97,6 +106,68 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func trackAcceptedTextTask(_ task: Task<Void, any Error>) { document.trackTextTask(task) }
+
+    func captureAssetAppend(source: AnyManagedAssetSource, name: String, mime: String, consent: Bool,
+                            base: ManagedAnyCompleteReadObservation) throws -> EditorCapturedAssetSubmission {
+        try owner.validateDocument(document)
+        return assetSubmission(try document.captureAssetAppend(source: source, name: name,
+            mime: mime, consent: consent, base: base))
+    }
+
+    func captureAssetReference(_ operation: AnyStructuralManagedAssetReferenceOperation) throws
+        -> EditorCapturedAssetSubmission {
+        try owner.validateDocument(document)
+        return assetSubmission(try document.captureAssetReference(operation))
+    }
+
+    private func assetSubmission(_ capture: ManagedAnyCompleteAssetCapture) -> EditorCapturedAssetSubmission {
+        var consumed = false
+        return .init { [document, owner, host] in
+            guard !consumed else { throw AnyManagedCompleteEditorFailure.staleCapture }
+            consumed = true
+            let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.dispatch)
+            var failed = true
+            defer { document.finishDispatch(attempt, failed: failed) }
+            do {
+                let observed = try await owner.performMutation(contextId: document.objectId) {
+                    try await document.dispatchAsset(capture, attempt: attempt)
+                }
+                try owner.validateDocument(document)
+                let completed = try document.acceptAsset(observed, attempt: attempt)
+                failed = false
+                return completed
+            } catch {
+                host.onUnsupportedAction("managedAsset.requiresResolution")
+                throw error
+            }
+        }
+    }
+
+    func recoverAsset(operationID: String, action: AnyManagedOriginalAssetRecovery) async throws -> Bool {
+        try owner.validateDocument(document)
+        if case .status = action { /* Read-only status never supplies a writer. */ }
+        else {
+            // A failed original owner is not revived for replay. It must pass
+            // its own existing drain/failure check; reopening keeps the journal.
+            try await owner.withExclusiveRead(contextId: document.objectId, spaceId: document.spaceId,
+                                              rpcNames: []) { () }
+        }
+        let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.reconciliation)
+        try document.beginAssetRecovery(operationID: operationID, attempt: attempt)
+        defer { document.finishReconciliation(attempt) }
+        let observed: ManagedAnyCompleteAssetWriteObservation
+        if case .status = action {
+            observed = try await owner.performRead(contextId: document.objectId, spaceId: document.spaceId) {
+                try await document.recoverAsset(operationID: operationID, action: action, attempt: attempt)
+            }
+        } else {
+            observed = try await owner.performMutation(contextId: document.objectId) {
+                try await document.recoverAsset(operationID: operationID, action: action, attempt: attempt)
+            }
+        }
+        try owner.validateDocument(document)
+        return try document.acceptAsset(observed, attempt: attempt)
+    }
 
     var usesCapturedRichCommands: Bool { document.isRichMode }
 

@@ -11,6 +11,11 @@ final class BlockImageContentView: UIView, BlockContentView {
     }
     private var currentFile: BlockFile?
     private var imageViewTapHandler: ((UIImageView) -> Void)?
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private var managedIdentity: String?
+    private var managedTask: Task<Void, Never>?
+    private var managedInvalidation: AnyCancellable?
+    #endif
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -23,11 +28,40 @@ final class BlockImageContentView: UIView, BlockContentView {
     }
 
     func update(with configuration: BlockImageConfiguration) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let row = configuration.managedRow, let media = configuration.managedMedia {
+            imageViewTapHandler = configuration.imageViewTapHandler
+            tapGesture.isEnabled = true // Current native read permission, not editing permission.
+            guard managedIdentity != row.identity else { return }
+            managedTask?.cancel(); managedIdentity = row.identity; currentFile = nil
+            imageView.wrapper.setImage(nil)
+            managedInvalidation = media.invalidated.sinkOnMain { [weak self] in
+                self?.managedTask?.cancel(); self?.managedIdentity = nil
+                self?.imageView.wrapper.setImage(nil); self?.tapGesture.isEnabled = false
+                self?.imageViewTapHandler = nil
+            }
+            managedTask = Task { @MainActor [weak self, weak media] in
+                guard let media else { return }
+                do {
+                    let image = try await media.image(for: row)
+                    try Task.checkCancellation()
+                    guard let self, managedIdentity == row.identity, media.row(blockID: row.blockID) == row else { return }
+                    imageView.wrapper.setImage(image)
+                } catch is CancellationError { }
+                catch { media.report(error) }
+            }
+            return
+        }
+        managedTask?.cancel(); managedTask = nil; managedIdentity = nil; managedInvalidation = nil
+        #endif
         handleFile(configuration: configuration)
         imageViewTapHandler = configuration.imageViewTapHandler
     }
 
     func update(with state: UICellConfigurationState) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if managedIdentity != nil { tapGesture.isEnabled = true; return }
+        #endif
         tapGesture.isEnabled = state.isEditing
     }
     
@@ -45,15 +79,16 @@ final class BlockImageContentView: UIView, BlockContentView {
     }
     
     private func handleFile(configuration: BlockImageConfiguration) {
+        guard let fileData = configuration.fileData else { return }
         anytypeAssert(
-            configuration.fileData.state == .done,
-            "Wrong state \(configuration.fileData.state) for block image"
+            fileData.state == .done,
+            "Wrong state \(fileData.state) for block image"
         )
         setupImage(with: configuration)
     }
     
     func setupImage(with configuration: BlockImageConfiguration) {
-        let file = configuration.fileData
+        guard let file = configuration.fileData else { return }
         let oldFile = currentFile
 
         guard !file.metadata.targetObjectId.isEmpty else { return }
