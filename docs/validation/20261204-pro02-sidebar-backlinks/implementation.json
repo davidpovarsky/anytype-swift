@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "task": "1221181838344174",
+  "agent": "original_ui",
+  "base": "50169235e8c8a6e13b0c737d1242a6ba631c1979",
+  "recordedAtUTC": "2026-12-04T19:37:17.524021+00:00",
+  "behavior": [
+    "Uses the first installed readonly native backlinks Property.Object and its original resolved selectedObjects count.",
+    "Keeps system-only, deleted, editable and unavailable properties explicit.",
+    "Captures the displayed property ID bytes synchronously and rechecks current original Context and property ID after the real dismissal, then calls the unchanged native router.",
+    "Existing Links facet, original link rows/scroll state and default facet preferences remain intact.",
+    "Original Properties module, router, provider, store, queries, Context, producer hooks and native writer remain unchanged."
+  ],
+  "sourceFiles": {
+    "AnyTypeTests/Pinkha/PinkhaNativeBacklinksTests.swift": {
+      "sha256": "c302b7c523ac515d9a1654102328b78a556f832ecfc2ccac22d6f841669beea6",
+      "bytes": 4944
+    },
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": {
+      "sha256": "ee770150980285bae910e75b1d6cf2e2a1105be845a88dcabb7482f26743cec5",
+      "bytes": 47804
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift": {
+      "sha256": "2d571637c82d6650b4e9f95ba67158621dd14cb9fe17d24cf23030cabb2cf002",
+      "bytes": 23246
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "b391eb66d2aafaaa5f9223f22bace9b61d215de68b753e2be6bd9be2b83483d3",
+      "bytes": 50167
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBacklinks.swift": {
+      "sha256": "9ef7ce4601fe2125cedaed897f6cc324ce852f8839e9cdfc61c905a734101e99",
+      "bytes": 4100
+    }
+  },
+  "preservation": {
+    "wholeOriginalCoordinatorReconstructedSHA256": "b0daf6370f560ac2bf569726b4b13f65a3b7d5268460c973cc8748c8ad9856de",
+    "originalRebuildSHA256": "31db942514a0928621d202a420ab9622004d1022e19fa14bc57d6189f95e644a",
+    "originalLinksSubtreeSHA256": "b2f65ecd1c4b857366f80d37e42825925509476538104f563bc251757d9a951b",
+    "mountAndScope": {
+      "bytes": 6294,
+      "sha256": "091be58e31a306b07ce59c871ba76260cca6d07228612dfeb26add5d381ca37e"
+    },
+    "nativeReveal": {
+      "bytes": 2903,
+      "sha256": "278871d4e21ba0b6568d87dd3b8380737a34dfe0ee81e3d49a2580b8090f6355"
+    },
+    "windowProbe": {
+      "bytes": 1445,
+      "sha256": "002a2d57a746d194983560ede658283220824a52b23f67ce999ac68f5dc1a633"
+    }
+  },
+  "qualification": {
+    "gitDiffCheck": "PASS",
+    "independentReview": "PENDING",
+    "originalAppFixtureMethods": 5,
+    "originalAppFixtureExecution": "NOT_RUN",
+    "appGrammarInputs": 5,
+    "appGrammarExecution": "NOT_RUN",
+    "coreSubstitute": "NONE",
+    "mountedPropertiesKeyboardVoiceOverDevice": "NOT_RUN",
+    "sdkFullAppRelease": "NOT_RUN"
+  },
+  "acceptanceBoundary": "This source-only implementation is not native App or mounted Properties acceptance. No broad parent task is complete."
+}

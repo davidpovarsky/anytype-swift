@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "task": "1221181838344174",
+  "recordedAtUTC": "2026-12-04T19:57:06.686874+00:00",
+  "testedSourceCommit": "617af66372cdfd6eaccbf040db80f623547cf0ad",
+  "testedSourceTree": "217c1ae9e03e20c1514609425ece764f72a58a65",
+  "sourceFiles": {
+    "AnyTypeTests/Pinkha/PinkhaNativeBacklinksTests.swift": {
+      "sha256": "c302b7c523ac515d9a1654102328b78a556f832ecfc2ccac22d6f841669beea6",
+      "bytes": 4944
+    },
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": {
+      "sha256": "ee770150980285bae910e75b1d6cf2e2a1105be845a88dcabb7482f26743cec5",
+      "bytes": 47804
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift": {
+      "sha256": "2d571637c82d6650b4e9f95ba67158621dd14cb9fe17d24cf23030cabb2cf002",
+      "bytes": 23246
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "b391eb66d2aafaaa5f9223f22bace9b61d215de68b753e2be6bd9be2b83483d3",
+      "bytes": 50167
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBacklinks.swift": {
+      "sha256": "9ef7ce4601fe2125cedaed897f6cc324ce852f8839e9cdfc61c905a734101e99",
+      "bytes": 4100
+    }
+  },
+  "independentSourceReview": {
+    "agent": "research_inspector",
+    "reviewedCommit": "68eb6d46c6c0f50bb817a5e177fa8488f48e2546",
+    "result": "CLEAR",
+    "finalTreeEqualsReviewedTree": true
+  },
+  "actualGrammar": {
+    "newInputCount": 1,
+    "newInputs": [
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+    ],
+    "newResult": {
+      "exit_code": 0
+    },
+    "completedAtUTC": "2026-12-04T19:55:49.937706+00:00",
+    "newReceiptSHA256": "db18b49b86a6af0513cafdd8d7b475bc4d39308e99b7abc6815bc2bd66287dfa",
+    "reusedInputCount": 4,
+    "reusedInputs": {
+      "AnyTypeTests/Pinkha/PinkhaNativeBacklinksTests.swift": {
+        "sha256": "c302b7c523ac515d9a1654102328b78a556f832ecfc2ccac22d6f841669beea6",
+        "bytes": 4944
+      },
+      "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift": {
+        "sha256": "ee770150980285bae910e75b1d6cf2e2a1105be845a88dcabb7482f26743cec5",
+        "bytes": 47804
+      },
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift": {
+        "sha256": "2d571637c82d6650b4e9f95ba67158621dd14cb9fe17d24cf23030cabb2cf002",
+        "bytes": 23246
+      },
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBacklinks.swift": {
+        "sha256": "9ef7ce4601fe2125cedaed897f6cc324ce852f8839e9cdfc61c905a734101e99",
+        "bytes": 4100
+      }
+    },
+    "reusedReceiptSHA256": "22151c495a388625bfb2ee81f6a26899379b1489a280ad5781c7827e47be7dfc",
+    "reusedSourceCommit": "c61468ab57c381995225e19929b7a430ec7ef88b",
+    "reusedCompletedAtUTC": "2026-12-04T19:43:31.825142+00:00",
+    "rawCompilerOutputSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allFinalInputsMatchedGitAndStable": true
+  },
+  "scope": {
+    "originalAppFixtureMethods": 5,
+    "originalAppFixtureExecution": "NOT_RUN",
+    "appTypecheck": "NOT_RUN",
+    "mountedPropertiesKeyboardVoiceOverDevice": "NOT_RUN",
+    "fullProductSDKRelease": "NOT_RUN",
+    "coreStandIn": "NONE",
+    "newProviderStoreQueryOrNativeWriter": "NONE"
+  },
+  "originalSignalAudit": {
+    "historicalSource": "c61468ab57c381995225e19929b7a430ec7ef88b",
+    "finding": "The stock BaseDocument triggerSync accompanies relations changes with general/details/changed-permission updates already admitted by the sidebar. A current stale-render defect was not reproduced. The redundant six-line notification was removed; the original stream is intact.",
+    "reproducedFreshnessBug": false,
+    "historicalGrammarRetained": true
+  },
+  "custody": {
+    "twoIndependentHosts": "GCP and Mac2",
+    "finalReadbackUTC": "2026-12-04T19:56:33.022745+00:00",
+    "finalReadbackSHA256": "6bb70c990cb9615f11fe3870dd6c40f6762d00931141a5add4cc1138df1f18c9",
+    "encryptedArchive": "NOT_ATTEMPTED for this packet; prior independent quota failure remains separate"
+  },
+  "acceptance": "Only source review and exact-source grammar are qualified. Existing native App/mounted Properties acceptance remains open. Neither this child nor the broad Sidebar parent is marked complete."
+}

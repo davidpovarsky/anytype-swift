@@ -119,7 +119,8 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .sheet(isPresented: $showsComparison) {
                 PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
-                                          openSource: model.openSource)
+                                          openSource: model.openSource, canInsert: { model.canEdit() && !model.isSaving },
+                                          insertExcerpt: { try await model.insertComparisonExcerpt($0) })
             }
             .sheet(item: $model.pendingTransfer) { transfer in
                 PinkhaResearchSourceCaptureView(transfer: transfer, model: model)
