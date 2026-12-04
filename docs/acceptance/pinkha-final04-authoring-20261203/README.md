@@ -71,3 +71,35 @@ The legacy tagging API also emitted unresolved ParentTree and IDTree references 
 `evidence-r8-r13.tar.gz`: 856,215 bytes; SHA256 `188f74d4746efdfa33082d88195962dfb6d283403e6f03dae5e21121c99d9575`. It preserves 66 payloads plus `EVIDENCE_MANIFEST-r13.json` (manifest SHA256 `514c9bc61f9b6a5b394d3a109ea1acc3f230d56817ec5d98651fedf67ca0d879`), including failed and passing runs, original PDFs, source manifests, native syntax receipts and reverted diagnostic source snapshots. Every archived payload was read back and checked after Mac2-to-Google transfer.
 
 `authoring-visuals-r4-r9.tar.gz`: 3,116,285 bytes; SHA256 `9788cbf5f2c8a6b9b78f51d9fb40e27988ec52db7f898eb60fb82e965b0eda22`. It preserves 26 actual render/review payloads plus `VISUAL_MANIFEST-r9.json`: all three actual DOCX pages, earlier failed PDF images, every R9 PDF page and the review receipt. Every payload was read back and SHA256 checked after transfer. These images are export renders; they are not native app screenshots.
+
+
+## Exact fc4 and final structural controls — R14–R17
+
+R14 acquired all 14 original TorahInspectorCore source files from the unchanged source repository at `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`, tree `b077537bdf3514e1c3a89165688e0b9006715d95`. Original Git blob identities and SHA256 values were verified. No SDK producer or replacement Core implementation was introduced. The original Package.swift declares no external Core target dependencies. Earlier 6da2de8 receipts remain scoped to their earlier inputs.
+
+| Run | Result | Exact scope |
+| --- | --- | --- |
+| R14 | 1/1 | Captured source/edition identity survives reopen and original Inspector navigation, using research 299b1ff484f53c3245c5b2acc5aba744512be681, its actual original selection helper and fc4 Core. Three changed native Research files also passed syntax-only parsing. |
+| R15 | 3/3 | New inline ordinal display controls: final live fragment/UTF16 offset, exact Unicode byte mismatch rejection, and omission of orphaned native bodies. Exact 8b1ae55356c734acd23479d5b180fb9f7285dab8 source; actual fc4 Core. Original renderer/native UI remains a separate gate. |
+| R16 | 1/4 | Main 110-paragraph PDF passed. PDFKit continuation copy remained failed. The two new structure-fixture controls initially failed resource lookup: SwiftBuild updated the top-level resource bundle but retained a stale embedded XCTest bundle. Actual resource directory hashes prove that runner issue. |
+| R17 | 2/2 | Only the two new real-file structure controls reran, using the generated SwiftPM DEBUG resource-bundle override to the actual built bundle. Identical source and fixtures to R16; assertions unchanged. The valid modern PDF is accepted; the real malformed legacy file is rejected. |
+
+R14 source manifest: `d867eaa102e7415e7df50240b436b98746e98cc47ff34eb98de6cefc094f6255`. R15: `0c325dbae4e203b73ab3f1c89602c7b368698dd547b87dff2b7238758f2a0341`. R16/R17: `f7a3d0dd1b6e34ead7b271b3b03083600f5279b2e4beb141d5a6ba78c060f86c`.
+
+The product structural fix is public `7808c03ba2834f6c244a28aa7d1f33f99b75e7ee` / local `524994186098c37888ad05d8a2a4d04fd970d4ee`, tree `a705036842b92012604d0e2a5a6d38c341870209`. It retains original CTLineDraw and the public CoreGraphics 27 document/marked-content hierarchy, then reads back the actual PDF with CoreGraphics and requires resolvable structure references. It never returns a malformed legacy tagged file as a successful export. The committed PDF source SHA256 is `e6eab80a2e40cf3b92dd4fe7e6f5aed7a91792f467160b83d1b4a0bc70ec10ff`; R16 compiled `0e122f27af1c73a1e72ea46d480e3d5912247438a785a8bd942927d9e6085c10`. Their sole byte difference is one removed final blank line, recorded in `EOF_NORMALIZATION-r16.json`; the compiled input is preserved.
+
+### Actual output and reader observations
+
+Final R16 main PDF: `df2411c4e8b0ef003e73ff29e2b24b3d0537ea12e63e7357f3c2c49ebaf6357e` (7 pages). Continuation PDF: `802349b9006a318094e6a110379df7b8d51f6a0222f967994f474dd3a8062616` (2 pages). Actual rendering of all nine pages matched every visible pixel of the previously inspected R9 pages at 1.5x scale.
+
+The parent independently inspected the unchanged R9, R11 and R16 continuation files using Poppler raw, Poppler layout and pypdf. Each of those nine extraction checks found all 30 exact note-end-N identifiers and zero reversed identifiers. R9 has reachable unresolved ParentTree/IDTree references; R11 and R16 have a resolved ParentTree /Nums dictionary and no IDTree. These facts identify a reader-specific PDFKit copy-order limitation within the readers tested. The original PDFKit assertions remain FAILED. Other parser warning offsets and an earlier combined-probe exit139 with undetermined cause remain recorded.
+
+A local scratch-runtime replacement removed the parent's full 18 extracted text files and the local visual-equivalence JSON. The small independent and visual receipts in this archive are explicitly reconstructed from completed observed tool results, with their limitations named. Missing full extraction text is not invented. All original PDFs and external source/test receipts survived; no native tests were replayed because of the replacement.
+
+The actual R7 DOCX SHA256 is `ba13d4dc8e21b9f72022e3953e605ef4a671ef178e7265ccc337043293897cbc`. Every one of its 14 ZIP entry payloads (10 files and 4 directories) matches the visually inspected R5 export exactly; ZIP timestamps differ. Its existing visual acceptance is retained without an unnecessary rendering rerun.
+
+### Added archive integrity
+
+`evidence-r14-r17.tar.gz`: 173,262 bytes; SHA256 `b20ef2d7082a39ec4e856b9f0eb1a1fd9c19ec3e20a88863831214a3e8cc234f`. It includes 27 exact payloads plus `EVIDENCE_MANIFEST-r17.json`, whose SHA256 is `a2c7ee5a6c6f9007a5388b149ead9f4b9ece4b30159ee6300b312ad2518c5937`. Each payload was read back and verified on Mac2 and after transfer to Google.
+
+Whole-app typecheck, original native UI interaction/renderer, actual save/reopen/Undo, offline permissions, synchronization/migration and physical-device gates remain with the original app owner. The focused receipts above do not close Stage 3.
