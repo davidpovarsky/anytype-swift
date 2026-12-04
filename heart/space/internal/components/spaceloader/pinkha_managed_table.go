@@ -1,0 +1,47 @@
+//go:build pinkha_loaded_account_witness
+
+package spaceloader
+
+import (
+	"context"
+
+	"github.com/anyproto/any-sync/app"
+
+	contract "github.com/anyproto/anytype-heart/pkg/lib/pinkha/managedtablecontract"
+	"github.com/anyproto/anytype-heart/space/clientspace"
+)
+
+// ObserveLoadedTable never invokes WaitLoad, startLoad, BuildSpace or a loader
+// callback. Only the existing completed private component is accepted.
+func ObserveLoadedTable(ctx context.Context, component app.Component, request contract.Request) (*contract.Observation, error) {
+	owner, ok := component.(*spaceLoader)
+	if !ok || owner == nil || ctx == nil {
+		return nil, contract.ErrUnavailable
+	}
+	if !owner.mx.TryLock() {
+		return nil, contract.ErrBusy
+	}
+	defer owner.mx.Unlock()
+	if owner.ctx == nil || owner.ctx.Err() != nil || owner.loading == nil ||
+		owner.space == nil || owner.status == nil || owner.status.SpaceId() != request.SpaceID {
+		return nil, contract.ErrUnavailable
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	select {
+	case <-owner.loading.loadCh:
+	default:
+		return nil, contract.ErrBusy
+	}
+	loaded, loading := owner.space, owner.loading
+	result, err := clientspace.ObserveLoadedTable(ctx, loaded, request)
+	if err != nil {
+		return nil, err
+	}
+	if owner.ctx.Err() != nil || ctx.Err() != nil || owner.space != loaded ||
+		owner.loading != loading || owner.status.SpaceId() != request.SpaceID {
+		return nil, contract.ErrOwner
+	}
+	return result, nil
+}

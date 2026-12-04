@@ -1,0 +1,148 @@
+{
+  "schema": "pro02-heart-owned-table-observation-wire-v1",
+  "state": "FROZEN_SOURCE_CONTRACT_NOT_RUNTIME_QUALIFICATION",
+  "base": {
+    "commit": "73316c1257037cc709cc811225fd037d066e583a",
+    "tree": "b93f7420c98853946cd3c75353ea3efc07aa4071"
+  },
+  "service": {
+    "existingOwner": "heart/clientlibrary/service.mw",
+    "exported": "PinkhaObserveLoadedTable(token string, requestJSON string) (string, error)",
+    "middleware": "(*Middleware).PinkhaObserveLoadedTable(context.Context, string, managedtablecontract.Request)",
+    "buildTag": "pinkha_loaded_account_witness",
+    "contract": "pinkha-heart-owned-table-observation-v1",
+    "startsEngine": false,
+    "loadsSpace": false,
+    "loadsObject": false,
+    "writes": false
+  },
+  "request": {
+    "closedKeys": [
+      "contract",
+      "accountID",
+      "spaceID",
+      "objectID",
+      "tableID"
+    ],
+    "allValues": "nonempty UTF-8 strings without NUL; contract exact; identifiers are comparisons against actual retained native owners",
+    "token": "separate argument; original full non-app-associated native session; never echoed or persisted",
+    "duplicateKeys": "refuse",
+    "unknownKeys": "refuse",
+    "trailingJSON": "refuse"
+  },
+  "response": {
+    "closedKeys": [
+      "contract",
+      "state",
+      "accountID",
+      "spaceID",
+      "objectID",
+      "tableID",
+      "revision",
+      "snapshot",
+      "capabilities"
+    ],
+    "state": "observed-read-only",
+    "revision": {
+      "closedKeys": [
+        "rootID",
+        "rootRaw",
+        "rootSHA256",
+        "headIDs",
+        "documentChangeID",
+        "aclID",
+        "aclHeadID",
+        "localPermission"
+      ],
+      "rootRaw": "base64 of exact actual ObjectTree.Header().RawChange; not a new ID",
+      "headIDs": "original current tree order; nonempty unique native IDs",
+      "documentChangeID": "original Doc.ChangeId() observation only; not proof all in-memory state is durably persisted"
+    },
+    "snapshot": {
+      "closedKeys": [
+        "rootBlockID",
+        "tableID",
+        "blocks",
+        "supported",
+        "unsupportedReason",
+        "topology"
+      ],
+      "blocks": "ordered DFS over the actual root's reachable children using Pick only; all original child order and known model fields retained",
+      "blockKeys": [
+        "id",
+        "parentID",
+        "childrenIDs",
+        "modelProto",
+        "modelSHA256"
+      ],
+      "modelProto": "base64 of original generated model.Block.Marshal; detached current-model bytes, not a canonical cross-capture encoding or future unknown-wire preservation proof",
+      "topology": {
+        "closedKeys": [
+          "columnsLayoutID",
+          "rowsLayoutID",
+          "columnIDs",
+          "rows"
+        ],
+        "rowKeys": [
+          "id",
+          "isHeader",
+          "cells"
+        ],
+        "cellKeys": [
+          "id",
+          "columnID"
+        ]
+      },
+      "supportedMeaning": "recognized original Table + TableColumns/TableRows + native columns/rows/text cells only; never writable/whole-block editability",
+      "unsupported": "valid bounded graph but unrecognized table shape => supported=false, topology=null, all native block records retained",
+      "invalid": "missing child, duplicate ownership, cycle, ID mismatch, impossible cell membership or bounds => whole read error"
+    },
+    "capabilities": {
+      "observationAvailable": true,
+      "alreadyLoaded": true,
+      "accountSessionAuthorizedAtCapture": true,
+      "aclReadAuthorizedAtCapture": true,
+      "knownModelFieldsOnly": true,
+      "readOnly": true,
+      "mutationAvailable": false,
+      "runtimeQualified": false,
+      "activated": false,
+      "remoteFreshnessEstablished": false,
+      "statePersistenceVerified": false,
+      "unknownWirePreservationVerified": false,
+      "operations": []
+    }
+  },
+  "bounds": {
+    "maximumRequestBytes": 16384,
+    "maximumTokenBytes": 16384,
+    "maximumIdentifierBytes": 4096,
+    "maximumNodes": 4096,
+    "maximumDepth": 64,
+    "maximumBlockBytes": 262144,
+    "maximumModelBytes": 4194304,
+    "maximumNativeRootBytes": 262144,
+    "maximumHeads": 128,
+    "maximumResponseBytes": 8388608
+  },
+  "nativeAdmission": [
+    "actual private application + usable account directory lease + wallet/derived account equality",
+    "original full non-app-associated native session before and after capture",
+    "actual original space service; current controller/process; non-loading current loader component and loaded client Space pointer",
+    "actual client Space/current account public key + native ACL read lease; reader/writer/admin/owner only",
+    "actual private object cache Peek(false); original Object TryLock; same concrete Space/object/tree/root/ACL pointers and real native IDs",
+    "bounded Pick-only capture without NewState/NewTable/normalization/Copy/Apply",
+    "final current cache/controller/Space/application/session/ACL and context checks; any failure discards result"
+  ],
+  "excluded": [
+    "all mutations",
+    "ANY object-ID promotion",
+    "import/archive/source mapping as owner authority",
+    "Heart writer policy activation",
+    "new engine/store/parser",
+    "original generic loader or WaitLoad",
+    "future protobuf intention schema edits",
+    "C worktree/cache and both Heart SQLite intake leaves"
+  ],
+  "testState": "NOT_RUN; root schedules exact focused selectors after source review"
+}
