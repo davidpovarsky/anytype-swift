@@ -76,6 +76,23 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         makeSearchContext != nil && PinkhaNativeDocumentSearch.supports(document)
     }
 
+    var documentAssociationSession: TorahEditorSession? {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              let context = try? makeSearchContext(), context.document === document else { return nil }
+        return try? PinkhaNativeDocumentAssociation.session(in: context)
+    }
+
+    func prepareDocumentAssociation(_ item: TorahAssociationItem) throws -> PinkhaNativeDocumentAssociation.Request {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext else {
+            throw PinkhaNativeDocumentAssociation.Failure.unavailable
+        }
+        let context = try makeSearchContext()
+        guard context.document === document else { throw PinkhaNativeDocumentAssociation.Failure.unavailable }
+        let request = try PinkhaNativeDocumentAssociation.Request(item: item, context: context)
+        error = nil
+        return request
+    }
+
     func updateDocumentSearchQuery(_ query: String) {
         guard searchState.updateQuery(query) else { return }
         searchTask?.cancel(); searchTask = nil
@@ -185,7 +202,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         guard observing, isCurrent(), document.isOpened else { return }
         let liveIDs: Set<String>
         switch facet {
-        case .outline, .search: return
+        case .outline, .search, .sources: return
         case .tasks: liveIDs = taskBlockIDs
         case .attachments: liveIDs = attachmentBlockIDs
         case .links: liveIDs = linkBlockIDs
@@ -331,12 +348,15 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     let library: Library
     var openTools: (() -> Void)?
     var close: (() -> Void)?
+    var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
+         openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
         self.close = close
+        self.openAssociation = openAssociation
         self.library = library()
     }
 
@@ -411,6 +431,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             case .attachments: attachments
             case .links: links
             case .search: documentSearch
+            case .sources: documentAssociations
             }
         }
     }
@@ -423,8 +444,28 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             Text(text("קבצים", "Files")).tag(PinkhaSidebarDocumentFacet.attachments)
             Text(text("קישורים", "Links")).tag(PinkhaSidebarDocumentFacet.links)
             Text(text("חיפוש", "Search")).tag(PinkhaSidebarDocumentFacet.search)
+            Text(text("מקורות", "Sources")).tag(PinkhaSidebarDocumentFacet.sources)
         }
         .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
+    }
+
+    private var documentAssociations: some View {
+        VStack(spacing: 0) {
+            if let error = model.error {
+                Text(error).foregroundStyle(Color.Text.secondary).padding()
+            }
+            if let openAssociation, let session = model.documentAssociationSession {
+                PinkhaDocumentAssociationsView(session: session) { item in
+                    do { openAssociation(try model.prepareDocumentAssociation(item)) }
+                    catch { model.reportNavigationFailure(error) }
+                }
+            } else {
+                Text(text("שיוכי המקורות אינם זמינים במסמך הפתוח.",
+                    "Source associations are unavailable in the open document."))
+                    .foregroundStyle(Color.Text.secondary).padding()
+                Spacer()
+            }
+        }
     }
 
     private var documentSearch: some View {

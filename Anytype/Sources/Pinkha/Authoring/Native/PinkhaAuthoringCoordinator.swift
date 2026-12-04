@@ -314,6 +314,14 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {
+        performAfterDismiss { [weak self] in
+            guard let self, let editor = self.editor else { return }
+            do { try request.open(from: editor) }
+            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
+        }
+    }
+
     func showOriginalLibrary() {
         performAfterDismiss { [self] in editor?.viewModel.showWidgets() }
     }
@@ -731,7 +739,8 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 authorize: { try controller.authorizeWrite() },
                 navigateReference: { controller.navigateReference($0, bodyBlockID: $1) }, nativeOwner: controller.nativeOwner))
         case .sidebar:
-            PinkhaAuthoringSidebarView(model: controller.sidebar) {
+            PinkhaAuthoringSidebarView(model: controller.sidebar,
+                openAssociation: { controller.openDocumentAssociation($0) }) {
                 if hasLibraryNavigation {
                     HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
                 } else {
