@@ -10,8 +10,11 @@ struct PinkhaRevisionHistoryView: View {
     @State private var naming = PinkhaRevisionNamingPresentation()
     @State private var namingMessage: String?
     @FocusState private var namingFieldFocused: Bool
-    @State private var showRestore = false
+    @State private var restoration = PinkhaRevisionRestorePresentation()
+    @State private var showsRestoreConfirmation = false
     @State private var restorePlan: PinkhaNativeRevisionController.RestorePlan?
+    @State private var restoreTask: Task<Void, Never>?
+    @State private var restoreMessage: String?
     @State private var previewRevision: PinkhaRevisionPreview?
     @State private var previous = ""
     @State private var current = ""
@@ -26,6 +29,7 @@ struct PinkhaRevisionHistoryView: View {
         NavigationStack {
             List {
                 if let message { Section { Text(message).foregroundStyle(.secondary) } }
+                restoreStatus
                 Section(title("מהדורות", "Editions")) {
                     Button(title("שמור מהדורה נוכחית", "Name current edition")) {
                         presentNaming(.current)
@@ -42,6 +46,7 @@ struct PinkhaRevisionHistoryView: View {
                                     Text(edition.createdAt, style: .date).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
+                            .disabled(restoration.isRestoring)
                             Spacer()
                             Button(title("שחזר", "Restore")) { prepareRestore(edition.nativeRevisionID) }
                                 .disabled(model.busy)
@@ -80,6 +85,7 @@ struct PinkhaRevisionHistoryView: View {
                             Button { previewRevision = PinkhaRevisionPreview(id: revision.id) } label: {
                                 Text(revision.date, format: .dateTime.year().month().day().hour().minute())
                             }
+                            .disabled(restoration.isRestoring)
                             Spacer()
                             Menu {
                                 Button(title("תן שם למהדורה", "Name edition")) {
@@ -104,9 +110,9 @@ struct PinkhaRevisionHistoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(title("סגור", "Close")) {
-                        guard !naming.isSubmitting else { return }
+                        guard !naming.isSubmitting, !restoration.isRestoring else { return }
                         dismiss()
-                    }.disabled(naming.isSubmitting)
+                    }.disabled(naming.isSubmitting || restoration.isRestoring)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -117,18 +123,15 @@ struct PinkhaRevisionHistoryView: View {
             }
             .sheet(isPresented: namingIsPresented) { namingForm }
             .confirmationDialog(title("לשחזר את המהדורה?", "Restore this edition?"),
-                                isPresented: $showRestore, titleVisibility: .visible) {
+                                isPresented: $showsRestoreConfirmation, titleVisibility: .visible) {
                 Button(title("שמור נקודת חזרה ושחזר", "Keep recovery point and restore"), role: .destructive) {
-                    guard let plan = restorePlan else { return }
-                    run {
-                        try await model.restoreConfirmed(plan, recoveryName: title("לפני שחזור", "Before restore"))
-                        restorePlan = nil
-                    }
+                    restorePreparedEdition()
                 }
-                Button(title("ביטול", "Cancel"), role: .cancel) { restorePlan = nil }
+                Button(title("ביטול", "Cancel"), role: .cancel) { cancelPreparedRestore() }
             } message: {
-                Text(title("הנוסח הנוכחי יישמר בהיסטוריה המקורית כנקודת חזרה. אם המסמך השתנה, השחזור ייעצר.",
-                           "The current revision is kept in native history as a recovery point. If the document changed, restoration stops."))
+                if let plan = restoration.plan {
+                    Text(restoreConfirmationText(plan))
+                }
             }
             .sheet(item: $previewRevision) { revision in
                 NavigationStack {
@@ -142,8 +145,11 @@ struct PinkhaRevisionHistoryView: View {
                 }
             }
         }
-        .interactiveDismissDisabled(naming.isSubmitting)
-        .onDisappear { retireComparison() }
+        .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring)
+        .onDisappear {
+            retireComparison()
+            retireRestorePreparation()
+        }
         .task {
             guard !model.busy else { return }
             retireComparison()
@@ -154,6 +160,66 @@ struct PinkhaRevisionHistoryView: View {
                 current = model.versions.first?.id ?? ""
                 previous = model.versions.dropFirst().first?.id ?? ""
             } catch { message = errorMessage(error) }
+        }
+    }
+
+    private func restoreConfirmationText(_ plan: PinkhaRevisionRestorePresentation.PlanIdentity) -> String {
+        let choice = model.comparisonChoices(selectedIDs: [plan.targetID])
+            .first { $0.byteID == Data(plan.targetID.utf8) }
+        let label: String
+        if let choice, !choice.names.isEmpty {
+            label = choice.names.joined(separator: " · ")
+        } else if let date = choice?.nativeDate {
+            label = date.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
+        } else {
+            label = ""
+        }
+        let target = title("מהדורת יעד: ", "Target revision: ")
+            + (label.isEmpty ? plan.targetID : label + "\n" + plan.targetID)
+        return target + "\n\n"
+            + title("תישמר הפניה למהדורה הנוכחית בהיסטוריה המקורית כנקודת חזרה. אם המסמך השתנה, השחזור ייעצר.",
+                    "A reference to the current native revision is kept as a recovery point. If the document changed, restoration stops.")
+    }
+
+    @ViewBuilder
+    private var restoreStatus: some View {
+        if let plan = restoration.plan, restoration.isRestoring || restoration.outcome != nil {
+            Section(title("שחזור מהדורה", "Revision restore")) {
+                if let choice = model.comparisonChoices(selectedIDs: [plan.targetID])
+                    .first(where: { $0.byteID == Data(plan.targetID.utf8) }) {
+                    revisionLabel(choice)
+                }
+                Text(title("מזהה מהדורת היעד: ", "Target revision ID: ") + plan.targetID)
+                    .font(.caption).textSelection(.enabled)
+                    .accessibilityIdentifier("pinkha.history.restore.target")
+                if restoration.isRestoring {
+                    ProgressView(title("משחזר את המהדורה שנבחרה…", "Restoring the selected revision…"))
+                        .accessibilityIdentifier("pinkha.history.restore.active")
+                } else if let outcome = restoration.outcome {
+                    switch outcome {
+                    case .acknowledged:
+                        Text(title("התקבל אישור לשחזור המהדורה.", "The revision restore was acknowledged."))
+                            .accessibilityIdentifier("pinkha.history.restore.acknowledged")
+                    case .notStarted:
+                        Text(title("פעולת השחזור לא נשלחה.", "The restore operation was not sent."))
+                            .accessibilityIdentifier("pinkha.history.restore.notStarted")
+                    case .unconfirmed:
+                        Text(title("לא התקבל אישור מלא לשחזור. ייתכן שהנוסח כבר הוחלף. בדוק את המסמך ואת ההיסטוריה לפני פעולה נוספת.",
+                                   "Restoration was not fully confirmed. The document may already have changed. Review the document and its history before another action."))
+                            .accessibilityIdentifier("pinkha.history.restore.unconfirmed")
+                    }
+                    if let restoreMessage {
+                        Text(restoreMessage).font(.caption).foregroundStyle(.secondary)
+                    }
+                    if let recovery = model.recoveryRevisionID,
+                       recovery.utf8.elementsEqual(plan.currentID.utf8) {
+                        Button(title("צפה במהדורה שלפני הפעולה", "View the revision before this action")) {
+                            previewRevision = PinkhaRevisionPreview(id: recovery)
+                        }
+                        .accessibilityIdentifier("pinkha.history.restore.previous")
+                    }
+                }
+            }
         }
     }
 
@@ -355,7 +421,104 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func prepareRestore(_ id: String) {
-        run { restorePlan = try await model.prepareRestore(id); showRestore = true }
+        guard !model.busy else { return }
+        // Automatic dialog dismissal changes visibility only. A subsequent
+        // explicit Restore retires that hidden plan and prepares a fresh one.
+        if !showsRestoreConfirmation, restoration.isConfirmationPresented {
+            cancelPreparedRestore()
+        }
+        guard let preparation = restoration.beginPreparation(targetID: id) else { return }
+        model.busy = true
+        message = nil
+        restoreMessage = nil
+        restorePlan = nil
+        restoreTask = Task { @MainActor in
+            defer {
+                model.busy = false
+                restoreTask = nil
+            }
+            do {
+                try Task.checkCancellation()
+                let plan = try await model.prepareRestore(preparation.targetID)
+                try Task.checkCancellation()
+                guard restoration.acceptPrepared(preparation, targetID: plan.targetID,
+                                                  currentID: plan.currentID) else {
+                    throw PinkhaRevisionError.invalidRevision
+                }
+                // Retain the ORIGINAL snapshots, not a reconstructed plan.
+                restorePlan = plan
+                showsRestoreConfirmation = true
+            } catch is CancellationError {
+                _ = restoration.failPreparation(preparation)
+            } catch {
+                if restoration.failPreparation(preparation) { message = errorMessage(error) }
+            }
+        }
+    }
+
+    private func cancelPreparedRestore() {
+        if restoration.cancelConfirmation() {
+            showsRestoreConfirmation = false
+            restorePlan = nil
+        }
+    }
+
+    private func retireRestorePreparation() {
+        guard restoration.retirePreparation() else { return }
+        restoreTask?.cancel()
+        showsRestoreConfirmation = false
+        restorePlan = nil
+        // Only preparation is retired. An entered restore is not cancelled by
+        // disappearance and remains governed by the original owner's lifetime.
+    }
+
+    private func restorePreparedEdition() {
+        guard !model.busy, let plan = restorePlan,
+              restoration.plan?.matches(targetID: plan.targetID, currentID: plan.currentID) == true,
+              let request = restoration.beginRestoration() else { return }
+        showsRestoreConfirmation = false
+        model.busy = true
+        message = nil
+        restoreMessage = nil
+        restoreTask = Task { @MainActor in
+            defer {
+                model.busy = false
+                restoreTask = nil
+            }
+            do {
+                try Task.checkCancellation()
+                guard restoration.markOriginalOperationStarted(request) else { throw CancellationError() }
+                try await model.restoreConfirmed(plan, recoveryName: title("לפני שחזור", "Before restore"))
+                // The original per-call return is the only acknowledgement.
+                // Do not reverse it with a cancellation check after its return.
+                if restoration.acknowledge(request) { restorePlan = nil }
+            } catch {
+                if restoration.fail(request) {
+                    restorePlan = nil
+                    restoreMessage = restoreFailureMessage(error)
+                }
+            }
+        }
+    }
+
+    private func restoreFailureMessage(_ error: Error) -> String {
+        if error is CancellationError {
+            return title("האישור לפעולת השחזור לא הושלם.", "The restore acknowledgement did not complete.")
+        }
+        switch error as? PinkhaRevisionError {
+        case .currentRevisionNotDurable:
+            return title("המהדורה הנוכחית עדיין אינה זמינה בהיסטוריה.",
+                         "The current revision is not yet available in native history.")
+        case .documentChanged:
+            return title("המסמך השתנה במהלך בדיקת השחזור.", "The document changed during restore validation.")
+        case .permissionDenied:
+            return title("אין כעת הרשאה לבצע את הפעולה במסמך.", "This document does not currently permit the action.")
+        case .restoreUnconfirmed:
+            return title("לא ניתן לאמת שהמסמך תואם למהדורה שנבחרה.",
+                         "The document could not be verified against the selected revision.")
+        default:
+            return title("פעולת השחזור לא הושלמה באישור מלא.", "The restore operation did not return full confirmation.")
+        }
     }
 
     private func run(_ action: @escaping @MainActor () async throws -> Void) {
