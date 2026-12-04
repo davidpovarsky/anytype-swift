@@ -81,7 +81,7 @@ public enum PinkhaSidebarPage: String, Sendable, Codable, CaseIterable {
 }
 
 public enum PinkhaSidebarDocumentFacet: String, Sendable, Codable, CaseIterable {
-    case outline, tasks, attachments
+    case outline, tasks, attachments, links
 }
 
 /// Presentation preferences only: no manuscript text or document hierarchy.
@@ -94,11 +94,13 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     public var outlineScrollAnchorID: String?
     public var taskScrollAnchorID: String?
     public var attachmentScrollAnchorID: String?
+    public var linkScrollAnchorID: String?
 
     public init(page: PinkhaSidebarPage = .document, collapsedHeadingIDs: Set<String> = [],
                 lastVisitedBlockID: String? = nil, isPresented: Bool = false,
                 outlineScrollAnchorID: String? = nil, documentFacet: PinkhaSidebarDocumentFacet = .outline,
-                taskScrollAnchorID: String? = nil, attachmentScrollAnchorID: String? = nil) {
+                taskScrollAnchorID: String? = nil, attachmentScrollAnchorID: String? = nil,
+                linkScrollAnchorID: String? = nil) {
         self.page = page
         self.documentFacet = documentFacet
         self.collapsedHeadingIDs = collapsedHeadingIDs
@@ -107,11 +109,12 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
         self.outlineScrollAnchorID = outlineScrollAnchorID
         self.taskScrollAnchorID = taskScrollAnchorID
         self.attachmentScrollAnchorID = attachmentScrollAnchorID
+        self.linkScrollAnchorID = linkScrollAnchorID
     }
 
     private enum CodingKeys: String, CodingKey {
         case page, documentFacet, collapsedHeadingIDs, lastVisitedBlockID, isPresented, outlineScrollAnchorID
-        case taskScrollAnchorID, attachmentScrollAnchorID
+        case taskScrollAnchorID, attachmentScrollAnchorID, linkScrollAnchorID
     }
 
     /// Preserve preferences already written by the v1 outline-only surface.
@@ -125,15 +128,18 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
         outlineScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .outlineScrollAnchorID)
         taskScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .taskScrollAnchorID)
         attachmentScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .attachmentScrollAnchorID)
+        linkScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .linkScrollAnchorID)
     }
 
     public mutating func reconcile(liveHeadingIDs: Set<String>, liveBlockIDs: Set<String>,
-                                   liveTaskIDs: Set<String> = [], liveAttachmentIDs: Set<String> = []) {
+                                   liveTaskIDs: Set<String> = [], liveAttachmentIDs: Set<String> = [],
+                                   liveLinkIDs: Set<String> = []) {
         collapsedHeadingIDs.formIntersection(liveHeadingIDs)
         if let id = lastVisitedBlockID, !liveBlockIDs.contains(id) { lastVisitedBlockID = nil }
         if let id = outlineScrollAnchorID, !liveHeadingIDs.contains(id) { outlineScrollAnchorID = nil }
         if let id = taskScrollAnchorID, !Self.containsExactID(id, in: liveTaskIDs) { taskScrollAnchorID = nil }
         if let id = attachmentScrollAnchorID, !Self.containsExactID(id, in: liveAttachmentIDs) { attachmentScrollAnchorID = nil }
+        if let id = linkScrollAnchorID, !Self.containsExactID(id, in: liveLinkIDs) { linkScrollAnchorID = nil }
     }
 
     /// A disappearing lazy scroll view may report nil. Keep its last live anchor;
@@ -145,6 +151,7 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
         case .outline: return
         case .tasks: taskScrollAnchorID = id
         case .attachments: attachmentScrollAnchorID = id
+        case .links: linkScrollAnchorID = id
         }
     }
 
