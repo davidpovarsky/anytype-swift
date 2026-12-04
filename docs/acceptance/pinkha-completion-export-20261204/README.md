@@ -54,3 +54,8 @@ The shared source provenance map is reserved to the root integration owner, who 
 Direct copies for review: [DOCX](artifacts/pinkha-formatted-reference.docx), [PDF](artifacts/pinkha-formatted-reference.pdf), [native PNG](artifacts/pinkha-formatted-reference.png). PNG SHA256: 37ff13a0899b3e617e31b88a88d5c03be6b04f356fde0f1ff990629ec14d872b. The PNG/render receipt were added after the immutable109-member archive; the source DOCX/PDF copies are byte-identical to that archive.
 
 The deliverable PNG is a native CoreGraphics rendering of the unchanged PDF on its normal opaque white page canvas at144DPI (1191×1684). The first sips preview had a transparent canvas and was rejected after visual inspection; that exact control is retained as artifacts/rejected-transparent-preview.png, SHA256 e6a84280e5aa4a2b1c1b83e74e9a2ffa78d8298a03aee6434eaddfe4d32eb7b9. The renderer source and receipt are included; no PDF content was changed.
+
+
+## Original-package resource correction
+
+Root integration review found that the original PinkhaKit manifest omitted the five new Authoring/Fixtures JSON files. The successor adds only that resource declaration and preserves all pins, test assertions and fixture bytes. Actual original-package SwiftPM discovery now admits all five, while both original PDF fixtures remain under the already admitted Torah/Fixtures directory. Four manifest/discovery commands exited0; the retained wrapper inventory failure and saved-output-only correction are documented in [resource-registration/README.md](resource-registration/README.md). This is resource admission evidence, not a new product test run or a resolution of the original PDFKit failure.

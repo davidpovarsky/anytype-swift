@@ -40,7 +40,8 @@ let package = Package(
             ],
             path: "Tests/PinkhaKitTests",
             resources: [
-                .process("Torah/Fixtures")
+                .process("Torah/Fixtures"),
+                .process("Authoring/Fixtures")
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v6)
