@@ -42,6 +42,8 @@ public final class PinkhaResearchRepository {
         let rootAssociations = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
         let existing = try sources(items, canonical: rootAssociations)
         if let match = existing.first(where: { $0.representsSameCapture(as: source) }) { return match }
+        // Refuse unsupported metadata before creating a canonical relation.
+        try validateWritableMetadata(raw, key: Self.basketKey)
         // A selected block quote stays on that original block. The basket has a
         // normal root context relation, never a second synthetic quote or a copy
         // of private/provider text hidden in customMetadata or providerPayload.
@@ -215,8 +217,30 @@ public final class PinkhaResearchRepository {
         return envelope.value
     }
 
+    /// Keep compatible reads, but never rewrite fields this store does not understand.
+    private func validateWritableMetadata(_ raw: String?, key: String) throws {
+        guard let raw else { return }
+        let rowKeys: Set<String>
+        switch key {
+        case Self.basketKey:
+            rowKeys = ["id", "associationID", "excerpt", "sourceContext", "group", "collectedAt"]
+        case Self.questionsKey:
+            rowKeys = ["id", "spaceID", "objectID", "blockID", "anchor", "text", "kind",
+                       "state", "resolution", "createdAt", "updatedAt"]
+        default:
+            throw PinkhaResearchError.malformedMetadata
+        }
+        guard let object = try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any],
+              Set(object.keys) == ["version", "value"],
+              let rows = object["value"] as? [[String: Any]],
+              rows.allSatisfy({ Set($0.keys).isSubset(of: rowKeys) }) else {
+            throw PinkhaResearchError.malformedMetadata
+        }
+    }
+
     private func save<Value: Codable>(_ value: Value, blockID: String, key: String, expected: String?) async throws {
         try Task.checkCancellation()
+        try validateWritableMetadata(expected, key: key)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let raw = String(decoding: try encoder.encode(Envelope(version: 1, value: value)), as: UTF8.self)

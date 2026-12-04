@@ -548,6 +548,181 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(reopenedStore.values, store.values)
     }
 
+    func testResearchMutationsRefuseUnknownMetadataWithoutCAS() async throws {
+        for questionPayload in [false, true] {
+            for unknownAtRoot in [false, true] {
+                let (store, _, repository) = try environment()
+                let capture = try await repository.collect(PinkhaCollectedSource(association: source()))
+                let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                    text: "קושיה קיימת", createdAt: Date(timeIntervalSince1970: 1_000))
+                try await repository.addQuestion(question)
+                let blockID = questionPayload ? "p1" : "doc"
+                let key = questionPayload ? PinkhaResearchRepository.questionsKey : PinkhaResearchRepository.basketKey
+                var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+                    with: Data(try XCTUnwrap(store.values[blockID]?[key]).utf8)) as? [String: Any])
+                let extra: [String: Any] = ["text": "הערה עתידית — שָׁלוֹם", "order": [1, 2], "enabled": false]
+                if unknownAtRoot {
+                    envelope["futureResearchNote"] = extra
+                } else {
+                    var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+                    rows[0]["futureResearchNote"] = extra
+                    envelope["value"] = rows
+                }
+                let before = String(decoding: try JSONSerialization.data(withJSONObject: envelope,
+                    options: [.sortedKeys]), as: UTF8.self)
+                store.values[blockID, default: [:]][key] = before
+                let attempts = store.writeAttempts
+
+                // Existing v1 projections remain readable; only a destructive rewrite is refused.
+                let visibleSources = try await repository.sources()
+                let visibleQuestions = try await repository.questions()
+                XCTAssertEqual(visibleSources.map(\.id), [capture.id])
+                XCTAssertEqual(visibleQuestions.map(\.id), [question.id])
+                do {
+                    if questionPayload {
+                        var updated = question
+                        updated.state = .resolved
+                        updated.resolution = "יישוב חדש"
+                        updated.updatedAt = Date(timeIntervalSince1970: 1_001)
+                        try await repository.updateQuestion(updated, expected: question)
+                    } else {
+                        try await repository.groupSource(id: capture.id, group: "קבוצה חדשה")
+                    }
+                    XCTFail("A normal mutation must not erase unknown existing metadata")
+                } catch {
+                    XCTAssertEqual(error as? PinkhaResearchError, .malformedMetadata)
+                }
+                XCTAssertEqual(store.writeAttempts, attempts, "Refuse before metadata CAS")
+                XCTAssertTrue(store.values[blockID]?[key]?.utf8.elementsEqual(before.utf8) == true,
+                              "All original metadata bytes must remain intact")
+                let afterSources = try await repository.sources()
+                let afterQuestions = try await repository.questions()
+                XCTAssertEqual(afterSources.first?.group, "")
+                XCTAssertEqual(afterQuestions.first?.state, .open)
+            }
+        }
+    }
+
+    func testResearchKnownOptionalNullsRemainReadableAndMutable() async throws {
+        for questionPayload in [false, true] {
+            let (store, associations, repository) = try environment()
+            let capture = try await repository.collect(PinkhaCollectedSource(association: source()))
+            let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                text: "קושיה קיימת", createdAt: Date(timeIntervalSince1970: 2_000))
+            try await repository.addQuestion(question)
+            let blockID = questionPayload ? "p1" : "doc"
+            let key = questionPayload ? PinkhaResearchRepository.questionsKey : PinkhaResearchRepository.basketKey
+            var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+                with: Data(try XCTUnwrap(store.values[blockID]?[key]).utf8)) as? [String: Any])
+            var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+            for field in questionPayload ? ["anchor"] : ["excerpt", "sourceContext"] {
+                rows[0][field] = NSNull()
+            }
+            envelope["value"] = rows
+            store.values[blockID, default: [:]][key] = String(decoding:
+                try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+            let attempts = store.writeAttempts
+            if questionPayload {
+                var updated = question
+                updated.state = .resolved
+                updated.resolution = "יישוב שנשמר"
+                updated.updatedAt = Date(timeIntervalSince1970: 2_001)
+                try await repository.updateQuestion(updated, expected: question)
+            } else {
+                try await repository.groupSource(id: capture.id, group: "קבוצה שנשמרה")
+            }
+            XCTAssertEqual(store.writeAttempts, attempts + 1)
+            let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+                store: store, associations: associations)
+            let sources = try await reopened.sources()
+            let questions = try await reopened.questions()
+            XCTAssertEqual(sources.map(\.id), [capture.id])
+            XCTAssertEqual(questions.map(\.id), [question.id])
+            if questionPayload {
+                XCTAssertEqual(questions.first?.state, .resolved)
+                XCTAssertEqual(questions.first?.resolution, "יישוב שנשמר")
+            } else {
+                XCTAssertEqual(sources.first?.group, "קבוצה שנשמרה")
+                XCTAssertNil(sources.first?.excerpt)
+                XCTAssertNil(sources.first?.sourceContext)
+            }
+        }
+    }
+
+    func testResearchCollectionRefusesUnknownMetadataBeforeAssociationMutation() async throws {
+        for unknownRow in [false, true] {
+            let (store, associations, repository) = try environment()
+            let initial = try await repository.collect(PinkhaCollectedSource(association: source()))
+            let key = PinkhaResearchRepository.basketKey
+            var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+                with: Data(try XCTUnwrap(store.values["doc"]?[key]).utf8)) as? [String: Any])
+            let retained: [String: Any] = ["text": "נתון קיים", "enabled": true, "values": [1, 2]]
+            if unknownRow {
+                var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+                rows[0]["futureCollectionField"] = retained
+                envelope["value"] = rows
+            } else {
+                envelope["futureCollectionField"] = retained
+            }
+            let before = String(decoding: try JSONSerialization.data(
+                withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+            store.values["doc", default: [:]][key] = before
+            let writes = store.writeAttempts
+            let upserts = await associations.upsertAttempts
+            let canonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+
+            do {
+                _ = try await repository.collect(PinkhaCollectedSource(association: source("Genesis 1:2")))
+                XCTFail("Unknown collection metadata must be refused before an association is created")
+            } catch {
+                XCTAssertEqual(error as? PinkhaResearchError, .malformedMetadata)
+            }
+            let afterUpserts = await associations.upsertAttempts
+            let afterCanonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+            XCTAssertEqual(afterUpserts, upserts, "Refuse before canonical association upsert")
+            XCTAssertEqual(afterCanonical, canonical, "No orphan canonical relation on refusal")
+            XCTAssertEqual(store.writeAttempts, writes, "Refuse before metadata CAS")
+            XCTAssertTrue(store.values["doc"]?[key]?.utf8.elementsEqual(before.utf8) == true)
+            let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+                store: store, associations: associations)
+            let visible = try await reopened.sources()
+            XCTAssertEqual(visible.map(\.id), [initial.id])
+        }
+    }
+
+    func testResearchCollectionKeepsNormalWritesAndUnknownDuplicateNoWrite() async throws {
+        let (store, associations, repository) = try environment()
+        let first = try await repository.collect(PinkhaCollectedSource(association: source()))
+        let second = try await repository.collect(PinkhaCollectedSource(association: source("Genesis 1:2")))
+        let normalUpserts = await associations.upsertAttempts
+        XCTAssertEqual(normalUpserts, 2)
+        XCTAssertEqual(store.writeAttempts, 2)
+        let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+            store: store, associations: associations)
+        let visible = try await reopened.sources()
+        XCTAssertEqual(visible.map(\.id), [first.id, second.id])
+
+        let key = PinkhaResearchRepository.basketKey
+        var envelope = try XCTUnwrap(JSONSerialization.jsonObject(
+            with: Data(try XCTUnwrap(store.values["doc"]?[key]).utf8)) as? [String: Any])
+        envelope["futureCollectionEnvelope"] = ["retained": "שורש"]
+        var rows = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+        rows[0]["futureCollectionRow"] = ["retained": "רשומה"]
+        envelope["value"] = rows
+        let before = String(decoding: try JSONSerialization.data(
+            withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+        store.values["doc", default: [:]][key] = before
+        let canonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        let duplicate = try await reopened.collect(PinkhaCollectedSource(association: source()))
+        XCTAssertEqual(duplicate.id, first.id)
+        let duplicateUpserts = await associations.upsertAttempts
+        let afterCanonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        XCTAssertEqual(duplicateUpserts, normalUpserts)
+        XCTAssertEqual(afterCanonical, canonical)
+        XCTAssertEqual(store.writeAttempts, 2)
+        XCTAssertTrue(store.values["doc"]?[key]?.utf8.elementsEqual(before.utf8) == true)
+    }
+
 }
 
 @MainActor
@@ -559,6 +734,7 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
     var readOnly = false
     var reads = 0
     var batchReads = 0
+    var writeAttempts = 0
 
     func read(blockID: String, key: String) async throws -> String? {
         reads += 1
@@ -567,6 +743,7 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
     }
 
     func compareAndSet(blockID: String, key: String, expected: String?, replacement: String?) async throws {
+        writeAttempts += 1
         guard !readOnly else { throw PinkhaResearchError.readOnly }
         guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
         guard values[blockID]?[key] == expected else { throw PinkhaResearchError.writeConflict }
@@ -590,6 +767,7 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
 private actor ResearchTestAssociations: TorahAssociationRepository {
     var payload = TorahCanonicalAssociationsPayload(records: [])
     var count: Int { payload.records.count }
+    var upsertAttempts = 0
     func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] {
         TorahCanonicalAssociationCollectionPolicy.items(in: payload,
             at: .init(spaceId: spaceId, target: .object(objectId: objectId)))
@@ -605,6 +783,7 @@ private actor ResearchTestAssociations: TorahAssociationRepository {
         return result.item
     }
     func upsertAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem {
+        upsertAttempts += 1
         let result = TorahCanonicalAssociationCollectionPolicy.upserting(item, into: payload,
             at: .init(spaceId: spaceId, target: target))
         payload = result.payload
