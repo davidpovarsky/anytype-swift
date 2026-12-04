@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-12-04T17:41:10.664260+00:00",
+  "source_commit": "c1c618543c2084465f0be92bd0aa2110e2c250ad",
+  "source_base": "e07fd493cf41087870aa6bad792304e5c190d4e6",
+  "source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift": {
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "bytes": 19111
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeTableCellReveal.swift": {
+      "sha256": "e60cb9722ffad6bc2991b1c8bba64dbb0789176f08609d5fa901add45b3c81c3",
+      "bytes": 10785
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTableCellVisibility.swift": {
+      "sha256": "37ef0299acdade29286b1c8d3e5cfbd372a7ecc1c2be975897c5d9250dea915a",
+      "bytes": 1167
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTableCellVisibilityTests.swift": {
+      "sha256": "5dc01f62ff66935542fc2218d87d7294c831cbe8bd13a69d978c9e798077dfb6",
+      "bytes": 4009
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeTableCellRevealTests.swift": {
+      "sha256": "67979d04411d11faeba5c8ceb94b267c287a66056240abf237b2917e32a5808b",
+      "bytes": 4451
+    }
+  },
+  "native_component": {
+    "status": "PASS",
+    "framework": "original full PinkhaKit package on native Apple Swift 6.4",
+    "selected_test_class": "PinkhaTableCellVisibilityTests",
+    "selected_methods": [
+      "testCellMustBeVisibleThroughBothTheHorizontalTableAndVerticalEditor",
+      "testInvalidAndOverflowingFramesAreRejectedInEveryCoordinateRole",
+      "testPartialLargeCellAndOnePointSliverHaveRealAreaButTouchingEdgesDoNot",
+      "testPhysicalNegativeOffsetsWorkWithoutReversingRTLCoordinates",
+      "testSeparateIntersectionsCannotClaimACommonVisibleCell"
+    ],
+    "method_count": 5,
+    "failures": 0,
+    "unexpected_failures": 0,
+    "jobs": 1,
+    "started_utc": "2026-12-04T17:38:07.631353+00:00",
+    "finished_utc": "2026-12-04T17:38:53.044803+00:00",
+    "input_count": 194,
+    "inputs_unchanged": true,
+    "receipt_sha256": "cc1dc89de16ba3df66b9c5ad209af6182016e4582bbf01de687318c9110442c8",
+    "log_sha256": "2d26dac0e452bc78db8ee930cd63c895b92a8a173fd1cf03e2ec1178d3a4e78e",
+    "input_manifest_sha256": "4d1eab6eeb519c1f1442eb3b8900fb8aeecfd80a0001cf5fe7844cca2209ba33"
+  },
+  "prior_failed_attempt": {
+    "source_commit": "9d5926af722a04c7c1ad41c4d59aab5bcac5564b",
+    "methods_executed": 5,
+    "methods_passed": 4,
+    "methods_failed": 1,
+    "assertion_failures": 4,
+    "log_sha256": "f8a7bc56811bb618db9576a5183811d7e11953ceb2af2dc9ee9489a331d23029",
+    "receipt_sha256": "9a9dc7bb75de43d42fcc2927be842397872c1872215c66d62e717731ac562a7d",
+    "retained_record": "failure-and-correction.json",
+    "tests_unchanged_between_attempts": true,
+    "sole_product_correction": "Explicitly reject CoreGraphics isNull/isInfinite sentinels before unchanged numeric bounds predicate."
+  },
+  "app_source_syntax": {
+    "status": "PASS",
+    "exit_code": 0,
+    "typecheck": false,
+    "files": [
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeTableCellReveal.swift",
+      "AnyTypeTests/Pinkha/PinkhaNativeTableCellRevealTests.swift"
+    ]
+  },
+  "original_app_membership_tests": {
+    "status": "NOT_RUN",
+    "method_count": 4,
+    "reason": "Original full App producer graph remains independently owned; syntax does not execute these methods."
+  },
+  "original_navigation_preservation": {
+    "prefix_including_Context": {
+      "bytes": 10605,
+      "sha256": "e9079aa75af41697d42fb4080a9826980279de75e52b9cf6d87f8b06d5846099"
+    },
+    "suffix_including_nativePath_and_disclosure": {
+      "bytes": 6669,
+      "sha256": "d09c6ce46d0e5a9ab33985f0238e575aed9c2d9d9ca2277643ae1ad900e82c35"
+    },
+    "byte_identity_reverified": true
+  },
+  "independent_source_review": "CLEAR for original helper/dispatch at9d5926af and semantic rectangle correction atc1c61854; no reviewer tests or native runtime claim.",
+  "unrun_acceptance": [
+    "whole-App typecheck",
+    "mounted native table navigation and cell reuse",
+    "iPhone/iPad UI and VoiceOver/keyboard",
+    "original SDK and writer suite",
+    "performance and device acceptance",
+    "release"
+  ],
+  "private_proof_sha256": {
+    "evidence/table-reveal-stage-r2.json": "6c67bb45f48935fc514543db34a2899b0d66b33a605fde820c78c6c8716d32f3",
+    "evidence/table-reveal-inputs-r2.json": "4d1eab6eeb519c1f1442eb3b8900fb8aeecfd80a0001cf5fe7844cca2209ba33",
+    "evidence/table-reveal-test-r2.log": "2d26dac0e452bc78db8ee930cd63c895b92a8a173fd1cf03e2ec1178d3a4e78e",
+    "evidence/table-reveal-test-receipt-r2.json": "cc1dc89de16ba3df66b9c5ad209af6182016e4582bbf01de687318c9110442c8",
+    "evidence/table-reveal-dispatch-preflight-r2.json": "417f630398e7e943c6637c6f5647c27ea6f5a135a77e785e8a93bff1082b714b",
+    "run-table-reveal-r2.py": "f6bdc543c77b3d998267928ba369ba1c8dcd2a4ee729d3487548dd6f63641c12"
+  },
+  "proof_storage": "Exact failed and corrected raw proof read back on both authorized development hosts; no encrypted archive upload claimed for this table cohort."
+}

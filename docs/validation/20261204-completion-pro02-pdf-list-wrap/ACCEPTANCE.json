@@ -1,0 +1,138 @@
+{
+  "task": "1221176049847939",
+  "baseCommit": "a113823ccd176e5fae77bfae64a0db950ccae818",
+  "scope": "Native PDF wrapped-list content-column fidelity; original CoreGraphics/CoreText/PDFKit component.",
+  "files": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "bytes": 37052,
+      "sha256": "b2e349a51c9ff69853f96b10f55a49b5569752e3054be27504bb0fad8ffff1a5"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "bytes": 74511,
+      "sha256": "53ec7a2cef3be75fe8751fdce8462f9cbc8e7d3fa772dc89982ff6bea2327004"
+    }
+  ],
+  "native": {
+    "toolchain": "Xcode 27.2 / Swift 6.4.2, explicit DEVELOPER_DIR, macOS 27",
+    "testMethod": "PinkhaAuthoringExportTests/testPDFWrappedNativeListLinesKeepTheirContentColumn",
+    "jobs": 1,
+    "sourceInputs": 89,
+    "baseline": {
+      "startUTC": "2026-12-04T17:23:52.512550+00:00",
+      "endUTC": "2026-12-04T17:23:58.680329+00:00",
+      "tests": 1,
+      "assertionFailures": 180,
+      "unexpectedFailures": 0,
+      "exit": 1,
+      "inputsStable": true,
+      "writerSHA256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08",
+      "logSHA256": "055f267b8e44b2e039eb6693d3db8ceff94e8fb1d00ab56810266fae6adee003",
+      "manifestSHA256": "6d3b78f064b2359c319b9e270cd7b09cff4ffd051a7af012ed2067c24991220f"
+    },
+    "candidate": {
+      "startUTC": "2026-12-04T17:26:16.305493+00:00",
+      "endUTC": "2026-12-04T17:26:20.764380+00:00",
+      "tests": 1,
+      "assertionFailures": 0,
+      "unexpectedFailures": 0,
+      "exit": 0,
+      "inputsStable": true,
+      "logSHA256": "45dec22d17276d0b164a8a75e956a0ac1bdbcfa47d34fa7df6a29b62cfaa54b9",
+      "manifestSHA256": "983883448766682c4035c2418abc40e4041f8c9b6328105cf4f9b9db11c3b265"
+    },
+    "changedInput": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "sameNewTestBytesInBothRounds": true,
+    "earlierAcceptedSuitesReplayed": false,
+    "matrix": {
+      "styles": [
+        "bullet",
+        "numbered(12)",
+        "checkbox(true)"
+      ],
+      "directions": [
+        "leftToRight",
+        "rightToLeft"
+      ],
+      "tagging": [
+        "modern",
+        "legacy"
+      ],
+      "roles": [
+        "body",
+        "anchored footnote root"
+      ],
+      "pdfsPerRound": 12,
+      "allPageCounts": 1,
+      "firstWordCoordinatesCompared": 24,
+      "firstWordCoordinatesUnchanged": true,
+      "maxCandidateContentColumnDeltaPoints": 0.02450000000004593
+    },
+    "checks": [
+      "Natural wrapped-line leading edges",
+      "Later original paragraph leading edges",
+      "Original body and footnote Unicode / niqqud in ActualText",
+      "Inline source link targets and original source offsets",
+      "Explicit bullet / checkbox marker exclusion from linked source words",
+      "Reciprocal footnote destinations and target rectangles",
+      "Original snapshot text and inline spans unchanged",
+      "Native structure and parent-tree resolution",
+      "Content bounds inside the page"
+    ],
+    "limits": [
+      "Numbered prefix exclusion is not a separate textual assertion in this frozen method.",
+      "Automatic alignment is qualified; manual alignment modes are not newly qualified.",
+      "This is one original export-component method, not whole-application/device acceptance."
+    ]
+  },
+  "renderer": {
+    "unchangedBytes": 6472,
+    "sha256": "a121b3bb6429fe9af306decd6b624856d9bafb909134ad27a34d581c8b5fc027",
+    "boundaries": [
+      "func lineRenderer(in context:",
+      "func listPrefix("
+    ]
+  },
+  "custody": {
+    "bundle": "wrapped-list-native-qualification-20261204.tar.gz",
+    "bytes": 876206,
+    "sha256": "c849e3fa4b1183946edb66845cab9b32531e5607f6bc613532432faaebd36930",
+    "members": 143,
+    "qualifiedSourceInputs": 89,
+    "pdfArtifacts": 24,
+    "nativeProofSHA256": "1699a0d33b75fc00b8e5a796c5b2fb75d88492d92349bc0eb38ee0d5f93b856e",
+    "memberManifestSHA256": "53e32f23dbc26e5edf75d0106119ee6bcd935e4bb9161e3d134c8f461175286e",
+    "macAndGoogleCloudReadback": "verified",
+    "gcpVerifiedUTC": "2026-12-04T17:34:47.064479+00:00",
+    "gcpReadbackReceiptSHA256": "9e1523b885f93c9062374d89860ec7e48a29f336730eb4ce47d4d47fd6f57510",
+    "encryptedArchive": "NOT_ATTEMPTED for this object; separate shared quota gate remains open.",
+    "privateEvidencePublished": false
+  },
+  "reviews": {
+    "source": "Independent root source review: clear for scoped change.",
+    "fixture": "Independent original_ui review of exact 53ec test: clear for intended baseline.",
+    "visual": "Export worker reviewed exact numbered RTL/LTR candidate page 1 at120DPI; root independently reviewed the same PDFs at150DPI. Continuation columns and paragraph breaks aligned; niqqud retained; no observed clipping in those two pages.",
+    "pdfSHA256": [
+      "0906f64f5a67cabbabfaea3b2e1070aa311112dc043bb21c28447069e0a0c366",
+      "03278d915711ecc6bea9a2b7cc328038e692f937f2b350b7f2265533264d3459"
+    ],
+    "workerVisualReceiptSHA256": "abf2b5a46c60dae12fdf175c68726691cede842c8316f468fdd8b851eef18aea"
+  },
+  "retainedFailures": [
+    "A capacity preflight stopped before compilation while two unrelated xcodebuild processes were active; 0 tests executed.",
+    "Baseline native failure and all 12 baseline PDFs preserved.",
+    "One Mac source read returned Errno 35; two Google transfer writes returned ambiguous -32603. Destination absence was verified before controlled writes; no test replay, trust/limit/auth changes."
+  ],
+  "openGates": [
+    "Mixed Hebrew/Latin/numeric PDFKit continuation-copy remains failed.",
+    "Valid 12,430-UTF16-unit single paragraph remains refused by the original CoreText bounded typesetter.",
+    "Heading/bookmark navigation experiment remains unaccepted.",
+    "Whole-App, iPhone/iPad, and physical-device product acceptance remain separate."
+  ],
+  "primarySources": [
+    "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/headindent",
+    "https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/firstlineheadindent",
+    "https://developer.apple.com/documentation/pdfkit/pdfselection/selectionsbyline()"
+  ]
+}

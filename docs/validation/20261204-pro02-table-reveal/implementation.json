@@ -1,0 +1,66 @@
+{
+  "base_commit": "e07fd493cf41087870aa6bad792304e5c190d4e6",
+  "implementation": "Bounded reveal of a text cell in the original native SimpleTable",
+  "source_files": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift": {
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "bytes": 19111
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeTableCellReveal.swift": {
+      "sha256": "e60cb9722ffad6bc2991b1c8bba64dbb0789176f08609d5fa901add45b3c81c3",
+      "bytes": 10785
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTableCellVisibility.swift": {
+      "sha256": "dfa583e487f8b7aec4f89c10167152013112b6493edd784daaf25d4661f03749",
+      "bytes": 1119
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTableCellVisibilityTests.swift": {
+      "sha256": "5dc01f62ff66935542fc2218d87d7294c831cbe8bd13a69d978c9e798077dfb6",
+      "bytes": 4009
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeTableCellRevealTests.swift": {
+      "sha256": "67979d04411d11faeba5c8ceb94b267c287a66056240abf237b2917e32a5808b",
+      "bytes": 4451
+    }
+  },
+  "behavior": [
+    "The original native path and Context retain account/Space/document/window/owner/selection authority across the same bounded operation.",
+    "ComputedTable and the live original diffable data source identify actual text cells; missing, nontext, removed-column and byte-distinct targets are rejected.",
+    "Outer table and inner text content configurations must carry the exact intended native IDs. Current view/model identity is resolved again around scrolling and layout callbacks.",
+    "UIKit performs coordinate conversion and scrolling on existing collection views. The outer editor keeps its horizontal viewport; a genuine common cell/table/editor intersection is required before success.",
+    "No native cell/configuration builder, new host hook, focus/caret action, automatic cell fill, Journal operation or document writer is introduced."
+  ],
+  "source_verification": {
+    "git_diff_check": "PASS",
+    "navigation_change": "+12 lines / -0",
+    "original_Context_prefix": {
+      "bytes": 10605,
+      "sha256": "e9079aa75af41697d42fb4080a9826980279de75e52b9cf6d87f8b06d5846099"
+    },
+    "original_nativePath_disclosure_suffix": {
+      "bytes": 6669,
+      "sha256": "d09c6ce46d0e5a9ab33985f0238e575aed9c2d9d9ca2277643ae1ad900e82c35"
+    },
+    "original_table_cursor_writer_classes": "UNCHANGED"
+  },
+  "tests": {
+    "core_geometry_methods": 5,
+    "core_geometry_native": "NOT_RUN",
+    "original_app_membership_methods": 4,
+    "original_app_fixture_execution": "NOT_RUN",
+    "app_syntax": "NOT_RUN"
+  },
+  "gates": {
+    "whole_app_typecheck": "NOT_RUN",
+    "mounted_original_table_reveal": "NOT_RUN",
+    "cell_reuse_during_native_publication": "NOT_RUN",
+    "physical_iPad_iPhone": "NOT_RUN",
+    "long_table_performance": "NOT_RUN",
+    "original_SDK_writer_release": "UNCHANGED_ORIGINAL_OWNERS"
+  },
+  "references": [
+    "https://developer.apple.com/documentation/uikit/uiscrollview/scrollrecttovisible(_:animated:)",
+    "https://developer.apple.com/documentation/uikit/uicollectionviewlayout/collectionview"
+  ],
+  "note": "Immutable source record before queued native component qualification. Later actual evidence belongs in a successor receipt; source grammar and pure geometry do not establish original App acceptance."
+}

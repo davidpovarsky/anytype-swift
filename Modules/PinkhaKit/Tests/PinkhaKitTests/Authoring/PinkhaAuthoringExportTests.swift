@@ -963,6 +963,120 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         }
     }
 
+
+    func testPDFWrappedNativeListLinesKeepTheirContentColumn() throws {
+        let bodyURL = try XCTUnwrap(URL(string: "https://example.org/original-list-body"))
+        let noteURL = try XCTUnwrap(URL(string: "https://example.org/original-list-note"))
+        let cases: [(name: String, style: PinkhaAuthoringBlockStyle)] = [
+            ("bullet", .bullet), ("numbered", .numbered(12)), ("checkbox", .checkbox(true))
+        ]
+        for rtl in [false, true] {
+            let direction: PinkhaAuthoringDirection = rtl ? .rightToLeft : .leftToRight
+            let bodyStart = rtl ? "ראשיתגוף" : "BodyStart"
+            let bodyBreak = rtl ? "מעברגוף" : "BodyBreak"
+            let bodyEnd = rtl ? "סיוםגוף" : "BodyEnd"
+            let noteStart = rtl ? "ראשיתהערה" : "NoteStart"
+            let noteBreak = rtl ? "מעברהערה" : "NoteBreak"
+            let noteEnd = rtl ? "סיומהערה" : "NoteEnd"
+            let words = rtl ? "מלל מקורי מנוקד בְּרָכָה ממשיך בתוך אותו טור תוכן. " :
+                "Original source content continues in the same native text column. "
+            func originalText(_ first: String, _ next: String, _ last: String) -> String {
+                first + " " + String(repeating: words, count: 8) + "\n" +
+                    next + " " + String(repeating: words, count: 3) + last
+            }
+            let bodyText = originalText(bodyStart, bodyBreak, bodyEnd)
+            let noteText = originalText(noteStart, noteBreak, noteEnd)
+            let a = try anchor()
+            let marked = try PinkhaSemanticText(text: bodyText)
+                .capturing(a, range: (bodyText as NSString).range(of: bodyEnd)).after
+            for item in cases {
+                let blocks: [PinkhaAuthoringBlock] = [
+                    .init(id: "body", text: marked, style: item.style,
+                        inlineStyles: [.init(range: (bodyText as NSString).range(of: bodyStart),
+                                             styles: [.bold, .underline], link: bodyURL)],
+                        direction: direction, indentationLevel: 1, indentationPoints: 20),
+                    try .init(id: "note", text: .init(text: noteText), style: item.style,
+                        inlineStyles: [.init(range: (noteText as NSString).range(of: noteStart),
+                                             styles: [.bold, .underline], link: noteURL)],
+                        direction: direction, indentationLevel: 3, indentationPoints: 60, footnoteAnchor: a)
+                ]
+                let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document",
+                    title: "", localeIdentifier: rtl ? "he" : "en", blocks: blocks)
+                let source = blocks.map(\.text), spans = blocks.map(\.inlineStyles)
+                for legacy in [false, true] {
+                    let data = try PinkhaPDFExport.data(for: value, legacyTags: legacy)
+                    try saveCheckboxPDF(data, name: "wrapped-list-\(item.name)-\(rtl ? "rtl" : "ltr")-\(legacy ? "legacy" : "modern")")
+                    try PinkhaPDFExport.validateGeneratedStructure(data)
+                    let pdf = try XCTUnwrap(PDFDocument(data: data))
+                    XCTAssertEqual(pdf.pageCount, 1, "The complete body and original note fit this single-page fixture.")
+                    let page = try XCTUnwrap(pdf.page(at: 0))
+                    let pageBox = page.bounds(for: .mediaBox)
+                    let allLines = try XCTUnwrap(page.selection(for: pageBox)).selectionsByLine()
+                    func wordBounds(_ word: String) throws -> CGRect {
+                        let matches = pdf.findString(word, withOptions: [])
+                        XCTAssertEqual(matches.count, 1, "\(word) must remain selectable once.")
+                        let selection = try XCTUnwrap(matches.first)
+                        XCTAssertTrue(selection.pages.first === page)
+                        return selection.bounds(for: page)
+                    }
+                    func leading(_ rect: CGRect) -> CGFloat { rtl ? rect.maxX : rect.minX }
+                    for (role, firstWord, breakWord, lastWord) in [
+                        ("body", bodyStart, bodyBreak, bodyEnd), ("note", noteStart, noteBreak, noteEnd)
+                    ] {
+                        let first = try wordBounds(firstWord), last = try wordBounds(lastWord)
+                        let lines = allLines.filter {
+                            let bounds = $0.bounds(for: page)
+                            return bounds.midY <= first.maxY + 0.5 && bounds.midY >= last.minY - 0.5 &&
+                                ($0.string ?? "").contains(where: \.isLetter)
+                        }.sorted { $0.bounds(for: page).midY > $1.bounds(for: page).midY }
+                        XCTAssertGreaterThanOrEqual(lines.count, 4, "The fixture must exercise actual wrapped lines and a source paragraph break.")
+                        let firstEdge = leading(first)
+                        let edges = lines.dropFirst().map { leading($0.bounds(for: page)) }
+                        for edge in edges {
+                            XCTAssertEqual(edge, firstEdge, accuracy: 0.9,
+                                "\(item.name) \(role) rtl=\(rtl): continuation lines belong to the original content column after the marker.")
+                        }
+                        let breakEdge = leading(try wordBounds(breakWord))
+                        XCTAssertEqual(breakEdge, firstEdge, accuracy: 0.9,
+                            "A later paragraph in one native list block keeps the same content column.")
+                        for line in lines {
+                            let bounds = line.bounds(for: page)
+                            XCTAssertGreaterThanOrEqual(bounds.minX, 47)
+                            XCTAssertLessThanOrEqual(bounds.maxX, pageBox.maxX - 47)
+                        }
+                        print("PDF_LIST_WRAP case=\(item.name) rtl=\(rtl) legacy=\(legacy) role=\(role) lines=\(lines.count) first=\(firstEdge) continuation=\(edges) paragraphBreak=\(breakEdge)")
+                    }
+                    for (url, word) in [(bodyURL, bodyStart), (noteURL, noteStart)] {
+                        let links = page.annotations.filter { $0.url == url }
+                        XCTAssertEqual(links.count, 1)
+                        let link = try XCTUnwrap(links.first)
+                        let selection = page.selection(for: link.bounds)?.string ?? ""
+                        XCTAssertTrue(selection.contains(word), "Original inline link offsets must exclude every generated prefix.")
+                        XCTAssertFalse(selection.contains("•"))
+                        XCTAssertFalse(selection.contains("☑"))
+                    }
+                    let links = page.annotations.compactMap { annotation -> (PDFAnnotation, PDFDestination)? in
+                        guard let destination = annotation.destination else { return nil }
+                        return (annotation, destination)
+                    }
+                    XCTAssertEqual(links.count, 2)
+                    for (annotation, destination) in links {
+                        XCTAssertTrue(destination.page === page)
+                        XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                        let targets = links.filter { $0.0.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point) }
+                        XCTAssertEqual(targets.count, 1)
+                        XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(try XCTUnwrap(targets.first).1.point))
+                    }
+                    let actual = try checkboxActualText(data)
+                    XCTAssertTrue(actual.contains(bodyText), "Logical Unicode preserves the full original body, including its paragraph break and niqqud.")
+                    XCTAssertTrue(actual.contains(noteText), "Logical Unicode preserves the full original note.")
+                    XCTAssertEqual(value.blocks.map(\.text), source)
+                    XCTAssertEqual(value.blocks.map(\.inlineStyles), spans)
+                }
+            }
+        }
+    }
+
     #endif
 
     func testThousandNativeBlocksAndHundredFootnotesRemainOrdered() throws {

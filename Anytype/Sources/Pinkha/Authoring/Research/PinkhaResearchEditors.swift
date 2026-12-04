@@ -35,10 +35,9 @@ struct PinkhaResearchQuestionEditor: View {
                         .accessibilityLabel(tr("תוכן הקושיה", "Question text"))
                         .accessibilityIdentifier("pinkha-question-text")
                     Picker(tr("סוג", "Kind"), selection: $kind) {
-                        Text(tr("צריך עיון", "Needs study")).tag(PinkhaQuestionKind.needsStudy)
-                        Text(tr("קושיה", "Question")).tag(PinkhaQuestionKind.question)
-                        Text(tr("ראיה לבדיקה", "Proof to check")).tag(PinkhaQuestionKind.proofToCheck)
-                        Text(tr("תירוץ לא גמור", "Unfinished answer")).tag(PinkhaQuestionKind.unfinishedAnswer)
+                        ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
+                            Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(kind)
+                        }
                     }
                 }
                 Section(tr("תירוץ", "Resolution")) {
@@ -172,5 +171,20 @@ struct PinkhaResearchGroupEditor: View {
         }
         .interactiveDismissDisabled(isSubmitting)
         .presentationDetents([.medium])
+    }
+}
+
+/// The list and editor use the same existing labels and ordering. These are
+/// presentation labels only; persisted enum values remain unchanged.
+enum PinkhaResearchQuestionKindText {
+    static let orderedKinds: [PinkhaQuestionKind] = [.needsStudy, .question, .proofToCheck, .unfinishedAnswer]
+
+    static func label(_ kind: PinkhaQuestionKind, hebrew: Bool) -> String {
+        switch kind {
+        case .needsStudy: return hebrew ? "צריך עיון" : "Needs study"
+        case .question: return hebrew ? "קושיה" : "Question"
+        case .proofToCheck: return hebrew ? "ראיה לבדיקה" : "Proof to check"
+        case .unfinishedAnswer: return hebrew ? "תירוץ לא גמור" : "Unfinished answer"
+        }
     }
 }

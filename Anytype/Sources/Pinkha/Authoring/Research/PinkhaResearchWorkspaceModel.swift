@@ -23,21 +23,18 @@ final class PinkhaResearchWorkspaceModel {
 
     private(set) var sources: [PinkhaCollectedSource] = []
     private(set) var questions: [PinkhaOpenQuestion] = []
-    private(set) var related: TorahRelatedDocumentsSnapshot?
     private(set) var isLoading = false
     private(set) var isSaving = false
-    private(set) var relatedIsLoading = false
     var error: Error?
-    var relatedError: Error?
     var selectedSourceID: UUID?
     var searchText = ""
     var groupFilter = ""
     var showsResolved = false
+    var questionKindFilter: PinkhaQuestionKind?
     var pendingTransfer: TorahSourceTransfer?
     private var loadGeneration = UUID()
     private var dropGeneration = UUID()
-    private var relatedGeneration = UUID()
-    private var relatedSourceID: UUID?
+    private var relatedLoad = PinkhaResearchRelatedLoadState()
 
     init(repository: PinkhaResearchRepository, inspectorRepository: TorahInspectorRepository,
          canEdit: @escaping () -> Bool, availableSources: @escaping () -> [TorahAssociationItem],
@@ -73,17 +70,36 @@ final class PinkhaResearchWorkspaceModel {
         PinkhaResearchBoardProjection.sources(inTopic: groupFilter, from: sources)
     }
 
+    var relatedSelectionIdentity: PinkhaResearchRelatedLoadState.Identity? {
+        guard let source = activeSource else { return nil }
+        return relatedIdentity(for: source,
+            selection: try? TorahAssociationInspectorSelection.resolve(source.association))
+    }
+
+    var relatedIsLoading: Bool {
+        relatedLoad.identity == relatedSelectionIdentity && relatedLoad.isLoading
+    }
+
     var activeRelated: TorahRelatedDocumentsSnapshot? {
-        relatedSourceID == activeSource?.id ? related : nil
+        guard nativeOwner?.isRetired == false,
+              relatedLoad.identity == relatedSelectionIdentity else { return nil }
+        return relatedLoad.snapshot
     }
 
     var activeRelatedError: Error? {
-        relatedSourceID == activeSource?.id ? relatedError : nil
+        relatedLoad.identity == relatedSelectionIdentity ? relatedLoad.error : nil
+    }
+
+    private func relatedIdentity(for source: PinkhaCollectedSource, selection: TorahInspectorSelection?)
+        -> PinkhaResearchRelatedLoadState.Identity {
+        .init(spaceID: repository.spaceID, objectID: repository.objectID,
+              captureID: source.id, selection: selection)
     }
 
     var board: PinkhaResearchBoardProjection {
         .init(spaceID: repository.spaceID, sources: sources, questions: questions,
-              related: activeRelated, query: searchText, group: groupFilter, includesResolved: showsResolved)
+              related: activeRelated, query: searchText, group: groupFilter, includesResolved: showsResolved,
+              questionKind: questionKindFilter)
     }
 
     var activeSource: PinkhaCollectedSource? {
@@ -132,36 +148,60 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func reloadRelated(force: Bool = false) async {
-        let generation = UUID()
-        relatedGeneration = generation
+        // A queued, already-cancelled retry must not retire a newer request.
+        guard !Task.isCancelled else { return }
         guard let source = activeSource else {
-            related = nil; relatedError = nil; relatedIsLoading = false; relatedSourceID = nil
+            cancelRelatedLoad()
             return
         }
-        let sourceID = source.id
-        relatedSourceID = sourceID
-        related = nil
-        relatedError = nil
-        relatedIsLoading = true
-        defer { if relatedGeneration == generation { relatedIsLoading = false } }
+        let resolved = Result { try TorahAssociationInspectorSelection.resolve(source.association) }
+        let identity = relatedIdentity(for: source, selection: try? resolved.get())
+        let selection: TorahInspectorSelection
+        let request: PinkhaResearchRelatedLoadState.Request
+        do {
+            guard let nativeOwner else { throw Failure.missingNativeOwner }
+            // Keeping previous rows while loading needs the original current
+            // owner, even before the unchanged performRead admission below.
+            try nativeOwner.validateOwnership()
+            selection = try resolved.get()
+            request = relatedLoad.begin(for: identity)
+        } catch {
+            relatedLoad.discard(for: identity, error: error is CancellationError ? nil : error)
+            return
+        }
         do {
             let snapshot = try await readNative { [inspectorRepository] in
                 // T5 queries the original canonical relation; it does not fetch an edition's text.
-                try await inspectorRepository.relatedDocuments(
-                    for: TorahAssociationInspectorSelection.resolve(source.association), forceRefresh: force)
+                try await inspectorRepository.relatedDocuments(for: selection, forceRefresh: force)
             }
             try Task.checkCancellation()
-            guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
-            // A current-Space view never expands another Space's results.
-            guard snapshot.documents.allSatisfy({ $0.spaceID == repository.spaceID }) else {
-                throw PinkhaResearchError.invalidScope
+            guard relatedSelectionIdentity == identity else {
+                relatedLoad.cancel(request)
+                return
             }
-            related = snapshot
+            // The transient state verifies every returned Space ID byte for byte.
+            try relatedLoad.complete(snapshot, for: request)
         } catch is CancellationError {
+            relatedLoad.cancel(request)
         } catch {
-            guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
-            relatedError = error
+            // The native error contract has no safely distinguishable transient
+            // failure. Unknown errors cannot authorize keeping accepted rows.
+            relatedLoad.fail(error, for: request)
         }
+    }
+
+    func cancelRelatedLoad() {
+        relatedLoad.discard()
+    }
+
+    func relatedAccessDidChange(_ notification: Notification) {
+        guard let sender = notification.object as? TorahInspectorRepository,
+              sender === inspectorRepository else { return }
+        let failure = (notification.userInfo?["reason"] as? String)
+            .flatMap(TorahRelatedDocumentsAccessError.init(rawValue:)) ?? .invalidated
+        // This original repository notification is a synchronous lifetime fence;
+        // do not defer the clearing into a Task that a late read could overtake.
+        relatedLoad.discard(for: relatedSelectionIdentity, error: failure)
     }
 
     func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
