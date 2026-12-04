@@ -203,6 +203,16 @@ public struct PinkhaResearchBoardProjection: Sendable {
     public init(spaceID: String, sources: [PinkhaCollectedSource],
                 questions: [PinkhaOpenQuestion], related: TorahRelatedDocumentsSnapshot?,
                 query: String = "", group: String = "", includesResolved: Bool = true) {
+        self.init(spaceID: spaceID, sources: sources, questions: questions, related: related,
+                  query: query, group: group, includesResolved: includesResolved, questionKind: nil)
+    }
+
+    /// Kind is a transient view filter. The original initializer retains its
+    /// existing signature and defaults; stored question metadata is untouched.
+    public init(spaceID: String, sources: [PinkhaCollectedSource],
+                questions: [PinkhaOpenQuestion], related: TorahRelatedDocumentsSnapshot?,
+                query: String = "", group: String = "", includesResolved: Bool = true,
+                questionKind: PinkhaQuestionKind?) {
         let terms = query.split(whereSeparator: { $0.isWhitespace }).map(String.init)
         topicSources = Self.sources(inTopic: group, from: sources)
         // Keep the basket's original native order, including distinct captures.
@@ -215,6 +225,7 @@ public struct PinkhaResearchBoardProjection: Sendable {
         }
         self.questions = questions.filter {
             $0.spaceID == spaceID && (includesResolved || $0.state == .open)
+                && (questionKind == nil || $0.kind == questionKind)
                 && Self.matches([$0.text, $0.resolution], terms: terms)
         }
         var seen = Set<String>()
