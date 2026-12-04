@@ -2971,6 +2971,21 @@
         "Source-bound receipts, logs, manifests and commands are retained in docs/validation/20261204-completion-stream-termination at75576aa509c7717a5ac90316ffdc11713f907a93.13 source/test files and1067 dependency files verified unchanged after the accepted run; original dependency resolution unchanged.",
         "The getter is unchanged. A separate instrumented TSan value control passed without reproducing a race; it does not establish general race freedom. No composed App, original editor, device, migration, cross-client or release acceptance is claimed by this source map."
       ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift",
+      "to": "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift",
+      "baselineBlob": "8f9f056b25e5d9ba0e6202921517fecdad26d5a6",
+      "replacementBlob": "bd8829126c51ebed4f9ad88c3daf2373a4c270c7",
+      "reason": "Retain the original Anytype AsyncSequence-to-Combine publisher and public API. Activate after subscription delivery, account for requested/additive/returned demand, serialize callbacks and reentrant request/cancel in the original subscription, and detach cancellation resources. The worker keeps at most one prefetched element and can discover terminal nil/error without further demand.",
+      "sharedSources": [],
+      "validation": [
+        "2026-12-04 PINKHA-COMPLETION-PRO: original source 8f9f056b25e5d9ba0e6202921517fecdad26d5a6 independently matches repository baseline 586c98bcc17dee425664224e508fc0e8df277678 and official anyproto/anytype-swift 7f4faf14b1d14274564a182c223d408527ce028f.",
+        "Original native package baseline delivered two values and completion before any demand: one method failed five assertions, exit 1. Exact replacement passed seven methods / eight cases under native Thread Sanitizer, exit 0, no timeout. Tests cover demand, finite/additive/returned requests, reentrancy, cancellation while waiting, weak-reference release and terminal delivery.",
+        "Source-bound receipts, logs, binary linkage/read-write instrumentation, commands and 14-file source manifests are retained at 4a9267006b830634b6535c720b3f39b238ec9353 under docs/validation/20261204-completion-publisher-demand. All 1,067 dependency files and original resolution remained unchanged; dependency-reference.json reuses the exact accepted prior manifest instead of duplicating it.",
+        "This is original publisher component qualification. TaskStream, AsyncThrottle, SSE, original SDK/Journal/editor and other accepted suites were unchanged and not rerun. It does not establish full App, all concurrency, multi-client, physical-device or release acceptance."
+      ]
     }
   ],
   "integration": {

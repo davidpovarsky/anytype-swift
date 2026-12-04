@@ -1,0 +1,37 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[1 / 4]
+[2 / 5] AsyncTools
+[3 / 6] AsyncTools
+[8 / 11] AsyncTools
+[12 / 18] AsyncTools
+[15 / 18] AsyncTools
+[22 / 31] AsyncToolsTests-product
+[25 / 37] AsyncToolsTests-product
+[32 / 36] AsyncToolsTests-product
+[34 / 36] AsyncToolsTests-product
+Build complete! (3,25 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original async sequence publisher demand and lifecycle" started.
+◇ Test cancellationReleasesValueAndDemandWaits(prefilled:) started.
+◇ Test failureAfterLastDemandCompletesExactlyOnce() started.
+◇ Test emptySequenceCompletesWithoutDemandAndReleasesSubscriber() started.
+◇ Test returnedDemandAddsToReentrantRequest() started.
+◇ Test reentrantCancellationStopsValuesAndCompletion() started.
+◇ Test case passing 1 argument prefilled → true to cancellationReleasesValueAndDemandWaits(prefilled:) started.
+◇ Test separateFiniteRequestsAreAdditive() started.
+◇ Test case passing 1 argument prefilled → false to cancellationReleasesValueAndDemandWaits(prefilled:) started.
+◇ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() started.
+✔ Test failureAfterLastDemandCompletesExactlyOnce() passed after 0.010 seconds.
+✔ Test emptySequenceCompletesWithoutDemandAndReleasesSubscriber() passed after 0.010 seconds.
+✔ Test returnedDemandAddsToReentrantRequest() passed after 0.137 seconds.
+✔ Test separateFiniteRequestsAreAdditive() passed after 0.137 seconds.
+✔ Test reentrantCancellationStopsValuesAndCompletion() passed after 0.148 seconds.
+✔ Test cancellationReleasesValueAndDemandWaits(prefilled:) with 2 test cases passed after 0.148 seconds.
+✔ Test waitsForDemandAndKeepsAtMostOneUndeliveredElement() passed after 0.373 seconds.
+✔ Suite "Original async sequence publisher demand and lifecycle" passed after 0.374 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.374 seconds.
