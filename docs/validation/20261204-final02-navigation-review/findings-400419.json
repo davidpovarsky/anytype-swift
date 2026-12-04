@@ -1,0 +1,167 @@
+{
+  "schema": "pinkha-native-navigation-independent-source-review/1",
+  "status": "ACTIONABLE_SOURCE_FINDINGS_NOT_RUNTIME_REPRODUCED",
+  "sourceCommit": "40041992489b99e11eb1c7b6561615086ac6837c",
+  "sourceTree": "7dc8e0bf0707cc7197a67b5b6ad6c53c718c5837",
+  "owner": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+    "agent_kind": "chatgpt",
+    "conversation_title": "PINKHA-FINAL-02 — Original editor, Hebrew & RTL"
+  },
+  "run": "chat-777d80149255d9d295d7688d117aa6ea",
+  "scope": "Independent edge-case source review after RTL first pass. No product writes, native or unit test execution, SDK production, build or device activity.",
+  "priorReview": {
+    "owner": "/root/rtl_original_ui",
+    "localManifest": "/workspace/scratch/ff6daca099f9/authoring-host-hooks/cohort-review/native-navigation-source-review.json",
+    "navigationBlobsUnchangedFromE9c": true
+  },
+  "sources": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "blob": "1273adcde80b4114764852edcbd18fdaa22f9e98"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "blob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigation.swift",
+      "blob": "1232ca5000500338a61257ae146fd2ee2897f7c1"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnotes.swift",
+      "blob": "962e6bc66ffb7eae293648ad76baa152570c2da7"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "blob": "cf55b2cdfd75e8108296bfa74393925b3950d78b"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "blob": "43f2a37e1ab6dde34476575f13cbe506b0ac9e40"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "blob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NAV01",
+      "priority": "P1",
+      "title": "Old canonical range is bound to text sampled after asynchronous projection",
+      "affected": [
+        "PinkhaNativeFootnotes.swift:177-184",
+        "PinkhaAuthoringCoordinator.swift:366-369",
+        "PinkhaAuthoringCoordinator.swift:391-403"
+      ],
+      "sourceFinding": "returnToReference captures one snapshot and awaits detached projection, then passes only blockID/range. navigateReference samples CURRENT text after this await. The final byte-equality check compares against that new text, not the exact source that produced the fragment. Lifecycle checks do not fence a same-document text revision.",
+      "minimalInterleaving": [
+        "Capture immutable original text and anchor range.",
+        "While await PinkhaNativeFootnoteProjection.make(value) yields, an original same-document edit/sync inserts text before the anchor; infoContainer and native text view update. Account/document/window/owner remain identical.",
+        "Projection returns the old in-bounds range. navigateReference freezes the now-changed text as expectedText.",
+        "Renderer navigation completes without another edit. Its text-equality check succeeds, and UIKit receives the old range for the new text."
+      ],
+      "utf16Counterexample": {
+        "originalText": "אב יעד",
+        "anchorRange": {
+          "location": 3,
+          "length": 3
+        },
+        "originalSelection": "יעד",
+        "insertedPrefix": "חדש ",
+        "changedText": "חדש אב יעד",
+        "correctCurrentRange": {
+          "location": 7,
+          "length": 3
+        },
+        "actualOldRangeSelectionInChangedText": " אב",
+        "rangeStillValid": true,
+        "executionScope": "String offsets are deterministic source reasoning; no UIKit/test execution is claimed."
+      },
+      "requiredFix": "Owner must carry durable anchor identity together with the exact fragment source text/revision fence, or resolve its current original/live native markup immediately before selection. If that source no longer matches, refuse/re-resolve through the canonical service. Do not bless an old range by sampling new expectedText after resolution.",
+      "alsoReview": "The same navigateReference helper receives native openQuestion resolution fragments at Coordinator447-462; its handoff must preserve the same source identity obligation."
+    },
+    {
+      "id": "NAV02",
+      "priority": "P2",
+      "title": "Footnote marker tap can consume a body association that changed while projection/layout awaited",
+      "affected": [
+        "PinkhaNativeFootnoteNavigation.swift:43-61",
+        "PinkhaNativeFootnoteNavigation.swift:76-105",
+        "PinkhaNativeExportSnapshot.swift:88-107",
+        "PinkhaNativeExportSnapshot.swift:410-418"
+      ],
+      "sourceFinding": "The snapshot is correctly fenced during capture. After it returns, detached projection and native row navigation may suspend; Context/ensureMounted check account/document/window/owner/path but no current body↔anchor metadata. An old note projection can therefore reveal an existing block whose pinkha.authoring.footnote.v1 field has since been cleared/rebound, then return true and consume the original link tap.",
+      "minimalInterleaving": [
+        "Capture body B with footnote field for canonical anchor A.",
+        "During projection or ancestor/renderer await, original same-document metadata changes B's field to null or another anchor; B and its hierarchy remain present.",
+        "All identity/path fences pass, old B is revealed and open(anchor:A) returns true without revalidating its current A association."
+      ],
+      "requiredFix": "Preserve an exact current source/association fence through asynchronous reveal, and validate it immediately before the actual reveal side effect/consuming the tap. Re-read/resolve through existing canonical owner on change; do not route a stale confirmed body as a valid current note.",
+      "runtimeStatus": "NOT_RUN; source dataflow finding, not an observed native failure."
+    },
+    {
+      "id": "NAV03",
+      "priority": "P2",
+      "title": "Renderer wait compares against descendant visibility captured before suspension",
+      "affected": [
+        "PinkhaNativeBlockNavigation.swift:148-167"
+      ],
+      "sourceFinding": "descendantIDs and expectedIDs are computed once outside the yielding loop. The loop validates only the path to the target and its own toggle state. Descendant deletion/insertion or a nested toggle change leaves the expected renderer set stale.",
+      "minimalInterleaving": [
+        "Expanded target P has expected child X; its renderer has not yet settled, so the loop sleeps.",
+        "During the yield, the native source removes X, or changes a nested toggle while P's own state/path stays the same.",
+        "The actual renderer settles to the current source. A deleted expected X can never satisfy the frozen subset check; a newly expanded nested descendant still in frozen hidden IDs can never satisfy disjointness. The method incorrectly times out."
+      ],
+      "requiredFix": "Either recompute the current native subtree and expected visibility each wake, or retain and validate an exact subtree/disclosure fingerprint and throw changedStructure on change. Keep original childrenIds/renderer semantics and existing665b action seam.",
+      "notTheCause": "BlockInformation.isToggled itself correctly reads current original ToggleStorage; no change to that original implementation is requested."
+    },
+    {
+      "id": "NAV04",
+      "priority": "P1",
+      "title": "Unretained footnote navigation tasks can start a fresh navigation after their sheet was dismissed",
+      "affected": [
+        "PinkhaNativeFootnotes.swift:293-298",
+        "PinkhaNativeFootnotes.swift:358-362",
+        "PinkhaNativeFootnotes.swift:171-184",
+        "PinkhaAuthoringCoordinator.swift:372-390",
+        "PinkhaAuthoringCoordinator.swift:417-432",
+        "PinkhaAuthoringCoordinator.swift:579-582"
+      ],
+      "sourceFinding": "Footnotes buttons create unretained unstructured Tasks. Their currentSnapshot/projection awaits precede invoking the parent's navigate/navigateReference callback. Until that callback, the parent's navigationTask and generation do not own the operation. Sheet onDismiss/onDisappear only retire the parent's current navigationTask/generation. The old Footnotes task can still resume in the same live account/document/window, invoke the callback, and begin a new generation after its original presentation was retired.",
+      "minimalInterleaving": [
+        "Start Return to reference or Edit in document from Footnotes; suspend in its native snapshot/projection read.",
+        "Dismiss the Footnotes sheet, then optionally open a newer Inspector/tool. Parent cancels existing navigation, but it has no handle/generation for this pending unretained task.",
+        "The read/projection returns with the same account/document/window/native owner; its checks pass.",
+        "The stale callback calls beginNavigation now, obtains a fresh generation, and performAfterDismiss can dismiss/navigate over the newer presentation."
+      ],
+      "requiredFix": "Own and cancel/retire pending Footnotes navigation tasks when the sheet disappears, or reserve/capture the existing parent presentation/navigation generation before the first await and validate it before the callback. Preserve the explicit successful navigation dismissal handoff. This is a navigation finding; do not blanket-cancel already authorized save/uncertain-write recovery as a substitute.",
+      "runtimeStatus": "NOT_RUN; source control-flow counterexample only."
+    }
+  ],
+  "positiveChecks": [
+    "Traversal uses actual childrenIds, original sibling order and real parent paths; missing, repeated, identity-mismatched and cyclic/repeated nodes refuse.",
+    "Nested collapsed ancestors are expanded from outer to inner using the original TextBlockViewModel.pinkhaSetDisclosureExpanded seam; no configuration/cursor getter or alternate toggle store.",
+    "Context verifies exact model/document/window/account identity and original optional owner; cancellation is checked after suspensions and before synchronous UI work.",
+    "Row readiness inspects actual diffable item/index and finite positive layout; final reveal requires an actual visible item/frame.",
+    "Native snapshot has deterministic double-read protobuf and visible-source fences within capture; reserved marker URLs use the canonical parser and document identity.",
+    "Current full-range selectedAnchor uses original PinkhaSemanticAnchorUI.selectedAnchor across the complete selected range; earlier first-character selection issue is not reintroduced.",
+    "Original EditorPageController.revealBlock (eb3a5ca,602-629) scrolls synchronously with layoutIfNeeded and nonanimated setContentOffset; no separate queued-scroll cancellation finding."
+  ],
+  "ownerAction": "FINAL04 owns Footnotes/Coordinator/Navigation corrections. FINAL02 made no product edit. Root and RTL notified directly; direct Asana handoff follows immutable publication.",
+  "acceptance": {
+    "runtime": "NOT_RUN",
+    "tests": 0,
+    "builds": 0,
+    "devices": 0,
+    "sourceEdits": 0
+  },
+  "supersedesEvidence": {
+    "commit": "025f65f92a61c699911f73cdb88fb28d37e49d32",
+    "blob": "f4452cca7822751a93143787738122f0b1463841",
+    "change": "Append NAV04 and final original reveal implementation verification; NAV01–03 preserved."
+  },
+  "reviewStoppedAfterRequestedScope": true
+}

@@ -1,0 +1,297 @@
+{
+  "final": {
+    "generatorProductRules": [
+      {
+        "line": 195,
+        "lines": [
+          {
+            "line": 192,
+            "text": "    return [\".target(name: \"+quoted(name)+(\", condition: \"+condition(cond) if cond else \"\")+\")\"]"
+          },
+          {
+            "line": 193,
+            "text": ""
+          },
+          {
+            "line": 194,
+            "text": "def target(value, folder, local_products):"
+          },
+          {
+            "line": 195,
+            "text": "    kind=value[\"type\"]"
+          },
+          {
+            "line": 196,
+            "text": "    path=folder+\"/\"+value.get(\"path\",(\"Tests/\" if kind==\"test\" else \"Sources/\")+value[\"name\"])"
+          },
+          {
+            "line": 197,
+            "text": "    if kind==\"binary\":"
+          },
+          {
+            "line": 198,
+            "text": "        if value.get(\"url\"):"
+          },
+          {
+            "line": 199,
+            "text": "            return \".binaryTarget(name: \"+quoted(value[\"name\"])+\", url: \"+quoted(value[\"url\"])+\", checksum: \"+quoted(value[\"checksum\"])+\")\""
+          },
+          {
+            "line": 200,
+            "text": "        return \".binaryTarget(name: \"+quoted(value[\"name\"])+\", path: \"+quoted(path)+\")\""
+          },
+          {
+            "line": 201,
+            "text": "    functions={\"regular\":\"target\",\"test\":\"testTarget\",\"executable\":\"executableTarget\",\"system\":\"systemLibrary\"}"
+          },
+          {
+            "line": 202,
+            "text": "    args=[\"name: \"+quoted(value[\"name\"])]"
+          },
+          {
+            "line": 203,
+            "text": "    deps=[d for item in value[\"dependencies\"] for d in dependency(item,local_products)]"
+          },
+          {
+            "line": 204,
+            "text": "    if deps: args.append(\"dependencies: \"+array(deps))"
+          },
+          {
+            "line": 205,
+            "text": "    args.append(\"path: \"+quoted(path))"
+          },
+          {
+            "line": 206,
+            "text": "    if kind == \"system\" and value.get(\"pkgConfig\"):"
+          },
+          {
+            "line": 207,
+            "text": "        args.append(\"pkgConfig: \" + quoted(value[\"pkgConfig\"]))"
+          },
+          {
+            "line": 208,
+            "text": "    if value[\"exclude\"]: args.append(\"exclude: \"+array(quoted(x) for x in value[\"exclude\"]))"
+          },
+          {
+            "line": 209,
+            "text": "    if value.get(\"sources\") is not None: args.append(\"sources: \"+array(quoted(x) for x in value[\"sources\"]))"
+          },
+          {
+            "line": 210,
+            "text": "    if value[\"resources\"]:"
+          },
+          {
+            "line": 211,
+            "text": "        resources=[]"
+          },
+          {
+            "line": 212,
+            "text": "        for res in value[\"resources\"]:"
+          }
+        ]
+      }
+    ],
+    "terminalFileProofs": [
+      {
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.log",
+        "bytes": 221656,
+        "sha256": "c7635196f98680533551ad21ab2b68a349f052d430e71515df87adb05006f281"
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.json",
+        "bytes": 2207,
+        "sha256": "eb3047009c9d0a91fb89b4e7c4172596aa0847a8e4f854571c8fd70832391d6f",
+        "result": {
+          "schema": "pinkha-current-original-app-build-v1",
+          "sourceCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+          "sourceTree": "0f9227c07864dcf078767605824a6c9279f95bd0",
+          "startedAtUTC": "2026-12-04T00:47:54Z",
+          "status": "FAILED",
+          "scope": "Actual original full App build-for-testing with original Hanlin73ff16,Kitfc4,Any7fa simulator-only rich profile and real80-pin Xcode closure. No fixture/runtimeQualified/keyboardActivated override. Compilation alone will not qualify native/UI behavior.",
+          "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "artifactSelector": "verified-unified-managed-complete-rich-v1",
+          "resolvedSHA256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+          "argv": [
+            "xcodebuild",
+            "build-for-testing",
+            "-project",
+            "Anytype.xcodeproj",
+            "-scheme",
+            "Anytype",
+            "-configuration",
+            "Release-Anytype",
+            "-destination",
+            "generic/platform=iOS Simulator",
+            "-derivedDataPath",
+            "/Users/m1/builds/pinkha-final02-current-20261203/DerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/m1/builds/pinkha-final02-current-20261203/SourcePackages",
+            "-resultBundlePath",
+            "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.xcresult",
+            "-skipPackageUpdates",
+            "-disableAutomaticPackageResolution",
+            "-onlyUsePackageVersionsFromResolvedFile",
+            "-parallel-testing-enabled",
+            "NO",
+            "-jobs",
+            "2",
+            "-hideShellScriptEnvironment",
+            "ARCHS=arm64",
+            "ONLY_ACTIVE_ARCH=YES",
+            "ENABLE_TESTABILITY=YES",
+            "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+            "CODE_SIGNING_ALLOWED=YES",
+            "CODE_SIGNING_REQUIRED=YES",
+            "CODE_SIGN_IDENTITY=-",
+            "PROVISIONING_PROFILE_SPECIFIER=",
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) PINKHA_DUAL_ENGINE_RUNTIME PINKHA_NATIVE_DERIVED PINKHA_NATIVE_T5_LOOKUP_V1 PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1"
+          ],
+          "freeBytes": 144198639616,
+          "load": [
+            2.12353515625,
+            2.9638671875,
+            8.13525390625
+          ],
+          "nativeUIExecuted": 0,
+          "pid": 77429,
+          "exitCode": 65,
+          "finishedAtUTC": "2026-12-04T00:48:45Z",
+          "trackedStatusAfter": "",
+          "xctestrun": []
+        }
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-resolution-r1.json",
+        "bytes": 1371,
+        "sha256": "1c3cd6316ebdc09c33c4e1768c4fd3eb41b2dca7f208f0a95a5c47439e143028",
+        "result": {
+          "schema": "pinkha-current-full-app-package-resolution-v1",
+          "sourceCommit": "770b21a23bc1c020f271baa62036e17f7d421643",
+          "sourceTree": "f32e062a374f7fb1516f5f93a0c6a733d0b096ae",
+          "startedAtUTC": "2026-12-04T00:33:42Z",
+          "status": "FAILED",
+          "scope": "Actual original full Xcode graph using genuine original Hanlin73ff application-v1 and original7fa simulator binary. No fixture or product activation override; not App/native/UI acceptance.",
+          "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "artifactSelector": "verified-unified-managed-complete-rich-v1",
+          "freeBytes": 154018291712,
+          "load": [
+            2.36669921875,
+            3.15234375,
+            16.44970703125
+          ],
+          "beforeLockSHA256": "a4637ba6ccb50ef99672be68a286f601a3a82bbc84378617d5818f92d1851874",
+          "argv": [
+            "xcodebuild",
+            "-resolvePackageDependencies",
+            "-project",
+            "Anytype.xcodeproj",
+            "-scheme",
+            "Anytype",
+            "-configuration",
+            "Release-Anytype",
+            "-derivedDataPath",
+            "/Users/m1/builds/pinkha-final02-current-20261203/DerivedData",
+            "-clonedSourcePackagesDirPath",
+            "/Users/m1/builds/pinkha-final02-current-20261203/SourcePackages"
+          ],
+          "pid": 69786,
+          "exitCode": 74,
+          "finishedAtUTC": "2026-12-04T00:34:28Z",
+          "afterLockSHA256": "a4637ba6ccb50ef99672be68a286f601a3a82bbc84378617d5818f92d1851874",
+          "trackedStatusAfter": "",
+          "pins": 56
+        }
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/Package.swift",
+        "bytes": 77661,
+        "sha256": "7f95549d722c68c26fc63bd94f4ec97e81703f820e43b4dfde19b3e0ec93ad17"
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/.hanlin-sdk/installation.json",
+        "bytes": 24065,
+        "sha256": "ec3b94a8ae321435611acbe84502a71c24914ce36bb4849c45ad44fe583ceb1a"
+      }
+    ],
+    "heads": {
+      "app": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+      "sdk": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548"
+    }
+  },
+  "generatorInventory": {
+    "candidateOriginalScripts": [
+      "scripts/SDK/generate_app_intents_resources.py",
+      "scripts/SDK/generate_manifest.py",
+      "scripts/SDK/native_artifacts.py",
+      "scripts/SDK/install.py",
+      "scripts/SDK/tests/test_native_artifacts.py",
+      "scripts/SDK/tests/test_app_intents_install.py",
+      "scripts/SDK/tests/test_manifest_receipt.py",
+      "scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "scripts/SDK/tests/test_application_external_packages.py",
+      "scripts/SDK/tests/test_install.py",
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "Scripts/SDK/generate_manifest.py",
+      "Scripts/SDK/native_artifacts.py",
+      "Scripts/SDK/install.py",
+      "Scripts/SDK/tests/test_native_artifacts.py",
+      "Scripts/SDK/tests/test_app_intents_install.py",
+      "Scripts/SDK/tests/test_manifest_receipt.py",
+      "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "Scripts/SDK/tests/test_application_external_packages.py",
+      "Scripts/SDK/tests/test_install.py"
+    ],
+    "files": [
+      {
+        "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/usr/include/SQLite3.modulemap",
+        "sha256": "3995eba274a4b7697e93ce214b27831668f066e284cfab43d11d6d5d301a3fb8",
+        "lines": [
+          {
+            "line": 1,
+            "text": "module SQLite3 [system] {"
+          },
+          {
+            "line": 2,
+            "text": "  header \"sqlite3.h\""
+          },
+          {
+            "line": 3,
+            "text": "  export *"
+          },
+          {
+            "line": 4,
+            "text": "    "
+          },
+          {
+            "line": 5,
+            "text": "  explicit module Ext {"
+          },
+          {
+            "line": 6,
+            "text": "    header \"sqlite3ext.h\""
+          },
+          {
+            "line": 7,
+            "text": "    export *"
+          },
+          {
+            "line": 8,
+            "text": "  }"
+          },
+          {
+            "line": 9,
+            "text": "    "
+          },
+          {
+            "line": 10,
+            "text": "  link \"sqlite3\""
+          },
+          {
+            "line": 11,
+            "text": "}"
+          }
+        ]
+      }
+    ]
+  }
+}

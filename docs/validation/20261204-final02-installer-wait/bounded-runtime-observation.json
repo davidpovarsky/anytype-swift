@@ -1,0 +1,183 @@
+{
+  "gitSamplePrefix": "Analysis of sampling git (pid 41868) every 1 millisecond\nProcess:         git [41868]\nPath:            /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/git\nLoad Address:    0x104920000\nIdentifier:      git\nVersion:         157 (157)\nBuild Info:      IDEApplication-25400063005000000~2 (27B52)\nCode Type:       ARM64\nPlatform:        macOS\nParent Process:  Python [41584]\nTarget Type:     live task\n\nDate/Time:       2026-12-04 01:26:44.005 +0100\nLaunch Time:     2026-12-04 01:04:29.883 +0100\nOS Version:      macOS 27.0 (26A428)\nReport Version:  7\nAnalysis Tool:   /usr/bin/sample\n\nPhysical footprint:         18.2M\nPhysical footprint (peak):  30.6M\nIdle exit:                  untracked\n----\n\nCall graph:\n    756 Thread_2120139   DispatchQueue_1: com.apple.main-thread  (serial)\n      756 start  (in dyld) + 6688  [0x182cabe80]\n        756 main  (in git) + 40  [0x1049e32a8]\n          756 cmd_main  (in git) + 632  [0x104920cc4]\n            756 handle_builtin  (in git) + 340  [0x1049211f8]\n              756 run_builtin  (in git) + 480  [0x104921d48]\n                756 cmd_cat_file  (in git) + 3780  [0x1049339dc]\n                  756 batch_one_object  (in git) + 260  [0x1049346ec]\n                    756 batch_object_write  (in git) + 212  [0x104934960]\n                      728 odb_read_object_info_extended  (in git) + 828  [0x104a92ec0]\n                      + 724 promisor_remote_get_direct  (in git) + 580  [0x104ab7428]\n                      + ! 724 finish_command  (in git) + 36  [0x104b02a84]\n                      + !   724 wait_or_whine  (in git) + 48  [0x104b02934]\n                      + !     724 __wait4  (in libsystem_kernel.dylib) + 8  [0x1830444d0]\n                      + 4 promisor_remote_get_direct  (in git) + 432  [0x104ab7394]\n                      +   2 start_command  (in git) + 1984  [0x104b02014]\n                      +   : 2 fork  (in libsystem_c.dylib) + 56  [0x182f2d3d4]\n                      +   :   2 __fork  (in libsystem_kernel.dylib) + 20  [0x183044958]\n                      +   2 start_command  (in git) + 2180  [0x104b020d8]\n                      +     2 xread  (in git) + 52  [0x104b4fe60]\n                      +       2 read  (in libsystem_kernel.dylib) + 8  [0x18303d910]\n                      26 odb_read_object_info_extended  (in git) + 608  [0x104a92de4]\n                      + 26 odb_source_files_read_object_info  (in git) + 56  [0x104a943a8]\n                      +   26 packfile_store_read_object_info  (in git) + 48  [0x104aa47c8]\n                      +     25 packfile_store_prepare  (in git) + 124  [0x104aa2b88]\n                      +     ! 21 for_each_file_in_pack_subdir  (in git) + 340  [0x104aa2a88]\n                      +     ! : 21 readdir_skip_dot_and_dotdot  (in git) + 20  [0x104a4181c]\n                      +     ! :   21 precompose_utf8_readdir  (in git) + 36  [0x104b64f50]\n                      +     ! :     21 readdir  (in libsystem_c.dylib) + 40  [0x182f5d180]\n                      +     ! :       21 _readdir_unlocked  (in libsystem_c.dylib) + 224  [0x182f5d088]\n                      +     ! :         21 __getdirentries64  (in libsystem_kernel.dylib) + 8  [0x18303e9c0]\n                      +     ! 2 for_each_file_in_pack_subdir  (in git) + 316  [0x104aa2a70]\n                      +     ! : 1 strbuf_add  (in git) + 56  [0x104b200fc]\n                      +     ! : | 1 _platform_memmove  (in libsystem_platform.dylib) + 444  [0x18308bf1c]\n                      +     ! : 1 strbuf_add  (in git) + 0  [0x104b200c4]\n                      +     ! 2 for_each_file_in_pack_subdir  (in git) + 332  [0x104aa2a80]\n                      +     !   2 prepare_pack  (in git) + 148  [0x104aa59c0]\n                      +     !     2 packfile_store_load_pack  (in git) + 204  [0x104aa28b4]\n                      +     !       1 strmap_get  (in git) + 32  [0x104b2368c]\n                      +     !       | 1 strhash  (in git) + 28  [0x104a5fe28]\n                      +     !       1 strmap_get  (in git) + 60  [0x104b236a8]\n                      +     !         1 hashmap_get  (in git) + 112  [0x104a60180]\n                      +     1 packfile_store_prepare  (in git) + 700  [0x104aa2dc8]\n                      2 odb_read_object_info_extended  (in git) + 560  [0x104a92db4]\n                        2 odb_source_files_read_object_info  (in git) + 56  [0x104a943a8]\n                          2 packfile_store_read_object_info  (in git) + 64  [0x104aa47d8]\n                            2 find_pack_entry  (in git) + 108  [0x104aa475c]\n                              2 fill_pack_entry  (in git) + 72  [0x104aa4ae8]\n                                2 find_pack_entry_one  (in git) + 48  [0x104aa1448]\n                                  1 bsearch_hash  (in git) + 76  [0x104a5fa08]\n                                  1 bsearch_pack  (in git) + 16  [0x104aa44f4]\n\nTotal number in stack (recursive counted multiple, when >=5):\n\nSort by top of stack, same collapsed (when >= 5):\n        __wait4  (in libsystem_kernel.dylib)        724\n        __getdirentries64  (in libsystem_kernel.dylib)        21\n\n",
+  "observation": {
+    "utc": "2026-12-04T00:27:32.066271+00:00",
+    "pythonSample": {
+      "returncode": 0,
+      "stdout": "Analysis of sampling Python (pid 41584) every 1 millisecond\nProcess:         Python [41584]\nPath:            /opt/homebrew/*/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python\nLoad Address:    0x102b5c000\nIdentifier:      org.python.python\nVersion:         3.12.16 (3.12.16)\nCode Type:       ARM64\nPlatform:        macOS\nParent Process:  Python [40370]\nTarget Type:     live task (Roots Present)\n\nDate/Time:       2026-12-04 01:27:32.115 +0100\nLaunch Time:     2026-12-04 01:04:16.962 +0100\nOS Version:      macOS 27.0 (26A428)\nReport Version:  7\nAnalysis Tool:   /usr/bin/sample\n\nPhysical footprint:         248.6M\nPhysical footprint (peak):  248.6M\nIdle exit:                  untracked\n----\n\nCall graph:\n    799 Thread_2119061   DispatchQueue_1: com.apple.main-thread  (serial)\n      799 start  (in dyld) + 6688  [0x182cabe80]\n        799 Py_BytesMain  (in Python) + 44  [0x1037229c8]\n          799 pymain_main  (in Python) + 304  [0x103722924]\n            799 Py_RunMain  (in Python) + 852  [0x1037224bc]\n              799 pymain_run_file  (in Python) + 72  [0x103722ee0]\n                799 pymain_run_file_obj  (in Python) + 164  [0x10372316c]\n                  799 _PyRun_AnyFileObject  (in Python) + 80  [0x10370052c]\n                    799 _PyRun_SimpleFileObject  (in Python) + 288  [0x103700934]\n                      799 pyrun_file  (in Python) + 156  [0x1037015c0]\n                        799 run_mod  (in Python) + 132  [0x1037d0010]\n                          799 run_eval_code_obj  (in Python) + 88  [0x1037d00c0]\n                            799 PyEval_EvalCode  (in Python) + 184  [0x1036b6d4c]\n                              799 _PyEval_EvalFrameDefault  (in Python) + 44624  [0x1036c1e04]\n                                799 select_poll_poll  (in select.cpython-312-darwin.so) + 300  [0x107f712fc]\n                                  799 poll  (in libsystem_kernel.dylib) + 8  [0x183045760]\n\nTotal number in stack (recursive counted multiple, when >=5):\n\nSort by top of stack, same collapsed (when >= 5):\n        poll  (in libsystem_kernel.dylib)        799\n\n",
+      "stderr": "Sampling process 41584 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 41584 written to file /dev/stdout\n"
+    },
+    "ownedProcesses": [
+      "40362 40329 S       23:42   0:00.05 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python Tools/Hanlin/prepare_sdk.py --mode application-v1 --source /Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source --application-contract Tools/Hanlin/application-source.json --application-cache /Users/m1/builds/pinkha-final02-current-20261203/native-cache-r2",
+      "40370 40362 S       23:41   0:00.10 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/pinkha-original-hanlin-installer-616yb1u5/Scripts/SDK/install.py --host-root /Users/m1/builds/pinkha-final02-current-20261203/source --lock /var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/pinkha-original-hanlin-installer-616yb1u5/HanlinSDK.lock.json --destination Dependencies/Hanlin --cache /Users/m1/builds/pinkha-final02-current-20261203/native-cache-r2",
+      "41584 40370 S       23:17   0:06.29 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/Scripts/SDK/native_artifacts.py install --catalog /Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/docs/native-artifacts.json --root /Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin --cache /Users/m1/builds/pinkha-final02-current-20261203/native-cache-r2 --targets Libffi ReactNativeHeaders React ReactNativeDependencies hermesvm ExpoModulesJSI ExpoModulesCore ExpoModulesWorklets ExpoUI ExpoAsset ExpoBrownfield TNSWidgets NSCWinterTC Python NodeMobile",
+      "41868 41584 S       23:04   0:18.99 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/git -C /Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin cat-file --batch",
+      "66929 41868 S       00:00   0:00.10 /Applications/Xcode_27.2.app/Contents/Developer/usr/libexec/git-core/git -c fetch.negotiationAlgorithm=noop fetch origin --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin",
+      "66930 66929 S       00:00   0:00.00 /Applications/Xcode_27.2.app/Contents/Developer/usr/libexec/git-core/git remote-https origin https://github.com/davidpovarsky/hanlin-ai.git",
+      "66931 66930 S       00:00   0:00.01 /Applications/Xcode_27.2.app/Contents/Developer/usr/libexec/git-core/git-remote-https origin https://github.com/davidpovarsky/hanlin-ai.git"
+    ],
+    "packInventories": [
+      {
+        "repository": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin",
+        "gitDirectory": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/.git",
+        "HEAD": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+        "countByExtension": {
+          ".idx": 2451,
+          ".promisor": 2451,
+          ".pack": 2451,
+          ".rev": 2451
+        },
+        "packBytes": 67206963,
+        "newest": [
+          [
+            "pack-7ae5e0c8997d63c85f66c114a80d6af06a66f8b9.promisor",
+            0,
+            1796344052879863800
+          ],
+          [
+            "pack-7ae5e0c8997d63c85f66c114a80d6af06a66f8b9.rev",
+            56,
+            1796344052879736300
+          ],
+          [
+            "pack-7ae5e0c8997d63c85f66c114a80d6af06a66f8b9.idx",
+            1100,
+            1796344052879332900
+          ],
+          [
+            "pack-7ae5e0c8997d63c85f66c114a80d6af06a66f8b9.pack",
+            3009,
+            1796344052877625000
+          ],
+          [
+            "pack-f2d687c44ae31857055a414a0d5bff9c6f42a6a8.promisor",
+            0,
+            1796344052098671900
+          ],
+          [
+            "pack-f2d687c44ae31857055a414a0d5bff9c6f42a6a8.rev",
+            56,
+            1796344052098570200
+          ]
+        ],
+        "inventorySHA256": "44918c384f492935eb91d6f05292468d69a97ced272f0cf96136c62a39a132b4"
+      },
+      {
+        "repository": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source",
+        "gitDirectory": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source/.git",
+        "HEAD": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+        "countByExtension": {
+          ".idx": 5,
+          ".promisor": 5,
+          ".rev": 5,
+          ".pack": 5
+        },
+        "packBytes": 1036993,
+        "newest": [
+          [
+            "pack-ef13a399007a8560a3655b83f10a1319b8f20fb2.promisor",
+            0,
+            1796341439434529300
+          ],
+          [
+            "pack-ef13a399007a8560a3655b83f10a1319b8f20fb2.rev",
+            56,
+            1796341439434304800
+          ],
+          [
+            "pack-ef13a399007a8560a3655b83f10a1319b8f20fb2.idx",
+            1100,
+            1796341439434134800
+          ],
+          [
+            "pack-ef13a399007a8560a3655b83f10a1319b8f20fb2.pack",
+            1715,
+            1796341439433659000
+          ],
+          [
+            "pack-f3fcc5748aecf8e7c67b47f45bf1698535c35b48.promisor",
+            0,
+            1796341437157970700
+          ],
+          [
+            "pack-f3fcc5748aecf8e7c67b47f45bf1698535c35b48.rev",
+            184,
+            1796341437157318000
+          ]
+        ],
+        "inventorySHA256": "997ad196d1d950bd0339bfcd7586c66e6f7f7f68c4b1d82d85990498200e3d98"
+      }
+    ],
+    "pythonFDs": [
+      {
+        "fd": "cwd",
+        "type": "DIR",
+        "name": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin"
+      },
+      {
+        "fd": "0",
+        "type": "CHR",
+        "name": "/dev/null"
+      },
+      {
+        "fd": "1",
+        "type": "PIPE",
+        "name": "->0x2936b39fb8147a0e"
+      },
+      {
+        "fd": "2",
+        "type": "PIPE",
+        "name": "->0x146188a0dc588df9"
+      },
+      {
+        "fd": "3",
+        "type": "REG",
+        "name": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/hanlin-sdk-install-helt0hfm/HanlinNodeHostSupport/AI_HLY/RuntimeHostResources.zip"
+      },
+      {
+        "fd": "5",
+        "type": "PIPE",
+        "name": "->0x1575d306869e550d"
+      },
+      {
+        "fd": "6",
+        "type": "PIPE",
+        "name": "->0xce4062a640b5c71a"
+      }
+    ],
+    "sourceInventories": [
+      {
+        "archive": "/Users/m1/builds/pinkha-final02-current-20261203/source/Dependencies/Hanlin/hanlin-sdk-install-helt0hfm/HanlinNodeHostSupport/AI_HLY/RuntimeHostResources.zip",
+        "manifestSHA256": "79aa08b28d3ec72afbc0198834350d60cfc65a99355c41d7ad21397e56ab2885",
+        "declaredInputCount": 401,
+        "roots": [
+          "AI_HLY/Downstream",
+          "Packages/HanlinAppExtensionsSDK",
+          "Packages/HanlinExpoNativeAPI",
+          "Packages/HanlinExpoNativeAPIJS",
+          "Packages/HanlinExpoRuntime",
+          "Packages/HanlinExpoUI",
+          "Packages/HanlinNativeScriptRuntime",
+          "Packages/HanlinPlatform",
+          "Scripts/CI",
+          "Scripts/Expo",
+          "Scripts/ExpoNativeAPI",
+          "Scripts/MiniApps",
+          "Scripts/NativeScript",
+          "Scripts/ProductSplit",
+          "Tools/SwiftUIBridge",
+          "docs/hanlin-expo-runtime.md",
+          "docs/hanlin-nativescript-guide.md",
+          "docs/miniapp-sdk",
+          "docs/widget-engines"
+        ],
+        "trackedRootEntryCount": 8833,
+        "trackedKinds": {
+          "blob": 8833
+        },
+        "OIDInputBytesBeforePreparedExclusions": 362153,
+        "treeOutputSHA256": "ba5841d6bc81d55947a859f4c1e4991fa2dda227d639a3567fc3a649fb11c3e8"
+      }
+    ]
+  }
+}

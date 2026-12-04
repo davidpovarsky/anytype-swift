@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "scope": "Independent source and retained-execution review; no compiler or test rerun",
+  "observedAtUTC": "2026-12-04 00:01:57 UTC",
+  "reviewer": {
+    "conversationID": "conv-f931f7eba54641b19f21fe164692c345",
+    "agentID": "agent-1e6cf9e5800d440fa61c3f297217391d",
+    "runID": "chat-fc4fee4c0a5a4978b24d4539403a179f"
+  },
+  "reviewedSharedCommit": "4de65e6549e3d82647a80fc46d98f7ed3a69145d",
+  "publicationBase": {
+    "commit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+    "tree": "293db9b944bbd7c4542d53ac077e52c02144225e",
+    "productionUnchangedFromReviewedCommit": true
+  },
+  "session": {
+    "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+    "blob": "06f5ff492f043343afa5422687cb19560a72355d",
+    "sha256": "33cd31c50a75162b6846b717571ccb9e607c9374b24159cc3bbb2831fe6c4cfb",
+    "utf8Bytes": 62118,
+    "deltaFrom6c8": {
+      "added": 22,
+      "removed": 3
+    },
+    "checks": [
+      "Inactive document is rejected before badge context mutation, malformed-association errors and reference-provider dispatch.",
+      "Late success and failure require the original document, search and Inspector epochs, association context, presentation host and uncancelled task.",
+      "Already-current reference resolution remains accepted by positive control cases."
+    ]
+  },
+  "properties": {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativePropertiesView.swift",
+    "blob": "1a2b70120690782f515290a75b4c1bc749a11966",
+    "sha256": "22c4f3625495beca16aa3ef874ab95ae8c0592ef235d8eeef9d338248d896712",
+    "utf8Bytes": 29003,
+    "fc9PendingHunksPreserved": 3,
+    "originalC14ReadFlowPreserved": true,
+    "mountedAcceptance": "NOT_RUN"
+  },
+  "retainedExecution": {
+    "root": "docs/ai-team/pinkha-final03-inspector-20261203/",
+    "platform": "arm64e-apple-macos14.0",
+    "toolchain": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "scope": "Original Session component harness with controlled providers; its PinkhaAnyUI target is a source-context/lifetime subset, not the full UI module.",
+    "methods": 4,
+    "cases": 11,
+    "red": {
+      "job": "job_dc83d88086b7",
+      "exitCode": 1,
+      "assertionIssues": 11,
+      "log": "t4-retired-red.log",
+      "logSHA256": "d5e27707b93f7d32c02bb13842af42b28adfca8567457b48ece4b58f645360ca",
+      "manifest": "t4-retired-red-manifest.json",
+      "manifestSHA256": "2ffa55572fc9dbb39bbf3389ed686459bb069d200a4f184dfcc54b4ffe8ee261"
+    },
+    "green": {
+      "job": "job_b6cf11464d13",
+      "exitCode": 0,
+      "result": "PASS_COMPONENT_ONLY",
+      "log": "t4-retired-green.log",
+      "logSHA256": "ad96c0b2da0d1f2be32596696493e74850cf34d5f631721575cbb525f0989b10",
+      "manifest": "t4-retired-green-manifest.json",
+      "manifestSHA256": "56c36180a425bc6736176e6d18c49814efb1422aadb75d527c25a700e0f721db"
+    },
+    "manifestRecordsEach": 296,
+    "onlyChangedManifestRecord": "Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+    "testSource": {
+      "path": "Modules/PinkhaTorahPresentation/Tests/PinkhaTorahPresentationTests/SharedRelatedDocumentsLifetimeTests.swift",
+      "blob": "f20d977a50e8391415b44084ecf74e5dc414d3e0",
+      "sha256": "b64b774a237a75b1da73ecabbc4410fc4ee9451443e144d077a3b261353e414c",
+      "unchangedBetweenRedAndGreen": true,
+      "currentSharedMatchesExecutedSource": true
+    }
+  },
+  "compositionQualification": {
+    "executedSessionPath": "/Users/m1/builds/pinkha-final03-inspector-20261203/focused/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+    "executedSessionSHA256": "27857a4274bf9cd5fc00b3e0a3199c3425c747e4f7d12534b4f1c6fa10f2bd63",
+    "executedSessionBytes": 63397,
+    "retainedHostSourceReadAndHashMatched": true,
+    "onlyDifference": "The executed local TorahAssociationDisplayFormatter enum is replaced in shared source by the already-integrated public typealias to PinkhaKit.TorahAssociationDisplayFormatter.",
+    "identicalPrefixLines": 52,
+    "identicalSuffixLines": 1389,
+    "sharedFormatter": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
+      "blob": "5ccd6e9b1ea89944fc2a1266bdfe6494f7c26efa",
+      "legacyAPIsPreserved": true,
+      "final04CustomLabelsPreserved": true
+    },
+    "exactWholeSharedSessionExecution": "NOT_RUN"
+  },
+  "originalSearchConsumers": {
+    "presenterBlob": "749e373d3a025935853a9f3042e0d308a8f81d21",
+    "heartSearchViewBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+    "anyNativeDocumentViewBlob": "373bb5bd707216c5eed8f5b77e011a0fa2d5f1b5",
+    "observation": "Both actual standalone views use the original presenter request generation/openRequestID and cancelPendingRequests on disappearance. No additional confirmed Properties source defect was found by this scoped review."
+  },
+  "originalAppAffectedSelectors": {
+    "sourceCommit": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+    "state": "NOT_RUN_BY_THIS_REVIEW; root owns existing App R4",
+    "target": "AnytypeTests",
+    "methodCount": 15,
+    "caseCount": 22,
+    "selection": {
+      "file": "AnyTypeTests/Pinkha/PropertyCreationSelectionTests.swift",
+      "blob": "a445758479f3bc95b64f97472b1b652627d32359",
+      "suite": "PropertyCreationSelectionTests",
+      "selection": "entire suite",
+      "methods": 8,
+      "cases": 9,
+      "affectedExistingCases": 6
+    },
+    "identity": {
+      "file": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
+      "blob": "2d6d9fe251eda770c36a252e02c12315983bca07",
+      "suite": "PropertyIdentityLookupOwnershipTests",
+      "selection": "entire suite",
+      "methods": 2,
+      "cases": 5
+    },
+    "search": {
+      "file": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
+      "blob": "2d6d9fe251eda770c36a252e02c12315983bca07",
+      "suite": "PropertyCreationSearchTests",
+      "selection": "only these new methods",
+      "methods": [
+        {
+          "declaration": "retiredPickerRejectsLateSearch(reopen:)",
+          "cases": 2
+        },
+        {
+          "declaration": "retiredPickerRejectsNewPropertyConfirmation()",
+          "cases": 1
+        },
+        {
+          "declaration": "creationCoordinatorCannotConfirmIntoReplacement(reopen:)",
+          "cases": 2
+        }
+      ]
+    },
+    "ui01": {
+      "file": "AnyTypeTests/Pinkha/PropertyBlockNameAlignmentTests.swift",
+      "blob": "0641320b56281e6cfaaabf793a9bae7044ec9966",
+      "suite": "PropertyBlockNameAlignmentTests",
+      "selection": "entire suite",
+      "methods": 2,
+      "cases": 3
+    },
+    "filterQualification": "These are verified Swift suite/method declarations. Use the original runner's actually enumerated Xcode test IDs; parameterized command filters were not exercised by this review.",
+    "separateC14ModuleGate": {
+      "target": "PinkhaAnyUITests",
+      "suite": "AnyNativeImportedPropertiesPresentationTests",
+      "methods": 7,
+      "cases": 9,
+      "state": "NOT_RUN; not automatically part of the original App test target."
+    }
+  },
+  "remainingAcceptance": [
+    "Mounted Search-to-Inspector handoff and actual Sheet dismissal.",
+    "Failed preparation reservation release and Properties close/reopen.",
+    "Current whole App, corpus permissions, original native storage admission and physical-device acceptance."
+  ],
+  "coordination": {
+    "t4Task": "1219604770637161",
+    "independentReviewStory": "1221152399232141",
+    "ordinaryOwnerHandoffUDG3": "1221152348893415",
+    "ordinaryOwnerHandoffJournal": "1221152053579065"
+  },
+  "mutationsByReview": {
+    "product": false,
+    "testAssertions": false,
+    "nativeRunner": false,
+    "cache": false
+  }
+}

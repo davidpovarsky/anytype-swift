@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "C14 original complete PinkhaAnyUI package test preparation",
+  "observedAtUTC": "2026-12-04 00:12:21 UTC",
+  "sourceCommit": "5b462b8ec437e3f301c7d7f77c918a68395a8b62",
+  "currentInputs": {
+    "package": {
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "blob": "fabc50ea7877e601d0c4f5755c165294768c9152",
+      "swiftToolsVersion": "6.2",
+      "platforms": [
+        "iOS27.0",
+        "macOS26"
+      ]
+    },
+    "model": {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeImportedPropertiesPresentation.swift",
+      "blob": "a97fb01bd0c43e21658b6429b4e372fe42780bc4"
+    },
+    "tests": {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeImportedPropertiesPresentationTests.swift",
+      "blob": "d96936c9289ce196155dd3f3716682c7c652b288",
+      "target": "PinkhaAnyUITests",
+      "suite": "AnyNativeImportedPropertiesPresentationTests",
+      "methods": 7,
+      "cases": 9
+    },
+    "hanlinApplicationDescriptorBlob": "0d768b0c2e328824ab431230eb6a23ddee619d8b",
+    "hanlinRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "hanlinProducts": 16,
+    "torahInspectorRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "mac1Observation": {
+    "at": "2026-12-04T00:04:03.717989+00:00",
+    "freeBytes": 74817536000,
+    "memory": "hw.memsize: 17179869184\nvm.swapusage: total = 8192.00M  used = 6492.81M  free = 1699.19M  (encrypted)",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "os": "macOS27.0/26A428",
+    "observedCompilerProcesses": [
+      [
+        "35147",
+        "34699",
+        "0.0",
+        "0.1",
+        "11:56:16",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest"
+      ]
+    ],
+    "processDisposition": "Existing xctest35147 was not this run's work and was left untouched; no Swift/xcodebuild/clang compiler was observed."
+  },
+  "preservedPreviousPreparation": {
+    "root": "/Users/m1/builds/pinkha-final02-structural-d2cb5c59-20261203",
+    "sourceCommit": "d2cb5c59da8e5f6fc1f174d505b6b6fc7ad3e5eb",
+    "packageBlob": "3f96ed1f18b809293052de13700687ebf5b7cffd",
+    "c14TestFilePresent": false,
+    "buildProductsDirectoryPresent": false,
+    "sourcePackageCheckoutsDirectoryPresent": false,
+    "resolveResult": "PREPARATION_FAILED",
+    "resolveDeadlineSeconds": 600,
+    "executedTests": 0,
+    "runnerReceipt": {
+      "path": "evidence/native10-resolved-run.json",
+      "sha256": "682dfa7d7d1eb2325d76819358add0d0575dfa10c4fecd2873d038ed8ae78bb4"
+    },
+    "resolveLog": {
+      "path": "evidence/current-manifest-resolve.log",
+      "sha256": "8e89be2f83b55ecd9e05a8e70b7545b01cb4e062dd670f1ceb86622842e96684"
+    },
+    "observation": "The retained log was still updating dependency repositories; it establishes no source compilation or test result."
+  },
+  "excludedPreparations": [
+    {
+      "root": "/Users/m1/builds/pinkha-final02-structural-d2cb5c59-mac1-20261203",
+      "reason": "Closed original UIKit declaration/dependency component inputs, not the complete PinkhaAnyUI module."
+    },
+    {
+      "root": "/Users/m1/builds/pinkha-final03-hanlin-20261203/package",
+      "manifestBlob": "8fe627dfe268c410556ea5059a4c115e6fd72e55",
+      "manifestBytes": 805,
+      "reason": "Explicit PinkhaSharedConversationNativeAcceptance component target graph, not the original complete package."
+    }
+  ],
+  "nativeArtifactCustody": "mac1-native-custody.json",
+  "currentConsumerDependency": {
+    "owner": "PINKHA-FINAL-02 root",
+    "rootReportedJob": "job_32abd597fd09",
+    "rootReportedPID": 40362,
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/source",
+    "reportedPreparation": "Existing original 73ff application-v1 installer; no duplicate native or SDK producer is requested.",
+    "completedInstallerReceiptReceived": false
+  },
+  "dispatchState": "NOT_DISPATCHED_PENDING_COMPLETED_ORIGINAL_CONSUMER_HANDOFF",
+  "nextStep": "Qualify the completed original application-v1 installer receipt and full dependency identities, then coordinate one focused original-package iOS Simulator run in a private workspace/cache. Retain original sources, tests and assertions.",
+  "historicalP0Postflight": {
+    "asanaTask": "1220541253593988",
+    "originalActionsRun": "44609431815",
+    "outerResult": "FAILED",
+    "nativePostflight": "NOT_RUN",
+    "reason": "Original Xcode27 Simulator postflight could not use device-only UseDestinationArtifacts.",
+    "preserved": true,
+    "closedByC14ComponentTests": false
+  },
+  "actions": {
+    "builds": 0,
+    "resolves": 0,
+    "tests": 0,
+    "sourceEdits": 0,
+    "cacheEdits": 0,
+    "nativeProducers": 0
+  }
+}

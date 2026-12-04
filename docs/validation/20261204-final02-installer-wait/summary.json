@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only diagnosis of original Hanlin application-v1 consumer; no source change or native acceptance.",
+  "identity": {
+    "conversationId": "conv-f931f7eba54641b19f21fe164692c345",
+    "agentId": "agent-3f207138a47e451d920578e7d22b2bda",
+    "runId": "chat-ce20bf8dd1664b8998c41a14e0dea8df"
+  },
+  "originalOwner": "/root",
+  "originalJob": "32abd",
+  "host": "Mac2 host_a7a5c99a2800101b",
+  "sourceCommit": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "finding": "Original git cat-file --batch is making progress through one-object promisor fetches, not blocked on the stdin/stdout protocol.",
+  "proof": {
+    "sampleUtc": "2026-12-04T00:26:44Z",
+    "gitPid": 41868,
+    "pythonPid": 41584,
+    "gitSamples": {
+      "total": 756,
+      "waitInPromisorFetch": 724
+    },
+    "pythonSamples": {
+      "total": 799,
+      "communicatePoll": 799
+    },
+    "liveFetchChildren": {
+      "utc": "2026-12-04T00:27:32.066271+00:00",
+      "pids": [
+        66929,
+        66930,
+        66931
+      ]
+    },
+    "progress": [
+      {
+        "utc": "2026-12-04T00:27:32Z",
+        "promisorPacks": 2451,
+        "packBytes": 67206963
+      },
+      {
+        "utc": "2026-12-04T00:28:31Z",
+        "promisorPacks": 2531,
+        "packBytes": 69718699,
+        "missingRequestedOIDs": 2087
+      },
+      {
+        "utc": "2026-12-04T00:30:35Z",
+        "promisorPacks": 2691,
+        "missingRequestedOIDs": 1927
+      }
+    ],
+    "sourceProjection": {
+      "declaredSDKInputs": 401,
+      "firstTwoComponentRoots": 19,
+      "trackedEntries": 8833,
+      "preparedExclusions": 9,
+      "batchEntries": 8824,
+      "uniqueOIDs": 6445,
+      "batchStdinBytes": 361784,
+      "docsMiniappSDKEntries": 5471
+    },
+    "nativeArtifactsSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+    "installSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+    "runtimeBootstrapMatchesOriginalInstaller": true
+  },
+  "originalRetryContract": {
+    "existingDestination": "install.py372–405 preserves existing canonical repository and validates ownership before resetting only exact installer-owned generated output.",
+    "checkpoint": "install.py435–440 records generated ownership before later failure; actual installation receipt remains profile-ready.",
+    "nativeCheckpoint": "native_artifacts.py769–770 saves each completed native replacement. Actual receipt retains24 paths and prepared Widget ownership.",
+    "cache": "native_artifacts.py655–656 reuses checksum-matching original cache artifacts.",
+    "acceptance": "Original install must reach installed state and original --check485–513 must validate lock/profile/native selected closure. No acceptance from diagnosis."
+  },
+  "concurrencyAssessment": {
+    "observedShallowFile": false,
+    "observedRootOrPackLocks": [],
+    "sameDatabaseTransport": "A single owner-controlled fetch of only exact missing original OIDs can populate immutable object storage while the original validator keeps running.",
+    "requiredRestrictions": [
+      "No destination refs",
+      "No FETCH_HEAD write",
+      "No tags",
+      "No submodules",
+      "Disable automatic maintenance/gc and fetch commit-graph writes",
+      "No source, catalog, lock, generated profile, or verifier edits"
+    ],
+    "residualRisk": "Transient duplicate object transport and pack I/O with the original short-lived lazy-fetch child remain possible; no claim of zero transport contention.",
+    "executionByThisAgent": "None: no fetch, stop, restart, native build, producer or validation bypass."
+  },
+  "ownerHandoff": {
+    "status": "Root reports successful single batch hydration and normal completion of the unchanged original installer.",
+    "evidenceClass": "Owner-reported completion received through collaboration; this diagnosis agent did not rerun or independently reprobe the native installation.",
+    "hydration": {
+      "job": "6cce0d5eea5b",
+      "completedUTC": "2026-12-04T00:31:44Z",
+      "durationSeconds": 4.16,
+      "sourceAndHEADDelta": false
+    },
+    "originalInstaller": {
+      "job": "32abd",
+      "completedUTC": "2026-12-04T00:32:04Z",
+      "exitCode": 0,
+      "reportedResult": "ORIGINAL_INSTALLATION_VERIFIED",
+      "products": 16,
+      "appFiles": 643,
+      "inventoryEntries": 27522,
+      "installationMarker": {
+        "bytes": 7638524,
+        "sha256": "671f664b6663315cee82913a3d687d206fe89b0d6faaa21c2fff6383b3bcfd5e"
+      },
+      "nativeReceipt": {
+        "bytes": 4604,
+        "sha256": "5163afa244a74309f437a3a385c08e71da324bfe8aa1a2e7cc262197750820cb"
+      }
+    },
+    "ownership": "Root retained the existing installer/validator; no restart or additional SDK/native producer.",
+    "remaining": "Genuine current full App resolver/build/runtime/UI acceptance remains root-owned and is not established by this installation result."
+  },
+  "diagnosticLimits": [
+    "Live object inventory races successful original fetches; every listed OID is pinned but some may become available after capture.",
+    "Large initial sample/lsof API responses were truncated. Only intact stack prefixes were used; later bounded Python sample and metadata responses were complete.",
+    "Read-only Git metadata commands used GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0.",
+    "The only remote writes by this agent were new evidence files outside Dependencies/Hanlin."
+  ]
+}
