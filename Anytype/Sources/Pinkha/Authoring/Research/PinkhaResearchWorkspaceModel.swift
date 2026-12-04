@@ -186,7 +186,7 @@ final class PinkhaResearchWorkspaceModel {
                 labelEn: transfer.canonicalRef, createdAt: transfer.retrievedAt)
             _ = try await self.repository.collect(PinkhaCollectedSource(
                 association: item, excerpt: permitsExcerptRetention ? transfer : nil,
-                permitsExcerptRetention: permitsExcerptRetention))
+                permitsExcerptRetention: permitsExcerptRetention, sourceContext: transfer.sourceContext))
         }
     }
 
@@ -212,12 +212,13 @@ final class PinkhaResearchWorkspaceModel {
               let retainedAt = item.createdAt ?? item.updatedAt else {
             return nil
         }
+        guard let selection = try? TorahAssociationInspectorSelection.resolve(item) else { return nil }
         func value(_ key: String) -> String? { metadata[key].flatMap { $0.isEmpty ? nil : $0 } }
         return TorahSourceTransfer(providerID: item.providerID, canonicalRef: item.canonicalKey,
             hebrewRef: item.labelHe.isEmpty ? nil : item.labelHe, sectionRef: value("sectionRef"),
             text: text, versionTitle: value("versionTitle"), license: value("license"),
             direction: value("direction"), rawProviderPayload: item.providerPayload ?? "{}",
-            retrievedAt: retainedAt)
+            retrievedAt: retainedAt, sourceContext: selection.expectedSource ?? selection.sourceContext)
     }
 
     func remove(_ source: PinkhaCollectedSource) async {
@@ -257,8 +258,10 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func quote(_ source: PinkhaCollectedSource) async {
-        guard let excerpt = source.excerpt else { return }
-        await mutate(requiredPermissions: [.editRelationValues]) { try await self.insertSource(excerpt) }
+        guard source.excerpt != nil else { return }
+        await mutate(requiredPermissions: [.editRelationValues]) {
+            try await self.insertSource(source.transferForInsertion())
+        }
     }
 
     private func mutate(requiredPermissions: Set<EditorDocumentWritePermission> = [],

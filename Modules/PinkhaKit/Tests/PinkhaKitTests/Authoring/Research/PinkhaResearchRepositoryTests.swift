@@ -164,6 +164,7 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
             let document = try XCTUnwrap(item.capturedDocument)
             let provenance = try XCTUnwrap(item.excerpt?.sourceContext)
             XCTAssertEqual(document.resolvedSource, provenance)
+            XCTAssertEqual(try item.transferForInsertion().sourceContext, provenance)
             XCTAssertEqual(document.segments.first?.text, "בְּרֵאשִׁית")
             let basket = try item.selection
             let header = try item.readingSelection(document: document)
@@ -196,6 +197,79 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertThrowsError(try legacy.selection) {
             XCTAssertEqual($0 as? PinkhaResearchError, .sourceEditionUnavailable)
         }
+    }
+
+    func testLinkOnlyKeepsExactEditionWithoutRetainingProtectedText() async throws {
+        let (store, associations, repository) = try environment()
+        func context(_ edition: String) -> TorahSourceReference {
+            .init(providerID: "sefaria", stableBookID: "Genesis", editionID: edition,
+                  profileID: "original-profile", generationID: "installation-1",
+                  canonicalRef: "Genesis 1:1", sectionRef: "Genesis 1", startLine: 0, endLine: 0)
+        }
+        let privateText = "protected original provider excerpt"
+        let privatePayload = "protected raw provider payload"
+        func link(_ context: TorahSourceReference) throws -> PinkhaCollectedSource {
+            let transfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+                hebrewRef: "בראשית א:א", sectionRef: "Genesis 1", text: privateText,
+                versionTitle: "Protected edition title", license: "No excerpt retention",
+                rawProviderPayload: privatePayload, sourceContext: context)
+            // This is the real product's no-retention input: identity only.
+            return try PinkhaCollectedSource(association: source(), sourceContext: transfer.sourceContext)
+        }
+        let first = try link(context("edition-A"))
+        let second = try link(context("edition-B"))
+        _ = try await repository.collect(first)
+        _ = try await repository.collect(second)
+        _ = try await repository.collect(link(context("edition-A")))
+        let reopened = try await repository.sources()
+        XCTAssertEqual(reopened.map(\.id), [first.id, second.id])
+        for (item, expected) in zip(reopened, [context("edition-A"), context("edition-B")]) {
+            XCTAssertNil(item.excerpt)
+            XCTAssertNil(item.capturedDocument)
+            XCTAssertEqual(item.sourceContext, expected)
+            let selection = try item.selection
+            XCTAssertEqual(selection.expectedSource, expected)
+            XCTAssertEqual(selection.sourceContext, expected)
+            XCTAssertEqual(selection.canonicalRef, "Genesis 1:1")
+            XCTAssertThrowsError(try item.transferForInsertion()) {
+                XCTAssertEqual($0 as? PinkhaResearchError, .missingItem)
+            }
+        }
+        let raw = try XCTUnwrap(store.values["doc"]?[PinkhaResearchRepository.basketKey])
+        XCTAssertTrue(raw.contains("sourceContext"))
+        for forbidden in [privateText, privatePayload, "Protected edition title", "snapshotText", "providerPayload"] {
+            XCTAssertFalse(raw.contains(forbidden))
+        }
+        let canonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        XCTAssertEqual(canonical.count, 1)
+        XCTAssertNil(canonical.first?.providerPayload)
+        XCTAssertNil(canonical.first?.customMetadata)
+
+        // A real original quote can supply its existing recorded edition without
+        // copying its protected text/payload into the new basket record.
+        var quote = source()
+        quote.role = .sourceQuote
+        quote.providerPayload = privatePayload
+        let identity = try TorahNoteSourceIdentity(source: context("edition-A"))
+        quote.customMetadata = [TorahNoteSourceIdentity.metadataKey: try identity.encodedMetadata(),
+                                "snapshotText": privateText]
+        let quoteLink = try PinkhaCollectedSource(association: quote)
+        XCTAssertNil(quoteLink.excerpt)
+        XCTAssertEqual(quoteLink.sourceContext, identity.persistentSource)
+
+        // Missing optional identity remains readable under the existing v1
+        // metadata format; it is never upgraded to a fabricated edition.
+        var envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        var values = try XCTUnwrap(envelope["value"] as? [[String: Any]])
+        values[0].removeValue(forKey: "sourceContext")
+        envelope["value"] = values
+        store.values["doc"]?[PinkhaResearchRepository.basketKey] = String(decoding:
+            try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+        let oldAndNew = try await repository.sources()
+        XCTAssertEqual(oldAndNew.map(\.id), [first.id, second.id])
+        XCTAssertNil(oldAndNew[0].sourceContext)
+        XCTAssertFalse(try oldAndNew[0].selection.requiresExactSource)
+        XCTAssertEqual(oldAndNew[1].sourceContext, context("edition-B"))
     }
 
     func testCaptureKeepsExactNiqqudBytesAndLicenseProvenance() async throws {
