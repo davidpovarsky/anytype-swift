@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha-final02-original-layout-callback-test-readiness-v1",
+  "status": "SOURCE_TEST_PREPARED_NOT_RUN",
+  "sourceBase": "2165b2083be00b7b88543c70ba1ea4fa39ab6372",
+  "sourceTree": "2462585e8700ef6aea6ea5bbefe4380d8164195a",
+  "test": {
+    "path": "AnyTypeTests/Pinkha/PinkhaFootnoteOriginalLayoutTests.swift",
+    "bytes": 10289,
+    "sha256": "aec8031c97093ee934aa79beca3daff1d2fae98d8d94d8126879ecd33f8e1cbb",
+    "gitBlob": "febb0e2e75ddc7ee8dae7351366dc5437852577c",
+    "lines": 216
+  },
+  "target": "AnytypeTests",
+  "suite": "PinkhaFootnoteOriginalLayoutTests",
+  "method": "callbackPreservesOriginalUnderlinesAndNativeState(_:)",
+  "expectedMethods": 1,
+  "expectedCases": 2,
+  "caseInputs": [
+    false,
+    true
+  ],
+  "selector": "-only-testing:AnytypeTests/PinkhaFootnoteOriginalLayoutTests/callbackPreservesOriginalUnderlinesAndNativeState(_:)",
+  "productInputs": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/Interactions/TextBlockLayoutManager.swift",
+      "gitBlob": "cec971f022662829a12e991287df3cedbdc37b39"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Editor/PinkhaFootnoteGlyphPlacement.swift",
+      "gitBlob": "6c8089371feb79cdb7983ab20a120583ea40a89c"
+    }
+  ],
+  "observedDependencyBoundary": [
+    {
+      "path": "Anytype/Sources/Design system/TextComponents/Markup/MarkupState/NSAttributedString+Markup.swift",
+      "gitBlob": "147dd4ab2ca2d3c2053eaf823190c9313b16e992",
+      "reason": "The layout manager's colorState comes from this complete original file. It also imports Services and uses original MarkupType, MentionObject, Emoji and middleware colors; extracting only colorState would change the dependency boundary."
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Foundation/NSAttributedStringExtension.swift",
+      "gitBlob": "6137a17397de3ccd61b1a7320793752dd4e936ac",
+      "reason": "Original range/attribute readers also use SafeSendable and original UIFont.isCode; no local replacement is supplied."
+    },
+    {
+      "path": "Anytype/Sources/Helpers/Extensions/NSAttributedString.KeyExtension.swift",
+      "gitBlob": "99c37be0a313bd69f7f69154bc891fafc563a454"
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Foundation/NSRange+Zero.swift",
+      "gitBlob": "def158bfc346fec7bbaa1965c4e8354a4439c4d1"
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Foundation/StringExtension.swift",
+      "gitBlob": "b707528caaa91c89250d696e085ff02af5407348"
+    },
+    {
+      "path": "Modules/AnytypeCore/Package.swift",
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "requires": [
+        "Original complete AnytypeCore target",
+        "SwiftProtobuf",
+        "Logger",
+        "AppTarget"
+      ]
+    },
+    {
+      "path": "Modules/Services/Package.swift",
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "requires": [
+        "Original complete Services target",
+        "SwiftProtobuf",
+        "Factory",
+        "ProtobufMessages",
+        "AnytypeCore",
+        "SecureService",
+        "NotificationsCore"
+      ]
+    },
+    {
+      "path": "Modules/DesignKit/Package.swift",
+      "gitBlob": "9665bb9200e11fc6b66acdd1724f3ff5acd8e74b",
+      "requires": [
+        "Original DesignKit source/resources and font configuration",
+        "AnytypeCore",
+        "Assets",
+        "AsyncTools",
+        "LayoutKit",
+        "SwiftEntryKit",
+        "Cache"
+      ]
+    },
+    {
+      "path": "Modules/Assets/Package.swift",
+      "gitBlob": "678b1506c27bff066dc542de81b0e6eac0f2de0e",
+      "requires": [
+        "Original generated assets accessors and processed resource bundle"
+      ]
+    }
+  ],
+  "decision": "The existing UIKit-only placement host does not carry this complete original dependency graph. No reduced AnytypeCore/Services module, extracted markup method, replacement color/font asset, modified manifest or fake original layout manager is introduced. Use the root-owned original App target and its real current graph, or separately qualify existing complete matching products before revisiting a native component route. No additional full-App build was started here.",
+  "testMechanism": [
+    "Instantiate the real TextBlockLayoutManager and attach it to genuine NSTextStorage/NSTextContainer/UITextView in a live UIWindowScene.",
+    "Render original .anytypeUnderline, .anytypeLink and URL .link text. Build a per-attribute pixel mask by removing only that fixture underline and drawing again through the same original manager.",
+    "Restore the exact attributed fixture before measurement. The callback invokes unchanged production placement while observing call depth and recursion.",
+    "Require the existing underline pixels to remain byte-exact, the new ordinal to change visible pixels, and text/attributes/selection/focus/text-storage/container/layout identities and glyph ranges to remain unchanged.",
+    "Clear the real callback property and require the whole original raster to be restored.",
+    "Run English and pointed-Hebrew cases; do not select or rerun the existing eight geometry cases."
+  ],
+  "runtimeStatus": {
+    "grammarParse": "NOT_RUN",
+    "originalAppTypecheck": "NOT_RUN",
+    "originalCallbackCases": "NOT_RUN",
+    "liveFeedLifetime": "NOT_RUN",
+    "fullAppUIParity": "NOT_RUN"
+  },
+  "knownLimits": [
+    "Direct original draw callback exercise, not the domain feed or native document owner",
+    "No pixel output is presented as an App acceptance screenshot",
+    "Preparation calls ensureLayout before drawing; the production callback is not modified to call it",
+    "Actual internal TextKit behavior remains unaccepted until this new test executes"
+  ],
+  "coordination": {
+    "mac1": "Existing official stock Anytype job f5035b7a7b3e owns the compiler; no competing run launched",
+    "mac2": "C14 complete-package owner retained its own warm cache; no competing resolver/compiler launched",
+    "sharedRendererModified": false,
+    "sharedReferenceUpdated": false
+  },
+  "reporter": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+    "run_id": "chat-fc4fee4c0a5a4978b24d4539403a179f"
+  },
+  "sourceReview": {
+    "reviewer": "/root/rtl_original_ui",
+    "result": "No concrete Swift/UIKit/oracle source blocker found; not a compiler or runtime result",
+    "observations": [
+      "Verified all three fixture attribute types against original key validation99c37be0",
+      "Real same-manager underline controls and full raster restoration preserve assertions",
+      "Synchronous direct invocation bounds callback-count observation",
+      "Fixture now chooses a real foreground-active UIWindowScene, preferring its existing key window"
+    ],
+    "notEstablished": "UIKit automatic draw scheduling, live feed/window lifecycle and full App acceptance"
+  },
+  "originalTestPlan": {
+    "schemePath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+    "schemeBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "planPath": "AnytypeTests/AnytypeTests.xctestplan",
+    "planBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "targetName": "AnytypeTests",
+    "targetIdentifier": "03C5C53F22DFD90C00DD91DE"
+  }
+}
