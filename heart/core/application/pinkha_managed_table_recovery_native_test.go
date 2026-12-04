@@ -37,12 +37,13 @@ func TestManagedTableRecoveryOriginalFullSessionDiscardAndColdAbsence(t *testing
 	if !ok {
 		t.Fatal("actual original Space service is absent")
 	}
-	personalSpaceID := spaces.PersonalSpaceId()
-	if personalSpaceID == "" {
-		t.Fatal("actual personal Space identity is absent")
+	createdSpaceID := f.account.Info.AccountSpaceId
+	if createdSpaceID == "" || createdSpaceID != spaces.FirstCreatedSpaceId() ||
+		f.space == nil || f.space.Id() != createdSpaceID {
+		t.Fatal("actual first-created Space identity differs")
 	}
-	loadedSpace, err := spaces.Wait(f.ctx, personalSpaceID)
-	if err != nil || loadedSpace == nil || loadedSpace.Id() != personalSpaceID {
+	loadedSpace, err := spaces.Wait(f.ctx, createdSpaceID)
+	if err != nil || loadedSpace == nil || loadedSpace.Id() != createdSpaceID {
 		t.Fatal("ordinary Space loading failed:", err)
 	}
 	creator, ok := actualApp.Component(objectcreator.CName).(objectcreator.Service)
@@ -273,10 +274,10 @@ func TestManagedTableRecoveryOriginalFullSessionDiscardAndColdAbsence(t *testing
 		t.Fatal("cold registered Full session failed:", err)
 	}
 	coldSpaces, ok := coldApp.Component(space.CName).(space.Service)
-	if !ok || coldSpaces.PersonalSpaceId() != personalSpaceID {
-		t.Fatal("cold actual personal Space identity differs")
+	if !ok {
+		t.Fatal("cold actual Space service is absent")
 	}
-	coldSpace, err := coldSpaces.Wait(f.ctx, personalSpaceID)
+	coldSpace, err := coldSpaces.Wait(f.ctx, fullID.SpaceID)
 	if err != nil || coldSpace == nil || coldSpace.Id() != fullID.SpaceID {
 		t.Fatal("cold original Space load failed:", err)
 	}

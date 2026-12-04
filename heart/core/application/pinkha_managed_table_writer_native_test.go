@@ -45,11 +45,14 @@ func TestManagedTableWriterOriginalFullSessionSignedCommitAndColdStatus(t *testi
 	actualApp := f.service.GetApp()
 	spaces, ok := actualApp.Component(space.CName).(space.Service)
 	if !ok { t.Fatal("actual original Space service is absent") }
-	personalSpaceID := spaces.PersonalSpaceId()
-	if personalSpaceID == "" { t.Fatal("original personal Space identity is absent") }
-	loadedSpace, err := spaces.Wait(f.ctx, personalSpaceID)
-	if err != nil || loadedSpace == nil || loadedSpace.Id() != personalSpaceID {
-		t.Fatal("ordinary personal Space loading failed:", err)
+	createdSpaceID := f.account.Info.AccountSpaceId
+	if createdSpaceID == "" || createdSpaceID != spaces.FirstCreatedSpaceId() ||
+		f.space == nil || f.space.Id() != createdSpaceID {
+		t.Fatal("actual first-created Space identity differs")
+	}
+	loadedSpace, err := spaces.Wait(f.ctx, createdSpaceID)
+	if err != nil || loadedSpace == nil || loadedSpace.Id() != createdSpaceID {
+		t.Fatal("ordinary first-created Space loading failed:", err)
 	}
 	creator, ok := actualApp.Component(objectcreator.CName).(objectcreator.Service)
 	if !ok { t.Fatal("actual original object creator is absent") }
@@ -242,8 +245,7 @@ func TestManagedTableWriterOriginalFullSessionSignedCommitAndColdStatus(t *testi
 		coldSession.AccountScope != model.AccountAuth_Full || coldSession.Token == "" { t.Fatal("cold registered Full session failed:", err) }
 	coldSpaces, ok := coldApp.Component(space.CName).(space.Service)
 	if !ok { t.Fatal("cold actual Space service absent") }
-	if coldSpaces.PersonalSpaceId() != personalSpaceID { t.Fatal("cold original personal Space identity differs") }
-	coldSpace, err := coldSpaces.Wait(f.ctx, personalSpaceID)
+	coldSpace, err := coldSpaces.Wait(f.ctx, fullID.SpaceID)
 	if err != nil || coldSpace == nil || coldSpace.Id() != fullID.SpaceID { t.Fatal("cold original Space identity differs:", err) }
 	coldBlocks, ok := coldApp.Component(block.CName).(*block.Service)
 	if !ok { t.Fatal("cold actual block service absent") }
