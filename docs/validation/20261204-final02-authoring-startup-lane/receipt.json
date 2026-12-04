@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-authoring-startup-lane-agreement-v1",
+  "atUTC": "2026-12-04T00:32:06Z",
+  "scope": "Actual unchanged controller.plan plus exact original and owner UI source; source contract only. Native/App/UI5 remain NOT_RUN.",
+  "sourceCommit": "43b18e5daf5019261cfbaaf620aa326740bb1a25",
+  "controllerBlob": "e796d7b865af04486b731e8812637fb00668b838",
+  "beforeUIBlob": "e8c3fff02c01ede9efa9ad13224e3847135a4057",
+  "afterUIBlob": "f7c01877961cf4fdb136a5316b394d7d931f2316",
+  "ownerLeaf": "38c22941a599ce033fe76dc3024dc45d7396eb3c",
+  "testSHA256": "2fb38afd28e0dc8594c14f677e614f476fcfcefb2bb85f3167c564db96b58fce",
+  "results": [
+    {
+      "phase": "red-original",
+      "exitCode": 1,
+      "log": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/authoring-startup-lane/red-original.log",
+      "output": "{\"scope\": \"Controller/UI source contract only; no App, preparation or native UI execution\", \"tests\": 1, \"failures\": 1, \"errors\": 0, \"skipped\": 0}\ntest_original_ui_startup_accepts_exact_dispatched_lane (__main__.AuthoringStartupLaneAgreement.test_original_ui_startup_accepts_exact_dispatched_lane) ... FAIL\n\n======================================================================\nFAIL: test_original_ui_startup_accepts_exact_dispatched_lane (__main__.AuthoringStartupLaneAgreement.test_original_ui_startup_accepts_exact_dispatched_lane)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-final02-current-20261203/evidence/authoring-startup-lane/test_authoring_startup_lane.py\", line 23, in test_original_ui_startup_accepts_exact_dispatched_lane\n    self.assertEqual(accepted_lanes, [dispatched[\"lane\"]],\nAssertionError: Lists differ: ['quote-drop'] != ['authoring']\n\nFirst differing element 0:\n'quote-drop'\n'authoring'\n\n- ['quote-drop']\n+ ['authoring'] : Original UI startup and actual controller must agree on exactly one lane\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "phase": "green-owner-fix",
+      "exitCode": 0,
+      "log": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/authoring-startup-lane/green-owner-fix.log",
+      "output": "{\"scope\": \"Controller/UI source contract only; no App, preparation or native UI execution\", \"tests\": 1, \"failures\": 0, \"errors\": 0, \"skipped\": 0}\ntest_original_ui_startup_accepts_exact_dispatched_lane (__main__.AuthoringStartupLaneAgreement.test_original_ui_startup_accepts_exact_dispatched_lane) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ],
+  "nativeTestsExecuted": 0
+}
