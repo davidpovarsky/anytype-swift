@@ -42,13 +42,26 @@ public final class AnyNativePresentationSession {
 
     /// Explicit native network admission for this presentation. Merely using
     /// managed documents or linking an artifact never enables the policy.
+    public convenience init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                            managedWorkspace: Bool = false,
+                            managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                            managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+        self.init(application: application, network: network, managedWorkspace: managedWorkspace,
+                  managedIdentity: managedIdentity, managedReadPolicy: managedReadPolicy,
+                  managedStructuralWriterPolicy: .disabled)
+    }
+
+    /// Explicit writer selection is configuration only. A real original owner,
+    /// linked profile and independent per-borrow authorization remain required.
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
                 managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
-                managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) {
         model = AnyNativeRootModel(application: application, network: network,
                                    managedWorkspace: managedWorkspace, managedIdentity: managedIdentity,
-                                   managedReadPolicy: managedReadPolicy)
+                                   managedReadPolicy: managedReadPolicy,
+                                   managedStructuralWriterPolicy: managedStructuralWriterPolicy)
     }
 
     public func resume() { model.resume() }
@@ -195,10 +208,21 @@ public struct AnyNativeRootView: View {
                 managedWorkspace: Bool = false,
                 managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
                 managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+        self.init(application: application, network: network, managedWorkspace: managedWorkspace,
+                  managedIdentity: managedIdentity, managedReadPolicy: managedReadPolicy,
+                  managedStructuralWriterPolicy: .disabled)
+    }
+
+    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                managedWorkspace: Bool = false,
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) {
         _model = State(initialValue: AnyNativeRootModel(application: application, network: network,
                                                        managedWorkspace: managedWorkspace,
                                                        managedIdentity: managedIdentity,
-                                                       managedReadPolicy: managedReadPolicy))
+                                                       managedReadPolicy: managedReadPolicy,
+                                                       managedStructuralWriterPolicy: managedStructuralWriterPolicy))
         isActive = true
         workspaceContent = nil
     }
@@ -459,6 +483,7 @@ fileprivate final class AnyNativeRootModel {
     let application: AnyNativeApplication
     let network: AnyEmbeddedNetwork
     let managedReadPolicy: AnyEmbeddedManagedReadPolicy
+    let managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy
     let usesManagedWorkspace: Bool
     let managedIdentityConfiguration: AnyNativeManagedIdentityConfiguration?
     var managedIdentityScope: AnyManagedIdentityScope?
@@ -502,9 +527,11 @@ fileprivate final class AnyNativeRootModel {
     init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
          managedWorkspace: Bool = false,
          managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
-         managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+         managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+         managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) {
         self.application = application; self.network = network
         self.managedReadPolicy = managedReadPolicy
+        self.managedStructuralWriterPolicy = managedStructuralWriterPolicy
         self.usesManagedWorkspace = managedWorkspace
         self.managedIdentityConfiguration = managedWorkspace ? managedIdentity : nil
     }
@@ -540,9 +567,11 @@ fileprivate final class AnyNativeRootModel {
         guard suspension == nil, !started, operation == nil else { return }
         execute {
             try await self.application.startPresentationIfNeeded(network: self.network,
-                managedReadPolicy: self.managedReadPolicy)
+                managedReadPolicy: self.managedReadPolicy,
+                managedStructuralWriterPolicy: self.managedStructuralWriterPolicy)
             let observed = try await self.application.presentationObservation(
-                managedReadPolicy: self.managedReadPolicy)
+                managedReadPolicy: self.managedReadPolicy,
+                managedStructuralWriterPolicy: self.managedStructuralWriterPolicy)
             try Task.checkCancellation()
             guard observed.generation != nil else { throw AnyNativeApplicationError.closed }
             let saved = try observed.savedAccounts.get()
@@ -688,7 +717,8 @@ fileprivate final class AnyNativeRootModel {
         execute {
             try await self.application.acknowledgeRecoveryBackup(accountID: id)
             let observed = try await self.application.presentationObservation(
-                managedReadPolicy: self.managedReadPolicy)
+                managedReadPolicy: self.managedReadPolicy,
+                managedStructuralWriterPolicy: self.managedStructuralWriterPolicy)
             try Task.checkCancellation()
             self.recoveryText = ""
             self.account = observed.account
@@ -1143,6 +1173,8 @@ fileprivate final class AnyNativeRootModel {
                 let name = spaces.first { $0.id.utf8.elementsEqual(id.utf8) }?.name ?? ""
                 managed = try AnyNativeManagedWorkspace(service: service, displayName: name,
                     lifetime: lifetime, recovery: recovery, expectedNetworkID: networkID,
+                    selectedApplication: managedStructuralWriterPolicy == .experimentalV1 ? application : nil,
+                    selectedWorkspaceOwner: managedStructuralWriterPolicy == .experimentalV1 ? owner : nil,
                     closeWorkspace: { [weak self] in
                         await self?.closeWorkspace(expectedSession: owner.session)
                     })
@@ -1230,7 +1262,8 @@ fileprivate final class AnyNativeRootModel {
             await pending?.value
             _ = try? await pendingJoin?.value
             await lifetime?.drain()
-            await application.stopPresentation(managedReadPolicy: managedReadPolicy)
+            await application.stopPresentation(managedReadPolicy: managedReadPolicy,
+                                               managedStructuralWriterPolicy: managedStructuralWriterPolicy)
             workspace = nil
             presentationLifetime = nil
             libraryPresentation = nil
@@ -1271,7 +1304,8 @@ fileprivate final class AnyNativeRootModel {
                 let operationError = error
                 do {
                     let observed = try await application.presentationObservation(
-                        managedReadPolicy: managedReadPolicy)
+                        managedReadPolicy: managedReadPolicy,
+                        managedStructuralWriterPolicy: managedStructuralWriterPolicy)
                     guard ticket == epoch, !Task.isCancelled else { return }
                     started = observed.generation != nil
                     emergency = observed.emergency
@@ -1323,6 +1357,12 @@ fileprivate final class AnyNativeRootModel {
                 "This presentation's network policy differs from the active runtime. Close the existing session through its host and try again.")
             return
         }
+        if case AnyNativeApplicationError.managedStructuralWriterPolicyMismatch = error {
+            errorMessage = AnyUIErrorText.text(
+                "מדיניות העריכה של המסך אינה תואמת להפעלה הפעילה. סגור את ההפעלה הקיימת דרך המארח ונסה שוב.",
+                "This presentation's editing policy differs from the active runtime. Close the existing session through its host and try again.")
+            return
+        }
         if !pendingManagedAccounts.isEmpty {
             errorMessage = hasUnavailableManagedRecovery
                 ? AnyUIErrorText.text(
@@ -1341,6 +1381,8 @@ fileprivate final class AnyNativeRootModel {
             errorMessage = AnyUIErrorText.text("עדיין לא ניתן לאשר את תוצאת הפעולה. רענן את המרחב לפני ניסיון נוסף.",
                 "The result of the operation cannot be confirmed yet. Refresh the Space before trying again.")
         case AnyEmbeddedRuntimeError.unexpectedVersion, AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy,
+             AnyManagedStructuralWriterSelectionError.unboundProfile,
+             AnyManagedStructuralWriterSelectionError.wrongProfile,
              AnyUIActivationError.unexpectedRuntimeContract:
             errorMessage = AnyUIErrorText.text("גרסת האפליקציה אינה תואמת למנוע. יש להתקין בנייה תואמת.",
                 "This app version does not match the engine. Install a matching build.")

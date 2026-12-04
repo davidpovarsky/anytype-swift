@@ -6,7 +6,7 @@ import ProtobufMessages
 #else
 import AnyLib
 #endif
-import PinkhaAnyEngine
+@_spi(ManagedStructuralWriterRuntime) import PinkhaAnyEngine
 
 
 /// Selects the native code contract, independently of which network is used.
@@ -195,6 +195,10 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
     /// The configured policy captured by this successful start. This is neither
     /// a peer negotiation receipt nor a remote replication acknowledgement.
     public let managedReadPolicy: AnyEmbeddedManagedReadPolicy
+    /// Read-only configuration of this successful original start. Construction
+    /// remains private to Runtime; this value is not a qualification or token.
+    /// Every existing seven/eight-input overload still captures disabled.
+    public let managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy
     private let controlToken: String
 
     public enum ControlOperation: Sendable {
@@ -204,11 +208,13 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
     }
 
     fileprivate init(baseURL: URL, engineVersion: String, expectedNetworkID: String,
-                     managedReadPolicy: AnyEmbeddedManagedReadPolicy, controlToken: String) {
+                     managedReadPolicy: AnyEmbeddedManagedReadPolicy, controlToken: String,
+                     managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy = .disabled) {
         self.baseURL = baseURL
         self.engineVersion = engineVersion
         self.expectedNetworkID = expectedNetworkID
         self.managedReadPolicy = managedReadPolicy
+        self.managedStructuralWriterPolicy = managedStructuralWriterPolicy
         self.controlToken = controlToken
         self.generation = UUID()
     }
@@ -250,6 +256,15 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
     }
 }
 
+/// An observation of the original Runtime's private active selected session.
+/// It has no public initializer, decoder, UUID input or caller verifier. Retaining
+/// it does not keep that session alive; Runtime rechecks it before delivery.
+@_spi(ManagedStructuralWriterRuntime)
+public struct AnyEmbeddedManagedStructuralSelection: Sendable {
+    fileprivate let session: AnyEmbeddedSession
+    fileprivate init(session: AnyEmbeddedSession) { self.session = session }
+}
+
 /// Owns the process-global AnyLib instance. No lifecycle call runs on MainActor.
 /// This is a real iOS embedded runtime binding, not the application's backend switch.
 public actor AnyEmbeddedRuntime {
@@ -261,6 +276,73 @@ public actor AnyEmbeddedRuntime {
 
     public func currentSession() -> AnyEmbeddedSession? { active }
 
+    /// The original Native application passes its genuine retained session,
+    /// whose initializer is confined to this Runtime file. Current generation
+    /// comes from private active, never a caller-supplied UUID or closure.
+    @_spi(ManagedStructuralWriterRuntime)
+    public func captureManagedStructuralSelection(
+        for expected: AnyEmbeddedSession
+    ) throws -> AnyEmbeddedManagedStructuralSelection {
+        let observed = try requireManagedStructuralSession(expected)
+        return .init(session: observed)
+    }
+
+    /// Used after the final awaited native account/run, consent and lease check.
+    /// Both the observation and Native application's retained session must
+    /// still identify the same actual active Runtime generation.
+    @_spi(ManagedStructuralWriterRuntime)
+    public func requireCurrentManagedStructuralSelection(
+        _ selection: AnyEmbeddedManagedStructuralSelection,
+        for expected: AnyEmbeddedSession
+    ) throws {
+        let observed = try requireManagedStructuralSession(expected)
+        guard selection.session.generation == observed.generation,
+              selection.session.engineVersion.utf8.elementsEqual(observed.engineVersion.utf8),
+              selection.session.expectedNetworkID.utf8.elementsEqual(observed.expectedNetworkID.utf8),
+              selection.session.managedStructuralWriterPolicy == observed.managedStructuralWriterPolicy else {
+            throw AnyEmbeddedRuntimeError.sessionChanged
+        }
+    }
+
+    private func requireManagedStructuralSession(_ expected: AnyEmbeddedSession) throws -> AnyEmbeddedSession {
+        try Task.checkCancellation()
+        guard let active else { throw AnyEmbeddedRuntimeError.notRunning }
+        guard active.generation == expected.generation,
+              active.engineVersion.utf8.elementsEqual(expected.engineVersion.utf8),
+              active.expectedNetworkID.utf8.elementsEqual(expected.expectedNetworkID.utf8),
+              active.managedStructuralWriterPolicy == expected.managedStructuralWriterPolicy else {
+            throw AnyEmbeddedRuntimeError.sessionChanged
+        }
+        guard active.managedStructuralWriterPolicy == .experimentalV1 else {
+            throw AnyManagedStructuralWriterSelectionError.disabledSelection
+        }
+        let requiredVersion = try active.managedStructuralWriterPolicy.requireLinkedRuntimeVersion()
+        guard active.engineVersion.utf8.elementsEqual(requiredVersion.utf8) else {
+            throw AnyManagedStructuralWriterSelectionError.wrongProfile
+        }
+        return active
+    }
+
+    /// Read-only selected-start preflight, also used by Native before creating
+    /// its data directory. Disabled leaves the original startup checks alone.
+    /// The real linked profile is deliberately nil; selection cannot fill it.
+    /// Repeat this at Runtime entry rather than treating preflight as a lease.
+    public static func requireManagedStructuralWriterSelection(
+        _ policy: AnyManagedStructuralWriterPolicy, build: AnyEmbeddedBuild
+    ) throws {
+        guard policy != .disabled else { return }
+        let requiredVersion = try policy.requireLinkedRuntimeVersion()
+        #if PINKHA_DUAL_ENGINE_RUNTIME && PINKHA_MANAGED_STRUCTURAL_WRITER_START_ABI
+        guard build == .linked,
+              PinkhaAnyEmbeddedBridge.version().utf8.elementsEqual(requiredVersion.utf8) else {
+            throw AnyManagedStructuralWriterSelectionError.wrongProfile
+        }
+        #else
+        _ = requiredVersion
+        throw AnyEmbeddedRuntimeError.unexpectedVersion
+        #endif
+    }
+
     public func start(dataDirectory: URL, network: AnyEmbeddedNetwork, build: AnyEmbeddedBuild = .upstreamV050) throws -> AnyEmbeddedSession {
         try start(dataDirectory: dataDirectory, network: network, build: build, managedReadPolicy: .disabled)
     }
@@ -271,7 +353,18 @@ public actor AnyEmbeddedRuntime {
     public func start(dataDirectory: URL, network: AnyEmbeddedNetwork,
                       build: AnyEmbeddedBuild = .upstreamV050,
                       managedReadPolicy: AnyEmbeddedManagedReadPolicy) throws -> AnyEmbeddedSession {
+        try start(dataDirectory: dataDirectory, network: network, build: build,
+                  managedReadPolicy: managedReadPolicy, managedStructuralWriterPolicy: .disabled)
+    }
+
+    /// Explicit selected configuration uses the original Runtime and lease.
+    /// It never derives writer admission from read policy or an artifact name.
+    public func start(dataDirectory: URL, network: AnyEmbeddedNetwork,
+                      build: AnyEmbeddedBuild = .upstreamV050,
+                      managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                      managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) throws -> AnyEmbeddedSession {
         guard active == nil, storeLease == nil else { throw AnyEmbeddedRuntimeError.alreadyRunning }
+        try Self.requireManagedStructuralWriterSelection(managedStructuralWriterPolicy, build: build)
         guard dataDirectory.isFileURL, dataDirectory.path.hasPrefix("/"),
               dataDirectory.path != "/" else {
             throw AnyEmbeddedRuntimeError.invalidConfiguration
@@ -304,21 +397,35 @@ public actor AnyEmbeddedRuntime {
         let lease = try AnyManagedInteropDirectory.leaseIfShared(dataDirectory)
         #if PINKHA_DUAL_ENGINE_RUNTIME
         let started: PinkhaAnyEmbeddedBridge.BoundStartResult?
-        switch managedReadPolicy {
-        case .disabled:
-            started = PinkhaAnyEmbeddedBridge.startBound(dataDirectory: strings[0],
-                listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
-                pushAddresses: strings[4], mode: strings[5], controlToken: strings[6])
-        case .accountACLv1:
-            #if PINKHA_MANAGED_NETWORK_RUNTIME
-            started = PinkhaAnyEmbeddedBridge.startBoundWithManagedReadPolicy(dataDirectory: strings[0],
+        if managedStructuralWriterPolicy == .experimentalV1 {
+            #if PINKHA_MANAGED_STRUCTURAL_WRITER_START_ABI
+            started = PinkhaAnyEmbeddedBridge.startBoundWithManagedPolicies(dataDirectory: strings[0],
                 listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
                 pushAddresses: strings[4], mode: strings[5], controlToken: strings[6],
-                managedReadPolicy: managedReadPolicy.rawValue)
+                managedReadPolicy: managedReadPolicy.rawValue,
+                managedStructuralWriterPolicy: managedStructuralWriterPolicy.rawValue)
             #else
-            // The earlier preflight refuses this selection before a lease.
-            throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
+            // Preflight refuses before the original directory lease. Never
+            // downgrade a selected start if its nine-input symbol is absent.
+            throw AnyEmbeddedRuntimeError.unexpectedVersion
             #endif
+        } else {
+            switch managedReadPolicy {
+            case .disabled:
+                started = PinkhaAnyEmbeddedBridge.startBound(dataDirectory: strings[0],
+                    listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
+                    pushAddresses: strings[4], mode: strings[5], controlToken: strings[6])
+            case .accountACLv1:
+                #if PINKHA_MANAGED_NETWORK_RUNTIME
+                started = PinkhaAnyEmbeddedBridge.startBoundWithManagedReadPolicy(dataDirectory: strings[0],
+                    listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
+                    pushAddresses: strings[4], mode: strings[5], controlToken: strings[6],
+                    managedReadPolicy: managedReadPolicy.rawValue)
+                #else
+                // The earlier preflight refuses this selection before a lease.
+                throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
+                #endif
+            }
         }
         guard let result = started else {
             throw AnyEmbeddedRuntimeError.allocationFailed
@@ -356,7 +463,8 @@ public actor AnyEmbeddedRuntime {
             throw AnyEmbeddedRuntimeError.invalidBoundNetwork
         }
         let session = AnyEmbeddedSession(baseURL: url, engineVersion: version,
-            expectedNetworkID: expectedNetworkID, managedReadPolicy: managedReadPolicy, controlToken: token)
+            expectedNetworkID: expectedNetworkID, managedReadPolicy: managedReadPolicy, controlToken: token,
+            managedStructuralWriterPolicy: managedStructuralWriterPolicy)
         storeLease = lease
         active = session
         AnyRuntimeEmergencyRegistry.shared.install(session.generation)

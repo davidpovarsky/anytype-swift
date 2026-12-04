@@ -247,6 +247,7 @@ public actor AnyNativeFileAttachmentCreator {
                 let reservation = try await journal.reserve(intent.identity)
                 guard reservation.ownsDispatch else { throw AnyNativeFileAttachmentError.writeUncertain }
                 try await authorizeAttachment()
+                try await journal.requireReservedOwnership(intent.identity)
                 try Task.checkCancellation()
             }, { receipt in
                 try Self.requireReceipt(receipt, specification: specification)

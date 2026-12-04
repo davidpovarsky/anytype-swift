@@ -56,6 +56,7 @@ public actor AnyStructuralDocumentStore {
     private let binding: AnyNativeAccountRunBinding
     private let journal: AnyStructuralIntentJournal
     private let authorize: @Sendable () async throws -> Void
+    private let experimentalAdmission: AnyManagedExperimentalStructuralAdmission?
     private var busy = false
     private var drainWaiters: [CheckedContinuation<Void, Never>] = []
     private var storeID: String?
@@ -74,10 +75,12 @@ public actor AnyStructuralDocumentStore {
 
     private init(client: AnyHTTPClient, session: AnyApplicationSession, objectID: String,
                  binding: AnyNativeAccountRunBinding, journal: AnyStructuralIntentJournal,
-                 authorize: @escaping @Sendable () async throws -> Void) {
+                 authorize: @escaping @Sendable () async throws -> Void,
+                 experimentalAdmission: AnyManagedExperimentalStructuralAdmission? = nil) {
         self.client = client; self.session = session; self.objectID = objectID
         self.workspace = session.workspace; self.binding = binding; self.journal = journal
         self.authorize = authorize
+        self.experimentalAdmission = experimentalAdmission
     }
 
     public static func connect(client: AnyHTTPClient, session: AnyApplicationSession, objectID: String,
@@ -111,6 +114,40 @@ public actor AnyStructuralDocumentStore {
         }
         return .init(client: client, session: session, objectID: objectID, binding: binding,
                      journal: journal, authorize: authorize)
+    }
+
+    /// Explicit selected-profile entry. Old connect and old capability flags
+    /// stay unchanged. The opaque selection must belong to this exact original
+    /// application session and native account/run; opening never makes an epoch.
+    public static func connectExperimental(client: AnyHTTPClient, session: AnyApplicationSession,
+        objectID: String, networkID: String, journal: AnyStructuralIntentJournal,
+        experimentalOwner: AnyManagedExperimentalStructuralOwner,
+        requiredContract: AnyManagedStructuralWriterContract = .keyboard,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyStructuralDocumentStore {
+        _ = try AnyStructuralContract.id(objectID)
+        guard AnyStructuralContract.exact(journal.workspace.accountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.spaceID, session.workspace.spaceID),
+              AnyStructuralContract.exact(journal.networkID, networkID) else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        let captured = try await session.perform { lease in
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: networkID)
+            try experimentalOwner.requireCurrentOwner(binding: binding, applicationGeneration: session.generation)
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: path(workspace: lease.workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            let capabilities = try AnyManagedExperimentalStructuralCapabilities(value)
+            let admission = AnyManagedExperimentalStructuralAdmission(owner: experimentalOwner,
+                                                                      contracts: capabilities.contracts)
+            try admission.require(value, family: .keyboard, binding: binding, session: session)
+            try admission.require(value, family: requiredContract, binding: binding, session: session)
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+            return (binding, admission)
+        }
+        return .init(client: client, session: session, objectID: objectID, binding: captured.0,
+                     journal: journal, authorize: authorize, experimentalAdmission: captured.1)
     }
 
     private static func path(workspace: AnyTorahWorkspace, objectID: String, role: String) -> [String] {
@@ -429,6 +466,7 @@ public actor AnyStructuralDocumentStore {
 
     private func requireQuoteService(mutation: Bool) async throws {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+        guard !mutation || experimentalAdmission == nil else { throw AnyStructuralEditorError.unqualifiedRuntime }
         let client = client, session = session, binding = binding, authorize = authorize
         let workspace = workspace, objectID = objectID
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
@@ -482,6 +520,7 @@ public actor AnyStructuralDocumentStore {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize
         let workspace = workspace, objectID = objectID
+        let experimental = experimentalAdmission
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         let fixturePhase = completeNativeAcceptancePhase
         #endif
@@ -490,6 +529,10 @@ public actor AnyStructuralDocumentStore {
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
                 binding: binding, authorize: { try await lease.validate(); try await authorize() })
             let capability = try AnyStructuralCompleteWindowCapabilities(value)
+            if mutation, let experimental {
+                try capability.requireService()
+                try experimental.require(value, family: .complete, binding: binding, session: session)
+            } else {
             #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
             if let fixturePhase {
                 guard !mutation || fixturePhase == .body else {
@@ -504,6 +547,7 @@ public actor AnyStructuralDocumentStore {
             if mutation { try capability.requireMutation() }
             else { try capability.requireService() }
             #endif
+            }
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
         }
@@ -870,8 +914,39 @@ public actor AnyStructuralDocumentStore {
     }
 
 
+    /// Every actual experimental capture/prepare/commit rechecks the original
+    /// family parser and current bound capability. This is admission only; all
+    /// sends, ACK retention, shared dispatch and native inputs stay original.
+    private func requireExperimentalService(_ family: AnyManagedStructuralWriterContract) async throws {
+        guard let experimental = experimentalAdmission else { return }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        let client = client, session = session, binding = binding, authorize = authorize
+        let workspace = workspace, objectID = objectID
+        try await session.perform { lease in
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            try experimental.require(value, family: family, binding: binding, session: session)
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func requireExperimentalSend(_ role: String, operationID: String?) async throws {
+        guard experimentalAdmission != nil else { return }
+        let family = try AnyManagedExperimentalStructuralRoute.mutationFamily(role)
+        if ["keyboard/capture", "group/prepare", "group/commit", "group/status"].contains(role) {
+            guard let operationID, try journal.entry(operationID).kind == "keyboard" else {
+                throw AnyStructuralEditorError.invalidContract("experimental original-v2 route")
+            }
+        }
+        if let family { try await requireExperimentalService(family) }
+    }
+
     private func send(_ role: String, _ input: AnyJSON, operationID: String? = nil) async throws -> AnyStructuralNativeEnvelope {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+        try await requireExperimentalSend(role, operationID: operationID)
         let client = client, session = session, binding = binding, journal = journal
         let authorize = authorize, objectID = objectID, workspace = workspace
         if let operationID, AnyStructuralManagedAssetContract.isJournalKind(try journal.entry(operationID).kind) {
@@ -947,6 +1022,7 @@ public actor AnyStructuralDocumentStore {
     /// Explicit initial activation. A prior ambiguous attempt is never replaced.
     /// Both operation IDs are durable before the first capture/prepare call.
     public func activate() async throws -> AnyStructuralOperationState {
+        guard experimentalAdmission == nil else { throw AnyStructuralEditorError.unqualifiedRuntime }
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         try beginManagedCompleteNative(.activation)
         #else
@@ -973,6 +1049,9 @@ public actor AnyStructuralDocumentStore {
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
+        if experimentalAdmission != nil, entry.kind != "keyboard" {
+            throw AnyStructuralEditorError.invalidContract("experimental intent requires its exact named route")
+        }
         guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
         guard entry.kind != AnyStructuralCompleteWindowContract.contract else {
             throw AnyStructuralEditorError.invalidContract("complete-window intent requires its explicit route")
@@ -986,6 +1065,9 @@ public actor AnyStructuralDocumentStore {
         try begin(); defer { finishOperation() }
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
+        }
+        if experimentalAdmission != nil, entry.kind != "keyboard" {
+            throw AnyStructuralEditorError.invalidContract("experimental intent requires its exact named route")
         }
         guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
         guard entry.kind != AnyStructuralCompleteWindowContract.contract else {
@@ -1108,6 +1190,7 @@ public actor AnyStructuralDocumentStore {
 
     public func apply(_ input: AnyStructuralKeyboardInput) async throws -> AnyStructuralOperationState {
         try begin(); defer { finishOperation() }
+        try await requireExperimentalService(.keyboard)
         guard let read = current, read.projectionSHA256 == input.request["ExpectedProjectionSHA256"]?.string,
               input.request["ObjectID"]?.string == objectID else { throw AnyStructuralEditorError.staleInput }
         try journal.reserve(objectID: objectID, operationID: input.operationID, kind: "keyboard", request: input.request)
@@ -1115,6 +1198,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func inverse(changeID: String, redo: Bool) async throws -> AnyStructuralOperationState {
+        guard experimentalAdmission == nil else { throw AnyStructuralEditorError.unqualifiedRuntime }
         try begin(); defer { finishOperation() }
         guard let read = current else { throw AnyStructuralEditorError.unavailable }
         let operation = AnyStructuralContract.newOperation()
@@ -1260,6 +1344,9 @@ public actor AnyStructuralDocumentStore {
     }
 
     private func resumeGroup(_ original: AnyStructuralJournalEntry, commit: Bool) async throws -> AnyStructuralOperationState {
+        if experimentalAdmission != nil, original.kind != "keyboard" {
+            throw AnyStructuralEditorError.invalidContract("experimental original-v2 kind")
+        }
         var entry = original
         guard entry.kind == "keyboard" || entry.kind == "inverse" else { throw AnyStructuralEditorError.invalidContract("intent kind") }
         if entry.inputs["group"] == nil {
@@ -1450,6 +1537,7 @@ extension AnyStructuralDocumentStore {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize
         let workspace = workspace, objectID = objectID
+        let experimental = experimentalAdmission
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         let fixtureRich = completeRichNativeAcceptance
         #endif
@@ -1458,6 +1546,10 @@ extension AnyStructuralDocumentStore {
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
                 binding: binding, authorize: { try await lease.validate(); try await authorize() })
             let capabilities = try AnyStructuralRichCapabilities(value)
+            if mutation, let experimental {
+                try capabilities.requireService()
+                try experimental.require(value, family: .rich, binding: binding, session: session)
+            } else {
             #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
             if fixtureRich {
                 try AnyManagedCompleteRichNativeCapabilityCheck.requireFalse(value)
@@ -1469,6 +1561,7 @@ extension AnyStructuralDocumentStore {
             if mutation { try capabilities.requireMutation() }
             else { try capabilities.requireService() }
             #endif
+            }
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
         }
@@ -2121,6 +2214,7 @@ extension AnyStructuralDocumentStore {
     private func requireAssetService(kind: String, mutation: Bool, read: Bool = false) async throws {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace, objectID = objectID
+        let experimental = experimentalAdmission
         try await session.perform { lease in
             let value = try await client.requestStructuralJSON(method: "GET",
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
@@ -2128,10 +2222,16 @@ extension AnyStructuralDocumentStore {
             if read { try AnyStructuralManagedAssetReadCapabilities(value).requireService() }
             else if kind == AnyStructuralManagedAssetContract.appendJournal {
                 let capabilities = try AnyStructuralManagedAssetAppendCapabilities(value)
-                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+                if mutation, let experimental {
+                    try capabilities.requireService()
+                    try experimental.require(value, family: .assetAppend, binding: binding, session: session)
+                } else if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
             } else {
                 let capabilities = try AnyStructuralManagedAssetReferenceCapabilities(value)
-                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+                if mutation, let experimental {
+                    try capabilities.requireService()
+                    try experimental.require(value, family: .assetReference, binding: binding, session: session)
+                } else if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
             }
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
@@ -2141,6 +2241,7 @@ extension AnyStructuralDocumentStore {
 
     private func sendAssetBytes(_ entry: AnyStructuralJournalEntry, input: AnyJSON) async throws -> AnyStructuralNativeEnvelope {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+        try await requireExperimentalService(.assetAppend)
         let role = AnyStructuralManagedAssetContract.prefix + "prepare"
         let bytes = try AnyStructuralManagedAssetContract.retainedContent(entry)
         try journal.beginAssetDispatch(operationID: entry.operationID, role: role, input: input)
@@ -2364,16 +2465,23 @@ extension AnyStructuralDocumentStore {
     private func requireTableRelationService(kind: String, mutation: Bool) async throws {
         guard active, AnyStructuralTableRelationContract.isJournalKind(kind) else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace, objectID = objectID
+        let experimental = experimentalAdmission
         try await session.perform { lease in
             let value = try await client.requestStructuralJSON(method: "GET",
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"), binding: binding,
                 authorize: { try await lease.validate(); try await authorize() })
             if kind == AnyStructuralRelationValueContract.journalKind {
                 let capabilities = try AnyStructuralRelationValueCapabilities(value)
-                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+                if mutation, let experimental {
+                    try capabilities.requireService()
+                    try experimental.require(value, family: .relationValue, binding: binding, session: session)
+                } else if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
             } else {
                 let capabilities = try AnyStructuralTableSourceCapabilities(value)
-                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+                if mutation, let experimental {
+                    try capabilities.requireService()
+                    try experimental.require(value, family: .tableSource, binding: binding, session: session)
+                } else if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
             }
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()

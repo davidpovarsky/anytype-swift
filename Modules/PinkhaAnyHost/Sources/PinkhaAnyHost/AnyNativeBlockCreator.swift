@@ -202,7 +202,9 @@ public actor AnyNativeBlockCreator {
                         id = try await dispatch(intent) {
                             try fence.check()
                             try await validateCreation(intent)
-                            try await authorize(); try fence.beginDispatch()
+                            try await authorize()
+                            try await journal.requireReservedOwnership(intent.identity)
+                            try fence.beginDispatch()
                         }
                     } catch { throw AnyNativeCreationError.writeUncertain }
                     guard AnyEditorBlock.validID(id) else { throw AnyNativeCreationError.writeUncertain }

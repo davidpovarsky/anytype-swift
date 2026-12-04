@@ -123,7 +123,7 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     func unresolved(objectID: String) throws -> AnyStructuralJournalEntry? {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
         let active = entries.values.filter {
             AnyStructuralContract.exact($0.objectID, objectID) &&
             !["verified-provisional","conflict","refused-before-prepare"].contains($0.state)
@@ -135,7 +135,7 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// Additive managed-document view over the same protected journal.
     func managedEntries() throws -> [AnyStructuralJournalEntry] {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
         return entries.values.filter { $0.kind == "managed-document-text-v1" }
     }
 
@@ -144,7 +144,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     func transitionManaged(operationID: String, expectedState: String, state: String,
                            input: AnyJSON? = nil, observation: AnyJSON? = nil) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID] else {
+        try requireAvailable()
+        guard var value = entries[operationID] else {
             throw AnyStructuralEditorError.journalUnavailable
         }
         guard value.kind == "managed-document-text-v1", value.state == expectedState else {
@@ -166,13 +167,14 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     func entry(_ operationID: String) throws -> AnyStructuralJournalEntry {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, let value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
+        guard let value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
         return value
     }
 
     func reserve(objectID: String, operationID: String, kind: String, request: AnyJSON) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
         if let old = entries[operationID] {
             guard AnyStructuralContract.exact(old.objectID, objectID), old.kind == kind,
                   try AnyStructuralContract.same(old.request, request) else {
@@ -192,7 +194,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// capture, together with finite future record/ACK headroom.
     func reserveAsset(objectID: String, operationID: String, kind: String, request: AnyJSON) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, AnyStructuralManagedAssetContract.isJournalKind(kind) else {
+        try requireAvailable()
+        guard AnyStructuralManagedAssetContract.isJournalKind(kind) else {
             throw AnyStructuralEditorError.journalUnavailable
         }
         if let old = entries[operationID] {
@@ -214,7 +217,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// finite plan preserves all unconsumed credit; time never releases it.
     func beginAssetDispatch(operationID: String, role: String, input: AnyJSON) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID], !Self.terminal(value),
+        try requireAvailable()
+        guard var value = entries[operationID], !Self.terminal(value),
               AnyStructuralManagedAssetContract.isJournalKind(value.kind),
               AnyStructuralManagedAssetContract.roles(value.kind).contains(role) else {
             throw AnyStructuralEditorError.journalUnavailable
@@ -245,7 +249,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// capture, together with finite future record/ACK headroom.
     func reserveTableRelation(objectID: String, operationID: String, kind: String, request: AnyJSON) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, AnyStructuralTableRelationContract.isJournalKind(kind) else {
+        try requireAvailable()
+        guard AnyStructuralTableRelationContract.isJournalKind(kind) else {
             throw AnyStructuralEditorError.journalUnavailable
         }
         if let old = entries[operationID] {
@@ -267,7 +272,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// finite plan preserves all unconsumed credit; time never releases it.
     func beginTableRelationDispatch(operationID: String, role: String, input: AnyJSON) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID], !Self.terminal(value),
+        try requireAvailable()
+        guard var value = entries[operationID], !Self.terminal(value),
               AnyStructuralTableRelationContract.isJournalKind(value.kind),
               AnyStructuralTableRelationContract.roles(value.kind).contains(role) else {
             throw AnyStructuralEditorError.journalUnavailable
@@ -361,7 +367,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     func bindInput(_ input: AnyJSON, role: String, operationID: String) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
+        guard var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
         if let old = value.inputs[role] {
             guard try AnyStructuralContract.same(old, input) else { throw AnyStructuralEditorError.staleInput }
             return
@@ -389,7 +396,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// A predictable capacity refusal leaves the previous pending row intact.
     func retainRelationReadback(_ proof: AnyJSON, operationID: String, matches: Bool) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID],
+        try requireAvailable()
+        guard var value = entries[operationID],
               value.kind == AnyStructuralRelationValueContract.journalKind, !Self.terminal(value),
               value.inputs[AnyStructuralRelationValueContract.readbackRole] == nil else {
             throw AnyStructuralEditorError.journalUnavailable
@@ -406,7 +414,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     /// a lease/cancellation await can prevent delivery to the old mounted UI.
     func observe(_ body: AnyJSON, role: String, operationID: String) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID], value.observations.count < 64 else {
+        try requireAvailable()
+        guard var value = entries[operationID], value.observations.count < 64 else {
             throw AnyStructuralEditorError.journalUnavailable
         }
         value.observations.append(.init(role: role, body: body)); try append(value)
@@ -414,8 +423,19 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     func mark(_ state: String, operationID: String) throws {
         lock.lock(); defer { lock.unlock() }
-        guard !poisoned, var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
+        try requireAvailable()
+        guard var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
         value.state = state; try append(value)
+    }
+
+    /// Called while `lock` is held, including paths that only read cached data.
+    private func requireAvailable() throws {
+        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        do { try files.requireOwnership() }
+        catch {
+            poisoned = true
+            throw AnyStructuralEditorError.journalUnavailable
+        }
     }
 
     private func validate(_ value: AnyStructuralJournalEntry, previous: AnyStructuralJournalEntry?) throws {
@@ -678,6 +698,7 @@ private final class AnyStructuralMetadataFiles: Sendable {
                 let ok = fsync(fd) == 0; Darwin.close(fd)
                 guard ok else { throw AnyStructuralJournalStorageError.journalUnavailable }
             }
+            try Self.requireOwnership(directory: directory, directoryFD: dir, lockFD: lock)
         } catch { Darwin.close(lock); Darwin.close(dir); throw error }
         self.directory = directory; self.directoryFD = dir; self.lockFD = lock
         #else
@@ -694,12 +715,20 @@ private final class AnyStructuralMetadataFiles: Sendable {
         _ = flock(lockFD, LOCK_UN)
         #endif
     }
+    func requireOwnership() throws {
+        #if canImport(Darwin)
+        try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
+        #else
+        throw AnyStructuralJournalStorageError.journalUnavailable
+        #endif
+    }
     func readAll(maximumFiles: Int) throws -> [(String, Data)] {
         #if canImport(Darwin)
+        try requireOwnership()
         let urls = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
         guard urls.count <= maximumFiles + 1 else { throw AnyStructuralJournalStorageError.journalFull }
         var total = 0
-        return try urls.filter { $0.lastPathComponent != "owner.lock" }.map { url in
+        let result = try urls.filter { $0.lastPathComponent != "owner.lock" }.map { url in
             let name = url.lastPathComponent
             guard !name.contains("/"), !name.contains("\\") else { throw AnyStructuralJournalStorageError.corruptJournal }
             let fd = Darwin.openat(directoryFD, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
@@ -715,12 +744,15 @@ private final class AnyStructuralMetadataFiles: Sendable {
             guard total <= 32 << 20 else { throw AnyStructuralJournalStorageError.journalFull }
             return (name, bytes)
         }
+        try requireOwnership()
+        return result
         #else
         throw AnyStructuralJournalStorageError.journalUnavailable
         #endif
     }
     func append(name: String, bytes: Data) throws {
         #if canImport(Darwin)
+        try requireOwnership()
         guard !name.isEmpty, !name.contains("/"), !name.contains("\\"), !bytes.isEmpty, bytes.count <= 1_048_576 else {
             throw AnyStructuralJournalStorageError.journalUnavailable
         }
@@ -735,12 +767,40 @@ private final class AnyStructuralMetadataFiles: Sendable {
         try handle.synchronize()
         guard Darwin.fcntl(fd, F_FULLFSYNC) == 0, fsync(directoryFD) == 0,
               Darwin.fcntl(fd, F_FULLFSYNC) == 0 else { throw AnyStructuralJournalStorageError.journalUnavailable }
+        try requireOwnership()
         #else
         throw AnyStructuralJournalStorageError.journalUnavailable
         #endif
     }
 
     #if canImport(Darwin)
+    /// flock belongs to an inode, not its pathname. A moved directory or a
+    /// replaced lock must invalidate even cached/idempotent acknowledgements.
+    private static func requireOwnership(directory: URL, directoryFD: Int32, lockFD: Int32) throws {
+        let root = directory.deletingLastPathComponent()
+        try requireDirectory(root.deletingLastPathComponent(), checkMode: false)
+        try requireDirectory(root, checkMode: true)
+        try requireDirectory(directory, checkMode: true)
+        var openedDirectory = stat(), namedDirectory = stat()
+        guard fstat(directoryFD, &openedDirectory) == 0,
+              lstat(directory.path, &namedDirectory) == 0,
+              openedDirectory.st_dev == namedDirectory.st_dev,
+              openedDirectory.st_ino == namedDirectory.st_ino else {
+            throw AnyStructuralJournalStorageError.journalUnavailable
+        }
+        try requireFile(lockFD, maximumBytes: 1_048_576, allowEmpty: true)
+        var openedLock = stat(), namedLock = stat()
+        guard fstat(lockFD, &openedLock) == 0,
+              fstatat(directoryFD, "owner.lock", &namedLock, AT_SYMLINK_NOFOLLOW) == 0,
+              (namedLock.st_mode & S_IFMT) == S_IFREG,
+              openedLock.st_dev == namedLock.st_dev,
+              openedLock.st_ino == namedLock.st_ino else {
+            throw AnyStructuralJournalStorageError.journalUnavailable
+        }
+        try requireProtection(directory)
+        try requireProtection(directory.appendingPathComponent("owner.lock"))
+    }
+
     static func removeAccountData(_ accountID: String, parent: URL) throws {
         let root = parent.appendingPathComponent("AnyStructuralEditingV1", isDirectory: true)
         guard FileManager.default.fileExists(atPath: root.path) else { return }

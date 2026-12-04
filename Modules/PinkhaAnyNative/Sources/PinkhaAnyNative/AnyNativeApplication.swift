@@ -1,8 +1,8 @@
 import Foundation
-import PinkhaAnyEngine
-import PinkhaAnyHost
+@_spi(ManagedStructuralWriterRuntime) import PinkhaAnyEngine
+@_spi(ManagedStructuralWriterRuntime) import PinkhaAnyHost
 import PinkhaAnyIntegration
-import PinkhaAnyRuntime
+@_spi(ManagedStructuralWriterRuntime) import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaHanlinCore
 import PinkhaSharing
@@ -19,6 +19,7 @@ public enum AnyNativeApplicationError: Error, Equatable, Sendable {
     case invalidConfiguration
     case secureStorageUnavailable
     case managedReadPolicyMismatch
+    case managedStructuralWriterPolicyMismatch
 }
 
 /// A verified local provider readback plus a real native account. This receipt
@@ -78,6 +79,7 @@ public actor AnyNativeApplication {
     private var pendingCredential: AnyNativeCredential?
     private var lastNetwork: AnyEmbeddedNetwork?
     private var lastManagedReadPolicy: AnyEmbeddedManagedReadPolicy = .disabled
+    private var lastManagedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy = .disabled
     private var workspaceOwner: AnyNativeWorkspaceOwner?
     private var closing = false
     private var shutdown: Task<Void, Never>?
@@ -129,30 +131,47 @@ public actor AnyNativeApplication {
     /// Existing start(network:) callers retain the original disabled policy.
     public func start(network: AnyEmbeddedNetwork,
                       managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+        try await start(network: network, managedReadPolicy: managedReadPolicy,
+                        managedStructuralWriterPolicy: .disabled)
+    }
+
+    /// Selection is separate from the original account/consent/ACL authority.
+    /// The nil linked profile refuses before directory or runtime side effects.
+    public func start(network: AnyEmbeddedNetwork,
+                      managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                      managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) async throws {
         try await transition {
-            try await self.startOwned(network: network, managedReadPolicy: managedReadPolicy)
+            try await self.startOwned(network: network, managedReadPolicy: managedReadPolicy,
+                                      managedStructuralWriterPolicy: managedStructuralWriterPolicy)
         }
     }
 
     /// A presentation may reuse this original owner only with its explicit
     /// policy. The comparison and any start share the original transition.
     func startPresentationIfNeeded(network: AnyEmbeddedNetwork,
-                                  managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+                                  managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                                  managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy = .disabled) async throws {
         try await transition {
             try await self.startPresentationOwned(network: network,
-                                                   managedReadPolicy: managedReadPolicy)
+                managedReadPolicy: managedReadPolicy,
+                managedStructuralWriterPolicy: managedStructuralWriterPolicy)
         }
     }
 
     private func startPresentationOwned(network: AnyEmbeddedNetwork,
-                                        managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+                                        managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                                        managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) async throws {
         if let embedded {
             guard embedded.managedReadPolicy == managedReadPolicy else {
                 throw AnyNativeApplicationError.managedReadPolicyMismatch
             }
+            guard embedded.managedStructuralWriterPolicy == managedStructuralWriterPolicy else {
+                throw AnyNativeApplicationError.managedStructuralWriterPolicyMismatch
+            }
             return
         }
-        try await startOwned(network: network, managedReadPolicy: managedReadPolicy)
+        try await startOwned(network: network, managedReadPolicy: managedReadPolicy,
+                             managedStructuralWriterPolicy: managedStructuralWriterPolicy)
     }
 
     /// One actor-isolated observation; a rejected presentation never reads an
@@ -160,7 +179,8 @@ public actor AnyNativeApplication {
     /// A protected-credential failure may leave no installed runtime, so its
     /// original pending backup remains observable under the last successful
     /// policy. The saved-account result preserves the original vault error.
-    func presentationObservation(managedReadPolicy: AnyEmbeddedManagedReadPolicy) throws -> (
+    func presentationObservation(managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+        managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy = .disabled) throws -> (
         generation: UUID?, networkID: String?, emergency: AnyEmbeddedEmergencyStop?,
         account: AnyNativeAccount?, pendingAccount: AnyNativeAccount?,
         savedAccounts: Result<[AnyNativeAccount], any Error>
@@ -171,6 +191,9 @@ public actor AnyNativeApplication {
             guard embedded.managedReadPolicy == managedReadPolicy else {
                 throw AnyNativeApplicationError.managedReadPolicyMismatch
             }
+            guard embedded.managedStructuralWriterPolicy == managedStructuralWriterPolicy else {
+                throw AnyNativeApplicationError.managedStructuralWriterPolicyMismatch
+            }
         } else {
             // Another presentation's start may still be awaiting the native
             // actor. Its future session is not this observation's authority.
@@ -178,15 +201,23 @@ public actor AnyNativeApplication {
             if lastNetwork != nil, lastManagedReadPolicy != managedReadPolicy {
                 throw AnyNativeApplicationError.managedReadPolicyMismatch
             }
+            if lastNetwork != nil, lastManagedStructuralWriterPolicy != managedStructuralWriterPolicy {
+                throw AnyNativeApplicationError.managedStructuralWriterPolicyMismatch
+            }
         }
+        try AnyEmbeddedRuntime.requireManagedStructuralWriterSelection(managedStructuralWriterPolicy, build: .linked)
         return (embedded?.generation, embedded?.expectedNetworkID, embedded?.emergencyStop, account,
                 pendingCredential?.metadata, Result { try vault.allMetadata() })
     }
 
     private func startOwned(network: AnyEmbeddedNetwork,
-                            managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+                            managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                            managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy) async throws {
         guard embedded == nil else { throw AnyNativeApplicationError.busy }
         try Task.checkCancellation()
+        // Pure preflight precedes this owner's original mkdir. Runtime repeats
+        // the check before its lease/native call; this is not a start receipt.
+        try AnyEmbeddedRuntime.requireManagedStructuralWriterSelection(managedStructuralWriterPolicy, build: .linked)
         guard managedReadPolicy == .disabled || AnyEmbeddedBuild.linked.supportsManagedReadPolicy else {
             throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
         }
@@ -196,10 +227,12 @@ public actor AnyNativeApplication {
             throw AnyEmbeddedRuntimeError.unexpectedVersion
         }
         let session = try await runtime.start(dataDirectory: dataDirectory, network: network,
-            build: .linked, managedReadPolicy: managedReadPolicy)
+            build: .linked, managedReadPolicy: managedReadPolicy,
+            managedStructuralWriterPolicy: managedStructuralWriterPolicy)
         embedded = session
         lastNetwork = network
         lastManagedReadPolicy = managedReadPolicy
+        lastManagedStructuralWriterPolicy = managedStructuralWriterPolicy
     }
 
     /// A generated recovery phrase is saved before any successful account
@@ -370,7 +403,8 @@ public actor AnyNativeApplication {
         // clearing pendingCredential must not turn a retry into false success.
         if embedded == nil {
             guard let lastNetwork else { throw AnyNativeApplicationError.closed }
-            try await startOwned(network: lastNetwork, managedReadPolicy: lastManagedReadPolicy)
+            try await startOwned(network: lastNetwork, managedReadPolicy: lastManagedReadPolicy,
+                                 managedStructuralWriterPolicy: lastManagedStructuralWriterPolicy)
         }
         _ = try await authenticate(mnemonic: updated.mnemonic, index: updated.derivationIndex,
                                    generated: false, expectedAccountID: updated.accountID, managedRecovery: updated.managedRecovery)
@@ -757,6 +791,96 @@ public actor AnyNativeApplication {
         }
     }
 
+    /// Explicit experimental owner intake. Identity and current generation are
+    /// taken only from this application's existing private owner/session. The
+    /// callback remains the original independent consent check; it cannot
+    /// provide a runtime generation, profile or successful identity receipt.
+    /// Existing starts are disabled and the linked writer profile is nil.
+    public func bindManagedExperimentalStructuralOwner(
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyManagedExperimentalStructuralOwner {
+        try await transition {
+            try await self.bindOwnedManagedExperimentalStructuralOwner(authorize: authorize)
+        }
+    }
+
+    /// The managed workspace retains only its actual original owner. Compare
+    /// that session within the same transition; never nest the public binder.
+    func bindManagedExperimentalStructuralOwner(
+        expectedOwner: AnyNativeWorkspaceOwner,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyManagedExperimentalStructuralOwner {
+        try await transition {
+            try await self.bindExpectedManagedExperimentalStructuralOwner(
+                expectedOwner: expectedOwner, authorize: authorize)
+        }
+    }
+
+    private func bindExpectedManagedExperimentalStructuralOwner(
+        expectedOwner: AnyNativeWorkspaceOwner,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyManagedExperimentalStructuralOwner {
+        guard !closing, shutdown == nil,
+              workspaceOwner?.session === expectedOwner.session else {
+            throw AnyNativeApplicationError.closed
+        }
+        let candidate = try await bindOwnedManagedExperimentalStructuralOwner(authorize: authorize)
+        // The original bind has performed the final real Runtime/native-run
+        // fence. No further suspension precedes this same-session check.
+        try Task.checkCancellation()
+        guard !closing, shutdown == nil,
+              workspaceOwner?.session === expectedOwner.session else {
+            throw AnyNativeApplicationError.closed
+        }
+        return candidate
+    }
+
+    private func bindOwnedManagedExperimentalStructuralOwner(
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyManagedExperimentalStructuralOwner {
+        let client = try accountClient(requireBackup: true)
+        guard let embedded, let account, let owner = workspaceOwner else {
+            throw AnyNativeApplicationError.closed
+        }
+        guard owner.workspace.accountID.utf8.elementsEqual(account.id.utf8),
+              owner.client.expectedAccountID.utf8.elementsEqual(account.id.utf8) else {
+            throw AnyNativeApplicationError.wrongAccount
+        }
+        let selection = try await runtime.captureManagedStructuralSelection(for: embedded)
+        let startup = try await owner.session.perform { lease in
+            try await lease.validate()
+            try await authorize()
+            try await lease.validate()
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: embedded.expectedNetworkID)
+            let observed = try await AnyManagedExperimentalStructuralStartup.captureOriginalNativeRun(
+                client: client, binding: binding)
+            try await lease.validate()
+            return observed
+        }
+        let service = try await AnyManagedWorkspaceService.attach(
+            client: owner.client, session: owner.session, journal: owner.journal,
+            objects: owner.objects, blocks: owner.blocks,
+            expectedNetworkID: embedded.expectedNetworkID)
+        // The Host candidate remains private until the final original Runtime
+        // comparison. Host has completed its own account/run, consent and lease
+        // checks, and seals the same original native run into this candidate.
+        let candidate = try await service.bindManagedExperimentalStructuralOwner(
+            startup: startup, authorize: authorize)
+        try await runtime.requireCurrentManagedStructuralSelection(selection, for: embedded)
+        // No suspension from the final Runtime observation through these own
+        // actor checks and return. transition also fences application shutdown.
+        try Task.checkCancellation()
+        guard !closing, shutdown == nil,
+              self.embedded?.generation == embedded.generation,
+              workspaceOwner?.session === owner.session,
+              self.account?.id.utf8.elementsEqual(account.id.utf8) == true,
+              self.account?.needsRecoveryBackup == false,
+              self.account?.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.closed
+        }
+        return candidate
+    }
+
     /// Read-only routing metadata for the exact already-open presentation.
     /// The actual embedded runtime supplies its network identity. This value
     /// authorizes no native operation and does not start or reopen an account.
@@ -810,13 +934,17 @@ public actor AnyNativeApplication {
 
     /// A rejected or stale presentation cannot retire a differently configured
     /// owner, or cancel a start that has not installed a matching session.
-    func stopPresentation(managedReadPolicy: AnyEmbeddedManagedReadPolicy) async {
-        await stopOwned(expectedPresentationPolicy: managedReadPolicy)
+    func stopPresentation(managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                          managedStructuralWriterPolicy: AnyManagedStructuralWriterPolicy = .disabled) async {
+        await stopOwned(expectedPresentationPolicy: (managedReadPolicy, managedStructuralWriterPolicy))
     }
 
-    private func stopOwned(expectedPresentationPolicy: AnyEmbeddedManagedReadPolicy?) async {
+    private func stopOwned(expectedPresentationPolicy: (
+        read: AnyEmbeddedManagedReadPolicy, writer: AnyManagedStructuralWriterPolicy
+    )?) async {
         if let expectedPresentationPolicy {
-            guard let embedded, embedded.managedReadPolicy == expectedPresentationPolicy else { return }
+            guard let embedded, embedded.managedReadPolicy == expectedPresentationPolicy.read,
+                  embedded.managedStructuralWriterPolicy == expectedPresentationPolicy.writer else { return }
         }
         // The policy check and retirement prelude have no suspension between
         // them. Never enter a transition here: shutdown drains those tickets.

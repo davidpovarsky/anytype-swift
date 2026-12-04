@@ -79,6 +79,23 @@ public enum PinkhaAnyEmbeddedBridge {
     }
     #endif
 
+    #if PINKHA_MANAGED_STRUCTURAL_WRITER_START_ABI
+    /// Dormant until a separately qualified generated nine-input framework and
+    /// complete source/profile tuple define this ABI condition. Today's rich
+    /// selector does not define it. There is no seven/eight-input fallback.
+    public static func startBoundWithManagedPolicies(
+        dataDirectory: String, listenAddress: String, nodeConfiguration: String,
+        pushPeerID: String, pushAddresses: String, mode: String, controlToken: String,
+        managedReadPolicy: String, managedStructuralWriterPolicy: String
+    ) -> BoundStartResult? {
+        guard let result = Lib.MobileStartBoundWithManagedPolicies(dataDirectory, listenAddress,
+            nodeConfiguration, pushPeerID, pushAddresses, mode, controlToken,
+            managedReadPolicy, managedStructuralWriterPolicy) else { return nil }
+        return BoundStartResult(code: result.code, address: result.address,
+            message: result.message, networkID: result.networkID)
+    }
+    #endif
+
     /// The original mobile bridge calls embedded.Stop(true), waits for the drain,
     /// and returns nil. This has the same contract as the prior void C shim.
     public static func stop() { _ = Lib.MobileStop(nil) }

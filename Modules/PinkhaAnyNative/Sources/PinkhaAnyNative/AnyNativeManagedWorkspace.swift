@@ -14,6 +14,8 @@ public final class AnyNativeManagedWorkspace {
     private let lifetime: AnyUIPresentationLifetime
     private let recovery: AnyNativeLibraryRecovery?
     private let journalNetworkID: String?
+    private let selectedApplication: AnyNativeApplication?
+    private let selectedWorkspaceOwner: AnyNativeWorkspaceOwner?
     private let closeWorkspace: @MainActor () async -> Void
     private var active = true
     private var calls: [UUID: @Sendable () -> Void] = [:]
@@ -24,6 +26,8 @@ public final class AnyNativeManagedWorkspace {
          lifetime: AnyUIPresentationLifetime,
          recovery: AnyNativeLibraryRecovery? = nil,
          expectedNetworkID: String? = nil,
+         selectedApplication: AnyNativeApplication? = nil,
+         selectedWorkspaceOwner: AnyNativeWorkspaceOwner? = nil,
          closeWorkspace: @escaping @MainActor () async -> Void) throws {
         self.scope = service.scope
         self.service = service
@@ -38,6 +42,19 @@ public final class AnyNativeManagedWorkspace {
         } else if expectedNetworkID != nil {
             throw AnyHostError.wrongWorkspace
         }
+        if selectedApplication != nil {
+            guard let selectedWorkspaceOwner, recovery != nil, expectedNetworkID != nil,
+                  selectedWorkspaceOwner.session.generation == service.scope.generation,
+                  Data(selectedWorkspaceOwner.session.engineStartedAt.utf8) == Data(service.scope.engineStartedAt.utf8),
+                  Data(selectedWorkspaceOwner.workspace.accountID.utf8) == Data(service.scope.accountID.utf8),
+                  Data(selectedWorkspaceOwner.workspace.spaceID.utf8) == Data(service.scope.spaceID.utf8) else {
+                throw AnyHostError.wrongWorkspace
+            }
+        } else if selectedWorkspaceOwner != nil {
+            throw AnyHostError.wrongWorkspace
+        }
+        self.selectedApplication = selectedApplication
+        self.selectedWorkspaceOwner = selectedWorkspaceOwner
         self.recovery = recovery
         self.journalNetworkID = expectedNetworkID
         self.closeWorkspace = closeWorkspace
@@ -99,6 +116,32 @@ public final class AnyNativeManagedWorkspace {
                 try await service.validate()
                 return try await operation(service, journal)
             }
+        }
+    }
+
+    /// Explicit selected borrow of the SAME service, recovery journal and live
+    /// workspace. Root presentation configuration merely retains the original
+    /// application/owner; only its genuine binder can issue the opaque token.
+    /// Authorization is independent and required on every borrow. Keep the
+    /// three values inside this fully awaited callback, as for the ordinary
+    /// editor borrow. SDK per-family capability/ACL/ACK checks remain in force.
+    public func performSelectedEditorOperation<Value: Sendable>(
+        authorize: @escaping @Sendable () async throws -> Void,
+        _ operation: @escaping @Sendable (
+            AnyManagedWorkspaceService, AnyStructuralIntentJournal,
+            AnyManagedExperimentalStructuralOwner
+        ) async throws -> Value
+    ) async throws -> Value {
+        try requireCurrent()
+        guard let selectedApplication, let selectedWorkspaceOwner else {
+            throw AnyManagedStructuralWriterSelectionError.disabledSelection
+        }
+        return try await performEditorOperation { service, journal in
+            let selected = try await selectedApplication.bindManagedExperimentalStructuralOwner(
+                expectedOwner: selectedWorkspaceOwner, authorize: authorize)
+            try Task.checkCancellation()
+            try await service.validate()
+            return try await operation(service, journal, selected)
         }
     }
 
