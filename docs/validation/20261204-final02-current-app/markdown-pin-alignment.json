@@ -1,0 +1,44 @@
+{
+  "schema": "pinkha-original-markdown-consumer-pin-alignment-v1",
+  "beforeCommit": "3b0111ed90daf797d00e28042f10c2feaece17f0",
+  "path": "Modules/PinkhaAnyHanlin/Package.swift",
+  "beforeBlob": "d0f2f3ecb76e9e54ee9adc9d360cc7dfe4adcaba",
+  "oldRevision": "3233b4965317b73f68567b08e8509e4b7205da67",
+  "newRevision": "3ab0999269666f68b0721a90fe2a7996a359dd8f",
+  "reason": "Actual full current Xcode resolution failed because consumer3233 and original Hanlin73ff3ab require different exact revisions of one package identity. Original root and retained HanlinPresentationSDK agree on3ab.",
+  "upstreamComparison": {
+    "status": "ahead",
+    "ahead": 2,
+    "behind": 0,
+    "commits": [
+      {
+        "sha": "2747a9e11fb992604eb116cb61c16d752f4dd944",
+        "message": "Fix escaped currency swallowing following inline math"
+      },
+      {
+        "sha": "3ab0999269666f68b0721a90fe2a7996a359dd8f",
+        "message": "Restore UIKit exclusion in AppKit paragraph guards\n\nRecover the exact two guard deltas from b34cbbffcb58a422f13292d93aa1414817882c37 on top of the tested 2747a9e renderer lineage. Preserve current RTL, math, tests and dependencies."
+      }
+    ],
+    "changedPaths": [
+      "Sources/MarkdownText/Parser/LaTexPreProcessor.swift",
+      "Sources/MarkdownText/UI/Paragraph/AppKit/ParagraphNSView.swift",
+      "Sources/MarkdownText/UI/Paragraph/AppKit/ParagraphView+macOS.swift",
+      "Tests/MarkdownTextTests/EscapedCurrencyReproductionTests.swift",
+      "Tests/MarkdownTextTests/LaTexPreProcessorTests.swift"
+    ]
+  },
+  "changes": "One existing revision literal, no SDK/renderer implementation, capability or test assertion changed.",
+  "wholePreimageRecoveredByInverse": true,
+  "originalInstallationReceipt": {
+    "sdk": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "sha256": "671f664b6663315cee82913a3d687d206fe89b0d6faaa21c2fff6383b3bcfd5e"
+  },
+  "priorResolution": {
+    "job": "job_26ab7ab124b4",
+    "exitCode": 74,
+    "fullLog": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-resolution-r1.log"
+  },
+  "runtimeAcceptance": false,
+  "fullGraphResolution": "Pending genuine rerun after this pin and original preparation input reconciliation"
+}
