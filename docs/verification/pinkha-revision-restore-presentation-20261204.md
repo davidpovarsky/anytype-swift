@@ -42,8 +42,31 @@ Core619a, all six e8f7 test methods, the native controller and the bookmark stor
 
 ## Qualification status
 
-**NOT_RUN**: the six new original-package methods and exact changed App grammar. No compiler/native job has been launched for this leaf. The separately frozen basket-cost598211 baseline retains its original NOT_RUN_RESOURCE process-list timeout and is not changed by this feature.
+At the original source cutoff, the six new original-package methods and exact changed App grammar were **NOT_RUN**. That source-only record remains in commit `8af9348fda329ee8a21a6c9f47bb30b6a2d84c65`; the exact subsequent execution is recorded below. The independent basket-cost work and its earlier resource-refusal records are separate.
 
 The six focused methods cover exact byte-distinct IDs, stale preparatory completion, active duplicate/dismissal fencing, held post-call error/cancellation, a normal acknowledgement despite a cancelled consumer Task, and pre-call failure plus stale result retirement. Controlled continuations exercise timing of the actual presentation state only. They are not native owners, history services or evidence of a real restore.
 
 Whole-App typecheck, mounted confirmation/VoiceOver/keyboard, original native restore/Undo, persistence, concurrent clients and release acceptance remain separate OPEN/NOT_RUN gates. No prior accepted methods are selected for replay. Original native source and private evidence are preserved.
+
+## Exact native qualification — 2026-12-04
+
+Frozen source `8af9348fda329ee8a21a6c9f47bb30b6a2d84c65` completed at **23:00:54 UTC** on Mac2. All **six new `PinkhaRevisionRestorePresentationTests` methods passed**, with **234 input files unchanged**. The full original PinkhaKit Package.swift/Package.resolved and original clean `fc4b0aca347e6ad9f9172231b3f06d0fba184fea` TorahInspectorKit checkout were retained. The selected class ran with `--jobs 1`; no unrelated accepted methods were selected.
+
+The exact final View SHA256 `3dbe7e922ad9e0e91c019b1897cb058a70b006baf4e1207e3d7d35aaec51186f` separately passed `swiftc -frontend -parse` with exit zero. This grammar check does not resolve or typecheck the whole native application.
+
+The actual toolchain was **Apple Swift 6.4.2 (swiftlang-6.4.2.1.9, clang-2100.4.1.1)**, target arm64-apple-macosx27.0.0, macOS **27.2** SDK through Xcode27.2. Fresh full-command process checks for 17 compiler/build names admitted zero foreign jobs before native execution and the grammar pass; observed free memory was 53% before tests and 46% before grammar. The staged source, protected native controller/bookmark store and all bound inputs remained unchanged through the terminal readback.
+
+Closed evidence was read back independently on Mac2 and GCP. To avoid a duplicate large-log extraction during observed GCP storage pressure, GCP verified every member of the already uploaded exact packet in memory and retained a small readback receipt. The private logs and process lists are not committed publicly.
+
+| Evidence | SHA256 |
+| --- | --- |
+| Submitted runner | `de2219eec69f2e8bd55bb26275816fcd1de3dbbf355a97ee8592321b88947c48` |
+| Frozen stage | `2b23569a2737bb15715bc838b386baa128e56e3928809ebcdf0fef6e78a26c99` |
+| 234-input manifest | `c34296b56a654f9fa6f02c2b70e8e3b0138d72da8ae1f37b934cd67fc96cb797` |
+| Native/grammar result | `af758a1258d71a3fd47914558f0435f5854287d030767ea4625d644334c71562` |
+| Closed packet: 134,617 bytes, 13 regular members / 12 indexed files | `0546c226f2f5ce572a171cded6e06931971bd9960404d60e0066a81707a175ec` |
+| Packet manifest | `96895a88a40cc8c9130a873e62a9a213d2825a4659a038aa6d5c06c7f94c917c` |
+| Independent Mac2 readback | `41883013d13c6829830144c3afbf43aa91db53783f44d41d251127f0611c0e40` |
+| Independent GCP readback | `b38424dd3c7412da0535839fe4483303ddd347dd064b2f0e368b0aefc815dac1` |
+
+**Accepted scope: the actual transient presentation state and exact View grammar.** The tests did not execute a native history write, original owner, checkpoint, restore, readback, Undo or persistence operation. Actual SwiftUI confirmation-action/dismissal order, mounted keyboard/VoiceOver and whole-App/device acceptance remain **OPEN / NOT_RUN**. The unchanged original per-call controller acknowledgement remains the only production success authority. This qualification changes documentation only.
