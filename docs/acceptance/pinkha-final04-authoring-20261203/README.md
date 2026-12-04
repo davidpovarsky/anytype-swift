@@ -43,3 +43,31 @@ Native save/reopen, actual native mark propagation through split/merge/delete/mo
 SHA256: `6522a465ecbb9cd016eec33cdff8562f2774a90c6f9e33b2e4982d39c8b14dc8`
 
 The archive contains 62 exact files plus `EVIDENCE_MANIFEST-r7.json`. Its manifest SHA256 is `580d70d5630955d146c8aee50fa22488eea9f2616d95bdd06c8c8975184d9f61`. All 62 archived payloads were read back and SHA256 checked after transfer from Mac2 to Google before committing this evidence. No original evidence was deleted.
+
+## Later verification — R8–R13
+
+The final safe R9 rendering change was published as `960df52a3f97d6a6b5fcb2d743a18d4df5ab079c` (local `fe60a41f2c8ea664f4e9679f725a3eca150be509`, tree `11e70f1d99ceabdcbd5c6dfb251e92a9ebf24499`). It creates a CoreText typesetter per complete original paragraph, retains that paragraph's bidi context through page continuation, preserves global footnote offsets, and leaves CoreText's resource guard enabled. A single paragraph that the native typesetter rejects fails explicitly. The final rich-line fix inherits the original paragraph attributes for the ordinal and removes redundant run-level direction embeddings. Text remains selectable vector content.
+
+| Run | Result | Exact scope |
+| --- | --- | --- |
+| R8 | 1/3 | The original 110-paragraph PDF / exact pointed-word assertion passed. New continuation copy assertions failed. The native long-paragraph guard threw correctly, but evaluating it inside XCTUnwrap registered an unexpected failure before the intended catch. |
+| R9 | 2/3 | The original PDF and explicit long-paragraph safety guard passed. Evaluation moved outside XCTUnwrap; expected behavior and text assertions stayed unchanged. The 30 exact mixed-number PDFKit copy assertions still failed. All seven main pages and two continuation pages were visually inspected. |
+| R10 | 5/6 | Three new sidebar preference controls passed. A logical-run paint experiment did not fix PDFKit copy ordering and was reverted. Main PDF and long-paragraph guard remained passing. |
+| R11 | 1/2 | Public CoreGraphics 27 structure hierarchy with original CTLineDraw passed the main PDF assertion; the continuation PDFKit copy assertion remained failing. Native structure inspection later confirmed that its ParentTree resolves correctly. |
+| R12 | 0/2 | A logical-glyph paint experiment regressed extraction and did not repair copy. Preserved as failed evidence and reverted. |
+| R13 | 1/1 | Only the new exact Unicode citation-match control ran, from immutable a5a45c4b3ca136f8cc1c822670f0114083c8d337. Earlier controls were not replayed. |
+| R13 native syntax | 8 changed files accepted; 15 unchanged R7 receipts retained | Immutable e9788eea073eeb400d2939afc7b06be4d53defb7. Includes navigation/host/sidebar and the original authoring UI test source. This is syntax only, not typecheck or execution of the UI tests. |
+
+R13's source manifest is `96d1c324278861563e5be68e1c1f0c0d90485d7c9b27284cd15907d2f4ab1ae1`; its native syntax manifest is `1c0aea36b6186a7aa035053d36921c46b7bcab72ca3416781f3ce92392153682`. These runs still use the original 6da2de8 Core dependency. Later fc4 component results have their own receipts and must not inherit this cohort's qualification.
+
+### PDF boundaries still open at this checkpoint
+
+The safe R9 main PDF is `7da0f1bb967201ac477b63be4ebee7c620740b80d0bdb79d6a953705c426fe1d`; its continuation PDF is `75f22309598dfb279c71ac908f92cc9eb42317fffe1fd2dfeec14ece9758f035`. All 30 note paragraphs appear on the actual pages. PDFKit reconstructs the trailing mixed-language identifiers in a different order, so its original exact `note-end-N` assertions remain failed. An independent cross-reader review is recorded separately; this README does not relabel the PDFKit result.
+
+The legacy tagging API also emitted unresolved ParentTree and IDTree references in R9. R11's modern structure API fixes that independent structural defect. Its continuation PDF is `99532d08f5fbd9addadb2e63aed2e449a238ee03b14a64643edd4a980ec0d5ec`. The next owned change retains the modern hierarchy and rejects unresolved generated structure using the public CoreGraphics parser. No full PDF acceptance is claimed here.
+
+### Added immutable evidence
+
+`evidence-r8-r13.tar.gz`: 856,215 bytes; SHA256 `188f74d4746efdfa33082d88195962dfb6d283403e6f03dae5e21121c99d9575`. It preserves 66 payloads plus `EVIDENCE_MANIFEST-r13.json` (manifest SHA256 `514c9bc61f9b6a5b394d3a109ea1acc3f230d56817ec5d98651fedf67ca0d879`), including failed and passing runs, original PDFs, source manifests, native syntax receipts and reverted diagnostic source snapshots. Every archived payload was read back and checked after Mac2-to-Google transfer.
+
+`authoring-visuals-r4-r9.tar.gz`: 3,116,285 bytes; SHA256 `9788cbf5f2c8a6b9b78f51d9fb40e27988ec52db7f898eb60fb82e965b0eda22`. It preserves 26 actual render/review payloads plus `VISUAL_MANIFEST-r9.json`: all three actual DOCX pages, earlier failed PDF images, every R9 PDF page and the review receipt. Every payload was read back and SHA256 checked after transfer. These images are export renders; they are not native app screenshots.
