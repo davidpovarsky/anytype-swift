@@ -69,10 +69,37 @@ func TestManagedTableIntentBuildDoesNotStampLaterSnapshot(t *testing.T) {
 		Time: time.Unix(1700000000, 0), IntegrationName: "original", ManagedTableIntent: testManagedTableWireIntent()}
 	first := owner.buildChange(params)
 	require.True(t, proto.Equal(params.ManagedTableIntent, first.ManagedTableIntent))
+	require.Nil(t, first.Snapshot)
+	firstIntent := proto.Clone(first.ManagedTableIntent).(*pb.ManagedTableIntent)
+
+	// The later forced snapshot must execute the original retained-key walk.
+	// Feed its actual converter and callback both a prior snapshot and the
+	// earlier intent-bearing content record; do not suppress IterateRoot.
+	snapshotKey := &pb.ChangeFileKeys{Hash: "snapshot-file", Keys: map[string]string{"key": "snapshot-value"}}
+	contentKey := &pb.ChangeFileKeys{Hash: "content-file", Keys: map[string]string{"key": "content-value"}}
+	priorSnapshot := &pb.Change{Snapshot: &pb.ChangeSnapshot{FileKeys: []*pb.ChangeFileKeys{snapshotKey}}}
+	priorContent := proto.Clone(first).(*pb.Change)
+	priorContent.FileKeys = []*pb.ChangeFileKeys{contentKey}
+	tree.EXPECT().IterateRoot(gomock.Any(), gomock.Any()).DoAndReturn(
+		func(convert objecttree.ChangeConvertFunc, iterate objecttree.ChangeIterateFunc) error {
+			require.NotNil(t, convert)
+			require.NotNil(t, iterate)
+			for _, prior := range []*pb.Change{priorSnapshot, priorContent} {
+				data, dataType, err := MarshalChange(prior)
+				require.NoError(t, err)
+				change := &objecttree.Change{Data: data, DataType: dataType}
+				change.Model, err = convert(change, data)
+				require.NoError(t, err)
+				require.True(t, iterate(change))
+			}
+			return nil
+		}).Times(1)
 	params.ManagedTableIntent = nil
 	params.DoSnapshot = true
 	later := owner.buildChange(params)
 	require.NotNil(t, later.Snapshot)
+	require.Equal(t, []*pb.ChangeFileKeys{snapshotKey, contentKey}, later.Snapshot.FileKeys)
 	require.Nil(t, later.ManagedTableIntent)
+	require.True(t, proto.Equal(firstIntent, first.ManagedTableIntent))
 	require.Equal(t, "original", later.IntegrationName)
 }
