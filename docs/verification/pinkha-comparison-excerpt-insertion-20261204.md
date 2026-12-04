@@ -32,3 +32,39 @@ Source implementation only: **seven new native methods NOT_RUN; three App gramma
 Prepared new cases cover exact retained payload/capture preservation; every transfer field including timestamp and canonical-equivalent Unicode changes; refusal of link-only and unqualified legacy captures; synchronous single admission and duplicate dispatch; cancellation before dispatch; original acknowledgement after post-dispatch cancellation; and uncertain failure/retirement without retries or late UI publication.
 
 Controlled async continuations exercise this genuinely used transient state only. They are not fake native owners, native insertion receipts or mounted App acceptance. Actual insertion, native block/association readback, Undo, owner/permission changes, drag/drop, focus, VoiceOver, iPhone/iPad and release acceptance remain open with their original owners.
+
+## Native qualification at the unchanged implementation source
+
+Implementation commit: `048b2f8d23c555dd25fbb1e463e7984985e459d3` (tree `2a4667655a6f37043c31bca28e6f0f5a368afd04`). This qualification changes documentation only. The source-only cutoff above is retained as history.
+
+On 2026-12-04, the original full PinkhaKit package completed the seven new `PinkhaSourceComparisonInsertionTests` methods with **7 PASS / 0 failures**. Native execution ran from **19:52:33.916457 UTC** to **19:53:23.502704 UTC**; the complete native and syntax job terminated at **19:53:23.808559 UTC**, exit 0. Apple Swift 6.4.2 on arm64 macOS 27 used one build job, the lane's existing isolated cache, and the unchanged original TorahInspectorCore dependency `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`.
+
+All **222 input entries** were unchanged before and after execution. The original dependency and tracked consumer source were clean. Only the seven new methods were selected; previously accepted suites were not replayed. Fresh measured capacity and ownership admission was recorded before launch; no competing team compiler was active.
+
+All three exact App consumer files passed `swiftc -frontend -parse`, exit 0. These are syntax checks, not App typechecking or mounted product acceptance.
+
+| Evidence | SHA256 |
+| --- | --- |
+| Native result | `5b12ea4f27a1d3bd0c99a4ed5c5198dd8d41fa0f6d425825face39734cbc7789` |
+| Input manifest (222 entries) | `3500ef5021bbacc73b09c5893acb275097d8eaac0f93b750072f60884cdb1e7b` |
+| Native log | `c0416964853ce17025736a2ed3dfdbe3583ae43422a33dfdd88b1dba21df4f21` |
+| Exact App3 syntax result | `d630087fab207ce2b963c06f5d90d61df7c731a3e72f800c50bc34b70cf026f5` |
+| Executed runner | `82561a91a65a6b0fb6ac260900a09462b9bc224f9f9eb0904588e57f8a2d5819` |
+| Fresh admission | `40d77f448054e9c476cb32b8abc4a433f81b314ea96a1417060430e76f0fbf3c` |
+| Closed bundle (18,800 bytes; 10 regular members) | `7b987d31726fb91ae7c3b2b66465f2dda76cb2b8f80b7e4fde9063bac6185cf0` |
+| Closed bundle manifest (9 indexed entries) | `9369829411d145fb817e8eefc0e6947fb7ba9829d09178a2f133777fbd3bca40` |
+| Independent two-host verification | `9cf7298c36e0a32a827d3b20c916a33de605c294ce84f1ba52a59edd6267e8aa` |
+
+Private evidence is preserved independently on the Mac build host and development-server. The transferred bytes and every indexed member were verified, then independently read back on development-server at 20:00 UTC. No new archive upload was attempted after the previously observed shared archive quota failure.
+
+| Exact tested source | SHA256 |
+| --- | --- |
+| `PinkhaSourceComparisonView.swift` | `24cf3f817781d97d71efb554b500f6028a0b5da51abb23638769bd1e5ee66a1e` |
+| `PinkhaResearchWorkspaceView.swift` | `8690cb463295b3988159ffbd969e49238e467eeecba24eaee5e47ff01d83068e` |
+| `PinkhaResearchWorkspaceModel.swift` | `234ccc28e938d7d0f85cb62fcbaffb76348acf37a7d089679f73d8f1b3c4180e` |
+| `PinkhaSourceComparisonInsertion.swift` | `f4298b3a6fcc6e25d0607f81ca8148cd17221d88b65ee3c889dfcac809924f00` |
+| `PinkhaSourceComparisonInsertionTests.swift` | `878127999919bd3ae866c9995be22bb2b1bc0df29b7ea6285f0547c4a9d62f10` |
+
+An independent source review found the exact immutable request, synchronous admission, original transfer/receipt callback, fresh repository revalidation, busy presentation guards and retained authority boundaries clear. That review did not execute native operations.
+
+**Remaining acceptance:** actual mounted insertion, original receipt/block/association readback, Undo, owner and permission changes, drag/drop, focus, VoiceOver, iPhone/iPad, whole-App typechecking and release gates. These remain open with their original owners. Component success does not establish those outcomes.
