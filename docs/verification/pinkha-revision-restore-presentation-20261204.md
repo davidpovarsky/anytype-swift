@@ -26,11 +26,17 @@ Only the existing controller's normal per-call return marks an acknowledged outc
 
 The existing naming, comparison and generic read helpers are preserved. Inverting the nine exact View edits reconstructs the entire base View SHA256 `7ab7a8678d86b1f11d7acd65dd58f59467af2544a048b5a4f3fac849ddf2a8c5`.
 
+### Source-level confirmation ordering hardening
+
+Reviewed earlier cutoff `dc21d7ea53c275c827bd875abc2eecca28703420` remains preserved. Its View-only successor separates dialog visibility from the retained original plan. An automatic SwiftUI dismissal updates only the visible Boolean; it cannot retire the selected Button action's input. Explicit Cancel and parent disappearance still retire preparation. A new explicit Restore first retires a hidden old confirmation and obtains a fresh original plan. The active operation is admitted once against the exact original plan.
+
+Core619a, all six e8f7 test methods, the native controller and the bookmark store are unchanged. This is source-level ordering hardening, not a reproduced mounted defect. SwiftUI confirmation action/dismissal order and real presentation remain explicit mounted acceptance obligations; the Core tests do not prove that behavior.
+
 ## Exact source inputs
 
 | File | SHA256 |
 | --- | --- |
-| `Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift` | `6dbd78dcfe04db19cf16ac8bbc6fcf71019d9a0240b8c6e84600ea8adf178a2a` |
+| `Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift` | `3dbe7e922ad9e0e91c019b1897cb058a70b006baf4e1207e3d7d35aaec51186f` |
 | `Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionRestorePresentation.swift` | `619a6e6cbf9fdf6d20fd365c1f273c59d0567423a79a70f71da45fad2ddcf5bc` |
 | `Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionRestorePresentationTests.swift` | `e8f786c9796aa9385bf3cf04d6314a70e3167e690a184919e7a3f0188af4ed00` |
 

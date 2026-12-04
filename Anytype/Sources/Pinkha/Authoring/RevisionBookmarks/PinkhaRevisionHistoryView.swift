@@ -11,6 +11,7 @@ struct PinkhaRevisionHistoryView: View {
     @State private var namingMessage: String?
     @FocusState private var namingFieldFocused: Bool
     @State private var restoration = PinkhaRevisionRestorePresentation()
+    @State private var showsRestoreConfirmation = false
     @State private var restorePlan: PinkhaNativeRevisionController.RestorePlan?
     @State private var restoreTask: Task<Void, Never>?
     @State private var restoreMessage: String?
@@ -122,7 +123,7 @@ struct PinkhaRevisionHistoryView: View {
             }
             .sheet(isPresented: namingIsPresented) { namingForm }
             .confirmationDialog(title("לשחזר את המהדורה?", "Restore this edition?"),
-                                isPresented: restoreIsPresented, titleVisibility: .visible) {
+                                isPresented: $showsRestoreConfirmation, titleVisibility: .visible) {
                 Button(title("שמור נקודת חזרה ושחזר", "Keep recovery point and restore"), role: .destructive) {
                     restorePreparedEdition()
                 }
@@ -160,12 +161,6 @@ struct PinkhaRevisionHistoryView: View {
                 previous = model.versions.dropFirst().first?.id ?? ""
             } catch { message = errorMessage(error) }
         }
-    }
-
-    private var restoreIsPresented: Binding<Bool> {
-        Binding(get: { restoration.isConfirmationPresented }, set: { presented in
-            if !presented { cancelPreparedRestore() }
-        })
     }
 
     private func restoreConfirmationText(_ plan: PinkhaRevisionRestorePresentation.PlanIdentity) -> String {
@@ -426,7 +421,13 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func prepareRestore(_ id: String) {
-        guard !model.busy, let preparation = restoration.beginPreparation(targetID: id) else { return }
+        guard !model.busy else { return }
+        // Automatic dialog dismissal changes visibility only. A subsequent
+        // explicit Restore retires that hidden plan and prepares a fresh one.
+        if !showsRestoreConfirmation, restoration.isConfirmationPresented {
+            cancelPreparedRestore()
+        }
+        guard let preparation = restoration.beginPreparation(targetID: id) else { return }
         model.busy = true
         message = nil
         restoreMessage = nil
@@ -446,6 +447,7 @@ struct PinkhaRevisionHistoryView: View {
                 }
                 // Retain the ORIGINAL snapshots, not a reconstructed plan.
                 restorePlan = plan
+                showsRestoreConfirmation = true
             } catch is CancellationError {
                 _ = restoration.failPreparation(preparation)
             } catch {
@@ -455,12 +457,16 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func cancelPreparedRestore() {
-        if restoration.cancelConfirmation() { restorePlan = nil }
+        if restoration.cancelConfirmation() {
+            showsRestoreConfirmation = false
+            restorePlan = nil
+        }
     }
 
     private func retireRestorePreparation() {
         guard restoration.retirePreparation() else { return }
         restoreTask?.cancel()
+        showsRestoreConfirmation = false
         restorePlan = nil
         // Only preparation is retired. An entered restore is not cancelled by
         // disappearance and remains governed by the original owner's lifetime.
@@ -470,6 +476,7 @@ struct PinkhaRevisionHistoryView: View {
         guard !model.busy, let plan = restorePlan,
               restoration.plan?.matches(targetID: plan.targetID, currentID: plan.currentID) == true,
               let request = restoration.beginRestoration() else { return }
+        showsRestoreConfirmation = false
         model.busy = true
         message = nil
         restoreMessage = nil
