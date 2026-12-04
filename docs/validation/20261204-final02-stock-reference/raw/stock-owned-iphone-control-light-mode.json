@@ -1,0 +1,32 @@
+{
+  "atUTC": "2026-12-04T03:06:46.703439+00:00",
+  "device": "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+  "purpose": "Same-input Properties control under original en_US/light conditions",
+  "operations": [
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+        "appearance",
+        "light"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "E925ADC8-4E5F-498E-8DD8-6981C3BFC21C",
+        "appearance"
+      ],
+      "exitCode": 0,
+      "stdout": "light\n",
+      "stderr": ""
+    }
+  ]
+}

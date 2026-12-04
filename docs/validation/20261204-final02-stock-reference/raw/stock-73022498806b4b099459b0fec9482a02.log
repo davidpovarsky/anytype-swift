@@ -1,0 +1,156 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/UIAutomationSessionDerivedData/Build/Products/stock-73022498806b4b099459b0fec9482a02.xctestrun -destination "platform=iOS Simulator,id=E925ADC8-4E5F-498E-8DD8-6981C3BFC21C" -destination-timeout 90 -jobs 1 -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-73022498806b4b099459b0fec9482a02.xcresult "-only-testing:StockReferenceUITests/StockReferenceUITests/testInteractiveSession" test-without-building
+
+Writing result bundle at path:
+	/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-73022498806b4b099459b0fec9482a02.xcresult
+
+2026-12-04 04:11:55.077298+0100 StockReferenceUITests-Runner[62769:54414574] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-04 04:11:58.496.
+Test Suite 'StockReferenceUITests.xctest' started at 2026-12-04 04:11:58.497.
+Test Suite 'StockReferenceUITests' started at 2026-12-04 04:11:58.497.
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' started.
+    t =     0.00s Start Test at 2026-12-04 04:11:58.501
+objc[62769]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1045b4398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105394310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.34s Set Up
+    t =     0.35s Open io.anytype.app.dev
+    t =     0.35s     Launch io.anytype.app.dev
+    t =     0.42s         Setting up automation session
+    t =     7.35s         Wait for io.anytype.app.dev to idle
+    t =    10.04s Wait for io.anytype.app.dev to become Running Foreground
+STOCK_REFERENCE_SESSION_READY /Users/m1/Library/Developer/CoreSimulator/Devices/E925ADC8-4E5F-498E-8DD8-6981C3BFC21C/data/Containers/Data/Application/3C9CB170-2D19-4AB9-839F-EE2049CAEAD4/Documents/StockReferenceSession-stock-73022498806b4b099459b0fec9482a02
+STOCK_REFERENCE_SESSION_ACTION 000-control-home inspect
+    t =    52.72s Find the Application 'io.anytype.app.dev'
+    t =    53.19s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =    53.37s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =    53.41s Find the Application 'io.anytype.app.dev'
+    t =    53.70s Added attachment named 'stock-control-en-light-home'
+STOCK_REFERENCE_SESSION_COMPLETED 000-control-home
+STOCK_REFERENCE_SESSION_ACTION 001-control-search tapPoint
+    t =    63.66s Tap Application 'io.anytype.app.dev'[0.43, 0.93]
+    t =    63.74s     Wait for io.anytype.app.dev to idle
+    t =    64.03s     Find the Application 'io.anytype.app.dev'
+    t =    64.81s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    65.46s     Synthesize event
+    t =    65.47s         Find the Application 'io.anytype.app.dev'
+    t =    65.50s         Find the Application 'io.anytype.app.dev'
+    t =    65.55s         Find the Application 'io.anytype.app.dev'
+    t =    67.35s     Wait for io.anytype.app.dev to idle
+    t =    71.40s Find the Application 'io.anytype.app.dev'
+    t =    71.56s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =    72.76s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 001-control-search
+STOCK_REFERENCE_SESSION_ACTION 002-control-open-page tap
+    t =    93.77s Waiting 20.0s for Button (Element at index 0) to exist
+    t =    94.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    94.87s         Checking existence of `Button (Element at index 0)`
+    t =    95.88s Find the Button (Element at index 0)
+    t =    96.18s Tap "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =    96.18s     Wait for io.anytype.app.dev to idle
+    t =    96.18s     Find the "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =    96.25s     Check for interrupting elements affecting "Pinkha Native Reference, Page, ·, in My First Space" Button
+    t =    96.60s     Synthesize event
+    t =    96.99s     Wait for io.anytype.app.dev to idle
+    t =    97.74s Find the Application 'io.anytype.app.dev'
+    t =    97.83s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   101.25s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 002-control-open-page
+STOCK_REFERENCE_SESSION_ACTION 003-control-page-ready inspect
+    t =   115.76s Find the Application 'io.anytype.app.dev'
+    t =   116.79s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   117.28s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 003-control-page-ready
+STOCK_REFERENCE_SESSION_ACTION 004-control-more tap
+    t =   126.33s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   127.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   127.41s         Checking existence of `Button (Element at index 0)`
+    t =   127.60s Find the Button (Element at index 0)
+    t =   127.81s Tap "x24/More" Button
+    t =   127.81s     Wait for io.anytype.app.dev to idle
+    t =   127.81s     Find the "x24/More" Button
+    t =   127.84s     Check for interrupting elements affecting "x24/More" Button
+    t =   128.05s     Synthesize event
+    t =   128.44s     Wait for io.anytype.app.dev to idle
+    t =   131.64s Find the Application 'io.anytype.app.dev'
+    t =   131.69s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   132.53s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 004-control-more
+STOCK_REFERENCE_SESSION_ACTION 005-control-properties tap
+    t =   140.48s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   141.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   141.56s         Checking existence of `Button (Element at index 0)`
+    t =   141.62s Find the Button (Element at index 0)
+    t =   141.70s Tap "Properties" Button
+    t =   141.70s     Wait for io.anytype.app.dev to idle
+    t =   141.71s     Find the "Properties" Button
+    t =   141.75s     Check for interrupting elements affecting "Properties" Button
+    t =   141.81s     Synthesize event
+    t =   142.13s     Wait for io.anytype.app.dev to idle
+    t =   143.98s Find the Application 'io.anytype.app.dev'
+    t =   144.04s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   144.61s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 005-control-properties
+STOCK_REFERENCE_SESSION_ACTION 006-control-open-property tap
+    t =   156.27s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   157.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   157.39s         Checking existence of `Button (Element at index 0)`
+    t =   158.54s Find the Button (Element at index 0)
+    t =   158.69s Tap "שָׁלוֹם עולם 👩🏽‍💻 — בדיקת עברית" Button
+    t =   158.69s     Wait for io.anytype.app.dev to idle
+    t =   158.70s     Find the "שָׁלוֹם עולם 👩🏽‍💻 — בדיקת עברית" Button
+    t =   158.73s     Check for interrupting elements affecting "שָׁלוֹם עולם 👩🏽‍💻 — בדיקת עברית" Button
+    t =   158.86s     Synthesize event
+    t =   159.19s     Wait for io.anytype.app.dev to idle
+    t =   160.42s Find the Application 'io.anytype.app.dev'
+    t =   160.51s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   161.17s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 006-control-open-property
+STOCK_REFERENCE_SESSION_ACTION 007-control-clear-property tap
+    t =   253.38s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   254.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   254.50s         Checking existence of `Button (Element at index 0)`
+    t =   254.97s Find the Button (Element at index 0)
+    t =   255.12s Tap "Clear" Button
+    t =   255.12s     Wait for io.anytype.app.dev to idle
+    t =   255.13s     Find the "Clear" Button
+    t =   255.18s     Check for interrupting elements affecting "Clear" Button
+    t =   255.40s     Synthesize event
+    t =   255.76s     Wait for io.anytype.app.dev to idle
+    t =   257.33s Find the Application 'io.anytype.app.dev'
+    t =   257.38s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   258.03s Requesting snapshot of accessibility hierarchy for app with pid 62899
+STOCK_REFERENCE_SESSION_COMPLETED 007-control-clear-property
+STOCK_REFERENCE_SESSION_ACTION 008-control-same-input typeFocused
+    t =   286.65s Type 'שָׁלוֹם עולם 👩🏽‍💻...' into Application 'io.anytype.app.dev'
+    t =   286.65s     Wait for io.anytype.app.dev to idle
+    t =   286.66s     Find the Application 'io.anytype.app.dev'
+    t =   286.84s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   286.93s     Synthesize event
+    t =   286.93s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   287.62s     Wait for io.anytype.app.dev to idle
+    t =   288.16s Find the Application 'io.anytype.app.dev'
+    t =   288.33s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   289.30s Requesting snapshot of accessibility hierarchy for app with pid 62899
+    t =   289.52s Find the Application 'io.anytype.app.dev'
+    t =   289.80s Added attachment named 'stock-control-en-light-same-hebrew-property-input'
+STOCK_REFERENCE_SESSION_COMPLETED 008-control-same-input
+STOCK_REFERENCE_SESSION_ACTION 099-finish-phone finish
+STOCK_REFERENCE_SESSION_FINISHED
+    t =   364.70s Tear Down
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' passed (366.510 seconds).
+Test Suite 'StockReferenceUITests' passed at 2026-12-04 04:18:05.014.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.510 (366.517) seconds
+Test Suite 'StockReferenceUITests.xctest' passed at 2026-12-04 04:18:05.020.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.510 (366.523) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 04:18:05.020.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.510 (366.524) seconds
+2026-12-04 04:18:05.587 xcodebuild[62471:54412175] [MT] IDETestOperationsObserverDebug: 399.380 elapsed -- Testing started completed.
+2026-12-04 04:18:05.587 xcodebuild[62471:54412175] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 04:18:05.587 xcodebuild[62471:54412175] [MT] IDETestOperationsObserverDebug: 399.380 sec, +399.380 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/pinkha-final02-stock-anytype-7f4faf14-20261204/evidence/stock-73022498806b4b099459b0fec9482a02.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

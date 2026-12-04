@@ -1,0 +1,74 @@
+{
+  "scope": "Comparison of exact submitted public XCUI app.typeText input with original native AX labels. Not a product-cause diagnosis.",
+  "driverSHA256": "08c06c9105be1941d54eae7edf96c7c5feeeeed52a1423ad9f4e78da501efed7",
+  "driverOperation": "case typeFocused: app.typeText(try XCTUnwrap(command.text))",
+  "input": {
+    "utf8": "שָׁלוֹם עולם 👩🏽‍💻 — בדיקת עברית",
+    "utf8SHA256": "d920d5c448a61a8025173d6a72e8f4a5b1cff6c0546cd127bcb6ff50f673bab6",
+    "unicodeScalars": [
+      "U+05E9",
+      "U+05B8",
+      "U+05C1",
+      "U+05DC",
+      "U+05D5",
+      "U+05B9",
+      "U+05DD",
+      "U+0020",
+      "U+05E2",
+      "U+05D5",
+      "U+05DC",
+      "U+05DD",
+      "U+0020",
+      "U+1F469",
+      "U+1F3FD",
+      "U+200D",
+      "U+1F4BB",
+      "U+0020",
+      "U+2014",
+      "U+0020",
+      "U+05D1",
+      "U+05D3",
+      "U+05D9",
+      "U+05E7",
+      "U+05EA",
+      "U+0020",
+      "U+05E2",
+      "U+05D1",
+      "U+05E8",
+      "U+05D9",
+      "U+05EA"
+    ],
+    "utf16Length": 34
+  },
+  "bodyEntry": {
+    "sourceCommand": "native/phone-r2-executed-command-receipts.json index007",
+    "observation": "native/phone-r2/007-type-hebrew.json",
+    "initialState": "A new original Page; title entered by typeFocused; Return produced a fresh body block before the same input.",
+    "requestedLocale": "en_US",
+    "appearance": "light",
+    "result": "MISMATCH_OBSERVED"
+  },
+  "bodyCopiedAndColdReopened": {
+    "observation": "native/phone-r2/046-open-saved-properties.json",
+    "nativeAXPropertyValue": "שָׁלולם 👩🏽‍💻 — בדיקת עברית\nEnglish block 123 — native editor.\n",
+    "utf8SHA256": "37d508a246652a8afcdd36b9bddf34caf634fdebf5ef2b72ecbac4e59cd277fb",
+    "sourceOperations": "Original block Select All / Copy, original Properties Paste, original cold relaunch and reopen.",
+    "result": "Shortened body value persisted through the original copy/paste and reopening route."
+  },
+  "propertyControlHE": {
+    "observation": "native/phone-r2/049-same-input-property.json",
+    "requestedLocale": "he_IL",
+    "appearance": "dark",
+    "nativeAXMatchesInputBytes": true
+  },
+  "propertyControlEN": {
+    "observation": "native/control-en/008-control-same-input.json",
+    "deliveredCommand": "native/control-en/commands/008-control-same-input.json",
+    "requestedLocale": "en_US",
+    "appearance": "light",
+    "nativeAXMatchesInputBytes": true,
+    "inputUTF8SHA256": "d920d5c448a61a8025173d6a72e8f4a5b1cff6c0546cd127bcb6ff50f673bab6"
+  },
+  "cause": "UNRESOLVED: the matched locale/theme control distinguishes two observed native input paths, without proving an editor implementation defect or excluding automation timing.",
+  "clipboardRead": "One public simctl pbpaste exited -11 with zero bytes; no clipboard read PASS claimed. Exact copied text comes from the original Properties AX label."
+}
