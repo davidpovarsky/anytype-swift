@@ -1,0 +1,266 @@
+{
+  "schema": "pinkha-final02-original-csqlite-pif-diagnosis-v1",
+  "agent": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-3f207138a47e451d920578e7d22b2bda",
+    "run_id": "chat-ce20bf8dd1664b8998c41a14e0dea8df"
+  },
+  "scope": "Read-only inspection of the original closed Hanlin SDK, selected Xcode package graph and the actual failed full App build. No producer, resolver, build, source, target, PIF or cache mutation.",
+  "appCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+  "sdkCommit": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "buildReceipt": {
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.json",
+    "bytes": 2207,
+    "sha256": "eb3047009c9d0a91fb89b4e7c4172596aa0847a8e4f854571c8fd70832391d6f",
+    "result": {
+      "schema": "pinkha-current-original-app-build-v1",
+      "sourceCommit": "b843d8e5d95603e060c621065b41a34adc58a6f9",
+      "sourceTree": "0f9227c07864dcf078767605824a6c9279f95bd0",
+      "startedAtUTC": "2026-12-04T00:47:54Z",
+      "status": "FAILED",
+      "scope": "Actual original full App build-for-testing with original Hanlin73ff16,Kitfc4,Any7fa simulator-only rich profile and real80-pin Xcode closure. No fixture/runtimeQualified/keyboardActivated override. Compilation alone will not qualify native/UI behavior.",
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "artifactSelector": "verified-unified-managed-complete-rich-v1",
+      "resolvedSHA256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+      "argv": [
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Release-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-current-20261203/DerivedData",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/builds/pinkha-final02-current-20261203/SourcePackages",
+        "-resultBundlePath",
+        "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.xcresult",
+        "-skipPackageUpdates",
+        "-disableAutomaticPackageResolution",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "2",
+        "-hideShellScriptEnvironment",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "ENABLE_TESTABILITY=YES",
+        "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGNING_REQUIRED=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "PROVISIONING_PROFILE_SPECIFIER=",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) PINKHA_DUAL_ENGINE_RUNTIME PINKHA_NATIVE_DERIVED PINKHA_NATIVE_T5_LOOKUP_V1 PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1"
+      ],
+      "freeBytes": 144198639616,
+      "load": [
+        2.12353515625,
+        2.9638671875,
+        8.13525390625
+      ],
+      "nativeUIExecuted": 0,
+      "pid": 77429,
+      "exitCode": 65,
+      "finishedAtUTC": "2026-12-04T00:48:45Z",
+      "trackedStatusAfter": "",
+      "xctestrun": []
+    }
+  },
+  "buildLog": {
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-build-r1.log",
+    "bytes": 221656,
+    "sha256": "c7635196f98680533551ad21ab2b68a349f052d430e71515df87adb05006f281"
+  },
+  "resolution": {
+    "path": "/Users/m1/builds/pinkha-final02-current-20261203/evidence/current-app-resolution-r2.json",
+    "bytes": 1525,
+    "sha256": "4c83f78491e549f37b6b8a5006459ff64f34caff4ddeb1c604a644ef2364f3c6",
+    "result": {
+      "schema": "pinkha-current-full-app-package-resolution-v1",
+      "sourceCommit": "ba4258bfe798979eaa9b3ad5b568297573e39b69",
+      "sourceTree": "9bd76697eacf3f2d46cdf1f8e9734acf63fad0eb",
+      "startedAtUTC": "2026-12-04T00:39:44Z",
+      "status": "RESOLVED",
+      "scope": "Actual complete original graph; current forward streaming pin, original Notebook source materializer, original73ff16 and7fa simulator input. No source/fixture/capability substitution or runtime acceptance.",
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "artifactSelector": "verified-unified-managed-complete-rich-v1",
+      "freeBytes": 152509964288,
+      "load": [
+        4.26513671875,
+        3.732421875,
+        12.08154296875
+      ],
+      "beforeLockSHA256": "a4637ba6ccb50ef99672be68a286f601a3a82bbc84378617d5818f92d1851874",
+      "argv": [
+        "xcodebuild",
+        "-resolvePackageDependencies",
+        "-project",
+        "Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Release-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/builds/pinkha-final02-current-20261203/DerivedData",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/builds/pinkha-final02-current-20261203/SourcePackages"
+      ],
+      "pid": 72586,
+      "exitCode": 0,
+      "finishedAtUTC": "2026-12-04T00:43:11Z",
+      "afterLockSHA256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+      "trackedStatusAfter": "M Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "pins": 80
+    }
+  },
+  "observedInstallation": {
+    "sha256": "ec3b94a8ae321435611acbe84502a71c24914ce36bb4849c45ad44fe583ceb1a",
+    "state": "installed",
+    "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "products": [
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "matchingTargetOwners": {
+      "CSQLite": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Sources/CSQLite"
+      },
+      "HanlinPersistenceAdapters": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters"
+      }
+    },
+    "filesystemPackages": [
+      {
+        "identity": "node",
+        "manifestSHA256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "name": "HanlinNodeBridge",
+        "packageName": "HanlinNodeBridge",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node",
+        "products": [
+          "HanlinNodeBridge"
+        ],
+        "targets": [
+          "HanlinNodeBridge"
+        ]
+      },
+      {
+        "identity": "artifacts",
+        "manifestSHA256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "name": "HanlinExpoLibffi",
+        "packageName": "HanlinExpoLibffi",
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts",
+        "products": [
+          "HanlinExpoLibffi"
+        ],
+        "targets": [
+          "Libffi"
+        ]
+      },
+      {
+        "identity": "sources",
+        "manifestSHA256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "name": "HanlinExpoNativeCore",
+        "packageName": "HanlinExpoNativeCore",
+        "path": "Packages/HanlinExpoNativeAPI/Sources",
+        "products": [
+          "HanlinExpoNativeCore"
+        ],
+        "targets": [
+          "HanlinExpoNativeAPICore",
+          "HanlinExpoWorklets"
+        ]
+      },
+      {
+        "identity": "nodemobile",
+        "manifestSHA256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "name": "HanlinNodeMobileBinary",
+        "packageName": "HanlinNodeMobileBinary",
+        "path": "Vendor/NodeMobile",
+        "products": [
+          "NodeMobile"
+        ],
+        "targets": [
+          "NodeMobile"
+        ]
+      }
+    ],
+    "matchingSourcePaths": [
+      "Packages/HanlinAgentSDK/Sources/CSQLite",
+      "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters"
+    ],
+    "matchingPatterns": [
+      "/Packages/HanlinAgentSDK/Sources/CSQLite/",
+      "/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/"
+    ]
+  },
+  "failure": {
+    "guid": "PACKAGE-TARGET:CSQLite",
+    "buildFile": "PACKAGE-TARGET:HanlinPersistenceAdapters--2F7E82B1E9C686D4-dynamic::BUILDPHASE_1::2",
+    "exitCode": 65,
+    "compilerReached": false,
+    "nativeUIExecuted": 0
+  },
+  "observedFindings": [
+    "The exact CSQLite aggregate target exists in the current PIF target cache, is included by HanlinSDK's project, and that same project is included by both observed Anytype workspace snapshots.",
+    "The CSQLite aggregate has no productReference. The failing dynamic HanlinPersistenceAdapters framework has a BuildFile targetReference to that aggregate; AI_Hanlin's dynamic framework has the same form of CSQLite BuildFile reference.",
+    "The scan of the current 120 PIF project manifests found only the generated HanlinSDK CSQLite declaration. The selected Maktabah Package.swift contains no CSQLite declaration. Its separately named optional OriginalZayitC system library is unrelated.",
+    "The original HanlinAgentSDK declares a real systemLibrary and the original generator preserves that system kind, pkgConfig and automatic library mode. The inspected generator does not generate Xcode PIF BuildFiles or explicitly promote CSQLite to a framework.",
+    "The real original CSQLite modulemap includes shim.h, which includes sqlite3.h, and links sqlite3. The actual Xcode 27.2 iPhoneSimulator SDK also has its public SQLite3 module with sqlite3.h and link sqlite3.",
+    "HanlinSharedSQLiteConnection.swift is the observed HanlinPersistenceAdapters source directly importing CSQLite. The capability is real SQLite persistence and must remain present."
+  ],
+  "inference": "The observed failure is at the Xcode/SwiftPM dynamic-variant link-graph boundary: an existing system-library aggregate is referenced as a framework build file. This evidence does not establish whether the minimal final repair belongs in toolchain behavior, original SDK package composition or original platform-specific SQLite import/dependency declarations. It does rule out the proposed duplicate-CSQLite explanation in this selected graph and provides no evidence that source hydration or native installation is missing.",
+  "nonCausalWarnings": [
+    "The log's pkg-config sqlite3 lookup warning is retained. It is not established as the cause of the missing-target BuildFile failure."
+  ],
+  "ownerRequest": {
+    "owners": [
+      "FINAL03 original Hanlin integration owner",
+      "OTZ-FINAL05 original Hanlin generator / SDK producer"
+    ],
+    "request": "Own one minimal upstream original-source/package correction for the observed system-library/dynamic-variant graph. Preserve SQLite persistence, all selected products and genuine native capabilities. Publish the source and regenerated original SDK provenance; the existing Pinkha App owner will consume it through the unchanged original installer and resume the same failed build gate.",
+    "boundedCandidateToEvaluate": "The installed Apple SDK supplies SQLite3 directly. An original producer can evaluate a real Apple-platform SQLite3 import/dependency route while retaining the original CSQLite portability path where needed; this is an observed available API, not an implemented or validated fix. Alternatively correct original package composition so system-library metadata is not represented as a linkable framework BuildFile.",
+    "importantEdges": [
+      "Fixing only the explicitly selected HanlinPersistenceAdapters product may leave the same CSQLite dynamic BuildFile in transitive AI_Hanlin. Both paths must be addressed in the real graph.",
+      "Preserve module-map/header visibility and actual sqlite3 linking; renaming or deleting the aggregate, inserting a fake C target or dropping persistence is not a fix."
+    ],
+    "unchangedGates": [
+      "Existing original SDK manifest/dynamic package-boundary and installation verification",
+      "Actual same complete App build-for-testing on Xcode 27.2 with the real resolved closure",
+      "Affected original SQLite persistence tests and App/UI acceptance; no compilation-only runtime PASS"
+    ]
+  },
+  "status": {
+    "diagnosis": "COMPLETE_SOURCE_AND_GRAPH_EVIDENCE",
+    "repair": "OWNER_REQUEST_PENDING",
+    "fullAppBuild": "FAILED_65",
+    "nativeUI": "NOT_RUN",
+    "additionalBuildsExecuted": 0
+  },
+  "receipts": {
+    "unchangedInstallerCompletion": "docs/validation/20261204-final02-installer-wait at 8617797e810ad72025fac5e50973402ef973a903",
+    "sourceAcceptance": "An installer/manifest PASS is not full Xcode build or runtime acceptance."
+  }
+}
