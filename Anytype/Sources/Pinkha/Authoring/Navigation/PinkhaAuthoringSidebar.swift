@@ -59,6 +59,12 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         document.syncPublisher.receiveOnMain()
             .throttle(for: .milliseconds(80), scheduler: RunLoop.main, latest: true)
             .sink { [weak self] updates in
+            // Original property-only updates refresh the borrowed Backlinks
+            // projection without rebuilding block rows or retiring search.
+            if updates.contains(.relations), let self,
+               self.observing, self.isCurrent(), self.document.isOpened {
+                self.objectWillChange.send()
+            }
             guard updates.contains(where: {
                 switch $0 {
                 case .general, .children, .block, .details, .permissions, .unhandled: return true
