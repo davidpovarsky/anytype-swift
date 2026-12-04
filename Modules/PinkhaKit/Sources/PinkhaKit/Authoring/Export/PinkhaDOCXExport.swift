@@ -5,6 +5,12 @@ import Foundation
 public enum PinkhaDOCXExport {
     public static func parts(for snapshot: PinkhaDocumentExportSnapshot) throws -> [String: Data] {
         let snapshot = try snapshot.validated()
+        let containsCheckboxes = snapshot.blocks.contains {
+            if case .checkbox = $0.style { return true }
+            return false
+        }
+        let namespaces = Self.namespaces + (containsCheckboxes ? checkboxNamespaces : "")
+
         let footnotes = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard footnotes.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         let blocks = snapshot.blocks.filter { !footnotes.bodyBlockIDs.contains($0.id) }
@@ -83,11 +89,14 @@ public enum PinkhaDOCXExport {
     private static let declaration = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
     private static let namespaces = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
 
+    private static let checkboxNamespaces = " xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\""
+
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let footnotes: PinkhaFootnoteProjection
         var links: [String: String] = [:]
         var numberedStarts: [Int] = []
+        var checkboxCount = 0
         var numberedSequence: (number: Int, id: Int)? = nil
 
         mutating func paragraph(_ block: PinkhaAuthoringBlock, isFootnote: Bool = false, noteMarker: Bool = false) throws -> String {
@@ -95,7 +104,7 @@ public enum PinkhaDOCXExport {
             var properties = ""
             var nextNumberedSequence: (number: Int, id: Int)? = nil
             switch block.style {
-            case .paragraph: break
+            case .paragraph, .checkbox: break
             case .title: properties += "<w:pStyle w:val=\"Title\"/><w:keepNext/>"
             case .heading(let level):
                 guard (1...6).contains(level) else { throw PinkhaDocumentExportError.invalidSnapshot }
@@ -133,6 +142,12 @@ public enum PinkhaDOCXExport {
             if rtl { properties += "<w:bidi/>" }
             properties += "<w:jc w:val=\"\(alignment)\"/>"
             var content = noteMarker ? "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space=\"preserve\"> </w:t></w:r>" : ""
+            if case .checkbox(let checked) = block.style {
+                checkboxCount += 1
+                content += checkbox(checked, id: checkboxCount, rtl: rtl)
+                content += try run(" ", styles: [])
+            }
+
             let references = isFootnote ? [] : footnotes.entries.filter { $0.referenceBlockID == block.id }
             var boundaries = Set([0, block.text.text.utf16.count])
             for span in block.inlineStyles { boundaries.insert(span.range.location); boundaries.insert(NSMaxRange(span.range)) }
@@ -160,6 +175,21 @@ public enum PinkhaDOCXExport {
                 content += try run(" (" + block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ") + ")", styles: [.italic])
             }
             return "<w:p><w:pPr>\(properties)</w:pPr>\(content)</w:p>"
+        }
+
+        /// Keep the checkbox's single-character control separate from the native
+        /// text runs, hyperlinks and footnote anchors. Older readers retain the
+        /// visible symbol when ignoring the Office 2010 extension.
+        func checkbox(_ checked: Bool, id: Int, rtl: Bool) -> String {
+            let symbol = checked ? "☑" : "☐"
+            let direction = rtl ? "<w:rtl/>" : ""
+            return "<w:sdt><w:sdtPr><w:id w:val=\"\(id)\"/>" +
+                "<w14:checkbox><w14:checked w14:val=\"\(checked ? "1" : "0")\"/>" +
+                "<w14:checkedState w14:val=\"2611\" w14:font=\"Arial\"/>" +
+                "<w14:uncheckedState w14:val=\"2610\" w14:font=\"Arial\"/>" +
+                "</w14:checkbox></w:sdtPr><w:sdtContent><w:r>" +
+                "<w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:cs=\"Arial\"/>\(direction)</w:rPr>" +
+                "<w:t>\(symbol)</w:t></w:r></w:sdtContent></w:sdt>"
         }
 
         func plainParagraph(_ text: String, style: String, rtl: Bool) throws -> String {
