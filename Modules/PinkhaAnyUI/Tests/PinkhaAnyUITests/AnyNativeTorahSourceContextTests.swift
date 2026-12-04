@@ -13,6 +13,28 @@ import TorahInspectorCore
 @Suite("Native Inspector source ownership", .timeLimit(.minutes(1)))
 struct AnyNativeTorahSourceContextTests {
     @Test(arguments: [false, true])
+    func coldOriginalProviderPreparationRespectsMountedLifetime(retired: Bool) async throws {
+        let workspace = try AnyTorahWorkspace(accountID: "cold-account", spaceID: "cold-space")
+        let session = AnyApplicationSession(workspace: workspace, engineStartedAt: "cold-run",
+                                            verifyRun: { "cold-run" })
+        let sources = try PinkhaSharedTorahService(localRuntime: nil)
+        let lifetime = AnyUIPresentationLifetime()
+        let context = try AnyNativeTorahSourceContext(sources: sources, session: session, lifetime: lifetime)
+        #expect(await sources.registry.descriptors().isEmpty)
+        if retired {
+            lifetime.revoke()
+            await #expect(throws: AnyHostError.sessionClosed) { try await context.prepare() }
+            #expect(await sources.registry.descriptors().isEmpty)
+        } else {
+            try await context.prepare()
+            #expect(await sources.registry.descriptors().contains { $0.id == "sefaria" })
+        }
+        await lifetime.drain()
+        await session.revokeAndDrain()
+        await sources.retire()
+    }
+
+    @Test(arguments: [false, true])
     func exactAndAdjacentSourcesPreserveEditionAndStrictRead(adjacent: Bool) async throws {
         let original = nativeInspectorSource(reference: "Book 1:1")
         let target = adjacent ? nativeInspectorSource(reference: "Book 1:2") : original

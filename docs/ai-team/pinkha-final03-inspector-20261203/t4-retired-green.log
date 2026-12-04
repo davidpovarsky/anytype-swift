@@ -1,0 +1,61 @@
+warning: 'focused': dependency 'swift-asn1' is not used by any target
+warning: 'focused': dependency 'swift-asn1' is not used by any target
+warning: 'focused': found 18 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Core/Database/ZstdShim.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Core/OtzariaSQLiteConnection.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Core/OtzariaSQLiteError.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Core/OtzariaSQLiteStatement.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Core/String+OtzariaText.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Data/OtzariaSchema.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Domain/OtzariaCorpusIdentity.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Domain/OtzariaModels.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Domain/OtzariaRepositories.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift
+warning: 'focused': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/pinkha-final03-inspector-20261203/focused/OriginalMaktabah/Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift
+Building for debugging...
+[Computing dependencies]
+[Provisioning 22 / 23]
+[1 / 5]
+[1 / 4] TorahInspectorUI
+[2 / 6] PinkhaTorahPresentation
+[3 / 7] PinkhaTorahPresentation
+[6 / 8] PinkhaTorahPresentation
+[6 / 8] PinkhaFinal03InspectorQualification_Loc
+[6 / 7] PinkhaKit
+[7 / 9] PinkhaTorahPresentation
+[9 / 10] PinkhaTorahPresentation
+[10 / 11] PinkhaTorahPresentationTests-product
+[12 / 12] PinkhaTorahPresentationTests-product
+[12 / 44] PinkhaTorahPresentation
+Build complete! (21,43 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared related-document owner lifetime" started.
+◇ Test lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test retiredBadgeCannotReplaceTheOriginalContext() started.
+◇ Test retiredMalformedAssociationDoesNotPublishAnError() started.
+◇ Test case passing 2 arguments retirement → 1, failure → false to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 0, failure → true to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 1, failure → true to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test retiredReferenceDoesNotDispatchToItsProvider() started.
+◇ Test case passing 2 arguments retirement → 2, failure → true to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 3, failure → false to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 2, failure → false to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 3, failure → true to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+◇ Test case passing 2 arguments retirement → 0, failure → false to lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) started.
+✔ Test retiredBadgeCannotReplaceTheOriginalContext() passed after 0.079 seconds.
+✔ Test retiredMalformedAssociationDoesNotPublishAnError() passed after 0.079 seconds.
+✔ Test retiredReferenceDoesNotDispatchToItsProvider() passed after 0.079 seconds.
+✔ Test lateResolvedReferenceRespectsItsOriginalIntention(retirement:failure:) with 8 test cases passed after 0.085 seconds.
+✔ Suite "Shared related-document owner lifetime" passed after 0.085 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.086 seconds.

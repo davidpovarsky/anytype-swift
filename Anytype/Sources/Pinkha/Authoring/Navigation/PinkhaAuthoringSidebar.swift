@@ -9,6 +9,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var rows: [PinkhaDocumentOutline.Row] = []
     @Published private(set) var activeHeadingID: String?
     @Published private(set) var error: String?
+    @Published private(set) var nativeChapters: [String: Bool] = [:]
     @Published var state: PinkhaSidebarState { didSet { if state != oldValue { persist() } } }
 
     private let document: any BaseDocumentProtocol
@@ -17,6 +18,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private let jump: (String) -> Void
     private let isCurrent: () -> Bool
     private let canNavigate: (String) -> Bool
+    private let changeChapter: ((String, Bool) -> Void)?
     private var observing = true
     private var outline: PinkhaDocumentOutline?
     private var orderedBlockIDs: [String] = []
@@ -26,12 +28,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     init(document: some BaseDocumentProtocol, accountID: String, windowID: String,
          preferences: UserDefaults = .standard, isCurrent: @escaping () -> Bool = { true },
-         canNavigate: @escaping (String) -> Bool = { _ in true }, jump: @escaping (String) -> Void) {
+         canNavigate: @escaping (String) -> Bool = { _ in true },
+         changeChapter: ((String, Bool) -> Void)? = nil, jump: @escaping (String) -> Void) {
         self.document = document
         self.preferences = preferences
         self.jump = jump
         self.isCurrent = isCurrent
         self.canNavigate = canNavigate
+        self.changeChapter = changeChapter
         let key = accountID.isEmpty || windowID.isEmpty ? nil : PinkhaSidebarState.preferenceKey(accountID: accountID,
             spaceID: document.spaceId, objectID: document.objectId, windowID: windowID)
         self.preferenceKey = key
@@ -80,17 +84,40 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         if id != activeHeadingID { activeHeadingID = id }
     }
 
+    var canChangeNativeChapters: Bool { changeChapter != nil }
+
+    func setNativeChapter(_ blockID: String, expanded: Bool) {
+        guard observing, isCurrent(), nativeChapters[blockID] != nil else { return }
+        error = nil
+        changeChapter?(blockID, expanded)
+    }
+
+    func reportNavigationFailure(_ failure: Error) {
+        guard observing, isCurrent() else { return }
+        error = PinkhaAuthoringMessages.message(for: failure)
+    }
+
     func invalidate() {
         observing = false
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
+        nativeChapters = [:]
         orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
         error = PinkhaAuthoringStrings.text("המסמך או החלון השתנו", "The document or window changed")
     }
 
     private func rebuild() {
         guard observing, isCurrent(), document.isOpened else { return }
-        let blocks = document.children
+        let blocks: [BlockInformation]
+        do {
+            blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer).orderedBlocks
+        } catch {
+            rows = []; nativeChapters = [:]
+            outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
+            self.error = PinkhaAuthoringMessages.message(for: error)
+            return
+        }
         orderedBlockIDs = blocks.map(\.id)
         let headings = blocks.compactMap { block -> PinkhaDocumentOutline.Heading? in
             guard case .text(let text) = block.content else { return nil }
@@ -104,13 +131,20 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             return .init(id: block.id, title: text.text.isEmpty ? Loc.untitled : text.text, level: level)
         }
+        let headingIDs = Set(headings.map(\.id))
+        let chapters = Dictionary(uniqueKeysWithValues: blocks.compactMap { block -> (String, Bool)? in
+            guard headingIDs.contains(block.id), block.content.isToggle, !block.childrenIds.isEmpty else { return nil }
+            return (block.id, block.isToggled)
+        })
+        if nativeChapters != chapters { nativeChapters = chapters }
         do {
             let updated = try PinkhaDocumentOutline(headings: headings)
-            let headingIDs = Set(headings.map(\.id))
             var active: String?
             var byBlock: [String: String] = [:]
             byBlock.reserveCapacity(orderedBlockIDs.count)
-            for id in orderedBlockIDs {
+            // Active position follows the original visible native rows, while
+            // the outline above also retains headings inside closed chapters.
+            for id in document.children.map(\.id) {
                 if headingIDs.contains(id) { active = id }
                 if let active { byBlock[id] = active }
             }
@@ -122,6 +156,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 let active = byBlock[lastVisibleBlockID]
                 if activeHeadingID != active { activeHeadingID = active }
             }
+            error = nil
             guard updated != outline else { return }
             outline = updated
             rows = updated.visibleRows(collapsed: state.collapsedHeadingIDs)
@@ -243,6 +278,18 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                         .padding(.leading, CGFloat(row.depth) * 16 + 8)
                         .padding(.trailing, 12)
                         .background(model.activeHeadingID == row.id ? Color.primary.opacity(0.06) : Color.clear)
+                        .contextMenu {
+                            if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
+                                Button {
+                                    model.setNativeChapter(row.id, expanded: !expanded)
+                                } label: {
+                                    Label(expanded ? text("קיפול הפרק בעורך", "Collapse chapter in editor")
+                                        : text("פתיחת הפרק בעורך", "Expand chapter in editor"),
+                                        systemImage: expanded ? "chevron.up" : "chevron.down")
+                                }
+                                .accessibilityIdentifier("pinkha.authoring.chapter.disclosure.\(row.id)")
+                            }
+                        }
                         .id(row.id)
                     }
                 }

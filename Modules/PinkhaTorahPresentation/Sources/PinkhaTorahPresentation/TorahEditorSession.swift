@@ -173,6 +173,11 @@ public final class TorahEditorSession {
     private let sourceCorpus: TorahInspectorCorpusCapability?
     private let sourceSearchOwnerID: String?
     private let sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)?
+    private let sourcePrepare: (@MainActor @Sendable () async throws -> Void)?
+    @ObservationIgnored private var inspectorPreparationTask: Task<Void, Never>?
+    public private(set) var isPreparingInspector = false
+    public var isInspectorPending: Bool { isPreparingInspector || pendingInspectorPresentation != nil }
+    var pendingSourcePreparation: Task<Void, Never>? { inspectorPreparationTask }
 
     public var selection: TorahInspectorSelection?
     public var selectedTool: TorahStudyToolID = .commentaries
@@ -219,7 +224,8 @@ public final class TorahEditorSession {
         allowNetwork: Bool = false,
         corpus: TorahInspectorCorpusCapability? = nil,
         sourceSearchOwnerID: String? = nil,
-        sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil
+        sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil,
+        sourcePrepare: (@MainActor @Sendable () async throws -> Void)? = nil
     ) {
         self.spaceId = spaceId
         self.objectId = objectId
@@ -230,6 +236,7 @@ public final class TorahEditorSession {
         self.sourceCorpus = corpus
         self.sourceSearchOwnerID = sourceSearchOwnerID
         self.sourceSearchValidateHost = sourceSearchValidateHost
+        self.sourcePrepare = sourcePrepare
         self.associationContext = TorahAssociationContext(
             spaceId: spaceId, objectId: objectId, scope: .document
         )
@@ -420,6 +427,7 @@ public final class TorahEditorSession {
     }
 
     public func deactivateDocument() {
+        cancelInspectorPreparation()
         isActiveDocument = false
         documentActionEpoch &+= 1
         noteActionEpoch &+= 1
@@ -436,6 +444,7 @@ public final class TorahEditorSession {
     /// search/selection state machine. An active modal is never moved implicitly.
     public func activatePresentationHost(_ host: PresentationHost) {
         guard isActiveDocument, selection == nil, !isSearchPresented else { return }
+        if presentationHost != host { cancelInspectorPreparation() }
         presentationHost = host
     }
 
@@ -445,6 +454,7 @@ public final class TorahEditorSession {
         host: PresentationHost = .editor
     ) {
         guard isActiveDocument else { return }
+        cancelInspectorPreparation()
         presentationHost = host
         searchScope = initialCategory
         searchQuery = ""
@@ -462,6 +472,7 @@ public final class TorahEditorSession {
 
     public func dismissPropertiesPresentation() {
         guard presentationHost == .properties else { return }
+        cancelInspectorPreparation()
         isSearchPresented = false
         selection = nil
         pendingSearchContext = nil
@@ -477,7 +488,10 @@ public final class TorahEditorSession {
     }
 
     public func searchDidDismiss() {
-        guard let pending = pendingInspectorPresentation else { return }
+        guard let pending = pendingInspectorPresentation else {
+            cancelInspectorPreparation()
+            return
+        }
         pendingInspectorPresentation = nil
         inspectorEntryMode = pending.entryMode
         selectedDetent = .medium
@@ -485,6 +499,7 @@ public final class TorahEditorSession {
     }
 
     private func inspectorDidDismiss() {
+        cancelInspectorPreparation()
         noteActionEpoch &+= 1
         selection = nil
         guard let context = pendingSearchContext else { return }
@@ -496,9 +511,60 @@ public final class TorahEditorSession {
         selection nextSelection: TorahInspectorSelection,
         entryMode: TorahInspectorEntryMode
     ) {
+        guard isActiveDocument else { return }
+        cancelInspectorPreparation()
         noteActionEpoch &+= 1
         repository.invalidateRelatedDocuments(for: nextSelection)
         pendingSearchContext = nil
+        guard nextSelection.requiresExactSource, let sourcePrepare else {
+            publishInspector(selection: nextSelection, entryMode: entryMode)
+            return
+        }
+        // A saved exact edition can be the first source opened after launch.
+        // Register the SAME original providers before Kit sees that selection.
+        let originalDocument = documentActionEpoch
+        let originalNoteAction = noteActionEpoch
+        let originalContext = associationContext
+        let originalHost = presentationHost
+        isPreparingInspector = true
+        inspectorPreparationTask = Task { [weak self] in
+            defer {
+                if let self, self.noteActionEpoch == originalNoteAction {
+                    self.inspectorPreparationTask = nil
+                    self.isPreparingInspector = false
+                }
+            }
+            do {
+                try Task.checkCancellation()
+                try await sourcePrepare()
+                try Task.checkCancellation()
+                guard let self, self.isActiveDocument,
+                      self.documentActionEpoch == originalDocument,
+                      self.noteActionEpoch == originalNoteAction,
+                      self.associationContext == originalContext,
+                      self.presentationHost == originalHost else { throw CancellationError() }
+                try self.validate(context: originalContext)
+                self.publishInspector(selection: nextSelection, entryMode: entryMode)
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled, let self, self.isActiveDocument,
+                      self.documentActionEpoch == originalDocument,
+                      self.noteActionEpoch == originalNoteAction,
+                      self.associationContext == originalContext,
+                      self.presentationHost == originalHost else { return }
+                self.message = error.localizedDescription
+            }
+        }
+    }
+
+    private func cancelInspectorPreparation() {
+        inspectorPreparationTask?.cancel()
+        inspectorPreparationTask = nil
+        isPreparingInspector = false
+    }
+
+    private func publishInspector(selection nextSelection: TorahInspectorSelection,
+                                  entryMode: TorahInspectorEntryMode) {
         if isSearchPresented {
             pendingInspectorPresentation = PendingInspectorPresentation(
                 selection: nextSelection,
@@ -639,7 +705,7 @@ public final class TorahEditorSession {
     }
 
     public func openAssociation(_ item: TorahAssociationItem) {
-        guard canOpenAssociation(item) else { return }
+        guard isActiveDocument, canOpenAssociation(item) else { return }
         do {
             presentInspector(
                 selection: try Self.inspectorSelection(for: item),
@@ -651,6 +717,7 @@ public final class TorahEditorSession {
     }
 
     public func openLinkedAssociations(blockId: String) {
+        guard isActiveDocument else { return }
         let context = TorahAssociationContext(
             spaceId: spaceId,
             objectId: objectId,
@@ -680,7 +747,7 @@ public final class TorahEditorSession {
     }
 
     public func canOpenAssociation(_ item: TorahAssociationItem) -> Bool {
-        guard case .ref = item.kind else { return false }
+        guard isActiveDocument, case .ref = item.kind else { return false }
         return !item.canonicalKey.hasPrefix("anytype-note:") && !item.canonicalKey.isEmpty
     }
 
@@ -799,11 +866,29 @@ public final class TorahEditorSession {
     }
 
     public func openReference(_ result: SearchResult) async {
-        guard result.scope == .references else { return }
+        guard isActiveDocument, !Task.isCancelled, result.scope == .references else { return }
+        let originalDocumentEpoch = documentActionEpoch
+        let originalSearchEpoch = searchRequestEpoch
+        let originalInspectorEpoch = noteActionEpoch
+        let originalContext = associationContext
+        let originalHost = presentationHost
+        let isCurrent: @MainActor () -> Bool = { [weak self] in
+            guard let self else { return false }
+            return !Task.isCancelled && self.isActiveDocument
+                && self.documentActionEpoch == originalDocumentEpoch
+                && self.searchRequestEpoch == originalSearchEpoch
+                && self.noteActionEpoch == originalInspectorEpoch
+                && self.associationContext == originalContext
+                && self.presentationHost == originalHost
+        }
         do {
             let nextSelection = try await resolveReference(result)
+            guard isCurrent() else { return }
+            try validate(context: originalContext)
             presentInspector(selection: nextSelection, entryMode: .sourceReader)
+        } catch is CancellationError {
         } catch {
+            guard isCurrent() else { return }
             message = error.localizedDescription
         }
     }

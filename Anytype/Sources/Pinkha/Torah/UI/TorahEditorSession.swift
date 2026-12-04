@@ -60,7 +60,11 @@ extension PinkhaTorahPresentation.TorahEditorSession {
                   sourceRegistry: sources.registry, allowNetwork: true,
                   corpus: .init(availability: { try await sources.corpusAvailability() }),
                   sourceSearchOwnerID: originalAccountID, sourceSearchValidateHost: validateHost,
-                  resolveNoteSource: resolveSource)
+                  sourcePrepare: {
+                      try validateHost()
+                      _ = try await sources.prepare()
+                      try validateHost()
+                  }, resolveNoteSource: resolveSource)
     }
 
     convenience init(spaceId: String, objectId: String, workspace: AnytypeTorahWorkspace,
@@ -70,6 +74,7 @@ extension PinkhaTorahPresentation.TorahEditorSession {
                      corpus: TorahInspectorCorpusCapability? = nil,
                      sourceSearchOwnerID: String? = nil,
                      sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil,
+                     sourcePrepare: (@MainActor @Sendable () async throws -> Void)? = nil,
                      resolveNoteSource: AnytypeTorahNotesService.ResolveSource? = nil) {
         self.init(spaceId: spaceId, objectId: objectId, workspace: workspace,
                   associations: associations,
@@ -77,7 +82,8 @@ extension PinkhaTorahPresentation.TorahEditorSession {
                                                          associations: associations, resolveSource: resolveNoteSource),
                   sourceRegistry: sourceRegistry, allowNetwork: allowNetwork, corpus: corpus,
                   sourceSearchOwnerID: sourceSearchOwnerID,
-                  sourceSearchValidateHost: sourceSearchValidateHost)
+                  sourceSearchValidateHost: sourceSearchValidateHost,
+                  sourcePrepare: sourcePrepare)
         #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         if let lease = try? PinkhaNativeReadLifetime.shared.lease(forOpenedSpaceID: spaceId) {
             let anchors = AnytypeHeartSemanticAnchorService()

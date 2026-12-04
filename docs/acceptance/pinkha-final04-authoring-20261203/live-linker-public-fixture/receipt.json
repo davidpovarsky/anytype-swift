@@ -1,0 +1,61 @@
+{
+  "source": "eb2c0889a2859233533666ee11652b389dceb13a",
+  "observedAt": "2026-12-03T23:53:47.249740+00:00",
+  "purpose": "Live API contract observation using only a fixed public Bible reference. This is not app/native UI acceptance.",
+  "privateDraftSent": false,
+  "postRetries": 0,
+  "fixture": {
+    "text": {
+      "title": "",
+      "body": "See Genesis 1:1."
+    },
+    "lang": "en"
+  },
+  "requestSHA256": "decc9886390b2b00ca16deec5a259f783eba503d0784c8c2c89bcc78ba40bc73",
+  "durationSeconds": 1.085,
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://www.sefaria.org/api/find-refs?with_text=0&debug=0",
+      "status": 202,
+      "bytes": 51,
+      "sha256": "b1279a3ed08225ad88d1cd10e247447b1dffaa3aecd03e8a6cb3a4d62647cbd6",
+      "file": "response-00.bin"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.sefaria.org/api/async/2561a5ca-840b-422d-a1bf-905587d24006",
+      "status": 200,
+      "bytes": 380,
+      "sha256": "34e4ba3c107201661967e982d366f9e983cd61ddeb7be7a1c8cdaf2f1fdb5b04",
+      "file": "response-01.bin"
+    }
+  ],
+  "error": null,
+  "result": {
+    "title": {
+      "results": [],
+      "refData": {}
+    },
+    "body": {
+      "results": [
+        {
+          "startChar": 4,
+          "endChar": 15,
+          "text": "Genesis 1:1",
+          "linkFailed": false,
+          "refs": [
+            "Genesis 1:1"
+          ]
+        }
+      ],
+      "refData": {
+        "Genesis 1:1": {
+          "heRef": "בראשית א׳:א׳",
+          "url": "Genesis.1.1",
+          "primaryCategory": "Tanakh"
+        }
+      }
+    }
+  }
+}
