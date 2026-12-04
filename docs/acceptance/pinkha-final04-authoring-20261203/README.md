@@ -103,3 +103,14 @@ The actual R7 DOCX SHA256 is `ba13d4dc8e21b9f72022e3953e605ef4a671ef178e7265ccc3
 `evidence-r14-r17.tar.gz`: 173,262 bytes; SHA256 `b20ef2d7082a39ec4e856b9f0eb1a1fd9c19ec3e20a88863831214a3e8cc234f`. It includes 27 exact payloads plus `EVIDENCE_MANIFEST-r17.json`, whose SHA256 is `a2c7ee5a6c6f9007a5388b149ead9f4b9ece4b30159ee6300b312ad2518c5937`. Each payload was read back and verified on Mac2 and after transfer to Google.
 
 Whole-app typecheck, original native UI interaction/renderer, actual save/reopen/Undo, offline permissions, synchronization/migration and physical-device gates remain with the original app owner. The focused receipts above do not close Stage 3.
+
+
+## Final incremental source admission — R18–R19
+
+R18 ran only the new link-only source-identity control and its affected captured-source navigation control. Both passed against the original fc4 Core closure. Immutable research source `0411449a183bcde4e2352919566a388b195b6adf` (public `7520551f1dd76573ae38245b81a01474ab8e5f87`, tree `49ff32a913ff6bc0bbd0272b116896360201da56`) retains exact original edition identity without retaining protected excerpt text or provider payload. The previously accepted unrelated controls were not replayed. Source manifest: `7f3726819be9ae20c2d47b50b6dcbbe42c78b9c38566d546431b047c3bf98997`.
+
+R19 admitted the composed native source cohort at immutable `22b259682ac3f1c7e6af8c31cd205332b5f574df`, tree `cfda960ce4a8b4c6549fab241217c00132916b30`. Eleven changed or new Swift files passed `swiftc -frontend -parse` with exit 0 and no diagnostics; fourteen byte-identical files retained their earlier exact-hash syntax receipts, for 25 files total. The source manifest is `bcd21faf60f603d862474786edb96f7169bb60e9ca6362747cb23cb4f73471d7`. The coordinator SHA256 is `14227fb390a85874971731b86a32b923579b91e97d84c9b8fcf1a7faf6e469a1`. This includes the shared native footnote source fence, original projection/navigation consumers, original owner/lifecycle fences, source retention correction and six original-app UI test cases as source. It is syntax-only acceptance: there was no whole-app typecheck, UI test execution or acceptance of the original inline renderer in this run.
+
+`evidence-r18-r19.tar.gz`: 93,330 bytes; SHA256 `89c02684c1ccff8201aa1c3cddeab3ea1f4b3ec68c42d5a5295f660b74ab342e`. It preserves 34 exact payloads plus `EVIDENCE_MANIFEST-r19.json`, manifest SHA256 `a437cf72176e9bd9269d66d0c558d408c12094922cdda62f1e601dbcf451707b`. All payloads were read back and SHA256 verified on Mac2 and after transfer to Google. Original red receipts, actual export files and prior scope boundaries remain intact.
+
+The final original files remain the R7 DOCX and R16 PDFs identified above. Restoring these exact bytes for download does not generate new exports or extend their acceptance. PDFKit's exact continuation copy-order assertion remains FAILED; the native app and physical-device gates remain unclosed by these component and syntax receipts.
