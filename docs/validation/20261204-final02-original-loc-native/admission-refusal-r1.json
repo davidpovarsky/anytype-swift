@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_22402fe59a0c",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796350466.5514135,
+    "started_at": "2026-12-04T02:14:26.617425+00:00",
+    "finished_at": "2026-12-04T02:14:26.748476+00:00",
+    "duration_s": 0.13,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 300,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7ac0008df864453d9a2695615776b4b6/run_native_loc_probe.py\", line 59, in <module>\n    assert not compilers, 'A live compiler appeared before admission: ' + '\\n'.join(compilers)\nAssertionError: A live compiler appeared before admission: 23050 22838    00:17 /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test\n23286 23050    00:00 /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+  }
+}

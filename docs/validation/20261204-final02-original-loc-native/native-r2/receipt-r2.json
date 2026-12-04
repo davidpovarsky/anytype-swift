@@ -1,0 +1,701 @@
+{
+  "status": "EXECUTED_ORIGINAL_LOC_PROBE_ONLY",
+  "compile": {
+    "command": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-j1",
+      "-target",
+      "arm64-apple-ios17.0-simulator",
+      "-sdk",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/ModuleCache",
+      "-I",
+      "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/products",
+      "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe.swift",
+      "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/products/Loc.o",
+      "-framework",
+      "Foundation",
+      "-o",
+      "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "startedAt": 1796350880.134337,
+    "finishedAt": 1796350882.2295182,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 120,
+      "sha256": "9e72522f45b39655cd7d6cc849cdc40fb0d28a186d18cb5918b726f5f80fd944"
+    }
+  },
+  "runs": [
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "spawn",
+        "--standalone",
+        "CBF415CA-4D61-45A2-A369-459399962F94",
+        "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe",
+        "-AppleLanguages",
+        "(he)",
+        "-AppleLocale",
+        "he_IL",
+        "--language",
+        "he"
+      ],
+      "exitCode": 2,
+      "timedOut": false,
+      "startedAt": 1796350882.229794,
+      "finishedAt": 1796350882.756149,
+      "stdout": {
+        "bytes": 8087,
+        "sha256": "44113a7e60d3ed9f5b68f992997554154cf28047da32ad6c6e0772d257c6576c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actualResult": {
+        "argumentLanguages": [
+          "he"
+        ],
+        "currentLocale": "he_IL",
+        "executablePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe",
+        "failedCount": 47,
+        "generatedStringsBlob": "59734004d96d3f55be78513515413aaa108bb608",
+        "localeMatches": true,
+        "mainBundlePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204",
+        "observations": [
+          {
+            "actual": "0 activities",
+            "api": "Loc.Chat.Activity.activities(0)",
+            "expected": "פעילויות: 0"
+          },
+          {
+            "actual": "1 activity",
+            "api": "Loc.Chat.Activity.activities(1)",
+            "expected": "פעילויות: 1"
+          },
+          {
+            "actual": "2 activities",
+            "api": "Loc.Chat.Activity.activities(2)",
+            "expected": "פעילויות: 2"
+          },
+          {
+            "actual": "5 activities",
+            "api": "Loc.Chat.Activity.activities(5)",
+            "expected": "פעילויות: 5"
+          },
+          {
+            "actual": "0 running",
+            "api": "Loc.Chat.Activity.running(0)",
+            "expected": "בביצוע: 0"
+          },
+          {
+            "actual": "1 running",
+            "api": "Loc.Chat.Activity.running(1)",
+            "expected": "בביצוע: 1"
+          },
+          {
+            "actual": "2 running",
+            "api": "Loc.Chat.Activity.running(2)",
+            "expected": "בביצוע: 2"
+          },
+          {
+            "actual": "5 running",
+            "api": "Loc.Chat.Activity.running(5)",
+            "expected": "בביצוע: 5"
+          },
+          {
+            "actual": "0 failed",
+            "api": "Loc.Chat.Activity.failed(0)",
+            "expected": "נכשלו: 0"
+          },
+          {
+            "actual": "1 failed",
+            "api": "Loc.Chat.Activity.failed(1)",
+            "expected": "נכשלו: 1"
+          },
+          {
+            "actual": "2 failed",
+            "api": "Loc.Chat.Activity.failed(2)",
+            "expected": "נכשלו: 2"
+          },
+          {
+            "actual": "5 failed",
+            "api": "Loc.Chat.Activity.failed(5)",
+            "expected": "נכשלו: 5"
+          },
+          {
+            "actual": "0 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(0)",
+            "expected": "הפעלות כלים: 0"
+          },
+          {
+            "actual": "1 tool call",
+            "api": "Loc.Chat.Activity.toolCalls(1)",
+            "expected": "הפעלות כלים: 1"
+          },
+          {
+            "actual": "2 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(2)",
+            "expected": "הפעלות כלים: 2"
+          },
+          {
+            "actual": "5 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(5)",
+            "expected": "הפעלות כלים: 5"
+          },
+          {
+            "actual": "0 others",
+            "api": "Loc.Chat.Activity.Typing.others(0)",
+            "expected": "0 נוספים"
+          },
+          {
+            "actual": "1 other",
+            "api": "Loc.Chat.Activity.Typing.others(1)",
+            "expected": "1 נוסף"
+          },
+          {
+            "actual": "2 others",
+            "api": "Loc.Chat.Activity.Typing.others(2)",
+            "expected": "2 נוספים"
+          },
+          {
+            "actual": "5 others",
+            "api": "Loc.Chat.Activity.Typing.others(5)",
+            "expected": "5 נוספים"
+          },
+          {
+            "actual": "0 selected blocks",
+            "api": "Loc.selectedBlocks(0)",
+            "expected": "0 בלוקים נבחרו"
+          },
+          {
+            "actual": "1 selected block",
+            "api": "Loc.selectedBlocks(1)",
+            "expected": "בלוק 1 נבחר"
+          },
+          {
+            "actual": "2 selected blocks",
+            "api": "Loc.selectedBlocks(2)",
+            "expected": "2 בלוקים נבחרו"
+          },
+          {
+            "actual": "5 selected blocks",
+            "api": "Loc.selectedBlocks(5)",
+            "expected": "5 בלוקים נבחרו"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ is typing",
+            "api": "Loc.Chat.Activity.Typing.one",
+            "expected": "דָּוִד 📖 בהקלדה"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ and ⁨Anna 👩🏽‍💻⁩ are typing",
+            "api": "Loc.Chat.Activity.Typing.several",
+            "expected": "דָּוִד 📖 וגם Anna 👩🏽‍💻 בהקלדה"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ finished",
+            "api": "Loc.Chat.Activity.Announcement.completed",
+            "expected": "הפעילות של דָּוִד 📖 הסתיימה"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩: a tool call failed",
+            "api": "Loc.Chat.Activity.Announcement.failed",
+            "expected": "דָּוִד 📖: הפעלת כלי נכשלה"
+          },
+          {
+            "actual": "Copy as JSON",
+            "api": "Loc.Chat.Activity.copyAsJson",
+            "expected": "העתקה כ־JSON"
+          },
+          {
+            "actual": "Typing",
+            "api": "Loc.Chat.Activity.defaultText",
+            "expected": "בהקלדה"
+          },
+          {
+            "actual": "Show others when I'm typing",
+            "api": "Loc.Chat.Activity.Settings.showTyping",
+            "expected": "להציג לאחרים כשאני בהקלדה"
+          },
+          {
+            "actual": "Show details",
+            "api": "Loc.Chat.Activity.showDetails",
+            "expected": "הצגת פרטים"
+          },
+          {
+            "actual": "Tool call",
+            "api": "Loc.Chat.Activity.toolCall",
+            "expected": "הפעלת כלי"
+          },
+          {
+            "actual": "Completed",
+            "api": "Loc.Chat.Activity.Status.completed",
+            "expected": "הושלמה"
+          },
+          {
+            "actual": "Failed",
+            "api": "Loc.Chat.Activity.Status.failed",
+            "expected": "נכשלה"
+          },
+          {
+            "actual": "No recent updates",
+            "api": "Loc.Chat.Activity.Status.noRecentUpdates",
+            "expected": "אין עדכונים אחרונים"
+          },
+          {
+            "actual": "Running",
+            "api": "Loc.Chat.Activity.Status.running",
+            "expected": "בביצוע"
+          },
+          {
+            "actual": "Bulleted list item",
+            "api": "Loc.BlockText.ContentType.Bulleted.placeholder",
+            "expected": "פריט ברשימת תבליטים"
+          },
+          {
+            "actual": "Checkbox",
+            "api": "Loc.BlockText.ContentType.Checkbox.placeholder",
+            "expected": "תיבת סימון"
+          },
+          {
+            "actual": "Add a description",
+            "api": "Loc.BlockText.ContentType.Description.placeholder",
+            "expected": "הוסף תיאור"
+          },
+          {
+            "actual": "Title",
+            "api": "Loc.BlockText.ContentType.Header.placeholder",
+            "expected": "כותרת"
+          },
+          {
+            "actual": "Heading",
+            "api": "Loc.BlockText.ContentType.Header2.placeholder",
+            "expected": "כותרת משנה"
+          },
+          {
+            "actual": "Subheading",
+            "api": "Loc.BlockText.ContentType.Header3.placeholder",
+            "expected": "כותרת קטנה"
+          },
+          {
+            "actual": "Numbered list item",
+            "api": "Loc.BlockText.ContentType.Numbered.placeholder",
+            "expected": "פריט ברשימה ממוספרת"
+          },
+          {
+            "actual": "Highlighted text",
+            "api": "Loc.BlockText.ContentType.Quote.placeholder",
+            "expected": "טקסט מודגש"
+          },
+          {
+            "actual": "Untitled",
+            "api": "Loc.BlockText.ContentType.Title.placeholder",
+            "expected": "ללא כותרת"
+          },
+          {
+            "actual": "Toggle block",
+            "api": "Loc.BlockText.ContentType.Toggle.placeholder",
+            "expected": "בלוק מתקפל"
+          }
+        ],
+        "operatingSystem": "Version 27.0 (Build 24A434)",
+        "preferredLanguages": [
+          "he"
+        ],
+        "requestedLanguage": "he",
+        "resourceBundleIdentifier": "loc.Loc.resources",
+        "resourceBundlePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/Loc_Loc.bundle",
+        "resourceLocalizations": [
+          "de",
+          "he",
+          "ar",
+          "zh-Hans",
+          "ja",
+          "fa",
+          "en",
+          "uk",
+          "nb",
+          "es",
+          "or",
+          "it",
+          "be",
+          "cs",
+          "ko",
+          "zh-Hant",
+          "tr",
+          "pl",
+          "pt-BR",
+          "vi",
+          "ru",
+          "fr",
+          "fi",
+          "id",
+          "nl",
+          "pt-PT"
+        ],
+        "resourcePreferredLocalizations": [
+          "en"
+        ],
+        "resourceSelectionMatches": false,
+        "scope": "Original compiled Loc API and complete Apple-compiled resources on Simulator Foundation; no mounted App, direction/layout, VoiceOver or UI acceptance",
+        "sourceCommit": "f23b79b1b86c64e491ad318b267c5ca88915cbc6",
+        "workspaceCatalogBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36"
+      }
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "spawn",
+        "--standalone",
+        "CBF415CA-4D61-45A2-A369-459399962F94",
+        "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe",
+        "-AppleLanguages",
+        "(en)",
+        "-AppleLocale",
+        "en_US",
+        "--language",
+        "en"
+      ],
+      "exitCode": 2,
+      "timedOut": false,
+      "startedAt": 1796350882.7564769,
+      "finishedAt": 1796350883.025903,
+      "stdout": {
+        "bytes": 7697,
+        "sha256": "90dbbb58cdbb28fffc0fbc606ea17ace1fefa493484340d8dce1478e399418fc"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actualResult": {
+        "argumentLanguages": [
+          "en"
+        ],
+        "currentLocale": "en_US",
+        "executablePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/NativeLocProbe",
+        "failedCount": 4,
+        "generatedStringsBlob": "59734004d96d3f55be78513515413aaa108bb608",
+        "localeMatches": true,
+        "mainBundlePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204",
+        "observations": [
+          {
+            "actual": "0 activities",
+            "api": "Loc.Chat.Activity.activities(0)",
+            "expected": "0 activities"
+          },
+          {
+            "actual": "1 activity",
+            "api": "Loc.Chat.Activity.activities(1)",
+            "expected": "1 activity"
+          },
+          {
+            "actual": "2 activities",
+            "api": "Loc.Chat.Activity.activities(2)",
+            "expected": "2 activities"
+          },
+          {
+            "actual": "5 activities",
+            "api": "Loc.Chat.Activity.activities(5)",
+            "expected": "5 activities"
+          },
+          {
+            "actual": "0 running",
+            "api": "Loc.Chat.Activity.running(0)",
+            "expected": "0 running"
+          },
+          {
+            "actual": "1 running",
+            "api": "Loc.Chat.Activity.running(1)",
+            "expected": "1 running"
+          },
+          {
+            "actual": "2 running",
+            "api": "Loc.Chat.Activity.running(2)",
+            "expected": "2 running"
+          },
+          {
+            "actual": "5 running",
+            "api": "Loc.Chat.Activity.running(5)",
+            "expected": "5 running"
+          },
+          {
+            "actual": "0 failed",
+            "api": "Loc.Chat.Activity.failed(0)",
+            "expected": "0 failed"
+          },
+          {
+            "actual": "1 failed",
+            "api": "Loc.Chat.Activity.failed(1)",
+            "expected": "1 failed"
+          },
+          {
+            "actual": "2 failed",
+            "api": "Loc.Chat.Activity.failed(2)",
+            "expected": "2 failed"
+          },
+          {
+            "actual": "5 failed",
+            "api": "Loc.Chat.Activity.failed(5)",
+            "expected": "5 failed"
+          },
+          {
+            "actual": "0 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(0)",
+            "expected": "0 tool calls"
+          },
+          {
+            "actual": "1 tool call",
+            "api": "Loc.Chat.Activity.toolCalls(1)",
+            "expected": "1 tool call"
+          },
+          {
+            "actual": "2 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(2)",
+            "expected": "2 tool calls"
+          },
+          {
+            "actual": "5 tool calls",
+            "api": "Loc.Chat.Activity.toolCalls(5)",
+            "expected": "5 tool calls"
+          },
+          {
+            "actual": "0 others",
+            "api": "Loc.Chat.Activity.Typing.others(0)",
+            "expected": "0 others"
+          },
+          {
+            "actual": "1 other",
+            "api": "Loc.Chat.Activity.Typing.others(1)",
+            "expected": "1 other"
+          },
+          {
+            "actual": "2 others",
+            "api": "Loc.Chat.Activity.Typing.others(2)",
+            "expected": "2 others"
+          },
+          {
+            "actual": "5 others",
+            "api": "Loc.Chat.Activity.Typing.others(5)",
+            "expected": "5 others"
+          },
+          {
+            "actual": "0 selected blocks",
+            "api": "Loc.selectedBlocks(0)",
+            "expected": "0 selected blocks"
+          },
+          {
+            "actual": "1 selected block",
+            "api": "Loc.selectedBlocks(1)",
+            "expected": "1 selected block"
+          },
+          {
+            "actual": "2 selected blocks",
+            "api": "Loc.selectedBlocks(2)",
+            "expected": "2 selected blocks"
+          },
+          {
+            "actual": "5 selected blocks",
+            "api": "Loc.selectedBlocks(5)",
+            "expected": "5 selected blocks"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ is typing",
+            "api": "Loc.Chat.Activity.Typing.one",
+            "expected": "דָּוִד 📖 is typing"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ and ⁨Anna 👩🏽‍💻⁩ are typing",
+            "api": "Loc.Chat.Activity.Typing.several",
+            "expected": "דָּוִד 📖 and Anna 👩🏽‍💻 are typing"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩ finished",
+            "api": "Loc.Chat.Activity.Announcement.completed",
+            "expected": "דָּוִד 📖 finished"
+          },
+          {
+            "actual": "⁨דָּוִד 📖⁩: a tool call failed",
+            "api": "Loc.Chat.Activity.Announcement.failed",
+            "expected": "דָּוִד 📖: a tool call failed"
+          },
+          {
+            "actual": "Copy as JSON",
+            "api": "Loc.Chat.Activity.copyAsJson",
+            "expected": "Copy as JSON"
+          },
+          {
+            "actual": "Typing",
+            "api": "Loc.Chat.Activity.defaultText",
+            "expected": "Typing"
+          },
+          {
+            "actual": "Show others when I'm typing",
+            "api": "Loc.Chat.Activity.Settings.showTyping",
+            "expected": "Show others when I'm typing"
+          },
+          {
+            "actual": "Show details",
+            "api": "Loc.Chat.Activity.showDetails",
+            "expected": "Show details"
+          },
+          {
+            "actual": "Tool call",
+            "api": "Loc.Chat.Activity.toolCall",
+            "expected": "Tool call"
+          },
+          {
+            "actual": "Completed",
+            "api": "Loc.Chat.Activity.Status.completed",
+            "expected": "Completed"
+          },
+          {
+            "actual": "Failed",
+            "api": "Loc.Chat.Activity.Status.failed",
+            "expected": "Failed"
+          },
+          {
+            "actual": "No recent updates",
+            "api": "Loc.Chat.Activity.Status.noRecentUpdates",
+            "expected": "No recent updates"
+          },
+          {
+            "actual": "Running",
+            "api": "Loc.Chat.Activity.Status.running",
+            "expected": "Running"
+          },
+          {
+            "actual": "Bulleted list item",
+            "api": "Loc.BlockText.ContentType.Bulleted.placeholder",
+            "expected": "Bulleted list item"
+          },
+          {
+            "actual": "Checkbox",
+            "api": "Loc.BlockText.ContentType.Checkbox.placeholder",
+            "expected": "Checkbox"
+          },
+          {
+            "actual": "Add a description",
+            "api": "Loc.BlockText.ContentType.Description.placeholder",
+            "expected": "Add a description"
+          },
+          {
+            "actual": "Title",
+            "api": "Loc.BlockText.ContentType.Header.placeholder",
+            "expected": "Title"
+          },
+          {
+            "actual": "Heading",
+            "api": "Loc.BlockText.ContentType.Header2.placeholder",
+            "expected": "Heading"
+          },
+          {
+            "actual": "Subheading",
+            "api": "Loc.BlockText.ContentType.Header3.placeholder",
+            "expected": "Subheading"
+          },
+          {
+            "actual": "Numbered list item",
+            "api": "Loc.BlockText.ContentType.Numbered.placeholder",
+            "expected": "Numbered list item"
+          },
+          {
+            "actual": "Highlighted text",
+            "api": "Loc.BlockText.ContentType.Quote.placeholder",
+            "expected": "Highlighted text"
+          },
+          {
+            "actual": "Untitled",
+            "api": "Loc.BlockText.ContentType.Title.placeholder",
+            "expected": "Untitled"
+          },
+          {
+            "actual": "Toggle block",
+            "api": "Loc.BlockText.ContentType.Toggle.placeholder",
+            "expected": "Toggle block"
+          }
+        ],
+        "operatingSystem": "Version 27.0 (Build 24A434)",
+        "preferredLanguages": [
+          "en"
+        ],
+        "requestedLanguage": "en",
+        "resourceBundleIdentifier": "loc.Loc.resources",
+        "resourceBundlePath": "/Users/m1/builds/pinkha-final02-loc-native-1e6cf9e5-20261204/Loc_Loc.bundle",
+        "resourceLocalizations": [
+          "de",
+          "he",
+          "ar",
+          "zh-Hans",
+          "ja",
+          "fa",
+          "en",
+          "uk",
+          "nb",
+          "es",
+          "or",
+          "it",
+          "be",
+          "cs",
+          "ko",
+          "zh-Hant",
+          "tr",
+          "pl",
+          "pt-BR",
+          "vi",
+          "ru",
+          "fr",
+          "fi",
+          "id",
+          "nl",
+          "pt-PT"
+        ],
+        "resourcePreferredLocalizations": [
+          "en"
+        ],
+        "resourceSelectionMatches": true,
+        "scope": "Original compiled Loc API and complete Apple-compiled resources on Simulator Foundation; no mounted App, direction/layout, VoiceOver or UI acceptance",
+        "sourceCommit": "f23b79b1b86c64e491ad318b267c5ca88915cbc6",
+        "workspaceCatalogBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36"
+      }
+    }
+  ],
+  "originalProductsUnchanged": true,
+  "completeCopiedBundleUnchanged": true,
+  "deviceAfter": [
+    {
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/CBF415CA-4D61-45A2-A369-459399962F94/data",
+      "dataPathSize": 1382162432,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/CBF415CA-4D61-45A2-A369-459399962F94",
+      "udid": "CBF415CA-4D61-45A2-A369-459399962F94",
+      "lastUsedAt": "2026-12-03T22:15:15Z",
+      "isAvailable": true,
+      "logPathSize": 233472,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+      "state": "Shutdown",
+      "name": "Pinkha-Final02-Structural-23d3abb4"
+    }
+  ],
+  "deviceWasNotBootedOrErased": true,
+  "probeBinary": {
+    "bytes": 3118240,
+    "sha256": "6b2026f9595f7c78d3c3cd08efad61767fc17d9f0ee9abd8e1bc0262a6172e00"
+  },
+  "generatedStringsBlob": "59734004d96d3f55be78513515413aaa108bb608",
+  "workspaceCatalogBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36",
+  "fullAppUIAcceptance": "NOT_RUN",
+  "mountedVoiceOverAcceptance": "NOT_RUN"
+}
