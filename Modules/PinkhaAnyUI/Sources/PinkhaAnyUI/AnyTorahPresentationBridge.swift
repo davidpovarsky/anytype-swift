@@ -96,7 +96,7 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
         onChange: @escaping @Sendable (AnyTorahAssociationListingObservation) async throws -> Void
     ) async throws {
         try check(spaceId)
-        guard streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }
+        guard await streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }
         let repository = repository, workspace = workspace
         try await session.perform { lease in
             try await repository.observeAssociationListings(objectID: objectId, spaceID: spaceId,
