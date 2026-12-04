@@ -24,6 +24,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var observing = true
     private var outline: PinkhaDocumentOutline?
     private var orderedBlockIDs: [String] = []
+    private var taskBlockIDs: Set<String> = []
+    private var attachmentBlockIDs: Set<String> = []
     private var headingByBlockID: [String: String] = [:]
     private var lastVisibleBlockID: String?
     private var subscriptions = Set<AnyCancellable>()
@@ -80,6 +82,19 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         jump(blockID)
     }
 
+    func rememberFacetScrollAnchor(_ blockID: String?, facet: PinkhaSidebarDocumentFacet) {
+        guard observing, isCurrent(), document.isOpened else { return }
+        let liveIDs: Set<String>
+        switch facet {
+        case .outline: return
+        case .tasks: liveIDs = taskBlockIDs
+        case .attachments: liveIDs = attachmentBlockIDs
+        }
+        var updated = state
+        updated.rememberFacetScrollAnchor(blockID, facet: facet, liveBlockIDs: liveIDs)
+        if updated != state { state = updated }
+    }
+
     func editorDidScroll(firstVisibleBlockID: String) {
         guard observing, isCurrent() else { return }
         lastVisibleBlockID = firstVisibleBlockID
@@ -105,6 +120,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
         nativeChapters = [:]; tasks = []; attachments = []
+        taskBlockIDs = []; attachmentBlockIDs = []
         orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
         error = PinkhaAuthoringStrings.text("המסמך או החלון השתנו", "The document or window changed")
     }
@@ -117,6 +133,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 container: document.infoContainer).orderedBlocks
         } catch {
             rows = []; nativeChapters = [:]; tasks = []; attachments = []
+            taskBlockIDs = []; attachmentBlockIDs = []
             outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
             self.error = PinkhaAuthoringMessages.message(for: error)
             return
@@ -125,6 +142,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         let items = PinkhaNativeSidebarItems(blocks: blocks) { targetID in
             document.targetFileDetails(targetObjectId: targetID)?.name
         }
+        taskBlockIDs = Set(items.tasks.map(\.id))
+        attachmentBlockIDs = Set(items.attachments.map(\.id))
         if tasks != items.tasks { tasks = items.tasks }
         if attachments != items.attachments { attachments = items.attachments }
         let headings = blocks.compactMap { block -> PinkhaDocumentOutline.Heading? in
@@ -158,7 +177,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             headingByBlockID = byBlock
             var reconciled = state
-            reconciled.reconcile(liveHeadingIDs: headingIDs, liveBlockIDs: Set(orderedBlockIDs))
+            reconciled.reconcile(liveHeadingIDs: headingIDs, liveBlockIDs: Set(orderedBlockIDs),
+                liveTaskIDs: taskBlockIDs, liveAttachmentIDs: attachmentBlockIDs)
             if reconciled != state { state = reconciled }
             if let lastVisibleBlockID {
                 let active = byBlock[lastVisibleBlockID]
@@ -314,6 +334,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                         .id(item.id)
                     }
                 }
+                .scrollTargetLayout()
+            }
+            .scrollPosition(id: Binding(
+                get: { model.state.taskScrollAnchorID },
+                set: { model.rememberFacetScrollAnchor($0, facet: .tasks) }
+            ), anchor: .top)
+            .onAppear {
+                if let id = model.state.taskScrollAnchorID { proxy.scrollTo(id, anchor: .top) }
             }
             .pinkhaSidebarRotor(text("משימות המסמך", "Document tasks"), items: items, namespace: rotorNamespace) {
                 proxy.scrollTo($0, anchor: .center)
@@ -362,6 +390,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                         .id(item.id)
                     }
                 }
+                .scrollTargetLayout()
+            }
+            .scrollPosition(id: Binding(
+                get: { model.state.attachmentScrollAnchorID },
+                set: { model.rememberFacetScrollAnchor($0, facet: .attachments) }
+            ), anchor: .top)
+            .onAppear {
+                if let id = model.state.attachmentScrollAnchorID { proxy.scrollTo(id, anchor: .top) }
             }
             .pinkhaSidebarRotor(text("קובצי המסמך", "Document files"), items: items, namespace: rotorNamespace) {
                 proxy.scrollTo($0, anchor: .center)

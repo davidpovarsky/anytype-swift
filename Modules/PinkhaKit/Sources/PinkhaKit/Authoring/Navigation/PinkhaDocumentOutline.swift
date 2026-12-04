@@ -92,20 +92,26 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     public var lastVisitedBlockID: String?
     public var isPresented: Bool
     public var outlineScrollAnchorID: String?
+    public var taskScrollAnchorID: String?
+    public var attachmentScrollAnchorID: String?
 
     public init(page: PinkhaSidebarPage = .document, collapsedHeadingIDs: Set<String> = [],
                 lastVisitedBlockID: String? = nil, isPresented: Bool = false,
-                outlineScrollAnchorID: String? = nil, documentFacet: PinkhaSidebarDocumentFacet = .outline) {
+                outlineScrollAnchorID: String? = nil, documentFacet: PinkhaSidebarDocumentFacet = .outline,
+                taskScrollAnchorID: String? = nil, attachmentScrollAnchorID: String? = nil) {
         self.page = page
         self.documentFacet = documentFacet
         self.collapsedHeadingIDs = collapsedHeadingIDs
         self.lastVisitedBlockID = lastVisitedBlockID
         self.isPresented = isPresented
         self.outlineScrollAnchorID = outlineScrollAnchorID
+        self.taskScrollAnchorID = taskScrollAnchorID
+        self.attachmentScrollAnchorID = attachmentScrollAnchorID
     }
 
     private enum CodingKeys: String, CodingKey {
         case page, documentFacet, collapsedHeadingIDs, lastVisitedBlockID, isPresented, outlineScrollAnchorID
+        case taskScrollAnchorID, attachmentScrollAnchorID
     }
 
     /// Preserve preferences already written by the v1 outline-only surface.
@@ -117,12 +123,34 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
         lastVisitedBlockID = try values.decodeIfPresent(String.self, forKey: .lastVisitedBlockID)
         isPresented = try values.decodeIfPresent(Bool.self, forKey: .isPresented) ?? false
         outlineScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .outlineScrollAnchorID)
+        taskScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .taskScrollAnchorID)
+        attachmentScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .attachmentScrollAnchorID)
     }
 
-    public mutating func reconcile(liveHeadingIDs: Set<String>, liveBlockIDs: Set<String>) {
+    public mutating func reconcile(liveHeadingIDs: Set<String>, liveBlockIDs: Set<String>,
+                                   liveTaskIDs: Set<String> = [], liveAttachmentIDs: Set<String> = []) {
         collapsedHeadingIDs.formIntersection(liveHeadingIDs)
         if let id = lastVisitedBlockID, !liveBlockIDs.contains(id) { lastVisitedBlockID = nil }
         if let id = outlineScrollAnchorID, !liveHeadingIDs.contains(id) { outlineScrollAnchorID = nil }
+        if let id = taskScrollAnchorID, !Self.containsExactID(id, in: liveTaskIDs) { taskScrollAnchorID = nil }
+        if let id = attachmentScrollAnchorID, !Self.containsExactID(id, in: liveAttachmentIDs) { attachmentScrollAnchorID = nil }
+    }
+
+    /// A disappearing lazy scroll view may report nil. Keep its last live anchor;
+    /// reconciliation owns removal when the native block disappears or changes kind.
+    public mutating func rememberFacetScrollAnchor(_ id: String?, facet: PinkhaSidebarDocumentFacet,
+                                                   liveBlockIDs: Set<String>) {
+        guard let id, Self.containsExactID(id, in: liveBlockIDs) else { return }
+        switch facet {
+        case .outline: return
+        case .tasks: taskScrollAnchorID = id
+        case .attachments: attachmentScrollAnchorID = id
+        }
+    }
+
+    private static func containsExactID(_ id: String, in ids: Set<String>) -> Bool {
+        guard let index = ids.firstIndex(of: id) else { return false }
+        return ids[index].utf8.elementsEqual(id.utf8)
     }
 
     /// Length-prefixed components prevent cross-Space/window key collisions.
