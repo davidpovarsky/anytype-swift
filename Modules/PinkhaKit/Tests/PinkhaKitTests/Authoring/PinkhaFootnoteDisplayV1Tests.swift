@@ -52,6 +52,40 @@ final class PinkhaFootnoteDisplayV1Tests: XCTestCase {
         XCTAssertEqual(original.blocks.last?.text.text, "הגוף נשמר")
     }
 
+
+    func testProjectionPreservesDeepBodyTreeWithoutChangingNativeContent() throws {
+        let reference = try anchor()
+        let depth = 4_096
+        let bodies: [PinkhaAuthoringBlock] = try (0..<depth).map { index in
+            .init(id: "note-\(index)",
+                  text: try .init(text: "הערה \(index) — שָׁלוֹם 📖\nש\u{05c1}"),
+                  children: index + 1 < depth ? ["note-\(index + 1)"] : [],
+                  footnoteAnchor: index == 0 ? reference : nil)
+        }
+        let original = snapshot([
+            .init(id: "reference", text: try .init(text: "אב", marks: [
+                .init(anchor: reference, range: NSRange(location: 0, length: 2))
+            ]))
+        ] + bodies)
+        XCTAssertEqual(try original.validated(requireExportable: false).blocks.count, depth + 1)
+        let inputBytes = original.blocks.reduce(0) { $0 + $1.text.text.utf8.count }
+        FileHandle.standardError.write(Data("FOOTNOTE_DEPTH_BEGIN depth=\(depth) blocks=\(original.blocks.count) textUTF8Bytes=\(inputBytes)\n".utf8))
+        let projection = try PinkhaFootnoteProjection(snapshot: original)
+        XCTAssertTrue(projection.issues.isEmpty)
+        XCTAssertEqual(projection.bodyBlockIDs, Set(bodies.map(\.id)))
+        XCTAssertEqual(projection.entries.count, 1)
+        let entry = try XCTUnwrap(projection.entries.first)
+        XCTAssertEqual(entry.number, 1)
+        XCTAssertEqual(entry.anchor, reference)
+        XCTAssertEqual(entry.referenceBlockID, "reference")
+        XCTAssertEqual(entry.referenceUTF16Offset, 2)
+        XCTAssertEqual(entry.bodyBlocks.map(\.id), bodies.map(\.id))
+        XCTAssertEqual(entry.bodyBlocks.map(\.text), bodies.map(\.text))
+        XCTAssertEqual(entry.bodyBlocks.map(\.children), bodies.map(\.children))
+        XCTAssertEqual(original.blocks.dropFirst().map(\.text), bodies.map(\.text))
+        FileHandle.standardError.write(Data("FOOTNOTE_DEPTH_END preservedBodyBlocks=\(entry.bodyBlocks.count)\n".utf8))
+    }
+
     private func anchor() throws -> PinkhaSemanticTextAnchor {
         try .init(spaceID: "space", objectID: "document")
     }
