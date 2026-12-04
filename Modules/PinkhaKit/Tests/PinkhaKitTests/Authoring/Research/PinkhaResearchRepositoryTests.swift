@@ -723,6 +723,71 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertTrue(store.values["doc"]?[key]?.utf8.elementsEqual(before.utf8) == true)
     }
 
+    func testResearchCollectionCancellationBeforeFirstWritePreservesOriginalState() async throws {
+        for cancelledDuringRead in [false, true] {
+            let (store, associations, repository) = try environment()
+            let initial = try await repository.collect(PinkhaCollectedSource(association: source()))
+            let key = PinkhaResearchRepository.basketKey
+            let before = try XCTUnwrap(store.values["doc"]?[key])
+            let writes = store.writeAttempts
+            let upserts = await associations.upsertAttempts
+            let canonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+            let incoming = try PinkhaCollectedSource(association: source("Genesis 1:2"))
+
+            let attempt = Task { @MainActor in
+                if cancelledDuringRead {
+                    store.cancelAfterNextRead = true
+                } else {
+                    withUnsafeCurrentTask { $0?.cancel() }
+                }
+                do {
+                    _ = try await repository.collect(incoming)
+                    XCTFail("Cancelled collection must refuse its first write")
+                    return false
+                } catch is CancellationError {
+                    return true
+                } catch {
+                    XCTFail("Unexpected error: \(error)")
+                    return false
+                }
+            }
+            let cancelled = await attempt.value
+            XCTAssertTrue(cancelled)
+            XCTAssertFalse(Task.isCancelled, "Only the owned attempt is cancelled")
+            let afterUpserts = await associations.upsertAttempts
+            let afterCanonical = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+            XCTAssertEqual(afterUpserts, upserts, "Cancellation must precede canonical upsert")
+            XCTAssertEqual(afterCanonical, canonical, "Do not leave an uncollected relation")
+            XCTAssertEqual(store.writeAttempts, writes, "Do not attempt metadata CAS")
+            XCTAssertTrue(store.values["doc"]?[key]?.utf8.elementsEqual(before.utf8) == true)
+            let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc",
+                store: store, associations: associations)
+            let visible = try await reopened.sources()
+            XCTAssertEqual(visible.map(\.id), [initial.id])
+        }
+    }
+
+    func testResearchCollectionCancelledDuplicateKeepsExistingNoWriteAcknowledgement() async throws {
+        let (store, associations, repository) = try environment()
+        let initial = try await repository.collect(PinkhaCollectedSource(association: source()))
+        let key = PinkhaResearchRepository.basketKey
+        let before = try XCTUnwrap(store.values["doc"]?[key])
+        let writes = store.writeAttempts
+        let upserts = await associations.upsertAttempts
+        let duplicate = try PinkhaCollectedSource(association: source())
+        let attempt = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await repository.collect(duplicate)
+        }
+        let acknowledgement = try await attempt.value
+        XCTAssertEqual(acknowledgement.id, initial.id)
+        XCTAssertFalse(Task.isCancelled)
+        let afterUpserts = await associations.upsertAttempts
+        XCTAssertEqual(afterUpserts, upserts)
+        XCTAssertEqual(store.writeAttempts, writes)
+        XCTAssertTrue(store.values["doc"]?[key]?.utf8.elementsEqual(before.utf8) == true)
+    }
+
 }
 
 @MainActor
@@ -735,10 +800,15 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
     var reads = 0
     var batchReads = 0
     var writeAttempts = 0
+    var cancelAfterNextRead = false
 
     func read(blockID: String, key: String) async throws -> String? {
         reads += 1
         guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
+        if cancelAfterNextRead {
+            cancelAfterNextRead = false
+            withUnsafeCurrentTask { $0?.cancel() }
+        }
         return values[blockID]?[key]
     }
 

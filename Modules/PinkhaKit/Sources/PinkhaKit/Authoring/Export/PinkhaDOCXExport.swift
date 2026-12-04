@@ -158,7 +158,7 @@ public enum PinkhaDOCXExport {
             if styles.contains(.italic) { properties += "<w:i/><w:iCs/>" }
             if styles.contains(.underline) { properties += "<w:u w:val=\"single\"/>" }
             if styles.contains(.strikethrough) { properties += "<w:strike/>" }
-            if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\"/>" }
+            if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\" w:cs=\"Courier New\"/>" }
             if TorahAssociationDisplayFormatter.containsHebrew(text) { properties += "<w:rtl/><w:lang w:bidi=\"he-IL\"/>" }
             let pieces = try text.components(separatedBy: "\n").map { line in
                 try line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(try xml($0))</w:t>" }.joined(separator: "<w:tab/>")
@@ -201,7 +201,7 @@ public enum PinkhaDOCXExport {
         <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
         <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:bCs/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr></w:style>
         <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="360" w:right="360"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>
-        <w:style w:type="paragraph" w:styleId="Code"><w:name w:val="Code"/><w:basedOn w:val="Normal"/><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="21"/></w:rPr></w:style>
+        <w:style w:type="paragraph" w:styleId="Code"><w:name w:val="Code"/><w:basedOn w:val="Normal"/><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>
         <w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="60"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
         <w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>
         """ + (1...6).map { level in

@@ -1070,6 +1070,25 @@ public final class TorahEditorSession {
             persistenceState = .waiting
             let transfer = try await workspace.verifySourceTransfer(transfer)
             try authorize()
+            var metadata = [
+                "snapshotText": transfer.text,
+                "sectionRef": transfer.sectionRef ?? "",
+                "versionTitle": transfer.versionTitle ?? "",
+                "license": transfer.license ?? "",
+                "direction": transfer.direction ?? ""
+            ]
+            if let source = transfer.sourceContext {
+                // The verifier must return the actual quoted address. A section
+                // read cannot be relabelled as a segment or lose its edition.
+                guard source.providerID.utf8.elementsEqual(transfer.providerID.utf8),
+                      source.canonicalRef.utf8.elementsEqual(transfer.canonicalRef.utf8) else {
+                    throw TorahProviderError.staleSource
+                }
+                let identity = try TorahNoteSourceIdentity(source: source)
+                metadata[TorahNoteSourceIdentity.metadataKey] = try identity.encodedMetadata()
+            }
+            // Validate and encode provenance before creating editable text.
+            // The original live verifier, not the stored identity, grants a read.
             let blockId = try await insertionHandler(transfer, targetBlockId)
             let item = TorahAssociationItem(
                 kind: .ref,
@@ -1081,13 +1100,7 @@ public final class TorahEditorSession {
                 labelEn: transfer.canonicalRef,
                 providerPayload: transfer.rawProviderPayload,
                 createdAt: transfer.retrievedAt,
-                customMetadata: [
-                    "snapshotText": transfer.text,
-                    "sectionRef": transfer.sectionRef ?? "",
-                    "versionTitle": transfer.versionTitle ?? "",
-                    "license": transfer.license ?? "",
-                    "direction": transfer.direction ?? ""
-                ]
+                customMetadata: metadata
             )
             do {
                 // The block may already be committed. Revalidate before the

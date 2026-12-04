@@ -72,7 +72,10 @@ public struct PinkhaReferenceCandidate: Identifiable, Hashable, Sendable {
         self.citation = citation; self.canonicalReference = canonicalReference
         self.hebrewReference = hebrewReference; self.utf16Range = utf16Range
         self.isAmbiguous = isAmbiguous
-        self.id = "\(utf16Range.location):\(utf16Range.length):\(canonicalReference)"
+        // UI identity must not merge byte-distinct provider references through
+        // Swift String's canonical equality. The provider reference stays exact.
+        self.id = "\(utf16Range.location):\(utf16Range.length):"
+            + Data(canonicalReference.utf8).base64EncodedString()
     }
 }
 
@@ -218,7 +221,17 @@ public actor PinkhaReferenceRecognitionService {
               let matches = body["results"] as? [[String: Any]], matches.count <= 256 else {
             throw PinkhaRecognitionError.malformedResponse
         }
-        let refData = body["refData"] as? [String: [String: Any]] ?? [:]
+        // Keep the original Foundation keys until they are keyed by bytes:
+        // a Swift String-keyed bridge can collapse distinct provider metadata.
+        var hebrewReferences: [Data: String] = [:]
+        if let refData = body["refData"] as? NSDictionary {
+            for (key, value) in refData {
+                guard let reference = key as? String,
+                      let metadata = value as? [String: Any],
+                      let hebrew = metadata["heRef"] as? String else { continue }
+                hebrewReferences[Data(reference.utf8)] = hebrew
+            }
+        }
         var candidates: [PinkhaReferenceCandidate] = []
         var seen = Set<String>()
         for match in matches {
@@ -229,18 +242,29 @@ public actor PinkhaReferenceRecognitionService {
                   let range = exactRange(text: selectedText, citation: citation, start: start, end: end) else {
                 throw PinkhaRecognitionError.malformedResponse
             }
-            let uniqueRefs = Array(Set(refs.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })).sorted()
+            var referenceBytes = Set<Data>()
+            let uniqueRefs = refs.filter {
+                !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && referenceBytes.insert(Data($0.utf8)).inserted
+            }.sorted(by: referencePrecedes)
             for ref in uniqueRefs {
                 let candidate = PinkhaReferenceCandidate(citation: citation, canonicalReference: ref,
-                    hebrewReference: refData[ref]?["heRef"] as? String,
+                    hebrewReference: hebrewReferences[Data(ref.utf8)],
                     utf16Range: range, isAmbiguous: uniqueRefs.count > 1)
                 if seen.insert(candidate.id).inserted { candidates.append(candidate) }
             }
         }
         return candidates.sorted {
             if $0.utf16Range.location != $1.utf16Range.location { return $0.utf16Range.location < $1.utf16Range.location }
-            return $0.canonicalReference < $1.canonicalReference
+            return referencePrecedes($0.canonicalReference, $1.canonicalReference)
         }
+    }
+
+    /// Preserve the existing display order, with a byte-exact tie break for
+    /// canonically equal provider references so response order cannot pick one.
+    private static func referencePrecedes(_ lhs: String, _ rhs: String) -> Bool {
+        if lhs == rhs { return lhs.utf8.lexicographicallyPrecedes(rhs.utf8) }
+        return lhs < rhs
     }
 
     /// Server offsets originate in Python Unicode; verify the exact returned citation.

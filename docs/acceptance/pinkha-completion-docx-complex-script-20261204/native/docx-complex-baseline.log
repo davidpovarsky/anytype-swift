@@ -1,0 +1,61 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 386]
+[Planning deferred tasks]
+[27 / 72]
+[29 / 56] PinkhaTorahPresentationTests-product
+[30 / 56] ZIPFoundation
+[35 / 103]
+[39 / 103]
+[42 / 103]
+[47 / 103]
+[49 / 103]
+[50 / 103]
+[54 / 103]
+[56 / 103]
+[58 / 103]
+[63 / 103]
+[65 / 103]
+[66 / 103]
+[69 / 103] ZIPFoundation
+[70 / 103] ZIPFoundation
+[77 / 103] ZIPFoundation
+[80 / 103] ZIPFoundation
+[82 / 103] ZIPFoundation
+[83 / 103] PinkhaKitTests-product
+[83 / 101] ZIPFoundation
+[88 / 99] PinkhaKitTests-product
+[91 / 106]
+[92 / 106]
+[95 / 106] PinkhaKitTests-product
+[96 / 109] PinkhaKitTests-product
+[98 / 109] PinkhaKitTests-product
+[103 / 109] PinkhaKitTests-product
+[105 / 109] PinkhaKitTests-product
+Build complete! (8,30 secs)
+Test Suite 'Selected tests' started at 2026-12-04 09:08:10.621.
+Test Suite 'PinkhaTorahPresentationTests.xctest' started at 2026-12-04 09:08:10.622.
+Test Suite 'PinkhaTorahPresentationTests.xctest' passed at 2026-12-04 09:08:10.622.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 09:08:10.622.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-04 09:08:10.684.
+Test Suite 'PinkhaKitTests.xctest' started at 2026-12-04 09:08:10.684.
+Test Suite 'PinkhaNativeDocumentExporterTests' started at 2026-12-04 09:08:10.684.
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXCodeParagraphRetainsComplexScriptFontAndSize]' started.
+/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:187: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXCodeParagraphRetainsComplexScriptFontAndSize] : XCTAssertEqual failed: ("Optional("Arial")") is not equal to ("Optional("Courier New")") - The actual archive must retain the intended font for תָּא שְׁמַע
+/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:188: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXCodeParagraphRetainsComplexScriptFontAndSize] : XCTAssertEqual failed: ("Optional("24")") is not equal to ("Optional("21")") - Code size must not change with the script
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXCodeParagraphRetainsComplexScriptFontAndSize]' failed (0.155 seconds).
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting]' started.
+/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:219: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting] : XCTAssertEqual failed: ("Optional("Arial")") is not equal to ("Optional("Courier New")")
+/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:233: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting] : XCTAssertEqual failed: ("Optional("Arial")") is not equal to ("Optional("Courier New")")
+/Users/m1/builds/pinkha-completion-quote-source-f3d749a0/Tests/PinkhaKitTests/NativeExporter/PinkhaNativeDocumentExporterTests.swift:234: error: -[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting] : XCTAssertEqual failed: ("Optional("24")") is not equal to ("Optional("21")")
+Test Case '-[PinkhaKitTests.PinkhaNativeDocumentExporterTests testNativeDOCXInlineCodeAndRealFootnoteKeepComplexScriptFormatting]' failed (0.011 seconds).
+Test Suite 'PinkhaNativeDocumentExporterTests' failed at 2026-12-04 09:08:10.851.
+	 Executed 2 tests, with 5 failures (0 unexpected) in 0.166 (0.166) seconds
+Test Suite 'PinkhaKitTests.xctest' failed at 2026-12-04 09:08:10.851.
+	 Executed 2 tests, with 5 failures (0 unexpected) in 0.166 (0.166) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 09:08:10.851.
+	 Executed 2 tests, with 5 failures (0 unexpected) in 0.166 (0.167) seconds
+Note: Some test targets reported failures:
+  - PinkhaKitTests (XCTest)
