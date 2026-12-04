@@ -150,6 +150,99 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertEqual(item, original)
     }
 
+
+    func testFormatterUsesActualProviderAddressFixturesAcrossLocalesAndStyles() throws {
+        let cases = [
+            ("PinkhaFormatterSefariaBavliRange20261204", "ברכות ט״ו ע״ב-ט״ז ע״א"),
+            ("PinkhaFormatterSefariaSameDafRange20261204", "ברכות ט״ו"),
+            ("PinkhaFormatterSefariaLineRange20261204", "ברכות ט״ו ע״ב:א׳-ג׳"),
+            ("PinkhaFormatterSefariaGenesisRange20261204", "בראשית א׳:ט״ו-ט״ז"),
+            ("PinkhaFormatterSefariaMishnehTorah20261204", "משנה תורה, הלכות תפילה וברכת כהנים א׳:ו׳")
+        ]
+        for (fixture, expectedHebrew) in cases {
+            let item = try formatterSource(fixture)
+            let before = try JSONEncoder().encode(item)
+            for localeID in ["he-IL", "iw_IL", "en-US"] {
+                for style in TorahReferenceFormatStyle.allCases {
+                    let expected = style == .canonical || localeID == "en-US" ? item.canonicalKey : expectedHebrew
+                    XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: .init(identifier: localeID), style: style),
+                                   expected, "\(fixture) / \(localeID) / \(style)")
+                }
+            }
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            XCTAssertEqual(try encoder.encode(item), try encoder.encode(try JSONDecoder().decode(TorahAssociationItem.self, from: before)),
+                           "Formatting must not rewrite canonical identity, provider labels or the original payload.")
+        }
+    }
+
+    func testFormatterKeepsUnverifiedMetadataAndUserOverridesUnchanged() throws {
+        let item = try formatterSource("PinkhaFormatterSefariaBavliRange20261204")
+        let locale = Locale(identifier: "he-IL")
+        var foreign = item
+        foreign.providerID = "another-provider"
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: foreign, locale: locale), item.labelHe)
+        var missing = item
+        missing.providerPayload = nil
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: missing, locale: locale), item.labelHe)
+        missing.labelHe = ""
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: missing, locale: locale), item.canonicalKey)
+
+        let original = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(try XCTUnwrap(item.providerPayload).utf8)) as? [String: Any])
+        let mismatches: [(String, Any)] = [
+            ("is_ref", false), ("normalized", "Berakhot 15a-16a"),
+            ("hebrew", "שם אחר ט״ו ב-ט״ז א"), ("address_types", ["Integer", "Integer"]),
+            ("start_labels", ["14b"]), ("start_indexes", [29]),
+            ("end_labels", ["15b"]), ("end_indexes", [30])
+        ]
+        for (key, value) in mismatches {
+            var payload = original
+            payload[key] = value
+            var mismatched = item
+            mismatched.providerPayload = String(decoding: try JSONSerialization.data(withJSONObject: payload), as: UTF8.self)
+            XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: mismatched, locale: locale), item.labelHe, key)
+        }
+
+        var custom = item
+        custom.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "שם מותאם"]
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: custom, locale: locale), "שם מותאם")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: custom, locale: locale, style: .qualified, customLabel: "כותרת נבחרת"), "כותרת נבחרת")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: custom, locale: locale, style: .canonical), item.canonicalKey)
+        custom.customMetadata = ["qualifiedLabelHe": "תווית ספק מוסמכת"]
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: custom, locale: locale, style: .qualified), "תווית ספק מוסמכת")
+    }
+
+    func testFormatterActualDOCXPartsRetainProviderIdentityAndFormattedRange() throws {
+        let item = try formatterSource("PinkhaFormatterSefariaBavliRange20261204")
+        let value = snapshot([try .init(id: "verified-source", text: .init(text: "עיון במקור"), citations: [item])])
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        let document = try XCTUnwrap(parts["word/document.xml"])
+        XCTAssertTrue(XMLParser(data: document).parse())
+        XCTAssertTrue(String(decoding: document, as: UTF8.self).contains("ברכות ט״ו ע״ב-ט״ז ע״א"))
+        let attribution = String(decoding: try XCTUnwrap(parts["customXml/item1.xml"]), as: UTF8.self)
+        XCTAssertTrue(attribution.contains("canonicalKey=\"Berakhot 15b-16a\""))
+        XCTAssertEqual(value.blocks[0].citations[0].providerPayload, item.providerPayload)
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root).appendingPathComponent("formatter-docx-parts")
+            for (path, data) in parts {
+                let file = directory.appendingPathComponent(path)
+                try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try data.write(to: file)
+            }
+        }
+    }
+
+    private func formatterSource(_ name: String) throws -> TorahAssociationItem {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: name, withExtension: "json"))
+        let bytes = try Data(contentsOf: url)
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        let canonical = try XCTUnwrap(payload["normalized"] as? String)
+        return .init(id: name, kind: .ref, role: .sourceQuote, providerID: "sefaria",
+                     externalID: canonical, canonicalKey: canonical,
+                     labelHe: try XCTUnwrap(payload["hebrew"] as? String), labelEn: canonical,
+                     providerPayload: String(decoding: bytes, as: UTF8.self))
+    }
+
     func testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection() throws {
         let value = snapshot(try [.init(id: "left-hebrew", text: .init(text: "עברית"), direction: .rightToLeft, alignment: .left)])
         let parts = try PinkhaDOCXExport.parts(for: value)
