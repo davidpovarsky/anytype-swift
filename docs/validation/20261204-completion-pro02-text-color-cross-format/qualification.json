@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "status": "FAILED_PDFKIT_ATTRIBUTED_FOREGROUND",
+  "task": "1221187202615869",
+  "sourceCommit": "d20bc8a39af8fa49bb055c1f5545ab23614345cc",
+  "fixture": {
+    "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTextColorCrossFormatTests.swift",
+    "sha256": "e9afb27ea0d2bf76f8054cb7780cce0a86d31b31a02832948fa6abe37bacdad4",
+    "bytes": 27205,
+    "testMethods": 1,
+    "modifiedForQualification": false
+  },
+  "nativeGraph": {
+    "scope": "Exact retained original component graph, including original native exporter and ZIPFoundation; not whole current package or full App",
+    "inputCount": 95,
+    "manifestSHA256": "56c92077bfc1135cbf01666934c35c49cfa691ddf1c065de7e8c90ada822a3f8",
+    "allInputsStable": true,
+    "packageSHA256": "3f0ffeba05befa12c6f9f9869c416d065a83f0ea7068f63ef3c128e46376092f",
+    "nativeExporterSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "DOCXSHA256": "9bf0d3b43b5d2dd20abb4e7e5e6e75e116827ae6fc4e3bf377cc8c74e222f886",
+    "PDFSHA256": "f7fd2c4313a6dbcb750cef490e506f79d58883d4a49eca1967008d0b3cd8f5c5"
+  },
+  "runs": [
+    {
+      "phase": "r1",
+      "finishedUTC": "2026-12-04T22:53:06.848886Z",
+      "status": "NOT_RUN_INCONCLUSIVE_OBSERVATION",
+      "testMethods": 0,
+      "reason": "Successful exact Swift version output pair was refused by the harness because the driver banner was on stderr",
+      "runnerSHA256": "bf6d5657e48d18bfed82557369874f9f56eef47fb900d52ff8cd04669ca8524c",
+      "resultSHA256": "40fa029d75c16d81eb6a24fab08df73b6b5f7c748af5ca7c4ed796fe4c11b59b"
+    },
+    {
+      "phase": "r2",
+      "finishedUTC": "2026-12-04T23:07:48.480205Z",
+      "status": "NATIVE_FAILED",
+      "testMethods": 1,
+      "assertionFailures": 63,
+      "unexpected": 0,
+      "runnerSHA256": "c83725a3f471993fa401af730fc4fba3ac2fd81a4b7aca4c71511face745fef1",
+      "resultSHA256": "0cb07d56902aeeba916e1297e70f5c182949c73c7288b79ade6f23e4ae0cd7d0",
+      "rawLogSHA256": "5fe06fabfa3d8c2a1917ca3e3a01f24ce31875eae5bf13c0ee8faa0eb8e978d7"
+    }
+  ],
+  "failureGroups": [
+    {
+      "label": "English",
+      "RGBChannelAssertionFailures": 18
+    },
+    {
+      "label": "CELLLINK",
+      "RGBChannelAssertionFailures": 14
+    },
+    {
+      "label": "תּוֹרָה",
+      "RGBChannelAssertionFailures": 14
+    },
+    {
+      "label": "Return 1 is the default synthetic note label",
+      "RGBChannelAssertionFailures": 3
+    },
+    {
+      "label": "Original external source link",
+      "RGBChannelAssertionFailures": 14
+    }
+  ],
+  "otherExecutedChecks": "No other recorded assertion class or unexpected throw. Other executed guards emitted no failure in this one failed case; this is not separate full-product acceptance.",
+  "artifacts": {
+    "count": 14,
+    "PDFSHA256": "998a49df3260d40d3d1066f753752a298375bd2d081b716e63d6cbda52b27ea6",
+    "DOCXSHA256": "f30fcb992d905bdcc8a70cc062a6dbb25f8da729d5c6fe3b5a15f7d92352289e",
+    "PDFKitUnitColorsSHA256": "e21043c545dd306c574ae4296313b6f9d01f16f4ca744c5e02289d04aaf66d74"
+  },
+  "paintObservation": {
+    "scope": "Existing installed osascript with native PDFPage/CoreGraphics/AppKit APIs, same saved PDF, no regeneration or Swift/clang",
+    "finishedUTC": "2026-12-04T23:16:30.983511Z",
+    "status": "EXPECTED_PAINT_OBSERVED_IN_MEASURED_REGIONS",
+    "originalReaderSHA256": "842138122e2f4da56cce1b961e0ed0d57c36339b3aec1587191e39d560cc64c0",
+    "readerSHA256": "8bb3a8a9af7c77def5ac64de527a0f0fa1ebe14b229d58f9344767de7ab00d94",
+    "receiptSHA256": "ece5f0b37d2093819960049b9379a6278e47475a1fd30f2cf56f65665fe600dd",
+    "pngSHA256": "2eaaf4dcad022e1b36d11cb8faf5f85e56d84508df19de212fa2124315967e50",
+    "scale": 4,
+    "nearColorToleranceExclusive": 12,
+    "regions": [
+      {
+        "text": "English",
+        "nearGreen": 1769,
+        "nearBlue": 0
+      },
+      {
+        "text": "CELLLINK",
+        "nearRed": 2991,
+        "nearGreen": 0
+      },
+      {
+        "text": "תּוֹרָה",
+        "nearGreen": 918,
+        "nearRed": 0
+      },
+      {
+        "text": "Return1",
+        "ink": 162,
+        "neutral": 162,
+        "nearBlack": 98,
+        "chromatic": 0
+      }
+    ],
+    "qualification": "Region diagnostic only; neutral table background is included in neutral counts. No internal cause, full-page/per-glyph fidelity or attributed-copy PASS inferred."
+  },
+  "privateEvidence": {
+    "rawPacketSHA256": "5bb563eb51766a7569079d31b0129796b4add96318beb48dfe79f928f0a5e6ca",
+    "rawRegularMembers": 208,
+    "rawManifestSHA256": "045f23cfdd91fec82916f7094f45e8c3bf0dad4311071a4e453717036d0be8de",
+    "paintPacketSHA256": "023bf742c0d5916ea257c32fc2bbc0f861b206fdbbe2a59c898e48a87f3bfa98",
+    "paintRegularMembers": 11,
+    "paintManifestSHA256": "710727bf9dd60d5bc19dd686b0a6ee4d88bfffeca682653d6823e8473361a22d",
+    "contentsPublic": false,
+    "allMembersReadBack": true
+  },
+  "originalProductEdits": 0,
+  "fixtureAssertionChanges": 0,
+  "existingPDFAttributionGate": "FAILED; no waiver",
+  "fullAppTypecheck": "NOT_RUN",
+  "mountedNativeCapture": "NOT_RUN",
+  "UIKitPalette": "NOT_RUN",
+  "deviceAndWordAcceptance": "NOT_RUN",
+  "mixedScriptCopy": "OPEN_SEPARATE_GATE",
+  "authority": "Root owns native scheduling and intake; no further run or renderer change authorized by this record"
+}
