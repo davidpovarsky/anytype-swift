@@ -798,8 +798,11 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         let bodyText = "הפניהמקורית נשארת בתוך הפסקה המקורית."
         let marked = try PinkhaSemanticText(text: bodyText)
             .capturing(a, range: (bodyText as NSString).range(of: "הפניהמקורית")).after
+        // Keep the same 200 source units in complete native paragraphs.
+        // The original bounded typesetter rejects one oversized niqqud paragraph.
+        let noteParagraph = String(repeating: "תוכן הערה מקורי ממשיך בשורות ארוכות עם עברית מנוקדת בְּרָכָה. ", count: 50)
         let longNote = "תחילתהערהמקוננת " +
-            String(repeating: "תוכן הערה מקורי ממשיך בשורות ארוכות עם עברית מנוקדת בְּרָכָה. ", count: 200) +
+            Array(repeating: noteParagraph, count: 4).joined(separator: "\n") +
             "סיוםהערהמקוננת"
         let blocks: [PinkhaAuthoringBlock] = [
             .init(id: "body", text: marked, direction: .rightToLeft, indentationLevel: 1, indentationPoints: 20),
