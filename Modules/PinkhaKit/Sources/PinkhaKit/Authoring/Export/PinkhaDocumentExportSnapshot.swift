@@ -57,6 +57,7 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
                 throw PinkhaSemanticTextAnchorError.wrongDocument
             }
         }
+        try PinkhaAuthoringTable.validate(in: blocks)
         if requireExportable, !exportRestrictions.isEmpty {
             throw PinkhaDocumentExportError.unsupportedBlock(exportRestrictions.joined(separator: "; "))
         }
@@ -142,17 +143,21 @@ public struct PinkhaAuthoringBlock: Sendable {
     public let indentationPoints: Double
     public let footnoteAnchor: PinkhaSemanticTextAnchor?
     public let citations: [TorahAssociationItem]
+    /// Original ordered table cells; nil for every existing ordinary block.
+    public let table: PinkhaAuthoringTable?
 
     public init(id: String, text: PinkhaSemanticText, style: PinkhaAuthoringBlockStyle = .paragraph,
                 inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
                 direction: PinkhaAuthoringDirection = .automatic,
                 alignment: PinkhaAuthoringAlignment = .automatic,
                 indentationLevel: Int = 0, indentationPoints: Double = 0,
-                footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = []) {
+                footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = [],
+                table: PinkhaAuthoringTable? = nil) {
         self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
         self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
         self.indentationLevel = indentationLevel; self.indentationPoints = indentationPoints
         self.citations = citations
+        self.table = table
     }
 
     /// Both original exporters call this after snapshot validation. A footnote
