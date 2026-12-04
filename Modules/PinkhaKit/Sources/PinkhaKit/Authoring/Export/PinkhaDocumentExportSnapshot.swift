@@ -34,7 +34,9 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
         }
         let ids = Set(blocks.map(\.id))
         for block in blocks {
-            guard !block.id.isEmpty, block.children.allSatisfy(ids.contains) else {
+            guard !block.id.isEmpty, block.children.allSatisfy(ids.contains),
+                  block.indentationLevel >= 0, block.indentationPoints >= 0,
+                  block.indentationPoints.isFinite else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
             for span in block.inlineStyles {
@@ -130,6 +132,10 @@ public struct PinkhaAuthoringBlock: Sendable {
     public let children: [String]
     public let direction: PinkhaAuthoringDirection
     public let alignment: PinkhaAuthoringAlignment
+    /// Original native content ancestors and their actual leading inset.
+    /// Quote ancestors have different padding from ordinary ancestors.
+    public let indentationLevel: Int
+    public let indentationPoints: Double
     public let footnoteAnchor: PinkhaSemanticTextAnchor?
     public let citations: [TorahAssociationItem]
 
@@ -137,9 +143,20 @@ public struct PinkhaAuthoringBlock: Sendable {
                 inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
                 direction: PinkhaAuthoringDirection = .automatic,
                 alignment: PinkhaAuthoringAlignment = .automatic,
+                indentationLevel: Int = 0, indentationPoints: Double = 0,
                 footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = []) {
         self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
         self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
+        self.indentationLevel = indentationLevel; self.indentationPoints = indentationPoints
         self.citations = citations
+    }
+
+    /// Both original exporters call this after snapshot validation. A footnote
+    /// starts a new layout context; native meta-parent resets can put a child
+    /// shallower than the note root, so the relative inset has a zero floor.
+    func exportIndentation(relativeTo root: Self? = nil) -> (level: Int, points: Double) {
+        guard let root else { return (indentationLevel, indentationPoints) }
+        return (max(0, indentationLevel - root.indentationLevel),
+                max(0, indentationPoints - root.indentationPoints))
     }
 }

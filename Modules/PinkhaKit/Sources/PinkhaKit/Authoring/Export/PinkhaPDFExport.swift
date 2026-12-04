@@ -97,6 +97,17 @@ public enum PinkhaPDFExport {
             return setter
         }
 
+        private func paragraphBox(_ index: Int, in box: CGRect) throws -> CGRect {
+            let offset = ranges[index].location
+            let inset = (text.attribute(indentationKey, at: offset, effectiveRange: nil) as? NSNumber)?.doubleValue ?? 0
+            guard inset.isFinite, inset >= 0, inset < Double(box.width) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native indentation leaves no text width in the PDF page.")
+            }
+            let rtl = text.attribute(rightToLeftKey, at: offset, effectiveRange: nil) as? Bool == true
+            return CGRect(x: box.minX + (rtl ? 0 : CGFloat(inset)), y: box.minY,
+                          width: box.width - CGFloat(inset), height: box.height)
+        }
+
         private func keepsWithNext(_ index: Int) -> Bool {
             text.attribute(keepWithNextKey, at: ranges[index].location, effectiveRange: nil) as? Bool == true
         }
@@ -109,7 +120,8 @@ public enum PinkhaPDFExport {
             while index < ranges.count {
                 try Task.checkCancellation()
                 guard top < box.maxY else { return false }
-                let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                let remaining = try paragraphBox(index, in:
+                    CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top))
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY,
                                   width: remaining.width, height: remaining.height)
                 let setter = try setter(index)
@@ -159,11 +171,12 @@ public enum PinkhaPDFExport {
                 let range = ranges[index]
                 let paragraph = text.attributedSubstring(from: range)
                 let setter = try setter(index)
-                let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                let available = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                let remaining = try paragraphBox(index, in: available)
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
                 let localStart = cursor - range.location
                 if localStart == 0, !frames.isEmpty, keepsWithNext(index) {
-                    let fitsCurrent = try keepGroupFits(from: index, in: remaining)
+                    let fitsCurrent = try keepGroupFits(from: index, in: available)
                     if !fitsCurrent, try keepGroupFits(from: index, in: box) {
                         // Defer only from a nonempty page, and only when the
                         // complete group fits on a fresh page. Oversized groups
@@ -188,8 +201,9 @@ public enum PinkhaPDFExport {
             var height: CGFloat = 0
             for index in ranges.indices {
                 try Task.checkCancellation()
+                let box = try paragraphBox(index, in: CGRect(x: 0, y: 0, width: width, height: 1))
                 let size = CTFramesetterSuggestFrameSizeWithConstraints(try setter(index), CFRange(location: 0, length: 0), nil,
-                    CGSize(width: width, height: .greatestFiniteMagnitude), nil)
+                    CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
                 guard size.height.isFinite else { throw PinkhaDocumentExportError.exportFailed }
                 height += ceil(size.height + paragraphSpacing)
             }
@@ -244,7 +258,8 @@ public enum PinkhaPDFExport {
             guard body.length > 0 else { throw PinkhaDocumentExportError.emptyDocument }
             for entry in projection.entries {
                 try Task.checkCancellation()
-                let first = attributed(entry.bodyBlocks[0], footnote: true)
+                let root = entry.bodyBlocks[0]
+                let first = attributed(root, footnote: true, relativeTo: root)
                 var attributes = first.attributes(at: 0, effectiveRange: nil)
                 // The note number navigates to its reference. It must not
                 // inherit an external URL from the first source word.
@@ -254,7 +269,7 @@ public enum PinkhaPDFExport {
                     destinationKey: "pinkha-footnote-\(entry.number)",
                     targetKey: "pinkha-footnote-reference-\(entry.number)"
                 ], range: NSRange(location: 0, length: String(entry.number).utf16.count))
-                for block in entry.bodyBlocks { text.append(attributed(block, footnote: true)) }
+                for block in entry.bodyBlocks { text.append(attributed(block, footnote: true, relativeTo: root)) }
                 notes[entry.number] = text
             }
             let output = NSMutableData()
@@ -337,7 +352,8 @@ public enum PinkhaPDFExport {
             return output
         }
 
-        func attributed(_ block: PinkhaAuthoringBlock, footnote: Bool) -> NSMutableAttributedString {
+        func attributed(_ block: PinkhaAuthoringBlock, footnote: Bool,
+                        relativeTo root: PinkhaAuthoringBlock? = nil) -> NSMutableAttributedString {
             let size: CGFloat
             switch block.style {
             case .title: size = 23
@@ -378,6 +394,10 @@ public enum PinkhaPDFExport {
                 text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
             }
             text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
+            text.addAttributes([
+                indentationKey: block.exportIndentation(relativeTo: root).points,
+                rightToLeftKey: rtl
+            ], range: NSRange(location: 0, length: text.length))
             switch block.style {
             case .title, .heading:
                 text.addAttribute(keepWithNextKey, value: true, range: NSRange(location: 0, length: text.length))
@@ -531,6 +551,8 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let indentationKey = NSAttributedString.Key("PinkhaPDFIndentation")
+    private static let rightToLeftKey = NSAttributedString.Key("PinkhaPDFRightToLeft")
     private static let keepWithNextKey = NSAttributedString.Key("PinkhaPDFKeepWithNext")
     private static let destinationKey = NSAttributedString.Key("PinkhaPDFDestination")
     private static let targetKey = NSAttributedString.Key("PinkhaPDFTarget")

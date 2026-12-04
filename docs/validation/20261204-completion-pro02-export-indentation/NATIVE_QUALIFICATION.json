@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_NATIVE_QUALIFICATION",
+  "sourceBase": "1952da1373d15b33006c2b55eef3cc1a3eb10e75",
+  "initialSourceCheckpoint": "09c8728f5da3ce08ffcb4c0d488fdad3a9010390",
+  "evidenceScope": "Three retained Core passes and two newly qualified PDF passes. There was no combined five-method green run.",
+  "pairedDOCXSHA256": "a9252263a03cb3921f35e6916796282d0532e8251b25307cede825af5428b9cb",
+  "sourceFiles": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 6844,
+      "sha256": "8d1e75b05817a5776046c49d757056d08b50e4c59b8d6fe6a1c2138c217c6449"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "bytes": 27720,
+      "sha256": "0c8506b4c1a2fe29b417b287f1fe274ab1ce79fd17bf65fd41feb22e7f34491a"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "bytes": 34656,
+      "sha256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "bytes": 66232,
+      "sha256": "18d3a50babf00853eeeb9c229379b4e604d215156a64fbcc8435664ce633a761"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaExportIndentationTests.swift",
+      "bytes": 3060,
+      "sha256": "ad0b5f6b15229d5c6a65e232a7d15102ae561343c3a9327a17b8dc83ecc52ce9"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/Authoring/PinkhaNativeIndentationExportTests.swift",
+      "bytes": 5003,
+      "sha256": "88d734f23478b7a9c128de00f7377e6451f3ea0d8ca6c40777c31d7388e70d0f"
+    }
+  ],
+  "coreQualification": {
+    "retainedRound": "r0-original-pdf-baseline",
+    "passed": 3,
+    "failures": 0,
+    "sourceSHA256": "ad0b5f6b15229d5c6a65e232a7d15102ae561343c3a9327a17b8dc83ecc52ce9",
+    "methods": [
+      "testDefaultsKeepOriginalFlatSnapshotsSourceCompatible",
+      "testFootnoteRootNormalizesOnlyItsOriginalLayoutContext",
+      "testInvalidNativeIndentationIsRejectedAtExistingSnapshotBoundary"
+    ]
+  },
+  "pdfQualification": {
+    "baselineRound": "r1-paragraph-fixture-baseline",
+    "baselinePDFAssertions": 21,
+    "baselineUnexpected": 0,
+    "candidateRound": "r2-paragraph-fixture-candidate",
+    "passed": 2,
+    "failures": 0,
+    "testSHA256": "18d3a50babf00853eeeb9c229379b4e604d215156a64fbcc8435664ce633a761",
+    "baselinePDFSHA256": "3d63b411328cc1c55883252c82f05ac730d5e90ed4a5d5093d610bd1312cd5f1",
+    "candidatePDFSHA256": "7d1adfe605d5438031347afaa10f9e6be669a1cd7c36a68d6bcf59480f0a3f08",
+    "onlyInputChangedBetweenCorrectedRounds": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "methods": [
+      "testPDFNativeIndentationKeepsOriginalHierarchyInBothDirections",
+      "testPDFNativeIndentationNormalizesLongFootnoteSubtreesAndRejectsUnusableWidth"
+    ],
+    "cases": {
+      "body": [
+        "LTR modern",
+        "LTR legacy",
+        "RTL modern",
+        "RTL legacy"
+      ],
+      "bodyPages": 1,
+      "originalLeadingOffsets": [
+        0,
+        20,
+        40,
+        0
+      ],
+      "quoteAncestorPoints": 48,
+      "checkboxAncestorPoints": 20,
+      "notes": [
+        "modern",
+        "legacy"
+      ],
+      "notePages": 3,
+      "relativeNoteOffsets": [
+        0,
+        20,
+        40,
+        0
+      ],
+      "reciprocalNoteLinks": 2,
+      "tooWideIndentationExplicitlyRefused": true
+    }
+  },
+  "fixtureHistory": {
+    "initialSHA256": "cfed2261d4dfc41d60664da8ee109c154147cd449ffc93138c45824338c90cb9",
+    "initialPDFAssertions": 17,
+    "initialPDFUnexpected": 1,
+    "successorSHA256": "18d3a50babf00853eeeb9c229379b4e604d215156a64fbcc8435664ce633a761",
+    "change": "Keep the same 200 source units in four complete source paragraphs of 50 units each. Preserve the original valid single-paragraph refusal separately.",
+    "coreMethodsAlsoExecutedInCorrectedBaseline": true,
+    "coreMethodsSelectedInFinalCandidate": false
+  },
+  "originalLongParagraphBoundary": {
+    "originalSourceTextUTF16": 12430,
+    "originalSourceTextUnicodeScalars": 12430,
+    "originalTypesetterParagraphIncludingTerminatorUTF16": 12431,
+    "sourceUnits": 200,
+    "revisedSourceUnits": 200,
+    "revisedParagraphTextUTF16": [
+      3116,
+      3100,
+      3100,
+      3114
+    ],
+    "literalError": "unsupportedBlock(\"CoreText could not safely lay out the complete native paragraph at UTF-16 offset 12.\")",
+    "status": "OPEN production long-paragraph boundary; intended indentation acceptance uses four complete original paragraphs",
+    "initialTestSHA256": "cfed2261d4dfc41d60664da8ee109c154147cd449ffc93138c45824338c90cb9",
+    "asanaTask": "1221175029626881",
+    "guardSourcePath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "guardLineAtBaseline": 93,
+    "api": "CTTypesetterCreateWithAttributedStringAndOptions(paragraph, nil)",
+    "workLimitStillEnabled": true,
+    "bidiContextStillComplete": true
+  },
+  "appQualification": {
+    "grammarExit": 0,
+    "appFixtureMethods": 2,
+    "appFixtureExecution": "NOT_RUN",
+    "fullAppBuild": "NOT_RUN",
+    "scope": "Syntax only for the exact native mapper and App test source; no type-check or device claim."
+  },
+  "custody": {
+    "compactSourceReceiptPacket": {
+      "sha256": "72f86ffce26b8e0ae51dab2cfed180d30d29927b7234c84ca1dce9dd4a720ed3",
+      "bytes": 198749,
+      "regularMembers": 59,
+      "readBackHosts": 2,
+      "canonicalSourcePostimagesMatched": 6,
+      "gcpReceiptSHA256": "c506af9038dc94329e2f9f04a274c03cd01ab722f88448bc6b64c6a15de5298e"
+    },
+    "fullClosedNativePacket": {
+      "sha256": "2a2c20655b61573214cd2b9a954b1bd75915b96003aa01e69e475925ef122d97",
+      "bytes": 1462690,
+      "regularMembers": 157,
+      "fullComponentInputs": 89,
+      "nativePDFArtifacts": 16,
+      "fullSecondHostTransfer": "PENDING",
+      "encryptedArchive": "PENDING"
+    },
+    "nativeProofSHA256": "f961ee3411722c3e69d3cdb95e3f28afca0c72943454700548d3f2ec9401f386"
+  },
+  "retainedOpenGates": [
+    "Valid 12,430-unit single source paragraph is refused by original CoreText guard",
+    "Mixed Hebrew/Latin/numeric PDFKit continuation copying",
+    "Heading bookmark navigation",
+    "Original App fixture execution and mounted iPhone/iPad acceptance",
+    "Full SDK/App acceptance and release",
+    "Coordinated intake with the separately owned DOCX change"
+  ],
+  "recordedAtUTC": "2026-12-04T16:47:24.965764+00:00",
+  "nativeRuns": {
+    "r0-original-pdf-baseline": {
+      "startUTC": "2026-12-04T16:26:10.009802+00:00",
+      "endUTC": "2026-12-04T16:27:31.344862+00:00",
+      "exit": 1,
+      "timedOut": false,
+      "inputCount": 89,
+      "inputsStable": true,
+      "logSHA256": "6091ea41bf42fe4f4ddc2d887505e65d6bcf0d512acb8710a378de8509c2f755",
+      "beforeManifestSHA256": "b9a50584460d0c32c7dabd8d16487fb622baed658d09cbf1e60ec7e3e2cffead",
+      "afterManifestSHA256": "b9a50584460d0c32c7dabd8d16487fb622baed658d09cbf1e60ec7e3e2cffead",
+      "filter": "PinkhaExportIndentationTests|PinkhaAuthoringExportTests/testPDFNativeIndentation"
+    },
+    "r1-paragraph-fixture-baseline": {
+      "startUTC": "2026-12-04T16:31:40.333455+00:00",
+      "endUTC": "2026-12-04T16:31:46.084024+00:00",
+      "exit": 1,
+      "timedOut": false,
+      "inputCount": 89,
+      "inputsStable": true,
+      "logSHA256": "a9a6d46b6bbea358c0b3c2876aaad6857e7cbb812e25ab71733be574c6adb9dd",
+      "beforeManifestSHA256": "8cc885f571cc59a2c88221d1d458770f7ccb0315def1870fd0e24397e9bcee6f",
+      "afterManifestSHA256": "8cc885f571cc59a2c88221d1d458770f7ccb0315def1870fd0e24397e9bcee6f",
+      "filter": "PinkhaExportIndentationTests|PinkhaAuthoringExportTests/testPDFNativeIndentation"
+    },
+    "r2-paragraph-fixture-candidate": {
+      "startUTC": "2026-12-04T16:33:02.315669+00:00",
+      "endUTC": "2026-12-04T16:33:10.750918+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "inputCount": 89,
+      "inputsStable": true,
+      "logSHA256": "400e33b23d128c785e201c3ee393cea1678804df80c0fa0c41c8feda21b32130",
+      "beforeManifestSHA256": "c68ba4499a8a48a2a0c2e3e337bfe197bb0f7e44437adf8354c15d3940d9647e",
+      "afterManifestSHA256": "c68ba4499a8a48a2a0c2e3e337bfe197bb0f7e44437adf8354c15d3940d9647e",
+      "filter": "PinkhaAuthoringExportTests/testPDFNativeIndentation"
+    }
+  }
+}
