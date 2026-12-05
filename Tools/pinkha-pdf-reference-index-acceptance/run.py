@@ -8,6 +8,7 @@ import argparse, datetime, fcntl, hashlib, json, os, pathlib, shutil, signal, su
 ap = argparse.ArgumentParser()
 ap.add_argument("--work-dir", required=True)
 ap.add_argument("--source-root", required=True)
+ap.add_argument("--developer-dir", required=True)
 ap.add_argument("--cache-dir", required=True)
 ap.add_argument("--source-sha", required=True)
 ap.add_argument("--jobs", type=int, default=2)
@@ -62,10 +63,10 @@ let package = Package(
 )
 """.replace("KIT_PATH", json.dumps(str(kit)))
 (stage / "Package.swift").write_text(manifest)
-developer = pathlib.Path("/Applications/Xcode.app/Contents/Developer")
+developer = pathlib.Path(args.developer_dir).resolve()
 swift = developer / "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
 if not swift.is_file():
-    raise SystemExit("Verified explicit original Mac1 Apple toolchain absent")
+    raise SystemExit("Explicit authorized Apple toolchain absent")
 def inputs():
     result = {}
     for directory in [kit, stage]:
@@ -98,10 +99,10 @@ before = inputs()
 env = dict(os.environ, DEVELOPER_DIR=str(developer),
     TMPDIR=str(tmp) + "/", PINKHA_AUTHORING_ARTIFACTS=str(artifacts),
     PINKHA_NATIVE_EXPORT_ARTIFACTS=str(artifacts),
-    CLANG_MODULE_CACHE_PATH=str(owner / "reference-module-cache"),
-    SWIFTPM_MODULECACHE_OVERRIDE=str(owner / "reference-module-cache"))
+    CLANG_MODULE_CACHE_PATH=str(owner / "module-cache"),
+    SWIFTPM_MODULECACHE_OVERRIDE=str(owner / "module-cache"))
 argv = [str(swift), "test", "--package-path", str(stage),
-    "--scratch-path", str(cache), "--cache-path", str(owner / "reference-download-cache"),
+    "--scratch-path", str(cache), "--cache-path", str(owner / "download-cache"),
     "--jobs", str(args.jobs), "--filter", args.filter]
 started = False
 timed_out = False
