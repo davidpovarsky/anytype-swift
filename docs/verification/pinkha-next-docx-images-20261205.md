@@ -50,3 +50,20 @@ The next acceptance step exercises the unchanged native ZIPFoundation export ada
 PDF images are owned and tested by the parallel PDF worker. Existing PDFKit mixed-copy and
 cross-format RGB failures remain open. Other orientations, animation and unsupported attachment
 presentations remain explicit refusals rather than silently dropped content.
+
+## Original native DOCX ZIP acceptance — 2026-12-05
+
+The source-bound native run at test source `fe447d6d8cc778bccc3197e438124eb8987375f6` passed **3 methods / 0 failures** on Mac1 at **2026-12-05 21:24:52 UTC**. This follows the six original PinkhaKit image tests above; it adds actual ZIP-adapter coverage rather than relabelling package-part assertions as an archive test.
+
+- The complete unchanged original PinkhaKit Swift package compiled, using exact TorahInspectorKit `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`.
+- The actual `PinkhaNativeDocumentExporter.swift` was copied byte-for-byte into the native component test target. Source and compiled staged adapter SHA-256: `1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8`. No adapter source was edited, substituted, or stubbed.
+- ZIPFoundation used the original application's locked revision `02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0` (0.9.19). Both dependency checkouts remained clean.
+- 226 recorded package/fixture/adapter inputs remained unchanged. A new generated component Package.resolved is recorded separately after actual resolution. This is the measured component input inventory, not a full application or SDK receipt.
+- Actual native log SHA-256: `f74b37692f1ccca3a546251438649aeaabb34bcf2c3bcbcbab4275aaff1a0825`.
+- Actual DOCX SHA-256: `1a228908d6f96122621395e1d0b84447088b32d3e768567fa3cc914468563f6d`.
+- Every actual ZIP file member matches the original writer's expected bytes. The fixture independently checks real PNG/JPEG media, body and image-only footnote relationships, original file provenance, Hebrew/RTL, mixed Unicode, a native table, footnote references, and external hyperlink XML. It rejects unsafe or duplicate archive entry names.
+- A rejected unsupported native attachment removes only the adapter's temporary output and preserves a neighbouring sentinel file. An already-cancelled task allocates no export output.
+
+Reproduction: `python3 Tools/pinkha-native-export-acceptance/run.py --work-dir /absolute/new/owned/path --jobs 2`. The destination must not exist. The runner records its own storage plan, exact command/toolchain, unchanged source hashes, actual dependencies, native log and generated DOCX. It is an acceptance harness for the unchanged adapter; it is not an alternate production exporter.
+
+Actual evidence: `/Users/m1/builds/pinkha-next-255b921a/evidence/docx-native-zip-r1/`, job `job_13ba3580abf4`. This does not establish UIKit capture, full App/SDK compilation, Word pagination, iPhone/iPad acceptance, PDF colour/copy correctness, or release acceptance.
