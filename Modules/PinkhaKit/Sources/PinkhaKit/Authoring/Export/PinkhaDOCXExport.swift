@@ -4,12 +4,14 @@ import Foundation
 /// existing ZIPFoundation dependency; this type does not implement a ZIP codec.
 public enum PinkhaDOCXExport {
     public static func parts(for snapshot: PinkhaDocumentExportSnapshot) throws -> [String: Data] {
-        let snapshot = try snapshot.validated()
+        let snapshot = try snapshot.validated(supportsImages: true)
         let containsCheckboxes = snapshot.blocks.contains {
             if case .checkbox = $0.style { return true }
             return false
         }
-        let namespaces = Self.namespaces + (containsCheckboxes ? checkboxNamespaces : "")
+        let containsImages = snapshot.blocks.contains { $0.image != nil }
+        let namespaces = Self.namespaces + (containsCheckboxes ? checkboxNamespaces : "") +
+            (containsImages ? imageNamespaces : "")
 
         let footnotes = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard footnotes.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
@@ -38,6 +40,13 @@ public enum PinkhaDOCXExport {
         let relationships = try writer.links.map { url, id in
             "<Relationship Id=\"\(id)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"\(try xml(url))\" TargetMode=\"External\"/>"
         }.sorted().joined()
+        let imageRelationships = writer.images.map { resource in
+            "<Relationship Id=\"\(resource.relationshipID)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"\(resource.target)\"/>"
+        }.joined()
+        let imageContentTypes = Set(writer.images.map { $0.image.format.fileExtension }).sorted().map { ext in
+            let mime = ext == "png" ? "image/png" : "image/jpeg"
+            return "<Default Extension=\"\(ext)\" ContentType=\"\(mime)\"/>"
+        }.joined()
         let contentTypes = declaration + """
         <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
         <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -47,7 +56,7 @@ public enum PinkhaDOCXExport {
         <Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
         <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
         <Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>
-        </Types>
+        \(imageContentTypes)</Types>
         """
         let documentRelationships = rels + """
         <Relationship Id="styles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
@@ -55,7 +64,7 @@ public enum PinkhaDOCXExport {
         <Relationship Id="numbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
         <Relationship Id="footnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>
         <Relationship Id="provenance" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item1.xml"/>
-        """ + relationships + "</Relationships>"
+        """ + relationships + imageRelationships + "</Relationships>"
         let rootRelationships = rels + "<Relationship Id=\"document\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"
         let provenanceBlocks = try snapshot.blocks.map { block in
             try Task.checkCancellation()
@@ -66,21 +75,35 @@ public enum PinkhaDOCXExport {
                 let payload = String(decoding: try encoder.encode(item), as: UTF8.self)
                 return "<source id=\"\(try xml(item.id))\" provider=\"\(try xml(item.providerID))\" canonicalKey=\"\(try xml(item.canonicalKey))\" externalID=\"\(try xml(item.externalID))\" labelHe=\"\(try xml(item.labelHe))\" labelEn=\"\(try xml(item.labelEn ?? ""))\"><payload encoding=\"json\">\(try xml(payload))</payload></source>"
             }.joined()
-            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))</block>"
+            let imageMetadata: String
+            if let image = block.image {
+                guard let resource = writer.imagesByBlockID[block.id] else {
+                    throw PinkhaDocumentExportError.invalidSnapshot
+                }
+                imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"/>"
+            } else { imageMetadata = "" }
+            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)</block>"
         }.joined()
         let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(try xml(snapshot.spaceID))\" objectID=\"\(try xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
-        return [
+        var parts = [
             "[Content_Types].xml": Data(contentTypes.utf8),
             "_rels/.rels": Data(rootRelationships.utf8),
             "word/document.xml": Data(document.utf8),
             "word/_rels/document.xml.rels": Data(documentRelationships.utf8),
             "word/footnotes.xml": Data(footnotesXML.utf8),
-            "word/_rels/footnotes.xml.rels": Data((rels + relationships + "</Relationships>").utf8),
+            "word/_rels/footnotes.xml.rels": Data((rels + relationships + imageRelationships + "</Relationships>").utf8),
             "word/styles.xml": Data(styles.utf8),
             "word/settings.xml": Data((declaration + "<w:settings xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:compat/><w:themeFontLang w:val=\"en-US\" w:bidi=\"he-IL\"/></w:settings>").utf8),
             "word/numbering.xml": Data(writer.numberingXML.utf8),
             "customXml/item1.xml": Data(provenance.utf8)
         ]
+        for resource in writer.images {
+            try Task.checkCancellation()
+            // These are the exact bytes returned by the original image provider.
+            // The native file's display name is never a filesystem or ZIP path.
+            parts["word/" + resource.target] = resource.image.data
+        }
+        return parts
     }
 
     /// Keep exact native row/column/cell identities alongside the existing source
@@ -102,12 +125,22 @@ public enum PinkhaDOCXExport {
     private static let declaration = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
     private static let namespaces = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
 
+    private static let imageNamespaces = " xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\""
+
     private static let checkboxNamespaces = " xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\""
 
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let footnotes: PinkhaFootnoteProjection
         let blocksByID: [String: PinkhaAuthoringBlock]
+        struct ImageResource {
+            let image: PinkhaAuthoringImage
+            let relationshipID: String
+            let target: String
+            let drawingID: Int
+        }
+        var images: [ImageResource] = []
+        var imagesByBlockID: [String: ImageResource] = [:]
         var links: [String: String] = [:]
         var numberedStarts: [(level: Int, start: Int)] = []
         var maximumListLevel = 0
@@ -292,6 +325,9 @@ public enum PinkhaDOCXExport {
                 content += try run(" ", styles: [])
             }
 
+            if let image = block.image {
+                content += try imageDrawing(image, blockID: block.id, indentation: indentation)
+            }
             let references = isFootnote ? [] : footnotes.entries.filter { $0.referenceBlockID == block.id }
             let nativeText = block.text.text as NSString
             var boundaries = Set([0, nativeText.length])
@@ -330,6 +366,39 @@ public enum PinkhaDOCXExport {
                 content += try run(" (" + block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ") + ")", styles: [.italic])
             }
             return "<w:p><w:pPr>\(properties)</w:pPr>\(content)</w:p>"
+        }
+
+        /// A native image remains one editable inline DrawingML picture. Fit its
+        /// original aspect ratio within the A4 text area; never crop/re-encode it.
+        /// 96 image pixels per inch and 914400 EMU per inch define the DOCX size.
+        private mutating func imageDrawing(_ image: PinkhaAuthoringImage, blockID: String,
+                                           indentation: (level: Int, points: Double)) throws -> String {
+            try Task.checkCancellation()
+            let contentWidth = Double(11906 - 1134 - 1134) / 20 - indentation.points
+            // Leave the existing paragraph spacing and footnote marker room.
+            let contentHeight = Double(16838 - 1134 - 1134 - 240) / 20
+            let naturalWidth = Double(image.pixelWidth) * 0.75
+            let naturalHeight = Double(image.pixelHeight) * 0.75
+            guard contentWidth.isFinite, contentWidth > 0,
+                  naturalWidth.isFinite, naturalHeight.isFinite else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            let scale = min(1, contentWidth / naturalWidth, contentHeight / naturalHeight)
+            let width = max(1, Int((naturalWidth * scale * 12700).rounded()))
+            let height = max(1, Int((naturalHeight * scale * 12700).rounded()))
+            guard imagesByBlockID[blockID] == nil else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            let number = images.count + 1
+            let resource = ImageResource(image: image, relationshipID: "image\(number)",
+                target: "media/image\(number).\(image.format.fileExtension)", drawingID: number)
+            images.append(resource)
+            imagesByBlockID[blockID] = resource
+            let name = try xml(image.fileName.isEmpty ? "Image \(number)" : image.fileName)
+            let description = try xml(image.fileName)
+            return """
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="\(resource.relationshipID)"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="\(width)" cy="\(height)"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            """
         }
 
         /// Each span contributes twice, independent of the number of text runs.
