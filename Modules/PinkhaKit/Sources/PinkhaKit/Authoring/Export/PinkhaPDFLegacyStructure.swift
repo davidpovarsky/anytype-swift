@@ -287,12 +287,11 @@ enum PinkhaPDFLegacyStructure {
 
 
         mutating func canonicalizeFigureAlternatives(expectedCount: Int) throws -> Data {
-            // A fresh modern CoreGraphics file has no unresolved objects or
-            // incremental history. ClassicPDF already rejects encryption and
+            // A fresh modern CoreGraphics file has no unresolved references or
+            // incremental history. It can reserve unused zero-offset slots. ClassicPDF already rejects encryption and
             // object/xref streams, and validates every classic xref entry.
-            for number in 1..<offsets.count {
+            for number in 1..<offsets.count where offsets[number] > 0 {
                 try Task.checkCancellation()
-                guard offsets[number] > 0 else { throw PinkhaDocumentExportError.exportFailed }
                 _ = try object(number)
             }
             var referenced = Set<Int>()
@@ -317,7 +316,8 @@ enum PinkhaPDFLegacyStructure {
                 visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: 0)
             guard figures == expectedCount else { throw PinkhaDocumentExportError.exportFailed }
             guard !updates.isEmpty else { return data }
-            return try appendingFigureUpdates(updates)
+            let freed = (1..<offsets.count).filter { offsets[$0] == 0 }
+            return try appendingFigureUpdates(updates, freed: freed)
         }
 
         mutating func collectFigureAlternatives(_ number: Int, parent: Int, pageIDs: Set<Int>,
@@ -362,27 +362,35 @@ enum PinkhaPDFLegacyStructure {
             }
         }
 
-        func appendingFigureUpdates(_ updates: [Int: Data]) throws -> Data {
+        func appendingFigureUpdates(_ updates: [Int: Data], freed: [Int]) throws -> Data {
             // Replace only proven Figure dictionaries through a regular
             // incremental update. Content streams, fonts, pixels, annotations,
             // page ownership and the existing parent tree are never rewritten.
             var result = data
             result.append(10)
-            var changed: [(Int, Int)] = []
+            var changed: [Int: (Int, Int, String)] = [:]
             for (number, value) in updates.sorted(by: { $0.key < $1.key }) {
                 try Task.checkCancellation()
-                changed.append((number, result.count))
+                changed[number] = (result.count, 0, "n")
                 result.append(contentsOf: "\(number) 0 obj\n".utf8)
                 result.append(value)
                 result.append(contentsOf: "\nendobj\n".utf8)
                 guard result.count - data.count <= data.count else { throw PinkhaDocumentExportError.exportFailed }
             }
+            if !freed.isEmpty {
+                // Every reference was checked before these unreferenced
+                // CoreGraphics allocation holes become ordinary free entries.
+                changed[0] = (freed[0], 65535, "f")
+                for (index, number) in freed.enumerated() {
+                    changed[number] = (index + 1 < freed.count ? freed[index + 1] : 0, 1, "f")
+                }
+            }
             let nextXref = result.count
             result.append(contentsOf: "xref\n".utf8)
-            for (number, offset) in changed {
-                guard offset <= 9_999_999_999 else { throw PinkhaDocumentExportError.exportFailed }
+            for (number, entry) in changed.sorted(by: { $0.key < $1.key }) {
+                guard entry.0 <= 9_999_999_999 else { throw PinkhaDocumentExportError.exportFailed }
                 result.append(contentsOf: "\(number) 1\n".utf8)
-                result.append(contentsOf: String(format: "%010lld 00000 n \n", Int64(offset)).utf8)
+                result.append(contentsOf: String(format: "%010lld %05d %@ \n", Int64(entry.0), entry.1, entry.2).utf8)
             }
             var removed = Set<String>()
             var rawEntries: [Data] = []
