@@ -15,6 +15,9 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
     @Published private(set) var searchState = PinkhaDocumentSearchState()
     @Published private(set) var searchFailure: String?
+    @Published private(set) var outlineQuery = ""
+    @Published private(set) var outlineFilter = PinkhaDocumentOutlineFilter(outline: nil, query: "")
+    @Published private(set) var filteredOutlineScrollAnchorID: String?
     @Published var state: PinkhaSidebarState { didSet { if state != oldValue { persist() } } }
 
     private let document: any BaseDocumentProtocol
@@ -186,11 +189,54 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         }
     }
 
+    var displayedOutlineRows: [PinkhaDocumentOutline.Row] {
+        outlineFilter.isFiltering ? outlineFilter.rows : rows
+    }
+
+    var displayedOutlineScrollAnchorID: String? {
+        outlineFilter.isFiltering ? filteredOutlineScrollAnchorID : state.outlineScrollAnchorID
+    }
+
+    func updateOutlineQuery(_ query: String) {
+        guard observing, isCurrent(), document.isOpened,
+              !outlineQuery.utf8.elementsEqual(query.utf8) else { return }
+        outlineQuery = query
+        filteredOutlineScrollAnchorID = nil
+        rebuildOutlineFilter()
+    }
+
+    func rememberOutlineScrollAnchor(_ id: String?, displayedQuery: String) {
+        guard observing, isCurrent(), document.isOpened,
+              outlineQuery.utf8.elementsEqual(displayedQuery.utf8) else { return }
+        if outlineFilter.isFiltering {
+            guard let id, outlineFilter.rows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }) else { return }
+            filteredOutlineScrollAnchorID = id
+        } else {
+            // Keep the existing unfiltered preference behavior. A late scroll
+            // callback from a different query cannot overwrite this anchor.
+            state.outlineScrollAnchorID = id
+        }
+    }
+
+    private func rebuildOutlineFilter() {
+        // The ordinary outline already has visible rows. Do not project it
+        // a second time on every native content update when filtering is off.
+        let active = !outlineQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let updated = PinkhaDocumentOutlineFilter(outline: active ? outline : nil,
+            query: outlineQuery, collapsed: state.collapsedHeadingIDs)
+        if outlineFilter != updated { outlineFilter = updated }
+        if let id = filteredOutlineScrollAnchorID,
+           !updated.rows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }) {
+            filteredOutlineScrollAnchorID = nil
+        }
+    }
+
     func toggle(_ blockID: String) {
         guard observing, isCurrent(), outline?.rows.contains(where: { $0.id == blockID }) == true else { return }
         if state.collapsedHeadingIDs.contains(blockID) { state.collapsedHeadingIDs.remove(blockID) }
         else { state.collapsedHeadingIDs.insert(blockID) }
         rows = outline?.visibleRows(collapsed: state.collapsedHeadingIDs) ?? []
+        rebuildOutlineFilter()
     }
 
     func navigate(_ blockID: String) {
@@ -247,6 +293,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         observing = false
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
+        outlineQuery = ""; filteredOutlineScrollAnchorID = nil
+        rebuildOutlineFilter()
         nativeChapters = [:]; tasks = []; attachments = []; links = []
         taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
         orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
@@ -264,6 +312,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             rows = []; nativeChapters = [:]; tasks = []; attachments = []; links = []
             taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
             outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
+            rebuildOutlineFilter()
             self.error = PinkhaAuthoringMessages.message(for: error)
             return
         }
@@ -325,6 +374,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             guard updated != outline else { return }
             outline = updated
             rows = updated.visibleRows(collapsed: state.collapsedHeadingIDs)
+            rebuildOutlineFilter()
             if let activeHeadingID, !headings.contains(where: { $0.id == activeHeadingID }) {
                 self.activeHeadingID = nil
             }
@@ -867,79 +917,129 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var outline: some View {
-        let items = model.rows.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.heading.title) }
+        let displayedRows = model.displayedOutlineRows
+        let displayedQuery = model.outlineQuery
+        let isFiltering = model.outlineFilter.isFiltering
+        let items = displayedRows.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.heading.title) }
         let ids = items.map(\.id)
         return ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    if let error = model.error {
-                        Text(error).foregroundStyle(Color.Text.secondary).padding()
-                    } else if model.rows.isEmpty {
-                        Text(text("כותרות המסמך יופיעו כאן", "Document headings appear here"))
-                            .foregroundStyle(Color.Text.secondary).padding()
-                    }
-                    ForEach(model.rows) { row in
-                        HStack(spacing: 8) {
-                            if row.hasChildren {
-                                Button { model.toggle(row.id) } label: {
-                                    Image(systemName: model.state.collapsedHeadingIDs.contains(row.id)
-                                        ? (direction == .rightToLeft ? "chevron.left" : "chevron.right")
-                                        : "chevron.down")
-                                        .frame(width: 28, height: 44)
+            VStack(spacing: 0) {
+                outlineFilterControls
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        if let error = model.error {
+                            Text(error).foregroundStyle(Color.Text.secondary).padding()
+                        } else if displayedRows.isEmpty {
+                            Text(isFiltering ? text("לא נמצאו כותרות מתאימות", "No matching headings")
+                                : text("כותרות המסמך יופיעו כאן", "Document headings appear here"))
+                                .foregroundStyle(Color.Text.secondary).padding()
+                        }
+                        ForEach(displayedRows) { row in
+                            HStack(spacing: 8) {
+                                if row.hasChildren && !isFiltering {
+                                    Button { model.toggle(row.id) } label: {
+                                        Image(systemName: model.state.collapsedHeadingIDs.contains(row.id)
+                                            ? (direction == .rightToLeft ? "chevron.left" : "chevron.right")
+                                            : "chevron.down")
+                                            .frame(width: 28, height: 44)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(text("הרחבה או קיפול של תוכן העניינים", "Expand or collapse outline") + " " + row.heading.title)
+                                    .accessibilityValue(model.state.collapsedHeadingIDs.contains(row.id)
+                                        ? text("מקופל", "Collapsed") : text("מורחב", "Expanded"))
+                                } else { Color.clear.frame(width: 28, height: 44) }
+                                Button { model.navigate(row.id) } label: {
+                                    AnytypeText(row.heading.title, style: .previewTitle2Medium)
+                                        .foregroundStyle(isFiltering && !model.outlineFilter.isMatch(row.id)
+                                            ? Color.Text.secondary : Color.Text.primary)
+                                        .multilineTextAlignment(.leading)
+                                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel(text("הרחבה או קיפול של תוכן העניינים", "Expand or collapse outline") + " " + row.heading.title)
-                                .accessibilityValue(model.state.collapsedHeadingIDs.contains(row.id)
-                                    ? text("מקופל", "Collapsed") : text("מורחב", "Expanded"))
-                            } else { Color.clear.frame(width: 28, height: 44) }
-                            Button { model.navigate(row.id) } label: {
-                                AnytypeText(row.heading.title, style: .previewTitle2Medium)
-                                    .foregroundStyle(Color.Text.primary)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(model.activeHeadingID == row.id ? .isSelected : [])
-                            .accessibilityIdentifier("pinkha.authoring.heading.\(row.id)")
-                            .accessibilityAddTraits(.isHeader)
-                            .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {
-                                proxy.scrollTo($0, anchor: .center)
-                            }
-                            .accessibilityRotorEntry(id: row.id, in: rotorNamespace)
-                        }
-                        .padding(.leading, CGFloat(row.depth) * 16 + 8)
-                        .padding(.trailing, 12)
-                        .background(model.activeHeadingID == row.id ? Color.primary.opacity(0.06) : Color.clear)
-                        .contextMenu {
-                            if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
-                                Button {
-                                    model.setNativeChapter(row.id, expanded: !expanded)
-                                } label: {
-                                    Label(expanded ? text("קיפול הפרק בעורך", "Collapse chapter in editor")
-                                        : text("פתיחת הפרק בעורך", "Expand chapter in editor"),
-                                        systemImage: expanded ? "chevron.up" : "chevron.down")
+                                .accessibilityAddTraits(model.activeHeadingID == row.id ? .isSelected : [])
+                                .accessibilityIdentifier("pinkha.authoring.heading.\(row.id)")
+                                .accessibilityAddTraits(.isHeader)
+                                .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                    proxy.scrollTo($0, anchor: .center)
                                 }
-                                .accessibilityIdentifier("pinkha.authoring.chapter.disclosure.\(row.id)")
+                                .accessibilityRotorEntry(id: row.id, in: rotorNamespace)
                             }
+                            .padding(.leading, CGFloat(row.depth) * 16 + 8)
+                            .padding(.trailing, 12)
+                            .background(model.activeHeadingID == row.id ? Color.primary.opacity(0.06) : Color.clear)
+                            .contextMenu {
+                                if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
+                                    Button {
+                                        model.setNativeChapter(row.id, expanded: !expanded)
+                                    } label: {
+                                        Label(expanded ? text("קיפול הפרק בעורך", "Collapse chapter in editor")
+                                            : text("פתיחת הפרק בעורך", "Expand chapter in editor"),
+                                            systemImage: expanded ? "chevron.up" : "chevron.down")
+                                    }
+                                    .accessibilityIdentifier("pinkha.authoring.chapter.disclosure.\(row.id)")
+                                }
+                            }
+                            .id(row.id)
                         }
-                        .id(row.id)
+                    }
+                    .scrollTargetLayout()
+                }
+                .pinkhaSidebarRotor(text("כותרות המסמך", "Document headings"), items: items, namespace: rotorNamespace) {
+                    proxy.scrollTo($0, anchor: .center)
+                }
+                .scrollPosition(id: Binding(
+                    get: { model.displayedOutlineScrollAnchorID },
+                    set: { model.rememberOutlineScrollAnchor($0, displayedQuery: displayedQuery) }
+                ), anchor: .top)
+                .onAppear { restoreOutlineScroll(in: proxy) }
+                .onChange(of: model.outlineQuery) { _, _ in
+                    keyboardFocusedID = nil
+                    restoreOutlineScroll(in: proxy)
+                }
+                .onChange(of: model.activeHeadingID) { _, id in
+                    if let id, displayedRows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }) {
+                        proxy.scrollTo(id, anchor: .center)
                     }
                 }
-                .scrollTargetLayout()
-            }
-            .pinkhaSidebarRotor(text("כותרות המסמך", "Document headings"), items: items, namespace: rotorNamespace) {
-                proxy.scrollTo($0, anchor: .center)
-            }
-            .scrollPosition(id: $model.state.outlineScrollAnchorID, anchor: .top)
-            .onAppear {
-                if let id = model.state.outlineScrollAnchorID ?? model.state.lastVisitedBlockID {
-                    proxy.scrollTo(id, anchor: .top)
-                }
-            }
-            .onChange(of: model.activeHeadingID) { _, id in
-                if let id, model.rows.contains(where: { $0.id == id }) { proxy.scrollTo(id, anchor: .center) }
             }
         }
+    }
+
+    private var outlineFilterControls: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                TextField(text("סינון כותרות", "Filter headings"), text: Binding(
+                    get: { model.outlineQuery }, set: { model.updateOutlineQuery($0) }
+                ))
+                .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .accessibilityLabel(text("סינון כותרות המסמך", "Filter document headings"))
+                .accessibilityIdentifier("pinkha.authoring.outline.filter")
+                if !model.outlineQuery.isEmpty {
+                    Button { model.updateOutlineQuery("") } label: {
+                        Image(systemName: "xmark.circle").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(text("ניקוי סינון הכותרות", "Clear heading filter"))
+                    .accessibilityIdentifier("pinkha.authoring.outline.clearFilter")
+                }
+            }
+            if model.outlineFilter.isFiltering {
+                Text("\(model.outlineFilter.matchCount) " + text("כותרות תואמות", "matching headings"))
+                    .font(.caption)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha.authoring.outline.matchCount")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
+    }
+
+    private func restoreOutlineScroll(in proxy: ScrollViewProxy) {
+        let anchor = model.outlineFilter.isFiltering
+            ? model.filteredOutlineScrollAnchorID ?? model.outlineFilter.rows.first?.id
+            : model.state.outlineScrollAnchorID ?? model.state.lastVisitedBlockID
+        if let anchor { proxy.scrollTo(anchor, anchor: .top) }
     }
 
     private func text(_ he: String, _ en: String) -> String {
