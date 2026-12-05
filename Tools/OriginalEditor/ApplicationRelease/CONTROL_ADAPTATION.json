@@ -230,7 +230,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "a2244811350c39cd8af6d7f995e19433a03e21ac6648d20fb80257e5d29e1772",
+      "current_sha256": "d18b9b1688db1ae8a0a28f0ff2bbe0f6c97f340a2822f453881d9c9eba7d9998",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -295,6 +295,16 @@
         {
           "after": "from application_framework_products import export_products, inventory, original_oracles",
           "before": "from framework_products import export_products, inventory, original_oracles",
+          "count": 1
+        },
+        {
+          "after": "    from archived_packet_inputs import debug_control_binding\n    receipt['debug_execution_control'] = debug_control_binding(\n        args.simulator_qualification, args.simulator_qualification_sha256, before)\n    os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})",
+          "before": "    os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})",
+          "count": 1
+        },
+        {
+          "after": "    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'\n    config['debug_execution_control'] = receipt['debug_execution_control']",
+          "before": "    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'",
           "count": 1
         }
       ],

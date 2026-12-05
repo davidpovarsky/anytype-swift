@@ -46,3 +46,32 @@ def retained_archived_roles(args, receipt):
         require(digest(path)==digest(target)==expected,"Archived-native transport bytes changed")
         roles[role]=target
     return roles
+
+
+def debug_control_binding(path,expected_sha256,before):
+    """Carry the admitted Debug control and its real Debug owner into Release."""
+    path=Path(path)
+    require(path.is_file() and not path.is_symlink() and digest(path)==expected_sha256,
+            "Actual admitted Debug qualification bytes differ")
+    q=json.loads(path.read_bytes())
+    identity=q.get("execution_identity",{})
+    observation=q.get("execution_control")
+    require(q.get("status")=="ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS"
+            and q.get("phase")=="COMPLETE"
+            and q.get("source_sha")==before["head_sha"]=="f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+            and identity==before["execution_identity"],
+            "External Debug control does not belong to the admitted Debug owner")
+    require(isinstance(observation,dict)
+            and observation.get("schema")=="otzaria.original-editor.application-debug-control/1"
+            and observation.get("source_sha")==q["source_sha"]
+            and q.get("control_sha")==observation.get("controller",{}).get("sha")
+            and bool(q.get("control_sha"))
+            and observation.get("actual_runtime_assertions_removed") is False
+            and observation.get("native_abi_verifiers_changed") is False,
+            "Missing or inconsistent actual external Debug control observation")
+    require(str(q.get("run_id"))==str(before["run_id"])
+            and str(q.get("run_attempt"))==str(before["run_attempt"])=="1",
+            "Debug control transport cannot substitute a Release execution")
+    return {"source_sha":q["source_sha"],"run_id":str(before["run_id"]),"run_attempt":"1",
+            "local_execution_sha256":identity["local_execution_sha256"],
+            "observation":observation}

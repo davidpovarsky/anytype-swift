@@ -208,6 +208,9 @@ def execute(args, receipt, execution, descriptor, control):
         root, args.abi_execution, args.abi_execution_sha256, args.abi_source_before,
         args.abi_receipt, args.abi_sha256, args.simulator_qualification,
         args.simulator_qualification_sha256, args.sdk_source)
+    from archived_packet_inputs import debug_control_binding
+    receipt['debug_execution_control'] = debug_control_binding(
+        args.simulator_qualification, args.simulator_qualification_sha256, before)
     os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})
     shutil.copyfile(args.abi_source_before, evidence / 'source-before.json')
     context = current_build_context(before, execution, descriptor)
@@ -446,6 +449,7 @@ def package(args, receipt, descriptor):
         'local_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,
                                'sha256': digest(p)} for k, p in roles.items()}}
     config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'
+    config['debug_execution_control'] = receipt['debug_execution_control']
     config.update(production_configuration_facts(root, exported, receipt))
     if args.platform == 'iphoneos':
         require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')
