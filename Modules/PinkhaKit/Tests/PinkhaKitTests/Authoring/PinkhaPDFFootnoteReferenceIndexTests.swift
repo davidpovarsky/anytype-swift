@@ -16,7 +16,7 @@ import UIKit
 /// The same frozen test runs on the old scan and indexed writer; the receipt
 /// compares complete text, pixels, structure and reciprocal-link signatures.
 final class PinkhaPDFFootnoteReferenceIndexTests: XCTestCase {
-    func testEqualOffsetReferencesAndFinalTableFragmentPreserveNativeOrder() throws {
+    func testAdjacentReferencesAndFinalTableFragmentPreserveNativeOrder() throws {
         let anchors = try (1...4).map { value in
             try PinkhaSemanticTextAnchor(spaceID: "reference-index-space",
                 objectID: "reference-index-document",
@@ -24,8 +24,16 @@ final class PinkhaPDFFootnoteReferenceIndexTests: XCTestCase {
         }
         let words = "😀 ALPHA BETA GAMMA"
         let native = words as NSString
-        let body = try PinkhaSemanticText(text: words, marks: [
+        // The original native contract rejects overlapping semantic markers.
+        // Preserve that rejection; the positive export uses legal adjacent spans.
+        XCTAssertThrowsError(try PinkhaSemanticText(text: words, marks: [
             .init(anchor: anchors[0], range: NSUnionRange(native.range(of: "ALPHA"), native.range(of: "BETA"))),
+            .init(anchor: anchors[1], range: native.range(of: "BETA"))
+        ])) {
+            XCTAssertEqual($0 as? PinkhaSemanticTextAnchorError, .overlappingMarkers)
+        }
+        let body = try PinkhaSemanticText(text: words, marks: [
+            .init(anchor: anchors[0], range: native.range(of: "ALPHA")),
             .init(anchor: anchors[1], range: native.range(of: "BETA")),
             .init(anchor: anchors[2], range: native.range(of: "GAMMA"))
         ])
@@ -57,7 +65,7 @@ final class PinkhaPDFFootnoteReferenceIndexTests: XCTestCase {
         XCTAssertTrue(projection.issues.isEmpty)
         XCTAssertEqual(projection.entries.map(\.number), [1, 2, 3, 4])
         XCTAssertEqual(projection.entries.map(\.referenceBlockID), ["body", "body", "body", "last-cell"])
-        XCTAssertEqual(projection.entries[0].referenceUTF16Offset, projection.entries[1].referenceUTF16Offset)
+        XCTAssertLessThan(projection.entries[0].referenceUTF16Offset, projection.entries[1].referenceUTF16Offset)
         XCTAssertEqual(projection.entries[3].fragments.count, 2)
         for legacy in [false, true] {
             let name = "pdf-reference-index-\(legacy ? "legacy" : "modern")"
@@ -68,8 +76,8 @@ final class PinkhaPDFFootnoteReferenceIndexTests: XCTestCase {
             XCTAssertEqual(pdf.pageCount, 1)
             let tags = try taggedSnapshot(data)
             let logical = (tags["actualText"] as? [String] ?? []).joined()
-            XCTAssertTrue(logical.contains("😀 ALPHA BETA12 GAMMA3"),
-                          "Equal-offset references retain original projection order after the list prefix")
+            XCTAssertTrue(logical.contains("😀 ALPHA1 BETA2 GAMMA3"),
+                          "Adjacent references retain original source order after the list prefix")
             XCTAssertTrue(logical.contains("TARGET4 REST"),
                           "A multi-block anchor inserts only at the end of its final table fragment")
             XCTAssertTrue(logical.contains("עִיּוּן מָקוֹר"))
