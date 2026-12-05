@@ -14,6 +14,12 @@ Seventeen XCTest methods are authored in the complete original package. Five add
 
 Exact two consumer path ownership checks: all 95 existing GCP worktrees clean; current Mac2 original file hashes match the base. Hooks are one acknowledgement argument each; original saveObjects and all other view-model behavior are unchanged. Provenance is recorded in cross-process-source-provenance.json. Full App/extension UI, separate-live-process behavior, simulator/runtime execution and physical-device gates remain open.
 
+## Successor Apple build-for-testing
+
+Source ca5c6a4983afdf51f7172c6353518c1c6369c6ab completed genuine Xcode build-for-testing R3 at 2026-12-05T22:05:06Z, exit 0, in 8.37 seconds. The full original package graph and 17-method XCTest bundle compiled and linked; all 75 input hashes remained unchanged. No simulator was booted. Both narrow original App hooks passed grammar parsing only. Raw log SHA256: 9b836f8784e52d75b8a1d405418f83bceca44346de91efa0ef152665a4b0b96d. The exact produced cohort is archived with a complete hash inventory; the earlier R1 failure and R2 cohort are retained separately.
+
+The original -showdestinations query advertises an arm64 Mac Catalyst destination but also emits its generic empty-supported-platforms warning. That is eligibility only. A genuine original Catalyst execution is queued, with unchanged source, assertions and manifests, after actual host owners finish and resource admission succeeds. All 17 runtime tests, full extension/App and iPhone/iPad acceptance remain NOT_RUN.
+
 ## Historical first source handoff and native build evidence
 
 Owner: PINKHA-NEXT-COMPLETION-PRO / engine-editor; conversation `conv-255b921ab603498188a57fe1ea49dfdb`; task `1221195927519406`.
