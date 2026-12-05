@@ -14,6 +14,18 @@ enum PinkhaPDFLegacyStructure {
         return try pdf.complete()
     }
 
+
+    /// Corrects the specific /AltText spelling emitted by the native macOS 27
+    /// structure-element setter. Only our fresh, already complete generated
+    /// tree is admitted; the original drawing/file bytes remain an exact prefix.
+    static func canonicalizeFigureAlternatives(_ data: Data, expectedFigureCount: Int) throws -> Data {
+        try Task.checkCancellation()
+        guard expectedFigureCount > 0 else { throw PinkhaDocumentExportError.exportFailed }
+        try PinkhaPDFExport.validateGeneratedStructure(data)
+        var pdf = try ClassicPDF(data)
+        return try pdf.canonicalizeFigureAlternatives(expectedCount: expectedFigureCount)
+    }
+
     private struct Value {
         let range: Range<Int>
         let kind: Kind
@@ -271,6 +283,124 @@ enum PinkhaPDFLegacyStructure {
             for entry in adding { result.append(contentsOf: (" " + entry).utf8) }
             for entry in rawEntries { result.append(32); result.append(entry) }
             result.append(contentsOf: " >>".utf8); return result
+        }
+
+
+        mutating func canonicalizeFigureAlternatives(expectedCount: Int) throws -> Data {
+            // A fresh modern CoreGraphics file has no unresolved objects or
+            // incremental history. ClassicPDF already rejects encryption and
+            // object/xref streams, and validates every classic xref entry.
+            for number in 1..<offsets.count {
+                try Task.checkCancellation()
+                guard offsets[number] > 0 else { throw PinkhaDocumentExportError.exportFailed }
+                _ = try object(number)
+            }
+            var referenced = Set<Int>()
+            trailer.references(into: &referenced)
+            for value in cache.values { value.references(into: &referenced) }
+            guard referenced.allSatisfy({ $0 < offsets.count && offsets[$0] > 0 }),
+                  let rootID = trailer["Root"]?.reference else { throw PinkhaDocumentExportError.exportFailed }
+            let catalog = try object(rootID)
+            guard catalog["Type"]?.name == "Catalog",
+                  let structureID = catalog["StructTreeRoot"]?.reference,
+                  let pagesID = catalog["Pages"]?.reference else { throw PinkhaDocumentExportError.exportFailed }
+            let structure = try object(structureID)
+            guard structure["Type"]?.name == "StructTreeRoot",
+                  let documentID = structure["K"]?.reference,
+                  let parentID = structure["ParentTree"]?.reference,
+                  (try object(parentID)).entries != nil else { throw PinkhaDocumentExportError.exportFailed }
+            var pageIDs: [Int] = []; var visitedPages = Set<Int>()
+            try collectPages(pagesID, parent: nil, into: &pageIDs, visited: &visitedPages, depth: 0)
+            var visited = Set<Int>(), counts: [Int: Set<Int>] = [:], figures = 0
+            var updates: [Int: Data] = [:]
+            try collectFigureAlternatives(documentID, parent: structureID, pageIDs: Set(pageIDs),
+                visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: 0)
+            guard figures == expectedCount else { throw PinkhaDocumentExportError.exportFailed }
+            guard !updates.isEmpty else { return data }
+            return try appendingFigureUpdates(updates)
+        }
+
+        mutating func collectFigureAlternatives(_ number: Int, parent: Int, pageIDs: Set<Int>,
+            visited: inout Set<Int>, counts: inout [Int: Set<Int>], figures: inout Int,
+            updates: inout [Int: Data], depth: Int) throws {
+            try Task.checkCancellation()
+            guard depth < 64, visited.insert(number).inserted else { throw PinkhaDocumentExportError.exportFailed }
+            let value = try object(number)
+            guard value.entries != nil, value["P"]?.reference == parent,
+                  value["Type"] == nil || value["Type"]?.name == "StructElem",
+                  let tag = value["S"]?.name else { throw PinkhaDocumentExportError.exportFailed }
+            if tag == "Figure" || tag == "Span" {
+                guard let page = value["Pg"]?.reference, pageIDs.contains(page),
+                      let mcid = value["K"]?.integer, mcid >= 0, mcid < offsets.count,
+                      counts[page, default: []].insert(mcid).inserted else { throw PinkhaDocumentExportError.exportFailed }
+                if tag == "Span" {
+                    guard value["ActualText"]?.isString == true else { throw PinkhaDocumentExportError.exportFailed }
+                    return
+                }
+                figures += 1
+                guard value["ActualText"] == nil else { throw PinkhaDocumentExportError.exportFailed }
+                if let alternative = value["AltText"] {
+                    guard alternative.isString, value["Alt"] == nil else { throw PinkhaDocumentExportError.exportFailed }
+                    var entry = Data("/Alt ".utf8)
+                    entry.append(contentsOf: bytes[alternative.range])
+                    updates[number] = try editedDictionary(value, removing: ["AltText"], adding: [], rawEntries: [entry])
+                } else {
+                    guard value["Alt"]?.isString == true else { throw PinkhaDocumentExportError.exportFailed }
+                }
+                return
+            }
+            guard (depth == 0 && tag == "Document") ||
+                  (depth > 0 && ["Table", "TR", "TH", "TD"].contains(tag)) else { throw PinkhaDocumentExportError.exportFailed }
+            guard let children = value["K"] else {
+                guard tag == "TH" || tag == "TD" else { throw PinkhaDocumentExportError.exportFailed }
+                return
+            }
+            for child in children.array ?? [children] {
+                guard let childID = child.reference else { throw PinkhaDocumentExportError.exportFailed }
+                try collectFigureAlternatives(childID, parent: number, pageIDs: pageIDs,
+                    visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: depth + 1)
+            }
+        }
+
+        func appendingFigureUpdates(_ updates: [Int: Data]) throws -> Data {
+            // Replace only proven Figure dictionaries through a regular
+            // incremental update. Content streams, fonts, pixels, annotations,
+            // page ownership and the existing parent tree are never rewritten.
+            var result = data
+            result.append(10)
+            var changed: [(Int, Int)] = []
+            for (number, value) in updates.sorted(by: { $0.key < $1.key }) {
+                try Task.checkCancellation()
+                changed.append((number, result.count))
+                result.append(contentsOf: "\(number) 0 obj\n".utf8)
+                result.append(value)
+                result.append(contentsOf: "\nendobj\n".utf8)
+                guard result.count - data.count <= data.count else { throw PinkhaDocumentExportError.exportFailed }
+            }
+            let nextXref = result.count
+            result.append(contentsOf: "xref\n".utf8)
+            for (number, offset) in changed {
+                guard offset <= 9_999_999_999 else { throw PinkhaDocumentExportError.exportFailed }
+                result.append(contentsOf: "\(number) 1\n".utf8)
+                result.append(contentsOf: String(format: "%010lld 00000 n \n", Int64(offset)).utf8)
+            }
+            var removed = Set<String>()
+            var rawEntries: [Data] = []
+            if let identifiers = trailer["ID"] {
+                guard let pair = identifiers.array, pair.count == 2, pair.allSatisfy(\.isString) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                let updated = SHA256.hash(data: result).prefix(16).map { String(format: "%02x", $0) }.joined()
+                var entry = Data("/ID [".utf8)
+                entry.append(contentsOf: bytes[pair[0].range])
+                entry.append(contentsOf: " <\(updated)>]".utf8)
+                rawEntries.append(entry); removed.insert("ID")
+            }
+            result.append(contentsOf: "trailer\n".utf8)
+            result.append(try editedDictionary(trailer, removing: removed, adding: ["/Prev \(xref)"], rawEntries: rawEntries))
+            result.append(contentsOf: "\nstartxref\n\(nextXref)\n%%EOF\n".utf8)
+            try PinkhaPDFExport.validateGeneratedStructure(result)
+            return result
         }
 
         mutating func complete() throws -> Data {

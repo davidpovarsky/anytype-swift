@@ -7,3 +7,11 @@ The existing legacy completion helper additionally admits only Figure elements w
 ## Acceptance
 Source-only at initial publication. Four new original package XCTest methods are NOT_RUN. They cover PNG/JPEG dimensions/pixels/orientation/alignment, tall atomic pagination, neighboring native tables and reciprocal footnote links, and forced legacy Figure completion with negative Alt refusal and identical pixels.
 Existing PDFKit mixed-copy and cross-format RGB failures remain OPEN and are not changed or waived. Whole App/device capture/Word/TestFlight acceptance is not established.
+
+## Native R1 and source correction
+
+Original package/fc4 on Mac2 at c79c21a compiled and ran four methods: FAIL, nine assertions (one unexpected), all 220 inputs unchanged. The receipt and original log/artifacts remain retained under /Users/m1/builds/pinkha-next-pdf-255b921a/native-r1.
+
+The actual modern CoreGraphics setter emits /AltText; the older native API emits the standard /Alt. The public SDK exposes only alternativeText for this attribute. The successor keeps the strict /Alt requirement and adds a narrow incremental correction of only proven Figure dictionaries in the writer-generated, already complete modern tree. All original bytes are retained as a prefix; no text, drawing, image or link stream is rewritten. Unknown trees, ownership, conflicting/missing alternatives, repeated MCIDs and unexpected image counts fail.
+
+Two new test-fixture errors are corrected with the original negative intent preserved: bitmap storage coordinates are converted to PDF coordinates, and the missing-alternative fixture matches /Alt followed by its string instead of the unrelated /Alternate ICC key. Original RGB/copy gates remain open. R2 is not yet executed at this source commit.

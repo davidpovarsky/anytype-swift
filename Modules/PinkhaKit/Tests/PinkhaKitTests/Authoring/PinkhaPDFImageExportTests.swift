@@ -160,12 +160,45 @@ final class PinkhaPDFImageExportTests: XCTestCase {
         if completed != raw {
             XCTAssertTrue(completed.starts(with: raw), "Legacy completion preserves the complete original pixel/content bytes.")
             var missingAlt = raw
-            let key = try XCTUnwrap(missingAlt.range(of: Data("/Alt".utf8)))
-            missingAlt.replaceSubrange(key, with: Data("/Bad".utf8))
+            let key = try XCTUnwrap(missingAlt.range(of: Data("/Alt (".utf8)))
+            missingAlt.replaceSubrange(key, with: Data("/Bad (".utf8))
             XCTAssertThrowsError(try PinkhaPDFLegacyStructure.complete(missingAlt))
         } else {
             XCTFail("This forced original legacy figure fixture must exercise its incomplete-tree path.")
         }
+
+        #if compiler(>=6.4) && (os(iOS) || os(macOS))
+        if #available(iOS 27.0, macOS 27.0, *) {
+            let modernOutput = NSMutableData()
+            let modernConsumer = try XCTUnwrap(CGDataConsumer(data: modernOutput as CFMutableData))
+            let modern = try XCTUnwrap(CGContext(consumer: modernConsumer, mediaBox: &box, nil))
+            let document = CGPDFStructureElement(tagType: .document)
+            XCTAssertEqual(modern.addStructureTreeRootChild(document), 0)
+            modern.beginPDFPage(nil)
+            let figure = CGPDFStructureElement(tagType: .figure, attributes: .init(alternativeText: "original.png"))
+            let item = try XCTUnwrap(modern.beginMarkedContentSequence(.figure))
+            modern.draw(cgImage, in: CGRect(x: 20, y: 40, width: 80, height: 40))
+            modern.endMarkedContentSequence()
+            XCTAssertEqual(figure.addMarkedContentItem(item), 0)
+            XCTAssertEqual(document.addChild(figure), 0)
+            modern.endPDFPage(); modern.closePDF()
+            let original = modernOutput as Data
+            try save(original, "native-modern-figure-before")
+            let canonical = try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(original, expectedFigureCount: 1)
+            try save(canonical, "native-modern-figure-after")
+            XCTAssertEqual(try structure(canonical).figures, ["original.png"])
+            XCTAssertEqual(try raster(original, page: 1).data, try raster(canonical, page: 1).data)
+            XCTAssertTrue(canonical.starts(with: original))
+            var invalid = original
+            // Match the complete metadata key; /Alternate in an ICC color
+            // profile is unrelated and must never be the negative fixture.
+            let alternativeKey = try XCTUnwrap(invalid.range(of: Data("/AltText (".utf8)) ??
+                                               invalid.range(of: Data("/Alt (".utf8)))
+            invalid.replaceSubrange(alternativeKey, with: Data(repeating: 32, count: alternativeKey.count - 1) + Data([40]))
+            XCTAssertThrowsError(try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(invalid, expectedFigureCount: 1))
+            XCTAssertThrowsError(try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(original, expectedFigureCount: 2))
+        }
+        #endif
     }
 
     private func snapshot(_ blocks: [PinkhaAuthoringBlock]) -> PinkhaDocumentExportSnapshot {
@@ -197,7 +230,8 @@ final class PinkhaPDFImageExportTests: XCTestCase {
         let width: Int
         let height: Int
         func color(x: Int, y: Int) -> [UInt8] {
-            let offset = (y * width + x) * 4
+            // Bitmap storage starts at the top; expose PDF's bottom-left coordinates.
+            let offset = ((height - 1 - y) * width + x) * 4
             return Array(data[offset..<(offset + 4)])
         }
     }
@@ -231,7 +265,7 @@ final class PinkhaPDFImageExportTests: XCTestCase {
             }
         }
         guard x1 >= x0 else { return nil }
-        return CGRect(x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1)
+        return CGRect(x: x0, y: pixels.height - 1 - y1, width: x1 - x0 + 1, height: y1 - y0 + 1)
     }
 
     private func coloredBounds(_ pixels: Pixels) throws -> CGRect { try XCTUnwrap(optionalColoredBounds(pixels)) }

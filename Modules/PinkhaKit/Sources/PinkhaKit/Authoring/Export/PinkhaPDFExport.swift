@@ -586,6 +586,15 @@ public enum PinkhaPDFExport {
             }
             context.closePDF()
             guard output.length > 0 else { throw PinkhaDocumentExportError.exportFailed }
+            #if compiler(>=6.4) && (os(iOS) || os(macOS))
+            if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
+                let count = snapshot.blocks.filter { $0.image != nil }.count
+                if count > 0 {
+                    return try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(
+                        output as Data, expectedFigureCount: count)
+                }
+            }
+            #endif
             return output as Data
         }
 
