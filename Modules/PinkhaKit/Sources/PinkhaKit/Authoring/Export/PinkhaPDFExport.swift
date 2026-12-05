@@ -1055,8 +1055,8 @@ public enum PinkhaPDFExport {
             })
         }
 
-        /// Keep each native run's glyph order and existing shaped positions.
-        /// Submit complete colored runs in source order with isolated graphics state.
+        /// Keep native visual run/glyph order and existing shaped positions.
+        /// Isolate complete colored runs using native Core Graphics layers.
         /// CoreText draws underline decorations only through CTLineDraw, so an
         /// underlined line retains that original complete native path.
         private static func drawNativeColorRuns(_ line: CTLine, in context: CGContext) {
@@ -1076,19 +1076,16 @@ public enum PinkhaPDFExport {
             }
             let origin = context.textPosition
             let matrix = context.textMatrix
-            // Submit whole native runs in source order. A run retains CoreText's
-            // original visual glyph order, combining marks, shaping and positions.
-            // Stable ties preserve the original ordering of coincident runs.
-            let orderedRuns = runs.enumerated().sorted { lhs, rhs in
-                let left = CTRunGetStringRange(lhs.element).location
-                let right = CTRunGetStringRange(rhs.element).location
-                return left == right ? lhs.offset < rhs.offset : left < right
-            }
-            for (_, run) in orderedRuns {
+            // Retain the original visual order and complete CoreText run.
+            // Native transparency groups isolate its emitted text/color state
+            // without reshaping, hidden text or a replacement PDF renderer.
+            for run in runs {
                 context.saveGState()
+                context.beginTransparencyLayer(auxiliaryInfo: nil)
                 context.textMatrix = matrix
                 context.textPosition = origin
                 CTRunDraw(run, context, CFRange(location: 0, length: 0))
+                context.endTransparencyLayer()
                 context.restoreGState()
             }
             context.textMatrix = matrix
