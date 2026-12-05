@@ -1,0 +1,29 @@
+{
+  "source_commit": "3988a26d4016e8c9d693b1c24daf5f58a6e20520",
+  "result": "PASS",
+  "tests_executed": 1,
+  "failures": 0,
+  "host": "Mac1",
+  "xcode": "27.0 (27A266a)",
+  "finished_utc": "2026-12-05T22:31:24.140226+00:00",
+  "input_count": 233,
+  "changed_inputs": {},
+  "original_adapter_sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+  "log_sha256": "fb9d85119b9a48f72fd65da55bbb50df30c6dae7bf5d400a21f751299c9998f5",
+  "artifact_sha256": {
+    "artifacts/Pinkha-colors-and-images.docx": "5f6bb32f668b5f27eb68647889b96832aa3b9ecf44b6a8d2c3795c31e9a47cd8"
+  },
+  "pins": {
+    "TorahInspectorKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "ZIPFoundation": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+  },
+  "limitations": [
+    "This component run does not compile the original UIKit app or establish device capture or Word pagination."
+  ],
+  "evidence_cohort": "color-image-native-zip-r2-mac1",
+  "notes": [
+    "Original full PinkhaKit and original native ZIP adapter; no fixture, product or pin modification after source freeze.",
+    "The earlier Mac2 attempt was not dispatched because the original SDK producer reservation plus OS margin did not fit.",
+    "Mac1 executed through the existing verified GCP ubuntu SSH alias without limits or trust changes."
+  ]
+}
