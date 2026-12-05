@@ -77,10 +77,10 @@ let package = Package(
 )
 """.replace("KIT_PATH", json.dumps(str(kit))).replace("ZIP_REVISION", zip_revision)
 (stage / "Package.swift").write_text(manifest)
-developer = pathlib.Path("/Applications/Xcode_27.2.app/Contents/Developer")
+developer = pathlib.Path("/Applications/Xcode.app/Contents/Developer")
 swift = developer / "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
 if not swift.is_file():
-    raise SystemExit("Qualified explicit original Xcode27.2 toolchain absent")
+    raise SystemExit("Verified explicit original Mac1 Apple toolchain absent")
 def inputs():
     result = {}
     for directory in [kit, stage]:
@@ -102,6 +102,7 @@ plan = {
     "cache": str(cache),
     "scope": "Unchanged original three PDF color methods and strict cross-format fixture; full original PinkhaKit; original native adapter and app ZIP pin",
     "toolchain": command([str(swift), "--version"]),
+    "xcode": command([str(developer / "usr/bin/xcodebuild"), "-version"]),
     "memory": command(["/usr/bin/memory_pressure", "-Q"])
 }
 (work / "storage-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
