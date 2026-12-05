@@ -117,10 +117,6 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "59360DABFB9F4826448E645D";
 		};
-		C98DDA6B7C72843E386D6031 /* EditorLink_FA6300042F111800006805CC */ = {
-			"isa" = "PBXBuildFile";
-			"productRef" = "0EE6D1EFEDC2D828609C9586";
-		};
 		525D6C7AF77E36634F41FC40 /* EditorLink_FA6300052F111800006805CC */ = {
 			"isa" = "PBXBuildFile";
 			"productRef" = "7EE1CA97AC2DF2CE1ACCF175";
@@ -791,7 +787,6 @@
 				"486641F5B5F20EF6E0261D43",
 				"699124C3E97FA6D6ED6F0ECF",
 				"BBADDE36E1E66EEACABB7806",
-				"C98DDA6B7C72843E386D6031",
 				"525D6C7AF77E36634F41FC40",
 				"96E922A906FDC4CE298FB478",
 				"9B1B271440D39BE8F3256467",
@@ -1186,7 +1181,6 @@
 				"AD4E441920F27228BF71F4A3",
 				"7B928E8D7235055A80EB886C",
 				"59360DABFB9F4826448E645D",
-				"0EE6D1EFEDC2D828609C9586",
 				"7EE1CA97AC2DF2CE1ACCF175",
 				"29F6393DA4CFFCA8ACEFADD1",
 				"3833EC9CE214B3B7559BC5B2",
@@ -1287,9 +1281,6 @@
 			);
 			mainGroup = 0303ECF222D8EDAA005C552B;
 			packageReferences = (
-				FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */,
-				FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */,
-				FA6100032F111800006805CC /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */,
 				5333421A262E249100238121 /* XCRemoteSwiftPackageReference "FloatingPanel" */,
 				1259300326F3A5C500B115CD /* XCRemoteSwiftPackageReference "Highlightr" */,
 				1259300C26F3A6AE00B115CD /* XCRemoteSwiftPackageReference "Kingfisher" */,
@@ -2924,18 +2915,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Dependencies/Hanlin/Packages/HanlinAgentSDK;
-		};
-		FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Dependencies/Hanlin/Packages/HanlinPlatform;
-		};
-		FA6100032F111800006805CC /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Dependencies/Hanlin/Packages/HanlinPresentationSDK;
-		};
 		C4EDE9CCA3640AFF9A42B62C = {
 			"isa" = "XCLocalSwiftPackageReference";
 			"relativePath" = "Tools/OriginalEditor/SharedRuntime";
@@ -3096,7 +3075,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/TorahInspectorKit.git";
 			requirement = {
 				kind = revision;
-				revision = 414e0d3e95d53509381d233a23fcdd28ef24167a;
+				revision = fc4b0aca347e6ad9f9172231b3f06d0fba184fea;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -3339,102 +3318,97 @@
 		};
 		FA6200012F111800006805CC /* HanlinHostContracts */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
 			productName = HanlinHostContracts;
 		};
 		FA6200022F111800006805CC /* HanlinPlatformContracts */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPlatform" */;
 			productName = HanlinPlatformContracts;
 		};
 		FA6200032F111800006805CC /* HanlinAgentCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
 			productName = HanlinAgentCore;
 		};
-		FA6200042F111800006805CC /* HanlinPersistenceAdapters */ = {
+		FA6200042F111800006805CC /* HanlinApplication */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
-			productName = HanlinPersistenceAdapters;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
+			productName = HanlinApplication;
 		};
 		FA6200052F111800006805CC /* HanlinChatCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPlatform" */;
 			productName = HanlinChatCore;
 		};
 		FA6200062F111800006805CC /* HanlinScriptUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPlatform" */;
 			productName = HanlinScriptUI;
 		};
 		FA6200072F111800006805CC /* HanlinChatUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100032F111800006805CC /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */;
 			productName = HanlinChatUI;
 		};
 		FA6200082F111800006805CC /* HanlinPresentationKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100032F111800006805CC /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPresentationSDK" */;
 			productName = HanlinPresentationKit;
 		};
 		FA6201012F111800006805CC /* HanlinHostContracts */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
 			productName = HanlinHostContracts;
 		};
 		FA6201022F111800006805CC /* HanlinPlatformContracts */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPlatform" */;
 			productName = HanlinPlatformContracts;
 		};
 		FA6201032F111800006805CC /* HanlinAgentCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinAgentSDK" */;
 			productName = HanlinAgentCore;
 		};
 		FA6201042F111800006805CC /* HanlinChatCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = FA6100022F111800006805CC /* XCLocalSwiftPackageReference "HanlinPlatform" */;
+			package = 656317E261FEB6E8F0B504E0 /* XCLocalSwiftPackageReference "HanlinPlatform" */;
 			productName = HanlinChatCore;
 		};
 		AD4E441920F27228BF71F4A3 /* EditorPackage_HanlinHostContracts */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100012F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinHostContracts";
 		};
 		7B928E8D7235055A80EB886C /* EditorPackage_HanlinPlatformContracts */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100022F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinPlatformContracts";
 		};
 		59360DABFB9F4826448E645D /* EditorPackage_HanlinAgentCore */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100012F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinAgentCore";
-		};
-		0EE6D1EFEDC2D828609C9586 /* EditorPackage_HanlinPersistenceAdapters */ = {
-			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100012F111800006805CC";
-			"productName" = "HanlinPersistenceAdapters";
 		};
 		7EE1CA97AC2DF2CE1ACCF175 /* EditorPackage_HanlinChatCore */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100022F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinChatCore";
 		};
 		29F6393DA4CFFCA8ACEFADD1 /* EditorPackage_HanlinScriptUI */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100022F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinScriptUI";
 		};
 		3833EC9CE214B3B7559BC5B2 /* EditorPackage_HanlinChatUI */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100032F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinChatUI";
 		};
 		707EF5D88D07F0C999A8EDF5 /* EditorPackage_HanlinPresentationKit */ = {
 			"isa" = "XCSwiftPackageProductDependency";
-			"package" = "FA6100032F111800006805CC";
+			"package" = "656317E261FEB6E8F0B504E0";
 			"productName" = "HanlinPresentationKit";
 		};
 		1A44C69C2FAB647405559913 /* EditorPackage_FloatingPanel */ = {
@@ -3601,10 +3575,10 @@
 			"package" = "74819CB22E169F5D0042D5EC";
 			"productName" = "AmplitudeSwift";
 		};
-		66C53E67789D89F6AEA6AD38 /* HanlinAssistantCapabilities */ = {
+		66C53E67789D89F6AEA6AD38 /* HanlinApplication */ = {
 			isa = "XCSwiftPackageProductDependency";
 			package = "656317E261FEB6E8F0B504E0";
-			productName = "HanlinAssistantCapabilities";
+			productName = "HanlinApplication";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

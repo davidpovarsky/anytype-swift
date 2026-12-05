@@ -1,0 +1,130 @@
+{
+  "branch": "otz/original-editor-application50b-82e3b3e5",
+  "files": {
+    "Tools/OriginalEditor/application_framework_profile.py": {
+      "adapted_sha256": "a045424b8858ca066b1b214a297822e61e9d2288e5509814af5bc22024f77b95",
+      "edits": [
+        {
+          "after": "from application_local_execution import current_identity",
+          "before": "from local_execution import current_identity"
+        },
+        {
+          "after": "def read_historical_manifest():",
+          "before": "def read_manifest():"
+        },
+        {
+          "after": "def read_manifest():\n    from application_source_transition import profile\n    return profile(read_historical_manifest())\n\ndef source_observation(root, environment=None):",
+          "before": "def source_observation(root, environment=None):"
+        },
+        {
+          "after": "    require(identity['producer_kind'] == 'local-mac'\n            and identity['source_sha'] == head\n            and identity['local_execution']['root'] == str(root),\n            'The application producer requires its genuine current Mac identity')\n",
+          "before": "    if identity['producer_kind'] == 'local-mac':\n        require(identity['source_sha'] == head\n                and identity['local_execution']['root'] == str(root),\n                'Local framework producer does not own this exact checkout')\n    else:\n        require(environment.get('GITHUB_REPOSITORY') == REPOSITORY\n            and environment.get('GITHUB_EVENT_NAME') == 'push'\n            and environment.get('GITHUB_REF') == 'refs/heads/' + HOSTED_BRANCH\n            and environment.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH\n            and environment.get('GITHUB_SHA') == head\n            and re.fullmatch(r'[0-9a-f]{40}', head)\n            and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ID', ''))\n            and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ATTEMPT', '')),\n                'Framework qualification requires the exact reviewed owned push/ref/run/head')\n        validate_environment(root, environment)\n        require(git(root, 'branch', '--show-current') == HOSTED_BRANCH, 'Wrong actual hosted framework checkout branch')\n"
+        },
+        {
+          "after": "from application_source_transition import observe as observe_shared_source",
+          "before": "from hosted_shared_torah_source import observe as observe_shared_source"
+        },
+        {
+          "after": "require(len(json.loads(pinned.read_text())['pins']) == profile['package_pin_count'], 'Reviewed application package pin inventory differs')",
+          "before": "require(len(json.loads(pinned.read_text())['pins']) == 67, 'Reviewed package pin inventory differs')"
+        },
+        {
+          "after": "from application_source_transition import verify_application_project\n    project = verify_application_project(root, (root / 'Anytype.xcodeproj/project.pbxproj').read_bytes(), before, profile)",
+          "before": "project = verify_project((root / 'Anytype.xcodeproj/project.pbxproj').read_bytes(), before, profile)"
+        },
+        {
+          "after": "or p.startswith('OriginalEditorFramework/') or p.startswith('Tools/Hanlin/application_')\n                or p.startswith('Tools/Hanlin/application-') or p == 'Tools/Hanlin/prepare_application_sdk.py'\n                or p == 'Tools/Hanlin/test_application_sdk_intake.py'\n                or p in profile['bound_original_helpers'] or p == installer_path",
+          "before": "or p.startswith('OriginalEditorFramework/') or p in profile['bound_original_helpers'] or p == installer_path"
+        },
+        {
+          "after": "    from application_source_transition import profile\n    from application_control_adaptation import verify\n    verify(HERE.parents[1])\n    return profile(read_historical_manifest())",
+          "before": "    from application_source_transition import profile\n    return profile(read_historical_manifest())"
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_framework_profile.py",
+      "original_sha256": "ff6f2a11a1466092cf68d859b96d61f7bcc1b6bb98f7f8b2259e4635bd130a18"
+    },
+    "Tools/OriginalEditor/application_local_execution.py": {
+      "adapted_sha256": "735db296a3c240076411880d0646dfcd94afc0caad97784f76c5659d8efddb48",
+      "edits": [
+        {
+          "after": "LOCAL_BRANCHES = ('otz/original-editor-application50b-82e3b3e5',)",
+          "before": "LOCAL_BRANCHES = (LOCAL_BRANCH, 'codex/anytype-original-miniapps-facade-20261125',\n                  'codex/anytype-original-sdk-collections13-20261125',\n                  'codex/anytype-wave1-sdk-admission-20261127')"
+        },
+        {
+          "after": "runner = root / 'Tools/OriginalEditor/run_application_framework_acceptance.py'",
+          "before": "runner = root / 'Tools/OriginalEditor/run_framework_acceptance.py'"
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/local_execution.py",
+      "original_sha256": "cdc94d827dcb5351315f824baeb5c4f376ff7262dc0421bb0173efb59049924f"
+    },
+    "Tools/OriginalEditor/prepare_application_local_execution.py": {
+      "adapted_sha256": "70b6cebc18039a34411b376327b7f95c36f081c1c46bbcb08f7a68f76c31bbea",
+      "edits": [
+        {
+          "after": "from application_local_execution import (",
+          "before": "from local_execution import ("
+        },
+        {
+          "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit application cohort Xcode27.2 toolchain is required')",
+          "before": "require(xcode == 'Xcode 27.0\\nBuild version 27A266a', 'The qualified Xcode 27 toolchain is required')"
+        },
+        {
+          "after": "sha(root / 'Tools/OriginalEditor/run_application_framework_acceptance.py')",
+          "before": "sha(root / 'Tools/OriginalEditor/run_framework_acceptance.py')"
+        },
+        {
+          "after": "runtime, devices = select_pairs({**inventory, 'runtimes': [value for value in inventory['runtimes'] if value.get('identifier') == 'com.apple.CoreSimulator.SimRuntime.iOS-27-2' and value.get('version') == '27.2']})",
+          "before": "runtime, devices = select_pairs(inventory)"
+        },
+        {
+          "after": "developer_dir=os.environ['DEVELOPER_DIR']",
+          "before": "developer_dir=subprocess.check_output(['xcode-select', '-p'], text=True).strip()"
+        },
+        {
+          "after": "'owner': 'ChatGPT/OTZ-INTEGRATION-RELEASE-PRO/sdk_documents'",
+          "before": "'owner': ('ChatGPT/anytype_resume' if branch in {'codex/anytype-original-miniapps-facade-20261125',\n                                                                                     'codex/anytype-original-sdk-collections13-20261125'}\n                                                  else 'ChatGPT/native_import')"
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/prepare_local_execution.py",
+      "original_sha256": "fe1b07b02b90d54093fef953dd9f2966091f6f97bbfc6e605b5c32e818395f9a"
+    },
+    "Tools/OriginalEditor/run_application_framework_acceptance.py": {
+      "adapted_sha256": "20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342",
+      "edits": [
+        {
+          "after": "from application_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation",
+          "before": "from hosted_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation"
+        },
+        {
+          "after": "from application_local_execution import current_identity",
+          "before": "from local_execution import current_identity"
+        },
+        {
+          "after": "require(args.import_abi_receipt, 'The application SDK requires its explicit complete original native donor')",
+          "before": "require(args.import_abi_receipt, 'The hosted SDK requires its explicit complete original native donor')"
+        },
+        {
+          "after": "from application_native_sdk_input import verify as verify_import_abi",
+          "before": "from hosted_native_sdk_input import verify as verify_import_abi"
+        },
+        {
+          "after": "require(before['execution_identity']['producer_kind'] == 'local-mac',\n                'The application SDK requires genuine current Mac producer identity')",
+          "before": "require(before['execution_identity']['producer_kind'] == 'github-actions',\n                'The hosted SDK requires genuine current GitHub producer identity')"
+        },
+        {
+          "after": "from application_hanlin_input import verify as verify_hanlin",
+          "before": "from prepare_sdk import verify as verify_hanlin"
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/run_hosted_framework_acceptance.py",
+      "original_sha256": "43a45e6e4f5bd6cb6c455aadd20338204553d4f30a2d07a611d57cf2803ce6ad"
+    }
+  },
+  "native_product_changes": false,
+  "original_base": "be91054a401c4d70d1d31a81730c8dfbd281ab0d",
+  "original_runtime_assertions_removed": false,
+  "schema": "otzaria.original-application-sdk-local-control-adaptation/1",
+  "scope": "PROVENANCE_AND_TOOLCHAIN_ROUTE_ONLY"
+}
