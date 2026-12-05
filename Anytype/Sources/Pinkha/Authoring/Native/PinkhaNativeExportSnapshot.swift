@@ -94,17 +94,20 @@ enum PinkhaNativeExportSnapshot {
         if forNavigation { links = [:] }
         else { links = try await linkedDocuments(in: before, document: document,
             scope: scope, accounts: accountStorage, nativeOwner: nativeOwner) }
+        let images = try await captureImages(in: before, document: document,
+            scope: scope, accounts: accountStorage, nativeOwner: nativeOwner, forNavigation: forNavigation)
         let after = try await read(document, scope: scope, accounts: accountStorage)
         guard before.fence == after.fence,
               visibleBefore == (try visibleFence(document)) else { throw Failure.changedDocument }
-        let projected = try project(after, records: records, links: links,
+        try validateImageDetails(images, document: document, scope: scope)
+        let projected = try project(after, records: records, links: links, images: images,
             document: document, scope: scope, locale: locale, forNavigation: forNavigation)
         try validate(document, scope: scope, accounts: accountStorage)
         return try PinkhaDocumentExportSnapshot(
             spaceID: scope.spaceID, objectID: scope.objectID, title: after.details.name,
             localeIdentifier: locale.identifier, blocks: projected.blocks,
             citationStyle: citationStyle, exportRestrictions: projected.restrictions)
-            .validated(requireExportable: !forNavigation)
+            .validated(requireExportable: !forNavigation, supportsImages: !forNavigation)
     }
 
     private static func validate(_ document: any BaseDocumentProtocol, scope: Scope,
@@ -223,8 +226,59 @@ enum PinkhaNativeExportSnapshot {
         return result
     }
 
+    private static func captureImages(in state: NativeState, document: any BaseDocumentProtocol,
+                                      scope: Scope, accounts: any BasicUserInfoStorageProtocol,
+                                      nativeOwner: EditorDocumentWriteOwner, forNavigation: Bool)
+        async throws -> [String: PinkhaNativeImageExportCapture.CapturedImage] {
+        try await PinkhaNativeImageExportCapture.capture(
+            blocks: state.blocks, rootID: scope.objectID, forNavigation: forNavigation,
+            validate: {
+                try nativeOwner.validateDocument(document)
+                try validate(document, scope: scope, accounts: accounts)
+            },
+            read: { file in
+                let target = file.metadata.targetObjectId
+                let details = try imageDetails(target, document: document, scope: scope)
+                guard let url = file.contentUrl else { throw Failure.unavailableDocument }
+                // The same .original image URL, provider and default cache used
+                // by Anytype. No forced refresh, resized image or new transport.
+                let supplied = await AnytypeImageDownloader.retrieveImage(with: url)
+                try Task.checkCancellation()
+                try nativeOwner.validateDocument(document)
+                try validate(document, scope: scope, accounts: accounts)
+                let current = try imageDetails(target, document: document, scope: scope)
+                guard exact(details.fileName, current.fileName) else { throw Failure.changedDocument }
+                guard let supplied else { return nil }
+                return .init(image: supplied.image, fileName: details.fileName,
+                             data: { supplied.data() })
+            })
+    }
+
+    private static func imageDetails(_ id: String, document: any BaseDocumentProtocol,
+                                     scope: Scope) throws -> FileDetails {
+        guard let original = document.detailsStorage.get(id: id),
+              exact(original.id, id), exact(original.spaceId, scope.spaceID), !original.isDeleted else {
+            throw Failure.unavailableDocument
+        }
+        let details = FileDetails(objectDetails: original)
+        guard details.fileContentType == .image else { throw Failure.unsupportedContent("native image object type") }
+        return details
+    }
+
+    private static func validateImageDetails(
+        _ images: [String: PinkhaNativeImageExportCapture.CapturedImage],
+        document: any BaseDocumentProtocol, scope: Scope
+    ) throws {
+        for captured in images.values {
+            try Task.checkCancellation()
+            let current = try imageDetails(captured.image.nativeObjectID, document: document, scope: scope)
+            guard exact(current.fileName, captured.image.fileName) else { throw Failure.changedDocument }
+        }
+    }
+
     private static func project(_ state: NativeState, records: [TorahStoredAssociationRecord],
                                 links: [String: LinkedDocument],
+                                images: [String: PinkhaNativeImageExportCapture.CapturedImage],
                                 document: any BaseDocumentProtocol, scope: Scope,
                                 locale: Locale, forNavigation: Bool) throws
         -> (blocks: [PinkhaAuthoringBlock], restrictions: [String]) {
@@ -287,6 +341,9 @@ enum PinkhaNativeExportSnapshot {
             guard let content = block.content else { throw Failure.invalidStructure }
             switch content {
             case .text, .div, .link: emitted.insert(block.id)
+            case .file:
+                if images[block.id] != nil { emitted.insert(block.id) }
+                else { try requireExportSupport(contentDescription(content)) }
             case .table:
                 if tableProjection.tables[block.id] != nil { emitted.insert(block.id) }
                 else { try requireExportSupport(contentDescription(content)) }
@@ -347,6 +404,19 @@ enum PinkhaNativeExportSnapshot {
                     indentationLevel: indentation.level, indentationPoints: indentation.points,
                     footnoteAnchor: noteAnchor(block, scope: scope), citations: values,
                     table: tableProjection.tables[block.id])
+            case .file(let file):
+                if forNavigation {
+                    return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                        indentationLevel: indentation.level, indentationPoints: indentation.points,
+                        footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
+                }
+                guard let captured = images[block.id], exact(captured.image.nativeObjectID, file.targetObjectID) else {
+                    throw Failure.unavailableDocument
+                }
+                return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                    alignment: captured.alignment,
+                    indentationLevel: indentation.level, indentationPoints: indentation.points,
+                    footnoteAnchor: noteAnchor(block, scope: scope), citations: values, image: captured.image)
             case .div:
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), style: .divider,
                     children: children, indentationLevel: indentation.level, indentationPoints: indentation.points,
