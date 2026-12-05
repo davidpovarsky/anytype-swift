@@ -2,6 +2,7 @@ import XCTest
 import UIKit
 import UniformTypeIdentifiers
 import AnytypeCore
+import Darwin
 @testable import SharedContentManager
 
 @MainActor
@@ -293,7 +294,11 @@ final class SharedItemProviderCancellationTests: XCTestCase {
         let manager: SharedContentManager
         init() throws {
             let id = UUID().uuidString
-            root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+            guard let path = realpath(FileManager.default.temporaryDirectory.path, nil) else {
+                throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+            }
+            defer { free(path) }
+            root = URL(fileURLWithFileSystemRepresentation: path, isDirectory: true, relativeTo: nil)
                 .appendingPathComponent("OriginalShareCancellationTests-\(id)")
             group = root.appendingPathComponent("AppGroup")
             cache = group.appendingPathComponent("Library/Caches/SharedContent")
