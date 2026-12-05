@@ -1,20 +1,17 @@
 import Foundation
 
 public final class SharingDI: Sendable {
-    
     public static let shared = SharingDI()
-    
-    private init() {}
-    
+
+    private let manager: any SharedContentManagerProtocol
+
+    private init() {
+        let storage = SharedFileStorage()
+        manager = SharedContentManager(sharedFileStorage: storage,
+            sharedContentImporter: SharedContentImporter(sharedFileStorage: storage))
+    }
+
     public func sharedContentManager() -> SharedContentManagerProtocol {
-        SharedContentManager(sharedFileStorage: sharedFileStorage(), sharedContentImporter: sharedContentImporter())
-    }
-    
-    private func sharedContentImporter() -> SharedContentImporterProtocol {
-        SharedContentImporter(sharedFileStorage: sharedFileStorage())
-    }
-    
-    private func sharedFileStorage() -> SharedFileStorageProtocol {
-        SharedFileStorage()
+        manager
     }
 }

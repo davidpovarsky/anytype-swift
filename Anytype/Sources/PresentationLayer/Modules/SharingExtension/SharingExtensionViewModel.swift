@@ -83,7 +83,7 @@ final class SharingExtensionViewModel {
             chatId: selectedSpace.chatId,
             comment: comment
         )
-        try await contentManager.clearSharedContent()
+        try await contentManager.clearSharedContent(content: content)
         
         dismiss.toggle()
     }
