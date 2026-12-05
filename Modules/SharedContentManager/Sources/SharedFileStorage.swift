@@ -4,7 +4,7 @@ import AnytypeCore
 import Darwin
 
 public protocol SharedFileStorageProtocol: AnyObject, Sendable {
-    func clearStorage() throws
+    func withHandoffLock<Value>(_ body: () throws -> Value) throws -> Value
     func saveFileToGroup(url: URL) throws -> URL
     func saveImageToGroup(image: UIImage, name: String) throws -> URL
     func removeFiles(at urls: [URL]) throws
@@ -17,12 +17,37 @@ final class SharedFileStorage: SharedFileStorageProtocol {
         self.groupContainerURL = groupContainerURL
     }
 
-    func clearStorage() throws {
-        let folder = try containerPath(create: false)
-        guard FileManager.default.fileExists(atPath: folder.path) else { return }
-        // This directory belongs exclusively to the original share pipeline.
-        // Never enumerate or delete the application's other Library/Caches data.
-        try FileManager.default.removeItem(at: folder)
+    func withHandoffLock<Value>(_ body: () throws -> Value) throws -> Value {
+        guard let group = groupContainerURL ?? FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: TargetsConstants.appGroup
+        ) else { throw SharedContentManagerError.common }
+        // Keep the permanent lock inode outside the disposable attachment cache.
+        // Replacing or unlinking a lock file would split competing processes.
+        let folder = group.appendingPathComponent("Library/Application Support/SharedContent", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let values = try folder.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey])
+        guard values.isSymbolicLink != true, values.isDirectory == true else {
+            throw ShareExtensionError.copyFailure
+        }
+        let lockURL = folder.appendingPathComponent("handoff.lock", isDirectory: false)
+        let descriptor = open(lockURL.path, O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, mode_t(0o600))
+        guard descriptor >= 0 else { throw currentPOSIXError() }
+        defer { close(descriptor) }
+        var info = stat()
+        guard fstat(descriptor, &info) == 0 else { throw currentPOSIXError() }
+        guard info.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG) else {
+            throw ShareExtensionError.copyFailure
+        }
+        while flock(descriptor, LOCK_EX) != 0 {
+            if errno != EINTR { throw currentPOSIXError() }
+            try Task.checkCancellation()
+        }
+        defer { _ = flock(descriptor, LOCK_UN) }
+        return try body()
+    }
+
+    private func currentPOSIXError() -> POSIXError {
+        POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
     }
 
     func saveFileToGroup(url: URL) throws -> URL {

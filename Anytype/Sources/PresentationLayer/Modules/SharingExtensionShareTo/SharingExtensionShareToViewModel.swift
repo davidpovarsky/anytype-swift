@@ -135,7 +135,7 @@ final class SharingExtensionShareToViewModel {
             chatId: selectedChatId,
             comment: comment
         )
-        try await contentManager.clearSharedContent()
+        try await contentManager.clearSharedContent(content: content)
 
         output?.shareToFinished()
     }

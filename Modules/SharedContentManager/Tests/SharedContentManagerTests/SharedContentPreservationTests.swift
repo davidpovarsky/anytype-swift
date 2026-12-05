@@ -31,7 +31,7 @@ final class SharedContentPreservationTests: XCTestCase {
         }
     }
 
-    func testClearStoragePreservesOtherFeaturesAndLegacySharedCacheFiles() throws {
+    func testAcknowledgedFileCleanupPreservesStagingOtherFeaturesAndLegacyCacheFiles() throws {
         let fixture = try Fixture()
         defer { fixture.remove() }
         let caches = fixture.group.appendingPathComponent("Library/Caches")
@@ -42,12 +42,15 @@ final class SharedContentPreservationTests: XCTestCase {
         try Data("legacy".utf8).write(to: legacy)
         let source = try fixture.source(Data([0, 1, 255]), name: "original.bin")
         let copy = try fixture.storage.saveFileToGroup(url: source)
-        try fixture.storage.clearStorage()
+        let stagingSource = try fixture.source(Data("unpublished".utf8), name: "staging.bin")
+        let staging = try fixture.storage.saveFileToGroup(url: stagingSource)
+        try fixture.storage.removeFiles(at: [copy])
         XCTAssertFalse(FileManager.default.fileExists(atPath: copy.path))
+        XCTAssertEqual(try Data(contentsOf: staging), Data("unpublished".utf8))
         XCTAssertEqual(try Data(contentsOf: other), Data("unrelated".utf8))
         XCTAssertEqual(try Data(contentsOf: legacy), Data("legacy".utf8))
         XCTAssertEqual(try Data(contentsOf: source), Data([0, 1, 255]))
-        XCTAssertNoThrow(try fixture.storage.clearStorage())
+        XCTAssertNoThrow(try fixture.storage.removeFiles(at: [copy]))
     }
 
     func testCopyFailureAndUnownedCleanupDoNotDeleteOtherData() throws {
@@ -237,7 +240,7 @@ final class SharedContentPreservationTests: XCTestCase {
         }
         await fulfillment(of: [started], timeout: 5)
         do {
-            try await fixture.manager.clearSharedContent()
+            try await fixture.manager.clearSharedContent(content: previous)
             XCTFail("Cleared a live import")
         } catch { XCTAssertTrue(error is SharedContentManagerError) }
         do {
@@ -252,7 +255,173 @@ final class SharedContentPreservationTests: XCTestCase {
         guard case .text(let text) = result.items[0] else { return XCTFail("Provider text missing") }
         XCTAssertEqual(text, "accepted")
         guard case .file(let oldFile) = previous.items[0] else { return XCTFail("Missing fixture") }
+        XCTAssertEqual(try Data(contentsOf: oldFile), Data("previous".utf8))
+        try await fixture.manager.clearSharedContent(content: previous)
         XCTAssertFalse(FileManager.default.fileExists(atPath: oldFile.path))
+        let stillCurrent = try await fixture.manager.getSharedContent()
+        XCTAssertEqual(try encoded(stillCurrent), try encoded(result))
+    }
+
+    func testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles() async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let previous = try await fixture.seedPrevious()
+        let consumer = fixture.anotherManager()
+        let captured = try await consumer.getSharedContent()
+        XCTAssertEqual(try encoded(captured), try encoded(previous))
+
+        let source = try fixture.source(Data([0, 17, 255, 42]), name: "new.bin")
+        let first = NSExtensionItem()
+        first.attachments = [NSItemProvider(item: source as NSURL, typeIdentifier: UTType.fileURL.identifier)]
+        let started = expectation(description: "Second original provider is pending after first file was staged")
+        let gate = ProviderGate()
+        defer { gate.release() }
+        let provider = NSItemProvider()
+        provider.registerObject(ofClass: NSString.self, visibility: .all) { completion in
+            gate.set { completion(NSString(string: "later"), nil) }
+            started.fulfill()
+            return Progress(totalUnitCount: 1)
+        }
+        let second = NSExtensionItem()
+        second.attachments = [provider]
+        let task = Task {
+            try await fixture.manager.importAndSaveItems(
+                items: SafeSendable(value: [first, second]), suggestedConversationId: nil
+            )
+        }
+        await fulfillment(of: [started], timeout: 5)
+        guard case .file(let oldFile) = previous.items[0] else { return XCTFail("Missing old fixture") }
+        let stagedFolders = try fixture.allocatedFolders().filter { $0 != oldFile.deletingLastPathComponent() }
+        XCTAssertEqual(stagedFolders.count, 1)
+        let staged = try XCTUnwrap(stagedFolders.first).appendingPathComponent("new.bin")
+        XCTAssertEqual(try Data(contentsOf: staged), try Data(contentsOf: source))
+
+        try await consumer.clearSharedContent(content: captured)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: oldFile.path))
+        XCTAssertEqual(try Data(contentsOf: staged), try Data(contentsOf: source))
+        gate.release()
+        let published = try await task.value
+        let stored = try await consumer.getSharedContent()
+        XCTAssertEqual(try encoded(stored), try encoded(published))
+        guard case .file(let file) = published.items.last else { return XCTFail("Staged file missing") }
+        XCTAssertEqual(file, staged)
+        XCTAssertEqual(try Data(contentsOf: file), Data([0, 17, 255, 42]))
+    }
+
+    func testLateOldAcknowledgementPreservesNewHandoffAndFiles() async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let previous = try await fixture.seedPrevious()
+        let consumer = fixture.anotherManager()
+        let captured = try await consumer.getSharedContent()
+        let source = try fixture.source(Data("new handoff".utf8), name: "same.bin")
+        let item = NSExtensionItem()
+        item.attachments = [NSItemProvider(item: source as NSURL, typeIdentifier: UTType.fileURL.identifier)]
+        let current = try await fixture.manager.importAndSaveItem(item: SafeSendable(value: item))
+        guard case .file(let previousFile) = previous.items[0],
+              case .file(let currentFile) = current.items[0] else { return XCTFail("Missing fixture") }
+        // Publication must not invalidate a consumer that is still saving the old value.
+        XCTAssertEqual(try Data(contentsOf: previousFile), Data("previous".utf8))
+        XCTAssertEqual(try Data(contentsOf: currentFile), Data("new handoff".utf8))
+        try await consumer.clearSharedContent(content: captured)
+        let retained = try await fixture.manager.getSharedContent()
+        XCTAssertEqual(try encoded(retained), try encoded(current))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: previousFile.path))
+        XCTAssertEqual(try Data(contentsOf: currentFile), Data("new handoff".utf8))
+        // Repeating an old acknowledgement cannot clear the newer slot either.
+        try await consumer.clearSharedContent(content: captured)
+        let afterRepeat = try await fixture.manager.getSharedContent()
+        XCTAssertEqual(try encoded(afterRepeat), try encoded(current))
+    }
+
+    func testCompetingManagerCannotPublishFromStaleProviderSnapshot() async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let previous = try await fixture.seedPrevious()
+        let winner = fixture.anotherManager()
+        let staleSource = try fixture.source(Data("stale".utf8), name: "same.bin")
+        let first = NSExtensionItem()
+        first.attachments = [NSItemProvider(item: staleSource as NSURL, typeIdentifier: UTType.fileURL.identifier)]
+        let started = expectation(description: "Stale producer has copied a file and is awaiting its next provider")
+        let gate = ProviderGate()
+        defer { gate.release() }
+        let provider = NSItemProvider()
+        provider.registerObject(ofClass: NSString.self, visibility: .all) { completion in
+            gate.set { completion(NSString(string: "stale tail"), nil) }
+            started.fulfill()
+            return Progress(totalUnitCount: 1)
+        }
+        let second = NSExtensionItem()
+        second.attachments = [provider]
+        let staleTask = Task {
+            try await fixture.manager.importAndSaveItems(
+                items: SafeSendable(value: [first, second]), suggestedConversationId: nil
+            )
+        }
+        await fulfillment(of: [started], timeout: 5)
+        let winningSource = try fixture.source(Data("winner".utf8), name: "same.bin")
+        let winningItem = NSExtensionItem()
+        winningItem.attachments = [NSItemProvider(item: winningSource as NSURL, typeIdentifier: UTType.fileURL.identifier)]
+        let winning = try await winner.importAndSaveItem(item: SafeSendable(value: winningItem))
+        gate.release()
+        do {
+            _ = try await staleTask.value
+            XCTFail("Stale provider completion overwrote another process's handoff")
+        } catch SharedContentManagerError.handoffChanged {
+            // This is the required conflict: the original provider itself succeeded.
+        } catch {
+            XCTFail("Unexpected failure: \(error)")
+        }
+        let current = try await fixture.manager.getSharedContent()
+        XCTAssertEqual(try encoded(current), try encoded(winning))
+        guard case .file(let oldFile) = previous.items[0],
+              case .file(let winningFile) = winning.items[0] else { return XCTFail("Missing fixture") }
+        XCTAssertEqual(try Data(contentsOf: oldFile), Data("previous".utf8))
+        XCTAssertEqual(try Data(contentsOf: winningFile), Data("winner".utf8))
+        XCTAssertEqual(Set(try fixture.allocatedFolders()), Set([
+            oldFile.deletingLastPathComponent(), winningFile.deletingLastPathComponent()
+        ]))
+    }
+
+    func testOldAcknowledgementCannotDeleteFilesReferencedByUpdatedPayload() async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let original = try await fixture.seedPrevious()
+        let consumer = fixture.anotherManager()
+        let captured = try await consumer.getSharedContent()
+        try await fixture.manager.setSuggestedConversationId("new canonical conversation")
+        let updated = try await fixture.manager.getSharedContent()
+        try await consumer.clearSharedContent(content: captured)
+        let retained = try await consumer.getSharedContent()
+        XCTAssertEqual(try encoded(retained), try encoded(updated))
+        XCTAssertEqual(retained.suggestedConversationId, "new canonical conversation")
+        guard case .file(let file) = original.items[0] else { return XCTFail("Missing fixture") }
+        XCTAssertEqual(try Data(contentsOf: file), Data("previous".utf8))
+    }
+
+    func testUnscopedClearAndUnversionedSaveCannotEraseExistingHandoff() async throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let previous = try await fixture.seedPrevious()
+        let other = fixture.anotherManager()
+        do {
+            try await other.clearSharedContent()
+            XCTFail("An unidentified acknowledgement must not clear a live slot")
+        } catch SharedContentManagerError.acknowledgementRequired {
+        } catch { XCTFail("Unexpected failure: \(error)") }
+        let replacement = SharedContent(
+            title: "Unversioned replacement", items: [.text("different")],
+            debugInfo: SharedContentDebugInfo(items: [])
+        )
+        do {
+            try await other.saveSharedContent(content: replacement)
+            XCTFail("An unversioned setter must not erase another handoff")
+        } catch SharedContentManagerError.handoffChanged {
+        } catch { XCTFail("Unexpected failure: \(error)") }
+        let retained = try await other.getSharedContent()
+        XCTAssertEqual(try encoded(retained), try encoded(previous))
+        guard case .file(let file) = previous.items[0] else { return XCTFail("Missing fixture") }
+        XCTAssertEqual(try Data(contentsOf: file), Data("previous".utf8))
     }
 
     func testSharedDIPreservesOneOriginalActorPerProcess() {
@@ -313,6 +482,15 @@ final class SharedContentPreservationTests: XCTestCase {
             importer = SharedContentImporter(sharedFileStorage: storage)
             manager = SharedContentManager(
                 sharedFileStorage: storage, sharedContentImporter: importer, suiteName: suite
+            )
+        }
+
+        func anotherManager() -> SharedContentManager {
+            let otherStorage = SharedFileStorage(groupContainerURL: group)
+            return SharedContentManager(
+                sharedFileStorage: otherStorage,
+                sharedContentImporter: SharedContentImporter(sharedFileStorage: otherStorage),
+                suiteName: suite
             )
         }
 

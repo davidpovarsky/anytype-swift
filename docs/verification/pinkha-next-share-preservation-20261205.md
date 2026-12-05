@@ -1,5 +1,21 @@
 # Original Share pipeline preservation
 
+## Current correction after independent review
+
+The published 80876/aee45 snapshot below retained two cross-process lifetime bugs: an App consumer's blanket cache clear could delete another process's unpublished staging; successful publication could delete files still held by the previous consumer. Those historic commits and their actual build evidence are preserved.
+
+The successor uses one permanent AppGroup advisory lock inode for short synchronous operations on the original UserDefaults payload. It refreshes the original shared suite before comparing and publishing. No lock spans any NSItemProvider await. A producer captures the prior slot and refuses a stale completion if another producer publishes a different value. A consumer may acknowledge the previous slot during staging; the new complete publication remains possible after that acknowledgement.
+
+Both original App send view models now pass the exact SharedContent value already saved by the original action service to clearSharedContent(content:). The acknowledgement compares that value against the current payload. It removes the preference only if the same value is still current, and removes only acknowledged owned folders that are not referenced by any newer payload. Publication never deletes a previous consumer's files. There is no blanket attachment-directory cleanup API. The old no-argument clear fails without mutation; an unversioned public save only creates an empty slot or accepts the identical payload.
+
+An uncertain UserDefaults synchronize after publication preserves staged files because the payload may already reference them. Failed imports before publication still remove only their own staging. The original Codable shape, AppGroup identity, key, provider precedence, UIKit policy, routes, dependencies and native action service remain intact. This preserves the original single pending slot; it does not add a durable multi-share queue or claim background cache-eviction resilience. Replaced but unacknowledged files are deliberately retained.
+
+Seventeen XCTest methods are authored in the complete original package. Five additional regressions use distinct actual managers/storage objects and the same suite/group: old acknowledgement during a pending provider after a file was staged, late old acknowledgement after new publication, competing producer completion, a metadata update that references the same file, and unsafe unversioned operations. The existing cleanup and lifetime assertions are strengthened to preserve staging and retain previous files until acknowledged. These successor tests are NOT_RUN, and compilation of the successor is pending at this source freeze. Original R1/R2 evidence below applies only to its exact historical inputs.
+
+Exact two consumer path ownership checks: all 95 existing GCP worktrees clean; current Mac2 original file hashes match the base. Hooks are one acknowledgement argument each; original saveObjects and all other view-model behavior are unchanged. Provenance is recorded in cross-process-source-provenance.json. Full App/extension UI, separate-live-process behavior, simulator/runtime execution and physical-device gates remain open.
+
+## Historical first source handoff and native build evidence
+
 Owner: PINKHA-NEXT-COMPLETION-PRO / engine-editor; conversation `conv-255b921ab603498188a57fe1ea49dfdb`; task `1221195927519406`.
 
 ## Why this changes the original implementation
