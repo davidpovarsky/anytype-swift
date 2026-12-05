@@ -1,0 +1,35 @@
+test_all_original_controls_inverse (test_application_release_controls.ApplicationReleaseControls.test_all_original_controls_inverse) ... ok
+test_debug_absence_cannot_be_relaxed (test_application_release_controls.ApplicationReleaseControls.test_debug_absence_cannot_be_relaxed) ... ok
+test_historical_sdk_not_relabelled (test_application_release_controls.ApplicationReleaseControls.test_historical_sdk_not_relabelled) ... ok
+test_original_current_source_binding (test_application_release_controls.ApplicationReleaseControls.test_original_current_source_binding) ... ok
+test_package_mode_not_application_mode (test_application_release_controls.ApplicationReleaseControls.test_package_mode_not_application_mode) ... ok
+test_production_surface_cannot_be_reduced (test_application_release_controls.ApplicationReleaseControls.test_production_surface_cannot_be_reduced) ... ok
+test_removed_runtime_assertion_rejected (test_application_release_controls.ApplicationReleaseControls.test_removed_runtime_assertion_rejected) ... ok
+test_cross_platform_embedded_framework_is_rejected (test_release_install_names.ReleaseInstallNameControls.test_cross_platform_embedded_framework_is_rejected) ... ok
+test_cross_platform_reachable_debug_image_is_rejected (test_release_install_names.ReleaseInstallNameControls.test_cross_platform_reachable_debug_image_is_rejected) ... ok
+test_direct_and_debug_consumers_thread_the_same_platform_to_every_image (test_release_install_names.ReleaseInstallNameControls.test_direct_and_debug_consumers_thread_the_same_platform_to_every_image) ... ok
+test_each_platform_rejects_the_other_platform (test_release_install_names.ReleaseInstallNameControls.test_each_platform_rejects_the_other_platform) ... ok
+test_explicit_device_and_simulator_prefixes_keep_their_actual_platform (test_release_install_names.ReleaseInstallNameControls.test_explicit_device_and_simulator_prefixes_keep_their_actual_platform) ... ok
+test_missing_or_unknown_platform_is_not_a_fallback (test_release_install_names.ReleaseInstallNameControls.test_missing_or_unknown_platform_is_not_a_fallback) ... ok
+test_original_strong_unique_target_load_rule_is_retained (test_release_install_names.ReleaseInstallNameControls.test_original_strong_unique_target_load_rule_is_retained) ... ok
+test_release_signing (unittest.loader._FailedTest.test_release_signing) ... ERROR
+
+======================================================================
+ERROR: test_release_signing (unittest.loader._FailedTest.test_release_signing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_release_signing
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease/test_release_signing.py", line 15, in <module>
+    import test_release_controls as original_controls
+ModuleNotFoundError: No module named 'test_release_controls'
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.838s
+
+FAILED (errors=1)

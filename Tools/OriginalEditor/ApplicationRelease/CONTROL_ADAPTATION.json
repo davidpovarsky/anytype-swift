@@ -1,0 +1,282 @@
+{
+  "controller_base": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "debug_declarations_required_absent": 22,
+  "files": {
+    "Tools/OriginalEditor/ApplicationRelease/REUSED_ORIGINAL_CONTROLS.json": {
+      "current_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/REUSED_ORIGINAL_CONTROLS.json",
+      "original_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": {
+      "current_sha256": "9efb6e1554d586c575ee4fe80954b59bcac11298f01a0f14d5e599162d15623d",
+      "edits": [
+        {
+          "after": "LOGGING_PIN = {'revision': '96a2f8a0fa41e9e09af4585e2724c4e825410b91', 'version': '1.6.2'}\nAPPLICATION_LOGGING_PIN = {'revision': '96a2f8a0fa41e9e09af4585e2724c4e825410b91'}",
+          "before": "LOGGING_PIN = {'revision': '96a2f8a0fa41e9e09af4585e2724c4e825410b91', 'version': '1.6.2'}",
+          "count": 1
+        },
+        {
+          "after": "actual[0] == {**seal['package'], 'state': APPLICATION_LOGGING_PIN} and pins.get('swift-log') == APPLICATION_LOGGING_PIN",
+          "before": "actual[0] == seal['package'] and pins.get('swift-log') == LOGGING_PIN",
+          "count": 1
+        },
+        {
+          "after": "'existing_seal_sha256': SEAL_SHA256,\n            'application_revision_pin_adoption': {'original_state': LOGGING_PIN, 'actual_state': APPLICATION_LOGGING_PIN, 'revision_changed': False},",
+          "before": "'existing_seal_sha256': SEAL_SHA256,",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_logging_ownership.py",
+      "original_sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/collect_release_graphs.py": {
+      "current_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/collect_release_graphs.py",
+      "original_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_clang.py": {
+      "current_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_clang.py",
+      "original_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_consumer_failure_capture.py": {
+      "current_sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py",
+      "original_sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_consumer_project.py": {
+      "current_sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_consumer_project.py",
+      "original_sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_contract.py": {
+      "current_sha256": "7deff31fd0fdfb34f57df314be46da341da977c5fca6caf189d933f6d2b7dd51",
+      "edits": [
+        {
+          "after": "SOURCE = 'f34d0ffecf613c1219ac5bab00ae2bde2ca03507'",
+          "before": "SOURCE = '34b8a7c5ddb34e9287acdb5c189849eeac8cff86'",
+          "count": 1
+        },
+        {
+          "after": "CONTROL_PREFIX = 'Tools/OriginalEditor/ApplicationRelease/'",
+          "before": "CONTROL_PREFIX = 'Tools/OriginalEditor/DeviceRelease/'",
+          "count": 1
+        },
+        {
+          "after": "    root = Path(root).resolve(strict=True)\n    from adaptation_control import verify\n    verify(root)\n    require(not git(root, 'diff', '--name-only', 'HEAD'), 'Controller has uncommitted changes')",
+          "before": "    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD'), 'Controller has uncommitted changes')",
+          "count": 1
+        },
+        {
+          "after": "def verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256']\n                and (root / item['original_path']).read_bytes() == subprocess.check_output(\n                    ['git', '--no-replace-objects', '-C', str(root), 'show',\n                     item['original_source_sha'] + ':' + item['original_path']]),\n                'Original current Release helper differs from its reviewed source: ' + item['original_path'])\n    return records\n",
+          "before": "def verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256'],\n                'A reused original helper changed after the reviewed Release adaptation: ' + item['original_path'])\n    return records\n",
+          "count": 1
+        },
+        {
+          "after": "from application_framework_profile import source_observation",
+          "before": "from framework_profile import source_observation",
+          "count": 1
+        },
+        {
+          "after": "from application_native_sdk_input import verify",
+          "before": "from import_abi_input import verify",
+          "count": 1
+        },
+        {
+          "after": "'owner': 'ChatGPT/OTZ-INTEGRATION-RELEASE-PRO/sdk_documents'",
+          "before": "'owner': 'ChatGPT/native_import'",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_contract.py",
+      "original_sha256": "0c951e1725525d347dd7398b7e8f9714c95d16000c762c14bb5f1a030314b884",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_install_names.py": {
+      "current_sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_install_names.py",
+      "original_sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_launch_services.py": {
+      "current_sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_launch_services.py",
+      "original_sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_ownership.py": {
+      "current_sha256": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121",
+      "edits": [
+        {
+          "after": "from application_framework_profile import source_observation, sha256",
+          "before": "from hosted_framework_profile import source_observation, sha256",
+          "count": 1
+        },
+        {
+          "after": "from verify_application_framework_ownership import (",
+          "before": "from HostedSDK.verify_hosted_framework_ownership import (",
+          "count": 1
+        },
+        {
+          "after": "from application_logging_ownership import observe_current_logging_product",
+          "before": "from hosted_logging_ownership import observe_current_logging_product",
+          "count": 1
+        },
+        {
+          "after": "from application_source_owner import expected_source\n    expected_hanlin = expected_source(root, hanlin)",
+          "before": "expected_hanlin = json.loads((root / 'Tools/Hanlin/source.json').read_text())",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_ownership.py",
+      "original_sha256": "87e6cbe89f8b340ca792caabbd775f1ecbe993c4e1209e85b1a43d55483ed221",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_process.py": {
+      "current_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_process.py",
+      "original_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_signing.py": {
+      "current_sha256": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_signing.py",
+      "original_sha256": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_surface.py": {
+      "current_sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_surface.py",
+      "original_sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/release_symbols.py": {
+      "current_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/release_symbols.py",
+      "original_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
+      "current_sha256": "a0d7d885a31aebd00ba80d7865b5e635922f5e42f7fc197b24bee81c14676769",
+      "edits": [
+        {
+          "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
+          "before": "require(xcode == 'Xcode 27.0\\nBuild version 27A266a', 'Unreviewed actual Xcode toolchain')",
+          "count": 1
+        },
+        {
+          "after": "runtime, devices = select_pairs({**observed, 'runtimes': [value for value in observed['runtimes'] if value.get('identifier') == 'com.apple.CoreSimulator.SimRuntime.iOS-27-2' and value.get('version') == '27.2']})",
+          "before": "runtime, devices = select_pairs(observed)",
+          "count": 1
+        },
+        {
+          "after": "from application_framework_profile import read_manifest, source_observation",
+          "before": "from hosted_framework_profile import read_manifest, source_observation",
+          "count": 1
+        },
+        {
+          "after": "from application_framework_profile import source_observation",
+          "before": "from hosted_framework_profile import source_observation",
+          "count": 1
+        },
+        {
+          "after": "from application_native_sdk_input import verify as verify_abi",
+          "before": "from hosted_native_sdk_input import verify as verify_abi",
+          "count": 1
+        },
+        {
+          "after": "os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})",
+          "before": "require(original_environment == dict(os.environ) and not os.environ.get('OTZARIA_LOCAL_EXECUTION'),\n            'Hosted Release must retain its actual current workflow environment')",
+          "count": 1
+        },
+        {
+          "after": "from application_hanlin_input import verify as verify_hanlin",
+          "before": "from prepare_sdk import verify as verify_hanlin",
+          "count": 1
+        },
+        {
+          "after": "def package(args, receipt, descriptor):\n    from product_inventory import inventory\n    root, evidence, exported = args.root, args.evidence, Path(receipt['distribution'])\n    manifest = evidence / 'framework-distribution.json'\n    expected = json.loads(manifest.read_text())['files']\n    require(inventory(exported) == expected, 'Distribution differs before final qualification packaging')\n    write(exported / 'QUALIFICATION.json', receipt)\n    archive = evidence / 'Release-SDK.zip'\n    with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as z:\n        for p in sorted(exported.rglob('*')):\n            if p.is_file():\n                require(not p.is_symlink(), 'Aliased Release archive member')\n                z.write(p, p.relative_to(exported).as_posix())\n    actual = inventory(exported)\n    with zipfile.ZipFile(archive) as z:\n        require(set(z.namelist()) == set(actual) and z.testzip() is None, 'Release archive CRC/membership differs')\n        for name, row in actual.items():\n            raw = z.read(name)\n            require(len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256'],\n                    'Release archive member bytes differ')\n    roles = {'execution': descriptor, 'source_before': evidence / 'source-before.json',\n             'source_after': evidence / 'source-after.json', 'abi': args.abi_receipt,\n             'abi_source_before': args.abi_source_before, 'abi_execution': args.abi_execution}\n    observed_source = json.loads(roles['source_before'].read_bytes())\n    require(observed_source['public_host_contract_sha256'] ==\n            digest(root / 'Tools/OriginalEditor/public_host_contract.json'),\n            'Observed production Host contract differs from qualified SDK source')\n    config = {'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'local-mac',\n        'repository': REPOSITORY, 'source_sha': receipt['source_sha'], 'control_sha': receipt['control_sha'],\n        'public_host_contract_sha256': observed_source['public_host_contract_sha256'],\n        'run_id': receipt['run_id'], 'run_attempt': 1, 'configuration': 'Release', 'platform': args.platform,\n        'architectures': ['arm64'], 'native_source_tree': receipt['heart']['native_qualification']['native_source_tree'],\n        'local_execution_sha256': digest(descriptor), 'archive_path': archive.relative_to(root).as_posix(),\n        'archive_bytes': archive.stat().st_size, 'archive_sha256': digest(archive),\n        'distribution_manifest_path': manifest.relative_to(root).as_posix(), 'distribution_manifest_sha256': digest(manifest),\n        'distribution_root': exported.relative_to(root).as_posix(), 'qualification_sha256': digest(exported / 'QUALIFICATION.json'),\n        'original_source_sha256': digest(exported / 'SourceProvenance/OriginalSource.json'),\n        'hanlin_source_path': (evidence / 'original-hanlin-snapshot.json').relative_to(root).as_posix(),\n        'hanlin_source_sha256': digest(evidence / 'original-hanlin-snapshot.json'),\n        'local_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,\n                               'sha256': digest(p)} for k, p in roles.items()}}\n    config.update(production_configuration_facts(root, exported, receipt))\n    if args.platform == 'iphoneos':\n        require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')\n        config['signing_team_id'] = args.signing_team_id\n    write(evidence / 'production-input.json', config)\n    write(evidence / 'PACKAGING.json', {'status': 'EXACT_RELEASE_ARCHIVE_MEMBERS_VERIFIED',\n          'members': len(actual), 'archive_sha256': config['archive_sha256'],\n          'production_input_sha256': digest(evidence / 'production-input.json')})\n",
+          "before": "def package(args, receipt, descriptor):\n    from product_inventory import inventory\n    from HostedSDK.runner_route import route_fields\n    root, evidence, exported = args.root, args.evidence, Path(receipt['distribution'])\n    manifest = evidence / 'framework-distribution.json'\n    expected = json.loads(manifest.read_text())['files']\n    require(inventory(exported) == expected, 'Distribution differs before final qualification packaging')\n    write(exported / 'QUALIFICATION.json', receipt)\n    archive = evidence / 'Release-SDK.zip'\n    with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as z:\n        for p in sorted(exported.rglob('*')):\n            if p.is_file():\n                require(not p.is_symlink(), 'Aliased Release archive member')\n                z.write(p, p.relative_to(exported).as_posix())\n    actual = inventory(exported)\n    with zipfile.ZipFile(archive) as z:\n        require(set(z.namelist()) == set(actual) and z.testzip() is None, 'Release archive CRC/membership differs')\n        for name, row in actual.items():\n            raw = z.read(name)\n            require(len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256'],\n                    'Release archive member bytes differ')\n    roles = {'execution': descriptor, 'source_before': evidence / 'source-before.json',\n             'source_after': evidence / 'source-after.json', 'abi': args.abi_receipt,\n             'abi_source_before': args.abi_source_before, 'abi_execution': args.abi_execution}\n    observed_source = json.loads(roles['source_before'].read_bytes())\n    require(observed_source['public_host_contract_sha256'] ==\n            digest(root / 'Tools/OriginalEditor/public_host_contract.json'),\n            'Observed production Host contract differs from qualified SDK source')\n    config = {'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'github-actions',\n        'repository': REPOSITORY, 'source_sha': receipt['source_sha'], 'control_sha': receipt['control_sha'],\n        'public_host_contract_sha256': observed_source['public_host_contract_sha256'],\n        'run_id': receipt['run_id'], 'run_attempt': 1, 'configuration': 'Release', 'platform': args.platform,\n        'architectures': ['arm64'], 'native_source_tree': receipt['heart']['native_qualification']['native_source_tree'],\n        'hosted_execution_sha256': digest(descriptor), 'archive_path': archive.relative_to(root).as_posix(),\n        'archive_bytes': archive.stat().st_size, 'archive_sha256': digest(archive),\n        'distribution_manifest_path': manifest.relative_to(root).as_posix(), 'distribution_manifest_sha256': digest(manifest),\n        'distribution_root': exported.relative_to(root).as_posix(), 'qualification_sha256': digest(exported / 'QUALIFICATION.json'),\n        'original_source_sha256': digest(exported / 'SourceProvenance/OriginalSource.json'),\n        'hanlin_source_path': (evidence / 'original-hanlin-snapshot.json').relative_to(root).as_posix(),\n        'hanlin_source_sha256': digest(evidence / 'original-hanlin-snapshot.json'),\n        'hosted_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,\n                               'sha256': digest(p)} for k, p in roles.items()}}\n    config.update(production_configuration_facts(root, exported, receipt))\n    config.update(route_fields(json.loads(descriptor.read_bytes()).get('runner_route')))\n    if args.platform == 'iphoneos':\n        require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')\n        config['signing_team_id'] = args.signing_team_id\n    write(evidence / 'production-input.json', config)\n    write(evidence / 'PACKAGING.json', {'status': 'EXACT_RELEASE_ARCHIVE_MEMBERS_VERIFIED',\n          'members': len(actual), 'archive_sha256': config['archive_sha256'],\n          'production_input_sha256': digest(evidence / 'production-input.json')})\n",
+          "count": 1
+        },
+        {
+          "after": "receipt['execution_identity']['local_execution_sha256']",
+          "before": "receipt['execution_identity']['hosted_execution_sha256']",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/HostedRelease/run_release.py",
+      "original_sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_release_install_names.py": {
+      "current_sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/test_release_install_names.py",
+      "original_sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_release_signing.py": {
+      "current_sha256": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86",
+      "edits": [],
+      "original_path": "Tools/OriginalEditor/HostedRelease/test_release_signing.py",
+      "original_sha256": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/verify_application_framework_ownership.py": {
+      "current_sha256": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0",
+      "edits": [
+        {
+          "after": "from application_framework_profile import source_observation, sha256, blob",
+          "before": "from hosted_framework_profile import source_observation, sha256, blob",
+          "count": 1
+        },
+        {
+          "after": "from run_application_framework_acceptance import command, write",
+          "before": "from run_hosted_framework_acceptance import command, write",
+          "count": 1
+        },
+        {
+          "after": "from application_logging_ownership import DEPENDENCY_MODULE_OWNERS, observe_current_logging_product",
+          "before": "from hosted_logging_ownership import DEPENDENCY_MODULE_OWNERS, observe_current_logging_product",
+          "count": 1
+        },
+        {
+          "after": "from application_source_owner import expected_source\n    expected_hanlin = expected_source(root, hanlin)",
+          "before": "expected_hanlin = json.loads((root / 'Tools/Hanlin/source.json').read_text())",
+          "count": 1
+        },
+        {
+          "after": "def execute(args, receipt, *, inspect_only=False):\n    from adaptation_control import verify\n    receipt['application_source_controller'] = verify(Path(__file__).resolve().parents[3])",
+          "before": "def execute(args, receipt, *, inspect_only=False):",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py",
+      "original_sha256": "222007868b4f524774da7e90043e857c521017689804fd2de6853db30a2298cf",
+      "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    }
+  },
+  "public_production_declarations": 276,
+  "runtime_assertions_removed": false,
+  "schema": "otzaria.original-editor-application-release-controls/1",
+  "scope": "EXTERNAL_ORIGINAL_PRODUCER_PROVENANCE_AND_EXACT_SOURCE_BINDING",
+  "sdk_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+}
