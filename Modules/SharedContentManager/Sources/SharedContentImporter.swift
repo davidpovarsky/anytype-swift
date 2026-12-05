@@ -74,25 +74,25 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleText(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        let text: String
-        if itemProvider.canLoadObject(ofClass: NSString.self) {
-            // Use the original typed callback API. Foundation owns decoding of
-            // registered UTF-8/UTF-16 data; loadObject returns a real Progress.
-            text = try await withCheckedThrowingContinuation { continuation in
-                _ = itemProvider.loadObject(ofClass: NSString.self) { object, error in
-                    if let error {
-                        continuation.resume(throwing: error)
-                    } else if let string = object as? NSString {
-                        continuation.resume(returning: string as String)
-                    } else {
-                        continuation.resume(throwing: ShareExtensionError.parseFailure)
-                    }
+        // Preserve the native legacy NSString value before requesting modern
+        // typed decoding. canLoadObject alone also returns true for legacy
+        // providers whose loadObject coercion fails on Apple's implementation.
+        let item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
+        try Task.checkCancellation()
+        if let text = item as? NSString { return .text(text as String) }
+        guard itemProvider.canLoadObject(ofClass: NSString.self) else {
+            throw ShareExtensionError.parseFailure
+        }
+        let text: String = try await withCheckedThrowingContinuation { continuation in
+            _ = itemProvider.loadObject(ofClass: NSString.self) { object, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else if let string = object as? NSString {
+                    continuation.resume(returning: string as String)
+                } else {
+                    continuation.resume(throwing: ShareExtensionError.parseFailure)
                 }
             }
-        } else {
-            let item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
-            guard let string = item as? NSString else { throw ShareExtensionError.parseFailure }
-            text = string as String
         }
         try Task.checkCancellation()
         return .text(text)
