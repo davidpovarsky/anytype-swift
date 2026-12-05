@@ -48,8 +48,10 @@ final class PinkhaDOCXReferenceIndexTests: XCTestCase {
                 XCTAssertEqual(notes.noteMarkers, count)
                 XCTAssertEqual(body.hyperlinks, count)
                 XCTAssertEqual(Data(body.text.utf8), Data(String(repeating: unit, count: count).utf8))
+                // The original renderer emits one literal space after each
+                // footnote marker. Assert that layout byte as well as source bytes.
                 XCTAssertEqual(Data(notes.text.utf8),
-                    Data((0..<count).map { noteText($0) }.joined().utf8))
+                    Data((0..<count).map { " " + noteText($0) }.joined().utf8))
                 XCTAssertEqual(fixture.blocks.map { Data($0.text.text.utf8) }, sourceBytes)
                 let provenance = String(decoding: try XCTUnwrap(parts["customXml/item1.xml"]), as: UTF8.self)
                 for index in 0..<count {
