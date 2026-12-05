@@ -50,6 +50,99 @@ public enum PinkhaPDFExport {
         }
     }
 
+
+    /// Resolves validated half-open source spans once in boundary order. A
+    /// count per raw style bit preserves overlapping/unknown OptionSet bits;
+    /// the minimum original link index preserves first-link masking semantics.
+    private struct InlineStyleSweep {
+        struct Run {
+            let range: NSRange
+            let styles: PinkhaAuthoringInlineStyle
+            let link: URL?
+        }
+        private struct Event {
+            let offset: Int
+            let span: Int
+            let starts: Bool
+        }
+        private let spans: [PinkhaAuthoringSpan]
+        private let events: [Event]
+        private var eventIndex = 0
+        private var position = 0
+        private var bitCounts = Array(repeating: 0, count: UInt.bitWidth)
+        private var activeBits: UInt = 0
+        private var active: [Bool]
+        private var linkHeap: [Int] = []
+
+        init(_ spans: [PinkhaAuthoringSpan]) {
+            self.spans = spans
+            active = Array(repeating: false, count: spans.count)
+            var events: [Event] = []
+            events.reserveCapacity(spans.count * 2)
+            for (index, span) in spans.enumerated() {
+                events.append(.init(offset: span.range.location, span: index, starts: true))
+                events.append(.init(offset: NSMaxRange(span.range), span: index, starts: false))
+            }
+            self.events = events.sorted {
+                if $0.offset != $1.offset { return $0.offset < $1.offset }
+                if $0.starts != $1.starts { return !$0.starts }
+                return $0.span < $1.span
+            }
+        }
+
+        mutating func next(length: Int) -> Run? {
+            guard position < length else { return nil }
+            while eventIndex < events.count, events[eventIndex].offset == position {
+                let event = events[eventIndex]
+                let span = spans[event.span]
+                active[event.span] = event.starts
+                var bits = UInt(bitPattern: span.styles.rawValue)
+                while bits != 0 {
+                    let bit = bits.trailingZeroBitCount
+                    let mask = UInt(1) << bit
+                    bitCounts[bit] += event.starts ? 1 : -1
+                    if bitCounts[bit] > 0 { activeBits |= mask } else { activeBits &= ~mask }
+                    bits &= bits - 1
+                }
+                if event.starts, span.link != nil { insertLink(event.span) }
+                eventIndex += 1
+            }
+            while let first = linkHeap.first, !active[first] { removeFirstLink() }
+            // Snapshot validation guarantees nonempty, in-bounds ranges, so
+            // after all events here the next event strictly advances.
+            let end = eventIndex < events.count ? events[eventIndex].offset : length
+            let range = NSRange(location: position, length: end - position)
+            position = end
+            return Run(range: range, styles: .init(rawValue: Int(bitPattern: activeBits)),
+                       link: linkHeap.first.flatMap { spans[$0].link })
+        }
+
+        private mutating func insertLink(_ index: Int) {
+            linkHeap.append(index)
+            var child = linkHeap.count - 1
+            while child > 0 {
+                let parent = (child - 1) / 2
+                guard linkHeap[child] < linkHeap[parent] else { break }
+                linkHeap.swapAt(child, parent)
+                child = parent
+            }
+        }
+
+        private mutating func removeFirstLink() {
+            let last = linkHeap.removeLast()
+            guard !linkHeap.isEmpty else { return }
+            linkHeap[0] = last
+            var parent = 0
+            while parent * 2 + 1 < linkHeap.count {
+                var child = parent * 2 + 1
+                if child + 1 < linkHeap.count, linkHeap[child + 1] < linkHeap[child] { child += 1 }
+                guard linkHeap[child] < linkHeap[parent] else { break }
+                linkHeap.swapAt(child, parent)
+                parent = child
+            }
+        }
+    }
+
     private struct Reference { let offset: Int; let number: Int }
 
     private struct TableRowDrawing {
@@ -713,22 +806,31 @@ public enum PinkhaPDFExport {
             case .code: baseStyles = [.code]
             default: baseStyles = []
             }
+            let baseFont = font(size: size, styles: baseStyles)
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
-                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph,
+                fontKey: baseFont, paragraphKey: paragraph,
                 colorKey: CGColor(gray: 0, alpha: 1)
             ])
-            var boundaries = Set([0, block.text.text.utf16.count])
-            for span in block.inlineStyles { boundaries.insert(span.range.location); boundaries.insert(NSMaxRange(span.range)) }
-            let offsets = boundaries.sorted()
-            for (start, end) in zip(offsets, offsets.dropFirst()) {
-                let source = NSRange(location: start, length: end - start)
-                let target = NSRange(location: start + prefix.utf16.count, length: end - start)
-                let spans = block.inlineStyles.filter { NSIntersectionRange($0.range, source).length == source.length }
-                let styles = spans.reduce(into: baseStyles) { $0.formUnion($1.styles) }
-                text.addAttribute(fontKey, value: font(size: size, styles: styles), range: target)
+            var fonts = [baseStyles: baseFont]
+            var sweep = InlineStyleSweep(block.inlineStyles)
+            let length = block.text.text.utf16.count
+            let prefixLength = prefix.utf16.count
+            while let run = sweep.next(length: length) {
+                let target = NSRange(location: run.range.location + prefixLength, length: run.range.length)
+                let styles = baseStyles.union(run.styles)
+                let selectedFont: CTFont
+                if let cached = fonts[styles] {
+                    selectedFont = cached
+                } else {
+                    selectedFont = font(size: size, styles: styles)
+                    fonts[styles] = selectedFont
+                }
+                text.addAttribute(fontKey, value: selectedFont, range: target)
                 if styles.contains(.underline) { text.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
                 if styles.contains(.strikethrough) { text.addAttribute(.strikethroughStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
-                if let url = spans.compactMap(\.link).first, !PinkhaSemanticTextAnchor.isReservedMarkerURL(url) {
+                // The first active original URL still masks all later ones,
+                // including when it is a reserved semantic marker.
+                if let url = run.link, !PinkhaSemanticTextAnchor.isReservedMarkerURL(url) {
                     text.addAttribute(.link, value: url, range: target)
                 }
             }
