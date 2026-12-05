@@ -473,7 +473,7 @@ final class SharedContentPreservationTests: XCTestCase {
 
         init() throws {
             let id = UUID().uuidString
-            root = FileManager.default.temporaryDirectory.appendingPathComponent("OriginalShareTests-\(id)")
+            root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("OriginalShareTests-\(id)")
             group = root.appendingPathComponent("AppGroup")
             cache = group.appendingPathComponent("Library/Caches/SharedContent")
             suite = "OriginalShareTests.\(id)"
