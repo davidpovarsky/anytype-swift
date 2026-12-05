@@ -9,3 +9,10 @@ The existing writer filters the complete footnote projection for every body para
 The new product control covers equal-end references, a synthetic list prefix, a semantic anchor spanning two original table cells, reciprocal destinations, Hebrew with niqqud and decomposed Unicode. Native pixel, full text, structure and annotation signature helpers are copied byte-for-byte from the accepted original inline-construction fixture; that original fixture itself remains unchanged. Control and candidate must produce identical complete signatures before acceptance.
 
 Status: SOURCE_ONLY / native NOT_RUN. No timings or product acceptance claimed. The fixture-only parent is retained as the control; the next commit contains only the index delta. Required native work remains coordinated with actual Mac ownership and resource headroom.
+
+The published acceptance runner imports the full original PinkhaKit package from
+an explicit source root and copies only the frozen product test. It records all
+source/dependency bytes before and after; the original Kitfc4 manifest remains
+unchanged. A byte-identical copy outside the worktree permits control72e460fb and
+candidatec352 to use the same source path and private cache sequentially. Native
+selection is only the new one-method output control, modern and legacy exports.
