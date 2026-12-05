@@ -2,6 +2,7 @@
 import Foundation
 import CoreText
 import CoreGraphics
+import ImageIO
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -18,7 +19,7 @@ public enum PinkhaPDFExport {
     // Exercise the existing older-platform tagging path on a current native SDK.
     // The public export entry always chooses tagging by platform availability.
     static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
-        let snapshot = try snapshot.validated()
+        let snapshot = try snapshot.validated(supportsImages: true)
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
@@ -60,9 +61,70 @@ public enum PinkhaPDFExport {
         let cellFrames: [Range<Int>]
     }
 
+    private struct ImageDrawing {
+        let image: CGImage
+        let box: CGRect
+        let fileName: String
+    }
+
+    private enum DrawingItem {
+        case text(Int)
+        case table(Int)
+        case image(Int)
+    }
+
+    /// A captured image is one atomic layout item. Its complete decoded pixels
+    /// keep their aspect ratio, and it moves to the next page rather than being
+    /// squeezed into the remaining space or silently clipped.
+    private final class ImageLayout {
+        let image: CGImage
+        let fileName: String
+        let alignment: PinkhaAuthoringAlignment
+        let rtl: Bool
+        let maximumHeight: CGFloat
+        let spacing: CGFloat
+
+        init(_ payload: PinkhaAuthoringImage, alignment: PinkhaAuthoringAlignment,
+             rtl: Bool, maximumHeight: CGFloat, spacing: CGFloat) throws {
+            try Task.checkCancellation()
+            guard let source = CGImageSourceCreateWithData(payload.data as CFData, nil),
+                  let image = CGImageSourceCreateImageAtIndex(source, 0, nil),
+                  image.width == payload.pixelWidth, image.height == payload.pixelHeight else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            self.image = image; self.fileName = payload.fileName
+            self.alignment = alignment; self.rtl = rtl
+            self.maximumHeight = maximumHeight; self.spacing = spacing
+        }
+
+        func size(width: CGFloat) throws -> CGSize {
+            let scale = min(1, width / CGFloat(image.width), maximumHeight / CGFloat(image.height))
+            guard scale.isFinite, scale > 0 else { throw PinkhaDocumentExportError.exportFailed }
+            return CGSize(width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
+        }
+
+        func height(width: CGFloat) throws -> CGFloat { ceil(try size(width: width).height) + spacing }
+
+        func drawing(in box: CGRect, pageHeight: CGFloat) throws -> ImageDrawing {
+            let size = try size(width: box.width)
+            let x: CGFloat
+            switch alignment {
+            case .left: x = box.minX
+            case .right: x = box.maxX - size.width
+            case .center: x = box.midX - size.width / 2
+            case .automatic, .justified: x = rtl ? box.maxX - size.width : box.minX
+            }
+            return ImageDrawing(image: image,
+                box: CGRect(x: x, y: pageHeight - box.minY - size.height, width: size.width, height: size.height),
+                fileName: fileName)
+        }
+    }
+
     private struct TextPage {
         let frames: [(CTFrame, NSAttributedString)]
         let tableRows: [TableRowDrawing]
+        let images: [ImageDrawing]
+        let drawingOrder: [DrawingItem]
         let range: CFRange
     }
 
@@ -185,6 +247,9 @@ public enum PinkhaPDFExport {
                 if let row = tableRow(index) {
                     return try row.height(width: remaining.width) <= remaining.height
                 }
+                if let image = image(index) {
+                    return try image.height(width: remaining.width) <= remaining.height
+                }
                 let setter = try setter(index)
                 let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
                                                      CGPath(rect: path, transform: nil), nil)
@@ -221,6 +286,10 @@ public enum PinkhaPDFExport {
             text.attribute(tableRowKey, at: ranges[index].location, effectiveRange: nil) as? TableRowLayout
         }
 
+        private func image(_ index: Int) -> ImageLayout? {
+            text.attribute(imageKey, at: ranges[index].location, effectiveRange: nil) as? ImageLayout
+        }
+
         private func paragraphIndex(at offset: Int) -> Int {
             var low = 0, high = ranges.count
             while low < high {
@@ -236,9 +305,17 @@ public enum PinkhaPDFExport {
             return CFRange(location: offset, length: ranges[index].length)
         }
 
+        func imageRange(at offset: Int) -> CFRange? {
+            let index = paragraphIndex(at: offset)
+            guard index < ranges.count, ranges[index].location == offset, image(index) != nil else { return nil }
+            return CFRange(location: offset, length: ranges[index].length)
+        }
+
         func makePage(from offset: Int, in box: CGRect, until endOffset: Int? = nil) throws -> TextPage {
             var frames: [(CTFrame, NSAttributedString)] = []
             var tableRows: [TableRowDrawing] = []
+            var images: [ImageDrawing] = []
+            var drawingOrder: [DrawingItem] = []
             var cursor = offset
             var top = box.minY
             var index = paragraphIndex(at: offset)
@@ -254,6 +331,7 @@ public enum PinkhaPDFExport {
                     let start = frames.count
                     let rendered = try row.frames(in: rowBox)
                     frames.append(contentsOf: rendered.frames)
+                    drawingOrder.append(.table(tableRows.count))
                     tableRows.append(.init(box: CGRect(x: rowBox.minX, y: pageHeight - rowBox.maxY,
                         width: rowBox.width, height: rowBox.height), columns: row.cells.count,
                         header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil },
@@ -265,11 +343,21 @@ public enum PinkhaPDFExport {
                     index += 1
                     continue
                 }
+                if let image = image(index) {
+                    let height = try image.height(width: remaining.width)
+                    guard height <= remaining.height else { break }
+                    drawingOrder.append(.image(images.count))
+                    images.append(try image.drawing(in: remaining, pageHeight: pageHeight))
+                    cursor = NSMaxRange(range)
+                    top += height
+                    index += 1
+                    continue
+                }
                 let paragraph = text.attributedSubstring(from: range)
                 let setter = try setter(index)
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
                 let localStart = cursor - range.location
-                if localStart == 0, (!frames.isEmpty || !tableRows.isEmpty), keepsWithNext(index) {
+                if localStart == 0, (!frames.isEmpty || !tableRows.isEmpty || !images.isEmpty), keepsWithNext(index) {
                     let fitsCurrent = try keepGroupFits(from: index, in: available)
                     if !fitsCurrent, try keepGroupFits(from: index, in: box) {
                         // Defer only from a nonempty page, and only when the
@@ -281,6 +369,7 @@ public enum PinkhaPDFExport {
                 let frame = CTFramesetterCreateFrame(setter, CFRange(location: localStart, length: 0), CGPath(rect: path, transform: nil), nil)
                 let visible = CTFrameGetVisibleStringRange(frame)
                 guard visible.length > 0 else { break }
+                drawingOrder.append(.text(frames.count))
                 frames.append((frame, paragraph))
                 cursor += visible.length
                 if cursor < NSMaxRange(range) { break }
@@ -288,7 +377,8 @@ public enum PinkhaPDFExport {
                                       visibleLength: visible.length, in: remaining)
                 index += 1
             }
-            return TextPage(frames: frames, tableRows: tableRows, range: CFRange(location: offset, length: cursor - offset))
+            return TextPage(frames: frames, tableRows: tableRows, images: images, drawingOrder: drawingOrder,
+                            range: CFRange(location: offset, length: cursor - offset))
         }
 
         func height(width: CGFloat) throws -> CGFloat {
@@ -298,6 +388,10 @@ public enum PinkhaPDFExport {
                 let box = try paragraphBox(index, in: CGRect(x: 0, y: 0, width: width, height: 1))
                 if let row = tableRow(index) {
                     height += try row.height(width: box.width)
+                    continue
+                }
+                if let image = image(index) {
+                    height += try image.height(width: box.width)
                     continue
                 }
                 let size = CTFramesetterSuggestFrameSizeWithConstraints(try setter(index), CFRange(location: 0, length: 0), nil,
@@ -314,12 +408,14 @@ public enum PinkhaPDFExport {
     private struct TaggedRenderers {
         let line: TaggedLineRenderer
         let emptyRow: (TableRowDrawing) throws -> Void
+        let image: (ImageDrawing) throws -> Void
         let tableRow: ((TableRowDrawing) throws -> [TaggedLineRenderer])?
 
         init(line: @escaping TaggedLineRenderer,
              emptyRow: @escaping (TableRowDrawing) throws -> Void,
+             image: @escaping (ImageDrawing) throws -> Void,
              tableRow: ((TableRowDrawing) throws -> [TaggedLineRenderer])? = nil) {
-            self.line = line; self.emptyRow = emptyRow; self.tableRow = tableRow
+            self.line = line; self.emptyRow = emptyRow; self.image = image; self.tableRow = tableRow
         }
     }
 
@@ -346,6 +442,8 @@ public enum PinkhaPDFExport {
                 try Task.checkCancellation()
                 if block.table != nil {
                     try appendTable(block, to: body, footnote: false, blocksByID: byID)
+                } else if block.image != nil {
+                    try appendImage(block, to: body, footnote: false)
                 } else {
                     let (text, matching) = referencedText(block)
                     for reference in matching {
@@ -377,9 +475,14 @@ public enum PinkhaPDFExport {
                     try appendTable(root, to: text, footnote: true, relativeTo: root,
                                     blocksByID: byID, includeCitations: false)
                 }
+                if root.image != nil {
+                    try appendImage(root, to: text, footnote: true, relativeTo: root, includeCitations: false)
+                }
                 for block in entry.bodyBlocks.dropFirst() where !cellIDs.contains(block.id) {
                     if block.table != nil {
                         try appendTable(block, to: text, footnote: true, relativeTo: root, blocksByID: byID)
+                    } else if block.image != nil {
+                        try appendImage(block, to: text, footnote: true, relativeTo: root)
                     } else {
                         text.append(attributed(block, footnote: true, relativeTo: root))
                     }
@@ -432,7 +535,7 @@ public enum PinkhaPDFExport {
                     var bodyBox = CGRect(x: content.minX, y: content.minY, width: content.width,
                                          height: content.height - (reserve > 0 ? reserve + 18 : 0))
                     var bodyFrame = try layout.makePage(from: offset, in: bodyBox)
-                    if bodyFrame.range.length == 0, let firstRow = layout.tableRowRange(at: offset) {
+                    if bodyFrame.range.length == 0, let firstRow = layout.tableRowRange(at: offset) ?? layout.imageRange(at: offset) {
                         // Later rows' notes cannot prevent a page-fitting first
                         // row from making progress. Reserve only this row's notes.
                         reserve = try noteReserve(for: noteText(in: firstRow))
@@ -554,6 +657,25 @@ public enum PinkhaPDFExport {
                     rightToLeftKey: block.direction.isRightToLeft(locale: snapshot.locale)
                 ]))
             }
+        }
+
+        func appendImage(_ block: PinkhaAuthoringBlock, to text: NSMutableAttributedString,
+                         footnote: Bool, relativeTo root: PinkhaAuthoringBlock? = nil,
+                         includeCitations: Bool = true) throws {
+            guard let payload = block.image else { throw PinkhaDocumentExportError.invalidSnapshot }
+            if includeCitations, !block.citations.isEmpty {
+                text.append(attributed(block, footnote: footnote, relativeTo: root))
+            }
+            let spacing: CGFloat = footnote ? 5 : 8
+            let layout = try ImageLayout(payload, alignment: block.alignment,
+                rtl: block.direction.isRightToLeft(locale: snapshot.locale),
+                maximumHeight: floor(content.height - spacing), spacing: spacing)
+            // As for a native table row, the carrier never enters CoreText,
+            // selectable text or ActualText. The PDF contains a real image.
+            text.append(NSAttributedString(string: "\n", attributes: [
+                imageKey: layout, indentationKey: block.exportIndentation(relativeTo: root).points,
+                rightToLeftKey: block.direction.isRightToLeft(locale: snapshot.locale)
+            ]))
         }
 
         func noteText(in range: CFRange) -> NSAttributedString {
@@ -737,6 +859,13 @@ public enum PinkhaPDFExport {
                     context.endMarkedContentSequence()
                     guard element.addMarkedContentItem(content) == 0,
                           document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                }, image: { image in
+                    let element = CGPDFStructureElement(tagType: .figure, attributes: .init(alternativeText: image.fileName))
+                    guard let content = context.beginMarkedContentSequence(.figure) else { throw PinkhaDocumentExportError.exportFailed }
+                    Self.paintImage(image, in: context)
+                    context.endMarkedContentSequence()
+                    guard element.addMarkedContentItem(content) == 0,
+                          document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
                 }, tableRow: tableRow)
             }
             #endif
@@ -751,7 +880,18 @@ public enum PinkhaPDFExport {
                 CGPDFContextBeginTag(context, .span, properties as CFDictionary)
                 Self.paintTableRow(row, in: context)
                 CGPDFContextEndTag(context)
+            }, image: { image in
+                let properties: [CFString: Any] = [CGPDFTagProperty.alternativeText.rawValue: image.fileName]
+                CGPDFContextBeginTag(context, .figure, properties as CFDictionary)
+                Self.paintImage(image, in: context)
+                CGPDFContextEndTag(context)
             })
+        }
+
+        private static func paintImage(_ image: ImageDrawing, in context: CGContext) {
+            context.saveGState()
+            context.draw(image.image, in: image.box)
+            context.restoreGState()
         }
 
         private static func paintTableRow(_ row: TableRowDrawing, in context: CGContext) {
@@ -775,6 +915,32 @@ public enum PinkhaPDFExport {
         }
 
         mutating func draw(_ page: TextPage, in context: CGContext, taggers: TaggedRenderers) throws {
+            if !page.images.isEmpty {
+                // Original text/table painting is reused in physical source
+                // order so Figure elements remain in their correct position.
+                for item in page.drawingOrder {
+                    try Task.checkCancellation()
+                    switch item {
+                    case .text(let index):
+                        let (frame, text) = page.frames[index]
+                        try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                    case .image(let index):
+                        try taggers.image(page.images[index])
+                    case .table(let index):
+                        let row = page.tableRows[index]
+                        if row.isEmpty { try taggers.emptyRow(row) }
+                        else { Self.paintTableRow(row, in: context) }
+                        let cells = try taggers.tableRow?(row)
+                        for (column, range) in row.cellFrames.enumerated() {
+                            for frameIndex in range {
+                                let (frame, text) = page.frames[frameIndex]
+                                try draw(frame, text: text, in: context, taggedLine: cells?[column] ?? taggers.line)
+                            }
+                        }
+                    }
+                }
+                return
+            }
             for row in page.tableRows {
                 try Task.checkCancellation()
                 if row.isEmpty {
@@ -900,6 +1066,7 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let imageKey = NSAttributedString.Key("PinkhaPDFImage")
     private static let tableRowKey = NSAttributedString.Key("PinkhaPDFTableRow")
     private static let indentationKey = NSAttributedString.Key("PinkhaPDFIndentation")
     private static let rightToLeftKey = NSAttributedString.Key("PinkhaPDFRightToLeft")

@@ -160,7 +160,7 @@ enum PinkhaPDFLegacyStructure {
             var identifier = CGPDFInteger(-1)
             guard witness.depth == 0, CGPDFScannerPopDictionary(scanner, &properties), let properties,
                   CGPDFScannerPopName(scanner, &tag), let tag,
-                  ["P", "Span"].contains(String(cString: tag)),
+                  ["P", "Span", "Figure"].contains(String(cString: tag)),
                   CGPDFDictionaryGetInteger(properties, "MCID", &identifier),
                   identifier >= 0, identifier < witness.maximumID,
                   witness.ids.insert(Int(identifier)).inserted else { witness.invalid = true; return }
@@ -316,9 +316,12 @@ enum PinkhaPDFLegacyStructure {
                 try Task.checkCancellation()
                 guard let number = child.reference, elements.insert(number).inserted else { throw PinkhaDocumentExportError.exportFailed }
                 let element = try object(number)
-                guard element["Type"]?.name == "StructElem", element["S"]?.name == "Span",
+                guard element["Type"]?.name == "StructElem",
+                      ["Span", "Figure"].contains(element["S"]?.name ?? ""),
                       element["P"]?.reference == documentID, element["ID"] == nil,
-                      element["ActualText"]?.isString == true, let page = element["Pg"]?.reference, pageSet.contains(page),
+                      (element["S"]?.name == "Span" ? element["ActualText"]?.isString == true :
+                        element["Alt"]?.isString == true && element["ActualText"] == nil),
+                      let page = element["Pg"]?.reference, pageSet.contains(page),
                       let mcid = element["K"]?.integer, mcid >= 0, mcid < offsets.count,
                       mappings[page]?[mcid] == nil else { throw PinkhaDocumentExportError.exportFailed }
                 mappings[page, default: [:]][mcid] = number
