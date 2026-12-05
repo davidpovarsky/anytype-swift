@@ -126,15 +126,13 @@ class NotificationService: UNNotificationServiceExtension {
     @Injected(\.badgeCountStorage)
     private var badgeCountStorage: any BadgeCountStorageProtocol
     
-    var contentHandler: ((UNNotificationContent) -> Void)?
-    var bestAttemptContent: UNMutableNotificationContent?
+    private let deliveryCoordinator = NotificationContentDeliveryCoordinator()
 
     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         
-        self.contentHandler = contentHandler
-        bestAttemptContent = (request.content.mutableCopy() as? UNMutableNotificationContent)
-        
-        guard let bestAttemptContent else {
+        let delivery = deliveryCoordinator.begin(request: request, handler: contentHandler)
+        guard let bestAttemptContent = request.content.mutableCopy() as? UNMutableNotificationContent else {
+            delivery.finish()
             return
         }
         
@@ -143,13 +141,13 @@ class NotificationService: UNNotificationServiceExtension {
               let signature = request.content.userInfo[PushNotificationKeys.signature] as? String,
               let signatureData = Data(base64Encoded: signature),
               let keyId = request.content.userInfo[PushNotificationKeys.keyId] as? String else {
-            contentHandler(bestAttemptContent)
+            delivery.finish(with: bestAttemptContent)
             return
         }
         
         guard let decryptedMessage = decryptionPushContentService.decrypt(encryptedData, keyId: keyId),
               decryptionPushContentService.isValidSignature(senderId: decryptedMessage.senderId, signatureData: signatureData, encryptedData: encryptedData) else {
-            contentHandler(bestAttemptContent)
+            delivery.finish(with: bestAttemptContent)
             return
         }
         
@@ -164,6 +162,7 @@ class NotificationService: UNNotificationServiceExtension {
         let newBadgeCount = badgeCountStorage.badgeCount + 1
         badgeCountStorage.badgeCount = newBadgeCount
         bestAttemptContent.badge = NSNumber(value: newBadgeCount)
+        delivery.updateBestAttemptContent(bestAttemptContent)
 
         let spaceName = decryptedMessage.newMessage.spaceName.isNotEmpty ? decryptedMessage.newMessage.spaceName : Loc.untitled
         let title = decryptedMessage.isOneToOne ? decryptedMessage.newMessage.senderName : spaceName
@@ -211,18 +210,16 @@ class NotificationService: UNNotificationServiceExtension {
 
         do {
             let update = try bestAttemptContent.updating(from: intent)
-            contentHandler(update)
+            delivery.finish(with: update)
         } catch {
-            contentHandler(bestAttemptContent)
+            delivery.finish(with: bestAttemptContent)
         }
     }
     
     override func serviceExtensionTimeWillExpire() {
-        // Called just before the extension will be terminated by the system.
-        // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
-        if let contentHandler, let bestAttemptContent {
-            contentHandler(bestAttemptContent)
-        }
+        // The same request-local delivery handles normal completion and expiry.
+        // Its immutable fallback is safe even while local formatting continues.
+        deliveryCoordinator.expire()
     }
     
     private func makeFakeUser() -> INPerson {
