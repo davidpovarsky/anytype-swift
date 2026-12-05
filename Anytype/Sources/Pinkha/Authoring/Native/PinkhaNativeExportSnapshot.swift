@@ -107,7 +107,7 @@ enum PinkhaNativeExportSnapshot {
             spaceID: scope.spaceID, objectID: scope.objectID, title: after.details.name,
             localeIdentifier: locale.identifier, blocks: projected.blocks,
             citationStyle: citationStyle, exportRestrictions: projected.restrictions)
-            .validated(requireExportable: !forNavigation, supportsImages: !forNavigation)
+            .validated(requireExportable: !forNavigation, supportsImages: !forNavigation, supportsTextColors: true)
     }
 
     private static func validate(_ document: any BaseDocumentProtocol, scope: Scope,
@@ -379,8 +379,19 @@ enum PinkhaNativeExportSnapshot {
             let indentation = indentations[block.id] ?? (level: 0, points: 0)
             switch content {
             case .text(let text):
-                if !text.color.isEmpty || !block.backgroundColor.isEmpty {
-                    try requireExportSupport(String(localized: "text or background color"))
+                var textColor: PinkhaAuthoringTextColor?
+                if !text.color.isEmpty {
+                    do { textColor = try PinkhaNativeExportTextColor.resolve(text.color) }
+                    catch { try requireExportSupport(String(localized: "unrecognized text color")) }
+                }
+                // The original checked-checkbox renderer has a foreground
+                // override above both block and inline colors. Validate all
+                // explicit names first, then retain that effective presentation.
+                if let override = try PinkhaNativeExportTextColor.overrideColor(for: text) {
+                    textColor = override
+                }
+                if !block.backgroundColor.isEmpty {
+                    try requireExportSupport(String(localized: "background color"))
                 }
                 let (semantic, spans) = try textProjection(text, links: links,
                     spaceID: scope.spaceID, objectID: scope.objectID,
@@ -391,7 +402,8 @@ enum PinkhaNativeExportSnapshot {
                     inlineStyles: spans, children: children,
                     direction: presentation.direction, alignment: presentation.alignment,
                     indentationLevel: indentation.level, indentationPoints: indentation.points,
-                    footnoteAnchor: try noteAnchor(block, scope: scope), citations: values)
+                    footnoteAnchor: try noteAnchor(block, scope: scope), citations: values,
+                    textColor: textColor)
             case .table:
                 if forNavigation {
                     return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
@@ -504,6 +516,7 @@ enum PinkhaNativeExportSnapshot {
         if !text.unknownFields.data.isEmpty || !text.marks.unknownFields.data.isEmpty {
             try requireExportSupport(String(localized: "unrecognized text formatting"))
         }
+        let foregroundOverride = try PinkhaNativeExportTextColor.overrideColor(for: text)
         var anchors: [PinkhaSemanticText.Mark] = []
         var spans: [PinkhaAuthoringSpan] = []
         for mark in text.marks.marks {
@@ -519,6 +532,14 @@ enum PinkhaNativeExportSnapshot {
             case .underscored: styles = .underline
             case .strikethrough: styles = .strikethrough
             case .keyboard: styles = .code
+            case .textColor:
+                do {
+                    let color = try PinkhaNativeExportTextColor.resolve(mark.param)
+                    spans.append(.init(range: range, textColor: foregroundOverride ?? color))
+                } catch {
+                    try requireExportSupport(String(localized: "unrecognized text color"))
+                }
+                continue
             case .mention, .object:
                 if forNavigation {
                     try requireExportSupport(String(localized: "object mention requires an export snapshot"))

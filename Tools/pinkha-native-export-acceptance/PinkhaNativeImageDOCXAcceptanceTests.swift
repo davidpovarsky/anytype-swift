@@ -124,6 +124,44 @@ final class PinkhaNativeImageDOCXAcceptanceTests: XCTestCase {
         XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: root.path)), before)
     }
 
+
+    func testOriginalAdapterPreservesColorAndImagesTogether() throws {
+        let bytes = try imageBytes("public.png", width: 16, height: 8)
+        let green = PinkhaAuthoringTextColor(red: 16, green: 144, blue: 48)
+        let blue = PinkhaAuthoringTextColor(red: 24, green: 64, blue: 224)
+        let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "",
+            localeIdentifier: "he-IL", blocks: [
+                .init(id: "colored-text", text: try .init(text: "עברית English"),
+                    inlineStyles: [.init(range: NSRange(location: 6, length: 7), styles: .bold, textColor: blue)],
+                    direction: .rightToLeft, textColor: green),
+                .init(id: "original-image", text: try .init(text: ""),
+                    image: try .init(nativeObjectID: "original-file", fileName: "צילום.png", data: bytes))
+            ])
+        let expected = try PinkhaDOCXExport.parts(for: value)
+        let output = try PinkhaNativeDocumentExporter.export(value, format: .docx)
+        defer { try? FileManager.default.removeItem(at: output.deletingLastPathComponent()) }
+        let archive = try Archive(url: output, accessMode: .read)
+        var actual: [String: Data] = [:]
+        for entry in archive where entry.type == .file {
+            var data = Data()
+            _ = try archive.extract(entry, consumer: { data.append($0) })
+            XCTAssertNil(actual.updateValue(data, forKey: entry.path))
+        }
+        XCTAssertEqual(actual, expected)
+        XCTAssertEqual(actual["word/media/image1.png"], bytes)
+        let body = try XCTUnwrap(actual["word/document.xml"])
+        XCTAssertEqual(try elements("w:color", body).map { $0["w:val"] }, [green.hexRGB, blue.hexRGB])
+        XCTAssertEqual(try elements("a:blip", body).map { $0["r:embed"] }, ["image1"])
+        XCTAssertFalse(try elements("w:bidi", body).isEmpty)
+        XCTAssertTrue(String(decoding: body, as: UTF8.self).contains("עברית "))
+        XCTAssertTrue(String(decoding: body, as: UTF8.self).contains("English"))
+        if let destination = ProcessInfo.processInfo.environment["PINKHA_NATIVE_EXPORT_ARTIFACTS"] {
+            let folder = URL(fileURLWithPath: destination, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: output, to: folder.appendingPathComponent("Pinkha-colors-and-images.docx"))
+        }
+    }
+
     private func imageBytes(_ type: String, width: Int, height: Int) throws -> Data {
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height,
             bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),

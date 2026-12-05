@@ -155,6 +155,33 @@ final class PinkhaImageDOCXExportTests: XCTestCase {
             .contains("עִיּוּן English e\u{0301} 😀"))
     }
 
+
+    func testImageAndTextColorCapabilitiesComposeWithoutDiscardingEitherPayload() throws {
+        let color = PinkhaAuthoringTextColor(red: 20, green: 30, blue: 40)
+        let bytes = try imageData()
+        let image = try PinkhaAuthoringImage(nativeObjectID: "native-file", fileName: "מקור.png", data: bytes)
+        let value = snapshot([
+            .init(id: "colored-text", text: try .init(text: "צבע מקורי"), direction: .rightToLeft, textColor: color),
+            .init(id: "image", text: try .init(text: ""), image: image)
+        ])
+        XCTAssertThrowsError(try value.validated(supportsImages: true)) {
+            XCTAssertEqual($0 as? PinkhaDocumentExportError, .unsupportedBlock("text color"))
+        }
+        XCTAssertThrowsError(try value.validated(supportsTextColors: true))
+        XCTAssertNoThrow(try value.validated(supportsImages: true, supportsTextColors: true))
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        XCTAssertEqual(parts["word/media/image1.png"], bytes)
+        let body = try XCTUnwrap(parts["word/document.xml"])
+        XCTAssertTrue(try attributes("w:color", in: body).contains { $0["w:val"] == "141E28" })
+        XCTAssertTrue(String(decoding: body, as: UTF8.self).contains("צבע מקורי"))
+        let unsupported = snapshot([.init(id: "image-with-foreground", text: try .init(text: ""),
+                                          image: image, textColor: color)])
+        XCTAssertThrowsError(try unsupported.validated(requireExportable: false)) {
+            XCTAssertEqual($0 as? PinkhaDocumentExportError, .invalidSnapshot)
+        }
+        XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: unsupported))
+    }
+
     private func snapshot(_ blocks: [PinkhaAuthoringBlock]) -> PinkhaDocumentExportSnapshot {
         .init(spaceID: "space", objectID: "document", title: "", localeIdentifier: "he-IL", blocks: blocks)
     }

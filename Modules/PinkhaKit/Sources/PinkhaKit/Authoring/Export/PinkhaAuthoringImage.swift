@@ -115,7 +115,7 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
             try Task.checkCancellation()
             guard block.table == nil, block.style == .paragraph,
                   block.text.text.isEmpty, block.text.marks.isEmpty,
-                  block.inlineStyles.isEmpty, !cellIDs.contains(block.id) else {
+                  block.inlineStyles.isEmpty, block.textColor == nil, !cellIDs.contains(block.id) else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
         }

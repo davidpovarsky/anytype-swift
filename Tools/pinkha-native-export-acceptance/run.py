@@ -8,6 +8,7 @@ import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess, sys
 parser = argparse.ArgumentParser()
 parser.add_argument("--work-dir", required=True)
 parser.add_argument("--jobs", type=int, default=2)
+parser.add_argument("--filter", default="PinkhaNativeImageDOCXAcceptanceTests")
 args = parser.parse_args()
 if args.jobs < 1:
     parser.error("--jobs must be positive")
@@ -66,7 +67,7 @@ def command(argv):
 plan = {"own_work_directory": str(work), "own_cache": str(work / "cache"),
     "jobs": args.jobs, "estimated_additional_bytes": 2000000000,
     "available_bytes": shutil.disk_usage(work).free,
-    "scope": "Unchanged native export adapter; full original PinkhaKit; exact app ZIPFoundation pin; three actual ZIP/failure/cancellation methods",
+    "scope": "Unchanged native export adapter; full original PinkhaKit; exact app ZIPFoundation pin; selected actual ZIP/failure/cancellation methods",
     "source_head": command(["git", "-C", str(repo), "rev-parse", "HEAD"]),
     "toolchain": command(["xcrun", "swift", "--version"]),
     "host": command(["hostname"])}
@@ -77,7 +78,7 @@ env = dict(os.environ, TMPDIR=str(work / "tmp") + "/",
     PINKHA_NATIVE_EXPORT_ARTIFACTS=str(work / "artifacts"))
 argv = ["xcrun", "swift", "test", "--package-path", str(stage),
     "--scratch-path", str(work / "cache"), "--jobs", str(args.jobs),
-    "--filter", "PinkhaNativeImageDOCXAcceptanceTests"]
+    "--filter", args.filter]
 with (work / "native.log").open("w") as log:
     completed = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env)
 after = inputs()

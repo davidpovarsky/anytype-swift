@@ -49,7 +49,7 @@ public struct PinkhaAuthoringTable: Sendable, Equatable {
                   table.columnIDs.allSatisfy({ !$0.isEmpty }),
                   Set(table.columnIDs).count == table.columnIDs.count,
                   block.text.text.isEmpty, block.text.marks.isEmpty,
-                  block.inlineStyles.isEmpty, block.style == .paragraph else {
+                  block.inlineStyles.isEmpty, block.textColor == nil, block.style == .paragraph else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
             for id in table.columnIDs {
