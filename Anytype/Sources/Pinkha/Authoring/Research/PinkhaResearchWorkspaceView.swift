@@ -215,6 +215,7 @@ struct PinkhaResearchWorkspaceView: View {
 
     @ViewBuilder
     private func sourceRow(_ source: PinkhaCollectedSource) -> some View {
+        let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
         let row = Button {
             model.selectedSourceID = source.id
             model.openCollectedSource(source)
@@ -224,7 +225,19 @@ struct PinkhaResearchWorkspaceView: View {
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
+                    AnytypeText(choice.referenceTitle, style: .bodyRegular)
+                    AnytypeText(choice.providerID + " · " + (choice.versionTitle
+                        ?? tr("שם המהדורה לא נשמר", "Edition title not recorded")), style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                    if let license = choice.license {
+                        AnytypeText(tr("רישיון: ", "License: ") + license, style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    if source.excerpt == nil {
+                        AnytypeText(tr("קישור בלבד, ללא קטע שמור", "Link only, without a saved excerpt"),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
                     if !source.group.isEmpty {
                         AnytypeText(source.group, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                     }
@@ -239,6 +252,7 @@ struct PinkhaResearchWorkspaceView: View {
             .foregroundStyle(Color.Text.primary)
             .padding(.vertical, 4)
         }
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
         if let transfer = try? source.transferForInsertion() {
             row.onDrag { transfer.itemProvider }

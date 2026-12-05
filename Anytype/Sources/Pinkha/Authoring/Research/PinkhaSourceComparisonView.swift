@@ -263,6 +263,9 @@ struct PinkhaSourceComparisonView: View {
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-comparison-differences-summary")
                     if comparison.changedSegmentCount > 0 {
+                        Text(tr("הקטעים שהשתנו מסומנים בקו תחתי.", "Changed passages are underlined."))
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-comparison-differences-legend")
                         Button(tr("ההבדל הבא", "Next difference"), action: jumpToNextDifference)
                             .accessibilityIdentifier("pinkha-comparison-next-difference")
                     }
@@ -357,7 +360,9 @@ struct PinkhaSourceComparisonView: View {
                                 AnytypeText(he ? segment.hebrewRef ?? segment.canonicalRef : segment.canonicalRef,
                                             style: .caption1Regular)
                                     .foregroundStyle(Color.Text.secondary)
-                                AnytypeText(segment.text, style: .uxBodyRegular)
+                                comparisonText(segment.text,
+                                    changes: differences?.textDifferences(at: segment.canonicalRef),
+                                    firstPane: id == "first")
                                     .textSelection(.enabled)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -399,6 +404,17 @@ struct PinkhaSourceComparisonView: View {
         } else {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityHidden(true)
+        }
+    }
+
+    /// Preserve the original Anytype text component, selection and exact source bytes.
+    /// Underlining is a display attribute only and also works without color perception.
+    private func comparisonText(_ text: String, changes: PinkhaSourceComparisonTextDifferences?,
+                                firstPane: Bool) -> AnytypeText {
+        guard let changes else { return AnytypeText(text, style: .uxBodyRegular) }
+        let runs = firstPane ? changes.left : changes.right
+        return runs.reduce(AnytypeText("", style: .uxBodyRegular)) { result, run in
+            result + AnytypeText(run.text, style: .uxBodyRegular).underline(run.isChanged)
         }
     }
 
