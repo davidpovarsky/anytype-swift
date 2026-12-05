@@ -74,28 +74,36 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleText(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
+        let item = try await SharedItemProviderLoader.loadItem(
+            from: itemProvider.sendable(), forTypeIdentifier: typeText.identifier
+        ).value
         try Task.checkCancellation()
         guard let text = item as? NSString else { throw ShareExtensionError.parseFailure }
         return .text(text as String)
     }
 
     private func handleURL(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeURL.identifier)
+        let item = try await SharedItemProviderLoader.loadItem(
+            from: itemProvider.sendable(), forTypeIdentifier: typeURL.identifier
+        ).value
         try Task.checkCancellation()
         guard let url = item as? NSURL else { throw ShareExtensionError.parseFailure }
         return .url(url as URL)
     }
 
     private func handleFileURL(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeFileUrl.identifier)
+        let item = try await SharedItemProviderLoader.loadItem(
+            from: itemProvider.sendable(), forTypeIdentifier: typeFileUrl.identifier
+        ).value
         try Task.checkCancellation()
         guard let url = item as? NSURL else { throw ShareExtensionError.copyFailure }
         return .file(try sharedFileStorage.saveFileToGroup(url: url as URL))
     }
 
     private func handleImage(itemProvider: NSItemProvider, index: Int, importDate: Date) async throws -> SharedContentItem {
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeImage.identifier)
+        let item = try await SharedItemProviderLoader.loadItem(
+            from: itemProvider.sendable(), forTypeIdentifier: typeImage.identifier
+        ).value
         try Task.checkCancellation()
         if let url = item as? NSURL {
             return .file(try sharedFileStorage.saveFileToGroup(url: url as URL))
@@ -108,7 +116,9 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleAudioAndVideo(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeVisualContent.identifier)
+        let item = try await SharedItemProviderLoader.loadItem(
+            from: itemProvider.sendable(), forTypeIdentifier: typeVisualContent.identifier
+        ).value
         try Task.checkCancellation()
         guard let url = item as? NSURL else { throw ShareExtensionError.parseFailure }
         return .file(try sharedFileStorage.saveFileToGroup(url: url as URL))
