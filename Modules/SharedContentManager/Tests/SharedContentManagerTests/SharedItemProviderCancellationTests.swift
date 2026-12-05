@@ -111,6 +111,11 @@ final class SharedItemProviderCancellationTests: XCTestCase {
         defer { gate.release() }
         let delayed = NSItemProvider()
         delayed.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in
+            guard let completion else {
+                XCTFail("Original native provider supplied no completion callback")
+                started.fulfill()
+                return
+            }
             gate.set { completion(lateSource as NSURL, nil) }
             started.fulfill()
         }
