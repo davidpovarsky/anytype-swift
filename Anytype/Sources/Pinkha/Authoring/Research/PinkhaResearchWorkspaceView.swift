@@ -406,25 +406,28 @@ struct PinkhaResearchWorkspaceView: View {
                     }
                 }
                 if let snapshot = model.activeRelated {
+                    let documents = model.relatedDocumentList.documents
+                    relatedDocumentControls
                     if snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty {
                         AnytypeText(snapshot.coverage == .currentDocumentOnly
                             ? tr("תוצאות מהמסמך הנוכחי", "Results from this document")
                             : tr("מוצגים הקישורים הזמינים כעת", "Currently available links"),
                             style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                     }
-                    if model.board.documents.isEmpty && !model.relatedIsLoading {
-                        AnytypeText(model.hasSearchQuery
-                            ? tr("לא נמצאו מסמכים התואמים לחיפוש", "No linked documents match this search")
+                    if documents.isEmpty && !model.relatedIsLoading {
+                        AnytypeText(model.hasSearchQuery || model.hasRelatedDocumentFilters
+                            ? tr("לא נמצאו קישורים התואמים לחיפוש ולסינון", "No links match this search and these filters")
                             : tr("לא נמצאו מסמכים מקושרים", "No linked documents found"), style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                     }
-                    ForEach(model.board.documents) { document in
+                    ForEach(documents) { document in
                         Button { model.openDocument(document) } label: {
                             HStack(alignment: .top, spacing: 12) {
                                 if let emoji = document.iconEmoji { Text(emoji).accessibilityHidden(true) }
                                 else { Image(systemName: "doc.text").accessibilityHidden(true) }
                                 VStack(alignment: .leading, spacing: 4) {
                                     AnytypeText(document.title, style: .bodyRegular)
+                                    relatedDocumentMetadata(document)
                                     if let snippet = document.snippet, !snippet.isEmpty {
                                         AnytypeText(snippet, style: .caption1Regular)
                                             .foregroundStyle(Color.Text.secondary).lineLimit(3)
@@ -448,6 +451,55 @@ struct PinkhaResearchWorkspaceView: View {
             }
         } header: {
             AnytypeText(tr("מסמכים מקושרים", "Linked documents"), style: .caption1Regular)
+        }
+    }
+
+    @ViewBuilder
+    private var relatedDocumentControls: some View {
+        Picker(tr("הצג", "Show"), selection: Binding(
+            get: { model.relatedKindFilter }, set: { model.relatedKindFilter = $0 })) {
+            Text(tr("מסמכים והערות", "Documents and notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.all)
+            Text(tr("מסמכים", "Documents")).tag(PinkhaResearchRelatedDocumentList.KindFilter.documents)
+            Text(tr("הערות", "Notes")).tag(PinkhaResearchRelatedDocumentList.KindFilter.notes)
+        }
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("pinkha-study-related-kind")
+        Picker(tr("יעד הקישור", "Link target"), selection: Binding(
+            get: { model.relatedTargetFilter }, set: { model.relatedTargetFilter = $0 })) {
+            Text(tr("כל היעדים", "All targets")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.all)
+            Text(tr("מסמך שלם", "Whole document")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.documents)
+            Text(tr("קטע מקושר", "Linked passage")).tag(PinkhaResearchRelatedDocumentList.TargetFilter.passages)
+        }
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("pinkha-study-related-target")
+        Picker(tr("מיון", "Sort"), selection: Binding(
+            get: { model.relatedOrdering }, set: { model.relatedOrdering = $0 })) {
+            Text(tr("לפי כותרת", "Title")).tag(PinkhaResearchRelatedDocumentList.Ordering.title)
+            Text(tr("עודכן לאחרונה", "Recently updated")).tag(PinkhaResearchRelatedDocumentList.Ordering.recentlyUpdated)
+        }
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("pinkha-study-related-order")
+        if model.hasRelatedDocumentFilters {
+            Button(tr("נקה סינון קישורים", "Clear link filters")) { model.resetRelatedDocumentFilters() }
+                .accessibilityIdentifier("pinkha-study-related-reset")
+        }
+    }
+
+    @ViewBuilder
+    private func relatedDocumentMetadata(_ document: TorahRelatedDocument) -> some View {
+        HStack(spacing: 6) {
+            AnytypeText(document.kind == .note ? tr("הערה", "Note") : tr("מסמך", "Document"),
+                        style: .caption1Regular)
+            if document.blockID?.isEmpty == false {
+                AnytypeText("· " + tr("קטע מקושר", "Linked passage"), style: .caption1Regular)
+            }
+        }
+        .foregroundStyle(Color.Text.secondary)
+        if let updatedAt = document.updatedAt {
+            AnytypeText(tr("עודכן: ", "Updated: ")
+                + updatedAt.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(locale)),
+                style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
         }
     }
 
