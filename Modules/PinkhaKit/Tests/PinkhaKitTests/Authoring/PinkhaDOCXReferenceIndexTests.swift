@@ -56,7 +56,11 @@ final class PinkhaDOCXReferenceIndexTests: XCTestCase {
                     XCTAssertTrue(provenance.contains("<block id=\"note-\(index)\">"))
                     if distributed { XCTAssertTrue(provenance.contains("<block id=\"body-\(index)\">")) }
                 }
-                if !distributed { XCTAssertTrue(provenance.contains("<block id=\"dense-body\">")) }
+                if !distributed {
+                    for first in stride(from: 0, to: count, by: PinkhaSemanticText.maximumMarks) {
+                        XCTAssertTrue(provenance.contains("<block id=\"dense-body-\(first / PinkhaSemanticText.maximumMarks)\">"))
+                    }
+                }
                 let mode = distributed ? "distributed" : "dense"
                 try persist(parts, label: "\(mode)-\(count)")
                 measurements.append(["mode": mode, "references": count,
@@ -84,7 +88,7 @@ final class PinkhaDOCXReferenceIndexTests: XCTestCase {
             let identifier = try XCTUnwrap(UUID(uuidString:
                 "10203040-5060-7080-9010-" + String(repeating: "0", count: 12 - suffix.count) + suffix))
             let anchor = try PinkhaSemanticTextAnchor(spaceID: spaceID, objectID: objectID, id: identifier)
-            let offset = distributed ? 0 : index * unitLength
+            let offset = distributed ? 0 : (index % PinkhaSemanticText.maximumMarks) * unitLength
             let mark = PinkhaSemanticText.Mark(anchor: anchor,
                 range: NSRange(location: offset, length: marked.utf16.count))
             let spans: [PinkhaAuthoringSpan] = [
@@ -98,14 +102,19 @@ final class PinkhaDOCXReferenceIndexTests: XCTestCase {
             } else {
                 denseMarks.append(mark)
                 denseSpans.append(contentsOf: spans)
+                // Keep the original per-block marker bound. A document with
+                // 2,048 references legitimately spans two dense native blocks.
+                if denseMarks.count == PinkhaSemanticText.maximumMarks || index == count - 1 {
+                    body.append(.init(id: "dense-body-\(index / PinkhaSemanticText.maximumMarks)",
+                        text: try .init(text: String(repeating: unit, count: denseMarks.count),
+                                        marks: denseMarks),
+                        inlineStyles: denseSpans, direction: .rightToLeft))
+                    denseMarks.removeAll(keepingCapacity: true)
+                    denseSpans.removeAll(keepingCapacity: true)
+                }
             }
             notes.append(.init(id: "note-\(index)", text: try .init(text: noteText(index)),
                 direction: .rightToLeft, footnoteAnchor: anchor))
-        }
-        if !distributed {
-            body = [.init(id: "dense-body",
-                text: try .init(text: String(repeating: unit, count: count), marks: denseMarks),
-                inlineStyles: denseSpans, direction: .rightToLeft)]
         }
         return .init(spaceID: spaceID, objectID: objectID, title: "",
             localeIdentifier: "he", blocks: body + notes)
