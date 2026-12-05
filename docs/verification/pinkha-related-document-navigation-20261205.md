@@ -84,6 +84,25 @@ Raw receipts, both source manifests, both runners and logs are retained at `/Use
 
 ## Custody and remaining acceptance
 
-The first sealing job `job_b3ed756063d0` was refused before its script ran with Mac1 `Errno 35 Resource temporarily unavailable` during later shared host pressure. It does not establish a sealed packet or archive copy. Original source, receipts and test cache remain retained; a later successful seal will be recorded separately.
+The first sealing job `job_b3ed756063d0` was refused before its script ran with Mac1 `Errno 35 Resource temporarily unavailable` during later shared host pressure. It does not establish a sealed packet or archive copy. Original source, receipts and test cache were retained after that failed invocation. The successful sequel below leaves that failure unchanged.
+
+### Successful source and native-bundle seal
+
+At **2026-12-05 22:21:26.331420 UTC**, job `job_48cf3d0896c8` used the parent's already verified GCP → `sudo -n -u ubuntu -H` → pinned `scaleway-mac` SSH route. The exact Mac1 hostname and `m1` account were asserted. No key, host-trust, access or configuration setting was changed, and no source/build copy was created on GCP.
+
+All 227 source inputs were re-read and matched the native manifests. The original fc4 dependency remained clean. A full-command-name/argument process check found no native process belonging to this test cache. The immutable packet contains the original source inputs, R1/R2 evidence and runners, and the **actual full XCTest bundle**. Every regular archive member was reopened and verified against its manifest.
+
+| Artifact | Value |
+| --- | --- |
+| Packet path | `/Users/m1/builds/pinkha-next-255b921a/related-navigation-native/related-navigation-e804567-evidence.tar.gz` |
+| Packet size / regular members | 6,755,306 bytes / 282 |
+| Packet SHA-256 | `f0fc0685fb97c70371887d6f8628dc5d1a52baf6e9432b0c7f54b4130c4e3941` |
+| Packet manifest SHA-256 | `d4472dd1ffd218db7489ab40b58e2d8f0f776dc8af54bb70141c6b45cda756cd` |
+| Exact source manifest SHA-256 | `b08f281366c6b9f2119a36db7666dff6f583169e3a8e91991afe31e767986f14` |
+| R2 receipt SHA-256 | `e5afbd2b698d7962d69367f1b40015760cb512bb82acd7aff924bae2a51bf5e9` |
+| Native test executable size | 23,951,616 bytes |
+| Native test executable SHA-256 | `c67821df31b26d39b781fe700cb5275a16b2c5cffb4968f4ebb6baabf7c9bb1a` |
+
+The executable remains at `/Users/m1/caches/DerivedData/pinkha-next-255b921a-related-navigation/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests`. This seal does not claim an independently executable bundle outside its original runtime. The packet is handed to the parent for independent intake and encrypted archival; neither a second-host copy nor encrypted PUT/GET is asserted by this worker at this checkpoint.
 
 The Core results establish these six read-only projection behaviors. Actual App typecheck, mounted related-document selection/navigation, current-source changes, permissions, offline behavior, Hebrew/RTL layout, keyboard/VoiceOver, iPad/iPhone and full product acceptance remain open. The original T5 producer and broad IDEA05/IDEA06 tasks are not completed by this receipt.
