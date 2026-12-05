@@ -1062,8 +1062,13 @@ public enum PinkhaPDFExport {
         private static func drawNativeColorRuns(_ line: CTLine, in context: CGContext) {
             let runs = CTLineGetGlyphRuns(line) as! [CTRun]
             let attributes = runs.map { CTRunGetAttributes($0) as NSDictionary }
-            let colors = attributes.compactMap { $0[colorKey] as? CGColor }
-            guard let first = colors.first, colors.contains(where: { $0 != first }),
+            let colors = attributes.compactMap { values -> CGColor? in
+                guard let value = values[colorKey],
+                      CFGetTypeID(value as CFTypeRef) == CGColorGetTypeID() else { return nil }
+                return (value as! CGColor)
+            }
+            guard colors.count == runs.count, let first = colors.first,
+                  colors.contains(where: { $0 != first }),
                   !attributes.contains(where: {
                       (($0[NSAttributedString.Key.underlineStyle] as? NSNumber)?.intValue ?? 0) != 0
                   }) else {
