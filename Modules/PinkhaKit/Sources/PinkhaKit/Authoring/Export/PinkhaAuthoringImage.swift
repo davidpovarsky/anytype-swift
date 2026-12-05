@@ -54,6 +54,21 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
         default:
             throw PinkhaDocumentExportError.unsupportedBlock("Image export supports PNG and JPEG")
         }
+        // ImageIO can report a decoded PNG as complete after its final chunk
+        // was truncated. Retain the native decoder, but require the format's
+        // terminal framing before admitting bytes into a complete document.
+        // These fixed end markers neither decode nor transform image content.
+        let hasCompleteFraming: Bool
+        switch format {
+        case .png:
+            hasCompleteFraming = data.suffix(12).elementsEqual(
+                [0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82])
+        case .jpeg:
+            hasCompleteFraming = data.suffix(2).elementsEqual([0xff, 0xd9])
+        }
+        guard hasCompleteFraming else {
+            throw PinkhaDocumentExportError.unsupportedBlock("Image export requires complete image framing")
+        }
         if let orientation = properties[kCGImagePropertyOrientation as String] {
             guard let value = orientation as? NSNumber, value.intValue == 1 else {
                 throw PinkhaDocumentExportError.unsupportedBlock("Image export requires upright encoded pixels")
