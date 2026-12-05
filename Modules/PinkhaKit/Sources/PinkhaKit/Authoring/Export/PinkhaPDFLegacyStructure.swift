@@ -14,6 +14,18 @@ enum PinkhaPDFLegacyStructure {
         return try pdf.complete()
     }
 
+
+    /// Corrects the specific /AltText spelling emitted by the native macOS 27
+    /// structure-element setter. Only our fresh, already complete generated
+    /// tree is admitted; the original drawing/file bytes remain an exact prefix.
+    static func canonicalizeFigureAlternatives(_ data: Data, expectedFigureCount: Int) throws -> Data {
+        try Task.checkCancellation()
+        guard expectedFigureCount > 0 else { throw PinkhaDocumentExportError.exportFailed }
+        try PinkhaPDFExport.validateGeneratedStructure(data)
+        var pdf = try ClassicPDF(data)
+        return try pdf.canonicalizeFigureAlternatives(expectedCount: expectedFigureCount)
+    }
+
     private struct Value {
         let range: Range<Int>
         let kind: Kind
@@ -142,6 +154,7 @@ enum PinkhaPDFLegacyStructure {
         var ids = Set<Int>()
         var invalid = false
         var depth = 0
+        var outerAllowsText = false
         let maximumID: Int
         let content: CGPDFContentStreamRef
         init(maximumID: Int, content: CGPDFContentStreamRef) { self.maximumID = maximumID; self.content = content }
@@ -157,20 +170,36 @@ enum PinkhaPDFLegacyStructure {
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
             var properties: CGPDFDictionaryRef?; var tag: UnsafePointer<CChar>?
-            var identifier = CGPDFInteger(-1)
-            guard witness.depth == 0, CGPDFScannerPopDictionary(scanner, &properties), let properties,
-                  CGPDFScannerPopName(scanner, &tag), let tag,
-                  ["P", "Span"].contains(String(cString: tag)),
-                  CGPDFDictionaryGetInteger(properties, "MCID", &identifier),
-                  identifier >= 0, identifier < witness.maximumID,
-                  witness.ids.insert(Int(identifier)).inserted else { witness.invalid = true; return }
-            witness.depth = 1
+            guard CGPDFScannerPopDictionary(scanner, &properties), let properties,
+                  CGPDFScannerPopName(scanner, &tag), let tag else { witness.invalid = true; return }
+            let name = String(cString: tag)
+            if witness.depth == 0 {
+                var identifier = CGPDFInteger(-1)
+                guard ["P", "Span", "Figure"].contains(name),
+                      CGPDFDictionaryGetInteger(properties, "MCID", &identifier),
+                      identifier >= 0, identifier < witness.maximumID,
+                      witness.ids.insert(Int(identifier)).inserted else { witness.invalid = true; return }
+                witness.depth = 1
+                witness.outerAllowsText = name != "Figure"
+            } else {
+                // CoreText emits one local replacement Span for composed
+                // glyph clusters (for example e + combining acute). It belongs
+                // to the enclosing real MCID, never to a second structure node.
+                // Admit only that exact dictionary and one nested level.
+                var actual: CGPDFStringRef?
+                guard witness.depth == 1, witness.outerAllowsText, name == "Span",
+                      CGPDFDictionaryGetCount(properties) == 1,
+                      CGPDFDictionaryGetString(properties, "ActualText", &actual),
+                      actual != nil else { witness.invalid = true; return }
+                witness.depth = 2
+            }
         }
         CGPDFOperatorTableSetCallback(operators, "EMC") { _, info in
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
-            if witness.depth != 1 { witness.invalid = true }
-            witness.depth = 0
+            guard witness.depth > 0, witness.depth <= 2 else { witness.invalid = true; return }
+            witness.depth -= 1
+            if witness.depth == 0 { witness.outerAllowsText = false }
         }
         CGPDFOperatorTableSetCallback(operators, "BMC") { _, info in
             guard let info else { return }
@@ -180,7 +209,7 @@ enum PinkhaPDFLegacyStructure {
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
             var name: UnsafePointer<CChar>?
-            guard CGPDFScannerPopName(scanner, &name), let name,
+            guard witness.depth != 2, CGPDFScannerPopName(scanner, &name), let name,
                   let object = CGPDFContentStreamGetResource(witness.content, "XObject", name) else { witness.invalid = true; return }
             var stream: CGPDFStreamRef?
             guard CGPDFObjectGetValue(object, .stream, &stream), let stream else { witness.invalid = true; return }
@@ -273,6 +302,132 @@ enum PinkhaPDFLegacyStructure {
             result.append(contentsOf: " >>".utf8); return result
         }
 
+
+        mutating func canonicalizeFigureAlternatives(expectedCount: Int) throws -> Data {
+            // A fresh modern CoreGraphics file has no unresolved references or
+            // incremental history. It can reserve unused zero-offset slots. ClassicPDF already rejects encryption and
+            // object/xref streams, and validates every classic xref entry.
+            for number in 1..<offsets.count where offsets[number] > 0 {
+                try Task.checkCancellation()
+                _ = try object(number)
+            }
+            var referenced = Set<Int>()
+            trailer.references(into: &referenced)
+            for value in cache.values { value.references(into: &referenced) }
+            guard referenced.allSatisfy({ $0 < offsets.count && offsets[$0] > 0 }),
+                  let rootID = trailer["Root"]?.reference else { throw PinkhaDocumentExportError.exportFailed }
+            let catalog = try object(rootID)
+            guard catalog["Type"]?.name == "Catalog",
+                  let structureID = catalog["StructTreeRoot"]?.reference,
+                  let pagesID = catalog["Pages"]?.reference else { throw PinkhaDocumentExportError.exportFailed }
+            let structure = try object(structureID)
+            guard structure["Type"]?.name == "StructTreeRoot",
+                  let documentID = structure["K"]?.reference,
+                  let parentID = structure["ParentTree"]?.reference,
+                  (try object(parentID)).entries != nil else { throw PinkhaDocumentExportError.exportFailed }
+            var pageIDs: [Int] = []; var visitedPages = Set<Int>()
+            try collectPages(pagesID, parent: nil, into: &pageIDs, visited: &visitedPages, depth: 0)
+            var visited = Set<Int>(), counts: [Int: Set<Int>] = [:], figures = 0
+            var updates: [Int: Data] = [:]
+            try collectFigureAlternatives(documentID, parent: structureID, pageIDs: Set(pageIDs),
+                visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: 0)
+            guard figures == expectedCount else { throw PinkhaDocumentExportError.exportFailed }
+            guard !updates.isEmpty else { return data }
+            let freed = (1..<offsets.count).filter { offsets[$0] == 0 }
+            return try appendingFigureUpdates(updates, freed: freed)
+        }
+
+        mutating func collectFigureAlternatives(_ number: Int, parent: Int, pageIDs: Set<Int>,
+            visited: inout Set<Int>, counts: inout [Int: Set<Int>], figures: inout Int,
+            updates: inout [Int: Data], depth: Int) throws {
+            try Task.checkCancellation()
+            guard depth < 64, visited.insert(number).inserted else { throw PinkhaDocumentExportError.exportFailed }
+            let value = try object(number)
+            guard value.entries != nil, value["P"]?.reference == parent,
+                  value["Type"] == nil || value["Type"]?.name == "StructElem",
+                  let tag = value["S"]?.name else { throw PinkhaDocumentExportError.exportFailed }
+            if tag == "Figure" || tag == "Span" {
+                guard let page = value["Pg"]?.reference, pageIDs.contains(page),
+                      let mcid = value["K"]?.integer, mcid >= 0, mcid < offsets.count,
+                      counts[page, default: []].insert(mcid).inserted else { throw PinkhaDocumentExportError.exportFailed }
+                if tag == "Span" {
+                    guard value["ActualText"]?.isString == true else { throw PinkhaDocumentExportError.exportFailed }
+                    return
+                }
+                figures += 1
+                guard value["ActualText"] == nil else { throw PinkhaDocumentExportError.exportFailed }
+                if let alternative = value["AltText"] {
+                    guard alternative.isString, value["Alt"] == nil else { throw PinkhaDocumentExportError.exportFailed }
+                    var entry = Data("/Alt ".utf8)
+                    entry.append(contentsOf: bytes[alternative.range])
+                    updates[number] = try editedDictionary(value, removing: ["AltText"], adding: [], rawEntries: [entry])
+                } else {
+                    guard value["Alt"]?.isString == true else { throw PinkhaDocumentExportError.exportFailed }
+                }
+                return
+            }
+            guard (depth == 0 && tag == "Document") ||
+                  (depth > 0 && ["Table", "TR", "TH", "TD"].contains(tag)) else { throw PinkhaDocumentExportError.exportFailed }
+            guard let children = value["K"] else {
+                guard tag == "TH" || tag == "TD" else { throw PinkhaDocumentExportError.exportFailed }
+                return
+            }
+            for child in children.array ?? [children] {
+                guard let childID = child.reference else { throw PinkhaDocumentExportError.exportFailed }
+                try collectFigureAlternatives(childID, parent: number, pageIDs: pageIDs,
+                    visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: depth + 1)
+            }
+        }
+
+        func appendingFigureUpdates(_ updates: [Int: Data], freed: [Int]) throws -> Data {
+            // Replace only proven Figure dictionaries through a regular
+            // incremental update. Content streams, fonts, pixels, annotations,
+            // page ownership and the existing parent tree are never rewritten.
+            var result = data
+            result.append(10)
+            var changed: [Int: (Int, Int, String)] = [:]
+            for (number, value) in updates.sorted(by: { $0.key < $1.key }) {
+                try Task.checkCancellation()
+                changed[number] = (result.count, 0, "n")
+                result.append(contentsOf: "\(number) 0 obj\n".utf8)
+                result.append(value)
+                result.append(contentsOf: "\nendobj\n".utf8)
+                guard result.count - data.count <= data.count else { throw PinkhaDocumentExportError.exportFailed }
+            }
+            if !freed.isEmpty {
+                // Every reference was checked before these unreferenced
+                // CoreGraphics allocation holes become ordinary free entries.
+                changed[0] = (freed[0], 65535, "f")
+                for (index, number) in freed.enumerated() {
+                    changed[number] = (index + 1 < freed.count ? freed[index + 1] : 0, 1, "f")
+                }
+            }
+            let nextXref = result.count
+            result.append(contentsOf: "xref\n".utf8)
+            for (number, entry) in changed.sorted(by: { $0.key < $1.key }) {
+                guard entry.0 <= 9_999_999_999 else { throw PinkhaDocumentExportError.exportFailed }
+                result.append(contentsOf: "\(number) 1\n".utf8)
+                result.append(contentsOf: String(format: "%010lld %05d %@ \n", Int64(entry.0), entry.1, entry.2).utf8)
+            }
+            var removed = Set<String>()
+            var rawEntries: [Data] = []
+            if let identifiers = trailer["ID"] {
+                guard let pair = identifiers.array, pair.count == 2, pair.allSatisfy(\.isString) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                let updated = SHA256.hash(data: result).prefix(16).map { String(format: "%02x", $0) }.joined()
+                var entry = Data("/ID [".utf8)
+                entry.append(contentsOf: bytes[pair[0].range])
+                entry.append(contentsOf: " <\(updated)>]".utf8)
+                rawEntries.append(entry); removed.insert("ID")
+            }
+            result.append(contentsOf: "trailer\n".utf8)
+            result.append(try editedDictionary(trailer, removing: removed, adding: ["/Prev \(xref)"], rawEntries: rawEntries))
+            result.append(contentsOf: "\nstartxref\n\(nextXref)\n%%EOF\n".utf8)
+            try PinkhaPDFExport.validateGeneratedStructure(result)
+            return result
+        }
+
         mutating func complete() throws -> Data {
             for number in 1..<offsets.count where offsets[number] != 0 {
                 try Task.checkCancellation(); _ = try object(number)
@@ -316,9 +471,12 @@ enum PinkhaPDFLegacyStructure {
                 try Task.checkCancellation()
                 guard let number = child.reference, elements.insert(number).inserted else { throw PinkhaDocumentExportError.exportFailed }
                 let element = try object(number)
-                guard element["Type"]?.name == "StructElem", element["S"]?.name == "Span",
+                guard element["Type"]?.name == "StructElem",
+                      ["Span", "Figure"].contains(element["S"]?.name ?? ""),
                       element["P"]?.reference == documentID, element["ID"] == nil,
-                      element["ActualText"]?.isString == true, let page = element["Pg"]?.reference, pageSet.contains(page),
+                      (element["S"]?.name == "Span" ? element["ActualText"]?.isString == true :
+                        element["Alt"]?.isString == true && element["ActualText"] == nil),
+                      let page = element["Pg"]?.reference, pageSet.contains(page),
                       let mcid = element["K"]?.integer, mcid >= 0, mcid < offsets.count,
                       mappings[page]?[mcid] == nil else { throw PinkhaDocumentExportError.exportFailed }
                 mappings[page, default: [:]][mcid] = number
