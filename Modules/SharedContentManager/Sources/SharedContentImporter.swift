@@ -74,28 +74,21 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleText(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        // Preserve the native legacy NSString value before requesting modern
-        // typed decoding. canLoadObject alone also returns true for legacy
-        // providers whose loadObject coercion fails on Apple's implementation.
-        let item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
+        // Request one exact advertised representation. The original provider
+        // must not be invoked again merely to decode its returned bytes.
+        let readableTypes = Set(NSString.readableTypeIdentifiersForItemProvider)
+        let identifier = itemProvider.registeredTypeIdentifiers.first {
+            readableTypes.contains($0) && UTType($0)?.conforms(to: typeText) == true
+        } ?? typeText.identifier
+        let item = try await itemProvider.loadItem(forTypeIdentifier: identifier)
         try Task.checkCancellation()
         if let text = item as? NSString { return .text(text as String) }
-        guard itemProvider.canLoadObject(ofClass: NSString.self) else {
-            throw ShareExtensionError.parseFailure
-        }
-        let text: String = try await withCheckedThrowingContinuation { continuation in
-            _ = itemProvider.loadObject(ofClass: NSString.self) { object, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                } else if let string = object as? NSString {
-                    continuation.resume(returning: string as String)
-                } else {
-                    continuation.resume(throwing: ShareExtensionError.parseFailure)
-                }
-            }
-        }
+        guard let data = item as? Data else { throw ShareExtensionError.parseFailure }
+        // Foundation's original reader interprets the advertised encoding.
+        // No UTF-8 assumption, replacement decoding, or second provider load.
+        let text = try NSString.object(withItemProviderData: data, typeIdentifier: identifier)
         try Task.checkCancellation()
-        return .text(text)
+        return .text(text as String)
     }
 
     private func handleURL(itemProvider: NSItemProvider) async throws -> SharedContentItem {

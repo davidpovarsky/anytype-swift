@@ -1,0 +1,81 @@
+{
+  "source_head": "7d38f081b66b5add0c5f19570c9c3ea572f33d4f",
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/share/Modules/SharedContentManager",
+  "started": "2026-12-05T23:19:22.431008+00:00",
+  "qualification": "19 genuine original package Catalyst tests; no simulator or whole-extension claim",
+  "pid": 81909,
+  "exit": 65,
+  "finished": "2026-12-05T23:20:01.952437+00:00",
+  "inputs_unchanged": true,
+  "input_count": 77,
+  "log_sha256": "a049e2e42f6e3eeaabfdb04a650a0baa8ff812a44f89dc11e3790f068bfca951",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 3,
+        "passedTests": 16,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "SharedContentManager \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 3,
+    "finishTime": 1796512800.752,
+    "passedTests": 16,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796512765.426,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "Crash: xctest",
+        "targetName": "SharedContentManagerTests",
+        "testIdentifier": 4,
+        "testIdentifierString": "SharedContentPreservationTests/testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles()",
+        "testIdentifierURL": "test://com.apple.xcode/SharedContentManager/SharedContentManagerTests/SharedContentPreservationTests/testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles",
+        "testName": "testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles()"
+      },
+      {
+        "failureText": "Crash: xctest",
+        "targetName": "SharedContentManagerTests",
+        "testIdentifier": 6,
+        "testIdentifierString": "SharedContentPreservationTests/testCompetingManagerCannotPublishFromStaleProviderSnapshot()",
+        "testIdentifierURL": "test://com.apple.xcode/SharedContentManager/SharedContentManagerTests/SharedContentPreservationTests/testCompetingManagerCannotPublishFromStaleProviderSnapshot",
+        "testName": "testCompetingManagerCannotPublishFromStaleProviderSnapshot()"
+      },
+      {
+        "failureText": "Crash: xctest",
+        "targetName": "SharedContentManagerTests",
+        "testIdentifier": 14,
+        "testIdentifierString": "SharedContentPreservationTests/testReentrantImportAndClearRefuseWhileOriginalProviderIsPending()",
+        "testIdentifierURL": "test://com.apple.xcode/SharedContentManager/SharedContentManagerTests/SharedContentPreservationTests/testReentrantImportAndClearRefuseWhileOriginalProviderIsPending",
+        "testName": "testReentrantImportAndClearRefuseWhileOriginalProviderIsPending()"
+      }
+    ],
+    "title": "Test - SharedContentManager",
+    "topInsights": [
+      {
+        "category": "Common Failures",
+        "impact": "100% of failures",
+        "text": "3 runs of 3 tests failed with Crash: xctest"
+      }
+    ],
+    "totalTestCount": 19
+  }
+}
