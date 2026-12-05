@@ -33,6 +33,9 @@ final class PinkhaResearchWorkspaceModel {
     var showsResolved = false
     var questionKindFilter: PinkhaQuestionKind?
     var questionTopicFilter: PinkhaResearchQuestionTopics.TopicID?
+    var relatedKindFilter = PinkhaResearchRelatedDocumentList.KindFilter.all
+    var relatedTargetFilter = PinkhaResearchRelatedDocumentList.TargetFilter.all
+    var relatedOrdering = PinkhaResearchRelatedDocumentList.Ordering.title
     private(set) var questionTopicInput: PinkhaResearchQuestionTopics.Input?
     private var questionTopicLoad = PinkhaResearchQuestionTopicsLoadState()
     var pendingTransfer: TorahSourceTransfer?
@@ -127,6 +130,20 @@ final class PinkhaResearchWorkspaceModel {
         .init(spaceID: repository.spaceID, sources: sources, questions: questions,
               related: activeRelated, query: searchText, group: groupFilter, includesResolved: showsResolved,
               questionKind: questionKindFilter)
+    }
+
+    var relatedDocumentList: PinkhaResearchRelatedDocumentList {
+        .init(documents: board.documents, kind: relatedKindFilter,
+              target: relatedTargetFilter, ordering: relatedOrdering)
+    }
+
+    var hasRelatedDocumentFilters: Bool {
+        relatedKindFilter != .all || relatedTargetFilter != .all
+    }
+
+    func resetRelatedDocumentFilters() {
+        relatedKindFilter = .all
+        relatedTargetFilter = .all
     }
 
     var activeSource: PinkhaCollectedSource? {

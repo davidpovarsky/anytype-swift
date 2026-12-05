@@ -10,7 +10,7 @@ struct PinkhaReferenceRecognitionView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var service = PinkhaReferenceRecognitionService()
-    @State private var candidates: [PinkhaReferenceCandidate] = []
+    @State private var review: PinkhaReferenceCandidateReview?
     @State private var linked = Set<String>()
     @State private var attempted = false
     @State private var interaction = PinkhaReferenceInteraction()
@@ -20,69 +20,78 @@ struct PinkhaReferenceRecognitionView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section(title("הקטע הנבחר", "Selected excerpt")) {
-                    Text(selection.text).textSelection(.enabled)
-                }
-                if let message {
-                    Section { Text(message).foregroundStyle(.secondary).accessibilityIdentifier("pinkha.recognition.message") }
-                }
-                if candidates.isEmpty {
-                    Section {
-                        Button(title("זהה מראי מקומות", "Recognize references")) { showConsent = true }
-                            .disabled(interaction.isBusy)
-                            .accessibilityIdentifier("pinkha.recognition.discover")
-                        if interaction.isRecognizing { ProgressView(title("מזהה…", "Recognizing…")) }
-                        if attempted && !interaction.isBusy && message == nil {
-                            Text(title("לא נמצאו מראי מקומות בקטע הזה.", "No references were found in this excerpt."))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                } else {
-                    Section(title("בחר ואשר כל קישור", "Choose and confirm each link")) {
-                        ForEach(candidates) { candidate in
-                            Button {
-                                save(candidate)
-                            } label: {
-                                HStack(alignment: .top) {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(candidate.citation).foregroundStyle(.primary)
-                                        Text(isHebrew ? candidate.hebrewReference ?? candidate.canonicalReference : candidate.canonicalReference)
-                                            .font(.subheadline).foregroundStyle(.secondary)
-                                        if candidate.isAmbiguous {
-                                            Text(title("הפניה אפשרית", "Possible match")).font(.caption).foregroundStyle(.secondary)
-                                        }
-                                    }
-                                    Spacer()
-                                    Image(systemName: linked.contains(candidate.id) ? "checkmark.circle.fill" : "link")
-                                }
+            ScrollViewReader { proxy in
+                List {
+                    Section(title("הקטע הנבחר", "Selected excerpt")) {
+                        highlightedExcerpt.textSelection(.enabled)
+                            .id("pinkha.recognition.excerpt")
+                            .accessibilityIdentifier("pinkha.recognition.excerpt")
+                        if let review, !review.visibleOccurrences.isEmpty {
+                            if review.focusedOccurrenceID != nil {
+                                Text(title("האזכור הנבחר מסומן בקו תחתי; הטקסט המקורי אינו משתנה.",
+                                           "The selected mention is underlined; the original text is unchanged."))
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
-                            .disabled(interaction.isBusy || linked.contains(candidate.id))
-                            .accessibilityIdentifier("pinkha.recognition.candidate.\(candidate.id)")
+                            HStack {
+                                Button(title("האזכור הבא", "Next mention")) { self.review?.focusNext() }
+                                    .accessibilityIdentifier("pinkha.recognition.nextMention")
+                                Spacer()
+                                Button(title("נקה סימון", "Clear highlight")) { self.review?.focus(nil) }
+                                    .disabled(review.focusedOccurrenceID == nil)
+                            }
+                            .disabled(interaction.isBusy)
+                        }
+                    }
+                    if let message {
+                        Section { Text(message).foregroundStyle(.secondary).accessibilityIdentifier("pinkha.recognition.message") }
+                    }
+                    if let review, !review.occurrences.isEmpty {
+                        candidateReview(review) {
+                            withAnimation { proxy.scrollTo("pinkha.recognition.excerpt", anchor: .top) }
+                        }
+                    } else {
+                        Section {
+                            Button(title("זהה מראי מקומות", "Recognize references")) { showConsent = true }
+                                .disabled(interaction.isBusy)
+                                .accessibilityIdentifier("pinkha.recognition.discover")
+                            if interaction.isRecognizing { ProgressView(title("מזהה…", "Recognizing…")) }
+                            if attempted && !interaction.isBusy && message == nil
+                                && (review?.rejectedCandidateCount ?? 0) == 0 {
+                                Text(title("לא נמצאו מראי מקומות בקטע הזה.", "No references were found in this excerpt."))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    if (review?.rejectedCandidateCount ?? 0) > 0 {
+                        Section {
+                            Text(title("חלק מההצעות לא התאימו למיקום המקורי בקטע ולא הוצגו.",
+                                       "Some suggestions did not match their original position in the excerpt and were not shown."))
+                                .font(.caption).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("pinkha.recognition.unmatchedSuggestions")
+                        }
+                    }
+                    if interaction.isConfirming {
+                        Section {
+                            ProgressView(title("מאשר קישור…", "Confirming link…"))
+                                .accessibilityIdentifier("pinkha.recognition.confirming")
                         }
                     }
                 }
-                if interaction.isConfirming {
-                    Section {
-                        ProgressView(title("מאשר קישור…", "Confirming link…"))
-                            .accessibilityIdentifier("pinkha.recognition.confirming")
+                .navigationTitle(title("מראי מקומות", "References"))
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(title("סגור", "Close")) { close() }
+                            .disabled(!interaction.canDismiss)
                     }
                 }
-            }
-            .navigationTitle(title("מראי מקומות", "References"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(title("סגור", "Close")) { close() }
-                        .disabled(!interaction.canDismiss)
+                .confirmationDialog(title("לשלוח את הקטע הנבחר לספריא?", "Send the selected excerpt to Sefaria?"),
+                                    isPresented: $showConsent, titleVisibility: .visible) {
+                    Button(title("שלח את הקטע הזה", "Send this excerpt")) { recognize() }
+                    Button(title("ביטול", "Cancel"), role: .cancel) {}
+                } message: {
+                    Text(title("הקטע המוצג יישלח לשירות חיצוני לזיהוי. קישורים יישמרו רק לאחר שתאשר אותם.",
+                               "The displayed excerpt will be sent to an external service for recognition. Links are saved only when you confirm them."))
                 }
-            }
-            .confirmationDialog(title("לשלוח את הקטע הנבחר לספריא?", "Send the selected excerpt to Sefaria?"),
-                                isPresented: $showConsent, titleVisibility: .visible) {
-                Button(title("שלח את הקטע הזה", "Send this excerpt")) { recognize() }
-                Button(title("ביטול", "Cancel"), role: .cancel) {}
-            } message: {
-                Text(title("הקטע המוצג יישלח לשירות חיצוני לזיהוי. קישורים יישמרו רק לאחר שתאשר אותם.",
-                           "The displayed excerpt will be sent to an external service for recognition. Links are saved only when you confirm them."))
             }
         }
         .interactiveDismissDisabled(!interaction.canDismiss)
@@ -91,12 +100,82 @@ struct PinkhaReferenceRecognitionView: View {
             // Manual dismissal is protected while confirmation is in flight.
             operation?.cancel()
             interaction.cancelRecognition()
+            review = nil
             Task { await service.clearEphemeralCache() }
         }
     }
 
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
     private func title(_ hebrew: String, _ english: String) -> String { isHebrew ? hebrew : english }
+
+    private var highlightedExcerpt: Text {
+        guard let preview = review?.preview else { return Text(verbatim: selection.text) }
+        return Text(verbatim: preview.before)
+            + Text(verbatim: preview.highlighted).underline()
+            + Text(verbatim: preview.after)
+    }
+
+    @ViewBuilder
+    private func candidateReview(_ current: PinkhaReferenceCandidateReview, showExcerpt: @escaping () -> Void) -> some View {
+        Section(title("בחר ואשר כל קישור", "Choose and confirm each link")) {
+            if current.visibleOccurrences.isEmpty {
+                Text(title("כל ההצעות הוסתרו.", "All suggestions were dismissed."))
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("pinkha.recognition.allDismissed")
+            } else {
+                Text(title("בחר אזכור כדי לראות אותו בהקשר, ואז אשר את המקור המתאים.",
+                           "Select a mention to see it in context, then confirm the matching source."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if current.dismissedOccurrenceCount > 0 {
+                Button(title("הצג שוב הצעות שהוסתרו", "Show dismissed suggestions")) {
+                    review?.restoreDismissed()
+                }
+                .disabled(interaction.isBusy)
+                .accessibilityIdentifier("pinkha.recognition.restoreSuggestions")
+            }
+        }
+        ForEach(current.visibleOccurrences) { occurrence in
+            Section(title("אזכור \(occurrence.ordinal) מתוך \(current.occurrences.count)",
+                          "Mention \(occurrence.ordinal) of \(current.occurrences.count)")) {
+                Button {
+                    if review?.focus(occurrence.id) == true { showExcerpt() }
+                } label: {
+                    Label(occurrence.citation,
+                          systemImage: current.focusedOccurrenceID == occurrence.id ? "text.magnifyingglass" : "text.alignleading")
+                }
+                .disabled(interaction.isBusy)
+                .accessibilityIdentifier("pinkha.recognition.mention.\(occurrence.id)")
+                .accessibilityValue(current.focusedOccurrenceID == occurrence.id ? title("מסומן", "Highlighted") : "")
+                ForEach(occurrence.candidates) { candidate in
+                    candidateRow(candidate)
+                }
+                Button(title("הסתר הצעות לאזכור הזה", "Dismiss suggestions for this mention")) {
+                    review?.dismiss(occurrence.id)
+                }
+                .disabled(interaction.isBusy)
+                .accessibilityIdentifier("pinkha.recognition.dismiss.\(occurrence.id)")
+            }
+        }
+    }
+
+    private func candidateRow(_ candidate: PinkhaReferenceCandidate) -> some View {
+        Button { save(candidate) } label: {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(isHebrew ? candidate.hebrewReference ?? candidate.canonicalReference : candidate.canonicalReference)
+                        .foregroundStyle(.primary)
+                    if candidate.isAmbiguous {
+                        Text(title("הפניה אפשרית", "Possible match")).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Image(systemName: linked.contains(candidate.id) ? "checkmark.circle.fill" : "link")
+            }
+        }
+        .disabled(interaction.isBusy || linked.contains(candidate.id))
+        .accessibilityIdentifier("pinkha.recognition.candidate.\(candidate.id)")
+    }
 
     private func close() {
         guard interaction.canDismiss else { return }
@@ -118,7 +197,8 @@ struct PinkhaReferenceRecognitionView: View {
                 try Task.checkCancellation()
                 guard currentSelection() == selection else { throw PinkhaRecognitionError.staleSelection }
                 guard interaction.finish(request) else { return }
-                candidates = result; attempted = true
+                review = PinkhaReferenceCandidateReview(selectedText: selection.text, candidates: result)
+                attempted = true
             } catch is CancellationError {
                 interaction.finish(request)
             } catch {
