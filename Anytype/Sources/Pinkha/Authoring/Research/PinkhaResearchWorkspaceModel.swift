@@ -396,6 +396,20 @@ final class PinkhaResearchWorkspaceModel {
         }
     }
 
+    /// Delete only the exact reviewed question, under the same original native
+    /// mutation receipt and current permission checks used by the editor.
+    func removeQuestion(_ request: PinkhaResearchQuestionRemoval.Request) async throws {
+        try await save { @MainActor [self, repository] in
+            let current = try await repository.questions()
+            try Task.checkCancellation()
+            guard canEdit() else { throw PinkhaResearchError.readOnly }
+            let expected = try request.validatedQuestion(
+                in: current, spaceID: repository.spaceID, objectID: repository.objectID)
+            try await repository.removeQuestion(expected)
+        }
+        guard nativeOwner?.isRetired == false else { throw Failure.missingNativeOwner }
+    }
+
     func quote(_ source: PinkhaCollectedSource) async {
         guard source.excerpt != nil else { return }
         await mutate(requiredPermissions: [.editRelationValues]) {
