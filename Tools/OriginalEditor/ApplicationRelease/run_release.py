@@ -193,7 +193,7 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
 def execute(args, receipt, execution, descriptor, control):
     root, work, evidence = args.root, args.work, args.evidence
     from application_framework_profile import read_manifest, source_observation
-    from framework_products import export_products, inventory, original_oracles
+    from application_framework_products import export_products, inventory, original_oracles
     from release_install_names import verify_consumer_install_name
     from run_framework_acceptance import source_file_proof, dependency_proof
     from collect_release_graphs import collect

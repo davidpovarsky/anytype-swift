@@ -9,6 +9,29 @@
       "original_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_framework_products.py": {
+      "current_sha256": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d",
+      "edits": [
+        {
+          "after": "        # The original Lib pair and the actually observed NodeMobile pair are\n        # the only two admitted duplicate identities. Full file, link, mode and\n        # extended-attribute closure must agree; no generic same-hash fallback.\n        allowed = {\n            'Lib.framework': {'Lib.framework', 'PackageFrameworks/Lib.framework'},\n            'NodeMobile.framework': {'NodeMobile.framework', 'PackageFrameworks/NodeMobile.framework'},\n        }\n        require(name in allowed and len(paths) == 2 and set(relative) == allowed[name],\n                'Missing or ambiguous genuine framework products')\n        closures = {key: framework_closure(relative[key]) for key in sorted(relative)}\n        require(closures[name] == closures['PackageFrameworks/' + name],\n                'The two explicitly known framework products differ')\n        selected.append(relative[name])\n        proofs.append({'name': name, 'selected': name, 'source_closures': closures,\n                       'equivalence': 'COMPLETE_CLOSURE_EQUAL'})",
+          "before": "        expected = {'Lib.framework', 'PackageFrameworks/Lib.framework'}\n        require(name == 'Lib.framework' and len(paths) == 2 and set(relative) == expected,\n                'Missing or ambiguous genuine framework products')\n        closures = {key: framework_closure(relative[key]) for key in sorted(relative)}\n        require(closures['Lib.framework'] == closures['PackageFrameworks/Lib.framework'],\n                'The two known Lib framework products differ')\n        selected.append(relative['Lib.framework'])\n        proofs.append({'name': name, 'selected': 'Lib.framework', 'source_closures': closures,\n                       'equivalence': 'COMPLETE_CLOSURE_EQUAL'})",
+          "count": 1
+        },
+        {
+          "after": "materialized = framework_closure(exported / 'Frameworks' / proof['name'])",
+          "before": "materialized = framework_closure(exported / 'Frameworks/Lib.framework')",
+          "count": 1
+        },
+        {
+          "after": "expected = proof['source_closures'][proof['selected']]",
+          "before": "expected = proof['source_closures']['Lib.framework']",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/framework_products.py",
+      "original_sha256": "8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": {
       "current_sha256": "9efb6e1554d586c575ee4fe80954b59bcac11298f01a0f14d5e599162d15623d",
       "edits": [
@@ -173,8 +196,41 @@
       "original_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": {
+      "current_sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1",
+      "edits": [
+        {
+          "after": "from application_framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface",
+          "before": "from framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface",
+          "count": 1
+        },
+        {
+          "after": "    before = source_observation(root)\n    from application_debug_cache import observe_control\n    control = observe_control(args.control_root)\n    receipt['execution_control'] = control\n    receipt['control_sha'] = control['controller']['sha']\n    initial_path = evidence / 'source-before.json'",
+          "before": "    before = source_observation(root)\n    initial_path = evidence / 'source-before.json'",
+          "count": 1
+        },
+        {
+          "after": "    from application_debug_cache import select_compiler_input\n    require(not args.derived_cache_seed and not args.qualified_cache_seed,\n            'Current warm validation cannot mix a different cache policy')\n    derived, cache = select_compiler_input(root, before, args, work)\n    receipt['retained_compiler_cache'] = cache\n    write(evidence / 'retained-compiler-cache.json', cache)\n    if args.derived_cache_seed:",
+          "before": "    derived = work / 'producer-derived'\n    if args.derived_cache_seed:",
+          "count": 1
+        },
+        {
+          "after": "    require(observe_control(args.control_root) == control, 'Actual external Debug control changed during execution')\n    receipt.update(status='ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS', phase='COMPLETE',",
+          "before": "    receipt.update(status='ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS', phase='COMPLETE',",
+          "count": 1
+        },
+        {
+          "after": "    parser.add_argument('--source-only', action='store_true')\n    parser.add_argument('--compiler-input', choices=['fresh', 'retained-same-source'], required=True)\n    parser.add_argument('--retained-build-evidence', type=Path)\n    parser.add_argument('--retained-derived-data', type=Path)\n    parser.add_argument('--control-root', type=Path, default=Path(__file__).resolve().parents[3])",
+          "before": "    parser.add_argument('--source-only', action='store_true')",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/run_application_framework_acceptance.py",
+      "original_sha256": "20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "e36d928d609a895b00e35013b0b34738f25ffc51cbe6ad28d3f4e500b989c632",
+      "current_sha256": "a2244811350c39cd8af6d7f995e19433a03e21ac6648d20fb80257e5d29e1772",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -235,11 +291,47 @@
           "after": "    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'\n    config.update(production_configuration_facts(root, exported, receipt))",
           "before": "    config.update(production_configuration_facts(root, exported, receipt))",
           "count": 1
+        },
+        {
+          "after": "from application_framework_products import export_products, inventory, original_oracles",
+          "before": "from framework_products import export_products, inventory, original_oracles",
+          "count": 1
         }
       ],
       "original_path": "Tools/OriginalEditor/HostedRelease/run_release.py",
       "original_sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_application_lib_duplicates.py": {
+      "current_sha256": "57cb444bdc375d010ec994288b814e590c812cc05f1c8eb158562c00709e47ec",
+      "edits": [
+        {
+          "after": "import application_framework_products as products_module",
+          "before": "import framework_products as products_module",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/test_framework_duplicates.py",
+      "original_sha256": "45b5962ff34c44fba96514cab46f7374bc78eaca674a4cf741ac41814be6fef5",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_application_node_duplicates.py": {
+      "current_sha256": "f97eee7e571ea3b75e9ab878096d6947d40d4448e5cc2a40042afa88fa5e7c18",
+      "edits": [
+        {
+          "after": "import application_framework_products as products_module",
+          "before": "import framework_products as products_module",
+          "count": 1
+        },
+        {
+          "after": "NodeMobile",
+          "before": "Lib",
+          "count": 48
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/test_framework_duplicates.py",
+      "original_sha256": "45b5962ff34c44fba96514cab46f7374bc78eaca674a4cf741ac41814be6fef5",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/test_release_install_names.py": {
       "current_sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7",
