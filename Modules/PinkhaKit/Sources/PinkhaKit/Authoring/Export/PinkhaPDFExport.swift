@@ -548,11 +548,25 @@ public enum PinkhaPDFExport {
         let snapshot: PinkhaDocumentExportSnapshot
         let projection: PinkhaFootnoteProjection
         let legacyTags: Bool
+        let referencesByBlock: [String: [PinkhaFootnoteProjection.Entry]]
         let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
         let content = CGRect(x: 54, y: 60, width: 487.28, height: 721.89)
         var references: [Reference] = []
         var notes: [Int: NSAttributedString] = [:]
         var destinations = Set<String>()
+
+        init(snapshot: PinkhaDocumentExportSnapshot, projection: PinkhaFootnoteProjection,
+             legacyTags: Bool) {
+            self.snapshot = snapshot
+            self.projection = projection
+            self.legacyTags = legacyTags
+            // Group once, preserving the original projection order within each
+            // block. The same stable offset sort retains equal-position markers.
+            referencesByBlock = Dictionary(grouping: projection.entries, by: \.referenceBlockID)
+                .mapValues { entries in
+                    entries.sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
+                }
+        }
 
         mutating func render() throws -> Data {
             let body = NSMutableAttributedString(string: "")
@@ -737,8 +751,7 @@ public enum PinkhaPDFExport {
         func referencedText(_ block: PinkhaAuthoringBlock, relativeTo root: PinkhaAuthoringBlock? = nil)
             throws -> (NSMutableAttributedString, [Reference]) {
             let text = attributed(block, footnote: false, relativeTo: root)
-            let matching = projection.entries.filter { $0.referenceBlockID == block.id }
-                .sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
+            let matching = referencesByBlock[block.id] ?? []
             // PDF prefixes remain layout only. Original semantic ranges never move.
             let prefix = listPrefix(block.style).utf16.count
             let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }
