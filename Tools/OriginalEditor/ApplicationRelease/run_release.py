@@ -425,6 +425,8 @@ def package(args, receipt, descriptor):
     roles = {'execution': descriptor, 'source_before': evidence / 'source-before.json',
              'source_after': evidence / 'source-after.json', 'abi': args.abi_receipt,
              'abi_source_before': args.abi_source_before, 'abi_execution': args.abi_execution}
+    from archived_packet_inputs import retained_archived_roles
+    roles.update(retained_archived_roles(args, receipt))
     observed_source = json.loads(roles['source_before'].read_bytes())
     require(observed_source['public_host_contract_sha256'] ==
             digest(root / 'Tools/OriginalEditor/public_host_contract.json'),
@@ -443,6 +445,7 @@ def package(args, receipt, descriptor):
         'hanlin_source_sha256': digest(evidence / 'original-hanlin-snapshot.json'),
         'local_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,
                                'sha256': digest(p)} for k, p in roles.items()}}
+    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'
     config.update(production_configuration_facts(root, exported, receipt))
     if args.platform == 'iphoneos':
         require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')
@@ -455,7 +458,7 @@ def package(args, receipt, descriptor):
 
 def main():
     p = argparse.ArgumentParser(__doc__)
-    for name in ['root', 'evidence', 'work', 'abi-execution', 'abi-source-before', 'abi-receipt', 'simulator-qualification']:
+    for name in ['root', 'evidence', 'work', 'abi-execution', 'abi-source-before', 'abi-receipt', 'simulator-qualification', 'archived-component', 'archived-verification']:
         p.add_argument('--' + name, type=Path, required=True)
     for name in ['sdk-source', 'abi-execution-sha256', 'abi-sha256', 'simulator-qualification-sha256']:
         p.add_argument('--' + name, required=True)

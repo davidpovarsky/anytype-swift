@@ -11,3 +11,7 @@ The ownership successor binds the observed application SDK50b snapshot rather th
 Xcode27.2 build27B52 and installed iOS27.2 are required explicitly. No fake toolchain values or GitHub identities are used.
 
 23 controls passed on Mac2. Native Debug is running separately; these Release variants and their final packets remain NOT_RUN until real qualification. All legacy producer paths and assertions remain unchanged.
+
+## Immutable Debug evidence carried into Release
+
+Release requires explicit --archived-component and --archived-verification inputs from the actual completed Debug packet. Their original bytes are preserved under two additional local_receipts roles. The historical component/source/run, current Debug source/UUID/ABI hashes and observed heart must agree; no native test replay or extra SDK credit is claimed. The consumer separately validates all22 original Python verifier-source hashes. The old six Release receipt roles and all live Release gates remain. Six focused transport controls pass after resolving only the test temporary-directory alias; the production no-alias guard is unchanged. Together with the existing23 controls,29 controls are covered.
