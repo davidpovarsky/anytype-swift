@@ -1,0 +1,66 @@
+{
+  "packet": {
+    "bytes": 8108961,
+    "control": "27c8805f45882eba9a27ea917bd241252075e9c7",
+    "indexedMembers": 1184,
+    "packet": "/Users/m1/builds/pinkha-next-pdf-255b921a/delivery/pdf-reference-index-20261205.tar.gz",
+    "regularMembers": 1185,
+    "sha256": "584f0f0ea87409b8d584f4ed629000e6098a5a06aa442335ae13878cabb51239",
+    "source": "d46fa3ced39536e519ec84570125bbc5f661a2f7"
+  },
+  "qualification": {
+    "actualPhases": [
+      {
+        "endUTC": "2026-12-05T23:02:49.517266+00:00",
+        "exit": 1,
+        "inputCount": 233,
+        "logSHA256": "7aba335ddce6e374e8e234e73623032f08593bd7114d97c15ae79d64f46dd7db",
+        "source": "72e460fbc9797f6fbe2a39e0ab160b530474f6be"
+      },
+      {
+        "endUTC": "2026-12-05T23:09:26.777040+00:00",
+        "exit": 0,
+        "inputCount": 233,
+        "logSHA256": "e6e7b1d4b6b595356bc707643bc574521f36face33db3ac8398c28ee0654a030",
+        "source": "27c8805f45882eba9a27ea917bd241252075e9c7"
+      },
+      {
+        "endUTC": "2026-12-05T23:11:57.235666+00:00",
+        "exit": 0,
+        "inputCount": 233,
+        "logSHA256": "b2c00dc9066f7fb73ce195649b117fb62b6d9a8de1ba7f7b523c8a33e288e677",
+        "source": "d46fa3ced39536e519ec84570125bbc5f661a2f7"
+      }
+    ],
+    "controlSHA": "27c8805f45882eba9a27ea917bd241252075e9c7",
+    "dependencyMapsExactAcrossAllPhases": true,
+    "exactComparisons": [
+      {
+        "bytes": 3270,
+        "fullSignatureExact": true,
+        "kind": "modern",
+        "sha256": "5df3c74dc37f53358d58b2fb3ff94508648b188a1326d8ca8008a32713bcb4f9"
+      },
+      {
+        "bytes": 3183,
+        "fullSignatureExact": true,
+        "kind": "legacy",
+        "sha256": "40190b870a47b9bb886884022b1de3713b8439f18decc22b86ea985f6ef2ac0b"
+      }
+    ],
+    "intake": "Adopt only writer index delta d46/c352 and corrected test. Do not merge unqualified PDF color ancestry.",
+    "normalizedInputCount": 233,
+    "originalRejectedControl": "72e460fbc9797f6fbe2a39e0ab160b530474f6be",
+    "runnerSHA256": "272eb60e218ce77b904374ed689c133cebd5d598c76f14989b01cb359b1b8d53",
+    "scope": "One native output method, modern and legacy full raster/text/structure/annotation equality. Original overlap rejection unchanged. No measured end-to-end speedup claim.",
+    "sourceDifferences": {
+      "source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": [
+        "c23c39d73dabeba568540a5561aa453e9ff8c4591f0bfd68b184e1e507da44ba",
+        "384d34a8d0950d71c02e329b5750b41fbce04180f4ac3cb2a0aa465b9643db84"
+      ]
+    },
+    "sourceSHA": "d46fa3ced39536e519ec84570125bbc5f661a2f7",
+    "testSHA256": "0775553246c16f00f4846b7c16188c5b923c6b3cad30c30d0d343095ad778c3e",
+    "utc": "2026-12-05T23:16:22.166603+00:00"
+  }
+}
