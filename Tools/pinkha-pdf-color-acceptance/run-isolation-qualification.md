@@ -19,3 +19,14 @@ exposes the C color-type function as CGColor.typeID. This one-token spelling
 correction is recorded in the successor.237 inputs stable; raw log
 05be17cbeb346411da5c9034e09ec37f577011b4be39a7d040ad0270c9ae41bd retained.
 The current source remains an experiment until all original native gates pass.
+
+R4 actual XCTest ended23:50:19 server-local /22:50:19UTC with2 PASS/2 FAIL,
+the same69 RGB assertions;237 inputs stable and original6 signatures unchanged.
+Raw log cce98210276935193655356917679f4b1924266f197b6bcda560c8cbb99d175b.
+Decompressed page content also remained byte-identical, so this did not prove
+that the guarded run-isolation path executed and cannot falsify that hypothesis.
+
+The successor compares explicit original foreground objects with CFEqual and
+permits native default/terminator runs to omit a foreground, without changing
+any run object or its color. Underlined lines still retain CTLineDraw. Changed
+native stream emission must be observed in addition to all original gates.

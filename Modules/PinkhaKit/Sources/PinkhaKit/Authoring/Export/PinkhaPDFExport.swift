@@ -1062,13 +1062,12 @@ public enum PinkhaPDFExport {
         private static func drawNativeColorRuns(_ line: CTLine, in context: CGContext) {
             let runs = CTLineGetGlyphRuns(line) as! [CTRun]
             let attributes = runs.map { CTRunGetAttributes($0) as NSDictionary }
-            let colors = attributes.compactMap { values -> CGColor? in
-                guard let value = values[colorKey],
-                      CFGetTypeID(value as CFTypeRef) == CGColor.typeID else { return nil }
-                return (value as! CGColor)
-            }
-            guard colors.count == runs.count, let first = colors.first,
-                  colors.contains(where: { $0 != first }),
+            // CoreText may retain an uncolored terminator/default run. Compare
+            // its explicit native foreground objects without requiring every
+            // nonprinting run to carry a foreground or reinterpreting its color.
+            let colors = attributes.compactMap { $0[colorKey] }
+            guard let first = colors.first,
+                  colors.contains(where: { !CFEqual($0 as CFTypeRef, first as CFTypeRef) }),
                   !attributes.contains(where: {
                       (($0[NSAttributedString.Key.underlineStyle] as? NSNumber)?.intValue ?? 0) != 0
                   }) else {
