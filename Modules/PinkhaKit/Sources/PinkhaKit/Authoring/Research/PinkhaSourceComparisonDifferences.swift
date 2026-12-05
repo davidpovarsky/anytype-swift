@@ -25,6 +25,7 @@ public struct PinkhaSourceComparisonDifferences: Sendable {
     public let changedSegmentReferences: [String]
     private let changedKeys: Set<Data>
     private let orderedIndices: [Data: Int]
+    private let textChanges: [Data: PinkhaSourceComparisonTextDifferences]
 
     public var isAvailable: Bool { unavailableReason == nil }
     public var changedSegmentCount: Int { changedSegmentReferences.count }
@@ -72,6 +73,7 @@ public struct PinkhaSourceComparisonDifferences: Sendable {
         var viewIDs = Set<String>()
         var changed: [String] = []
         var keys = Set<Data>()
+        var textChanges: [Data: PinkhaSourceComparisonTextDifferences] = [:]
         for (index, pair) in zip(left.segments, right.segments).enumerated() {
             let (a, b) = pair
             let key = Data(a.canonicalRef.utf8)
@@ -91,14 +93,21 @@ public struct PinkhaSourceComparisonDifferences: Sendable {
             if !Self.exact(a.text, b.text) {
                 changed.append(a.canonicalRef)
                 keys.insert(key)
+                textChanges[key] = .init(left: a.text, right: b.text)
             }
         }
         self.init(loadedSegmentCount: left.segments.count, changedReferences: changed,
-                  changedKeys: keys, orderedIndices: indices, languageContext: comparisonLanguage)
+                  changedKeys: keys, orderedIndices: indices, textChanges: textChanges,
+                  languageContext: comparisonLanguage)
     }
 
     public func hasDifference(at canonicalReference: String) -> Bool {
         changedKeys.contains(Data(canonicalReference.utf8))
+    }
+
+    /// Cached original text runs exist only after all original comparison admission guards pass.
+    public func textDifferences(at canonicalReference: String) -> PinkhaSourceComparisonTextDifferences? {
+        textChanges[Data(canonicalReference.utf8)]
     }
 
     /// Follows actual loaded segment order and wraps only within this accepted comparison.
@@ -113,13 +122,15 @@ public struct PinkhaSourceComparisonDifferences: Sendable {
     }
 
     private init(loadedSegmentCount: Int, changedReferences: [String],
-                 changedKeys: Set<Data>, orderedIndices: [Data: Int], languageContext: LanguageContext) {
+                 changedKeys: Set<Data>, orderedIndices: [Data: Int],
+                 textChanges: [Data: PinkhaSourceComparisonTextDifferences], languageContext: LanguageContext) {
         unavailableReason = nil
         self.languageContext = languageContext
         self.loadedSegmentCount = loadedSegmentCount
         changedSegmentReferences = changedReferences
         self.changedKeys = changedKeys
         self.orderedIndices = orderedIndices
+        self.textChanges = textChanges
     }
 
     private init(unavailable reason: UnavailableReason) {
@@ -129,6 +140,7 @@ public struct PinkhaSourceComparisonDifferences: Sendable {
         changedSegmentReferences = []
         changedKeys = []
         orderedIndices = [:]
+        textChanges = [:]
     }
 
     private static func exact(_ lhs: String, _ rhs: String) -> Bool {
