@@ -13,6 +13,7 @@ import Intents
 class ShareViewController: UIViewController {
 
     private let sharedContentManager = SharingDI.shared.sharedContentManager()
+    private var importTask: Task<Void, Never>?
     #if DEBUG || RELEASE_NIGHTLY
         private let deepLinkParser = DeepLinkDI.shared.parser(targetType: .debug)
     #elseif RELEASE_ANYTYPE
@@ -35,27 +36,33 @@ class ShareViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        guard let extensionItem = extensionContext?.inputItems.first as? NSExtensionItem else {
-            extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
+        // viewDidAppear may be repeated while the host presents its keyboard.
+        // One invocation owns the entire original share handoff.
+        guard importTask == nil else { return }
+        guard let extensionItems = extensionContext?.inputItems as? [NSExtensionItem],
+              !extensionItems.isEmpty else {
+            extensionContext?.cancelRequest(withError: CocoaError(.fileReadCorruptFile))
             return
         }
-        Task {
-            // Dismiss keyboard fro fix layout in telegram app
-            try await Task.sleep(for: .milliseconds(300))
-            view.endEditing(true)
-            await storeSharedItems(extensionItem: extensionItem)
+        importTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                // Preserve the original Telegram keyboard/layout workaround.
+                try await Task.sleep(for: .milliseconds(300))
+                view.endEditing(true)
+                try await storeSharedItems(extensionItems: extensionItems)
+            } catch {
+                // Do not dismiss an incomplete import as a successful share.
+                extensionContext?.cancelRequest(withError: error)
+            }
         }
     }
-    
-    private func storeSharedItems(extensionItem: NSExtensionItem) async {
-        let safeExtensionItem = SafeSendable(value: extensionItem)
-        let sharedItems = await sharedContentManager.importAndSaveItem(item: safeExtensionItem)
 
-        // Check for share sheet suggestion intent and extract conversation ID
-        if let conversationId = extractConversationIdFromIntent() {
-            try? await sharedContentManager.setSuggestedConversationId(conversationId)
-        }
-
+    private func storeSharedItems(extensionItems: [NSExtensionItem]) async throws {
+        let sharedItems = try await sharedContentManager.importAndSaveItems(
+            items: SafeSendable(value: extensionItems),
+            suggestedConversationId: extractConversationIdFromIntent()
+        )
         if !sharedItems.items.isEmpty {
             openMainApp()
         }

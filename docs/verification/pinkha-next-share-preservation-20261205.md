@@ -1,0 +1,27 @@
+# Original Share pipeline preservation
+
+Owner: PINKHA-NEXT-COMPLETION-PRO / engine-editor; conversation `conv-255b921ab603498188a57fe1ea49dfdb`; task `1221195927519406`.
+
+## Why this changes the original implementation
+
+The existing Share extension advertises up to 100 files, images, movies and URLs, but its controller reads only `inputItems.first`. The original importer loads providers concurrently while SharedFileStorage chooses a free name with a separate existence check; providers with equal filenames can race and the original `try?` silently drops a failed item. Before loading, the original manager removes the prior payload and every entry in app-group `Library/Caches`. An unrelated cache or a previously pending share can therefore be lost even when the new import fails.
+
+The correction keeps the original actor, ordered TaskGroup, NSItemProvider, UIKit image policy, AppGroup, DI, Codable payload and application deep link. All extension items enter one operation. Text-first stable ordering remains. An unsupported or failed provider now fails the operation visibly through the extension context rather than publishing partial success. Publication of the same JSON payload occurs only after all inputs complete and cancellation is checked; prior payload/files remain on failure. The suggested conversation is included in that publication. The original DI reuses one actor per process, and reentrant import/clear calls explicitly refuse while a provider is pending.
+
+File copies allocate a private UUID directory with atomic `mkdir`, preserve the original filename and bytes, and only then become referenced by the published payload. The original UIImage JPEG policy is unchanged and is not represented as byte-exact uploaded-image preservation. Cleanup is confined to the pipeline's `Library/Caches/SharedContent` directories. Legacy file URLs stay readable and are deliberately not deleted along with unrelated cache siblings. No schema, engine, SDK, entitlement, signing or production dependency change is introduced. The existing single-item import entry remains available and now throws failures; the only repository import caller is updated to the multi-item entry.
+
+## Actual validation and limits
+
+Twelve XCTest methods are authored in the original SharedContentManager package, using real NSItemProvider, Foundation filesystem, original actor/importer and UIKit. They cover 32 concurrent same-name copies, 16 real file providers, multiple extension items, Unicode text, previous-payload preservation, late failure, pending-provider cancellation, interleaved actor operations, safe cleanup and DI identity. They have **NOT_RUN** as of this source handoff.
+
+The real Xcode 27.0 / 27A266a iOS Simulator build compiled and linked all 20 original dependency/package targets and the twelve-method test bundle without compiler errors. Inputs remained unchanged. Native R1 job `job_763f4e771a49` then failed before any test: the owned iPhone simulator could not spawn DTServiceHub (`Resource temporarily unavailable`). Exact original log and closed result are retained; final exit 73 at 2026-12-05T21:36:29Z. The first scheme command's argument error 64 is separately retained; the corrected original scheme/resolver query exited 0.
+
+After the actual resource failure, only verified owned xcodebuild PID 3945 received SIGINT and only owned simulator `635AD6A3-A8AE-4A67-9043-881B3ABB1480` was shut down. The fallback used the already authorized strict-host-key GCP-to-Mac SSH route after new direct processes could not spawn. No foreign process, simulator or resource limit was changed. Source, compiled binary inventory, failed log and original xcresult remain available. A supported Xcode build-for-testing continuation may emit an original manifest for reuse; no manifest or native result is fabricated.
+
+Full host Share UI, cross-process handoff races, physical devices, background cache eviction and the complete Pinkha App remain open. The same-process actor gate is not claimed as a cross-process lock. Existing fullApp/SDK/native producer ownership remains unchanged.
+
+## Source and evidence
+
+Base `84f5a81a35d5c22c3143a55ce1a5fdf01b816714`; the exact original before/after hashes and technical hooks are in `docs/validation/20261205-next-share-preservation/original-source-provenance.json`. Only eight product/test paths changed. Original manifests for AnytypeCore, Logger and AppTarget are unchanged; SharedContentManager adds its genuine XCTest target. Resolved original revisions are Pulse `c102aaa266ac69a26d08ee6861da710283988e3b`, swift-log `96a2f8a0fa41e9e09af4585e2724c4e825410b91`, SwiftProtobuf `c6fe6442e6a64250495669325044052e113e990c`.
+
+Raw native evidence: `/Users/m1/builds/pinkha-next-255b921a/share-evidence/`. Private derived products: `/Users/m1/caches/managed/derived/92d52533dab4d13f0c8b617e/Build/Products`. Tests currently qualify compilation only, not runtime or product acceptance.

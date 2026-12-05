@@ -23,6 +23,12 @@ let package = Package(
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ]
+        ),
+        .testTarget(
+            name: "SharedContentManagerTests",
+            dependencies: ["SharedContentManager", "AnytypeCore"],
+            path: "Tests/SharedContentManagerTests",
+            swiftSettings: [.swiftLanguageMode(.v6)]
         )
     ]
 )
