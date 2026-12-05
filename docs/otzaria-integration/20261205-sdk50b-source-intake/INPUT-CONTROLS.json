@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "case": "actual_original_public_source_and_complete_profile",
+      "status": "PASS"
+    },
+    {
+      "case": "reject_altered_original_validator",
+      "error": "Original source validator bytes differ",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "reject_changed_complete_proof_bytes",
+      "error": "Original source contract or complete proof differs",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "reject_aliased_sdk_source",
+      "error": "An original intake input is aliased",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "reject_changed_selected_product_set",
+      "error": "Original application source/profile tuple differs",
+      "status": "PASS_REJECTED"
+    }
+  ],
+  "failed": 0,
+  "nativeBuilds": 0,
+  "nativeEditorAcceptance": false,
+  "passed": 5,
+  "preparerSHA256": "3e213618e42cd7cdc65e3a8b9eac078d11362710d3f1359a86db261d0de9af7e",
+  "scope": "ACTUAL_INPUT_AUTHENTICATION_AND_NEGATIVE_CONTROLS",
+  "status": "PASS"
+}
