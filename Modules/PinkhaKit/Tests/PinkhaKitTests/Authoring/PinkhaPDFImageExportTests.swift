@@ -197,8 +197,29 @@ final class PinkhaPDFImageExportTests: XCTestCase {
             invalid.replaceSubrange(alternativeKey, with: Data(repeating: 32, count: alternativeKey.count - 1) + Data([40]))
             XCTAssertThrowsError(try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(invalid, expectedFigureCount: 1))
             XCTAssertThrowsError(try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(original, expectedFigureCount: 2))
+            // A zero-offset slot is admissible only when nobody references it.
+            // Keep a real trailer /Info reference while poisoning that slot.
+            let referencedHole = try zeroReferencedInfoOffset(original)
+            try PinkhaPDFExport.validateGeneratedStructure(referencedHole)
+            XCTAssertThrowsError(try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(referencedHole, expectedFigureCount: 1))
         }
         #endif
+    }
+
+
+    private func zeroReferencedInfoOffset(_ original: Data) throws -> Data {
+        let info = try XCTUnwrap(original.range(of: Data("/Info ".utf8), options: .backwards))
+        let digits = original[info.upperBound...].prefix { $0 >= 48 && $0 <= 57 }
+        let number = try XCTUnwrap(Int(String(decoding: digits, as: UTF8.self)))
+        let header = try XCTUnwrap(original.range(of: Data("xref\n0 ".utf8), options: .backwards))
+        let headerEnd = try XCTUnwrap(original[header.upperBound...].firstIndex(of: 10))
+        let start = headerEnd + 1 + number * 20
+        XCTAssertLessThan(start + 20, original.count)
+        XCTAssertEqual(original[(start + 10)..<(start + 20)], Data(" 00000 n \n".utf8))
+        XCTAssertNotEqual(original[start..<(start + 10)], Data("0000000000".utf8))
+        var malformed = original
+        malformed.replaceSubrange(start..<(start + 10), with: Data("0000000000".utf8))
+        return malformed
     }
 
     private func snapshot(_ blocks: [PinkhaAuthoringBlock]) -> PinkhaDocumentExportSnapshot {

@@ -154,6 +154,7 @@ enum PinkhaPDFLegacyStructure {
         var ids = Set<Int>()
         var invalid = false
         var depth = 0
+        var outerAllowsText = false
         let maximumID: Int
         let content: CGPDFContentStreamRef
         init(maximumID: Int, content: CGPDFContentStreamRef) { self.maximumID = maximumID; self.content = content }
@@ -169,20 +170,36 @@ enum PinkhaPDFLegacyStructure {
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
             var properties: CGPDFDictionaryRef?; var tag: UnsafePointer<CChar>?
-            var identifier = CGPDFInteger(-1)
-            guard witness.depth == 0, CGPDFScannerPopDictionary(scanner, &properties), let properties,
-                  CGPDFScannerPopName(scanner, &tag), let tag,
-                  ["P", "Span", "Figure"].contains(String(cString: tag)),
-                  CGPDFDictionaryGetInteger(properties, "MCID", &identifier),
-                  identifier >= 0, identifier < witness.maximumID,
-                  witness.ids.insert(Int(identifier)).inserted else { witness.invalid = true; return }
-            witness.depth = 1
+            guard CGPDFScannerPopDictionary(scanner, &properties), let properties,
+                  CGPDFScannerPopName(scanner, &tag), let tag else { witness.invalid = true; return }
+            let name = String(cString: tag)
+            if witness.depth == 0 {
+                var identifier = CGPDFInteger(-1)
+                guard ["P", "Span", "Figure"].contains(name),
+                      CGPDFDictionaryGetInteger(properties, "MCID", &identifier),
+                      identifier >= 0, identifier < witness.maximumID,
+                      witness.ids.insert(Int(identifier)).inserted else { witness.invalid = true; return }
+                witness.depth = 1
+                witness.outerAllowsText = name != "Figure"
+            } else {
+                // CoreText emits one local replacement Span for composed
+                // glyph clusters (for example e + combining acute). It belongs
+                // to the enclosing real MCID, never to a second structure node.
+                // Admit only that exact dictionary and one nested level.
+                var actual: CGPDFStringRef?
+                guard witness.depth == 1, witness.outerAllowsText, name == "Span",
+                      CGPDFDictionaryGetCount(properties) == 1,
+                      CGPDFDictionaryGetString(properties, "ActualText", &actual),
+                      actual != nil else { witness.invalid = true; return }
+                witness.depth = 2
+            }
         }
         CGPDFOperatorTableSetCallback(operators, "EMC") { _, info in
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
-            if witness.depth != 1 { witness.invalid = true }
-            witness.depth = 0
+            guard witness.depth > 0, witness.depth <= 2 else { witness.invalid = true; return }
+            witness.depth -= 1
+            if witness.depth == 0 { witness.outerAllowsText = false }
         }
         CGPDFOperatorTableSetCallback(operators, "BMC") { _, info in
             guard let info else { return }
@@ -192,7 +209,7 @@ enum PinkhaPDFLegacyStructure {
             guard let info else { return }
             let witness = Unmanaged<ContentWitness>.fromOpaque(info).takeUnretainedValue()
             var name: UnsafePointer<CChar>?
-            guard CGPDFScannerPopName(scanner, &name), let name,
+            guard witness.depth != 2, CGPDFScannerPopName(scanner, &name), let name,
                   let object = CGPDFContentStreamGetResource(witness.content, "XObject", name) else { witness.invalid = true; return }
             var stream: CGPDFStreamRef?
             guard CGPDFObjectGetValue(object, .stream, &stream), let stream else { witness.invalid = true; return }

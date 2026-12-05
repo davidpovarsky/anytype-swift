@@ -19,3 +19,7 @@ Two new test-fixture errors are corrected with the original negative intent pres
 ## Native R2
 
 Two methods passed: atomic tall-image pagination and direct native Figure metadata/pixel/negative controls. Two methods failed at the new modern canonicalizer's stricter assumption that every xref slot is populated. The retained original Hebrew fixtures prove one unreferenced reserved zero-offset slot in each (aligned id7, table-note id14). The successor keeps the all-reference resolution gate, parses populated objects, and marks only proven unreferenced holes as free entries in its incremental xref. R3 will rerun the two affected methods; no other component success is inferred.
+
+## Native R3 and accepted image scope
+
+The two affected methods pass at fb95177930 (0 failures); all 220 original-package inputs remained unchanged. Together with the two unaffected R2 passes, these scoped component checks cover native PNG/JPEG pixels, upright orientation, right RTL indentation, exact Figure identity, no invented selectable filename text, atomic tall-image pagination, neighboring table content and both reciprocal original note links on modern and legacy paths. They do not establish full-App capture, RGB attributes, mixed copy, iPhone/iPad, Word or TestFlight acceptance. A further negative fixture now keeps a real /Info reference while setting its xref slot to zero: it must remain rejected.
