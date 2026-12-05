@@ -133,6 +133,17 @@ public enum PinkhaDOCXExport {
         let snapshot: PinkhaDocumentExportSnapshot
         let footnotes: PinkhaFootnoteProjection
         let blocksByID: [String: PinkhaAuthoringBlock]
+        let referencesByBlock: [String: [PinkhaFootnoteProjection.Entry]]
+
+        init(snapshot: PinkhaDocumentExportSnapshot, footnotes: PinkhaFootnoteProjection,
+             blocksByID: [String: PinkhaAuthoringBlock]) {
+            self.snapshot = snapshot
+            self.footnotes = footnotes
+            self.blocksByID = blocksByID
+            // Keep original projection order within each exact lookup group.
+            referencesByBlock = Dictionary(grouping: footnotes.entries, by: \.referenceBlockID)
+        }
+
         struct ImageResource {
             let image: PinkhaAuthoringImage
             let relationshipID: String
@@ -328,7 +339,9 @@ public enum PinkhaDOCXExport {
             if let image = block.image {
                 content += try imageDrawing(image, blockID: block.id, indentation: indentation)
             }
-            let references = isFootnote ? [] : footnotes.entries.filter { $0.referenceBlockID == block.id }
+            let references = isFootnote ? [] : referencesByBlock[block.id] ?? []
+            // Boundary lookup preserves the same order as the former filter.
+            let referencesByOffset = Dictionary(grouping: references, by: \.referenceUTF16Offset)
             let nativeText = block.text.text as NSString
             var boundaries = Set([0, nativeText.length])
             var starts: [Int: [Int]] = [:]
@@ -379,7 +392,7 @@ public enum PinkhaDOCXExport {
                     rendered = "<w:hyperlink r:id=\"\(id)\">\(rendered)</w:hyperlink>"
                 }
                 content += rendered
-                for note in references where note.referenceUTF16Offset == end {
+                for note in referencesByOffset[end] ?? [] {
                     let color: String
                     if hasTextColors {
                         guard let captured = referenceColorProperties[note.number] else {
