@@ -1064,7 +1064,7 @@ public enum PinkhaPDFExport {
             let attributes = runs.map { CTRunGetAttributes($0) as NSDictionary }
             let colors = attributes.compactMap { values -> CGColor? in
                 guard let value = values[colorKey],
-                      CFGetTypeID(value as CFTypeRef) == CGColorGetTypeID() else { return nil }
+                      CFGetTypeID(value as CFTypeRef) == CGColor.typeID else { return nil }
                 return (value as! CGColor)
             }
             guard colors.count == runs.count, let first = colors.first,

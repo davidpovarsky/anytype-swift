@@ -1,0 +1,21 @@
+# Original PDF color run isolation experiment
+
+Current parent8786296b7a15f4eef48d978878107959e4faf2eb compiled with the full original PinkhaKit, Kitfc4 and actual native ZIP adapter/app ZIP02b6 on Mac1 Xcode27.0/Swift6.4. Native4 ended22:34:40UTC:2 PASS/2 FAIL, exact prior63 cross-format plus6 note-label RGB assertions. All237 inputs stable and dependencies clean. Log SHA17a3e0d096dbc378a6727f523bbebb30612026ef1ef9be191425d1afb70c85c1. Both colorless signatures49f591/4ba9 and original cross-format RGBAe210/text5404 remained byte-identical. This is preserved failure, not color qualification.
+
+This isolated experiment retains complete visual CTRun order and every shaped glyph position. It calls the supported native CTRunDraw with separate graphics state only on a line whose original runs have distinct foreground values. It never reorders glyphs, creates replacement text, reshapes fragments, or changes ActualText. The installed original CTRun.h explicitly says run drawing omits line-dependent underline decoration, so every underlined line retains the complete original CTLineDraw path. Single-foreground lines and folios also retain CTLineDraw.
+
+This differs from the preserved old probe that sorted both glyphs and runs. It is a diagnostic product candidate, not an accepted renderer. Original3 PDF tests0688f207 and strict cross-format e9afb27e remain byte-for-byte unchanged; all69 currently failing assertions must pass. Full raster/text/structure/annotation signatures and a native4x whole-page raster of the cross-format PDF must also remain identical to parent. No assertion relaxation is allowed.
+
+Source status: NOT_RUN until its distinct native receipt is recorded. All original R1 actual inputs/dependencies are frozen before the source change. Original app/device/palette, full mixed-copy and release gates remain separate.
+
+R2 actual compile stopped22:40:45UTC before XCTest: Swift6.4 rejects conditional
+downcast to the CoreFoundation typeCGColor. All237 inputs stayed stable; raw log
+ddbb76b057494289652eced5db704e3064ebb1877caded834d98c297c7cc58c1 is retained. The
+successor uses the public CFTypeID check before a forced CF cast and preserves the
+original CTLine path if any run has no explicit CGColor. Original tests unchanged.
+
+R3 actual compile stopped22:46:46UTC before XCTest because the Swift importer
+exposes the C color-type function as CGColor.typeID. This one-token spelling
+correction is recorded in the successor.237 inputs stable; raw log
+05be17cbeb346411da5c9034e09ec37f577011b4be39a7d040ad0270c9ae41bd retained.
+The current source remains an experiment until all original native gates pass.
