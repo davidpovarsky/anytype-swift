@@ -1,7 +1,18 @@
 import SwiftUI
 import PinkhaKit
 
-private struct PinkhaRevisionPreview: Identifiable { let id: String }
+private struct PinkhaRevisionPreview: Identifiable {
+    // Presentation identity keeps a different block in the same revision from
+    // reusing the previous editor's State. Native revision IDs stay unchanged.
+    let id = UUID()
+    let revisionID: String
+    let blockID: String?
+
+    init(revisionID: String, blockID: String? = nil) {
+        self.revisionID = revisionID
+        self.blockID = blockID
+    }
+}
 
 struct PinkhaRevisionHistoryView: View {
     @State private var model: PinkhaNativeRevisionController
@@ -39,7 +50,7 @@ struct PinkhaRevisionHistoryView: View {
                     ForEach(model.editions) { edition in
                         HStack {
                             Button {
-                                previewRevision = PinkhaRevisionPreview(id: edition.nativeRevisionID)
+                                previewRevision = PinkhaRevisionPreview(revisionID: edition.nativeRevisionID)
                             } label: {
                                 VStack(alignment: .leading) {
                                     Text(edition.name)
@@ -63,15 +74,32 @@ struct PinkhaRevisionHistoryView: View {
                     .accessibilityIdentifier("pinkha.history.compare")
                     comparisonStatus
                     if let changes = comparison.changes(for: comparisonPair) {
+                        let displayedPair = comparisonPair
                         ForEach(changes) { change in
                             VStack(alignment: .leading, spacing: 8) {
                                 if let before = change.before {
                                     Label(title("לפני", "Before"), systemImage: "minus.circle").font(.caption)
                                     Text(before).textSelection(.enabled)
+                                    Button(title("פתיחת הבלוק במהדורת לפני", "Open block in before revision"),
+                                           systemImage: "doc.text.magnifyingglass") {
+                                        previewComparedBlock(change.id, side: .before, displayedPair: displayedPair)
+                                    }
+                                    .font(.caption)
+                                    .buttonStyle(.borderless)
+                                    .disabled(model.busy)
+                                    .accessibilityIdentifier("pinkha.history.change.before.\(change.id)")
                                 }
                                 if let after = change.after {
                                     Label(title("אחרי", "After"), systemImage: "plus.circle").font(.caption)
                                     Text(after).textSelection(.enabled)
+                                    Button(title("פתיחת הבלוק במהדורת אחרי", "Open block in after revision"),
+                                           systemImage: "doc.text.magnifyingglass") {
+                                        previewComparedBlock(change.id, side: .after, displayedPair: displayedPair)
+                                    }
+                                    .font(.caption)
+                                    .buttonStyle(.borderless)
+                                    .disabled(model.busy)
+                                    .accessibilityIdentifier("pinkha.history.change.after.\(change.id)")
                                 }
                                 if change.moved { Label(title("המיקום השתנה", "Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
                             }
@@ -82,7 +110,7 @@ struct PinkhaRevisionHistoryView: View {
                 Section(title("היסטוריה מקורית", "Native history")) {
                     ForEach(model.versions, id: \.byteID) { revision in
                         HStack {
-                            Button { previewRevision = PinkhaRevisionPreview(id: revision.id) } label: {
+                            Button { previewRevision = PinkhaRevisionPreview(revisionID: revision.id) } label: {
                                 Text(revision.date, format: .dateTime.year().month().day().hour().minute())
                             }
                             .disabled(restoration.isRestoring)
@@ -136,7 +164,9 @@ struct PinkhaRevisionHistoryView: View {
             .sheet(item: $previewRevision) { revision in
                 NavigationStack {
                     EditorPageCoordinatorView(data: EditorPageObject(objectId: model.objectID, spaceId: model.spaceID,
-                        mode: .version(revision.id), usecase: .embedded), showHeader: true)
+                        mode: .version(revision.revisionID), blockId: revision.blockID,
+                        usecase: .embedded), showHeader: true)
+                    .id(revision.id)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button(title("סגור", "Close")) { previewRevision = nil }
@@ -161,6 +191,14 @@ struct PinkhaRevisionHistoryView: View {
                 previous = model.versions.dropFirst().first?.id ?? ""
             } catch { message = errorMessage(error) }
         }
+    }
+
+    private func previewComparedBlock(_ blockID: String, side: PinkhaRevisionChangeReview.Side,
+                                      displayedPair: PinkhaRevisionComparisonPresentation.Pair) {
+        guard !model.busy, !restoration.isRestoring, displayedPair == comparisonPair,
+              let target = PinkhaRevisionChangeReview.target(blockID: blockID, side: side,
+                  selected: comparisonPair, in: comparison) else { return }
+        previewRevision = PinkhaRevisionPreview(revisionID: target.revisionID, blockID: target.blockID)
     }
 
     private func restoreConfirmationText(_ plan: PinkhaRevisionRestorePresentation.PlanIdentity) -> String {
@@ -214,7 +252,7 @@ struct PinkhaRevisionHistoryView: View {
                     if let recovery = model.recoveryRevisionID,
                        recovery.utf8.elementsEqual(plan.currentID.utf8) {
                         Button(title("צפה במהדורה שלפני הפעולה", "View the revision before this action")) {
-                            previewRevision = PinkhaRevisionPreview(id: recovery)
+                            previewRevision = PinkhaRevisionPreview(revisionID: recovery)
                         }
                         .accessibilityIdentifier("pinkha.history.restore.previous")
                     }
