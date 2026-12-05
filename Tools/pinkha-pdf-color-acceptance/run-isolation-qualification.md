@@ -30,3 +30,9 @@ The successor compares explicit original foreground objects with CFEqual and
 permits native default/terminator runs to omit a foreground, without changing
 any run object or its color. Underlined lines still retain CTLineDraw. Changed
 native stream emission must be observed in addition to all original gates.
+
+
+## Whole native run source-order candidate
+R5 a77e0b81 executed all4 unchanged native methods:2PASS/2FAIL with the same69 RGB failures,237 stable inputs, exact clean Kitfc4/ZIP02b6. Its7 decoded page streams are byte-identical to original R1; state-save optimization can produce identical streams, so this is not evidence that the helper was bypassed. Native Swift/CoreText inspection confirms real CTForegroundColor keys, black/blue native color objects and an uncolored newline in the note. R5 source and native test bundle are frozen.
+
+This new source candidate changes only the ordering of complete existing CTRun objects on multicolor nonunderlined lines. It never sorts individual glyphs, changes positions/fonts, reshapes text or inserts replacement glyphs. Original ActualText, native line decoration fallback, all original fixtures and assertions remain unchanged. This differs from the original historical probe that also sorted glyphs inside each run. Status before actual execution:NOT_RUN; no color qualification or intake.
