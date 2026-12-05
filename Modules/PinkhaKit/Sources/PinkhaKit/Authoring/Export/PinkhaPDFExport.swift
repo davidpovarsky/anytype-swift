@@ -985,7 +985,7 @@ public enum PinkhaPDFExport {
                 let line: TaggedLineRenderer = { line, actual in
                     let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
                     guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
-                    CTLineDraw(line, context)
+                    Self.drawNativeColorRuns(line, in: context)
                     context.endMarkedContentSequence()
                     guard element.addMarkedContentItem(content) == 0,
                           document.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
@@ -1010,7 +1010,7 @@ public enum PinkhaPDFExport {
                         return { line, actual in
                             let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
                             guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }
-                            CTLineDraw(line, context)
+                            Self.drawNativeColorRuns(line, in: context)
                             context.endMarkedContentSequence()
                             guard element.addMarkedContentItem(content) == 0,
                                   cell.addChild(element) == 0 else { throw PinkhaDocumentExportError.exportFailed }
@@ -1039,7 +1039,7 @@ public enum PinkhaPDFExport {
             let line: TaggedLineRenderer = { line, actual in
                 let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
                 CGPDFContextBeginTag(context, .span, properties as CFDictionary)
-                CTLineDraw(line, context)
+                Self.drawNativeColorRuns(line, in: context)
                 CGPDFContextEndTag(context)
             }
             return TaggedRenderers(line: line, emptyRow: { row in
@@ -1053,6 +1053,34 @@ public enum PinkhaPDFExport {
                 Self.paintImage(image, in: context)
                 CGPDFContextEndTag(context)
             })
+        }
+
+        /// Keep native visual run/glyph order and the existing shaped positions.
+        /// Isolate colored run graphics state without introducing replacement text.
+        /// CoreText draws underline decorations only through CTLineDraw, so an
+        /// underlined line retains that original complete native path.
+        private static func drawNativeColorRuns(_ line: CTLine, in context: CGContext) {
+            let runs = CTLineGetGlyphRuns(line) as! [CTRun]
+            let attributes = runs.map { CTRunGetAttributes($0) as NSDictionary }
+            let colors = attributes.compactMap { $0[colorKey] as? CGColor }
+            guard let first = colors.first, colors.contains(where: { $0 != first }),
+                  !attributes.contains(where: {
+                      (($0[NSAttributedString.Key.underlineStyle] as? NSNumber)?.intValue ?? 0) != 0
+                  }) else {
+                CTLineDraw(line, context)
+                return
+            }
+            let origin = context.textPosition
+            let matrix = context.textMatrix
+            for run in runs {
+                context.saveGState()
+                context.textMatrix = matrix
+                context.textPosition = origin
+                CTRunDraw(run, context, CFRange(location: 0, length: 0))
+                context.restoreGState()
+            }
+            context.textMatrix = matrix
+            context.textPosition = origin
         }
 
         private static func paintImage(_ image: ImageDrawing, in context: CGContext) {
