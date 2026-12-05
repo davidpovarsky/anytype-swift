@@ -14,6 +14,12 @@ Seventeen XCTest methods are authored in the complete original package. Five add
 
 Exact two consumer path ownership checks: all 95 existing GCP worktrees clean; current Mac2 original file hashes match the base. Hooks are one acknowledgement argument each; original saveObjects and all other view-model behavior are unchanged. Provenance is recorded in cross-process-source-provenance.json. Full App/extension UI, separate-live-process behavior, simulator/runtime execution and physical-device gates remain open.
 
+## Successor Apple build-for-testing
+
+Source ca5c6a4983afdf51f7172c6353518c1c6369c6ab completed genuine Xcode build-for-testing R3 at 2026-12-05T22:05:06Z, exit 0, in 8.37 seconds. The full original package graph and 17-method XCTest bundle compiled and linked; all 75 input hashes remained unchanged. No simulator was booted. Both narrow original App hooks passed grammar parsing only. Raw log SHA256: 9b836f8784e52d75b8a1d405418f83bceca44346de91efa0ef152665a4b0b96d. The exact produced cohort is archived with a complete hash inventory; the earlier R1 failure and R2 cohort are retained separately.
+
+The original -showdestinations query advertises an arm64 Mac Catalyst destination but also emits its generic empty-supported-platforms warning. That is eligibility only. A genuine original Catalyst execution is queued, with unchanged source, assertions and manifests, after actual host owners finish and resource admission succeeds. All 17 runtime tests, full extension/App and iPhone/iPad acceptance remain NOT_RUN.
+
 ## Historical first source handoff and native build evidence
 
 Owner: PINKHA-NEXT-COMPLETION-PRO / engine-editor; conversation `conv-255b921ab603498188a57fe1ea49dfdb`; task `1221195927519406`.
@@ -47,3 +53,7 @@ Raw native evidence: `/Users/m1/builds/pinkha-next-255b921a/share-evidence/`. Pr
 Xcode build-for-testing R2 completed successfully at 2026-12-05T21:40:56Z in 4.6 seconds using the same source and original cache after native R1 was terminal. All 72 source/lock inputs were unchanged; no simulator was booted by this build action. Apple emitted its original format-2 xctestrun for the one SharedContentManagerTests target and the 64-file cohort. This is a real test build, not execution of the twelve tests.
 
 Manifest SHA256 `c41089b0c47545d37a13d806b83a38b6272aa957eca8abee6e8e430549dcf9c7`. The complete original cohort archive is 16,698,322 bytes, SHA256 `cfa731a6835a8cc0f5d7a5e48391db039d743a52e4e369fad0e59a10d3c7e74b`; all member hashes are retained. Mac2 inspection found the exact absolute MainThreadChecker runtime path in that manifest absent. No SDK alias, manifest edit or disabled checker was used. A genuine Mac2 Xcode-generated cohort is authorized, but its fresh host load admission at 21:46:20 UTC failed (load 629.27/356.46/215.23 and bounded process query timeout) before any Share job or device was started there. Source/evidence work continued while existing owners retained their jobs.
+
+## Catalyst R4 actual failure and diagnosis
+
+The unchanged original package executed all 17 tests on actual Mac Catalyst. R4 ended at 2026-12-05T22:36:13.171412+00:00 with exit65:11 passed,6 failed,8 failed assertions including2 unexpected errors;75 inputs were unchanged. Full original raw log, closed xcresult, source receipt and produced cohort are retained. Four failure cases compare /var and /private/var aliases of the same fixture directory; two delayed registered NSString provider flows report parseFailure. The successor canonicalizes the temporary root only at fixture creation, retaining every content/staging/ownership assertion. A separate original-package native observation records actual callback types/errors/bytes before any provider product fix. This operational probe is not product acceptance. No17-test PASS is claimed.

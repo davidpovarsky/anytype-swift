@@ -74,11 +74,22 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleText(itemProvider: NSItemProvider) async throws -> SharedContentItem {
+        // Request one exact advertised representation. The original provider
+        // must not be invoked again merely to decode its returned bytes.
+        let readableTypes = Set(NSString.readableTypeIdentifiersForItemProvider)
+        let identifier = itemProvider.registeredTypeIdentifiers.first {
+            readableTypes.contains($0) && UTType($0)?.conforms(to: typeText) == true
+        } ?? typeText.identifier
         let item = try await SharedItemProviderLoader.loadItem(
-            from: itemProvider.sendable(), forTypeIdentifier: typeText.identifier
+            from: itemProvider.sendable(), forTypeIdentifier: identifier
         ).value
         try Task.checkCancellation()
-        guard let text = item as? NSString else { throw ShareExtensionError.parseFailure }
+        if let text = item as? NSString { return .text(text as String) }
+        guard let data = item as? Data else { throw ShareExtensionError.parseFailure }
+        // Foundation's original reader interprets the advertised encoding.
+        // No UTF-8 assumption, replacement decoding, or second provider load.
+        let text = try NSString.object(withItemProviderData: data, typeIdentifier: identifier)
+        try Task.checkCancellation()
         return .text(text as String)
     }
 
