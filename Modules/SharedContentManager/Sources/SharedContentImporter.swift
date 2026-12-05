@@ -74,17 +74,28 @@ final class SharedContentImporter: SharedContentImporterProtocol {
     }
 
     private func handleText(itemProvider: NSItemProvider) async throws -> SharedContentItem {
-        // Modern registered text representations are Data through loadItem.
-        // Let Apple's typed reader honor UTF-8/UTF-16 and preserve exact text.
-        let item: Any?
+        let text: String
         if itemProvider.canLoadObject(ofClass: NSString.self) {
-            item = try await itemProvider.loadObject(ofClass: NSString.self)
+            // Use the original typed callback API. Foundation owns decoding of
+            // registered UTF-8/UTF-16 data; loadObject returns a real Progress.
+            text = try await withCheckedThrowingContinuation { continuation in
+                _ = itemProvider.loadObject(ofClass: NSString.self) { object, error in
+                    if let error {
+                        continuation.resume(throwing: error)
+                    } else if let string = object as? NSString {
+                        continuation.resume(returning: string as String)
+                    } else {
+                        continuation.resume(throwing: ShareExtensionError.parseFailure)
+                    }
+                }
+            }
         } else {
-            item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
+            let item = try await itemProvider.loadItem(forTypeIdentifier: typeText.identifier)
+            guard let string = item as? NSString else { throw ShareExtensionError.parseFailure }
+            text = string as String
         }
         try Task.checkCancellation()
-        guard let text = item as? NSString else { throw ShareExtensionError.parseFailure }
-        return .text(text as String)
+        return .text(text)
     }
 
     private func handleURL(itemProvider: NSItemProvider) async throws -> SharedContentItem {
