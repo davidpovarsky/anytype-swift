@@ -1,0 +1,117 @@
+{
+  "source": "544ed71b9d2278a1f4d17c3ef65067d3a79f2e21",
+  "testExit": 1,
+  "resolveExit": 0,
+  "startedMethods": [
+    "testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve",
+    "testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference"
+  ],
+  "passedMethods": [],
+  "failedMethods": [
+    "testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve",
+    "testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference"
+  ],
+  "nativeCaseSummaries": [
+    [
+      "2",
+      "72",
+      "0"
+    ],
+    [
+      "2",
+      "72",
+      "0"
+    ],
+    [
+      "2",
+      "72",
+      "0"
+    ]
+  ],
+  "ownedClosureVerified": true,
+  "inputsStable": true,
+  "dependencyStable": true,
+  "inputCount": 284,
+  "dependencyCount": 417,
+  "binary": {
+    "executableMembers": [
+      "Contents/MacOS/PinkhaKitTests"
+    ],
+    "manifestSHA256": "aaedba0e2db39495374ab3da59b5c29bb7baf18e9d71fb9022f7f7300413974a",
+    "members": 38,
+    "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+    "regularFiles": 38,
+    "sealed": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline-r1/sealed-native-products/PinkhaKitTests.xctest"
+  },
+  "finished": "2026-12-06T18:44:16.048915+00:00",
+  "fixtureSHA256": "4d3b330447bf99ef9469a59079b9c08d1d191ad90ea0d3a678d9a333d9fb0569",
+  "writerSHA256": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+  "phaseObservations": [
+    {
+      "phase": "resolve",
+      "pid": 42538,
+      "startUTC": "2026-12-06T18:43:01.031125+00:00",
+      "endUTC": "2026-12-06T18:43:02.194072+00:00",
+      "exit": 0,
+      "closure": {
+        "group": "ESRCH",
+        "pid": "ESRCH"
+      },
+      "observedOwnedGroupResidentBytesPeak": 25477120,
+      "kernelMaximumRSSNativeUnits": 73121792,
+      "userCPUSeconds": 0.611757,
+      "systemCPUSeconds": 0.258399
+    },
+    {
+      "phase": "native-test",
+      "pid": 42593,
+      "startUTC": "2026-12-06T18:43:02.382322+00:00",
+      "endUTC": "2026-12-06T18:44:15.795744+00:00",
+      "exit": 1,
+      "closure": {
+        "group": "ESRCH",
+        "pid": "ESRCH"
+      },
+      "observedOwnedGroupResidentBytesPeak": 403603456,
+      "kernelMaximumRSSNativeUnits": 545030144,
+      "userCPUSeconds": 67.329481,
+      "systemCPUSeconds": 5.007542
+    }
+  ],
+  "at": "2026-12-06T18:47:32.182672+00:00",
+  "resultSHA256": "50af718dbcbf6dde537654437b088a3b3d372e47790713b247faad8c9be4204e",
+  "nativeLogSHA256": "931423a1032969909bb9b12aa8435168801600944e6624729b6d73fdc9def577",
+  "failureLines": 72,
+  "failuresByFixtureLine": {
+    "176": 64,
+    "219": 8
+  },
+  "markers": [
+    "PDF_NOTE_RESERVATION mode=early-and-late-ltr-modern prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=early-and-late-ltr-legacy prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=early-and-late-rtl-modern prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=early-and-late-rtl-legacy prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=late-only-ltr-modern prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=late-only-ltr-legacy prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=late-only-rtl-modern prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3",
+    "PDF_NOTE_RESERVATION mode=late-only-rtl-legacy prefix=24 firstPagePrefix=16 latePage=1 notePage=1 pages=3"
+  ],
+  "firstFailures": [
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAQ must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAR must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAS must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAT must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAU must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAV must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAW must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAX must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:219: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqualWithAccuracy failed: (\"373.6655\") is not equal to (\"73.815\") +/- (\"0.05\") - Early note uses only its actual original reserve",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:219: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqualWithAccuracy failed: (\"373.6655\") is not equal to (\"73.815\") +/- (\"0.05\") - Early note original complete line",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAQ must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAR must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAS must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAT must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAU must not be deferred by an excluded later note",
+    "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift:176: error: -[PinkhaKitTests.PinkhaPDFFootnoteReservationTests testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\") - Reclaimable original prefix PrefixAV must not be deferred by an excluded later note"
+  ]
+}

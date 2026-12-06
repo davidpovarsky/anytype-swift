@@ -1,0 +1,28 @@
+{
+  "schema": "pinkha-original-pdf-footnote-reservation-candidate-design/1",
+  "baseline": "b45819a7f70da78d7b73de5fa38908007ad5c4b6",
+  "qualifiedRoot": "b584894397e60a66a74584e4515e0137c0472bc5",
+  "writerPreimage": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+  "helperFrozen": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+  "fixtureFrozen": "4d3b330447bf99ef9469a59079b9c08d1d191ad90ea0d3a678d9a333d9fb0569",
+  "steps": [
+    "Retain the original full-height discovery, initial reserved body, zero-body table/image fallback and pending-note path.",
+    "If a later reference disappeared, identify the earliest such original source offset and stop before its whole paragraph plus preceding keep-with-next headings.",
+    "Reserve only the notes whose source references survived the first reserved frame, then make exactly one larger original page ending at that source boundary.",
+    "Adopt only strict source progress, exact original start, no boundary crossing and identical original reference-index sequence; otherwise keep the original plan."
+  ],
+  "termination": "No reserve/recompute loop; at most one extra makePage per eligible body page.",
+  "limits": [
+    "No change when the excluded reference's own paragraph has already started or the preceding keep group crosses the visible end.",
+    "No adoption with equal or reduced source progress; original heading/group planning retains authority.",
+    "No text/attribute/glyph/ActualText/CMap/font/CoreText work-limit/helper mutation.",
+    "All original source/copy804/color69 gates remain unchanged and open."
+  ],
+  "native": "NOT_RUN",
+  "compiler": "NOT_RUN",
+  "baselineHypothesis": "SOURCE_DERIVED_NOT_REPRODUCED",
+  "testPlan": "Frozen two original full-document methods remain identical between baseline and candidate. Additional original boundary controls, if needed, require review before their native allocation.",
+  "writerCandidateSHA256": "fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79",
+  "inverseRestoresOriginalWriter": true,
+  "fixtureCandidateSHA256": "4d3b330447bf99ef9469a59079b9c08d1d191ad90ea0d3a678d9a333d9fb0569"
+}

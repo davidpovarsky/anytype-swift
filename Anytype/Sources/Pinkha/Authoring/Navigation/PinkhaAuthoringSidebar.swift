@@ -11,6 +11,15 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var error: String?
     @Published private(set) var nativeChapters: [String: Bool] = [:]
     @Published private(set) var headingMoveReview: HeadingMoveReview?
+    @Published private(set) var headingParagraphReview: HeadingParagraphReview?
+
+    @MainActor
+    struct HeadingParagraphReview {
+        let title: String
+        let request: PinkhaNativeHeadingParagraphInsertion.Request
+        let context: PinkhaNativeBlockNavigation.Context
+        var id: UUID { request.id }
+    }
 
     @MainActor
     struct HeadingMoveReview {
@@ -48,6 +57,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var headingTraversal: PinkhaNativeBlockTraversal?
     private var headingMoveGeneration = UUID()
     private var headingMoveOperationEpoch = UUID()
+    private var headingParagraphOperationEpoch = UUID()
     private var orderedBlockIDs: [String] = []
     private var taskBlockIDs: Set<String> = []
     private var attachmentBlockIDs: Set<String> = []
@@ -227,6 +237,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     func setHeadingStyle(_ snapshot: PinkhaNativeHeadingStyle.Snapshot, level: Int,
                          in context: PinkhaNativeBlockNavigation.Context) {
+        cancelHeadingParagraphReview()
         do {
             guard observing, isCurrent(), document.isOpened else {
                 throw PinkhaNativeHeadingStyle.Failure.unavailable
@@ -266,6 +277,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     /// Called ONLY by an explicit menu Button action. The resulting immutable
     /// selected-heading review is displayed inside the existing Sidebar.
     func prepareHeadingMove(for row: PinkhaDocumentOutline.Row) {
+        cancelHeadingParagraphReview()
         cancelHeadingMoveReview()
         do {
             guard canPrepareHeadingMove(for: row), let makeSearchContext else {
@@ -333,6 +345,77 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             // Original native publication supplies order; admission is not ACK.
         } catch {
             guard observing, isCurrent(), headingMoveOperationEpoch == operationEpoch else { return }
+            rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    /// Explicit menu action only. Row/body evaluation never serializes a path
+    /// or creates a captured command. The review keeps its original Context.
+    func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row) {
+        cancelHeadingParagraphReview()
+        cancelHeadingMoveReview()
+        do {
+            guard canPrepareHeadingMove(for: row), let makeSearchContext else {
+                throw PinkhaNativeHeadingParagraphInsertion.Failure.unavailable
+            }
+            let context = try makeSearchContext()
+            guard context.document === document else { throw PinkhaNativeHeadingParagraphInsertion.Failure.changed }
+            _ = try context.validate()
+            let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer)
+            let snapshot = try PinkhaNativeHeadingParagraphInsertion.snapshot(spaceID: document.spaceId,
+                objectID: document.objectId, generation: headingMoveGeneration, path: traversal.path(to: row.id))
+            guard snapshot.blockID.utf8.elementsEqual(row.id.utf8),
+                  snapshot.value.headingLevel == row.heading.level,
+                  let heading = snapshot.path.last, case .text(let text) = heading.content else {
+                throw PinkhaNativeHeadingParagraphInsertion.Failure.changed
+            }
+            let request = try PinkhaNativeHeadingParagraphInsertion.prepare(snapshot, in: context)
+            headingParagraphReview = HeadingParagraphReview(title: text.text, request: request, context: context)
+            error = nil
+        } catch {
+            guard observing, isCurrent() else { return }
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func cancelHeadingParagraphReview(reviewID: UUID? = nil) {
+        if let reviewID {
+            guard headingParagraphReview?.id == reviewID else { return }
+        }
+        headingParagraphOperationEpoch = UUID()
+        headingParagraphReview?.request.retire()
+        if headingParagraphReview != nil { headingParagraphReview = nil }
+        // Only presentation/feedback authority is retired. An already captured
+        // original task keeps its native lifetime, uncertainty and ACK owner.
+    }
+
+    func insertHeadingParagraph(reviewID: UUID) {
+        guard let review = headingParagraphReview, review.id == reviewID else { return }
+        let context = review.context
+        let operationEpoch = UUID()
+        headingParagraphOperationEpoch = operationEpoch
+        do {
+            guard observing, isCurrent(), document.isOpened else {
+                throw PinkhaNativeHeadingParagraphInsertion.Failure.unavailable
+            }
+            guard context.document === document else { throw PinkhaNativeHeadingParagraphInsertion.Failure.changed }
+            _ = try context.validate()
+            headingParagraphReview = nil
+            try review.request.perform(generation: headingMoveGeneration) { [weak self] failure in
+                guard let self, self.observing, self.isCurrent(),
+                      self.headingParagraphOperationEpoch == operationEpoch,
+                      context.document === self.document,
+                      (try? context.validate()) != nil else { return }
+                self.rebuild()
+                self.error = PinkhaAuthoringMessages.message(for: failure)
+            }
+            // The original publication supplies the added row. No success,
+            // new native ID, focus position or optimistic content is inferred.
+        } catch {
+            review.request.retire()
+            guard observing, isCurrent(), headingParagraphOperationEpoch == operationEpoch else { return }
             rebuild()
             self.error = PinkhaAuthoringMessages.message(for: error)
         }
@@ -548,6 +631,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         cancelDocumentSearch(clearQuery: true)
         observing = false
         cancelHeadingMoveReview()
+        cancelHeadingParagraphReview()
         headingMoveGeneration = UUID()
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
@@ -563,6 +647,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         guard observing, isCurrent(), document.isOpened else { return }
         headingMoveGeneration = UUID()
         cancelHeadingMoveReview()
+        cancelHeadingParagraphReview()
         cancelSourceLocations()
         cancelDocumentSearch()
         let blocks: [BlockInformation]
@@ -739,17 +824,20 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         .accessibilityIdentifier("pinkha.authoring.sidebar")
         .onChange(of: model.state.page) { _, page in
             keyboardFocusedID = nil
-            if page != .document { model.cancelDocumentSearch(); model.cancelHeadingMoveReview() }
+            if page != .document {
+                model.cancelDocumentSearch(); model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview()
+            }
         }
         .onChange(of: model.state.documentFacet) { _, facet in
             keyboardFocusedID = nil
             if facet != .search { model.cancelDocumentSearch() }
-            if facet != .outline { model.cancelHeadingMoveReview() }
+            if facet != .outline { model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview() }
         }
         .onDisappear {
             keyboardFocusedID = nil
             model.cancelDocumentSearch()
             model.cancelHeadingMoveReview()
+            model.cancelHeadingParagraphReview()
         }
     }
 
@@ -766,6 +854,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             if model.state.documentFacet == .outline, let review = model.headingMoveReview {
                 headingMoveControls(review)
             }
+            if model.state.documentFacet == .outline, let review = model.headingParagraphReview {
+                headingParagraphControls(review)
+            }
 
             switch model.state.documentFacet {
             case .outline: outline
@@ -778,6 +869,39 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
     }
 
+
+    private func headingParagraphControls(_ review: PinkhaAuthoringSidebarModel.HeadingParagraphReview) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(text("הוספת פסקה אחרי כותרת", "Add paragraph after heading")).font(.headline)
+                Spacer()
+                Button { model.cancelHeadingParagraphReview(reviewID: review.id) } label: {
+                    Image(systemName: "xmark").frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(text("ביטול ההוספה", "Cancel insertion"))
+                .accessibilityIdentifier("pinkha.authoring.heading.paragraph.cancel")
+            }
+            Text(review.title.isEmpty ? Loc.untitled : review.title)
+                .font(.subheadline)
+                .multilineTextAlignment(.leading)
+            Text(text("תתווסף פסקה ריקה אחרי הכותרת והבלוקים המקוננים שלה.",
+                      "An empty paragraph will be added after the heading and its nested blocks."))
+                .font(.caption)
+                .foregroundStyle(Color.Text.secondary)
+            Button {
+                model.insertHeadingParagraph(reviewID: review.id)
+            } label: {
+                Label(text("הוספת פסקה", "Add paragraph"), systemImage: "text.badge.plus")
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("pinkha.authoring.heading.paragraph.confirm")
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("pinkha.authoring.heading.paragraph.review")
+    }
 
     private func headingMoveControls(_ review: PinkhaAuthoringSidebarModel.HeadingMoveReview) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1369,6 +1493,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                             systemImage: "arrow.up.arrow.down")
                                     }
                                     .accessibilityIdentifier("pinkha.authoring.heading.move.\(row.id)")
+                                    Button {
+                                        model.prepareHeadingParagraph(for: row)
+                                    } label: {
+                                        Label(text("הוספת פסקה אחרי הכותרת…", "Add paragraph after heading…"),
+                                            systemImage: "text.badge.plus")
+                                    }
+                                    .accessibilityIdentifier("pinkha.authoring.heading.paragraph.\(row.id)")
                                 }
                                 if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
                                     Button {
@@ -1396,6 +1527,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .onAppear { restoreOutlineScroll(in: proxy) }
                 .onChange(of: model.outlineQuery) { _, _ in
                     model.cancelHeadingMoveReview()
+                    model.cancelHeadingParagraphReview()
                     keyboardFocusedID = nil
                     restoreOutlineScroll(in: proxy)
                 }

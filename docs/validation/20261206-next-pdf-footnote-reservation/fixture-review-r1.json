@@ -1,0 +1,23 @@
+{
+  "schema": "pinkha-original-pdf-note-reservation-fixture-review/1",
+  "baseline": "40a779cea0fdba2f23523df66c3feaa09c1e3f23",
+  "currentQualifiedRoot": "b584894397e60a66a74584e4515e0137c0472bc5",
+  "fixtureBeforeSHA256": "6486455cc0c5fa16bea483cc46cc08e219de8cf4d8c60dd9ecc6ac74470e8de2",
+  "changes": [
+    "Retain the original exact UTF8 paragraph multiset and independently assert each body/note sequence in actual tagged traversal order.",
+    "Assert every same-page observed body/note line rectangle pair is non-overlapping; retain raw rectangles and result."
+  ],
+  "withdrawnPeerPremise": {
+    "claim": "PinkhaAuthoringBlock initializer needs try",
+    "actual": "Original initializer does not throw; appendBody passes already materialized SemanticText. Existing try in other calls covers nested SemanticText construction. No token change.",
+    "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+    "sha256": "65d02f47a757ae8da13fa20f9d4a20a74267be412789dc428ed249489787dc7b"
+  },
+  "writerSHA256": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+  "helperSHA256": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+  "native": "NOT_RUN",
+  "compiler": "NOT_RUN",
+  "allOriginalAssertionsRetained": true,
+  "fixtureAfterSHA256": "4d3b330447bf99ef9469a59079b9c08d1d191ad90ea0d3a678d9a333d9fb0569",
+  "mergedHead": "7b6c4dcffbf93477c1d543554eb9f01609a4fae4"
+}
