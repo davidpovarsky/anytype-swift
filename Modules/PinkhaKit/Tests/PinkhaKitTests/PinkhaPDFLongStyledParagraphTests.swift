@@ -458,6 +458,21 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         return (Data(bytes: try XCTUnwrap(context.data), count: width * height * 4), width, height)
     }
 
+    private func measuredInk(_ data: Data, width: Int, height: Int) throws -> (pixels: Int, bounds: [Int]?) {
+        guard width > 0, height > 0, width <= 2048, height <= 2048,
+              data.count == width * height * 4 else { throw PinkhaDocumentExportError.exportFailed }
+        var count = 0, left = width, right = -1, firstRow = height, lastRow = -1
+        for offset in stride(from: 0, to: data.count, by: 4) {
+            if data[offset] != 255 || data[offset + 1] != 255 ||
+               data[offset + 2] != 255 || data[offset + 3] != 255 {
+                let x = (offset / 4) % width, row = (offset / 4) / width
+                count += 1; left = min(left, x); right = max(right, x)
+                firstRow = min(firstRow, row); lastRow = max(lastRow, row)
+            }
+        }
+        return (count, count == 0 ? nil : [left, firstRow, right - left + 1, lastRow - firstRow + 1])
+    }
+
     private func differingPixels(_ first: Data, _ second: Data) -> Int {
         guard first.count == second.count, first.count % 4 == 0 else {
             XCTFail("Mismatched original raster dimensions")
@@ -546,6 +561,12 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                     let actual = try paint(longPage, region: region)
                     let original = try paint(controlPage, region: region)
                     XCTAssertEqual(actual.width, original.width); XCTAssertEqual(actual.height, original.height)
+                    let originalInk = try measuredInk(original.data, width: original.width, height: original.height)
+                    XCTAssertGreaterThan(originalInk.pixels, 0, "Every genuine original page control contains visible native ink")
+                    let inkBounds = try XCTUnwrap(originalInk.bounds)
+                    XCTAssertGreaterThan(inkBounds[0], 0); XCTAssertGreaterThan(inkBounds[1], 0)
+                    XCTAssertLessThan(inkBounds[0] + inkBounds[2], original.width)
+                    XCTAssertLessThan(inkBounds[1] + inkBounds[3], original.height)
                     let changed = differingPixels(actual.data, original.data)
                     XCTAssertEqual(changed, 0, "Exact original glyph/underline/strike pixels, table=\(table), \(mode), page=\(pageIndex)")
                     XCTAssertTrue(actual.data == original.data, "All original RGBA bytes; no threshold or normalization")
@@ -557,6 +578,8 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                         "originalRange": originalRange, "controlSourceRange": [contentRange.location, contentRange.length],
                         "onlyExtraControlTerminator": !final, "crop": lsRect(region), "scale": 2,
                         "width": actual.width, "height": actual.height, "changedPixels": changed,
+                        "originalControlInkPixels": originalInk.pixels,
+                        "originalControlInkBoundsInMemoryPixels": inkBounds,
                         "actualSHA256": lsSHA(actual.data), "originalControlSHA256": lsSHA(original.data)])
                 }
             }
@@ -576,6 +599,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         let translationY: CGFloat = 841.89 - 60 - (table ? 6 : 0) - height
         let lines = try XCTUnwrap(page["lines"] as? [[String: Any]])
         var low = CGFloat.greatestFiniteMagnitude, high = -CGFloat.greatestFiniteMagnitude
+        var lowX = x, highX = x + width
         for line in lines {
             let origin = try XCTUnwrap(line["origin"] as? [Double])
             guard origin.count == 2, origin.allSatisfy(\.isFinite) else { throw PinkhaDocumentExportError.exportFailed }
@@ -583,8 +607,15 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             low = min(low, baseline - CGFloat(try XCTUnwrap(line["descent"] as? Double)))
             high = max(high, baseline + CGFloat(try XCTUnwrap(line["ascent"] as? Double)))
             let glyph = try XCTUnwrap(line["glyphBounds"] as? [String: Any])
-            if let y = glyph["y"] as? Double, let h = glyph["height"] as? Double {
+            if let y = glyph["y"] as? Double, let h = glyph["height"] as? Double,
+               let glyphX = glyph["x"] as? Double, let glyphWidth = glyph["width"] as? Double {
+                guard [y, h, glyphX, glyphWidth].allSatisfy(\.isFinite) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
                 low = min(low, baseline + CGFloat(y)); high = max(high, baseline + CGFloat(y + h))
+                let nativeOriginX = x + CGFloat(origin[0])
+                lowX = min(lowX, nativeOriginX + CGFloat(glyphX))
+                highX = max(highX, nativeOriginX + CGFloat(glyphX + glyphWidth))
             }
             for run in try XCTUnwrap(line["runs"] as? [[String: Any]]) {
                 if let underline = run["underlineStyle"] as? NSNumber, underline.intValue != 0 {
@@ -599,7 +630,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         }
         guard low.isFinite, high.isFinite, low < high else { throw PinkhaDocumentExportError.exportFailed }
         // Fixed1pt raster edge margin declared before any candidate output.
-        let left = floor(x - 1), right = ceil(x + width + 1)
+        let left = floor(lowX - 1), right = ceil(highX + 1)
         let bottom = floor(low - 1), top = ceil(high + 1)
         let box = CGRect(x: left, y: bottom, width: right - left, height: top - bottom)
         XCTAssertTrue(CGRect(x: 0, y: 0, width: 595.28, height: 841.89).contains(box))
