@@ -154,7 +154,11 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(isPresented: $showsComparison) {
                 PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
                                           openSource: model.openSource, canInsert: { model.canEdit() && !model.isSaving },
-                                          insertExcerpt: { try await model.insertComparisonExcerpt($0) })
+                                          insertExcerpt: { try await model.insertComparisonExcerpt($0) },
+                                          passageScope: { model.comparisonPassageScope() },
+                                          makePassage: { try model.makeComparisonPassageRequest(source: $0,
+                                              document: $1, segment: $2, context: $3) },
+                                          insertPassage: { try await model.insertComparisonPassage($0) })
             }
             .sheet(item: $model.pendingSourceCapture, onDismiss: {
                 model.sourceDropCaptureDidDismiss(sourceDropDismissalID)
