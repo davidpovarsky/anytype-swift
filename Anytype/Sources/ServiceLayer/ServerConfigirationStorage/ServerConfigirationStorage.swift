@@ -25,7 +25,7 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
         case missingConfiguration
     }
     
-    private let serverConfig = UserDefaultStorage<NetworkServerConfig>(key: "serverConfig", defaultValue: .anytype)
+    private let serverConfig: UserDefaultStorage<NetworkServerConfig>
     
     private enum Constants {
         static let configStorageFolder = "Servers"
@@ -36,16 +36,27 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
     private let storageFailure: ServerError?
     private let installedConfigurationsSubject = CurrentValueSubject<Void, Never>(())
     
-    init() {
-        let legacy = URL.documentsDirectory.resolvingSymlinksInPath()
-            .appendingPathComponent(Constants.configStorageFolder)
-        self.storagePath = URL.applicationSupportDirectory.resolvingSymlinksInPath()
-            .appendingPathComponent("Pinkha/Network", isDirectory: true)
-            .appendingPathComponent(Constants.configStorageFolder, isDirectory: true)
+    convenience init() {
+        self.init(
+            legacyPath: URL.documentsDirectory.resolvingSymlinksInPath()
+                .appendingPathComponent(Constants.configStorageFolder),
+            storagePath: URL.applicationSupportDirectory.resolvingSymlinksInPath()
+                .appendingPathComponent("Pinkha/Network", isDirectory: true)
+                .appendingPathComponent(Constants.configStorageFolder, isDirectory: true),
+            serverConfig: UserDefaultStorage<NetworkServerConfig>(key: "serverConfig", defaultValue: .anytype)
+        )
+    }
+
+    // The production initializer retains its original paths and preference key.
+    // Explicit inputs allow the real storage operations to be tested in an
+    // isolated directory with a unique preference key.
+    init(legacyPath: URL, storagePath: URL, serverConfig: UserDefaultStorage<NetworkServerConfig>) {
+        self.storagePath = storagePath
+        self.serverConfig = serverConfig
         do {
-            _ = try PinkhaPrivateDirectoryMigration.prepare(legacy: legacy, destination: storagePath)
+            _ = try PinkhaPrivateDirectoryMigration.prepare(legacy: legacyPath, destination: storagePath)
+            try Self.validateServerFile(in: storagePath, selection: serverConfig)
             self.storageFailure = nil
-            validateServerFile()
         } catch {
             // Preserve the selected custom network and all original files.
             // A custom-network login reports the failure; it must never silently
@@ -68,20 +79,27 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
             guard filePath.startAccessingSecurityScopedResource() else { throw ServerError.accessError }
             defer { filePath.stopAccessingSecurityScopedResource() }
             
-            try? FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
-            let destination = storagePath.appendingPathComponent(filePath.lastPathComponent)
-            try? FileManager.default.removeItem(at: destination)
-            try FileManager.default.copyItem(at: filePath, to: destination)
-            if setupAsCurrent {
-                setupCurrentConfiguration(config: .file(filePath.lastPathComponent))
-            }
-            installedConfigurationsSubject.send(())
+            try installAuthorizedConfiguration(from: filePath, setupAsCurrent: setupAsCurrent)
         } catch {
             anytypeAssertionFailure("Add configuration error", info: ["error": error.localizedDescription])
             throw error
         }
     }
     
+    // Called only after the public import method has acquired security scope.
+    // This phase does not acquire or bypass document-provider authorization.
+    func installAuthorizedConfiguration(from filePath: URL, setupAsCurrent: Bool) throws {
+        if let storageFailure { throw storageFailure }
+        try? FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+        let destination = storagePath.appendingPathComponent(filePath.lastPathComponent)
+        try? FileManager.default.removeItem(at: destination)
+        try FileManager.default.copyItem(at: filePath, to: destination)
+        if setupAsCurrent {
+            setupCurrentConfiguration(config: .file(filePath.lastPathComponent))
+        }
+        installedConfigurationsSubject.send(())
+    }
+
     func addConfiguration(fileBase64Content: String, setupAsCurrent: Bool) throws {
         do {
             if let storageFailure { throw storageFailure }
@@ -143,10 +161,14 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
         return items.map(\.lastPathComponent)
     }
     
-    private func validateServerFile() {
-        let configs = configurations()
-        if !configs.contains(serverConfig.value) {
-            self.serverConfig.value = .anytype
+    static func validateServerFile(in storagePath: URL,
+                                   selection: UserDefaultStorage<NetworkServerConfig>) throws {
+        let items = (try? FileManager.default.contentsOfDirectory(at: storagePath,
+                                                                 includingPropertiesForKeys: nil)) ?? []
+        let configs: [NetworkServerConfig] = [.anytype, .localOnly]
+            + items.map { .file($0.lastPathComponent) }
+        if !configs.contains(selection.value) {
+            selection.value = .anytype
         }
     }
 }

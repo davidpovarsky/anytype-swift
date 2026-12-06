@@ -1,16 +1,6 @@
 import Foundation
 import ProtobufMessages
 
-enum NetworkServerConfig: Codable, Equatable {
-    case anytype
-    case localOnly
-    case file(_ name: String)
-    
-    var isLocalOnly: Bool {
-        self == .localOnly
-    }
-}
-
 extension NetworkServerConfig {
     var middlewareNetworkMode:  Anytype_Rpc.Account.NetworkMode {
         switch self {
