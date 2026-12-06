@@ -10,6 +10,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var activeHeadingID: String?
     @Published private(set) var error: String?
     @Published private(set) var nativeChapters: [String: Bool] = [:]
+    @Published private(set) var headingStyles: [String: PinkhaNativeHeadingStyle.Snapshot] = [:]
     @Published private(set) var tasks: [PinkhaNativeSidebarItems.TaskItem] = []
     @Published private(set) var attachments: [PinkhaNativeSidebarItems.AttachmentItem] = []
     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
@@ -191,6 +192,48 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             && document.isOpened && document.mode.isHandling
             && document.details?.isDeleted != true
             && !document.isLocked && document.permissions.canEditBlocks
+    }
+
+    /// Original native snapshots are values; reading this menu never captures
+    /// a command, creates a Task or changes a document.
+    func headingStyleOptions(for row: PinkhaDocumentOutline.Row)
+        -> (snapshot: PinkhaNativeHeadingStyle.Snapshot, levels: [Int], context: PinkhaNativeBlockNavigation.Context)? {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              let snapshot = headingStyles[row.id],
+              snapshot.blockID.utf8.elementsEqual(row.id.utf8),
+              snapshot.level == row.heading.level else { return nil }
+        do {
+            let context = try makeSearchContext()
+            guard context.document === document else { return nil }
+            let levels = try PinkhaNativeHeadingStyle.availableLevels(for: snapshot, in: context)
+            return levels.isEmpty ? nil : (snapshot, levels, context)
+        } catch { return nil }
+    }
+
+    func setHeadingStyle(_ snapshot: PinkhaNativeHeadingStyle.Snapshot, level: Int,
+                         in context: PinkhaNativeBlockNavigation.Context) {
+        do {
+            guard observing, isCurrent(), document.isOpened else {
+                throw PinkhaNativeHeadingStyle.Failure.unavailable
+            }
+            // This is the Context retained by the displayed menu. A later
+            // replacement owner/window must not silently admit the old action.
+            guard context.document === document else { throw PinkhaNativeHeadingStyle.Failure.changed }
+            _ = try context.validate()
+            try PinkhaNativeHeadingStyle.perform(expected: snapshot, level: level, in: context) { [weak self] failure in
+                guard let self, self.observing, self.isCurrent(),
+                      context.document === self.document,
+                      (try? context.validate()) != nil else { return }
+                self.rebuild()
+                self.error = PinkhaAuthoringMessages.message(for: failure)
+            }
+            // Successful admission is not saved state. Only the existing
+            // original sync subscription refreshes the displayed heading.
+        } catch {
+            guard observing, isCurrent() else { return }
+            rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
     }
 
     func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool) {
@@ -406,7 +449,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         rows = []; activeHeadingID = nil; outline = nil
         outlineQuery = ""; filteredOutlineScrollAnchorID = nil
         rebuildOutlineFilter()
-        nativeChapters = [:]; tasks = []; attachments = []; links = []
+        nativeChapters = [:]; headingStyles = [:]; tasks = []; attachments = []; links = []
         taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
         orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
         error = PinkhaAuthoringStrings.text("המסמך או החלון השתנו", "The document or window changed")
@@ -417,11 +460,13 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         cancelSourceLocations()
         cancelDocumentSearch()
         let blocks: [BlockInformation]
+        let traversal: PinkhaNativeBlockTraversal
         do {
-            blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
-                container: document.infoContainer).orderedBlocks
+            traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer)
+            blocks = traversal.orderedBlocks
         } catch {
-            rows = []; nativeChapters = [:]; tasks = []; attachments = []; links = []
+            rows = []; nativeChapters = [:]; headingStyles = [:]; tasks = []; attachments = []; links = []
             taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
             outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
             rebuildOutlineFilter()
@@ -456,6 +501,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             return .init(id: block.id, title: text.text.isEmpty ? Loc.untitled : text.text, level: level)
         }
+        var currentHeadingStyles: [String: PinkhaNativeHeadingStyle.Snapshot] = [:]
+        for heading in headings {
+            guard let path = try? traversal.path(to: heading.id),
+                  let snapshot = try? PinkhaNativeHeadingStyle.snapshot(spaceID: document.spaceId,
+                    objectID: document.objectId, path: path) else { continue }
+            currentHeadingStyles[heading.id] = snapshot
+        }
+        if headingStyles != currentHeadingStyles { headingStyles = currentHeadingStyles }
         let headingIDs = Set(headings.map(\.id))
         let chapters = Dictionary(uniqueKeysWithValues: blocks.compactMap { block -> (String, Bool)? in
             guard headingIDs.contains(block.id), block.content.isToggle, !block.childrenIds.isEmpty else { return nil }
@@ -1144,6 +1197,23 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                             .padding(.trailing, 12)
                             .background(model.activeHeadingID == row.id ? Color.primary.opacity(0.06) : Color.clear)
                             .contextMenu {
+                                if let options = model.headingStyleOptions(for: row) {
+                                    Menu {
+                                        ForEach(options.levels, id: \.self) { level in
+                                            Button {
+                                                model.setHeadingStyle(options.snapshot, level: level, in: options.context)
+                                            } label: {
+                                                Label(text("כותרת \(level)", "Heading \(level)"),
+                                                    systemImage: options.snapshot.level == level ? "checkmark" : "textformat.size")
+                                            }
+                                            .disabled(options.snapshot.level == level)
+                                            .accessibilityIdentifier("pinkha.authoring.heading.level.\(level).\(row.id)")
+                                        }
+                                    } label: {
+                                        Label(text("רמת כותרת", "Heading level"), systemImage: "textformat.size")
+                                    }
+                                    .accessibilityIdentifier("pinkha.authoring.heading.level.\(row.id)")
+                                }
                                 if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
                                     Button {
                                         model.setNativeChapter(row.id, expanded: !expanded)
