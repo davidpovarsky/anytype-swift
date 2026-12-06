@@ -1,0 +1,21 @@
+{
+  "baseline_source": "8bad720e3414f62379604388f67d0f373aab4ce3",
+  "native_status": "NOT_RUN",
+  "fixes": [
+    "Read authorized source before touching existing file; self-reimport succeeds without deletion",
+    "Use original Foundation atomic file writing for both existing install paths",
+    "Only successful directory enumeration can establish a missing selected file; I/O error preserves selection"
+  ],
+  "unchanged": [
+    "Original schema/key/network modes and confirmed-missing fallback",
+    "Original migration and protobuf/analytics extensions",
+    "All thirteen baseline fixtures and security-scope guard",
+    "Original selection/publication after success; no event on failure"
+  ],
+  "file": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+  "sha256": "f20036f22a0732fe59b31e166ca411fc64c13f48f7ea3336bd56bf0b744a88e6",
+  "limits": [
+    "Full App/document-picker/security-scope/UI/device NOT_RUN",
+    "No power-loss/crash durability or cross-process transaction claim"
+  ]
+}
