@@ -712,7 +712,7 @@ private func lfFontRecord(_ font: CTFont) -> [String: Any] {
 private func lfOriginalFontFactoryRecords() -> [[String: Any]] {
     let styles: [PinkhaAuthoringInlineStyle] = [[], [.bold], [.italic], [.bold, .italic]]
     return styles.map { style in
-        let font = lfOriginalFont(size: 12, styles: style)
+        let font = lfOriginalFont(size: 9.5, styles: style)
         return ["sourceStyleBits": style.rawValue, "font": lfFontRecord(font)]
     }
 }
