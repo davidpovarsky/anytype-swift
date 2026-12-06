@@ -519,7 +519,8 @@ public enum PinkhaPDFExport {
                         admitted = false; stop.pointee = true; return
                     }
                     if bodyStyles {
-                        for key: NSAttributedString.Key in [.underlineStyle, .strikethroughStyle] {
+                        let decorationKeys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
+                        for key in decorationKeys {
                             if let value = values[key] as AnyObject? {
                                 guard CFGetTypeID(value) == CFNumberGetTypeID() else {
                                     admitted = false; stop.pointee = true; return
