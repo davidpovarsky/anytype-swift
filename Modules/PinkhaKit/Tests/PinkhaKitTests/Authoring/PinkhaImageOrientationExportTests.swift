@@ -48,7 +48,7 @@ final class PinkhaImageOrientationExportTests: XCTestCase {
         var observations: [[String: Any]] = []
         for type in ["public.png", "public.jpeg"] {
             for value in 1...8 {
-                let data = try fixture(type: type, orientation: value)
+                let data = try fixture(type: type, orientation: value, declaredSRGB: true)
                 let image: PinkhaAuthoringImage
                 do { image = try capture(data, type: type, orientation: value) }
                 catch { XCTFail("Valid orientation \(value) is unavailable to original PDF: \(error)"); continue }
@@ -306,14 +306,22 @@ final class PinkhaImageOrientationExportTests: XCTestCase {
         try .init(nativeObjectID: "native-image-object", fileName: name(type, orientation), data: data)
     }
 
-    private func fixture(type: String, orientation: Int, width: Int = 96, height: Int = 48) throws -> Data {
+    private func fixture(type: String, orientation: Int, width: Int = 96, height: Int = 48,
+                         declaredSRGB: Bool = false) throws -> Data {
         let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
             bytesPerRow: width * 4, space: space,
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue))
         for (index, color) in colors.enumerated() {
-            context.setFillColor(CGColor(red: CGFloat(color[0]) / 255, green: CGFloat(color[1]) / 255,
-                                         blue: CGFloat(color[2]) / 255, alpha: 1))
+            // CGColor(red:...) is Generic RGB. Keep the original control
+            // fixture byte-exact, while the exact-RGB corner gate declares
+            // the same sRGB space as its bitmap and measured output.
+            let paint = declaredSRGB
+                ? CGColor(srgbRed: CGFloat(color[0]) / 255, green: CGFloat(color[1]) / 255,
+                          blue: CGFloat(color[2]) / 255, alpha: 1)
+                : CGColor(red: CGFloat(color[0]) / 255, green: CGFloat(color[1]) / 255,
+                          blue: CGFloat(color[2]) / 255, alpha: 1)
+            context.setFillColor(paint)
             let x = index % 2 == 0 ? 0 : width / 2
             let y = index < 2 ? 0 : height / 2
             context.fill(CGRect(x: x, y: y, width: width / 2, height: height / 2))
@@ -332,7 +340,8 @@ final class PinkhaImageOrientationExportTests: XCTestCase {
         XCTAssertEqual((properties[kCGImagePropertyOrientation as String] as? NSNumber)?.intValue, orientation,
                        "The fixture must be an actual natively encoded orientation, not a simulated payload.")
         XCTAssertEqual(CGImageSourceGetCount(native), 1)
-        try save(data, "inputs/\(type)-\(orientation)-\(width)x\(height)." + (type == "public.png" ? "png" : "jpg"))
+        let inputDirectory = declaredSRGB ? "inputs/declared-srgb/" : "inputs/"
+        try save(data, inputDirectory + "\(type)-\(orientation)-\(width)x\(height)." + (type == "public.png" ? "png" : "jpg"))
         return data
     }
 
