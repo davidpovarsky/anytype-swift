@@ -36,7 +36,7 @@ EXPECTED_REMOTE = {
 }
 DESTINATION = "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E"
 SCHEME = "OriginalSpaceRecencyComponent"
-OWN_DISK, OWN_MEMORY = 2560*MIB, 2*GIB
+OWN_DISK, OWN_MEMORY = 1024*MIB, 2*GIB
 
 a = argparse.ArgumentParser()
 a.add_argument("--source", required=True)
