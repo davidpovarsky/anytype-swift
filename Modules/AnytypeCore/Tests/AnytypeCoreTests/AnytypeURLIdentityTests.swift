@@ -182,4 +182,22 @@ final class AnytypeURLIdentityTests: XCTestCase {
         XCTAssertEqual(URLComponents(url: restored.url, resolvingAgainstBaseURL: false)?.percentEncodedPath,
                        "/books/%2E%2E/chapter")
     }
+
+    func testOpaqueAndCustomSchemesKeepTheirOriginalEncodedData() throws {
+        let inputs = [
+            "mailto:author%2Bnotes@example.com?subject=Chapter%26note%3D1",
+            "urn:example:Chapter%3AOne%2Fleaf?source=A%26B"
+        ]
+        for input in inputs {
+            let original = try XCTUnwrap(URL(string: input))
+            let displayed = AnytypeURL(url: original)
+            let fromString = try XCTUnwrap(AnytypeURL(string: input))
+            let restored = try XCTUnwrap(AnytypeURL(string: displayed.absoluteString))
+
+            XCTAssertEqual(displayed.absoluteString, input)
+            XCTAssertEqual(fromString.url, original)
+            XCTAssertEqual(restored.url, original)
+            XCTAssertNil(URLComponents(url: restored.url, resolvingAgainstBaseURL: false)?.host)
+        }
+    }
 }

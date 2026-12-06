@@ -41,7 +41,7 @@ public struct AnytypeURL: Hashable, Sendable {
         let parts: [(Range<String.Index>?, String)] = [
             (components.rangeOfUser, "%:/?#[]@"),
             (components.rangeOfPassword, "%:/?#[]@"),
-            (components.rangeOfPath, "%:/?#."),
+            (components.rangeOfPath, "%:/?#.+"),
             (components.rangeOfQuery, "%&=+/?#"),
             (components.rangeOfFragment, "%#")
         ]
