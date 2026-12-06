@@ -43,7 +43,9 @@ final class AnytypeURLIdentityTests: XCTestCase {
 
     func testMixedHebrewUnicodeRemainsReadableWithoutChangingQueryIdentity() throws {
         let input = "https://example.com/בְּרֵאשִׁית%2Fא?מקור=שבת%26עמוד%3Dב📖&lang=עברית#הערה%23א"
-        let original = try XCTUnwrap(URL(string: input))
+        // Use an explicit encoded URL so the native fixture does not encode the
+        // existing percent escapes again while accepting raw Unicode.
+        let original = try XCTUnwrap(URL(string: "https://example.com/%D7%91%D6%B0%D6%BC%D7%A8%D6%B5%D7%90%D7%A9%D6%B4%D7%81%D7%99%D7%AA%2F%D7%90?%D7%9E%D7%A7%D7%95%D7%A8=%D7%A9%D7%91%D7%AA%26%D7%A2%D7%9E%D7%95%D7%93%3D%D7%91%F0%9F%93%96&lang=%D7%A2%D7%91%D7%A8%D7%99%D7%AA#%D7%94%D7%A2%D7%A8%D7%94%23%D7%90"))
         let displayed = AnytypeURL(url: original)
         let restored = try XCTUnwrap(AnytypeURL(string: displayed.absoluteString))
         let components = try XCTUnwrap(URLComponents(url: restored.url, resolvingAgainstBaseURL: false))
@@ -153,5 +155,31 @@ final class AnytypeURLIdentityTests: XCTestCase {
         XCTAssertFalse(displayed.absoluteString.contains("\r"))
         XCTAssertFalse(displayed.absoluteString.contains("\t"))
         XCTAssertEqual(restored.url, original)
+    }
+
+    func testEncodedPlusRemainsDistinctFromLiteralFormQueryPlus() throws {
+        let input = "https://example.com/path?literal=a+b&escaped=a%2Bb"
+        let original = try XCTUnwrap(URL(string: input))
+        let displayed = AnytypeURL(url: original)
+        let fromString = try XCTUnwrap(AnytypeURL(string: input))
+        let restored = try XCTUnwrap(AnytypeURL(string: displayed.absoluteString))
+
+        XCTAssertEqual(displayed.absoluteString, input)
+        XCTAssertEqual(fromString.url, original)
+        XCTAssertEqual(restored.url, original)
+        XCTAssertEqual(URLComponents(url: restored.url, resolvingAgainstBaseURL: false)?.percentEncodedQuery,
+                       "literal=a+b&escaped=a%2Bb")
+    }
+
+    func testEscapedDotsDoNotBecomeTraversalSegmentsInAnEditedLink() throws {
+        let input = "https://example.com/books/%2E%2E/chapter?key=%252F"
+        let original = try XCTUnwrap(URL(string: input))
+        let displayed = AnytypeURL(url: original)
+        let restored = try XCTUnwrap(AnytypeURL(string: displayed.absoluteString))
+
+        XCTAssertEqual(displayed.absoluteString, input)
+        XCTAssertEqual(restored.url, original)
+        XCTAssertEqual(URLComponents(url: restored.url, resolvingAgainstBaseURL: false)?.percentEncodedPath,
+                       "/books/%2E%2E/chapter")
     }
 }
