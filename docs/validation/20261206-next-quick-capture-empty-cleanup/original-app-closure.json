@@ -1,0 +1,120 @@
+{
+  "source_base": "72671ff6ba5a520a71e7edd32016c0fafd939192",
+  "status": "NOT_SOURCE_CLOSED_FOR_SERVICE_RUNTIME",
+  "original_quick_files": [
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift"
+  ],
+  "original_module_dependencies": [
+    "Foundation",
+    "Services",
+    "AnytypeCore",
+    "ProtobufMessages",
+    "SwiftProtobuf",
+    "Factory",
+    "Combine",
+    "AsyncTools",
+    "Loc"
+  ],
+  "app_injected_dependencies": [
+    {
+      "key": "quickCaptureDraftStorage",
+      "protocol": "QuickCaptureDraftStorageProtocol",
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+      "factory": "QuickCaptureDraftStorage().singleton"
+    },
+    {
+      "key": "participantsStorage",
+      "protocol": "ParticipantsStorageProtocol",
+      "path": "Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+      "protocol_line": 324,
+      "whole_file_lines": 499,
+      "sha256": "7fc5fc32d5dd7f21d6133f72511ccc133dea9dbe6bdabcbc9a5e435deffa8da1",
+      "dependencies": [
+        "AccountManagerProtocol/AccountManager",
+        "EditorDocumentWriteCapture and original participant permission/lifecycle authority",
+        "SubscriptionStorageProviderProtocol",
+        "SubscriptionStorageProtocol",
+        "AcountParticipantSubscriptionBuilder"
+      ],
+      "boundary": "Protocol is embedded in the original held producer; no extracted copy was made."
+    },
+    {
+      "key": "objectTypeProvider",
+      "protocol": "ObjectTypeProviderProtocol",
+      "path": "Anytype/Sources/ServiceLayer/Object/TypeProvider/ObjectTypeProviderProtocol.swift",
+      "dependencies": [
+        "AnalyticsDefaultObjectTypeChangeRoute",
+        "AnalyticsObjectType",
+        "ObjectType.analyticsType"
+      ]
+    },
+    {
+      "key": "activeSpaceManager",
+      "protocol": "ActiveSpaceManagerProtocol",
+      "path": "Anytype/Sources/ServiceLayer/ActiveSpaceManager/ActiveSpaceManager.swift",
+      "protocol_line": 7,
+      "whole_file_lines": 461,
+      "sha256": "23e3cf522b51c89a8b8c76c741ba687a115951861d7a0f44f932df9620b38e16",
+      "dependencies": [
+        "OriginalActiveSpaceSelection/Attempt",
+        "EditorDocumentWriteCapture and original SpaceView permission/lifetime authority",
+        "spaceViewsStorage",
+        "workspaceService",
+        "accountManager",
+        "objectTypeProvider",
+        "propertyDetailsStorage",
+        "widgetsObjectsStorage",
+        "spaceRecencyStorage"
+      ],
+      "boundary": "Protocol is embedded in the original held producer; no extracted copy was made."
+    }
+  ],
+  "sealed_services_injected_dependencies": [
+    "searchMiddleService",
+    "crossSpaceSearchMiddleService",
+    "objectLifecycleService",
+    "objectActionsService",
+    "blockService",
+    "pasteboardMiddleService"
+  ],
+  "original_app_support": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "lines": 551,
+      "sha256": "62d07a9d2040365fc03a127e63c5f84f3a67b2128ce1a89848578e2308bff1a5",
+      "role": "Container keys for all four App dependencies instantiate the full original producers, plus other App factories; using full file expands the graph."
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnalyticsConstants.swift",
+      "role": "Self-contained original enums required by ObjectTypeProviderProtocol and its analytics extension."
+    },
+    {
+      "path": "Anytype/Sources/Analytics/Converters/ObjectType+Analytics.swift",
+      "lines": 42,
+      "sha256": "d2d754955702e1c15bc3c4fc52ed5d367e05453b934490f3b523bfc24a67cd54",
+      "role": "Original ObjectType.analyticsType; same file also extends App WidgetSource and AnytypeWidgetId, so not independently closed."
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/GlobalImports.swift",
+      "lines": 5,
+      "sha256": "fcf2334a3511d6a83f924bead22ee913c870e495e169e3d149932db4700f2bfd",
+      "role": "App exports Assets, Loc, DesignKit and LayoutKit; QuickCaptureService uses Loc through this original composition."
+    }
+  ],
+  "validation_boundary": "The root's real sealed original SDK model closure qualifies only the actual Draft helper when executed. It does not supply these App protocol/factory/composition files. No fake protocols, DI, model substitute, source extraction or change to held producer files was made. An original App-owner validation window is required unless a genuine complete exact-source closure is separately admitted.",
+  "actual_test_imports": [
+    "Foundation",
+    "Testing",
+    "@testable Services",
+    "Combine",
+    "SwiftProtobuf",
+    "AnytypeCore",
+    "AsyncTools",
+    "ProtobufMessages",
+    "@testable Anytype"
+  ],
+  "runtime_test_method_count": 41,
+  "runtime_test_case_count": "NOT_MEASURED; one original method is parameterized"
+}

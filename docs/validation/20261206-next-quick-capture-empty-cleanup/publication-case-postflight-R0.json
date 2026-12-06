@@ -1,0 +1,89 @@
+{
+  "controller": "source publish postflight R0",
+  "raw": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_05e45a92c54f430dbd0047651a634c7c/script.py"
+    ],
+    "output": "{\"code\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 54, in <module>\\nAssertionError\\n\"}",
+    "duration": 5.07,
+    "returncode": 0,
+    "_notice": "You have 52 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "inspection": {
+    "head": {
+      "exit": 0,
+      "stdout": "c380263d327683fdd812c616af1917aea822fa21\n",
+      "stderr": ""
+    },
+    "status": {
+      "exit": 0,
+      "stdout": "?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/README.md\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/baseline-preparation-R0.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/baseline41-source.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/candidate41-grammar.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/method-preservation.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/original-app-closure.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/original-native-cleanup-contract.json\n?? Docs/Validation/20261206-next-quick-capture-empty-cleanup/ownership.json\n",
+      "stderr": ""
+    },
+    "diff": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "last": {
+      "exit": 0,
+      "stdout": "c380263d32 fix: retain original quick capture drafts without conditional cleanup\n AnyTypeTests/Services/QuickCaptureServiceTests.swift         | 12 +++++++-----\n .../ServiceLayer/QuickCapture/QuickCaptureService.swift      | 11 ++++++++---\n 2 files changed, 15 insertions(+), 8 deletions(-)\n",
+      "stderr": ""
+    },
+    "remote": {
+      "exit": 0,
+      "stdout": "c380263d327683fdd812c616af1917aea822fa21\trefs/heads/codex/chatgpt-wave15-next-quick-capture-empty-cleanup-20261206\n",
+      "stderr": ""
+    },
+    "hashes": {
+      "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift": "24f410455e225c36c4e8de2fce03ecb21220c67a6f9d8fea77bf6eb568790a5b",
+      "AnyTypeTests/Services/QuickCaptureServiceTests.swift": "e91246cddc1e75f23baa0c8ddbff89f4b434983ae02886e13a842702604272b9"
+    }
+  },
+  "root_case_names": [
+    "Anytype",
+    "Docs",
+    "AnyTypeTests"
+  ],
+  "reason": "Product commit and remote readback succeeded. New evidence directory materialized as Docs/Validation on a case-insensitive filesystem while the requested lower-case add did not stage it. No product inputs changed; continuation stages only the actual new directory path.",
+  "stage_R1": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_451553f85adb4b71825319f428f59f0f/script.py"
+    ],
+    "output": "{\"code\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 22, in <module>\\nAssertionError: ['docs/validation/20261206-next-quick-capture-empty-cleanup/README.md', 'docs/validation/20261206-next-quick-capture-empty-cleanup/baseline-preparation-R0.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/baseline41-source.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/candidate41-grammar.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/method-preservation.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/original-app-closure.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/original-native-cleanup-contract.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/ownership.json', 'docs/validation/20261206-next-quick-capture-empty-cleanup/publication-case-postflight-R0.json']\\n\"}",
+    "duration": 2,
+    "returncode": 0
+  },
+  "resolution": "Explicit sparse add staged the new directory under the existing canonical lower-case Git index path. The second postflight correctly rejected an assumption that physical capitalization would be the index spelling. Only the new documentation directory is admitted; no source or case configuration changed.",
+  "stage_R2": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_40e09d53f706486aa07e76c3d32f281f/script.py"
+    ],
+    "output": "{\"code\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 30, in <module>\\nAssertionError: docs/validation/20261206-next-quick-capture-empty-cleanup/README.md\\n\"}",
+    "duration": 1.99,
+    "returncode": 0,
+    "_notice": "You have 52 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "index_resolution": "Use the exact existing canonical index filename for the two modified documentation members; the differently cased physical-directory add did not refresh those tracked index entries. Every staged member is byte-compared to the working file before commit."
+}

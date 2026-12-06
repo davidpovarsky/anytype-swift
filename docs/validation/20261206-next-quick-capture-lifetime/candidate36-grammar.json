@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-06T02:17:01.280643+00:00",
+  "baseline": "22bd35ca5459b9d28b6a77025e27c27d1216fa4b",
+  "admission": {
+    "at": "2026-12-06T02:17:01.146379+00:00",
+    "uid": 501,
+    "uid_processes": 2964,
+    "limits": [
+      3500,
+      4000
+    ],
+    "disk_free": 28900089856,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 19%\n",
+    "native_processes": [
+      "  501 69273 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    ],
+    "forecast": "grammar only; sequential2 parsers; <=4 incremental processes, <=256MiB resident, <=16MiB disk; no simulator"
+  },
+  "source_before": {
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift": "fec47d939e81007864de74cad17f4aae83d879c578e1e3970ec18cc77097d2e8",
+    "AnyTypeTests/Services/QuickCaptureServiceTests.swift": "1784bd76b50a2bd1d84c78297abbd0c8e577fa7f931457f735df3a46a2fc5a13",
+    "Modules/Loc/Sources/Loc/Resources/UI.xcstrings": "527d9e3cc3155ca625afc13491b81ff1b616e8854e0388bbcc2d6e46070c9ae5"
+  },
+  "source_after": {
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift": "fec47d939e81007864de74cad17f4aae83d879c578e1e3970ec18cc77097d2e8",
+    "AnyTypeTests/Services/QuickCaptureServiceTests.swift": "1784bd76b50a2bd1d84c78297abbd0c8e577fa7f931457f735df3a46a2fc5a13",
+    "Modules/Loc/Sources/Loc/Resources/UI.xcstrings": "527d9e3cc3155ca625afc13491b81ff1b616e8854e0388bbcc2d6e46070c9ae5"
+  },
+  "grammar": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-next-255b921a/quick-capture-lifetime/Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-next-255b921a/quick-capture-lifetime/AnyTypeTests/Services/QuickCaptureServiceTests.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "locale_exact_values": {
+    "path": "Modules/Loc/Sources/Loc/Resources/UI.xcstrings",
+    "before_sha256": "19e56f13999f15da39968d0b0c4f6ce944213e2f06cdbce6f274f425c03e7ded",
+    "after_sha256": "527d9e3cc3155ca625afc13491b81ff1b616e8854e0388bbcc2d6e46070c9ae5",
+    "changed_values": {
+      "QuickCapture.moveFailed": "ההעברה לא הושלמה. הטיוטה המקורית נשמרה.",
+      "QuickCapture.switchDraftMessage": "אפשר להשאיר את הטיוטה במרחב שלה או למחוק אותה לצמיתות. הטיוטה שבמרחב האחר תיפתח."
+    },
+    "all_other_values_equal": true,
+    "keys_before": 741,
+    "keys_after": 741
+  },
+  "native_Service36": "NOT_RUN",
+  "App_device_runtime": "NOT_RUN"
+}
