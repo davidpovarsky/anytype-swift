@@ -239,8 +239,24 @@ public enum PinkhaPDFExport {
         }
     }
 
+    /// The attributed context may start within one original paragraph. Native
+    /// line indices stay local to this exact context; sourceOffset identifies
+    /// its unchanged position in the original layout. Only an artificial final
+    /// lookahead line is excluded from rendering.
+    private struct NativeTextFrame {
+        let frame: CTFrame
+        let text: NSAttributedString
+        let sourceOffset: Int
+        let lineCount: Int?
+
+        init(frame: CTFrame, text: NSAttributedString, sourceOffset: Int, lineCount: Int? = nil) {
+            self.frame = frame; self.text = text; self.sourceOffset = sourceOffset
+            self.lineCount = lineCount
+        }
+    }
+
     private struct TextPage {
-        let frames: [(CTFrame, NSAttributedString)]
+        let frames: [NativeTextFrame]
         let tableRows: [TableRowDrawing]
         let images: [ImageDrawing]
         let drawingOrder: [DrawingItem]
@@ -348,9 +364,9 @@ public enum PinkhaPDFExport {
             fragment?.ranges[column].contains(offset) ?? true
         }
 
-        func frames(in box: CGRect) throws -> (frames: [(CTFrame, NSAttributedString)], cells: [Range<Int>]) {
+        func frames(in box: CGRect) throws -> (frames: [NativeTextFrame], cells: [Range<Int>]) {
             let width = box.width / CGFloat(cells.count)
-            var frames: [(CTFrame, NSAttributedString)] = []
+            var frames: [NativeTextFrame] = []
             var cellFrames: [Range<Int>] = []
             for (column, cell) in cells.enumerated() {
                 try Task.checkCancellation()
@@ -371,16 +387,278 @@ public enum PinkhaPDFExport {
         }
     }
 
-    /// Keep CoreText's work limit enabled. Its nonoptional convenience
-    /// framesetter can fall back to unshaped glyphs for a large document.
-    /// Each typesetter here owns a complete original paragraph, including
-    /// when that paragraph continues on another page; bidi context is intact.
+    /// Keep CoreText's work limit enabled. Try the complete original paragraph
+    /// first. Only a refused, precisely admitted plain Hebrew footnote may use
+    /// bounded original context; all paragraph identities and source offsets
+    /// remain intact through native line and page layout.
     private final class ParagraphLayout {
         let text: NSAttributedString
         let pageHeight: CGFloat
         let paragraphSpacing: CGFloat
         let ranges: [NSRange]
-        var setters: [Int: CTFramesetter] = [:]
+        private enum ParagraphSource {
+            case complete(CTFramesetter)
+            case bounded(BoundedParagraph)
+        }
+        private var sources: [Int: ParagraphSource] = [:]
+        var boundedParagraphCount: Int {
+            sources.values.reduce(0) { total, source in
+                if case .bounded = source { return total + 1 }
+                return total
+            }
+        }
+
+        /// A strictly admitted original paragraph retains its complete source.
+        /// Native windows supply shaping context only; their final lookahead line
+        /// never becomes a rendered or persisted replacement paragraph.
+        private final class BoundedParagraph {
+            private struct Window {
+                let range: NSRange
+                let text: NSAttributedString
+                let setter: CTFramesetter
+            }
+            struct Page {
+                let frames: [NativeTextFrame]
+                let range: CFRange
+                let usedHeight: CGFloat
+            }
+            let text: NSAttributedString
+            let pageHeight: CGFloat
+            let paragraphSpacing: CGFloat
+            private var recent: [Window] = []
+            private var heights: [CGFloat: CGFloat] = [:]
+            private static let limit = 4096
+
+            init(_ text: NSAttributedString, pageHeight: CGFloat, paragraphSpacing: CGFloat) {
+                self.text = text; self.pageHeight = pageHeight
+                self.paragraphSpacing = paragraphSpacing
+            }
+
+            static func admits(_ text: NSAttributedString, paragraphSpacing: CGFloat) -> Bool {
+                guard paragraphSpacing == 5, text.length > limit,
+                      text.string.utf16.count == text.length else { return false }
+                let scalars = Array(text.string.unicodeScalars)
+                var sawLetter = false, attachedToBase = false
+                for (index, scalar) in scalars.enumerated() {
+                    switch scalar.value {
+                    case 0x05D0...0x05EA:
+                        sawLetter = true; attachedToBase = true
+                    case 0x0591...0x05BD, 0x05BF, 0x05C1...0x05C2, 0x05C4...0x05C5, 0x05C7:
+                        guard attachedToBase else { return false }
+                    case 0x20, 0x2E:
+                        attachedToBase = false
+                    case 0x0A where index == scalars.count - 1:
+                        attachedToBase = false
+                    default: return false
+                    }
+                }
+                guard sawLetter, scalars.last?.value == 0x0A else { return false }
+                let first = text.attributes(at: 0, effectiveRange: nil)
+                guard let fontValue = first[fontKey] as AnyObject?,
+                      CFGetTypeID(fontValue) == CTFontGetTypeID(),
+                      let styleValue = first[paragraphKey] as AnyObject?,
+                      CFGetTypeID(styleValue) == CTParagraphStyleGetTypeID() else { return false }
+                let font = fontValue as! CTFont
+                let style = styleValue as! CTParagraphStyle
+                guard CTFontCopyPostScriptName(font) as String == "Helvetica",
+                      CTFontGetSize(font) == 9.5,
+                      CFEqual(font, PinkhaPDFExport.font(size: 9.5)) else { return false }
+                var direction = CTWritingDirection.natural
+                var alignment = CTTextAlignment.natural
+                guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,
+                    MemoryLayout<CTWritingDirection>.size, &direction), direction == .rightToLeft,
+                      CTParagraphStyleGetValueForSpecifier(style, .alignment,
+                    MemoryLayout<CTTextAlignment>.size, &alignment), alignment == .right else { return false }
+                let metrics: [(CTParagraphStyleSpecifier, CGFloat)] = [
+                    (.paragraphSpacing, 5), (.lineSpacingAdjustment, 1.5),
+                    (.headIndent, 0), (.tailIndent, 0), (.firstLineHeadIndent, 0)
+                ]
+                for (key, expected) in metrics {
+                    var actual: CGFloat = .nan
+                    guard CTParagraphStyleGetValueForSpecifier(style, key, MemoryLayout<CGFloat>.size, &actual),
+                          actual == expected else { return false }
+                }
+                let allowed: Set<NSAttributedString.Key> = [
+                    fontKey, paragraphKey, colorKey, indentationKey, rightToLeftKey
+                ]
+                let black = CGColor(gray: 0, alpha: 1)
+                let originalIndent = first[indentationKey] as? NSNumber
+                let originalRTL = first[rightToLeftKey] as? Bool
+                guard originalRTL == nil || originalRTL == true else { return false }
+                var admitted = true
+                text.enumerateAttributes(in: NSRange(location: 0, length: text.length), options: []) { values, range, stop in
+                    guard Set(values.keys).isSubset(of: allowed),
+                          let nextFont = values[fontKey] as AnyObject?,
+                          CFGetTypeID(nextFont) == CTFontGetTypeID(), CFEqual(nextFont, font),
+                          let nextStyle = values[paragraphKey] as AnyObject?,
+                          CFGetTypeID(nextStyle) == CTParagraphStyleGetTypeID(), CFEqual(nextStyle, style),
+                          values[indentationKey] as? NSNumber == originalIndent,
+                          values[rightToLeftKey] as? Bool == originalRTL else {
+                        admitted = false; stop.pointee = true; return
+                    }
+                    if let color = values[colorKey] as AnyObject? {
+                        if CFGetTypeID(color) != CGColorGetTypeID() || !CFEqual(color, black) {
+                            admitted = false; stop.pointee = true
+                        }
+                    } else if range.location != text.length - 1 || range.length != 1 {
+                        admitted = false; stop.pointee = true
+                    }
+                }
+                return admitted
+            }
+
+            private func window(from start: Int) throws -> Window {
+                if let saved = recent.first(where: { $0.range.location == start }) { return saved }
+                try Task.checkCancellation()
+                let string = text.string as NSString
+                guard start >= 0, start < text.length,
+                      start == 0 || string.character(at: start - 1) == 0x20 else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no proved bounded context boundary.")
+                }
+                var end = min(text.length, start + Self.limit)
+                if end < text.length {
+                    while end > start, string.character(at: end - 1) != 0x20 { end -= 1 }
+                }
+                guard end > start, end - start <= Self.limit else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no safe bounded ordinary-space context.")
+                }
+                let range = NSRange(location: start, length: end - start)
+                let original = text.attributedSubstring(from: range)
+                guard let typesetter = CTTypesetterCreateWithAttributedStringAndOptions(original, nil) else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("CoreText refused a bounded original paragraph context.")
+                }
+                let result = Window(range: range, text: original,
+                                    setter: CTFramesetterCreateWithTypesetter(typesetter))
+                recent.append(result)
+                if recent.count > 2 { recent.removeFirst() }
+                return result
+            }
+
+            private func lineEnd(_ line: CTLine, window: Window) throws -> Int {
+                let range = CTLineGetStringRange(line)
+                let end = window.range.location + range.location + range.length
+                let string = text.string as NSString
+                guard range.location >= 0, range.length > 0, end > window.range.location,
+                      end <= NSMaxRange(window.range),
+                      end == text.length || string.character(at: end - 1) == 0x20 else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("A native line would split unproved original paragraph context.")
+                }
+                return end
+            }
+
+            func page(from start: Int, in box: CGRect, sourceOffset: Int) throws -> Page {
+                var frames: [NativeTextFrame] = []
+                var cursor = start, top = box.minY
+                var expectedFirstBaseline: CGFloat?
+                while cursor < text.length, top < box.maxY {
+                    try Task.checkCancellation()
+                    let context = try window(from: cursor)
+                    let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
+                    let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY,
+                                      width: remaining.width, height: remaining.height)
+                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: 0, length: 0),
+                                                         CGPath(rect: path, transform: nil), nil)
+                    let visible = CTFrameGetVisibleStringRange(frame)
+                    guard visible.location == 0, visible.length >= 0, visible.length <= context.text.length else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    if visible.length == 0 { break }
+                    let lines = CTFrameGetLines(frame) as! [CTLine]
+                    guard !lines.isEmpty else { throw PinkhaDocumentExportError.exportFailed }
+                    var origins = [CGPoint](repeating: .zero, count: lines.count)
+                    CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+                    if let expectedFirstBaseline {
+                        guard path.minY + origins[0].y == expectedFirstBaseline else {
+                            throw PinkhaDocumentExportError.unsupportedBlock("Bounded native paragraph baselines do not continue exactly.")
+                        }
+                    }
+                    let artificialEnd = NSMaxRange(context.range) < text.length && visible.length == context.text.length
+                    let count = lines.count - (artificialEnd ? 1 : 0)
+                    guard count > 0 else {
+                        throw PinkhaDocumentExportError.unsupportedBlock("Bounded paragraph context has no complete line before lookahead.")
+                    }
+                    var end = cursor
+                    for line in lines.prefix(count) {
+                        let range = CTLineGetStringRange(line)
+                        guard context.range.location + range.location == end else {
+                            throw PinkhaDocumentExportError.exportFailed
+                        }
+                        end = try lineEnd(line, window: context)
+                    }
+                    frames.append(.init(frame: frame, text: context.text,
+                        sourceOffset: sourceOffset + context.range.location, lineCount: count))
+                    cursor = end
+                    if artificialEnd {
+                        let advance = origins[0].y - origins[count].y
+                        guard advance.isFinite, advance > 0, top + advance > top else {
+                            throw PinkhaDocumentExportError.exportFailed
+                        }
+                        // This is the real next native baseline from the same
+                        // frame, not paragraph spacing or an inferred font pitch.
+                        expectedFirstBaseline = path.minY + origins[count].y
+                        top += advance
+                        continue
+                    }
+                    if cursor == text.length {
+                        let height = try ParagraphLayout.usedHeight(frame, setter: context.setter, localStart: 0,
+                            visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing)
+                        return Page(frames: frames, range: CFRange(location: start, length: cursor - start),
+                                    usedHeight: top - box.minY + height)
+                    }
+                    break // the actual physical page, not the source window, ended
+                }
+                return Page(frames: frames, range: CFRange(location: start, length: cursor - start),
+                            usedHeight: max(0, top - box.minY))
+            }
+
+            func height(width: CGFloat) throws -> CGFloat {
+                if let cached = heights[width] { return cached }
+                var cursor = 0
+                var advance: CGFloat = 0
+                var firstInset: CGFloat?
+                while cursor < text.length {
+                    try Task.checkCancellation()
+                    let context = try window(from: cursor)
+                    let size = CTFramesetterSuggestFrameSizeWithConstraints(context.setter,
+                        CFRange(location: 0, length: 0), nil,
+                        CGSize(width: width, height: .greatestFiniteMagnitude), nil)
+                    guard size.height.isFinite, size.height > 0 else { throw PinkhaDocumentExportError.exportFailed }
+                    let height = max(pageHeight, ceil(size.height + paragraphSpacing + 1))
+                    let path = CGPath(rect: CGRect(x: 0, y: 0, width: width, height: height), transform: nil)
+                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: 0, length: 0), path, nil)
+                    let visible = CTFrameGetVisibleStringRange(frame)
+                    guard visible.location == 0, visible.length == context.text.length else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    let lines = CTFrameGetLines(frame) as! [CTLine]
+                    guard !lines.isEmpty else { throw PinkhaDocumentExportError.exportFailed }
+                    var origins = [CGPoint](repeating: .zero, count: lines.count)
+                    CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+                    let inset = height - origins[0].y
+                    guard inset.isFinite, firstInset == nil || firstInset == inset else {
+                        throw PinkhaDocumentExportError.unsupportedBlock("Bounded native paragraph metrics changed across context.")
+                    }
+                    firstInset = inset
+                    if NSMaxRange(context.range) == text.length {
+                        let result = ceil(advance + size.height + paragraphSpacing)
+                        guard result.isFinite, result > 0 else { throw PinkhaDocumentExportError.exportFailed }
+                        heights[width] = result
+                        return result
+                    }
+                    guard lines.count > 1 else {
+                        throw PinkhaDocumentExportError.unsupportedBlock("Bounded paragraph context has no measured lookahead.")
+                    }
+                    let step = origins[0].y - origins[lines.count - 1].y
+                    guard step.isFinite, step > 0, advance + step > advance else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    advance += step
+                    cursor = try lineEnd(lines[lines.count - 2], window: context)
+                }
+                throw PinkhaDocumentExportError.exportFailed
+            }
+        }
+
 
         init(_ text: NSAttributedString, pageHeight: CGFloat, paragraphSpacing: CGFloat) throws {
             self.text = text
@@ -400,16 +678,21 @@ public enum PinkhaPDFExport {
             self.ranges = ranges
         }
 
-        private func setter(_ index: Int) throws -> CTFramesetter {
-            if let cached = setters[index] { return cached }
+        private func source(_ index: Int) throws -> ParagraphSource {
+            if let cached = sources[index] { return cached }
             try Task.checkCancellation()
             let paragraph = text.attributedSubstring(from: ranges[index])
-            guard let typesetter = CTTypesetterCreateWithAttributedStringAndOptions(paragraph, nil) else {
+            let result: ParagraphSource
+            if let typesetter = CTTypesetterCreateWithAttributedStringAndOptions(paragraph, nil) {
+                result = .complete(CTFramesetterCreateWithTypesetter(typesetter))
+            } else if BoundedParagraph.admits(paragraph, paragraphSpacing: paragraphSpacing) {
+                result = .bounded(BoundedParagraph(paragraph, pageHeight: pageHeight,
+                                                   paragraphSpacing: paragraphSpacing))
+            } else {
                 throw PinkhaDocumentExportError.unsupportedBlock("CoreText could not safely lay out the complete native paragraph at UTF-16 offset \(ranges[index].location).")
             }
-            let setter = CTFramesetterCreateWithTypesetter(typesetter)
-            setters[index] = setter
-            return setter
+            sources[index] = result
+            return result
         }
 
         private func paragraphBox(_ index: Int, in box: CGRect) throws -> CGRect {
@@ -445,22 +728,31 @@ public enum PinkhaPDFExport {
                 if let image = image(index) {
                     return try image.height(width: remaining.width) <= remaining.height
                 }
-                let setter = try setter(index)
-                let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
-                                                     CGPath(rect: path, transform: nil), nil)
-                let visible = CTFrameGetVisibleStringRange(frame)
-                guard visible.length > 0 else { return false }
-                if !keepsWithNext(index) { return true }
-                guard visible.location == 0, visible.length == ranges[index].length else { return false }
-                top += try usedHeight(frame, setter: setter, localStart: 0,
-                                      visibleLength: visible.length, in: remaining)
+                switch try source(index) {
+                case .complete(let setter):
+                    let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
+                                                         CGPath(rect: path, transform: nil), nil)
+                    let visible = CTFrameGetVisibleStringRange(frame)
+                    guard visible.length > 0 else { return false }
+                    if !keepsWithNext(index) { return true }
+                    guard visible.location == 0, visible.length == ranges[index].length else { return false }
+                    top += try Self.usedHeight(frame, setter: setter, localStart: 0,
+                        visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing)
+                case .bounded(let bounded):
+                    let page = try bounded.page(from: 0, in: remaining, sourceOffset: ranges[index].location)
+                    guard page.range.length > 0 else { return false }
+                    if !keepsWithNext(index) { return true }
+                    guard page.range.location == 0, page.range.length == ranges[index].length else { return false }
+                    top += page.usedHeight
+                }
                 index += 1
             }
             return true
         }
 
-        private func usedHeight(_ frame: CTFrame, setter: CTFramesetter, localStart: Int,
-                                visibleLength: Int, in remaining: CGRect) throws -> CGFloat {
+        private static func usedHeight(_ frame: CTFrame, setter: CTFramesetter, localStart: Int,
+                                       visibleLength: Int, in remaining: CGRect,
+                                       paragraphSpacing: CGFloat) throws -> CGFloat {
             let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: localStart, length: visibleLength), nil,
                 CGSize(width: remaining.width, height: .greatestFiniteMagnitude), nil)
             let lines = CTFrameGetLines(frame) as! [CTLine]
@@ -507,7 +799,7 @@ public enum PinkhaPDFExport {
         }
 
         func makePage(from offset: Int, in box: CGRect, until endOffset: Int? = nil) throws -> TextPage {
-            var frames: [(CTFrame, NSAttributedString)] = []
+            var frames: [NativeTextFrame] = []
             var tableRows: [TableRowDrawing] = []
             var images: [ImageDrawing] = []
             var drawingOrder: [DrawingItem] = []
@@ -549,7 +841,7 @@ public enum PinkhaPDFExport {
                     continue
                 }
                 let paragraph = text.attributedSubstring(from: range)
-                let setter = try setter(index)
+                let source = try source(index)
                 let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY, width: remaining.width, height: remaining.height)
                 let localStart = cursor - range.location
                 if localStart == 0, (!frames.isEmpty || !tableRows.isEmpty || !images.isEmpty), keepsWithNext(index) {
@@ -561,15 +853,33 @@ public enum PinkhaPDFExport {
                         break
                     }
                 }
+                if case .bounded(let bounded) = source {
+                    let page = try bounded.page(from: localStart, in: remaining, sourceOffset: range.location)
+                    guard page.range.location == localStart, page.range.length >= 0,
+                          page.range.length <= range.length - localStart else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    guard page.range.length > 0 else { break }
+                    for frame in page.frames {
+                        drawingOrder.append(.text(frames.count))
+                        frames.append(frame)
+                    }
+                    cursor += page.range.length
+                    if cursor < NSMaxRange(range) { break }
+                    top += page.usedHeight
+                    index += 1
+                    continue
+                }
+                guard case .complete(let setter) = source else { throw PinkhaDocumentExportError.exportFailed }
                 let frame = CTFramesetterCreateFrame(setter, CFRange(location: localStart, length: 0), CGPath(rect: path, transform: nil), nil)
                 let visible = CTFrameGetVisibleStringRange(frame)
                 guard visible.length > 0 else { break }
                 drawingOrder.append(.text(frames.count))
-                frames.append((frame, paragraph))
+                frames.append(.init(frame: frame, text: paragraph, sourceOffset: range.location))
                 cursor += visible.length
                 if cursor < NSMaxRange(range) { break }
-                top += try usedHeight(frame, setter: setter, localStart: localStart,
-                                      visibleLength: visible.length, in: remaining)
+                top += try Self.usedHeight(frame, setter: setter, localStart: localStart,
+                    visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing)
                 index += 1
             }
             return TextPage(frames: frames, tableRows: tableRows, images: images, drawingOrder: drawingOrder,
@@ -589,13 +899,52 @@ public enum PinkhaPDFExport {
                     height += try image.height(width: box.width)
                     continue
                 }
-                let size = CTFramesetterSuggestFrameSizeWithConstraints(try setter(index), CFRange(location: 0, length: 0), nil,
-                    CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
-                guard size.height.isFinite else { throw PinkhaDocumentExportError.exportFailed }
-                height += ceil(size.height + paragraphSpacing)
+                switch try source(index) {
+                case .complete(let setter):
+                    let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: 0, length: 0), nil,
+                        CGSize(width: box.width, height: .greatestFiniteMagnitude), nil)
+                    guard size.height.isFinite else { throw PinkhaDocumentExportError.exportFailed }
+                    height += ceil(size.height + paragraphSpacing)
+                case .bounded(let bounded):
+                    height += try bounded.height(width: box.width)
+                }
             }
             return height
         }
+    }
+
+    /// Native acceptance observes the same private paragraph layout used by
+    /// the writer, including consumed source ranges and undrawn lookahead.
+    struct NativeParagraphPageTrace {
+        let range: CFRange
+        let frames: [(frame: CTFrame, text: NSAttributedString, sourceOffset: Int, lineCount: Int)]
+        let usedHeight: CGFloat
+    }
+
+    static func nativeParagraphPages(_ text: NSAttributedString, width: CGFloat,
+                                     height: CGFloat, paragraphSpacing: CGFloat)
+        throws -> (pages: [NativeParagraphPageTrace], boundedParagraphs: Int, measuredHeight: CGFloat) {
+        guard width.isFinite, width > 0, height.isFinite, height > 0 else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        let layout = try ParagraphLayout(text, pageHeight: height, paragraphSpacing: paragraphSpacing)
+        let measuredHeight = try layout.height(width: width)
+        let box = CGRect(x: 0, y: 0, width: width, height: height)
+        var pages: [NativeParagraphPageTrace] = []
+        var offset = 0
+        while offset < text.length {
+            try Task.checkCancellation()
+            let page = try layout.makePage(from: offset, in: box)
+            guard page.range.location == offset, page.range.length > 0,
+                  page.range.length <= text.length - offset else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            pages.append(.init(range: page.range, frames: page.frames.map {
+                ($0.frame, $0.text, $0.sourceOffset, $0.lineCount ?? (CTFrameGetLines($0.frame) as! [CTLine]).count)
+            }, usedHeight: page.usedHeight))
+            offset += page.range.length
+        }
+        return (pages, layout.boundedParagraphCount, measuredHeight)
     }
 
     private struct PendingNotes { let layout: ParagraphLayout; let offset: Int }
@@ -1342,8 +1691,8 @@ public enum PinkhaPDFExport {
                     try Task.checkCancellation()
                     switch item {
                     case .text(let index):
-                        let (frame, text) = page.frames[index]
-                        try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                        let frame = page.frames[index]
+                        try draw(frame, in: context, taggedLine: taggers.line)
                     case .image(let index):
                         try taggers.image(page.images[index])
                     case .table(let index):
@@ -1353,8 +1702,8 @@ public enum PinkhaPDFExport {
                         let cells = try taggers.tableRow?(row)
                         for (column, range) in row.cellFrames.enumerated() {
                             for frameIndex in range {
-                                let (frame, text) = page.frames[frameIndex]
-                                try draw(frame, text: text, in: context, taggedLine: cells?[column] ?? taggers.line)
+                                let frame = page.frames[frameIndex]
+                                try draw(frame, in: context, taggedLine: cells?[column] ?? taggers.line)
                             }
                         }
                     }
@@ -1378,8 +1727,8 @@ public enum PinkhaPDFExport {
                         throw PinkhaDocumentExportError.exportFailed
                     }
                     while index < start {
-                        let (frame, text) = page.frames[index]
-                        try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                        let frame = page.frames[index]
+                        try draw(frame, in: context, taggedLine: taggers.line)
                         index += 1
                     }
                     let cells = try tableRow(row)
@@ -1388,30 +1737,35 @@ public enum PinkhaPDFExport {
                             throw PinkhaDocumentExportError.exportFailed
                         }
                         for frameIndex in range {
-                            let (frame, text) = page.frames[frameIndex]
-                            try draw(frame, text: text, in: context, taggedLine: cells[column])
+                            let frame = page.frames[frameIndex]
+                            try draw(frame, in: context, taggedLine: cells[column])
                         }
                         index = range.upperBound
                     }
                 }
                 while index < page.frames.count {
-                    let (frame, text) = page.frames[index]
-                    try draw(frame, text: text, in: context, taggedLine: taggers.line)
+                    let frame = page.frames[index]
+                    try draw(frame, in: context, taggedLine: taggers.line)
                     index += 1
                 }
                 return
             }
-            for (frame, text) in page.frames {
-                try draw(frame, text: text, in: context, taggedLine: taggers.line)
+            for frame in page.frames {
+                try draw(frame, in: context, taggedLine: taggers.line)
             }
         }
 
-        mutating func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+        mutating func draw(_ drawing: NativeTextFrame, in context: CGContext, taggedLine: TaggedLineRenderer) throws {
+            let frame = drawing.frame
+            let text = drawing.text
+            let originalLines = CTFrameGetLines(frame) as! [CTLine]
+            let count = drawing.lineCount ?? originalLines.count
+            guard count >= 0, count <= originalLines.count else { throw PinkhaDocumentExportError.exportFailed }
+            let lines = drawing.lineCount == nil ? originalLines : Array(originalLines.prefix(count))
             context.saveGState()
             context.textMatrix = .identity
-            let lines = CTFrameGetLines(frame) as! [CTLine]
             var origins = [CGPoint](repeating: .zero, count: lines.count)
-            CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+            CTFrameGetLineOrigins(frame, CFRange(location: 0, length: drawing.lineCount ?? 0), &origins)
             let box = CTFrameGetPath(frame).boundingBox
             let logicalText = text.string as NSString
             for (index, line) in lines.enumerated() {
