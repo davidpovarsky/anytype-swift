@@ -259,7 +259,8 @@ try:
     assert hashlib.sha256(source).hexdigest() == STATES[args.cohort]
     assert hashlib.sha256(fixture).hexdigest() == "fac59c65bf00740896f3336b60e5e66a0548a1bc32d70eb3a345b70e9a9ff3d7"
     inputs = {STATE_PATH: sha(repo / STATE_PATH), FIXTURE_PATH: sha(repo / FIXTURE_PATH),
-              DOC_PATH + "/genuine-sdk-source-binding.json": sha(repo / DOC_PATH / "genuine-sdk-source-binding.json")}
+              DOC_PATH + "/genuine-sdk-source-binding.json": sha(repo / DOC_PATH / "genuine-sdk-source-binding.json"),
+              DOC_PATH + "/original-driver-flag-mapping.json": sha(repo / DOC_PATH / "original-driver-flag-mapping.json")}
     for declaration in binding["declarations"]:
         path = repo / declaration["path"]
         if "consumed_model_prefix_sha256" in declaration:
@@ -334,9 +335,29 @@ try:
         value = value.replace("$(PROJECT_DIR)", str(project_dir))
         assert "$(" not in value, "Unresolved original flag: " + value
         return value
+    mapping_path = repo / DOC_PATH / "original-driver-flag-mapping.json"
+    mapping = json.loads(mapping_path.read_text())
+    assert settings["SWIFT_VERSION"] == "5.0"
+    assert settings["SWIFT_OBJC_INTEROP_MODE"] == "objcxx"
+    assert settings["CLANG_CXX_LANGUAGE_STANDARD"] == "gnu++20"
+    assert settings["CLANG_CXX_LIBRARY"] == "libc++"
+    log_path = P(mapping["original_swift_invocations"]["path"])
+    assert sha(log_path) == mapping["original_swift_invocations"]["sha256"]
+    expected_lines = {x["line"]: x for x in mapping["original_swift_invocations"]["observed_swift_invocations"]}
+    observed_lines = set()
+    with log_path.open("rb") as log:
+        for number, line in enumerate(log, 1):
+            if number in expected_lines:
+                assert hashlib.sha256(line).hexdigest() == expected_lines[number]["line_sha256"]
+                observed_lines.add(number)
+    assert observed_lines == set(expected_lines)
+    # Xcode's original settings map to these exact retained original Swift
+    # invocations. This changes no language mode, ABI or import requirement.
     flags = ["-sdk", sdk, "-target", "arm64-apple-ios27.0-simulator",
-             "-swift-version", settings["SWIFT_VERSION"], "-strict-concurrency=complete",
+             "-swift-version", "5", "-strict-concurrency=complete",
+             "-cxx-interoperability-mode=default", "-Xcc", "-std=gnu++20",
              "-module-cache-path", str(cache / "ModuleCache"), "-j1", "-Onone"]
+    r["original_swift_driver_mapping"] = mapping
     for key, flag in [("SWIFT_INCLUDE_PATHS", "-I"), ("FRAMEWORK_SEARCH_PATHS", "-F"),
                       ("HEADER_SEARCH_PATHS", "-I")]:
         for value in settings[key]:
@@ -350,7 +371,8 @@ try:
                 flags += [flag, expanded]
     flags += [expand(x) for x in settings["OTHER_SWIFT_FLAGS"] if x != "$(inherited)"]
     r["original_clang_cxx_standard"] = settings["CLANG_CXX_LANGUAGE_STANDARD"]
-    # This is a C++ target setting, not an original OTHER_SWIFT_FLAGS argument.
+    # The retained original Swift invocations explicitly pass this C++ standard
+    # together with the original objcxx interoperability setting.
     r["effective_original_import_flags"] = flags
     capacity("capacity_before_compiler")
     module_out = phase / "OriginalChatPreloadValidation.swiftmodule"
