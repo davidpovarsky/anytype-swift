@@ -135,17 +135,21 @@ def capacity(label):
         lifecycle_key = "state" if v.get("state") is not None else "status"
         lifecycle_value = v.get(lifecycle_key)
         state = lifecycle_value.strip().lower() if isinstance(lifecycle_value, str) else None
-        contradictory_active = (lifecycle_key == "state" and isinstance(v.get("status"), str)
-            and v["status"].strip().lower() in
-            ("running", "building", "reserved", "queued", "starting", "active", "closure_pending"))
+        secondary_status = v.get("status") if lifecycle_key == "state" else None
+        secondary_absent = (secondary_status is None or
+                            (isinstance(secondary_status, str) and not secondary_status.strip()))
+        secondary_finished = (isinstance(secondary_status, str) and
+                              secondary_status.strip().lower() == "finished")
         identity = {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
                     "lifecycle_key": lifecycle_key, "lifecycle_value": lifecycle_value}
         # Installed canonical manager612cb6 writes state=finished. A missing or
         # other state is never silently dropped, including status-only failed.
-        if state == "finished" and not v.get("closure_pending", False) and not contradictory_active:
+        if (state == "finished" and not v.get("closure_pending", False)
+                and (secondary_absent or secondary_finished)):
             terminal.append({**identity, "classification": "explicit_finished"})
             continue
-        disk_keys = ["estimate_incremental_bytes", "diskBudgetBytes", "incremental_bytes"]
+        disk_keys = ["estimate_incremental_bytes", "diskBudgetBytes", "incremental_bytes",
+                     "estimatedIncrementalBytes", "estimated_incremental_bytes"]
         memory_keys = ["estimate_memory_bytes", "estimate_incremental_memory_bytes",
                        "memoryBudgetBytes", "memory_bytes", "ram_bytes",
                        "estimatedMemoryBytes", "estimated_memory_bytes"]
@@ -162,8 +166,10 @@ def capacity(label):
                      "missing_memory": "UNKNOWN, not zero" if memory is None else None,
                      "matches_root_peer": v.get("agent_id") == ROOT_AGENT and
                                           v.get("conversation_id") == CONVERSATION,
-                     "original_sdk_overlap": str(v.get("workspace", "")).startswith(
-                         "/Users/m1/builds/otz-integration-sdk-82e3b3e5/")})
+                     "original_sdk_overlap": (str(v.get("workspace", "")) ==
+                         "/Users/m1/builds/otz-integration-sdk-82e3b3e5" or
+                         str(v.get("workspace", "")).startswith(
+                         "/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))})
     matched_root_disk = sum(x["disk"] or 0 for x in live if x["matches_root_peer"])
     matched_root_memory = sum(x["memory"] or 0 for x in live if x["matches_root_peer"])
     root_disk_addition = max(0, 32*MIB-matched_root_disk)
