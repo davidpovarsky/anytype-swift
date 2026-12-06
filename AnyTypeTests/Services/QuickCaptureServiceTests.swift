@@ -469,6 +469,90 @@ final class QuickCaptureServiceTests {
         #expect(await middleware.deleteAttempts == 0)
     }
 
+
+    @Test func emptyDraftSnapshotIsRetainedWithoutConditionalDelete() async throws {
+        await middleware.setView(view())
+
+        #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(await middleware.deletedIds.isEmpty)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(storage.lastCaptureSpaceId() == "space")
+        #expect(await middleware.detailWrites.isEmpty)
+        #expect(await middleware.archiveCalls == 0)
+    }
+
+    @Test func contentArrivingAfterTheEmptyPreviewIsNeverDeleted() async throws {
+        await middleware.setView(view())
+        var changed = view()
+        changed.blocks[0].childrenIds = ["arrived-after-read"]
+        changed.blocks.append(.with {
+            $0.id = "arrived-after-read"
+            $0.text.text = "A remote edit after the empty read"
+        })
+        // The original ObjectShow boundary returns its captured empty value
+        // after the fixture's current native object has already changed.
+        await middleware.replaceAfterNextPreview(changed)
+
+        #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(await middleware.deletedIds.isEmpty)
+        let retained = try #require(await middleware.currentPreviewSnapshot())
+        #expect(retained == changed)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(storage.lastCaptureSpaceId() == "space")
+    }
+
+    @Test func nativeDeleteEmptyFlagDoesNotAuthorizeAnUnconditionalDelete() async throws {
+        let flagged = draft().updated(by: [
+            "internalFlags": .with {
+                $0.listValue.values = [Anytype_Model_InternalFlag.Value.editorDeleteEmpty.rawValue.protobufValue]
+            }
+        ])
+        #expect(flagged.internalFlagsValue.contains(.editorDeleteEmpty))
+        await middleware.setView(view(details: flagged))
+
+        #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(await middleware.detailWrites.isEmpty)
+    }
+
+    @Test func repeatedAutomaticCleanupReopensTheSameRecoverableDraft() async throws {
+        await middleware.setView(view())
+        await middleware.setSearchRecords([draft()])
+        for _ in 0..<3 {
+            #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+        }
+
+        let restored = try await service.obtainDraft(spaceId: "space")
+
+        #expect(restored.id == "draft")
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(await middleware.createdCalls == 0)
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(await middleware.detailWrites.isEmpty)
+    }
+
+    @Test func explicitDiscardAfterRetainedCleanupUsesTheOriginalAcknowledgement() async throws {
+        await middleware.setView(view())
+        await middleware.setSearchRecords([draft()])
+        #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(await middleware.deleteAttempts == 0)
+
+        try await service.clearDraft(objectId: "draft", spaceId: "space")
+
+        #expect(await middleware.deleteAttempts == 1)
+        #expect(await middleware.deletedIds == ["draft"])
+        #expect(storage.draftObjectId(spaceId: "space") == nil)
+        #expect(await middleware.archiveCalls == 0)
+        #expect(try await service.storedDraft(spaceId: "space") == nil)
+    }
+
     private func configureMove(
         source: [ObjectViewModel]? = nil, target: [ObjectViewModel]? = nil
     ) async {
@@ -590,6 +674,7 @@ private final class CaptureParticipantsStub: ParticipantsStorageProtocol, Sendab
 
 private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActionsServiceProtocol, SearchMiddleServiceProtocol, CrossSpaceSearchMiddleServiceProtocol {
     private var snapshot: ObjectViewModel?
+    private var replacementAfterPreview: ObjectViewModel?
     private var records = [ObjectDetails]()
     private var deleteFails = false
     private var moveViews: [String: [ObjectViewModel]]?
@@ -610,6 +695,8 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     private(set) var archiveCalls = 0
 
     func setView(_ view: ObjectViewModel) { snapshot = view }
+    func replaceAfterNextPreview(_ value: ObjectViewModel) { replacementAfterPreview = value }
+    func currentPreviewSnapshot() -> ObjectViewModel? { snapshot }
     func setSearchRecords(_ records: [ObjectDetails]) { self.records = records }
     func failDelete() { deleteFails = true }
     func cancelOnPaste() { cancelsOnPaste = true }
@@ -637,6 +724,10 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
             return first
         }
         guard let snapshot else { throw CaptureTestError.unavailable }
+        if let replacement = replacementAfterPreview {
+            self.snapshot = replacement
+            replacementAfterPreview = nil
+        }
         return snapshot
     }
     func open(contextId: String, spaceId: String) async throws -> ObjectViewModel { throw CaptureTestError.unavailable }
