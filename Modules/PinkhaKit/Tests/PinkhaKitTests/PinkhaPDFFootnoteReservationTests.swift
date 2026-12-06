@@ -238,6 +238,20 @@ final class PinkhaPDFFootnoteReservationTests: XCTestCase {
         // Hex keys compare original UTF8 bytes, with no Unicode normalization.
         XCTAssertEqual(actualParagraphs.map(hex).sorted(), fixture.paragraphBytes.map(hex).sorted(),
                        "Every exact original paragraph/number is present once and no extra paragraph is inserted")
+        func assertTaggedOrder(_ markers: [String]) throws {
+            let expected = try markers.map { token in
+                let needle = Data(token.utf8)
+                let matches = fixture.paragraphBytes.filter { $0.range(of: needle) != nil }
+                XCTAssertEqual(matches.count, 1, "Each original marker identifies one exact paragraph")
+                return try XCTUnwrap(matches.first)
+            }
+            let originalBytes = Set(expected)
+            XCTAssertEqual(originalBytes.count, expected.count)
+            XCTAssertEqual(actualParagraphs.filter { originalBytes.contains($0) }, expected,
+                           "Original body and each note retain their own exact tagged reading order")
+        }
+        try assertTaggedOrder(fixture.bodyMarkers)
+        for markers in fixture.noteMarkers { try assertTaggedOrder(markers) }
         let tokens = fixture.bodyMarkers + fixture.noteMarkers.flatMap { $0 }
         XCTAssertEqual(Set(tokens).count, tokens.count)
         var locations: [String: Location] = [:]
@@ -279,10 +293,24 @@ final class PinkhaPDFFootnoteReservationTests: XCTestCase {
         }
         try assertOrdered(fixture.bodyMarkers)
         for markers in fixture.noteMarkers { try assertOrdered(markers) }
+        var bodyNotePairs: [[String: Any]] = []
+        for bodyToken in fixture.bodyMarkers {
+            let body = try XCTUnwrap(locations[bodyToken])
+            for noteToken in fixture.noteMarkers.flatMap({ $0 }) {
+                let note = try XCTUnwrap(locations[noteToken])
+                guard body.index == note.index else { continue }
+                let overlaps = body.lineBounds.intersects(note.lineBounds)
+                XCTAssertFalse(overlaps,
+                               "Original body line \(bodyToken) and note line \(noteToken) must not overlap")
+                bodyNotePairs.append(["body": bodyToken, "note": noteToken, "page": body.index,
+                    "bodyLine": rect(body.lineBounds), "noteLine": rect(note.lineBounds),
+                    "overlaps": overlaps])
+            }
+        }
         let links = try verifyLinks(pdf, endpoints: fixture.endpoints, locations: locations)
         let observations: [String: Any] = ["pages": pdf.pageCount, "sha256": sha(data),
             "sourceParagraphUTF8": fixture.paragraphBytes.map(hex), "actualParagraphUTF8": actualParagraphs.map(hex),
-            "locations": locationWitnesses, "links": links]
+            "locations": locationWitnesses, "links": links, "bodyNoteLinePairs": bodyNotePairs]
         try saveJSON(observations, name: name + "-fidelity.json")
         return Rendered(document: pdf, locations: locations, observations: observations)
     }
