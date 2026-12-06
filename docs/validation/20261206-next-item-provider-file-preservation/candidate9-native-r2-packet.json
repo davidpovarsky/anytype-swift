@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-06T05:52:42.311423+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-candidate9-r2-catalyst.tar.gz",
+  "bytes": 354413,
+  "sha256": "1b582e96fea732c2bb102b8adcd2628cd4cf4b0cdacf11834b56e4c295da51ab",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 87,
+  "head": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b",
+  "status": "NATIVE_ORIGINAL_COMPONENT_PASS",
+  "native_exit": 0,
+  "tests_executed": 9,
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "result": "Passed",
+      "durationInSeconds": 0.023319005966186523
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+      "name": "testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+      "result": "Passed",
+      "durationInSeconds": 0.009591937065124512
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+      "name": "testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+      "result": "Passed",
+      "durationInSeconds": 0.005057930946350098
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "result": "Passed",
+      "durationInSeconds": 0.0061119794845581055
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+      "name": "testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+      "result": "Passed",
+      "durationInSeconds": 0.003587007522583008
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+      "name": "testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+      "result": "Passed",
+      "durationInSeconds": 0.004904985427856445
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+      "name": "testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+      "result": "Passed",
+      "durationInSeconds": 0.004806041717529297
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "result": "Passed",
+      "durationInSeconds": 0.008816957473754883
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+      "name": "testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+      "result": "Passed",
+      "durationInSeconds": 0.00541996955871582
+    }
+  ],
+  "source_inputs": 3,
+  "source_bindings": 2,
+  "cache_reuse_allowed_only_after_this_seal": true
+}
