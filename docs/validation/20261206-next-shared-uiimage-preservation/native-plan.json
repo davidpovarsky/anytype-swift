@@ -1,0 +1,30 @@
+{
+  "schema": "pinkha-original-shared-image-native-plan-v1",
+  "source_baseline": "caf76e7855b764572e1c52ba03216ed9a1beabb5",
+  "source_candidate": "8fe3b3ad20bdb4d0b926b1e9966cc2ff5654fd38",
+  "runner_sha256": "70139f5319ba8aecef22f3e7a61395986549fb5e08a45e5b4a2fe85cf16a6239",
+  "workload": "Full unmodified original SharedContentManager + AnytypeCore + AppTarget + Logger manifests and their exact Pulse/swift-log/swift-protobuf pins",
+  "baseline": "Only SharedImagePreservationTests, 10 genuine UIKit/ImageIO/FileManager methods, original JPEG0.5 production",
+  "candidate": "Same new10 plus all prior26; only explicit PHOTO.jpg→PHOTO.png old expected filename changes",
+  "owner": {
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+  },
+  "resources": {
+    "host": "Mac1",
+    "toolchain": "Xcode27.0",
+    "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+    "simulator": false,
+    "jobs": 1,
+    "own_incremental_disk": 3221225472,
+    "own_memory": 2147483648,
+    "os_disk_margin": 4294967296,
+    "dynamic_os_memory": 2147483648,
+    "peers": "Root32MiBdisk/128MiBRAM;research64/128;PDF64/128. Reconfirm before dispatch. All current declared leases added.",
+    "process_count_gate": false
+  },
+  "custody": "Exact original source/dependency hashes before/after; all original Build/Products copied and rehashed, full xcresult/logs and keepAlways image attachments; failed marker-owned fixtures copied read-only and retained; exact own child/group closure and finished lease before cache reuse.",
+  "admission": "Source/runner public and reviewed before native; clean exact source, native original Catalyst destination, same actual package pins, managed plan/three exclusive locks/owned cache receipt, real available disk/memory/current live allocations. No global cleanup or foreign changes.",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN"
+}
