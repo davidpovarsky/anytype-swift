@@ -1,0 +1,519 @@
+{
+  "schema": "pinkha.original-pending-share-sdk-binding/1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "task_id": "1221200615169788",
+  "qualified_base": "fbbae69ff389441fe9afd55f3be0b7e832b58384",
+  "baseline": "a51b955c56954577a117e433afeec41f0e442a92",
+  "candidate": "8ed945a5dc8c316e9624e779430498b62721f7da",
+  "status": "SOURCE_REVIEW_CLEAR_NATIVE_NOT_RUN",
+  "original_sdk": {
+    "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "same_toolchain_only": true,
+    "xcode": "27.2",
+    "swift": "Apple Swift 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "distribution": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution",
+    "framework_count": 45,
+    "bundle_count": 60,
+    "testable_app_module": {
+      "path": "Frameworks/AnytypeOriginalEditor.framework/Modules/AnytypeOriginalEditor.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 19220284,
+      "sha256": "542104afa15a87fce72c5ef7632a31b4f4648d1097db46f889cfdc03ef778612"
+    },
+    "producer_testing_proof": {
+      "command": {
+        "command": [
+          "xcodebuild",
+          "build",
+          "-project",
+          "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Anytype.xcodeproj",
+          "-scheme",
+          "AnytypeOriginalEditor",
+          "-configuration",
+          "Debug-Anytype",
+          "-destination",
+          "platform=iOS Simulator,id=474B373C-99AC-4674-B3DC-260446C26CD9",
+          "-derivedDataPath",
+          "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived",
+          "-resultBundlePath",
+          "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "OTHER_SWIFT_FLAGS=$(inherited) -D PINKHA_NATIVE_DERIVED $(ORIGINAL_EDITOR_SYMBOL_GRAPH_FLAGS)",
+          "ONLY_ACTIVE_ARCH=YES",
+          "ARCHS=arm64",
+          "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+          "CODE_SIGN_IDENTITY=-",
+          "CODE_SIGNING_ALLOWED=YES",
+          "CODE_SIGNING_REQUIRED=YES",
+          "PROVISIONING_PROFILE_SPECIFIER="
+        ],
+        "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+        "finished_at": "2026-12-05T23:54:32.884762+00:00",
+        "returncode": 0,
+        "started_at": "2026-12-05T23:17:29.869956+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cacfeb48223ca186e451ce7185153c2843b9c72b7a55b2379e813c9ccdf47259",
+        "timed_out": false,
+        "timeout_seconds": 6000
+      },
+      "swift_invocations": [
+        {
+          "line": 185299,
+          "line_bytes": 22196,
+          "line_sha256": "371c1057597254cd514631060b999dc6ce56053b454d5a1b0298ecd43278dcef",
+          "enable_testing": true,
+          "enable_private_imports": false,
+          "invocation_prefix": "    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AnytypeOriginalEditor -Onone @/Users/m1/b",
+          "has_whole_module": false
+        },
+        {
+          "line": 187918,
+          "line_bytes": 22215,
+          "line_sha256": "914bf5cc9a35ac39d414ed8af66a3876eacbbbc876727f3c62fd736a8685e69c",
+          "enable_testing": true,
+          "enable_private_imports": false,
+          "invocation_prefix": "    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AnytypeOriginalEditor ",
+          "has_whole_module": false
+        },
+        {
+          "line": 201651,
+          "line_bytes": 22202,
+          "line_sha256": "42754c811d0171a7ead0ae1f347225012fb6d84af5768c049342d8009066348a",
+          "enable_testing": true,
+          "enable_private_imports": false,
+          "invocation_prefix": "    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AnytypeOriginalEditor -Onone @/User",
+          "has_whole_module": false
+        },
+        {
+          "line": 201660,
+          "line_bytes": 2911,
+          "line_sha256": "3faeb38bbed056e64b720bd6e86708022367d61fe2431d32499eedd736965ccc",
+          "enable_testing": false,
+          "enable_private_imports": false,
+          "invocation_prefix": "    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_27.2.app/Contents/De",
+          "has_whole_module": false
+        }
+      ],
+      "log_sha256": "cacfeb48223ca186e451ce7185153c2843b9c72b7a55b2379e813c9ccdf47259"
+    },
+    "consumer_flags": {
+      "at": "2026-12-06T12:50:55.108839+00:00",
+      "pbx_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/external-consumer/OriginalEditorConsumer.xcodeproj/project.pbxproj",
+      "pbx_sha256": "3b77cce9cc253814fdfbfc873e9f6e9a05f102dceedb3de01d47d473e4061e66",
+      "configurations": [
+        {
+          "id": "E77B010E757E894D7463B8E4",
+          "name": "Debug",
+          "settings": {
+            "SWIFT_INCLUDE_PATHS": [
+              "$(inherited)",
+              "$(PROJECT_DIR)/../distribution/Modules"
+            ],
+            "FRAMEWORK_SEARCH_PATHS": [
+              "$(inherited)",
+              "$(PROJECT_DIR)/../distribution/Frameworks"
+            ],
+            "HEADER_SEARCH_PATHS": [
+              "$(inherited)",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/firebase-ios-sdk/FirebaseInstallations/Source/Library/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/firebase-ios-sdk/FirebaseCore/Sources/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/firebase-ios-sdk/CoreOnly/Sources",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/firebase-ios-sdk/FirebaseMessaging/Sources/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/Network/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/NSData+zlib/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/Reachability/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/MethodSwizzler/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/SwizzlerTestHelpers/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/Logger/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/Environment/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/third_party/IsAppEncrypted/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleUtilities/GoogleUtilities/UserDefaults/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/GoogleDataTransport/GoogleDataTransport/GDTCORLibrary/Public",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/promises/Sources/FBLPromises/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/nanopb/spm_headers",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/swift-markdown/Sources/CAtomic/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/iosMath/iosMath",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/Yams/Sources/CYaml/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/tree-sitter/lib/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/tree-sitter-bash/bindings/swift",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/swift-system/Sources/CSystem/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/swift-cmark/src/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/swift-cmark/extensions/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+              "$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+              "$(PROJECT_DIR)/../distribution/Include"
+            ],
+            "LIBRARY_SEARCH_PATHS": [
+              "$(inherited)",
+              "$(PROJECT_DIR)/../distribution/Libraries"
+            ],
+            "OTHER_SWIFT_FLAGS": [
+              "$(inherited)",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/FirebaseInstallations.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/FirebaseCore.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/firebase-ios-sdk/CoreOnly/Sources/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/FirebaseMessaging.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-AppDelegateSwizzler.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-Network.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-NSData.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-Reachability.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-MethodSwizzler.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-SwizzlerTestHelpers.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-Logger.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-Environment.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/third-party-IsAppEncrypted.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleUtilities-UserDefaults.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/GoogleDataTransport.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/promises/Sources/FBLPromises/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/nanopb.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/swift-markdown/Sources/CAtomic/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/iosMath/iosMath/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/Yams/Sources/CYaml/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/TreeSitter.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/TreeSitterBash.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/swift-system/Sources/CSystem/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/swift-cmark/src/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/swift-cmark/extensions/include/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/IOSSystemStreamBridge.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/GeneratedModuleMaps/CQuickJS.modulemap",
+              "-Xcc",
+              "-fmodule-map-file=$(PROJECT_DIR)/../distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap"
+            ],
+            "SWIFT_VERSION": "5.0",
+            "SWIFT_STRICT_CONCURRENCY": "complete",
+            "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+            "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20"
+          }
+        }
+      ],
+      "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+      "frameworks": [
+        "AmplitudeCore.framework",
+        "AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.framework",
+        "AnytypeCore.framework",
+        "AnytypeOriginalEditor.framework",
+        "AppTarget_-256A0C750C206F_PackageProduct.framework",
+        "BigInt_175F1397B99A03_PackageProduct.framework",
+        "Crypto_17A3B1FFC41E47_PackageProduct.framework",
+        "ExpoAsset.framework",
+        "ExpoBrownfield.framework",
+        "ExpoModulesCore.framework",
+        "ExpoModulesJSI.framework",
+        "ExpoModulesWorklets.framework",
+        "ExpoUI.framework",
+        "Factory_32A9B87E1196645F_PackageProduct.framework",
+        "HanlinExpoNativeCore.framework",
+        "HanlinNodeBridge.framework",
+        "Lib.framework",
+        "Logger.framework",
+        "Logging_35C93DA702091ECE_PackageProduct.framework",
+        "NSCWinterTC.framework",
+        "NativeScript.framework",
+        "NodeMobile.framework",
+        "NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework",
+        "OriginalEditorSharedFirebase.framework",
+        "ProtobufMessages.framework",
+        "Python.framework",
+        "React.framework",
+        "ReactNativeDependencies.framework",
+        "SecureService.framework",
+        "Sentry.framework",
+        "Services.framework",
+        "SharedContentManager.framework",
+        "SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework",
+        "TKLiveSync.framework",
+        "TNSWidgets.framework",
+        "awk.framework",
+        "curl_ios.framework",
+        "files.framework",
+        "hermesvm.framework",
+        "ios_system.framework",
+        "libssh2.framework",
+        "llama.framework",
+        "openssl.framework",
+        "tar.framework",
+        "text.framework"
+      ],
+      "bundles": [
+        "A2UISwiftCore_BasicCatalog.bundle",
+        "Amplitude-Swift_AmplitudeSwift.bundle",
+        "Assets_Assets.bundle",
+        "BitByteData_BitByteData.bundle",
+        "Cache_Cache.bundle",
+        "DesignKit_DesignKit.bundle",
+        "DeviceKit_DeviceKit.bundle",
+        "Firebase_FirebaseCore.bundle",
+        "Firebase_FirebaseCoreInternal.bundle",
+        "Firebase_FirebaseInstallations.bundle",
+        "Firebase_FirebaseMessaging.bundle",
+        "GoogleDataTransport_GoogleDataTransport.bundle",
+        "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle",
+        "GoogleUtilities_GoogleUtilities-Environment.bundle",
+        "GoogleUtilities_GoogleUtilities-Logger.bundle",
+        "GoogleUtilities_GoogleUtilities-MethodSwizzler.bundle",
+        "GoogleUtilities_GoogleUtilities-NSData.bundle",
+        "GoogleUtilities_GoogleUtilities-Network.bundle",
+        "GoogleUtilities_GoogleUtilities-Reachability.bundle",
+        "GoogleUtilities_GoogleUtilities-UserDefaults.bundle",
+        "HanlinSDK_AI_Hanlin.bundle",
+        "HanlinSDK_ExpoWidgets.bundle",
+        "HanlinSDK_HanlinChatUI.bundle",
+        "HanlinSDK_HanlinExactJSONSchema.bundle",
+        "HanlinSDK_HanlinExpoNativeAPI.bundle",
+        "HanlinSDK_HanlinExternalBridgeUI.bundle",
+        "HanlinSDK_HanlinLocalization.bundle",
+        "HanlinSDK_HanlinMiniAppsPicker.bundle",
+        "HanlinSDK_HanlinNativeScriptRuntime.bundle",
+        "HanlinSDK_HanlinPlatformContracts.bundle",
+        "HanlinSDK_HanlinRichUI.bundle",
+        "HanlinSDK_HanlinScriptCompiler.bundle",
+        "HanlinSDK_HanlinScriptContracts.bundle",
+        "HanlinSDK_HanlinScriptExtensions.bundle",
+        "HanlinSDK_HanlinScriptUI.bundle",
+        "HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+        "HanlinSDK_HanlinScriptingSDK.bundle",
+        "HanlinSDK_HanlinWidgetCompiler.bundle",
+        "HanlinSDK_IOSSystemLite.bundle",
+        "HighlightSwift_HighlightSwift.bundle",
+        "Highlightr_Highlightr.bundle",
+        "Kingfisher_Kingfisher.bundle",
+        "Loc_Loc.bundle",
+        "MathJaxSwift_MathJaxSwift.bundle",
+        "Promises_FBLPromises.bundle",
+        "Promises_Promises.bundle",
+        "ProtobufMessages_ProtobufMessages.bundle",
+        "QRCode_QRCode.bundle",
+        "RichTextKit_RichTextKit.bundle",
+        "SWCompression_SWCompression.bundle",
+        "SwiftImageReadWrite_SwiftImageReadWrite.bundle",
+        "SwiftProtobuf_SwiftProtobuf.bundle",
+        "SwiftStreamingMarkdown_SwiftStreamingMarkdown.bundle",
+        "TorahInspectorKit_TorahInspectorUI.bundle",
+        "TreeSitterBash_TreeSitterBash.bundle",
+        "ZIPFoundation_ZIPFoundation.bundle",
+        "iosMath_iosMath.bundle",
+        "nanopb_nanopb.bundle",
+        "swift-crypto_Crypto.bundle",
+        "swift-json-schema_JSONSchema.bundle"
+      ],
+      "clang_context_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution/SourceProvenance/ClangImportContext.json",
+      "clang_context_sha256": "e50a8f0f168891ef58e7811a1e8d2728da4ca02bd6556f99b0adcc96b46d0c72"
+    }
+  },
+  "declarations": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "blob": "355480b972b04fad2a117e16a040f1bfeb5381cd",
+      "original_blob": "355480b972b04fad2a117e16a040f1bfeb5381cd",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "f6a761b04d4af9a19e9fa851fbc9eb07ba21d21f47b9e792b52c4ffa42fa0896"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "blob": "4678f4569647d7f07b82fb98635676519bb9f5a9",
+      "original_blob": "4678f4569647d7f07b82fb98635676519bb9f5a9",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "blob": "28b6281e2541f1d7ad6ecde321997562dc59a14a",
+      "original_blob": "28b6281e2541f1d7ad6ecde321997562dc59a14a",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "blob": "c8e826322240520f1df6812a33f886ee1db0a58d",
+      "original_blob": "c8e826322240520f1df6812a33f886ee1db0a58d",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "3e0eb5c308f1577f9ac0361025c93dc711acee3bae4ec538a3430c7bc10707c9"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceHomepage.swift",
+      "blob": "df3986312a98e41cf459a9b7b5090389c2d585bb",
+      "original_blob": "df3986312a98e41cf459a9b7b5090389c2d585bb",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "322f61898720f2739bdef2689e3e48dc9515f3d03347dbae420dd23d2817bd81"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Icon.swift",
+      "blob": "138789b623cd916e92f401f859958741b90313fb",
+      "original_blob": "138789b623cd916e92f401f859958741b90313fb",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "b4f5977f56af5bd8a90137b61f93f91d33018280ab8cf2305b49d5668e15d002"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceInvite.swift",
+      "blob": "94bb70de14aa003e1758594416602ad792b4d3b6",
+      "original_blob": "94bb70de14aa003e1758594416602ad792b4d3b6",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "922340c6e670af9150f07b82b2abc973744d514f56a282dfa0b2c806d9c8b03a"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Details/ObjectIcon.swift",
+      "blob": "7a2c65eaa75f375dc7a36ed082a9d1ed3a58f1fa",
+      "original_blob": "7a2c65eaa75f375dc7a36ed082a9d1ed3a58f1fa",
+      "scope": "Whole original source file bytes identical between fbbae current and f34 original SDK; nominal declarations consumed from genuine binary module, not copied locally.",
+      "sha256": "2a4cb74469bfcfc9617821b9fa00980059230ef8fcaa57ff8c53f71ea0b4f24c"
+    },
+    {
+      "path": "Modules/Services/Sources/Services/Workspace/WorkspaceService.swift",
+      "current_blob": "cdf22c38b3f647bcd83ab89af29ae4d9f5b5c317",
+      "original_blob": "fc6b4337b5067c11143abe3bc9e27ef0c5db53ac",
+      "scope": "Only complete WorkspaceServiceProtocol declaration and original three-argument generateInvite extension are byte-identical. Original workspace implementation contains other changes and is NOT qualified by this component.",
+      "fragments": [
+        {
+          "symbol": "public protocol WorkspaceServiceProtocol: Sendable",
+          "utf8_bytes": 2426,
+          "byte_identical": true,
+          "sha256": "f56f7f7967dcb506cb04e61100f06dd21dcc0dd0a8985a5392572b9c458bf5f6"
+        },
+        {
+          "symbol": "func generateInvite(spaceId: String, inviteType: InviteType?, permissions: InvitePermissions?) async throws -> SpaceInvite",
+          "utf8_bytes": 256,
+          "byte_identical": true,
+          "sha256": "2567bcd468dc2ef68d01b14297ec3750a1e49a2b320cd754876e1be19367f8e4"
+        }
+      ]
+    }
+  ],
+  "product_inputs": {
+    "baseline": {
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift": {
+        "bytes": 360,
+        "sha256": "367ce41695f5858d9c78bfe51cb42c0d4fbd8f58411e0308205d1454cb978578"
+      },
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift": {
+        "bytes": 1674,
+        "sha256": "8c4f851c6e5fa9fc4e20e533d242b28a1a96bdec6b1714fe29be218803116990"
+      },
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift": {
+        "bytes": 4413,
+        "sha256": "d30ba69448ae4958be3fceb3b438f0ad85f4a5bc55fb274f01a2ef0c0b53fcd2"
+      }
+    },
+    "candidate": {
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift": {
+        "bytes": 360,
+        "sha256": "367ce41695f5858d9c78bfe51cb42c0d4fbd8f58411e0308205d1454cb978578"
+      },
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift": {
+        "bytes": 4008,
+        "sha256": "f48b3b470ea65ecf7689f99af05c614493d5406a719ec2df5c072d06d7c04762"
+      },
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift": {
+        "bytes": 5834,
+        "sha256": "8a796270ff14338cd46b03c49e0afe158b805a2d4b288b52c80c2a20997dc05f"
+      }
+    }
+  },
+  "fixture_inputs": {
+    "AnyTypeTests/Services/PendingShareRetryTests.swift": {
+      "bytes": 25475,
+      "sha256": "97ad640fee4f8280be65df0e6f8e63e3db413871875864b8a52104da7a645309",
+      "methods": 14,
+      "cohorts": [
+        "baseline",
+        "candidate"
+      ],
+      "bodies_and_helpers_byte_identical": true
+    },
+    "AnyTypeTests/Services/PendingShareStorageTests.swift": {
+      "bytes": 8073,
+      "sha256": "05fe537a2a730c5ec60a4d0a962812837765e7862c08013faab46d37b4ec28d3",
+      "methods": 5,
+      "cohorts": [
+        "candidate"
+      ]
+    }
+  },
+  "named_component": {
+    "module": "OriginalPendingShareValidation",
+    "compiled_original_files": [
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift",
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift",
+      "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift"
+    ],
+    "product_adaptation": "Prefix only @testable import AnytypeOriginalEditor to each whole actual original State/Storage/Retry source. Inverse removal must restore all exact input bytes. No original models/protocols copied or reconstructed.",
+    "fixture_adaptation": "Only add @testable import AnytypeOriginalEditor and explicit typealiases for the six local PendingShare types inside the existing named-component import conditional. Every fixture method/helper body must inverse-compare exactly. No synthetic SDK.",
+    "explicit_local_aliases": [
+      "PendingShareState",
+      "PendingIdentity",
+      "PendingShareStorage",
+      "PendingShareStorageProtocol",
+      "PendingShareService",
+      "PendingShareServiceProtocol"
+    ],
+    "driver_flags": [
+      "-swift-version",
+      "5",
+      "-strict-concurrency=complete",
+      "-cxx-interoperability-mode=default",
+      "-Xcc",
+      "-std=gnu++20"
+    ],
+    "original_driver_mapping": "original-driver-flag-mapping.json",
+    "phase1": "Planned original same-toolchain module emission and XCTest fixture typecheck. ZERO runtime tests; no simulator, app link, or SDK rebuild. Actual compiler not yet admitted.",
+    "phase2": "Original iOS XCTest execution of baseline14 and same14+5 candidate remains NOT_RUN/NOT_ALLOCATED. Requires genuine framework/resource link closure and original device/capacity ownership admission."
+  },
+  "boundaries": [
+    "The current and f34 WorkspaceService implementations are not identical; only the consumed public protocol and three-argument invite extension are source-equivalent.",
+    "ParticipantSpace protocol, model declarations, computed writer capacity and exact ObjectIcon Codable source are consumed from the original enabled-testing nominal modules.",
+    "The original three injected production dependencies remain unchanged; only original DI construction exposes that same boundary.",
+    "The service fixtures drive retryIfNeeded, not savePendingAndRunChain's unstructured lifetime.",
+    "Actual SpaceShareViewModel subscription execution, single ServicesDI expression compilation, original RPC acknowledgement, mounted UI, cross-process defaults coordination and full App acceptance are NOT_RUN.",
+    "Captured per-attempt writer/reader split is preserved; no new persisted per-member role history or backend policy is claimed.",
+    "Source and fixture review passed independently, but compilation/runtime remain unverified until actual admitted Apple commands."
+  ],
+  "resource_state": {
+    "native_allocation": "NONE",
+    "source_only_disk_bytes": 67108864,
+    "source_only_memory_bytes": 134217728,
+    "mac2_original_app_future_disk_bytes": 10737418240,
+    "shared_os_disk_bytes": 4294967296,
+    "cache_retirement": "No deletion. Original upload caches held read-only pending root full backup/restore."
+  }
+}
