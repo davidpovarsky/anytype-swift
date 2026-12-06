@@ -1,0 +1,44 @@
+{
+  "UTC": "2026-12-06T07:49:14.077737+00:00",
+  "candidateCommit": "b3ba61e2d622dff1be07353df51868751d2e7082",
+  "candidateWriterSHA256": "2446c7419b628aa20808d6c9bd761962bf5089d6d9fd97b031851c884e5d21f9",
+  "exactColorBodyBindings": {
+    "InlineStyleSweep": {
+      "byteExact": true,
+      "bytes": 5267,
+      "oldSHA256": "506a9da8488cfbe422d7d6b60961b67f55aaeb0d1729f3b1bac81e5b81ad7d1f",
+      "portedSHA256": "506a9da8488cfbe422d7d6b60961b67f55aaeb0d1729f3b1bac81e5b81ad7d1f"
+    },
+    "originalMarkerStartSampling": {
+      "byteExact": true,
+      "bytes": 765,
+      "oldSHA256": "1c7535d41478d6aa855c55a50f8f0565cf09accc4079de52d357cfc0dc014cd5",
+      "portedSHA256": "1c7535d41478d6aa855c55a50f8f0565cf09accc4079de52d357cfc0dc014cd5"
+    },
+    "originalOpaqueSRGBAttributes": {
+      "byteExact": true,
+      "bytes": 455,
+      "oldSHA256": "245cafeeb0a9d71b3165e7e2e9ba5b3c75c0a5b565e1bfab0f92d47fea787f75",
+      "portedSHA256": "245cafeeb0a9d71b3165e7e2e9ba5b3c75c0a5b565e1bfab0f92d47fea787f75"
+    },
+    "originalSyntheticNoteDefault": {
+      "byteExact": true,
+      "bytes": 351,
+      "oldSHA256": "2d1d17dbec23907528b2097cb34f8ad4b23038488967b577d32bb8863f3efb2e",
+      "portedSHA256": "2d1d17dbec23907528b2097cb34f8ad4b23038488967b577d32bb8863f3efb2e"
+    }
+  },
+  "fixtureSHA256": {
+    "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTextColorCrossFormatTests.swift": "e9afb27ea0d2bf76f8054cb7780cce0a86d31b31a02832948fa6abe37bacdad4",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb"
+  },
+  "minimalCandidateDiff": "diff --git a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\nindex ad05b467..8cedd49f 100644\n--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n+++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n@@ -790,7 +790,7 @@ public enum PinkhaPDFExport {\n                 if root.textColor != nil || root.inlineStyles.contains(where: { $0.textColor != nil }) {\n                     // This synthetic label keeps the original export default;\n                     // the following original note text retains its own color.\n-                    attributes[colorKey] = CGColor(gray: 0, alpha: 1)\n+                    attributes[colorKey] = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n                 }\n                 let text = NSMutableAttributedString(string: \"\\(entry.number). \", attributes: attributes)\n                 text.addAttributes([\n@@ -970,7 +970,7 @@ public enum PinkhaPDFExport {\n                         throw PinkhaDocumentExportError.unresolvedFootnotes\n                     }\n                     attributes[colorKey] = text.attribute(colorKey, at: prefix + fragment.range.location,\n-                        effectiveRange: nil) ?? CGColor(gray: 0, alpha: 1)\n+                        effectiveRange: nil) ?? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n                 }\n                 attributes[destinationKey] = \"pinkha-footnote-reference-\\(entry.number)\"\n                 attributes[targetKey] = \"pinkha-footnote-\\(entry.number)\"\n@@ -1070,9 +1070,14 @@ public enum PinkhaPDFExport {\n             default: baseStyles = []\n             }\n             let baseFont = font(size: size, styles: baseStyles)\n+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }\n+            // Keep the original gray default for colorless source. Already-colored\n+            // content uses the same explicit sRGB space for its black defaults.\n+            let defaultColor = hasTextColors ? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n+                : CGColor(gray: 0, alpha: 1)\n             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [\n                 fontKey: baseFont, paragraphKey: paragraph,\n-                colorKey: CGColor(gray: 0, alpha: 1)\n+                colorKey: defaultColor\n             ])\n             var fonts = [baseStyles: baseFont]\n             var sweep = InlineStyleSweep(block.inlineStyles)\n",
+  "nativeStatus": "NOT_RUN",
+  "oldActualBaseline": "R1 8786296b original4 methods:2PASS/2FAIL,69 assertions; full current cohort differs in later independently qualified table/image/outline/index behavior, not in the exact color bodies bound above.",
+  "originalColorSource": "8786296b7a15f4eef48d978878107959e4faf2eb",
+  "originalColorWriterSHA256": "c23c39d73dabeba568540a5561aa453e9ff8c4591f0bfd68b184e1e507da44ba",
+  "originalForegroundAuthorSource": "6a5cc412b28219764a97f9a3af842fa27fc836cf",
+  "portedOriginalColorCommit": "e1b100cc06515a02be5b6b5f7650da380053e767",
+  "portedOriginalColorWriterSHA256": "eefec2f9f8cfcac58fefd2a44d3727438689f839189b53432552c9ac02a2012c",
+  "qualifiedBase": "e6a6a05fded712e37f7d72f60434b554123c5bb7"
+}
