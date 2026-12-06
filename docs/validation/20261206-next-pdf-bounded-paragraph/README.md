@@ -1,0 +1,7 @@
+# Original bounded paragraph integration
+
+Base: `e22d5471040920fb50530a0510b0aa37104555a7`. The original writer remains unchanged for the baseline. The new genuine full-document fixture restores the complete single 12,430-UTF16 pointed-Hebrew paragraph from task1221175029626881 as the child of its real original anchored footnote, without inserted paragraph breaks. The fixture checks all source via native ActualText, all 200 PDFKit pointed-word character geometries against the original short document, original indentation and reciprocal native links. The body has exactly the known original note marker, not blanket-normalized text.
+
+The qualified original writer is expected to refuse this valid paragraph under its retained default CoreText work limit. Native status is NOT_RUN until the isolated source-bound original package gate actually finishes. The same fixture body will be retained for the implementation candidate.
+
+The earlier source-context diagnostic is independently sealed in packet `e8be6042b681e52aee5a0fac2632ef760bb5521019e1c5b2f7e400b5aa2764a5`; it is not a product or pagination acceptance. Candidate scope is the existing original ParagraphLayout only, default whole setter first, strict proved eligibility, native CTFrames and original metadata/drawing, end-only paragraph spacing, exact original source offsets and finite progress. Original color/copy/App gates stay open.
