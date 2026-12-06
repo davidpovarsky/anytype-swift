@@ -1,0 +1,124 @@
+{
+  "schema": "pinkha-root-question-presentation-intake-v1",
+  "at": "2026-12-06T03:32:45.199691+00:00",
+  "source": "7dea0ead74301dae68ef4dd992d4cffb4c409cc6",
+  "leaf": "3e91f0e7fd855aaaef127f6579c54aaf654ae181",
+  "status": "VERIFIED",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "root_head_before": "5d5caf812015298fa7d41fc3db7607b896019bf0",
+  "packet": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/question-presentation-native/question-presentation-7dea0ea-evidence.tar.gz",
+    "bytes": 15550514,
+    "sha256": "7116fdc68ab5d02e70769b6d841bf23221d71b6488f94c5a528f79bc525d3a42",
+    "members": 796,
+    "indexed": 795,
+    "manifest_sha256": "abd6088b5b2802b3b2dc8d5b7438d00ee86adf33b2d4c9cb38ed9065cf009f96"
+  },
+  "native": {
+    "source": "7dea0ead74301dae68ef4dd992d4cffb4c409cc6",
+    "dispatch": {
+      "data": {
+        "command": [
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-255b921a/question-presentation-native-source/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/caches/DerivedData/pinkha-next-255b921a-outline-filter",
+          "--cache-path",
+          "/Users/m1/caches/pinkha-next-255b921a-outline-filter",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaResearchSourceQuestionPresentationTests"
+        ],
+        "pid": 98789
+      },
+      "stage": "swift-test-dispatched",
+      "time": "2026-12-06T03:07:08.721614+00:00"
+    },
+    "terminal": {
+      "data": {
+        "exitCode": 0,
+        "timeout": false
+      },
+      "stage": "swift-test-terminal",
+      "time": "2026-12-06T03:08:27.046180+00:00"
+    },
+    "passed_methods": [
+      "testFullActionWitnessStillRejectsQuestionEditsAndChangedOrdering",
+      "testFullActionWitnessStillRejectsRemovedRecapturedRegroupedOrRetargetedSources",
+      "testPresentationRequiresAcceptedGenerationAndByteExactSpaceAndObject",
+      "testRetiredAndReplacedSnapshotsCannotPresentPreviouslyAcceptedRows",
+      "testTwoThousandQuestionPresentationCostKeepsOriginalFullActionValidation"
+    ],
+    "source_inputs": 250,
+    "dependency_inputs": 417,
+    "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "log_sha256": "7177db074777e8465122e7fa2ddc81622b9afe1d42b52ce6f87efcbbcb490e00",
+    "executable_sha256": "bc2798a984821bb194b43e42fe08381886671d986381dbf084869173a5a9e53e",
+    "bundle_members": 38
+  },
+  "generated_native_inputs": [],
+  "exact_product_paths": [
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionPresentationTests.swift"
+  ],
+  "changed_paths": [
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionPresentationTests.swift",
+    "docs/verification/pinkha-question-presentation-cost-20261206.md"
+  ],
+  "preserved_current_input_differences": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "frozen_sha256": "d86e94faef3f755763ef59131826dd75aa2ee247de9301d939b63aafdf840936",
+      "current_sha256": "302b15d74eec7401f91909b342e0bd758f1f1c88387e597919bf29886479adac"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift",
+      "frozen_sha256": "bbbf00f93bd111aead9ddbe617c0afa8d1471a0d9f22ad58f2a4355cda15c2b0",
+      "current_sha256": "8e3ef343eacdeb187318db2538f58d6cbf45264c91ae259cecf65b1f75db164c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableStructureTests.swift",
+      "frozen_sha256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
+      "current_sha256": "a647ec76a4fb772931fda80b936bf2da239b9153ff759b71dca8904f720dad70"
+    }
+  ],
+  "metrics": [
+    {
+      "fullWitnessCallsPerRound": 8,
+      "fullWitnessMedianNanoseconds": 19629411.5,
+      "fullWitnessNanosecondsPerCall": [
+        19629411.5,
+        21030489.625,
+        20986849,
+        13741802,
+        17555302
+      ],
+      "presentationCallsPerRound": 4096,
+      "presentationMedianNanoseconds": 2131.63232421875,
+      "presentationNanosecondsPerCall": [
+        1068.684814453125,
+        2680.450439453125,
+        1896.097900390625,
+        2131.63232421875,
+        2150.96044921875
+      ],
+      "questions": 2048,
+      "rounds": 5,
+      "sameProcessComponentRatio": 9208.629122845678,
+      "scope": "Original full witness versus accepted-generation presentation guard; not mounted UI."
+    }
+  ],
+  "boundary": "Native5 ran on exact7dea full original PinkhaKit and fc4. Four changed product/test files match the native source; two App files have grammar/source review only. Current root PDF corrections are preserved separately; no full union/App lifecycle/UI/SDK acceptance or native rerun claimed.",
+  "finished": "2026-12-06T03:32:48.112755+00:00"
+}
