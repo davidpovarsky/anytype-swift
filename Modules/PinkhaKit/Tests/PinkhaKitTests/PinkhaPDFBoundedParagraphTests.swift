@@ -162,6 +162,124 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
     }
 
 
+    func testOriginalCompleteTailControlExplainsRejectedSpacingPremise() throws {
+        let original = bpOriginalParagraph(originalLongNote, size: 9.5)
+        let following = bpOriginalParagraph("ממשיכהפסקהמקורית עם מקור נוסף.", size: 9.5)
+        XCTAssertEqual(bpSHA(Data(originalLongNote.utf8)),
+            "c75168fd5682dbb49fb934119c5d1c096fc1137a2a55d95a7e59c09afebd9235")
+        let cases = [(name: "original-final-page", range: NSRange(location: 10112, length: 2319), lines: 22),
+                     (name: "rejected-one-line-premise", range: NSRange(location: 12328, length: 103), lines: 1)]
+        var casesJSON: [[String: Any]] = []
+        var gaps: [CGFloat] = []
+        var candidateHeightPremises: [CGFloat] = []
+        for item in cases {
+            let tail = original.attributedSubstring(from: item.range)
+            let paragraphs = [tail, following]
+            let combined = NSMutableAttributedString(attributedString: tail)
+            combined.append(following)
+            let trace = try PinkhaPDFExport.nativeParagraphPages(combined, width: 475,
+                height: 600, paragraphSpacing: 5)
+            XCTAssertEqual(trace.boundedParagraphs, 0)
+            XCTAssertEqual(trace.pages.count, 1)
+            let page = try XCTUnwrap(trace.pages.first)
+            let actualLines = try bpLines(page)
+            XCTAssertEqual(actualLines.count, item.lines + 1)
+
+            // Independent original complete-paragraph path from baseline2ea:
+            // default nil typesetter; real CTFrame; ceil(max(suggested height,
+            // last native baseline + descent + paragraph spacing)).
+            // This control never invokes the new bounded paragraph source.
+            var top: CGFloat = 0
+            var sourceOffset = 0
+            var originalRecords: [[String: Any]] = []
+            var originalOrigins: [CGPoint] = []
+            var suggestedHeights: [CGFloat] = []
+            var originalUsedHeights: [CGFloat] = []
+            for paragraph in paragraphs {
+                let typesetter = try XCTUnwrap(
+                    CTTypesetterCreateWithAttributedStringAndOptions(paragraph, nil))
+                let setter = CTFramesetterCreateWithTypesetter(typesetter)
+                let remaining = CGRect(x: 0, y: top, width: 475, height: 600 - top)
+                let path = CGRect(x: remaining.minX, y: 600 - remaining.maxY,
+                                  width: remaining.width, height: remaining.height)
+                let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0),
+                                                     CGPath(rect: path, transform: nil), nil)
+                let visible = CTFrameGetVisibleStringRange(frame)
+                XCTAssertEqual(visible.location, 0)
+                XCTAssertEqual(visible.length, paragraph.length)
+                let lines = CTFrameGetLines(frame) as! [CTLine]
+                var origins = [CGPoint](repeating: .zero, count: lines.count)
+                CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+                for (index, line) in lines.enumerated() {
+                    originalRecords.append(try bpOriginalOffsetRecord(line, offset: sourceOffset))
+                    originalOrigins.append(CGPoint(x: path.minX + origins[index].x,
+                                                   y: path.minY + origins[index].y))
+                }
+                let size = CTFramesetterSuggestFrameSizeWithConstraints(setter,
+                    CFRange(location: 0, length: visible.length), nil,
+                    CGSize(width: remaining.width, height: CGFloat.greatestFiniteMagnitude), nil)
+                let last = try XCTUnwrap(lines.last)
+                let origin = try XCTUnwrap(origins.last)
+                var descent: CGFloat = 0
+                _ = CTLineGetTypographicBounds(last, nil, &descent, nil)
+                let textHeight = remaining.height - origin.y + descent
+                let used = ceil(max(size.height, textHeight + 5))
+                XCTAssertTrue(used.isFinite && used > 0)
+                suggestedHeights.append(size.height)
+                originalUsedHeights.append(used)
+                top += used
+                sourceOffset += paragraph.length
+            }
+            XCTAssertEqual(try bpJSON(actualLines.map(\.record)), try bpJSON(originalRecords))
+            XCTAssertEqual(actualLines.map(\.origin), originalOrigins)
+            XCTAssertEqual(page.usedHeight, top)
+            let expectedMeasured = suggestedHeights.reduce(CGFloat.zero) { $0 + ceil($1 + 5) }
+            XCTAssertEqual(trace.measuredHeight, expectedMeasured)
+            XCTAssertEqual(sourceOffset, combined.length)
+
+            // Index translation is observational only; no source or CTLine is changed.
+            var globalRecords: [[String: Any]] = []
+            for drawing in page.frames {
+                let lines = CTFrameGetLines(drawing.frame) as! [CTLine]
+                for line in lines.prefix(drawing.lineCount) {
+                    globalRecords.append(try bpOriginalOffsetRecord(line,
+                        offset: item.range.location + drawing.sourceOffset))
+                }
+            }
+            let gap = originalOrigins[item.lines - 1].y - originalOrigins[item.lines].y
+            gaps.append(gap)
+            let prefixAdvance: CGFloat = item.lines == 22 ? 1200 : 1462.5
+            let premise = ceil(prefixAdvance + suggestedHeights[0] + 5) + ceil(suggestedHeights[1] + 5)
+            candidateHeightPremises.append(premise)
+            casesJSON.append([
+                "name": item.name, "sourceRange": [item.range.location, item.range.length],
+                "defaultWholeTypesetters": 2, "boundedParagraphs": trace.boundedParagraphs,
+                "lineCount": actualLines.count, "sourceUTF16": combined.length,
+                "sourceSHA256": bpSHA(Data(combined.string.utf8)),
+                "suggestedHeights": suggestedHeights.map(Double.init),
+                "originalUsedHeights": originalUsedHeights.map(Double.init),
+                "originalMeasuredHeight": Double(expectedMeasured),
+                "originalPhysicalPageUsedHeight": Double(top),
+                "originalBaselineGap": Double(gap),
+                "immutableOraclePrefixAdvance": Double(prefixAdvance),
+                "heightPremise": Double(premise),
+                "lineOrigins": originalOrigins.map { [Double($0.x), Double($0.y)] },
+                "linesWithOriginalSourceIndices": globalRecords
+            ])
+        }
+        XCTAssertNotEqual(gaps[0], gaps[1],
+                          "The original ceil is tied to paragraph baseline phase, not a universal one-line gap.")
+        XCTAssertNotEqual(candidateHeightPremises[0], candidateHeightPremises[1],
+                          "Adding a fractional advance to an already rounded one-line suggestion is not an original height oracle.")
+        let data = try bpJSON([
+            "source": "f31b563 product; independent baseline2ea complete-paragraph formula",
+            "defaultWorkLimitPreserved": true, "productSourceChanged": false,
+            "cases": casesJSON
+        ])
+        try saveDiagnostic(data, fileName: "original-complete-tail-spacing-controls.json")
+        print("PDF_ORIGINAL_COMPLETE_TAIL_CONTROL gaps=\(gaps) heightPremises=\(candidateHeightPremises)")
+    }
+
     private func saveDiagnostic(_ data: Data, fileName: String) throws {
         if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
             let directory = URL(fileURLWithPath: root)
