@@ -383,6 +383,37 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             values.append(("footnote " + name, value, 5))
         }
         XCTAssertEqual(values.count, 21)
+        // NSNumber may choose storage independently of its source initializer.
+        // Preserve the actual native value type before applying any admission
+        // assertion; this does not change an input or its expected refusal.
+        let numericWitnesses: [[String: Any]] = values.map { name, value, _ in
+            let keys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
+            var attributes: [[String: Any]] = []
+            for key in keys {
+                guard let raw = value.attribute(key, at: 0, effectiveRange: nil) as AnyObject? else { continue }
+                let type = CFGetTypeID(raw)
+                var record: [String: Any] = [
+                    "attribute": key.rawValue, "typeID": Int(type),
+                    "isCFBoolean": type == CFBooleanGetTypeID(),
+                    "isCFNumber": type == CFNumberGetTypeID()
+                ]
+                if let number = raw as? NSNumber {
+                    record["objCType"] = String(cString: number.objCType)
+                    record["numberDescription"] = number.stringValue
+                }
+                if type == CFNumberGetTypeID() {
+                    let number = raw as! CFNumber
+                    var integer: Int64 = 0
+                    record["cfNumberType"] = Int(CFNumberGetType(number).rawValue)
+                    record["isFloatingStorage"] = CFNumberIsFloatType(number)
+                    record["int64ReadLossless"] = CFNumberGetValue(number, .sInt64Type, &integer)
+                    record["int64Value"] = integer
+                }
+                attributes.append(record)
+            }
+            return ["name": name, "atOriginalUTF16Offset": 0, "attributes": attributes]
+        }
+        try saveDiagnostic(numericWitnesses, name: "styled-negative-native-value-types")
         var acceptedWhole = 0, refused = 0
         var observations: [[String: Any]] = []
         for (name, value, spacing) in values {

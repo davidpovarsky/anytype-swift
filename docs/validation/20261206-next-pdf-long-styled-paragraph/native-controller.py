@@ -104,12 +104,13 @@ try:
    if not isinstance(pid,int) or pid<=0:continue
    b=ctypes.create_string_buffer(4096);ctypes.set_errno(0);n=lib.proc_pidpath(pid,b,len(b))
    identity.append({'field':field,'pid':pid,'presentInAllPIDSnapshot':pid in globalPIDs if globalPIDs is not None else None,'pathReturn':n,'errno':ctypes.get_errno(),'executable':b.value.decode(errors='replace') if n>0 else None})
-  diskFields=[k for k in ['estimate_incremental_bytes','diskBudgetBytes','incremental_bytes'] if k in v]
+  diskFields=[k for k in ['estimate_incremental_bytes','estimatedIncrementalBytes','estimated_incremental_bytes','diskBudgetBytes','incremental_bytes'] if k in v]
   memoryFields=[k for k in ['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes'] if k in v]
   deviceOnly=(v.get('schema')=='cherri-app109-owned-device-reservation/1'
    and v.get('exclusiveDeviceScope') is True
-   and re.fullmatch(r'[0-9A-Fa-f-]{36}',str(v.get('uuid',''))) is not None
-   and isinstance(v.get('runtime'),str) and isinstance(v.get('workspace'),str))
+   and v.get('uuid')=='FA7778D8-CC73-45AA-9385-C31E2073E312'
+   and v.get('runtime')=='com.apple.CoreSimulator.SimRuntime.iOS-27-2'
+   and v.get('workspace')=='/Users/m1/builds/cherri-complete202-final-20261202-01/source')
   if not diskFields:
    assert deviceOnly, 'Cannot quantify a live build allocation: '+str(p)
   for field in diskFields+memoryFields:
@@ -192,7 +193,7 @@ try:
   values=[record.get(key,0) for key in keys]
   assert all(isinstance(v,int) and not isinstance(v,bool) and v>=0 for v in values),values
   return max(values)
- diskKeys=['estimate_incremental_bytes','diskBudgetBytes','incremental_bytes']
+ diskKeys=['estimate_incremental_bytes','estimatedIncrementalBytes','estimated_incremental_bytes','diskBudgetBytes','incremental_bytes']
  memoryKeys=['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes']
  processKeys=['estimate_incremental_processes','estimatedProcesses','estimated_processes']
  declared=sum(amount(x['record'],diskKeys) for x in leases if x['declaredDiskFields'])

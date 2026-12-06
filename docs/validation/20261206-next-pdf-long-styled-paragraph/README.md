@@ -45,3 +45,9 @@ Fresh13:19UTC Asana/GitHub/Heartbeat and all-host audit preceded allocation:162 
 - https://developer.apple.com/documentation/uikit/nsstrikethroughstyleattributename
 
 Status: source-only. Baseline, original oracle and candidate are NOT_RUN until their separate actual admission and receipts.
+
+## Before-native controller and numeric evidence review
+
+The baseline child binds the final physical fixture and complete controller hashes in phase-plan.json. Both declared-disk readers validate and take the maximum across estimate_incremental_bytes, estimatedIncrementalBytes, estimated_incremental_bytes, diskBudgetBytes and incremental_bytes. The only device-only exception matches the exact retained Cherri schema, UUID, runtime and workspace; its disk and memory remain UNKNOWN, its ownership is retained, and no simulator is used. Unknown build allocations still fail closed.
+
+The new 21-case negative method additionally records native NSNumber/CFNumber storage and conversion evidence before its unchanged assertions. Initializer spelling is not proof of actual numeric storage. This adds no product admission, input substitution or expectation change; both original full-document methods, native font factory and physical comparison helpers remain unchanged. No native phase has run on this source.
