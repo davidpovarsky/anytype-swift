@@ -1,0 +1,47 @@
+# Original long styled body/table — frozen source preparation
+
+Owner: agent-ebb7b5e133444fe2b05edab1e3730b6d, conversation conv-255b921ab603498188a57fe1ea49dfdb. Allocation is recorded on Asana1221175029626881, comment1221200238656699.
+
+## Scope and original source
+
+The existing source is fa505, normally merged with qualified root3808e4b46e39f45d69da5cd5b0a4749798836030. Writer SHA6abe97781c6bc5b8f5f730dbf8f378bb3ac704d8af6a705dc279b96b63916770 and helper SHAba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68 are unchanged in this baseline.
+
+Only the already-owned BoundedParagraph.admits body12/8/3 profile may later admit the four original font-factory results and original single underline/strike. No production change exists in this baseline. No footnote admission, style sweep, renderer, font factory, CMap, semantic text, original helper contract, SDK or other producer is replaced.
+
+The four fonts are the original Helvetica12 factory's exact CTFontCreateCopyWithSymbolicTraits outputs for none/bold/italic/both, including its original nil fallback. New tests record actual normalized descriptor names/keys/traits, native font traits/size/matrix, glyphs and fallback fonts. Original decorations are NSNumber integers for NSUnderlineStyle.single.
+
+## Frozen phases
+
+1. Baseline: exactly the two genuine long styled body/table methods, before any admission change. Their short16-sentence original controls contain every combination and prove actual underline/strike pixel differences when only the corresponding decoration is removed.
+2. Separately admitted original reference: one finite TEST-ONLY whole original CoreText constructor at body487.28×721.89 and original two-column cell231.64×709. The source has12430 UTF16 units plus its original LF. The first default constructor result is retained. No production constructor gets the test-only opt-in. The original all-line/glyph/font/metric/source/origin output must be sealed and pinned before candidate qualification.
+3. Candidate: the two original product methods, exact immutable whole-oracle comparison and native painting,21 additional style boundary controls, and the two unchanged original13-case methods. The capture method is excluded.
+
+No expected output is fitted from a candidate. If the original whole constructor already accepts a relevant route, preserve that baseline truth.
+
+## Physical painting
+
+Style spans cycle all16 combinations across the original complete sentences, including ordinary spaces. The first original prefix also starts styled. Native line/window/page boundaries can therefore cut an active style span without changing source or attributes.
+
+Each immutable original oracle page supplies the only source range and glyph/typographic/underline bounds. A genuine short control is exported by the unchanged original writer from that exact range with translated original spans. A nonfinal control receives only the writer's explicit LF; this difference is recorded. Raster crops use sRGB RGBA8,2pixels/point, the exact original page/content/cell-padding constants and a fixed1pt edge margin. They exclude table borders and compare all bytes without a tolerance. This is an original-writer control, not a replacement renderer or a duplicate strike-placement formula.
+
+Full-document fixtures also retain exact complete ActualText bytes, ordered canonical Table/TR/TH/TD identities, materialized blank versus absent cells, all200 pointed words' selections/bounds, actual original image pixels/Alt/Document order/physical placement, true reciprocal note links and exact external URL.
+
+## Preserved negative and acceptance boundaries
+
+All26 existing negative inputs and both entire original fixture files stay byte-exact. Their contract remains default-whole success→bounded0, otherwise original refusal. None is a positive body font/decoration case. The new21 cases cover unsupported font families/sizes/matrices, unknown attributes, invalid underline/strike integer types/values, and styled footnotes.
+
+The actual804 exact PDFKit UTF8 failures and69 text-color assertion failures remain OPEN. These source/layout/painting tests do not normalize reader text or claim whole App, Word or release acceptance.
+
+## Ownership evidence
+
+Fresh13:19UTC Asana/GitHub/Heartbeat and all-host audit preceded allocation:162 tasks/104 open; Mac1 97 observed paths/52 writer copies with no scoped dirty source, Mac2 50/34 with only historical unchanged a081c7872e1dcce795d5e5a531032bfc825920cae4aef212e11a1344c2860332 dirty delta, GCP96 registrations with4 unchanged accessible writer files but Git reads permission-UNKNOWN and65 absent registrations UNKNOWN. Those historical owners/trees remain protected. Root allocated only the existing guard plus this new fixture/docs. No age-based release, foreign mutation or native reservation is inferred.
+
+## Primary API references
+
+- https://developer.apple.com/documentation/coretext/ctfontcreatecopywithsymbolictraits(_:_:_:_:_:)
+- https://developer.apple.com/documentation/coretext/ctfontcopyfontdescriptor(_:)
+- https://developer.apple.com/documentation/coretext/ctfontcopytraits(_:)
+- https://developer.apple.com/documentation/uikit/nsunderlinestyleattributename
+- https://developer.apple.com/documentation/uikit/nsstrikethroughstyleattributename
+
+Status: source-only. Baseline, original oracle and candidate are NOT_RUN until their separate actual admission and receipts.
