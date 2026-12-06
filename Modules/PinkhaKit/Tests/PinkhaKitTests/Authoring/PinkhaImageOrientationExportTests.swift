@@ -1,6 +1,8 @@
 #if os(macOS) && canImport(PDFKit) && canImport(ImageIO)
 import Foundation
+#if canImport(FoundationXML)
 import FoundationXML
+#endif
 import CoreGraphics
 import ImageIO
 import PDFKit
