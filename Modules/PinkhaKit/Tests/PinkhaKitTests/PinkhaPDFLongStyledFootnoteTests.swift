@@ -391,17 +391,52 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
 
         XCTAssertEqual(externalURLs.map { Data($0.utf8) }, [Data(external.absoluteString.utf8)])
         XCTAssertEqual(links.count, 2)
-        for (page, annotation, destination) in links {
-            let targets = links.filter {
-                $0.0 === destination.page && $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
+        var endpointContexts: [(name: String, page: PDFPage, line: CGRect)] = []
+        var endpointWitnesses: [[String: Any]] = []
+        for (name, token) in [("original-body-reference", "מראהמקוםמקורי"),
+                              ("original-root-note", note)] {
+            let matches = pdf.findString(token, withOptions: [])
+            XCTAssertEqual(matches.count, 1, name)
+            let marker = try XCTUnwrap(matches.first)
+            XCTAssertEqual(marker.pages.count, 1, name)
+            XCTAssertEqual(marker.string.map { Data($0.utf8) }, Data(token.utf8), name)
+            let page = try XCTUnwrap(marker.pages.first)
+            let box = marker.bounds(for: page)
+            let line = try XCTUnwrap(page.selectionForLine(at: CGPoint(x: box.midX, y: box.midY)))
+            let lineText = try XCTUnwrap(line.string)
+            XCTAssertNotEqual((lineText as NSString).range(of: token, options: .literal).location, NSNotFound, name)
+            let lineBox = line.bounds(for: page)
+            XCTAssertTrue(lineBox.minX.isFinite && lineBox.minY.isFinite &&
+                          lineBox.maxX.isFinite && lineBox.maxY.isFinite && !lineBox.isEmpty, name)
+            XCTAssertTrue(lineBox.intersects(box), name)
+            endpointContexts.append((name, page, lineBox))
+            endpointWitnesses.append(["name": name, "sourceWordUTF8": lfHex(Data(token.utf8)),
+                "page": pdf.index(for: page), "wordBounds": lfRect(box),
+                "nativeLineBounds": lfRect(lineBox), "nativeLineUTF8": lfHex(Data(lineText.utf8))])
+        }
+        var reciprocalEdges: [[Int]] = [], endpointNames: [String] = []
+        for (index, item) in links.enumerated() {
+            let (page, annotation, destination) = item
+            let targets = links.enumerated().filter {
+                $0.offset != index && $0.element.1 !== annotation &&
+                $0.element.0 === destination.page &&
+                $0.element.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
             }
             XCTAssertEqual(targets.count, 1)
-            let target = try XCTUnwrap(targets.first)
+            let matched = try XCTUnwrap(targets.first)
+            let target = matched.element
+            XCTAssertFalse(annotation === target.1, "A note link cannot satisfy reciprocity by pointing to itself")
             XCTAssertTrue(target.2.page === page)
             XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
+            reciprocalEdges.append([index, matched.offset])
+            let identities = endpointContexts.filter { $0.page === page && $0.line.intersects(annotation.bounds) }
+            XCTAssertEqual(identities.count, 1, "Each original numeric annotation belongs to one genuine source-marker line")
+            endpointNames.append(try XCTUnwrap(identities.first).name)
         }
+        XCTAssertEqual(reciprocalEdges, [[0, 1], [1, 0]], "Exactly one directed edge each way between the two distinct original annotations")
+        XCTAssertEqual(Set(endpointNames), Set(["original-body-reference", "original-root-note"]))
         let signature: [String: Any] = ["tags": tags, "pages": pages, "annotations": annotations,
-            "imagePlacement": imagePlacement,
+            "imagePlacement": imagePlacement, "reciprocalEdges": reciprocalEdges, "endpointWitnesses": endpointWitnesses,
             "pointedWords": wordObservations, "expectedSourceUTF8": lfHex(Data(expected.utf8)),
             "copyGate": "Separate original strict804 failure remains open; this route does not normalize"]
         let signatureData = try lfJSON(signature)
