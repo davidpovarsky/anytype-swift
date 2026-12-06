@@ -1,5 +1,5 @@
 {
-  "schema": "pinkha.closed-cache-stream-plan/1",
+  "schema": "pinkha.closed-cache-stream-plan/2",
   "status": "SOURCE_ONLY_NOT_DISPATCHED_NO_RETIREMENT",
   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
   "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
@@ -72,7 +72,45 @@
     "stdout": "Binary tar ONLY; receiver must not combine stderr.",
     "locks": "All3 exact owned cache locks; live exact-cache lease and open handles refuse transfer.",
     "before_after": "Full known node membership, bytes/SHA, modes/IDs/times/flags/xattrs and native ACL census match original inventory; changed metadata refuses source qualification.",
-    "failed_closure": "Keep a running CLOSURE_PENDING lease; preserve all actual process handles; no foreign process kill."
+    "failed_closure": "Keep a running CLOSURE_PENDING lease; preserve all actual process handles; no foreign process kill.",
+    "host_identity": {
+      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "uid": 501,
+      "effective_uid": 501,
+      "checked_before_phase_creation": true
+    },
+    "home_policy_sha256": "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b",
+    "optional_builds_policy": "Only true FileNotFoundError/ENOENT is recorded absent; other read errors stop before creating phase.",
+    "memory_aliases": [
+      "estimate_memory_bytes",
+      "estimate_incremental_memory_bytes",
+      "memoryBudgetBytes",
+      "memory_bytes",
+      "ram_bytes",
+      "estimatedMemoryBytes",
+      "estimated_memory_bytes"
+    ],
+    "lease_classification": {
+      "canonical_manager_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "terminal": "Explicit lifecycle state=finished, or status=finished only when state is absent; closure_pending or contradictory active status remains retained.",
+      "unknown": "Every other/missing lifecycle state remains nonterminal/unknown, including status=failed. Unknown memory remains separate, never interpreted as an ownership release."
+    },
+    "root_peer": {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "memory_bytes": 134217728,
+      "rule": "Sum max validated aliases for each matching nonterminal/unknown record; add max(0,128MiB-matchedmemory). No foreign record deduplication."
+    },
+    "copyfile_metadata": "Remove COPYFILE_DISABLE from the sender's child environment only; parent/host configuration unchanged.",
+    "interruption": {
+      "signals": [
+        "SIGHUP",
+        "SIGINT",
+        "SIGTERM"
+      ],
+      "behavior": "First signal enters bounded actual-owned-child cleanup; repeated signals ignored only while reconciling. Receiver pipe closure produces actual native tar EPIPE/SIGPIPE/nonzero exit; stdout and stderr stay separate.",
+      "unrecoverable": "SIGKILL/host loss cannot be caught. A nonterminal lease and source are retained; no receiver success promotion from partial stdout."
+    }
   },
   "receiver": {
     "owner": "root",
@@ -85,7 +123,9 @@
       "Bounded wall/size and throughput handling; on failure retain source and owned incomplete proof, no success claim.",
       "Independently validate all archive paths and every file SHA/mode/symlink/hardlink topology against original complete source inventory; allow only recognized native AppleDouble metadata entries, retain them.",
       "Do not infer macOS xattr/ACL restoration from Linux extraction. Root will use native Mac1 metadata-preserving restore plus original encrypted archive PUT/GET/readback.",
-      "No Mac2 cache retirement until the complete backup/restore, cold readback, original owner handoff and fresh retention/handle gates pass."
+      "No Mac2 cache retirement until the complete backup/restore, cold readback, original owner handoff and fresh retention/handle gates pass.",
+      "If SSH ends without a complete sender receipt, read the exact phase receipt and lease through the existing strict route. Never promote partial output or infer closure from receiver disconnect.",
+      "Reconcile every recorded actual PID/PGID against a fresh identity/ancestry/command observation. If a group is still present or identity cannot be established, leave its original lease running CLOSURE_PENDING and retain source/partial output; do not kill a PID solely from an old receipt. Once all exact owned groups are proven absent, append an independent closure receipt before release. No cache retirement is authorized by this sender."
     ]
   },
   "exclusions": [
@@ -93,10 +133,5 @@
     "PendingShare and Chat source/typecheck/runtime qualification unchanged;0 tests run by this controller.",
     "No global limits, foreign lease/process changes, or source/cache deletion."
   ],
-  "source_parse": {
-    "python_ast": "PASS_SOURCE_PARSE_ONLY",
-    "bytes": 17002,
-    "sha256": "0a63c436aaa3afb4f7d826f4c253ea2b6e133c6c4766faf50e67cb36849cb811",
-    "executed_controller": false
-  }
+  "replaces_source_only_commit": "3cd01a91b8de1cedb7de6ac7254daa22fb007682"
 }

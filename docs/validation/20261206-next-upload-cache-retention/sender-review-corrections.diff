@@ -1,0 +1,185 @@
+--- 3cd01a91/stream_closed_mac2_caches.py
++++ candidate/stream_closed_mac2_caches.py
+@@ -4,7 +4,7 @@
+ The existing authorized GCP SSH receiver owns the destination and verifies it.
+ """
+ import argparse, collections, ctypes, datetime, fcntl, hashlib, json, os
+-import pathlib, re, resource, signal, stat, subprocess, sys, time, traceback
++import pathlib, re, resource, signal, socket, stat, subprocess, sys, time, traceback
+ 
+ P = pathlib.Path
+ GIB, MIB = 1024**3, 1024**2
+@@ -22,17 +22,42 @@
+ LEDGER = P("/Users/m1/.local/state/mac-storage/leases")
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
++EXPECTED_HOST = "b9c3396a-d75c-4700-870e-9cb7387c97ae"
++HOME_POLICY = P("/Users/m1/AGENTS.md")
++HOME_POLICY_SHA = "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
++ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
++ROOT_MEMORY = 128*MIB
+ a = argparse.ArgumentParser()
+ a.add_argument("--attempt", required=True)
+ a.add_argument("--expected-controller-sha256", required=True)
+ args = a.parse_args()
+ assert re.fullmatch(r"[a-z0-9][a-z0-9-]{1,50}", args.attempt)
+ assert re.fullmatch(r"[0-9a-f]{64}", args.expected_controller_sha256)
++# Host/user/controller/policy reads precede every sender-created directory/file.
++assert sys.platform == "darwin" and socket.gethostname() == EXPECTED_HOST
++assert os.getuid() == 501 and os.geteuid() == 501
++assert hashlib.sha256(P(__file__).read_bytes()).hexdigest() == args.expected_controller_sha256
++home_policy = HOME_POLICY.read_bytes()
++assert hashlib.sha256(home_policy).hexdigest() == HOME_POLICY_SHA
++assert b"mac-process-admission-policy-20261202" in home_policy
++policy_inputs = {str(HOME_POLICY): {"present": True, "sha256": HOME_POLICY_SHA}}
++optional_policy = P("/Users/m1/builds/AGENTS.md")
++try:
++    optional_data = optional_policy.read_bytes()
++except FileNotFoundError as e:
++    assert e.errno == 2
++    policy_inputs[str(optional_policy)] = {"present": False, "errno": e.errno}
++else:
++    assert b"mac-process-admission-policy-20261202" in optional_data
++    policy_inputs[str(optional_policy)] = {"present": True,
++        "sha256": hashlib.sha256(optional_data).hexdigest()}
+ PHASE = EV / ("closed-cache-stream-" + args.attempt)
+ PHASE.mkdir(exist_ok=False)
+ LEASE = LEDGER / ("pinkha-next-owned-cache-stream-255b921a-" + args.attempt + ".json")
+ assert not LEASE.exists()
+ env = dict(os.environ, LC_ALL="C", GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")
++copyfile_disable_present = "COPYFILE_DISABLE" in env
++env.pop("COPYFILE_DISABLE", None)  # Preserve native copyfile/AppleDouble metadata.
+ held, children = [], []
+ lease = None
+ exit_code = 125
+@@ -44,7 +69,12 @@
+      "archive_stdout_only": True, "wall_limit_seconds": 900,
+      "tar_cpu_limit_seconds": 180, "tar_rss_limit_bytes": 192*MIB,
+      "own_memory_forecast": 256*MIB, "existing_metadata_forecast": 32*MIB,
+-     "runtime_tests": 0}
++     "runtime_tests": 0,
++     "host_identity": {"hostname": socket.gethostname(), "uid": os.getuid(),
++                       "effective_uid": os.geteuid()},
++     "policy_inputs": policy_inputs,
++     "copyfile_disable_removed_from_child_environment": copyfile_disable_present,
++     "signal_observations": []}
+ 
+ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):
+@@ -157,6 +187,18 @@
+         "elapsed_seconds":time.monotonic()-started}
+     save()
+ 
++def interrupted(signum, frame):
++    # The first catchable disconnect/termination signal enters the same bounded
++    # owned-child cleanup. Ignore repeats while that cleanup writes its receipt.
++    r["signal_observations"].append({"signal":signum,"at":now()})
++    for caught in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
++        signal.signal(caught, signal.SIG_IGN)
++    raise InterruptedError("Receiver/owner interrupted sender: "+str(signum))
++
++for caught in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
++    signal.signal(caught, interrupted)
++# Python keeps SIGPIPE ignored. A closed receiver makes the native tar child
++# fail with EPIPE/SIGPIPE; its actual exit and owned group are then reconciled.
+ r["started_at"]=now();save()
+ try:
+     assert sha(__file__)==args.expected_controller_sha256
+@@ -173,40 +215,66 @@
+                and not x["local_secret_identity_path_present"] and x["exit"]==0
+                for x in private["git_configs"])
+     r["private_material_preflight_sha256"]=PRIVATE_SHA
+-    r["policy_inputs"]={}
+-    for p,required in [(P("/Users/m1/AGENTS.md"),True),(P("/Users/m1/builds/AGENTS.md"),False)]:
+-        try: data=p.read_bytes()
+-        except FileNotFoundError as e:
+-            assert not required;r["policy_inputs"][str(p)]={"present":False,"errno":e.errno};continue
+-        assert b"mac-process-admission-policy-20261202" in data
+-        r["policy_inputs"][str(p)]={"present":True,"sha256":hashlib.sha256(data).hexdigest()}
++    assert hashlib.sha256(HOME_POLICY.read_bytes()).hexdigest()==HOME_POLICY_SHA
++    for path, observed in policy_inputs.items():
++        p=P(path)
++        if observed["present"]:
++            assert sha(p)==observed["sha256"], "Applicable policy changed"
++        else:
++            try:p.read_bytes()
++            except FileNotFoundError as e:assert e.errno==2
++            else:raise RuntimeError("Optional policy appeared; review before dispatch")
+     for p in LOCKS:
+         assert p.is_file() and not p.is_symlink()
+         fd=os.open(str(p),os.O_RDONLY|os.O_NOFOLLOW)
+         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);held.append(fd)
+-    live=[]
++    live=[];terminal=[]
+     for p in sorted(LEDGER.glob("*.json")):
+-        v=json.loads(p.read_text())
+-        state=str(v.get("state",v.get("status",""))).lower()
+-        if state not in ["running","building","reserved","queued"]:continue
+-        # A lease mentioning either exact cache is conflicting ownership.
+-        raw=p.read_bytes()
+-        assert all(str(root).encode() not in raw for root in ROOTS), "Live exact cache owner"
++        raw=p.read_bytes();v=json.loads(raw)
++        assert isinstance(v,dict), "Unknown lease schema"
++        # The installed canonical manager 612cb6b3 writes state=finished.
++        # Some original external records use status=finished instead. Only that
++        # explicit terminal value is excluded; all missing/other values remain.
++        lifecycle_key="state" if v.get("state") is not None else "status"
++        lifecycle_value=v.get(lifecycle_key)
++        state=lifecycle_value.strip().lower() if isinstance(lifecycle_value,str) else None
++        contradictory_active=(lifecycle_key=="state" and
++            isinstance(v.get("status"),str) and v["status"].strip().lower() in
++            ("running","building","reserved","queued","starting","active","closure_pending"))
++        proven_terminal=(state=="finished" and not v.get("closure_pending",False)
++                         and not contradictory_active)
++        identity={"path":str(p),"sha256":hashlib.sha256(raw).hexdigest(),
++                  "lifecycle_key":lifecycle_key,"lifecycle_value":lifecycle_value}
++        if proven_terminal:
++            terminal.append({**identity,"classification":"explicit_finished"});continue
++        # A nonterminal/unknown record mentioning either exact cache conflicts.
++        assert all(str(root).encode() not in raw for root in ROOTS), "Live/unknown exact cache owner"
+         keys=["estimate_memory_bytes","estimate_incremental_memory_bytes","memoryBudgetBytes",
+-              "memory_bytes","ram_bytes"]
++              "memory_bytes","ram_bytes","estimatedMemoryBytes","estimated_memory_bytes"]
+         memories=[v[k] for k in keys if k in v and v[k] is not None]
+         assert all(isinstance(n,int) and not isinstance(n,bool) and n>=0 for n in memories)
+-        live.append({"path":str(p),"sha256":hashlib.sha256(raw).hexdigest(),
+-                     "memory_bytes":max(memories) if memories else None,
+-                     "memory_unknown":not memories,"state":state})
++        memory=max(memories) if memories else None
++        live.append({**identity,"memory_bytes":memory,"memory_unknown":not memories,
++                     "memory_aliases_present":[k for k in keys if k in v],
++                     "classification":"nonterminal_or_unknown",
++                     "matches_root_peer":v.get("agent_id")==ROOT_AGENT and
++                                         v.get("conversation_id")==CONVERSATION})
++    matched_root_memory=sum(x["memory_bytes"] or 0 for x in live if x["matches_root_peer"])
++    root_memory_increment=max(0,ROOT_MEMORY-matched_root_memory)
++    r["terminal_lease_classification"]=terminal
+     pressure=readcmd("memory",["/usr/bin/memory_pressure","-Q"]).decode()
+     m=re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure);assert m
+     physical=int(readcmd("physical-memory",["/usr/sbin/sysctl","-n","hw.memsize"]))
+     available=int(physical*float(m.group(1))/100)
+-    required=256*MIB+2*GIB+sum(x["memory_bytes"] or 0 for x in live)
++    required=256*MIB+2*GIB+sum(x["memory_bytes"] or 0 for x in live)+root_memory_increment
+     free=os.statvfs("/System/Volumes/Data").f_bavail*os.statvfs("/System/Volumes/Data").f_frsize
+     r["capacity"]={"at":now(),"available_memory_estimate":available,"required_memory":required,
+-       "live_foreign_allocations":live,"memory_pressure":pressure,"free_disk":free,
++       "live_or_unknown_allocations":live,"memory_pressure":pressure,"free_disk":free,
++       "root_peer_forecast":{"agent_id":ROOT_AGENT,"conversation_id":CONVERSATION,
++          "announced_memory":ROOT_MEMORY,"matching_validated_memory":matched_root_memory,
++          "additional_memory":root_memory_increment},
++       "unknown_memory_policy":"Retained explicitly; missing RAM is not declared zero or an ownership release.",
++
+        "local_archive_growth":0,"existing_metadata_budget":32*MIB,
+        "original_app_future_disk":10*GIB,"os_disk_margin":4*GIB,
+        "disk_note":"No archive/cache materialization on this Mac; existing32MiB metadata scope only. Future original reservations remain held, not borrowed.",
+@@ -263,6 +331,10 @@
+ except BaseException as e:
+     r.update(status="FAILED_RETAIN_SOURCE",error=repr(e),traceback=traceback.format_exc())
+ finally:
++    # A second HUP/TERM cannot interrupt reconciliation after an I/O/timeout
++    # exception has already entered cleanup.
++    for caught in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
++        signal.signal(caught, signal.SIG_IGN)
+     r["cleanup"]=[]
+     for label,p in children:
+         if p.poll() is None:
