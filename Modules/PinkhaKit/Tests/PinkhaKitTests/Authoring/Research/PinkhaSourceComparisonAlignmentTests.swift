@@ -519,7 +519,9 @@ final class PinkhaSourceComparisonAlignmentTests: XCTestCase {
         let encoded = try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
         if let destination = ProcessInfo.processInfo.environment["PINKHA_ALIGNMENT_PROFILE_OUTPUT"] {
             let folder = URL(fileURLWithPath: destination, isDirectory: true)
-            XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
+            let outputAlreadyExists = FileManager.default.fileExists(atPath: folder.path)
+            XCTAssertFalse(outputAlreadyExists)
+            guard !outputAlreadyExists else { throw CocoaError(.fileWriteFileExists) }
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
             try leftBytes.write(to: folder.appendingPathComponent("left-4096.json"), options: [.atomic])
             try rightBytes.write(to: folder.appendingPathComponent("right-8192.json"), options: [.atomic])

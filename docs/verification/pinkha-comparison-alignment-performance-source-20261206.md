@@ -27,3 +27,7 @@ Only the original Alignment Core, its test file and the existing ComparisonView 
 The prospective original warm-cache native profile is 512 MiB incremental disk/1.5 GiB RAM, jobs1, no simulator, a finite420-second command. Actual admission will retain all current live and announced reservations, exact prior executed bundle custody and original manifests/pins. Process counts are diagnostic only under the current owner AGENTS policy. Source publication is not admission or native execution.
 
 App typecheck, mounted scrolling/menu/rotation, iPad/iPhone, RTL/VoiceOver and full product acceptance remain NOT_RUN. IDEA09 and all broader acceptance tasks stay open.
+
+## Pre-native output custody correction
+
+Independent fixture review identified that an XCTest assertion alone does not abort file writes. The additive profile now retains its assertion and explicitly throws when its owned output directory already exists, before any directory creation or artifact write. All timings/checksums, original ten bodies and product remain unchanged. The ccd9 runner was only prepared and never executed; this child binds the first actual profile run.
