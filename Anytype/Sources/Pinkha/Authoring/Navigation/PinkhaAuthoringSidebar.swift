@@ -10,7 +10,6 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var activeHeadingID: String?
     @Published private(set) var error: String?
     @Published private(set) var nativeChapters: [String: Bool] = [:]
-    @Published private(set) var headingStyles: [String: PinkhaNativeHeadingStyle.Snapshot] = [:]
     @Published private(set) var tasks: [PinkhaNativeSidebarItems.TaskItem] = []
     @Published private(set) var attachments: [PinkhaNativeSidebarItems.AttachmentItem] = []
     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
@@ -37,6 +36,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private let changeChapter: ((String, Bool) -> Void)?
     private var observing = true
     private var outline: PinkhaDocumentOutline?
+    private var headingTraversal: PinkhaNativeBlockTraversal?
     private var orderedBlockIDs: [String] = []
     private var taskBlockIDs: Set<String> = []
     private var attachmentBlockIDs: Set<String> = []
@@ -194,17 +194,21 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             && !document.isLocked && document.permissions.canEditBlocks
     }
 
-    /// Original native snapshots are values; reading this menu never captures
-    /// a command, creates a Task or changes a document.
+    /// Retain one immutable original hierarchy per rebuild. Only the selected
+    /// menu row materializes its path/marks; nested outlines must not retain
+    /// every heading's complete ancestor array or serialize all heading marks.
+    /// This read never captures a command, creates a Task or changes a document.
     func headingStyleOptions(for row: PinkhaDocumentOutline.Row)
         -> (snapshot: PinkhaNativeHeadingStyle.Snapshot, levels: [Int], context: PinkhaNativeBlockNavigation.Context)? {
         guard observing, isCurrent(), document.isOpened, let makeSearchContext,
-              let snapshot = headingStyles[row.id],
-              snapshot.blockID.utf8.elementsEqual(row.id.utf8),
-              snapshot.level == row.heading.level else { return nil }
+              let traversal = headingTraversal else { return nil }
         do {
             let context = try makeSearchContext()
             guard context.document === document else { return nil }
+            let snapshot = try PinkhaNativeHeadingStyle.snapshot(spaceID: document.spaceId,
+                objectID: document.objectId, path: traversal.path(to: row.id))
+            guard snapshot.blockID.utf8.elementsEqual(row.id.utf8),
+                  snapshot.level == row.heading.level else { return nil }
             let levels = try PinkhaNativeHeadingStyle.availableLevels(for: snapshot, in: context)
             return levels.isEmpty ? nil : (snapshot, levels, context)
         } catch { return nil }
@@ -449,7 +453,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         rows = []; activeHeadingID = nil; outline = nil
         outlineQuery = ""; filteredOutlineScrollAnchorID = nil
         rebuildOutlineFilter()
-        nativeChapters = [:]; headingStyles = [:]; tasks = []; attachments = []; links = []
+        nativeChapters = [:]; headingTraversal = nil; tasks = []; attachments = []; links = []
         taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
         orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
         error = PinkhaAuthoringStrings.text("המסמך או החלון השתנו", "The document or window changed")
@@ -466,13 +470,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 container: document.infoContainer)
             blocks = traversal.orderedBlocks
         } catch {
-            rows = []; nativeChapters = [:]; headingStyles = [:]; tasks = []; attachments = []; links = []
+            rows = []; nativeChapters = [:]; headingTraversal = nil; tasks = []; attachments = []; links = []
             taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
             outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
             rebuildOutlineFilter()
             self.error = PinkhaAuthoringMessages.message(for: error)
             return
         }
+        headingTraversal = traversal
         orderedBlockIDs = blocks.map(\.id)
         let items = PinkhaNativeSidebarItems(blocks: blocks, linkLabel: { link in
             // Use the same cached details and display rules as the original link
@@ -501,14 +506,6 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             return .init(id: block.id, title: text.text.isEmpty ? Loc.untitled : text.text, level: level)
         }
-        var currentHeadingStyles: [String: PinkhaNativeHeadingStyle.Snapshot] = [:]
-        for heading in headings {
-            guard let path = try? traversal.path(to: heading.id),
-                  let snapshot = try? PinkhaNativeHeadingStyle.snapshot(spaceID: document.spaceId,
-                    objectID: document.objectId, path: path) else { continue }
-            currentHeadingStyles[heading.id] = snapshot
-        }
-        if headingStyles != currentHeadingStyles { headingStyles = currentHeadingStyles }
         let headingIDs = Set(headings.map(\.id))
         let chapters = Dictionary(uniqueKeysWithValues: blocks.compactMap { block -> (String, Bool)? in
             guard headingIDs.contains(block.id), block.content.isToggle, !block.childrenIds.isEmpty else { return nil }

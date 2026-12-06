@@ -22,3 +22,7 @@ The original App test target uses its existing synchronized group; the new file 
 - No real user document was modified. No native/cache/device allocation or compiler launch accompanies this source publication.
 
 Independent source review precedes a separately admitted original-package Core gate. Full App and producer acceptance remain with their existing owners.
+
+## Pre-native review correction
+
+The initial source `abddeaa417e23f9b656f108c5af81c7c3712e5ff` stored every heading's full ancestor path during rebuild. Root identified quadratic work/storage for deeply nested native headings. Before any native execution, the Sidebar was corrected to retain the one immutable original traversal already constructed for rebuild and project only the selected context-menu row. The retained menu Context, full explicit action revalidation, original capture/Task route, Core10 and App6 fixtures are unchanged. No native result or measured UI speed is attributed to either source at this stage.
