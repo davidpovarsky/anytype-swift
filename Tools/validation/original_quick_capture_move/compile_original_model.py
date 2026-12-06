@@ -72,7 +72,9 @@ try:
    if alive or v.get("state") in ["queued","reserved"]:live.append({"file":str(p),"lease":v,"live_pid":alive})
   except (OSError,ValueError):pass
  other=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live)
- ownGrowth=512*1024**2;plannedAppHeadroom=8*1024**3;shared=4*1024**3
+ ownGrowth=512*1024**2;shared=4*1024**3
+ originalGrowth=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live if str(x["lease"].get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))
+ plannedAppHeadroom=max(0,8*1024**3-originalGrowth)
  free=freebytes();required=ownGrowth+other+plannedAppHeadroom+shared
  receipt["capacity"]={"free_before":free,"own_increment":ownGrowth,"other_live_growth":other,"planned_original_app_headroom_forecast":plannedAppHeadroom,"shared_os_margin":shared,"required":required,"live_leases":live,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>required,"NO_DISPATCH: exact current operation forecast does not fit"
