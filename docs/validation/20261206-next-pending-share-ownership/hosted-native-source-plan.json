@@ -1,12 +1,13 @@
 {
   "schema": "pinkha.pending-share-hosted-native-source-plan/1",
   "status": "SOURCE_ONLY_AST_PASS_NO_EXECUTION_NO_NATIVE_ALLOCATION",
-  "preparedAt": "2026-12-06T17:47:59.876497+00:00",
+  "preparedAt": "2026-12-06T17:55:34.954363+00:00",
   "controller": {
     "path": "docs/validation/20261206-next-pending-share-ownership/run_original_hosted_native.py",
-    "sha256": "237afaa2bd657e7dbed614240531652c0bf7c889b027857300f73a6628beb363",
-    "bytes": 53417,
-    "syntax": "Python AST only on GCP; not executed"
+    "sha256": "cb049030ea8cb3965e134b382123c4d8a12c65998649dc49a31b323fc64676cb",
+    "bytes": 56044,
+    "syntax": "Python AST only on GCP; not executed",
+    "precedingUnexecutedSHA256": "237afaa2bd657e7dbed614240531652c0bf7c889b027857300f73a6628beb363"
   },
   "reviewedGenerator": {
     "sha256": "9e86ac70bed17130e9a142d80989fdacfa6bbb566b4ba49e9c38f2d73edc1e66",
@@ -83,7 +84,10 @@
     "nestedGeneratorReadReceiptsIndependentlyBoundAndObserved": true,
     "unresolvedReceiptOrGroup": "RUNNING / CLOSURE_PENDING / exit125; cache held",
     "fileLearnedPIDsMayBeSignalled": false,
-    "ownedSimReturnedShutdownBeforeRelease": true
+    "ownedSimReturnedShutdownBeforeRelease": true,
+    "actualPopenIdentityRetiredAfterVerifiedClosure": true,
+    "laterNumericPIDOrPGIDPresence": "diagnostic only, never restores signal authority",
+    "nestedReaderHistoricalClosureRetained": true
   },
   "custody": {
     "sourceAndSDKBeforeAfter": "exact",
