@@ -139,7 +139,7 @@ struct PinkhaResearchTopicQuestionsView: View {
 
     @ViewBuilder
     private func coverage(_ projection: PinkhaResearchTopicQuestions) -> some View {
-        Section(tr("המקורות שנבדקו", "Captures checked")) {
+        Section {
             ForEach(projection.coverage) { coverage in
                 if let source = projection.input.groupInput.source(for: coverage.sourceID) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -156,6 +156,8 @@ struct PinkhaResearchTopicQuestionsView: View {
                     .foregroundStyle(Color.Text.secondary)
                 }
             }
+        } header: {
+            Text(tr("המקורות שנבדקו", "Captures checked"))
         } footer: {
             Text(tr("הסדר והמקורות החוזרים נשמרים. ספירת קישורים שאינם זמינים היא לכל מקור בנפרד. הבדיקה מוגבלת למסמך הזה.",
                     "Capture order and repeated sources are preserved. Unavailable links are counted separately for each capture. This review covers only this document."))
