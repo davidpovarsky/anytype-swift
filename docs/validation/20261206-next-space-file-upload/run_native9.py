@@ -39,8 +39,17 @@ try:
  assert run(["git","-C",str(repo),"rev-parse","HEAD"])==args.source
  assert not run(["git","-C",str(repo),"status","--porcelain"])
  assert sha(dist/"QUALIFICATION.json")=="dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c"
+ inputs_dir=work/"inputs";inputs_dir.mkdir(exist_ok=True)
+ qualification_input=inputs_dir/"original-sdk-QUALIFICATION.json"
+ qualification_bytes=(dist/"QUALIFICATION.json").read_bytes()
+ if qualification_input.exists():
+  assert qualification_input.read_bytes()==qualification_bytes,"Owned qualification input differs from immutable original"
+ else:
+  with qualification_input.open("xb") as output:output.write(qualification_bytes)
+ assert sha(qualification_input)==sha(dist/"QUALIFICATION.json")
+ r["owned_qualification_input"]={"path":str(qualification_input),"original":str(dist/"QUALIFICATION.json"),"sha256":sha(qualification_input),"sdk_mutated":False}
  plan_cmd=["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(work),"--project","Anytype / Pinkha","--profile","OriginalSpaceUpload9-iOS272-f34-Swift642"]
- for path in [repo/"Modules/AsyncTools/Package.swift",repo/"Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",dist/"QUALIFICATION.json"]:
+ for path in [repo/"Modules/AsyncTools/Package.swift",repo/"Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",qualification_input]:
   plan_cmd+=["--dependency-file",str(path)]
  plan=json.loads(run(plan_cmd))
  r["storage_plan_command"]=plan_cmd

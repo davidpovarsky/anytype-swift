@@ -1,0 +1,25 @@
+{
+  "schema": "original-space-upload-local-plan-input/1",
+  "reason": "Actual mac-storage plan rejected the external immutable SDK qualification dependency path before any native run; its workspace boundary remains enforced.",
+  "failed_plan": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_eb3edd1505d84e8fa794000e612f9a8a/script.py"
+    ],
+    "output": "{\"code\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 6, in <module>\\nAssertionError: mac-storage: ValueError dependency file must be in workspace\\n\\n\"}",
+    "duration": 1.69,
+    "returncode": 0,
+    "_notice": "You have 27 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "next_controller_sha256": "91bd7840dca40abb64b1466fa7decc8eb255cd7bddc2d0398ff9eb2470525a04",
+  "correction": "Copy exact original QUALIFICATION.json bytes into owned workspace/inputs; assert equality and dd0a original hash; use only owned path for planner while all real SDK modules/binaries remain original read-only inputs.",
+  "baseline_fixture_unchanged": true,
+  "candidate_fixture_unchanged": true,
+  "native_tests": 0
+}
