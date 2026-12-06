@@ -35,7 +35,7 @@ The complete original source and full original Cache tracked files are hash/Git-
 
 Published controller SHA-256: `52ed0a9b032d4cb0c719ebe7c2b07ba5be6370542b1686e5ca1de707de69fb74`.
 Generator SHA-256: `56cade3f64e810dbcb8863a39f1372b3c559e717f394544741d185e7468d5670`.
-Plan SHA-256: `b40729cd9eddaad2055418b65b667c63e03355bb3c39cb73ee4f03c130041d11`.
+Plan SHA-256: `39bf2a7583408bafa552ea0496651421e0f580650263d974b99a068fbca46dda`.
 
 ## Pre-native target membership correction
 
@@ -48,3 +48,7 @@ The prior source-stage R2 was NO_DISPATCH at 19:00:35, with no fetch, generator,
 This child changes only current peer forecasts in native-plan.json and this explanation: Root source 256 MiB/256 MiB after its actual cold R3 closure, PDF custody conservatively 384 MiB/256 MiB after its actual compile-only closure, and Research's proposed 512 MiB/1.5 GiB kept conservatively while still unallocated. Own 2 GiB disk/1.5 GiB RAM, all actual leases, OS margins and every original product, fixture, generator/controller, manifest, dependency and deadline remain unchanged. Historical R2 forecasts and NO_DISPATCH are not rewritten.
 
 Kernel RSS fields are high-water observations for the controller and reaped children; they are not a sampled simultaneous physical-memory peak. No test result is inferred from source review or those measurements.
+
+## Updated PDF allocation before any Video dispatch
+
+Root subsequently allocated one corrected PDF reservation9 R2 at source2970. Before executing the prepared source-stage3, the PDF peer forecast is restored to 1 GiB disk / 1.5 GiB RAM. Root source256/256, conservative Research512MiB/1.5GiB, own2GiB/1.5GiB and all source/runtime guards remain exact. The b407 plan and unexecuted first source-stage3 draft remain historical evidence; no Video child or native admission occurred under their earlier PDF custody forecast.
