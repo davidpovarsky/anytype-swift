@@ -1,0 +1,38 @@
+# Original VideoPreviewStorage native qualification plan
+
+**Source only. No generator, Swift/Xcode build, dependency resolution or native test has run for this component.** Root reviewed the one-line production repair and constructor seam; Research independently reviewed all ten fixtures against the actual pinned Cache APIs and the original AVAssetWriter lifetime.
+
+## Actual code and dependency identity
+
+Both source branches contain the entire original App file `Anytype/Sources/ServiceLayer/VideoPreviewStorage/VideoPreviewStorage.swift`. Baseline blob `63ca768c8b4a6eabff0ecc85730c4e22ed4875a9` differs from upstream `07cfda11bf4492c8da5c1655823dc8a1aa6e2282` only by the reviewed internal concrete-storage initializer and internal nested key. Candidate blob `7375dca619d5c552eb9ad7c8cb1d2c8aa9ef8e6a` adds only successful completed-task retirement before the original synchronous cache write. The full ten-method fixture is byte-identical in both branches: blob `4256d8eff9f490c5d9a859f5ce903c9ad65126ef`.
+
+`prepare_component.py` copies those two complete source files unchanged into the explicit downstream `OriginalVideoPreviewComponent` test harness. It does not extract a method, copy model definitions into substitutes, replace a decoder/cache, modify the App project, or produce an SDK. The preexisting conditional test import is selected with one package test-target define. The original default initializer, protocol, UIImage decoder and every test body remain unchanged.
+
+The harness consumes the full untouched `hyperoslo/Cache` package at revision `24e47109e31b2031cb26e25cc1b81b607496066c`, which the original App lock records as 7.4.0. Its original target includes all of `Source` and the original privacy resource. The exact-revision harness dependency is intentionally explicit. The real Xcode resolver must generate its own new `Package.resolved`; the runner then verifies its sole revision and the actual clean original checkout before native tests. No generated pin is presented as an already resolved graph.
+
+## Native route
+
+The proposed destination is the actual Mac1 arm64 Catalyst destination observed in the already completed original SharedImage36 gate: `platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E`, using `/Applications/Xcode.app/Contents/Developer`, Xcode27.0 build27A266a. The installed Apple UIKit Catalyst and AVFoundation declarations were read; the Video target itself has not yet compiled. This route uses no simulator or original f34 SDK and does not change the protected Mac2 App reservation.
+
+The same controller runs baseline10 first, then candidate10 only after the actual baseline result, custody and closure are reviewed. A baseline compiler failure or a fixture-premise failure must remain distinct from a reproduced product defect. Candidate credit requires all ten exact names reconciled against the actual xcresult tree, ten passed, zero failed and zero skipped. A compiler exit alone never qualifies a method.
+
+## Resource, process and source custody
+
+Proposed own forecast is 2 GiB incremental disk and 1.5 GiB RAM, jobs1. Actual admission includes four GiB OS disk, two GiB dynamic memory margin, every quantified current foreign allocation and the frozen peer forecasts in `native-plan.json`. Process counts, load, old EAGAIN and simulator counts are not gates. Unknown optional RAM remains explicitly unknown. Exact device-only ownership remains held. The byte-identical reviewed canonical accounting helper `77ffe281…` and its three immutable original proofs distinguish finished finite phases from remaining source/UI/device/future obligations; no foreign record is changed.
+
+A fresh managed source/dependency/profile key is obtained for this new component. The runner takes three real locks and refuses existing cache paths without its own identity and prior complete source/product/xcresult/closure receipt. All actual spawned command objects remain retained. Catchable signals are masked only through launch registration; a same-PID exec envelope restores the inherited original mask before the exact native argv executes. Once reaped and observed closed, a Popen identity is permanently retired and a reused PID/PGID cannot regain signal authority. Unresolved closure keeps a running declared allocation and blocks cache reuse.
+
+The complete original source and full original Cache tracked files are hash/Git-bound before and after. The whole actual Build/Products tree is copied and rehashed, and the complete xcresult tree remains outside reusable caches with a full manifest. KeepAlways MOV attachments and any failed owner-marked fixtures are retained. The runner never deletes fixture temporary roots. Resolution, destination, native and global deadlines are finite: 240, 90, 900 and 2100 seconds, plus a 180-second bounded custody/cleanup reserve.
+
+## Review and execution boundary
+
+- Product/default-constructor source: Root CLEAR.
+- Ten genuine fixtures, real Cache API, actual AVAssetWriter drain and failure retention: Research CLEAR.
+- Generator/controller: awaiting full source review.
+- Python AST of controller/generator/canonical helper: parsed on Linux only; this does not run the generator or Swift.
+- Native baseline10/candidate10: **NOT_RUN**.
+- Full App, mounted video UI, automatic memory-pressure/disk eviction, all codecs, deterministic mid-decoder cancellation and performance throughput: **NOT_RUN / NOT_ASSERTED**.
+
+Published controller SHA-256: `ee025c0528f6955fbad47861819c5fb180a0a5da9834ed27bbdb9b4f67611af2`.
+Generator SHA-256: `c09f0cc69be3d702876c407442e0de3a2d036a69b763ebc8fbbd4045fb1e420e`.
+Plan SHA-256: `344795b822f395b754c79ab281640bc65e4db8ddb4c36bc97262ca768b819e5f`.
