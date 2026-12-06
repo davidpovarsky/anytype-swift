@@ -97,7 +97,10 @@ try:
  registry=pathlib.Path('/Users/m1/.local/state/mac-storage/leases');leases=[]
  for p in sorted(registry.glob('*.json')):
   v=json.loads(p.read_text())
-  if str(v.get('state',v.get('status',''))).lower() not in ['running','reserved','queued','building']:continue
+  explicitFinished=(isinstance(v.get('state'),str) and v['state'].strip().lower()=='finished')
+  status=v.get('status')
+  statusFinished=(status is None or isinstance(status,str) and status.strip().lower() in ['', 'finished'])
+  if explicitFinished and statusFinished and not v.get('closure_pending',False):continue
   identity=[]
   for field in ['pid','child_pid']:
    pid=v.get(field)
@@ -105,7 +108,7 @@ try:
    b=ctypes.create_string_buffer(4096);ctypes.set_errno(0);n=lib.proc_pidpath(pid,b,len(b))
    identity.append({'field':field,'pid':pid,'presentInAllPIDSnapshot':pid in globalPIDs if globalPIDs is not None else None,'pathReturn':n,'errno':ctypes.get_errno(),'executable':b.value.decode(errors='replace') if n>0 else None})
   diskFields=[k for k in ['estimate_incremental_bytes','estimatedIncrementalBytes','estimated_incremental_bytes','diskBudgetBytes','incremental_bytes'] if k in v]
-  memoryFields=[k for k in ['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes'] if k in v]
+  memoryFields=[k for k in ['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes','memory_bytes','ram_bytes'] if k in v]
   deviceOnly=(v.get('schema')=='cherri-app109-owned-device-reservation/1'
    and v.get('exclusiveDeviceScope') is True
    and v.get('uuid')=='FA7778D8-CC73-45AA-9385-C31E2073E312'
@@ -194,14 +197,14 @@ try:
   assert all(isinstance(v,int) and not isinstance(v,bool) and v>=0 for v in values),values
   return max(values)
  diskKeys=['estimate_incremental_bytes','estimatedIncrementalBytes','estimated_incremental_bytes','diskBudgetBytes','incremental_bytes']
- memoryKeys=['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes']
+ memoryKeys=['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes','memory_bytes','ram_bytes']
  processKeys=['estimate_incremental_processes','estimatedProcesses','estimated_processes']
  declared=sum(amount(x['record'],diskKeys) for x in leases if x['declaredDiskFields'])
  foreignMemory=sum(amount(x['record'],memoryKeys) for x in leases if x['declaredMemoryFields'])
  foreignProcesses=sum(amount(x['record'],processKeys) for x in leases)
  pendingDisk=0;pendingMemory=0;pendingProcesses=0
  for peer in plan['announcedPeers']:
-  matched=[x for x in leases if peer.get('agent_id') and x['record'].get('agent_id')==peer['agent_id'] and (not peer.get('workspace') or x['record'].get('workspace')==peer['workspace'])]
+  matched=[x for x in leases if peer.get('agent_id') and peer.get('conversation_id') and x['record'].get('agent_id')==peer['agent_id'] and x['record'].get('conversation_id')==peer['conversation_id'] and (not peer.get('workspace') or x['record'].get('workspace')==peer['workspace'])]
   peer['matchedLeasePaths']=[x['path'] for x in matched]
   peer['pendingDisk']=max(0,peer['diskBytes']-sum(amount(x['record'],diskKeys) for x in matched))
   peer['pendingMemory']=max(0,peer['memoryBytes']-sum(amount(x['record'],memoryKeys) for x in matched))
