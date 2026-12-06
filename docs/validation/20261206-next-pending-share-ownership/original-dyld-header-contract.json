@@ -1,0 +1,24 @@
+{
+  "schema": "pinkha.original-dyld-header-read/1",
+  "at": "2026-12-06T17:01:57.286541+00:00",
+  "scope": "READ_ONLY_SMALL_SDK_TEXT_ZERO_COMMAND_CHILDREN",
+  "files": [
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/mach-o/dyld.h",
+      "present": true,
+      "bytes": 16351,
+      "sha256": "063806f7bf9787ac1a9290eb3211e1c1e51571a3bc0f30cbb58a69647bd21d2b",
+      "excerpts": [
+        {
+          "line": 128,
+          "excerpt": "\n/*\n * Dylibs that are incorporated into the dyld cache are removed from disk. That means code\n * cannot stat() the file to see if it \"exists\".  This function is like a stat() call that checks if a\n * path is to a dylib that was removed from disk and is incorporated into the active dyld cache.\n */\nextern bool _dyld_shared_cache_contains_path(const char* path)               __API_AVAILABLE(macos(11.0), ios(14.0), watchos(7.0), tvos(14.0)) DYLD_DRIVERKIT_UNAVAILABLE;\n\n\n/*\n * Given a handle returned by dlopen(), this function returns the mach_header* of the\n * loaded image to which the handle refers.\n */\nextern const struct mach_header* _dyld_get_dlopen_image_header(void* handle) __API_AVAILABLE(macos(13.0), ios(16.0), watchos(9.0), tvos(16.0)) DYLD_DRIVERKIT_UNAVAILABLE;\n"
+        }
+      ]
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/mach-o/dyld_priv.h",
+      "present": false
+    }
+  ],
+  "readerPeakRSS": 11173888
+}

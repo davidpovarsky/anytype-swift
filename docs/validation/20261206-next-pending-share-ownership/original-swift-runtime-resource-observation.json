@@ -1,0 +1,22 @@
+{
+  "schema": "pinkha.original-runtime-read-resource-observation/1",
+  "at": "2026-12-06T16:43:52.159146+00:00",
+  "finished": "2026-12-06T16:43:54.041457+00:00",
+  "announced_memory_bytes": 134217728,
+  "reader_peak_bytes": 20299776,
+  "largest_child_peak_bytes": 149291008,
+  "exceeded": true,
+  "child_count": 5,
+  "zero_compiler_link_runtime_tests": true,
+  "all_recorded_children_and_groups_closed": true,
+  "follow_up": "Captured records and small original SDK text only; no repeated large-framework introspection.",
+  "source_materialization_error": {
+    "schema": "pinkha.source-materialization-failure/1",
+    "stage": "Preparing existing read-only runtime receipt on GCP",
+    "sentinel_job": "script_job_770ea93b57e64032ad6242eabae10f23",
+    "failure": "NameError at JSON boolean true embedded as Python literal, before any artifact write",
+    "native_tests": 0,
+    "product_changes": 0,
+    "repair": "Use json.loads on an encoded JSON string; original actual runtime receipt unchanged"
+  }
+}
