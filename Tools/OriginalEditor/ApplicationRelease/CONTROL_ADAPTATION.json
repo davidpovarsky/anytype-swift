@@ -367,6 +367,24 @@
       "original_sha256": "2ee65d10bde6a9e30c2dcc60a99605ac4360d583a9e82b9d0f2f3f5429c2b630",
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_relocate_package_cache.py": {
+      "current_sha256": "b14318e4608cd2a8c06dd0807880465c77a8c034c1d7486301e13091d979eb9c",
+      "edits": [
+        {
+          "after": "            original_artifact, target = original_application_local_artifact(root, seed, derived, row)",
+          "before": "            require(row.get(\"source\") == {\"type\": \"local\"}\n                    and row.get(\"targetName\") == \"Lib\"\n                    and row[\"packageRef\"][\"identity\"] == \"protobufmessages\"\n                    and source_path == donor / \"Dependencies/Middleware/Lib.xcframework\",\n                    \"Unreviewed local artifact relocation\")\n            original_artifact = source_path\n            target = root / \"Dependencies/Middleware/Lib.xcframework\"\n            old_location = row[\"packageRef\"][\"location\"]\n            require(old_location == str(donor / \"Modules/ProtobufMessages\"),\n                    \"Original native module path differs\")\n            row[\"packageRef\"][\"location\"] = str(root / \"Modules/ProtobufMessages\")",
+          "count": 1
+        },
+        {
+          "after": "def original_application_local_artifact(root, seed, derived, row):\n    from application_release_package_cache import read_policy\n    policy = read_policy()\n    require(root == seed.parents[2] == Path(policy[\"source_root\"]),\n            \"Original application cache must retain its physical source owner\")\n    expected = policy[\"local_artifacts\"].get(row.get(\"targetName\"))\n    require(expected is not None and row == expected and row[\"source\"] == {\"type\": \"local\"},\n            \"Unreviewed original application local artifact\")\n    source = Path(row[\"path\"])\n    if row[\"targetName\"] == \"llama\":\n        suffix = Path(\"SourcePackages/checkouts/LLM.swift/llama.cpp/llama.xcframework\")\n        require(source == seed.with_name(\"producer-derived\") / suffix\n                and row[\"packageRef\"][\"identity\"] == \"llm.swift\",\n                \"Original llama cache provenance differs\")\n        return seed / suffix, derived / suffix\n    require(source.is_relative_to(root / \"Dependencies\")\n            and source.resolve(strict=True) == source and not source.is_symlink(),\n            \"Original application local artifact is missing or aliased\")\n    return source, source\n\n\ndef relocate(root, seed, derived, evidence, work):",
+          "before": "def relocate(root, seed, derived, evidence, work):",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/relocate_seed_artifacts.py",
+      "original_sha256": "d34d16acb5b03434545d2812ea5b55f5b98bfd0babb9a3dc96a6a28a8a248941",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
       "current_sha256": "e94586c70182fcedc4ed799e878ba0b8eaecc06078ba69c474eb53a696f78df4",
       "edits": [
@@ -678,7 +696,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "35d9a01ddee15d9e625b5d143d0fd1452df6994d3579a539c5d145a9661c7b03",
+      "current_sha256": "94e6699b422ff8e08f1505ea9bd7d138f9b620d72a64d11509748ea28d9e6b79",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -783,6 +801,21 @@
         {
           "after": "from application_python_device_export import prepare_python_device_export",
           "before": "from hosted_python_device_export import prepare_python_device_export",
+          "count": 1
+        },
+        {
+          "after": "    derived = work / 'producer-derived'\n    if args.package_cache_seed is not None:\n        from application_release_package_cache import stage\n        receipt['qualified_package_cache'] = stage(root, args.package_cache_seed, derived, evidence, work,\n            before, args.simulator_qualification, args.simulator_qualification_sha256)\n    destination =",
+          "before": "    derived = work / 'producer-derived'\n    destination =",
+          "count": 1
+        },
+        {
+          "after": "    receipt['strict_dependency_resolution'] = 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'\n    if args.package_cache_seed is not None:\n        from relocate_seed_artifacts import verify_resolved_paths\n        receipt['qualified_package_cache']['resolved_paths'] = verify_resolved_paths(root, derived, evidence)\n",
+          "before": "    receipt['strict_dependency_resolution'] = 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'\n",
+          "count": 1
+        },
+        {
+          "after": "    p.add_argument('--signing-team-id')\n    p.add_argument('--package-cache-seed', type=Path,\n                   help='Exact qualified Debug SourcePackages donor; private clone only, no compiler acceptance')\n",
+          "before": "    p.add_argument('--signing-team-id')\n",
           "count": 1
         }
       ],

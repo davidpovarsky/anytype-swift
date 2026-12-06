@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "label": "current",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_application_release_package_cache.py"
+      ],
+      "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-package-cache-control/Tools/OriginalEditor/ApplicationRelease",
+      "started": "2026-12-06T02:50:16.072766+00:00",
+      "finished": "2026-12-06T02:50:16.235122+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "original-git-alternates",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_qualified_cache_seed.py"
+      ],
+      "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor",
+      "started": "2026-12-06T02:50:16.235427+00:00",
+      "finished": "2026-12-06T02:50:16.315296+00:00",
+      "returncode": 0
+    }
+  ],
+  "test_sha256": "50d289a283e4c4642385c5f69b07a43ec416e19ba9397d3e545aab45ddc81e9e",
+  "sdk_or_native_acceptance": false,
+  "cache_clone": false,
+  "finished": "2026-12-06T02:50:16.315682+00:00"
+}

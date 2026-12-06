@@ -232,6 +232,10 @@ def execute(args, receipt, execution, descriptor, control):
     receipt.update(preflight=checked, xcode=checked['xcode'], swift=checked['swift'], sdk=checked['sdk'])
     work.mkdir()
     derived = work / 'producer-derived'
+    if args.package_cache_seed is not None:
+        from application_release_package_cache import stage
+        receipt['qualified_package_cache'] = stage(root, args.package_cache_seed, derived, evidence, work,
+            before, args.simulator_qualification, args.simulator_qualification_sha256)
     destination = ('platform=iOS Simulator,id=' + checked['selected']['ipad']['udid']
                    if args.platform == 'iphonesimulator' else 'generic/platform=iOS')
     # Use the real Release product configuration. Emit its complete public/SPI
@@ -250,6 +254,9 @@ def execute(args, receipt, execution, descriptor, control):
              lambda: source_observation(root) == before)
     require(source_observation(root) == before, 'Release resolver changed original source/lock')
     receipt['strict_dependency_resolution'] = 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'
+    if args.package_cache_seed is not None:
+        from relocate_seed_artifacts import verify_resolved_paths
+        receipt['qualified_package_cache']['resolved_paths'] = verify_resolved_paths(root, derived, evidence)
     receipt['phase'] = 'ORIGINAL_RELEASE_FRAMEWORK_BUILD'
     write(evidence / 'execution.json', receipt)
     command(['xcodebuild', 'build', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',
@@ -473,6 +480,8 @@ def main():
     p.add_argument('--platform', required=True, choices=['iphoneos', 'iphonesimulator'])
     p.add_argument('--control-root', type=Path, default=Path(__file__).resolve().parents[3])
     p.add_argument('--signing-team-id')
+    p.add_argument('--package-cache-seed', type=Path,
+                   help='Exact qualified Debug SourcePackages donor; private clone only, no compiler acceptance')
     args = p.parse_args()
     for name, value in vars(args).items():
         if isinstance(value, Path):
