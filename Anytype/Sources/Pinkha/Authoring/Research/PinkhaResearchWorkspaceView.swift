@@ -213,7 +213,7 @@ struct PinkhaResearchWorkspaceView: View {
                                     .disabled(!model.canEdit() || model.isSaving || batch.presentationID != nil)
                                     .accessibilityIdentifier("pinkha-drop-review-\(entry.id.uuidString)")
                             }
-                            if entry.canRetryLoading {
+                            if entry.phase == .failed || entry.phase == .paused {
                                 Button(tr("טעינה מחדש", "Retry loading")) { model.retrySourceDropLoad(entry.id) }
                                     .disabled(!model.canEdit() || model.isSaving)
                             }
@@ -227,6 +227,11 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 if batch.hasPendingLoads {
                     Button(tr("עצירת הטעינה", "Stop loading")) { model.cancelPendingSourceDrop() }
+                }
+                if batch.hasPausedLoads {
+                    Button(tr("המשך טעינת המקורות שנותרו", "Resume remaining sources")) { model.resumeStoppedSourceDrop() }
+                        .disabled(!model.canEdit() || model.isSaving)
+                        .accessibilityIdentifier("pinkha-drop-resume")
                 }
                 Button(tr("ניקוי רשימת הגרירה", "Clear this drop")) { model.clearSourceDrop() }
                     .disabled(!model.canClearSourceDrop)

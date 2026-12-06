@@ -89,12 +89,38 @@ public struct PinkhaResearchSourceDrop: Sendable {
     public var presentationID: UUID? { review?.id }
     public var hasPendingSave: Bool { entries.contains { $0.savingID != nil } }
     public var hasPendingLoads: Bool { entries.contains { $0.phase == .loading } }
+    public var hasPausedLoads: Bool { entries.contains { $0.phase == .paused } }
     public var savedCount: Int { entries.filter { $0.phase == .saved }.count }
     public var skippedCount: Int { entries.filter { $0.phase == .skipped }.count }
     public var failedCount: Int { entries.filter { $0.phase == .failed }.count }
     public var canClear: Bool { review == nil && !hasPendingSave }
 
-    public mutating func beginLoading(_ entryID: UUID) -> LoadRequest? {
+    /// One original representation at a time; the full ordered batch is retained.
+    /// A paused queue is not restarted by a late callback or an unrelated save.
+    public mutating func dequeueLoad(in currentScope: Scope, canStart: Bool) -> LoadRequest? {
+        guard canStart, !isRetired, scope == currentScope, !hasPendingSave, !hasPendingLoads,
+              let next = entries.first(where: { $0.phase == .waiting }) else { return nil }
+        return beginLoading(next.id)
+    }
+
+    @discardableResult
+    public mutating func enqueueRetry(_ entryID: UUID, in currentScope: Scope) -> Bool {
+        guard !isRetired, scope == currentScope, let index = index(of: entryID),
+              entries[index].canRetryLoading else { return false }
+        entries[index].phase = .waiting
+        return true
+    }
+
+    public mutating func resumePausedLoads(in currentScope: Scope) {
+        guard !isRetired, scope == currentScope else { return }
+        for index in entries.indices where entries[index].phase == .paused {
+            entries[index].phase = .waiting
+        }
+    }
+
+    // Internal request primitive also used by adversarial out-of-order fixtures.
+    // The public consumer admission path is the bounded dequeue above.
+    mutating func beginLoading(_ entryID: UUID) -> LoadRequest? {
         guard !isRetired, let index = index(of: entryID), entries[index].canRetryLoading else { return nil }
         let request = LoadRequest(id: UUID(), batchID: id, entryID: entryID, scope: scope)
         entries[index].loadingID = request.id
@@ -193,7 +219,7 @@ public struct PinkhaResearchSourceDrop: Sendable {
     }
 
     public mutating func pauseLoads() {
-        for index in entries.indices where entries[index].phase == .loading {
+        for index in entries.indices where entries[index].phase == .loading || entries[index].phase == .waiting {
             entries[index].loadingID = nil
             entries[index].phase = .paused
         }

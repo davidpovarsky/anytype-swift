@@ -185,32 +185,55 @@ final class PinkhaResearchWorkspaceModel {
         let batch = PinkhaResearchSourceDrop(scope: sourceDropScope, count: accepted.count)
         sourceDrop = batch
         sourceDropProviders = Dictionary(uniqueKeysWithValues: zip(batch.entries, accepted).map { entry, provider in (entry.id, provider) })
-        for entry in batch.entries { retrySourceDropLoad(entry.id) }
+        resumeSourceDropLoads()
         return true
     }
 
     func retrySourceDropLoad(_ entryID: UUID) {
-        guard canEdit(), !isSaving, sourceDropOwnerIsCurrent,
-              activeSourceDrop != nil, let provider = sourceDropProviders[entryID],
-              let request = sourceDrop?.beginLoading(entryID) else { return }
-        let progress = PinkhaResearchSourceDrop.load(provider) { [weak self] result in
-            Task { @MainActor [weak self] in
-                guard let self, self.sourceDropProgress[entryID]?.requestID == request.id else { return }
-                self.sourceDropProgress.removeValue(forKey: entryID)
-                guard self.sourceDropOwnerIsCurrent else {
-                    self.retireSourceDrop()
-                    return
-                }
-                guard self.canEdit() else {
-                    self.cancelPendingSourceDrop()
-                    return
-                }
-                _ = self.sourceDrop?.receive(result, for: request, in: self.sourceDropScope)
+        guard canEdit(), sourceDropOwnerIsCurrent,
+              sourceDrop?.enqueueRetry(entryID, in: sourceDropScope) == true else { return }
+        resumeSourceDropLoads()
+    }
+
+    func resumeStoppedSourceDrop() {
+        guard canEdit(), sourceDropOwnerIsCurrent else { return }
+        sourceDrop?.resumePausedLoads(in: sourceDropScope)
+        resumeSourceDropLoads()
+    }
+
+    /// Loading is sequential, without imposing a source-count cap. Completion,
+    /// skip and the original save's terminal path all return the one read slot.
+    private func resumeSourceDropLoads() {
+        guard canEdit(), sourceDropOwnerIsCurrent, activeSourceDrop != nil,
+              sourceDropProgress.isEmpty else { return }
+        while let request = sourceDrop?.dequeueLoad(in: sourceDropScope, canStart: !isSaving) {
+            guard let provider = sourceDropProviders[request.entryID] else {
+                _ = sourceDrop?.receive(.failure(PinkhaResearchError.missingItem),
+                                        for: request, in: sourceDropScope)
+                continue
             }
+            let entryID = request.entryID
+            let progress = PinkhaResearchSourceDrop.load(provider) { [weak self] result in
+                Task { @MainActor [weak self] in
+                    guard let self, self.sourceDropProgress[entryID]?.requestID == request.id else { return }
+                    self.sourceDropProgress.removeValue(forKey: entryID)
+                    guard self.sourceDropOwnerIsCurrent else {
+                        self.retireSourceDrop()
+                        return
+                    }
+                    guard self.canEdit() else {
+                        self.cancelPendingSourceDrop()
+                        return
+                    }
+                    _ = self.sourceDrop?.receive(result, for: request, in: self.sourceDropScope)
+                    self.resumeSourceDropLoads()
+                }
+            }
+            // This MainActor method has no suspension. A synchronous native
+            // callback enters its queued MainActor task only after Progress is retained.
+            sourceDropProgress[entryID] = (request.id, progress)
+            return
         }
-        // This MainActor method has no suspension. A synchronous native callback
-        // still enters the queued MainActor task only after Progress is retained.
-        sourceDropProgress[entryID] = (request.id, progress)
     }
 
     func reviewDroppedSource(_ entryID: UUID) {
@@ -244,6 +267,7 @@ final class PinkhaResearchWorkspaceModel {
               sourceDrop?.skip(entryID) == true else { return }
         let progress = sourceDropProgress.removeValue(forKey: entryID)?.progress
         progress?.cancel()
+        resumeSourceDropLoads()
     }
 
     /// Also used when the workspace disappears. Pause only outstanding reads;
@@ -645,10 +669,14 @@ final class PinkhaResearchWorkspaceModel {
                     association: item, excerpt: permitsExcerptRetention ? transfer : nil,
                     permitsExcerptRetention: permitsExcerptRetention, sourceContext: transfer.sourceContext))
             }
-            if let submission { _ = sourceDrop?.finish(submission, acknowledged: true) }
+            if let submission {
+                _ = sourceDrop?.finish(submission, acknowledged: true)
+                resumeSourceDropLoads()
+            }
         } catch {
             if let submission {
                 _ = sourceDrop?.finish(submission, acknowledged: false, failure: error.localizedDescription)
+                resumeSourceDropLoads()
             }
             throw error
         }
@@ -778,7 +806,12 @@ final class PinkhaResearchWorkspaceModel {
         guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
         isSaving = true
         retireResearchSnapshot()
-        defer { isSaving = false }
+        defer {
+            isSaving = false
+            // A load may have completed while the original mutation was pending.
+            // This only resumes user-queued reads; explicit pause stays paused.
+            resumeSourceDropLoads()
+        }
         do {
             guard let nativeOwner else { throw Failure.missingNativeOwner }
             try await nativeOwner.performMutation(contextId: repository.objectID,
