@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-06T01:16:11.704374+00:00",
+  "classification": "PASS32_ORIGINAL_CORE; raw runner count assertion FAIL preserved",
+  "source_head": "a47fef8a33725a6fc661a861f49bd367dd5a5e3b",
+  "native_job_id": "job_56927604c992",
+  "native_exit": 0,
+  "native_finished": "2026-12-06T01:13:52.853089+00:00",
+  "source_inputs": 67,
+  "source_inputs_unchanged": true,
+  "dependencies_unchanged": true,
+  "raw_controller_expected": 52,
+  "raw_controller_status": "FAIL",
+  "correction": "Root count assumed23 attributed tests; exact original source and native tree contain three. No source/test/assertion/runner receipt edited; no native replay. All32 original methods executed.",
+  "cases_by_suite": {
+    "AnytypeURLIdentityTests": [
+      "AnytypeURLIdentityTests/testEncodedQuerySeparatorsRemainInsideTheirOriginalItem()",
+      "AnytypeURLIdentityTests/testEncodedPathSeparatorsDoNotCreateSegmentsQueryOrFragment()",
+      "AnytypeURLIdentityTests/testURLInitializerKeepsPersistedBookmarkRoundTripStructure()",
+      "AnytypeURLIdentityTests/testMixedHebrewUnicodeRemainsReadableWithoutChangingQueryIdentity()",
+      "AnytypeURLIdentityTests/testLiteralPercentEscapesAreNotDecodedAgainDuringRoundTrip()",
+      "AnytypeURLIdentityTests/testDuplicateEmptyAndFlagQueryItemsRetainOrderAndNames()",
+      "AnytypeURLIdentityTests/testEncodedUserInfoDoesNotChangeAuthorityOrPasswordBoundary()",
+      "AnytypeURLIdentityTests/testRelativeURLDoesNotAcquireASchemeOrExtraPathSegment()",
+      "AnytypeURLIdentityTests/testNativeObjectLinkKeepsCaseSensitiveIdentityAndEncodedData()",
+      "AnytypeURLIdentityTests/testEncodedControlCharactersRemainEncodedInEditableRepresentation()",
+      "AnytypeURLIdentityTests/testEncodedPlusRemainsDistinctFromLiteralFormQueryPlus()",
+      "AnytypeURLIdentityTests/testEscapedDotsDoNotBecomeTraversalSegmentsInAnEditedLink()",
+      "AnytypeURLIdentityTests/testOpaqueAndCustomSchemesKeepTheirOriginalEncodedData()",
+      "AnytypeURLIdentityTests/testEveryEscapedReservedCharacterKeepsTheNativeTarget()",
+      "AnytypeURLIdentityTests/testLiteralInvalidPercentAndUnicodeDoNotReencodeExistingEscapes()",
+      "AnytypeURLIdentityTests/testOriginalBrowserInputsKeepCanonicalTargetsThroughSaveEditAndRead()"
+    ],
+    "AnytypeURLTests": [
+      "AnytypeURLTests/test_createFromString_to_String()",
+      "AnytypeURLTests/test_createFromURLString_to_String()",
+      "AnytypeURLTests/test_createFromString_to_URL()",
+      "AnytypeURLTests/test_createFromURLString_to_URL()",
+      "AnytypeURLTests/test_createFromUrl_to_String()",
+      "AnytypeURLTests/test_createFromUrl_to_URL()"
+    ],
+    "AtomicPublishedStorageTests": [
+      "AtomicPublishedStorageTests/testInitialValueAndDuplicateWritesAreDelivered()",
+      "AtomicPublishedStorageTests/testSynchronousSubscriberCanReadValue()",
+      "AtomicPublishedStorageTests/testSynchronousSubscriberCanWriteTheNextValue()",
+      "AtomicPublishedStorageTests/testSubscriberCanSubscribeDuringDeliveryAndReceiveCurrentValue()",
+      "AtomicPublishedStorageTests/testSubscriberCanReadAndCancelItselfDuringDelivery()",
+      "AtomicPublishedStorageTests/testConcurrentWritersRetainPublicationOrderAndFinalStateAcrossSubscribers()",
+      "AtomicPublishedStorageTests/testConcurrentReadersObserveCompleteValueSnapshots()"
+    ],
+    "AttributedStringTrimmingTests": [
+      "AttributedStringTrimmingTests/testTrimmingWhitespaces()",
+      "AttributedStringTrimmingTests/testTrimmingNewLines()",
+      "AttributedStringTrimmingTests/testTrimmingWihtesapcesAndNewLines()"
+    ]
+  },
+  "frameworks": {
+    "AnytypeURLIdentityTests": "XCTest",
+    "AnytypeURLTests": "XCTest",
+    "AtomicPublishedStorageTests": "XCTest",
+    "AttributedStringTrimmingTests": "Swift Testing"
+  },
+  "xctest_count": 29,
+  "swift_testing_count": 3,
+  "passed": 32,
+  "failed": 0,
+  "skipped": 0,
+  "original_result_sha256": "b1cc5219fc5414f6c24611398108eb2e31a1a7691070d8e8277aec907dd0596e",
+  "runtime_tree_sha256": "e9ad2141b22ba28e9758b1625d2d61c684d1de28abfe4ef92e849633e67e99a5",
+  "log_sha256": "717cb30d760cbfcb4a3e2ecc316f9ea28cb8fbd530d0bb3dc87ae6a4ed4b8dc4",
+  "native_scope": "Full original AnytypeCore package, Mac Catalyst. No original App, SDK, mounted UI, device, Sync or release acceptance."
+}
