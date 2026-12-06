@@ -1,0 +1,101 @@
+{
+  "schema": "pinkha.closed-cache-native-creation-time-source-contract/1",
+  "status": "PRIMARY_APPLE_SOURCE_READ_ONLY_NOT_INSTALLED_HOST_ABI_PROOF",
+  "at": "2026-12-06T17:30:28.960356+00:00",
+  "sourceRepository": "apple-oss-distributions/xnu",
+  "sourceFiles": {
+    "bsd/man/man2/getattrlist.2": {
+      "git_blob": "8429aa7b281b4b39966639e95e2ab99a25bfb9a9",
+      "bytes": 64151,
+      "sha256": "b1398933bf3178aa2783a241b2aabcdbaa4dd118278f6c06e2a08221bb1305f5"
+    },
+    "bsd/man/man2/setattrlist.2": {
+      "git_blob": "eaac65e102e80477c55cc5857a33c301a33864ca",
+      "bytes": 12108,
+      "sha256": "a9f20c8fcf5644fb5c8a1d5233aaee0ba6328c688d2bc819e0942682f5ec4b7e"
+    },
+    "bsd/sys/attr.h": {
+      "git_blob": "11fd4909cf21ecf3a7fd2cbab34c456ce8c7cc0a",
+      "bytes": 28579,
+      "sha256": "928e84be59bb06eaa0abb3caba330b0a1c46c74115a9c078bb3aca1763fddce9"
+    }
+  },
+  "actualHostHeadersRead": false,
+  "actualNativeMethodsExecuted": 0,
+  "definitions": {
+    "ATTR_BIT_MAP_COUNT": 5,
+    "ATTR_CMN_CRTIME": "0x00000200",
+    "FSOPT_NOFOLLOW": "0x00000001",
+    "attrlist": {
+      "fields": [
+        [
+          "bitmapcount",
+          "unsigned short"
+        ],
+        [
+          "reserved",
+          "uint16_t"
+        ],
+        [
+          "commonattr",
+          "uint32_t"
+        ],
+        [
+          "volattr",
+          "uint32_t"
+        ],
+        [
+          "dirattr",
+          "uint32_t"
+        ],
+        [
+          "fileattr",
+          "uint32_t"
+        ],
+        [
+          "forkattr",
+          "uint32_t"
+        ]
+      ],
+      "reservedMustBeZero": true
+    },
+    "creationValue": "native struct timespec; actual time_t/long width and layout must be read from the installed native headers/ABI, not inferred from Python float"
+  },
+  "readContract": {
+    "path": "bsd/man/man2/getattrlist.2",
+    "alignmentLine": 303,
+    "alignment": "Every returned attribute has4-byte alignment, including64-bit data types.",
+    "creationLines": [
+      518,
+      523
+    ],
+    "creation": "ATTR_CMN_CRTIME is read/write native timespec creation time.",
+    "leadingField": "A uint32_t length precedes returned attributes and includes itself. Validate the expected complete length and requested fields.",
+    "symlink": "FSOPT_NOFOLLOW applies to the final path component; independently bind all ancestor/root identities."
+  },
+  "writeContract": {
+    "path": "bsd/man/man2/setattrlist.2",
+    "creationOwnerRequirement": true,
+    "buffer": "Setter receives the attribute payload without the getter's leading length. Set only the requested CRTIME attribute.",
+    "modtimeInteractionLines": [
+      189,
+      190
+    ],
+    "modtimeInteraction": "Changing MODTIME to an earlier time can reduce CRTIME to that time. Finish extraction and all metadata restoration before replaying captured CRTIME; verify both afterwards.",
+    "changeTime": "Inode change time is not a preserved copy identity; setter metadata mutation can change it. This does not relax original content/mode/owner/mtime/flags/xattr/link/creation-time requirements.",
+    "errors": "Filesystem support/permissions/native errors remain explicit failures; no approximation from mtime or float."
+  },
+  "applicationToOwnedRestore": {
+    "originals": "Read actual native creation seconds/nanoseconds only from the exact retained original nodes, under original inventory/signature/float-birth before-and-after checks and original ownership/locks.",
+    "restoredCopy": "Replay only to the separately owned restored copy after exact path, identity, no-follow and membership checks; never mutate the original cache roots.",
+    "precision": "Retain native seconds and nanoseconds as returned. Do not manufacture nanoseconds from the earlier floating-point sidecar.",
+    "verification": "Keep the failed R5 receipt and original strict full verifier. Add exact native creation-time roundtrip; no tar retransmission, test weakening, source deletion or custody release is implied."
+  },
+  "primaryURLs": [
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/attr.h",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/getattrlist.2",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/setattrlist.2",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getattrlist.2.html",
+    "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/setattrlist.2.html"
+  ]
+}
