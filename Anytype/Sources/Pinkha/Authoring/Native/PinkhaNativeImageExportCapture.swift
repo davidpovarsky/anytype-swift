@@ -51,11 +51,12 @@ enum PinkhaNativeImageExportCapture {
             try validate()
             guard let supplied else { throw PinkhaNativeExportSnapshot.Failure.unavailableDocument }
             let image = supplied.image
-            guard image.imageOrientation == .up, image.images == nil, image.duration == 0,
+            guard let nativeOrientation = orientation(image.imageOrientation),
+                  image.images == nil, image.duration == 0,
                   let pixels = image.cgImage, pixels.width > 0, pixels.height > 0,
                   !pixels.width.multipliedReportingOverflow(by: pixels.height).overflow,
                   !pixels.bytesPerRow.multipliedReportingOverflow(by: pixels.height).overflow else {
-                throw unsupported("animated, oriented or undecodable native image")
+                throw unsupported("animated, unknown-orientation or undecodable native image")
             }
             guard let data = supplied.data() else {
                 throw PinkhaNativeExportSnapshot.Failure.unavailableDocument
@@ -63,14 +64,31 @@ enum PinkhaNativeImageExportCapture {
             let captured = try PinkhaAuthoringImage(
                 nativeObjectID: request.file.metadata.targetObjectId,
                 fileName: supplied.fileName, data: data)
-            guard pixels.width == captured.pixelWidth, pixels.height == captured.pixelHeight else {
-                throw unsupported("native image pixels do not match the supplied image data")
+            guard pixels.width == captured.pixelWidth, pixels.height == captured.pixelHeight,
+                  nativeOrientation == captured.orientation else {
+                throw unsupported("native image pixels or orientation do not match the supplied image data")
             }
             try Task.checkCancellation()
             try validate()
             result[request.blockID] = .init(image: captured, alignment: request.alignment)
         }
         return result
+    }
+
+    /// UIKit and TIFF/Exif use different raw integers for the same names.
+    /// Never reinterpret UIKit's rawValue as the encoded ImageIO orientation.
+    private static func orientation(_ value: UIImage.Orientation) -> PinkhaAuthoringImage.Orientation? {
+        switch value {
+        case .up: return .up
+        case .upMirrored: return .upMirrored
+        case .down: return .down
+        case .downMirrored: return .downMirrored
+        case .leftMirrored: return .leftMirrored
+        case .right: return .right
+        case .rightMirrored: return .rightMirrored
+        case .left: return .left
+        @unknown default: return nil
+        }
     }
 
     /// Preflight the complete ORIGINAL tree before fetching any image. Keep

@@ -80,7 +80,9 @@ public enum PinkhaDOCXExport {
                 guard let resource = writer.imagesByBlockID[block.id] else {
                     throw PinkhaDocumentExportError.invalidSnapshot
                 }
-                imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"/>"
+                let orientationMetadata = image.orientation == .up ? "" :
+                    " orientation=\"\(image.orientation.rawValue)\" displayPixelWidth=\"\(image.displayPixelWidth)\" displayPixelHeight=\"\(image.displayPixelHeight)\""
+                imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"\(orientationMetadata)/>"
             } else { imageMetadata = "" }
             return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)</block>"
         }.joined()
@@ -418,8 +420,8 @@ public enum PinkhaDOCXExport {
             let contentWidth = Double(11906 - 1134 - 1134) / 20 - indentation.points
             // Leave the existing paragraph spacing and footnote marker room.
             let contentHeight = Double(16838 - 1134 - 1134 - 240) / 20
-            let naturalWidth = Double(image.pixelWidth) * 0.75
-            let naturalHeight = Double(image.pixelHeight) * 0.75
+            let naturalWidth = Double(image.displayPixelWidth) * 0.75
+            let naturalHeight = Double(image.displayPixelHeight) * 0.75
             guard contentWidth.isFinite, contentWidth > 0,
                   naturalWidth.isFinite, naturalHeight.isFinite else {
                 throw PinkhaDocumentExportError.invalidSnapshot
@@ -437,8 +439,27 @@ public enum PinkhaDOCXExport {
             imagesByBlockID[blockID] = resource
             let name = try xml(image.fileName.isEmpty ? "Image \(number)" : image.fileName)
             let description = try xml(image.fileName)
+            // DrawingML keeps the original unrotated picture extents and applies
+            // flips/rotation around its center. The inline extent is its displayed
+            // bounding box. Provider-returned media bytes remain untouched.
+            let transformAttributes: String
+            switch image.orientation {
+            case .up: transformAttributes = ""
+            case .upMirrored: transformAttributes = " flipH=\"1\""
+            case .down: transformAttributes = " rot=\"10800000\""
+            case .downMirrored: transformAttributes = " flipV=\"1\""
+            case .leftMirrored: transformAttributes = " rot=\"16200000\" flipH=\"1\""
+            case .right: transformAttributes = " rot=\"5400000\""
+            case .rightMirrored: transformAttributes = " rot=\"5400000\" flipH=\"1\""
+            case .left: transformAttributes = " rot=\"16200000\""
+            }
+            let rawWidth = image.orientation.swapsDimensions ? height : width
+            let rawHeight = image.orientation.swapsDimensions ? width : height
+            let offsetX = (width - rawWidth) / 2
+            let offsetY = (height - rawHeight) / 2
+            let transform = "<a:xfrm\(transformAttributes)><a:off x=\"\(offsetX)\" y=\"\(offsetY)\"/><a:ext cx=\"\(rawWidth)\" cy=\"\(rawHeight)\"/></a:xfrm>"
             return """
-            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="\(resource.relationshipID)"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="\(width)" cy="\(height)"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="\(resource.relationshipID)"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
             """
         }
 

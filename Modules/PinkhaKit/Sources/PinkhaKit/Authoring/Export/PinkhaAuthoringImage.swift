@@ -101,11 +101,6 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
         } else {
             orientation = .up
         }
-        // Contract-only checkpoint: preserve upright admission until the native
-        // PDF, DOCX and capture consumers are qualified together.
-        guard orientation == .up else {
-            throw PinkhaDocumentExportError.unsupportedBlock("Image export requires upright encoded pixels")
-        }
         guard let width = (properties[kCGImagePropertyPixelWidth as String] as? NSNumber)?.intValue,
               let height = (properties[kCGImagePropertyPixelHeight as String] as? NSNumber)?.intValue,
               width > 0, height > 0 else {
