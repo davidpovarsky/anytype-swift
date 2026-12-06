@@ -595,6 +595,72 @@ final class PinkhaResearchWorkspaceModel {
         return review
     }
 
+    func topicDocumentsInput() throws -> PinkhaResearchTopicDocuments.Input {
+        guard let sourceSnapshotID else { throw PinkhaResearchError.missingItem }
+        let input = try PinkhaResearchTopicDocuments.Input(sources: sources, group: groupFilter,
+            spaceID: repository.spaceID, objectID: repository.objectID, sourceSnapshotID: sourceSnapshotID)
+        try validateTopicDocumentsSnapshot(input)
+        return input
+    }
+
+    /// Body uses the original accepted generation and current owner/group fence.
+    /// Every explicit read/action additionally binds the full ordered captures.
+    func validateTopicDocumentsSnapshot(_ input: PinkhaResearchTopicDocuments.Input) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, !isSaving, sourceSnapshotID == input.sourceSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        try input.validateScope(spaceID: repository.spaceID, objectID: repository.objectID, group: groupFilter)
+    }
+
+    func validateTopicDocumentsRead(_ input: PinkhaResearchTopicDocuments.Input) async throws {
+        try Task.checkCancellation()
+        try validateTopicDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID,
+                                  group: groupFilter)
+        let current = try await readNative { [repository] in try await repository.sources() }
+        try Task.checkCancellation()
+        try input.validateSources(current, spaceID: repository.spaceID, objectID: repository.objectID,
+                                  group: groupFilter)
+        try validateTopicDocumentsSnapshot(input)
+    }
+
+    func topicDocumentsSnapshot(_ input: PinkhaResearchTopicDocuments.Input,
+                                sourceID: UUID) async throws -> TorahRelatedDocumentsSnapshot {
+        try Task.checkCancellation()
+        try validateTopicDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID,
+                                  group: groupFilter)
+        let selection = try input.selection(for: sourceID)
+        let snapshot = try await readNative { [repository, inspectorRepository] in
+            let current = try await repository.sources()
+            try input.validateSources(current, spaceID: repository.spaceID, objectID: repository.objectID,
+                                      group: input.group)
+            try Task.checkCancellation()
+            let snapshot = try await inspectorRepository.relatedDocuments(for: selection, forceRefresh: true)
+            let after = try await repository.sources()
+            try input.validateSources(after, spaceID: repository.spaceID, objectID: repository.objectID,
+                                      group: input.group)
+            return snapshot
+        }
+        try Task.checkCancellation()
+        try validateTopicDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID,
+                                  group: groupFilter)
+        try PinkhaResearchTopicDocuments.validate(snapshot, input: input, sourceID: sourceID)
+        return snapshot
+    }
+
+    func topicDocumentForOpening(_ expected: TorahRelatedDocument, sourceID: UUID,
+                                 input: PinkhaResearchTopicDocuments.Input) async throws -> TorahRelatedDocument {
+        let current = try await topicDocumentsSnapshot(input, sourceID: sourceID)
+        try Task.checkCancellation()
+        try validateTopicDocumentsSnapshot(input)
+        return try PinkhaResearchTopicDocuments.validatedTarget(expected, in: current,
+                                                               input: input, sourceID: sourceID)
+    }
+
     func sharedDocumentsInput(firstID: UUID, secondID: UUID) throws -> PinkhaResearchSharedDocuments.Input {
         guard let sourceSnapshotID,
               let first = sources.first(where: { $0.id == firstID }),

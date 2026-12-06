@@ -1,0 +1,312 @@
+import Foundation
+import TorahInspectorCore
+
+/// A read-only union of separately authorized original related-document reads.
+/// The existing collected group is a presentation filter, not a canonical topic
+/// or a new index. Each capture retains its own query result and provenance.
+public struct PinkhaResearchTopicDocuments: Sendable {
+    public enum Failure: Error, Equatable, Sendable {
+        case emptyGroup
+        case ambiguousCapture
+        case changedGroup
+        case changedSources
+        case invalidReturnedRecord
+        case changedRelationship
+    }
+
+    public struct Input: Equatable, Sendable {
+        public let spaceID: String
+        public let objectID: String
+        public let group: String
+        public let sourceSnapshotID: UUID
+        public let sources: [PinkhaCollectedSource]
+        private let payloads: [Data]
+        private let selections: [UUID: TorahInspectorSelection]
+        private let sourceIndices: [UUID: Int]
+
+        public init(sources: [PinkhaCollectedSource], group: String,
+                    spaceID: String, objectID: String, sourceSnapshotID: UUID) throws {
+            guard !spaceID.isEmpty, !objectID.isEmpty else { throw PinkhaResearchError.invalidScope }
+            let selected = PinkhaResearchBoardProjection.sources(inTopic: group, from: sources)
+            guard !selected.isEmpty else { throw Failure.emptyGroup }
+            guard Set(selected.map(\.id)).count == selected.count else { throw Failure.ambiguousCapture }
+            var selections: [UUID: TorahInspectorSelection] = [:]
+            for source in selected {
+                let selection = try TorahAssociationInspectorSelection.resolve(source.association)
+                guard !selection.providerID.isEmpty, !selection.relationshipRef.isEmpty else {
+                    throw PinkhaResearchError.invalidSource
+                }
+                selections[source.id] = selection
+            }
+            self.spaceID = spaceID
+            self.objectID = objectID
+            self.group = group
+            self.sourceSnapshotID = sourceSnapshotID
+            self.sources = selected
+            payloads = try selected.map(Self.payload)
+            self.selections = selections
+            sourceIndices = Dictionary(uniqueKeysWithValues: selected.enumerated().map { ($0.element.id, $0.offset) })
+        }
+
+        public func source(for sourceID: UUID) -> PinkhaCollectedSource? {
+            sourceIndices[sourceID].map { sources[$0] }
+        }
+
+        public func selection(for sourceID: UUID) throws -> TorahInspectorSelection {
+            guard let value = selections[sourceID] else { throw Failure.changedSources }
+            return value
+        }
+
+        public func validateScope(spaceID: String, objectID: String, group: String) throws {
+            guard Self.exact(self.spaceID, spaceID), Self.exact(self.objectID, objectID) else {
+                throw PinkhaResearchError.invalidScope
+            }
+            guard Self.exact(self.group, group) else { throw Failure.changedGroup }
+        }
+
+        /// Reuses the existing group-membership rule, then binds its complete,
+        /// ordered captures. Added, removed, reordered or edited members retire
+        /// this working set. Unrelated groups need not invalidate an action.
+        public func validateSources(_ current: [PinkhaCollectedSource],
+                                    spaceID: String, objectID: String, group: String) throws {
+            try validateScope(spaceID: spaceID, objectID: objectID, group: group)
+            let selected = PinkhaResearchBoardProjection.sources(inTopic: group, from: current)
+            guard selected.count == sources.count else { throw Failure.changedSources }
+            for (index, source) in selected.enumerated() {
+                guard source.id == sources[index].id, try Self.payload(source) == payloads[index] else {
+                    throw Failure.changedSources
+                }
+            }
+        }
+
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.sourceSnapshotID == rhs.sourceSnapshotID
+                && Self.exact(lhs.spaceID, rhs.spaceID)
+                && Self.exact(lhs.objectID, rhs.objectID)
+                && Self.exact(lhs.group, rhs.group) && lhs.payloads == rhs.payloads
+        }
+
+        private static func payload(_ source: PinkhaCollectedSource) throws -> Data {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys]
+            return try encoder.encode(source)
+        }
+
+        private static func exact(_ a: String, _ b: String) -> Bool { a.utf8.elementsEqual(b.utf8) }
+    }
+
+    public struct Target: Sendable {
+        public let sourceID: UUID
+        public let record: TorahRelatedDocument
+    }
+
+    public struct Document: Identifiable, Sendable {
+        public let id: String
+        public let spaceID: String
+        public let objectID: String
+        public let title: String
+        public let targets: [Target]
+    }
+
+    public let id = UUID()
+    public let input: Input
+    public let snapshots: [UUID: TorahRelatedDocumentsSnapshot]
+    public let documents: [Document]
+    public var loadedSourceCount: Int { snapshots.count }
+
+    /// A partial union is valid only for the snapshots actually supplied. It
+    /// cannot promote their original coverage or make a corpus-completeness claim.
+    public init(input: Input, snapshots: [UUID: TorahRelatedDocumentsSnapshot]) throws {
+        for (sourceID, snapshot) in snapshots {
+            try Self.validate(snapshot, input: input, sourceID: sourceID)
+        }
+        self.input = input
+        self.snapshots = snapshots
+        var grouped: [Data: [Target]] = [:]
+        for source in input.sources {
+            guard let snapshot = snapshots[source.id] else { continue }
+            var seen = Set<RecordIdentity>()
+            for record in snapshot.documents where seen.insert(RecordIdentity(record)).inserted {
+                grouped[Data(record.objectID.utf8), default: []].append(
+                    Target(sourceID: source.id, record: record))
+            }
+        }
+        documents = grouped.values.compactMap { targets -> Document? in
+            guard let first = targets.first?.record else { return nil }
+            let id = Data(first.spaceID.utf8).base64EncodedString()
+                + ":" + Data(first.objectID.utf8).base64EncodedString()
+            return Document(id: id, spaceID: first.spaceID, objectID: first.objectID,
+                            title: first.title, targets: targets)
+        }.sorted {
+            let order = $0.title.compare($1.title, options: [.caseInsensitive, .diacriticInsensitive, .numeric])
+            if order != .orderedSame { return order == .orderedAscending }
+            return $0.objectID.utf8.lexicographicallyPrecedes($1.objectID.utf8)
+        }
+    }
+
+    public static func validate(_ snapshot: TorahRelatedDocumentsSnapshot,
+                                input: Input, sourceID: UUID) throws {
+        let reference = try input.selection(for: sourceID).relationshipRef
+        for record in snapshot.documents {
+            guard record.spaceID.utf8.elementsEqual(input.spaceID.utf8) else {
+                throw PinkhaResearchError.invalidScope
+            }
+            guard !record.id.isEmpty, !record.objectID.isEmpty,
+                  record.sourceReference.utf8.elementsEqual(reference.utf8) else {
+                throw Failure.invalidReturnedRecord
+            }
+        }
+    }
+
+    public func validatedTarget(_ expected: TorahRelatedDocument, sourceID: UUID) throws -> TorahRelatedDocument {
+        guard let snapshot = snapshots[sourceID] else { throw Failure.changedRelationship }
+        return try Self.validatedTarget(expected, in: snapshot, input: input, sourceID: sourceID)
+    }
+
+    /// Call again with a freshly authorized original result before opening.
+    /// The full original record, not just its object or visible title, must match.
+    public static func validatedTarget(_ expected: TorahRelatedDocument,
+                                       in snapshot: TorahRelatedDocumentsSnapshot,
+                                       input: Input, sourceID: UUID) throws -> TorahRelatedDocument {
+        try validate(snapshot, input: input, sourceID: sourceID)
+        let identity = RecordIdentity(expected)
+        guard let target = snapshot.documents.first(where: { RecordIdentity($0) == identity }) else {
+            throw Failure.changedRelationship
+        }
+        return target
+    }
+
+    /// All fourteen public DTO fields, including exact optional strings and Date
+    /// bits. Only identical duplicates within one capture collapse; links from
+    /// other captures/editions and distinct document/note/block targets survive.
+    private struct RecordIdentity: Hashable {
+        let strings: [Data?]
+        let kind: TorahRelatedDocumentKind
+        let updatedAtBits: UInt64?
+        let canUnlink: Bool
+
+        init(_ value: TorahRelatedDocument) {
+            strings = [value.id, value.spaceID, value.objectID, value.title, value.snippet,
+                       value.sourceReference, value.blockID, value.typeID, value.iconEmoji,
+                       value.iconName, value.iconImageID].map { $0.map { Data($0.utf8) } }
+            kind = value.kind
+            updatedAtBits = value.updatedAt.map { $0.timeIntervalSinceReferenceDate.bitPattern }
+            canUnlink = value.canUnlink
+        }
+    }
+}
+
+/// One original provider read at a time, in the captured group's original order.
+/// This owns transient presentation only; the host supplies real authorization.
+public struct PinkhaResearchTopicDocumentsLoadState {
+    public enum Status: Equatable, Sendable { case waiting, loading, loaded, failed }
+
+    public struct Request: Equatable, Sendable {
+        public let sourceID: UUID
+        fileprivate let id = UUID()
+        fileprivate let generation: UUID
+    }
+
+    private struct Entry {
+        var status = Status.waiting
+        var snapshot: TorahRelatedDocumentsSnapshot?
+        var error: Error?
+    }
+
+    public private(set) var input: PinkhaResearchTopicDocuments.Input?
+    public private(set) var review: PinkhaResearchTopicDocuments?
+    public private(set) var error: Error?
+    private var entries: [UUID: Entry] = [:]
+    private var generation = UUID()
+    private var active: Request?
+
+    public init() {}
+    public var isLoading: Bool { active != nil }
+    public var hasPendingReads: Bool {
+        active != nil || entries.values.contains { $0.status == .waiting }
+    }
+    public var loadedSourceCount: Int { entries.values.filter { $0.status == .loaded }.count }
+    public var failedSourceCount: Int { entries.values.filter { $0.status == .failed }.count }
+
+    public func status(for sourceID: UUID) -> Status? { entries[sourceID]?.status }
+    public func snapshot(for sourceID: UUID) -> TorahRelatedDocumentsSnapshot? { entries[sourceID]?.snapshot }
+    public func failure(for sourceID: UUID) -> Error? { entries[sourceID]?.error }
+
+    public mutating func begin(_ input: PinkhaResearchTopicDocuments.Input) {
+        discard()
+        self.input = input
+        entries = Dictionary(uniqueKeysWithValues: input.sources.map { ($0.id, Entry()) })
+    }
+
+    public mutating func next() -> Request? {
+        guard active == nil, let input,
+              let source = input.sources.first(where: { entries[$0.id]?.status == .waiting }) else { return nil }
+        let request = Request(sourceID: source.id, generation: generation)
+        active = request
+        entries[source.id]?.status = .loading
+        review = nil
+        return request
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        active == request && request.generation == generation && entries[request.sourceID]?.status == .loading
+    }
+
+    @discardableResult
+    public mutating func complete(_ snapshot: TorahRelatedDocumentsSnapshot, for request: Request) throws -> Bool {
+        guard isCurrent(request), let input else { return false }
+        do {
+            try PinkhaResearchTopicDocuments.validate(snapshot, input: input, sourceID: request.sourceID)
+            entries[request.sourceID] = Entry(status: .loaded, snapshot: snapshot, error: nil)
+            active = nil
+            try finishIfTerminal()
+            return true
+        } catch {
+            _ = fail(error, for: request)
+            throw error
+        }
+    }
+
+    @discardableResult
+    public mutating func fail(_ failure: Error, for request: Request) -> Bool {
+        guard isCurrent(request) else { return false }
+        if failure is CancellationError {
+            discard()
+        } else if failure is TorahRelatedDocumentsAccessError {
+            discard(error: failure)
+        } else {
+            entries[request.sourceID] = Entry(status: .failed, snapshot: nil, error: failure)
+            active = nil
+            do { try finishIfTerminal() }
+            catch { discard(error: error) }
+        }
+        return true
+    }
+
+    /// Explicit retry of one failed capture. Already accepted source snapshots
+    /// keep their original coverage; an old request token can never complete it.
+    @discardableResult
+    public mutating func retry(_ sourceID: UUID) -> Bool {
+        guard input != nil, !hasPendingReads, entries[sourceID]?.status == .failed else { return false }
+        entries[sourceID] = Entry()
+        review = nil
+        return true
+    }
+
+    /// Cancelling the batch retires all its transient results. A fresh explicit
+    /// read is required; no suspended callback can restart it or open a target.
+    public mutating func discard(error: Error? = nil) {
+        generation = UUID()
+        active = nil
+        input = nil
+        review = nil
+        entries = [:]
+        self.error = error
+    }
+
+    private mutating func finishIfTerminal() throws {
+        guard !hasPendingReads, let input else { return }
+        let snapshots = entries.compactMapValues(\.snapshot)
+        review = try .init(input: input, snapshots: snapshots)
+    }
+}
