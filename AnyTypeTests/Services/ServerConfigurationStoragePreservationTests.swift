@@ -1,5 +1,6 @@
 import AnytypeCore
 import Combine
+import Darwin
 import Foundation
 import XCTest
 #if canImport(OriginalServerConfigurationValidation)
@@ -43,7 +44,7 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertNoThrow(try storage.installAuthorizedConfiguration(from: destination, setupAsCurrent: true))
         XCTAssertEqual(try? Data(contentsOf: destination), bytes)
         XCTAssertEqual(storage.currentConfiguration(), .file("Existing.yml"))
-        XCTAssertEqual(try storage.currentConfigurationPath(), destination)
+        try assertSameFile(try storage.currentConfigurationPath(), destination)
     }
 
     func testBase64ReplacementIsAtomicForConcurrentReaders() throws {
@@ -165,7 +166,7 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertEqual(fixture.reopenedSelection(), .file(Fixture.deeplinkName))
         let reopened = fixture.makeStorage()
         XCTAssertEqual(reopened.currentConfiguration(), .file(Fixture.deeplinkName))
-        XCTAssertEqual(try reopened.currentConfigurationPath(), destination)
+        try assertSameFile(try reopened.currentConfigurationPath(), destination)
         XCTAssertEqual(events.value, 2)
     }
 
@@ -194,7 +195,7 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertEqual(storage.currentConfiguration(), .file(name))
         XCTAssertEqual(fixture.reopenedSelection(), .file(name))
         let destination = fixture.storagePath.appendingPathComponent(name)
-        XCTAssertEqual(try storage.currentConfigurationPath(), destination)
+        try assertSameFile(try storage.currentConfigurationPath(), destination)
         XCTAssertEqual(try Data(contentsOf: destination), bytes)
         XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.legacyPath.path))
     }
@@ -249,7 +250,7 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertEqual(storage.currentConfiguration(), .anytype)
         XCTAssertTrue(storage.installedConfigurations().contains(.file(source.lastPathComponent)))
         storage.setupCurrentConfiguration(config: .file(source.lastPathComponent))
-        XCTAssertEqual(try storage.currentConfigurationPath(), destination)
+        try assertSameFile(try storage.currentConfigurationPath(), destination)
     }
 
     func testReadOnlyDirectoryAndFilePreserveSelectionAndBytesAfterActualWriteFailure() throws {
@@ -274,6 +275,29 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertEqual(storage.currentConfiguration(), .file(Fixture.deeplinkName))
         XCTAssertEqual(fixture.reopenedSelection(), .file(Fixture.deeplinkName))
         XCTAssertEqual(events.value, 1)
+    }
+
+    /// Foundation can return /private/var for a file opened through /var.
+    /// Compare the real filesystem location and inode, retaining exact target
+    /// identity rather than requiring one spelling of Darwin's system alias.
+    private func assertSameFile(_ actual: URL?, _ expected: URL,
+                                file: StaticString = #filePath, line: UInt = #line) throws {
+        let actual = try XCTUnwrap(actual, file: file, line: line)
+        XCTAssertTrue(actual.isFileURL, file: file, line: line)
+        func canonicalPath(_ url: URL) throws -> String {
+            let pointer = try XCTUnwrap(url.path.withCString { realpath($0, nil) }, file: file, line: line)
+            defer { free(pointer) }
+            return String(cString: pointer)
+        }
+        let actualPath = try canonicalPath(actual)
+        let expectedPath = try canonicalPath(expected)
+        XCTAssertTrue(actualPath.utf8.elementsEqual(expectedPath.utf8),
+                      "Expected the exact same filesystem path", file: file, line: line)
+        let actualAttributes = try FileManager.default.attributesOfItem(atPath: actual.path)
+        let expectedAttributes = try FileManager.default.attributesOfItem(atPath: expected.path)
+        let actualInode = try XCTUnwrap(actualAttributes[.systemFileNumber] as? NSNumber, file: file, line: line)
+        let expectedInode = try XCTUnwrap(expectedAttributes[.systemFileNumber] as? NSNumber, file: file, line: line)
+        XCTAssertEqual(actualInode.uint64Value, expectedInode.uint64Value, file: file, line: line)
     }
 
     private final class Fixture {
