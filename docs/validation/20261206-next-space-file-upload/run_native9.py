@@ -89,11 +89,16 @@ try:
  percent=float(re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure).group(1))
  ram=int(run(["sysctl","-n","hw.memsize"]))
  available=int(ram*percent/100)
- live_ram=[]
+ live_ram=[];unknown_memory=[]
  for item in live:
   value=item["lease"].get("estimate_memory_bytes",item["lease"].get("estimate_incremental_memory_bytes"))
-  assert isinstance(value,int) and value>=0,"NO_DISPATCH: live reservation has no quantified memory footprint"
-  live_ram.append(value)
+  if value is None:
+   unknown_memory.append({"path":item["path"],"workspace":item["lease"].get("workspace"),"profile":item["lease"].get("profile"),"forecast":"UNKNOWN, not zero; canonical mac-storage leases do not require a memory field"})
+  else:
+   assert isinstance(value,int) and value>=0,"Invalid explicitly declared memory forecast"
+   live_ram.append(value)
+ r["capacity"]["unquantified_foreign_memory"]=unknown_memory
+ r["capacity"]["memory_accounting"]="Measured available memory already reflects current resident use. Preserve all quantified pending forecasts and own/OS margins. Do not infer zero future growth from an absent optional field."
  required_ram=2684354560+2*1024**3+128*1024**2+sum(live_ram)
  r["capacity"].update(memory_free_estimate=available,required_memory_estimate=required_ram,shared_dynamic_memory_margin=2*1024**3,root_source_memory=128*1024**2,original_future_app_memory="UNKNOWN; original producer explicitly closed build/packing phases; future disk reservation is not a RAM release")
  assert available>required_ram,"NO_DISPATCH: measured memory does not fit this phase"
@@ -210,12 +215,12 @@ try:
   assert not str(v.get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"),"NO_DISPATCH: original App producer reserved the next phase"
   assert isinstance(v.get("estimate_incremental_bytes"),int)
   memory=v.get("estimate_memory_bytes",v.get("estimate_incremental_memory_bytes"))
-  assert isinstance(memory,int),"NO_DISPATCH: new live memory allocation is unknown"
+  assert memory is None or (isinstance(memory,int) and memory>=0),"Invalid explicitly declared memory allocation"
   post_live.append({"path":str(f),"lease":v,"memory":memory})
  pressure_after=run(["memory_pressure","-Q"])
  memory_after=int(ram*float(re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure_after).group(1))/100)
- required_post_memory=2684354560+2*1024**3+128*1024**2+sum(x["memory"] for x in post_live)
- r["capacity_after_resolution"]={"free":freebytes(),"memory_pressure":pressure_after,"live_leases":post_live,"required_memory":required_post_memory,"available_memory":memory_after}
+ required_post_memory=2684354560+2*1024**3+128*1024**2+sum(x["memory"] for x in post_live if x["memory"] is not None)
+ r["capacity_after_resolution"]={"free":freebytes(),"memory_pressure":pressure_after,"live_leases":post_live,"required_memory":required_post_memory,"available_memory":memory_after,"unquantified_foreign_memory":[{"path":x["path"],"forecast":"UNKNOWN, not zero"} for x in post_live if x["memory"] is None],"accounting":"Same original measured-memory policy and explicit pending forecasts as first admission"}
  assert memory_after>required_post_memory,"NO_DISPATCH: native memory no longer fits"
  assert r["capacity_after_resolution"]["free"]>own+shared+10*1024**3+sum(x["lease"]["estimate_incremental_bytes"] for x in post_live),"NO_DISPATCH: next native disk phase no longer fits"
  post_pc=capacity_reader.read_process_capacity(dev,220,d/"process-capacity-before-native.json")

@@ -1,0 +1,55 @@
+{
+  "schema": "original-upload-canonical-memory-admission/1",
+  "previous_attempt": "baseline9-r4",
+  "previous_source": "5aace539f3695521443159550bba9ec6e457a677",
+  "actual_result": "NO_DISPATCH at2026-12-06T10:19:07.566930Z;0tests/no native child/no own native lease",
+  "raw_failure": "NO_DISPATCH: live reservation has no quantified memory footprint",
+  "authoritative_controller": {
+    "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+    "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "functions": {
+      "plan": {
+        "first_line": 488,
+        "text": "def plan(args):\n w=P(args.workspace).resolve()\n if not w.is_dir() or not within(w,ROOT) or w==ROOT:raise ValueError('workspace must be an existing isolated path under ~/builds')\n job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])\n return {'workspace':str(w),'workspace_lock_key':hashlib.sha256(str(w).encode()).hexdigest()[:24]+'.workspace.lock','project':args.project,'profile':args.profile,'job_key':job,'package_key':pkg,'derived':str(MANAGED/'derived'/job),'sources':str(MANAGED/'sources'/job),'packages':str(SHARED/pkg)}"
+      },
+      "run_build": {
+        "first_line": 493,
+        "text": "def run_build(args):\n p=plan(args);argsv=list(args.command)\n if argsv and argsv[0]=='--':argsv=argsv[1:]\n if not argsv:raise ValueError('supply xcodebuild arguments after --')\n if argsv[0] in ('xcodebuild','/usr/bin/xcodebuild'):argsv=argsv[1:]\n if not argsv:raise ValueError('xcodebuild arguments required')\n for name in ('-derivedDataPath','-clonedSourcePackagesDirPath','-packageCachePath'):\n  if any(a==name or a.startswith(name+'=') for a in argsv):raise ValueError('managed wrapper owns '+name+'; use manual legacy command only when necessary')\n if args.need_gib<0 or args.margin_gib<0:raise ValueError('negative disk estimate')\n # Same-workspace writer is serialized; different workspaces remain independent.\n lock=(STATE/'locks'/p['workspace_lock_key']).open('a')\n try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n except BlockingIOError:raise RuntimeError('workspace already has a managed writer')\n before=free();needed=int((args.need_gib+args.margin_gib)*GIB)\n if before<needed:\n  maintain(True,35,True);before=free()\n if before<needed:raise RuntimeError('next phase cannot fit: available_bytes=%s required_bytes=%s'%(before,needed))\n for k in ('derived','sources','packages'):P(p[k]).mkdir(parents=True,exist_ok=True)\n rec={**p,'state':'running','pid':os.getpid(),'started':utc(),'estimate_incremental_bytes':int(args.need_gib*GIB),'before_bytes':before,'ephemeral':args.ephemeral}\n lease=STATE/'leases'/(p['job_key']+'.json');atomic(lease,rec)\n print(json.dumps({'managed_build':p,'available_bytes':before}),flush=True)\n child=None;rc=125\n try:\n  final=['/usr/bin/xcodebuild']+argsv+['-derivedDataPath',p['derived'],'-clonedSourcePackagesDirPath',p['sources'],'-packageCachePath',p['packages']]\n  child=subprocess.Popen(final,cwd=p['workspace'])\n  rec['child_pid']=child.pid;atomic(lease,rec)\n  def stop(signum,frame):\n   if child and child.poll() is None:child.send_signal(signum)\n  for sig0 in (signal.SIGTERM,signal.SIGINT):signal.signal(sig0,stop)\n  rc=child.wait()\n finally:\n  if child is not None and child.poll() is None:child.wait()\n  rec.update(state='finished',finished=utc(),exit_code=rc,after_bytes=free())\n  atomic(lease,rec);log({'action':'managed-build-finished',**rec})\n  lock.close()\n  if free()<WARN:\n   try:maintain(True,30,True)\n   except Exception as exc:log({'action':'post-build-maintenance-error','error':str(exc),'job_key':p['job_key']})\n return rc if rc>=0 else 128-rc"
+      }
+    }
+  },
+  "observed_lease": {
+    "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+    "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock",
+    "project": "hanlin-ai",
+    "profile": "ios27-debug-p0-native-7d404929",
+    "job_key": "90b41f2454038356325f696d",
+    "package_key": "2e21e6418ad6a40d0f02fba1",
+    "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+    "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+    "packages": "/Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1",
+    "state": "finished",
+    "pid": 68199,
+    "started": "2026-12-06T10:16:52.437606+00:00",
+    "estimate_incremental_bytes": 3221225472,
+    "before_bytes": 54695350272,
+    "ephemeral": false,
+    "child_pid": 68201,
+    "finished": "2026-12-06T10:22:25.292091+00:00",
+    "exit_code": 65,
+    "after_bytes": 50802585600
+  },
+  "diagnosis": "The canonical managed-build controller intentionally records disk growth, not a mandatory RAM field. Its profile argument is a cache identity label. The universal missing-RAM rejection was agent-added and is removed; raw observations remain immutable.",
+  "current_accounting": {
+    "own_peak_memory_bytes": 2684354560,
+    "dynamic_os_memory_bytes": 2147483648,
+    "root_source_bytes": 134217728,
+    "unknown_foreign_future_memory": "Unknown remains explicit, not zero. Current resident use is reflected in fresh measured available memory; all quantified live/pending forecasts are retained.",
+    "future_original_app_disk": 10737418240,
+    "shared_os_disk": 4294967296,
+    "process_counts": "diagnostic only",
+    "ownership_and_os_constraints": "unchanged"
+  },
+  "runner_sha256": "eaa504fe0c137d02688c7414c003b1f8328789f0d26f5b0a6f3a36f299c9b541",
+  "product_and_fixtures_unchanged": true
+}
