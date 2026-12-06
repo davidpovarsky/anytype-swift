@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-root-defaults-intake-v1",
+  "at": "2026-12-06T03:27:58.071996+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "status": "VERIFIED",
+  "candidate": "bbb9a08f715870d02a0e612f4711e8d4a6cac4e0",
+  "leaf": "5d0b31e5d43b6a542e126f3f12f4dab14b814198",
+  "packets": [
+    {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/defaults-preservation-evidence/original-cohort-baseline8-r1-catalyst.tar.gz",
+      "bytes": 121794792,
+      "sha256": "5cecd625f2dda1aed169ebc20980e28ce17ee7853525f43d74d484df9efd8fe6",
+      "manifest_sha256": "dd9aab9c727614ffd0454ce16e7d5d356ee60a29ddfa59a0606c89212ed9c6ce",
+      "members": 1902,
+      "indexed": 1901,
+      "regular_indexed": 1898,
+      "symlinks": 3,
+      "status": "ACTUAL_NATIVE_FAILURE",
+      "phase": "baseline8-r1"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/defaults-preservation-evidence/original-cohort-baseline8-r1-runtime-sidecar.tar.gz",
+      "bytes": 3810630,
+      "sha256": "8cb2a1bf5d39d529ed34211f9136383a3a2c1cb644459373c7fe4d515a2851bb",
+      "manifest_sha256": "3e1de9282e85a9a2f45e1b982a5e66ce69b9eecb5a756d324649923dfe74243a",
+      "members": 6,
+      "indexed": 5,
+      "regular_indexed": 2,
+      "symlinks": 3,
+      "status": null,
+      "phase": null
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/defaults-preservation-evidence/original-cohort-candidate8-r2-catalyst.tar.gz",
+      "bytes": 11218771,
+      "sha256": "545acfc4a2dddbb9e184f9780a314f12b24ac7c44fc38c72ad5eae7202edef4a",
+      "manifest_sha256": "8f35101905ab6fc49859d487357398c99ffb9cd05fa66025c2bcf94c2d978c15",
+      "members": 181,
+      "indexed": 180,
+      "regular_indexed": 174,
+      "symlinks": 6,
+      "status": "ACTUAL_NATIVE_PASS",
+      "phase": "candidate8-r2"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/defaults-preservation-evidence/original-core-cold-reopen-r3.tar.gz",
+      "bytes": 56790,
+      "sha256": "d7cd72da6ed3d5cd148fc297a6889c3aeec554d779b6de4061e5b6ee12cdcafe",
+      "manifest_sha256": "26a95038485a6aedfc839e8daa4402efd5f68a1abef04cf2e9ff7f367acf7621",
+      "members": 11,
+      "indexed": 10,
+      "regular_indexed": 10,
+      "symlinks": 0,
+      "status": "PASS",
+      "phase": null
+    }
+  ],
+  "scope": "Original AnytypeCore encoding-preservation component; distinct real two-process reopen; no App/SDK/device/crash/power-loss acceptance.",
+  "root_head_before": "e96470c85d0fd033232438e9a8234d5fbbfd7a62",
+  "branch": "codex/chatgpt-wave15-next-qualified-cohort-20261205",
+  "tracked_status_before": "",
+  "untracked_before": [
+    "Modules/AnytypeCore/Package.resolved",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved"
+  ],
+  "source_input_count_per_native": 63,
+  "unchanged_fixture_sha256": "6c59a4ba3566e90ea6a7c8d6cc430ab1ef0f8f27e083d7b0dec2b6615eb829b4",
+  "baseline": {
+    "source": "d89d9a59cd70f61a084fd7f722d82583a8ea9c35",
+    "exit": 65,
+    "passed": 2,
+    "failed": 6,
+    "finished": "2026-12-06T03:00:45.844581+00:00",
+    "log_sha256": "395303b2ab3110b95f7c418b91ad5962ac2459782deefe06716a9df96ce18971"
+  },
+  "candidate_result": {
+    "source": "bbb9a08f715870d02a0e612f4711e8d4a6cac4e0",
+    "exit": 0,
+    "passed": 8,
+    "failed": 0,
+    "finished": "2026-12-06T03:10:45.202639+00:00",
+    "log_sha256": "cccb20afc4bee79cc9e01fe7e20299261d03766796d715042f0a996f4ca00ec6"
+  },
+  "cold": {
+    "source": "bbb9a08f715870d02a0e612f4711e8d4a6cac4e0",
+    "compile_exit": 0,
+    "writer_pid": 5413,
+    "reader_pid": 5414,
+    "finished": "2026-12-06T03:15:42.259254+00:00",
+    "binary_sha256": "afc75305f82c0c454b42ecbed7371f15c206ada9545365f3bbc620a6501462a2"
+  },
+  "exact_product_files": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultByAppGroupStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/UserDefaultEncodingPreservationTests.swift"
+  ],
+  "changed_paths": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultByAppGroupStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/UserDefaultEncodingPreservationTests.swift",
+    "docs/validation/20261206-next-defaults-preservation/OriginalDefaultsPreservationProbe.swift",
+    "docs/validation/20261206-next-defaults-preservation/README.md",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-admission-before-test.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-controller.py",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-packet.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-result.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-runtime-sidecar.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-start.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-r1-tests.json",
+    "docs/validation/20261206-next-defaults-preservation/baseline8-source.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-admission-before-test.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-controller.py",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-packet.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-result.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-start.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-r2-tests.json",
+    "docs/validation/20261206-next-defaults-preservation/candidate8-source.json",
+    "docs/validation/20261206-next-defaults-preservation/cold-candidate8-r3-controller.py",
+    "docs/validation/20261206-next-defaults-preservation/cold-candidate8-r3-packet.json",
+    "docs/validation/20261206-next-defaults-preservation/cold-candidate8-r3-result.json",
+    "docs/validation/20261206-next-defaults-preservation/exact-native-methods.json",
+    "docs/validation/20261206-next-defaults-preservation/original-consumed-package.resolved",
+    "docs/validation/20261206-next-defaults-preservation/ownership-audit.json"
+  ],
+  "root_head_after": "e96470c85d0fd033232438e9a8234d5fbbfd7a62",
+  "finished": "2026-12-06T03:28:04.545109+00:00"
+}
