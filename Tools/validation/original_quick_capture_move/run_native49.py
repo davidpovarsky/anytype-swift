@@ -45,7 +45,7 @@ try:
   except (OSError,ValueError):pass
  other=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live)
  original=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live if str(x["lease"].get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))
- own=(2 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;planned=max(0,8*1024**3-original);free=freebytes()
+ own=(2 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;planned=max(0,10*1024**3-original);free=freebytes()
  r["capacity"]={"free_before":free,"own_peak_increment":own,"shared_os_margin":shared,"planned_original_app_headroom":planned,"other_growth":other,"live_leases":live,"required":own+shared+planned+other,"own_peak_memory_estimate":2684354560,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>own+shared+planned+other,"NO_DISPATCH: measured next phase does not fit live allocations"
  ps=run(["ps","-axo","pid,uid,command"])

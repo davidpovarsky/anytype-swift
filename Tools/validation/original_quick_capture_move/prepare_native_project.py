@@ -30,7 +30,7 @@ while pending:
 assert len(closure)==13
 objects={}
 def uid(name):return hashlib.sha256(("pinkha-original-quick-move/"+name).encode()).hexdigest()[:24].upper()
-def add(name,isa,**kw):i=uid(name);assert i not in objects;objects[i]={"isa":isa,**kw};return i
+def add(key,isa,**kw):i=uid(key);assert i not in objects;objects[i]={"isa":isa,**kw};return i
 project=uid("project");main=uid("main-group");products=uid("products");model=uid("model-target");tests=uid("test-target")
 sources=[
  ("draft","Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift"),
