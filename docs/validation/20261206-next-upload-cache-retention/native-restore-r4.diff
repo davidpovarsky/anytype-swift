@@ -1,0 +1,25 @@
+--- r3
++++ r4
+@@ -146,13 +146,16 @@
+  live=[];terminal=[]
+  for path in sorted(ledger.glob("*.json")):
+   raw=path.read_bytes();v=json.loads(raw);assert isinstance(v,dict)
+-  key="state" if v.get("state") is not None else "status";value=v.get(key)
+-  lifecycle=value.strip().lower() if isinstance(value,str) else None
+-  secondary=v.get("status") if key=="state" else None
+-  secondaryOK=secondary is None or (isinstance(secondary,str) and secondary.strip().lower() in ("","finished"))
++  value=v.get("state")
++  # Original mac_storage.py612cb uses lifecycle state, not business outcome.
++  # A completed phase does not release any workspace/UI/device/future ownership.
++  closure=v.get("closure_state")
++  closure=closure.strip().lower() if isinstance(closure,str) else closure
+   item={"path":str(path),"sha256":hashlib.sha256(raw).hexdigest()}
+-  if lifecycle=="finished" and not v.get("closure_pending",False) and v.get("closure_state") not in ("pending","unverified") and secondaryOK:
+-   terminal.append(item);continue
++  if value=="finished" and not v.get("closure_pending",False) and closure not in ("pending","unverified"):
++   terminal.append({**item,"state":value,"businessStatus":v.get("status"),
++     "closure_state":v.get("closure_state"),"closure_pending":v.get("closure_pending"),
++     "queryRestorationPending":v.get("queryRestorationPending"),"ownerAndUIObligationsReleased":False});continue
+   disk=amount(v,diskKeys);memory=amount(v,memoryKeys)
+   assert disk is not None or known_device(v),{"unquantifiedHeldDisk":item,"state":value}
+   assert not (v.get("agent_id")==AGENT and v.get("conversation_id")==CONV and

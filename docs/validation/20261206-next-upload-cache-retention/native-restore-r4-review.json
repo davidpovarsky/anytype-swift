@@ -1,0 +1,46 @@
+{
+  "schema": "pinkha-original-cache-native-restore-lifecycle-review/1",
+  "status": "SOURCE_REVIEW_CLEAR_NOT_EXECUTED",
+  "sourceAuthor": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "reviewer": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "source": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-r4.py",
+    "bytes": 24065,
+    "sha256": "bed26b8873cbee05937dc2174585518fd6a2ed5b8037d18f993c1893798e580b"
+  },
+  "parentSourceSHA256": "ba3d703141cb4563e6c71abda3f6fb7fcbabc1abf46078dc525db70507e318ff",
+  "primaryPolicy": {
+    "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+    "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "leasesLines": [
+      47,
+      52
+    ],
+    "runBuildLines": [
+      493,
+      531
+    ]
+  },
+  "policyEvidence": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pending-share-canonical-admission-20261206-1627.json",
+    "sha256": "ec708113e5bf893f3ca4002467f4219fe2fce3e8574de38e5ab7b1416fbde1fb"
+  },
+  "freshRecordEvidence": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-move-native/mac1-heading-move-r1-final/canonical-current-classification-r1/receipt.json",
+    "sha256": "bd74d589275c2b1288a3d97cbf0e6da41a3abb7ce3e148854d717e3e4a79f584",
+    "at": "2026-12-06T16:31:02.067045+00:00"
+  },
+  "change": "Use explicit lifecycle state=finished for the finite phase; business status is retained as its outcome. No status fallback. Explicit process closure_pending or pending/unverified closure_state remains retained.",
+  "preserved": [
+    "All source/root/metadata/deadline and exact archive-member/native restoration gates from R3",
+    "All actual child/group closure and nonzero exits",
+    "Measured current disk/memory and explicit future allocation accounting",
+    "Held original source, workspace, device, UI/query marker and future obligations"
+  ],
+  "execution": {
+    "nativeRestore": 0,
+    "sourceCacheDeletion": 0,
+    "ownershipReleased": false,
+    "privateColdGate": "SEPARATE_PENDING"
+  }
+}
