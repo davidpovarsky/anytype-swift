@@ -93,8 +93,10 @@ final class PinkhaSourceComparisonFindTests: XCTestCase {
             XCTAssertEqual(Data(match.segment.text.utf8), Data(document.segments[0].text.utf8))
             XCTAssertEqual(Data(match.segment.id.utf8), Data(document.segments[0].id.utf8))
             let hit = (match.segment.text as NSString).substring(with: match.range)
-            XCTAssertEqual(hit.folding(options: [.diacriticInsensitive, .caseInsensitive],
-                                       locale: Locale(identifier: "he")), "נעשה")
+            // Fixed coordinates/bytes from both unchanged, SHA-bound original receipts.
+            // Foundation folding does not strip Hebrew marks on the native toolchain.
+            XCTAssertEqual(match.range, NSRange(location: 21, length: 10))
+            XCTAssertEqual(Data(hit.utf8), Data("נַֽעֲשֶׂ֥ה".utf8))
             XCTAssertTrue(match.snippet.hasPrefix(hit))
             let opened = try result.validatedMatch(match.id, context: current, query: "נעשה",
                                                   left: a.document, right: b.document)
@@ -303,8 +305,9 @@ final class PinkhaSourceComparisonFindTests: XCTestCase {
         XCTAssertTrue(latin.matches.allSatisfy { $0.side == .first })
         let first = try XCTUnwrap(result.matches.first)
         XCTAssertGreaterThan(first.range.location, 0, "Original UTF-16 range accounts for the emoji prefix")
-        XCTAssertEqual((first.segment.text as NSString).substring(with: first.range)
-            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "he")), "שלום")
+        XCTAssertEqual(first.range, NSRange(location: 4, length: 7))
+        XCTAssertEqual(Data((first.segment.text as NSString).substring(with: first.range).utf8),
+                       Data("שָׁלוֹם".utf8))
     }
 
     func testEmptyQueryAndCancelledLocalWorkerDoNotPublishMatches() async throws {
