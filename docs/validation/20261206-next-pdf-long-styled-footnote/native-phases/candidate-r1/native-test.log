@@ -1,0 +1,141 @@
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 184]
+[Planning deferred tasks]
+[1 / 14]
+[30 / 41] TorahInspectorCore
+[30 / 41] PinkhaKit_PinkhaKitTests
+[32 / 43] TorahInspectorCore
+[41 / 57] PinkhaKit
+[43 / 68] PinkhaKit
+[44 / 79] PinkhaKit
+[46 / 77] TorahInspectorCore
+[51 / 77] TorahInspectorCore
+[52 / 77] TorahInspectorCore
+[53 / 77] TorahInspectorCore
+[54 / 77] TorahInspectorCore
+[55 / 77] TorahInspectorCore
+[56 / 77] TorahInspectorCore
+[57 / 77] TorahInspectorCore
+[59 / 77] PinkhaKit
+[61 / 78] PinkhaKit
+[62 / 77] PinkhaKit
+[64 / 77] PinkhaKit
+[65 / 77] PinkhaKit
+[66 / 77] PinkhaKit
+[67 / 77] PinkhaKit
+[68 / 77] PinkhaKit
+[71 / 77] PinkhaKit
+[73 / 77] PinkhaKitTests-product
+[76 / 88] PinkhaKitTests-product
+[78 / 88] PinkhaKitTests-product
+/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSpaceNotesProjectionTests.swift:61:17: [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+ [0;36m52 |[0;0m         let identity = try identity()
+ [0;36m53 |[0;0m         let original = try source(identity)
+ [0;36m54 |[0;0m         var current = [original]
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m55 |[0;0m         let read: TorahSpaceNotesProjection.ReadAssociations = { _ in current }
+    [0;36m|[0;0m                                                                |      `- [1;39mnote: [1;39mcapturing use[0;0m
+    [0;36m|[0;0m                                                                `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m56 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m57 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).count == 1)
+    [0;36m:[0;0m
+ [0;36m59 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m60 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).isEmpty)
+ [0;36m61 |[0;0m         current = [try source(self.identity(edition: "different-edition"))]
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+ [0;36m62 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m63 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).isEmpty)
+[80 / 88] PinkhaKitTests-product
+[81 / 88] PinkhaKitTests-product
+[82 / 88] PinkhaKitTests-product
+/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m24 |[0;0m         let repository = ProbeRepository()
+[0;36m25 |[0;0m         do {
+[0;36m26 |[0;0m             try await repository.setDocumentAssociations(objectId: "document", items: [], spaceId: "space")
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m27 |[0;0m             Issue.record("Document snapshot replacement unexpectedly succeeded")
+[0;36m28 |[0;0m         } catch let error as TorahAssociationRepositoryError {
+
+/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m33 |[0;0m 
+[0;36m34 |[0;0m         do {
+[0;36m35 |[0;0m             try await repository.setBlockAssociations(
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m36 |[0;0m                 objectId: "document",
+[0;36m37 |[0;0m                 blockId: "block",
+
+/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+ [0;36m84 |[0;0m         let flow = T5NoteCreationFlow()
+ [0;36m85 |[0;0m         let barrier = T5NoteWriteBarrier()
+ [0;36m86 |[0;0m         var permitted = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m87 |[0;0m         var creates = 0
+ [0;36m88 |[0;0m         var sourceWrites = 0
+ [0;36m89 |[0;0m         var textWrites = 0
+ [0;36m90 |[0;0m         var originWrites = 0
+ [0;36m91 |[0;0m         let authorize: T5NoteCreationFlow.Authorize = {
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m92 |[0;0m             guard permitted else { throw TorahAssociationRepositoryError.permissionDenied }
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39mcapturing use[0;0m
+ [0;36m93 |[0;0m         }
+ [0;36m94 |[0;0m         let request = Task { @MainActor in
+    [0;36m:[0;0m
+[0;36m122 |[0;0m         #expect(originWrites == 0)
+[0;36m123 |[0;0m 
+[0;36m124 |[0;0m         permitted = true
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+[0;36m125 |[0;0m         let resumed = try await flow.create(
+[0;36m126 |[0;0m             source: source, authorize: authorize,
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[84 / 88] PinkhaKitTests-product
+[85 / 88] PinkhaKitTests-product
+[87 / 95] PinkhaKitTests-product
+[90 / 95] PinkhaKitTests-product
+[94 / 95] PinkhaKitTests-product
+[96 / 96] PinkhaKit-product
+Build complete! (113,42 secs)
+Test Suite 'Selected tests' started at 2026-12-06 18:31:54.213.
+Test Suite 'PinkhaKitTests.xctest' started at 2026-12-06 18:31:54.214.
+Test Suite 'PinkhaPDFBoundedParagraphTests' started at 2026-12-06 18:31:54.214.
+Test Case '-[PinkhaKitTests.PinkhaPDFBoundedParagraphTests testUnprovedContextsNeverSelectBoundedParagraphLayout]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFBoundedParagraphTests testUnprovedContextsNeverSelectBoundedParagraphLayout]' passed (0.142 seconds).
+Test Suite 'PinkhaPDFBoundedParagraphTests' passed at 2026-12-06 18:31:54.356.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.142 (0.142) seconds
+Test Suite 'PinkhaPDFLongBodyParagraphTests' started at 2026-12-06 18:31:54.356.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testUnprovedBodyProfilesAndSourceContextsRemainExcluded]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testUnprovedBodyProfilesAndSourceContextsRemainExcluded]' passed (0.159 seconds).
+Test Suite 'PinkhaPDFLongBodyParagraphTests' passed at 2026-12-06 18:31:54.515.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.159 (0.159) seconds
+Test Suite 'PinkhaPDFLongStyledFootnoteTests' started at 2026-12-06 18:31:54.515.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting]' passed (10.369 seconds).
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks]' passed (2.279 seconds).
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages]' started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledFootnoteTests testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages]' passed (3.298 seconds).
+Test Suite 'PinkhaPDFLongStyledFootnoteTests' passed at 2026-12-06 18:32:10.462.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 15.946 (15.947) seconds
+Test Suite 'PinkhaPDFLongStyledParagraphTests' started at 2026-12-06 18:32:10.462.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledParagraphTests testUnprovedFontAndDecorationContextsRemainExcluded]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFLongStyledParagraphTests testUnprovedFontAndDecorationContextsRemainExcluded]' passed (52.571 seconds).
+Test Suite 'PinkhaPDFLongStyledParagraphTests' passed at 2026-12-06 18:33:03.102.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.571 (52.640) seconds
+Test Suite 'PinkhaKitTests.xctest' passed at 2026-12-06 18:33:03.102.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 68.818 (68.888) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 18:33:03.102.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 68.818 (68.889) seconds
+PDF_BOUNDED_NEGATIVE_CONTEXTS originalWholeAccepted=0 refused=13 bounded=0
+PDF_LONG_BODY_NEGATIVE_CONTEXTS wholeAccepted=0 refused=13 bounded=0
+PDF_LONG_STYLED_FOOTNOTE route=note-descendant repetitions=16 pages=1 words=16 imageRedPixels=528 reciprocalLinks=2 signature=6e82d2e45df32f7b0538e1f740d130ba8e2f90833b322594be881def86cfd48b
+PDF_LONG_STYLED_FOOTNOTE route=note-descendant repetitions=200 pages=3 words=200 imageRedPixels=561 reciprocalLinks=2 signature=7a5da573342a7045a1620b01283b47db512c6433a8ace9284d0bc4ba7e76647f
+PDF_LONG_STYLED_FOOTNOTE route=note-descendant repetitions=16 pages=1 words=16 imageRedPixels=528 reciprocalLinks=2 signature=6e82d2e45df32f7b0538e1f740d130ba8e2f90833b322594be881def86cfd48b
+PDF_LONG_STYLED_FOOTNOTE route=note-descendant repetitions=200 pages=3 words=200 imageRedPixels=561 reciprocalLinks=2 signature=7a5da573342a7045a1620b01283b47db512c6433a8ace9284d0bc4ba7e76647f
+PDF_LONG_STYLED_FOOTNOTE route=note-table repetitions=16 pages=2 words=16 imageRedPixels=561 reciprocalLinks=2 signature=0da20874ff36ce646da2aee5da9f8c66ccc75e42947449990dbb955f731e2423
+PDF_LONG_STYLED_FOOTNOTE route=note-table repetitions=200 pages=6 words=200 imageRedPixels=561 reciprocalLinks=2 signature=ea6261e19e6bf782ddcfb2327304013e9d7df16a0cd955e2c59a7326274b3095
+PDF_LONG_STYLED_FOOTNOTE route=note-table repetitions=16 pages=2 words=16 imageRedPixels=561 reciprocalLinks=2 signature=0da20874ff36ce646da2aee5da9f8c66ccc75e42947449990dbb955f731e2423
+PDF_LONG_STYLED_FOOTNOTE route=note-table repetitions=200 pages=6 words=200 imageRedPixels=561 reciprocalLinks=2 signature=ea6261e19e6bf782ddcfb2327304013e9d7df16a0cd955e2c59a7326274b3095
+PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=4 unsupported=16 comparedOriginalFootnoteStyles=5 wholeAccepted=0 refused=16 old26=UNCHANGED
