@@ -1,0 +1,71 @@
+{
+  "App_paste_upload_device": "NOT_RUN",
+  "at": "2026-12-06T05:49:00.727973+00:00",
+  "base": "8445510ce94327506d58780228cb06d6aae1641a",
+  "baseline": {
+    "actual_cases": [
+      {
+        "durationInSeconds": 0.47749507427215576,
+        "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+        "result": "Failed"
+      },
+      {
+        "durationInSeconds": 0.007429003715515137,
+        "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+        "result": "Failed"
+      },
+      {
+        "durationInSeconds": 0.008693933486938477,
+        "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+        "result": "Failed"
+      }
+    ],
+    "all_members_verified": true,
+    "at": "2026-12-06T05:44:15.201185+00:00",
+    "bytes": 109087144,
+    "cache_reuse_allowed_only_after_this_seal": true,
+    "failed": 3,
+    "head": "8445510ce94327506d58780228cb06d6aae1641a",
+    "internal_manifest": "manifest.json",
+    "members": 1634,
+    "native_exit": 65,
+    "passed": 0,
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-baseline3-r1-catalyst.tar.gz",
+    "sha256": "ada03eb711521b08433de335ac6b16b40b43c7156b4296a5f445f37f957deb38",
+    "skipped": 0,
+    "source_bindings": 2,
+    "source_inputs": 3,
+    "status": "NATIVE_ORIGINAL_BASELINE_FAILURE_RETAINED",
+    "tests_executed": 3
+  },
+  "fixture": {
+    "added6_sha256": "80fbc22dd2092c7855b6151d328c50e951799f50a0b86b09fa0107385e62ccf9",
+    "new9_sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+    "new_controls": [
+      "registered source inside feature cache",
+      "Unicode basename/binary bytes after provider temporary lifetime",
+      "actual native provider error propagation",
+      "actual file at requested directory",
+      "real read-only filesystem failure",
+      "actual path-limit copy failure removes only unpublished new directory"
+    ],
+    "original3_and_original_helpers_byte_identical": true,
+    "original3_sha256": "2d3c5415437bc7c10e67d2966a72270f0403c3df5153e62d608e8de512af3a31",
+    "path": "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift",
+    "test_count": 9
+  },
+  "native_candidate9": "NOT_RUN",
+  "product": {
+    "after_sha256": "ef3c4d2ed16536c716869b365a7f588204da62d0f541acf05655cabf72f1aece",
+    "before_sha256": "85b4c52527027b4e63159a797f43107a42266a16e329fecf71277bfa7ceaf89e",
+    "path": "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift",
+    "scope": "Per-callback newly created UUID child under original requested feature directory; original file copy remains inside native callback. No preexisting file is removed. Cleanup only after this invocation creates its unpublished directory."
+  },
+  "unchanged_callers": [
+    "Anytype/Sources/ServiceLayer/Block/File/FileActionsService.swift",
+    "Anytype/Sources/ServiceLayer/Block/Pastboard/Operations/PasteboardTask.swift"
+  ]
+}
