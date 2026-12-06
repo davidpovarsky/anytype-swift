@@ -571,6 +571,7 @@ try:
     assert row["exit"]==0
     text=out.read_text()
     assert "Mac Catalyst" in text and "00006020-001C403E2233C01E" in text
+    generator["checked_existing"](component,r["component_input_manifest"])
     capacity("capacity_before_native")
     result=phase/"VideoPreviewLifetime.xcresult"
     r["status"]="ORIGINAL_NATIVE_RUNNING"; save()

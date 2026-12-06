@@ -33,6 +33,10 @@ The complete original source and full original Cache tracked files are hash/Git-
 - Native baseline10/candidate10: **NOT_RUN**.
 - Full App, mounted video UI, automatic memory-pressure/disk eviction, all codecs, deterministic mid-decoder cancellation and performance throughput: **NOT_RUN / NOT_ASSERTED**.
 
-Published controller SHA-256: `ee025c0528f6955fbad47861819c5fb180a0a5da9834ed27bbdb9b4f67611af2`.
-Generator SHA-256: `c09f0cc69be3d702876c407442e0de3a2d036a69b763ebc8fbbd4045fb1e420e`.
-Plan SHA-256: `344795b822f395b754c79ab281640bc65e4db8ddb4c36bc97262ca768b819e5f`.
+Published controller SHA-256: `52ed0a9b032d4cb0c719ebe7c2b07ba5be6370542b1686e5ca1de707de69fb74`.
+Generator SHA-256: `56cade3f64e810dbcb8863a39f1372b3c559e717f394544741d185e7468d5670`.
+Plan SHA-256: `0d72ed8d175c179f2ce01766a1ac96bf14aeb02e0c35aac84f45bd803141d1b4`.
+
+## Pre-native target membership correction
+
+Peer source review found that a reused harness could contain an extra automatically discovered source file despite matching the three expected file hashes. The corrected preparer verifies the exact full Sources/Tests node set, expected directory/file types, native ownership and no symbolic links at staging/reuse and postflight. The controller repeats this verification immediately before native admission. Unknown files or directories fail before build; the actual three original inputs, package manifest, all ten fixture bodies, dependency pin, resource forecasts and deadlines are unchanged. The inverse source delta restores R1 exactly apart from this guard and its single pre-native call. This source-only correction does not execute the generator, resolver or native tests.
