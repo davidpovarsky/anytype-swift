@@ -498,7 +498,9 @@ private func lbOriginalParagraph(_ text: String, size: CGFloat) -> NSAttributedS
     let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
     let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
-    let font = CTFontCreateWithName("Helvetica" as CFString, size, nil)
+    let base = CTFontCreateWithName("Helvetica" as CFString, size, nil)
+    let traits: CTFontSymbolicTraits = []
+    let font = CTFontCreateCopyWithSymbolicTraits(base, size, nil, traits, traits) ?? base
     let style = lbParagraphStyle(footnote: size == 9.5)
     let value = NSMutableAttributedString(string: text,
         attributes: [fontKey: font, paragraphKey: style, colorKey: CGColor(gray: 0, alpha: 1)])
