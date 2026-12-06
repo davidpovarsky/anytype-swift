@@ -1,0 +1,328 @@
+{
+  "format": "pinkha-component-native-receipt-summary-v1",
+  "identity": {
+    "project": "Anytype / Pinkha",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "claimComment": "1221199322874259",
+    "task": "1219882510891343",
+    "source": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+    "featureSource": "c94fa9285346d0bbb22e1159c6c6d14e50c2f3e2",
+    "qualifiedRoot": "4f1c272987d29c2df067b385f8ff312050790e51",
+    "scope": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift"
+    ],
+    "native": "10 actual PASS; raw long4096/8192 case31.574seconds, no UI/performance claim",
+    "AppTypecheck": "NOT_RUN",
+    "AppMounted": "NOT_RUN",
+    "device": "NOT_RUN"
+  },
+  "nativeSource": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+  "featureSource": "c94fa9285346d0bbb22e1159c6c6d14e50c2f3e2",
+  "qualifiedRoot": "4f1c272987d29c2df067b385f8ff312050790e51",
+  "nativeJob": "job_ba57013e5b10",
+  "rawReceipt": {
+    "packetPath": "native/mac1-r1-warm/receipt.json",
+    "sha256": "184f82334fb0e1ea19d260e82bae73fd4ab7c6e15e411336b8468158514da59e"
+  },
+  "receiptSummary": {
+    "source": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+    "command": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-255b921a/comparison-alignment/Modules/PinkhaKit",
+      "--scratch-path",
+      "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review",
+      "--cache-path",
+      "/Users/m1/caches/pinkha-next-255b921a-outline-filter",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "PinkhaSourceComparisonAlignmentTests"
+    ],
+    "started": "2026-12-06T10:59:15.493315+00:00",
+    "ended": "2026-12-06T11:00:55.265507+00:00",
+    "exitCode": 0,
+    "timeout": null,
+    "nativeAcceptance": true,
+    "sourceCount": 273,
+    "dependencyCount": 417,
+    "inputsUnchanged": true,
+    "dependencyUnchanged": true,
+    "configurationUnchanged": true,
+    "appGrammar": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-frontend",
+          "-parse",
+          "/Users/m1/builds/pinkha-next-255b921a/comparison-alignment/Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift"
+        ],
+        "bytes": 63788,
+        "exit": 0,
+        "exitCode": 0,
+        "groupESRCH": true,
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+        "pid": 98418,
+        "sha256": "8fe4b4122d277812422dd1e4f9911e645a6b5f9f0d2d23127fbde4afd1d2dad7",
+        "stderr": "",
+        "stdout": "",
+        "timeout": false
+      }
+    ],
+    "appGrammarNote": "One exact existing App View syntax parse only; no full original App typecheck, mounted compare/scroll/RTL/provider/reader/device acceptance. Native10 executes only production Core with full original package dependencies.",
+    "expectedMethods": [
+      "testCancelledLocalWorkerDoesNotReturnProjection",
+      "testCanonicalEquivalentBytesNeverCreateSharedTargetsOrAuthority",
+      "testDuplicateAliasesBlankAndContradictoryNativeTargetsAreRefusedOnEitherSide",
+      "testExplicitActionRechecksBothCompleteOriginalDocumentsAndEditionPayloads",
+      "testGenerationRetryCaptureEditionAndPaneChangesRetireNavigation",
+      "testLongPartialMapKeepsAll4096TargetsAndExactNavigationOrder",
+      "testOriginalTwoEditionsRetainTheirCompleteHebrewTextAndMetadata",
+      "testPartialOverlapUsesFirstPaneOrderWithoutChangingEitherSourceOrDifferenceAdmission",
+      "testPresentationRejectsLateDuplicateForeignErrorAndCancelledLocalResults",
+      "testUnavailableCoverageAndExactProviderBookProfileGenerationAdmission"
+    ],
+    "startedMethods": [
+      "testCancelledLocalWorkerDoesNotReturnProjection",
+      "testCanonicalEquivalentBytesNeverCreateSharedTargetsOrAuthority",
+      "testDuplicateAliasesBlankAndContradictoryNativeTargetsAreRefusedOnEitherSide",
+      "testExplicitActionRechecksBothCompleteOriginalDocumentsAndEditionPayloads",
+      "testGenerationRetryCaptureEditionAndPaneChangesRetireNavigation",
+      "testLongPartialMapKeepsAll4096TargetsAndExactNavigationOrder",
+      "testOriginalTwoEditionsRetainTheirCompleteHebrewTextAndMetadata",
+      "testPartialOverlapUsesFirstPaneOrderWithoutChangingEitherSourceOrDifferenceAdmission",
+      "testPresentationRejectsLateDuplicateForeignErrorAndCancelledLocalResults",
+      "testUnavailableCoverageAndExactProviderBookProfileGenerationAdmission"
+    ],
+    "passedMethods": [
+      "testCancelledLocalWorkerDoesNotReturnProjection",
+      "testCanonicalEquivalentBytesNeverCreateSharedTargetsOrAuthority",
+      "testDuplicateAliasesBlankAndContradictoryNativeTargetsAreRefusedOnEitherSide",
+      "testExplicitActionRechecksBothCompleteOriginalDocumentsAndEditionPayloads",
+      "testGenerationRetryCaptureEditionAndPaneChangesRetireNavigation",
+      "testLongPartialMapKeepsAll4096TargetsAndExactNavigationOrder",
+      "testOriginalTwoEditionsRetainTheirCompleteHebrewTextAndMetadata",
+      "testPartialOverlapUsesFirstPaneOrderWithoutChangingEitherSourceOrDifferenceAdmission",
+      "testPresentationRejectsLateDuplicateForeignErrorAndCancelledLocalResults",
+      "testUnavailableCoverageAndExactProviderBookProfileGenerationAdmission"
+    ],
+    "logSHA256": "2ca34e6166f0beccc530535e7d65b96cd03fef321672f6e11eed43958e432e19",
+    "runnerSHA256": "299aec065f257494a1091d0a36d5b828e65058144288e637505ed19f503e6e67",
+    "binary": {
+      "executables": [
+        {
+          "mode": 493,
+          "path": "Contents/MacOS/PinkhaKitTests",
+          "sha256": "188e77b6ad3c504052091543309f1f2b5e68da945a5de99004ff6be38d4ca911",
+          "size": 33272624
+        }
+      ],
+      "manifestSHA256": "de568034f72df7d5662b5d8f7d90af0997e182050e8c7656bf7ffec9aeb286d1",
+      "members": 38,
+      "original": "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularCount": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-255b921a/comparison-alignment-native/mac1-r1-warm/PinkhaKitTests.xctest"
+    },
+    "nativeProcessClosureVerified": true,
+    "pid": 1052,
+    "storagePlan": {
+      "derived": "/Users/m1/caches/managed/derived/79d6ddc444d0d94673def0e1",
+      "job_key": "79d6ddc444d0d94673def0e1",
+      "package_key": "659b55fc840543988606fd81",
+      "packages": "/Users/m1/caches/managed/packages/659b55fc840543988606fd81",
+      "profile": "PinkhaKit-macOS27.0-comparison-alignment10-warm-Mac1-R1",
+      "project": "Anytype / Pinkha",
+      "sources": "/Users/m1/caches/managed/sources/79d6ddc444d0d94673def0e1",
+      "workspace": "/Users/m1/builds/pinkha-next-255b921a/comparison-alignment",
+      "workspace_lock_key": "a58b1203276732c838933e4b.workspace.lock"
+    },
+    "toolchain": {
+      "code": 0,
+      "stderr": "swift-driver version: 1.168.6 ",
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    "xcode": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n"
+    },
+    "sdk": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n"
+    }
+  },
+  "closure": {
+    "at": "2026-12-06T11:02:41.080048+00:00",
+    "sha256": "58f75506e62deaa34b40577f1e89924329328cbb8874e5aa4d07a4fa1dc9cad5",
+    "lease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/79d6ddc444d0d94673def0e1.direct-swiftpm.json",
+      "state": "finished",
+      "closure_state": "verified",
+      "finished": "2026-12-06T11:00:55.338470+00:00",
+      "child_pid": 1052,
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd"
+    },
+    "pidChecks": [
+      {
+        "kind": "pid",
+        "closed": true,
+        "reason": "ESRCH"
+      },
+      {
+        "kind": "group",
+        "closed": true,
+        "reason": "ESRCH"
+      }
+    ],
+    "locks": [
+      {
+        "path": "/Users/m1/builds/pinkha-next-255b921a/.research-native.lock",
+        "free": true
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/a58b1203276732c838933e4b.workspace.lock",
+        "free": true
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/56435de901878364e1571b55.workspace.lock",
+        "free": true
+      }
+    ]
+  },
+  "packet": {
+    "at": "2026-12-06T11:07:19.059840+00:00",
+    "source": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+    "base": "4f1c272987d29c2df067b385f8ff312050790e51",
+    "packet": "/Users/m1/builds/pinkha-next-255b921a/comparison-alignment-native/comparison-alignment-32c4982-evidence.tar.gz",
+    "bytes": 11350875,
+    "sha256": "75c4dfd505ec62aff3122c81b84158f9fd7e55046648ca69ce21a502f75c3c61",
+    "members": 794,
+    "regular": 794,
+    "indexed": 793,
+    "links": 0,
+    "manifestRelativePath": "manifest.json",
+    "manifestSchema": "pinkha-component-custody-v1",
+    "manifestSHA256": "2ab56c38524f8e5d144d604980ef9a76604f7bc685bf9ba89a501f5f65150fce",
+    "sourceCount": 273,
+    "allNativeSourcePathsExactGit": true,
+    "dependencyCount": 417,
+    "allDependencyPathsExactGit": true,
+    "binaryMembers": 38,
+    "nativeMethods": [
+      "testCancelledLocalWorkerDoesNotReturnProjection",
+      "testCanonicalEquivalentBytesNeverCreateSharedTargetsOrAuthority",
+      "testDuplicateAliasesBlankAndContradictoryNativeTargetsAreRefusedOnEitherSide",
+      "testExplicitActionRechecksBothCompleteOriginalDocumentsAndEditionPayloads",
+      "testGenerationRetryCaptureEditionAndPaneChangesRetireNavigation",
+      "testLongPartialMapKeepsAll4096TargetsAndExactNavigationOrder",
+      "testOriginalTwoEditionsRetainTheirCompleteHebrewTextAndMetadata",
+      "testPartialOverlapUsesFirstPaneOrderWithoutChangingEitherSourceOrDifferenceAdmission",
+      "testPresentationRejectsLateDuplicateForeignErrorAndCancelledLocalResults",
+      "testUnavailableCoverageAndExactProviderBookProfileGenerationAdmission"
+    ],
+    "nativeReceiptSHA256": "184f82334fb0e1ea19d260e82bae73fd4ab7c6e15e411336b8468158514da59e",
+    "nativeLogSHA256": "2ca34e6166f0beccc530535e7d65b96cd03fef321672f6e11eed43958e432e19",
+    "nativeRunnerSHA256": "299aec065f257494a1091d0a36d5b828e65058144288e637505ed19f503e6e67",
+    "binaryManifestSHA256": "de568034f72df7d5662b5d8f7d90af0997e182050e8c7656bf7ffec9aeb286d1",
+    "closureSHA256": "58f75506e62deaa34b40577f1e89924329328cbb8874e5aa4d07a4fa1dc9cad5",
+    "leaseState": "finished",
+    "leaseFinished": "2026-12-06T11:00:55.338470+00:00",
+    "sourceChanges": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift"
+    ],
+    "packetAssembly": "Supplementary input explicitly decoded/validated as a dictionary. A GCP audit tool-output read was truncated and failed JSON parsing; raw returned output retained, original audit bytes then transferred through the existing verified strict SSH route and SHA checked. This is transport evidence, not a native failure or replay.",
+    "supplementalOriginalBindings": 9,
+    "sourceDocumentationCount": 2,
+    "AppTypecheck": "NOT_RUN",
+    "AppMounted": "NOT_RUN",
+    "nativeProvider": "NOT_RUN",
+    "mountedScrollAndReader": "NOT_RUN",
+    "device": "NOT_RUN",
+    "archive": "ROOT_OWNED_NOT_UPLOADED_BY_WORKER"
+  },
+  "sourceReviews": [
+    {
+      "reviewer": "/root",
+      "source": "c94fa9285346d0bbb22e1159c6c6d14e50c2f3e2",
+      "scope": "Existing App comparison View and original Pane boundary",
+      "result": "CLEAR",
+      "text": "Independent original Pane fbb2c909 readback confirms @MainActor private(set) document and generation-fenced publication. Explicit actions bind accepted result ID/context and both full DTOs. Original scrollPosition and correct counterpart side routing preserved. Synchronous retirement at loads, retry/source/insertion/disappear and cancellable detached map. Cheap synchronization relies on actual immutable accepted pane boundary; no App typecheck/mounted credit."
+    },
+    {
+      "reviewer": "/root/engine_editor",
+      "source": "c94fa9285346d0bbb22e1159c6c6d14e50c2f3e2",
+      "scope": "Alignment Core216001b4 and all10 fixture c76062d9; original Kit fc4 contracts",
+      "result": "CLEAR",
+      "text": "Independently fetched original Models.swift33270744 and stored Codable id, and exact original SourceReference/ComparisonInput witnesses. First loaded order, exact opposite targets, duplicate and canonically equivalent String alias refusal, full DTO action witnesses, unavailable versus zero-overlap distinction, generation/cancellation/request fencing and10 genuine Core controls coherent. Accepted immutable pane precondition explicit; no native/App credit."
+    },
+    {
+      "reviewer": "/root",
+      "scope": "Native scope and qualified cohort",
+      "result": "AUTHORIZED_IF_FRESH_RESOURCES_FIT",
+      "text": "Consume current4f1c272 partial PDF intake normally before nativefreeze; own original warmcache512MiB incremental/1.5GiB RAM, jobs1/noSim is a scoped forecast, not blanket admission. Exactpins/manifests and prior executed bundle remain preserved; no replay for later unrelated docs/intake."
+    }
+  ],
+  "cohort": {
+    "at": "2026-12-06T10:57:46.204162+00:00",
+    "source": "c94fa9285346d0bbb22e1159c6c6d14e50c2f3e2",
+    "qualifiedRoot": "4f1c272987d29c2df067b385f8ff312050790e51",
+    "merge": "1415a8098a8d3b3a344cf09d3a559f3401fb7061",
+    "head": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+    "branch": "codex/chatgpt-wave15-next-comparison-alignment-20261206",
+    "remote": "32c498245f6742dc4a2b170bdd92dc03d3240ce4\trefs/heads/codex/chatgpt-wave15-next-comparison-alignment-20261206",
+    "exactThreePaths": [
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift",
+        "blob": "216001b4372eb7c57e98c0e91ee17070a6bd59c7",
+        "sha256": "c95bb4e525637d767b04365682d6b44a71eea19f9d71dc15c9eeecba9fba3f3c"
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift",
+        "blob": "c76062d94fce68786fe9477787e49aba3af7c1ae",
+        "sha256": "85546165d79c51df429f396cc0dc908a728eedda112fe7f756091a5855a72f47"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+        "blob": "347af46f2a8f77a0910632b839a7776cfabe5b12",
+        "sha256": "8fe4b4122d277812422dd1e4f9911e645a6b5f9f0d2d23127fbde4afd1d2dad7"
+      }
+    ],
+    "changedFromQualified": [
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift",
+      "docs/verification/pinkha-comparison-alignment-ownership-20261206.json",
+      "docs/verification/pinkha-comparison-alignment-source-20261206.md"
+    ],
+    "status": "?? .storage-pin\n",
+    "native": "NOT_RUN"
+  },
+  "performance": {
+    "longCaseSeconds": 31.574,
+    "suiteSeconds": 31.77,
+    "buildSeconds": 63.83,
+    "scope": "Observed local XCTest durations only, not UI performance. Construction, full Context witness and dictionary lookup cost not yet separated.",
+    "followup": "Parent allocated bounded profiling after immutable custody. Original10 bodies and native observation remain unchanged; no speed claim or guard relaxation."
+  },
+  "qualification": {
+    "fullOriginalPinkhaKit": "10 tests actually passed",
+    "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "AppGrammar": "Exact existing View parse exit0 only",
+    "AppTypecheck": "NOT_RUN",
+    "AppMounted": "NOT_RUN",
+    "nativeProvider": "NOT_RUN",
+    "scrollReaderPresentation": "NOT_RUN",
+    "device": "NOT_RUN",
+    "PDFStrictCopy": "OPEN in independently retained root PDF cohort; not exercised or qualified by this alignment test filter"
+  }
+}
