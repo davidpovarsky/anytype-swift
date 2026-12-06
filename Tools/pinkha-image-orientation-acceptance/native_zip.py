@@ -16,6 +16,8 @@ parser.add_argument("--developer-dir", required=True)
 parser.add_argument("--image-inputs", required=True)
 parser.add_argument("--image-manifest", required=True)
 parser.add_argument("--image-manifest-sha", required=True)
+parser.add_argument("--baseline-controls", required=True)
+parser.add_argument("--baseline-controls-sha", required=True)
 args = parser.parse_args()
 if args.jobs < 1 or args.timeout < 1:
     parser.error("--jobs and --timeout must be positive")
@@ -64,7 +66,11 @@ zip_pin = next(pin for pin in lock["pins"] if pin["identity"].lower() == "zipfou
 expected_zip_revision = "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
 if zip_pin["state"]["revision"] != expected_zip_revision:
     raise SystemExit("Original app ZIPFoundation pin changed; review the exact native dependency before running.")
-for source in (adapter, fixture, corruption_fixture):
+control_fixture = repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaImageOrientationExportTests.swift"
+baseline_controls = pathlib.Path(args.baseline_controls).resolve()
+if hashlib.sha256(baseline_controls.read_bytes()).hexdigest() != args.baseline_controls_sha:
+    raise SystemExit("Original complete upright/no-image controls changed")
+for source in (adapter, fixture, corruption_fixture, control_fixture):
     shutil.copyfile(source, tests / source.name)
 manifest = """// swift-tools-version: 6.0
 import PackageDescription
@@ -94,7 +100,7 @@ def inputs():
         for path in sorted(directory.rglob("*")):
             if path.is_file() and not set(path.relative_to(directory).parts).intersection({".git", ".build"}):
                 result[str(path)] = digest(path)
-    for path in (adapter, fixture, corruption_fixture, app_pin, image_manifest, pathlib.Path(__file__).resolve(), *(image_root / name for name in image_files)):
+    for path in (adapter, fixture, corruption_fixture, control_fixture, baseline_controls, app_pin, image_manifest, pathlib.Path(__file__).resolve(), *(image_root / name for name in image_files)):
         result[str(path)] = digest(path)
     return result
 
@@ -105,7 +111,7 @@ def command(argv):
 plan = {"own_work_directory": str(work), "own_cache": str(cache),
     "jobs": args.jobs, "estimated_additional_bytes": 536870912 if args.scratch_path else 2000000000,
     "available_bytes": shutil.disk_usage(work).free,
-    "scope": "Unchanged original native adapter; full original PinkhaKit/fc4 and exact app ZIPFoundation02b6; 16 complete DOCX archives plus original corruption guard",
+    "scope": "Unchanged original native adapter; full original PinkhaKit/fc4 and exact app ZIPFoundation02b6; original media plus separately-labelled native display parts, original controls/corruption",
     "source_head": command(["git", "-C", str(repo), "rev-parse", "HEAD"]),
     "toolchain": command([str(swift), "--version"]),
     "xcode": command([str(developer / "usr/bin/xcodebuild"), "-version"]),
@@ -115,7 +121,8 @@ before = inputs()
 (work / "inputs-before.json").write_text(json.dumps(before, indent=2, sort_keys=True))
 env = dict(os.environ, DEVELOPER_DIR=str(developer), TMPDIR=str(work / "tmp") + "/",
     PINKHA_NATIVE_EXPORT_ARTIFACTS=str(work / "artifacts"),
-    PINKHA_ORIENTATION_ENCODED_INPUTS=str(image_root))
+    PINKHA_ORIENTATION_ENCODED_INPUTS=str(image_root),
+    PINKHA_ORIENTATION_PHASE="candidate", PINKHA_ORIENTATION_BASELINE_CONTROLS=str(baseline_controls))
 argv = [str(swift), "test", "--package-path", str(stage),
     "--scratch-path", str(cache), "--cache-path", str(repo.parent / "download-cache"), "--jobs", str(args.jobs),
     "--filter", args.filter]

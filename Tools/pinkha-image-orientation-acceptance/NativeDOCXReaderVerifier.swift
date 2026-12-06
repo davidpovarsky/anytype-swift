@@ -101,6 +101,27 @@ struct NativeDOCXReaderVerifier {
                 observations.append(record)
             }
         }
+        // Keep all original corner/RGB/aspect checks and additionally reject
+        // the R6 quarter-turn half-scale defect against the actual upright view.
+        for index in observations.indices {
+            let type = observations[index]["type"] as? String
+            let orientation = observations[index]["orientation"] as? Int ?? 0
+            guard let upright = observations.first(where: {
+                $0["type"] as? String == type && $0["orientation"] as? Int == 1
+            }), let base = upright["coloredBounds"] as? [Int], base.count == 4,
+               let bounds = observations[index]["coloredBounds"] as? [Int], bounds.count == 4 else {
+                observations[index]["physicalSizeMatches"] = false
+                observations[index]["passed"] = false
+                continue
+            }
+            let expectedWidth = orientation >= 5 ? base[3] : base[2]
+            let expectedHeight = orientation >= 5 ? base[2] : base[3]
+            let sameSize = abs(bounds[2] - expectedWidth) <= 2 &&
+                abs(bounds[3] - expectedHeight) <= 2
+            observations[index]["expectedPhysicalPixelsFromUpright"] = [expectedWidth, expectedHeight]
+            observations[index]["physicalSizeMatches"] = sameSize
+            observations[index]["passed"] = observations[index]["passed"] as? Bool == true && sameSize
+        }
         let accepted = observations.count == 16 && observations.allSatisfy { $0["passed"] as? Bool == true }
         let result: [String: Any] = [
             "nativeConsumer": "Installed Apple Quick Look; original qlmanage output",
