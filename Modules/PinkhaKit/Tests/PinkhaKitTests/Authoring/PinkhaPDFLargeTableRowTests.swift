@@ -140,6 +140,61 @@ final class PinkhaPDFLargeTableRowTests: XCTestCase {
         }
     }
 
+    func testOneCompleteRTLCellParagraphContinuesWithOriginalBidiContext() throws {
+        let noteAnchor = try anchor("44000000-0000-0000-0000-000000000001")
+        let tokens = (0..<180).map { marker("Flow", $0) }
+        let originalText = "תְּחִלַּת פִּסְקָה " + tokens.map { $0 + " מָקוֹר" }.joined(separator: " ") + " סִיּוּם 😀 e\u{301}"
+        XCTAssertFalse(originalText.contains("\n"), "This fixture must remain one complete original paragraph.")
+        let referenceRange = (originalText as NSString).range(of: tokens[115])
+        let semantic = try PinkhaSemanticText(text: originalText).capturing(noteAnchor, range: referenceRange).after
+        let styleRange = (originalText as NSString).range(of: tokens[67])
+        let table = PinkhaAuthoringTable(columnIDs: ["flow-left-column", "flow-right-column"], rows: [
+            .init(id: "original-paragraph-row", isHeader: false, cellBlockIDs: ["flow-cell", "flow-side"])
+        ])
+        let source = snapshot([
+            try tableRoot(table, id: "paragraph-table"),
+            .init(id: "flow-cell", text: semantic, inlineStyles: [.init(range: styleRange, styles: .bold)],
+                  direction: .rightToLeft),
+            try .init(id: "flow-side", text: .init(text: "SingleParagraphSide"), direction: .leftToRight),
+            try .init(id: "flow-note", text: .init(text: "SingleParagraphNote"), direction: .leftToRight,
+                      footnoteAnchor: noteAnchor)
+        ])
+        let original = witness(source)
+        for legacy in [false, true] {
+            let name = "one-rtl-paragraph-row-" + (legacy ? "legacy" : "modern")
+            let (data, pdf) = try export(source, legacy: legacy, name: name)
+            XCTAssertGreaterThan(pdf.pageCount, 1)
+            XCTAssertLessThan(pdf.pageCount, 12)
+            var pages: [Int] = []
+            for token in tokens {
+                try assertCell(token, column: 0, columns: 2, in: pdf)
+                pages.append(pdf.index(for: try XCTUnwrap(unique(token, in: pdf).pages.first)))
+            }
+            XCTAssertEqual(pages, pages.sorted())
+            XCTAssertLessThan(try XCTUnwrap(pages.first), try XCTUnwrap(pages.last))
+            try assertCell("SingleParagraphSide", column: 1, columns: 2, in: pdf)
+            try assertReciprocalNotes(in: pdf, expected: ["1"])
+            let tags = try taggedSnapshot(data)
+            let logical = (tags["actualText"] as? [String] ?? []).joined()
+            let side = "SingleParagraphSide\n", note = "1. SingleParagraphNote\n"
+            try assertOnce(side, in: logical)
+            try assertOnce(note, in: logical)
+            let cellText = logical.replacingOccurrences(of: side, with: "")
+                .replacingOccurrences(of: note, with: "")
+            let expected = originalText.replacingOccurrences(of: tokens[115], with: tokens[115] + "1") + "\n"
+            XCTAssertTrue(cellText.utf8.elementsEqual(expected.utf8),
+                          "The complete original paragraph, niqqud, emoji and decomposed Unicode must survive every physical continuation.")
+            if !legacy {
+                let roles = tags["roles"] as? [String] ?? []
+                XCTAssertEqual(roles.filter { $0 == "Table" }.count, 1)
+                XCTAssertEqual(roles.filter { $0 == "TR" }.count, 1)
+                XCTAssertEqual(roles.filter { $0 == "TD" }.count, 2)
+            }
+            XCTAssertEqual(witness(source), original)
+            try record(data, name: name)
+        }
+    }
+
     func testPageFittingRowControlRetainsWholeNativeOutput() throws {
         let noteAnchor = try anchor("33000000-0000-0000-0000-000000000001")
         let source = try PinkhaSemanticText(text: "ControlLeft e\u{301}").capturing(noteAnchor,
