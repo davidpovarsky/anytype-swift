@@ -84,7 +84,7 @@ final class PinkhaSourceComparisonPassageTests: XCTestCase {
             XCTAssertEqual(value.transfer.direction, expected.direction)
             XCTAssertEqual(value.transfer.sectionRef, expected.sectionRef)
             XCTAssertEqual(Data(value.transfer.rawProviderPayload.utf8), Data(expected.rawProviderPayload.utf8))
-            XCTAssertEqual(try bytes(value.document), bytes(fixture.document))
+            XCTAssertEqual(try bytes(value.document), try bytes(fixture.document))
         }
     }
 
