@@ -22,7 +22,7 @@ Old presentation IDs, changed input/scope/generation, cancellation, owner retire
 
 ## Verification boundaries
 
-Ten new genuine Core methods exercise real original record/selection/model contracts: ordered duplicate occurrences, exact source/edition provenance, invalid records, explicit directional choice, full-payload and unselected-record changes, UTF-8 aliases, read/compare cancellation and late completion, actual-dismissal admission, once-only reader selection and 4,096 occurrences without truncation.
+Eleven new genuine Core methods exercise real original record/selection/model contracts: ordered duplicate occurrences, exact source/edition provenance, invalid records, explicit directional choice, full-payload and unselected-record changes, UTF-8 aliases, read/compare cancellation and late completion, actual-dismissal admission, once-only reader selection and 4,096 occurrences without truncation.
 
 These are state/contract tests. They do not execute SwiftUI, a real provider, the native reader presentation, or the original account/window owner. All native methods are NOT_RUN until an admitted original full-package execution receipt exists. App parser checks, if later performed, are grammar only; App typecheck/mounted UI/provider/cache-hit/rotation/RTL/VoiceOver/device acceptance remains NOT_RUN.
 
@@ -33,3 +33,7 @@ The fresh audit is in ownership-audit.json and the claim text. All nine IDEA req
 The first source-worktree preparation script failed parsing non-UTF-8 transport before it executed any worktree mutation. Its raw failure is retained in the preclaim evidence. The successor uses an ASCII JSON transport and decodes Unicode data only at the destination. The worktree was created successfully at 17:32:12 UTC. Upstream develop observed 7f4faf14b1d14274564a182c223d408527ce028f. All five files are downstream consumers/Core/tests; no upstream-owned source exception.
 
 The first source publication prepared all five product paths but stopped before commit because the sparse case-insensitive checkout did not stage the three new docs through lowercase pathspecs. The successor binds only those three owned documents to their canonical Git paths and verifies all eight staged blobs. No native command was run by either publication attempt.
+
+## Pending reader replacement correction
+
+Root source review found a concrete race after the comparison sheet was hidden while its fresh reader read was still pending. The final handoff now asks the actual original Workspace presenter synchronously whether the same retained session still owns an otherwise unoccupied presentation context. Every existing Workspace modal/reader entry retires the old comparison before its original action, including a newly started QuestionStudy and its editor callback. Late errors use the same presenter gate. A separate additive Core test suspends a real Task after actual-dismissal admission, retires or replaces its state, returns the original full Input, and proves that neither late completion can authorize the old reader. The original ten method bodies and Core production are byte-identical. This is state-contract evidence only; mounted SwiftUI acceptance remains NOT_RUN.

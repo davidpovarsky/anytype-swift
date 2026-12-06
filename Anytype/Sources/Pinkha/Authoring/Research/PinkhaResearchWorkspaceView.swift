@@ -100,6 +100,7 @@ struct PinkhaResearchWorkspaceView: View {
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button(tr("השוואת מקורות", "Compare sources"), systemImage: "rectangle.split.2x1") {
+                        retireDocumentReferenceComparison()
                         showsComparison = true
                     }
                     .disabled(model.sources.count < 2)
@@ -110,6 +111,7 @@ struct PinkhaResearchWorkspaceView: View {
                     .disabled(model.isLoading || model.isSaving)
                     .accessibilityIdentifier("pinkha-research-document-comparison")
                     Button(tr("מראי מקום במסמך", "Document references"), systemImage: "quote.opening") {
+                        retireDocumentReferenceComparison()
                         showsCitationReview = true
                     }
                     .disabled(model.isLoading || model.isSaving)
@@ -117,12 +119,14 @@ struct PinkhaResearchWorkspaceView: View {
                     Menu {
                         Button(tr("איסוף מקור", "Collect a source"), systemImage: "tray.and.arrow.down") {
                             sourcePickerError = nil
+                            retireDocumentReferenceComparison()
                             showsSourcePicker = true
                         }
                         .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
                         .accessibilityIdentifier("pinkha-research-collect")
                         Button(tr("קושיה חדשה", "New question"), systemImage: "questionmark.bubble") {
                             editingQuestion = nil
+                            retireDocumentReferenceComparison()
                             showsQuestionEditor = true
                         }
                         .disabled(model.selectedBlockID() == nil)
@@ -174,7 +178,9 @@ struct PinkhaResearchWorkspaceView: View {
                 }), onDismiss: {
                     guard let documentComparisonDismissalID, let documentComparisonSession,
                           documentReferenceComparison === documentComparisonSession else { return }
-                    documentComparisonSession.didDismiss(documentComparisonDismissalID)
+                    documentComparisonSession.didDismiss(documentComparisonDismissalID) {
+                        admitsDocumentReferenceReader(documentComparisonSession)
+                    }
                 }) { session in
                     PinkhaDocumentReferenceComparisonView(session: session)
                 }
@@ -229,6 +235,21 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
 
+    /// Called at the final handoff, after the original full-record read returns.
+    /// A hidden comparison session is not authority over a newer modal/reader.
+    private func admitsDocumentReferenceReader(_ session: PinkhaDocumentReferenceComparisonSession) -> Bool {
+        documentReferenceComparison === session && session.presentation == nil
+            && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
+            && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
+            && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
+            && !showsSharedDocuments && !showsTopicDocuments && model.pendingSourceCapture == nil
+            && (questionStudy == nil || questionStudy?.isClosed == true)
+    }
+
+    private func retireDocumentReferenceComparison() {
+        documentReferenceComparison?.retire()
+    }
+
     private func startDocumentReferenceComparison() {
         guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,
               reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,
@@ -249,6 +270,7 @@ struct PinkhaResearchWorkspaceView: View {
               reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments,
               model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
               questionStudy == nil || questionStudy?.isClosed == true else { return }
+        retireDocumentReferenceComparison()
         do {
             let state = try model.makeQuestionStudy(startingAt: questionID)
             questionStudy = PinkhaResearchQuestionStudySession(model: model, state: state)
@@ -268,6 +290,7 @@ struct PinkhaResearchWorkspaceView: View {
                   documentReferenceComparison?.presentation == nil else { return false }
             editingQuestion = editor.input.question
             questionStudyEditor = editor
+            retireDocumentReferenceComparison()
             showsQuestionEditor = true
             return true
         }
@@ -329,7 +352,7 @@ struct PinkhaResearchWorkspaceView: View {
                         if entry.phase == .loading { ProgressView() }
                         HStack {
                             if entry.canReview {
-                                Button(tr("סקירה ואיסוף", "Review and collect")) { model.reviewDroppedSource(entry.id) }
+                                Button(tr("סקירה ואיסוף", "Review and collect")) { retireDocumentReferenceComparison(); model.reviewDroppedSource(entry.id) }
                                     .disabled(!model.canEdit() || model.isSaving || batch.presentationID != nil)
                                     .accessibilityIdentifier("pinkha-drop-review-\(entry.id.uuidString)")
                             }
@@ -406,24 +429,26 @@ struct PinkhaResearchWorkspaceView: View {
             ForEach(visible) { source in
                 sourceRow(source)
                     .contextMenu {
-                        Button(tr("פתיחת מקור", "Open source")) { model.openCollectedSource(source) }
+                        Button(tr("פתיחת מקור", "Open source")) { retireDocumentReferenceComparison(); model.openCollectedSource(source) }
                         Button(tr("איפה כבר כתבתי על זה?", "Where have I written about this?")) {
+                            retireDocumentReferenceComparison()
                             model.openCollectedSource(source, related: true)
                         }
                         Button(tr("קושיות המקושרות למקור במסמך זה", "Questions linked to source in this document")) {
+                            retireDocumentReferenceComparison()
                             sourceForQuestions = source
                         }
                         .disabled(model.isLoading)
                         .accessibilityIdentifier("pinkha-source-linked-questions")
                         if source.excerpt != nil {
-                            Button(tr("קריאת הקטע שנשמר", "Read saved excerpt")) { reviewingCollectedSource = source }
+                            Button(tr("קריאת הקטע שנשמר", "Read saved excerpt")) { retireDocumentReferenceComparison(); reviewingCollectedSource = source }
                                 .disabled(model.isLoading)
                                 .accessibilityIdentifier("pinkha-source-review-saved-excerpt")
                             Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
                                 Task { await model.quote(source) }
                             }.disabled(!model.canEdit())
                         }
-                        Button(tr("שיוך לסוגיה", "Group by topic")) { groupingSource = source }
+                        Button(tr("שיוך לסוגיה", "Group by topic")) { retireDocumentReferenceComparison(); groupingSource = source }
                             .disabled(!model.canEdit())
                         Button(tr("הזזה למעלה", "Move up")) {
                             guard let intent = model.moveIntent(for: source, by: -1) else { return }
@@ -450,6 +475,7 @@ struct PinkhaResearchWorkspaceView: View {
         let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
         let row = Button {
             model.selectedSourceID = source.id
+            retireDocumentReferenceComparison()
             model.openCollectedSource(source)
         } label: {
             HStack(alignment: .top, spacing: 12) {
@@ -488,12 +514,14 @@ struct PinkhaResearchWorkspaceView: View {
         .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
         .accessibilityAction(named: Text(tr("קושיות המקושרות למקור במסמך זה", "Questions linked to source in this document"))) {
             guard !model.isLoading else { return }
+            retireDocumentReferenceComparison()
             sourceForQuestions = source
         }
         let accessibleRow = Group {
             if source.excerpt != nil {
                 row.accessibilityAction(named: Text(tr("קריאת הקטע שנשמר", "Read saved excerpt"))) {
                     guard !model.isLoading else { return }
+                    retireDocumentReferenceComparison()
                     reviewingCollectedSource = source
                 }
             } else {
@@ -535,7 +563,7 @@ struct PinkhaResearchWorkspaceView: View {
                     .foregroundStyle(Color.Text.secondary)
             }
             ForEach(model.filteredQuestions) { question in
-                Button { model.openQuestion(question) } label: {
+                Button { retireDocumentReferenceComparison(); model.openQuestion(question) } label: {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: question.state == .resolved ? "checkmark.circle" : "questionmark.circle")
                             .foregroundStyle(Color.Text.secondary)
@@ -558,10 +586,12 @@ struct PinkhaResearchWorkspaceView: View {
                 .accessibilityValue(question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"))
                 .accessibilityIdentifier("pinkha-open-question-\(question.id.uuidString)")
                 .accessibilityAction(named: Text(tr("הצגת הקושיה והתירוץ", "View question and resolution"))) {
+                    retireDocumentReferenceComparison()
                     reviewingQuestion = question
                 }
                 .contextMenu {
                     Button(tr("הצגת הקושיה והתירוץ", "View question and resolution")) {
+                        retireDocumentReferenceComparison()
                         reviewingQuestion = question
                     }
                     Button(tr("סקירה רציפה מכאן", "Review from this question")) {
@@ -570,12 +600,13 @@ struct PinkhaResearchWorkspaceView: View {
                     .disabled(model.isLoading || model.isSaving)
                     Button(tr("עריכה", "Edit")) {
                         editingQuestion = question
+                        retireDocumentReferenceComparison()
                         showsQuestionEditor = true
                     }.disabled(!model.canEdit())
                     Button(question.state == .resolved ? tr("פתיחה מחדש", "Reopen") : tr("סימון כנפתר", "Resolve")) {
                         Task { await model.toggle(question) }
                     }.disabled(!model.canEdit())
-                    Button(tr("למקום במסמך", "Go to document location")) { model.openQuestion(question) }
+                    Button(tr("למקום במסמך", "Go to document location")) { retireDocumentReferenceComparison(); model.openQuestion(question) }
                 }
             }
         } header: {
@@ -645,10 +676,10 @@ struct PinkhaResearchWorkspaceView: View {
 
     private var relatedSection: some View {
         Section {
-            Button(tr("מסמכי קבוצת המקורות", "Documents for this collected group")) { showsTopicDocuments = true }
+            Button(tr("מסמכי קבוצת המקורות", "Documents for this collected group")) { retireDocumentReferenceComparison(); showsTopicDocuments = true }
                 .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-study-topic-documents")
-            Button(tr("מסמכים לשני מקורות", "Documents for two sources")) { showsSharedDocuments = true }
+            Button(tr("מסמכים לשני מקורות", "Documents for two sources")) { retireDocumentReferenceComparison(); showsSharedDocuments = true }
                 .disabled(model.sources.count < 2 || model.isLoading || model.isSaving)
                 .accessibilityIdentifier("pinkha-study-shared-documents")
             if let source = model.activeSource {
@@ -689,7 +720,7 @@ struct PinkhaResearchWorkspaceView: View {
                             .foregroundStyle(Color.Text.secondary)
                     }
                     ForEach(documents) { document in
-                        Button { model.openDocument(document) } label: {
+                        Button { retireDocumentReferenceComparison(); model.openDocument(document) } label: {
                             HStack(alignment: .top, spacing: 12) {
                                 if let emoji = document.iconEmoji { Text(emoji).accessibilityHidden(true) }
                                 else { Image(systemName: "doc.text").accessibilityHidden(true) }
@@ -709,7 +740,7 @@ struct PinkhaResearchWorkspaceView: View {
                         .accessibilityIdentifier("pinkha-study-related-\(document.id)")
                     }
                 }
-                Button(tr("כל הקישורים למקור", "All links to source")) { model.openCollectedSource(source, related: true) }
+                Button(tr("כל הקישורים למקור", "All links to source")) { retireDocumentReferenceComparison(); model.openCollectedSource(source, related: true) }
             } else {
                 AnytypeText(model.sources.isEmpty
                     ? tr("יש לאסוף מקור כדי להציג מסמכים מקושרים", "Collect a source to show linked documents")

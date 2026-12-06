@@ -75,6 +75,7 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
     }
 
     func requestReader(_ selection: TorahInspectorSelection, pairID: UUID) {
+        guard state.isVisible else { return }
         do {
             // The unchanged comparison validates its current pane/full DTO and
             // returns this exact selection, then dismisses its original sheet.
@@ -91,7 +92,8 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
         state.hide(presentationID)
     }
 
-    func didDismiss(_ presentationID: UUID) {
+    func didDismiss(_ presentationID: UUID,
+                    authorizeReader: @escaping @MainActor () -> Bool) {
         guard presentationID == id else { return }
         do {
             guard let request = try state.didDismiss(presentationID, currentScope: model.citationReviewScope()) else {
@@ -107,6 +109,9 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
                     let current = try await model.documentReferenceComparisonInput(request.scope)
                     try Task.checkCancellation()
                     guard operation == token else { return }
+                    // Re-read the actual Workspace presenter after the suspension.
+                    // A replacement modal/reader wins even while this sheet is hidden.
+                    guard authorizeReader() else { state.retire(); return }
                     let selection = try state.readerSelection(for: request, current: current,
                                                                currentScope: model.citationReviewScope())
                     // No suspension between full record validation, the final
@@ -115,12 +120,14 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
                 } catch {
                     guard operation == token else { return }
                     state.retire()
-                    if !(error is CancellationError), currentScope == request.scope { model.error = error }
+                    if !(error is CancellationError), currentScope == request.scope, authorizeReader() {
+                        model.error = error
+                    }
                 }
             }
         } catch {
             retire()
-            model.error = error
+            if authorizeReader() { model.error = error }
         }
     }
 

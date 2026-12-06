@@ -299,4 +299,68 @@ final class PinkhaDocumentReferenceComparisonTests: XCTestCase {
             current: input([record(), record("new")]), currentScope: scope()))
         XCTAssertTrue(replacement.isClosed)
     }
+    @MainActor
+    func testHeldReaderReadCannotOpenAfterAnotherWorkspacePresentationReplacesIt() async throws {
+        let records = [record(), record("second")]
+        let fresh = try input(records)
+        for replacement in [false, true] {
+            var original = try compared(records)
+            let pair = try XCTUnwrap(original.pair)
+            _ = try original.beginReaderOpen(selection(), pairID: pair.id, currentScope: scope())
+            original.hide(original.id)
+            let request = try XCTUnwrap(original.didDismiss(original.id, currentScope: scope()))
+            let next = try compared(records)
+            let owner = HeldPresentation(original)
+            let gate = HeldInput()
+            let operation = Task { @MainActor in
+                let current = await gate.read()
+                do {
+                    _ = try owner.state.readerSelection(for: request, current: current,
+                                                        currentScope: fresh.scope)
+                    return true
+                } catch { return false }
+            }
+            // The real Task is suspended after actual dismissal admission.
+            // Retirement/replacement occurs before its original Input arrives.
+            await gate.waitUntilReadEntered()
+            owner.state.retire()
+            if replacement { owner.state = next }
+            await gate.finish(fresh)
+            let opened = await operation.value
+            XCTAssertFalse(opened, "A returned read cannot authorize the old reader after replacement")
+            XCTAssertEqual(owner.state.id, replacement ? next.id : original.id)
+            XCTAssertNil(try owner.state.didDismiss(original.id, currentScope: fresh.scope))
+        }
+    }
+
+    @MainActor
+    private final class HeldPresentation {
+        var state: Comparison.Presentation
+        init(_ state: Comparison.Presentation) { self.state = state }
+    }
+
+    private actor HeldInput {
+        private var reader: CheckedContinuation<Comparison.Input, Never>?
+        private var observer: CheckedContinuation<Void, Never>?
+        private var entered = false
+        func read() async -> Comparison.Input {
+            await withCheckedContinuation { continuation in
+                precondition(reader == nil)
+                reader = continuation
+                entered = true
+                observer?.resume()
+                observer = nil
+            }
+        }
+        func waitUntilReadEntered() async {
+            if entered { return }
+            await withCheckedContinuation { observer = $0 }
+        }
+        func finish(_ input: Comparison.Input) {
+            guard let reader else { preconditionFailure("No actual read is waiting") }
+            self.reader = nil
+            reader.resume(returning: input)
+        }
+    }
+
 }
