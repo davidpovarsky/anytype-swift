@@ -1,0 +1,382 @@
+{
+  "format": "pinkha-source-locations-native10-v1",
+  "identity": {
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "heartbeat_run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "project": "Anytype / Pinkha",
+    "repository": "davidpovarsky/anytype-swift",
+    "branch": "codex/chatgpt-wave15-next-source-locations-20261206",
+    "source": "a623a44b6e2a26c049e856b1c80b56d98ef8f05a",
+    "base": "e13181796c65e98bbfbe74c2d98a28544d8c9916",
+    "claim": "1221199181184444",
+    "parent": "1220172423938123",
+    "scope": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift"
+    ],
+    "feature": "Explicit current-document canonical source locations and original Reveal linked block action. Semantic passage rows reveal the first current containing block, not an exact text selection.",
+    "qualification": {
+      "nativeMethods": 10,
+      "sourceInputs": 273,
+      "dependencyInputs": 417,
+      "binaryMembers": 38,
+      "AppGrammar": "6 Swift files parsed; explicit actor child new helper parsed again",
+      "AppTypecheck": "NOT_RUN",
+      "AppMounted": "NOT_RUN",
+      "nativeDatastore": "NOT_RUN",
+      "nativeRevealAndPresentation": "NOT_RUN",
+      "device": "NOT_RUN",
+      "fullApp": "NOT_RUN",
+      "archive": "ROOT_OWNED_NOT_UPLOADED_BY_WORKER"
+    },
+    "retention": "Exact original provider/repository/SDK/T5/editor/writer pins and ownership preserved; .storage-pin retained untracked.",
+    "notes": [
+      "Core tests execute actual original Kit models/semantic resolver against synthetic records and native snapshots, not live SDK datastore.",
+      "The 4096-target test proves complete ordered projection without deduplication; not a UI/frame benchmark.",
+      "A language-only Swift6 compiler probe diagnosed nested actor isolation and led to three explicit @MainActor annotations before the only native test run.",
+      "Host process admission follows live /Users/m1/AGENTS.md SHA5732d515: process counts diagnostic only; memory/disk/ownership/OS enforcement unchanged.",
+      "Initial source transport SyntaxError occurred before source writes; corrected ASCII transport succeeded. Raw public grammar receipt preserves it.",
+      "Oversized closure tool response exceeded delivery budget after remote assertions/write; narrowed metadata readback recovered existing receipt. No test replay."
+    ]
+  },
+  "source": "a623a44b6e2a26c049e856b1c80b56d98ef8f05a",
+  "nativeJob": "job_c99f4783713f",
+  "receipt": {
+    "source": "a623a44b6e2a26c049e856b1c80b56d98ef8f05a",
+    "started": "2026-12-06T10:14:47.179133+00:00",
+    "ended": "2026-12-06T10:15:50.712253+00:00",
+    "exitCode": 0,
+    "nativeAcceptance": true,
+    "passedMethods": [
+      "test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication",
+      "testBlockAndSemanticLocationsFollowCurrentNativeOrder",
+      "testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity",
+      "testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection",
+      "testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage",
+      "testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack",
+      "testLoadGenerationCancellationAndForeignCompletionCannotReviveResults",
+      "testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable",
+      "testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable",
+      "testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits"
+    ],
+    "startedMethods": [
+      "test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication",
+      "testBlockAndSemanticLocationsFollowCurrentNativeOrder",
+      "testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity",
+      "testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection",
+      "testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage",
+      "testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack",
+      "testLoadGenerationCancellationAndForeignCompletionCannotReviveResults",
+      "testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable",
+      "testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable",
+      "testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits"
+    ],
+    "sourceCount": 273,
+    "dependencyCount": 417,
+    "inputsUnchanged": true,
+    "dependencyUnchanged": true,
+    "configurationUnchanged": true,
+    "gitStatusAfter": "?? .storage-pin\n",
+    "logSHA256": "0077d426c6b91fc90cea44601f738ad09224fd76b0237d32131690192f437428",
+    "runnerSHA256": "43e55ad62cbce8d256ec70c9fb2f3edc75fd16c71876de35fb83719c65efee34",
+    "binary": {
+      "executables": [
+        {
+          "mode": 493,
+          "path": "Contents/MacOS/PinkhaKitTests",
+          "sha256": "d9ead05590aac8ea609e34ac8ad950db2aeb79caaefd099dcd1a7b9df0d5de67",
+          "size": 32190656
+        }
+      ],
+      "manifestSHA256": "630c59851da49094ca8d9906e4b4c6c2f985ade2d00c0e3db99247f8bb49735a",
+      "members": 38,
+      "original": "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularCount": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-255b921a/source-locations-native/mac1-r1-warm/PinkhaKitTests.xctest"
+    },
+    "nativeProcessClosureVerified": true,
+    "oldSourcePointersUnchanged": true,
+    "managedLeaseClosure": {
+      "at": "2026-12-06T10:15:50.780487+00:00",
+      "checks": [
+        {
+          "closed": true,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "closed": true,
+          "kind": "processGroup",
+          "result": "ESRCH"
+        }
+      ],
+      "group": {
+        "bufferBytes": 20096,
+        "errno": 0,
+        "kind": 2,
+        "pids": [],
+        "returnedBytes": 0,
+        "typeinfo": 84585
+      },
+      "pid": 84585,
+      "verified": true,
+      "waitedCode": 0
+    },
+    "pid": 84585,
+    "storagePlan": {
+      "derived": "/Users/m1/caches/managed/derived/3da0ec704ac571b5430c8b08",
+      "job_key": "3da0ec704ac571b5430c8b08",
+      "package_key": "659b55fc840543988606fd81",
+      "packages": "/Users/m1/caches/managed/packages/659b55fc840543988606fd81",
+      "profile": "PinkhaKit-macOS27.0-source-locations10-warm-Mac1-R1",
+      "project": "Anytype / Pinkha",
+      "sources": "/Users/m1/caches/managed/sources/3da0ec704ac571b5430c8b08",
+      "workspace": "/Users/m1/builds/pinkha-next-255b921a/source-locations",
+      "workspace_lock_key": "56435de901878364e1571b55.workspace.lock"
+    },
+    "xcode": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n"
+    },
+    "toolchain": {
+      "code": 0,
+      "stderr": "swift-driver version: 1.168.6 ",
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    "sdk": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n"
+    },
+    "appGrammar": [
+      {
+        "code": 0,
+        "exitCode": 0,
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+        "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de",
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "code": 0,
+        "exitCode": 0,
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+        "sha256": "51cd414dce1ee4e4d58cec805f17174bf5845316471de5b63b6680465fa819b3",
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "code": 0,
+        "exitCode": 0,
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+        "sha256": "b70eab033780ef6715136a77c7340d56402fa918c42d079fd28597a55ce138ba",
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "code": 0,
+        "exitCode": 0,
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+        "sha256": "bc2cf2de1ef1253cadeadce1e66ac1ac0fb1b5c887baee8c59301de201f59470",
+        "stderr": "",
+        "stdout": ""
+      }
+    ]
+  },
+  "closure": {
+    "at": "2026-12-06T10:16:47.897579+00:00",
+    "receiptSHA256": "664d11a415bec3745b441c3461219110504113b6df06010baf93ae5a143ae475",
+    "independentClosureSHA256": "908cc84450631ac97a1969576a39cadaa8ebfd1b2a7ea4eabbed68160efc1595",
+    "managedLease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/3da0ec704ac571b5430c8b08.direct-swiftpm.json",
+      "sha256": "f56be6fd5f1a7e9da39225cf407817a4b2f71f0dcbbe659452be577adcfc04be",
+      "state": "finished",
+      "finished": "2026-12-06T10:15:50.780487+00:00"
+    },
+    "locks": [
+      {
+        "available": true,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/.research-native.lock"
+      },
+      {
+        "available": true,
+        "path": "/Users/m1/.local/state/mac-storage/locks/56435de901878364e1571b55.workspace.lock"
+      },
+      {
+        "available": true,
+        "path": "/Users/m1/.local/state/mac-storage/locks/50e7aa4d1c5582d1493c5ead.workspace.lock"
+      }
+    ],
+    "pidChecks": [
+      {
+        "closed": true,
+        "kind": "pid",
+        "result": "ESRCH"
+      },
+      {
+        "closed": true,
+        "kind": "processGroup",
+        "result": "ESRCH"
+      }
+    ]
+  },
+  "packet": {
+    "at": "2026-12-06T10:24:33.325506+00:00",
+    "source": "a623a44b6e2a26c049e856b1c80b56d98ef8f05a",
+    "base": "e13181796c65e98bbfbe74c2d98a28544d8c9916",
+    "packet": "/Users/m1/builds/pinkha-next-255b921a/source-locations-native/source-locations-a623a44-evidence.tar.gz",
+    "bytes": 10923038,
+    "sha256": "9f91ba0d338a3894789a4879bf835b55697c8f268a5a9bb190d0449617db211d",
+    "members": 795,
+    "regular": 795,
+    "indexed": 794,
+    "links": 0,
+    "manifestRelativePath": "manifest.json",
+    "manifestSchema": "pinkha-component-custody-v1",
+    "manifestSHA256": "6b45f869d50cc936306602ea5db9b3fc1bea8013304b55710137bede77fdc553",
+    "sourceCount": 273,
+    "allNativeSourcePathsExactGit": true,
+    "dependencyCount": 417,
+    "allDependencyPathsExactGit": true,
+    "binaryMembers": 38,
+    "nativeMethods": [
+      "test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication",
+      "testBlockAndSemanticLocationsFollowCurrentNativeOrder",
+      "testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity",
+      "testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection",
+      "testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage",
+      "testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack",
+      "testLoadGenerationCancellationAndForeignCompletionCannotReviveResults",
+      "testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable",
+      "testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable",
+      "testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits"
+    ],
+    "nativeReceiptSHA256": "664d11a415bec3745b441c3461219110504113b6df06010baf93ae5a143ae475",
+    "nativeLogSHA256": "0077d426c6b91fc90cea44601f738ad09224fd76b0237d32131690192f437428",
+    "nativeRunnerSHA256": "43e55ad62cbce8d256ec70c9fb2f3edc75fd16c71876de35fb83719c65efee34",
+    "binaryManifestSHA256": "630c59851da49094ca8d9906e4b4c6c2f985ade2d00c0e3db99247f8bb49735a",
+    "closureSHA256": "908cc84450631ac97a1969576a39cadaa8ebfd1b2a7ea4eabbed68160efc1595",
+    "leaseState": "finished",
+    "leaseFinished": "2026-12-06T10:15:50.780487+00:00",
+    "sourceChanges": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift"
+    ],
+    "packetAssembly": "First packaging stage stopped before tar creation because a supplementary JSON envelope remained a string. Its raw driver, controller, encoded input and stage inventory are retained. Successor decodes that same input to an object in a new stage; original native result/source/dependency/binary unchanged; no native replay.",
+    "supplementalOriginalBindings": 15,
+    "sourceDocumentationCount": 4,
+    "AppTypecheck": "NOT_RUN",
+    "AppMounted": "NOT_RUN",
+    "nativeStore": "NOT_RUN",
+    "nativeReveal": "NOT_RUN",
+    "device": "NOT_RUN",
+    "archive": "ROOT_OWNED_NOT_UPLOADED_BY_WORKER"
+  },
+  "sourceReviews": [
+    {
+      "source": "2a00f8bd234922062cd2becc45141be350312645",
+      "reviewer": "/root",
+      "scope": "Four App consumers, source-only",
+      "result": "CLEAR",
+      "text": "Independently read owner/repository before+after records, full native snapshot/source projection, opaque deterministic metadata witness, original sourceFence PublicationWitness(source:self) covering full source on real publications, session/window/Host epoch, actual overlay one-use handling and original reveal. Original property route preserved; disappear cancels pending load, explicit Request retains proof. Grammar is not App typecheck/mounted/device acceptance."
+    },
+    {
+      "source": "2a00f8bd234922062cd2becc45141be350312645",
+      "reviewer": "/root/engine_editor",
+      "scope": "Core plus all10 fixtures; original anchor/Text definitions",
+      "result": "CLEAR",
+      "text": "Original anchor hash/equality and PinkhaSemanticText equality use exact UTF8; full record witness covers shadow unknown fields and date bit patterns. Alias rejection, native order, invalid semantic no fallback, original resolver revalidation and load UUID retirement coherent. Ten genuine API fixtures including4096 target ordering. No native/App claim."
+    },
+    {
+      "reviewer": "/root",
+      "scope": "Native plan",
+      "result": "AUTHORIZED after explicit actor child publication and fresh actual capacity",
+      "text": "Proceed full original Kit10 exactfc4 own warm cache512MiB/1.5GiB, shared PDF1GiB/1.5GiB. Actor annotation correction is a new App source child; original Core10 source unchanged."
+    }
+  ],
+  "publication": {
+    "source": {
+      "at": "2026-12-06T10:05:49.069212+00:00",
+      "sha": "2a00f8bd234922062cd2becc45141be350312645",
+      "branch": "codex/chatgpt-wave15-next-source-locations-20261206",
+      "remote": "2a00f8bd234922062cd2becc45141be350312645",
+      "paths": [
+        "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+        "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+        "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+        "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+        "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+        "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+        "docs/verification/pinkha-source-locations-grammar-20261206.json",
+        "docs/verification/pinkha-source-locations-ownership-20261206.json",
+        "docs/verification/pinkha-source-locations-source-20261206.md"
+      ],
+      "trackedStatus": "",
+      "stat": "2a00f8bd23 feat: reveal current original source locations from the sidebar\n .../Navigation/PinkhaAuthoringNativeHost.swift     |   58 +-\n .../Navigation/PinkhaAuthoringSidebar.swift        |   80 +-\n .../PinkhaDocumentAssociationsView.swift           |  112 +-\n .../Navigation/PinkhaNativeSourceLocations.swift   |  241 ++\n .../Navigation/PinkhaDocumentSourceLocations.swift |  271 ++\n .../PinkhaDocumentSourceLocationsTests.swift       |  218 +\n .../pinkha-source-locations-grammar-20261206.json  |   58 +\n ...pinkha-source-locations-ownership-20261206.json | 4448 ++++++++++++++++++++\n .../pinkha-source-locations-source-20261206.md     |   35 +\n 9 files changed, 5511 insertions(+), 10 deletions(-)\n",
+      "policyHashes": {
+        "/Users/m1/AGENTS.md": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",
+        "/Users/m1/builds/AGENTS.md": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76"
+      }
+    },
+    "actorChild": {
+      "at": "2026-12-06T10:10:07.323555+00:00",
+      "sha": "a623a44b6e2a26c049e856b1c80b56d98ef8f05a",
+      "branch": "codex/chatgpt-wave15-next-source-locations-20261206",
+      "grammar": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de"
+      },
+      "scope": [
+        "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+        "docs/verification/pinkha-source-locations-actor-boundary-20261206.json",
+        "docs/verification/pinkha-source-locations-source-20261206.md"
+      ],
+      "trackedStatus": ""
+    }
+  },
+  "assemblyFailure": {
+    "job": "job_e65bb1cdbe51",
+    "code": 1,
+    "error": "AttributeError: 'str' object has no attribute 'items'",
+    "beforeTarCreation": true,
+    "sourceAndNativeUnchanged": true,
+    "retainedStage": "/Users/m1/builds/pinkha-next-255b921a/source-locations-native/packet-a623a44",
+    "retainedDriver": "native/controllers/seal-driver-a623-r1.json",
+    "successorJob": "job_71b4112d7191",
+    "successorSealerSHA256": "dc847be8f9c2ff3397e47b28f2c8ebec1f5fb1c5ff87277fc90960ce6211cb14",
+    "allMembersReopenedAndVerified": true
+  },
+  "gate": {
+    "Core10": "PASS",
+    "AppGrammar": "PASS_ONLY",
+    "AppTypecheck": "NOT_RUN",
+    "AppMountedNavigation": "NOT_RUN",
+    "OriginalSDKStore": "NOT_RUN",
+    "iPadIPhone": "NOT_RUN",
+    "RTLVoiceOver": "NOT_RUN",
+    "archive": "ROOT_OWNED_PENDING_INDEPENDENT_INTAKE"
+  },
+  "broaderRequirements": {
+    "IDEA01": "Multi-source drop11, identity/performance and retained excerpt7 receipts retained; native persistence/UI still open.",
+    "IDEA02": "Occurrence review7 retained; current real provider and original editor UI acceptance open.",
+    "IDEA03": "Question review/removal10, source-navigation7, study10 retained; original live-store/mounted gates open.",
+    "IDEA04": "Original formatter/labels/export producers retained; no duplicate formatter.",
+    "IDEA05": "Original related list6 plus current-document source locations10; Space-wide T5 remains original owner/open.",
+    "IDEA06": "Shared-document8/study10 retained; original board and canonical read/coverage remain; no global completeness claim.",
+    "IDEA07": "Original historical block preview7 retained; naming-draft/history checkpoint/restore producers remain held.",
+    "IDEA08": "Original Quick Capture and registration ownership retained; no duplicate editor/producer.",
+    "IDEA09": "Find8, comparison differences7, passage insertion10 retained; next optional canonical segment alignment gap under read-only audit."
+  }
+}
