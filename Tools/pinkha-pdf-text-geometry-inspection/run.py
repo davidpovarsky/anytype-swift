@@ -270,10 +270,23 @@ try:
   artifact=work/'inspection.json'
   dataSummary=None
   if inspectExit==0:
-   lines=(work/'inspect.log').read_text().splitlines();assert len(lines)==1
-   dataSummary=json.loads(lines[0]);assert sha(artifact)==dataSummary['outputSHA256']
+   # PDFKit can emit diagnostics on stderr; runNative retains the complete
+   # merged log. Require one exact native summary without discarding diagnostics.
+   lines=(work/'inspect.log').read_text().splitlines()
+   summaries=[];diagnostics=[]
+   for number,line in enumerate(lines,1):
+    try: value=json.loads(line)
+    except json.JSONDecodeError: value=None
+    if isinstance(value,dict) and value.get('schema')=='pinkha-original-pdfkit-index-inspection-summary-v1':
+     summaries.append(value)
+    else: diagnostics.append({'line':number,'text':line})
+   assert len(summaries)==1,'Expected exactly one native inspection summary'
+   dataSummary=summaries[0]
+   assert sha(artifact)==dataSummary['outputSHA256']
    assert artifact.stat().st_size==dataSummary['outputBytes']
    assert dataSummary['originalPDFBytesUnchanged'] is True
+   assert dataSummary['productAcceptance']=='NOT_ASSERTED'
+   write(work/'native-log-diagnostics.json',diagnostics)
   outcome={'source':spec['source'],'phase':spec['phase'],'repository':str(repo),
    'compileExit':compileExit,'inspectExit':inspectExit,'phases':records,
    'inputsStable':same,'inputCount':len(before),'apiHeaderCount':len(apiHeaders),
