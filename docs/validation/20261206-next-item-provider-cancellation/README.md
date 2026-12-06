@@ -2,9 +2,11 @@
 
 The corrected c86 lifetime observer actually passed all6 methods in R5 at07:18:32UTC. See CALLBACK_LIFETIME_ACCEPTANCE.md and callback-lifetime-acceptance.json. Original product/7+9 remain exact; raw16 and failedR3 are retained. This is bounded component acceptance after explicit native cleanup cancellation, with App/device and deterministic mid-copy still NOT_RUN.
 
-# Original file-provider cancellation — callback-fence qualification pending
+# Historical pre-R5 qualification note
 
-## Current correction, 2026-12-06
+The following earlier note is retained as history. Its callback-fence hold was resolved by the actual R5 six-method lifetime result above; no earlier failure or raw result was erased. App/device and the expressly excluded lifetime cases remain separate.
+
+## Earlier correction, 2026-12-06
 
 The actual R2 result remains **16 PASS / 0 FAIL / 0 SKIP**. Independent fixture review later found that task settlement and provider-completion return did not prove that every late production consumer callback had returned. Cancellation intake and task closure are therefore **held** pending the additive genuine Foundation consumer-callback fence described in [CALLBACK_DRAIN.md](CALLBACK_DRAIN.md). The six new observer methods actually executed as R3: **3 PASS / 3 FAIL**, including native xctest exception/crash records. Their incorrect singleton-native-callback assumption is retained and described in [CALLBACK_DRAIN_R3.md](CALLBACK_DRAIN_R3.md). The approved closure-lifetime successor is not yet executed. The original product, seven cancellation methods, nine preservation methods and historical raw acceptance receipt are unchanged.
 
