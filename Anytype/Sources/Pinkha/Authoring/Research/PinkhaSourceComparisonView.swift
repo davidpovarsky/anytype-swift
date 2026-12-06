@@ -149,7 +149,7 @@ struct PinkhaSourceComparisonView: View {
                 }
                 if let error = insertion.error {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                        Text(comparisonErrorMessage(error))
                         Text(tr("אפשר לסגור ולבדוק את המסמך.", "You can close this view and check the document."))
                             .foregroundStyle(Color.Text.secondary)
                     }
@@ -158,7 +158,7 @@ struct PinkhaSourceComparisonView: View {
                 }
                 if let navigationError {
                     VStack {
-                        Text(PinkhaResearchErrorText.message(navigationError, hebrew: he))
+                        Text(comparisonErrorMessage(navigationError))
                         Button(tr("סגירה", "Dismiss")) { self.navigationError = nil }
                     }.padding()
                 }
@@ -300,7 +300,7 @@ struct PinkhaSourceComparisonView: View {
                     ProgressView(tr("מוסיף את הקטע למסמך…", "Adding the passage to the document…"))
                         .accessibilityIdentifier("pinkha-comparison-passage-inserting")
                 } else if let error = passage.error {
-                    AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
+                    AnytypeText(comparisonErrorMessage(error), style: .bodyRegular)
                     AnytypeText(tr("אפשר לסגור ולבדוק את המסמך לפני ניסיון נוסף.",
                                    "You can close this view and check the document before another attempt."),
                                 style: .caption1Regular)
@@ -318,6 +318,24 @@ struct PinkhaSourceComparisonView: View {
                 }
             }
             .accessibilityIdentifier("pinkha-comparison-passage-review")
+        }
+    }
+
+    private func comparisonErrorMessage(_ error: Error) -> String {
+        guard let failure = error as? Passage.Failure else {
+            return PinkhaResearchErrorText.message(error, hebrew: he)
+        }
+        switch failure {
+        case .changedScope:
+            return tr("המסמך או רשימת המקורות השתנו. יש לבחור את הקטע מחדש.", failure.localizedDescription)
+        case .changedSource:
+            return tr("המקור שנבחר השתנה. יש לבחור את הקטע מחדש.", failure.localizedDescription)
+        case .changedDocument:
+            return tr("הקטע הטעון או המהדורה השתנו. יש לבחור את הקטע מחדש.", failure.localizedDescription)
+        case .ambiguousSegment:
+            return tr("המקור אינו מזהה את הקטע הזה באופן חד־משמעי.", failure.localizedDescription)
+        case .unavailablePassage:
+            return tr("הקטע הטעון אינו זמין להוספה הזאת.", failure.localizedDescription)
         }
     }
 
@@ -400,7 +418,7 @@ struct PinkhaSourceComparisonView: View {
                 }
             }
             if let error = findPresentation.failure(context: findContext, query: findQuery) {
-                AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .caption1Regular)
+                AnytypeText(comparisonErrorMessage(error), style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-comparison-find-error")
             }
@@ -757,7 +775,7 @@ struct PinkhaSourceComparisonView: View {
                     ProgressView(tr("טוען מקור", "Loading source"))
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-loading")
                 } else if let error = state.error {
-                    Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                    Text(comparisonErrorMessage(error))
                         .accessibilityIdentifier("pinkha-source-comparison-\(id)-error")
                     Button(tr("נסה שוב", "Retry"), action: retry)
                         .accessibilityLabel("\(tr("נסה שוב", "Retry")): \(source.title(prefersHebrew: he))")
