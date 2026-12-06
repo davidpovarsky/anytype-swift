@@ -37,6 +37,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var observing = true
     private var outline: PinkhaDocumentOutline?
     private var headingTraversal: PinkhaNativeBlockTraversal?
+    private var headingMoveGeneration = UUID()
     private var orderedBlockIDs: [String] = []
     private var taskBlockIDs: Set<String> = []
     private var attachmentBlockIDs: Set<String> = []
@@ -233,6 +234,48 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             // Successful admission is not saved state. Only the existing
             // original sync subscription refreshes the displayed heading.
+        } catch {
+            guard observing, isCurrent() else { return }
+            rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    /// One selected heading projection; the retained original traversal is
+    /// shared with heading-level actions, never expanded for every outline row.
+    func headingMoveOptions(for row: PinkhaDocumentOutline.Row)
+        -> (snapshots: [PinkhaNativeHeadingMove.Snapshot], context: PinkhaNativeBlockNavigation.Context)? {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              let traversal = headingTraversal else { return nil }
+        do {
+            let context = try makeSearchContext()
+            guard context.document === document else { return nil }
+            let values = try PinkhaNativeHeadingMove.snapshots(spaceID: document.spaceId,
+                objectID: document.objectId, generation: headingMoveGeneration, blockID: row.id, traversal: traversal)
+            let matching = values.filter {
+                $0.blockID.utf8.elementsEqual(row.id.utf8) && $0.value.headingLevel == row.heading.level
+            }
+            let available = try PinkhaNativeHeadingMove.available(matching, in: context)
+            return available.isEmpty ? nil : (available, context)
+        } catch { return nil }
+    }
+
+    func moveHeading(_ snapshot: PinkhaNativeHeadingMove.Snapshot,
+                     in context: PinkhaNativeBlockNavigation.Context) {
+        do {
+            guard observing, isCurrent(), document.isOpened else {
+                throw PinkhaNativeHeadingMove.Failure.unavailable
+            }
+            guard context.document === document else { throw PinkhaNativeHeadingMove.Failure.changed }
+            _ = try context.validate()
+            try PinkhaNativeHeadingMove.perform(expected: snapshot, generation: headingMoveGeneration, in: context) { [weak self] failure in
+                guard let self, self.observing, self.isCurrent(),
+                      context.document === self.document,
+                      (try? context.validate()) != nil else { return }
+                self.rebuild()
+                self.error = PinkhaAuthoringMessages.message(for: failure)
+            }
+            // Original native publication supplies order; admission is not ACK.
         } catch {
             guard observing, isCurrent() else { return }
             rebuild()
@@ -449,6 +492,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         cancelSourceLocations()
         cancelDocumentSearch(clearQuery: true)
         observing = false
+        headingMoveGeneration = UUID()
         subscriptions.removeAll()
         rows = []; activeHeadingID = nil; outline = nil
         outlineQuery = ""; filteredOutlineScrollAnchorID = nil
@@ -461,6 +505,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     private func rebuild() {
         guard observing, isCurrent(), document.isOpened else { return }
+        headingMoveGeneration = UUID()
         cancelSourceLocations()
         cancelDocumentSearch()
         let blocks: [BlockInformation]
@@ -1210,6 +1255,28 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                         Label(text("רמת כותרת", "Heading level"), systemImage: "textformat.size")
                                     }
                                     .accessibilityIdentifier("pinkha.authoring.heading.level.\(row.id)")
+                                }
+                                if let options = model.headingMoveOptions(for: row) {
+                                    Menu {
+                                        ForEach(options.snapshots, id: \.direction) { snapshot in
+                                            Button {
+                                                model.moveHeading(snapshot, in: options.context)
+                                            } label: {
+                                                Label(snapshot.direction == .up
+                                                    ? text("לפני הבלוק האח הקודם", "Before previous sibling block")
+                                                    : text("אחרי הבלוק האח הבא", "After next sibling block"),
+                                                    systemImage: snapshot.direction == .up ? "arrow.up" : "arrow.down")
+                                            }
+                                            .accessibilityHint(text(
+                                                "העברת הכותרת ו־\(snapshot.nestedBlockCount) הבלוקים המקוננים שלה",
+                                                "Moves the heading and its \(snapshot.nestedBlockCount) nested blocks"))
+                                            .accessibilityIdentifier("pinkha.authoring.heading.move.\(snapshot.direction.rawValue).\(row.id)")
+                                        }
+                                    } label: {
+                                        Label(text("העברת הכותרת והבלוקים המקוננים", "Move heading and nested blocks"),
+                                            systemImage: "arrow.up.arrow.down")
+                                    }
+                                    .accessibilityIdentifier("pinkha.authoring.heading.move.\(row.id)")
                                 }
                                 if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
                                     Button {
