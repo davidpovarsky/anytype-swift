@@ -1,0 +1,38 @@
+--- reader-r3
++++ reader-r4
+@@ -132,21 +132,22 @@
+         raw = path.read_bytes()
+         v = json.loads(raw)
+         assert isinstance(v, dict), "Unknown lease schema"
+-        lifecycle_key = "state" if v.get("state") is not None else "status"
+-        lifecycle_value = v.get(lifecycle_key)
+-        state = lifecycle_value.strip().lower() if isinstance(lifecycle_value, str) else None
+-        secondary_status = v.get("status") if lifecycle_key == "state" else None
+-        secondary_absent = (secondary_status is None or
+-                            (isinstance(secondary_status, str) and not secondary_status.strip()))
+-        secondary_finished = (isinstance(secondary_status, str) and
+-                              secondary_status.strip().lower() == "finished")
++        lifecycle_key = "state"
++        lifecycle_value = v.get("state")
++        closure_state = v.get("closure_state")
++        closure_state = closure_state.strip().lower() if isinstance(closure_state, str) else closure_state
+         identity = {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+                     "lifecycle_key": lifecycle_key, "lifecycle_value": lifecycle_value}
+-        # Installed canonical manager612cb6 writes state=finished. A missing or
+-        # other state is never silently dropped, including status-only failed.
+-        if (state == "finished" and not v.get("closure_pending", False)
+-                and (secondary_absent or secondary_finished)):
+-            terminal.append({**identity, "classification": "explicit_finished"})
++        # Original canonical manager612cb6 owns finite-phase lifecycle in state,
++        # independently of success/failure business status. No owner release.
++        if (lifecycle_value == "finished" and not v.get("closure_pending", False)
++                and closure_state not in ("pending", "unverified")):
++            terminal.append({**identity, "classification": "explicit_finished_finite_phase",
++                             "business_status": v.get("status"),
++                             "closure_state": v.get("closure_state"),
++                             "closure_pending": v.get("closure_pending"),
++                             "queryRestorationPending": v.get("queryRestorationPending"),
++                             "ownerAndUIObligationsReleased": False})
+             continue
+         disk_keys = ["estimate_incremental_bytes", "diskBudgetBytes", "incremental_bytes",
+                      "estimatedIncrementalBytes", "estimated_incremental_bytes"]

@@ -1,10 +1,10 @@
 {
-  "schema": "pinkha.original-pending-share-compiler-plan/3",
+  "schema": "pinkha.original-pending-share-compiler-plan/4",
   "status": "SOURCE_ONLY_NO_NATIVE_ALLOCATION",
   "controller": {
     "python_ast": "PASS_SOURCE_ONLY",
-    "bytes": 28606,
-    "sha256": "76b90e739ab8268f44989c4b211194fe9437eff0be8733923b364e19c66cc244",
+    "bytes": 28632,
+    "sha256": "a32c34aba9fd19d354920ef54db1712f386f2469b6390c6dc36b62cdb6d2c4fb",
     "executed_controller": false
   },
   "reused_controller_provenance": {
@@ -68,10 +68,17 @@
       "policy_sha256": "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b",
       "before_phase_creation": true
     },
-    "resource_reader_correction": "Every nonterminal/unknown lifecycle record retained. Explicit finished is terminal only with absent/empty or explicitly finished secondary status; unresolved diagnostic-looking statuses retained. Maximum across5 observed disk aliases/7 memory aliases, invalid values fail. Root agent+conversation forecast deduplicated only against matching validated values. Unknown memory remains explicit under canonical measured policy; missing disk forecast fails closed rather than silently declaring zero.",
-    "original_sdk_overlap": "Exact original SDK/App workspace root OR descendants, with nonterminal or unresolved allocation, refuses this consumer compiler phase; no producer release inferred."
+    "resource_reader_correction": "Canonical lifecycle-only finite-phase accounting: only explicit state=finished is completed, independent of business status. Missing/unknown/nonterminal state remains retained. Explicit closure_pending or pending/unverified closure_state remains retained. No status fallback, age-based release or owner/UI/device/workspace/future reservation release. Maximum across5 actual disk aliases/7 memory aliases and all original resource/SDK overlap checks are unchanged.",
+    "original_sdk_overlap": "Exact original SDK/App workspace root OR descendants, with nonterminal or unresolved allocation, refuses this consumer compiler phase; no producer release inferred.",
+    "canonical_lifecycle_evidence": {
+      "path": "canonical-admission-lifecycle-evidence.json",
+      "sha256": "ec708113e5bf893f3ca4002467f4219fe2fce3e8574de38e5ab7b1416fbde1fb",
+      "fresh_actual_six_record_sha256": "bd74d589275c2b1288a3d97cbf0e6da41a3abb7ce3e148854d717e3e4a79f584",
+      "source": "mac_storage.py612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source_review_only": true
+    }
   },
   "handoff": "This plan does not allocate or dispatch native work. Root source/resource review and real host admission are still required. A compile/typecheck pass would be0runtime tests; original14/19 XCTest execution requires separate authentic link/resource/device closure.",
-  "replaces_source_only_controller_sha256": "5a9c6ca77f4a74975f8ba1a575ca763fc9bbe3d80862edfd8aef8daddff9df42",
-  "readonly_link_inventory": "original-runtime-link-inventory.json records actual36 direct dependent rpath entries plus self and the one closed audit memory-estimate exception; no runtime admission."
+  "replaces_source_only_controller_sha256": "76b90e739ab8268f44989c4b211194fe9437eff0be8733923b364e19c66cc244",
+  "readonly_link_inventory": "The preserved direct inventory and full arm64 R3 topology now identify41 genuine framework binaries and60 listed resource bundles. One @rpath/libswift_Concurrency.dylib route remains unresolved. No successful link/compiler/runtime admission is inferred; R1 parsing and R2 truncated transport are retained."
 }
