@@ -1,0 +1,21 @@
+{
+  "retained_failed_candidate": "d0657dd05c34a48c83b8a3f368f9ccb00f0024a7",
+  "actual_r5": {
+    "total": 13,
+    "passed": 9,
+    "failed": 4,
+    "exit": 65,
+    "reason": "Cocoa516 from existing storage directory when intermediate creation is false"
+  },
+  "repair": "Accept only fileWriteFileExists after actual FileManager attributes prove a directory. Regular files/symlinks and every other error remain rejected. Atomic writes and preserved selection remain unchanged.",
+  "tests": {
+    "total": 14,
+    "original13_sha256": "b32befbc2c1a340c6e7c5ea06e12262f5f0844cda5d6e0e830a9dcb996c136f7",
+    "new_file_sha256": "6535751cd144ef3039c424a861175cb0417e967179c0a3dcd26fc3ccb812dfda",
+    "removing_only_new_guard_method_restores_exact_original13": true,
+    "new_guard_method_sha256": "fb49b7109ba942bb9e747024455d625d8c5140f660d3e671a5f3bb9de1fb4202"
+  },
+  "product_sha256": "cf6fabb249933b8f8910293d12eb05747cd78ad6c695022398a908050060cfea",
+  "native_candidate14": "NOT_RUN",
+  "App_UI_connection_device": "NOT_RUN"
+}

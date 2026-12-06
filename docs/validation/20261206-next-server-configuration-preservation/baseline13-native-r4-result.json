@@ -1,0 +1,167 @@
+{
+  "status": "TERMINAL",
+  "started": "2026-12-06T05:07:18.604694+00:00",
+  "controller_pid": 65606,
+  "native_dispatched": true,
+  "source_head": "1916b87ca7cc560ccfe23203e49bb32ddc172ff4",
+  "source_bindings_before": {
+    "docs/validation/20261206-next-server-configuration-preservation/component/Sources/NetworkServerConfigValue.swift": {
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/ServerConfigirationStorage/NetworkServerConfigValue.swift",
+      "target": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/NetworkServerConfigValue.swift",
+      "sha256": "6eebfefd958eed9c4e1990dbabc5f01fcff3f8a5b6ab60e6a5f9f2b863d8b19e"
+    },
+    "docs/validation/20261206-next-server-configuration-preservation/component/Sources/ServerConfigirationStorage.swift": {
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "target": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "sha256": "d1717cef0268a000729e73d160b6f0e4bef79f7309b5e6ddaf0b06b4f7322c13"
+    },
+    "docs/validation/20261206-next-server-configuration-preservation/component/Tests/ServerConfigurationStoragePreservationTests.swift": {
+      "symlink": "../../../../../AnyTypeTests/Services/ServerConfigurationStoragePreservationTests.swift",
+      "target": "AnyTypeTests/Services/ServerConfigurationStoragePreservationTests.swift",
+      "sha256": "b32befbc2c1a340c6e7c5ea06e12262f5f0844cda5d6e0e830a9dcb996c136f7"
+    }
+  },
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/server-configuration-baseline/docs/validation/20261206-next-server-configuration-preservation/component",
+  "destination_observed": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "destination_command": [
+    "xcodebuild",
+    "-showdestinations",
+    "-scheme",
+    "OriginalServerConfigurationValidation",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "dependencies_before": {
+    "pulse": {
+      "head": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "tracked_dirty": ""
+    },
+    "swift-log": {
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "tracked_dirty": ""
+    },
+    "swift-protobuf": {
+      "head": "c6fe6442e6a64250495669325044052e113e990c",
+      "tracked_dirty": ""
+    },
+    "torahinspectorkit": {
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "tracked_dirty": ""
+    }
+  },
+  "original_consumed_lock_sha256": "20ff63ea1ea9bbb2e9c4389c1a993de8c1b125a1f575e5f28e4253fd8b7865ca",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a\n",
+  "expected_methods": 13,
+  "scope": "Exact original ServerConfigurationStorage and unchanged separated native Codable type, actual UserDefaultStorage with unique fixture keys, full original AnytypeCore/PinkhaKit packages and original Kit fc4. Thirteen actual filesystem/selection/atomic-reader fixtures on unchanged baseline product. Only four filesystem URL comparisons correct Darwin aliases via actual realpath UTF-8 and inode; all other assertions byte-identical by inverse check. Original R3 5PASS/8FAIL packet retained. Original install-after-authorization phase only; no security-scope bypass or App/connection/device acceptance.",
+  "pid": 65775,
+  "exit": 65,
+  "timed_out": false,
+  "finished": "2026-12-06T05:07:38.171742+00:00",
+  "input_count": 292,
+  "inputs_unchanged": true,
+  "bindings_unchanged": true,
+  "dependencies_unchanged": true,
+  "log_sha256": "7f73aa88c54cab418b4629cc11ca61dd56e062fedda4fce5d85ace56f5496bf9",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 5,
+        "passedTests": 8,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "OriginalServerConfigurationValidation \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 5,
+    "finishTime": 1796533655.358,
+    "passedTests": 8,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796533639.774,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "XCTAssertEqual failed: (\"44\") is not equal to (\"0\") - Read failed: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cDeeplinkProvidedConfig.yml\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSUnderlyingError=0x74f9053540 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\nRead failed: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cDeeplinkProvidedConfig.yml\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSUnderlyingError=0x74f9634210 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\nRead failed: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cDeeplinkProvidedConfig.yml\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSUnderlyingError=0x74f9634450 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\nRead failed: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cDeeplinkProvidedConfig.yml\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-3EB9D9E8-3CC0-4BF5-8ECC-8D0EF36AF2BB/ApplicationSupport/Pinkha/Network/Servers/DeeplinkProvidedConfig.yml, NSUnderlyingError=0x74f9634690 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 1,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders",
+        "testName": "testBase64ReplacementIsAtomicForConcurrentReaders()"
+      },
+      {
+        "failureText": "XCTAssertThrowsError failed: did not throw an error",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 4,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testDirectoryAtYAMLPathIsRetainedWhenWriteFails()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testDirectoryAtYAMLPathIsRetainedWhenWriteFails",
+        "testName": "testDirectoryAtYAMLPathIsRetainedWhenWriteFails()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(18 bytes)\")",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 8,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing",
+        "testName": "testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()"
+      },
+      {
+        "failureText": "XCTAssertNoThrow failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cExisting.yml\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-1BE21C38-36A3-4656-9885-916598479019/ApplicationSupport/Pinkha/Network/Servers/Existing.yml, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-1BE21C38-36A3-4656-9885-916598479019/ApplicationSupport/Pinkha/Network/Servers/Existing.yml, NSUnderlyingError=0x74f96bc5d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 11,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes",
+        "testName": "testReimportingInstalledFilePreservesExactBytes()"
+      },
+      {
+        "failureText": "XCTAssertThrowsError failed: did not throw an error",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 13,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testValidationReadFailureRetainsSelectedNetwork()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testValidationReadFailureRetainsSelectedNetwork",
+        "testName": "testValidationReadFailureRetainsSelectedNetwork()"
+      }
+    ],
+    "title": "Test - OriginalServerConfigurationValidation",
+    "topInsights": [
+      {
+        "category": "Common Failures",
+        "impact": "40% of failures",
+        "text": "2 runs of 2 tests failed with XCTAssertThrowsError failed: did not throw an error"
+      },
+      {
+        "category": "Common Failures",
+        "impact": "20% of failures",
+        "text": "2 runs of 1 test failed with XCTAssertEqual failed: (\"anytype\") is not equal to (\"file(\"Selected.yml\")\")"
+      },
+      {
+        "category": "Longest Test Runs",
+        "impact": "91% of duration",
+        "text": "1 longest test run with outlier durations exceeding 0.54s (three standard deviations)"
+      }
+    ],
+    "totalTestCount": 13
+  },
+  "test-tree_command_exit": 0
+}
