@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-06T06:41:00Z",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run_id": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "task": "1221198142985321",
+  "claim_comment": "1221198234271019",
+  "parent_commit": "f806bf7640a9a3df29e8e4ac4a19cb9d8db12fd7",
+  "parent_tree": "4600c0e6b6860f91a3a0718bd0a8b254220b0aae",
+  "root_qualified_commit": "c5dc4ca1c8600b70c9136751bf4d2c27bd2b1adb",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "qualification": "Late production consumer callback cleanup remains held. Historical actual16 PASS is retained; it is not a completed consumer-callback fence.",
+  "new_source": {
+    "path": "AnyTypeTests/Services/NSItemProviderCallbackDrainTests.swift",
+    "sha256": "46e6639635fff50b8068fb9e6a4f797e4b599d30cbab0dfd4e8783c513de53fb",
+    "methods": [
+      "testObserverReturnsOriginalProgressAndForwardsActualNativeValues",
+      "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence",
+      "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport",
+      "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt",
+      "testCancellationDuringRegistrationDrainsActualConsumerCallback",
+      "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions"
+    ]
+  },
+  "symlink": {
+    "path": "docs/validation/20261206-next-item-provider-cancellation/component/Tests/NSItemProviderCallbackDrainTests.swift",
+    "mode": "120000",
+    "target": "../../../../../AnyTypeTests/Services/NSItemProviderCallbackDrainTests.swift"
+  },
+  "preserved_files": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift",
+      "git_blob": "a9ce99bb3814bc8cf6d5052f4a9a5362ab3db2e4",
+      "sha256": "452ebd96fa91133d57012a898c17c7680e54e6b23741515f9f5d24a355352866"
+    },
+    {
+      "path": "AnyTypeTests/Services/NSItemProviderCancellationTests.swift",
+      "git_blob": "31f2f5e278f8af7f0e0c3980e2cfb76bade7b2e6",
+      "sha256": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e"
+    },
+    {
+      "path": "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift",
+      "git_blob": "53dc5e14005ef2d021843392a993ca3ef4153c92",
+      "sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f"
+    },
+    {
+      "path": "docs/validation/20261206-next-item-provider-cancellation/component/Package.swift",
+      "git_blob": "d0a4081a7086fb9ed23e63a3a1fbec54232bf12a",
+      "sha256": "7ffb10590e3405eda1052279e666d66a5fd95d59d8936d54cdc0ac174c7b5bf8"
+    },
+    {
+      "path": "docs/validation/20261206-next-item-provider-cancellation/native-acceptance.json",
+      "git_blob": "1cfc4e43f7986ccb4da58c5931f4e1b5aeec044d"
+    }
+  ],
+  "preserved_original_callers": [
+    {
+      "sha256": "40a3a56636379471e049789a961c1edbadab41d82c00e44f83d439c4f54eb343",
+      "note": "Exact original caller path is recorded in prior native acceptance; no caller tree entry changes here.",
+      "source_name": "FileActionsService.swift"
+    },
+    {
+      "source_name": "PasteboardTask.swift",
+      "sha256": "7a4382e61fa96c5beb5f2fec62e0a73fe2606a2941717503d2a222ad4f5a6bc3"
+    }
+  ],
+  "instrumentation": {
+    "per_instance_test_subclass": true,
+    "super_calls_per_request": 1,
+    "original_identifier": true,
+    "original_url_and_error": true,
+    "exact_native_progress_returned": true,
+    "fence": "defer after actual received production consumer callback returns",
+    "task_settlement_is_separate": true,
+    "bounded_gate_seconds": 8,
+    "cleanup": "Open gates, release actual provider callbacks, cancel own tasks, wait separate task and native-consumer cleanup expectations; retain inputs if drainage cannot be proven.",
+    "no_global_swizzle": true,
+    "no_fabricated_callback": true,
+    "product_changes": false,
+    "deterministic_mid_copy_gate": "NOT_RUN / not instrumented"
+  },
+  "original_native": {
+    "baseline7": {
+      "finished_utc": "2026-12-06T06:17:52Z",
+      "passed": 3,
+      "failed": 4,
+      "skipped": 0,
+      "native_exit": 65,
+      "packet_sha256": "4642c0f564d3505493bb419897b3c65b90c7fafa3ce11826286e429520d3f030"
+    },
+    "candidate16": {
+      "finished_utc": "2026-12-06T06:22:10Z",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "native_exit": 0,
+      "packet_sha256": "e01dbf19190dcc635eccb08867b54bfc712511040a2ea89cc5f4b090ed9b606b",
+      "interpretation": "Raw native result retained. Existing observation is insufficient to prove all late production callbacks have returned."
+    }
+  },
+  "source_audit": [
+    {
+      "at": "2026-12-06T06:32:57.696149+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "registered_repositories": 67,
+      "common_repositories": 15,
+      "dirty_exact_paths": 0,
+      "errors": [],
+      "missing_registrations_preserved_unknown": 0
+    },
+    {
+      "at": "2026-12-06T06:32:41.586547+00:00",
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "registered_repositories": 51,
+      "common_repositories": 36,
+      "dirty_exact_paths": 0,
+      "errors": [],
+      "missing_registrations_preserved_unknown": 0
+    },
+    {
+      "at": "2026-12-06T06:33:04.442489+00:00",
+      "host": "development-server",
+      "registered_repositories": 31,
+      "common_repositories": 1,
+      "dirty_exact_paths": 0,
+      "errors": [],
+      "missing_registrations_preserved_unknown": 65
+    }
+  ],
+  "native_plan": {
+    "status": "NOT_DISPATCHED",
+    "component": "OriginalItemProviderFileValidation",
+    "source_inputs": 5,
+    "original_source_symlinks": 4,
+    "selection": "OriginalItemProviderFileValidationTests/NSItemProviderCallbackDrainTests",
+    "new_method_count": 6,
+    "prior16_rerun": "Not planned; unchanged prior source/binary receipts retained",
+    "proposed_future_forecast": {
+      "disk_bytes": 536870912,
+      "memory_bytes": 1073741824,
+      "processes": 40
+    },
+    "allocation": "NONE until fresh measured Mac admission",
+    "observed_host_capacity": {
+      "at_utc": "2026-12-06T06:36:05Z",
+      "free_disk_gb_approx": 16.584,
+      "foreign_lease_gib": 14,
+      "os_margin_gib": 4,
+      "outcome": "NO_DISPATCH; foreign leases and OS margin preserved"
+    },
+    "compiler": "Must run on admitted original Mac; no alternate CI/Linux/SDK route",
+    "app_and_device": "NOT_RUN"
+  }
+}

@@ -1,3 +1,13 @@
+# Original file-provider cancellation — callback-fence qualification pending
+
+## Current correction, 2026-12-06
+
+The actual R2 result remains **16 PASS / 0 FAIL / 0 SKIP**. Independent fixture review later found that task settlement and provider-completion return did not prove that every late production consumer callback had returned. Cancellation intake and task closure are therefore **held** pending the additive genuine Foundation consumer-callback fence described in [CALLBACK_DRAIN.md](CALLBACK_DRAIN.md). The six new observer methods are **NOT_RUN**. The original product, seven cancellation methods, nine preservation methods and historical raw acceptance receipt are unchanged.
+
+The following R2 report is retained as historical evidence. Its former "accepted component" wording does not override the current late-callback qualification hold.
+
+---
+
 # Original file-provider cancellation — accepted component
 
 Task1221198142985321. Conversation conv-255b921ab603498188a57fe1ea49dfdb; actual agent agent-3f0aa566e5f5467cb3a39b8f30884658.
