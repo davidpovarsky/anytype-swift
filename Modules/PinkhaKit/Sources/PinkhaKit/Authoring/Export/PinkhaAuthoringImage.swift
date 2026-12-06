@@ -22,6 +22,21 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
         }
     }
 
+    /// TIFF/Exif orientation names use the ImageIO values. UIKit has the same
+    /// names with different numeric values, so callers must map by case.
+    public enum Orientation: Int, CaseIterable, Sendable, Equatable {
+        case up = 1
+        case upMirrored = 2
+        case down = 3
+        case downMirrored = 4
+        case leftMirrored = 5
+        case right = 6
+        case rightMirrored = 7
+        case left = 8
+
+        public var swapsDimensions: Bool { rawValue >= 5 }
+    }
+
     /// The original native file object's identity, independent of the block ID.
     /// Several valid blocks can refer to the same file object.
     public let nativeObjectID: String
@@ -31,6 +46,12 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
     public let format: Format
     public let pixelWidth: Int
     public let pixelHeight: Int
+    public let orientation: Orientation
+
+    /// Display dimensions account for the native orientation; encoded pixel
+    /// dimensions and provider-returned data always retain their original values.
+    public var displayPixelWidth: Int { orientation.swapsDimensions ? pixelHeight : pixelWidth }
+    public var displayPixelHeight: Int { orientation.swapsDimensions ? pixelWidth : pixelHeight }
 
     public init(nativeObjectID: String, fileName: String, data: Data) throws {
         try Task.checkCancellation()
@@ -69,10 +90,21 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
         guard hasCompleteFraming else {
             throw PinkhaDocumentExportError.unsupportedBlock("Image export requires complete image framing")
         }
-        if let orientation = properties[kCGImagePropertyOrientation as String] {
-            guard let value = orientation as? NSNumber, value.intValue == 1 else {
-                throw PinkhaDocumentExportError.unsupportedBlock("Image export requires upright encoded pixels")
+        let orientation: Orientation
+        if let property = properties[kCGImagePropertyOrientation as String] {
+            guard let value = property as? NSNumber,
+                  value.doubleValue == Double(value.intValue),
+                  let recognized = Orientation(rawValue: value.intValue) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Image export requires a recognized native orientation")
             }
+            orientation = recognized
+        } else {
+            orientation = .up
+        }
+        // Contract-only checkpoint: preserve upright admission until the native
+        // PDF, DOCX and capture consumers are qualified together.
+        guard orientation == .up else {
+            throw PinkhaDocumentExportError.unsupportedBlock("Image export requires upright encoded pixels")
         }
         guard let width = (properties[kCGImagePropertyPixelWidth as String] as? NSNumber)?.intValue,
               let height = (properties[kCGImagePropertyPixelHeight as String] as? NSNumber)?.intValue,
@@ -102,6 +134,7 @@ public struct PinkhaAuthoringImage: Sendable, Equatable {
         self.format = format
         self.pixelWidth = width
         self.pixelHeight = height
+        self.orientation = orientation
         #else
         throw PinkhaDocumentExportError.unsupportedBlock("Image export requires the original Apple ImageIO decoder")
         #endif
