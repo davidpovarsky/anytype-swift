@@ -129,10 +129,10 @@ final class PinkhaPDFLegacyTableWitnessTests: XCTestCase {
             case .row(let index):
                 let row = witness.fragments[index]
                 XCTAssertEqual(row.page, 1)
-                CGPDFContextBeginTag(context, .table, nil)
-                CGPDFContextBeginTag(context, .tableRow, nil)
+                CGPDFContextBeginTag(context, .table, [:] as CFDictionary)
+                CGPDFContextBeginTag(context, .tableRow, [:] as CFDictionary)
                 for column in row.cells.indices {
-                    CGPDFContextBeginTag(context, row.header ? .tableHeaderCell : .tableDataCell, nil)
+                    CGPDFContextBeginTag(context, row.header ? .tableHeaderCell : .tableDataCell, [:] as CFDictionary)
                     if paintInsideEmptyCell && column == 0 {
                         context.setFillColor(CGColor(gray: 0, alpha: 1))
                         context.fill(CGRect(x: 30, y: 30, width: 10, height: 10))

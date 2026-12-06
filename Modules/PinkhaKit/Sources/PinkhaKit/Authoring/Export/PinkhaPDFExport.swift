@@ -1127,10 +1127,10 @@ public enum PinkhaPDFExport {
                         header: row.header, texts: row.cellOriginals, ranges: row.cellSourceRanges)
                     // These genuine native containers are balanced on this page
                     // and contain no paint. Original flat Span drawing follows.
-                    CGPDFContextBeginTag(context, .table, nil)
-                    CGPDFContextBeginTag(context, .tableRow, nil)
+                    CGPDFContextBeginTag(context, .table, [:] as CFDictionary)
+                    CGPDFContextBeginTag(context, .tableRow, [:] as CFDictionary)
                     for _ in 0..<row.columns {
-                        CGPDFContextBeginTag(context, row.header ? .tableHeaderCell : .tableDataCell, nil)
+                        CGPDFContextBeginTag(context, row.header ? .tableHeaderCell : .tableDataCell, [:] as CFDictionary)
                         CGPDFContextEndTag(context)
                     }
                     CGPDFContextEndTag(context)

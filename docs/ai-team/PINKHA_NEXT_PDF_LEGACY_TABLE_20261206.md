@@ -33,3 +33,7 @@ Incremental updates affect only proven structural dictionaries, page parent keys
 Candidate source and focused adversarial fixtures are SOURCE_ONLY / NOT_RUN at this checkpoint. The new genuine fixture must pass with both complete baseline signatures unchanged. Additional native cases require original-prefix/pixel/text equality and refusal of wrong cell, missing/extra/reordered Span, duplicate continuation, changed header/column/row, changed raw digest, unwitnessed tables and painted empty scopes.
 
 Strict original80 logical-copy failure, strict RGB/copy failures, physical iPad/iPhone, VoiceOver/PDF-UA and full App/release acceptance remain open. No failing assertion is converted to an expected failure. Root owns encrypted evidence archival; no private PDFs are in Git.
+
+## Retained candidate R3 compile failure
+
+The first candidate4cf583c native attempt ended2026-12-06T02:16:38Z before XCTest: the actual Swift legacy BeginTag importer requires a nonoptional CFDictionary. All251 inputs remained stable and original Kitfc4 clean. Logef4968084cf50d8768325fd15a1d4928e2862ac1176dc54929e0052024d782d3 is retained. The successor supplies an empty native properties dictionary for the same three genuine scaffold tags in product and adversarial fixture; no graph rule or assertion changes.
