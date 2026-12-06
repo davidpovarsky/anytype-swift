@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-12-06T01:55:05.912386+00:00",
+  "pre_head": "2557c50e90dbd6baabe4b471ef2322cbb2615702",
+  "merge_head": "e9ea03ed8ea585cbf1c10356d262b0baf464b65e",
+  "source": "12c7d109b7bec0f981b20f1ecbd91c3b02a23104",
+  "handoff": "1c7eb33bab9d92797887ed0572c04c3d9f6bb6f5",
+  "branch": "codex/chatgpt-wave15-next-qualified-cohort-20261205",
+  "packet": {
+    "verified_at": "2026-12-06T01:54:16.362201+00:00",
+    "packet": "/Users/m1/builds/pinkha-next-255b921a/evidence/intake-source-questions-20261206/source-questions-12c7d10-evidence.tar.gz",
+    "bytes": 8744017,
+    "sha256": "b669e67cfcbe5cc01b1247a73f0f0d8bfe4976e6f08b0e3990ba486f3ec6d771",
+    "manifest_sha256": "45a61719b72975ca7b9e44d45eab7952a4baad07e06f458567bcdd1ae7b4de5e",
+    "regular_members": 741,
+    "indexed_members": 740,
+    "status": "ALL_MEMBER_BYTES_SIZE_MODE_VERIFIED",
+    "prior_copy_controller": "copy succeeded; expected uppercase manifest name failed; original failure retained"
+  },
+  "five_native_inputs_match": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "bytes": 10899,
+      "sha256": "24b8e1c281cb16a0ced2140d7b999c5508dd2beeae3f95f5e46a758ddeb9c1c5"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionsTests.swift",
+      "bytes": 19429,
+      "sha256": "a15b80074244261632f3cbfa2c42e7e67955500f8e67855209aa297808ec6d7f"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+      "bytes": 10605,
+      "sha256": "180b05c84f64b2e1be692b8010df3efd1a8ede2d71954a80bdc3241e960cb3e2"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 27193,
+      "sha256": "f16a62f3d79a577eedc7ac20004b821693d886fd53b623bce737006f834f3a8b"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 35453,
+      "sha256": "fbd3ce65a1cb531f1d5bb8cdefe851cf95d28734ff22b1c535d970e44e73da58"
+    }
+  ],
+  "later_pdf_writer_preserved": "d86e94faef3f755763ef59131826dd75aa2ee247de9301d939b63aafdf840936",
+  "native_cases": {
+    "actual": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "source_input_count": 247,
+    "kit_input_count": 417,
+    "raw_controller_status": "FAIL: XCTest method-name parser mismatch; original receipt retained",
+    "reconciliation": "All seven source methods matched actual native starts and passes; no test/source rerun or weakening"
+  },
+  "scope": "Original PinkhaKit source-question projection native component plus App source/grammar; no whole-current-module/native-App/UI/device/SDK/release acceptance",
+  "prior_copy_controller_failure": "Expected uppercase MANIFEST.json after successful verified transfer; actual lowercase manifest.json independently verified"
+}
