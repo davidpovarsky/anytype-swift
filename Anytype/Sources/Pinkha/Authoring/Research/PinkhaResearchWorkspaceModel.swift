@@ -421,6 +421,74 @@ final class PinkhaResearchWorkspaceModel {
         return review
     }
 
+    func sharedDocumentsInput(firstID: UUID, secondID: UUID) throws -> PinkhaResearchSharedDocuments.Input {
+        guard let sourceSnapshotID,
+              let first = sources.first(where: { $0.id == firstID }),
+              let second = sources.first(where: { $0.id == secondID }) else {
+            throw PinkhaResearchError.missingItem
+        }
+        let input = try PinkhaResearchSharedDocuments.Input(first: first, second: second,
+            spaceID: repository.spaceID, objectID: repository.objectID, sourceSnapshotID: sourceSnapshotID)
+        try validateSharedDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        return input
+    }
+
+    /// Cheap accepted-generation presentation check. Explicit reads and actions
+    /// additionally validate both complete captures against original storage.
+    func validateSharedDocumentsSnapshot(_ input: PinkhaResearchSharedDocuments.Input) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, !isSaving, sourceSnapshotID == input.sourceSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        try input.validateScope(spaceID: repository.spaceID, objectID: repository.objectID)
+    }
+
+    func validateSharedDocumentsRead(_ input: PinkhaResearchSharedDocuments.Input) async throws {
+        try Task.checkCancellation()
+        try validateSharedDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        let current = try await readNative { [repository] in try await repository.sources() }
+        try Task.checkCancellation()
+        try input.validateSources(current, spaceID: repository.spaceID, objectID: repository.objectID)
+        try validateSharedDocumentsSnapshot(input)
+    }
+
+    func sharedDocumentsSnapshot(_ input: PinkhaResearchSharedDocuments.Input,
+                                 side: PinkhaResearchSharedDocuments.Side) async throws -> TorahRelatedDocumentsSnapshot {
+        try Task.checkCancellation()
+        try validateSharedDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        let snapshot = try await readNative { [repository, inspectorRepository] in
+            let current = try await repository.sources()
+            try input.validateSources(current, spaceID: repository.spaceID, objectID: repository.objectID)
+            // Explicit user action only. The unchanged provider performs its
+            // canonical query and current access checks; no text edition fetch.
+            let snapshot = try await inspectorRepository.relatedDocuments(
+                for: input.selection(for: side), forceRefresh: true)
+            let after = try await repository.sources()
+            try input.validateSources(after, spaceID: repository.spaceID, objectID: repository.objectID)
+            return snapshot
+        }
+        try Task.checkCancellation()
+        try validateSharedDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        try PinkhaResearchSharedDocuments.validate(snapshot, input: input, side: side)
+        return snapshot
+    }
+
+    func sharedDocumentForOpening(_ expected: TorahRelatedDocument, side: PinkhaResearchSharedDocuments.Side,
+                                  input: PinkhaResearchSharedDocuments.Input) async throws -> TorahRelatedDocument {
+        let first = try await sharedDocumentsSnapshot(input, side: .first)
+        let second = try await sharedDocumentsSnapshot(input, side: .second)
+        let current = try PinkhaResearchSharedDocuments(input: input, first: first, second: second)
+        try Task.checkCancellation()
+        try validateSharedDocumentsSnapshot(input)
+        try input.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        return try current.validatedTarget(expected, side: side)
+    }
+
     func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
         do {
             let selection = try source.selection

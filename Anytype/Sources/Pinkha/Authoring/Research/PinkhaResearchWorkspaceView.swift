@@ -19,6 +19,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var sourceForQuestions: PinkhaCollectedSource?
     @State private var reviewingCollectedSource: PinkhaCollectedSource?
     @State private var showsComparison = false
+    @State private var showsSharedDocuments = false
     @State private var relatedRetryTask: Task<Void, Never>?
     @State private var questionTopicRetryTask: Task<Void, Never>?
 
@@ -129,6 +130,9 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
+            }
+            .sheet(isPresented: $showsSharedDocuments) {
+                PinkhaResearchSharedDocumentsView(model: model)
             }
             .sheet(isPresented: $showsComparison) {
                 PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
@@ -423,6 +427,9 @@ struct PinkhaResearchWorkspaceView: View {
 
     private var relatedSection: some View {
         Section {
+            Button(tr("מסמכים לשני מקורות", "Documents for two sources")) { showsSharedDocuments = true }
+                .disabled(model.sources.count < 2 || model.isLoading || model.isSaving)
+                .accessibilityIdentifier("pinkha-study-shared-documents")
             if let source = model.activeSource {
                 Picker(tr("מקור", "Source"), selection: Binding(
                     get: { model.activeSource?.id ?? source.id },
