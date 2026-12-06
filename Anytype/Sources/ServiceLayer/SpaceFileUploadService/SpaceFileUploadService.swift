@@ -4,6 +4,7 @@ import SwiftUI
 import PhotosUI
 import AsyncTools
 import AnytypeCore
+import os
 
 protocol SpaceFileUploadServiceProtocol: AnyObject, Sendable {
     var uploadStateStream: AnyAsyncSequence<UploadState> { get async }
@@ -18,7 +19,7 @@ protocol SpaceFileUploadServiceProtocol: AnyObject, Sendable {
 final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
 
     private let fileActionsService: any FileActionsServiceProtocol
-    private let activeTasks = SynchronizedDictionary<ActiveTaskIdentifier, Task<Void, Never>>()
+    private let taskState = OSAllocatedUnfairLock(initialState: TaskState())
 
     var uploadStateStream: AnyAsyncSequence<UploadState> {
         uploadStateStreamInternal.eraseToAnyAsyncSequence()
@@ -74,10 +75,24 @@ final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
     }
 
     func cancelAllUploads() {
-        for key in activeTasks.keys {
-            activeTasks[key]?.cancel()
-            activeTasks[key] = nil
-            uploadStateStreamInternal.send(UploadState(spaceId: key.spaceId, isFinished: true, error: nil))
+        let cancellation = taskState.withLock { state in
+            let tasks = Array(state.tasks)
+            state.tasks.removeAll()
+            for (identifier, _) in tasks {
+                state.pendingStates.append(UploadState(
+                    spaceId: identifier.spaceId, isFinished: true, error: CancellationError()
+                ))
+            }
+            return (tasks, state.claimPublication())
+        }
+
+        // Task cancellation can invoke handlers. Keep both cancellation and
+        // release of the captured tasks outside the registry lock.
+        for (_, task) in cancellation.0 {
+            task.cancel()
+        }
+        if cancellation.1 {
+            publishPendingStates()
         }
     }
 
@@ -96,21 +111,84 @@ final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
     }
 
     private func runUploadTask(spaceId: String, work: @Sendable @escaping () async throws -> Void) {
-        let taskId = UUID()
-
-        let task = Task {
-            do {
-                uploadStateStreamInternal.send(UploadState(spaceId: spaceId, isFinished: false, error: nil))
-                try await work()
-                uploadStateStreamInternal.send(UploadState(spaceId: spaceId, isFinished: true, error: nil))
-            } catch {
-                uploadStateStreamInternal.send(UploadState(spaceId: spaceId, isFinished: true, error: error))
+        let identifier = ActiveTaskIdentifier(spaceId: spaceId, taskId: UUID())
+        taskState.withLock { state in
+            // The new Task enters through the same lock, so it cannot finish
+            // or be admitted to work before its handle is registered.
+            state.tasks[identifier] = Task {
+                guard beginUpload(identifier) else { return }
+                do {
+                    try Task.checkCancellation()
+                    try await work()
+                    finishUpload(identifier, error: nil)
+                } catch {
+                    finishUpload(identifier, error: error)
+                }
             }
-
-            activeTasks.removeValue(forKey: ActiveTaskIdentifier(spaceId: spaceId, taskId: taskId))
         }
+    }
 
-        activeTasks[ActiveTaskIdentifier(spaceId: spaceId, taskId: taskId)] = task
+    private func beginUpload(_ identifier: ActiveTaskIdentifier) -> Bool {
+        let admission = taskState.withLock { state in
+            guard state.tasks[identifier] != nil else { return (false, false) }
+            state.pendingStates.append(UploadState(
+                spaceId: identifier.spaceId, isFinished: false, error: nil
+            ))
+            return (true, state.claimPublication())
+        }
+        if admission.1 {
+            publishPendingStates()
+        }
+        return admission.0
+    }
+
+    private func finishUpload(_ identifier: ActiveTaskIdentifier, error: (any Error)?) {
+        let completion = taskState.withLock { state -> (Task<Void, Never>?, Bool) in
+            guard let task = state.tasks.removeValue(forKey: identifier) else {
+                // Cancellation already owns this operation's terminal state.
+                return (nil, false)
+            }
+            state.pendingStates.append(UploadState(
+                spaceId: identifier.spaceId, isFinished: true, error: error
+            ))
+            return (task, state.claimPublication())
+        }
+        if completion.1 {
+            publishPendingStates()
+        }
+        withExtendedLifetime(completion.0) {}
+    }
+
+    private func publishPendingStates() {
+        while true {
+            let pending = taskState.withLock { state in
+                guard !state.pendingStates.isEmpty else {
+                    state.isPublishing = false
+                    return [UploadState]()
+                }
+                let pending = state.pendingStates
+                state.pendingStates.removeAll(keepingCapacity: true)
+                return pending
+            }
+            guard !pending.isEmpty else { return }
+            // A single publisher preserves the registry's event order without
+            // invoking the original stream or releasing event payloads in its lock.
+            for state in pending {
+                uploadStateStreamInternal.send(state)
+            }
+        }
+    }
+
+    private struct TaskState: Sendable {
+        var tasks: [ActiveTaskIdentifier: Task<Void, Never>] = [:]
+        var pendingStates: [UploadState] = []
+        var isPublishing = false
+
+        mutating func claimPublication() -> Bool {
+            guard !isPublishing, !pendingStates.isEmpty else { return false }
+            isPublishing = true
+            return true
+        }
     }
 }
 
