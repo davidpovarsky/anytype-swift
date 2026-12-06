@@ -790,7 +790,7 @@ public enum PinkhaPDFExport {
                 if root.textColor != nil || root.inlineStyles.contains(where: { $0.textColor != nil }) {
                     // This synthetic label keeps the original export default;
                     // the following original note text retains its own color.
-                    attributes[colorKey] = CGColor(gray: 0, alpha: 1)
+                    attributes[colorKey] = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
                 }
                 let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: attributes)
                 text.addAttributes([
@@ -970,7 +970,7 @@ public enum PinkhaPDFExport {
                         throw PinkhaDocumentExportError.unresolvedFootnotes
                     }
                     attributes[colorKey] = text.attribute(colorKey, at: prefix + fragment.range.location,
-                        effectiveRange: nil) ?? CGColor(gray: 0, alpha: 1)
+                        effectiveRange: nil) ?? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
                 }
                 attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
                 attributes[targetKey] = "pinkha-footnote-\(entry.number)"
@@ -1070,9 +1070,14 @@ public enum PinkhaPDFExport {
             default: baseStyles = []
             }
             let baseFont = font(size: size, styles: baseStyles)
+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }
+            // Keep the original gray default for colorless source. Already-colored
+            // content uses the same explicit sRGB space for its black defaults.
+            let defaultColor = hasTextColors ? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
+                : CGColor(gray: 0, alpha: 1)
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
                 fontKey: baseFont, paragraphKey: paragraph,
-                colorKey: CGColor(gray: 0, alpha: 1)
+                colorKey: defaultColor
             ])
             var fonts = [baseStyles: baseFont]
             var sweep = InlineStyleSweep(block.inlineStyles)
