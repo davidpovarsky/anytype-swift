@@ -4,7 +4,7 @@ The finite runner is prepared for the reviewed genuine f34 host and complete ori
 
 ## Exact source
 
-Controller: `run_original_hosted_native.py`, 53417 bytes, SHA-256 `237afaa2bd657e7dbed614240531652c0bf7c889b027857300f73a6628beb363`.
+Controller: `run_original_hosted_native.py`, 56044 bytes, SHA-256 `cb049030ea8cb3965e134b382123c4d8a12c65998649dc49a31b323fc64676cb`.
 It consumes the already reviewed generator `9e86ac70bed17130e9a142d80989fdacfa6bbb566b4ba49e9c38f2d73edc1e66` and recipe `cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649`.
 
 The controller adds no product or fixture edits. The baseline has the original fourteen retry methods. The candidate has those same fourteen byte-identical methods plus five storage methods that exercise the added original storage progress API. The constructor seam and full actual protocol/model bindings remain in the previously reviewed sources.
@@ -31,4 +31,10 @@ An unresolved group or device retains RUNNING and cache ownership; a closed phas
 
 ## Source validation
 
-The actual GCP preparation receipt records Python AST PASS at 2026-12-06T17:47:59.876497+00:00, no generator execution and zero compilers/tests. Its Linux ru_maxrss is explicitly recorded in KiB; it is not a native Mac memory measurement. The original product, SDK, fixtures, Mac caches and simulators were not changed by this publication.
+The actual GCP preparation receipt records Python AST PASS at 2026-12-06T17:55:34.954363+00:00, no generator execution and zero compilers/tests. Its Linux ru_maxrss is explicitly recorded in KiB; it is not a native Mac memory measurement. The original product, SDK, fixtures, Mac caches and simulators were not changed by this publication.
+
+## R2 source correction before execution
+
+The first published runner was never executed. Peer source review identified that final cleanup could signal a numeric group after its original command had already proved closed. R2 retires the exact retained Popen object at its first verified reaped/PID/PGID closure. No later cleanup can signal that retired identity. A subsequent appearance of the same numeric PID/PGID is recorded separately and grants no ownership. The generator's independently proved nested reader closure is likewise retained as historical evidence; no receipt-derived PID is signalled.
+
+The narrow source delta is retained in `hosted-controller-r2.diff`, SHA-256 `bd08e1433d7811972f4e65d6688b4758446da6237eac06572050c1479e284d97`. The new AST-only receipt is `hosted-native-source-preparation-receipt-r2.json`. The original source, AST receipt and review history remain in the parent commit. Neither version has executed a generator, compiler, build, test or simulator action.

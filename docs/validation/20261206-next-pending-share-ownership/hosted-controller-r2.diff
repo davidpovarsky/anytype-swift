@@ -1,0 +1,127 @@
+--- published-r1
++++ source-r2
+@@ -81,6 +81,8 @@
+ phase.mkdir(mode=0o700)
+ env = dict(os.environ, DEVELOPER_DIR=DEV)
+ children, locks = [], []
++retired_popen_identities = {}
++generator_read_closure_history = None
+ lease = leasepath = cache = cache_owner = sdk_before = None
+ source_inputs = {}
+ simulator_admitted = False
+@@ -139,7 +141,33 @@
+     except PermissionError:
+         return False
+ 
++def retire_closed_identity(label, p, observation):
++    # Key by the actual Popen object, never by a reusable PID/PGID number.
++    if (observation.get("parentReaped") is True and observation.get("pidAbsent") is True
++            and observation.get("groupAbsent") is True):
++        retired_popen_identities.setdefault(id(p), {
++            "label":label,"pid":p.pid,"pgid":p.pid,"exit":p.poll(),
++            "parentReaped":True,"pidAbsent":True,"groupAbsent":True,
++            "identityRetiredAt":now(),"futureSignalAuthority":False})
++
++def current_child_closure(label, p):
++    historical = retired_popen_identities.get(id(p))
++    if historical is not None:
++        return {**historical,"historicallyClosed":True,
++                "currentNumericObservation":{"pidAbsent":absent(p.pid),
++                    "groupAbsent":absent(p.pid,True),"reacquiresOwnership":False}}
++    observation = {"label":label,"pid":p.pid,"pgid":p.pid,"exit":p.poll(),
++                   "parentReaped":p.poll() is not None,"pidAbsent":absent(p.pid),
++                   "groupAbsent":absent(p.pid,True)}
++    retire_closed_identity(label,p,observation)
++    return observation
++
+ def stop_owned(p):
++    if id(p) in retired_popen_identities:
++        return {"signals":[],"identityAlreadyRetired":True,
++                "historicalClosure":retired_popen_identities[id(p)],
++                "currentNumericObservation":{"pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True),
++                                             "reacquiresOwnership":False}}
+     actions = []
+     # Owned current Popen group, including surviving descendants of a reaped leader.
+     for sig, grace in [(signal.SIGTERM, 10), (signal.SIGKILL, 10)]:
+@@ -202,6 +230,7 @@
+                     row["remainingGroupCleanup"] = stop_owned(p)
+                 row.update(exit=p.poll(), finished=now(), parentReaped=p.poll() is not None,
+                            pidAbsent=absent(p.pid), groupAbsent=absent(p.pid, True))
++                retire_closed_identity(label,p,row)
+                 save()
+     # These metadata hashes also run after a timeout, within the cleanup reserve.
+     row.update(stdoutBytes=outpath.stat().st_size, stderrBytes=errpath.stat().st_size)
+@@ -597,9 +626,22 @@
+     save()
+ 
+ def reconcile_generator(label):
++    global generator_read_closure_history
+     # The generator creates two independent read-command sessions. Its own leader
+     # ending never proves those sessions closed. These are observations only:
+     # no PID learned from a file is signalled or treated as a current Popen owner.
++    if generator_read_closure_history is not None:
++        # These exact nested identities already closed before the long native phase.
++        # A reused number is diagnostic only; it cannot revive signal authority.
++        proof = {"at":now(),"allClosed":True,"historicallyClosed":True,"signalsSent":False,
++                 "historicalClosure":generator_read_closure_history,
++                 "currentNumericObservations":[
++                    {"pid":x["pid"],"pgid":x["pgid"],"pidAbsent":absent(x["pid"]),
++                     "groupAbsent":absent(x["pgid"],True),"reacquiresOwnership":False}
++                    for x in generator_read_closure_history["currentReadChildren"]]}
++        r[label] = proof
++        save()
++        return True
+     actual = [(name,p) for name,p in children if name == "prepare-original-project"]
+     proof = {"at":now(),"source":str(phase/"project/project-preparation-receipt.json"),
+              "allClosed":False,"currentReadChildren":[],"signalsSent":False}
+@@ -609,7 +651,8 @@
+         try:
+             assert len(actual) == 1
+             p = actual[0][1]
+-            assert p.poll() is not None and absent(p.pid) and absent(p.pid,True)
++            generator_parent = current_child_closure(actual[0][0],p)
++            assert generator_parent["parentReaped"] and generator_parent["pidAbsent"] and generator_parent["groupAbsent"]
+             path = phase/"project/project-preparation-receipt.json"
+             st = path.lstat()
+             assert stat.S_ISREG(st.st_mode) and not path.is_symlink()
+@@ -650,7 +693,9 @@
+                 assert observed["pidAbsent"] is True and observed["groupAbsent"] is True
+                 assert current["pidAbsent"] and current["groupAbsent"], "Generator child closure unresolved"
+             proof.update(allClosed=True,receiptSHA256=hashlib.sha256(raw).hexdigest(),
+-                         generatorStatus=v["status"],generatorCompleted=bool(v.get("finished")))
++                         generatorStatus=v["status"],generatorCompleted=bool(v.get("finished")),
++                         identityRetiredAt=now(),futureSignalAuthority=False)
++            generator_read_closure_history = json.loads(json.dumps(proof))
+         except BaseException as error:
+             proof["error"] = repr(error)
+     r[label] = proof
+@@ -918,7 +963,7 @@
+     r["bounded_postflight"] = {"maximumSeconds":300,"maximumTotalSeconds":2700,"started":now()}
+     # Clean every actual current Popen group; leader exit is not descendant closure.
+     for label,p in children:
+-        if p.poll() is None or not absent(p.pid,True):
++        if id(p) not in retired_popen_identities and (p.poll() is None or not absent(p.pid,True)):
+             try:
+                 r.setdefault("exception_owned_cleanup",[]).append({"label":label,**stop_owned(p)})
+             except BaseException as error:
+@@ -930,7 +975,8 @@
+             r["simulator_return_error"] = repr(error)
+             r["owned_simulator_returned_shutdown"] = False
+     nested_closed = reconcile_generator("generator_read_closure_final")
+-    prelim_closed = all(p.poll() is not None and absent(p.pid) and absent(p.pid,True) for _,p in children)
++    preliminary = [current_child_closure(label,p) for label,p in children]
++    prelim_closed = all(x["parentReaped"] and x["pidAbsent"] and x["groupAbsent"] for x in preliminary)
+     if simulator_admitted:
+         prelim_closed = prelim_closed and r.get("owned_simulator_returned_shutdown") is True
+     if prelim_closed and nested_closed:
+@@ -940,9 +986,7 @@
+             r["postflight_custody_error"] = repr(error)
+     else:
+         r["postflight_custody_deferred"] = "Original live or unresolved owned processes/device; all inputs retained"
+-    closure = [{"label":label,"pid":p.pid,"pgid":p.pid,"exit":p.poll(),
+-                "parentReaped":p.poll() is not None,"pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True)}
+-               for label,p in children]
++    closure = [current_child_closure(label,p) for label,p in children]
+     r["owned_process_closure"] = closure
+     all_closed = nested_closed and all(x["parentReaped"] and x["pidAbsent"] and x["groupAbsent"] for x in closure)
+     if simulator_admitted:
