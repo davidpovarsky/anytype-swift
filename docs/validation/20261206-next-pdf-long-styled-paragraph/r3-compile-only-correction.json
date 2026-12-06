@@ -1,0 +1,33 @@
+{
+  "schema": "pinkha-styled-r3-exact-compiler-correction-v1",
+  "at": "2026-12-06T15:02:43.754467+00:00",
+  "beforeSource": "bc92f4be0d6106e7782f1658eea4fed52e52acdb",
+  "beforeFixtureSHA256": "c41f8bc1e18b1d27f8980d5a99a18a9ce8a3cdc675ef7087e55b6be6b9a3e759",
+  "afterFixtureSHA256": "1a77234bbb3bc73ba488738363bb24881c5efdfd70ecbd8354a6bd7a94b33f26",
+  "inverseRestoresExactPriorFixture": true,
+  "exactSubstitutions": [
+    {
+      "from": "consumed.append([\"range\": lsRange(range), \"typeID\": Int(CFGetTypeID(raw)),",
+      "to": "consumed.append([\"range\": [range.location, range.length], \"typeID\": Int(CFGetTypeID(raw)),"
+    },
+    {
+      "from": "                    XCTAssertEqual(page.range, control.range, name)",
+      "to": "                    XCTAssertEqual(page.range.location, control.range.location, name)\n                    XCTAssertEqual(page.range.length, control.range.length, name)"
+    }
+  ],
+  "unchangedInputs": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "f73523b57d2cf0e28f5c2a3b180438c54c4ae801c1bf6394da138957398b3d76",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift": "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211",
+    "docs/validation/20261206-next-pdf-long-styled-paragraph/native-controller.py": "c699ff9a1dbb2d32df8c22753003997c23f51b750d41be3253bc06cda3fb2952"
+  },
+  "retainedActualR3": {
+    "exit": 1,
+    "executedMethods": 0,
+    "packetSHA256": "dc4e7ba67b238e3fd4ae55e9783bd5ccae9e650da500f91ed80290eef952d7d4",
+    "reconciliationSHA256": "8e1b298c37ec187e05c86ee7633c966f449273793757913e7ef0d3df1a93ec3e",
+    "ownPIDGroupsClosed": true
+  },
+  "nativeStatus": "NOT_RUN"
+}

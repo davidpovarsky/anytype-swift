@@ -1,0 +1,47 @@
+{
+  "schema": "pinkha-long-styled-negative-map-v1",
+  "contract": "If the original nil-options whole constructor accepts, require boundedParagraphs0; otherwise require original unsupportedBlock. No old assertion change.",
+  "oldFixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift",
+      "sha256": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0",
+      "method": "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+      "profile": "9.5/5/1.5",
+      "attributes": [
+        "Helvetica12 with footnote metrics",
+        "external link",
+        "nonblack sRGB foreground",
+        "body paragraph metrics with requested spacing5"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift",
+      "sha256": "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211",
+      "method": "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+      "profile": "12/8/3",
+      "attributes": [
+        "Helvetica9.5 with body metrics",
+        "external link",
+        "nonblack sRGB foreground",
+        "footnote metrics with requested spacing8"
+      ]
+    }
+  ],
+  "eachOriginalTextCases": [
+    "Latin A",
+    "digit1",
+    "U+202B",
+    "U+2067",
+    "U+00A0",
+    "leading orphan U+05B0",
+    "U+200D",
+    "!",
+    "12430 Hebrew letters without ordinary-space cut"
+  ],
+  "oldCaseCount": 26,
+  "anyOldInputMatchesNewBodyStyleAdmission": false,
+  "newStyleControls": 21,
+  "footnoteStyledAdmission": false,
+  "copyFailuresOpen": 804,
+  "colorFailuresOpen": 69
+}
