@@ -1,0 +1,55 @@
+{
+  "source": "6000f1e8c7556bfe1381006c61019835f480d307",
+  "qualifiedParent": "ea0dd43af041775f64839285d201bb6ba374454f",
+  "baselineSource": "37d44a0722bf4ed44ea5d5ba48cd8448b6077b29",
+  "productionGuardReverseRestoresEntireQualifiedWriter": true,
+  "guardChanges": [
+    [
+      "Only a refused, precisely admitted plain Hebrew footnote may use",
+      "Only a refused, precisely admitted plain Hebrew paragraph may use"
+    ],
+    [
+      "                guard paragraphSpacing == 5, text.length > limit,\n                      text.string.utf16.count == text.length else { return false }",
+      "                let fontSize: CGFloat\n                let lineSpacing: CGFloat\n                switch paragraphSpacing {\n                case 5: fontSize = 9.5; lineSpacing = 1.5\n                case 8: fontSize = 12; lineSpacing = 3\n                default: return false\n                }\n                guard text.length > limit,\n                      text.string.utf16.count == text.length else { return false }"
+    ],
+    [
+      "CTFontGetSize(font) == 9.5,\n                      CFEqual(font, PinkhaPDFExport.font(size: 9.5))",
+      "CTFontGetSize(font) == fontSize,\n                      CFEqual(font, PinkhaPDFExport.font(size: fontSize))"
+    ],
+    [
+      "(.paragraphSpacing, 5), (.lineSpacingAdjustment, 1.5),",
+      "(.paragraphSpacing, paragraphSpacing), (.lineSpacingAdjustment, lineSpacing),"
+    ]
+  ],
+  "originalThreeMethods": {
+    "testOriginalLongBodyParagraphExportsWithFollowingImageAndTrueFootnote": {
+      "bytes": 1356,
+      "sha256": "8c0d459a6c1f3cdc6ed4d54f729a9309e636dd5e0659c477c4c9c8af2bb7fe6e",
+      "baselineCandidateByteExact": true
+    },
+    "testOriginalLongBodyTableCellExportsWithCanonicalRowsAndFollowingContent": {
+      "bytes": 1349,
+      "sha256": "6a6f07e4941e225b5d419ede9848cf643a502b512c1cc43a20e95c253cea7327",
+      "baselineCandidateByteExact": true
+    },
+    "testCaptureImmutableOriginalWholeBodyCoreTextOracle": {
+      "bytes": 5800,
+      "sha256": "547b4ead548ae11f5ac2d4c7380b285dcf5795424e761e6ffe6fdd5412a59528",
+      "baselineCandidateByteExact": true
+    }
+  },
+  "unchanged": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift": {
+      "bytes": 89361,
+      "sha256": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+      "qualifiedParentCandidateByteExact": true
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift": {
+      "bytes": 58902,
+      "sha256": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0",
+      "qualifiedParentCandidateByteExact": true
+    }
+  },
+  "changedPaths": "M\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\nA\tModules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/CANDIDATE.md\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/README.md\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/baseline-plan.json\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/candidate-plan.json\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/controller-scope-diff.json\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/native-controller.py\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/original-reference.json\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/ownership-audit.json\nA\tdocs/validation/20261206-next-pdf-long-body-paragraph/whole-body-original-oracle.json\n",
+  "writerDiff": "diff --git a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\nindex 237488e663..dedf3ba0c3 100644\n--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n+++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n@@ -388,7 +388,7 @@ public enum PinkhaPDFExport {\n     }\n \n     /// Keep CoreText's work limit enabled. Try the complete original paragraph\n-    /// first. Only a refused, precisely admitted plain Hebrew footnote may use\n+    /// first. Only a refused, precisely admitted plain Hebrew paragraph may use\n     /// bounded original context; all paragraph identities and source offsets\n     /// remain intact through native line and page layout.\n     private final class ParagraphLayout {\n@@ -435,7 +435,14 @@ public enum PinkhaPDFExport {\n             }\n \n             static func admits(_ text: NSAttributedString, paragraphSpacing: CGFloat) -> Bool {\n-                guard paragraphSpacing == 5, text.length > limit,\n+                let fontSize: CGFloat\n+                let lineSpacing: CGFloat\n+                switch paragraphSpacing {\n+                case 5: fontSize = 9.5; lineSpacing = 1.5\n+                case 8: fontSize = 12; lineSpacing = 3\n+                default: return false\n+                }\n+                guard text.length > limit,\n                       text.string.utf16.count == text.length else { return false }\n                 let scalars = Array(text.string.unicodeScalars)\n                 var sawLetter = false, attachedToBase = false\n@@ -461,8 +468,8 @@ public enum PinkhaPDFExport {\n                 let font = fontValue as! CTFont\n                 let style = styleValue as! CTParagraphStyle\n                 guard CTFontCopyPostScriptName(font) as String == \"Helvetica\",\n-                      CTFontGetSize(font) == 9.5,\n-                      CFEqual(font, PinkhaPDFExport.font(size: 9.5)) else { return false }\n+                      CTFontGetSize(font) == fontSize,\n+                      CFEqual(font, PinkhaPDFExport.font(size: fontSize)) else { return false }\n                 var direction = CTWritingDirection.natural\n                 var alignment = CTTextAlignment.natural\n                 guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,\n@@ -470,7 +477,7 @@ public enum PinkhaPDFExport {\n                       CTParagraphStyleGetValueForSpecifier(style, .alignment,\n                     MemoryLayout<CTTextAlignment>.size, &alignment), alignment == .right else { return false }\n                 let metrics: [(CTParagraphStyleSpecifier, CGFloat)] = [\n-                    (.paragraphSpacing, 5), (.lineSpacingAdjustment, 1.5),\n+                    (.paragraphSpacing, paragraphSpacing), (.lineSpacingAdjustment, lineSpacing),\n                     (.headIndent, 0), (.tailIndent, 0), (.firstLineHeadIndent, 0)\n                 ]\n                 for (key, expected) in metrics {\n"
+}

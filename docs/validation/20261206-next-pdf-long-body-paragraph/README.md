@@ -1,37 +1,37 @@
-# Original PDF long body paragraph — baseline and bounded profile continuation
+# Original long body and table paragraphs — qualified bounded layout
 
-## Scope and ownership
+## Result
 
-Conversation: conv-255b921ab603498188a57fe1ea49dfdb.
-Actual worker: agent-ebb7b5e133444fe2b05edab1e3730b6d.
-The root allocated only the existing BoundedParagraph admission guard, a new genuine full-document fixture, and this evidence directory. Asana claim: 1221199798217797 on 1221175029626881.
+The original PDF writer now accepts the precisely admitted plain Hebrew body profile using its existing bounded CoreText layout. The real 12,430-UTF16 paragraph (12,431 including the original LF) now exports as four body pages and nine table-cell pages in both original modern and legacy paths. Production `AllowUnboundedLayout` remains disabled; every bounded production context stays at most 4,096 UTF16 units.
 
-The baseline descends from qualified ea0dd43af041775f64839285d201bb6ba374454f. Its production writer is unchanged SHA256 93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb. The original legacy metadata helper is unchanged ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68. The original strict copy/geometry fixture is unchanged 6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0.
+Actual candidate source: `6000f1e8c7556bfe1381006c61019835f480d307`.
+Qualified starting source: `ea0dd43af041775f64839285d201bb6ba374454f`.
+Native terminal: 2026-12-06 13:04:08 UTC.
 
-Fresh12:06 UTC exact-path audits cover Mac1/Mac2/GCP and existing worktree registrations. Missing registrations remain UNKNOWN. Protected original Mac2 sidebar writer delta a081c7872e1dcce795d5e5a531032bfc825920cae4aef212e11a1344c2860332 is untouched; permission-denied original GCP paths remain UNKNOWN. Root and peers reported no overlapping current writer edit. The claim does not transfer any original producer or SDK ownership.
+| Phase | Frozen source | Actual result |
+| --- | --- | --- |
+| Original product baseline | 37d44a0722bf4ed44ea5d5ba48cd8448b6077b29 | Two methods failed with four original complete-paragraph CoreText refusals. Four short controls passed. |
+| Original whole-context reference, test only | 37d44a0722bf4ed44ea5d5ba48cd8448b6077b29 | One method passed once; immutable 11,755,666-byte artifact SHA256 9388c530d2efcf0d7d531561fec3bb3849815adafff16275ffd1afbfda27debf. |
+| Bounded production candidate | 6000f1e8c7556bfe1381006c61019835f480d307 | Four methods passed, zero failed assertions, zero unexpected failures. The reference-capture method was excluded. |
 
-## Baseline fixture
+## Exact implementation boundary
 
-Two original product routes use the identical 12,430-UTF16 source (200 pointed words), first as an ordinary body block and then as the first cell of a two-column native table. The source SHA256 is c75168fd5682dbb49fb934119c5d1c096fc1137a2a55d95a7e59c09afebd9235. No newline or replacement block is inserted into that paragraph.
+Only `BoundedParagraph.admits` changes in `PinkhaPDFExport.swift`. It retains the original footnote tuple 9.5 / 5 / 1.5 and also admits the exact original body tuple Helvetica 12 / paragraphSpacing 8 / lineSpacing 3. The whole default constructor still runs first. Original scalar, cluster, ordinary-space boundary, paragraph direction, font, uniform-attribute, opaque gray-black and maximum-context guards remain. No drawing, glyph, font/CMap, ActualText, table identity, image, link or footnote renderer is replaced.
 
-Both routes include a genuine ImageIO PNG, following native body content with an exact external link, a canonical semantic footnote and reciprocal links. Each modern/legacy route first runs its original short control. The table requires the ordered Document/Table/TR/TH/TD graph, exact per-cell ActualText, a materialized blank cell and an absent cell; a wrong-cell text mutation must be rejected.
+The test-only original reference was frozen before the candidate gate. It records all original lines, glyphs, fonts, run status, string indices, positions, advances, matrices, typographic metrics and both absolute origins at actual 487.28×721.89 body and 231.64×709 table geometry. The candidate matches exact non-origin data and the predeclared 1e-6-point absolute-origin threshold. Original planning heights 2633 and 5783 match. Following-paragraph spacing is proved against the whole original final-page tail, including every remaining line, with no one-line rounding surrogate.
 
-The fixture checks every source byte through original tagged ActualText, finite native pages, all pointed-word selections and bounds, markers, original image pixels, the complete native structure validator, and reciprocal links. Raw PDFs, fidelity JSON, source identities and actual refusal errors are retained. A caught original exporter refusal is an XCTest failure, never expected-success masking.
+## Actual full-document checks
 
-PDFKit's independently measured scalar-order copy failure remains a distinct open gate: the unchanged original strict method has804 actual UTF8 failures. The new route records selected bytes without normalizing them or relabeling that original copy gate. Existing color69-failure evidence also remains unchanged.
+Both real routes include the original long paragraph, a subsequent native 32×16 PNG image, the following linked source reference, a genuine footnote and final text. The table route additionally checks exact ordered Table/TR/TH/TD identity, per-cell original UTF8, a materialized blank cell and an absent cell. The Figure is bound to its exact Document order and actual page/pixel placement between the preceding source and following reference.
 
-## Proposed implementation boundary
+All 200 pointed words have real finite in-page/column selections. Original ActualText metadata is byte-exact, all native image pixels are retained, both reciprocal note destinations and the exact external URL are verified. The four short control signatures match the failed-baseline phase exactly. All 13 new unproved body contexts are refused and admit no bounded layout.
 
-The current bounded path admits only the original footnote profile Helvetica9.5 / paragraphSpacing5 / lineSpacing1.5. The original body profile is Helvetica12 / paragraphSpacing8 / lineSpacing3; body content width is487.28pt and a two-column cell inner width is231.64pt.
+**Exact PDFKit copy remains open.** The current artifact records 0 of 200 pointed selections with exact source UTF8 per long route. The existing 804 exact-copy failures and 69 color failures are unchanged and were not rerun or relabelled. Source metadata and glyph geometry acceptance does not establish exact copying, full App/device acceptance, PDF/UA, or release readiness.
 
-Only after actual baseline execution and a separately frozen original whole-context body oracle may the guard admit that exact paired body profile. The whole default constructor stays first. Every production context keeps default options and a maximum4096 UTF16 units. Scalar/cluster boundaries, RTL, black, uniform attributes, original source offsets, original footnote admission and all13 existing negative controls remain strict.
+## Evidence and resources
 
-The root separately authorized ONE finite TEST-ONLY whole-context CoreText oracle at both actual widths, with measured time/RSS and an owned finite process budget. This is an independent original reference for pagination/shaping, not permission to enable an unbounded option in production or to scale the earlier footnote oracle. The isolated oracle capture method is present but excluded from the two-method baseline filter and requires its explicit one-run controller environment. There is no production change in this initial baseline commit.
+The original full PinkhaKit graph and exact TorahInspectorKit fc4 dependency ran on the authorized Mac with one SwiftPM job and no simulator. All 273 source inputs, 417 dependency inputs and the additional immutable reference are unchanged before/after; 38 executed binary members are sealed. The candidate's four methods took 3.031 seconds after the original package rebuild. Native phase wall time 82.384 seconds; kernel maximum RSS 479,395,840 bytes and sampled owned-group peak 357,367,808 bytes. These are scoped observations, not a general performance claim.
 
-## Native controller
+Resolve and native PIDs/process groups were independently absent, the own lease was finished/verified, and all four own locks were available at 13:04:25 UTC. Original compiler warnings and the CoreGraphics logged-error diagnostic remain in the raw log; they were not suppressed.
 
-The original full PinkhaKit package and original TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea are used unchanged. The controller is a scope-bound successor to the actual logical-range gate; it preserves exact source/dependency snapshots, original XCTest output, finite resolver/test deadlines, sampled own-group RSS, own group closure and immutable executed binary copies.
-
-Existing own warm cache reuse first verifies the closed logical-range native packet's live/sealed38-file bundle. No peer cache or simulator is used. The installed Mac1 Xcode27.0 is explicit. Five memory-budget field aliases are read by max per record; peer declarations are deduplicated by actual agent/workspace identity. Current host process counts are observations, not admission ceilings. Actual disk/memory/owner/lock/closure failures still block or fail the operation.
-
-Status of this commit: SOURCE-ONLY. Baseline2 NOT_RUN; oracle NOT_RUN; candidate NOT_IMPLEMENTED; full PDF copy/color/App/release acceptance OPEN.
+`receipt.json` binds every phase packet, native outcome, source identity and open gate. `handoff-packet.json` identifies the outer immutable delivery. Each nested packet contains the actual original inputs, dependency, executed binary, full logs, raw PDF/artifacts, live resource admission, process closure and a complete hash index. Root handles independent intake and cold archive custody; no broad Asana task is marked complete by this scoped result.

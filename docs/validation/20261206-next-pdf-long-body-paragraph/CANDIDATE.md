@@ -1,3 +1,7 @@
+# Actual native qualification
+
+Frozen candidate6000 executed four exact methods successfully at2026-12-06 13:04:08UTC. The original reference-capture method was excluded. See receipt.json and README.md for the complete phased evidence and limitations. Original copy804/color69 gates remain OPEN. The design below is the immutable pre-execution plan; its NOT_RUN wording describes that earlier phase only.
+
 # Candidate source boundary and original reference
 
 The isolated candidate descends from the frozen37d44 original baseline. The only production change is the existing bounded paragraph admission guard: paragraphSpacing5 retains the exact original font9.5/lineSpacing1.5 pair; paragraphSpacing8 requires exactly the genuine body font12/lineSpacing3 pair. Every scalar/cluster/uniform-attribute/opaque-gray-black/RTL/paragraph constraint and the <=4096 production context limit remains. The default whole original constructor still runs first. Unknown or inconsistent profiles remain rejected.

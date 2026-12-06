@@ -1,0 +1,134 @@
+{
+  "UTC": "2026-12-06T12:46:57.958436+00:00",
+  "source": "37d44a0722bf4ed44ea5d5ba48cd8448b6077b29",
+  "phase": "baseline-r1",
+  "resolveExit": 0,
+  "actualTestExit": 1,
+  "actualMethods": 2,
+  "passedMethods": [],
+  "failedMethods": [
+    "testOriginalLongBodyParagraphExportsWithFollowingImageAndTrueFootnote",
+    "testOriginalLongBodyTableCellExportsWithCanonicalRowsAndFollowingContent"
+  ],
+  "actualNativeCaseSummaries": [
+    [
+      "2",
+      "4",
+      "0"
+    ],
+    [
+      "2",
+      "4",
+      "0"
+    ],
+    [
+      "2",
+      "4",
+      "0"
+    ]
+  ],
+  "methodSetMatches": true,
+  "failureLineCount": 4,
+  "failureSourceLineCounts": {
+    "93": 2,
+    "114": 2
+  },
+  "failureLines": [
+    "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift:93: error: -[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testOriginalLongBodyParagraphExportsWithFollowingImageAndTrueFootnote] : failed - The complete original long body must export, legacy=false: unsupportedBlock(\"CoreText could not safely lay out the complete native paragraph at UTF-16 offset 0.\")",
+    "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift:93: error: -[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testOriginalLongBodyParagraphExportsWithFollowingImageAndTrueFootnote] : failed - The complete original long body must export, legacy=true: unsupportedBlock(\"CoreText could not safely lay out the complete native paragraph at UTF-16 offset 0.\")",
+    "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift:114: error: -[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testOriginalLongBodyTableCellExportsWithCanonicalRowsAndFollowingContent] : failed - The complete original long body table cell must export, legacy=false: unsupportedBlock(\"CoreText could not safely lay out the complete native paragraph at UTF-16 offset 0.\")",
+    "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift:114: error: -[PinkhaKitTests.PinkhaPDFLongBodyParagraphTests testOriginalLongBodyTableCellExportsWithCanonicalRowsAndFollowingContent] : failed - The complete original long body table cell must export, legacy=true: unsupportedBlock(\"CoreText could not safely lay out the complete native paragraph at UTF-16 offset 0.\")"
+  ],
+  "nativeStatementRecords": [
+    "PDF_LONG_BODY route=body repetitions=1 pages=1 words=1 imageRedPixels=561 reciprocalLinks=2 signature=35552eb1112744e8579e1aa3ad38f3c50c59b84f9fa1871706b4434e279b3555",
+    "PDF_LONG_BODY route=body repetitions=1 pages=1 words=1 imageRedPixels=561 reciprocalLinks=2 signature=35552eb1112744e8579e1aa3ad38f3c50c59b84f9fa1871706b4434e279b3555",
+    "PDF_LONG_BODY route=table repetitions=1 pages=1 words=1 imageRedPixels=561 reciprocalLinks=2 signature=3cf5cb76e67205ea340126caf4a1d496860802b05af6f0204b071d6b2e2a285c",
+    "PDF_LONG_BODY route=table repetitions=1 pages=1 words=1 imageRedPixels=561 reciprocalLinks=2 signature=3cf5cb76e67205ea340126caf4a1d496860802b05af6f0204b071d6b2e2a285c"
+  ],
+  "inputCount": 273,
+  "dependencyCount": 417,
+  "inputsStable": true,
+  "dependencyStable": true,
+  "resultSHA256": "ca463ff58b401d14f822da9f6c844011429cf3a174564ac52e82e8e487f70e98",
+  "logSHA256": "3ac981a4e1098990902cdcde6a4764e49cb118ceec1bc90b0c5817323b780ad8",
+  "independentClosure": {
+    "resolve-pid": "ESRCH",
+    "resolve-group": "ESRCH",
+    "native-test-pid": "ESRCH",
+    "native-test-group": "ESRCH"
+  },
+  "lease": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-long-body-255b921a-baseline-r1.json",
+  "leaseSHA256": "d016e593bff0af9682f703626d7aa19dbb5df777159720f8e8e36f81114ed79d",
+  "leaseState": "finished",
+  "leaseExit": 1,
+  "ownedLocksVerifiedAvailable": [
+    "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/native-workspace.lock",
+    "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache.lock",
+    "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/native-workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/5f7bbd969ba1b9c2076b3bb9.workspace.lock"
+  ],
+  "binary": {
+    "executableMembers": [
+      "Contents/MacOS/PinkhaKitTests"
+    ],
+    "manifestSHA256": "ba6a9b6577ef71fc73f35d2578cfc1cfb9575283362df94b9098a3adaa0fad44",
+    "members": 38,
+    "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+    "regularFiles": 38,
+    "sealed": "/Users/m1/builds/pinkha-next-pdf-long-body-255b921a/baseline-r1/sealed-native-products/PinkhaKitTests.xctest"
+  },
+  "artifacts": {
+    "body-long-error-legacy.json": {
+      "bytes": 162,
+      "sha256": "00c7a5cf79d7b89e84c825d41755207dfd012a4129014e8213cb9f7f1bd0ca41"
+    },
+    "body-long-error-modern.json": {
+      "bytes": 163,
+      "sha256": "08cc8bc32a97683b55efb40d59963c44f9981eabf53f78c4865148608b80f9ef"
+    },
+    "body-short-legacy-fidelity.json": {
+      "bytes": 4517,
+      "sha256": "35552eb1112744e8579e1aa3ad38f3c50c59b84f9fa1871706b4434e279b3555"
+    },
+    "body-short-legacy.pdf": {
+      "bytes": 32590,
+      "sha256": "7800a27b519d1cd87ad5ca371cf4e002e478b22358c5950f4a04f69857e5c48c"
+    },
+    "body-short-modern-fidelity.json": {
+      "bytes": 4517,
+      "sha256": "35552eb1112744e8579e1aa3ad38f3c50c59b84f9fa1871706b4434e279b3555"
+    },
+    "body-short-modern.pdf": {
+      "bytes": 32298,
+      "sha256": "71b995df57649ac75caf2e63da996a821ea54dac31e029cc35cd9a031dc5420b"
+    },
+    "body-table-long-error-legacy.json": {
+      "bytes": 168,
+      "sha256": "4b32d3c72f9607855f566eeac732dab1f34f41a403771bb49bdf9ab7a96afde5"
+    },
+    "body-table-long-error-modern.json": {
+      "bytes": 169,
+      "sha256": "17fc04dc851a6570897742872238f87a1b36525ed9cd906a26b7068c738249de"
+    },
+    "body-table-short-legacy-fidelity.json": {
+      "bytes": 5065,
+      "sha256": "3cf5cb76e67205ea340126caf4a1d496860802b05af6f0204b071d6b2e2a285c"
+    },
+    "body-table-short-legacy.pdf": {
+      "bytes": 36552,
+      "sha256": "03eb927580e2a484184ab964ea89a734f42accdbccd52545d9722f42cffab867"
+    },
+    "body-table-short-modern-fidelity.json": {
+      "bytes": 5065,
+      "sha256": "3cf5cb76e67205ea340126caf4a1d496860802b05af6f0204b071d6b2e2a285c"
+    },
+    "body-table-short-modern.pdf": {
+      "bytes": 33845,
+      "sha256": "ebbe0628550eeb18e9d04dd8fec7c5f6ddd32e3fd9a2d3374d4a3152c3a50974"
+    }
+  },
+  "unchangedOriginalStrictCopyGate": "OPEN; prior804 exactUTF8 failures not replayed/relabelled",
+  "unchangedTextColorGate": "OPEN; prior69 failedassertions unchanged",
+  "fullProductAcceptance": "OPEN",
+  "nativeFutureForecast": 0
+}
