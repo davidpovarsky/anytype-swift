@@ -1,5 +1,5 @@
 {
-  "schema": "pinkha.closed-cache-receiver-plan/1",
+  "schema": "pinkha.closed-cache-receiver-plan/2",
   "status": "SOURCE_ONLY_NOT_EXECUTED_NOT_ALLOCATED",
   "author": {
     "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
@@ -55,7 +55,7 @@
   },
   "proof": {
     "stream": "SHA256/count while writing exclusive partial; fsync, complete source SSH return and exact recorded owned process groups.",
-    "source": "Independently read actual source receipt+lease through a separate bounded strict SSH call; exact bytes/SHAs retained. Pinned controller, original roots/manifest, full before/after13,026-node/source-byte/ACL equality, actual sender tar0 and source lease finished/owned PID+group absence are required before success.",
+    "source": "Independently read actual source receipt+lease through a separate bounded strict SSH call; exact bytes/SHAs retained. Pinned controller, original roots/manifest, full before/after13,026-node/source-byte/ACL equality, actual sender tar0 and source lease finished/owned PID+group absence are required before success. Error-path closure additionally binds the same attempt, real agent/conversation/run, pinned controller and exact source roots before release. Actual wrapper PGID is independently observed absent; shared/present groups remain unresolved and are never signaled remotely.",
     "readback": "Rehash entire local file in bounded chunks and require same count/SHA and unchanged inode/stat; no read_bytes of whole binary/archive.",
     "promotion": "Atomic no-overwrite hardlink from owned partial to final. Partial remains as the SAME inode, not an independent backup; no second payload allocation or source/cache deletion.",
     "failure": "Retain partial/raw outputs/source. Catchable signals enter bounded local-owned cleanup. Remote closure never inferred from SSH ending; source preflight without lease only closes with actual pinned failure receipt, observed wrapper and child absence. Unknown closure keeps local lease state=running/CLOSURE_PENDING.",
@@ -72,25 +72,11 @@
   "cache_retirement_authorized": false,
   "source_mutation": false,
   "controller": {
-    "python_ast": "PASS_RECEIVER_AND_TWO_GENERATED_REMOTE_PROGRAMS_SOURCE_ONLY",
+    "python_ast": "PASS_RECEIVER_AND_GENERATED_PROGRAMS_SOURCE_ONLY",
+    "bytes": 32337,
+    "sha256": "cf999239a600be221eb8f5b687f7921343bf0f873dbf7e113a1178d1e9e818a1",
     "receiver_executed": false,
-    "sender_executed": false,
-    "bytes": 31431,
-    "sha256": "6b0840a778a6e229ac8486469988839695c3fe469edc08525abce483722df683",
-    "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
-    "tarinfo_frombuf_signature": "(buf, encoding, errors)",
-    "generated_checks": [
-      {
-        "generator": "source_wrapper",
-        "generated_program_ast": "PASS",
-        "executed": false
-      },
-      {
-        "generator": "remote_snapshot_code",
-        "generated_program_ast": "PASS",
-        "executed": false
-      }
-    ]
+    "sender_executed": false
   },
   "source_validation_history": {
     "first_harness_attempt": {
@@ -123,6 +109,14 @@
         }
       ]
     },
-    "product_or_native_tests": 0
-  }
+    "product_or_native_tests": 0,
+    "final_source_validation": {
+      "python_ast": "PASS_RECEIVER_AND_GENERATED_PROGRAMS_SOURCE_ONLY",
+      "bytes": 32337,
+      "sha256": "cf999239a600be221eb8f5b687f7921343bf0f873dbf7e113a1178d1e9e818a1",
+      "receiver_executed": false,
+      "sender_executed": false
+    }
+  },
+  "replaces_source_only_commit": "c1c3858c203685eb20e5b764df1311a933747792"
 }

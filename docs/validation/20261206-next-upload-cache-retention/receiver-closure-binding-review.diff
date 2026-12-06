@@ -1,0 +1,40 @@
+--- c1c385/closed-cache-receiver-r1.py
++++ candidate/closed-cache-receiver-r1.py
+@@ -388,7 +388,8 @@
+     assert out[key+"_sha256"]==config[key+"_sha256"]
+ pids=set();groups=set()
+ wrapper=config["source_wrapper"]
+-if wrapper:pids.add(wrapper["pid"])
++if wrapper:
++    pids.add(wrapper["pid"]);groups.add(wrapper["pgid"])
+ rr=out["files"].get("receipt",{}).get("value",{})
+ ll=out["files"].get("lease",{}).get("value",{})
+ if isinstance(ll.get("pid"),int):pids.add(ll["pid"])
+@@ -450,6 +451,17 @@
+     f=v.get("files",{})
+     if not f.get("receipt",{}).get("present"):return False
+     rr=f["receipt"]["value"]
++    if not (rr.get("attempt")==args.attempt and rr.get("agent_id")==SOURCE_AGENT and
++            rr.get("conversation_id")==CONVERSATION and rr.get("controller_sha256")==SENDER_SHA and
++            rr.get("source_roots")==SOURCE_ROOTS):
++        return False
++    wrapper=r.get("source_stream",{}).get("source_wrapper")
++    if wrapper is None:return False
++    # The observed controller SSH group must be absent independently. A shared
++    # or otherwise present group is retained as unresolved; never signal it.
++    if not any(x.get("kind")=="pgid" and x.get("id")==wrapper["pgid"] and
++               x.get("present") is False for x in v.get("processes",[])):
++        return False
+     # A pinned sender can fail in preflight before creating a live source
+     # lease. Its actual receipt plus observed wrapper/children absence proves
+     # closure, never a successful transfer or cache retirement.
+@@ -464,6 +476,9 @@
+             all(x.get("parent_reaped") is True and x.get("group_closed") is True
+                 for x in rr.get("owned_processes",[])))
+     ll=f["lease"]["value"]
++    if not (ll.get("agent_id")==SOURCE_AGENT and ll.get("conversation_id")==CONVERSATION and
++            ll.get("run")==SOURCE_RUN and ll.get("source_roots")==SOURCE_ROOTS):
++        return False
+     return (rr.get("all_owned_processes_closed") is True and ll.get("state")=="finished"
+         and not ll.get("closure_pending",False) and bool(v.get("processes"))
+         and all(x.get("present") is False for x in v["processes"])
