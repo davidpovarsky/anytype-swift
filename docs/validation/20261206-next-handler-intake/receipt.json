@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-root-original-handler-intake-v1",
+  "at": "2026-12-06T08:24:50.552639+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "base": "e6a6a05fded712e37f7d72f60434b554123c5bb7",
+  "incoming": "b8e06834f3f9a80e4ef5f2bc10ad0530db69e4c4",
+  "native_source": "d96af73e7a47502f14721b90587f5a87bd064f69",
+  "normal_merge": "3b5f8be90a60f95321724dfd6376d33ed9e8ad57",
+  "incoming_paths": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift",
+    "docs/validation/20261206-next-handler-cancellation/FIXTURE_ASYNC_GATE.md",
+    "docs/validation/20261206-next-handler-cancellation/README.md",
+    "docs/validation/20261206-next-handler-cancellation/acceptance.json",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r1-failure-observation.json",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r1-packet.json",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r2-controller.py",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r2-failure-observation.json",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r2-packet.json",
+    "docs/validation/20261206-next-handler-cancellation/baseline7-r2-seal.py",
+    "docs/validation/20261206-next-handler-cancellation/candidate-source.json",
+    "docs/validation/20261206-next-handler-cancellation/candidate7-r3-acceptance-observation.json",
+    "docs/validation/20261206-next-handler-cancellation/candidate7-r3-controller.py",
+    "docs/validation/20261206-next-handler-cancellation/candidate7-r3-input-bindings.json",
+    "docs/validation/20261206-next-handler-cancellation/candidate7-r3-packet.json",
+    "docs/validation/20261206-next-handler-cancellation/candidate7-r3-seal.py",
+    "docs/validation/20261206-next-handler-cancellation/ownership-scope.json"
+  ],
+  "product_sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+  "fixture_sha256": "f5e209d9636cabb13f6326a0fb2ce4d3a9b219b7d04061e743b47c8738158bf9",
+  "red_proof_sha256": "2704defa3f82ea9adfe889aa5b78513bf004e66508e667b32ccc79929058e3da",
+  "green_proof_sha256": "662d9c95c8624edcd29bc60d1f2dcb740904b9557713fdc04668876ac7c381fa",
+  "actual_original_baseline": {
+    "passed": 6,
+    "failed": 1,
+    "skipped": 0
+  },
+  "actual_candidate": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "same70_inputs_except_one_product": true,
+  "same658_original_dependency_inputs_and3pins": true,
+  "same_fixture7methods29assertion_calls": true,
+  "TSan_compile_and_runtime_observed": true,
+  "TSan_reported_data_race": false,
+  "separate_QoS_warnings": 3,
+  "original_uncompiled_Services_callers_preserved": true,
+  "existing_root_pins": {
+    "Modules/AnytypeCore/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd"
+  },
+  "unrelated_preexisting_worktree_deletions": {
+    "count": 16,
+    "observed_file": "/Users/m1/builds/pinkha-next-255b921a/evidence/intake-handler-20261206/preexisting-old-docs-deletions-r2.json",
+    "sha256": "e93e455d6b6a47a5b67f0c0c8940e394993f6c748a1492a611a81eeeb413a5b8",
+    "paths": [
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyEngine-t.build/Objects-normal/aarch64/PinkhaAnyEngine-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyEngine-t.build/Objects-normal/aarch64/PinkhaAnyEngine.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHost-t.build/Objects-normal/aarch64/PinkhaAnyHost-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHost-t.build/Objects-normal/aarch64/PinkhaAnyHost.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-p.build/DerivedSources/test_anchor.swift",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-p.build/Objects-normal/aarch64/PinkhaAnyHostTests-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-p.build/Objects-normal/aarch64/PinkhaAnyHostTests.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-test-runner.build/DerivedSources/test_entry_point.swift",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-test-runner.build/Objects-normal/aarch64/PinkhaAnyHostTests-test-runner-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyHostTests-test-runner.build/Objects-normal/aarch64/PinkhaAnyHostTests-test-runner.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyIntegration-t.build/Objects-normal/aarch64/PinkhaAnyIntegration-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaAnyIntegration-t.build/Objects-normal/aarch64/PinkhaAnyIntegration.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaKit-t.build/Objects-normal/aarch64/PinkhaKit-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/PinkhaKit-t.build/Objects-normal/aarch64/PinkhaKit.SwiftFileList",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/TorahInspectorCore-t.build/Objects-normal/aarch64/TorahInspectorCore-OutputFileMap.json",
+      "docs/validation/20261127-wave2-host-text-readback-component/source2/actual-source2/originals/build/out/Intermediates.noindex/HostTextReadbackProof.build/Debug-linux-aarch64/TorahInspectorCore-t.build/Objects-normal/aarch64/TorahInspectorCore.SwiftFileList"
+    ],
+    "policy": "Preserved exactly unstaged and unmodified; not restored, not staged, not published. Original tracked HEAD/index blobs remain unchanged. Origin unknown; observed before intake."
+  },
+  "all_other_committed_tree_paths_unchanged": true,
+  "native_replayed_by_root": false,
+  "full_App_Services_device_acceptance": false,
+  "root_native_forecast": 0
+}
