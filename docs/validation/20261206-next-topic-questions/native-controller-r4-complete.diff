@@ -1,0 +1,128 @@
+--- executed-d083-controller.py
++++ proposed-engine-budget-controller.py
+@@ -2,7 +2,7 @@
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/topic-questions")
+ nativeRoot=root.parent/"topic-questions-native"
+-evidence=nativeRoot/"mac1-topic-questions-r1-warm"
++evidence=nativeRoot/"mac1-topic-questions-r2-fixture-api-corrected"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ cache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -11,7 +11,7 @@
+ assert downloads.exists(), "original owned downloads cache is required"
+ lease=(root.parent/".research-native.lock").open("a+")
+ fcntl.flock(lease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-source="556a6b62391dca6fa5cc4c485f0e75bb09abec07"
++source="c9fea61d2b88456051c58fc858280208ba6ccd18"
+ expectedKit="fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+ apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"]]
+ def save_progress(stage, data=None):
+@@ -143,6 +143,60 @@
+ assert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()=="b271fc1de1d672081e2b9c0776b78714ca91dab9452b53b9ce9cbbe3b9c8b367"
+ (evidence/"prior-heading10-root-proof.json").write_bytes(rootProofPath.read_bytes())
+ 
++# Preserve the genuine first compilation failure before any second cache use.
++failedPhase=nativeRoot/"mac1-topic-questions-r1-warm"
++failedReceiptPath=failedPhase/"receipt.json"
++assert hashlib.sha256(failedReceiptPath.read_bytes()).hexdigest()=="7ee5ce04f085e54d773332ba02709514f1d2649d42ce1ef8843e400dbeedce92"
++failedReceipt=json.loads(failedReceiptPath.read_bytes())
++assert failedReceipt["source"]=="556a6b62391dca6fa5cc4c485f0e75bb09abec07"
++assert failedReceipt["nativeDispatched"] and failedReceipt["exitCode"]==1 and not failedReceipt["nativeAcceptance"]
++assert failedReceipt["startedMethods"]==[] and failedReceipt["passedMethods"]==[]
++assert failedReceipt["sourceCount"]==293 and failedReceipt["dependencyCount"]==417
++assert failedReceipt["inputsUnchanged"] and failedReceipt["dependencyUnchanged"] and failedReceipt["configurationUnchanged"]
++assert failedReceipt["managedLeaseClosure"]["verified"] and len(failedReceipt["managedLeaseClosure"]["children"])==4
++assert all(x["verified"] for x in failedReceipt["managedLeaseClosure"]["children"])
++failedProofPath=failedPhase/"independent-failure-readback-r1/receipt.json"
++assert hashlib.sha256(failedProofPath.read_bytes()).hexdigest()=="c1656fccbc0aa35c6fc52c69c8bdf6e4acbdd3dea042d8d8ce0c0dd97b41e45a"
++failedProof=json.loads(failedProofPath.read_bytes())
++failedLeasePath=pathlib.Path(failedProof["managedLease"]["path"])
++assert hashlib.sha256(failedLeasePath.read_bytes()).hexdigest()=="d022eebce062d6e1b5f6b69a986a9a532c45d4749d1b2a459b62fa84911cb9ff"
++assert json.loads(failedLeasePath.read_bytes())["state"]=="finished"
++failedPacket=nativeRoot/"topic-questions-556a6b-compile-failure-r1.tar.gz"
++assert failedPacket.stat().st_size==25990856 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()=="91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e"
++assert hashlib.sha256((nativeRoot/"compile-failure-seal-r2-controller.json").read_bytes()).hexdigest()=="7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830"
++assert hashlib.sha256((nativeRoot/"compile-failure-seal-r1-controller.json").read_bytes()).hexdigest()=="0068da131730cf2d949a3ca4139c9480b15d16774ff3432461dc03345efa55b6"
++assert hashlib.sha256((nativeRoot/"compile-failure-seal-r1-independent-closure.json").read_bytes()).hexdigest()=="b6c67820f595387907aa849a790f9dd0d4c15a2be7ac44149a6d67b732bed903"
++failedProducts=pathlib.Path(failedProof["productsRoot"])
++failedProductManifest=failedProof["productsManifest"]
++assert failedProducts==cache/"out/Products" and len(failedProductManifest)==121
++assert {p.relative_to(failedProducts).as_posix() for p in failedProducts.rglob("*")}==set(failedProductManifest)
++import stat
++failedFileCount=0
++for name,value in failedProductManifest.items():
++ p=failedProducts/name;attrs=p.lstat()
++ assert stat.S_IMODE(attrs.st_mode)==value["mode"],name
++ if value["type"]=="directory":assert stat.S_ISDIR(attrs.st_mode)
++ elif value["type"]=="symlink":assert p.is_symlink() and os.readlink(p)==value["target"]
++ else:
++  assert value["type"]=="file" and stat.S_ISREG(attrs.st_mode)
++  assert p.stat().st_size==value["bytes"] and hashlib.sha256(p.read_bytes()).hexdigest()==value["sha256"],name
++  failedFileCount+=1
++assert failedFileCount==88
++correctedFixturePath=root/"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"
++restoredFixture=correctedFixturePath.read_text()
++for corrected,failed in [
++ ('var label = first.association; label.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "changed"]','var label = first.association; label.customLabel = "changed"'),
++ ('var custom = original; custom.item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "changed"]','var custom = original; custom.item.customLabel = "changed"')]:
++ assert restoredFixture.count(corrected)==1
++ restoredFixture=restoredFixture.replace(corrected,failed)
++assert hashlib.sha256(restoredFixture.encode()).hexdigest()=="db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69"
++(evidence/"prior-topic-r1-receipt.json").write_bytes(failedReceiptPath.read_bytes())
++(evidence/"prior-topic-r1-independent-closure.json").write_bytes(failedProofPath.read_bytes())
++(evidence/"prior-topic-r1-managed-finished-lease.json").write_bytes(failedLeasePath.read_bytes())
++(evidence/"prior-topic-r1-products-manifest.json").write_text(json.dumps(failedProductManifest,indent=2,sort_keys=True))
++(evidence/"prior-topic-r1-packet-binding.json").write_text(json.dumps({"path":str(failedPacket),"bytes":25990856,"sha256":"91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e","originalSource":failedReceipt["source"],"nativeMethods":0,"fullSourceInputs":293,"originalKitInputs":417,"failedProductNodes":121,"failedProductFiles":88,"originalAssertionsPreserved":True},indent=2,sort_keys=True))
++
++
+ oldSource=root.parent/"heading-paragraph"
+ oldPointerPaths=[oldSource/"Modules/PinkhaKit/Package.swift",oldSource/"Modules/PinkhaKit/Package.resolved",
+  oldSource/".swiftpm/configuration/mirrors.json",oldSource/"Modules/PinkhaKit/.swiftpm/configuration/mirrors.json"]
+@@ -154,14 +208,14 @@
+  p=cache/name
+  if p.is_file():(evidence/("prior-cache-"+name)).write_bytes(p.read_bytes())
+ before=manifest();configBefore=configs()
+-sourceFreezePath=root.parent/"topic-questions-preclaim/native-source-freeze-r1.json"
+-assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="ce3f8904dd189245c3746784c4fb7da2ee616411ede0c50d890e5bc6e8c94570"
++sourceFreezePath=root.parent/"topic-questions-preclaim/native-source-freeze-r2.json"
++assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="7fa97d10f71f16a5128d7ce83740e3a54e50edc6fe08ce461c7504034c27230f"
+ sourceFreeze=json.loads(sourceFreezePath.read_bytes())
+ assert sourceFreeze["head"]["code"]==0 and sourceFreeze["head"]["stdout"].strip()==source
+ assert before==sourceFreeze["sourceManifest"],"all frozen current source/App inputs must match the exact preflight original source"
+ (evidence/"prior-source-freeze.json").write_bytes(sourceFreezePath.read_bytes())
+ assert len(before)==293
+-assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"]["sha256"]=="db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69"
++assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"]["sha256"]=="8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a"
+ assert before["Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift"]["sha256"]=="b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03"
+ (evidence/"source-before.json").write_text(json.dumps(before,indent=2,sort_keys=True))
+ priorDependencyPath=previousPhase/"dependency-before.json"
+@@ -173,7 +227,7 @@
+ assert len(expectedDependency)==417
+ (evidence/"prior-fc4-dependency-manifest.json").write_bytes(priorDependencyBytes)
+ cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchTopicQuestionsTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-topic-questions-r1-warm",
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-topic-questions-r2-fixture-api-corrected",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"EXISTING_ORIGINAL_FC4_WARM_CACHE","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+@@ -181,8 +235,8 @@
+  "sdk":run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"]),
+   "cacheReuse":"Own original research warm cache. Previous Heading2ebb receipt64f3, packet3d4763, root verificationb271 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Historical comparison d959/fc689 and2d6/a0fb packets remain sealed. No borrowed cache.",
+   "dispatchNote":"Original collected-group question review through unchanged canonical source resolvers and authorized full-record supplier. Genuine full original PinkhaKit Core10; three App files syntax parse ONLY. App typecheck/mounted/native question route/device remain NOT_RUN.",
+-  "priorAttempt":"First TopicQuestions native proposal. Previous Heading10 actual PASS and all earlier failures/no-dispatch/reader corrections remain immutable; no replay is requested. Source reviews and a separate finite allocation must precede actual dispatch."}
+-plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R1"],30))
++  "priorAttempt":"TopicQuestions R1 source556a actually compiled and failed before all methods because two fixture accesses used a nonexistent customLabel property. Raw receipt7ee5/log507f, all293/417 inputs and121nodes/88failedProducts are sealed in91f50; packaging error0068 and independent closureb6c are preserved. c9fea changes only the two original customMetadata assignments, with exact inverse to failed fixture. Separate source/controller review and finite allocation precede this R2 attempt."}
++plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R2"],30))
+ assert plan["workspace"]==str(root)
+ storageState=pathlib.Path("/Users/m1/.local/state/mac-storage")
+ workspaceLease=(storageState/"locks"/plan["workspace_lock_key"]).open("a+")
+@@ -384,7 +438,7 @@
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+  {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+- {"owner":"Engine actual Video10 and custody closed; source64MiB/256MiB only","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++ {"owner":"Engine one SpaceRecency baseline9 allocated plus source64MiB/256MiB; total2.5GiB+64MiB disk/2GiB+256MiB RAM","disk":int(2.5*1024**3)+64*1024**2,"memory":2*1024**3+256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+  {"owner":"PDF numbered-root source160MiB/256MiB; native forecasts suspended until new allocation","disk":160*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
+ ]
+ pendingDisk=0;pendingMemory=0

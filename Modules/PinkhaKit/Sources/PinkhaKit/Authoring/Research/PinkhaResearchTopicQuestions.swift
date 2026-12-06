@@ -1,0 +1,296 @@
+import Foundation
+import TorahInspectorCore
+
+/// Current-document questions linked to the original collected group. Group
+/// membership is the existing basket rule; canonical relationships are resolved
+/// by SourceQuestions. This creates neither a topic record nor a global index.
+public struct PinkhaResearchTopicQuestions: Sendable {
+    public struct Input: Equatable, Sendable {
+        public let groupInput: PinkhaResearchTopicDocuments.Input
+        private let questionInput: PinkhaResearchSourceQuestions.Input
+        private let captureBytes: Data
+        private let questionBytes: Data
+
+        public var spaceID: String { groupInput.spaceID }
+        public var objectID: String { groupInput.objectID }
+        public var group: String { groupInput.group }
+        public var sourceSnapshotID: UUID { groupInput.sourceSnapshotID }
+        public var questionSnapshotID: UUID { questionInput.questionSnapshotID }
+        public var sources: [PinkhaCollectedSource] { groupInput.sources }
+        public var questions: [PinkhaOpenQuestion] { questionInput.questions }
+
+        public init(sources: [PinkhaCollectedSource], questions: [PinkhaOpenQuestion],
+                    group: String, spaceID: String, objectID: String,
+                    sourceSnapshotID: UUID, questionSnapshotID: UUID) throws {
+            let groupInput = try PinkhaResearchTopicDocuments.Input(sources: sources, group: group,
+                spaceID: spaceID, objectID: objectID, sourceSnapshotID: sourceSnapshotID)
+            // The original group input rejects an empty or ambiguous capture set.
+            let questionInput = try PinkhaResearchSourceQuestions.Input(
+                source: groupInput.sources[0], questions: questions, spaceID: spaceID,
+                objectID: objectID, questionSnapshotID: questionSnapshotID)
+            self.groupInput = groupInput
+            self.questionInput = questionInput
+            captureBytes = try Self.captureWitness(groupInput.sources)
+            questionBytes = try Self.questionWitness(questions)
+        }
+
+        /// Cheap presentation guard only. The original model retires these
+        /// generations before changing either private accepted array.
+        public func validatePresentationSnapshot(spaceID: String, objectID: String, group: String,
+                                                 sourceSnapshotID: UUID?, questionSnapshotID: UUID?) throws {
+            try groupInput.validateScope(spaceID: spaceID, objectID: objectID, group: group)
+            guard sourceSnapshotID == self.sourceSnapshotID else { throw PinkhaResearchError.missingItem }
+            try questionInput.validatePresentationSnapshot(spaceID: spaceID, objectID: objectID,
+                                                           questionSnapshotID: questionSnapshotID)
+        }
+
+        /// Full original payloads and membership/order are checked around every
+        /// authorized native read and again before a retained row can be used.
+        public func validate(sources: [PinkhaCollectedSource], questions: [PinkhaOpenQuestion],
+                             spaceID: String, objectID: String, group: String) throws {
+            try groupInput.validateSources(sources, spaceID: spaceID, objectID: objectID, group: group)
+            try questionInput.validate(sources: sources, questions: questions,
+                                       spaceID: spaceID, objectID: objectID)
+            let selected = PinkhaResearchBoardProjection.sources(inTopic: group, from: sources)
+            guard try Self.captureWitness(selected) == captureBytes,
+                  try Self.questionWitness(questions) == questionBytes else {
+                throw PinkhaResearchError.writeConflict
+            }
+        }
+
+        public func sourceInput(for sourceID: UUID) throws -> PinkhaResearchSourceQuestions.Input {
+            guard let source = groupInput.source(for: sourceID) else { throw PinkhaResearchError.missingItem }
+            return try .init(source: source, questions: questions, spaceID: spaceID,
+                             objectID: objectID, questionSnapshotID: questionSnapshotID)
+        }
+
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.groupInput == rhs.groupInput && lhs.questionInput == rhs.questionInput
+                && lhs.captureBytes == rhs.captureBytes && lhs.questionBytes == rhs.questionBytes
+        }
+
+        private static func captureWitness(_ sources: [PinkhaCollectedSource]) throws -> Data {
+            struct Capture: Encodable {
+                let value: PinkhaCollectedSource
+                let itemUnknown: [String: TorahJSONValue]
+                let createdBits: UInt64?
+                let updatedBits: UInt64?
+                let collectedBits: UInt64
+                let retrievedBits: UInt64?
+            }
+            return try encode(sources.map {
+                Capture(value: $0, itemUnknown: $0.association.unknownFields,
+                    createdBits: $0.association.createdAt?.timeIntervalSinceReferenceDate.bitPattern,
+                    updatedBits: $0.association.updatedAt?.timeIntervalSinceReferenceDate.bitPattern,
+                    collectedBits: $0.collectedAt.timeIntervalSinceReferenceDate.bitPattern,
+                    retrievedBits: $0.excerpt?.retrievedAt.timeIntervalSinceReferenceDate.bitPattern)
+            })
+        }
+
+        private static func questionWitness(_ questions: [PinkhaOpenQuestion]) throws -> Data {
+            struct Question: Encodable {
+                let value: PinkhaOpenQuestion
+                let createdBits: UInt64
+                let updatedBits: UInt64
+            }
+            return try encode(questions.map {
+                Question(value: $0, createdBits: $0.createdAt.timeIntervalSinceReferenceDate.bitPattern,
+                    updatedBits: $0.updatedAt.timeIntervalSinceReferenceDate.bitPattern)
+            })
+        }
+
+        private static func encode<Value: Encodable>(_ value: Value) throws -> Data {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            return try encoder.encode(value)
+        }
+    }
+
+    public struct Match: Sendable, Equatable, Identifiable {
+        public var id: UUID { sourceID }
+        public let sourceID: UUID
+        public let sourceOrdinal: Int
+        public let scopes: [PinkhaResearchSourceQuestions.Scope]
+    }
+
+    public struct Coverage: Sendable, Identifiable {
+        public var id: UUID { sourceID }
+        public let sourceID: UUID
+        public let sourceOrdinal: Int
+        public let questionCount: Int
+        /// Per capture, following the original resolver. The same invalid
+        /// canonical record can be counted for several retained editions.
+        public let unavailableRecordCount: Int
+    }
+
+    public struct Row: Sendable, Identifiable {
+        public var id: UUID { question.id }
+        public let question: PinkhaOpenQuestion
+        public let matches: [Match]
+        fileprivate let input: Input
+        fileprivate let records: PinkhaResearchCitationReview.Input
+    }
+
+    public let id = UUID()
+    public let input: Input
+    public let rows: [Row]
+    public let coverage: [Coverage]
+    private let records: PinkhaResearchCitationReview.Input
+
+    public init(input: Input, records: [TorahStoredAssociationRecord]) throws {
+        try Task.checkCancellation()
+        self.input = input
+        // Reuse the existing full ordered-record witness, including shadow
+        // unknown fields and exact Date bits. Foreign-document data is refused.
+        let proof = try PinkhaResearchCitationReview.Input(
+            scope: .init(spaceID: input.spaceID, objectID: input.objectID,
+                         snapshotID: input.questionSnapshotID), records: records)
+        self.records = proof
+        var matches: [UUID: [Match]] = [:]
+        var coverage: [Coverage] = []
+        // One original resolver at a time; no provider calls or parallel native
+        // reads. Each distinct capture/edition remains a separate provenance.
+        for (ordinal, source) in input.sources.enumerated() {
+            try Task.checkCancellation()
+            let resolved = PinkhaResearchSourceQuestions(input: try input.sourceInput(for: source.id),
+                                                         records: records)
+            coverage.append(Coverage(sourceID: source.id, sourceOrdinal: ordinal, questionCount: resolved.rows.count,
+                                     unavailableRecordCount: resolved.unavailableRecordCount))
+            for row in resolved.rows {
+                matches[row.id, default: []].append(Match(sourceID: source.id, sourceOrdinal: ordinal, scopes: row.scopes))
+            }
+        }
+        try Task.checkCancellation()
+        self.coverage = coverage
+        rows = input.questions.compactMap { question in
+            guard let provenance = matches[question.id], !provenance.isEmpty else { return nil }
+            return Row(question: question, matches: provenance, input: input, records: proof)
+        }
+    }
+
+    /// Called on a fresh authorized projection. Identical visible labels or
+    /// question IDs cannot substitute for the complete original working set and
+    /// canonical records. Supplier-order changes conservatively retire the row.
+    public func question(for expected: Row) throws -> PinkhaOpenQuestion {
+        guard input == expected.input, records.matches(expected.records),
+              let current = rows.first(where: { $0.id == expected.id }),
+              current.matches == expected.matches,
+              let sourceID = current.matches.first?.sourceID else {
+            throw PinkhaResearchError.missingItem
+        }
+        // Use the unchanged original question resolver for the final question.
+        let original = PinkhaResearchSourceQuestions(input: try input.sourceInput(for: sourceID),
+                                                     records: records.records)
+        guard let originalRow = original.rows.first(where: { $0.id == expected.id }) else {
+            throw PinkhaResearchError.missingItem
+        }
+        return try original.question(for: originalRow)
+    }
+}
+
+/// One explicit review's lifetime. Failed/cancelled reads are not accepted empty
+/// results; replacing the review retires both its pending reads and row actions.
+public struct PinkhaResearchTopicQuestionsState {
+    public struct ReadRequest: Equatable, Sendable {
+        fileprivate let id: UUID
+        public let input: PinkhaResearchTopicQuestions.Input
+    }
+
+    public struct ActionRequest: Sendable {
+        fileprivate let id: UUID
+        fileprivate let projectionID: UUID
+        fileprivate let row: PinkhaResearchTopicQuestions.Row
+        public var input: PinkhaResearchTopicQuestions.Input { row.input }
+    }
+
+    public private(set) var input: PinkhaResearchTopicQuestions.Input?
+    public private(set) var projection: PinkhaResearchTopicQuestions?
+    public private(set) var error: (any Error)?
+    public private(set) var isLoading = false
+    public var isOpening: Bool { activeAction != nil }
+    private var activeRead: ReadRequest?
+    private var activeAction: ActionRequest?
+
+    public init() {}
+
+    @discardableResult
+    public mutating func begin(_ input: PinkhaResearchTopicQuestions.Input) -> ReadRequest {
+        let request = ReadRequest(id: UUID(), input: input)
+        self.input = input
+        projection = nil
+        error = nil
+        activeAction = nil
+        activeRead = request
+        isLoading = true
+        return request
+    }
+
+    @discardableResult
+    public mutating func complete(_ request: ReadRequest, projection: PinkhaResearchTopicQuestions) -> Bool {
+        guard activeRead == request, input == request.input, projection.input == request.input else { return false }
+        self.projection = projection
+        activeRead = nil
+        isLoading = false
+        error = nil
+        return true
+    }
+
+    @discardableResult
+    public mutating func fail(_ request: ReadRequest, error: (any Error)?) -> Bool {
+        guard activeRead == request, input == request.input else { return false }
+        activeRead = nil
+        projection = nil
+        isLoading = false
+        self.error = error
+        return true
+    }
+
+    public mutating func beginAction(_ row: PinkhaResearchTopicQuestions.Row) throws -> ActionRequest {
+        guard !isLoading, activeAction == nil, let projection else { throw PinkhaResearchError.missingItem }
+        _ = try projection.question(for: row)
+        let request = ActionRequest(id: UUID(), projectionID: projection.id, row: row)
+        activeAction = request
+        error = nil
+        return request
+    }
+
+    public func accepts(_ request: ActionRequest) -> Bool {
+        activeAction?.id == request.id && projection?.id == request.projectionID
+            && input == request.input && !isLoading
+    }
+
+    /// A stale completion cannot clear a replacement action, publish its error,
+    /// or open the reader. The current action consumes its authorization once.
+    public mutating func completeAction(_ request: ActionRequest,
+                                        fresh: PinkhaResearchTopicQuestions) throws -> PinkhaOpenQuestion? {
+        guard accepts(request) else { return nil }
+        do {
+            let question = try fresh.question(for: request.row)
+            activeAction = nil
+            return question
+        } catch {
+            activeAction = nil
+            projection = nil
+            self.error = error
+            throw error
+        }
+    }
+
+    @discardableResult
+    public mutating func failAction(_ request: ActionRequest, error: (any Error)?) -> Bool {
+        guard accepts(request) else { return false }
+        activeAction = nil
+        projection = nil
+        self.error = error
+        return true
+    }
+
+    public mutating func discard(error: (any Error)? = nil) {
+        activeRead = nil
+        activeAction = nil
+        input = nil
+        projection = nil
+        isLoading = false
+        self.error = error
+    }
+}

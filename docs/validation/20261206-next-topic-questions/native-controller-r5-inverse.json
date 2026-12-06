@@ -1,0 +1,39 @@
+{
+  "all22FunctionsByteIdentical": true,
+  "baseSHA256": "6b02a7efa19b1ca240b4c89af4341e6457864765304153ddc1fd8b99678c41ec",
+  "candidateSHA256": "1f0ae6cfc2bd3fd19f00c1937ddca6a8015745ab82d20878ca18649dbec08eac",
+  "completeInverseVerified": true,
+  "orderedSubstitutions": [
+    {
+      "new": "evidence=nativeRoot/\"mac1-topic-questions-r3-current-peers\"",
+      "old": "evidence=nativeRoot/\"mac1-topic-questions-r2-fixture-api-corrected\"",
+      "reason": "Distinct R3 admission/native phase, preserving actual R2 NO_DISPATCH."
+    },
+    {
+      "new": "\"attempt\":\"mac1-topic-questions-r3-current-peers\"",
+      "old": "\"attempt\":\"mac1-topic-questions-r2-fixture-api-corrected\"",
+      "reason": "Distinct receipt phase label."
+    },
+    {
+      "new": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R3\"",
+      "old": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R2\"",
+      "reason": "Distinct managed phase key; do not reuse no-dispatch2175fd."
+    },
+    {
+      "new": " {\"owner\":\"Engine Space baseline and full custody actually closed73cff/fc694; current source64MiB/256MiB only\",\"disk\":64*1024**2,\"memory\":256*1024**2,\"processes\":2,\"matches\":peer_matches(\"agent-3f0aa566e5f5467cb3a39b8f30884658\")},",
+      "old": " {\"owner\":\"Engine one SpaceRecency baseline9 allocated plus source64MiB/256MiB; total2.5GiB+64MiB disk/2GiB+256MiB RAM\",\"disk\":int(2.5*1024**3)+64*1024**2,\"memory\":2*1024**3+256*1024**2,\"processes\":2,\"matches\":peer_matches(\"agent-3f0aa566e5f5467cb3a39b8f30884658\")},",
+      "reason": "Drop only the actually completed Engine native/custody forecast; preserve original numeric aliases, owner deduplication, OS/own limits and all fresh live leases."
+    },
+    {
+      "new": "  \"priorAttempt\":\"TopicQuestions R1 actually compiled and failed before methods; all293/417 and121nodes/88Products remain sealed in91f50. Two exact original customMetadata fixture mutations preserve every assertion. R2 on the same corrected source was actual admission-only NO_DISPATCH733e/569a at22:01:08, with zero native/grammar and no own lease; complete refusal packet436a retains the assembler-only missing-postflight-file error. Engine native and custody subsequently have exact completed proofs73cff/fc694, so only its stale future forecast changes for this separately reviewed R3 phase.\"}",
+      "old": "  \"priorAttempt\":\"TopicQuestions R1 source556a actually compiled and failed before all methods because two fixture accesses used a nonexistent customLabel property. Raw receipt7ee5/log507f, all293/417 inputs and121nodes/88failedProducts are sealed in91f50; packaging error0068 and independent closureb6c are preserved. c9fea changes only the two original customMetadata assignments, with exact inverse to failed fixture. Separate source/controller review and finite allocation precede this R2 attempt.\"}",
+      "reason": "Record both actual prior outcomes distinctly; no test acceptance inferred from refusal or custody."
+    },
+    {
+      "new": "# Preserve the admission-only R2 refusal and the actual completed peer phase.\nrefusedPhase=nativeRoot/\"mac1-topic-questions-r2-fixture-api-corrected\"\nrefusedReceiptPath=refusedPhase/\"receipt.json\"\nassert hashlib.sha256(refusedReceiptPath.read_bytes()).hexdigest()==\"733e96d9e701009a11b357a24d5eab9ffdcab5b63f9ee801088f90210fbfd8f4\"\nrefusedReceipt=json.loads(refusedReceiptPath.read_bytes())\nassert refusedReceipt[\"source\"]==source and refusedReceipt[\"noDispatch\"] and not refusedReceipt[\"nativeDispatched\"]\nassert not refusedReceipt.get(\"ownedLaunches\") and not refusedReceipt.get(\"appGrammar\")\nassert refusedReceipt[\"inputsUnchanged\"] and refusedReceipt[\"configurationUnchanged\"] and refusedReceipt[\"sourceCount\"]==293\nrefusedProofPath=refusedPhase/\"independent-no-dispatch-r2/receipt.json\"\nassert hashlib.sha256(refusedProofPath.read_bytes()).hexdigest()==\"569a8887127b41637e16e53d12b447dd8c620ed00b5463db7dcb58bbb59f796f\"\nrefusedProof=json.loads(refusedProofPath.read_bytes())\nassert refusedProof[\"nativeChildren\"]==0 and refusedProof[\"grammarChildren\"]==0\nassert refusedProof[\"controllerNumericClosure\"][\"pidState\"]==refusedProof[\"controllerNumericClosure\"][\"groupState\"]==\"ESRCH\"\nassert not refusedProof[\"controllerNumericClosure\"][\"groupMembers\"] and len(refusedProof[\"locks\"])==3 and all(x[\"free\"] for x in refusedProof[\"locks\"])\nrefusedLeasePath=pathlib.Path(refusedProof[\"noOwnLease\"])\nassert refusedLeasePath==pathlib.Path(\"/Users/m1/.local/state/mac-storage/leases/2175fd560b6203eb6747ddf2.direct-swiftpm.json\") and not refusedLeasePath.exists()\nrefusedPacket=nativeRoot/\"topic-questions-c9fea-no-dispatch-r2.tar.gz\"\nassert refusedPacket.stat().st_size==1810688 and hashlib.sha256(refusedPacket.read_bytes()).hexdigest()==\"436acbb1611675780d56c2b6e21ae605a16d71592e3df5649d282f49aab3bf10\"\nfor name,expected in [\n (\"native-r2-no-dispatch-seal-r1.json\",\"d2c1c81fb1df170fe3d927419beceae64555e29b52e1761ba63ccf6a8707df7f\"),\n (\"native-r2-no-dispatch-seal-r2.json\",\"51a36ffb5ea6d94327e6c1decf73c31e52614904947c45db0fd952e969846a1f\")]:\n assert hashlib.sha256((root.parent/\"topic-questions-preclaim\"/name).read_bytes()).hexdigest()==expected\n(evidence/\"prior-topic-r2-no-dispatch-receipt.json\").write_bytes(refusedReceiptPath.read_bytes())\n(evidence/\"prior-topic-r2-no-dispatch-closure.json\").write_bytes(refusedProofPath.read_bytes())\n(evidence/\"prior-topic-r2-no-dispatch-packet.json\").write_text(json.dumps({\"path\":str(refusedPacket),\"bytes\":1810688,\"sha256\":\"436acbb1611675780d56c2b6e21ae605a16d71592e3df5649d282f49aab3bf10\",\"nativeChildren\":0,\"grammarChildren\":0,\"methods\":0,\"noOwnLease\":str(refusedLeasePath),\"historicalClosureOnly\":True},indent=2,sort_keys=True))\npeerClosureProofs=[\n {\"path\":\"/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1-independent-closure-r1.json\",\"sha256\":\"73cffdeb3db35c03edb0fea01395f0887857b4cd867d97565994fdfd2ccb7f7d\"},\n {\"path\":\"/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1-complete/receipt.json\",\"sha256\":\"fc69412e131573b1147cb56e472aaf2dce0733c4f6fa8311dee134732ff53b68\"}]\nfor index,item in enumerate(peerClosureProofs):\n raw=pathlib.Path(item[\"path\"]).read_bytes()\n assert hashlib.sha256(raw).hexdigest()==item[\"sha256\"]\n item[\"bytes\"]=len(raw)\n (evidence/(\"closed-engine-phase-proof-%d.json\"%index)).write_bytes(raw)\n(evidence/\"peer-budget-closure-bindings.json\").write_text(json.dumps({\"proofs\":peerClosureProofs,\"scope\":\"Completed Space baseline and custody only. Current Engine source64MiB/256MiB; future allocations and all current live foreign leases remain separately accounted. No owner/UI/workspace release.\"},indent=2,sort_keys=True))\n\nfailedPhase=nativeRoot/\"mac1-topic-questions-r1-warm\"",
+      "old": "failedPhase=nativeRoot/\"mac1-topic-questions-r1-warm\"",
+      "reason": "Bind immutable zero-child R2 refusal, absent own lease, full small packet and exact completed Engine phase metadata before new admission; historical numeric IDs grant no signal authority."
+    }
+  ],
+  "schema": "pinkha-mechanical-controller-inverse/1"
+}

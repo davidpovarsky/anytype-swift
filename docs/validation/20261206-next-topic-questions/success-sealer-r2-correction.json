@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-topic-questions-delivery-corrections/1",
+  "nativeUnchanged": true,
+  "nativeSource": "c9fea61d2b88456051c58fc858280208ba6ccd18",
+  "historicalRefusalSchema": {
+    "R2SHA256": "733e96d9e701009a11b357a24d5eab9ffdcab5b63f9ee801088f90210fbfd8f4",
+    "R3SHA256": "ce67db84323513a6c3e3165731dc6f37a162087bcf683473d2f4c7849e12e7fd",
+    "fields": {
+      "noDispatch": true,
+      "nativeDispatched": false,
+      "admissionPassed": false,
+      "nativeAcceptance": false
+    },
+    "absentFields": [
+      "exitCode",
+      "ownedLaunches",
+      "appGrammar"
+    ],
+    "note": "Native or grammar child was never launched. The outer finite controller refusal return is separately recorded; do not demand a native exit code in the admission-only raw receipt."
+  },
+  "sealerFailure": {
+    "receipt": {
+      "bytes": 882189,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/success-seal-r1-controller.json",
+      "sha256": "789c6a4d49aa8b36d62c143d0845c943796c3a7c0777d787bc6d752d859796d6"
+    },
+    "partialStage": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-c9fea61-evidence",
+    "inventory": {
+      "bytes": 213423,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/success-seal-r1-partial-stage-manifest.json",
+      "sha256": "56909f279ab5aad2dc8a81217400ec6199e5cbfef1a76d03d3060c1bdcfc1f04"
+    },
+    "files": 959,
+    "logicalBytes": 96932815,
+    "observedError": {
+      "type": "KeyError",
+      "message": "'exitCode'"
+    },
+    "transport": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/native-r4-success-sealer-r1-transport.json",
+      "sha256": "7b09e1c11458430f9c59a507e7bdf1411543b09568404039222278aeef81ea29"
+    }
+  },
+  "correctedSealer": {
+    "source": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/native-r4-success-sealer-r2.py",
+      "bytes": 4773499,
+      "sha256": "520420fe9db73894371b13facb7fec71455c3a57fdbbc17fd39e128363108143"
+    },
+    "diff": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/native-r4-success-sealer-r2-body.diff",
+      "bytes": 6046,
+      "sha256": "65a171740bf5848dd7359ff2210274388ff34bd4c882c28e25c86800d72c7862"
+    },
+    "receipt": {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/success-seal-r2-controller.json",
+      "bytes": 894340,
+      "sha256": "2e12c188bd50eb05b9a381861ad848614e9b3b29c4860d9bf04dc1d1ccad1405"
+    },
+    "ended": "2026-12-06T22:52:47.583771+00:00",
+    "all959OriginalStageFilesUnchanged": true,
+    "hardlinkTargets": "Only the already copied, individually verified own failed staging files; never original worktree or cache files.",
+    "putBehavior": "For an existing hardlink compare exact bytes and mode, then return before any write/chmod. New metadata and archive are separate.",
+    "uniqueAllocatedBytes": 155099136,
+    "ceilingBytes": 209715200,
+    "all14OtherFunctionsByteExact": true
+  },
+  "rawProseCorrection": {
+    "field": "appGrammarNote",
+    "reason": "The immutable runner inherited a Heading paragraph prose label. Its actual appGrammar array and ownedLaunches originalCommand arguments identify the three TopicQuestions App files, all grammar-only. The raw field is preserved, not rewritten.",
+    "authoritativeAppFiles": [
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+    ]
+  },
+  "functionCount": {
+    "topLevel": 22,
+    "allFunctionDefNodes": 23,
+    "all23ByteExactInR6NativeController": true,
+    "reason": "Earlier shorthand said22 functions; Root's complete AST count includes one nested FunctionDef."
+  },
+  "gitAndPOSIXModes": "The exact Git100644/100755 mode and blob are distinct from actual staged POSIX mode. SwiftPM original dependency checkout contains read-only0444 files; preserve actual mode and verify executable-bit agreement without inventing chmod.",
+  "historicalLiveOutput": "R4 legitimately replaced the shared own cache's prior binary. Prior Heading38 and failed R1 Products121nodes/88files are immutable in their original sealed packets. Do not equate historical packet preservation with byte equality of obsolete live output."
+}

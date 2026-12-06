@@ -1,0 +1,66 @@
+--- actual-r5-1f0ae6
++++ run-topic-questions10-mac1-r6-third-refusal.py
+@@ -2,7 +2,7 @@
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/topic-questions")
+ nativeRoot=root.parent/"topic-questions-native"
+-evidence=nativeRoot/"mac1-topic-questions-r3-current-peers"
++evidence=nativeRoot/"mac1-topic-questions-r4-third-refusal-preserved"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ cache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -145,6 +145,34 @@
+ 
+ # Preserve the genuine first compilation failure before any second cache use.
+ # Preserve the admission-only R2 refusal and the actual completed peer phase.
++# Preserve actual R3 admission-only refusal and its completed custody; historical numeric IDs confer no signal authority.
++thirdRefusedPhase=nativeRoot/"mac1-topic-questions-r3-current-peers"
++thirdRefusedReceiptPath=thirdRefusedPhase/"receipt.json"
++assert hashlib.sha256(thirdRefusedReceiptPath.read_bytes()).hexdigest()=="ce67db84323513a6c3e3165731dc6f37a162087bcf683473d2f4c7849e12e7fd"
++thirdRefusedReceipt=json.loads(thirdRefusedReceiptPath.read_bytes())
++assert thirdRefusedReceipt["source"]==source and thirdRefusedReceipt["noDispatch"] and not thirdRefusedReceipt["nativeDispatched"]
++assert not thirdRefusedReceipt.get("ownedLaunches") and not thirdRefusedReceipt.get("appGrammar")
++assert thirdRefusedReceipt["inputsUnchanged"] and thirdRefusedReceipt["configurationUnchanged"] and thirdRefusedReceipt["sourceCount"]==293
++thirdRefusedProofPath=thirdRefusedPhase/"independent-no-dispatch-r3/receipt.json"
++assert hashlib.sha256(thirdRefusedProofPath.read_bytes()).hexdigest()=="4a9ad39fdda1a3d741770cc48254e1acfa4037eab14a502d6657f40a9c374569"
++thirdRefusedProof=json.loads(thirdRefusedProofPath.read_bytes())
++assert thirdRefusedProof["nativeChildren"]==0 and thirdRefusedProof["grammarChildren"]==0
++assert thirdRefusedProof["controllerNumericClosure"]["pidState"]==thirdRefusedProof["controllerNumericClosure"]["groupState"]=="ESRCH"
++assert not thirdRefusedProof["controllerNumericClosure"]["groupMembers"] and len(thirdRefusedProof["locks"])==3 and all(x["free"] for x in thirdRefusedProof["locks"])
++thirdRefusedLeasePath=pathlib.Path(thirdRefusedProof["noOwnLease"])
++assert thirdRefusedLeasePath==pathlib.Path("/Users/m1/.local/state/mac-storage/leases/08ea5384acb6eb4c281adb12.direct-swiftpm.json") and not thirdRefusedLeasePath.exists()
++thirdRefusedPacket=nativeRoot/"topic-questions-c9fea-no-dispatch-r3.tar.gz"
++assert thirdRefusedPacket.stat().st_size==2166487 and hashlib.sha256(thirdRefusedPacket.read_bytes()).hexdigest()=="db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10"
++thirdRefusedSealPath=root.parent/"topic-questions-preclaim/native-r3-no-dispatch-seal-r1.json"
++assert hashlib.sha256(thirdRefusedSealPath.read_bytes()).hexdigest()=="946cdc93cceb73d9f1fdf51beda6239429c863437086f38c84ffadcd5bf25a90"
++thirdRefusedSeal=json.loads(thirdRefusedSealPath.read_bytes())
++assert thirdRefusedSeal["status"]=="SEALED" and thirdRefusedSeal["allOwnedChildrenClosed"] and not thirdRefusedSeal["nativeDispatched"]
++assert thirdRefusedSeal["packet"]["sha256"]=="db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10" and thirdRefusedSeal["packet"]["regularMembers"]==372
++(evidence/"prior-topic-r3-no-dispatch-receipt.json").write_bytes(thirdRefusedReceiptPath.read_bytes())
++(evidence/"prior-topic-r3-no-dispatch-closure.json").write_bytes(thirdRefusedProofPath.read_bytes())
++(evidence/"prior-topic-r3-no-dispatch-sealer.json").write_bytes(thirdRefusedSealPath.read_bytes())
++(evidence/"prior-topic-r3-no-dispatch-packet.json").write_text(json.dumps({"path":str(thirdRefusedPacket),"bytes":2166487,"sha256":"db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10","nativeChildren":0,"grammarChildren":0,"methods":0,"noOwnLease":str(thirdRefusedLeasePath),"historicalClosureOnly":True},indent=2,sort_keys=True))
++
+ refusedPhase=nativeRoot/"mac1-topic-questions-r2-fixture-api-corrected"
+ refusedReceiptPath=refusedPhase/"receipt.json"
+ assert hashlib.sha256(refusedReceiptPath.read_bytes()).hexdigest()=="733e96d9e701009a11b357a24d5eab9ffdcab5b63f9ee801088f90210fbfd8f4"
+@@ -262,7 +290,7 @@
+ assert len(expectedDependency)==417
+ (evidence/"prior-fc4-dependency-manifest.json").write_bytes(priorDependencyBytes)
+ cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchTopicQuestionsTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-topic-questions-r3-current-peers",
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-topic-questions-r4-third-refusal-preserved",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"EXISTING_ORIGINAL_FC4_WARM_CACHE","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+@@ -270,8 +298,8 @@
+  "sdk":run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"]),
+   "cacheReuse":"Own original research warm cache. Previous Heading2ebb receipt64f3, packet3d4763, root verificationb271 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Historical comparison d959/fc689 and2d6/a0fb packets remain sealed. No borrowed cache.",
+   "dispatchNote":"Original collected-group question review through unchanged canonical source resolvers and authorized full-record supplier. Genuine full original PinkhaKit Core10; three App files syntax parse ONLY. App typecheck/mounted/native question route/device remain NOT_RUN.",
+-  "priorAttempt":"TopicQuestions R1 actually compiled and failed before methods; all293/417 and121nodes/88Products remain sealed in91f50. Two exact original customMetadata fixture mutations preserve every assertion. R2 on the same corrected source was actual admission-only NO_DISPATCH733e/569a at22:01:08, with zero native/grammar and no own lease; complete refusal packet436a retains the assembler-only missing-postflight-file error. Engine native and custody subsequently have exact completed proofs73cff/fc694, so only its stale future forecast changes for this separately reviewed R3 phase."}
+-plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R3"],30))
++  "priorAttempt":"TopicQuestions R1 actually compiled and failed before methods; all293/417 and121nodes/88Products remain sealed in91f50. Two exact original customMetadata fixture mutations preserve every assertion. R2 on the same corrected source was actual admission-only NO_DISPATCH733e/569a at22:01:08, with zero native/grammar and no own lease; complete refusal packet436a retains the assembler-only missing-postflight-file error. Engine native/custody closure73cff/fc694 remains bound. R3 was also actual admission-only NO_DISPATCHce67/4a9ad with zero native/grammar/no08ea lease; packetdb4fcd and sealer946cdc preserve that new foreign Notebook5GiB+iTorah2GiB disk refusal. Later custody-only capacity improved, justifying separately reviewed R4 preparation; fresh native admission remains mandatory, with no foreign owner release."}
++plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R4"],30))
+ assert plan["workspace"]==str(root)
+ storageState=pathlib.Path("/Users/m1/.local/state/mac-storage")
+ workspaceLease=(storageState/"locks"/plan["workspace_lock_key"]).open("a+")

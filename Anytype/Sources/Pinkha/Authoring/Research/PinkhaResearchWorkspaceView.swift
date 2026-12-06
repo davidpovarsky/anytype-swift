@@ -25,6 +25,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var documentReferenceComparison: PinkhaDocumentReferenceComparisonSession?
     @State private var showsSharedDocuments = false
     @State private var showsTopicDocuments = false
+    @State private var showsTopicQuestions = false
     @State private var relatedRetryTask: Task<Void, Never>?
     @State private var questionTopicRetryTask: Task<Void, Never>?
 
@@ -190,6 +191,9 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(isPresented: $showsTopicDocuments) {
                 PinkhaResearchTopicDocumentsView(model: model)
             }
+            .sheet(isPresented: $showsTopicQuestions) {
+                PinkhaResearchTopicQuestionsView(model: model)
+            }
             .sheet(isPresented: $showsSharedDocuments) {
                 PinkhaResearchSharedDocumentsView(model: model)
             }
@@ -242,7 +246,7 @@ struct PinkhaResearchWorkspaceView: View {
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
             && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
-            && !showsSharedDocuments && !showsTopicDocuments && model.pendingSourceCapture == nil
+            && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions && model.pendingSourceCapture == nil
             && (questionStudy == nil || questionStudy?.isClosed == true)
     }
 
@@ -254,7 +258,7 @@ struct PinkhaResearchWorkspaceView: View {
         guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,
               reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,
               reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,
-              !showsSharedDocuments, !showsTopicDocuments, model.pendingSourceCapture == nil,
+              !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions, model.pendingSourceCapture == nil,
               questionStudy == nil || questionStudy?.isClosed == true,
               documentReferenceComparison?.presentation == nil else { return }
         do {
@@ -267,7 +271,7 @@ struct PinkhaResearchWorkspaceView: View {
     private func startQuestionStudy(at questionID: UUID? = nil) {
         guard !showsQuestionEditor, questionStudyEditor == nil, reviewingQuestion == nil,
               !showsSourcePicker, groupingSource == nil, sourceForQuestions == nil,
-              reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments,
+              reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments, !showsTopicQuestions,
               model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
               questionStudy == nil || questionStudy?.isClosed == true else { return }
         retireDocumentReferenceComparison()
@@ -286,7 +290,7 @@ struct PinkhaResearchWorkspaceView: View {
             guard questionStudy === session, !showsQuestionEditor, questionStudyEditor == nil,
                   reviewingQuestion == nil, !showsSourcePicker, groupingSource == nil,
                   sourceForQuestions == nil, reviewingCollectedSource == nil,
-                  !showsComparison, !showsSharedDocuments, model.pendingSourceCapture == nil,
+                  !showsComparison, !showsSharedDocuments, !showsTopicQuestions, model.pendingSourceCapture == nil,
                   documentReferenceComparison?.presentation == nil else { return false }
             editingQuestion = editor.input.question
             questionStudyEditor = editor
@@ -549,6 +553,13 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .accessibilityIdentifier("pinkha-research-question-kind")
             questionTopicControls
+            Button(tr("קושיות המקושרות לקבוצת המקורות", "Questions linked to collected group"),
+                   systemImage: "link") {
+                retireDocumentReferenceComparison()
+                showsTopicQuestions = true
+            }
+            .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving)
+            .accessibilityIdentifier("pinkha-topic-questions-start")
             if !model.filteredQuestions.isEmpty {
                 Button(tr("סקירה רציפה של הקושיות המוצגות", "Review displayed questions"),
                        systemImage: "rectangle.stack") { startQuestionStudy() }
