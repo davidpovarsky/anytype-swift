@@ -1,0 +1,20 @@
+{
+  "schema": "pinkha-source-actor-boundary-v1",
+  "originalSource": "2a00f8bd234922062cd2becc45141be350312645",
+  "scope": "App helper explicit actor annotations; compiler language diagnostic only; not an App/native/SDK acceptance",
+  "languageProbe": {
+    "at": "2026-12-06T10:09:20.712748+00:00",
+    "source": "/Users/m1/builds/pinkha-next-255b921a/source-locations-preclaim/swift-isolation-language-probe.swift",
+    "code": 1,
+    "stdout": "",
+    "stderr": "/Users/m1/builds/pinkha-next-255b921a/source-locations-preclaim/swift-isolation-language-probe.swift:10:42: error: call to main actor-isolated static method 'mainOnly()' in a synchronous nonisolated context [#ActorIsolatedCall]\n 8 |     }\n 9 |     final class Nested {\n10 |         func useOuter() { IsolationProbe.mainOnly() }\n   |              |                           `- error: call to main actor-isolated static method 'mainOnly()' in a synchronous nonisolated context [#ActorIsolatedCall]\n   |              `- note: add '@MainActor' to make instance method 'useOuter()' part of global actor 'MainActor'\n11 |     }\n12 |     static func mainOnly() {}\n   |                 `- note: calls to static method 'mainOnly()' from outside of its actor context are implicitly asynchronous\n13 |     static func sendableUse() {\n14 |         let counter = Counter()\n\n[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>\n",
+    "scope": "Compiler language/isolation check only; not an App module, provider, fake SDK, product test or App typecheck."
+  },
+  "note": "\n## Explicit actor boundary correction\n\nA standalone Swift6 language check on the actual Mac compiler confirmed that a nested class does not inherit an enclosing @MainActor enum. Its original diagnostic is retained in the actor-boundary receipt; it is not an App typecheck or a product/SDK test. The three new classes which access original UIKit/session state (Loaded, Request, FieldsWitness) now declare @MainActor explicitly. The lock-protected publication Counter remains nonisolated and Sendable. Core and all ten fixture bodies are unchanged. The corrected App helper is grammar-parsed only; genuine original full-App typecheck/runtime remains NOT_RUN.\n",
+  "helperGrammar": {
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de"
+  }
+}

@@ -15,6 +15,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
     @Published private(set) var searchState = PinkhaDocumentSearchState()
     @Published private(set) var searchFailure: String?
+    @Published private(set) var sourceLocations = PinkhaDocumentSourceLocations.LoadState()
+    @Published private(set) var sourceLocationFailure: String?
     @Published private(set) var outlineQuery = ""
     @Published private(set) var outlineFilter = PinkhaDocumentOutlineFilter(outline: nil, query: "")
     @Published private(set) var filteredOutlineScrollAnchorID: String?
@@ -28,6 +30,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private let canNavigate: (String) -> Bool
     private let makeSearchContext: (@MainActor () throws -> PinkhaNativeBlockNavigation.Context)?
     private var searchTask: Task<Void, Never>?
+    private var sourceLocationsTask: Task<Void, Never>?
+    private var loadedSourceLocations: PinkhaNativeSourceLocations.Loaded?
     private var displayedSearchContext: PinkhaNativeBlockNavigation.Context?
     private let changeChapter: ((String, Bool) -> Void)?
     private var observing = true
@@ -66,7 +70,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
 
-    deinit { searchTask?.cancel() }
+    deinit { searchTask?.cancel(); sourceLocationsTask?.cancel() }
 
     var supportsDocumentSearch: Bool {
         makeSearchContext != nil && PinkhaNativeDocumentSearch.supports(document)
@@ -85,6 +89,59 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         let context = try makeSearchContext()
         guard context.document === document else { throw PinkhaNativeDocumentAssociation.Failure.unavailable }
         let request = try PinkhaNativeDocumentAssociation.Request(item: item, context: context)
+        error = nil
+        return request
+    }
+
+    var supportsSourceLocations: Bool { makeSearchContext != nil && document is BaseDocument }
+
+    func cancelSourceLocations() {
+        sourceLocationsTask?.cancel(); sourceLocationsTask = nil
+        loadedSourceLocations = nil; sourceLocations.invalidate()
+        sourceLocationFailure = nil
+    }
+
+    func loadSourceLocations(locale: Locale) {
+        guard observing, isCurrent(), document.isOpened, supportsSourceLocations, let makeSearchContext else { return }
+        cancelSourceLocations()
+        do {
+            let context = try makeSearchContext()
+            guard context.document === document else { throw PinkhaNativeSourceLocations.Failure.unavailable }
+            let scope = try PinkhaDocumentSourceLocations.Scope(spaceID: document.spaceId, objectID: document.objectId)
+            let request = sourceLocations.begin(scope: scope)
+            sourceLocationsTask = Task { @MainActor [weak self] in
+                do {
+                    let loaded = try await PinkhaNativeSourceLocations.load(context: context, locale: locale)
+                    guard let self, self.sourceLocations.isCurrent(request) else { return }
+                    guard self.observing, self.isCurrent(), self.document.isOpened else {
+                        self.cancelSourceLocations(); return
+                    }
+                    try loaded.validate()
+                    if self.sourceLocations.complete(request, projection: loaded.projection) {
+                        self.loadedSourceLocations = loaded
+                        self.sourceLocationsTask = nil
+                    }
+                } catch {
+                    guard let self, self.sourceLocations.isCurrent(request) else { return }
+                    self.sourceLocationsTask = nil; self.loadedSourceLocations = nil
+                    if error is CancellationError || !self.observing || !self.isCurrent() {
+                        self.sourceLocations.invalidate()
+                    } else if self.sourceLocations.fail(request) {
+                        self.sourceLocationFailure = PinkhaAuthoringMessages.message(for: error)
+                    }
+                }
+            }
+        } catch {
+            sourceLocationFailure = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func prepareSourceLocation(rowID: String) throws -> PinkhaNativeSourceLocations.Request {
+        guard observing, isCurrent(), document.isOpened, sourceLocations.phase == .ready,
+              let loadedSourceLocations, let makeSearchContext else { throw PinkhaNativeSourceLocations.Failure.changed }
+        let context = try makeSearchContext()
+        guard context.document === document else { throw PinkhaNativeSourceLocations.Failure.changed }
+        let request = try loadedSourceLocations.request(rowID: rowID, in: context)
         error = nil
         return request
     }
@@ -342,6 +399,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func invalidate() {
+        cancelSourceLocations()
         cancelDocumentSearch(clearQuery: true)
         observing = false
         subscriptions.removeAll()
@@ -356,6 +414,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     private func rebuild() {
         guard observing, isCurrent(), document.isOpened else { return }
+        cancelSourceLocations()
         cancelDocumentSearch()
         let blocks: [BlockInformation]
         do {
@@ -465,12 +524,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
     var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
     var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
+    var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
          openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
+         openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
@@ -479,6 +540,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.openBacklinks = openBacklinks
         self.openLinkedDocument = openLinkedDocument
         self.openAttachmentPreview = openAttachmentPreview
+        self.openSourceLocation = openSourceLocation
         self.library = library()
     }
 
@@ -577,10 +639,18 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 Text(error).foregroundStyle(Color.Text.secondary).padding()
             }
             if let openAssociation, let session = model.documentAssociationSession {
-                PinkhaDocumentAssociationsView(session: session) { item in
-                    do { openAssociation(try model.prepareDocumentAssociation(item)) }
-                    catch { model.reportNavigationFailure(error) }
-                }
+                PinkhaDocumentAssociationsView(session: session,
+                    locations: model.sourceLocations, locationFailure: model.sourceLocationFailure,
+                    supportsLocations: model.supportsSourceLocations && openSourceLocation != nil,
+                    loadLocations: { model.loadSourceLocations(locale: locale) },
+                    cancelLocations: { model.cancelSourceLocations() },
+                    revealLocation: { rowID in
+                        do { openSourceLocation?(try model.prepareSourceLocation(rowID: rowID)) }
+                        catch { model.reportNavigationFailure(error) }
+                    }) { item in
+                        do { openAssociation(try model.prepareDocumentAssociation(item)) }
+                        catch { model.reportNavigationFailure(error) }
+                    }
             } else {
                 Text(text("שיוכי המקורות אינם זמינים במסמך הפתוח.",
                     "Source associations are unavailable in the open document."))

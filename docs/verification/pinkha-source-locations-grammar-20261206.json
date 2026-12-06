@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-source-grammar-v1",
+  "originalTransportFailure": {
+    "job": "job_833865852967",
+    "exitCode": 1,
+    "phase": "Python source decode before any writes/native",
+    "error": "Non-UTF-8 code starting with 0xd7 in stdin; retained original output"
+  },
+  "sourceWriteJob": "job_57835e30e373",
+  "at": "2026-12-06T10:03:56.045428+00:00",
+  "checks": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "9bb547036e0ae7e50c712c1450924fa78d2f05f22a8f21cc4a17294a83c63546"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "a4cf0d9eb6c0fdab0f7e1a3f697531ddf0ae8c32812534d4aa21bbcb9e7a25d9"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "51cd414dce1ee4e4d58cec805f17174bf5845316471de5b63b6680465fa819b3"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "b70eab033780ef6715136a77c7340d56402fa918c42d079fd28597a55ce138ba"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "bc2cf2de1ef1253cadeadce1e66ac1ac0fb1b5c887baee8c59301de201f59470"
+    }
+  ],
+  "diff": " .../Navigation/PinkhaAuthoringNativeHost.swift     |  58 ++++++++++-\n .../Navigation/PinkhaAuthoringSidebar.swift        |  80 ++++++++++++++-\n .../PinkhaDocumentAssociationsView.swift           | 112 ++++++++++++++++++++-\n 3 files changed, 240 insertions(+), 10 deletions(-)\n",
+  "untracked": ".storage-pin\nAnytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift\nModules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift\nModules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift\ndocs/verification/pinkha-source-locations-ownership-20261206.json\ndocs/verification/pinkha-source-locations-source-20261206.md\n",
+  "scope": "Swift syntax parsing only. No typecheck, native XCTest, original App mounted/runtime/ACL/navigation acceptance."
+}
