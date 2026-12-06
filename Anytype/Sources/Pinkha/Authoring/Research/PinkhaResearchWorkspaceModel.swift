@@ -426,6 +426,50 @@ final class PinkhaResearchWorkspaceModel {
     }
 
 
+
+    /// Capture the currently filtered, accepted working set only. Topic-filter
+    /// loading cannot masquerade as an empty or complete set.
+    func makeQuestionStudy(startingAt questionID: UUID? = nil) throws -> PinkhaResearchQuestionStudy {
+        guard questionTopicFilter == nil || activeQuestionTopics != nil else {
+            throw PinkhaResearchError.missingItem
+        }
+        let scope = PinkhaResearchQuestionStudy.Scope(spaceID: repository.spaceID, objectID: repository.objectID)
+        let snapshot = try questionStudySnapshot(in: scope)
+        return try .init(questions: filteredQuestions, spaceID: scope.spaceID, objectID: scope.objectID,
+                         snapshotID: snapshot.id, startingAt: questionID)
+    }
+
+    /// Cheap presentation fence. Full original question witnesses are validated
+    /// at capture and each explicit action, not JSON-encoded in SwiftUI body.
+    func validateQuestionStudySnapshot(scope: PinkhaResearchQuestionStudy.Scope, snapshotID: UUID) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard scope == .init(spaceID: repository.spaceID, objectID: repository.objectID),
+              !isLoading, !isSaving, questionTopicInput?.questionSnapshotID == snapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+    }
+
+    func questionStudySnapshot(in scope: PinkhaResearchQuestionStudy.Scope) throws
+        -> (questions: [PinkhaOpenQuestion], id: UUID) {
+        guard let snapshotID = questionTopicInput?.questionSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        try validateQuestionStudySnapshot(scope: scope, snapshotID: snapshotID)
+        return (questions, snapshotID)
+    }
+
+    func validateQuestionStudyAction(_ request: PinkhaResearchQuestionStudy.Action) async throws {
+        try Task.checkCancellation()
+        try validateQuestionStudySnapshot(scope: request.scope, snapshotID: request.snapshotID)
+        try request.validate(questions: questions, spaceID: repository.spaceID, objectID: repository.objectID)
+        let current = try await readNative { [repository] in try await repository.questions() }
+        try Task.checkCancellation()
+        try request.validate(questions: current, spaceID: repository.spaceID, objectID: repository.objectID)
+        try validateQuestionStudySnapshot(scope: request.scope, snapshotID: request.snapshotID)
+        try request.validate(questions: questions, spaceID: repository.spaceID, objectID: repository.objectID)
+    }
+
     func questionSourcesInput(for question: PinkhaOpenQuestion) throws -> PinkhaResearchQuestionSources.Input {
         guard let snapshotID = questionTopicInput?.questionSnapshotID else {
             throw PinkhaResearchError.missingItem
