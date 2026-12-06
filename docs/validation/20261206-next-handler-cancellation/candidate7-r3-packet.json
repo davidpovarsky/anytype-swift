@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-06T08:07:49.149560+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/handler-cancellation-evidence/original-handler-cancellation-candidate7-r3-native-pass.tar.gz",
+  "bytes": 137320962,
+  "sha256": "975d86cfca83aaca96009a1a98d99fd6d89bc27d0960c380b822c7534fec6297",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 2403,
+  "head": "d96af73e7a47502f14721b90587f5a87bd064f69",
+  "status": "NATIVE_ORIGINAL_CORE_7_PASS",
+  "native_exit": 0,
+  "tests_executed": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testCancellationReleasesCapturedHandlerOutsideTheCellLock()",
+      "name": "testCancellationReleasesCapturedHandlerOutsideTheCellLock()",
+      "result": "Passed",
+      "durationInSeconds": 0.8372440338134766
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testCancelledHandlersArePrunedWithoutReorderingLiveHandlers()",
+      "name": "testCancelledHandlersArePrunedWithoutReorderingLiveHandlers()",
+      "result": "Passed",
+      "durationInSeconds": 0.0024660825729370117
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testCapturedSnapshotSurvivesLaterCancellation()",
+      "name": "testCapturedSnapshotSurvivesLaterCancellation()",
+      "result": "Passed",
+      "durationInSeconds": 0.0019069910049438477
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testConcurrentAddAndCancellationPreserveUncancelledRegistrations()",
+      "name": "testConcurrentAddAndCancellationPreserveUncancelledRegistrations()",
+      "result": "Passed",
+      "durationInSeconds": 0.041394948959350586
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testConcurrentCancellationAndSnapshotsConvergeWithoutDuplicateHandlers()",
+      "name": "testConcurrentCancellationAndSnapshotsConvergeWithoutDuplicateHandlers()",
+      "result": "Passed",
+      "durationInSeconds": 0.2364029884338379
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testExplicitCancellationIsSynchronousForFutureSnapshots()",
+      "name": "testExplicitCancellationIsSynchronousForFutureSnapshots()",
+      "result": "Passed",
+      "durationInSeconds": 0.002200007438659668
+    },
+    {
+      "nodeIdentifier": "HandlerStorageCancellationTests/testTokenDeinitializationCancelsOnlyItsOwnHandler()",
+      "name": "testTokenDeinitializationCancelsOnlyItsOwnHandler()",
+      "result": "Passed",
+      "durationInSeconds": 0.003352046012878418
+    }
+  ],
+  "source_input_count": 70,
+  "dependency_count": 3,
+  "dependency_source_count": 658,
+  "partial_product_paths": [
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCore.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCore.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PackageFrameworks/AnytypeCore.framework",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logger.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logger.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PackageFrameworks/Logger.framework",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AppTarget.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AppTarget.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Pulse.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Pulse.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseUI.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseUI.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseProxy.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseProxy.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logging.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logging.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/SwiftProtobuf.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/SwiftProtobuf.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCoreTests.xctest",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCoreTests.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Intermediates.noindex/AnytypeCore.build/Debug-maccatalyst/AnytypeCoreTests-p.build/Objects-normal-tsan"
+  ],
+  "executed_test_binary": {
+    "path": "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCoreTests.xctest/Contents/MacOS/AnytypeCoreTests",
+    "sha256": "a48d8d51aeffb6dbf1015b36ba14a404374d7ad461903a751768aadbaf124372",
+    "dwarfdump_uuid": "UUID: B50CE08A-77AA-3B93-B2DE-AEC922891743 (arm64) /Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCoreTests.xctest/Contents/MacOS/AnytypeCoreTests\n"
+  },
+  "cache_reuse_allowed_after_this_complete_seal": true
+}
