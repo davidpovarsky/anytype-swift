@@ -225,9 +225,17 @@ try:
     assert git("rev-parse", "HEAD") == args.source and not git("status", "--porcelain")
     r["controller_sha256"] = sha(__file__)
     r["policy_inputs"] = {}
-    for path in [P("/Users/m1/AGENTS.md"), P("/Users/m1/builds/AGENTS.md")]:
-        assert "mac-process-admission-policy-20261202" in path.read_text()
-        r["policy_inputs"][str(path)] = sha(path)
+    for path, required in [(P("/Users/m1/AGENTS.md"), True), (P("/Users/m1/builds/AGENTS.md"), False)]:
+        try:
+            policy = path.read_text()
+        except FileNotFoundError as error:
+            if required:
+                raise
+            r["policy_inputs"][str(path)] = {"present": False, "required": False,
+                                            "exception": repr(error), "errno": error.errno}
+            continue
+        assert "mac-process-admission-policy-20261202" in policy
+        r["policy_inputs"][str(path)] = {"present": True, "required": required, "sha256": sha(path)}
     assert sha(DIST / "QUALIFICATION.json") == QUALIFICATION_SHA
     r["toolchain"] = run([DEV + "/usr/bin/xcodebuild", "-version"])
     assert r["toolchain"] == "Xcode 27.2\nBuild version 27B52"

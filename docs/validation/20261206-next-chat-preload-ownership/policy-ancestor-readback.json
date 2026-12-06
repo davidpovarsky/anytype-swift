@@ -1,0 +1,22 @@
+{
+  "schema": "pinkha-chat-original-policy-ancestor-v1",
+  "parent": "cf5c41bf45619d70dac9434e46e936e089d0c12e",
+  "host": "Mac2",
+  "readback": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_73df3e70587a45b3815de7a8929cc9bd/script.py"
+    ],
+    "output": "{\"code\": 0, \"stdout\": \"{\\\"path\\\": \\\"/Users/m1/AGENTS.md\\\", \\\"exists\\\": true, \\\"sha256\\\": \\\"0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b\\\", \\\"policy\\\": true}\\n{\\\"path\\\": \\\"/Users/m1/builds/AGENTS.md\\\", \\\"exists\\\": false, \\\"exception\\\": \\\"FileNotFoundError(2, 'No such file or directory')\\\", \\\"errno\\\": 2}\\n\", \"stderr\": \"\"}",
+    "duration": 1.5,
+    "returncode": 0
+  },
+  "correction": "Require the actual /Users/m1/AGENTS.md policy. Record only FileNotFoundError for the genuinely optional absent /Users/m1/builds/AGENTS.md; other read errors still fail. No creation, copied policy, SDK/source/fixture or compiler flag change.",
+  "native_or_typecheck_executed": false
+}
