@@ -50,66 +50,85 @@ actor PendingShareService: PendingShareServiceProtocol {
         defer { runningSpaceIds.remove(spaceId) }
 
         guard var state = storage.pendingState(for: spaceId) else { return }
+        // Keep this attempt's ordered intent. A newer request may remain
+        // pending, but this attempt must not silently dispatch its members.
+        let intendedIdentityIds = state.identities.map(\.identity)
 
         if state.needsMakeShareable {
             do {
                 try await workspaceService.makeSharable(spaceId: spaceId)
-                state.needsMakeShareable = false
-                storage.savePendingState(state)
+                guard let current = storage.applyProgress(.madeShareable, for: spaceId) else { return }
+                state = current
             } catch {
                 return
             }
         }
 
         if state.needsGenerateInvite {
-            // Members are added to the ACL directly; the invite only has to exist. Keep the owner's
-            // invite untouched and default new ones to request-to-join, held by the owner.
+            // Keep the owner's current invite and the original request-to-join policy.
             do {
                 _ = try await workspaceService.getCurrentInvite(spaceId: spaceId)
             } catch let error as Anytype_Rpc.Space.InviteGetCurrent.Response.Error where error.code == .noActiveInvite {
-                do {
-                    _ = try await workspaceService.generateInvite(spaceId: spaceId, inviteType: .member, permissions: nil)
-                } catch {
-                    return
+                // The participant subscription may have retired this record
+                // while the original invite request was in flight.
+                guard let current = storage.pendingState(for: spaceId) else { return }
+                if current.needsGenerateInvite {
+                    do {
+                        _ = try await workspaceService.generateInvite(spaceId: spaceId, inviteType: .member, permissions: nil)
+                    } catch {
+                        return
+                    }
                 }
             } catch {
-                // Transient failure — retry the whole step later instead of risking a duplicate invite
+                // An uncertain/transient result does not authorize a new invite.
                 return
             }
-            state.needsGenerateInvite = false
-            storage.savePendingState(state)
+            guard storage.applyProgress(.inviteAvailable, for: spaceId) != nil else { return }
         }
 
-        // Middleware participantsAddList is idempotent — re-sending already-added participants is a no-op.
-        // On retry, writers who were added before a partial failure will be safely skipped.
-        if state.identities.isNotEmpty {
-            let identityIds = state.identities.map(\.identity)
+        if intendedIdentityIds.isNotEmpty {
             let availableWriterSlots = participantSpacesStorage.participantSpaceView(spaceId: spaceId)?.spaceView.availableWriterSlots
                 ?? participantSpacesStorage.allParticipantSpaces
                     .first { $0.spaceView.isActive && $0.spaceView.isShared && $0.isOwner }?
                     .spaceView.availableWriterSlots
                 ?? 0
 
-            let writerIds = Array(identityIds.prefix(availableWriterSlots))
-            let readerIds = Array(identityIds.dropFirst(availableWriterSlots))
+            // Preserve the original ordering and writer/reader split of this
+            // captured attempt. Filter only already-confirmed/retired members.
+            let writerIds = Array(intendedIdentityIds.prefix(availableWriterSlots))
+            let readerIds = Array(intendedIdentityIds.dropFirst(availableWriterSlots))
 
-            if writerIds.isNotEmpty {
-                do {
-                    try await workspaceService.participantsAdd(spaceId: spaceId, identities: writerIds, permissions: .writer)
-                } catch {
-                    return
+            if !writerIds.isEmpty {
+                guard let current = storage.pendingState(for: spaceId) else { return }
+                let pending = Set(current.identities.map { Data($0.identity.utf8) })
+                let remaining = writerIds.filter { pending.contains(Data($0.utf8)) }
+                if !remaining.isEmpty {
+                    do {
+                        try await workspaceService.participantsAdd(spaceId: spaceId, identities: remaining, permissions: .writer)
+                        guard storage.applyProgress(.confirmedIdentities(remaining), for: spaceId) != nil else { return }
+                    } catch {
+                        return
+                    }
                 }
             }
 
-            if readerIds.isNotEmpty {
-                do {
-                    try await workspaceService.participantsAdd(spaceId: spaceId, identities: readerIds, permissions: .reader)
-                } catch {
-                    return
+            if !readerIds.isEmpty {
+                guard let current = storage.pendingState(for: spaceId) else { return }
+                let pending = Set(current.identities.map { Data($0.identity.utf8) })
+                let remaining = readerIds.filter { pending.contains(Data($0.utf8)) }
+                if !remaining.isEmpty {
+                    do {
+                        try await workspaceService.participantsAdd(spaceId: spaceId, identities: remaining, permissions: .reader)
+                        _ = storage.applyProgress(.confirmedIdentities(remaining), for: spaceId)
+                    } catch {
+                        return
+                    }
                 }
             }
         }
 
-        storage.removePendingState(for: spaceId)
+        // Remove only a genuinely completed current record. New members or
+        // still-pending steps survive this older attempt's completion.
+        _ = storage.applyProgress(.confirmedIdentities([]), for: spaceId)
     }
 }

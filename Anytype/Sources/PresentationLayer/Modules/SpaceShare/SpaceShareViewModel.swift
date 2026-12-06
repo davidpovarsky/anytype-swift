@@ -212,20 +212,10 @@ final class SpaceShareViewModel {
     }
 
     private func cleanupMatchedPendingIdentities() {
-        guard let pending = pendingShareStorage.pendingState(for: spaceId) else { return }
-        let activeIdentities = Set(participants.map(\.identity))
-        let remainingIdentities = pending.identities.filter { !activeIdentities.contains($0.identity) }
-
-        if remainingIdentities.isEmpty && !pending.needsMakeShareable && !pending.needsGenerateInvite {
-            pendingShareStorage.removePendingState(for: spaceId)
-        } else if remainingIdentities.count != pending.identities.count {
-            pendingShareStorage.savePendingState(PendingShareState(
-                spaceId: pending.spaceId,
-                identities: remainingIdentities,
-                needsMakeShareable: pending.needsMakeShareable,
-                needsGenerateInvite: pending.needsGenerateInvite
-            ))
-        }
+        pendingShareStorage.applyProgress(
+            .confirmedIdentities(participants.map(\.identity)),
+            for: spaceId
+        )
     }
 
     private func updateUpgradeViewState() {
