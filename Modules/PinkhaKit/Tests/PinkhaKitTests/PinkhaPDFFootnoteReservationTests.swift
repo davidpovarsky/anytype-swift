@@ -51,7 +51,7 @@ final class PinkhaPDFFootnoteReservationTests: XCTestCase {
                 let plain = try makeFixture(earlyNote: false, longLate: true, rtl: rtl)
                 let headingText = bodyText("KeepHeading")
                 let heading = try PinkhaAuthoringBlock(id: "keep-heading", text: .init(text: headingText),
-                    style: .heading(level: 2), direction: rtl ? .rightToLeft : .leftToRight)
+                    style: .heading(2), direction: rtl ? .rightToLeft : .leftToRight)
                 var blocks = plain.snapshot.blocks
                 blocks.insert(heading, at: prefixCount)
                 var paragraphs = plain.paragraphBytes
