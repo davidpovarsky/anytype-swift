@@ -1,4 +1,8 @@
 import Foundation
+#if canImport(ImageIO) && canImport(CoreGraphics)
+import ImageIO
+import CoreGraphics
+#endif
 
 /// The one DOCX projection of native Pinkha blocks. Packaging uses the app's
 /// existing ZIPFoundation dependency; this type does not implement a ZIP codec.
@@ -41,9 +45,13 @@ public enum PinkhaDOCXExport {
             "<Relationship Id=\"\(id)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"\(try xml(url))\" TargetMode=\"External\"/>"
         }.sorted().joined()
         let imageRelationships = writer.images.map { resource in
-            "<Relationship Id=\"\(resource.relationshipID)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"\(resource.target)\"/>"
+            let original = "<Relationship Id=\"\(resource.relationshipID)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"\(resource.target)\"/>"
+            guard resource.displayData != nil else { return original }
+            return original + "<Relationship Id=\"\(resource.displayRelationshipID)\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"\(resource.displayTarget)\"/>"
         }.joined()
-        let imageContentTypes = Set(writer.images.map { $0.image.format.fileExtension }).sorted().map { ext in
+        let imageExtensions = writer.images.map { $0.image.format.fileExtension } +
+            (writer.images.contains { $0.displayData != nil } ? ["png"] : [])
+        let imageContentTypes = Set(imageExtensions).sorted().map { ext in
             let mime = ext == "png" ? "image/png" : "image/jpeg"
             return "<Default Extension=\"\(ext)\" ContentType=\"\(mime)\"/>"
         }.joined()
@@ -82,7 +90,9 @@ public enum PinkhaDOCXExport {
                 }
                 let orientationMetadata = image.orientation == .up ? "" :
                     " orientation=\"\(image.orientation.rawValue)\" displayPixelWidth=\"\(image.displayPixelWidth)\" displayPixelHeight=\"\(image.displayPixelHeight)\""
-                imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"\(orientationMetadata)/>"
+                let displayMetadata = resource.displayData == nil ? "" :
+                    " displayMediaPart=\"word/\(resource.displayTarget)\" displayMimeType=\"image/png\" displayOrientation=\"1\" displayDerivation=\"native-CGContext-ImageIO-orientation\""
+                imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"\(orientationMetadata)\(displayMetadata)/>"
             } else { imageMetadata = "" }
             return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)</block>"
         }.joined()
@@ -104,6 +114,9 @@ public enum PinkhaDOCXExport {
             // These are the exact bytes returned by the original image provider.
             // The native file's display name is never a filesystem or ZIP path.
             parts["word/" + resource.target] = resource.image.data
+            if let displayData = resource.displayData {
+                parts["word/" + resource.displayTarget] = displayData
+            }
         }
         return parts
     }
@@ -151,6 +164,10 @@ public enum PinkhaDOCXExport {
             let relationshipID: String
             let target: String
             let drawingID: Int
+            /// A separate native rendered display view; never replaces provider data.
+            let displayData: Data?
+            var displayRelationshipID: String { relationshipID + "Display" }
+            var displayTarget: String { "media/image\(drawingID)-display.png" }
         }
         var images: [ImageResource] = []
         var imagesByBlockID: [String: ImageResource] = [:]
@@ -434,33 +451,160 @@ public enum PinkhaDOCXExport {
             }
             let number = images.count + 1
             let resource = ImageResource(image: image, relationshipID: "image\(number)",
-                target: "media/image\(number).\(image.format.fileExtension)", drawingID: number)
+                target: "media/image\(number).\(image.format.fileExtension)", drawingID: number,
+                displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))
             images.append(resource)
             imagesByBlockID[blockID] = resource
             let name = try xml(image.fileName.isEmpty ? "Image \(number)" : image.fileName)
             let description = try xml(image.fileName)
-            // DrawingML keeps the original unrotated picture extents and applies
-            // flips/rotation around its center. The inline extent is its displayed
-            // bounding box. Provider-returned media bytes remain untouched.
-            let transformAttributes: String
-            switch image.orientation {
-            case .up: transformAttributes = ""
-            case .upMirrored: transformAttributes = " flipH=\"1\""
-            case .down: transformAttributes = " rot=\"10800000\""
-            case .downMirrored: transformAttributes = " flipV=\"1\""
-            case .leftMirrored: transformAttributes = " rot=\"16200000\" flipH=\"1\""
-            case .right: transformAttributes = " rot=\"5400000\""
-            case .rightMirrored: transformAttributes = " rot=\"5400000\" flipH=\"1\""
-            case .left: transformAttributes = " rot=\"16200000\""
+            // A processed display bitmap avoids reader-dependent application of
+            // intrinsic EXIF plus DrawingML transforms. MS-ODRAWXML 1.3.3 keeps
+            // the unmodified original in imgProps; no invented editing effect.
+            let blip: String
+            if resource.displayData != nil {
+                blip = "<a:blip r:embed=\"\(resource.displayRelationshipID)\"><a:extLst>" +
+                    "<a:ext uri=\"{BEBA8EAE-BF5A-486c-A8C5-ECC9F3942E4B}\">" +
+                    "<a14:imgProps xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\">" +
+                    "<a14:imgLayer r:embed=\"\(resource.relationshipID)\"/>" +
+                    "</a14:imgProps></a:ext></a:extLst></a:blip>"
+            } else {
+                blip = "<a:blip r:embed=\"\(resource.relationshipID)\"/>"
             }
-            let rawWidth = image.orientation.swapsDimensions ? height : width
-            let rawHeight = image.orientation.swapsDimensions ? width : height
-            let offsetX = (width - rawWidth) / 2
-            let offsetY = (height - rawHeight) / 2
-            let transform = "<a:xfrm\(transformAttributes)><a:off x=\"\(offsetX)\" y=\"\(offsetY)\"/><a:ext cx=\"\(rawWidth)\" cy=\"\(rawHeight)\"/></a:xfrm>"
+            let transform = "<a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"\(width)\" cy=\"\(height)\"/></a:xfrm>"
             return """
-            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="\(resource.relationshipID)"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill>\(blip)<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
             """
+        }
+
+
+        /// Produce a separately labelled lossless display part through the
+        /// ORIGINAL Apple decoder, CGContext and PNG encoder. Original media
+        /// stays immutable. Unsupported native pixel/profile combinations fail
+        /// explicitly; there is no 8-bit conversion, resampling or gamut fallback.
+        private static func orientedDisplayPNG(_ image: PinkhaAuthoringImage) throws -> Data {
+            try Task.checkCancellation()
+            #if canImport(ImageIO) && canImport(CoreGraphics)
+            let decode = [kCGImageSourceShouldCache as String: true,
+                          kCGImageSourceShouldCacheImmediately as String: true] as CFDictionary
+            guard let source = CGImageSourceCreateWithData(image.data as CFData, nil),
+                  let raw = CGImageSourceCreateImageAtIndex(source, 0, decode),
+                  raw.width == image.pixelWidth, raw.height == image.pixelHeight,
+                  let space = raw.colorSpace,
+                  space.model == .rgb || space.model == .monochrome,
+                  raw.bitsPerComponent == 8 || raw.bitsPerComponent == 16,
+                  !raw.bitmapInfo.contains(.floatComponents) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native image display cannot preserve this pixel format")
+            }
+            let hasAlpha: Bool
+            switch raw.alphaInfo {
+            case .first, .last, .premultipliedFirst, .premultipliedLast: hasAlpha = true
+            case .none, .noneSkipFirst, .noneSkipLast: hasAlpha = false
+            default:
+                throw PinkhaDocumentExportError.unsupportedBlock("Native image display cannot preserve this alpha format")
+            }
+            let alpha: CGImageAlphaInfo = hasAlpha ? .premultipliedLast :
+                (space.model == .rgb ? .noneSkipLast : .none)
+            let byteOrder: CGBitmapInfo = raw.bitsPerComponent == 16 ? .byteOrder16Little :
+                (space.model == .rgb ? .byteOrder32Big : [])
+            let bitmapInfo = alpha.rawValue | byteOrder.rawValue
+            let channels = space.numberOfComponents + (space.model == .rgb || hasAlpha ? 1 : 0)
+            let componentBytes = raw.bitsPerComponent / 8
+            let row = image.displayPixelWidth.multipliedReportingOverflow(by: channels * componentBytes)
+            guard !row.overflow,
+                  !row.partialValue.multipliedReportingOverflow(by: image.displayPixelHeight).overflow else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            func context() throws -> CGContext {
+                guard let value = CGContext(data: nil, width: image.displayPixelWidth,
+                    height: image.displayPixelHeight, bitsPerComponent: raw.bitsPerComponent,
+                    bytesPerRow: 0, space: space, bitmapInfo: bitmapInfo) else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("Native image display context cannot preserve the original color space and depth")
+                }
+                value.interpolationQuality = .none
+                value.setShouldAntialias(false)
+                value.setBlendMode(.copy)
+                value.setRenderingIntent(raw.renderingIntent)
+                return value
+            }
+            let display = try context()
+            let width = CGFloat(raw.width), height = CGFloat(raw.height)
+            let transform: CGAffineTransform
+            switch image.orientation {
+            case .up: transform = .identity
+            case .upMirrored: transform = .init(a: -1, b: 0, c: 0, d: 1, tx: width, ty: 0)
+            case .down: transform = .init(a: -1, b: 0, c: 0, d: -1, tx: width, ty: height)
+            case .downMirrored: transform = .init(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: height)
+            case .leftMirrored: transform = .init(a: 0, b: -1, c: -1, d: 0, tx: height, ty: width)
+            case .right: transform = .init(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: width)
+            case .rightMirrored: transform = .init(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0)
+            case .left: transform = .init(a: 0, b: 1, c: -1, d: 0, tx: height, ty: 0)
+            }
+            display.concatenate(transform)
+            display.draw(raw, in: CGRect(x: 0, y: 0, width: width, height: height))
+            try Task.checkCancellation()
+            guard let upright = display.makeImage() else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native image display rendering failed")
+            }
+            let bytes = NSMutableData()
+            guard let destination = CGImageDestinationCreateWithData(bytes as CFMutableData,
+                    "public.png" as CFString, 1, nil) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native lossless image display encoder is unavailable")
+            }
+            CGImageDestinationAddImage(destination, upright,
+                [kCGImagePropertyOrientation as String: 1] as CFDictionary)
+            guard CGImageDestinationFinalize(destination) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native lossless image display encoding failed")
+            }
+            try Task.checkCancellation()
+            let data = bytes as Data
+            guard let checkSource = CGImageSourceCreateWithData(data as CFData, nil),
+                  CGImageSourceGetType(checkSource) as String? == "public.png",
+                  CGImageSourceGetCount(checkSource) == 1,
+                  CGImageSourceGetStatus(checkSource) == .statusComplete,
+                  let properties = CGImageSourceCopyPropertiesAtIndex(checkSource, 0, nil) as? [String: Any],
+                  ((properties[kCGImagePropertyOrientation as String] as? NSNumber)?.intValue ?? 1) == 1,
+                  let decoded = CGImageSourceCreateImageAtIndex(checkSource, 0, decode),
+                  decoded.width == image.displayPixelWidth, decoded.height == image.displayPixelHeight,
+                  decoded.bitsPerComponent == raw.bitsPerComponent,
+                  let decodedSpace = decoded.colorSpace, CFEqual(space, decodedSpace),
+                  (space.copyICCData() as Data?) == (decodedSpace.copyICCData() as Data?) else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native image display changed dimensions, depth, orientation or color profile")
+            }
+            // Validate the encoder's actual decoded pixels, including alpha, in
+            // the same original native profile/precision. Padding is not content.
+            let check = try context()
+            check.draw(decoded, in: CGRect(x: 0, y: 0,
+                width: image.displayPixelWidth, height: image.displayPixelHeight))
+            guard let expected = display.data, let actual = check.data else {
+                throw PinkhaDocumentExportError.unsupportedBlock("Native image display pixel validation is unavailable")
+            }
+            for y in 0..<image.displayPixelHeight {
+                try Task.checkCancellation()
+                let lhs = expected.advanced(by: y * display.bytesPerRow)
+                let rhs = actual.advanced(by: y * check.bytesPerRow)
+                if !hasAlpha && space.model == .rgb {
+                    // The fourth component is explicitly unused padding, not
+                    // original alpha. Compare every actual source component.
+                    for x in 0..<image.displayPixelWidth {
+                        let offset = x * channels * componentBytes
+                        guard UnsafeRawBufferPointer(start: lhs.advanced(by: offset),
+                            count: space.numberOfComponents * componentBytes).elementsEqual(
+                            UnsafeRawBufferPointer(start: rhs.advanced(by: offset),
+                                count: space.numberOfComponents * componentBytes)) else {
+                            throw PinkhaDocumentExportError.unsupportedBlock("Native lossless image display changed decoded colors")
+                        }
+                    }
+                } else {
+                    guard UnsafeRawBufferPointer(start: lhs, count: row.partialValue).elementsEqual(
+                        UnsafeRawBufferPointer(start: rhs, count: row.partialValue)) else {
+                        throw PinkhaDocumentExportError.unsupportedBlock("Native lossless image display changed decoded colors or alpha")
+                    }
+                }
+            }
+            return data
+            #else
+            throw PinkhaDocumentExportError.unsupportedBlock("Image display export requires the original Apple ImageIO renderer")
+            #endif
         }
 
         /// Each span contributes twice, independent of the number of text runs.
