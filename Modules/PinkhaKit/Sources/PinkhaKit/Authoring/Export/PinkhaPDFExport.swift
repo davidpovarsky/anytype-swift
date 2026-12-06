@@ -38,7 +38,7 @@ public enum PinkhaPDFExport {
     static func generatedData(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool)
         throws -> (data: Data, tables: PinkhaPDFLegacyStructure.TableWitness?,
                    outlines: PinkhaPDFLegacyStructure.OutlineWitness?, modernFigureCount: Int?) {
-        let snapshot = try snapshot.validated(supportsImages: true)
+        let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true)
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
@@ -77,6 +77,7 @@ public enum PinkhaPDFExport {
             let range: NSRange
             let styles: PinkhaAuthoringInlineStyle
             let link: URL?
+            let textColor: PinkhaAuthoringTextColor?
         }
         private struct Event {
             let offset: Int
@@ -91,6 +92,7 @@ public enum PinkhaPDFExport {
         private var activeBits: UInt = 0
         private var active: [Bool]
         private var linkHeap: [Int] = []
+        private var colorHeap: [Int] = []
 
         init(_ spans: [PinkhaAuthoringSpan]) {
             self.spans = spans
@@ -123,16 +125,19 @@ public enum PinkhaPDFExport {
                     bits &= bits - 1
                 }
                 if event.starts, span.link != nil { insertLink(event.span) }
+                if event.starts, span.textColor != nil { insertColor(event.span) }
                 eventIndex += 1
             }
             while let first = linkHeap.first, !active[first] { removeFirstLink() }
+            while let last = colorHeap.first, !active[last] { removeFirstColor() }
             // Snapshot validation guarantees nonempty, in-bounds ranges, so
             // after all events here the next event strictly advances.
             let end = eventIndex < events.count ? events[eventIndex].offset : length
             let range = NSRange(location: position, length: end - position)
             position = end
             return Run(range: range, styles: .init(rawValue: Int(bitPattern: activeBits)),
-                       link: linkHeap.first.flatMap { spans[$0].link })
+                       link: linkHeap.first.flatMap { spans[$0].link },
+                       textColor: colorHeap.first.flatMap { spans[$0].textColor })
         }
 
         private mutating func insertLink(_ index: Int) {
@@ -156,6 +161,33 @@ public enum PinkhaPDFExport {
                 if child + 1 < linkHeap.count, linkHeap[child + 1] < linkHeap[child] { child += 1 }
                 guard linkHeap[child] < linkHeap[parent] else { break }
                 linkHeap.swapAt(child, parent)
+                parent = child
+            }
+        }
+
+        // Native foreground precedence is the last original active color,
+        // independently of style and first-link precedence.
+        private mutating func insertColor(_ index: Int) {
+            colorHeap.append(index)
+            var child = colorHeap.count - 1
+            while child > 0 {
+                let parent = (child - 1) / 2
+                guard colorHeap[child] > colorHeap[parent] else { break }
+                colorHeap.swapAt(child, parent)
+                child = parent
+            }
+        }
+
+        private mutating func removeFirstColor() {
+            let last = colorHeap.removeLast()
+            guard !colorHeap.isEmpty else { return }
+            colorHeap[0] = last
+            var parent = 0
+            while parent * 2 + 1 < colorHeap.count {
+                var child = parent * 2 + 1
+                if child + 1 < colorHeap.count, colorHeap[child + 1] > colorHeap[child] { child += 1 }
+                guard colorHeap[child] > colorHeap[parent] else { break }
+                colorHeap.swapAt(child, parent)
                 parent = child
             }
         }
@@ -739,7 +771,7 @@ public enum PinkhaPDFExport {
                 } else if block.image != nil {
                     try appendImage(block, to: body, footnote: false)
                 } else {
-                    let (text, matching) = referencedText(block)
+                    let (text, matching) = try referencedText(block)
                     for reference in matching {
                         references.append(.init(offset: body.length + reference.offset, number: reference.number))
                     }
@@ -755,6 +787,11 @@ public enum PinkhaPDFExport {
                 // The note number navigates to its reference. It must not
                 // inherit an external URL from the first source word.
                 attributes[.link] = nil
+                if root.textColor != nil || root.inlineStyles.contains(where: { $0.textColor != nil }) {
+                    // This synthetic label keeps the original export default;
+                    // the following original note text retains its own color.
+                    attributes[colorKey] = CGColor(gray: 0, alpha: 1)
+                }
                 let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: attributes)
                 text.addAttributes([
                     destinationKey: "pinkha-footnote-\(entry.number)",
@@ -905,11 +942,12 @@ public enum PinkhaPDFExport {
         }
 
         func referencedText(_ block: PinkhaAuthoringBlock, relativeTo root: PinkhaAuthoringBlock? = nil)
-            -> (NSMutableAttributedString, [Reference]) {
+            throws -> (NSMutableAttributedString, [Reference]) {
             let text = attributed(block, footnote: false, relativeTo: root)
             let matching = referencesByBlock[block.id] ?? []
             // PDF prefixes remain layout only. Original semantic ranges never move.
             let prefix = listPrefix(block.style).utf16.count
+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }
             var result: [Reference] = []
             var shift = 0
             for entry in matching {
@@ -922,6 +960,18 @@ public enum PinkhaPDFExport {
                 attributes[fontKey] = font(size: 8)
                 attributes[.baselineOffset] = 5
                 attributes[.link] = nil
+                if hasTextColors {
+                    // The native reference samples the START of the final
+                    // source fragment; its insertion remains at the END.
+                    guard let fragment = entry.fragments.last,
+                          fragment.blockID.utf8.elementsEqual(block.id.utf8),
+                          fragment.range.location >= 0,
+                          fragment.range.location < block.text.text.utf16.count else {
+                        throw PinkhaDocumentExportError.unresolvedFootnotes
+                    }
+                    attributes[colorKey] = text.attribute(colorKey, at: prefix + fragment.range.location,
+                        effectiveRange: nil) ?? CGColor(gray: 0, alpha: 1)
+                }
                 attributes[destinationKey] = "pinkha-footnote-reference-\(entry.number)"
                 attributes[targetKey] = "pinkha-footnote-\(entry.number)"
                 text.insert(NSAttributedString(string: String(entry.number), attributes: attributes), at: position)
@@ -948,7 +998,7 @@ public enum PinkhaPDFExport {
                     if footnote {
                         cellText = attributed(cell, footnote: true, relativeTo: block)
                     } else {
-                        let (rendered, matching) = referencedText(cell, relativeTo: block)
+                        let (rendered, matching) = try referencedText(cell, relativeTo: block)
                         cellText = rendered
                         rowReferences.append(contentsOf: matching.map { (column, $0) })
                     }
@@ -1039,6 +1089,12 @@ public enum PinkhaPDFExport {
                     fonts[styles] = selectedFont
                 }
                 text.addAttribute(fontKey, value: selectedFont, range: target)
+                // The last active original color wins; style and link marks
+                // do not reset it. Source prefixes keep their default color.
+                if let color = run.textColor ?? block.textColor {
+                    text.addAttribute(colorKey, value: CGColor(srgbRed: CGFloat(color.red) / 255,
+                        green: CGFloat(color.green) / 255, blue: CGFloat(color.blue) / 255, alpha: 1), range: target)
+                }
                 if styles.contains(.underline) { text.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
                 if styles.contains(.strikethrough) { text.addAttribute(.strikethroughStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
                 // The first active original URL still masks all later ones,
