@@ -1,0 +1,130 @@
+--- 2d590c/run_original_sdk_import.py
++++ candidate/run_original_sdk_import.py
+@@ -5,7 +5,7 @@
+ a simulator, links an app, rebuilds the SDK, or accepts SpaceShareViewModel/ServicesDI/App behavior.
+ """
+ import argparse, datetime, fcntl, hashlib, json, os, pathlib, plistlib, re
+-import shutil, signal, stat, subprocess, sys, traceback
++import shutil, signal, socket, stat, subprocess, sys, traceback
+ 
+ P = pathlib.Path
+ GIB = 1024 ** 3
+@@ -13,6 +13,9 @@
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
++ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
++EXPECTED_HOST = "b9c3396a-d75c-4700-870e-9cb7387c97ae"
++HOME_POLICY_SHA = "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
+ WORK = P("/Users/m1/builds/pinkha-next-pending-share-255b921a")
+ DIST = P("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution")
+ DEV = "/Applications/Xcode_27.2.app/Contents/Developer"
+@@ -29,6 +32,11 @@
+ assert re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", args.attempt)
+ repo = P(__file__).resolve().parents[3]
+ assert repo == WORK / "source"
++assert sys.platform == "darwin" and socket.gethostname() == EXPECTED_HOST
++assert os.getuid() == 501 and os.geteuid() == 501
++home_policy = P("/Users/m1/AGENTS.md").read_bytes()
++assert hashlib.sha256(home_policy).hexdigest() == HOME_POLICY_SHA
++assert b"mac-process-admission-policy-20261202" in home_policy
+ phase = WORK / "evidence" / args.attempt
+ phase.mkdir(exist_ok=False)
+ env = dict(os.environ, DEVELOPER_DIR=DEV)
+@@ -117,19 +125,49 @@
+ 
+ def capacity(label):
+     live = []
++    terminal = []
+     for path in sorted((LEDGER / "leases").glob("*.json")):
+         if path == leasepath:
+             continue
+-        v = json.loads(path.read_text())
+-        if str(v.get("state", v.get("status", ""))).lower() not in ["running", "building", "reserved", "queued"]:
++        raw = path.read_bytes()
++        v = json.loads(raw)
++        assert isinstance(v, dict), "Unknown lease schema"
++        lifecycle_key = "state" if v.get("state") is not None else "status"
++        lifecycle_value = v.get(lifecycle_key)
++        state = lifecycle_value.strip().lower() if isinstance(lifecycle_value, str) else None
++        contradictory_active = (lifecycle_key == "state" and isinstance(v.get("status"), str)
++            and v["status"].strip().lower() in
++            ("running", "building", "reserved", "queued", "starting", "active", "closure_pending"))
++        identity = {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
++                    "lifecycle_key": lifecycle_key, "lifecycle_value": lifecycle_value}
++        # Installed canonical manager612cb6 writes state=finished. A missing or
++        # other state is never silently dropped, including status-only failed.
++        if state == "finished" and not v.get("closure_pending", False) and not contradictory_active:
++            terminal.append({**identity, "classification": "explicit_finished"})
+             continue
+-        disk = v.get("estimate_incremental_bytes")
+-        assert isinstance(disk, int) and disk >= 0
+-        memory = v.get("estimate_memory_bytes", v.get("estimate_incremental_memory_bytes"))
+-        assert memory is None or (isinstance(memory, int) and memory >= 0)
+-        assert not str(v.get("workspace", "")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"), "NO_DISPATCH: original SDK/App owner declared a live build"
+-        live.append({"path": str(path), "lease": v, "disk": disk, "memory": memory,
+-                     "missing_memory": "UNKNOWN, not zero" if memory is None else None})
++        disk_keys = ["estimate_incremental_bytes", "diskBudgetBytes", "incremental_bytes"]
++        memory_keys = ["estimate_memory_bytes", "estimate_incremental_memory_bytes",
++                       "memoryBudgetBytes", "memory_bytes", "ram_bytes",
++                       "estimatedMemoryBytes", "estimated_memory_bytes"]
++        disks = [v[k] for k in disk_keys if k in v and v[k] is not None]
++        memories = [v[k] for k in memory_keys if k in v and v[k] is not None]
++        assert all(isinstance(n, int) and not isinstance(n, bool) and n >= 0
++                   for n in disks + memories), "Invalid resource alias"
++        disk = max(disks) if disks else None
++        memory = max(memories) if memories else None
++        live.append({**identity, "lease": v, "disk": disk, "memory": memory,
++                     "disk_aliases_present": [k for k in disk_keys if k in v],
++                     "memory_aliases_present": [k for k in memory_keys if k in v],
++                     "missing_disk": "UNKNOWN, not zero" if disk is None else None,
++                     "missing_memory": "UNKNOWN, not zero" if memory is None else None,
++                     "matches_root_peer": v.get("agent_id") == ROOT_AGENT and
++                                          v.get("conversation_id") == CONVERSATION,
++                     "original_sdk_overlap": str(v.get("workspace", "")).startswith(
++                         "/Users/m1/builds/otz-integration-sdk-82e3b3e5/")})
++    matched_root_disk = sum(x["disk"] or 0 for x in live if x["matches_root_peer"])
++    matched_root_memory = sum(x["memory"] or 0 for x in live if x["matches_root_peer"])
++    root_disk_addition = max(0, 32*MIB-matched_root_disk)
++    root_memory_addition = max(0, 128*MIB-matched_root_memory)
+     pressure = run(["memory_pressure", "-Q"])
+     match = re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%", pressure)
+     assert match
+@@ -137,20 +175,26 @@
+     available = int(total * float(match.group(1)) / 100)
+     # Mac2 original App's announced ten-GiB future reservation stays protected.
+     # Its closed phases do not release ownership or invent an unreported RAM value.
+-    disk_required = (2 + 10 + 4) * GIB + 32 * MIB + sum(x["disk"] for x in live)
+-    memory_required = int(2.5 * GIB) + 2 * GIB + 128 * MIB + sum(x["memory"] for x in live if x["memory"] is not None)
++    disk_required = (2 + 10 + 4) * GIB + root_disk_addition + sum(x["disk"] or 0 for x in live)
++    memory_required = int(2.5 * GIB) + 2 * GIB + root_memory_addition + sum(x["memory"] or 0 for x in live)
+     observation = {
+         "at": now(), "free_disk": shutil.disk_usage("/System/Volumes/Data").free,
+         "memory_pressure": pressure, "available_memory_estimate": available,
+         "own_disk": 2 * GIB, "own_memory": int(2.5 * GIB),
+         "original_app_future_disk": 10 * GIB, "os_disk": 4 * GIB,
+         "dynamic_os_memory": 2 * GIB, "root_source_disk": 32 * MIB, "root_source_memory": 128 * MIB,
+-        "live_allocations": live, "required_disk": disk_required, "required_memory": memory_required,
++        "live_allocations": live, "terminal_lease_classification": terminal,
++        "root_peer_deduplication": {"agent_id": ROOT_AGENT, "conversation_id": CONVERSATION,
++                                   "matched_disk": matched_root_disk, "matched_memory": matched_root_memory,
++                                   "additional_disk": root_disk_addition, "additional_memory": root_memory_addition},
++        "required_disk": disk_required, "required_memory": memory_required,
+         "optional_unknown_memory": "Preserved as unknown; actual available memory plus all explicit positive pending estimates apply under canonical policy.",
+         "process_counts": "Diagnostic only; no numerical headcount/load/simulator gate",
+     }
+     r[label] = observation
+     save()
++    assert not any(x["original_sdk_overlap"] for x in live), "NO_DISPATCH: original SDK/App owner has a nonterminal or unresolved allocation"
++    assert all(x["disk"] is not None for x in live), "NO_DISPATCH: unresolved nonterminal disk forecast retained; no zero-growth assumption"
+     assert observation["free_disk"] > disk_required, "NO_DISPATCH: actual original import phase disk does not fit"
+     assert available > memory_required, "NO_DISPATCH: actual original import phase memory does not fit"
+ 
+@@ -229,6 +273,7 @@
+                                             "exception": repr(error), "errno": error.errno}
+             continue
+         assert "mac-process-admission-policy-20261202" in policy
++        if required: assert sha(path) == HOME_POLICY_SHA
+         r["policy_inputs"][str(path)] = {"present": True, "required": required, "sha256": sha(path)}
+     assert sha(DIST / "QUALIFICATION.json") == QUALIFICATION_SHA
+     r["toolchain"] = run([DEV + "/usr/bin/xcodebuild", "-version"])
