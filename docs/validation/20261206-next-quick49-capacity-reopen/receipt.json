@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T06:14:23.869596+00:00",
+  "before": "8a2e8d1c4403bac5b589b380b1e3ce9782763249",
+  "scope": "Strengthen existing original QuickCaptureDraft helper49 runner admission; no product/test/SDK changes and no execution claim.",
+  "actual_readonly_evidence": {
+    "at": "2026-12-06T06:12:15.634830+00:00",
+    "mac2_free_at_061032": 19635740672,
+    "process_uid": 1578,
+    "uid_limit": 2666,
+    "process_global": 1765,
+    "global_limit": 4000,
+    "observed_native_compilers_or_tests": 0,
+    "foreign_CoreSimulator_services_retained": true,
+    "memory_free_percentage": 51
+  },
+  "original_sdk_qualification": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+  "original_sdk_model_closure": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507, 13 original frameworks",
+  "reserved_original_app_disk": 10737418240,
+  "shared_os_disk": 4294967296,
+  "own_build_disk": 2147483648,
+  "own_build_memory": 2684354560,
+  "own_process_headroom": 220,
+  "changes": [
+    "Retain every running/queued/reserved/building allocation irrespective of PID reuse or liveness; require its exact estimate and block unreadable records.",
+    "Use ps comm instead of command for count-only admission, avoiding argument capture; actual thresholds and all original identity/cache/SDK checks retained."
+  ],
+  "native_tests_run": 0,
+  "whole_app_or_current_full_sdk_acceptance": false,
+  "prior_capacity_failures_retained": true,
+  "script_sha256": "01f99c513b502dbb50940fbedf946086d7244130f09fb277305698b1e5953fde"
+}
