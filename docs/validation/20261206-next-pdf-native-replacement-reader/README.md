@@ -20,3 +20,8 @@ The original installed PDFKit reads document/page/attributed strings, whole logi
 The controller retains the installed header/API contracts, a finite 120-second compile / 60-second read, a 512 MiB own disk and 512 MiB sampled owned-process resident ceiling, and live owner/lease/memory/disk checks. Host policy 5732 makes PID counts observations only. Source/helper/fixture hashes, owned process groups and all original bytes are checked before and after. The new tiny reader has its own source/cache; it does not rerun the unrelated four-PDF pointed-word inspector.
 
 The existing original writer, dictionary-only ClassicPDF helper, strict test methods and native drawing/source contracts remain unchanged. Native status at publication: **NOT_RUN**. Any later feasibility or semantic metadata implementation needs a separate explicit source scope and actual results.
+
+
+## Actual retained-input observation
+
+Source `c446d9457f32a0fc211ec989552b75251ea5cd6c` compiled/read successfully at 11:58:58 UTC on 6 December 2026. Both original PDFs return U+00E9 instead of source U+0065 U+0301, in document/page/attributed/full-selection strings. Exact source copying is false; before/after equality is true. This is a negative exact-copy observation, not product acceptance. See [HANDOFF.md](HANDOFF.md) and [native-result.json](native-result.json) for immutable raw inputs, scalar arrays, source binding and closure.
