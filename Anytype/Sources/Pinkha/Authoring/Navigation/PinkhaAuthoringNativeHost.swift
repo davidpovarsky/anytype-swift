@@ -47,6 +47,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private var pendingAssociation: PinkhaNativeDocumentAssociation.Request?
     private var pendingBacklinks: PinkhaNativeBacklinks.Request?
     private var pendingLinkedDocument: PinkhaNativeLinkedDocument.Request?
+    private var pendingAttachmentPreview: PinkhaNativeAttachmentPreview.Request?
     private var mountedFootnoteFeed: PinkhaNativeFootnoteDisplayFeed?
     private var footnoteInitializationError: Error?
 
@@ -128,18 +129,25 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
             pendingAssociation = nil
             pendingBacklinks = nil
             pendingLinkedDocument = nil
+            pendingAttachmentPreview = nil
             presentToolsIfCurrent()
+        } else if let request = pendingAttachmentPreview {
+            pendingAttachmentPreview = nil
+            openAttachmentPreviewIfCurrent(request)
         } else if let request = pendingLinkedDocument {
             pendingLinkedDocument = nil
+            pendingAttachmentPreview = nil
             openLinkedDocumentIfCurrent(request)
         } else if let request = pendingBacklinks {
             pendingBacklinks = nil
             pendingLinkedDocument = nil
+            pendingAttachmentPreview = nil
             openBacklinksIfCurrent(request)
         } else if let request = pendingAssociation {
             pendingAssociation = nil
             pendingBacklinks = nil
             pendingLinkedDocument = nil
+            pendingAttachmentPreview = nil
             openAssociationIfCurrent(request)
         } else if let request = pendingNavigation {
             pendingNavigation = nil
@@ -154,6 +162,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil
         pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         if overlayPresented {
             toolsAfterOverlayDismissal = true
             hideSidebar()
@@ -169,6 +178,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil
         pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
     }
 
     func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {
@@ -178,6 +188,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil
         pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         if overlayPresented {
             pendingAssociation = request
             hideSidebar()
@@ -202,6 +213,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
         pendingAssociation = nil; pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         if overlayPresented {
             pendingBacklinks = request
             hideSidebar()
@@ -226,6 +238,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
         pendingAssociation = nil; pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         if overlayPresented {
             pendingLinkedDocument = request
             hideSidebar()
@@ -235,6 +248,30 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     }
 
     private func openLinkedDocumentIfCurrent(_ request: PinkhaNativeLinkedDocument.Request) {
+        guard scopeIsCurrent(), !inspectorPresented, let editor else { return }
+        do { try request.open(from: editor) }
+        catch {
+            guard scopeIsCurrent() else { return }
+            mountedSidebar?.reportNavigationFailure(error)
+            if !inspectorPresented, editor.presentedViewController == nil { showSidebar() }
+        }
+    }
+
+    func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {
+        guard scopeIsCurrent(), !inspectorPresented else { return }
+        navigationTask?.cancel(); navigationEpoch &+= 1
+        pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        pendingAssociation = nil; pendingBacklinks = nil
+        pendingLinkedDocument = nil; pendingAttachmentPreview = nil
+        if overlayPresented {
+            pendingAttachmentPreview = request
+            hideSidebar()
+        } else {
+            openAttachmentPreviewIfCurrent(request)
+        }
+    }
+
+    private func openAttachmentPreviewIfCurrent(_ request: PinkhaNativeAttachmentPreview.Request) {
         guard scopeIsCurrent(), !inspectorPresented, let editor else { return }
         do { try request.open(from: editor) }
         catch {
@@ -375,6 +412,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil
         pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         do {
             let request = NavigationRequest(blockID: blockID, expanded: expanded, epoch: navigationEpoch,
                 context: try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly))
@@ -444,6 +482,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil
         pendingBacklinks = nil
         pendingLinkedDocument = nil
+        pendingAttachmentPreview = nil
         mountedFootnoteFeed?.invalidate(); mountedFootnoteFeed = nil
         if let editor {
             for cell in editor.collectionView.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: nil) }
@@ -490,7 +529,8 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
                         openTools: { model.openTools() }, close: { model.hideSidebar() },
                         openAssociation: { model.openDocumentAssociation($0) },
                         openBacklinks: { model.openBacklinks($0) },
-                        openLinkedDocument: { model.openLinkedDocument($0) }) {
+                        openLinkedDocument: { model.openLinkedDocument($0) },
+                        openAttachmentPreview: { model.openAttachmentPreview($0) }) {
                         HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: editor.viewModel.document.spaceId),
                             context: .navigation)
                             .pageNavigation(navigation)
