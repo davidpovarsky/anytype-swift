@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-qualified-download-tasks-integration-v1",
+  "root_before": "eb3a762d2702d66e88fda83eabb392acbc065084",
+  "root_union_before_receipt": "bb2a3ea4739ac60a1146d065dbe97b96ed92e9ff",
+  "merges": {
+    "download": "a4f002add02f54014a8014b462761fb051f66096",
+    "download_input_count": 75,
+    "tasks": "bb2a3ea4739ac60a1146d065dbe97b96ed92e9ff",
+    "tasks_input_count": 255
+  },
+  "root_packet_verification_sha256": "e3002b6670f1e2a2b0acb79cfe63ecb9af99c7eadb4dc9f54acd35f7952efdd9",
+  "download": {
+    "actual_source": "8f9a811a5653451764127264bb3cc04f18981933",
+    "product": "1071919db566c427def199a1fc0d7d5881b7ce94",
+    "handoff_leaf": "56d44d671d493124f49e1cb361f67252e864e172",
+    "baseline": {
+      "passed": 1,
+      "failed": 2,
+      "exit": 65
+    },
+    "candidate": {
+      "passed": 8,
+      "failed": 0,
+      "exit": 0
+    },
+    "source_inputs_exact_on_union": 75,
+    "original_three_cases_identical": {
+      "testExistingSyntheticTemporaryFileIsNotReplacedByDownload": "5b12152070b347b91dd097d34f0549af12f083778178069f59aa51555b91f06a",
+      "testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents": "3298c697efcb51554c0b973cc1ba04fb5b40d58efacfd6c60592ee2259ccf084",
+      "testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes": "eb55b44a9233bce61826175263befc2c0ad2ce8277f64d108c08632ae20bc7b2"
+    },
+    "scope": "Original UIKit/URLSession/fullAnytypeCore+Loc component. App/document-picker/iPhone/iPad NOT_RUN; earlier compile/no-dispatch and erroneous external receipt retained."
+  },
+  "tasks": {
+    "actual_source": "fa34e0fab3009abe618f4c2bd0b0b92d044165f4",
+    "handoff_leaf": "64a6cbf98c27499277c3589cd9d8ee62989e94ef",
+    "native": {
+      "passed": 6,
+      "failed": 0,
+      "exit": 0
+    },
+    "actual_case_lines": [
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testAlreadySatisfiedCaptureCannotReverseANewerNativeState]' passed (0.001 seconds).",
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testCanonicalEquivalentScopeIdentityAndTextRemainByteDistinct]' passed (0.001 seconds).",
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testCompleteAndReopenKeepTheExplicitCapturedValue]' passed (0.000 seconds).",
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testEmptyTaskTextIsValidButEmptyNativeIdentityIsRejected]' passed (0.000 seconds).",
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testNewerDesiredStateDoesNotInvertOrDispatchAgain]' passed (0.000 seconds).",
+      "Test Case '-[PinkhaKitTests.PinkhaTaskCompletionIntentTests testScopeBlockAndContentMustMatchBeforeAlreadyDesiredNoOp]' passed (0.000 seconds)."
+    ],
+    "actual_log_sha256": "9cb1d1a2b3f198cfb807511beae2c15e4733c4245382cff781a82ba4a35b0b8c",
+    "source_inputs_exact_on_union": 255,
+    "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "dependency_files": 417,
+    "controller_exit": 1,
+    "postflight_error": "AttributeError PosixPath.pid; original receipt remains unchanged",
+    "independent_closure_sha256": "ce6946456669396aa483b1ef59dc68e80db9bac44fb32669557ae2bd868668d8",
+    "scope": "Full original PinkhaKit native component; six App tests/source grammar and target membership only. Actual App/device/editor integration NOT_RUN."
+  },
+  "preserved_untracked": {
+    "Modules/AnytypeCore/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd"
+  },
+  "new_native_runs": 0,
+  "exact_whole_union_runtime": "NOT_RUN",
+  "integration_time": "2026-12-06T04:28:11.926847+00:00",
+  "source_review": "Root reviewed actual original product/adapter deltas; original publisher/router/handler ownership and side effects preserved."
+}
