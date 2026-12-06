@@ -246,12 +246,14 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         let tailTypesetter = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(tail, nil))
         let nextTypesetter = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(following, nil))
         let tailSize = CTFramesetterSuggestFrameSizeWithConstraints(CTFramesetterCreateWithTypesetter(tailTypesetter),
-            CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: .greatestFiniteMagnitude), nil)
+            CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: CGFloat.greatestFiniteMagnitude), nil)
         let nextSize = CTFramesetterSuggestFrameSizeWithConstraints(CTFramesetterCreateWithTypesetter(nextTypesetter),
-            CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: .greatestFiniteMagnitude), nil)
+            CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: CGFloat.greatestFiniteMagnitude), nil)
         // The independent whole oracle puts its first baseline at9 and last
         // at1471.5 in continuous600-point page coordinates: advance1462.5.
-        let expected = ceil(1462.5 + tailSize.height + 5) + ceil(nextSize.height + 5)
+        let expectedOriginalHeight: CGFloat = ceil(CGFloat(1462.5) + tailSize.height + 5)
+        let expectedFollowingHeight: CGFloat = ceil(nextSize.height + 5)
+        let expected = expectedOriginalHeight + expectedFollowingHeight
         XCTAssertEqual(trace.measuredHeight, expected)
         XCTAssertEqual(Data(combined.string.utf8), Data((originalLongNote + "\n" + following.string).utf8))
         let record: [String: Any] = [
