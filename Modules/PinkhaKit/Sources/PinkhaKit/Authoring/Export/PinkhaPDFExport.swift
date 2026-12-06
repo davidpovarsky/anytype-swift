@@ -624,7 +624,8 @@ public enum PinkhaPDFExport {
         var dictionary: [CFString: Any] {
             var result: [CFString: Any] = [
                 kCGPDFOutlineTitle: title,
-                kCGPDFOutlineDestination: URL(string: "#" + name)! as CFURL
+                kCGPDFOutlineDestination: pageNumber,
+                kCGPDFOutlineDestinationRect: bounds.dictionaryRepresentation
             ]
             if !children.isEmpty { result[kCGPDFOutlineChildren] = children.map(\.dictionary) }
             return result
