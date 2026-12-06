@@ -22,6 +22,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var reviewingCollectedSource: PinkhaCollectedSource?
     @State private var showsComparison = false
     @State private var showsCitationReview = false
+    @State private var documentReferenceComparison: PinkhaDocumentReferenceComparisonSession?
     @State private var showsSharedDocuments = false
     @State private var showsTopicDocuments = false
     @State private var relatedRetryTask: Task<Void, Never>?
@@ -36,6 +37,8 @@ struct PinkhaResearchWorkspaceView: View {
         let studySession = questionStudy
         let studyDismissalID = studySession?.state.reviewID
         let studyEditor = questionStudyEditor
+        let documentComparisonSession = documentReferenceComparison
+        let documentComparisonDismissalID = documentComparisonSession?.id
         NavigationStack {
             VStack(spacing: 0) {
                 Picker(tr("תצוגה", "View"), selection: $tab) {
@@ -100,6 +103,12 @@ struct PinkhaResearchWorkspaceView: View {
                         showsComparison = true
                     }
                     .disabled(model.sources.count < 2)
+                    Button(tr("השוואת מקורות המסמך", "Compare document references"),
+                           systemImage: "arrow.left.arrow.right.square") {
+                        startDocumentReferenceComparison()
+                    }
+                    .disabled(model.isLoading || model.isSaving)
+                    .accessibilityIdentifier("pinkha-research-document-comparison")
                     Button(tr("מראי מקום במסמך", "Document references"), systemImage: "quote.opening") {
                         showsCitationReview = true
                     }
@@ -155,6 +164,20 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
             }
+            .sheet(item: Binding(
+                get: { documentReferenceComparison?.presentation },
+                set: { value in
+                    if case nil = value, let documentComparisonDismissalID,
+                       documentReferenceComparison === documentComparisonSession {
+                        documentComparisonSession?.hide(documentComparisonDismissalID)
+                    }
+                }), onDismiss: {
+                    guard let documentComparisonDismissalID, let documentComparisonSession,
+                          documentReferenceComparison === documentComparisonSession else { return }
+                    documentComparisonSession.didDismiss(documentComparisonDismissalID)
+                }) { session in
+                    PinkhaDocumentReferenceComparisonView(session: session)
+                }
             .sheet(isPresented: $showsCitationReview) {
                 PinkhaResearchCitationReviewView(model: model)
             }
@@ -187,6 +210,7 @@ struct PinkhaResearchWorkspaceView: View {
                 model.sourceDropAccessDidChange()
                 if let sender = $0.object as? TorahInspectorRepository, sender === model.inspectorRepository {
                     questionStudy?.retire()
+                    documentReferenceComparison?.retire()
                 }
             }
             .onDisappear {
@@ -198,17 +222,32 @@ struct PinkhaResearchWorkspaceView: View {
                 model.cancelQuestionTopicLoad()
                 model.cancelPendingSourceDrop()
                 questionStudy?.retire()
+                documentReferenceComparison?.retire()
             }
             .accessibilityIdentifier("pinkha-research-workspace")
         }
     }
 
 
+    private func startDocumentReferenceComparison() {
+        guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,
+              reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,
+              reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,
+              !showsSharedDocuments, !showsTopicDocuments, model.pendingSourceCapture == nil,
+              questionStudy == nil || questionStudy?.isClosed == true,
+              documentReferenceComparison?.presentation == nil else { return }
+        do {
+            _ = try model.citationReviewScope()
+            documentReferenceComparison?.retire()
+            documentReferenceComparison = PinkhaDocumentReferenceComparisonSession(model: model)
+        } catch { model.error = error }
+    }
+
     private func startQuestionStudy(at questionID: UUID? = nil) {
         guard !showsQuestionEditor, questionStudyEditor == nil, reviewingQuestion == nil,
               !showsSourcePicker, groupingSource == nil, sourceForQuestions == nil,
               reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments,
-              model.pendingSourceCapture == nil,
+              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
               questionStudy == nil || questionStudy?.isClosed == true else { return }
         do {
             let state = try model.makeQuestionStudy(startingAt: questionID)
@@ -225,7 +264,8 @@ struct PinkhaResearchWorkspaceView: View {
             guard questionStudy === session, !showsQuestionEditor, questionStudyEditor == nil,
                   reviewingQuestion == nil, !showsSourcePicker, groupingSource == nil,
                   sourceForQuestions == nil, reviewingCollectedSource == nil,
-                  !showsComparison, !showsSharedDocuments, model.pendingSourceCapture == nil else { return false }
+                  !showsComparison, !showsSharedDocuments, model.pendingSourceCapture == nil,
+                  documentReferenceComparison?.presentation == nil else { return false }
             editingQuestion = editor.input.question
             questionStudyEditor = editor
             showsQuestionEditor = true
