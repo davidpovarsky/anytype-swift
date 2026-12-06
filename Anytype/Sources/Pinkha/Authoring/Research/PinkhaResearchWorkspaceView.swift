@@ -28,6 +28,7 @@ struct PinkhaResearchWorkspaceView: View {
 
     var body: some View {
         @Bindable var model = model
+        let sourceDropDismissalID = model.sourceDropPresentationID
         NavigationStack {
             VStack(spacing: 0) {
                 Picker(tr("תצוגה", "View"), selection: $tab) {
@@ -45,6 +46,7 @@ struct PinkhaResearchWorkspaceView: View {
                         HStack(spacing: 0) {
                             List {
                                 loadStatus
+                                droppedSourcesSection
                                 sourcesSection
                             }
                             .listStyle(.insetGrouped)
@@ -65,7 +67,10 @@ struct PinkhaResearchWorkspaceView: View {
                     } else {
                         List {
                             loadStatus
-                            if tab == 0 || tab == 1 { sourcesSection }
+                            if tab == 0 || tab == 1 {
+                                droppedSourcesSection
+                                sourcesSection
+                            }
                             if tab == 0 || tab == 2 { questionsSection }
                             if tab == 0 { relatedSection }
                         }
@@ -76,13 +81,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
                 .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
-                    guard let generation = model.prepareSourceDrop() else { return false }
-                    TorahSourceTransfer.decode(providers) { [weak model] transfer in
-                        Task { @MainActor [weak model] in
-                            model?.receiveSourceDrop(transfer, generation: generation)
-                        }
-                    }
-                    return true
+                    model.receiveSourceDrop(providers)
                 }
             }
             .background(Color.Background.primary)
@@ -139,8 +138,10 @@ struct PinkhaResearchWorkspaceView: View {
                                           openSource: model.openSource, canInsert: { model.canEdit() && !model.isSaving },
                                           insertExcerpt: { try await model.insertComparisonExcerpt($0) })
             }
-            .sheet(item: $model.pendingTransfer) { transfer in
-                PinkhaResearchSourceCaptureView(transfer: transfer, model: model)
+            .sheet(item: $model.pendingSourceCapture, onDismiss: {
+                model.sourceDropCaptureDidDismiss(sourceDropDismissalID)
+            }) { review in
+                PinkhaResearchSourceCaptureView(transfer: review.transfer, model: model, dropReview: review)
             }
             .task { await model.reload() }
             .task(id: model.relatedSelectionIdentity) { await model.reloadRelated() }
@@ -148,6 +149,7 @@ struct PinkhaResearchWorkspaceView: View {
             .onReceive(NotificationCenter.default.publisher(for: .torahInspectorRelatedDocumentsAccessDidChange)) {
                 model.relatedAccessDidChange($0)
                 model.questionTopicsAccessDidChange($0)
+                model.sourceDropAccessDidChange()
             }
             .onDisappear {
                 relatedRetryTask?.cancel()
@@ -178,6 +180,87 @@ struct PinkhaResearchWorkspaceView: View {
     private func refreshBoard() async {
         await model.reload()
         await model.reloadRelated(force: true)
+    }
+
+    @ViewBuilder
+    private var droppedSourcesSection: some View {
+        if let batch = model.activeSourceDrop {
+            Section {
+                AnytypeText(tr("\(batch.savedCount) מתוך \(batch.entries.count) מקורות קיבלו אישור שמירה",
+                               "\(batch.savedCount) of \(batch.entries.count) sources have confirmed saves"),
+                            style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                ForEach(batch.entries) { entry in
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let transfer = entry.transfer {
+                            AnytypeText(he ? transfer.hebrewRef ?? transfer.canonicalRef : transfer.canonicalRef,
+                                        style: .bodyRegular)
+                            AnytypeText([transfer.providerID, transfer.versionTitle].compactMap { $0 }.joined(separator: " · "),
+                                        style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                        } else {
+                            AnytypeText(tr("מקור \(entry.position + 1)", "Source \(entry.position + 1)"),
+                                        style: .bodyRegular)
+                        }
+                        AnytypeText(dropPhaseText(entry.phase), style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                        if let failure = entry.failure {
+                            AnytypeText(failure, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                        }
+                        if entry.phase == .loading { ProgressView() }
+                        HStack {
+                            if entry.canReview {
+                                Button(tr("סקירה ואיסוף", "Review and collect")) { model.reviewDroppedSource(entry.id) }
+                                    .disabled(!model.canEdit() || model.isSaving || batch.presentationID != nil)
+                                    .accessibilityIdentifier("pinkha-drop-review-\(entry.id.uuidString)")
+                            }
+                            if entry.canRetryLoading {
+                                Button(tr("טעינה מחדש", "Retry loading")) { model.retrySourceDropLoad(entry.id) }
+                                    .disabled(!model.canEdit() || model.isSaving)
+                            }
+                            if entry.canSkip {
+                                Button(tr("דילוג", "Skip")) { model.skipDroppedSource(entry.id) }
+                                    .disabled(model.isSaving || batch.presentationID != nil)
+                            }
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                }
+                if batch.hasPendingLoads {
+                    Button(tr("עצירת הטעינה", "Stop loading")) { model.cancelPendingSourceDrop() }
+                }
+                Button(tr("ניקוי רשימת הגרירה", "Clear this drop")) { model.clearSourceDrop() }
+                    .disabled(!model.canClearSourceDrop)
+                    .accessibilityIdentifier("pinkha-drop-clear")
+            } header: {
+                Text(tr("מקורות שנגררו", "Dropped sources"))
+            } footer: {
+                Text(tr("כל מקור נאסף רק באישור נפרד. ניקוי הרשימה משאיר את המקורות שכבר נאספו בסל.",
+                        "Review and confirm each source separately. Clearing this list keeps sources already collected in the basket."))
+            }
+            .accessibilityIdentifier("pinkha-source-drop-review")
+        } else if model.hasSourceDrop {
+            Section {
+                AnytypeText(tr("הסקירה אינה זמינה בהקשר הנוכחי.", "This review is unavailable in the current context."),
+                            style: .bodyRegular)
+                Button(tr("ניקוי רשימת הגרירה", "Clear this drop")) { model.clearSourceDrop() }
+                    .disabled(!model.canClearSourceDrop)
+            }
+        }
+    }
+
+    private func dropPhaseText(_ phase: PinkhaResearchSourceDrop.Phase) -> String {
+        switch phase {
+        case .waiting: return tr("ממתין לטעינה", "Waiting to load")
+        case .loading: return tr("טוען את המקור שנגרר", "Loading the dropped source")
+        case .ready: return tr("מוכן לסקירה", "Ready for review")
+        case .reviewing: return tr("בסקירה", "Under review")
+        case .saving: return tr("ממתין לאישור השמירה", "Waiting for save acknowledgement")
+        case .saved: return tr("השמירה אושרה", "Save confirmed")
+        case .failed: return tr("טעינת המקור נכשלה", "Source loading failed")
+        case .paused: return tr("הטעינה נעצרה; אפשר לנסות שוב", "Loading stopped; retry is available")
+        case .skipped: return tr("דולג לפי בחירתך", "Skipped")
+        case .unconfirmed: return tr("אין אישור שמירה; אפשר לסקור שוב", "No save acknowledgement; review again if needed")
+        }
     }
 
     private var sourcesSection: some View {
