@@ -12,13 +12,24 @@ extension NSItemProvider {
                 if let error = error {
                     continuation.resume(throwing: error)
                 } else if let url = url {
-                    let destination = directory.appendingPathComponent(url.lastPathComponent, isDirectory: false)
+                    let fileManager = FileManager.default
+                    let importDirectory = directory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+                    var createdImportDirectory = false
                     do {
-                        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
-                        try? FileManager.default.removeItem(at: destination)
-                        try FileManager.default.copyItem(at: url, to: destination)
+                        try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+                        // A new directory owns this import without replacing an
+                        // earlier provider's same-name unpublished attachment.
+                        try fileManager.createDirectory(at: importDirectory, withIntermediateDirectories: false)
+                        createdImportDirectory = true
+                        let destination = importDirectory.appendingPathComponent(url.lastPathComponent, isDirectory: false)
+                        // Foundation removes its temporary URL when this callback
+                        // returns, so complete the original copy inside it.
+                        try fileManager.copyItem(at: url, to: destination)
                         continuation.resume(returning: destination)
                     } catch {
+                        if createdImportDirectory {
+                            try? fileManager.removeItem(at: importDirectory)
+                        }
                         continuation.resume(throwing: error)
                     }
                 } else {
