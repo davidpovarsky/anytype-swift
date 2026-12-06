@@ -175,7 +175,7 @@ try:
   assert all(isinstance(v,int) and not isinstance(v,bool) and v>=0 for v in values),values
   return max(values)
  diskKeys=['estimate_incremental_bytes','diskBudgetBytes','incremental_bytes']
- memoryKeys=['estimate_incremental_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes']
+ memoryKeys=['estimate_incremental_memory_bytes','estimate_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes','memoryBudgetBytes']
  processKeys=['estimate_incremental_processes','estimatedProcesses','estimated_processes']
  declared=sum(amount(x['record'],diskKeys) for x in leases)
  foreignMemory=sum(amount(x['record'],memoryKeys) for x in leases)
