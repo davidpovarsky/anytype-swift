@@ -21,7 +21,10 @@ public enum PinkhaPDFExport {
     static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
         let generated = try generatedData(for: snapshot, legacyTags: legacyTags)
         let data: Data
-        if let witness = generated.tables {
+        if let outlines = generated.outlines {
+            data = try PinkhaPDFLegacyStructure.complete(generated.data, outlines: outlines,
+                tables: generated.tables, modernFigureCount: generated.modernFigureCount)
+        } else if let witness = generated.tables {
             data = try PinkhaPDFLegacyStructure.complete(generated.data, tables: witness)
         } else {
             data = try PinkhaPDFLegacyStructure.complete(generated.data)
@@ -33,13 +36,14 @@ public enum PinkhaPDFExport {
     /// The original writer and its ephemeral legacy proof remain one operation.
     /// Internal access lets native acceptance retain the untouched generated file.
     static func generatedData(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool)
-        throws -> (data: Data, tables: PinkhaPDFLegacyStructure.TableWitness?) {
+        throws -> (data: Data, tables: PinkhaPDFLegacyStructure.TableWitness?,
+                   outlines: PinkhaPDFLegacyStructure.OutlineWitness?, modernFigureCount: Int?) {
         let snapshot = try snapshot.validated(supportsImages: true)
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
         let raw = try writer.render()
-        return (raw, writer.legacyTableCapture?.sealed(for: raw))
+        return (raw, writer.legacyTableCapture?.sealed(for: raw), writer.outlineWitness(for: raw), writer.modernFigureCount)
     }
 
     /// Read the actual generated PDF with the public platform parser. Some
@@ -605,29 +609,99 @@ public enum PinkhaPDFExport {
         }
     }
 
+    /// Native outline entries use the same first shaped line as the body.
+    /// These identities are export-only; no source block or stored anchor changes.
+    private final class OutlineNode {
+        let source: PinkhaPDFLegacyStructure.OutlineWitness.Source
+        let pageNumber: Int
+        let ordinal: Int
+        let actual: String
+        let bounds: CGRect
+        var children: [OutlineNode] = []
+        var level: Int { source.level }
+
+        init(source: PinkhaPDFLegacyStructure.OutlineWitness.Source, pageNumber: Int,
+             ordinal: Int, actual: String, bounds: CGRect) {
+            self.source = source; self.pageNumber = pageNumber
+            self.ordinal = ordinal; self.actual = actual; self.bounds = bounds
+        }
+
+        var dictionary: [CFString: Any] {
+            var result: [CFString: Any] = [
+                kCGPDFOutlineTitle: source.title,
+                kCGPDFOutlineDestination: pageNumber,
+                kCGPDFOutlineDestinationRect: bounds.dictionaryRepresentation
+            ]
+            if !children.isEmpty { result[kCGPDFOutlineChildren] = children.map(\.dictionary) }
+            return result
+        }
+    }
+
     private struct Writer {
         let snapshot: PinkhaDocumentExportSnapshot
         let projection: PinkhaFootnoteProjection
         let legacyTags: Bool
         let referencesByBlock: [String: [PinkhaFootnoteProjection.Entry]]
+        let outlineIndicesByBlock: [String: Int]
         let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
         let content = CGRect(x: 54, y: 60, width: 487.28, height: 721.89)
         var references: [Reference] = []
         var notes: [Int: NSAttributedString] = [:]
         var destinations = Set<String>()
         var legacyTableCapture: PinkhaPDFLegacyStructure.TableCapture?
+        var outlinePageNumber = 0
+        var emittedOutlineNames = Set<String>()
+        var outlineNodes: [OutlineNode] = []
+        var outlineSources: [PinkhaPDFLegacyStructure.OutlineWitness.Source] = []
+        var outlineSourcesByName: [String: PinkhaPDFLegacyStructure.OutlineWitness.Source] = [:]
+        var outlineLineOrdinal = 0
+        var modernFigureCount: Int?
 
         init(snapshot: PinkhaDocumentExportSnapshot, projection: PinkhaFootnoteProjection,
              legacyTags: Bool) {
             self.snapshot = snapshot
             self.projection = projection
             self.legacyTags = legacyTags
+            outlineIndicesByBlock = Dictionary(uniqueKeysWithValues: snapshot.blocks.enumerated().map {
+                ($0.element.id, $0.offset)
+            })
             // Group once, preserving the original projection order within each
             // block. The same stable offset sort retains equal-position markers.
             referencesByBlock = Dictionary(grouping: projection.entries, by: \.referenceBlockID)
                 .mapValues { entries in
                     entries.sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
                 }
+        }
+
+
+        func outlineSource(_ block: PinkhaAuthoringBlock, generatedTitle: Bool = false)
+            -> PinkhaPDFLegacyStructure.OutlineWitness.Source? {
+            let level: Int
+            switch block.style {
+            case .title: level = 0
+            case .heading(let value): level = value
+            default: return nil
+            }
+            guard block.table == nil, block.image == nil,
+                  !block.text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+            if generatedTitle {
+                return .init(name: "pinkha-outline-document-title", sourceID: nil, sourceIndex: nil,
+                             title: block.text.text, level: level)
+            }
+            guard let index = outlineIndicesByBlock[block.id] else { return nil }
+            return .init(name: "pinkha-outline-block-\(index)", sourceID: block.id, sourceIndex: index,
+                         title: block.text.text, level: level)
+        }
+
+        func outlineWitness(for raw: Data) -> PinkhaPDFLegacyStructure.OutlineWitness? {
+            guard !outlineNodes.isEmpty else { return nil }
+            let lines = outlineNodes.map {
+                PinkhaPDFLegacyStructure.OutlineWitness.Line(source: $0.source, page: $0.pageNumber,
+                    ordinal: $0.ordinal, actual: $0.actual, bounds: $0.bounds,
+                    point: CGPoint(x: $0.bounds.minX, y: $0.bounds.maxY))
+            }
+            return PinkhaPDFLegacyStructure.OutlineWitness(sources: outlineSources, lines: lines,
+                rawDigest: Data()).sealed(for: raw)
         }
 
         mutating func render() throws -> Data {
@@ -637,7 +711,21 @@ public enum PinkhaPDFExport {
             let blocks = snapshot.blocks.filter { !projection.bodyBlockIDs.contains($0.id) && !cellIDs.contains($0.id) }
             if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
                 let title = try PinkhaAuthoringBlock(id: "export-title", text: PinkhaSemanticText(text: snapshot.title), style: .title)
-                body.append(attributed(title, footnote: false))
+                if let source = outlineSource(title, generatedTitle: true) { outlineSources.append(source) }
+                body.append(attributed(title, footnote: false, generatedTitle: true))
+            }
+            for block in blocks {
+                if let table = block.table {
+                    for id in table.rows.flatMap(\.cellBlockIDs).compactMap({ $0 }) {
+                        guard let cell = byID[id] else { throw PinkhaDocumentExportError.exportFailed }
+                        if let source = outlineSource(cell) { outlineSources.append(source) }
+                    }
+                } else if let source = outlineSource(block) { outlineSources.append(source) }
+            }
+            for source in outlineSources {
+                guard outlineSourcesByName.updateValue(source, forKey: source.name) == nil else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
             }
             for block in blocks {
                 try Task.checkCancellation()
@@ -711,6 +799,8 @@ public enum PinkhaPDFExport {
             while offset < body.length || pendingNotes != nil {
                 try Task.checkCancellation()
                 pageNumber += 1
+                outlinePageNumber = pageNumber
+                outlineLineOrdinal = 0
                 context.beginPDFPage(nil)
                 legacyTableCapture?.page = pageNumber
                 if let pending = pendingNotes {
@@ -786,12 +876,15 @@ public enum PinkhaPDFExport {
                 CTLineDraw(line, context)
                 context.endPDFPage()
             }
+            guard outlineNodes.count == outlineSources.count else { throw PinkhaDocumentExportError.exportFailed }
+            setOutline(in: context)
             context.closePDF()
             guard output.length > 0 else { throw PinkhaDocumentExportError.exportFailed }
             #if compiler(>=6.4) && (os(iOS) || os(macOS))
             if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
                 let count = snapshot.blocks.filter { $0.image != nil }.count
-                if count > 0 {
+                modernFigureCount = count
+                if count > 0 && outlineNodes.isEmpty {
                     return try PinkhaPDFLegacyStructure.canonicalizeFigureAlternatives(
                         output as Data, expectedFigureCount: count)
                 }
@@ -903,7 +996,8 @@ public enum PinkhaPDFExport {
         }
 
         func attributed(_ block: PinkhaAuthoringBlock, footnote: Bool,
-                        relativeTo root: PinkhaAuthoringBlock? = nil) -> NSMutableAttributedString {
+                        relativeTo root: PinkhaAuthoringBlock? = nil,
+                        generatedTitle: Bool = false) -> NSMutableAttributedString {
             let size: CGFloat
             switch block.style {
             case .title: size = 23
@@ -963,7 +1057,26 @@ public enum PinkhaPDFExport {
             default: break
             }
             alignListContinuations(text, block: block, footnote: footnote, prefixLength: prefix.utf16.count)
+            if !footnote, let source = outlineSource(block, generatedTitle: generatedTitle) {
+                text.addAttributes([
+                    outlineNameKey: source.name, outlineSourceKey: block.id,
+                    outlineLevelKey: source.level, outlineTitleKey: source.title
+                ], range: NSRange(location: 0, length: text.length))
+            }
             return text
+        }
+
+        func setOutline(in context: CGContext) {
+            guard !outlineNodes.isEmpty else { return }
+            var roots: [OutlineNode] = [], ancestors: [OutlineNode] = []
+            for node in outlineNodes {
+                // Skipped levels attach to their actual preceding ancestor.
+                while let previous = ancestors.last, previous.level >= node.level { ancestors.removeLast() }
+                if let parent = ancestors.last { parent.children.append(node) }
+                else { roots.append(node) }
+                ancestors.append(node)
+            }
+            CGPDFContextSetOutline(context, [kCGPDFOutlineChildren: roots.map(\.dictionary)] as CFDictionary)
         }
 
         /// The original editor places the marker beside one text view. Keep
@@ -1273,6 +1386,33 @@ public enum PinkhaPDFExport {
                 let origin = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
                 context.textPosition = origin
                 try taggedLine(line, actual)
+                let ordinal = outlineLineOrdinal
+                outlineLineOrdinal += 1
+                let metadata = text.attributes(at: range.location, effectiveRange: nil)
+                if let name = metadata[outlineNameKey] as? String,
+                   let sourceID = metadata[outlineSourceKey] as? String,
+                   let title = metadata[outlineTitleKey] as? String,
+                   let level = (metadata[outlineLevelKey] as? NSNumber)?.intValue,
+                   !emittedOutlineNames.contains(name) {
+                    // An outline targets the original drawn glyphs. Typographic
+                    // side bearings can fall outside PDFKit's selectable line.
+                    let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+                        .offsetBy(dx: origin.x, dy: origin.y)
+                    // Empty source lines still draw, tag and advance above.
+                    // Consume the heading identity only at its first glyph line.
+                    if !bounds.isNull, !bounds.isEmpty {
+                        guard bounds.minX.isFinite, bounds.minY.isFinite,
+                              bounds.maxX.isFinite, bounds.maxY.isFinite, outlinePageNumber > 0,
+                              let source = outlineSourcesByName[name], source.name.utf8.elementsEqual(name.utf8),
+                              (source.sourceID ?? "export-title").utf8.elementsEqual(sourceID.utf8),
+                              source.title.utf8.elementsEqual(title.utf8), source.level == level,
+                              emittedOutlineNames.insert(name).inserted,
+                              destinations.insert(name).inserted else { throw PinkhaDocumentExportError.exportFailed }
+                        context.addDestination(name as CFString, at: CGPoint(x: bounds.minX, y: bounds.maxY))
+                        outlineNodes.append(.init(source: source, pageNumber: outlinePageNumber,
+                                                  ordinal: ordinal, actual: actual, bounds: bounds))
+                    }
+                }
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
@@ -1336,6 +1476,10 @@ public enum PinkhaPDFExport {
         }
     }
 
+    private static let outlineNameKey = NSAttributedString.Key("PinkhaPDFOutlineName")
+    private static let outlineSourceKey = NSAttributedString.Key("PinkhaPDFOutlineSource")
+    private static let outlineLevelKey = NSAttributedString.Key("PinkhaPDFOutlineLevel")
+    private static let outlineTitleKey = NSAttributedString.Key("PinkhaPDFOutlineTitle")
     private static let imageKey = NSAttributedString.Key("PinkhaPDFImage")
     private static let tableRowKey = NSAttributedString.Key("PinkhaPDFTableRow")
     private static let indentationKey = NSAttributedString.Key("PinkhaPDFIndentation")
