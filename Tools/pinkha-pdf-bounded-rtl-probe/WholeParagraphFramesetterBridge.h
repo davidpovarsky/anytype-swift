@@ -1,0 +1,2 @@
+#include <CoreText/CoreText.h>
+CTFramesetterRef _Nullable PinkhaProbeCreateBoundedWholeFramesetter(CFAttributedStringRef _Nonnull paragraph) CF_RETURNS_RETAINED;
