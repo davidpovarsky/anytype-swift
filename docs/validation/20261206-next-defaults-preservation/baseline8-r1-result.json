@@ -1,0 +1,152 @@
+{
+  "status": "TERMINAL",
+  "started": "2026-12-06T02:59:20.125629+00:00",
+  "controller_pid": 94944,
+  "native_dispatched": true,
+  "source_head": "d89d9a59cd70f61a084fd7f722d82583a8ea9c35",
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/defaults-preservation/Modules/AnytypeCore",
+  "destination_observed": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "destination_command": [
+    "xcodebuild",
+    "-showdestinations",
+    "-scheme",
+    "AnytypeCore",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "dependencies_before": {
+    "pulse": {
+      "head": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "tracked_dirty": ""
+    },
+    "swift-log": {
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "tracked_dirty": ""
+    },
+    "swift-protobuf": {
+      "head": "c6fe6442e6a64250495669325044052e113e990c",
+      "tracked_dirty": ""
+    }
+  },
+  "original_app_lock_sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+  "original_consumed_lock_sha256": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a\n",
+  "scope": "Full original AnytypeCore package; only the8 new XCTest methods selected. Baseline product is unchanged. Actual unique defaults keys; no App/SDK/multi-process acceptance.",
+  "pid": 95119,
+  "exit": 65,
+  "timed_out": false,
+  "finished": "2026-12-06T03:00:45.844581+00:00",
+  "input_count": 63,
+  "inputs_unchanged": true,
+  "dependencies_unchanged": true,
+  "log_sha256": "395303b2ab3110b95f7c418b91ad5962ac2459782deefe06716a9df96ce18971",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 6,
+        "passedTests": 2,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AnytypeCore \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 6,
+    "finishTime": 1796526043.497,
+    "passedTests": 2,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796525961.808,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "XCTAssertEqual failed: (\"inf\") is not equal to (\"63.0\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 1,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testConcurrentWritesKeepTheOriginalInstanceCoherentAfterRejectedEncoding()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testConcurrentWritesKeepTheOriginalInstanceCoherentAfterRejectedEncoding",
+        "testName": "testConcurrentWritesKeepTheOriginalInstanceCoherentAfterRejectedEncoding()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"\") is not equal to (\"2001-01-02 10:17:36 +0000\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 2,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testFailedFoundationDateEncodingPreservesOriginalDate()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testFailedFoundationDateEncodingPreservesOriginalDate",
+        "testName": "testFailedFoundationDateEncodingPreservesOriginalDate()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(4 bytes)\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 3,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testFailedGroupEncodingPreservesBothOriginalDomainsExactly()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testFailedGroupEncodingPreservesBothOriginalDomainsExactly",
+        "testName": "testFailedGroupEncodingPreservesBothOriginalDomainsExactly()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(4 bytes)\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 4,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testFailedGroupWriteKeepsLegacyBytesUntilOriginalReadMigration()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testFailedGroupWriteKeepsLegacyBytesUntilOriginalReadMigration",
+        "testName": "testFailedGroupWriteKeepsLegacyBytesUntilOriginalReadMigration()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nan\") is not equal to (\"42.25\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 5,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testFailedNumberEncodingPreservesCacheBytesAndReopenedValue()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testFailedNumberEncodingPreservesCacheBytesAndReopenedValue",
+        "testName": "testFailedNumberEncodingPreservesCacheBytesAndReopenedValue()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nan\") is not equal to (\"10.0\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 8,
+        "testIdentifierString": "UserDefaultEncodingPreservationTests/testRejectedWriteDoesNotRestoreAStaleInstanceOverNewerDurableBytes()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/UserDefaultEncodingPreservationTests/testRejectedWriteDoesNotRestoreAStaleInstanceOverNewerDurableBytes",
+        "testName": "testRejectedWriteDoesNotRestoreAStaleInstanceOverNewerDurableBytes()"
+      }
+    ],
+    "title": "Test - AnytypeCore",
+    "topInsights": [
+      {
+        "category": "Common Failures",
+        "impact": "33% of failures",
+        "text": "4 runs of 2 tests failed with XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(4 bytes)\")"
+      },
+      {
+        "category": "Common Failures",
+        "impact": "16% of failures",
+        "text": "3 runs of 1 test failed with XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(5 bytes)\")"
+      },
+      {
+        "category": "Common Failures",
+        "impact": "16% of failures",
+        "text": "3 runs of 1 test failed with XCTAssertEqual failed: (\"-1.0\") is not equal to (\"42.25\")"
+      }
+    ],
+    "totalTestCount": 8
+  }
+}
