@@ -42,6 +42,29 @@ The hypothesis followed the level-resolution rules of [Unicode UAX9](https://www
 
 The installed original CTTypesetter.h is SHA-256eb20e3035f3b5e9ada9265b020d4d0918c1e488e8cb90f6fb7e2e04f781523f0. [Apple's typesetter documentation](https://developer.apple.com/documentation/coretext/cttypesettercreatewithattributedstringandoptions(_:_:)) describes the default effort boundary. AllowUnboundedLayout=true remains excluded.
 
+
+## Second original whole-paragraph API — rejected
+
+A separately frozen native probe called the original `CTFramesetterCreateWithAttributedString` on the same complete 12,431-unit attributed paragraph. The small C bridge supplies only the nullable declaration and original API call, so Swift can observe a native failure safely. No unbounded option, source splitting, replacement renderer or production change was introduced.
+
+Compilation and execution took place on the same genuine Mac1 Xcode27.0 toolchain. The actual native run ended with exit1 at **2026-12-06T01:39:03Z**. Its result is **rejected**. The framesetter returned an object and consumed all source units across three frames, with both markers and all strong source indices represented. That coverage alone is insufficient: **0 of the 200 pointed words match the original shaped control**.
+
+The previously retained normal control represents each pointed word with six shaped glyphs and RTL run status1. Every candidate word instead contains eight raw glyphs with LTR run status0. Original composed glyphs1287/1046 are replaced by unshaped609/600 and associated raw marks, with different source ordering and advances. This is a genuine Hebrew shaping regression, not a tolerance or JSON-comparison failure. The 18 short controls were reused from their retained records; they were not rerun.
+
+| Frozen R2 item | SHA-256 |
+| --- | --- |
+| Executed Swift probe | `204752c2a3188c8c13a9465cc9e5c00bdd649fa5ff74319ed9fc5a5ace4edc6d` |
+| Nullable C header | `0dcce8fb2f28a5a75f322e8248b51088bcb0736e415d8069f25493193ccd89e0` |
+| Original API C bridge | `a491c52dd67860cdaf8a93f6a7566a6ec69b5075cbdba324577a8ba35237fc09` |
+| Native result JSON | `6cf828177677745da261f05438f8fe67561f748bc2516fbbd04043532a242e09` |
+| Complete layout JSON | `a225bd3759a16b3ef8bd1b2699b6c65dfb3cdb257c14d1d310462aa2fe43dcaf` |
+| All 200 pointed-word records | `03066ece69c57f672072c36bb7f6ef48c7cfbfcf9107a80c08cc0c61c4133144` |
+| Executed binary | `a50aa34d35812782f7d473e9863a3a2f707b700d8dcef83bb30e8d6652a073ef` |
+
+Fresh admission recorded UID2939/3500,3146 global processes,38%available memory and31,248,846,848 free disk bytes. The controller records original input equality, toolchain, commands, elapsed times and postflight; it did not touch other owners' sources or jobs. Both rejected hypotheses, all actual binary/source records and the initial final-seal script SyntaxError are retained in the combined closed evidence packet. The first failed seal stopped before any mutation and produced no packet. The corrected seal performs an independent SHA-256 readback of every packet member.
+
+No further long-paragraph probes or production changes follow from these results. The original safe work limit, full paragraph context, original Hebrew shaping requirements and issue status remain unchanged.
+
 ## Ownership and custody
 
 The isolated evidence branch descends from the current qualified root14801e80176c86f80ccb45a08c7ba995430641cf. Its production writer remains byte-identical, SHA-256d86e94faef3f755763ef59131826dd75aa2ee247de9301d939b63aafdf840936.
