@@ -67,3 +67,14 @@ The review exposes real document/block/exact-anchor source links, source quotes
 and complete edition identities. It rereads original question metadata before
 and after the original association supplier and revalidates at action time.
 It introduces no alternate producer, index, database or editor.
+
+## Successor archive receipt
+
+At2026-12-06T00:39:54Z a new containing collection completed an actual encrypted
+PUT, followed by independent verified GET at00:40:34Z. Collection
+8e0db4064e71b8fbf9b2aa3cf02ff13cb6c45e5c0ed782b59b54c5cbdd5c664e is296569867bytes.
+It includes the exact union12 packet8ac0, original URL red16 and red19 complete
+cohorts, accepted URL22 packet74d10b18, and question-source7 packet18410947.
+All five nested packet bytes were individually verified before sealing and
+after reopening the containing archive. No local data was deleted. The earlier
+separate union12 PUT failure remains preserved; it is not relabeled as success.
