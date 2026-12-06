@@ -45,7 +45,7 @@ if source_head["exit"] or source_head["stdout"].strip() != args.source_sha:
     raise SystemExit("Exact frozen source HEAD mismatch")
 kit = repo / "Modules/PinkhaKit"
 fixtures = [repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLargeTableRowTests.swift"]
-expected = ["b6ee5f782d66b77429215015714661a7e8221d1c4c5a823d811b05aa6625a724"]
+expected = ["fe7af13ff96418c29ecad7a62d7bdd5f4210ccfef487ded495a4ce5e2635579c"]
 if args.original_table_sha:
     fixtures.append(repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift")
     expected.append(args.original_table_sha)
