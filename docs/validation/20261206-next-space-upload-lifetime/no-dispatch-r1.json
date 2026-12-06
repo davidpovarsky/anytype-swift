@@ -1,0 +1,58 @@
+{
+  "packet": {
+    "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-lifetime-baseline9-r1-no-dispatch.tar.gz",
+    "bytes": 50091,
+    "sha256": "fe5a53eada34f9bd0109cf62cb2997ab9844a4937f4493f2da02a2d08f5ef374",
+    "manifest": "manifest.json",
+    "members": 16,
+    "manifest_sha256": "a2325759c9b1fc1cede1dedc9fd1c119dd820f2d430934d72cf83f0df11207c8",
+    "tests": 0
+  },
+  "cache_proof": {
+    "proof": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/upload-lifetime-owned-cache-reuse-proof.json",
+    "sha256": "e1e16d73d6709af8114c48905ddfb15a2f0baee4e654782646a73b8ee451703d",
+    "runtime_files": 107,
+    "canonical_script_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "fragments": [
+      {
+        "line": 467,
+        "text": "     cycles+=1;net+=e.get('net_bytes',0)\n   except (ValueError,KeyError,TypeError):continue\n  result[str(hours)+'h']={'action_counts':dict(counts),'deleted_allocated_bytes':deleted,'observed_delete_free_delta_bytes':observed,'observed_clone_free_delta_bytes':clone_delta,'maintenance_cycle_net_bytes':net,'cycles':cycles}\n return {'maintenance_version':'4.1','at':utc(),'available_bytes':free(),'windows':result,'retirement_queue':retire_v4.queue_status(sys.modules[__name__])}\ndef key_for(workspace,project,profile,dep_files=()):\n tool=ok(['/usr/bin/xcodebuild','-version'],15)\n pieces=[]\n for f in dep_files:\n  p=P(f).resolve()\n  if not within(p,workspace) or not p.is_file():raise ValueError('dependency file must be in workspace')\n  pieces.append((p.name,sha(p).hex()))\n if not pieces:\n  # Discover shallow lockfiles; avoid recursing through caches and generated dependencies.\n  for r,ds,fs in os.walk(workspace,followlinks=False):\n   here=P(r)"
+      },
+      {
+        "line": 488,
+        "text": " # No known dependency lock: isolate by workspace rather than assuming compatibility.\n raw=json.dumps([tool,os.uname().machine,sorted(pieces) if pieces else [str(workspace)]],sort_keys=True)\n pkg=hashlib.sha256(raw.encode()).hexdigest()[:24]\n job=hashlib.sha256(json.dumps([str(workspace),project,profile,tool,os.uname().machine]).encode()).hexdigest()[:24]\n return job,pkg\ndef plan(args):\n w=P(args.workspace).resolve()\n if not w.is_dir() or not within(w,ROOT) or w==ROOT:raise ValueError('workspace must be an existing isolated path under ~/builds')\n job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])\n return {'workspace':str(w),'workspace_lock_key':hashlib.sha256(str(w).encode()).hexdigest()[:24]+'.workspace.lock','project':args.project,'profile':args.profile,'job_key':job,'package_key':pkg,'derived':str(MANAGED/'derived'/job),'sources':str(MANAGED/'sources'/job),'packages':str(SHARED/pkg)}\ndef run_build(args):\n p=plan(args);argsv=list(args.command)\n if argsv and argsv[0]=='--':argsv=argsv[1:]\n if not argsv:raise ValueError('supply xcodebuild arguments after --')\n if argsv[0] in ('xcodebuild','/usr/bin/xcodebuild'):argsv=argsv[1:]"
+      },
+      {
+        "line": 496,
+        "text": " job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])\n return {'workspace':str(w),'workspace_lock_key':hashlib.sha256(str(w).encode()).hexdigest()[:24]+'.workspace.lock','project':args.project,'profile':args.profile,'job_key':job,'package_key':pkg,'derived':str(MANAGED/'derived'/job),'sources':str(MANAGED/'sources'/job),'packages':str(SHARED/pkg)}\ndef run_build(args):\n p=plan(args);argsv=list(args.command)\n if argsv and argsv[0]=='--':argsv=argsv[1:]\n if not argsv:raise ValueError('supply xcodebuild arguments after --')\n if argsv[0] in ('xcodebuild','/usr/bin/xcodebuild'):argsv=argsv[1:]\n if not argsv:raise ValueError('xcodebuild arguments required')\n for name in ('-derivedDataPath','-clonedSourcePackagesDirPath','-packageCachePath'):\n  if any(a==name or a.startswith(name+'=') for a in argsv):raise ValueError('managed wrapper owns '+name+'; use manual legacy command only when necessary')\n if args.need_gib<0 or args.margin_gib<0:raise ValueError('negative disk estimate')\n # Same-workspace writer is serialized; different workspaces remain independent.\n lock=(STATE/'locks'/p['workspace_lock_key']).open('a')\n try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n except BlockingIOError:raise RuntimeError('workspace already has a managed writer')"
+      },
+      {
+        "line": 497,
+        "text": " return {'workspace':str(w),'workspace_lock_key':hashlib.sha256(str(w).encode()).hexdigest()[:24]+'.workspace.lock','project':args.project,'profile':args.profile,'job_key':job,'package_key':pkg,'derived':str(MANAGED/'derived'/job),'sources':str(MANAGED/'sources'/job),'packages':str(SHARED/pkg)}\ndef run_build(args):\n p=plan(args);argsv=list(args.command)\n if argsv and argsv[0]=='--':argsv=argsv[1:]\n if not argsv:raise ValueError('supply xcodebuild arguments after --')\n if argsv[0] in ('xcodebuild','/usr/bin/xcodebuild'):argsv=argsv[1:]\n if not argsv:raise ValueError('xcodebuild arguments required')\n for name in ('-derivedDataPath','-clonedSourcePackagesDirPath','-packageCachePath'):\n  if any(a==name or a.startswith(name+'=') for a in argsv):raise ValueError('managed wrapper owns '+name+'; use manual legacy command only when necessary')\n if args.need_gib<0 or args.margin_gib<0:raise ValueError('negative disk estimate')\n # Same-workspace writer is serialized; different workspaces remain independent.\n lock=(STATE/'locks'/p['workspace_lock_key']).open('a')\n try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n except BlockingIOError:raise RuntimeError('workspace already has a managed writer')\n before=free();needed=int((args.need_gib+args.margin_gib)*GIB)"
+      },
+      {
+        "line": 498,
+        "text": "def run_build(args):\n p=plan(args);argsv=list(args.command)\n if argsv and argsv[0]=='--':argsv=argsv[1:]\n if not argsv:raise ValueError('supply xcodebuild arguments after --')\n if argsv[0] in ('xcodebuild','/usr/bin/xcodebuild'):argsv=argsv[1:]\n if not argsv:raise ValueError('xcodebuild arguments required')\n for name in ('-derivedDataPath','-clonedSourcePackagesDirPath','-packageCachePath'):\n  if any(a==name or a.startswith(name+'=') for a in argsv):raise ValueError('managed wrapper owns '+name+'; use manual legacy command only when necessary')\n if args.need_gib<0 or args.margin_gib<0:raise ValueError('negative disk estimate')\n # Same-workspace writer is serialized; different workspaces remain independent.\n lock=(STATE/'locks'/p['workspace_lock_key']).open('a')\n try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n except BlockingIOError:raise RuntimeError('workspace already has a managed writer')\n before=free();needed=int((args.need_gib+args.margin_gib)*GIB)\n if before<needed:"
+      },
+      {
+        "line": 516,
+        "text": " rec={**p,'state':'running','pid':os.getpid(),'started':utc(),'estimate_incremental_bytes':int(args.need_gib*GIB),'before_bytes':before,'ephemeral':args.ephemeral}\n lease=STATE/'leases'/(p['job_key']+'.json');atomic(lease,rec)\n print(json.dumps({'managed_build':p,'available_bytes':before}),flush=True)\n child=None;rc=125\n try:\n  final=['/usr/bin/xcodebuild']+argsv+['-derivedDataPath',p['derived'],'-clonedSourcePackagesDirPath',p['sources'],'-packageCachePath',p['packages']]\n  child=subprocess.Popen(final,cwd=p['workspace'])\n  rec['child_pid']=child.pid;atomic(lease,rec)\n  def stop(signum,frame):\n   if child and child.poll() is None:child.send_signal(signum)\n  for sig0 in (signal.SIGTERM,signal.SIGINT):signal.signal(sig0,stop)\n  rc=child.wait()\n finally:\n  if child is not None and child.poll() is None:child.wait()\n  rec.update(state='finished',finished=utc(),exit_code=rc,after_bytes=free())"
+      }
+    ],
+    "plan": {
+      "workspace": "/Users/m1/builds/pinkha-next-upload-255b921a",
+      "workspace_lock_key": "2e508226c634574c4508ce70.workspace.lock",
+      "project": "Anytype / Pinkha",
+      "profile": "OriginalSpaceUpload9-iOS272-f34-Swift642",
+      "job_key": "cdb7978a3a46d6dd87d9f957",
+      "package_key": "0d3530f4b5b78796325dfa38",
+      "derived": "/Users/m1/caches/managed/derived/cdb7978a3a46d6dd87d9f957",
+      "sources": "/Users/m1/caches/managed/sources/cdb7978a3a46d6dd87d9f957",
+      "packages": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38"
+    },
+    "source_count": 16,
+    "dependency_count": 863
+  },
+  "native_tests": 0,
+  "mutation_scope": "Controller owner-record lookup only, no product/fixture/cache alias change"
+}

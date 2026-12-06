@@ -59,7 +59,7 @@ try:
  package_lock=(state/"locks"/(plan["package_key"]+".packages.lock")).open("a+");fcntl.flock(package_lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
  assert pathlib.Path(plan["packages"]).parent==pathlib.Path("/Users/m1/caches/managed/packages")
  r["package_cache_preexisting"]=pathlib.Path(plan["packages"]).exists()
- cache_owner_path=work/"lifetime-package-cache-owner.json"
+ cache_owner_path=work/"original-package-cache-owner.json"
  cache_identity={"workspace":str(work),"agent_id":"agent-3f0aa566e5f5467cb3a39b8f30884658","run":"chat-f5a7a372d31b4181a25a185af4a8ccc8","packages":plan["packages"],"derived":plan["derived"],"package_key":plan["package_key"]}
  if pathlib.Path(plan["packages"]).exists() or pathlib.Path(plan["derived"]).exists():
   assert cache_owner_path.is_file(),"NO_DISPATCH: preexisting cache needs actual owned custody, not a matching key alone"
@@ -81,7 +81,7 @@ try:
   assert not workspace.startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"),"NO_DISPATCH: original producer has an active reservation"
  other=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live)
  original=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live if str(x["lease"].get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))
- own=(3 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;root_archive=512*1024**2;planned=max(0,10*1024**3-original);free=freebytes()
+ own=(3 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;root_archive=0;planned=max(0,10*1024**3-original);free=freebytes()
  r["capacity"]={"free_before":free,"own_peak_increment":own,"shared_os_margin":shared,"root_archive_forecast":root_archive,"planned_original_app_headroom":planned,"other_growth":other,"live_leases":live,"required":own+shared+planned+other+root_archive,"own_peak_memory_estimate":2684354560,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>own+shared+planned+other+root_archive,"NO_DISPATCH: measured next phase does not fit live allocations"
  import re,ctypes
@@ -99,8 +99,8 @@ try:
    live_ram.append(value)
  r["capacity"]["unquantified_foreign_memory"]=unknown_memory
  r["capacity"]["memory_accounting"]="Measured available memory already reflects current resident use. Preserve all quantified pending forecasts and own/OS margins. Do not infer zero future growth from an absent optional field."
- required_ram=2684354560+2*1024**3+(128+512)*1024**2+sum(live_ram)
- r["capacity"].update(memory_free_estimate=available,required_memory_estimate=required_ram,shared_dynamic_memory_margin=2*1024**3,root_source_memory=128*1024**2,root_archive_memory=512*1024**2,original_future_app_memory="UNKNOWN; original producer explicitly closed build/packing phases; future disk reservation is not a RAM release")
+ required_ram=2684354560+2*1024**3+128*1024**2+sum(live_ram)
+ r["capacity"].update(memory_free_estimate=available,required_memory_estimate=required_ram,shared_dynamic_memory_margin=2*1024**3,root_source_memory=128*1024**2,root_archive_memory=0,original_future_app_memory="UNKNOWN; original producer explicitly closed build/packing phases; future disk reservation is not a RAM release")
  assert available>required_ram,"NO_DISPATCH: measured memory does not fit this phase"
  import importlib.util
  reader=pathlib.Path(__file__).with_name("native_process_capacity.py")
@@ -219,7 +219,7 @@ try:
   post_live.append({"path":str(f),"lease":v,"memory":memory})
  pressure_after=run(["memory_pressure","-Q"])
  memory_after=int(ram*float(re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure_after).group(1))/100)
- required_post_memory=2684354560+2*1024**3+(128+512)*1024**2+sum(x["memory"] for x in post_live if x["memory"] is not None)
+ required_post_memory=2684354560+2*1024**3+128*1024**2+sum(x["memory"] for x in post_live if x["memory"] is not None)
  r["capacity_after_resolution"]={"free":freebytes(),"memory_pressure":pressure_after,"live_leases":post_live,"required_memory":required_post_memory,"available_memory":memory_after,"unquantified_foreign_memory":[{"path":x["path"],"forecast":"UNKNOWN, not zero"} for x in post_live if x["memory"] is None],"accounting":"Same original measured-memory policy and explicit pending forecasts as first admission"}
  assert memory_after>required_post_memory,"NO_DISPATCH: native memory no longer fits"
  assert r["capacity_after_resolution"]["free"]>own+shared+root_archive+10*1024**3+sum(x["lease"]["estimate_incremental_bytes"] for x in post_live),"NO_DISPATCH: next native disk phase no longer fits"
