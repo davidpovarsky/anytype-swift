@@ -174,6 +174,100 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
     }
 
 
+
+    /// A small genuine original PDF is sufficient to witness the horizontal
+    /// meaning of relative20/40 and reset0. Its y placement is not substituted
+    /// for the long note's independently paginated continuation.
+    private func originalIndentationSnapshot(inset: Bool) throws -> PinkhaDocumentExportSnapshot {
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "document",
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000004")!)
+        let marked = try PinkhaSemanticText(text: reference).capturing(anchor,
+            range: (reference as NSString).range(of: "מראהמקוםמקורי")).after
+        return .init(spaceID: "space", objectID: "document", title: "", localeIdentifier: "he", blocks: [
+            .init(id: "indent-reference", text: marked, direction: .rightToLeft,
+                  indentationLevel: 1, indentationPoints: 20),
+            try .init(id: "indent-root", text: .init(text: note),
+                children: ["indent-child", "indent-reset"], direction: .rightToLeft,
+                indentationLevel: 3, indentationPoints: 68, footnoteAnchor: anchor),
+            try .init(id: "indent-child", text: .init(text: "ילדהערהמקורית"),
+                children: ["indent-grandchild"], direction: .rightToLeft,
+                indentationLevel: 4, indentationPoints: inset ? 88 : 68),
+            try .init(id: "indent-grandchild", text: .init(text: noteGrandchild),
+                direction: .rightToLeft, indentationLevel: 5, indentationPoints: inset ? 108 : 68),
+            try .init(id: "indent-reset", text: .init(text: noteReset),
+                direction: .rightToLeft, indentationLevel: 0, indentationPoints: 0)
+        ])
+    }
+
+    private func originalMarkerWitness(_ token: String, in document: PDFDocument) throws -> [String: Any] {
+        let selections = document.findString(token, withOptions: [])
+        XCTAssertEqual(selections.count, 1, token)
+        guard selections.count == 1 else { throw PinkhaDocumentExportError.exportFailed }
+        let selection = selections[0]
+        XCTAssertEqual(selection.pages.count, 1, token)
+        let page = try XCTUnwrap(selection.pages.first)
+        let selected = try XCTUnwrap(selection.string)
+        XCTAssertEqual(Data(selected.utf8), Data(token.utf8), token)
+        let bounds = selection.bounds(for: page)
+        guard bounds.minX.isFinite, bounds.minY.isFinite, bounds.maxX.isFinite, bounds.maxY.isFinite,
+              !bounds.isEmpty, page.bounds(for: .mediaBox).contains(bounds) else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        return ["sourceUTF8": lfHex(Data(token.utf8)), "selectedUTF8": lfHex(Data(selected.utf8)),
+                "page": document.index(for: page), "bounds": lfRect(bounds)]
+    }
+
+    private func captureOriginalIndentationControls() throws -> [[String: Any]] {
+        var observations: [[String: Any]] = []
+        for legacy in [false, true] {
+            let mode = legacy ? "legacy" : "modern"
+            var variants: [[String: Any]] = []
+            var zero: [String: [String: Any]] = [:]
+            for inset in [false, true] {
+                let snapshot = try originalIndentationSnapshot(inset: inset)
+                let sourceRecords: [[String: Any]] = snapshot.blocks.map {
+                    ["idUTF8": lfHex(Data($0.id.utf8)), "textUTF8": lfHex(Data($0.text.text.utf8)),
+                     "absoluteLevel": $0.indentationLevel, "absolutePoints": Double($0.indentationPoints),
+                     "childrenUTF8": $0.children.map { lfHex(Data($0.utf8)) }]
+                }
+                let originalTexts = snapshot.blocks.map { Data($0.text.text.utf8) }
+                let data = try PinkhaPDFExport.data(for: snapshot, legacyTags: legacy)
+                try PinkhaPDFExport.validateGeneratedStructure(data)
+                let filename = "footnote-original-indentation-" + mode + (inset ? "-20-40-reset.pdf" : "-zero-reset.pdf")
+                try save(data, name: filename)
+                let document = try XCTUnwrap(PDFDocument(data: data))
+                XCTAssertEqual(document.pageCount, 1)
+                let tags = try taggedSnapshot(data)
+                let actual = try XCTUnwrap(tags["actualText"] as? [String]).joined()
+                let expected = referenced + "\n1. " + note + "\nילדהערהמקורית\n" + noteGrandchild + "\n" + noteReset + "\n"
+                XCTAssertEqual(Data(actual.utf8), Data(expected.utf8))
+                var markers: [String: [String: Any]] = [:]
+                for token in ["ילדהערהמקורית", noteGrandchild, noteReset] {
+                    let current = try originalMarkerWitness(token, in: document)
+                    markers[token] = current
+                    if inset {
+                        let original = try XCTUnwrap(zero[token])
+                        let before = try XCTUnwrap(original["bounds"] as? [Double])
+                        let after = try XCTUnwrap(current["bounds"] as? [Double])
+                        guard before.count == 4, after.count == 4 else { throw PinkhaDocumentExportError.exportFailed }
+                        let expectedShift: Double = token == "ילדהערהמקורית" ? -20 : token == noteGrandchild ? -40 : 0
+                        XCTAssertEqual(after[0] - before[0], expectedShift, accuracy: 0.05, token)
+                        XCTAssertEqual(after[2], before[2], accuracy: 0.05, token)
+                        XCTAssertEqual(after[3], before[3], accuracy: 0.05, token)
+                    } else {
+                        zero[token] = current
+                    }
+                }
+                XCTAssertEqual(snapshot.blocks.map { Data($0.text.text.utf8) }, originalTexts)
+                variants.append(["inset": inset, "originalSource": sourceRecords, "file": filename,
+                    "bytes": data.count, "sha256": lfSHA(data), "markers": markers, "tags": tags])
+            }
+            observations.append(["legacy": legacy, "variants": variants, "horizontalTolerance": 0.05,
+                "scope": "Original short native PDF source and horizontal20/40/reset0 only; no long-note y/pagination substitution"])
+        }
+        return observations
+    }
+
     /// One finite reference capture on the unchanged original writer source.
     /// Explicit whole-context compute is confined to this test-only method.
     func testCaptureImmutableOriginalWholeStyledFootnoteOracle() throws {
@@ -307,6 +401,7 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
         }
         let originalInput = styledParagraph(repetitions: 200)
         XCTAssertEqual(Set(styledSpans(repetitions: 200).map { $0.styles.rawValue }).union([0]).count, 16)
+        let indentationControls = try captureOriginalIndentationControls()
         let observation: [String: Any] = [
             "schema": "pinkha-original-whole-styled-footnote-oracle/1",
             "sourceUTF8": lfHex(Data(originalInput.string.utf8)), "sourceUTF16": originalInput.length,
@@ -315,7 +410,8 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
             "productionWriterSHA256": "f73523b57d2cf0e28f5c2a3b180438c54c4ae801c1bf6394da138957398b3d76",
             "pixelScope": "Native original CTLineDraw and original strike operands only; exact full RGBA. Not a PDF renderer or PDFKit replacement.",
             "dynamicFirstNoteReserveQualification": "NOT_ASSERTED",
-            "fullDocumentRelative40AndReset0PhysicalQualification": "PENDING_GENUINE_ORIGINAL_CONTROL",
+            "originalShortIndentationControls": indentationControls,
+            "fullDocumentRelative40AndReset0PhysicalQualification": "Original short control captured; candidate long-document comparison remains pending",
             "copy804AndColor69": "OPEN"]
         let bytes = try lfJSON(observation)
         try save(bytes, name: "whole-styled-footnote-original-oracle.json")
