@@ -163,7 +163,7 @@ final class PinkhaResearchTopicQuestionsTests: XCTestCase {
         let accepted = try input([first, second], [q, another])
         XCTAssertNoThrow(try accepted.validate(sources: [first, second], questions: [q, another],
                                               spaceID: "space", objectID: "document", group: group))
-        var label = first.association; label.customLabel = "changed"
+        var label = first.association; label.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "changed"]
         var unknown = first.association; unknown.unknownFields["id"] = .string("shadow public field")
         let newContext = TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis",
             editionID: "different", profileID: "original-profile", canonicalRef: "Genesis 1:1")
@@ -214,7 +214,7 @@ final class PinkhaResearchTopicQuestionsTests: XCTestCase {
         let unrelated = record(item(id: "unrelated", reference: "Genesis 1:2"))
         let visible = try Review(input: accepted, records: [original, unrelated])
         let row = try XCTUnwrap(visible.rows.first)
-        var custom = original; custom.item.customLabel = "changed"
+        var custom = original; custom.item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "changed"]
         var role = original; role.item.role = .sourceQuote
         var metadata = original; metadata.item.customMetadata = ["future": "value"]
         var itemShadow = original; itemShadow.item.unknownFields["id"] = .string("shadow")
