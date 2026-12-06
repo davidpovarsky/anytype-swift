@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha.closed-cache-receiver-plan/1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED_NOT_ALLOCATED",
+  "author": {
+    "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "execution_owner": {
+    "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-244d5457ef784b1384cfaa7e4fc4d880"
+  },
+  "base_commit": "1b02118881d74636d8ee3847e27ab1097e2cc077",
+  "sender": {
+    "commit": "1b02118881d74636d8ee3847e27ab1097e2cc077",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "uid": 501,
+    "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/closed-cache-stream-controller-r3.py",
+    "sha256": "59627ffe5bcfef20b052841f06200b3b979f48117e03fad9e8af2c6a0da8de61",
+    "plan_path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/closed-cache-stream-plan-r3.json",
+    "plan_sha256": "d8286aa213892b229d6366fb5a252492659729abd8d63eb107e0788814ddb536",
+    "source_inventory_sha256": "4048f915aecb0ecaeb04ff37d4199cfbd8a8d549e35fd32713fecec5f9a4ae61"
+  },
+  "receiver": {
+    "host": "development-server",
+    "uid": 0,
+    "root": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-retention",
+    "attempt": "Unique lower-case alphanumeric/hyphen id, same for sender; existing phase refuses reuse.",
+    "partial": "ATTEMPT/cache-complete.pax.tar.partial",
+    "final": "ATTEMPT/cache-complete.pax.tar",
+    "lease": "ATTEMPT/receiver-lease.json",
+    "receipt": "ATTEMPT/receiver-receipt.json",
+    "source_preparation_disk_bytes": 67108864,
+    "source_preparation_memory_bytes": 134217728,
+    "prospective_total_disk_bytes": 5368709120,
+    "prospective_memory_bytes": 536870912,
+    "metadata_reserved_within_total_disk_bytes": 33554432,
+    "effective_archive_limit_bytes": 5335154688,
+    "admission": "Pinned host/UID/controller source before path creation; actual MemAvailable and free disk must cover declared finite receiver. No source deletion or cleanup of other allocations."
+  },
+  "transport": {
+    "route": "Existing sudo -n -u ubuntu -H /usr/bin/ssh -T to scaleway-mac-2, BatchMode=yes, StrictHostKeyChecking=yes; no shell=True and no key/config/account mutation.",
+    "per_invocation_options": "ConnectTimeout6, keepalive15/3, ControlMaster=no/ControlPath=none/ControlPersist=no so this call owns its client lifetime without a persistent shared master.",
+    "stdin": "Small fixed Python wrapper validates actual host/user and pinned sender+plan, records actual process identity on stderr, then os.execv of the immutable sender; stdout remains binary tar only.",
+    "wall_seconds": 1500,
+    "active_seconds": 1410,
+    "cleanup_reserve_seconds": 90,
+    "first_byte_seconds": 240,
+    "first_byte_rationale": "Includes sender's120s full preverification plus finite policy/lsof/tool/SSH overhead; no throughput claim before first byte.",
+    "minimum_stream_rate_bytes_per_second": 500000,
+    "rolling_window_seconds": 60,
+    "post_archive_source_verification_seconds": 180,
+    "rate_stop": "Only after parsed, checksum-valid512-byte tar framing reaches two zero end headers; subsequent bytes must be zero padding. This framing check does not replace member/path/content/metadata verification.",
+    "logs": "Raw stderr separate and bounded4MiB; native receiver/source receipt read bounded8MiB; all files created exclusively/private."
+  },
+  "proof": {
+    "stream": "SHA256/count while writing exclusive partial; fsync, complete source SSH return and exact recorded owned process groups.",
+    "source": "Independently read actual source receipt+lease through a separate bounded strict SSH call; exact bytes/SHAs retained. Pinned controller, original roots/manifest, full before/after13,026-node/source-byte/ACL equality, actual sender tar0 and source lease finished/owned PID+group absence are required before success.",
+    "readback": "Rehash entire local file in bounded chunks and require same count/SHA and unchanged inode/stat; no read_bytes of whole binary/archive.",
+    "promotion": "Atomic no-overwrite hardlink from owned partial to final. Partial remains as the SAME inode, not an independent backup; no second payload allocation or source/cache deletion.",
+    "failure": "Retain partial/raw outputs/source. Catchable signals enter bounded local-owned cleanup. Remote closure never inferred from SSH ending; source preflight without lease only closes with actual pinned failure receipt, observed wrapper and child absence. Unknown closure keeps local lease state=running/CLOSURE_PENDING.",
+    "unrecoverable": "SIGKILL/host loss may prevent final receipt; retained running lease and partial require independent exact identity/closure reconciliation. Do not kill a stale PID or declare source released.",
+    "local_process_inventory": "Actual Popen root groups plus observed descendant PID/start-tick/comm/group identities are retained; new SSH multiplex persistence is disabled per call. Any unresolved observed group keeps the phase running."
+  },
+  "separate_required_gates": [
+    "Full archive paths and every original member content/metadata/links against inventory4048.",
+    "Native Mac1 metadata-preserving restore, including original10xattrs/2symlinks/modes and root's independently captured birthtime sidecar cf3413a69a39a4213855e4ed89cc616c4dcc795fcf86ed110b8cd0ee1a3b8cfe.",
+    "Original authorized encrypted archive PUT+GET and readback using the already configured Mac1 helper; no GCP archive credentials/helper assumed.",
+    "Fresh exact owner/lock/open-handle/retention review and explicit root retirement allocation before any cache deletion."
+  ],
+  "native_tests": 0,
+  "cache_retirement_authorized": false,
+  "source_mutation": false,
+  "controller": {
+    "python_ast": "PASS_RECEIVER_AND_TWO_GENERATED_REMOTE_PROGRAMS_SOURCE_ONLY",
+    "receiver_executed": false,
+    "sender_executed": false,
+    "bytes": 31431,
+    "sha256": "6b0840a778a6e229ac8486469988839695c3fe469edc08525abce483722df683",
+    "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "tarinfo_frombuf_signature": "(buf, encoding, errors)",
+    "generated_checks": [
+      {
+        "generator": "source_wrapper",
+        "generated_program_ast": "PASS",
+        "executed": false
+      },
+      {
+        "generator": "remote_snapshot_code",
+        "generated_program_ast": "PASS",
+        "executed": false
+      }
+    ]
+  },
+  "source_validation_history": {
+    "first_harness_attempt": {
+      "phase": "source-only generator validation",
+      "receiver_executed": false,
+      "sender_executed": false,
+      "observed_exit": 1,
+      "observed_error": "NameError: name 'SENDER' is not defined",
+      "cause": "Validation harness collected literal-only top-level constants but SENDER is a string concatenation; receiver AST had already parsed. No receiver or remote program executed.",
+      "hub_request_id": "hreq_c220de2e9e944865"
+    },
+    "corrected_harness": {
+      "python_ast": "PASS_RECEIVER_AND_TWO_GENERATED_REMOTE_PROGRAMS_SOURCE_ONLY",
+      "receiver_executed": false,
+      "sender_executed": false,
+      "bytes": 31431,
+      "sha256": "6b0840a778a6e229ac8486469988839695c3fe469edc08525abce483722df683",
+      "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "tarinfo_frombuf_signature": "(buf, encoding, errors)",
+      "generated_checks": [
+        {
+          "generator": "source_wrapper",
+          "generated_program_ast": "PASS",
+          "executed": false
+        },
+        {
+          "generator": "remote_snapshot_code",
+          "generated_program_ast": "PASS",
+          "executed": false
+        }
+      ]
+    },
+    "product_or_native_tests": 0
+  }
+}
