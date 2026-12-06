@@ -1,0 +1,239 @@
+import Foundation
+import TorahInspectorCore
+
+/// Current-document questions linked to a collected canonical source. This is a
+/// read-only projection of original records, not a cross-document question index.
+public struct PinkhaResearchSourceQuestions: Sendable {
+    public struct Input: Hashable, Sendable {
+        public let source: PinkhaCollectedSource
+        public let questions: [PinkhaOpenQuestion]
+        public let spaceID: String
+        public let objectID: String
+        public let questionSnapshotID: UUID
+        private let sourcePayload: Data
+        private let questionsPayload: Data
+
+        public init(source: PinkhaCollectedSource, questions: [PinkhaOpenQuestion],
+                    spaceID: String, objectID: String, questionSnapshotID: UUID) throws {
+            guard !spaceID.isEmpty, !objectID.isEmpty,
+                  !source.association.providerID.isEmpty,
+                  !source.association.canonicalKey.isEmpty,
+                  Set(questions.map(\.id)).count == questions.count,
+                  questions.allSatisfy({
+                      $0.spaceID.utf8.elementsEqual(spaceID.utf8)
+                          && $0.objectID.utf8.elementsEqual(objectID.utf8)
+                          && !$0.blockID.isEmpty
+                          && ($0.anchor == nil || $0.anchor!.belongsTo(spaceID: spaceID, objectID: objectID))
+                  }) else { throw PinkhaResearchError.invalidScope }
+            // Membership does not fetch source text or invent an edition for a
+            // legacy retained excerpt. The original association still validates.
+            _ = try TorahAssociationInspectorSelection.resolve(source.association)
+            self.source = source
+            self.questions = questions
+            self.spaceID = spaceID
+            self.objectID = objectID
+            self.questionSnapshotID = questionSnapshotID
+            sourcePayload = try PinkhaResearchSourceQuestions.witness(source)
+            questionsPayload = try PinkhaResearchSourceQuestions.witness(questions)
+        }
+
+        /// Validate both the accepted UI snapshot and the native reads bracketing
+        /// the original association supplier. An equal-looking recapture is not
+        /// the selected basket item, and Swift String equality is not byte identity.
+        public func validate(sources: [PinkhaCollectedSource], questions: [PinkhaOpenQuestion],
+                             spaceID: String, objectID: String) throws {
+            guard self.spaceID.utf8.elementsEqual(spaceID.utf8),
+                  self.objectID.utf8.elementsEqual(objectID.utf8) else {
+                throw PinkhaResearchError.invalidScope
+            }
+            let matching = sources.filter { $0.id == source.id }
+            guard matching.count == 1 else { throw PinkhaResearchError.missingItem }
+            guard try PinkhaResearchSourceQuestions.witness(matching[0]) == sourcePayload,
+                  try PinkhaResearchSourceQuestions.witness(questions) == questionsPayload else {
+                throw PinkhaResearchError.writeConflict
+            }
+        }
+
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.questionSnapshotID == rhs.questionSnapshotID
+                && lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+                && lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8)
+                && lhs.sourcePayload == rhs.sourcePayload
+                && lhs.questionsPayload == rhs.questionsPayload
+        }
+
+        public func hash(into hasher: inout Hasher) {
+            hasher.combine(questionSnapshotID)
+            hasher.combine(Data(spaceID.utf8))
+            hasher.combine(Data(objectID.utf8))
+            hasher.combine(sourcePayload)
+            hasher.combine(questionsPayload)
+        }
+    }
+
+    public enum Scope: Equatable, Sendable { case document, block, excerpt }
+
+    public struct Row: Identifiable, Sendable {
+        public var id: UUID { question.id }
+        public let question: PinkhaOpenQuestion
+        public let scopes: [Scope]
+        fileprivate let input: Input
+        // Shared copy-on-write storage, created once per projection. Full
+        // canonical payloads retain target, role, provenance and unknown fields.
+        fileprivate let records: [Data]
+    }
+
+    private struct StorageKey: Hashable {
+        let blockID: Data?
+        let itemID: Data
+
+        init(_ record: TorahStoredAssociationRecord) {
+            blockID = record.blockId.map { Data($0.utf8) }
+            itemID = Data(record.item.id.utf8)
+        }
+    }
+
+    public let input: Input
+    public let rows: [Row]
+    public let unavailableRecordCount: Int
+
+    public init(input: Input, records: [TorahStoredAssociationRecord]) {
+        self.input = input
+        let scoped = records.filter {
+            $0.spaceId.utf8.elementsEqual(input.spaceID.utf8)
+                && $0.objectId.utf8.elementsEqual(input.objectID.utf8)
+        }
+        // The original storage key is shared by every association kind. A topic
+        // or another reference with the same key cannot authorize first-wins data.
+        let counts = Dictionary(grouping: scoped, by: StorageKey.init).mapValues(\.count)
+        let questionBlocks = Set(input.questions.map { Data($0.blockID.utf8) })
+        let questionAnchors = Set(input.questions.compactMap(\.anchor))
+        let source = input.source.association
+        var documentLinked = false
+        var linkedBlocks = Set<Data>()
+        var linkedAnchors = Set<PinkhaSemanticTextAnchor>()
+        var membership: [Data] = []
+        var unavailable = 0
+
+        for record in scoped where record.item.kind == .ref
+            && record.item.providerID.utf8.elementsEqual(source.providerID.utf8)
+            && record.item.canonicalKey.utf8.elementsEqual(source.canonicalKey.utf8) {
+            do {
+                let scope: Scope
+                let anchor = try TorahSemanticAnchorAssociation.decoding(record.item, location: record.location)?.anchor
+                if let anchor {
+                    guard questionAnchors.contains(anchor) else { continue }
+                    scope = .excerpt
+                } else if let blockID = record.blockId {
+                    guard !blockID.isEmpty else { throw PinkhaResearchError.invalidScope }
+                    guard questionBlocks.contains(Data(blockID.utf8)) else { continue }
+                    scope = .block
+                } else {
+                    scope = .document
+                }
+                guard !record.item.id.isEmpty, counts[StorageKey(record)] == 1 else {
+                    throw TorahAssociationRepositoryError.malformedCanonicalData
+                }
+                _ = try TorahAssociationInspectorSelection.resolve(record.item)
+                let payload = try Self.witness(record)
+                membership.append(payload)
+                switch scope {
+                case .document: documentLinked = true
+                case .block:
+                    if let blockID = record.blockId { linkedBlocks.insert(Data(blockID.utf8)) }
+                case .excerpt:
+                    if let anchor { linkedAnchors.insert(anchor) }
+                }
+            } catch {
+                unavailable += 1
+            }
+        }
+        // Supplier order is not relationship identity. No per-question rescan of
+        // all records and no expansion of every document link into every question.
+        membership.sort { $0.lexicographicallyPrecedes($1) }
+        self.rows = input.questions.compactMap { question in
+            var scopes: [Scope] = []
+            if documentLinked { scopes.append(.document) }
+            if linkedBlocks.contains(Data(question.blockID.utf8)) { scopes.append(.block) }
+            if let anchor = question.anchor, linkedAnchors.contains(anchor) { scopes.append(.excerpt) }
+            guard !scopes.isEmpty else { return nil }
+            return Row(question: question, scopes: scopes, input: input, records: membership)
+        }
+        unavailableRecordCount = unavailable
+    }
+
+    /// Resolve a reviewed row only from a fresh authorized projection. A retained
+    /// question ID cannot survive an unlink, retarget, recapture, payload change,
+    /// accepted-snapshot replacement or a change to the original link set.
+    public func question(for expected: Row) throws -> PinkhaOpenQuestion {
+        guard input == expected.input,
+              let current = rows.first(where: { $0.id == expected.id }),
+              current.scopes == expected.scopes, current.records == expected.records else {
+            throw PinkhaResearchError.missingItem
+        }
+        return current.question
+    }
+
+    private static func witness<Value: Encodable>(_ value: Value) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(value)
+    }
+}
+
+/// Per-presentation read lifetime. A failed, cancelled or retired read is never
+/// an accepted empty result, and an earlier completion cannot repopulate rows.
+public struct PinkhaResearchSourceQuestionsLoadState {
+    public struct Request: Hashable, Sendable {
+        fileprivate let generation: UUID
+        public let input: PinkhaResearchSourceQuestions.Input
+    }
+
+    public private(set) var input: PinkhaResearchSourceQuestions.Input?
+    public private(set) var projection: PinkhaResearchSourceQuestions?
+    public private(set) var error: (any Error)?
+    public private(set) var isLoading = false
+    private var activeRequest: Request?
+
+    public init() {}
+
+    @discardableResult
+    public mutating func begin(_ input: PinkhaResearchSourceQuestions.Input) -> Request {
+        let request = Request(generation: UUID(), input: input)
+        self.input = input
+        activeRequest = request
+        projection = nil
+        error = nil
+        isLoading = true
+        return request
+    }
+
+    @discardableResult
+    public mutating func complete(_ request: Request, projection: PinkhaResearchSourceQuestions) -> Bool {
+        guard activeRequest == request, input == request.input, projection.input == request.input else { return false }
+        self.projection = projection
+        activeRequest = nil
+        error = nil
+        isLoading = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func fail(_ request: Request, error: (any Error)?) -> Bool {
+        guard activeRequest == request, input == request.input else { return false }
+        activeRequest = nil
+        projection = nil
+        self.error = error
+        isLoading = false
+        return true
+    }
+
+    public mutating func discard(for input: PinkhaResearchSourceQuestions.Input? = nil,
+                                 error: (any Error)? = nil) {
+        self.input = input
+        activeRequest = nil
+        projection = nil
+        self.error = error
+        isLoading = false
+    }
+}

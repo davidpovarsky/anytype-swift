@@ -16,6 +16,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var editingQuestion: PinkhaOpenQuestion?
     @State private var reviewingQuestion: PinkhaOpenQuestion?
     @State private var groupingSource: PinkhaCollectedSource?
+    @State private var sourceForQuestions: PinkhaCollectedSource?
     @State private var showsComparison = false
     @State private var relatedRetryTask: Task<Void, Never>?
     @State private var questionTopicRetryTask: Task<Void, Never>?
@@ -119,6 +120,9 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(item: $reviewingQuestion, onDismiss: { Task { await model.reload() } }) { question in
                 PinkhaResearchQuestionReviewView(model: model, question: question)
             }
+            .sheet(item: $sourceForQuestions, onDismiss: { Task { await model.reload() } }) { source in
+                PinkhaResearchSourceQuestionsView(model: model, source: source)
+            }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
             }
@@ -190,6 +194,11 @@ struct PinkhaResearchWorkspaceView: View {
                         Button(tr("איפה כבר כתבתי על זה?", "Where have I written about this?")) {
                             model.openCollectedSource(source, related: true)
                         }
+                        Button(tr("קושיות המקושרות למקור במסמך זה", "Questions linked to source in this document")) {
+                            sourceForQuestions = source
+                        }
+                        .disabled(model.isLoading)
+                        .accessibilityIdentifier("pinkha-source-linked-questions")
                         if source.excerpt != nil {
                             Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
                                 Task { await model.quote(source) }
@@ -258,6 +267,10 @@ struct PinkhaResearchWorkspaceView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
+        .accessibilityAction(named: Text(tr("קושיות המקושרות למקור במסמך זה", "Questions linked to source in this document"))) {
+            guard !model.isLoading else { return }
+            sourceForQuestions = source
+        }
         if let transfer = try? source.transferForInsertion() {
             row.onDrag { transfer.itemProvider }
         } else {
