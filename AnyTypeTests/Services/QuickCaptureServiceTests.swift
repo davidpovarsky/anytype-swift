@@ -228,14 +228,14 @@ final class QuickCaptureServiceTests {
     }
 
 
-    @Test func completeMoveDeletesOnlyTheVerifiedSourceAndKeepsTheTargetPointer() async throws {
+    @Test func completeCopyRetainsSourceWithoutAConditionalDeleteContract() async {
         await configureMove()
-        let result = try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
-        #expect(result.id == "copy")
-        #expect(await middleware.deletedIds == ["draft"])
+        await expectUnverifiedMove()
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(await middleware.deletedIds.isEmpty)
         #expect(await middleware.previewReads == ["draft", "copy", "draft", "copy"])
-        #expect(storage.draftObjectId(spaceId: "space") == nil)
-        #expect(storage.draftObjectId(spaceId: "target-space") == "copy")
+        expectBothPointers()
+        #expect(storage.lastCaptureSpaceId() == "space")
     }
 
     @Test func moveWithLostFormattingKeepsBothRecoverableDrafts() async {
@@ -271,13 +271,12 @@ final class QuickCaptureServiceTests {
         #expect(await middleware.deletedIds.isEmpty)
     }
 
-    @Test func failedMoveDeletionKeepsBothRecoverablePointers() async {
+    @Test func moveNeverDispatchesTheUnconditionalDeleteEvenIfItWouldFail() async {
         await configureMove()
         await middleware.failDelete()
-        await #expect(throws: CaptureTestError.self) {
-            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
-        }
+        await expectUnverifiedMove()
         expectBothPointers()
+        #expect(await middleware.deleteAttempts == 0)
         #expect(await middleware.deletedIds.isEmpty)
     }
 
@@ -448,9 +447,7 @@ final class QuickCaptureServiceTests {
         var changed = moveView()
         changed.blocks[1].text.text = "A source edit after the source verification"
         await middleware.changeSourceDuringSecondTargetRead(changed)
-        await #expect(throws: QuickCaptureError.self) {
-            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
-        }
+        await expectUnverifiedMove()
         #expect(await middleware.previewReads == ["draft", "copy", "draft", "copy"])
         #expect(await middleware.deleteAttempts == 0)
         let remaining = try #require(await middleware.currentSourceView())
@@ -479,6 +476,17 @@ final class QuickCaptureServiceTests {
             source: source ?? [moveView()], target: target ?? [moveView(target: true)],
             created: moveDetails(target: true)
         )
+    }
+
+    private func expectUnverifiedMove() async {
+        do {
+            _ = try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+            Issue.record("A move must not report completion without an original conditional delete")
+        } catch QuickCaptureError.sourceDeletionUnverified {
+            // The original and positively created target remain independently recoverable.
+        } catch {
+            Issue.record("Unexpected move failure: \(error)")
+        }
     }
 
     private func expectMoveRefusal() async {
