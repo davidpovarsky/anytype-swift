@@ -170,11 +170,18 @@ private final class DownloadPreservationHTTPFixture {
         let encodedName = filename.addingPercentEncoding(
             withAllowedCharacters: CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._")
         )!
-        response = Data(("HTTP/1.1 200 OK\r\n"
-            + "Content-Type: application/octet-stream\r\n"
-            + "Content-Length: \(body.count)\r\n"
-            + "Content-Disposition: attachment; filename*=UTF-8''\(encodedName)\r\n"
-            + "Connection: close\r\n\r\n").utf8) + body
+        let headers: [String] = [
+            "HTTP/1.1 200 OK",
+            "Content-Type: application/octet-stream",
+            "Content-Length: \(body.count)",
+            "Content-Disposition: attachment; filename*=UTF-8''\(encodedName)",
+            "Connection: close",
+            "",
+            ""
+        ]
+        var message = Data(headers.joined(separator: "\r\n").utf8)
+        message.append(body)
+        response = message
     }
 
     func start() async throws -> URL {
