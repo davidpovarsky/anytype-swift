@@ -117,7 +117,12 @@ struct PinkhaSourceComparisonView: View {
         return alignmentPresentation.result(context: alignmentContext)
     }
 
-    private var hasAlignedSegments: Bool { activeAlignment?.matches.isEmpty == false }
+    private var activeAlignmentNavigation: Alignment.NavigationSnapshot? {
+        guard !anyInsertionInFlight, !leftPane.isLoading, !rightPane.isLoading,
+              leftPane.error == nil, rightPane.error == nil,
+              leftDocument != nil, rightDocument != nil else { return nil }
+        return alignmentPresentation.navigationSnapshot(context: alignmentContext)
+    }
 
     private var differencePair: Differences.Pair? {
         guard let leftInput = leftRequestID.input, let rightInput = rightRequestID.input else { return nil }
@@ -145,6 +150,8 @@ struct PinkhaSourceComparisonView: View {
 
     var body: some View {
         let comparison = activeDifferences
+        let alignmentNavigation = activeAlignmentNavigation
+        let hasAlignedSegments = alignmentNavigation?.isEmpty == false
         return NavigationStack {
             VStack(spacing: 0) {
                 HStack {
@@ -183,24 +190,24 @@ struct PinkhaSourceComparisonView: View {
                     if geometry.size.width >= 700 {
                         HStack(spacing: 0) {
                             pane(state: leftPane, source: left, visible: $leftVisibleSegment,
-                                 id: "first", differences: comparison) {
+                                 id: "first", differences: comparison, alignment: alignmentNavigation) {
                                 leftRetryGeneration += 1
                             }
                             Divider()
                             pane(state: rightPane, source: right, visible: $rightVisibleSegment,
-                                 id: "second", differences: comparison) {
+                                 id: "second", differences: comparison, alignment: alignmentNavigation) {
                                 rightRetryGeneration += 1
                             }
                         }
                     } else {
                         VStack(spacing: 0) {
                             pane(state: leftPane, source: left, visible: $leftVisibleSegment,
-                                 id: "first", differences: comparison) {
+                                 id: "first", differences: comparison, alignment: alignmentNavigation) {
                                 leftRetryGeneration += 1
                             }
                             Divider()
                             pane(state: rightPane, source: right, visible: $rightVisibleSegment,
-                                 id: "second", differences: comparison) {
+                                 id: "second", differences: comparison, alignment: alignmentNavigation) {
                                 rightRetryGeneration += 1
                             }
                         }
@@ -454,7 +461,7 @@ struct PinkhaSourceComparisonView: View {
                             ScrollView {
                                 LazyVStack(alignment: .leading, spacing: 8) {
                                     ForEach(result.matches) { match in
-                                        Button { selectAlignment(match, in: result) } label: {
+                                        Button { selectAlignment(match, resultID: result.id) } label: {
                                             HStack {
                                                 AnytypeText(he ? match.first.hebrewRef ?? match.first.canonicalRef
                                                             : match.first.canonicalRef, style: .bodyRegular)
@@ -554,12 +561,12 @@ struct PinkhaSourceComparisonView: View {
 
     private func moveAlignment(_ direction: Alignment.Direction, in result: Alignment) {
         guard let next = result.moving(direction, after: selectedAlignmentID) else { return }
-        selectAlignment(next, in: result)
+        selectAlignment(next, resultID: result.id)
     }
 
-    private func selectAlignment(_ expected: Alignment.Match, in result: Alignment,
+    private func selectAlignment(_ expected: Alignment.Match, resultID: UUID,
                                  counterpartOf side: Alignment.Side? = nil) {
-        guard !anyInsertionInFlight, let current = activeAlignment, current.id == result.id else { return }
+        guard !anyInsertionInFlight, let current = activeAlignment, current.id == resultID else { return }
         do {
             let match = try current.validatedMatch(expected.id, context: alignmentContext,
                                                     left: leftDocument, right: rightDocument)
@@ -573,8 +580,8 @@ struct PinkhaSourceComparisonView: View {
     }
 
     private func synchronizeAlignment(from side: Alignment.Side, segmentID: String?) {
-        guard synchronizesScroll, let segmentID, let result = activeAlignment,
-              let match = result.match(for: segmentID, on: side, context: alignmentContext) else { return }
+        guard synchronizesScroll, let segmentID, let snapshot = activeAlignmentNavigation,
+              let match = snapshot.match(for: segmentID, on: side) else { return }
         selectedAlignmentID = match.id
         if side == .first {
             if rightVisibleSegment?.utf8.elementsEqual(match.second.id.utf8) != true {
@@ -886,6 +893,7 @@ struct PinkhaSourceComparisonView: View {
     @ViewBuilder
     private func pane(state: PinkhaSourceComparisonPane, source: PinkhaCollectedSource?,
                       visible: Binding<String?>, id: String, differences: Differences?,
+                      alignment: Alignment.NavigationSnapshot?,
                       retry: @escaping () -> Void) -> some View {
         let document = state.matches(source) ? state.document : nil
         if let document {
@@ -947,11 +955,10 @@ struct PinkhaSourceComparisonView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id(segment.id)
                             .contextMenu {
-                                if let alignment = activeAlignment,
-                                   let match = alignment.match(for: segment.id, on: id == "first" ? .first : .second,
-                                                               context: alignmentContext) {
+                                if let alignment,
+                                   let match = alignment.match(for: segment.id, on: id == "first" ? .first : .second) {
                                     Button(tr("הצגת הקטע המקביל", "Show counterpart")) {
-                                        selectAlignment(match, in: alignment, counterpartOf: id == "first" ? .first : .second)
+                                        selectAlignment(match, resultID: alignment.id, counterpartOf: id == "first" ? .first : .second)
                                     }
                                     .disabled(anyInsertionInFlight)
                                     .accessibilityIdentifier("pinkha-comparison-\(id)-counterpart-\(segment.id)")

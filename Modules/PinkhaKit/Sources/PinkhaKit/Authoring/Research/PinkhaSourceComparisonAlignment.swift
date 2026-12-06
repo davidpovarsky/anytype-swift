@@ -46,6 +46,31 @@ public struct PinkhaSourceComparisonAlignment: Sendable {
         public func segment(for side: Side) -> TorahTextSegment { side == .first ? first : second }
     }
 
+
+    /// Read-only row targets obtained from one fully validated accepted presentation.
+    /// This immutable value may be retained by a View closure; it never authorizes
+    /// an action. Explicit actions must re-read the current result ID/context and
+    /// call validatedMatch with both current complete original pane documents.
+    public struct NavigationSnapshot: Sendable {
+        private let alignment: PinkhaSourceComparisonAlignment
+
+        fileprivate init(_ alignment: PinkhaSourceComparisonAlignment) {
+            self.alignment = alignment
+        }
+
+        public var id: UUID { alignment.id }
+        public var isEmpty: Bool { alignment.matches.isEmpty }
+
+        /// Uses the exact map that passed full context validation at acquisition.
+        /// Obtain a fresh snapshot for each body evaluation or scroll event.
+        public func match(for segmentID: String, on side: Side) -> Match? {
+            guard let index = (side == .first ? alignment.firstTargets : alignment.secondTargets)[Data(segmentID.utf8)] else {
+                return nil
+            }
+            return alignment.matches[index]
+        }
+    }
+
     public let id = UUID()
     public let context: Context
     public let matches: [Match]
@@ -206,6 +231,15 @@ public struct PinkhaSourceComparisonAlignment: Sendable {
             accepted?.context == context ? accepted : nil
         }
         public func failure(context: Context) -> Error? { failed?.context == context ? error : nil }
+
+        /// The only creation path for row-navigation snapshots. Full original
+        /// context equality is performed once here, never inferred from UUID alone.
+        /// Invalidating/replacing this presentation denies further acquisitions;
+        /// retained snapshots remain read-only data, not action authority.
+        public func navigationSnapshot(context: Context) -> NavigationSnapshot? {
+            guard let accepted, accepted.context == context, accepted.isAvailable else { return nil }
+            return NavigationSnapshot(accepted)
+        }
 
         @discardableResult
         public mutating func complete(_ result: PinkhaSourceComparisonAlignment, for request: Request) -> Bool {

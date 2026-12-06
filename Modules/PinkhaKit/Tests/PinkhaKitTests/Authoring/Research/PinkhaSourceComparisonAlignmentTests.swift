@@ -530,4 +530,262 @@ final class PinkhaSourceComparisonAlignmentTests: XCTestCase {
         print("PINKHA_ALIGNMENT_PROFILE " + (try XCTUnwrap(String(data: encoded, encoding: .utf8))))
     }
 
+
+    func testNavigationSnapshotRequiresCurrentAcceptedInputAndExactNativeTargets() throws {
+        let (a, b) = try editions()
+        let firstCapture = try capture(a), secondCapture = try capture(b)
+        let generation = UUID()
+        let current = context(firstCapture, secondCapture, generation: generation)
+        let target = "Genesis-caf\u{00E9}:1"
+        let left = copy(a.document, segments: [.init(canonicalRef: target, text: "שָׁלוֹם", ordinal: 0)])
+        let right = copy(b.document, segments: [.init(canonicalRef: target, text: "נוסח שני", ordinal: 0)])
+        let result = try Alignment(context: current, left: left, right: right)
+        var state = Alignment.Presentation()
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        let request = state.begin(context: current)
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertTrue(state.complete(result, for: request))
+        let snapshot = try XCTUnwrap(state.navigationSnapshot(context: current))
+        XCTAssertEqual(snapshot.id, result.id)
+        XCTAssertFalse(snapshot.isEmpty)
+        XCTAssertEqual(Data(try XCTUnwrap(snapshot.match(for: target, on: .first)).first.text.utf8),
+                       Data("שָׁלוֹם".utf8))
+        XCTAssertEqual(Data(try XCTUnwrap(snapshot.match(for: target, on: .second)).second.text.utf8),
+                       Data("נוסח שני".utf8))
+        XCTAssertNil(snapshot.match(for: "Genesis-cafe\u{0301}:1", on: .first))
+        XCTAssertNil(snapshot.match(for: "Genesis-cafe\u{0301}:1", on: .second))
+        XCTAssertNil(snapshot.match(for: "not-loaded", on: .first))
+
+        let edited = try capture(a, id: firstCapture.id, text: "changed retained original capture")
+        let edition = try capture(b, id: firstCapture.id)
+        let invalidContexts = [
+            context(firstCapture, secondCapture),
+            context(firstCapture, secondCapture, generation: generation, leftRetry: 1),
+            context(firstCapture, secondCapture, generation: generation, rightRetry: 1),
+            context(edited, secondCapture, generation: generation),
+            context(edition, secondCapture, generation: generation),
+            context(secondCapture, firstCapture, generation: generation),
+            context(firstCapture, nil, generation: generation)
+        ]
+        for changed in invalidContexts {
+            XCTAssertNotEqual(current, changed)
+            XCTAssertNil(state.navigationSnapshot(context: changed))
+        }
+    }
+
+    func testNavigationSnapshotAcquisitionRetiresForLoadsErrorsCancellationAndReplacement() throws {
+        let (a, b) = try editions()
+        let firstCapture = try capture(a), secondCapture = try capture(b)
+        let generation = UUID()
+        let current = context(firstCapture, secondCapture, generation: generation)
+        let result = try Alignment(context: current, left: a.document, right: b.document)
+        var state = Alignment.Presentation()
+        let initial = state.begin(context: current)
+        XCTAssertTrue(state.complete(result, for: initial))
+        let retained = try XCTUnwrap(state.navigationSnapshot(context: current))
+
+        let retryContext = context(firstCapture, secondCapture, generation: generation, leftRetry: 1)
+        let retry = state.begin(context: retryContext)
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertNil(state.navigationSnapshot(context: retryContext))
+        XCTAssertFalse(state.complete(result, for: initial))
+        XCTAssertTrue(state.fail(Alignment.Failure.changedDocument, for: retry))
+        XCTAssertNil(state.navigationSnapshot(context: retryContext))
+        XCTAssertFalse(state.complete(result, for: retry))
+
+        let cancelled = state.begin(context: current)
+        XCTAssertTrue(state.fail(CancellationError(), for: cancelled))
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertFalse(state.complete(result, for: cancelled))
+
+        let departure = state.begin(context: current)
+        state.invalidate()
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertFalse(state.complete(result, for: departure))
+
+        // A retained read-only value is not a current result/permission witness.
+        // Even a replacement with the same Context has a fresh accepted result ID.
+        let replacement = try Alignment(context: current, left: a.document, right: b.document)
+        let next = state.begin(context: current)
+        XCTAssertTrue(state.complete(replacement, for: next))
+        let fresh = try XCTUnwrap(state.navigationSnapshot(context: current))
+        XCTAssertEqual(fresh.id, replacement.id)
+        XCTAssertNotEqual(fresh.id, retained.id)
+        XCTAssertFalse(state.complete(result, for: initial))
+        XCTAssertEqual(state.navigationSnapshot(context: current)?.id, replacement.id)
+    }
+
+    func testNavigationSnapshotPreservesUnavailableAndEmptyCoverageDistinction() throws {
+        let (a, b) = try editions()
+        let current = try context(capture(a), capture(b))
+        let unavailable = try Alignment(context: current, left: nil, right: b.document)
+        var state = Alignment.Presentation()
+        let missing = state.begin(context: current)
+        XCTAssertTrue(state.complete(unavailable, for: missing))
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertEqual(state.result(context: current)?.unavailableReason, .notLoaded)
+
+        let different = copy(b.document, segments: [
+            .init(canonicalRef: "Different-loaded:1", text: "אחר", ordinal: 0)
+        ])
+        let empty = try Alignment(context: current, left: a.document, right: different)
+        let noOverlap = state.begin(context: current)
+        XCTAssertTrue(state.complete(empty, for: noOverlap))
+        let snapshot = try XCTUnwrap(state.navigationSnapshot(context: current))
+        XCTAssertTrue(snapshot.isEmpty)
+        XCTAssertNil(snapshot.match(for: "Different-loaded:1", on: .second))
+        XCTAssertNil(state.result(context: current)?.unavailableReason)
+
+        let duplicate = copy(a.document, segments: a.document.segments + a.document.segments)
+        let ambiguous = try Alignment(context: current, left: duplicate, right: b.document)
+        let ambiguousRequest = state.begin(context: current)
+        XCTAssertTrue(state.complete(ambiguous, for: ambiguousRequest))
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        XCTAssertEqual(state.result(context: current)?.unavailableReason, .ambiguousTargets)
+    }
+
+    func testNavigationSnapshotDoesNotAuthorizeStaleFullDocumentActions() throws {
+        let (a, b) = try editions()
+        let firstCapture = try capture(a), secondCapture = try capture(b)
+        let generation = UUID()
+        let current = context(firstCapture, secondCapture, generation: generation)
+        let result = try Alignment(context: current, left: a.document, right: b.document)
+        var state = Alignment.Presentation()
+        let request = state.begin(context: current)
+        XCTAssertTrue(state.complete(result, for: request))
+        let snapshot = try XCTUnwrap(state.navigationSnapshot(context: current))
+        let selected = try XCTUnwrap(snapshot.match(for: a.document.segments[0].id, on: .first))
+        XCTAssertEqual(try result.validatedMatch(selected.id, context: current,
+            left: a.document, right: b.document).id, selected.id)
+
+        for side in Alignment.Side.allCases {
+            let changedLeft = side == .first
+                ? copy(a.document, rawPayload: a.document.rawProviderPayload + " changed") : a.document
+            let changedRight = side == .second
+                ? copy(b.document, rawPayload: b.document.rawProviderPayload + " changed") : b.document
+            XCTAssertThrowsError(try result.validatedMatch(selected.id, context: current,
+                left: changedLeft, right: changedRight)) {
+                XCTAssertEqual($0 as? Alignment.Failure, .changedDocument)
+            }
+        }
+        let changedEdition = try changedSource(b.document, key: "editionID", value: "changed-edition")
+        XCTAssertThrowsError(try result.validatedMatch(selected.id, context: current,
+            left: a.document, right: changedEdition)) {
+            XCTAssertEqual($0 as? Alignment.Failure, .changedDocument)
+        }
+        let changedInput = context(firstCapture, secondCapture, generation: generation, rightRetry: 1)
+        XCTAssertNil(state.navigationSnapshot(context: changedInput))
+        XCTAssertThrowsError(try result.validatedMatch(selected.id, context: changedInput,
+            left: a.document, right: b.document)) {
+            XCTAssertEqual($0 as? Alignment.Failure, .changedInput)
+        }
+        state.invalidate()
+        XCTAssertNil(state.navigationSnapshot(context: current))
+        // The View must not act on this retained value; its current result lookup
+        // is now absent. The original full action validator was not replaced.
+        XCTAssertNil(state.result(context: current))
+    }
+
+    /// Same retained DTO hashes/window/checksums as the original profile. Measures
+    /// only the new validated snapshot route; original profile/acceptance bodies
+    /// above remain unchanged and are not silently replaced with this fast path.
+    func testProfileValidatedNavigationSnapshotFor4096TargetsAndPaneEvaluations() throws {
+        let (a, b) = try editions()
+        let first = (0..<4_096).map {
+            TorahTextSegment(canonicalRef: "Genesis-loaded:\($0)", text: "שָׁלוֹם \($0)", ordinal: $0)
+        }
+        let second = (0..<8_192).reversed().map {
+            TorahTextSegment(canonicalRef: "Genesis-loaded:\($0)", text: "מקור שני \($0)", ordinal: $0)
+        }
+        let left = copy(a.document, segments: first), right = copy(b.document, segments: second)
+        let leftID = try XCTUnwrap(UUID(uuidString: "11111111-1111-4111-8111-111111111111"))
+        let rightID = try XCTUnwrap(UUID(uuidString: "22222222-2222-4222-8222-222222222222"))
+        let generation = try XCTUnwrap(UUID(uuidString: "33333333-3333-4333-8333-333333333333"))
+        let current = try context(capture(a, id: leftID), capture(b, id: rightID), generation: generation)
+        let leftBytes = try bytes(left), rightBytes = try bytes(right)
+        func digest(_ data: Data) -> String {
+            SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        }
+        XCTAssertEqual(digest(leftBytes), "20dcbcd1558e770e71cf39044492aebca23fdfec9072796a4dc24b5f7c984b68")
+        XCTAssertEqual(digest(rightBytes), "9bf4230a18f4b36705e99e9645e00d14824fca646fb2d173e1797691e1936570")
+
+        let result = try Alignment(context: current, left: left, right: right)
+        var state = Alignment.Presentation()
+        let request = state.begin(context: current)
+        XCTAssertTrue(state.complete(result, for: request))
+        let snapshot = try XCTUnwrap(state.navigationSnapshot(context: current))
+        var measurements: [[String: Any]] = []
+        func measure(_ name: String, iterations: Int, _ operation: (Int) throws -> Int) throws -> Int {
+            var checksum = 0
+            let start = DispatchTime.now().uptimeNanoseconds
+            for index in 0..<iterations { checksum &+= try operation(index) }
+            let elapsed = DispatchTime.now().uptimeNanoseconds - start
+            measurements.append([
+                "name": name, "iterations": iterations, "checksum": checksum,
+                "elapsedNanoseconds": elapsed, "nanosecondsPerIteration": Double(elapsed) / Double(iterations)
+            ])
+            return checksum
+        }
+        let acquisitions = try measure("validatedSnapshotAcquisition", iterations: 256) { _ in
+            state.navigationSnapshot(context: current) != nil ? 1 : 0
+        }
+        XCTAssertEqual(acquisitions, 256)
+        let lookups = try measure("validatedSnapshotExactTargetLookup", iterations: 8_192) { index in
+            let side: Alignment.Side = index < 4_096 ? .first : .second
+            guard let match = snapshot.match(for: first[index % 4_096].id, on: side) else {
+                throw Alignment.Failure.missingMatch
+            }
+            return match.segment(for: side).ordinal + 1
+        }
+        XCTAssertEqual(lookups, 2 * 4_096 * 4_097 / 2)
+
+        let window = (0..<64).map { first[$0 * 61].id }
+        let rowGuards = try measure("validatedSnapshot64RowsPerPane", iterations: 4) { _ in
+            guard let accepted = state.navigationSnapshot(context: current) else {
+                throw Alignment.Failure.changedInput
+            }
+            var hits = 0
+            for segmentID in window {
+                for side in Alignment.Side.allCases {
+                    guard accepted.match(for: segmentID, on: side) != nil else {
+                        throw Alignment.Failure.missingMatch
+                    }
+                    hits += 1
+                }
+            }
+            return hits
+        }
+        XCTAssertEqual(rowGuards, 4 * 64 * 2)
+
+        let actions = try measure("unchangedFullDTOExplicitAction", iterations: 4) { index in
+            let selected = result.matches[index * 61]
+            let accepted = try result.validatedMatch(selected.id, context: current, left: left, right: right)
+            return accepted.first.ordinal + 1
+        }
+        XCTAssertEqual(actions, (0..<4).reduce(0) { $0 + $1 * 61 + 1 })
+
+        let report: [String: Any] = [
+            "schema": "pinkha-alignment-snapshot-profile-v1",
+            "baselineNativeSource": "9dbab2ed658cdd55c89b0b224010993ced48942b",
+            "leftSegments": first.count, "rightSegments": second.count, "sharedSegments": result.matches.count,
+            "leftDocumentSHA256": digest(leftBytes), "rightDocumentSHA256": digest(rightBytes),
+            "leftDocumentBytes": leftBytes.count, "rightDocumentBytes": rightBytes.count,
+            "leftCaptureID": leftID.uuidString, "rightCaptureID": rightID.uuidString,
+            "generation": generation.uuidString, "measurements": measurements,
+            "measurementBoundary": "Debug original PinkhaKit APIs on byte-identical retained DTOs. Four64-row-per-pane evaluations each acquire a fresh full-context validated snapshot. Full DTO action validation unchanged. No mounted UI/frame/device or release-build claim."
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
+        if let destination = ProcessInfo.processInfo.environment["PINKHA_ALIGNMENT_SNAPSHOT_PROFILE_OUTPUT"] {
+            let folder = URL(fileURLWithPath: destination, isDirectory: true)
+            let outputAlreadyExists = FileManager.default.fileExists(atPath: folder.path)
+            XCTAssertFalse(outputAlreadyExists)
+            guard !outputAlreadyExists else { throw CocoaError(.fileWriteFileExists) }
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            try leftBytes.write(to: folder.appendingPathComponent("left-4096.json"), options: [.atomic])
+            try rightBytes.write(to: folder.appendingPathComponent("right-8192.json"), options: [.atomic])
+            try encoded.write(to: folder.appendingPathComponent("profile.json"), options: [.atomic])
+        }
+        print("PINKHA_ALIGNMENT_SNAPSHOT_PROFILE " + (try XCTUnwrap(String(data: encoded, encoding: .utf8))))
+    }
+
 }
