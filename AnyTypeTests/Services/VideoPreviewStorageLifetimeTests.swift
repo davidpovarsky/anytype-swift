@@ -278,7 +278,7 @@ final class VideoPreviewStorageLifetimeTests: XCTestCase {
             writer.start()
             await test.fulfillment(of: [writer.finished], timeout: 20)
             guard writer.terminal else { throw FixtureError.writerTimeout }
-            let fence = XCTestExpectation(description: "Actual movie callback queue returned")
+            let fence = XCTestExpectation(description: "Actual movie submission queue drained after native completion")
             let returned = Counter()
             writer.queue.async { returned.increment(); fence.fulfill() }
             await test.fulfillment(of: [fence], timeout: 5)
@@ -404,10 +404,12 @@ final class VideoPreviewStorageLifetimeTests: XCTestCase {
             ending = true
             input.markAsFinished()
             writer.endSession(atSourceTime: CMTime(value: 2, timescale: 30))
-            // Use the original synchronous completion API only on this private
-            // non-main queue. Its real return establishes completed file writes.
-            let ok: Bool = writer.finishWriting()
-            complete(success: ok && writer.status == .completed)
+            // The supported original callback begins after native file writing
+            // has finished, failed or been cancelled. Every append above has
+            // already returned on this serial submission queue.
+            writer.finishWriting { [self] in
+                complete(success: writer.status == .completed)
+            }
         }
 
         private func complete(success: Bool) {
