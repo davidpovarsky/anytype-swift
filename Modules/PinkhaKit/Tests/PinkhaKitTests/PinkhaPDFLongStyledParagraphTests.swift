@@ -1218,7 +1218,13 @@ private func lsInputRuns(_ text: NSAttributedString) -> [[String: Any]] {
         let font = attributes[NSAttributedString.Key(kCTFontAttributeName as String)] as! CTFont
         let underline = attributes[.underlineStyle] as? NSNumber
         let strike = attributes[.strikethroughStyle] as? NSNumber
-        let color = attributes[NSAttributedString.Key(kCTForegroundColorAttributeName as String)] as? CGColor
+        let colorValue = attributes[NSAttributedString.Key(kCTForegroundColorAttributeName as String)] as AnyObject?
+        let color: CGColor?
+        if let colorValue, CFGetTypeID(colorValue) == CGColor.typeID {
+            color = (colorValue as! CGColor)
+        } else {
+            color = nil
+        }
         let record: [String: Any] = [
             "range": [range.location, range.length],
             "sourceUTF8": lsHex(Data((text.string as NSString).substring(with: range).utf8)),
