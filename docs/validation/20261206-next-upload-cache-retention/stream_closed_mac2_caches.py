@@ -238,11 +238,15 @@ try:
         lifecycle_key="state" if v.get("state") is not None else "status"
         lifecycle_value=v.get(lifecycle_key)
         state=lifecycle_value.strip().lower() if isinstance(lifecycle_value,str) else None
-        contradictory_active=(lifecycle_key=="state" and
-            isinstance(v.get("status"),str) and v["status"].strip().lower() in
-            ("running","building","reserved","queued","starting","active","closure_pending"))
+        secondary_status=v.get("status") if lifecycle_key=="state" else None
+        secondary_absent=(secondary_status is None or
+            (isinstance(secondary_status,str) and not secondary_status.strip()))
+        secondary_finished=(isinstance(secondary_status,str) and
+                            secondary_status.strip().lower()=="finished")
+        # A nonempty unrecognized status may be diagnostic, but that has not
+        # been proved for this record. Retain it rather than infer retirement.
         proven_terminal=(state=="finished" and not v.get("closure_pending",False)
-                         and not contradictory_active)
+                         and (secondary_absent or secondary_finished))
         identity={"path":str(p),"sha256":hashlib.sha256(raw).hexdigest(),
                   "lifecycle_key":lifecycle_key,"lifecycle_value":lifecycle_value}
         if proven_terminal:

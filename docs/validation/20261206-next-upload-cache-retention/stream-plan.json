@@ -1,5 +1,5 @@
 {
-  "schema": "pinkha.closed-cache-stream-plan/2",
+  "schema": "pinkha.closed-cache-stream-plan/3",
   "status": "SOURCE_ONLY_NOT_DISPATCHED_NO_RETIREMENT",
   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
   "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
@@ -92,8 +92,8 @@
     ],
     "lease_classification": {
       "canonical_manager_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
-      "terminal": "Explicit lifecycle state=finished, or status=finished only when state is absent; closure_pending or contradictory active status remains retained.",
-      "unknown": "Every other/missing lifecycle state remains nonterminal/unknown, including status=failed. Unknown memory remains separate, never interpreted as an ownership release."
+      "terminal": "Explicit lifecycle state=finished with absent/empty or explicitly finished status; status=finished alone only when state is absent. closure_pending or any other nonempty status remains retained.",
+      "unknown": "Every other/missing lifecycle state or unresolved nonempty secondary status remains nonterminal/unknown, including diagnostic-looking text and status=failed. Such records require separate proof; this sender does not rewrite/release them."
     },
     "root_peer": {
       "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
@@ -133,5 +133,5 @@
     "PendingShare and Chat source/typecheck/runtime qualification unchanged;0 tests run by this controller.",
     "No global limits, foreign lease/process changes, or source/cache deletion."
   ],
-  "replaces_source_only_commit": "3cd01a91b8de1cedb7de6ac7254daa22fb007682"
+  "replaces_source_only_commit": "acd224b4de7d30e572d81978728fe69f0f4028b1"
 }
