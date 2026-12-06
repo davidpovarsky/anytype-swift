@@ -14,6 +14,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var sourcePickerError: Error?
     @State private var showsQuestionEditor = false
     @State private var editingQuestion: PinkhaOpenQuestion?
+    @State private var reviewingQuestion: PinkhaOpenQuestion?
     @State private var groupingSource: PinkhaCollectedSource?
     @State private var showsComparison = false
     @State private var relatedRetryTask: Task<Void, Never>?
@@ -114,6 +115,9 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .sheet(isPresented: $showsQuestionEditor, onDismiss: { Task { await model.reload() } }) {
                 PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)
+            }
+            .sheet(item: $reviewingQuestion, onDismiss: { Task { await model.reload() } }) { question in
+                PinkhaResearchQuestionReviewView(model: model, question: question)
             }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
@@ -305,7 +309,13 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 .accessibilityValue(question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"))
                 .accessibilityIdentifier("pinkha-open-question-\(question.id.uuidString)")
+                .accessibilityAction(named: Text(tr("הצגת הקושיה והתירוץ", "View question and resolution"))) {
+                    reviewingQuestion = question
+                }
                 .contextMenu {
+                    Button(tr("הצגת הקושיה והתירוץ", "View question and resolution")) {
+                        reviewingQuestion = question
+                    }
                     Button(tr("עריכה", "Edit")) {
                         editingQuestion = question
                         showsQuestionEditor = true

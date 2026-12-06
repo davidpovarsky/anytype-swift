@@ -293,6 +293,130 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(loaded.compactMap { $0.excerpt?.license }, ["CC-BY", "CC-BY", "CC0"])
     }
 
+    func testConfirmedQuestionRemovalPreservesOtherQuestionsBlockAndCanonicalLinks() async throws {
+        let (store, associations, repository) = try environment()
+        let captured = try PinkhaCollectedSource(association: source())
+        _ = try await repository.collect(captured)
+        let basketBefore = store.values["doc"]
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "קושיה להסרה", resolution: "תירוץ ארוך שנקרא במלואו",
+            createdAt: Date(timeIntervalSince1970: 5100))
+        let sibling = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "קושיה אחרת באותו בלוק", createdAt: Date(timeIntervalSince1970: 5101))
+        store.live.insert("p2")
+        let otherBlock = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p2",
+            text: "קושיה בבלוק אחר", createdAt: Date(timeIntervalSince1970: 5102))
+        for item in [question, sibling, otherBlock] { try await repository.addQuestion(item) }
+        store.values["p1", default: [:]]["unrelated"] = "original native metadata"
+        let otherBlockBefore = store.values["p2"]
+        let request = try PinkhaResearchQuestionRemoval.Request(question: question)
+        let current = try await repository.questions()
+        let expected = try request.validatedQuestion(in: current, spaceID: "space", objectID: "doc")
+        try await repository.removeQuestion(expected)
+        let remaining = try await repository.questions()
+        XCTAssertEqual(Set(remaining.map(\.id)), Set([sibling.id, otherBlock.id]))
+        XCTAssertEqual(remaining.first { $0.id == sibling.id }, sibling)
+        XCTAssertEqual(store.values["doc"], basketBefore)
+        XCTAssertEqual(store.values["p2"], otherBlockBefore)
+        XCTAssertEqual(store.values["p1"]?["unrelated"], "original native metadata")
+        XCTAssertTrue(store.live.contains("p1"))
+        let relationCount = await associations.count
+        XCTAssertEqual(relationCount, 1)
+    }
+
+    func testConfirmedQuestionRemovalRefusesNewerSnapshotAndUncertainRetry() async throws {
+        let (store, _, repository) = try environment()
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "קושיה", createdAt: Date(timeIntervalSince1970: 5200))
+        let sibling = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "הקושיה הנשמרת", createdAt: Date(timeIntervalSince1970: 5201))
+        try await repository.addQuestion(question)
+        try await repository.addQuestion(sibling)
+        let oldRequest = try PinkhaResearchQuestionRemoval.Request(question: question)
+        var updated = question
+        updated.resolution = "יישוב מחלון אחר"
+        updated.updatedAt.addTimeInterval(1)
+        try await repository.updateQuestion(updated, expected: question)
+        let updatedValues = store.values
+        let writesBefore = store.writeAttempts
+        let current = try await repository.questions()
+        XCTAssertThrowsError(try oldRequest.validatedQuestion(in: current, spaceID: "space", objectID: "doc")) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .writeConflict)
+        }
+        do {
+            try await repository.removeQuestion(question)
+            XCTFail("The original repository must also reject a stale expected payload.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .writeConflict)
+        }
+        XCTAssertEqual(store.values, updatedValues)
+        XCTAssertEqual(store.writeAttempts, writesBefore)
+
+        let request = try PinkhaResearchQuestionRemoval.Request(question: updated)
+        let expected = try request.validatedQuestion(in: current, spaceID: "space", objectID: "doc")
+        store.throwAfterNextWrite = true
+        do {
+            try await repository.removeQuestion(expected)
+            XCTFail("The fixture interrupts the original receipt after persistence.")
+        } catch is ResearchTestStore.InterruptedReceipt {}
+        let remaining = try await repository.questions()
+        XCTAssertEqual(remaining, [sibling])
+        let writesAfterInterruptedReceipt = store.writeAttempts
+        XCTAssertThrowsError(try request.validatedQuestion(in: remaining, spaceID: "space", objectID: "doc")) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .missingItem)
+        }
+        XCTAssertEqual(store.writeAttempts, writesAfterInterruptedReceipt)
+    }
+
+    func testConfirmedQuestionRemovalPreservesReadonlyUnknownAndCancelledMetadata() async throws {
+        let (store, _, repository) = try environment()
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "מידע לשימור", createdAt: Date(timeIntervalSince1970: 5300))
+        try await repository.addQuestion(question)
+        let originalValues = store.values
+        store.readOnly = true
+        do {
+            try await repository.removeQuestion(question)
+            XCTFail("Read-only metadata must not be removed.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .readOnly)
+        }
+        XCTAssertEqual(store.values, originalValues)
+        store.readOnly = false
+        let raw = try XCTUnwrap(store.values["p1"]?[PinkhaResearchRepository.questionsKey])
+        var envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        envelope["future"] = "preserve"
+        let future = String(decoding: try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys]), as: UTF8.self)
+        store.values["p1"]?[PinkhaResearchRepository.questionsKey] = future
+        let writesBeforeUnknown = store.writeAttempts
+        do {
+            try await repository.removeQuestion(question)
+            XCTFail("A removal must not rewrite unknown metadata.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .malformedMetadata)
+        }
+        XCTAssertEqual(store.values["p1"]?[PinkhaResearchRepository.questionsKey], future)
+        XCTAssertEqual(store.writeAttempts, writesBeforeUnknown)
+
+        store.values = originalValues
+        store.cancelAfterNextRead = true
+        let writesBeforeCancellation = store.writeAttempts
+        let cancelled = Task { @MainActor in
+            do {
+                try await repository.removeQuestion(question)
+                return false
+            } catch is CancellationError {
+                return true
+            } catch {
+                return false
+            }
+        }
+        let refused = await cancelled.value
+        XCTAssertTrue(refused)
+        XCTAssertEqual(store.values, originalValues)
+        XCTAssertEqual(store.writeAttempts, writesBeforeCancellation)
+    }
+
     func testQuestionResolveReopenAndStaleEditConflictPreserveResolution() async throws {
         let (_, _, repository) = try environment()
         let initial = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
