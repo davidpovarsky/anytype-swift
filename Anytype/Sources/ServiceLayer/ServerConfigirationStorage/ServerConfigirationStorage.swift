@@ -93,7 +93,7 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
         // Read the complete authorized source before touching the installed file.
         // This also permits reimporting the currently installed configuration.
         let data = try Data(contentsOf: filePath)
-        try FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+        try prepareStorageDirectory()
         let destination = storagePath.appendingPathComponent(filePath.lastPathComponent)
         try data.write(to: destination, options: .atomic)
         if setupAsCurrent {
@@ -107,7 +107,7 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
             if let storageFailure { throw storageFailure }
             guard let yamlString = fileBase64Content.decodedBase64(), let data = yamlString.data(using: .utf8) else { throw ServerError.badEncoding }
             
-            try FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+            try prepareStorageDirectory()
             let destination = storagePath.appendingPathComponent(Constants.deeplinkProvidedConfigName)
             try data.write(to: destination, options: .atomic)
             
@@ -156,6 +156,18 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
     
     // MARK: - Private func
     
+    private func prepareStorageDirectory() throws {
+        do {
+            try FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+        } catch let error as NSError where error.domain == NSCocoaErrorDomain
+            && error.code == NSFileWriteFileExistsError {
+            // Existing storage is valid only when it is an actual directory.
+            // Preserve and propagate every other filesystem error or entry type.
+            let attributes = try FileManager.default.attributesOfItem(atPath: storagePath.path)
+            guard attributes[.type] as? FileAttributeType == .typeDirectory else { throw error }
+        }
+    }
+
     private func files() -> [String] {
         guard let items = try? FileManager.default.contentsOfDirectory(at: storagePath, includingPropertiesForKeys: nil)
             else { return [] }

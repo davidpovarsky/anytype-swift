@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-06T05:16:21.236064+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/server-configuration-preservation-evidence/original-component-candidate13-r5-catalyst.tar.gz",
+  "bytes": 139566215,
+  "sha256": "fb7ee64aa87db101e2a0bcdd58e561f9b4211ef3745ab14c0f6a03d3abe892ce",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 2013,
+  "head": "d0657dd05c34a48c83b8a3f368f9ccb00f0024a7",
+  "status": "NATIVE_CANDIDATE_FAILURE_RETAINED",
+  "native_exit": 65,
+  "tests_executed": 13,
+  "passed": 9,
+  "failed": 4,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders()",
+      "name": "testBase64ReplacementIsAtomicForConcurrentReaders()",
+      "result": "Failed",
+      "durationInSeconds": 0.6062110662460327
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testConfirmedMissingConfigurationKeepsOriginalAnytypeFallback()",
+      "name": "testConfirmedMissingConfigurationKeepsOriginalAnytypeFallback()",
+      "result": "Passed",
+      "durationInSeconds": 0.0030260086059570312
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()",
+      "name": "testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()",
+      "result": "Failed",
+      "durationInSeconds": 0.0048950910568237305
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testDirectoryAtYAMLPathIsRetainedWhenWriteFails()",
+      "name": "testDirectoryAtYAMLPathIsRetainedWhenWriteFails()",
+      "result": "Passed",
+      "durationInSeconds": 0.0037850141525268555
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testLegacyMigrationRetainsSelectedFile()",
+      "name": "testLegacyMigrationRetainsSelectedFile()",
+      "result": "Passed",
+      "durationInSeconds": 0.003267049789428711
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMalformedBase64RetainsPreviousFileAndSelection()",
+      "name": "testMalformedBase64RetainsPreviousFileAndSelection()",
+      "result": "Passed",
+      "durationInSeconds": 0.0034940242767333984
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMigrationConflictRetainsBothOriginalFilesAndSelection()",
+      "name": "testMigrationConflictRetainsBothOriginalFilesAndSelection()",
+      "result": "Passed",
+      "durationInSeconds": 0.0030670166015625
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()",
+      "name": "testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()",
+      "result": "Passed",
+      "durationInSeconds": 0.0025919675827026367
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testOriginalCodableRepresentationsRoundTripWithoutSchemaChange()",
+      "name": "testOriginalCodableRepresentationsRoundTripWithoutSchemaChange()",
+      "result": "Passed",
+      "durationInSeconds": 0.000702977180480957
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testReadOnlyDirectoryAndFilePreserveSelectionAndBytesAfterActualWriteFailure()",
+      "name": "testReadOnlyDirectoryAndFilePreserveSelectionAndBytesAfterActualWriteFailure()",
+      "result": "Passed",
+      "durationInSeconds": 0.003448009490966797
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes()",
+      "name": "testReimportingInstalledFilePreservesExactBytes()",
+      "result": "Failed",
+      "durationInSeconds": 0.0039370059967041016
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()",
+      "name": "testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()",
+      "result": "Failed",
+      "durationInSeconds": 0.004227995872497559
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testValidationReadFailureRetainsSelectedNetwork()",
+      "name": "testValidationReadFailureRetainsSelectedNetwork()",
+      "result": "Passed",
+      "durationInSeconds": 0.0030649900436401367
+    }
+  ],
+  "source_inputs": 292,
+  "source_bindings": 3,
+  "cache_reuse_allowed_only_after_this_seal": true
+}

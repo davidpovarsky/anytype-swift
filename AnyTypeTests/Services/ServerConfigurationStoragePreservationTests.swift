@@ -277,6 +277,34 @@ final class ServerConfigurationStoragePreservationTests: XCTestCase {
         XCTAssertEqual(events.value, 1)
     }
 
+    func testStoragePathReplacedByFileIsPreservedByBothImportRoutes() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let original = Data("network: original\n".utf8)
+        _ = try fixture.installFile(Fixture.deeplinkName, data: original)
+        fixture.selection.value = .file(Fixture.deeplinkName)
+        let storage = fixture.makeStorage()
+        let retained = fixture.root.appendingPathComponent("RetainedServers", isDirectory: true)
+        try FileManager.default.moveItem(at: fixture.storagePath, to: retained)
+        let marker = Data([19, 0, 255, 23])
+        try marker.write(to: fixture.storagePath)
+        let source = fixture.root.appendingPathComponent("Replacement.yml")
+        let replacement = Data("network: replacement\n".utf8)
+        try replacement.write(to: source)
+        let events = Counter()
+        let observation = storage.installedConfigurationsPublisher.sink { events.increment() }
+        defer { observation.cancel() }
+        XCTAssertThrowsError(try storage.addConfiguration(
+            fileBase64Content: replacement.base64EncodedString(), setupAsCurrent: true))
+        XCTAssertThrowsError(try storage.installAuthorizedConfiguration(from: source, setupAsCurrent: true))
+        XCTAssertEqual(try Data(contentsOf: fixture.storagePath), marker)
+        XCTAssertEqual(try Data(contentsOf: retained.appendingPathComponent(Fixture.deeplinkName)), original)
+        XCTAssertEqual(try Data(contentsOf: source), replacement)
+        XCTAssertEqual(storage.currentConfiguration(), .file(Fixture.deeplinkName))
+        XCTAssertEqual(fixture.reopenedSelection(), .file(Fixture.deeplinkName))
+        XCTAssertEqual(events.value, 1)
+    }
+
     /// Foundation can return /private/var for a file opened through /var.
     /// Compare the real filesystem location and inode, retaining exact target
     /// identity rather than requiring one spelling of Darwin's system alias.

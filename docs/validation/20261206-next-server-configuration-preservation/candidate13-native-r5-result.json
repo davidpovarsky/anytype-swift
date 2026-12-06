@@ -1,0 +1,149 @@
+{
+  "status": "TERMINAL",
+  "started": "2026-12-06T05:12:01.701934+00:00",
+  "controller_pid": 67141,
+  "native_dispatched": true,
+  "source_head": "d0657dd05c34a48c83b8a3f368f9ccb00f0024a7",
+  "source_bindings_before": {
+    "docs/validation/20261206-next-server-configuration-preservation/component/Sources/NetworkServerConfigValue.swift": {
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/ServerConfigirationStorage/NetworkServerConfigValue.swift",
+      "target": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/NetworkServerConfigValue.swift",
+      "sha256": "6eebfefd958eed9c4e1990dbabc5f01fcff3f8a5b6ab60e6a5f9f2b863d8b19e"
+    },
+    "docs/validation/20261206-next-server-configuration-preservation/component/Sources/ServerConfigirationStorage.swift": {
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "target": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "sha256": "f20036f22a0732fe59b31e166ca411fc64c13f48f7ea3336bd56bf0b744a88e6"
+    },
+    "docs/validation/20261206-next-server-configuration-preservation/component/Tests/ServerConfigurationStoragePreservationTests.swift": {
+      "symlink": "../../../../../AnyTypeTests/Services/ServerConfigurationStoragePreservationTests.swift",
+      "target": "AnyTypeTests/Services/ServerConfigurationStoragePreservationTests.swift",
+      "sha256": "b32befbc2c1a340c6e7c5ea06e12262f5f0844cda5d6e0e830a9dcb996c136f7"
+    }
+  },
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/server-configuration-candidate/docs/validation/20261206-next-server-configuration-preservation/component",
+  "destination_observed": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "destination_command": [
+    "xcodebuild",
+    "-showdestinations",
+    "-scheme",
+    "OriginalServerConfigurationValidation",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "dependencies_before": {
+    "pulse": {
+      "head": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "tracked_dirty": ""
+    },
+    "swift-log": {
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "tracked_dirty": ""
+    },
+    "swift-protobuf": {
+      "head": "c6fe6442e6a64250495669325044052e113e990c",
+      "tracked_dirty": ""
+    },
+    "torahinspectorkit": {
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "tracked_dirty": ""
+    }
+  },
+  "original_consumed_lock_sha256": "20ff63ea1ea9bbb2e9c4389c1a993de8c1b125a1f575e5f28e4253fd8b7865ca",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a\n",
+  "expected_methods": 13,
+  "scope": "Exact original ServerConfigurationStorage and unchanged separated native Codable type, actual UserDefaultStorage with unique fixture keys, full original AnytypeCore/PinkhaKit packages and original Kit fc4. Exact same thirteen corrected fixtures as actual R4 baseline8PASS/5FAIL, unchanged byte-for-byte. Only the original storage implementation changes: authorized source read before mutation, atomic writes and preserved selection on directory I/O error. Original R3 and R4 full packets retained. Original install-after-authorization phase only; no security-scope bypass or App/connection/device acceptance.",
+  "pid": 67267,
+  "exit": 65,
+  "timed_out": false,
+  "finished": "2026-12-06T05:13:17.978469+00:00",
+  "input_count": 292,
+  "inputs_unchanged": true,
+  "bindings_unchanged": true,
+  "dependencies_unchanged": true,
+  "log_sha256": "dd3609a991674761fad82d1a518446b5e3bb4dfa3c44addc2c8b9c6d621238fb",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 4,
+        "passedTests": 9,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "OriginalServerConfigurationValidation \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 4,
+    "finishTime": 1796533996.654,
+    "passedTests": 9,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796533923.047,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=516 \"The file \u201cServers\u201d couldn\u2019t be saved in the folder \u201cNetwork\u201d because a file with the same name already exists.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-6E5CE9E4-0536-434D-910E-74CE2BAFAC16/ApplicationSupport/Pinkha/Network/Servers, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-6E5CE9E4-0536-434D-910E-74CE2BAFAC16/ApplicationSupport/Pinkha/Network/Servers, NSUnderlyingError=0x76f504b3f0 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}\"",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 1,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders",
+        "testName": "testBase64ReplacementIsAtomicForConcurrentReaders()"
+      },
+      {
+        "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=516 \"The file \u201cServers\u201d couldn\u2019t be saved in the folder \u201cNetwork\u201d because a file with the same name already exists.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-FDCDA128-1E8D-4E72-BA1E-1707E20E02C9/ApplicationSupport/Pinkha/Network/Servers, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-FDCDA128-1E8D-4E72-BA1E-1707E20E02C9/ApplicationSupport/Pinkha/Network/Servers, NSUnderlyingError=0x76f52eeb50 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}\"",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 3,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename",
+        "testName": "testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()"
+      },
+      {
+        "failureText": "XCTAssertNoThrow failed: threw error \"Error Domain=NSCocoaErrorDomain Code=516 \"The file \u201cServers\u201d couldn\u2019t be saved in the folder \u201cNetwork\u201d because a file with the same name already exists.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-D0A091AD-7CB5-4DD1-8A32-71C2D730CAA7/ApplicationSupport/Pinkha/Network/Servers, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-D0A091AD-7CB5-4DD1-8A32-71C2D730CAA7/ApplicationSupport/Pinkha/Network/Servers, NSUnderlyingError=0x76f52ee520 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}\"",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 11,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes",
+        "testName": "testReimportingInstalledFilePreservesExactBytes()"
+      },
+      {
+        "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=516 \"The file \u201cServers\u201d couldn\u2019t be saved in the folder \u201cNetwork\u201d because a file with the same name already exists.\" UserInfo={NSFilePath=/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-5923A5E6-C62A-4820-A68C-9A0E7AACF9CC/ApplicationSupport/Pinkha/Network/Servers, NSURL=file:///var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PinkhaServerConfiguration-5923A5E6-C62A-4820-A68C-9A0E7AACF9CC/ApplicationSupport/Pinkha/Network/Servers, NSUnderlyingError=0x76f52eeb80 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}\"",
+        "targetName": "OriginalServerConfigurationValidationTests",
+        "testIdentifier": 12,
+        "testIdentifierString": "ServerConfigurationStoragePreservationTests/testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalServerConfigurationValidation/OriginalServerConfigurationValidationTests/ServerConfigurationStoragePreservationTests/testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens",
+        "testName": "testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()"
+      }
+    ],
+    "title": "Test - OriginalServerConfigurationValidation",
+    "topInsights": [
+      {
+        "category": "Longest Test Runs",
+        "impact": "93% of duration",
+        "text": "1 longest test run with outlier durations exceeding 0.53s (three standard deviations)"
+      }
+    ],
+    "totalTestCount": 13
+  },
+  "test-tree_command_exit": 0
+}
