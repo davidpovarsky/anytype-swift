@@ -37,6 +37,20 @@ public struct PinkhaResearchSourceQuestions: Sendable {
             questionsPayload = try PinkhaResearchSourceQuestions.witness(questions)
         }
 
+        /// Presentation only: the model owns an immutable accepted snapshot and
+        /// retires its generation before any reload or mutation. This check must
+        /// not replace full payload validation around native reads or row actions.
+        public func validatePresentationSnapshot(spaceID: String, objectID: String,
+                                                 questionSnapshotID: UUID?) throws {
+            guard self.spaceID.utf8.elementsEqual(spaceID.utf8),
+                  self.objectID.utf8.elementsEqual(objectID.utf8) else {
+                throw PinkhaResearchError.invalidScope
+            }
+            guard questionSnapshotID == self.questionSnapshotID else {
+                throw PinkhaResearchError.missingItem
+            }
+        }
+
         /// Validate both the accepted UI snapshot and the native reads bracketing
         /// the original association supplier. An equal-looking recapture is not
         /// the selected basket item, and Swift String equality is not byte identity.

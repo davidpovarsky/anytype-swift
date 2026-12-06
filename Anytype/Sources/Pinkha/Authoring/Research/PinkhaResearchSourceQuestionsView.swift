@@ -24,7 +24,7 @@ struct PinkhaResearchSourceQuestionsView: View {
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
 
     private var activeQuestions: PinkhaResearchSourceQuestions? {
-        guard let input = load.input, (try? model.validateSourceQuestionsInput(input)) != nil else { return nil }
+        guard let input = load.input, (try? model.validateSourceQuestionsSnapshot(input)) != nil else { return nil }
         return load.projection
     }
 
