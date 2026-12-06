@@ -1,0 +1,11 @@
+--- unexecuted-ccf-controller.py
++++ proposed-engine-budget-controller.py
+@@ -438,7 +438,7 @@
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+  {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+- {"owner":"Engine actual Video10 and custody closed; source64MiB/256MiB only","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++ {"owner":"Engine one SpaceRecency baseline9 allocated plus source64MiB/256MiB; total2.5GiB+64MiB disk/2GiB+256MiB RAM","disk":int(2.5*1024**3)+64*1024**2,"memory":2*1024**3+256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+  {"owner":"PDF numbered-root source160MiB/256MiB; native forecasts suspended until new allocation","disk":160*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
+ ]
+ pendingDisk=0;pendingMemory=0
