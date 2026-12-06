@@ -133,7 +133,7 @@ final class PinkhaPDFTableExportTests: XCTestCase {
         }
     }
 
-    func testTableFootnoteBodyAndExplicitOversizedRowRefusal() throws {
+    func testTableFootnoteBodyAndCompleteOversizedRowPagination() throws {
         let anchor = try noteAnchor("00000000-0000-0000-0000-000000000082")
         let sourceText = "NoteAnchor"
         let source = try PinkhaSemanticText(text: sourceText).capturing(anchor,
@@ -199,15 +199,34 @@ final class PinkhaPDFTableExportTests: XCTestCase {
             let deferredLogical = try actualText(deferredData)
             XCTAssertTrue(deferredLogical.contains(tallText))
             XCTAssertTrue(deferredLogical.contains(deferredNoteText))
-            do {
-                let unexpected = try PinkhaPDFExport.data(for: oversized, legacyTags: legacy)
-                try save(unexpected, name: "table-oversized-unexpected-\(legacy ? "legacy" : "modern")")
-                XCTFail("A native table row taller than a fresh PDF page must be explicitly refused, never flattened or clipped.")
-            } catch PinkhaDocumentExportError.unsupportedBlock(let reason) {
-                XCTAssertTrue(reason.lowercased().contains("table row"), reason)
-            } catch {
-                XCTFail("Expected the explicit PDF native-table-row fit refusal, got \(error)")
+            let oversizedData = try PinkhaPDFExport.data(for: oversized, legacyTags: legacy)
+            try save(oversizedData, name: "table-oversized-complete-\(legacy ? "legacy" : "modern")")
+            let oversizedPDF = try XCTUnwrap(PDFDocument(data: oversizedData))
+            XCTAssertGreaterThan(oversizedPDF.pageCount, 1)
+            XCTAssertLessThan(oversizedPDF.pageCount, 12)
+            let oversizedLogical = try actualText(oversizedData)
+            var originalPages: [Int] = []
+            for index in 0..<80 {
+                let paragraph = "Original bounded paragraph \(index) מָקוֹר"
+                XCTAssertEqual(oversizedLogical.components(separatedBy: paragraph).count - 1, 1,
+                               "Every complete original paragraph, including niqqud, must remain exactly once.")
+                let item = try selected("Original bounded paragraph \(index) ", in: oversizedPDF)
+                let leftColumn = CGRect(x: 54, y: 60, width: 487.28 / 2, height: 721.89)
+                XCTAssertTrue(leftColumn.insetBy(dx: -0.5, dy: -0.5).contains(item.bounds))
+                XCTAssertTrue(item.page.bounds(for: .mediaBox).contains(item.bounds))
+                originalPages.append(oversizedPDF.index(for: item.page))
             }
+            XCTAssertEqual(originalPages, originalPages.sorted())
+            XCTAssertLessThan(try XCTUnwrap(originalPages.first), try XCTUnwrap(originalPages.last))
+            let originalRight = try selected("NoteRight", in: oversizedPDF)
+            XCTAssertEqual(oversizedLogical.components(separatedBy: right.text.text).count - 1, 1)
+            XCTAssertEqual(oversizedPDF.index(for: originalRight.page), try XCTUnwrap(originalPages.first))
+            XCTAssertTrue(CGRect(x: 54 + 487.28 / 2, y: 60, width: 487.28 / 2,
+                                 height: 721.89).contains(originalRight.bounds))
+            XCTAssertEqual(oversized.blocks[0].table, table)
+            XCTAssertEqual(oversized.blocks[1].text.text, longText)
+            XCTAssertEqual(oversized.blocks[2].text.text, right.text.text)
+            XCTAssertEqual(oversized.blocks.map(\.id), ["table", "note-row-left", "note-row-right"])
             print("PDF_NATIVE_TABLE note legacy=\(legacy) pages=\(pdf.pageCount) noteLinks=2 oversizedRowChecked=true")
         }
     }
