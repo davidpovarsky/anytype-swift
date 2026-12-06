@@ -23,3 +23,11 @@ Native tests, full App typecheck, real chat UI, true RPC lifetime and backend or
 Opaque preload IDs are not verified unique ownership tokens. The candidate must not automatically discard late replies. Original explicit removal/clear/discard for accepted current attachments remains; uncertain orphan cleanup is an original backend contract question.
 
 See source-baseline.json for exact source hashes and the fresh three-host ownership receipts. Historical missing registrations remain unknown.
+
+## Candidate source freeze
+
+Baseline 20ee2c75da93784110b07d0b7538a93979a684c5 remains independently addressable. The candidate changes only original ChatAttachmentState.swift plus this documentation. All ten fixture bodies and helpers and the original Handler constructor seam remain byte-identical to that baseline.
+
+Each entry in the existing preloadTasks dictionary now contains a local request UUID, original FileData and the original Task. Dispatch/publication requires that exact current request and unambiguous original file membership. Completion removes only its own matching request. Membership removal/clear first retire dictionary entries, then publish through the original subject, then cancel only the old captured handles; synchronous subscribers cannot cause an older path to cancel a newer handle. No late opaque-ID discard is added.
+
+The original original-file path bytes, type, size and temporary flag are checked without canonical-ID normalization. Invalid update indices return without creating a preload. All native/App/backend gates above remain open until actual qualified execution.

@@ -1,0 +1,30 @@
+{
+  "schema": "pinkha-original-chat-preload-candidate/1",
+  "task": "1221199780413391",
+  "base": "20ee2c75da93784110b07d0b7538a93979a684c5",
+  "qualified_parent": "70368ca1a879b1e5411b7c7d32de6378c422f741",
+  "state_sha256": "96ed40f45175c6d49c6446fad2d3afad15b2e4d13b1bf4701f00017bffb40e9e",
+  "fixture_sha256": "fac59c65bf00740896f3336b60e5e66a0548a1bc32d70eb3a345b70e9a9ff3d7",
+  "fixture_methods": 10,
+  "fixture_changed_from_baseline": false,
+  "handler_changed_from_baseline": false,
+  "changes": [
+    "Per-request UUID in the existing local task dictionary",
+    "Exact current original file membership before dispatch/publication",
+    "Matching-token task removal so an old completion cannot remove/cancel its successor",
+    "Membership retirement precedes synchronous CurrentValueSubject publication; only captured retired handles are cancelled",
+    "Original explicit current-owner remove/clear/discard retained"
+  ],
+  "not_changed": [
+    "Canonical attachment/model identifiers",
+    "Original ChatLinkedObject/FileData/model definitions",
+    "Original FileActionsService/SDK/Auth/Heart/Journal producers",
+    "Opaque preload-ID backend ownership semantics"
+  ],
+  "no_automatic_late_discard": true,
+  "native": "NOT_RUN",
+  "app": "NOT_RUN",
+  "controller": "NOT_CREATED: full genuine original model/UI source closure must be established and reviewed first",
+  "resource_allocation": "Source only, 64 MiB disk /128 MiB RAM; no cache/device/native lease.",
+  "completion_observation": "Test-only read-only Mirror captures real Task handles before retirement; actual Task.value, dependency deinit and zero in-flight work, with finite failure-preserving drains. No production observer."
+}
