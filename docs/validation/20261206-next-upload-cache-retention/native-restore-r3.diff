@@ -1,0 +1,121 @@
+--- r2
++++ r3
+@@ -19,10 +19,13 @@
+ ROOT=P("/Users/m1/builds/pinkha-next-root-cache-restore-255b921a")
+ DISK=14*GIB;RAM=512*MIB
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+-def sha(path):
++def sha(path,deadline=None):
+  h=hashlib.sha256()
+  with P(path).open("rb") as f:
+-  for chunk in iter(lambda:f.read(MIB),b""):h.update(chunk)
++  for chunk in iter(lambda:f.read(MIB),b""):
++   if deadline is not None:assert time.monotonic()<deadline,"Chunked verification deadline"
++   h.update(chunk)
++ if deadline is not None:assert time.monotonic()<deadline,"Final hash verification deadline"
+  return h.hexdigest()
+ def write(path,value):
+  tmp=path.with_name(path.name+".new")
+@@ -37,6 +40,16 @@
+ assert sha(__file__)==args.controller_sha256
+ assert sha(HOME_POLICY)==POLICY_SHA and b"mac-process-admission-policy-20261202" in HOME_POLICY.read_bytes()
+ assert sha(STORAGE)==STORAGE_SHA and sha(HELPER)==HELPER_SHA
++
++# These receiver-created metadata paths must already be genuine own directories.
++# Never follow a substituted ROOT, input directory, spec, or lock path.
++for path,expectedUID in [(P("/Users"),0),(P("/Users/m1"),501),(P("/Users/m1/builds"),501),(ROOT,501),(ROOT/"source-inputs",501)]:
++ s=path.lstat()
++ assert stat.S_ISDIR(s.st_mode) and not path.is_symlink() and s.st_uid==expectedUID and path.resolve()==path,(str(path),"exact native root/ancestor ownership")
++for path in [P(__file__),P(args.spec)]:
++ s=path.lstat();assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and s.st_uid==501 and path.resolve()==path
++assert P(args.spec).parent==ROOT/"source-inputs"
++
+ sp=P(args.spec);assert sp.is_file() and not sp.is_symlink() and sha(sp)==args.spec_sha256
+ spec=json.loads(sp.read_text())
+ assert re.fullmatch(r"[a-z0-9][a-z0-9-]{1,50}",spec["attempt"])
+@@ -50,16 +63,22 @@
+ assert re.fullmatch(r"[0-9a-f]{40}",spec["expectedRootHead"])
+ inventoryPath=ROOT/"source-inputs"/"source-inventory.json"
+ birthPath=ROOT/"source-inputs"/"source-birthtimes.json"
++for path,size in [(inventoryPath,10046334),(birthPath,3237791)]:
++ s=path.lstat();assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and path.resolve()==path and s.st_uid==501 and s.st_size==size
+ assert sha(inventoryPath)==INVENTORY_SHA and sha(birthPath)==BIRTH_SHA
+ inventory=json.loads(inventoryPath.read_text());births=json.loads(birthPath.read_text())
+ assert inventory["roots"]==ROOTS and len(inventory["entries"])==13026
+ assert births["originalInventorySHA256"]==INVENTORY_SHA and births["sourceSignatureStableBeforeAfter"] is True
+ assert len(births["entries"])==13026
+ base=ROOT/spec["attempt"];assert not base.exists();base.mkdir()
+-lock=(ROOT/".root-cache-native-restore.lock").open("a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++lockPath=ROOT/".root-cache-native-restore.lock"
++if os.path.lexists(lockPath):
++ s=lockPath.lstat();assert stat.S_ISREG(s.st_mode) and not lockPath.is_symlink() and s.st_uid==501
++lockFD=os.open(str(lockPath),os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
++lock=os.fdopen(lockFD,"a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ ledger=P("/Users/m1/.local/state/mac-storage/leases")
+ leasePath=ledger/("pinkha-next-root-cache-restore-255b921a-"+spec["attempt"]+".json")
+-assert not leasePath.exists()
++assert not os.path.lexists(leasePath)
+ r={"schema":"pinkha-original-closed-cache-native-restoration-v1","at":utc(),"attempt":spec["attempt"],
+  "conversation_id":CONV,"agent_id":AGENT,"status":"PREFLIGHT","specSHA256":sha(sp),"controllerSHA256":sha(__file__),
+  "policySHA256":POLICY_SHA,"storageSHA256":STORAGE_SHA,"archiveHelperSHA256":HELPER_SHA,
+@@ -195,7 +214,7 @@
+ birthByName={source_relative(x):x for x in births["entries"]}
+ assert len(expected)==len(birthByName)==13026 and set(expected)==set(birthByName)
+ def verify_tar(path):
+- start=time.monotonic();seen=set();meta=[];regular=0;total=0
++ start=time.monotonic();deadline=start+240;seen=set();meta=[];regular=0;total=0
+  with tarfile.open(path,"r:") as archive:
+   for member in archive:
+    assert time.monotonic()-start<240,"Finite full tar validation exceeded"
+@@ -225,20 +244,23 @@
+     assert member.isfile() and not member.islnk() and member.size==sig[5]
+     file=archive.extractfile(member);assert file is not None
+     digest=hashlib.sha256();count=0
+-    for chunk in iter(lambda:file.read(MIB),b""):digest.update(chunk);count+=len(chunk)
++    for chunk in iter(lambda:file.read(MIB),b""):
++     assert time.monotonic()<deadline,"Full archive member read deadline"
++     digest.update(chunk);count+=len(chunk)
+     assert count==member.size and digest.hexdigest()==original["sha256"],(name,"archive original bytes")
+     regular+=1;total+=count
+    else:raise RuntimeError("Unknown authorized node type")
+  assert set(expected).issubset(seen) and regular==10090 and total==4203804903
+  proof={"at":utc(),"originalNodes":len(expected),"originalFiles":regular,"originalFileBytes":total,
+   "metadataCompanions":meta,"allOriginalBytesModesOwnersMtimesAndSymlinkTargetsExact":True,
+-  "archiveSHA256":sha(path),"elapsedSeconds":time.monotonic()-start}
++  "archiveSHA256":sha(path,deadline),"elapsedSeconds":time.monotonic()-start}
+  write(base/"tar-verification.json",proof);r["tarVerificationSHA256"]=sha(base/"tar-verification.json")
++ assert time.monotonic()<deadline,"Final tar verification gate deadline"
+  r["gates"]["tarMembers"]=True;save()
+ def restored_signature(s):
+  return [s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,getattr(s,"st_flags",None),s.st_nlink]
+ def verify_restored(destination):
+- start=time.monotonic();seen=set();files=0;total=0
++ start=time.monotonic();deadline=start+240;seen=set();files=0;total=0
+  for root in ROOTS:
+   relative=P(root).relative_to("/Users/m1/caches/managed");restored=destination/relative
+   assert restored.is_dir() and not restored.is_symlink() and restored.resolve()==restored
+@@ -259,13 +281,14 @@
+     assert p.resolve().is_relative_to(restored)
+    else:
+     assert x["kind"]=="file" and stat.S_ISREG(before.st_mode) and before.st_size==sig[5] and before.st_nlink==1
+-    assert sha(p)==x["sha256"],(name,"native original file bytes")
++    assert sha(p,deadline)==x["sha256"],(name,"native original file bytes")
+     files+=1;total+=before.st_size
+    assert restored_signature(before)==restored_signature(p.lstat()),(name,"restore changed while read")
+    seen.add(name)
+  assert seen==set(expected) and files==10090 and total==4203804903
+  acl=read_command(["/bin/ls","-laeR",*[str(destination/P(root).relative_to("/Users/m1/caches/managed")) for root in ROOTS]],
+-                  "native-restored-acl",45)
++                  "native-restored-acl",max(0.1,min(45,deadline-time.monotonic())))
++ assert time.monotonic()<deadline,"Final native ACL verification deadline"
+  assert not re.search(rb"^\s*\d+:\s",acl,re.MULTILINE),"Unexpected restored native ACL entry"
+  proof={"at":utc(),"nodes":len(seen),"files":files,"fileBytes":total,"allFileBytesAndNativeMetadataExact":True,
+   "verifiedMetadata":["type","mode","uid","gid","regular-file size","mtime_ns","native st_birthtime as available",
+@@ -276,6 +299,7 @@
+   "sourceInventorySHA256":INVENTORY_SHA,"birthtimeSHA256":BIRTH_SHA,"elapsedSeconds":time.monotonic()-start}
+  write(base/"native-restore-verification.json",proof)
+  r["restoration"]={"path":str(destination),"proofSHA256":sha(base/"native-restore-verification.json"),"nodes":13026}
++ assert time.monotonic()<deadline,"Final native restore verification gate deadline"
+  r["gates"]["nativeRestoration"]=True;save()
+ try:
+  actualHead=read_command(["git","-C","/Users/m1/builds/pinkha-next-255b921a/color-cohort","rev-parse","HEAD"],"root-head").decode().strip()

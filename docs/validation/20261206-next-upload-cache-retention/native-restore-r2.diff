@@ -1,0 +1,23 @@
+--- r1
++++ r2
+@@ -322,12 +322,18 @@
+  allClosed=all(x["reaped"] and x["pidState"]==x["groupState"]=="ESRCH" for x in closures)
+  r.update(finished=utc(),allActualChildrenClosed=allClosed,actualChildCount=len(handles),closures=closures,
+           lease=str(leasePath) if lease is not None else None,retirementAuthorized=False)
++ phasePassed=all(r["gates"][k] for k in ["transfer","tarMembers","nativeRestoration"]) and allClosed
++ processExit=0 if phasePassed else (125 if not allClosed else (2 if lease is None else 1))
++ if not allClosed:r["outcomeBeforeClosure"]=r["status"];r["status"]="CLOSURE_PENDING"
++ r["processExit"]=processExit
+  if lease is not None:
+   lease.update(state="finished" if allClosed else "running",closure_state="verified" if allClosed else "pending",
+    closure_pending=not allClosed,finished=utc() if allClosed else None,
+-   exit=0 if all(r["gates"][k] for k in ["transfer","tarMembers","nativeRestoration"]) and allClosed else 1)
++   exit=processExit)
+   write(leasePath,lease)
+  save()
+  print(json.dumps({"status":r["status"],"receipt":str(base/"receipt.json"),"receiptSHA256":sha(base/"receipt.json"),
+-  "gates":r["gates"],"allActualChildrenClosed":allClosed,"leaseFinished":lease is not None and lease["state"]=="finished",
++  "gates":r["gates"],"processExit":processExit,"allActualChildrenClosed":allClosed,"leaseFinished":lease is not None and lease["state"]=="finished",
+   "error":r.get("error"),"finished":r["finished"],"retirementAuthorized":False}))
++
++sys.exit(processExit)

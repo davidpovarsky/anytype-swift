@@ -1,0 +1,77 @@
+{
+  "schema": "pinkha-original-cache-native-restore-source-review/1",
+  "date": "2026-12-06",
+  "status": "SOURCE_REVIEW_CLEAR_NOT_EXECUTED",
+  "sourceAuthor": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "sourceReviewer": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "sources": [
+    {
+      "version": 1,
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-r1.py",
+      "repositoryPath": "docs/validation/20261206-next-upload-cache-retention/closed-cache-native-restore-r1.py",
+      "bytes": 21906,
+      "sha256": "17593c776357ee3615245b47933d5cd7adec3ed6f7983c026720689c59f64ff4"
+    },
+    {
+      "version": 2,
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-r2.py",
+      "repositoryPath": "docs/validation/20261206-next-upload-cache-retention/closed-cache-native-restore-r2.py",
+      "bytes": 22175,
+      "sha256": "d8ecb567ee58d7afd36be8ade1ff4065726e432c669f55d41a40354e27345fe9"
+    },
+    {
+      "version": 3,
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-r3.py",
+      "repositoryPath": "docs/validation/20261206-next-upload-cache-retention/closed-cache-native-restore-r3.py",
+      "bytes": 23880,
+      "sha256": "ba3d703141cb4563e6c71abda3f6fb7fcbabc1abf46078dc525db70507e318ff"
+    }
+  ],
+  "correctedFindings": [
+    {
+      "version": 2,
+      "finding": "R1 emitted a receipt but lacked an explicit process failure exit.",
+      "correction": "Exit 0 requires the three native gates and closure; unresolved groups produce 125/CLOSURE_PENDING, preflight failure produces 2 and other failure produces 1."
+    },
+    {
+      "version": 3,
+      "finding": "Fixed root paths were not yet bound to native nonsymlink ownership before attempt writes.",
+      "correction": "Exact ancestors and ROOT/input paths are checked for UID, type and canonical identity; lock opens with O_NOFOLLOW; lease existence uses lexists."
+    },
+    {
+      "version": 3,
+      "finding": "Per-member timing alone did not prevent a final large verification from qualifying beyond its 240-second bound.",
+      "correction": "The monotonic deadline is checked through chunked member, archive and restored-file hashing, remaining-time native ACL child, and both final qualification gates."
+    }
+  ],
+  "preserved": {
+    "originalSourceCacheMutation": false,
+    "retirementAuthorized": false,
+    "sourceInventorySHA256": "4048f915aecb0ecaeb04ff37d4199cfbd8a8d549e35fd32713fecec5f9a4ae61",
+    "birthtimeSHA256": "cf3413a69a39a4213855e4ed89cc616c4dcc795fcf86ed110b8cd0ee1a3b8cfe",
+    "originalNodes": 13026,
+    "originalFiles": 10090,
+    "originalFileBytes": 4203804903,
+    "plannedDiskBytes": 15032385536,
+    "plannedMemoryBytes": 536870912
+  },
+  "execution": {
+    "nativeRestoreNotDispatchedByReviewer": true,
+    "compilerOrRuntimeTests": 0,
+    "rootSenderReceiverAttempt": "r1-20261206-1610",
+    "rootSentinelJob": "job_735f181e3838",
+    "senderReceiverAtReview": "ACTIVE_SEPARATE_ROOT_OWNED_PHASE"
+  },
+  "remainingGates": [
+    "Actual admitted Mac1 transfer and full archive-member verification",
+    "Actual native BSD tar restore and exact metadata verification",
+    "Original private encrypted cold PUT+GET/readback",
+    "Fresh ownership/retention audit and explicit cache retirement authorization"
+  ],
+  "limitations": [
+    "Source review is not native restoration evidence.",
+    "The existing partial/final hard links are one backup payload, not two independent copies.",
+    "New-copy device, inode, ctime and atime are not asserted equal to the source; original available birthtime precision is preserved without inventing nanoseconds."
+  ]
+}
