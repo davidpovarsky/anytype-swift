@@ -116,6 +116,19 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         return request
     }
 
+    func prepareAttachmentPreview(_ item: PinkhaNativeSidebarItems.AttachmentItem)
+        throws -> PinkhaNativeAttachmentPreview.Request {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              attachments.contains(where: { $0 == item }) else {
+            throw PinkhaNativeAttachmentPreview.Failure.changed
+        }
+        let context = try makeSearchContext()
+        guard context.document === document else { throw PinkhaNativeAttachmentPreview.Failure.unavailable }
+        let request = try PinkhaNativeAttachmentPreview.Request(item: item, context: context)
+        error = nil
+        return request
+    }
+
     var canChangeTaskCompletion: Bool {
         observing && isCurrent() && makeSearchContext != nil
             && document.isOpened && document.mode.isHandling
@@ -451,11 +464,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
     var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
     var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
+    var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
+         openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
@@ -463,6 +478,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.openAssociation = openAssociation
         self.openBacklinks = openBacklinks
         self.openLinkedDocument = openLinkedDocument
+        self.openAttachmentPreview = openAttachmentPreview
         self.library = library()
     }
 
@@ -770,33 +786,50 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     facetStatus(isEmpty: model.attachments.isEmpty,
                         empty: text("קובצי המסמך יופיעו כאן", "Document files appear here"))
                     ForEach(model.attachments) { item in
-                        Button { model.navigate(item.id) } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: attachmentIcon(item.contentType))
-                                    .frame(width: 24)
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    AnytypeText(attachmentTitle(item), style: .previewTitle2Medium)
-                                        .foregroundStyle(Color.Text.primary)
-                                    if let status = attachmentStatus(item.state) {
-                                        Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+                        HStack(spacing: 0) {
+                            Button { model.navigate(item.id) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: attachmentIcon(item.contentType))
+                                        .frame(width: 24)
+                                        .accessibilityHidden(true)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        AnytypeText(attachmentTitle(item), style: .previewTitle2Medium)
+                                            .foregroundStyle(Color.Text.primary)
+                                        if let status = attachmentStatus(item.state) {
+                                            Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+                                        }
                                     }
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(minHeight: 44)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 4)
+                                .contentShape(Rectangle())
                             }
-                            .frame(minHeight: 44)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 4)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityHint(text("מעבר לקובץ בעורך", "Go to file in editor"))
+                            .accessibilityIdentifier("pinkha.authoring.attachment.\(item.id)")
+                            .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                proxy.scrollTo($0, anchor: .center)
+                            }
+                            .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
+                            if let openAttachmentPreview {
+                                Button {
+                                    do { openAttachmentPreview(try model.prepareAttachmentPreview(item)) }
+                                    catch { model.reportNavigationFailure(error) }
+                                } label: {
+                                    Image(systemName: "eye")
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(!item.canPreviewTarget)
+                                .accessibilityLabel(text("תצוגה מקדימה של הקובץ", "Preview file") + ": " + attachmentTitle(item))
+                                .accessibilityIdentifier("pinkha.authoring.attachment.preview.\(item.id)")
+                                .padding(.trailing, 8)
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityHint(text("מעבר לקובץ בעורך", "Go to file in editor"))
-                        .accessibilityIdentifier("pinkha.authoring.attachment.\(item.id)")
-                        .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
-                            proxy.scrollTo($0, anchor: .center)
-                        }
-                        .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
                         .id(item.id)
                     }
                 }

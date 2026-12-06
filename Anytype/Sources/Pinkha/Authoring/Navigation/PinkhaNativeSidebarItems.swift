@@ -12,9 +12,24 @@ struct PinkhaNativeSidebarItems: Equatable {
 
     struct AttachmentItem: Identifiable, Equatable {
         let id: String
+        let targetObjectID: String
         let name: String?
         let contentType: FileContentType
         let state: BlockFileState
+
+        var canPreviewTarget: Bool { state == .done && !targetObjectID.isEmpty }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            let namesMatch: Bool
+            if let left = lhs.name, let right = rhs.name {
+                namesMatch = left.utf8.elementsEqual(right.utf8)
+            } else {
+                namesMatch = lhs.name == nil && rhs.name == nil
+            }
+            return lhs.id.utf8.elementsEqual(rhs.id.utf8)
+                && lhs.targetObjectID.utf8.elementsEqual(rhs.targetObjectID.utf8)
+                && namesMatch && lhs.contentType == rhs.contentType && lhs.state == rhs.state
+        }
     }
 
     /// The caller derives this small label from the original BlockLinkState.
@@ -64,7 +79,7 @@ struct PinkhaNativeSidebarItems: Equatable {
                 // Empty/uploading blocks remain navigable in the original
                 // editor, but never resolve an empty or uncommitted file target.
                 let name = file.state == .done && !target.isEmpty ? fileName(target) : nil
-                attachments.append(.init(id: block.id, name: name,
+                attachments.append(.init(id: block.id, targetObjectID: target, name: name,
                     contentType: file.contentType, state: file.state))
             case .link(let link):
                 let label = link.targetBlockID.isEmpty ? nil : linkLabel(link)
