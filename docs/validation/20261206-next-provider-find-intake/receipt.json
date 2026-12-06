@@ -1,0 +1,196 @@
+{
+  "at": "2026-12-06T06:30:31.245943+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "root_agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "base": "40d4c93a9ca516983727f955b748f918ca41020a",
+  "merges": [
+    {
+      "scope": "provider9",
+      "leaf": "b58126b5b045890bf1c019a4118e39283a5272ee",
+      "merge": "48a9e9a76839080ddae667c47625ea4ebc8467eb",
+      "parents": [
+        "40d4c93a9ca516983727f955b748f918ca41020a",
+        "b58126b5b045890bf1c019a4118e39283a5272ee"
+      ]
+    },
+    {
+      "scope": "find8",
+      "leaf": "ab39d477f29f0e2aeba0a86bd04a68a1dc899765",
+      "merge": "2263b01ae33c8e1f67d9adaad0b20ca8a83ab892",
+      "parents": [
+        "48a9e9a76839080ddae667c47625ea4ebc8467eb",
+        "ab39d477f29f0e2aeba0a86bd04a68a1dc899765"
+      ]
+    }
+  ],
+  "proofs": {
+    "provider_packets": {
+      "sha256": "6d8bc319a79a30ca8fad73c0cfe54e8d78d15cf73276cc1f7df65cda40bc092f",
+      "receipt": {
+        "at": "2026-12-06T06:05:44.729862+00:00",
+        "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "root": "40d4c93a9ca516983727f955b748f918ca41020a",
+        "packets": [
+          {
+            "label": "baseline3",
+            "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-baseline3-r1-catalyst.tar.gz",
+            "bytes": 109087144,
+            "sha256": "ada03eb711521b08433de335ac6b16b40b43c7156b4296a5f445f37f957deb38",
+            "members": 1634,
+            "indexed": 1633,
+            "manifest_sha256": "83cfe18ed4a82d819333103bf8cf2bfbe48c615813bea45297767d820d8f7fbd",
+            "all_members_verified": true,
+            "native_exit": 65,
+            "actual_pass": 0,
+            "actual_fail": 3,
+            "native_logs": {
+              "evidence/baseline3-native-r1.log": {
+                "bytes": 99271,
+                "sha256": "bc3967ca00355055ffcd454f587c5612bf2d2bf656836acd625f6989fc73deb9"
+              }
+            },
+            "metadata_path": "/Users/m1/builds/pinkha-next-255b921a/evidence/intake-provider-find-20261206/baseline3-metadata.json",
+            "metadata_sha256": "a264240def5aba925a7e33218d6513f0db33396e7503aee1840576208cd34af3",
+            "manifest_head": "8445510ce94327506d58780228cb06d6aae1641a"
+          },
+          {
+            "label": "candidate9",
+            "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-candidate9-r2-catalyst.tar.gz",
+            "bytes": 354413,
+            "sha256": "1b582e96fea732c2bb102b8adcd2628cd4cf4b0cdacf11834b56e4c295da51ab",
+            "members": 87,
+            "indexed": 86,
+            "manifest_sha256": "cc4158a8e67ec09c9d16a8fb71503784199037248fafabbef69eeb53efafbdc4",
+            "all_members_verified": true,
+            "native_exit": 0,
+            "actual_pass": 9,
+            "actual_fail": 0,
+            "native_logs": {
+              "evidence/candidate9-native-r2.log": {
+                "bytes": 80279,
+                "sha256": "a8f52d7bf2ecdd0e925f5e494e8a70487cc69ce59df1b018c71d1148f9f2699c"
+              }
+            },
+            "metadata_path": "/Users/m1/builds/pinkha-next-255b921a/evidence/intake-provider-find-20261206/candidate9-metadata.json",
+            "metadata_sha256": "ac5f71d85e7fbdf05bfc8b3e40560ca680390f6f696a3e41036184d69c696783",
+            "manifest_head": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b"
+          }
+        ],
+        "source_git_binding_pending": true,
+        "full_app_not_run": true
+      }
+    },
+    "provider_source_native": {
+      "sha256": "8b31ce20822b982fb3b069669ef3cd27f85bbab243f5dbd0eacf05da42066c31",
+      "receipt": {
+        "at": "2026-12-06T06:08:39.458639+00:00",
+        "leaf": "b58126b5b045890bf1c019a4118e39283a5272ee",
+        "qualified_source": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b",
+        "packets": [
+          {
+            "label": "baseline3",
+            "git_revision": "8445510ce94327506d58780228cb06d6aae1641a",
+            "source3_bound": true,
+            "symlinks2_bound": true,
+            "original_callers2_unchanged": true,
+            "actual_Foundation_header_stable": true,
+            "native_pid": 79143,
+            "started": "2026-12-06T05:42:01.197528+00:00",
+            "finished": "2026-12-06T05:42:20.048153+00:00",
+            "exit": 65,
+            "source_before_after_exact": true,
+            "native_bundle_members": 2,
+            "actual_log_sha256": "bc3967ca00355055ffcd454f587c5612bf2d2bf656836acd625f6989fc73deb9"
+          },
+          {
+            "label": "candidate9",
+            "git_revision": "b58126b5b045890bf1c019a4118e39283a5272ee",
+            "source3_bound": true,
+            "symlinks2_bound": true,
+            "original_callers2_unchanged": true,
+            "actual_Foundation_header_stable": true,
+            "native_pid": 81670,
+            "started": "2026-12-06T05:50:56.405748+00:00",
+            "finished": "2026-12-06T05:51:00.420945+00:00",
+            "exit": 0,
+            "source_before_after_exact": true,
+            "native_bundle_members": 2,
+            "actual_log_sha256": "a8f52d7bf2ecdd0e925f5e494e8a70487cc69ce59df1b018c71d1148f9f2699c"
+          }
+        ],
+        "original_three_methods_byte_exact": [
+          "testSequentialSameNameProvidersRetainBothOriginalFiles",
+          "testPreexistingSameNameFileIsNotReplacedByProvider",
+          "testConcurrentSameNameProvidersKeepEveryDistinctPayload"
+        ],
+        "additive_six_controls": [
+          "testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles",
+          "testFileAtRequestedDirectoryIsPreservedOnActualIOFailure",
+          "testProviderReportedErrorPreservesNativeErrorAndExistingFiles",
+          "testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource",
+          "testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity",
+          "testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime"
+        ],
+        "production_review": "CLEAR: original callback-local copy; unique created child owns destination, original basename preserved, no pre-delete, only newly created unpublished import directory cleaned on failure. Actual original callers untouched.",
+        "full_app_or_device_run": false
+      }
+    },
+    "find_complete": {
+      "sha256": "58e85a6c61c094cd1dbf26aeaed196f3e9fc158b09381ee6b30397314cf9703d",
+      "receipt": {
+        "at": "2026-12-06T06:23:56.168556+00:00",
+        "packet": "/Users/m1/builds/pinkha-next-255b921a/comparison-find-native/comparison-find-e679d5b-evidence.tar.gz",
+        "bytes": 19278193,
+        "sha256": "bbf652e7f1a7162e67de7bf52c50163c3c6ba1a701b0baef4b29913e310ba319",
+        "members": 763,
+        "manifest_sha256": "e6c2e9b263ace299bcbbb6a7557236f287527af1c791203c88625004f5bf93e9",
+        "all_members_verified": true,
+        "nested_failed_r1_sha256": "4350d3d15d886801a306163f5cb971c721503106adc8bb319e4c590cfbd24d7b",
+        "nested_failed_members": 732,
+        "failed_r1_actual": {
+          "passed": 6,
+          "failed": 2
+        },
+        "accepted_r2_actual": {
+          "passed": 8,
+          "failed": 0,
+          "native_exit": 0,
+          "controller_exit": 0,
+          "closure_verified": true,
+          "native_log_sha256": "76734ff48bf483e395e5e515763ec68ca2ce0784401726d2711344faa6e79fcd"
+        },
+        "sources259_exact_git": "ab39d477f29f0e2aeba0a86bd04a68a1dc899765",
+        "dependencies417_exact": true,
+        "binary38_exact": true,
+        "product_exact": "22db299cd506b3f283bd562751829391c61d33ef",
+        "fixture_child": "e679d5b83d50abcf7708c36b2d3b378c1a8bc65b",
+        "app_typecheck_mounted_device": "NOT_RUN",
+        "root_view_review": "CLEAR: accepted Pane/source/loading guards, query/context/generation retirement at start/end, cancellation propagates to detached scan, exact validatedMatch before original scrollPosition and readingSelection/openSource/dismiss routes; no provider work in scan/body.",
+        "peer_core_review": "engine agent-3f0aa566e5f5467cb3a39b8f30884658 reviewed actual fc4 DTOs, complete payload identity, UTF16/UTF8 lookup and genuine eight fixtures; source review CLEAR"
+      }
+    }
+  },
+  "current_source_bindings": {
+    "provider3_exact": true,
+    "find259_exact": true,
+    "untracked_original_locks2_unchanged": {
+      "Modules/AnytypeCore/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd",
+      "Tools/OriginalQuickCaptureStorageValidation/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd"
+    }
+  },
+  "native_scope": {
+    "provider": "Original Foundation NSItemProvider component9 PASS; unchanged original3 fail baseline retained",
+    "find": "Original full PinkhaKit/fc4 accepted8; prior6PASS/2FAIL preserved, fixture-only exact UTF16/UTF8 correction",
+    "whole_combined_root_run": false,
+    "App_typecheck_mounted_paste_upload_keyboard_device": "NOT_RUN"
+  },
+  "not_integrated": {
+    "cancellation_f806": "Actual16 PASS raw result retained, but peer review found Task-settlement is not a consumer-callback-return fence. Hold broad late-callback qualification and intake until additive genuine observer cases.",
+    "image_orientation": "Actual original PDF/ZIP component results retained; installed QuickLook reader found10 of16 visual failures; no DOCX visual or Word acceptance.",
+    "Quick49": "Separate original-model consumer branch6fb9; R5 ps count timed out before compiler, R6 actual Hanlin3GiB lease/capacity NO_DISPATCH. Source/SDK/native/App49 not accepted."
+  },
+  "archive": {
+    "provider_find_packets": "Full sealed original packets retained locally; no new cold upload claim",
+    "prior_server_shared_pdf_a34": "Local592258066B/25members verified; original Drive helper per-minute403 onR3/R4, no successful PUT/GET"
+  }
+}
