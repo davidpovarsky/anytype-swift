@@ -224,6 +224,22 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
         let tags = try taggedSnapshot(data)
         let roles = try XCTUnwrap(tags["roles"] as? [String])
         let actual = try XCTUnwrap(tags["actualText"] as? [String]).joined()
+        let nodeTexts = try XCTUnwrap(tags["nodeActualText"] as? [Any])
+        let parentIndices = try XCTUnwrap(tags["parentIndices"] as? [Int])
+        let documentIndex = try XCTUnwrap(roles.indices.first { roles[$0] == "Document" })
+        XCTAssertEqual(roles.filter { $0 == "Document" }.count, 1)
+        let figureIndex = try XCTUnwrap(roles.indices.first { roles[$0] == "Figure" })
+        XCTAssertEqual(parentIndices[figureIndex], documentIndex)
+        XCTAssertEqual(parentIndices[documentIndex], -1)
+        let beforeFigure = nodeTexts[..<figureIndex].compactMap { $0 as? String }.joined()
+        let afterFigure = nodeTexts[(figureIndex + 1)...].compactMap { $0 as? String }.joined()
+        let bodyBeforeImage = sourceText(repetitions: repetitions) + "\n" +
+            (table ? "\n" + tableTail + "\n" : "")
+        let bodyAfterImage = referenced + "\n" + tail + "\n1. " + note + "\n"
+        XCTAssertEqual(Data(beforeFigure.utf8), Data(bodyBeforeImage.utf8),
+                       "The original Figure follows the complete body/table")
+        XCTAssertEqual(Data(afterFigure.utf8), Data(bodyAfterImage.utf8),
+                       "The original Figure precedes the original reference and following content")
         let expected = sourceText(repetitions: repetitions) + "\n" +
             (table ? "\n" + tableTail + "\n" : "") +
             referenced + "\n" + tail + "\n1. " + note + "\n"
@@ -274,15 +290,21 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
         var annotations: [[String: Any]] = []
         var pages: [[String: Any]] = []
         var redTotal = 0, redPages = 0
+        var imageLocations: [(page: Int, box: CGRect)] = []
+        let rowsIncreaseWithUserY = try nativeRasterRowDirection()
         let provider = try XCTUnwrap(CGDataProvider(data: data as CFData))
         let native = try XCTUnwrap(CGPDFDocument(provider))
         for index in 0..<pdf.pageCount {
             let page = try XCTUnwrap(pdf.page(at: index))
-            let rendered = try raster(try XCTUnwrap(native.page(at: index + 1)))
+            let rendered = try raster(try XCTUnwrap(native.page(at: index + 1)),
+                                      rowsIncreaseWithUserY: rowsIncreaseWithUserY)
             redTotal += rendered.red
-            if rendered.red > 0 { redPages += 1 }
+            if rendered.red > 0 {
+                redPages += 1
+                imageLocations.append((index, try XCTUnwrap(rendered.redBox)))
+            }
             pages.append(["index": index, "pixelsSHA256": rendered.sha,
-                          "redPixels": rendered.red,
+                          "redPixels": rendered.red, "imagePixelBounds": rendered.redBox.map { lbRect($0) } as Any? ?? NSNull(),
                           "textUTF8": page.string.map { lbHex(Data($0.utf8)) } as Any? ?? NSNull(),
                           "bounds": lbRect(page.bounds(for: .mediaBox))])
             for annotation in page.annotations {
@@ -303,6 +325,45 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
         XCTAssertEqual(redPages, 1, "The original actual image is drawn exactly on one page")
         XCTAssertGreaterThanOrEqual(redTotal, 30 * 14, "Opaque32x16 source interior, allowing only edge antialiasing")
         XCTAssertLessThanOrEqual(redTotal, 34 * 18)
+
+        let imageLocation = try XCTUnwrap(imageLocations.first)
+        XCTAssertEqual(imageLocations.count, 1)
+        XCTAssertGreaterThanOrEqual(imageLocation.box.width, 30)
+        XCTAssertLessThanOrEqual(imageLocation.box.width, 34)
+        XCTAssertGreaterThanOrEqual(imageLocation.box.height, 14)
+        XCTAssertLessThanOrEqual(imageLocation.box.height, 18)
+        let imagePage = try XCTUnwrap(pdf.page(at: imageLocation.page))
+        XCTAssertTrue(imagePage.bounds(for: .mediaBox).contains(imageLocation.box))
+        let precedingMatches = pdf.findString(table ? tableTail : "סיוםהערהמקוננת", withOptions: [])
+        XCTAssertEqual(precedingMatches.count, 1)
+        let preceding = try XCTUnwrap(precedingMatches.first)
+        let following = try XCTUnwrap(pdf.findString("מראהמקוםמקורי", withOptions: []).first)
+        let precedingPage = try XCTUnwrap(preceding.pages.first)
+        let followingPage = try XCTUnwrap(following.pages.first)
+        let precedingPageIndex = pdf.index(for: precedingPage)
+        let followingPageIndex = pdf.index(for: followingPage)
+        XCTAssertEqual(preceding.pages.count, 1); XCTAssertEqual(following.pages.count, 1)
+        XCTAssertGreaterThanOrEqual(precedingPageIndex, 0); XCTAssertGreaterThanOrEqual(followingPageIndex, 0)
+        XCTAssertLessThanOrEqual(precedingPageIndex, imageLocation.page)
+        XCTAssertLessThanOrEqual(imageLocation.page, followingPageIndex)
+        // A solid pixel's enclosing box differs from the actual edge by at
+        // most one pixel; the original document is rendered at one pixel/pt.
+        // The separate native raster control determines the row orientation.
+        if precedingPageIndex == imageLocation.page {
+            XCTAssertLessThanOrEqual(imageLocation.box.maxY,
+                                     preceding.bounds(for: precedingPage).minY + 1)
+        }
+        if followingPageIndex == imageLocation.page {
+            XCTAssertLessThanOrEqual(following.bounds(for: followingPage).maxY,
+                                     imageLocation.box.minY + 1)
+        }
+        let imagePlacement: [String: Any] = [
+            "page": imageLocation.page, "pixelBounds": lbRect(imageLocation.box),
+            "previousMarkerPage": precedingPageIndex, "previousMarkerBounds": lbRect(preceding.bounds(for: precedingPage)),
+            "followingReferencePage": followingPageIndex, "followingReferenceBounds": lbRect(following.bounds(for: followingPage)),
+            "nativeRasterRowsIncreaseWithUserY": rowsIncreaseWithUserY
+        ]
+
         XCTAssertEqual(externalURLs.map { Data($0.utf8) }, [Data(external.absoluteString.utf8)])
         XCTAssertEqual(links.count, 2)
         for (page, annotation, destination) in links {
@@ -315,6 +376,7 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
             XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
         }
         let signature: [String: Any] = ["tags": tags, "pages": pages, "annotations": annotations,
+            "imagePlacement": imagePlacement,
             "pointedWords": wordObservations, "expectedSourceUTF8": lbHex(Data(expected.utf8)),
             "copyGate": "Separate original strict804 failure remains open; this route does not normalize"]
         let signatureData = try lbJSON(signature)
@@ -413,7 +475,8 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
                 "nodeActualText": nodeActual, "figureAlternatives": alternatives]
     }
 
-    private func raster(_ page: CGPDFPage) throws -> (sha: String, red: Int) {
+    private func raster(_ page: CGPDFPage, rowsIncreaseWithUserY: Bool)
+        throws -> (sha: String, red: Int, redBox: CGRect?) {
         let box = page.getBoxRect(.mediaBox)
         let width = Int(ceil(box.width)), height = Int(ceil(box.height))
         guard width > 0, width < 2048, height > 0, height < 2048 else {
@@ -428,10 +491,51 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
         context.drawPDFPage(page)
         let bytes = Data(bytes: try XCTUnwrap(context.data), count: width * height * 4)
         var red = 0
+        var minX = width, minRow = height, maxX = -1, maxRow = -1
         for index in stride(from: 0, to: bytes.count, by: 4) {
-            if bytes[index] >= 252, bytes[index + 1] <= 3, bytes[index + 2] <= 3, bytes[index + 3] == 255 { red += 1 }
+            if bytes[index] >= 252, bytes[index + 1] <= 3, bytes[index + 2] <= 3, bytes[index + 3] == 255 {
+                red += 1
+                let x = (index / 4) % width, row = (index / 4) / width
+                minX = min(minX, x); maxX = max(maxX, x)
+                minRow = min(minRow, row); maxRow = max(maxRow, row)
+            }
         }
-        return (lbSHA(bytes), red)
+        let redBox: CGRect?
+        if red > 0 {
+            let y = rowsIncreaseWithUserY ? minRow : height - maxRow - 1
+            redBox = CGRect(x: CGFloat(minX), y: CGFloat(y),
+                            width: CGFloat(maxX - minX + 1), height: CGFloat(maxRow - minRow + 1))
+        } else { redBox = nil }
+        return (lbSHA(bytes), red, redBox)
+    }
+
+
+    /// A fixed native CGContext control establishes memory-row coordinates.
+    /// No output from the document under test chooses this mapping.
+    private func nativeRasterRowDirection() throws -> Bool {
+        let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = try XCTUnwrap(CGContext(data: nil, width: 10, height: 10,
+            bitsPerComponent: 8, bytesPerRow: 40, space: space,
+            bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: 10, height: 10))
+        context.setFillColor(CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1))
+        context.fill(CGRect(x: 2, y: 1, width: 2, height: 2))
+        let data = Data(bytes: try XCTUnwrap(context.data), count: 400)
+        var pixels: [(x: Int, row: Int)] = []
+        for index in stride(from: 0, to: data.count, by: 4) {
+            if data[index] == 255, data[index + 1] == 0, data[index + 2] == 0, data[index + 3] == 255 {
+                pixels.append(((index / 4) % 10, (index / 4) / 10))
+            }
+        }
+        XCTAssertEqual(pixels.count, 4)
+        XCTAssertEqual(Set(pixels.map(\.x)), Set([2, 3]))
+        let rows = Set(pixels.map(\.row))
+        guard pixels.count == 4, Set(pixels.map(\.x)) == Set([2, 3]),
+              rows == Set([1, 2]) || rows == Set([7, 8]) else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        return rows == Set([1, 2])
     }
 
     private func save(_ data: Data, name: String) throws {
