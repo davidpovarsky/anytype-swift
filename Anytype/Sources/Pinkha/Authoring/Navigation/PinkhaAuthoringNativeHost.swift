@@ -48,6 +48,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private var pendingBacklinks: PinkhaNativeBacklinks.Request?
     private var pendingLinkedDocument: PinkhaNativeLinkedDocument.Request?
     private var pendingAttachmentPreview: PinkhaNativeAttachmentPreview.Request?
+    private var pendingSourceLocation: (request: PinkhaNativeSourceLocations.Request, epoch: UInt64)?
     private var mountedFootnoteFeed: PinkhaNativeFootnoteDisplayFeed?
     private var footnoteInitializationError: Error?
 
@@ -130,24 +131,32 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
             pendingBacklinks = nil
             pendingLinkedDocument = nil
             pendingAttachmentPreview = nil
+            pendingSourceLocation = nil
             presentToolsIfCurrent()
+        } else if let pending = pendingSourceLocation {
+            pendingSourceLocation = nil
+            openSourceLocationIfCurrent(pending.request, epoch: pending.epoch)
         } else if let request = pendingAttachmentPreview {
             pendingAttachmentPreview = nil
+            pendingSourceLocation = nil
             openAttachmentPreviewIfCurrent(request)
         } else if let request = pendingLinkedDocument {
             pendingLinkedDocument = nil
             pendingAttachmentPreview = nil
+            pendingSourceLocation = nil
             openLinkedDocumentIfCurrent(request)
         } else if let request = pendingBacklinks {
             pendingBacklinks = nil
             pendingLinkedDocument = nil
             pendingAttachmentPreview = nil
+            pendingSourceLocation = nil
             openBacklinksIfCurrent(request)
         } else if let request = pendingAssociation {
             pendingAssociation = nil
             pendingBacklinks = nil
             pendingLinkedDocument = nil
             pendingAttachmentPreview = nil
+            pendingSourceLocation = nil
             openAssociationIfCurrent(request)
         } else if let request = pendingNavigation {
             pendingNavigation = nil
@@ -163,6 +172,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         if overlayPresented {
             toolsAfterOverlayDismissal = true
             hideSidebar()
@@ -179,6 +189,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
     }
 
     func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {
@@ -189,6 +200,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         if overlayPresented {
             pendingAssociation = request
             hideSidebar()
@@ -214,6 +226,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil; pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         if overlayPresented {
             pendingBacklinks = request
             hideSidebar()
@@ -239,6 +252,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingAssociation = nil; pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         if overlayPresented {
             pendingLinkedDocument = request
             hideSidebar()
@@ -257,12 +271,51 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         }
     }
 
+    func openSourceLocation(_ request: PinkhaNativeSourceLocations.Request) {
+        guard scopeIsCurrent(), !inspectorPresented else { return }
+        navigationTask?.cancel(); navigationEpoch &+= 1
+        pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        pendingAssociation = nil; pendingBacklinks = nil
+        pendingLinkedDocument = nil; pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
+        let epoch = navigationEpoch
+        if overlayPresented {
+            pendingSourceLocation = (request, epoch)
+            hideSidebar()
+        } else {
+            openSourceLocationIfCurrent(request, epoch: epoch)
+        }
+    }
+
+    private func openSourceLocationIfCurrent(_ request: PinkhaNativeSourceLocations.Request, epoch: UInt64) {
+        guard scopeIsCurrent(), !inspectorPresented, navigationEpoch == epoch, let editor else { return }
+        navigationTask = Task { @MainActor [weak self, weak editor] in
+            guard let self, let editor else { return }
+            do {
+                try await request.open(from: editor) { [weak self, weak editor] in
+                    guard !Task.isCancelled, let self, let editor, self.editor === editor,
+                          self.scopeIsCurrent(), !self.inspectorPresented, self.navigationEpoch == epoch else {
+                        throw PinkhaNativeBlockNavigationError.staleContext
+                    }
+                }
+                guard !Task.isCancelled, self.scopeIsCurrent(), self.navigationEpoch == epoch else { return }
+                self.updateActiveHeading()
+            } catch {
+                guard !Task.isCancelled, !(error is CancellationError),
+                      self.scopeIsCurrent(), self.navigationEpoch == epoch else { return }
+                self.mountedSidebar?.reportNavigationFailure(error)
+                if !self.inspectorPresented, editor.presentedViewController == nil { self.showSidebar() }
+            }
+        }
+    }
+
     func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {
         guard scopeIsCurrent(), !inspectorPresented else { return }
         navigationTask?.cancel(); navigationEpoch &+= 1
         pendingNavigation = nil; toolsAfterOverlayDismissal = false
         pendingAssociation = nil; pendingBacklinks = nil
         pendingLinkedDocument = nil; pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         if overlayPresented {
             pendingAttachmentPreview = request
             hideSidebar()
@@ -413,6 +466,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         do {
             let request = NavigationRequest(blockID: blockID, expanded: expanded, epoch: navigationEpoch,
                 context: try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly))
@@ -483,6 +537,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         pendingBacklinks = nil
         pendingLinkedDocument = nil
         pendingAttachmentPreview = nil
+        pendingSourceLocation = nil
         mountedFootnoteFeed?.invalidate(); mountedFootnoteFeed = nil
         if let editor {
             for cell in editor.collectionView.visibleCells { PinkhaNativeFootnoteDisplayFeed.bind(in: cell, feed: nil) }
@@ -530,7 +585,8 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
                         openAssociation: { model.openDocumentAssociation($0) },
                         openBacklinks: { model.openBacklinks($0) },
                         openLinkedDocument: { model.openLinkedDocument($0) },
-                        openAttachmentPreview: { model.openAttachmentPreview($0) }) {
+                        openAttachmentPreview: { model.openAttachmentPreview($0) },
+                        openSourceLocation: { model.openSourceLocation($0) }) {
                         HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: editor.viewModel.document.spaceId),
                             context: .navigation)
                             .pageNavigation(navigation)
