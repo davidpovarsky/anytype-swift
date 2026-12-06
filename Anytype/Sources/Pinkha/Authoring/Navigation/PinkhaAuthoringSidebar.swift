@@ -47,6 +47,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var outline: PinkhaDocumentOutline?
     private var headingTraversal: PinkhaNativeBlockTraversal?
     private var headingMoveGeneration = UUID()
+    private var headingMoveOperationEpoch = UUID()
     private var orderedBlockIDs: [String] = []
     private var taskBlockIDs: Set<String> = []
     private var attachmentBlockIDs: Set<String> = []
@@ -295,9 +296,13 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func cancelHeadingMoveReview(reviewID: UUID? = nil) {
-        guard let current = headingMoveReview,
-              reviewID == nil || reviewID == current.id else { return }
-        headingMoveReview = nil
+        if let reviewID {
+            guard headingMoveReview?.id == reviewID else { return }
+        }
+        // Retire feedback even after an accepted command closed its review.
+        // This never cancels or changes the original captured native Task.
+        headingMoveOperationEpoch = UUID()
+        if headingMoveReview != nil { headingMoveReview = nil }
     }
 
     func moveHeading(_ snapshot: PinkhaNativeHeadingMove.Snapshot, reviewID: UUID) {
@@ -305,6 +310,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         // another review. The original retained Context belongs to this UUID.
         guard let review = headingMoveReview, review.id == reviewID else { return }
         let context = review.context
+        let operationEpoch = UUID()
+        headingMoveOperationEpoch = operationEpoch
         do {
             guard observing, isCurrent(), document.isOpened else {
                 throw PinkhaNativeHeadingMove.Failure.unavailable
@@ -317,6 +324,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             headingMoveReview = nil
             try PinkhaNativeHeadingMove.perform(expected: snapshot, generation: headingMoveGeneration, in: context) { [weak self] failure in
                 guard let self, self.observing, self.isCurrent(),
+                      self.headingMoveOperationEpoch == operationEpoch,
                       context.document === self.document,
                       (try? context.validate()) != nil else { return }
                 self.rebuild()
@@ -324,7 +332,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             }
             // Original native publication supplies order; admission is not ACK.
         } catch {
-            guard observing, isCurrent() else { return }
+            guard observing, isCurrent(), headingMoveOperationEpoch == operationEpoch else { return }
             rebuild()
             self.error = PinkhaAuthoringMessages.message(for: error)
         }

@@ -35,3 +35,5 @@ Fresh source-only worktree creation completed 2026-12-06T15:25:48.834049Z under 
 ## Pre-native review correction
 
 Source b7b258 was reviewed but never dispatched. Root correctly noted that SwiftUI contextMenu evaluation is not a documented selected-row-only guarantee. The successor moves expensive projection to one explicit menu action and stores only that selected review; Core10, native adapter and six App source fixtures remain byte-identical. The initially frozen b7 runner/spec/source-read are preserved as unrun preparation. Current qualified root3b699f36afd6cc053b736238c4926a8191b66b7a is normally merged before final source freeze; no earlier PDF source is restored.
+
+A separate Sidebar operation epoch fences completion feedback after the review has closed for dispatch. Explicit preparation/cancel, native rebuild, page/facet/query change and disappearance retire that epoch even when no review is visible. An old failed move cannot dismiss a replacement review or publish an obsolete error. This retires only Sidebar feedback, never the original native Task, retained input or acknowledgement.
