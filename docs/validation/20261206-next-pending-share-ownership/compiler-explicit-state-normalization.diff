@@ -1,0 +1,18 @@
+--- reader-r4
++++ reader-r5
+@@ -134,13 +134,14 @@
+         assert isinstance(v, dict), "Unknown lease schema"
+         lifecycle_key = "state"
+         lifecycle_value = v.get("state")
++        state = lifecycle_value.strip().lower() if isinstance(lifecycle_value, str) else None
+         closure_state = v.get("closure_state")
+         closure_state = closure_state.strip().lower() if isinstance(closure_state, str) else closure_state
+         identity = {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+                     "lifecycle_key": lifecycle_key, "lifecycle_value": lifecycle_value}
+         # Original canonical manager612cb6 owns finite-phase lifecycle in state,
+         # independently of success/failure business status. No owner release.
+-        if (lifecycle_value == "finished" and not v.get("closure_pending", False)
++        if (state == "finished" and not v.get("closure_pending", False)
+                 and closure_state not in ("pending", "unverified")):
+             terminal.append({**identity, "classification": "explicit_finished_finite_phase",
+                              "business_status": v.get("status"),
