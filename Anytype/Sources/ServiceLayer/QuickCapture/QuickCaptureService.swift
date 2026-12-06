@@ -145,9 +145,14 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
         let snapshot = try await draftContent(objectId: objectId, spaceId: spaceId)
         guard snapshot.details.isHidden, !snapshot.content.hasContent else { return false }
         try Task.checkCancellation()
-        try await objectActionsService.delete(objectIds: [objectId])
-        forgetDeletedDraft(objectId: objectId, spaceId: spaceId)
-        return true
+        // ObjectShow proves only that this captured value was empty. The original
+        // Object.ListDelete accepts no expected revision or emptiness precondition,
+        // so a later local or remote edit could otherwise be deleted here.
+        // editorDeleteEmpty and Object.Close do not supply a conditional-delete
+        // acknowledgement through this service's original API. Keep the object
+        // and recovery pointer until that native capability exists; an explicit
+        // user discard still goes through clearDraft and its original ACK path.
+        return false
     }
 
     func moveDraft(objectId: String, from sourceSpaceId: String, to targetSpaceId: String) async throws -> ObjectDetails {

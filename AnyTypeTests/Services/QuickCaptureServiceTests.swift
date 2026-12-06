@@ -51,19 +51,19 @@ final class QuickCaptureServiceTests {
         Container.shared.pasteboardMiddleService.reset()
     }
 
-    @Test func emptyDraftIsPermanentlyDeletedBeforePointerIsCleared() async throws {
+    @Test func explicitlyDiscardedDraftIsDeletedBeforePointerIsCleared() async throws {
         await middleware.setView(view())
-        #expect(try await service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+        try await service.clearDraft(objectId: "draft", spaceId: "space")
         #expect(await middleware.deletedIds == ["draft"])
         #expect(storage.draftObjectId(spaceId: "space") == nil)
         #expect(await middleware.archiveCalls == 0)
     }
 
-    @Test func failedDeletePreservesPointer() async {
+    @Test func failedExplicitDiscardPreservesPointer() async {
         await middleware.setView(view())
         await middleware.failDelete()
         await #expect(throws: CaptureTestError.self) {
-            try await service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space")
+            try await service.clearDraft(objectId: "draft", spaceId: "space")
         }
         #expect(storage.draftObjectId(spaceId: "space") == "draft")
     }
@@ -162,8 +162,10 @@ final class QuickCaptureServiceTests {
     @Test func cleanupDoesNotClearReplacementPointer() async throws {
         await middleware.setView(view())
         storage.setDraftObjectId("replacement", spaceId: "space")
-        #expect(try await service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
+        #expect(try await !service.deleteDraftIfEmpty(objectId: "draft", spaceId: "space"))
         #expect(storage.draftObjectId(spaceId: "space") == "replacement")
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(await middleware.deletedIds.isEmpty)
     }
 
     @Test(arguments: [true, false])
