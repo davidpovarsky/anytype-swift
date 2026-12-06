@@ -37,3 +37,5 @@ Strict original80 logical-copy failure, strict RGB/copy failures, physical iPad/
 ## Retained candidate R3 compile failure
 
 The first candidate4cf583c native attempt ended2026-12-06T02:16:38Z before XCTest: the actual Swift legacy BeginTag importer requires a nonoptional CFDictionary. All251 inputs remained stable and original Kitfc4 clean. Logef4968084cf50d8768325fd15a1d4928e2862ac1176dc54929e0052024d782d3 is retained. The successor supplies an empty native properties dictionary for the same three genuine scaffold tags in product and adversarial fixture; no graph rule or assertion changes.
+
+R4 ended2026-12-06T02:18:36Z after the complete candidate PinkhaKit compiled, before XCTest. A closing brace in the new witness-artifact JSON record was missing. All251 inputs stable, Kitfc4 clean; log86657a0c873216edbb4f37e50ebbb3251b4db0b966d6722cb21abba96de1af2f retained. The successor changes only that fixture grammar token; the original product fixture and all assertions remain unchanged. A finite original Swift frontend parse of the two changed production files and corrected fixture is retained separately from behavior acceptance.

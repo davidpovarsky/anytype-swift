@@ -17,7 +17,7 @@ final class PinkhaPDFLegacyTableWitnessTests: XCTestCase {
              "columns": row.columnIDs, "cells": row.cells.map { cell in
                 ["id": cell.sourceID ?? "", "range": [cell.range.lowerBound, cell.range.upperBound],
                  "source": cell.original ?? ""] as [String: Any]
-             ]] as [String: Any]
+             }] as [String: Any]
         }, "items": witness.items.map { String(describing: $0) }]
         try save(try JSONSerialization.data(withJSONObject: record, options: [.prettyPrinted, .sortedKeys]),
                  "genuine-balanced-writer-witness.json")
