@@ -24,8 +24,17 @@ struct PinkhaSourceComparisonView: View {
     @State private var showsTextDifferences = false
     @State private var differencePresentation = PinkhaSourceComparisonDifferences.Presentation()
     @State private var insertion = PinkhaSourceComparisonInsertion()
+    @State private var showsFind = false
+    @State private var findQuery = ""
+    @State private var findGeneration = UUID()
+    @State private var findPresentation = PinkhaSourceComparisonFind.Presentation()
+    @State private var findTask: Task<Void, Never>?
+    @State private var findTaskID: UUID?
+    @State private var selectedFindID: String?
+    @State private var showsFindMatches = false
 
     private typealias Differences = PinkhaSourceComparisonDifferences
+    private typealias Find = PinkhaSourceComparisonFind
 
     private enum ChoosingPane: String, Identifiable {
         case first, second
@@ -87,6 +96,18 @@ struct PinkhaSourceComparisonView: View {
         return differencePresentation.result(for: pair)
     }
 
+    private var findContext: Find.Context {
+        .init(left: leftRequestID.input, right: rightRequestID.input,
+              leftRetry: leftRetryGeneration, rightRetry: rightRetryGeneration,
+              generation: findGeneration, localeIdentifier: locale.identifier)
+    }
+
+    private var findLeftDocument: TorahTextDocument? { leftPane.isLoading ? nil : leftDocument }
+    private var findRightDocument: TorahTextDocument? { rightPane.isLoading ? nil : rightDocument }
+    private var activeFind: Find? {
+        showsFind ? findPresentation.result(context: findContext, query: findQuery) : nil
+    }
+
     var body: some View {
         let comparison = activeDifferences
         return NavigationStack {
@@ -96,6 +117,7 @@ struct PinkhaSourceComparisonView: View {
                     sourcePicker(source: right, pane: .second, label: tr("מקור שני", "Second source"))
                 }
                 .padding()
+                if showsFind { findControls.padding(.horizontal).padding(.bottom, 8) }
                 if showsTextDifferences {
                     differenceStatus(comparison)
                         .padding(.horizontal).padding(.bottom, 8)
@@ -160,6 +182,13 @@ struct PinkhaSourceComparisonView: View {
                     .disabled(insertion.isInFlight)
                 }
                 ToolbarItem(placement: .primaryAction) {
+                    Toggle(isOn: $showsFind) { Image(systemName: "magnifyingglass") }
+                        .toggleStyle(.button)
+                        .disabled(insertion.isInFlight)
+                        .accessibilityLabel(tr("חיפוש בקטעים הטעונים", "Find in loaded passages"))
+                        .accessibilityIdentifier("pinkha-comparison-find-toggle")
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Toggle(isOn: $synchronizesScroll) { Image(systemName: "link") }
                         .toggleStyle(.button)
                         .disabled(!hasAlignedSegments)
@@ -178,11 +207,16 @@ struct PinkhaSourceComparisonView: View {
             .task(id: leftRequestID) { await loadLeft() }
             .task(id: rightRequestID) { await loadRight() }
             .onDisappear {
+                retireFind()
                 insertion.retire()
                 differencePresentation.invalidate()
                 leftPane.invalidate()
                 rightPane.invalidate()
             }
+            .onChange(of: showsFind) { _, enabled in if !enabled { retireFind() } }
+            .onChange(of: findQuery) { _, _ in retireFind() }
+            .onChange(of: locale.identifier) { _, _ in retireFind() }
+            .onChange(of: insertion.isInFlight) { _, active in if active { retireFind() } }
             .onChange(of: showsTextDifferences) { _, enabled in
                 if enabled { refreshDifferences() }
             }
@@ -205,6 +239,197 @@ struct PinkhaSourceComparisonView: View {
             .interactiveDismissDisabled(insertion.isInFlight)
             .accessibilityIdentifier("pinkha-source-comparison")
         }
+    }
+
+    private var findControls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                TextField(tr("ביטוי לחיפוש בקטעים", "Find text in passages"), text: $findQuery)
+                    .textFieldStyle(.roundedBorder)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                    .onSubmit { performFind() }
+                    .accessibilityIdentifier("pinkha-comparison-find-query")
+                Button(tr("חיפוש", "Find")) { performFind() }
+                    .disabled(Find.normalizedQuery(findQuery).isEmpty
+                              || (findLeftDocument == nil && findRightDocument == nil))
+                    .accessibilityIdentifier("pinkha-comparison-find-submit")
+            }
+            AnytypeText(tr(
+                "החיפוש מוגבל לטקסטים שכבר נטענו ומתעלם מניקוד ומגודל האות. כל תוצאה היא קטע, גם אם הביטוי מופיע בו כמה פעמים.",
+                "Search covers already loaded text and ignores diacritics and letter case. Each result is a passage, even if the phrase occurs in it more than once."),
+                style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+            if findPresentation.isSearching(context: findContext, query: findQuery) {
+                HStack {
+                    ProgressView(tr("מחפש בקטעים הטעונים", "Finding loaded passages"))
+                    Button(tr("ביטול", "Cancel")) { retireFind() }
+                        .accessibilityIdentifier("pinkha-comparison-find-cancel")
+                }
+            }
+            if let error = findPresentation.failure(context: findContext, query: findQuery) {
+                AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-comparison-find-error")
+            }
+            if let result = activeFind {
+                ForEach(Find.Side.allCases) { side in
+                    AnytypeText(findCoverage(result, side: side), style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+                if result.matches.isEmpty {
+                    AnytypeText(tr("לא נמצאו קטעים תואמים בטקסטים שנבדקו.",
+                                   "No matching passages were found in the text searched."), style: .bodyRegular)
+                        .accessibilityIdentifier("pinkha-comparison-find-empty")
+                } else {
+                    HStack {
+                        Button(tr("הקודם", "Previous")) { moveFind(.previous, in: result) }
+                            .keyboardShortcut("g", modifiers: [.command, .shift])
+                            .accessibilityIdentifier("pinkha-comparison-find-previous")
+                        AnytypeText(findPosition(in: result), style: .caption1Regular)
+                            .accessibilityIdentifier("pinkha-comparison-find-position")
+                        Button(tr("הבא", "Next")) { moveFind(.next, in: result) }
+                            .keyboardShortcut("g", modifiers: .command)
+                            .accessibilityIdentifier("pinkha-comparison-find-next")
+                    }
+                    if let selected = result.matches.first(where: { $0.id == selectedFindID }) {
+                        AnytypeText(findTitle(selected), style: .caption1Regular)
+                        Button(tr("פתיחת הקטע בקורא המקורי", "Open passage in original reader")) {
+                            selectFind(selected, in: result, openReader: true)
+                        }
+                        .accessibilityIdentifier("pinkha-comparison-find-open")
+                    }
+                    DisclosureGroup(isExpanded: $showsFindMatches) {
+                        ScrollView {
+                            LazyVStack(alignment: .leading, spacing: 8) {
+                                ForEach(result.matches) { match in
+                                    Button { selectFind(match, in: result) } label: {
+                                        HStack(alignment: .top) {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                AnytypeText(findTitle(match), style: .caption1Regular)
+                                                AnytypeText(match.snippet, style: .bodyRegular).lineLimit(3)
+                                            }
+                                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                            if match.id == selectedFindID { Image(systemName: "checkmark") }
+                                        }
+                                        .foregroundStyle(Color.Text.primary)
+                                    }
+                                    .accessibilityIdentifier("pinkha-comparison-find-match-\(match.id)")
+                                }
+                            }
+                        }
+                        .frame(maxHeight: 180)
+                    } label: {
+                        AnytypeText(tr("כל הקטעים התואמים (\(result.matches.count))",
+                                       "Matching passages (\(result.matches.count))"), style: .caption1Regular)
+                    }
+                }
+            }
+        }
+        .disabled(insertion.isInFlight)
+        .accessibilityIdentifier("pinkha-comparison-find")
+    }
+
+    private func findTitle(_ match: Find.Match) -> String {
+        let side = match.side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let reference = he ? match.segment.hebrewRef ?? match.segment.canonicalRef : match.segment.canonicalRef
+        return side + " · " + reference
+    }
+
+    private func findPosition(in result: Find) -> String {
+        let index = result.matches.firstIndex { $0.id == selectedFindID }.map { $0 + 1 } ?? 0
+        return tr("\(index) מתוך \(result.matches.count)", "\(index) of \(result.matches.count)")
+    }
+
+    private func findCoverage(_ result: Find, side: Find.Side) -> String {
+        let name = side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let version = result.document(for: side)?.version
+        let edition = version.map { he ? $0.versionTitleInHebrew ?? $0.versionTitle : $0.versionTitle } ?? ""
+        let detail: String
+        switch result.availability(for: side) {
+        case .notLoaded:
+            detail = tr("לא נבדק: אין כעת טקסט טעון זמין.", "Not searched: no loaded text is available.")
+        case .noSegments:
+            detail = tr("אין קטעים טעונים.", "No passages are loaded.")
+        case .ambiguousTargets:
+            detail = tr("יעדי הקטעים אינם חד־משמעיים; השתמש בקורא המקורי.",
+                        "Passage targets are ambiguous; use the original reader.")
+        case .searched(let count):
+            detail = tr("נבדקו \(count) קטעים טעונים.", "Searched \(count) loaded passages.")
+        }
+        return name + (edition.isEmpty ? "" : " · " + edition) + ": " + detail
+    }
+
+    private func performFind() {
+        guard showsFind, !insertion.isInFlight else { return }
+        findTask?.cancel()
+        selectedFindID = nil
+        guard !Find.normalizedQuery(findQuery).isEmpty else { retireFind(); return }
+        let context = findContext
+        let request = findPresentation.begin(context: context, query: findQuery)
+        let left = findLeftDocument, right = findRightDocument
+        // Only immutable, already accepted DTOs cross to this cancellable worker.
+        // No Pane, repository, provider or native owner is called by the scan.
+        let worker = Task.detached(priority: .userInitiated) {
+            try Find(query: request.query, context: context, left: left, right: right)
+        }
+        findTaskID = request.id
+        findTask = Task { @MainActor in
+            defer {
+                if findTaskID == request.id { findTask = nil; findTaskID = nil }
+            }
+            do {
+                let result = try await withTaskCancellationHandler {
+                    try await worker.value
+                } onCancel: {
+                    worker.cancel()
+                }
+                try Task.checkCancellation()
+                guard findContext == context else { return }
+                if findPresentation.complete(result, for: request), let first = result.matches.first {
+                    selectFind(first, in: result)
+                }
+            } catch {
+                _ = findPresentation.fail(error, for: request)
+            }
+        }
+    }
+
+    private func moveFind(_ direction: Find.Direction, in result: Find) {
+        guard let next = result.moving(direction, after: selectedFindID) else { return }
+        selectFind(next, in: result)
+    }
+
+    private func selectFind(_ expected: Find.Match, in result: Find, openReader: Bool = false) {
+        guard !insertion.isInFlight, let current = activeFind, current.id == result.id else { return }
+        do {
+            let match = try current.validatedMatch(expected.id, context: findContext, query: findQuery,
+                                                   left: findLeftDocument, right: findRightDocument)
+            selectedFindID = match.id
+            if match.side == .first { leftVisibleSegment = match.segment.id }
+            else { rightVisibleSegment = match.segment.id }
+            if openReader {
+                let pane = match.side == .first ? leftPane : rightPane
+                let source = match.side == .first ? left : right
+                guard let document = match.side == .first ? findLeftDocument : findRightDocument else {
+                    throw Find.Failure.changedDocument
+                }
+                open(document: document, pane: pane, source: source, segmentRef: match.segment.canonicalRef)
+            }
+        } catch {
+            retireFind()
+            navigationError = error
+        }
+    }
+
+    private func retireFind() {
+        findGeneration = UUID()
+        findTask?.cancel()
+        findTask = nil
+        findTaskID = nil
+        selectedFindID = nil
+        findPresentation.invalidate()
     }
 
     private func sourcePicker(source: PinkhaCollectedSource?, pane: ChoosingPane, label: String) -> some View {
@@ -487,6 +712,7 @@ struct PinkhaSourceComparisonView: View {
 
     private func loadLeft() async {
         guard !Task.isCancelled else { return }
+        retireFind()
         differencePresentation.begin(differencePair)
         let request = leftRequestID
         let source = left
@@ -495,12 +721,14 @@ struct PinkhaSourceComparisonView: View {
         await leftPane.load(source)
         guard !Task.isCancelled, leftRequestID == request,
               leftPane.matches(source) else { return }
+        retireFind()
         leftVisibleSegment = source?.excerpt?.canonicalRef ?? leftPane.document?.segments.first?.id
         refreshDifferences()
     }
 
     private func loadRight() async {
         guard !Task.isCancelled else { return }
+        retireFind()
         differencePresentation.begin(differencePair)
         let request = rightRequestID
         let source = right
@@ -509,6 +737,7 @@ struct PinkhaSourceComparisonView: View {
         await rightPane.load(source)
         guard !Task.isCancelled, rightRequestID == request,
               rightPane.matches(source) else { return }
+        retireFind()
         rightVisibleSegment = source?.excerpt?.canonicalRef ?? rightPane.document?.segments.first?.id
         refreshDifferences()
     }
