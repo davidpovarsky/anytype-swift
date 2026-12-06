@@ -28,15 +28,23 @@ The complete original source and full original Cache tracked files are hash/Git-
 
 - Product/default-constructor source: Root CLEAR.
 - Ten genuine fixtures, real Cache API, actual AVAssetWriter drain and failure retention: Research CLEAR.
-- Generator/controller: awaiting full source review.
+- Original package/generator: Research CLEAR. Full controller52ed: Root CLEAR. Exact Sources/Tests membership correction: PDF CLEAR. Native allocation remains separate.
 - Python AST of controller/generator/canonical helper: parsed on Linux only; this does not run the generator or Swift.
 - Native baseline10/candidate10: **NOT_RUN**.
 - Full App, mounted video UI, automatic memory-pressure/disk eviction, all codecs, deterministic mid-decoder cancellation and performance throughput: **NOT_RUN / NOT_ASSERTED**.
 
 Published controller SHA-256: `52ed0a9b032d4cb0c719ebe7c2b07ba5be6370542b1686e5ca1de707de69fb74`.
 Generator SHA-256: `56cade3f64e810dbcb8863a39f1372b3c559e717f394544741d185e7468d5670`.
-Plan SHA-256: `0d72ed8d175c179f2ce01766a1ac96bf14aeb02e0c35aac84f45bd803141d1b4`.
+Plan SHA-256: `b40729cd9eddaad2055418b65b667c63e03355bb3c39cb73ee4f03c130041d11`.
 
 ## Pre-native target membership correction
 
 Peer source review found that a reused harness could contain an extra automatically discovered source file despite matching the three expected file hashes. The corrected preparer verifies the exact full Sources/Tests node set, expected directory/file types, native ownership and no symbolic links at staging/reuse and postflight. The controller repeats this verification immediately before native admission. Unknown files or directories fail before build; the actual three original inputs, package manifest, all ten fixture bodies, dependency pin, resource forecasts and deadlines are unchanged. The inverse source delta restores R1 exactly apart from this guard and its single pre-native call. This source-only correction does not execute the generator, resolver or native tests.
+
+## Resource-only source freeze after actual phase closure
+
+The prior source-stage R2 was NO_DISPATCH at 19:00:35, with no fetch, generator, compiler or native child. Its receipt SHA-256 a45e08bc37c1557d1e67ed7a901a149f76f1a3456e5541e1e44ea7fd96a64e25 remains immutable. A later actual installer record was explicitly finished at 19:01:53 with exit 1; this ends only that finite resource phase and does not release the installer's source, toolchain or device authority. The original Xcode 27.0 / 27A266a assertion remains mandatory.
+
+This child changes only current peer forecasts in native-plan.json and this explanation: Root source 256 MiB/256 MiB after its actual cold R3 closure, PDF custody conservatively 384 MiB/256 MiB after its actual compile-only closure, and Research's proposed 512 MiB/1.5 GiB kept conservatively while still unallocated. Own 2 GiB disk/1.5 GiB RAM, all actual leases, OS margins and every original product, fixture, generator/controller, manifest, dependency and deadline remain unchanged. Historical R2 forecasts and NO_DISPATCH are not rewritten.
+
+Kernel RSS fields are high-water observations for the controller and reaped children; they are not a sampled simultaneous physical-memory peak. No test result is inferred from source review or those measurements.
