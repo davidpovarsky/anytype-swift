@@ -28,3 +28,8 @@ All 402 pointed words still have a different sheva/dagesh scalar sequence in the
 Exclusive paths are the original test helper and this new documentation directory. Product `PinkhaPDFExport.swift`, `PinkhaPDFLegacyStructure.swift`, fonts, rendered streams and existing PDF artifacts are untouched. The proposed local ActualText stream extension remains unimplemented and unallocated.
 
 The fresh 11:34–11:35 UTC Asana, Development Heartbeat, GitHub and Mac1/Mac2/GCP ownership audit is retained in `ownership-audit.json`. Historical dirty trees and every missing/denied GCP registration remain protected/UNKNOWN. Claim `1221199720022175`; conversation `conv-255b921ab603498188a57fe1ea49dfdb`; real agent `agent-ebb7b5e133444fe2b05edab1e3730b6d`.
+
+
+## Actual native handoff — 6 December 2026
+
+The once-executed original strict method on `4eb5b6a8af97400e41551a61ae895df463362fb4` ended **FAIL: 804 unchanged exact UTF8 assertions; zero geometry failures; zero unexpected failures**. Source inputs 272 + Kit 417 remained stable, and all 38 executed products and own process closures were retained. See [HANDOFF.md](HANDOFF.md) and [native-result.json](native-result.json) for exact result, custody, packet hashes and remaining open gates. The earlier source-only NOT_RUN statement above is retained as the historical publication state.
