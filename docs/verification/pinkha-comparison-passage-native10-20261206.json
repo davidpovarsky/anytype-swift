@@ -1,0 +1,234 @@
+{
+  "format": "pinkha-comparison-passage-native10-public-projection-v1",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "heartbeat": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "source": "c6916c88cf43ea71190c7e73fc2e71ec3e90bc20",
+  "prepared": "3238f598163fbdc19b0fba7e229c74519d6fd93c",
+  "rootBase": "5baee4c49c534328285437ecd2700d3e6943a053",
+  "qualifiedQuestionStudy": "dd5da4700aa57a31c0222d9762ad5678589b9358",
+  "scope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPassage.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonPassageTests.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+  ],
+  "native": {
+    "source": "c6916c88cf43ea71190c7e73fc2e71ec3e90bc20",
+    "started": "2026-12-06T09:08:31.210774+00:00",
+    "ended": "2026-12-06T09:09:35.355709+00:00",
+    "exitCode": 0,
+    "timeout": null,
+    "nativeAcceptance": true,
+    "passedMethods": [
+      "testActionChecksEveryLoadedDocumentFieldIncludingRawPayloadAndVersion",
+      "testActualEditionContractRejectsDifferentEditionGenerationAndMissingProvenance",
+      "testFailureCancellationAndRetirementNeverRetryOrAcceptLateAcknowledgement",
+      "testFreshRepositoryMembershipRejectsRemovedDuplicateOrChangedFullSource",
+      "testLongLoadedSourceSelectsActualFirstMiddleAndLastRepeatedTextWithoutLosingIdentity",
+      "testOriginalTwoHebrewEditionsKeepExactTextAndOriginalTransferProvenance",
+      "testRetainedRouteEmptyTextAndAmbiguousNativeSegmentIDsAreNotRepurposed",
+      "testScopeAndPaneGenerationUseExactIdentityRatherThanCanonicalStringEquality",
+      "testSelectionClearsOnlyForItsPaneOrAcceptedScopeAndCanBeCancelledBeforeWrite",
+      "testWriteIsAdmittedOnceAndOnlyTheSuppliedAcknowledgementFinishesIt"
+    ],
+    "sourceCount": 270,
+    "dependencyCount": 417,
+    "inputsUnchanged": true,
+    "dependencyUnchanged": true,
+    "configurationUnchanged": true,
+    "gitStatusAfter": "",
+    "logSHA256": "6c1b29fe47ef7dbbb3408fd686648e1fc3f69ab4bce7408309f4e47dde78aaea",
+    "runnerSHA256": "9555500f390d009ab183cfd43d701e8603b21b523637f89c94ac225360d1e387",
+    "binary": {
+      "original": "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review/out/Products/Debug/PinkhaKitTests.xctest",
+      "sealed": "/Users/m1/builds/pinkha-next-255b921a/comparison-passage-native/mac1-r1-warm/PinkhaKitTests.xctest",
+      "regularCount": 38,
+      "members": 38,
+      "manifestSHA256": "e4a0e042dc6d7162e3e3db6bd79aa258cf7f3da7e42406212e6e23239aef4d78",
+      "executables": [
+        {
+          "path": "Contents/MacOS/PinkhaKitTests",
+          "size": 31827648,
+          "sha256": "55b9f5213b8e7d643e4029ba249173a5b985d563dcc05865066dcf39499d2471",
+          "mode": 493
+        }
+      ]
+    },
+    "freeBefore": 137803481088,
+    "freeAfter": 137789489152,
+    "reservationBudget": {
+      "otherLiveGrowth": 2147483648,
+      "otherLiveMemory": 0,
+      "announcedConcurrent": [
+        {
+          "owner": "Root source intake only, no native or archive reservation",
+          "disk": 33554432,
+          "memory": 134217728,
+          "processes": 2,
+          "additionalDisk": 33554432,
+          "additionalMemory": 134217728,
+          "matchedLeases": []
+        },
+        {
+          "owner": "Engine candidate20 actual PASS08:51:41 and final packet handed; custody explicitly released, next read-only audit",
+          "disk": 33554432,
+          "memory": 134217728,
+          "processes": 2,
+          "additionalDisk": 33554432,
+          "additionalMemory": 134217728,
+          "matchedLeases": []
+        },
+        {
+          "owner": "PDF pending original CoreText context diagnostic, standalone no shared cache",
+          "disk": 536870912,
+          "memory": 536870912,
+          "processes": 20,
+          "additionalDisk": 536870912,
+          "additionalMemory": 536870912,
+          "matchedLeases": []
+        }
+      ],
+      "pendingDisk": 603979776,
+      "pendingMemory": 805306368,
+      "sharedOS": 4294967296,
+      "ownIncrement": 536870912,
+      "requiredBytes": 7583301632,
+      "requiredMemory": 4026531840,
+      "requiredProcessHeadroom": 269,
+      "memoryForecast": {
+        "ownWarmNative": 1610612736,
+        "OSAndDynamicMargin": 1610612736
+      },
+      "zeroQuantifiedIncrementReservations": [
+        "/Users/m1/.local/state/mac-storage/leases/cherri-app-four-ui-eb5f-9762df32c2604fd6a969a7d8377bab64.json"
+      ],
+      "authority": "Exact5 comparison-passage scope allocated. Own original warm Drop/Question cache; forecast512MiB disk/1.5GiB RAM/85 processes plus unchanged shared OS and foreign margins. Every nonterminal foreign lease is retained regardless of age/PID; no owner release inferred and no foreign process action."
+    },
+    "uidHeadroom": 1435,
+    "memoryFreeFraction": 0.52,
+    "ownNativeAfter": [],
+    "nativeProcessClosureVerified": true,
+    "oldSourcePointersUnchanged": true,
+    "inheritedProcessLimits": {
+      "soft": 3500,
+      "hard": 4000,
+      "kernelUIDLimit": 3500,
+      "effectiveLimit": 3500
+    }
+  },
+  "rawReceipt": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/comparison-passage-native/mac1-r1-warm/receipt.json",
+    "bytes": 280687,
+    "sha256": "b4bd18d352274f3b11b30787e5ca36986766eaec093ea855a1f2376ef8b3ff74"
+  },
+  "closure": {
+    "at": "2026-12-06T09:11:44.585566+00:00",
+    "sha256": "37998feb9c4318869eeace73e0abf571af138af98ff696c5da68b1a141939a82",
+    "pid": 59733,
+    "ownGroup": {
+      "kind": 2,
+      "typeinfo": 59733,
+      "returnedBytes": 0,
+      "bufferBytes": 32768,
+      "errno": 0,
+      "pids": []
+    },
+    "lease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/8456ad24ec5a9f2f7b90241b.direct-swiftpm.json",
+      "sha256": "239d6a65f71b70f9724c8a8ba372ac75fbcf2d7afcb52cd8cfcd8905b386ea10",
+      "state": "finished",
+      "finished": "2026-12-06T09:09:35.421823+00:00"
+    }
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n"
+  },
+  "packet": {
+    "at": "2026-12-06T09:18:50.708796+00:00",
+    "source": "c6916c88cf43ea71190c7e73fc2e71ec3e90bc20",
+    "packet": "/Users/m1/builds/pinkha-next-255b921a/comparison-passage-native/comparison-passage-c6916c8-evidence.tar.gz",
+    "bytes": 10973019,
+    "sha256": "7c41d6dfa45af9be7c3ed1bcd6bfb734707a3d99f2ad2c380784ba4632c10d4e",
+    "members": 814,
+    "regular": 814,
+    "indexed": 813,
+    "links": 0,
+    "manifestSHA256": "955234b57b370be0cc8b4bdf642e818414ed8e76aff65ab3826ef8bbe0e3690c",
+    "sourceCount": 270,
+    "allNativeSourcePathsExactGit": true,
+    "dependencyCount": 417,
+    "binaryMembers": 38,
+    "nativeMethods": [
+      "testActionChecksEveryLoadedDocumentFieldIncludingRawPayloadAndVersion",
+      "testActualEditionContractRejectsDifferentEditionGenerationAndMissingProvenance",
+      "testFailureCancellationAndRetirementNeverRetryOrAcceptLateAcknowledgement",
+      "testFreshRepositoryMembershipRejectsRemovedDuplicateOrChangedFullSource",
+      "testLongLoadedSourceSelectsActualFirstMiddleAndLastRepeatedTextWithoutLosingIdentity",
+      "testOriginalTwoHebrewEditionsKeepExactTextAndOriginalTransferProvenance",
+      "testRetainedRouteEmptyTextAndAmbiguousNativeSegmentIDsAreNotRepurposed",
+      "testScopeAndPaneGenerationUseExactIdentityRatherThanCanonicalStringEquality",
+      "testSelectionClearsOnlyForItsPaneOrAcceptedScopeAndCanBeCancelledBeforeWrite",
+      "testWriteIsAdmittedOnceAndOnlyTheSuppliedAcknowledgementFinishesIt"
+    ],
+    "nativeReceiptSHA256": "b4bd18d352274f3b11b30787e5ca36986766eaec093ea855a1f2376ef8b3ff74",
+    "nativeLogSHA256": "6c1b29fe47ef7dbbb3408fd686648e1fc3f69ab4bce7408309f4e47dde78aaea",
+    "nativeRunnerSHA256": "9555500f390d009ab183cfd43d701e8603b21b523637f89c94ac225360d1e387",
+    "closureSHA256": "37998feb9c4318869eeace73e0abf571af138af98ff696c5da68b1a141939a82",
+    "leaseState": "finished",
+    "leaseFinished": "2026-12-06T09:09:35.421823+00:00",
+    "initialSourceFinding": "Independent681 review tightened queued-scope retirement. Correctedc691 retains10 method count with explicit no-dispatch queued controls and original own-save snapshot transition control. All changes precede the sole actual native execution; no earlier red runtime claimed.",
+    "nativeTransport": "Actual direct command, controller and native exit0; full raw tool receipt retained. No replay.",
+    "packetAssembly": "First stage stopped before archive creation because optional original SharedSourceVerifier Git mode120000 was treated as a regular permission mask. Raw failure, exact original Git target/mode and owned stage mode000 retained. Successor records the original symlink binding and copies the actual original regular source; all native inputs/binary unchanged, no native replay.",
+    "AppTypecheck": "NOT_RUN",
+    "AppMounted": "NOT_RUN",
+    "nativeStore": "NOT_RUN",
+    "device": "NOT_RUN",
+    "archive": "NOT_UPLOADED_BY_WORKER",
+    "manifestRelativePath": "manifest.json",
+    "manifestSchema": "pinkha-component-custody-v1"
+  },
+  "sourceReviews": [
+    {
+      "source": "c6916c88cf43ea71190c7e73fc2e71ec3e90bc20",
+      "reviewer": "/root",
+      "result": "CLEAR source-only; actual original full Kit10 plan approved",
+      "text": "Root App source review CLEAR at c6916c88 (App3 byte-identical608e): checked actual Model save retirement/reload, fresh repository sources inside original performMutation, unchanged editRelationValues/native insertSource authority; View revalidates before begin and again in perform, onDisappear retires, mutual exclusion and real ACK-only dismiss. Queued-only scope retirement is correct; do not retire insertion solely for own save's nil/new snapshot. Once engine final Core delta CLEAR and fresh source/dependency/resource custody checks pass, proceed single full original Kit10 at c691. App typecheck/mounted/native insertion/device NOT_RUN.",
+      "timestamp": "Received before native dispatch; message delivery clock not independently recorded."
+    },
+    {
+      "source": "c6916c88cf43ea71190c7e73fc2e71ec3e90bc20",
+      "reviewer": "/root/engine_editor",
+      "result": "CLEAR source-only",
+      "text": "Final bounded Core review CLEAR c691 (Core a42d8c/tests e1d0cd). Changed scope retires queued before original-operation admission, with nil/new-scope fixtures actually calling perform and XCTFail on dispatch. Inserting deliberately survives original own-save nil/new snapshot; fixture preserves supplied-operation completion as sole ACK, duplicate admission fails. Full source/document/edition/transfer checks exact. Missing try fixed pre-native without removing assertions. No native/cache actions.",
+      "timestamp": "Received before native dispatch; message delivery clock not independently recorded."
+    }
+  ],
+  "originalSymlink": {
+    "path": "Modules/PinkhaSharedTorah/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+    "mode": "120000",
+    "blob": "e2b6e8567b7349f0addd1a578690f7c1f8abf59f",
+    "literal": "../../../PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+    "regularPath": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift",
+    "regularBlob": "4a59e7394b634d06cadefad4bb70a373ceb095c3"
+  },
+  "scopeBoundary": {
+    "component": "PASS10 actual production transient Request/Presentation and original fc4 DTO/identity/transfer in full original PinkhaKit",
+    "appGrammar": "PASS3; source-only",
+    "appTypecheck": "NOT_RUN",
+    "mountedComparison": "NOT_RUN",
+    "liveProviderRead": "NOT_RUN",
+    "nativeInsertionACK": "NOT_RUN",
+    "nativeUndoRestore": "NOT_RUN",
+    "iPadIPhoneRTLVoiceOver": "NOT_RUN",
+    "archive": "Root custody pending; no worker PUT/GET claim"
+  },
+  "notes": [
+    "Raw receipt/runner/log/binary and complete original inputs are in immutable packet; this public projection preserves their exact hashes.",
+    "Single native execution c691. Earlier source-only fixes retained in normal Git ancestry; no earlier red runtime claimed.",
+    "First packet-stage Git symlink error retained; successor records original symlink identity plus actual regular source. No product/cache/native changes for custody."
+  ]
+}

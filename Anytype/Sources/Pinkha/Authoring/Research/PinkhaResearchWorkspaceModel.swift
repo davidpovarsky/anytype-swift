@@ -818,6 +818,42 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     /// The comparison submits one frozen original transfer, not a new excerpt.
+    /// Cheap current-owner/snapshot fence for an explicit loaded-passage action.
+    /// No provider read or full source serialization occurs during body rendering.
+    func comparisonPassageScope() -> PinkhaSourceComparisonPassage.Scope? {
+        guard let nativeOwner, (try? nativeOwner.validateOwnership()) != nil,
+              canEdit(), !isLoading, !isSaving, let sourceSnapshotID else { return nil }
+        return .init(spaceID: repository.spaceID, objectID: repository.objectID,
+                     snapshotID: sourceSnapshotID)
+    }
+
+    func makeComparisonPassageRequest(source: PinkhaCollectedSource, document: TorahTextDocument,
+        segment: TorahTextSegment, context: PinkhaSourceComparisonPassage.Context) throws
+        -> PinkhaSourceComparisonPassage.Request {
+        guard let scope = comparisonPassageScope() else { throw PinkhaResearchError.readOnly }
+        let request = try PinkhaSourceComparisonPassage.Request(scope: scope, context: context,
+            source: source, document: document, segment: segment)
+        try request.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        return request
+    }
+
+    func insertComparisonPassage(_ request: PinkhaSourceComparisonPassage.Request) async throws {
+        guard comparisonPassageScope() == request.scope else {
+            throw PinkhaSourceComparisonPassage.Failure.changedScope
+        }
+        try request.validateSources(sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        try await save(requiredPermissions: [.editRelationValues]) {
+            let current = try await self.repository.sources()
+            try Task.checkCancellation()
+            guard self.canEdit() else { throw PinkhaResearchError.readOnly }
+            try request.validateSources(current, spaceID: self.repository.spaceID,
+                                        objectID: self.repository.objectID)
+            // Unchanged original receipt/verifier/editor remains the sole writer
+            // and acknowledgement authority. No automatic retry follows an error.
+            try await self.insertSource(request.transfer)
+        }
+    }
+
     /// Fresh repository input and the unchanged original native receipt both
     /// have to agree before this throwing acknowledgement reaches the sheet.
     func insertComparisonExcerpt(_ request: PinkhaSourceComparisonInsertion.Request) async throws {
