@@ -103,6 +103,67 @@ final class PinkhaPDFLegacyTableWitnessTests: XCTestCase {
         }
     }
 
+
+    func testCanonicalUnicodeAliasesCannotReplaceExactWriterEvidence() throws {
+        let source = "ByteExact a\u{0301}\u{0323} original"
+        let alias = "ByteExact a\u{0323}\u{0301} original"
+        XCTAssertEqual(source, alias, "This fixture deliberately exercises Swift canonical equality.")
+        XCTAssertEqual(source.utf16.count, alias.utf16.count)
+        XCTAssertFalse(source.utf8.elementsEqual(alias.utf8))
+        let tableID = "tablé", rowID = "rangée", columnID = "gauchè", cellID = "cellé"
+        let table = PinkhaAuthoringTable(columnIDs: [columnID, "right"], rows: [
+            .init(id: rowID, isHeader: true, cellBlockIDs: [cellID, "right-cell"])
+        ])
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: "exact-space", objectID: "exact-object", title: "",
+            localeIdentifier: "he_IL", blocks: [
+                try .init(id: tableID, text: .init(text: ""), children: table.materializedCellBlockIDs, table: table),
+                try .init(id: cellID, text: .init(text: source), direction: .leftToRight),
+                try .init(id: "right-cell", text: .init(text: "ExactRight"), direction: .leftToRight)
+            ])
+        let generated = try PinkhaPDFExport.generatedData(for: snapshot, legacyTags: true)
+        let original = try XCTUnwrap(generated.tables)
+        try save(generated.data, "exact-unicode-writer-raw.pdf")
+        let completed = try PinkhaPDFLegacyStructure.complete(generated.data, tables: original)
+        XCTAssertTrue(completed.starts(with: generated.data))
+        try save(completed, "exact-unicode-writer-completed.pdf")
+        let first = try XCTUnwrap(original.fragments.first)
+        XCTAssertEqual(original.fragments.count, 1)
+
+        var wrongActual = original
+        let itemIndex = try XCTUnwrap(wrongActual.items.firstIndex {
+            if case .span(_, _, .some(0), .some(0)) = $0 { return true }; return false
+        })
+        if case .span(let page, let actual, let fragment, let column) = wrongActual.items[itemIndex] {
+            XCTAssertEqual(actual, source + "\n")
+            XCTAssertTrue(actual.utf8.elementsEqual((source + "\n").utf8))
+            wrongActual.items[itemIndex] = .span(page: page, actual: alias + "\n", fragment: fragment, column: column)
+        }
+        XCTAssertThrowsError(try PinkhaPDFLegacyStructure.complete(generated.data, tables: wrongActual), "actual UTF8")
+
+        var changedCells = first.cells
+        changedCells[0] = .init(sourceID: first.cells[0].sourceID, original: alias + "\n", range: first.cells[0].range)
+        var changedIDCells = first.cells
+        changedIDCells[0] = .init(sourceID: cellID.decomposedStringWithCanonicalMapping,
+            original: first.cells[0].original, range: first.cells[0].range)
+        let replacements: [(String, PinkhaPDFLegacyStructure.TableWitness.Fragment)] = [
+            ("cell source UTF8", .init(page: first.page, tableID: first.tableID, rowID: first.rowID, header: first.header,
+                                      columnIDs: first.columnIDs, cells: changedCells)),
+            ("table identity UTF8", .init(page: first.page, tableID: tableID.decomposedStringWithCanonicalMapping,
+                                         rowID: first.rowID, header: first.header, columnIDs: first.columnIDs, cells: first.cells)),
+            ("row identity UTF8", .init(page: first.page, tableID: first.tableID,
+                                       rowID: rowID.decomposedStringWithCanonicalMapping, header: first.header,
+                                       columnIDs: first.columnIDs, cells: first.cells)),
+            ("column identity UTF8", .init(page: first.page, tableID: first.tableID, rowID: first.rowID, header: first.header,
+                                          columnIDs: [columnID.decomposedStringWithCanonicalMapping, "right"], cells: first.cells)),
+            ("cell identity UTF8", .init(page: first.page, tableID: first.tableID, rowID: first.rowID, header: first.header,
+                                        columnIDs: first.columnIDs, cells: changedIDCells))
+        ]
+        for (name, replacement) in replacements {
+            var changed = original; changed.fragments[0] = replacement
+            XCTAssertThrowsError(try PinkhaPDFLegacyStructure.complete(generated.data, tables: changed), name)
+        }
+    }
+
     private func snapshot(long: Bool) throws -> PinkhaDocumentExportSnapshot {
         let table = PinkhaAuthoringTable(columnIDs: ["left", "right"], rows: [
             .init(id: "original-row", isHeader: true, cellBlockIDs: ["original-left", "original-right"])
