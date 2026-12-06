@@ -1,0 +1,44 @@
+{
+  "activePIDs": [],
+  "allOwnedTransportProcessesClosed": false,
+  "bounds": {
+    "cleanupReserveSeconds": 10,
+    "gcpMemoryBytes": 268435456,
+    "outputBytesPerStream": 4194304,
+    "remoteSourceMemoryBytes": 268435456,
+    "remoteSourceSeconds": 300,
+    "totalSeconds": 340
+  },
+  "cacheMutation": false,
+  "closureError": "AssertionError()",
+  "error": "OSError(7, 'Argument list too long')",
+  "exitCode": 125,
+  "finished": "2026-12-06T22:57:42.470669+00:00",
+  "gitMutation": false,
+  "nativeInvocations": 0,
+  "nativeSource": "27759903b7abe28c75f732c30aea1fcfbc585099",
+  "ownKernelMaximumRSSBytes": 19427328,
+  "payloadBytes": 328778,
+  "payloadSHA256": "a482f85f58a6316207a812b995b0a9f4c820c24ef353f9fa98f2f8a9a6a64a11",
+  "publicLeaf": "187b066cb7366bafd634bca46c693ce39c9af576",
+  "remoteClosure": "UNKNOWN_OR_PENDING; inspect actual source receipt before another action",
+  "remotePhaseReleased": false,
+  "retired": [],
+  "schema": "pinkha-numbered-root-cooperative-source-ssh/1",
+  "stageSHA256": "defa9b5000aafff99a5134cd026ef3ff5688720d844872c93b001356c745ae13",
+  "started": "2026-12-06T22:57:42.444555+00:00",
+  "status": "SOURCE_TRANSPORT_CLOSURE_PENDING",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-baseline-r1-custody-transport.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-baseline-r1-custody-transport.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "strictSSH": true,
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-baseline-r1-custody/run-full-seal-strict-ssh.py\", line 94, in <module>\n    child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in previous)),json.dumps(argv)],stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nOSError: [Errno 7] Argument list too long: '/usr/bin/python3'\n",
+  "transportSHA256": "159023e2af7997bf96f07743bb82814f2b6295812292a678029b771a4d412cb2"
+}
