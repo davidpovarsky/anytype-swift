@@ -344,10 +344,11 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
     }
 
 
-    /// The original two13-case methods remain byte exact in their original
-    /// files. Preserve all21 constructed inputs from the rejected R2 fixture:
-    /// four arrive as canonical integer1, and17 remain unsupported contexts.
-    /// Four additional native fractional/negative values prove real refusal.
+    /// The original two13-case methods remain byte exact in their original files.
+    /// All21 original constructed values and four later unsupported numeric values
+    /// remain present. Four canonical integer controls and16 unsupported contexts
+    /// stay unchanged; five formerly refused9.5 styles now execute independently
+    /// witnessed positive comparisons. Historical R4's21 refusals remain retained.
     func testUnprovedFontAndDecorationContextsRemainExcluded() throws {
         let source = sourceText(repetitions: 200)
         let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
@@ -431,7 +432,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             return ["name": name, "atOriginalUTF16Offset": 0, "attributes": attributes]
         }
         try saveDiagnostic(numericWitnesses, name: "styled-negative-native-value-types")
-        var acceptedWhole = 0, refused = 0, canonicalizedAccepted = 0, approvedFootnoteStyles = 0
+        var acceptedWhole = 0, refused = 0, canonicalizedAccepted = 0, comparedFootnoteStyles = 0
         var observations: [[String: Any]] = []
         for (name, value, spacing) in values {
             let whole = CTTypesetterCreateWithAttributedStringAndOptions(value, nil)
@@ -486,8 +487,8 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             if footnoteStyles.contains(where: { "footnote " + $0.0 == name }) {
                 let evidence = try PinkhaPDFLongStyledFootnoteTests.verifyApprovedOriginalFootnoteStyle(
                     name, original: value, spacing: spacing)
-                approvedFootnoteStyles += 1
-                observations.append(["name": name, "outcome": "original9.5-glyph-and-native-bitmap-qualified",
+                comparedFootnoteStyles += 1
+                observations.append(["name": name, "outcome": "new-original9.5-positive-comparison-executed",
                     "originalWholeAccepted": whole != nil, "reference": evidence,
                     "historicalR4": "Original five refusals remain preserved; this is the explicitly new feature disposition."])
                 continue
@@ -528,10 +529,10 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             }
         }
         XCTAssertEqual(acceptedWhole + refused, 16)
-        XCTAssertEqual(approvedFootnoteStyles, 5)
+        XCTAssertEqual(comparedFootnoteStyles, 5)
         XCTAssertEqual(canonicalizedAccepted, 4)
         try saveDiagnostic(observations, name: "styled-negative-contexts")
-        print("PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=\(canonicalizedAccepted) unsupported=16 approvedOriginalFootnoteStyles=\(approvedFootnoteStyles) wholeAccepted=\(acceptedWhole) refused=\(refused) old26=UNCHANGED")
+        print("PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=\(canonicalizedAccepted) unsupported=16 comparedOriginalFootnoteStyles=\(comparedFootnoteStyles) wholeAccepted=\(acceptedWhole) refused=\(refused) old26=UNCHANGED")
     }
 
     private func verifyShortDecorationPainting(_ decoratedData: Data, table: Bool, legacy: Bool) throws {
