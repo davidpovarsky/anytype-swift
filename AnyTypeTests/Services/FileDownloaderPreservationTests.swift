@@ -100,7 +100,8 @@ final class FileDownloaderPreservationTests: XCTestCase {
         let witness = try files.source(bytes: Data("retained witness \(UUID())".utf8))
         let witnessBytes = try Data(contentsOf: witness)
 
-        for name: String? in [nil, "", ".", ".."] {
+        let names: [String?] = [nil, "", ".", ".."]
+        for name in names {
             let bytes = Data("missing-name payload \(UUID())".utf8)
             let source = try files.source(bytes: bytes)
             let destination = try FileDownloader.moveDownloadedFile(
