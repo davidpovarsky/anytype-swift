@@ -105,18 +105,9 @@ private extension FileDownloadingViewModel {
             return
         }
         
-        var localURL = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-        
-        if let suggestedFileName = response.suggestedFilename {
-            localURL.appendPathComponent(suggestedFileName)
-        }
-        
-        if FileManager.default.fileExists(atPath: localURL.relativePath) {
-            try? FileManager.default.removeItem(at: localURL)
-        }
-        
         do {
-            try FileManager.default.moveItem(at: url, to: localURL)
+            let localURL = try FileDownloader.moveDownloadedFile(
+                at: url, suggestedFilename: response.suggestedFilename)
             output?.didDownloadFileTo(localURL)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         } catch {

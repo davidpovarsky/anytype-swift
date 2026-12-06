@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-06T04:19:05.542024+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/file-download-preservation-evidence/original-component-candidate8-r5-catalyst.tar.gz",
+  "bytes": 18201138,
+  "sha256": "72de2bee9b325405d33c3c5f5ae9c8f5374f1b52873e7c3d5a33f179044e65f6",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 482,
+  "head": "8f9a811a5653451764127264bb3cc04f18981933",
+  "status": "NATIVE_COMPONENT_PASS",
+  "native_exit": 0,
+  "tests_executed": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testConcurrentSameNameMovesKeepEveryIndependentFile()",
+      "name": "testConcurrentSameNameMovesKeepEveryIndependentFile()",
+      "result": "Passed",
+      "durationInSeconds": 0.011960983276367188
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "name": "testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "result": "Passed",
+      "durationInSeconds": 0.07384097576141357
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testFailedMoveKeepsAnEarlierSuccessfulHandoffReadable()",
+      "name": "testFailedMoveKeepsAnEarlierSuccessfulHandoffReadable()",
+      "result": "Passed",
+      "durationInSeconds": 0.002769947052001953
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testMissingAndEmptySuggestedNamesKeepBytesOutsideSharedTemporaryRoot()",
+      "name": "testMissingAndEmptySuggestedNamesKeepBytesOutsideSharedTemporaryRoot()",
+      "result": "Passed",
+      "durationInSeconds": 0.004886984825134277
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testPathAndNULNamesCannotEscapeOwnedHandoffDirectory()",
+      "name": "testPathAndNULNamesCannotEscapeOwnedHandoffDirectory()",
+      "result": "Passed",
+      "durationInSeconds": 0.004194974899291992
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "name": "testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "result": "Passed",
+      "durationInSeconds": 0.009395956993103027
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "name": "testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.0066040754318237305
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testUnicodeAndLiteralPercentSuggestedNamesArePreserved()",
+      "name": "testUnicodeAndLiteralPercentSuggestedNamesArePreserved()",
+      "result": "Passed",
+      "durationInSeconds": 0.00373995304107666
+    }
+  ],
+  "source_inputs": 75,
+  "source_bindings": 4,
+  "cache_reuse_allowed_only_after_this_seal": true,
+  "receipt_correction": {
+    "at": "2026-12-06T04:20:10.523440+00:00",
+    "original_receipt_path": "/Users/m1/builds/pinkha-next-255b921a/file-download-preservation-evidence/candidate8-r5-packet.original.json",
+    "original_receipt_sha256": "0d4c167660bb2edcf7653c37c42981a183b5a1666f72562f2f5fa813be682ba0",
+    "reason": "The external receipt writer retained the baseline literal 65. The immutable packet manifest and original native result both correctly record exit 0. Only this receipt field is corrected; no source, assertion, packet or native execution changed.",
+    "correct_exit_source": "Immutable evidence/candidate8-r5-result.json and manifest.json native_exit",
+    "before": 65,
+    "after": 0,
+    "packet_unchanged_sha256": "72de2bee9b325405d33c3c5f5ae9c8f5374f1b52873e7c3d5a33f179044e65f6"
+  }
+}
