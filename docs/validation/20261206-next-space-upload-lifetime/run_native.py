@@ -168,7 +168,7 @@ try:
   sim=handed["udid"];r["simulator"]=handed
  else:r["simulator"]=None
  # Resolve the original complete local package in an owned keyed cache.
- resolve_cmd=[dev+"/usr/bin/xcodebuild","-resolvePackageDependencies","-project",info["project"],"-scheme","OriginalSpaceFileUploadValidation","-clonedSourcePackagesDirPath",plan["packages"]]
+ resolve_cmd=[dev+"/usr/bin/xcodebuild","-resolvePackageDependencies","-project",info["project"],"-scheme","OriginalSpaceFileUploadValidation","-clonedSourcePackagesDirPath",plan["packages"],"-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates"]
  r.update(resolve_command=resolve_cmd,status="RESOLVING_ORIGINAL_PACKAGES");save()
  with (d/"resolve.log").open("wb") as log:
   resolver=subprocess.Popen(resolve_cmd,cwd=repo,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)

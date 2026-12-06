@@ -107,17 +107,23 @@ xml=f'''<?xml version="1.0" encoding="UTF-8"?>
 '''
 (scheme/"OriginalSpaceFileUploadValidation.xcscheme").write_text(xml)
 original_lock=repo/"Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-workspace=proj/"project.xcworkspace";lock=workspace/"xcshareddata/swiftpm/Package.resolved";lock.parent.mkdir(parents=True)
-lock.write_bytes(original_lock.read_bytes())
-(workspace/"contents.xcworkspacedata").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<Workspace version="1.0"><FileRef location="self:"></FileRef></Workspace>\n')
 original_pins={x["identity"]:x for x in json.loads(original_lock.read_text())["pins"]}
 required_pins={name:original_pins[name] for name in ["swift-async-algorithms","swift-collections"]}
+# Exact lock emitted by the previously executed original R8 consumer. Keep its
+# actual original pins; do not seed this two-package graph with unrelated host packages.
+consumer_lock=pathlib.Path(__file__).with_name("original-consumed-package.resolved")
+assert sha_file(consumer_lock)=="73c8205c9041a8ee110aa74177a90b577a5eb73347c3011f2ec2d43c92fef29d"
+consumed_pins={x["identity"]:x for x in json.loads(consumer_lock.read_text())["pins"]}
+assert consumed_pins==required_pins,"Consumed original pin map differs from unchanged original App lock"
+workspace=proj/"project.xcworkspace";lock=workspace/"xcshareddata/swiftpm/Package.resolved";lock.parent.mkdir(parents=True)
+lock.write_bytes(consumer_lock.read_bytes())
+(workspace/"contents.xcworkspacedata").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<Workspace version="1.0"><FileRef location="self:"></FileRef></Workspace>\n')
 for f in sorted((repo/"Modules/AsyncTools").rglob("*")):
  if f.is_file() and (f.name=="Package.swift" or "Sources" in f.relative_to(repo/"Modules/AsyncTools").parts):
   inputmap[str(f.relative_to(repo))]={"sha256":sha_file(f),"bytes":f.stat().st_size}
-for path in ["Anytype/Sources/ServiceLayer/ServicesDI.swift","Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"]:
+for path in ["Anytype/Sources/ServiceLayer/ServicesDI.swift","Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved","docs/validation/20261206-next-space-upload-lifetime/original-consumed-package.resolved"]:
  full=repo/path
  inputmap[path]={"sha256":sha_file(full),"bytes":full.stat().st_size,"compiled":False}
-manifest={"source_sha":run(["git","-C",str(repo),"rev-parse","HEAD"]),"sources":inputmap,"original_sdk_source":"f34d0ffecf613c1219ac5bab00ae2bde2ca03507","qualification_sha256":hashlib.sha256((dist/"QUALIFICATION.json").read_bytes()).hexdigest(),"framework_closure":closure,"project_sha256":hashlib.sha256((proj/"project.pbxproj").read_bytes()).hexdigest(),"scheme_sha256":hashlib.sha256(xml.encode()).hexdigest(),"scope":"Original SpaceFileUploadService lifetime fixtures plus prior nine unit methods with genuine sealed SDK models and actual full AsyncTools package; protocol fixture is not a middleware ACK; no App/picker true-grant/atomic logout/RPC rollback acceptance","original_dependency_pins":required_pins,"sdk_declarations":declarations,"sdk_declaration_search_root":str(module_root),"dependency_lock_seed":str(original_lock),"dependency_lock_seed_sha256":sha_file(original_lock),"source_module":"OriginalSpaceFileUploadValidation","package_manifest_sha256":sha_file(repo/"Modules/AsyncTools/Package.swift"),"original_factory_source_not_compiled":True}
+manifest={"source_sha":run(["git","-C",str(repo),"rev-parse","HEAD"]),"sources":inputmap,"original_sdk_source":"f34d0ffecf613c1219ac5bab00ae2bde2ca03507","qualification_sha256":hashlib.sha256((dist/"QUALIFICATION.json").read_bytes()).hexdigest(),"framework_closure":closure,"project_sha256":hashlib.sha256((proj/"project.pbxproj").read_bytes()).hexdigest(),"scheme_sha256":hashlib.sha256(xml.encode()).hexdigest(),"scope":"Original SpaceFileUploadService lifetime fixtures plus prior nine unit methods with genuine sealed SDK models and actual full AsyncTools package; protocol fixture is not a middleware ACK; no App/picker true-grant/atomic logout/RPC rollback acceptance","original_dependency_pins":required_pins,"sdk_declarations":declarations,"sdk_declaration_search_root":str(module_root),"dependency_lock_seed":str(consumer_lock),"dependency_lock_seed_sha256":sha_file(consumer_lock),"original_host_lock":str(original_lock),"original_host_lock_sha256":sha_file(original_lock),"source_module":"OriginalSpaceFileUploadValidation","package_manifest_sha256":sha_file(repo/"Modules/AsyncTools/Package.swift"),"original_factory_source_not_compiled":True}
 (out/"inputs.json").write_text(json.dumps(manifest,indent=2)+"\n")
 print(json.dumps({"project":str(proj),"inputs":str(out/"inputs.json"),"frameworks":len(closure),"source_sha":manifest["source_sha"],"compiled_test_methods":18}))
