@@ -292,6 +292,46 @@ final class PinkhaResearchWorkspaceModel {
         questionTopicLoad.discard(for: questionTopicInput, error: failure)
     }
 
+
+    func questionSourcesInput(for question: PinkhaOpenQuestion) throws -> PinkhaResearchQuestionSources.Input {
+        guard let snapshotID = questionTopicInput?.questionSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        let input = try PinkhaResearchQuestionSources.Input(question: question, questionSnapshotID: snapshotID)
+        try validateQuestionSourcesInput(input)
+        return input
+    }
+
+    func validateQuestionSourcesInput(_ input: PinkhaResearchQuestionSources.Input) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, questionTopicInput?.questionSnapshotID == input.questionSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        try input.validate(questions: questions, spaceID: repository.spaceID, objectID: repository.objectID)
+    }
+
+    /// The existing coordinator supplier returns the complete original canonical
+    /// association read. Reuse its read authorization, without a second producer.
+    /// Bracket that read with actual question metadata, including at action time.
+    func questionSources(for input: PinkhaResearchQuestionSources.Input) async throws -> PinkhaResearchQuestionSources {
+        try Task.checkCancellation()
+        try validateQuestionSourcesInput(input)
+        guard let readQuestionTopics else { throw Failure.missingTopicReader }
+        let records = try await readNative { [repository] in
+            let before = try await repository.questions()
+            try input.validate(questions: before, spaceID: repository.spaceID, objectID: repository.objectID)
+            let records = try await readQuestionTopics()
+            try Task.checkCancellation()
+            let after = try await repository.questions()
+            try input.validate(questions: after, spaceID: repository.spaceID, objectID: repository.objectID)
+            return records
+        }
+        try Task.checkCancellation()
+        try validateQuestionSourcesInput(input)
+        return .init(input: input, records: records)
+    }
+
     func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
         do {
             let selection = try source.selection
