@@ -1,0 +1,7 @@
+# Original bounded paragraph: scoped integration
+
+The existing original PDF writer now lays out the complete 12,430-UTF16 pointed-Hebrew footnote using bounded contexts only after the original default whole constructor refuses it and the precise original plain-text eligibility is proved. Both original tagging modes retain source offsets, canonical footnote/table ownership, native lines and reciprocal links. Mixed and unproved contexts retain the original path or refusal.
+
+Root independently verified all21 outer and4,420 inner regular members, all six original266-source/417-Kit Git bindings,152 actual executed bundle members, raw results/logs and closed native groups. The four passing R3 controls and the original strict copy/geometry method remain byte-exact in final source. R4 independently demonstrated the newly false spacing premise; R5 corrects only that fixture and passes with the same writer.
+
+Historical results stay exact: baseline1 FAIL; compile-only R1/R2 zero tests; R3 four PASS/two FAIL with12,190 assertions; independent R4 control1 PASS; corrected R5 spacing1 PASS. The original strict method still has12,188 PDFKit copy/geometry failures. Full PDF, separate color/copy, App/device and release acceptance remain OPEN. The original README/claim describe their historical pre-native phase; the final HANDOFF and bound native-phases record supply current evidence. No test was weakened or replayed by this intake.
