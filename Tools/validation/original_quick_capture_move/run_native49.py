@@ -38,17 +38,16 @@ try:
   try:
    v=json.loads(f.read_text())
    if v.get("state") not in ["running","queued","reserved","building"]:continue
-   alive=False
-   try:os.kill(int(v.get("pid")),0);alive=True
-   except (OSError,ValueError,TypeError):pass
-   if alive or v.get("state") in ["queued","reserved"]:live.append({"path":str(f),"lease":v,"alive":alive})
-  except (OSError,ValueError):pass
+   assert isinstance(v.get("estimate_incremental_bytes"),int), "NO_DISPATCH: active allocation has no exact disk estimate"
+   live.append({"path":str(f),"lease":v,"identity_not_released":True})
+  except (OSError,ValueError) as error:
+   raise RuntimeError("NO_DISPATCH: cannot establish an allocation record: "+str(f)) from error
  other=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live)
  original=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live if str(x["lease"].get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))
  own=(2 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;planned=max(0,10*1024**3-original);free=freebytes()
  r["capacity"]={"free_before":free,"own_peak_increment":own,"shared_os_margin":shared,"planned_original_app_headroom":planned,"other_growth":other,"live_leases":live,"required":own+shared+planned+other,"own_peak_memory_estimate":2684354560,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>own+shared+planned+other,"NO_DISPATCH: measured next phase does not fit live allocations"
- ps=run(["ps","-axo","pid,uid,command"])
+ ps=run(["ps","-axo","pid,uid,comm"])
  rows=ps.splitlines()[1:];uidCount=sum(1 for x in rows if len(x.split())>1 and x.split()[1]==str(os.getuid()))
  uidlimit=int(run(["sysctl","-n","kern.maxprocperuid"]));globalLimit=int(run(["sysctl","-n","kern.maxproc"]))
  r["process_capacity"]={"uid_count":uidCount,"uid_limit":uidlimit,"global_count":len(rows),"global_limit":globalLimit,"own_increment_estimate":220}
