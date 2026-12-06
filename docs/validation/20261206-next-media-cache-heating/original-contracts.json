@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-original-media-cache-heating-contracts/1",
+  "source": "1e640c7058d04649cd826a05cefc3258be79baf7",
+  "sourceNotRuntime": true,
+  "original": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift",
+      "gitBlob": "198a7f34cc47dba10dd08c6b739dce0b5fce91ff",
+      "sha256": "a5d5d145a5c8dde5832eb94f9da196fd7b7a4183eac38a949d894824f331aaa5"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+      "allowedExpression": "self { MediaCacheHeatingService() }"
+    },
+    {
+      "path": "Modules/Services/Sources/Services/FileService/FileService.swift",
+      "gitBlob": "ca980931818d16ceaa6adfd2b3f3bd55d71e1b87",
+      "sha256": "c1565716c43a37add2ccfeb1f235ef3a17c673a742af7c2fc28fd1d0576987d6",
+      "contract": "Original AnyObject Sendable protocol; ID-only async throws schedule/cancel commands; all other methods fail explicitly if called by fixtures"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "contract": "Public init(id:values:), actual dictionary of Google_Protobuf_Value"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Details/Entities/DetailsLayout.swift",
+      "gitBlob": "369f86cf96f07b19cd32c237da62505c964b58dd",
+      "contract": "Actual typealias Anytype_Model_ObjectType.Layout"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift",
+      "gitBlob": "d1f7a6f1e6fc4447f6a49f34141b9235561f2612",
+      "contract": "resolvedLayoutValue uses original resolvedLayout number, not deprecated layout"
+    },
+    {
+      "path": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+      "gitBlob": "0f0ef610389ea633f3b892764b6cd24077c2b165",
+      "contract": "resolvedLayout resolves original BundledPropertyKey.resolvedLayout"
+    },
+    {
+      "path": "Modules/Services/Sources/Generated/BundledPropertyKey.swift",
+      "gitBlob": "582d3789fe7390a09791a2694f5b61b70db43c46"
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ObjectType.Layout.swift",
+      "gitBlob": "a7e58a624262978db22d7e738559a0dbfc7df278",
+      "contract": "Original image=8, video=16 and UNRECOGNIZED; actual public RawValue Int"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Services/ChatMessagesStorage.swift",
+      "gitBlob": "0dabc76ebe6f63e1ae3188fcfec2bb784d45b7d1",
+      "contract": "Independent visible-range/attachment detail async update calls; original teardown cancelAll"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/Discussion/Services/DiscussionMessagesStorage.swift",
+      "gitBlob": "a3c55623acace933370123cd429effd50cc24754",
+      "contract": "Independent visible-range/attachment detail async update calls; original teardown cancelAll"
+    }
+  ],
+  "nativeAcceptance": {
+    "compiler": "NOT_RUN",
+    "methods": "NOT_RUN",
+    "middlewareRPC": "NOT_RUN",
+    "fullApp": "NOT_RUN",
+    "originalLibRoute": "UNQUALIFIED_PENDING_GENUINE_CLOSURE"
+  }
+}

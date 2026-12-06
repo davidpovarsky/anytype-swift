@@ -6,8 +6,11 @@ protocol MediaCacheHeatingServiceProtocol: AnyObject, Sendable {
 }
 
 actor MediaCacheHeatingService: MediaCacheHeatingServiceProtocol {
-    @Injected(\.fileService)
-    private var fileService: any FileServiceProtocol
+    private let fileService: any FileServiceProtocol
+
+    init(fileService: any FileServiceProtocol) {
+        self.fileService = fileService
+    }
 
     private var scheduledDownloads = Set<String>()
 

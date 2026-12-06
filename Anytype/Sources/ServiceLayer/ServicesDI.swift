@@ -542,7 +542,7 @@ extension Container {
     }
 
     var mediaCacheHeatingService: Factory<any MediaCacheHeatingServiceProtocol> {
-        self { MediaCacheHeatingService() }
+        self { MediaCacheHeatingService(fileService: self.fileService()) }
     }
 
     var appIconBadgeService: Factory<any AppIconBadgeServiceProtocol> {
