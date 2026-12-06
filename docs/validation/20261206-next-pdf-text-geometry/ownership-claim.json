@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-pdfkit-index-inspection-claim-v1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "base": "9fb318083eb38cafb2cb1801963109c995ac6811",
+  "scope": [
+    "Tools/pinkha-pdf-text-geometry-inspection",
+    "docs/validation/20261206-next-pdf-text-geometry"
+  ],
+  "original_writer_sha256": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+  "original_strict_fixture_sha256": "8132caf3351a63fe0b8a372e8869aae4a825c5cf7e825a9b1dd2175c85e7e2af",
+  "inputs": [
+    {
+      "name": "short-modern",
+      "path": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r3/artifacts/single-paragraph-short-modern.pdf",
+      "sha256": "8a28f0f6e6ec5bef59c22b360ef7aa2044fa80a1954ea35521aa4181ffc2a2ba"
+    },
+    {
+      "name": "short-legacy",
+      "path": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r3/artifacts/single-paragraph-short-legacy.pdf",
+      "sha256": "259f49e912b9eada136339f29317699b16ac54499a0904bb7ca005f8215a485a"
+    },
+    {
+      "name": "long-modern",
+      "path": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r3/artifacts/single-paragraph-long-modern.pdf",
+      "sha256": "17d8a40682e8b6503c3189c9caf34a7b89c5e64cf1642df6a5c1e575fcf4b6ee"
+    },
+    {
+      "name": "long-legacy",
+      "path": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r3/artifacts/single-paragraph-long-legacy.pdf",
+      "sha256": "7193505ef33575f7334ccda24922fc025e47788e95e9bd44175f1d612f494904"
+    }
+  ],
+  "Asana": [
+    "1221199511887010",
+    "1221199517433186"
+  ],
+  "native": "NOT_RUN",
+  "resource_forecast": {
+    "disk_bytes": 536870912,
+    "memory_bytes": 536870912,
+    "process_observation_forecast": 20
+  },
+  "original_failures": 12188,
+  "acceptance": "OPEN",
+  "scope_limits": [
+    "Read-only original PDFKit APIs and source-bound retained R3 files",
+    "No writer/test edits or PDF generation",
+    "No normalized/reordered expected text",
+    "Index-domain mismatch distinguished from glyph/source/reader-order defects",
+    "No repeated render/font/tag/order probes"
+  ]
+}
