@@ -108,6 +108,15 @@ class EvidenceRootTests(unittest.TestCase):
         with self.assertRaises(ValueError):prepare_evidence_root(self.root,self.build/'work/../continuation',self.work,self.origin)
     def actual_main_refuses(self,evidence):
         import os,subprocess,sys
+        def preserved_state():
+            observed={}
+            for path in (self.origin,*sorted(self.origin.iterdir())):
+                stat=path.stat()
+                observed[path.name]={'mtime_ns':stat.st_mtime_ns,'inode':stat.st_ino,
+                    'mode':stat.st_mode,'size':stat.st_size,
+                    'bytes':path.read_bytes() if path.is_file() else None}
+            return observed
+        original_state=preserved_state()
         runner=Path(__file__).with_name('run_application_debug_postbuild.py')
         result=subprocess.run([sys.executable,'-B',str(runner),'--root',str(self.root),
           '--evidence',str(evidence),'--work',str(self.work),'--build-evidence',str(self.origin),
@@ -115,6 +124,7 @@ class EvidenceRootTests(unittest.TestCase):
           capture_output=True,text=True,timeout=30)
         self.assertNotEqual(result.returncode,0)
         self.assertIn('Post-build evidence must be fresh, physical, direct and disjoint',result.stderr)
+        self.assertEqual(original_state,preserved_state())
         self.assertEqual(self.before,{p.name:p.read_bytes() for p in self.origin.iterdir()})
     def test_actual_main_preserves_original_evidence(self):self.actual_main_refuses(self.origin)
     def test_actual_main_preserves_aliased_original_evidence(self):
