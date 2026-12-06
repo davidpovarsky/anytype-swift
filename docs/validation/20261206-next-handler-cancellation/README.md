@@ -1,3 +1,9 @@
+# Corrected unchanged-product baseline — native R2 pending
+
+R1 is a retained fixture compilation failure with zero tests. The original product remains unchanged. Two concurrency bodies use a proper async suspension gate; all seven methods and29 assertions remain. See FIXTURE_ASYNC_GATE.md and baseline7-r1-packet.json. Corrected native/Thread Sanitizer execution is still NOT_RUN.
+
+## Earlier frozen baseline description
+
 # Original HandlerStorage cancellation cell
 
 Owner: conv-255b921ab603498188a57fe1ea49dfdb / agent-3f0aa566e5f5467cb3a39b8f30884658. Asana:1221198397045000.
