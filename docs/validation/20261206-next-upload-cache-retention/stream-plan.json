@@ -1,0 +1,102 @@
+{
+  "schema": "pinkha.closed-cache-stream-plan/1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED_NO_RETIREMENT",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "base": "685f49c6d0d0c87130f16296e93358968f9fdbea",
+  "roots": [
+    "/Users/m1/caches/managed/derived/cdb7978a3a46d6dd87d9f957",
+    "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38"
+  ],
+  "source_inventory": {
+    "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/closed-cache-full-inventory-20261206-1505-r2.json",
+    "sha256": "4048f915aecb0ecaeb04ff37d4199cfbd8a8d549e35fd32713fecec5f9a4ae61",
+    "files": 10090,
+    "directories": 2934,
+    "symlinks": 2,
+    "file_bytes": 4203804903,
+    "regular_hardlinks": 0,
+    "xattr_nodes": 10,
+    "xattr_names": [
+      "com.apple.metadata:com_apple_backup_excludeItem",
+      "com.apple.xcode.CreatedByBuildSystem"
+    ],
+    "nonzero_flags": 0
+  },
+  "retention_map": {
+    "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/closed-cache-retention-map-20261206-1507.json",
+    "sha256": "e755d6adeb8e62911e3263fa849919d92b0a675532d7f44cffc008e177ef13f7",
+    "executed_runtime_members": 107,
+    "all_runtime_exact_to_lifetime_R4": true,
+    "archive_content_matches": 1178,
+    "uncovered_files": 8912,
+    "decision": "Preserve complete reversible cache because generated config/logs and transitive bare packs/refs are not all proved disposable."
+  },
+  "private_material_preflight": {
+    "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/closed-cache-sensitive-metadata-preflight-20261206-1509.json",
+    "sha256": "a0f09394c5644687c61558965ae8d08b9a7539cb20630ed77af4bed4ae15df67",
+    "git_configs": 82,
+    "sensitive_git_setting_flags": 0,
+    "private_material_filename_candidates": 0,
+    "limits": "Known filename and Git-config metadata checks; no secret values emitted, not universal content classification."
+  },
+  "native_tar": {
+    "path": "/usr/bin/tar",
+    "version": "bsdtar 3.5.3 - libarchive 3.7.4",
+    "manual_sha256": "e7e0f61433da7fd2002d1c8b9dadb7bf497302eede7b488828d136b4a117a553",
+    "format": "pax",
+    "metadata_flags": [
+      "--acls",
+      "--xattrs",
+      "--fflags",
+      "--mac-metadata"
+    ],
+    "mac_restore_required": true
+  },
+  "acl_evidence": {
+    "native_ls_receipt_sha256": "3cb96862d8e59622abde2e9926c3565e5317fcede0817dec5b612fc9be64cd91",
+    "full_native_output_sha256": "12c30d08677f6a8c8e73fbfb5f8aa5f7c593ffdd11321818d7a945524b8370fa",
+    "bytes": 1534518,
+    "entries": 0,
+    "earlier_direct_acl_probe": "Retained ENOENT/inconclusive reader proof, never treated as absence."
+  },
+  "sender": {
+    "host": "Mac2",
+    "ssh_alias": "scaleway-mac-2",
+    "new_archive_disk_bytes": 0,
+    "existing_metadata_budget_bytes": 33554432,
+    "total_memory_forecast_bytes": 268435456,
+    "tar_rss_limit_bytes": 201326592,
+    "tar_cpu_limit_seconds": 180,
+    "transfer_wall_limit_seconds": 900,
+    "stdout": "Binary tar ONLY; receiver must not combine stderr.",
+    "locks": "All3 exact owned cache locks; live exact-cache lease and open handles refuse transfer.",
+    "before_after": "Full known node membership, bytes/SHA, modes/IDs/times/flags/xattrs and native ACL census match original inventory; changed metadata refuses source qualification.",
+    "failed_closure": "Keep a running CLOSURE_PENDING lease; preserve all actual process handles; no foreign process kill."
+  },
+  "receiver": {
+    "owner": "root",
+    "host": "GCP existing authorized strict SSH route",
+    "staging_limit_bytes": 5368709120,
+    "memory_forecast_bytes": 536870912,
+    "requirements": [
+      "Pinned StrictHostKeyChecking=yes/BatchMode=yes existing d_povarsky connection; no auth/config/account changes.",
+      "Unique owned .partial file; sender stdout binary and stderr separate; whole stream SHA/count plus native SSH/controller exit must pass before promotion.",
+      "Bounded wall/size and throughput handling; on failure retain source and owned incomplete proof, no success claim.",
+      "Independently validate all archive paths and every file SHA/mode/symlink/hardlink topology against original complete source inventory; allow only recognized native AppleDouble metadata entries, retain them.",
+      "Do not infer macOS xattr/ACL restoration from Linux extraction. Root will use native Mac1 metadata-preserving restore plus original encrypted archive PUT/GET/readback.",
+      "No Mac2 cache retirement until the complete backup/restore, cold readback, original owner handoff and fresh retention/handle gates pass."
+    ]
+  },
+  "exclusions": [
+    "All original source worktrees, frozen evidence/runtime bundles, SDK producer distribution, signing stores, simulators, foreign jobs and caches are outside the2roots.",
+    "PendingShare and Chat source/typecheck/runtime qualification unchanged;0 tests run by this controller.",
+    "No global limits, foreign lease/process changes, or source/cache deletion."
+  ],
+  "source_parse": {
+    "python_ast": "PASS_SOURCE_PARSE_ONLY",
+    "bytes": 17002,
+    "sha256": "0a63c436aaa3afb4f7d826f4c253ea2b6e133c6c4766faf50e67cb36849cb811",
+    "executed_controller": false
+  }
+}
