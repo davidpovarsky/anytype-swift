@@ -37,15 +37,15 @@ Candidate:
 
 The three integration fixtures exercise real URLSession downloads against a loopback-only Network listener: repeated same-name downloads preserve both payloads, a preexisting owned witness is preserved, and binary bytes plus the original suggested filename survive success. The five additive methods use the actual production helper and real filesystem: missing/empty/dot names, path/NUL names, Unicode/literal-percent names, failure preserving a prior handoff, and 16 concurrent same-name moves. Unsafe-name cases are candidate-only and cannot execute against the destructive original path. Test teardown removes only known fixture files and a fixture-created UUID directory; it never removes a returned parent directory.
 
-## Retained attempts (as of source publication)
+## Retained attempts and actual outcomes
 
 | Attempt | Actual outcome |
 | --- | --- |
 | Baseline R1 | No native dispatch; process inventory timed out. |
 | Baseline R2 | Actual Xcode27.0/Catalyst compilation, exit65, **0 test cases**. The original product and full Core/Loc graph compiled; the test HTTP header expression exceeded Swift type-check time. Full failure bundle retained. |
 | Baseline R3 | No native dispatch; numeric UID/PID inventory also timed out. |
-| Corrected baseline3 runtime | **NOT_RUN** pending actual resource admission. |
-| Candidate8 runtime | **NOT_RUN** pending actual resource admission. |
+| Baseline R4 at original0c | Actual exit65 at04:10:54 UTC; **1 PASS, 2 FAIL, 4 assertions, 0 skipped**. The two original collision data-loss cases were reproduced. Full runtime preserved. |
+| Candidate R5 at8f9 | Actual exit0 at04:16:10 UTC; **8 PASS, 0 FAIL, 0 skipped**. All75 inputs,4 source bindings and3 original pins were unchanged across execution. |
 | App/document-picker/iPhone/iPad | **NOT_RUN**. |
 
 R2 failure packet:
@@ -56,4 +56,20 @@ Native work uses the worker's existing exclusive 4ee cache only after earlier ac
 
 ## Rollback and open gates
 
-Reverting the two product changes restores the literal original flow; the regression fixtures and all failed attempts should remain for diagnosis. The current task stays open until the original baseline and corrected component run genuinely execute and their full artifacts are sealed. Broader HTTP/error/session-lifetime observations belong to separately audited work, not to an unsupported success claim here.
+Reverting the two product changes restores the literal original flow; the regression fixtures and all failed attempts should remain for diagnosis. The bounded component correction has actual native acceptance and complete sealed failure/success artifacts. Root integration and archive verification are separate; App/device/document-picker acceptance remains open. Broader HTTP/error/session-lifetime observations belong to separately audited work, not to an unsupported success claim here.
+
+## Sealed native handoff
+
+Both packets contain complete measured source, exact original source symlinks, raw native commands/logs/xcresult, actual test tree, dependency identities and compiled test/Core/Logger/Loc runtime closure. Every regular file's byte count/hash and every symlink target was independently read back from each archive against its internal manifest.json. No hardlinks are emitted. The generated consumed lock is preserved exactly in original-consumed-package.resolved; qualified-native-inputs.json maps that one generated input for source integration.
+
+| Packet | Bytes | SHA256 |
+| --- | ---: | --- |
+| original-component-baseline3-r4-catalyst.tar.gz | 126393206 | eabd2cc8b59485d19b3c0e85dde63386e7b29bad01d29d1b1e8ee1ec954dc900 |
+| original-component-candidate8-r5-catalyst.tar.gz | 18201138 | 72de2bee9b325405d33c3c5f5ae9c8f5374f1b52873e7c3d5a33f179044e65f6 |
+| original-component-baseline3-r2-compile-failure.tar.gz | 12172841 | 410b60827ee9f6b38740d4f8c913cf00a95760e7b0b57333ea3025b029472ecb |
+
+All three are under /Users/m1/builds/pinkha-next-255b921a/file-download-preservation-evidence. Baseline R4 has2094 members; candidate R5 has482. The exact native75-input comparison proves that only the helper, view-model hook and additive fixture file changed; the first three method bodies are byte-identical. The frozen native candidate remains8f9a811a5653451764127264bb3cc04f18981933; later changes in this branch only add evidence and map the already sealed generated lock.
+
+An initial external R5 receipt accidentally retained the baseline writer's literal exit65. The immutable candidate packet manifest and actual native result both correctly recorded exit0 throughout. The original erroneous receipt is preserved as candidate8-r5-packet.original.json (SHA2560d4c167660bb2edcf7653c37c42981a183b5a1666f72562f2f5fa813be682ba0); candidate8-r5-receipt-correction.json documents the read-only field correction. The packet itself, product/tests and native execution were not changed or replayed.
+
+Root independently reviewed product1071919 and fixtures46453cd and found no source objections. This is an original component acceptance result; it does not replace full App, actual iPhone/iPad document-picker or TestFlight gates.

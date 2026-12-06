@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-06T04:12:52.394670+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/file-download-preservation-evidence/original-component-baseline3-r4-catalyst.tar.gz",
+  "bytes": 126393206,
+  "sha256": "eabd2cc8b59485d19b3c0e85dde63386e7b29bad01d29d1b1e8ee1ec954dc900",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 2094,
+  "head": "0c496519adf343ab7f495489306ab8cba670eaae",
+  "status": "NATIVE_BASELINE_REPRODUCED_DATA_LOSS",
+  "native_exit": 65,
+  "tests_executed": 3,
+  "passed": 1,
+  "failed": 2,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "name": "testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "result": "Failed",
+      "durationInSeconds": 2.7006980180740356
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "name": "testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "result": "Failed",
+      "durationInSeconds": 0.017929911613464355
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "name": "testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.01421499252319336
+    }
+  ],
+  "source_inputs": 75,
+  "source_bindings": 4,
+  "cache_reuse_allowed_only_after_this_seal": true
+}
