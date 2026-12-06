@@ -116,6 +116,36 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         return request
     }
 
+    var canChangeTaskCompletion: Bool {
+        observing && isCurrent() && makeSearchContext != nil
+            && document.isOpened && document.mode.isHandling
+            && document.details?.isDeleted != true
+            && !document.isLocked && document.permissions.canEditBlocks
+    }
+
+    func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool) {
+        do {
+            guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+                  tasks.contains(where: {
+                      $0.id.utf8.elementsEqual(item.id.utf8)
+                          && $0.text.utf8.elementsEqual(item.text.utf8)
+                  }) else { throw PinkhaNativeTaskCompletion.Failure.changed }
+            let context = try makeSearchContext()
+            guard context.document === document else {
+                throw PinkhaNativeTaskCompletion.Failure.unavailable
+            }
+            try PinkhaNativeTaskCompletion.perform(item: item, checked: checked, in: context)
+            // Read only the actual native projection. The original Void
+            // command is not a write acknowledgement or an optimistic check.
+            rebuild()
+        } catch {
+            // Refresh from native content so a rejected stale row can be
+            // reviewed and retried; never apply the requested checked value.
+            rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
     func updateDocumentSearchQuery(_ query: String) {
         guard searchState.updateQuery(query) else { return }
         searchTask?.cancel(); searchTask = nil
@@ -339,7 +369,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         taskBlockIDs = Set(items.tasks.map(\.id))
         attachmentBlockIDs = Set(items.attachments.map(\.id))
         linkBlockIDs = Set(items.links.map(\.id))
-        if tasks != items.tasks { tasks = items.tasks }
+        if !tasks.elementsEqual(items.tasks, by: { PinkhaNativeTaskCompletion.sameTask($0, $1) }) { tasks = items.tasks }
         if attachments != items.attachments { attachments = items.attachments }
         if links != items.links { links = items.links }
         let headings = blocks.compactMap { block -> PinkhaDocumentOutline.Heading? in
@@ -674,30 +704,43 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     facetStatus(isEmpty: model.tasks.isEmpty,
                         empty: text("משימות המסמך יופיעו כאן", "Document tasks appear here"))
                     ForEach(model.tasks) { item in
-                        Button { model.navigate(item.id) } label: {
-                            HStack(spacing: 10) {
+                        HStack(spacing: 10) {
+                            Button {
+                                model.setTaskCompletion(item, checked: !item.isChecked)
+                            } label: {
                                 Image(systemName: item.isChecked ? "checkmark.square" : "square")
-                                    .frame(width: 24)
-                                    .accessibilityHidden(true)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!model.canChangeTaskCompletion)
+                            .accessibilityLabel((item.isChecked
+                                ? text("פתיחה מחדש: ", "Reopen: ")
+                                : text("השלמת משימה: ", "Complete task: "))
+                                + (item.text.isEmpty ? Loc.untitled : item.text))
+                            .accessibilityValue(item.isChecked
+                                ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
+                            .accessibilityIdentifier("pinkha.authoring.task.completion.\(item.id)")
+
+                            Button { model.navigate(item.id) } label: {
                                 AnytypeText(item.text.isEmpty ? Loc.untitled : item.text, style: .previewTitle2Medium)
                                     .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                    .contentShape(Rectangle())
                             }
-                            .foregroundStyle(Color.Text.primary)
-                            .frame(minHeight: 44)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 4)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityValue(item.isChecked
+                                ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
+                            .accessibilityHint(text("מעבר למשימה בעורך", "Go to task in editor"))
+                            .accessibilityIdentifier("pinkha.authoring.task.\(item.id)")
+                            .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                proxy.scrollTo($0, anchor: .center)
+                            }
+                            .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityValue(item.isChecked
-                            ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
-                        .accessibilityHint(text("מעבר למשימה בעורך", "Go to task in editor"))
-                        .accessibilityIdentifier("pinkha.authoring.task.\(item.id)")
-                        .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
-                            proxy.scrollTo($0, anchor: .center)
-                        }
-                        .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
+                        .foregroundStyle(Color.Text.primary)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 4)
                         .id(item.id)
                     }
                 }
