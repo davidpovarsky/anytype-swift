@@ -14,6 +14,7 @@ final class QuickCaptureServiceTests {
     private let middleware: CaptureMiddlewareStub
     private let service: QuickCaptureService
     private let types: CaptureTypeProviderStub
+    private let active: CaptureActiveSpaceStub
 
     init() {
         let storage = CaptureDraftStorageStub()
@@ -22,6 +23,8 @@ final class QuickCaptureServiceTests {
         self.middleware = middleware
         let types = CaptureTypeProviderStub()
         self.types = types
+        let active = CaptureActiveSpaceStub()
+        self.active = active
         Container.shared.quickCaptureDraftStorage.register { storage }
         Container.shared.objectLifecycleService.register { middleware }
         Container.shared.objectActionsService.register { middleware }
@@ -29,7 +32,7 @@ final class QuickCaptureServiceTests {
         Container.shared.crossSpaceSearchMiddleService.register { middleware }
         Container.shared.participantsStorage.register { CaptureParticipantsStub() }
         Container.shared.objectTypeProvider.register { types }
-        Container.shared.activeSpaceManager.register { CaptureActiveSpaceStub() }
+        Container.shared.activeSpaceManager.register { active }
         Container.shared.blockService.register { middleware }
         Container.shared.pasteboardMiddleService.register { middleware }
         service = QuickCaptureService()
@@ -321,6 +324,154 @@ final class QuickCaptureServiceTests {
         }
     }
 
+
+    @Test func alreadyCancelledObtainDoesNotPrepareSearchOrCreate() async {
+        let service = service
+        let operation = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await service.obtainDraft(spaceId: "target-space")
+        }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(active.prepares.value == 0)
+        #expect(await middleware.searchCalls == 0)
+        #expect(await middleware.createdCalls == 0)
+        #expect(storage.lastCaptureSpaceId() == "space")
+    }
+
+    @Test func cancellationDuringPreparationDoesNotStartDraftResolution() async {
+        await configureMove()
+        active.cancelsAfterPrepare.value = true
+        let service = service
+        let operation = Task { try await service.obtainDraft(spaceId: "target-space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.searchCalls == 0)
+        #expect(await middleware.createdCalls == 0)
+        #expect(storage.draftObjectId(spaceId: "target-space") == nil)
+    }
+
+    @Test func cancelledRestoredReadDoesNotChangeTheLastCaptureSpace() async {
+        storage.setDraftObjectId("restored", spaceId: "target-space")
+        let restored = ObjectDetails(id: "restored", values: [
+            "spaceId": "target-space".protobufValue, "isDraft": true.protobufValue,
+            "isHidden": true.protobufValue, "creator": "me".protobufValue
+        ])
+        await middleware.setSearchRecords([restored])
+        await middleware.cancelOnSearch()
+        let service = service
+        let operation = Task { try await service.obtainDraft(spaceId: "target-space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(storage.draftObjectId(spaceId: "target-space") == "restored")
+        #expect(storage.lastCaptureSpaceId() == "space")
+        #expect(await middleware.createdCalls == 0)
+    }
+
+    @Test func cancellationDuringDraftReadNeverStartsDeletion() async {
+        await middleware.setSearchRecords([draft()])
+        await middleware.cancelOnSearch()
+        let service = service
+        let operation = Task { try await service.clearDraft(objectId: "draft", spaceId: "space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.deleteAttempts == 0)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+    }
+
+    @Test func cancellationDuringDraftReadNeverStartsPublication() async {
+        await middleware.setSearchRecords([draft()])
+        await middleware.cancelOnSearch()
+        let service = service
+        let operation = Task { try await service.commitDraft(objectId: "draft", spaceId: "space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.detailWrites.isEmpty)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+    }
+
+    @Test func cancelledEmptySearchDoesNotCreateAReplacementDraft() async {
+        await configureMove()
+        await middleware.cancelOnSearch()
+        let service = service
+        let operation = Task { try await service.obtainDraft(spaceId: "target-space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.createdCalls == 0)
+        #expect(storage.draftObjectId(spaceId: "target-space") == nil)
+    }
+
+    @Test func cancellationAfterPositiveCreateRetainsItsRecoveryPointer() async {
+        await configureMove()
+        await middleware.cancelOnCreate()
+        let service = service
+        let operation = Task { try await service.obtainDraft(spaceId: "target-space") }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.createdCalls == 1)
+        #expect(storage.draftObjectId(spaceId: "target-space") == "copy")
+        #expect(storage.lastCaptureSpaceId() == "space")
+        #expect(await middleware.deletedIds.isEmpty)
+    }
+
+    @Test func cancellationAfterAcknowledgedPublicationKeepsItsAcknowledgement() async throws {
+        await middleware.setSearchRecords([draft()])
+        await middleware.cancelOnDetailsWrite()
+        let service = service
+        let operation = Task { try await service.commitDraft(objectId: "draft", spaceId: "space") }
+        try await operation.value
+        #expect(await middleware.detailWrites.count == 1)
+        #expect(storage.draftObjectId(spaceId: "space") == nil)
+        #expect(await middleware.searchCalls == 1)
+    }
+
+    @Test func cancellationAfterAcknowledgedDeleteKeepsItsAcknowledgement() async throws {
+        await middleware.setSearchRecords([draft()])
+        await middleware.cancelOnDelete()
+        let service = service
+        let operation = Task { try await service.clearDraft(objectId: "draft", spaceId: "space") }
+        try await operation.value
+        #expect(await middleware.deleteAttempts == 1)
+        #expect(await middleware.deletedIds == ["draft"])
+        #expect(storage.draftObjectId(spaceId: "space") == nil)
+    }
+
+    @Test func cancellationAfterCopyNeverCreatesOrPublishesATarget() async {
+        await configureMove()
+        await middleware.cancelOnCopy()
+        let service = service
+        let operation = Task {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        await #expect(throws: CancellationError.self) { try await operation.value }
+        #expect(await middleware.createdCalls == 0)
+        #expect(await middleware.detailWrites.isEmpty)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(storage.draftObjectId(spaceId: "target-space") == nil)
+    }
+
+    @Test func sourceChangedDuringSecondTargetReadIsRetainedWithoutDelete() async throws {
+        await configureMove()
+        var changed = moveView()
+        changed.blocks[1].text.text = "A source edit after the source verification"
+        await middleware.changeSourceDuringSecondTargetRead(changed)
+        await #expect(throws: QuickCaptureError.self) {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        #expect(await middleware.previewReads == ["draft", "copy", "draft", "copy"])
+        #expect(await middleware.deleteAttempts == 0)
+        let remaining = try #require(await middleware.currentSourceView())
+        #expect(remaining.blocks[1].text.text == "A source edit after the source verification")
+        expectBothPointers()
+    }
+
+    @Test func repeatedMoveDoesNotManufactureMorePartiallyCopiedDrafts() async {
+        var partial = moveView(target: true)
+        partial.blocks = [.with { $0.id = "copy"; $0.smartblock = .init() }]
+        await configureMove(target: [partial])
+        for _ in 0..<2 {
+            await #expect(throws: QuickCaptureError.self) {
+                try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+            }
+            expectBothPointers()
+        }
+        #expect(await middleware.createdCalls == 1)
+        #expect(await middleware.deleteAttempts == 0)
+    }
+
     private func configureMove(
         source: [ObjectViewModel]? = nil, target: [ObjectViewModel]? = nil
     ) async {
@@ -404,6 +555,7 @@ private enum CaptureTestError: Error { case unavailable }
 
 private final class CaptureDraftStorageStub: QuickCaptureDraftStorageProtocol, Sendable {
     private let ids = AtomicStorage(["space": "draft"])
+    private let lastSpace = AtomicStorage("space")
     func draftObjectId(spaceId: String) -> String? { ids.value[spaceId] }
     func draftObjectIds() -> [String] { Array(ids.value.values) }
     func setDraftObjectId(_ objectId: String?, spaceId: String) { ids.access { $0[spaceId] = objectId } }
@@ -413,8 +565,8 @@ private final class CaptureDraftStorageStub: QuickCaptureDraftStorageProtocol, S
             $0[spaceId] = nil
         }
     }
-    func lastCaptureSpaceId() -> String? { "space" }
-    func setLastCaptureSpaceId(_ spaceId: String) { }
+    func lastCaptureSpaceId() -> String? { lastSpace.value }
+    func setLastCaptureSpaceId(_ spaceId: String) { lastSpace.value = spaceId }
 }
 
 private final class CaptureParticipantsStub: ParticipantsStorageProtocol, Sendable {
@@ -437,6 +589,14 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     fileprivate var cancelsOnPaste = false
     private(set) var previewReads = [String]()
     private(set) var createdCalls = 0
+    private(set) var searchCalls = 0
+    private(set) var deleteAttempts = 0
+    private var cancelsOnSearch = false
+    private var cancelsOnCreate = false
+    private var cancelsOnDetailsWrite = false
+    private var cancelsOnDelete = false
+    fileprivate var cancelsOnCopy = false
+    private var sourceChangeDuringSecondTargetRead: ObjectViewModel?
     private(set) var deletedIds = [String]()
     private(set) var detailWrites = [(contextID: String, details: [BundledDetails])]()
     private(set) var archiveCalls = 0
@@ -445,6 +605,13 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func setSearchRecords(_ records: [ObjectDetails]) { self.records = records }
     func failDelete() { deleteFails = true }
     func cancelOnPaste() { cancelsOnPaste = true }
+    func cancelOnSearch() { cancelsOnSearch = true }
+    func cancelOnCreate() { cancelsOnCreate = true }
+    func cancelOnDetailsWrite() { cancelsOnDetailsWrite = true }
+    func cancelOnDelete() { cancelsOnDelete = true }
+    func cancelOnCopy() { cancelsOnCopy = true }
+    func changeSourceDuringSecondTargetRead(_ value: ObjectViewModel) { sourceChangeDuringSecondTargetRead = value }
+    func currentSourceView() -> ObjectViewModel? { moveViews?["draft"]?.first }
     func configureMove(source: [ObjectViewModel], target: [ObjectViewModel], created: ObjectDetails) {
         moveViews = ["draft": source, "copy": target]
         createdDraft = created
@@ -453,6 +620,10 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func openForPreview(contextId: String, spaceId: String) async throws -> ObjectViewModel {
         if var views = moveViews?[contextId] {
             previewReads.append(contextId)
+            if contextId == "copy", previewReads.filter({ $0 == "copy" }).count == 2,
+               let changed = sourceChangeDuringSecondTargetRead {
+                moveViews?["draft"] = [changed]
+            }
             guard let first = views.first else { throw CaptureTestError.unavailable }
             if views.count > 1 { views.removeFirst(); moveViews?[contextId] = views }
             return first
@@ -464,15 +635,20 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func close(contextId: String, spaceId: String) async throws { }
 
     func delete(objectIds: [String]) async throws {
+        deleteAttempts += 1
         if deleteFails { throw CaptureTestError.unavailable }
         deletedIds.append(contentsOf: objectIds)
+        if cancelsOnDelete { withUnsafeCurrentTask { $0?.cancel() } }
     }
 
     func updateBundledDetails(contextID: String, details: [BundledDetails]) async throws {
         detailWrites.append((contextID, details))
+        if cancelsOnDetailsWrite { withUnsafeCurrentTask { $0?.cancel() } }
     }
 
     func search(data: SearchRequest) async throws -> [ObjectDetails] {
+        searchCalls += 1
+        if cancelsOnSearch { withUnsafeCurrentTask { $0?.cancel() } }
         if let ids = data.filters.first(where: { $0.relationKey == "id" })?.value.listValue.values.map(\.stringValue) {
             return records.filter { $0.spaceId == data.spaceId && ids.contains($0.id) }
         }
@@ -490,6 +666,7 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func createObject(name: String, typeUniqueKey: ObjectTypeUniqueKey, shouldDeleteEmptyObject: Bool, shouldSelectType: Bool, shouldSelectTemplate: Bool, spaceId: String, origin: ObjectOrigin, templateId: String?, createdInContext: String, createdInContextRef: String, additionalDetails: [BundledDetails]) async throws -> ObjectDetails {
         createdCalls += 1
         guard let createdDraft else { throw CaptureTestError.unavailable }
+        if cancelsOnCreate { withUnsafeCurrentTask { $0?.cancel() } }
         return createdDraft
     }
     func setPin(objectIds: [String], _ isPinned: Bool) async throws { throw CaptureTestError.unavailable }
@@ -515,11 +692,16 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
 // Controlled RPC readbacks exercise QuickCaptureService itself; they do not qualify
 // a live middleware clone, cross-device transaction or the full application.
 private final class CaptureActiveSpaceStub: ActiveSpaceManagerProtocol, Sendable {
+    let prepares = AtomicStorage(0)
+    let cancelsAfterPrepare = AtomicStorage(false)
     private let stream = AsyncToManyStream<AccountInfo?>()
     var workspaceInfoStream: AnyAsyncSequence<AccountInfo?> { stream.eraseToAnyAsyncSequence() }
     var workspaceInfo: AccountInfo? { nil }
     func setActiveSpace(spaceId: String?) async throws -> AccountInfo? { nil }
-    func prepareSpaceForPreview(spaceId: String) async { }
+    func prepareSpaceForPreview(spaceId: String) async {
+        prepares.access { $0 += 1 }
+        if cancelsAfterPrepare.value { withUnsafeCurrentTask { $0?.cancel() } }
+    }
     func prepareWidgets() async { }
     func startSubscription() async { }
     func stopSubscription() async { }
@@ -553,6 +735,7 @@ private final class CaptureTypeProviderStub: ObjectTypeProviderProtocol, Sendabl
 
 extension CaptureMiddlewareStub: PasteboardMiddlewareServiceProtocol, BlockServiceProtocol {
     func copy(blockInformations: [BlockInformation], objectId: String, selectedTextRange: NSRange) async throws -> PasteboardCopyResult? {
+        if cancelsOnCopy { withUnsafeCurrentTask { $0?.cancel() } }
         let blocks = try blockInformations.map { information in
             guard let block = BlockInformationConverter.convert(information: information) else {
                 throw CaptureTestError.unavailable
