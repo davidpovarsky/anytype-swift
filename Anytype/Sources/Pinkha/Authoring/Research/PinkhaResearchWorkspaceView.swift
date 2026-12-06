@@ -21,6 +21,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var sourceForQuestions: PinkhaCollectedSource?
     @State private var reviewingCollectedSource: PinkhaCollectedSource?
     @State private var showsComparison = false
+    @State private var showsCitationReview = false
     @State private var showsSharedDocuments = false
     @State private var showsTopicDocuments = false
     @State private var relatedRetryTask: Task<Void, Never>?
@@ -99,6 +100,11 @@ struct PinkhaResearchWorkspaceView: View {
                         showsComparison = true
                     }
                     .disabled(model.sources.count < 2)
+                    Button(tr("מראי מקום במסמך", "Document references"), systemImage: "quote.opening") {
+                        showsCitationReview = true
+                    }
+                    .disabled(model.isLoading || model.isSaving)
+                    .accessibilityIdentifier("pinkha-research-citation-review")
                     Menu {
                         Button(tr("איסוף מקור", "Collect a source"), systemImage: "tray.and.arrow.down") {
                             sourcePickerError = nil
@@ -148,6 +154,9 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
+            }
+            .sheet(isPresented: $showsCitationReview) {
+                PinkhaResearchCitationReviewView(model: model)
             }
             .sheet(isPresented: $showsTopicDocuments) {
                 PinkhaResearchTopicDocumentsView(model: model)
