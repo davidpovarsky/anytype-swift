@@ -17,13 +17,17 @@ protocol SpaceFileUploadServiceProtocol: AnyObject, Sendable {
 
 final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
 
-    private let fileActionsService: any FileActionsServiceProtocol = Container.shared.fileActionsService()
+    private let fileActionsService: any FileActionsServiceProtocol
     private let activeTasks = SynchronizedDictionary<ActiveTaskIdentifier, Task<Void, Never>>()
 
     var uploadStateStream: AnyAsyncSequence<UploadState> {
         uploadStateStreamInternal.eraseToAnyAsyncSequence()
     }
     private let uploadStateStreamInternal = AsyncToManyStream<UploadState>()
+
+    init(fileActionsService: any FileActionsServiceProtocol) {
+        self.fileActionsService = fileActionsService
+    }
 
     // MARK: - SpaceFileUploadServiceProtocol
 
