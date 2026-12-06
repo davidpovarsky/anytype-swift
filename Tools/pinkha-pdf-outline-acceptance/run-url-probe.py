@@ -59,6 +59,8 @@ def execute(argv, name, timeout):
     with (out/(name+".log")).open("wb") as log:
         child=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
         save(name+"-process.json",{"pid":child.pid,"startedUTC":start,"argv":argv})
+        admission["nativeStarted"]=True
+        save("admission.json",admission)
         try: code=child.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             os.killpg(child.pid,signal.SIGTERM)
