@@ -336,8 +336,11 @@ def retain_failed_fixtures():
     paths = sorted(set(re.findall(r"PINKHA_SHARED_IMAGE_RETAINED (/[^\r\n]+)", log.read_text(errors="replace"))))
     retained = []
     for text in paths:
-        path = P(text)
-        assert path.is_absolute() and path.resolve() == path
+        reported = P(text)
+        assert reported.is_absolute()
+        path = reported.resolve(strict=True)
+        assert os.path.samefile(reported, path), "Reported fixture is not the observed real path"
+        assert (reported.stat().st_dev, reported.stat().st_ino) == (path.stat().st_dev, path.stat().st_ino)
         assert re.fullmatch(r"pinkha-uiimage-[0-9A-Fa-f-]{36}", path.name)
         assert str(path).startswith("/private/var/folders/") or str(path).startswith("/private/tmp/"), "Unexpected fixture root"
         assert path.is_dir() and not path.is_symlink()
@@ -348,7 +351,8 @@ def retain_failed_fixtures():
         target.parent.mkdir(exist_ok=True)
         shutil.copytree(path, target, symlinks=True)
         assert before == tree_inputs(target) == tree_inputs(path)
-        retained.append({"original": str(path), "copy": str(target),
+        retained.append({"reported_path": str(reported), "original": str(path), "copy": str(target),
+                         "same_filesystem_object": True,
                          "marker_sha256": sha(marker), "members": before,
                          "original_not_deleted": True})
     write_json(phase / "retained-fixtures.json", retained)
