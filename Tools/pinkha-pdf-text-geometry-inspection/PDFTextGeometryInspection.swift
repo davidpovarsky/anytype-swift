@@ -122,6 +122,15 @@ for input in inputs {
         }
         var attributedRuns: [[String: Any]] = []
         let attributed = page.attributedString
+        if let attributed, attributed.length > 30_000 {
+            throw InspectionError.invalid("finite attributed-character limit")
+        }
+        let textEquality: Any
+        if let value, let attributedValue = attributed?.string {
+            textEquality = Array(value.utf8) == Array(attributedValue.utf8)
+        } else {
+            textEquality = NSNull()
+        }
         attributed?.enumerateAttributes(in: NSRange(location: 0, length: attributed?.length ?? 0)) { attributes, range, _ in
             attributedRuns.append(["range": ["location": range.location, "length": range.length],
                                    "text": textRecord(attributed?.attributedSubstring(from: range).string),
@@ -131,6 +140,9 @@ for input in inputs {
         let found = matches(ns, needle: sourceWord, literal: false)
         guard found.count <= 200 else { throw InspectionError.invalid("pointed word cap") }
         for (ordinal, range) in found.enumerated() {
+            // The installed PDFPage.h explicitly documents range clamping
+            // and nil for an empty result. Preserve this genuine API response
+            // even if the NSString range exceeds numberOfCharacters.
             let selected = page.selection(for: range)
             let selectionBox = selected?.bounds(for: page)
             var units: [[String: Any]] = []
@@ -138,6 +150,8 @@ for input in inputs {
                 var unit: [String: Any] = [
                     "stringUTF16Offset": index, "wordRelativeUTF16Offset": index - range.location,
                     "stringUTF16Unit": Int(ns.character(at: index)),
+                    "requestedSelectionRange": ["location": index, "length": 1],
+                    "requestedRangeWithinReportedNativeCharacterCount": index < count,
                     "singleUnitRangeSelection": selectionRecord(page.selection(for: NSRange(location: index, length: 1)), page: page)
                 ]
                 if index < count {
@@ -155,6 +169,8 @@ for input in inputs {
             }
             words.append(["ordinalOnPage": ordinal,
                           "canonicalSearchRange": ["location": range.location, "length": range.length],
+                          "requestedSelectionRange": ["location": range.location, "length": range.length],
+                          "requestedRangeWithinReportedNativeCharacterCount": NSMaxRange(range) <= count,
                           "exactSubstring": textRecord(ns.substring(with: range)),
                           "wordRangeSelection": selectionRecord(selected, page: page),
                           "units": units])
@@ -164,7 +180,8 @@ for input in inputs {
             "cropBox": rect(page.bounds(for: .cropBox)), "rotation": page.rotation,
             "numberOfCharacters": count, "string": textRecord(value),
             "attributedString": textRecord(attributed?.string),
-            "stringAndAttributedStringUTF8Equal": Array((value ?? "").utf8) == Array((attributed?.string ?? "").utf8),
+            "stringAvailable": value != nil, "attributedStringAvailable": attributed != nil,
+            "stringAndAttributedStringUTF8Equal": textEquality,
             "attributedRuns": attributedRuns, "characters": characters,
             "canonicalSearchMatches": found.count,
             "literalSearchMatches": matches(ns, needle: sourceWord, literal: true).map { ["location": $0.location, "length": $0.length] },
