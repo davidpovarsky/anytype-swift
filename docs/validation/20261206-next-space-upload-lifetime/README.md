@@ -1,5 +1,13 @@
 # Original Space upload Task lifetime and cancellation
 
+## Current accepted component result — 2026-12-06 11:40 UTC
+
+Candidate 7b7cbbf77fc8cd002a22ebbd778d0b4609321e31 actually passed all18 methods (prior9 + unchanged new9) on the owned iPhone17 /iOS27.2 simulator with genuine original service/AsyncTools/f34 model binaries. Baseline d4fbe872 actually ran the same new9:2 PASS /7 FAIL /11 assertions. All18 source/config,863 original dependency and116 SDK input hashes stayed exact in both phases. The original fast-empty baseline control passed; no claim that a particular registration race was reproduced.
+
+Both complete executed bundles and all four failure/pass packets are retained. The candidate packet contains107 executed Products files (264,950,283 bytes); the actual controller/resolver/native PID and process groups are closed, and exact borrowed device7784B887-894C-4A96-A9E1-583059B6585C is Shutdown. No reset, foreign cleanup or native replay occurred.
+
+The local registry/publication boundary is qualified. Already-admitted cooperative copy/RPC work may continue; actual external picker, false native security-grant branch, whole App, remote ACK/rollback and atomic logout drain remain unqualified. Source review is separate from the runtime result. The sections below retain each earlier source/admission state as history.
+
 Task 1221199517727697. Worker agent-3f0aa566e5f5467cb3a39b8f30884658, conversation conv-255b921ab603498188a57fe1ea49dfdb. Source base: qualified 9fb318083eb38cafb2cb1801963109c995ac6811, including the normally integrated upload security-scope f134 delivery.
 
 ## Product boundary
@@ -20,7 +28,7 @@ Nine new methods run the actual service and Tasks with the original protocol/mod
 
 The original stream buffersNewest(1), so stream observations never prove a publication count. Late-state tests instead release all owned service/dependency references after opening every gate and wait for actual dependency deinit. The original service owns that dependency, and every original task owns the service until its closure returns; this provides a genuine lifetime fence. Only then does a fresh iterator read the stable last original state. Timed-out lifetime or observer drains fail and retain all owned files. The 128 fast empty-batch method is a stress/lifetime control, not proof that a particular register-after-finish interleaving occurred.
 
-Original baseline and candidate will compile the same fixture bytes. Baseline executes these nine new methods; candidate executes these nine plus the prior nine unchanged. At this source freeze, native compilation/execution are NOT_RUN.
+At the initial source freeze, baseline and candidate were assigned the same fixture bytes; native compilation/execution had not run. The actual results below now bind those exact bytes: baseline new9 and candidate prior9 +new9.
 
 ## Ownership and routing
 
@@ -46,4 +54,14 @@ Source d4fbe8726dcf0b13dcf858e9e0e3ce622bed5dce executed on the owned original i
 
 All18 source/config inputs,863 original dependency inputs and116 SDK inputs were unchanged before/after; actual pins stayed4c3ea81f /7b847a3b and generated lockSHA73c8205c. Full source/log/xcresult/Products/dependencies and independent controller6454/resolver6511/native6584 PID/group closures are sealed in /Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-lifetime-baseline9-r3-native-failure.tar.gz, 125666929bytes, SHA256 0bd3ec0f1accc83cb4c4f865d89b0a40106c8631a6a8e974542fcbf15e76f78d, 2076indexed members. Exact borrowed device returned Shutdown; no reset or foreign process mutation.
 
-The candidate will execute all18 methods (the same new9 plus prior9 byte-identical). Candidate native remains NOT_RUN at this receipt. Neither source review nor baseline compilation is a candidate pass.
+That baseline receipt preceded the candidate run and correctly retained candidate NOT_RUN. The subsequent genuine candidate execution is recorded below; no baseline or review result was promoted to a pass.
+
+## Actual candidate18 and coherent source delivery
+
+Candidate7b7 executed once at11:38:35–11:40:47 UTC. Native exit0;18 PASS,0 FAIL,0 SKIP. The original nine copy/byte/batch/error controls and all nine new actual Task/cancellation/lifetime controls passed together, without changing the fixture or original consumed revisions. Native synthetic URL observations still reported true access; these do not prove the false-return branch or actual document-picker grants.
+
+Full packet: /Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-lifetime-candidate18-r4-native-pass.tar.gz;79,929,057 bytes; SHA256 c36bc8642a5bd135ba704b74d1231c23816530ec287b6917ff271e3984112ab7. manifest.json SHA25671edb31462c1834e992bb6596f4c2e515850f414f550f8ceca1881112d0ea5e6 indexes1,094 members (1,075 regular files +18 actual source symlinks +manifest). The manifest describes symlink targets explicitly; no symlink is silently treated as an independently copied input. Original packet members, source maps, complete runtime Products and source/dependency/SDK receipts are retained.
+
+After sealing, normal Git merge d1004d29c36227e9c353cd0241a5f8dceddca797 joined tested7b7 with current qualified rootda921415da2e938afbd7262df253bb8c97d8baab, common base9fb318083eb38cafb2cb1801963109c995ac6811. All18 measured native inputs remain byte-identical. This is source composition with bounded component acceptance, not a rerun or whole-App acceptance. The initial detached-HEAD source-delivery assertion stopped before mutation and is retained in candidate-native-receipt.json; the successor created the isolated candidate branch and used ordinary Git merge, without force or source substitution.
+
+See candidate-native-receipt.json, root-merge-receipt.json and packet-index.json for exact source, commands, pins, counts, closures and all four retained operational/native outcomes. Parent task1221198932668467 remains open for its independent false-return/picker/App/RPC gates.
