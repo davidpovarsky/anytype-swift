@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha.original-docx-libreoffice-reader.public.v1",
+  "status": "ACTUAL_COMPLETE_ORIGINAL_PACKAGE_READER_OBSERVED_UNICODE_COPY_FAIL",
+  "root_base": "e13181796c65e98bbfbe74c2d98a28544d8c9916",
+  "native_source": "00f80e061142b704687f8002a278211a194edc48",
+  "native_controller_sha256": "3f6d0d1b91f168179597d3fce930dcf87d76652af0e21a6d7423cc133800b5ef",
+  "analysis_source": "da206a01a0f0e492ea67cbbeb09dc962538f8630",
+  "analysis_controller_sha256": "a79f07efe1d7051832d6e9370150e543c3d0cfbde89738ed3827c619d8b6bd20",
+  "original": {
+    "docx_bytes": 15471,
+    "docx_sha256": "1a228908d6f96122621395e1d0b84447088b32d3e768567fa3cc914468563f6d",
+    "swift_fixture_sha256": "947c513554cab6472502d80fb25d3f67de5b4a4b1439f1ea68adc474a2c020dc",
+    "method": "testOriginalAdapterWritesCompleteUnchangedPackageAndNativeImages",
+    "zip_witness_sha256": "fa7ae7c15853be84f9091f019481f85f0d6603d8e646c62d3d42f034c3fc47a4",
+    "entries": 17,
+    "unchanged_file_parts": 12,
+    "empty_directories": 5,
+    "product_code_changed": false
+  },
+  "reader": {
+    "version": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+    "environment": "Existing bundled workspace Linux reader; no installation; unique private user profile",
+    "started": "2026-12-06T09:40:38.418014+00:00",
+    "ended": "2026-12-06T09:40:40.098859+00:00",
+    "native_exit_codes": [
+      0,
+      0
+    ],
+    "native_phases": [
+      {
+        "exit": 0,
+        "pid": 22,
+        "closure": true,
+        "peak": 151392256,
+        "started": "2026-12-06T09:40:38.602364+00:00",
+        "finished": "2026-12-06T09:40:39.980748+00:00"
+      },
+      {
+        "exit": 0,
+        "pid": 64,
+        "closure": true,
+        "peak": 12173312,
+        "started": "2026-12-06T09:40:40.016289+00:00",
+        "finished": "2026-12-06T09:40:40.097622+00:00"
+      }
+    ],
+    "bindings_stable": true,
+    "inputs_unchanged": true,
+    "all_started_native_groups_closed": true
+  },
+  "pdf": {
+    "bytes": 44750,
+    "sha256": "5cf797fb73f3e99b602997d6a7274270e1b0e16544fc726ed503b991a6e91bcf",
+    "page_count": 1
+  },
+  "checks": {
+    "pdf_has_pages": true,
+    "all_original_unicode_tokens_exact_no_normalization": false,
+    "all_original_tokens_in_document_order": false,
+    "external_link_target_exact": true,
+    "body_image_pixels_exact_and_drawn_once": true,
+    "footnote_image_pixels_exact_and_drawn_once": true,
+    "unique_body_and_note_callout_digits": true,
+    "footnote_image_located_by_note": true,
+    "actual_forward_footnote_link": true,
+    "actual_reverse_footnote_link": true,
+    "english_bold_preserved": true
+  },
+  "exact_unicode_observation": {
+    "tokens": [
+      {
+        "source": "מסמך תמונות & מקורות",
+        "found_exactly": true,
+        "first_offset": 0
+      },
+      {
+        "source": "עִיּוּן",
+        "found_exactly": false,
+        "first_offset": -1
+      },
+      {
+        "source": "English",
+        "found_exactly": true,
+        "first_offset": 31
+      },
+      {
+        "source": "é",
+        "found_exactly": true,
+        "first_offset": 40
+      },
+      {
+        "source": "😀",
+        "found_exactly": true,
+        "first_offset": 45
+      },
+      {
+        "source": "תא ראשון",
+        "found_exactly": true,
+        "first_offset": 47
+      }
+    ],
+    "extracted_text": "מסמך תמונות & מקורות\n ִעִעּיּוןEnglish1 é\n \n😀\nתא ראשון\n1 \n",
+    "normalization_applied": false
+  },
+  "analysis_correction": {
+    "at": "2026-12-06T09:44:32.100126+00:00",
+    "conversion_replayed": false,
+    "statement": "Original reader return link xref30 covers exact note JPEG and targets actual body callout. Original digit-only detector false-negative retained. No input/Unicode/image assertion removed.",
+    "return_xref": 30,
+    "return_rect": [
+      56.69300079345703,
+      765.1007690429688,
+      71.35700225830078,
+      785.2007446289062
+    ],
+    "return_target": [
+      118.2,
+      86.50079
+    ]
+  },
+  "visual_review": {
+    "pages_reviewed": [
+      1
+    ],
+    "actual": "Original Hebrew title, mixed body, bold underlined English, emoji, one-cell table, magenta bodyPNG and footnoteJPEG with note1 displayed. Complete page inspected; precise mixed-body bidi/niqqud and copying are not qualified.",
+    "source_input_unchanged": true
+  },
+  "history": {
+    "r1": {
+      "source": "6b99c84f209aa455128d0c384fba0c31d67be193",
+      "status": "PREFLIGHT_FAILURE_17_ZIP_ENTRIES_NOT_12",
+      "reader_native_started": 0,
+      "explanation": "Original package has12 file parts plus5 empty directory entries; source preflight corrected, original package unchanged."
+    },
+    "r2": {
+      "source": "00f80e061142b704687f8002a278211a194edc48",
+      "raw_failed_checks": [
+        "all_original_unicode_tokens_exact_no_normalization",
+        "all_original_tokens_in_document_order",
+        "actual_reverse_footnote_link"
+      ],
+      "controller_exit": 2,
+      "native_program_exits": [
+        0,
+        0
+      ]
+    },
+    "r3": {
+      "source": "da206a01a0f0e492ea67cbbeb09dc962538f8630",
+      "status": "ANALYSIS_ONLY_SAME_PDF",
+      "native_replay": false,
+      "remaining_failed_checks": [
+        "all_original_unicode_tokens_exact_no_normalization",
+        "all_original_tokens_in_document_order"
+      ]
+    }
+  },
+  "private_custody": {
+    "packet_basename": "pinkha-docx-libreoffice-reader-20261206.tar.gz",
+    "bytes": 109204,
+    "sha256": "47da02a82fcf7d04587640e3a89ae6e771dcfe7f5ae770614cafc959fc563fef",
+    "regular_members": 71,
+    "indexed_members": 70,
+    "manifest_sha256": "6aa638bc6c4e2f019593a8428852e59d5eff38adf5cd74b5c92a76a8f4d533ad",
+    "second_host_all_members_verified_at": "2026-12-06T09:48:46.811260Z",
+    "cold_archive": false,
+    "raw_receipts": {
+      "run-r1/receipt.json": "06e9605664c87d45223dba32f2ce93f297651acb8654afe18211ecc40cbd05b4",
+      "run-r2/receipt.json": "58ea2debb709d236abfe06bd2875766e7cdb7c3a4e5fdc9c25167f9f61ccafc3",
+      "run-r2/installed-reader-bindings.json": "d6cfd9695a5a6a35c362cfb959966566f06e385873fb0e831b657f105f95e18a",
+      "run-r2/reader-phase.json": "8623e9d4e067683ac57afa06155a5552f639d0d6431ebc14cd26d92189fdf817",
+      "run-r2/render-phase.json": "10fb0172e742e47776d4b95906d94585b5cfc25636cff44cabca6bf7577c3db2",
+      "run-r2/inputs-before.json": "a98616f2010c531e0f7a132f9c7ecf16d9658b45ed32141902691f6451c1d32e",
+      "run-r2/inputs-after.json": "a98616f2010c531e0f7a132f9c7ecf16d9658b45ed32141902691f6451c1d32e",
+      "analysis-r3/receipt.json": "f2c973eb1360e82a42997dda5877982ac0ec61c2d9bfc296c0984cdc3b77f142",
+      "analysis-r3/content-observation.json": "0cad3ecebe6ce1aba5a4612e045901f860e88aace2e7f0061c997b01fff4aab3",
+      "poppler-observation.json": "533816310cc0b74b4d4daa55ceef7e1b0d8cee5a6951ca99d04231d7631b3925"
+    }
+  },
+  "acceptance": {
+    "full_docx": false,
+    "Word": "NOT_RUN",
+    "whole_App": "NOT_RUN",
+    "iOS_iPadOS": "NOT_RUN",
+    "mixed_bidi_and_niqqud": "NOT_QUALIFIED",
+    "warning": "11 diagnostic predicates are not XCTest method counts or a complete product acceptance suite."
+  }
+}
