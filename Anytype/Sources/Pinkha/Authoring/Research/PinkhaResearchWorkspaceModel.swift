@@ -39,9 +39,11 @@ final class PinkhaResearchWorkspaceModel {
     var relatedOrdering = PinkhaResearchRelatedDocumentList.Ordering.title
     private(set) var questionTopicInput: PinkhaResearchQuestionTopics.Input?
     private var questionTopicLoad = PinkhaResearchQuestionTopicsLoadState()
-    var pendingTransfer: TorahSourceTransfer?
+    var pendingSourceCapture: PinkhaResearchSourceDrop.Review?
+    private var sourceDrop: PinkhaResearchSourceDrop?
+    private var sourceDropProviders: [UUID: NSItemProvider] = [:]
+    private var sourceDropProgress: [UUID: (requestID: UUID, progress: Progress)] = [:]
     private var loadGeneration = UUID()
-    private var dropGeneration = UUID()
     private var relatedLoad = PinkhaResearchRelatedLoadState()
 
     init(repository: PinkhaResearchRepository, inspectorRepository: TorahInspectorRepository,
@@ -152,18 +154,146 @@ final class PinkhaResearchWorkspaceModel {
                                                    inTopic: groupFilter, from: sources)
     }
 
-    func prepareSourceDrop() -> UUID? {
-        guard canEdit(), !isSaving, pendingTransfer == nil else { return nil }
-        dropGeneration = UUID()
-        return dropGeneration
+    private var sourceDropScope: PinkhaResearchSourceDrop.Scope {
+        .init(spaceID: repository.spaceID, objectID: repository.objectID)
     }
 
-    func receiveSourceDrop(_ transfer: TorahSourceTransfer, generation: UUID) {
-        guard dropGeneration == generation, canEdit(), pendingTransfer == nil else { return }
-        pendingTransfer = transfer
+    private var sourceDropOwnerIsCurrent: Bool {
+        guard let nativeOwner else { return false }
+        return (try? nativeOwner.validateOwnership()) != nil
     }
 
-    func cancelPendingSourceDrop() { dropGeneration = UUID() }
+    var activeSourceDrop: PinkhaResearchSourceDrop? {
+        guard sourceDropOwnerIsCurrent, let sourceDrop, !sourceDrop.isRetired,
+              sourceDrop.scope == sourceDropScope else { return nil }
+        return sourceDrop
+    }
+
+    var hasSourceDrop: Bool { sourceDrop != nil }
+    var sourceDropPresentationID: UUID? { sourceDrop?.presentationID }
+    var canClearSourceDrop: Bool {
+        sourceDrop?.canClear == true && pendingSourceCapture == nil && !isSaving
+    }
+
+    /// One explicit drop starts the original typed representation for every
+    /// conforming provider in its original order, without identity-based dedup.
+    func receiveSourceDrop(_ providers: [NSItemProvider]) -> Bool {
+        guard canEdit(), !isSaving, sourceDropOwnerIsCurrent,
+              sourceDrop == nil, pendingSourceCapture == nil else { return false }
+        let accepted = providers.filter { PinkhaResearchSourceDrop.supports($0) }
+        guard !accepted.isEmpty else { return false }
+        let batch = PinkhaResearchSourceDrop(scope: sourceDropScope, count: accepted.count)
+        sourceDrop = batch
+        sourceDropProviders = Dictionary(uniqueKeysWithValues: zip(batch.entries, accepted).map { entry, provider in (entry.id, provider) })
+        resumeSourceDropLoads()
+        return true
+    }
+
+    func retrySourceDropLoad(_ entryID: UUID) {
+        guard canEdit(), sourceDropOwnerIsCurrent,
+              sourceDrop?.enqueueRetry(entryID, in: sourceDropScope) == true else { return }
+        resumeSourceDropLoads()
+    }
+
+    func resumeStoppedSourceDrop() {
+        guard canEdit(), sourceDropOwnerIsCurrent else { return }
+        sourceDrop?.resumePausedLoads(in: sourceDropScope)
+        resumeSourceDropLoads()
+    }
+
+    /// Loading is sequential, without imposing a source-count cap. Completion,
+    /// skip and the original save's terminal path all return the one read slot.
+    private func resumeSourceDropLoads() {
+        guard canEdit(), sourceDropOwnerIsCurrent, activeSourceDrop != nil,
+              sourceDropProgress.isEmpty else { return }
+        while let request = sourceDrop?.dequeueLoad(in: sourceDropScope, canStart: !isSaving) {
+            guard let provider = sourceDropProviders[request.entryID] else {
+                _ = sourceDrop?.receive(.failure(PinkhaResearchError.missingItem),
+                                        for: request, in: sourceDropScope)
+                continue
+            }
+            let entryID = request.entryID
+            let progress = PinkhaResearchSourceDrop.load(provider) { [weak self] result in
+                Task { @MainActor [weak self] in
+                    guard let self, self.sourceDropProgress[entryID]?.requestID == request.id else { return }
+                    self.sourceDropProgress.removeValue(forKey: entryID)
+                    guard self.sourceDropOwnerIsCurrent else {
+                        self.retireSourceDrop()
+                        return
+                    }
+                    guard self.canEdit() else {
+                        self.cancelPendingSourceDrop()
+                        return
+                    }
+                    _ = self.sourceDrop?.receive(result, for: request, in: self.sourceDropScope)
+                    self.resumeSourceDropLoads()
+                }
+            }
+            // This MainActor method has no suspension. A synchronous native
+            // callback enters its queued MainActor task only after Progress is retained.
+            sourceDropProgress[entryID] = (request.id, progress)
+            return
+        }
+    }
+
+    func reviewDroppedSource(_ entryID: UUID) {
+        guard canEdit(), !isSaving, sourceDropOwnerIsCurrent,
+              pendingSourceCapture == nil,
+              let review = sourceDrop?.beginReview(entryID, in: sourceDropScope) else { return }
+        pendingSourceCapture = review
+    }
+
+    func isSourceDropReviewCurrent(_ review: PinkhaResearchSourceDrop.Review) -> Bool {
+        sourceDropOwnerIsCurrent && sourceDrop?.isRetired == false
+            && sourceDrop?.scope == sourceDropScope
+            && pendingSourceCapture?.id == review.id && sourceDrop?.isPresenting(review.id) == true
+    }
+
+    func mayDismissSourceDropReview(_ review: PinkhaResearchSourceDrop.Review?) -> Bool {
+        guard let review else { return true }
+        return pendingSourceCapture?.id == review.id && sourceDrop?.isPresenting(review.id) == true
+    }
+
+    /// Called by the real sheet onDismiss, never by a timer or a load callback.
+    func sourceDropCaptureDidDismiss(_ reviewID: UUID?) {
+        guard let reviewID, sourceDrop?.isPresenting(reviewID) == true,
+              pendingSourceCapture == nil || pendingSourceCapture?.id == reviewID else { return }
+        pendingSourceCapture = nil
+        _ = sourceDrop?.didDismiss(reviewID)
+    }
+
+    func skipDroppedSource(_ entryID: UUID) {
+        guard !isSaving, sourceDropOwnerIsCurrent,
+              sourceDrop?.skip(entryID) == true else { return }
+        let progress = sourceDropProgress.removeValue(forKey: entryID)?.progress
+        progress?.cancel()
+        resumeSourceDropLoads()
+    }
+
+    /// Also used when the workspace disappears. Pause only outstanding reads;
+    /// a presented capture and an original write keep their own real lifetime.
+    func cancelPendingSourceDrop() {
+        sourceDrop?.pauseLoads()
+        let progress = sourceDropProgress.values.map(\.progress)
+        sourceDropProgress.removeAll()
+        progress.forEach { $0.cancel() }
+    }
+
+    func clearSourceDrop() {
+        guard canClearSourceDrop else { return }
+        cancelPendingSourceDrop()
+        sourceDrop = nil
+        sourceDropProviders.removeAll()
+    }
+
+    func sourceDropAccessDidChange() {
+        if !sourceDropOwnerIsCurrent { retireSourceDrop() }
+    }
+
+    private func retireSourceDrop() {
+        sourceDrop?.retire()
+        cancelPendingSourceDrop()
+    }
 
     func reload() async {
         let generation = UUID()
@@ -508,18 +638,47 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     /// Modal callers receive the original durable acknowledgement or the actual failure.
-    func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool) async throws {
-        try await save(requiredPermissions: [.editRelationValues]) {
-            guard !permitsExcerptRetention || self.canRetainExcerpt(transfer) else {
-                throw PinkhaResearchError.excerptRetentionNotAllowed
+    func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool,
+                 dropReview: PinkhaResearchSourceDrop.Review? = nil) async throws {
+        let submission: PinkhaResearchSourceDrop.Submission?
+        if let dropReview {
+            guard canEdit(), sourceDropOwnerIsCurrent, isSourceDropReviewCurrent(dropReview),
+                  let request = try sourceDrop?.beginSubmission(dropReview, transfer: transfer, in: sourceDropScope) else {
+                throw PinkhaResearchError.missingItem
             }
-            let item = TorahAssociationItem(kind: .ref, role: .context,
-                providerID: transfer.providerID, externalID: transfer.canonicalRef,
-                canonicalKey: transfer.canonicalRef, labelHe: transfer.hebrewRef ?? "",
-                labelEn: transfer.canonicalRef, createdAt: transfer.retrievedAt)
-            _ = try await self.repository.collect(PinkhaCollectedSource(
-                association: item, excerpt: permitsExcerptRetention ? transfer : nil,
-                permitsExcerptRetention: permitsExcerptRetention, sourceContext: transfer.sourceContext))
+            submission = request
+        } else {
+            submission = nil
+        }
+        do {
+            try await save(requiredPermissions: [.editRelationValues]) {
+                if let submission {
+                    guard self.canEdit(), self.sourceDropOwnerIsCurrent, let batch = self.sourceDrop else {
+                        throw PinkhaResearchError.missingItem
+                    }
+                    try batch.validate(submission, transfer: transfer, in: self.sourceDropScope)
+                }
+                guard !permitsExcerptRetention || self.canRetainExcerpt(transfer) else {
+                    throw PinkhaResearchError.excerptRetentionNotAllowed
+                }
+                let item = TorahAssociationItem(kind: .ref, role: .context,
+                    providerID: transfer.providerID, externalID: transfer.canonicalRef,
+                    canonicalKey: transfer.canonicalRef, labelHe: transfer.hebrewRef ?? "",
+                    labelEn: transfer.canonicalRef, createdAt: transfer.retrievedAt)
+                _ = try await self.repository.collect(PinkhaCollectedSource(
+                    association: item, excerpt: permitsExcerptRetention ? transfer : nil,
+                    permitsExcerptRetention: permitsExcerptRetention, sourceContext: transfer.sourceContext))
+            }
+            if let submission {
+                _ = sourceDrop?.finish(submission, acknowledged: true)
+                resumeSourceDropLoads()
+            }
+        } catch {
+            if let submission {
+                _ = sourceDrop?.finish(submission, acknowledged: false, failure: error.localizedDescription)
+                resumeSourceDropLoads()
+            }
+            throw error
         }
     }
 
@@ -647,7 +806,12 @@ final class PinkhaResearchWorkspaceModel {
         guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
         isSaving = true
         retireResearchSnapshot()
-        defer { isSaving = false }
+        defer {
+            isSaving = false
+            // A load may have completed while the original mutation was pending.
+            // This only resumes user-queued reads; explicit pause stays paused.
+            resumeSourceDropLoads()
+        }
         do {
             guard let nativeOwner else { throw Failure.missingNativeOwner }
             try await nativeOwner.performMutation(contextId: repository.objectID,
