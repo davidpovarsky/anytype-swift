@@ -1,3 +1,7 @@
+# Private cell candidate — native qualification pending
+
+This branch follows the frozen baseline59a2e5479dc87c33cb21603f97e3993c1769d559. Only the original private CancellableHandler state is synchronized. The removed handler is retained until after unlocking so captured user state may re-enter safely. All seven fixture bodies are byte-identical to the baseline; no original consumer or manifest changed. Baseline and candidate native/TSan results remain **NOT_RUN** until actual admitted execution.
+
 # Original HandlerStorage cancellation cell
 
 Owner: conv-255b921ab603498188a57fe1ea49dfdb / agent-3f0aa566e5f5467cb3a39b8f30884658. Asana:1221198397045000.

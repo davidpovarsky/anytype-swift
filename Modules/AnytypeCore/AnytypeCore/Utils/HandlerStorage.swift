@@ -21,13 +21,25 @@ public actor HandlerStorage<Handler> {
 
 private class CancellableHandler<Handler>: Cancellable {
     
-    private(set) var handler: Handler?
+    private let lock = NSLock()
+    private var storedHandler: Handler?
+    
+    var handler: Handler? {
+        lock.lock()
+        defer { lock.unlock() }
+        return storedHandler
+    }
     
     init(handler: Handler) {
-        self.handler = handler
+        self.storedHandler = handler
     }
     
     func cancel() {
-        handler = nil
+        lock.lock()
+        let releasedHandler = storedHandler
+        storedHandler = nil
+        lock.unlock()
+        // Captured user state can re-enter the original storage on destruction.
+        withExtendedLifetime(releasedHandler) {}
     }
 }

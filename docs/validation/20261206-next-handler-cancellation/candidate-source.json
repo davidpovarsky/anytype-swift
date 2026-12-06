@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-original-handler-cancellation-candidate-v1",
+  "baseline": "59a2e5479dc87c33cb21603f97e3993c1769d559",
+  "product_path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+  "original_blob": "acb2a5aed1317029d3d734a79a468715575be52c",
+  "original_sha256": "949c1064aa9719e5f6461c759cb5d21b0bb9ab51dcdbf2cc3c03db2b1cbd9550",
+  "candidate_sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+  "test_path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift",
+  "tests_sha256": "fce26de708b1a5ebe69db5c59045026636d28c59c9e328625e2d9a3d5c3283f3",
+  "unchanged_test_methods": 7,
+  "native_baseline": "NOT_RUN",
+  "native_candidate": "NOT_RUN",
+  "implementation": [
+    "Private NSLock protects the optional handler read/write.",
+    "Getter retains a snapshot under the lock and returns it after unlock.",
+    "Cancellation retains the removed value under the lock, clears the cell, unlocks, then allows captured user state to be released.",
+    "No callback is invoked while the cell lock is held. Public HandlerStorage actor, AnyCancellable return, ordered actor array, synchronous cancellation and acquired snapshot semantics remain original."
+  ],
+  "scope_exclusions": [
+    "No Services subscription implementation changes",
+    "No HandlerKeyStorage or other unused helper changes",
+    "No copied SDK/model/publisher",
+    "No App integration or general race-freedom claim"
+  ],
+  "next_gate": "Genuine full original AnytypeCore package, frozen seven methods, installed Thread Sanitizer capability/readback and fresh Mac admission. All actual failures and source manifests must be sealed before reuse."
+}
