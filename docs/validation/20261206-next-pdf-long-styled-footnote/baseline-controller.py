@@ -95,12 +95,25 @@ try:
  soft,hard=resource.getrlimit(resource.RLIMIT_NPROC)
  uidLimit=min(peruid,soft) if soft>=0 else peruid
  registry=pathlib.Path('/Users/m1/.local/state/mac-storage/leases');leases=[]
+ finishedPhases=[];plan['finishedResourcePhases']=finishedPhases
+ knownActivePhasePaths=set(spec.get('knownActiveFinitePhaseLeasePaths',[]))
+ assert all(isinstance(path,str) and str(pathlib.Path(path).parent)==str(registry) for path in knownActivePhasePaths)
+ plan['knownActiveFinitePhaseLeasePaths']=sorted(knownActivePhasePaths)
  for p in sorted(registry.glob('*.json')):
   v=json.loads(p.read_text())
-  explicitFinished=(isinstance(v.get('state'),str) and v['state'].strip().lower()=='finished')
-  status=v.get('status')
-  statusFinished=(status is None or isinstance(status,str) and status.strip().lower() in ['', 'finished'])
-  if explicitFinished and statusFinished and not v.get('closure_pending',False):continue
+  # The canonical lifecycle field closes the finite resource phase.
+  # Business-status text is retained; it does not release separate owner/UI duties.
+  # Current concrete same-phase execution overrides terminal accounting through
+  # the exact current ownership-review list, never a reused PID or record age.
+  explicitFinished=v.get('state')=='finished'
+  closureState=str(v.get('closure_state','')).strip().lower()
+  closurePending=bool(v.get('closure_pending',False)) or closureState in ['pending','unverified']
+  if explicitFinished and not closurePending and str(p) not in knownActivePhasePaths:
+   finishedPhases.append({'path':str(p),'sha256':sha(p),'record':v,
+    'finiteResourcePhaseClosed':True,'ownerUIObligationsUnchanged':True,
+    'otherReservationsAndProtectedDeviceUnchanged':True,
+    'classificationBasis':'Canonical state finished; no explicit pending/unverified closure or current concrete same-phase execution. No status fallback, PID-reuse or age inference.'})
+   continue
   identity=[]
   for field in ['pid','child_pid']:
    pid=v.get(field)
@@ -418,7 +431,8 @@ except Exception as error:
   lease.update({'state':'finished' if closed else 'running','exit':result,'error':repr(error),'errorPathClosure':closure,'closure_state':'verified' if closed else 'pending'})
   if closed:lease['finished']=utc()
   leasePath.write_text(json.dumps(lease,indent=2)+'\n')
-summary={k:v for k,v in plan.items() if k not in ['processSamples','uidPIDs','globalPIDs','liveLeases','memory']}
+summary={k:v for k,v in plan.items() if k not in ['processSamples','uidPIDs','globalPIDs','liveLeases','finishedResourcePhases','memory']}
+summary['finishedResourcePhaseRecordsRetained']=len(plan.get('finishedResourcePhases',[]))
 if (work/'result-controller.json').exists():summary['result']=json.loads((work/'result-controller.json').read_text())
 for label in ['resolve','native-test']:
  p=work/(label+'.log')
