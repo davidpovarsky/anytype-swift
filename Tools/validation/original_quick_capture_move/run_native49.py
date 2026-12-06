@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native helper acceptance using actual product/test files and immutable original binary SDK."""
 import argparse,atexit,datetime,fcntl,hashlib,json,os,pathlib,signal,subprocess,sys,time,uuid
-a=argparse.ArgumentParser();a.add_argument("--source",required=True);a.add_argument("--attempt",required=True);args=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument("--source",required=True);a.add_argument("--attempt",required=True);a.add_argument("--phase",choices=["build","test"],default="test");args=a.parse_args()
 repo=pathlib.Path(__file__).resolve().parents[3]
 work=pathlib.Path("/Users/m1/builds/pinkha-next-root-255b921a/quick-move-sdk-consumer")
 d=work/args.attempt;d.mkdir(exist_ok=False)
@@ -9,6 +9,7 @@ dev="/Applications/Xcode_27.2.app/Contents/Developer";env=dict(os.environ,DEVELO
 dist=pathlib.Path("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution")
 state=pathlib.Path("/Users/m1/.local/state/mac-storage")
 r={"source_sha":args.source,"started_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"PREFLIGHT","scope":"Original QuickCaptureDraft helper49 with genuine original f34 SDK model closure; no Service/App/UI/device/current-full-SDK acceptance","expected_methods":49}
+r["phase"]=args.phase
 lease=None;leasepath=None;sim=None
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -44,7 +45,7 @@ try:
   except (OSError,ValueError):pass
  other=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live)
  original=sum(int(x["lease"].get("estimate_incremental_bytes",0)) for x in live if str(x["lease"].get("workspace","")).startswith("/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))
- own=6*1024**3;shared=4*1024**3;planned=max(0,8*1024**3-original);free=freebytes()
+ own=(2 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;planned=max(0,8*1024**3-original);free=freebytes()
  r["capacity"]={"free_before":free,"own_peak_increment":own,"shared_os_margin":shared,"planned_original_app_headroom":planned,"other_growth":other,"live_leases":live,"required":own+shared+planned+other,"own_peak_memory_estimate":2684354560,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>own+shared+planned+other,"NO_DISPATCH: measured next phase does not fit live allocations"
  ps=run(["ps","-axo","pid,uid,command"])
@@ -75,19 +76,21 @@ try:
  r["toolchain"]=run([dev+"/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","--version"]);assert "swiftlang-6.4.2.1.9" in r["toolchain"]
  r["project_list"]=json.loads(run([dev+"/usr/bin/xcodebuild","-list","-json","-project",info["project"]]))
  assert "OriginalQuickCaptureMoveValidation" in r["project_list"]["project"]["schemes"]
- simrecord=work/"owned-simulator.json"
- devices=json.loads(run(["xcrun","simctl","list","devices","available","--json"]))["devices"]
- if simrecord.exists():
-  identity=json.loads(simrecord.read_text());sim=identity["udid"]
-  matches=[x for ds in devices.values() for x in ds if x["udid"]==sim];assert len(matches)==1 and matches[0]["name"]==identity["name"]
- else:
-  name="PinkhaNextQuickMove-255b921a"
-  assert not any(x["name"]==name for ds in devices.values() for x in ds)
-  sim=run(["xcrun","simctl","create",name,"com.apple.CoreSimulator.SimDeviceType.iPhone-17","com.apple.CoreSimulator.SimRuntime.iOS-27-2"]);uuid.UUID(sim)
-  identity={"udid":sim,"name":name,"runtime":"com.apple.CoreSimulator.SimRuntime.iOS-27-2","owner":"agent-47d24eb4e77347f6a89ad79ed46edd17","created_at":now()};simrecord.write_text(json.dumps(identity,indent=2)+"\n")
- r["simulator"]=identity;lease["simulator"]=sim;ls()
+ if args.phase=="test":
+  simrecord=work/"owned-simulator.json"
+  devices=json.loads(run(["xcrun","simctl","list","devices","available","--json"]))["devices"]
+  if simrecord.exists():
+   identity=json.loads(simrecord.read_text());sim=identity["udid"]
+   matches=[x for ds in devices.values() for x in ds if x["udid"]==sim];assert len(matches)==1 and matches[0]["name"]==identity["name"]
+  else:
+   name="PinkhaNextQuickMove-255b921a"
+   assert not any(x["name"]==name for ds in devices.values() for x in ds)
+   sim=run(["xcrun","simctl","create",name,"com.apple.CoreSimulator.SimDeviceType.iPhone-17","com.apple.CoreSimulator.SimRuntime.iOS-27-2"]);uuid.UUID(sim)
+   identity={"udid":sim,"name":name,"runtime":"com.apple.CoreSimulator.SimRuntime.iOS-27-2","owner":"agent-47d24eb4e77347f6a89ad79ed46edd17","created_at":now()};simrecord.write_text(json.dumps(identity,indent=2)+"\n")
+  r["simulator"]=identity;lease["simulator"]=sim;ls()
+ else:r["simulator"]=None
  result=d/"OriginalQuickMove49.xcresult"
- cmd=[dev+"/usr/bin/xcodebuild","test","-project",info["project"],"-scheme","OriginalQuickCaptureMoveValidation","-configuration","Debug","-destination","platform=iOS Simulator,id="+sim,"-derivedDataPath",plan["derived"],"-resultBundlePath",str(result),"-jobs","1","-parallel-testing-enabled","NO","-disableAutomaticPackageResolution"]
+ cmd=[dev+"/usr/bin/xcodebuild","build-for-testing" if args.phase=="build" else "test","-project",info["project"],"-scheme","OriginalQuickCaptureMoveValidation","-configuration","Debug","-destination","generic/platform=iOS Simulator" if args.phase=="build" else "platform=iOS Simulator,id="+sim,"-derivedDataPath",plan["derived"],"-resultBundlePath",str(result),"-jobs","1","-parallel-testing-enabled","NO","-disableAutomaticPackageResolution"]
  r.update(command=cmd,status="XCODE_RUNNING",dispatch_at=now());save()
  with (d/"xcodebuild.log").open("wb") as log:
   child=subprocess.Popen(cmd,cwd=repo,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
@@ -108,11 +111,13 @@ try:
    (d/("xcresult-"+sub+".json")).write_text(rr.stdout)
    (d/("xcresult-"+sub+".stderr")).write_text(rr.stderr)
    r["xcresult_"+sub]={"returncode":rr.returncode,"sha256":sha(d/("xcresult-"+sub+".json"))}
- r.update(status="TEST_COMMAND_EXIT_0_PENDING_RESULT_RECONCILIATION" if code==0 else "NATIVE_COMMAND_FAIL",finished_at=now(),free_after=freebytes())
+ r.update(status=(("ORIGINAL_HELPER49_BUILD_FOR_TESTING_PASS" if code==0 else "BUILD_FOR_TESTING_FAIL") if args.phase=="build" else ("TEST_COMMAND_EXIT_0_PENDING_RESULT_RECONCILIATION" if code==0 else "NATIVE_COMMAND_FAIL")),finished_at=now(),free_after=freebytes())
+ if args.phase=="build":r["tests_run"]=0
  save()
  # Release only this owned simulator after its test process has actually ended.
- shutdown=subprocess.run(["xcrun","simctl","shutdown",sim],capture_output=True,text=True,env=env,timeout=25)
- r["own_simulator_shutdown"]={"returncode":shutdown.returncode,"stdout":shutdown.stdout,"stderr":shutdown.stderr};save()
+ if sim is not None:
+  shutdown=subprocess.run(["xcrun","simctl","shutdown",sim],capture_output=True,text=True,env=env,timeout=25)
+  r["own_simulator_shutdown"]={"returncode":shutdown.returncode,"stdout":shutdown.stdout,"stderr":shutdown.stderr};save()
  print(json.dumps({k:r.get(k) for k in ["status","source_sha","started_at","finished_at","exit_code","child_pid","simulator","log_sha256","xcresult_summary","xcresult_tests","free_after"]}))
  print((d/"xcodebuild.log").read_text()[-4500:])
  sys.exit(code)
