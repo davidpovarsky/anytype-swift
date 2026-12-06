@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One source-bound original PDF footnote-reservation candidate gate; two original methods plus one original keep-group control."""
+"""One source-bound original PDF page-refinement gate; three reservation controls and six unchanged original styled-footnote/context methods."""
 import pathlib,subprocess,json,datetime,shutil,os,fcntl,resource,re,hashlib,signal,sys,ctypes,time,errno,collections,importlib.util
 sys.dont_write_bytecode=True
 spec=json.loads(sys.argv[1])
@@ -44,7 +44,7 @@ plan={'UTC':utc(),'source':spec['source'],'host':os.uname().nodename,'phase':spe
  'developerDirectory':'/Applications/Xcode.app/Contents/Developer',
  'testFilter':spec['filter'],'expectedMethods':spec['methods'],
  'processPolicy':'Owner directive in /Users/m1/AGENTS.md: PID counts and inherited/kernel headroom are diagnostic only; no numerical process-count or simulator admission gate. Actual spawn errors remain failures. OS limits are never modified.',
- 'scope':'Exactly two unchanged original footnote-reservation methods plus one original heading keep-group control. Full original PinkhaKit/fc4; exact source/tag/link/geometry witnesses, original default paths and finite one-step page refinement. No oracle capture, work-limit change or copy/color/App acceptance inferred.'}
+ 'scope':'Exactly nine original methods on this writer: two unchanged reservation methods, one keep-group control, and the six unchanged styled-footnote/context methods with their exact34 immutable original reference files and23 bitmap pairs. Full original PinkhaKit/fc4. No oracle capture, work-limit change or copy/color/App acceptance inferred.'}
 def save():write(admit,plan)
 save()
 leasePath=None;child=None;result=125;records=[];locks=[];before=None
@@ -297,14 +297,22 @@ try:
   plan.update(outcome='ADMITTED',leasePath=str(leasePath));save()
   before=packageManifest();write(work/'inputs-before.json',before)
   additionalExpected=spec.get('additionalInputFiles',{})
-  assert additionalExpected=={}, 'This original candidate has no detached oracle or substituted source inputs'
+  assert len(additionalExpected)==34, 'Exactly the immutable original manifest, six cases,23bitmaps and four native short PDFs'
   assert not any(spec.get(key,False) for key in ['captureOriginalStyledOracle','captureOriginalFootnoteOracle','captureOriginalBodyOracle'])
-  assert spec['classes']==['PinkhaPDFFootnoteReservationTests']
+  assert set(spec['classes'])=={'PinkhaPDFFootnoteReservationTests','PinkhaPDFLongStyledFootnoteTests','PinkhaPDFLongStyledParagraphTests','PinkhaPDFLongBodyParagraphTests','PinkhaPDFBoundedParagraphTests'}
   assert set(spec['methods'])=={
    'testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference',
    'testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve',
-   'testDeferredFootnoteKeepsItsOriginalHeadingWithTheReference'}
-  assert len(spec['methods'])==3
+   'testDeferredFootnoteKeepsItsOriginalHeadingWithTheReference',
+   'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks',
+   'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages',
+   'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting',
+   'testUnprovedFontAndDecorationContextsRemainExcluded',
+   'testUnprovedBodyProfilesAndSourceContextsRemainExcluded',
+   'testUnprovedContextsNeverSelectBoundedParagraphLayout'}
+  assert len(spec['methods'])==9 and len(spec['classes'])==5
+  originalManifestName='docs/validation/20261206-next-pdf-long-styled-footnote/whole-styled-footnote-original-oracle.json'
+  assert additionalExpected[originalManifestName]=={'bytes':71467,'sha256':'ed0d532e4290c8d2afc801a52054d56ced68b1b6700efb2c130e3b452317a504'}
   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift')=='2932137b38bcc05829c924295a51fd5c441caf6ad1cffb23c02af55b8bcbeaee'
   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledFootnoteTests.swift')=='b3f0c5ed42584f28f22a4abc69341f91d4f066e1207d5594c4ee524f2be89611'
   def additionalManifest():
