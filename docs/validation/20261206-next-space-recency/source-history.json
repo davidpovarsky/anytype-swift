@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-space-recency-source-history/1",
+  "sourceMergeR1": {
+    "result": "ACTUAL_SOURCE_MERGE_PASS",
+    "baseline": "40489ff85d58c9019a87aedae17e75d60c9fdef8",
+    "candidate": "f50740cbe166c0e7d4d0421f1eda7aab96ca7569",
+    "originalRoot": "144d1816a51dbe0bf69dda606e175b1fd51f2b11",
+    "receiptArchiveMember": "metadata/source-merge-r1-receipt.json"
+  },
+  "baselineSourceFreeze": {
+    "result": "ACTUAL_SOURCE_FREEZE_PASS_WITH_SEPARATELY_PRESERVED_OUTER_READER_FAILURE",
+    "source": "2715695077e13322462990f688c1874d26f6a092",
+    "boundaryMember": "metadata/historical-source-freeze-readback-boundary.json",
+    "nativeReplay": false
+  },
+  "candidateSourceR1": {
+    "result": "NO_DISPATCH",
+    "nativeTests": 0,
+    "sourceMutations": 0,
+    "ownLeaseCreated": false,
+    "originalControllerExit": 1,
+    "originalOuterExit": 125,
+    "reason": "Measured free disk 9417621504 < required12918456320; original Notebook and iTorah reservations retained.",
+    "refusalPacket": {
+      "receipt": "/mnt/development/projects/evidence/pinkha-next-255b921a/space-recency-candidate-source-r1/failure-packet-r1-receipt.json",
+      "receiptSHA256": "1f50578bbce00aedc573a6beaf587c649f5ea68be573b61ec6d7400741580fbd",
+      "schema": "pinkha-space-source-refusal-seal/1",
+      "status": "FULL_REFUSAL_AND_SOURCE_HISTORY_SEALED_READ_BACK",
+      "at": "2026-12-06T22:30:34.385444+00:00",
+      "archive": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/space-recency-candidate-source-r1/candidate-source-r1-no-dispatch-complete.tar.gz",
+        "bytes": 335489,
+        "sha256": "536f86631a4c94a2f658e4654ad3b5503b63f75006de27db53c0fe8afb226f9c",
+        "members": 39
+      },
+      "manifest": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/space-recency-candidate-source-r1/failure-packet-r1-manifest.json",
+        "sha256": "56c869025d0a1b000d42e12a43b37edfd42000c758772adbceeb169b6bf44f6b"
+      },
+      "actualSourceReceiptSHA256": "b8134940b19845e8d7582f68c79101f0df561c96c95bcde4f1d49fe302ee8034",
+      "outerExit125Retained": true,
+      "independentZeroLeaseClosureSHA256": "28554ea6bbaf1ee3f09ad518e15f087b3810928d3431e9219ee5c64cad69ddb0",
+      "sourceHEAD": "2715695077e13322462990f688c1874d26f6a092",
+      "publicCandidate": "503c13b2230d0a7d709623f6db9533bb3bf006cd",
+      "normalMergeExecuted": false,
+      "nativeRuns": 0,
+      "candidateNativeAllocated": false,
+      "sourceStable": true,
+      "sourceBudget": {
+        "diskBytes": 67108864,
+        "memoryBytes": 268435456
+      }
+    },
+    "independentClosureSHA256": "28554ea6bbaf1ee3f09ad518e15f087b3810928d3431e9219ee5c64cad69ddb0"
+  },
+  "candidateSourceR2": {
+    "result": "NORMAL_MERGE_PUSH_PASS",
+    "source": "0abb333723cb644c4a2903c156803700488eb616",
+    "parents": [
+      "503c13b2230d0a7d709623f6db9533bb3bf006cd",
+      "e57f1c8a285f48cc01b2230bca735d9894173aea"
+    ],
+    "publicPush": "2026-12-06T22:38:54.313300+00:00",
+    "receipt": {
+      "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-source-merge-r2/receipt.json",
+      "sha256": "26fb887819a3c96e5526e3ae4c920502d3d7042734ae238e5d6e36910f367c8d"
+    },
+    "finishedLease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-space-recency-255b921a-candidate-source-merge-r2.json",
+      "sha256": "b498f5cc1cd3c00f4ed873aa82e8ec5eef851a9002a928214227a1aca02beac2"
+    },
+    "originalModuleFiles": 68,
+    "all69ChildIdentitiesRetired": true,
+    "root19StatusesPreserved": true
+  }
+}
