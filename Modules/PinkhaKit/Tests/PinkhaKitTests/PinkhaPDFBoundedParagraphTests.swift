@@ -430,6 +430,23 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
             XCTAssertEqual(roles.filter { $0 == "TR" }.count, 2)
             XCTAssertEqual(roles.filter { $0 == "TH" }.count, 3)
             XCTAssertEqual(roles.filter { $0 == "TD" }.count, 3)
+            XCTAssertTrue(boundedCanonicalTableGraph(tags), "Exact ordered rows and per-cell source assignment")
+            try saveDiagnostic(try bpJSON(tags), fileName: "bounded-footnote-table-tags-\(legacy).json")
+            let parents = try XCTUnwrap(tags["parentIndices"] as? [Int])
+            let tableNode = try XCTUnwrap(roles.firstIndex(of: "Table"))
+            let rows = roles.indices.filter { parents[$0] == tableNode }
+            XCTAssertEqual(rows.count, 2)
+            let firstRow = try XCTUnwrap(rows.first)
+            let secondRow = try XCTUnwrap(rows.dropFirst().first)
+            let reversedRows = try boundedSwappingSubtrees(firstRow, secondRow, in: tags)
+            XCTAssertFalse(boundedCanonicalTableGraph(reversedRows),
+                           "Equal role totals and source substrings cannot admit reversed original rows")
+            let cells = roles.indices.filter { parents[$0] == firstRow }
+            XCTAssertEqual(cells.count, 3)
+            let misplacedCell = try boundedSwappingSubtrees(try XCTUnwrap(cells.first),
+                try XCTUnwrap(cells.dropFirst().first), in: tags)
+            XCTAssertFalse(boundedCanonicalTableGraph(misplacedCell),
+                           "The complete original paragraph must remain owned by its original first cell")
             let actualText = (try XCTUnwrap(tags["actualText"] as? [String])).joined()
             XCTAssertNotNil(Data(actualText.utf8).range(of: Data((originalLongNote + "\n").utf8)))
             XCTAssertNotNil(Data(actualText.utf8).range(of: Data("סיוםטבלהמקורית\n".utf8)))
@@ -473,6 +490,89 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         }
     }
 
+
+    /// Validate the real native tree in its original traversal order. The
+    /// expected cells are independent original fixture source values.
+    private func boundedCanonicalTableGraph(_ tags: [String: Any]) -> Bool {
+        guard let roles = tags["roles"] as? [String],
+              let parents = tags["parentIndices"] as? [Int],
+              let actual = tags["nodeActualText"] as? [Any],
+              roles.count == parents.count, roles.count == actual.count,
+              actual.allSatisfy({ $0 is String || $0 is NSNull }),
+              roles.indices.allSatisfy({ parents[$0] >= -1 && parents[$0] < $0 }) else { return false }
+        func children(_ parent: Int) -> [Int] { roles.indices.filter { parents[$0] == parent } }
+        let documents = roles.indices.filter { roles[$0] == "Document" }
+        let tables = roles.indices.filter { roles[$0] == "Table" }
+        guard documents.count == 1, tables.count == 1,
+              parents[documents[0]] == -1, parents[tables[0]] == documents[0],
+              actual[documents[0]] is NSNull, actual[tables[0]] is NSNull else { return false }
+        let rows = children(tables[0])
+        guard rows.count == 2, rows.allSatisfy({ roles[$0] == "TR" }),
+              roles.filter({ $0 == "TR" }).count == 2 else { return false }
+        let expected = [[originalLongNote + "\n", "\n", ""], ["סיוםטבלהמקורית\n", "", ""]]
+        var cellCount = 0
+        for (rowIndex, row) in rows.enumerated() {
+            guard actual[row] is NSNull else { return false }
+            let cells = children(row)
+            guard cells.count == 3 else { return false }
+            cellCount += cells.count
+            for (column, cell) in cells.enumerated() {
+                guard roles[cell] == (rowIndex == 0 ? "TH" : "TD"),
+                      actual[cell] is NSNull else { return false }
+                let spans = children(cell)
+                guard spans.allSatisfy({ roles[$0] == "Span" && children($0).isEmpty && actual[$0] is String }) else {
+                    return false
+                }
+                let value = spans.compactMap { actual[$0] as? String }.joined()
+                guard Data(value.utf8) == Data(expected[rowIndex][column].utf8) else { return false }
+                if expected[rowIndex][column].isEmpty {
+                    guard spans.isEmpty else { return false } // nil cells have no materialized line
+                } else if rowIndex == 0, column == 1 {
+                    guard spans.count == 1 else { return false } // real empty source has exactly its original LF
+                }
+            }
+        }
+        return cellCount == 6 && roles.filter { $0 == "TH" || $0 == "TD" }.count == 6
+    }
+
+    /// A checker mutation only: permute two adjacent whole native subtrees and
+    /// translate every parent index. Original PDF bytes are never changed.
+    private func boundedSwappingSubtrees(_ first: Int, _ second: Int,
+                                        in tags: [String: Any]) throws -> [String: Any] {
+        let roles = try XCTUnwrap(tags["roles"] as? [String])
+        let parents = try XCTUnwrap(tags["parentIndices"] as? [Int])
+        let actual = try XCTUnwrap(tags["nodeActualText"] as? [Any])
+        guard roles.count == parents.count, roles.count == actual.count,
+              roles.indices.allSatisfy({ parents[$0] >= -1 && parents[$0] < $0 }) else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        func subtree(_ node: Int) -> [Int] {
+            roles.indices.filter { index in
+                var current = index
+                while current >= 0 {
+                    if current == node { return true }
+                    current = parents[current]
+                }
+                return false
+            }
+        }
+        let a = subtree(first), b = subtree(second)
+        XCTAssertEqual(parents[first], parents[second])
+        XCTAssertEqual(a, Array(first..<(first + a.count)))
+        XCTAssertEqual(b, Array(second..<(second + b.count)))
+        XCTAssertEqual(first + a.count, second)
+        let order = Array(0..<first) + b + a + Array((second + b.count)..<roles.count)
+        XCTAssertEqual(Set(order), Set(roles.indices))
+        let newIndices = Dictionary(uniqueKeysWithValues: order.enumerated().map { ($0.element, $0.offset) })
+        var result = tags
+        result["roles"] = order.map { roles[$0] }
+        result["parentIndices"] = try order.map { parents[$0] < 0 ? -1 : try XCTUnwrap(newIndices[parents[$0]]) }
+        result["nodeActualText"] = order.map { actual[$0] }
+        // Keep the original joined-text list intentionally: the old aggregate
+        // substring/role-count checker would accept this ownership mutation.
+        return result
+    }
+
     private func boundedTaggedSnapshot(_ data: Data) throws -> [String: Any] {
         let provider = try XCTUnwrap(CGDataProvider(data: data as CFData))
         let document = try XCTUnwrap(CGPDFDocument(provider))
@@ -482,6 +582,7 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         let root = try XCTUnwrap(rootValue)
         var nodes: [CGPDFDictionaryRef] = []
         var roles: [String] = [], text: [String] = [], parents: [Int] = []
+        var nodeActualText: [Any] = []
         func children(_ object: CGPDFObjectRef?, depth: Int = 0) throws -> [CGPDFDictionaryRef] {
             guard let object else { return [] }
             guard depth < 16 else { throw PinkhaDocumentExportError.exportFailed }
@@ -520,7 +621,10 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
             parents.append(nodes.firstIndex(where: { $0 == parent }) ?? -1)
             nodes.append(value); roles.append(String(cString: name))
             if CGPDFDictionaryGetString(value, "ActualText", &actual), let actual {
-                text.append(try XCTUnwrap(CGPDFStringCopyTextString(actual) as String?))
+                let original = try XCTUnwrap(CGPDFStringCopyTextString(actual) as String?)
+                text.append(original); nodeActualText.append(original)
+            } else {
+                nodeActualText.append(NSNull())
             }
             _ = CGPDFDictionaryGetObject(value, "K", &k)
             for child in try children(k) { try walk(child, parent: value, depth: depth + 1) }
@@ -528,7 +632,7 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         var k: CGPDFObjectRef?
         _ = CGPDFDictionaryGetObject(root, "K", &k)
         for child in try children(k) { try walk(child, parent: root, depth: 0) }
-        return ["roles": roles, "parentIndices": parents, "actualText": text]
+        return ["roles": roles, "parentIndices": parents, "actualText": text, "nodeActualText": nodeActualText]
     }
 
     private func actualText(_ data: Data) throws -> String {
