@@ -1,4 +1,5 @@
 import Foundation
+import Dispatch
 import XCTest
 import CryptoKit
 @testable import PinkhaKit
@@ -397,4 +398,134 @@ final class PinkhaSourceComparisonAlignmentTests: XCTestCase {
             XCTAssertTrue(error is CancellationError)
         }
     }
+
+    /// Attribution only: the production map and the ten acceptance methods above
+    /// remain unchanged. This measures the existing APIs, not a mounted SwiftUI
+    /// frame, provider request, release build or performance acceptance threshold.
+    func testProfileOriginal4096AlignmentConstructionContextAndPaneLookups() throws {
+        let (a, b) = try editions()
+        let first = (0..<4_096).map {
+            TorahTextSegment(canonicalRef: "Genesis-loaded:\($0)", text: "שָׁלוֹם \($0)", ordinal: $0)
+        }
+        let second = (0..<8_192).reversed().map {
+            TorahTextSegment(canonicalRef: "Genesis-loaded:\($0)", text: "מקור שני \($0)", ordinal: $0)
+        }
+        let left = copy(a.document, segments: first), right = copy(b.document, segments: second)
+        let leftID = try XCTUnwrap(UUID(uuidString: "11111111-1111-4111-8111-111111111111"))
+        let rightID = try XCTUnwrap(UUID(uuidString: "22222222-2222-4222-8222-222222222222"))
+        let generation = try XCTUnwrap(UUID(uuidString: "33333333-3333-4333-8333-333333333333"))
+        let firstCapture = try capture(a, id: leftID), secondCapture = try capture(b, id: rightID)
+        let current = context(firstCapture, secondCapture, generation: generation)
+        let equivalent = context(firstCapture, secondCapture, generation: generation)
+        XCTAssertEqual(current, equivalent)
+
+        var measurements: [[String: Any]] = []
+        func measure(_ name: String, iterations: Int, _ operation: (Int) throws -> Int) throws -> Int {
+            var checksum = 0
+            let start = DispatchTime.now().uptimeNanoseconds
+            for index in 0..<iterations { checksum &+= try operation(index) }
+            let elapsed = DispatchTime.now().uptimeNanoseconds - start
+            measurements.append([
+                "name": name, "iterations": iterations, "checksum": checksum,
+                "elapsedNanoseconds": elapsed, "nanosecondsPerIteration": Double(elapsed) / Double(iterations)
+            ])
+            return checksum
+        }
+
+        let construction = try measure("originalMapConstruction", iterations: 3) { _ in
+            try Alignment(context: current, left: left, right: right).matches.count
+        }
+        XCTAssertEqual(construction, 3 * 4_096)
+
+        let result = try Alignment(context: current, left: left, right: right)
+        var presentation = Alignment.Presentation()
+        let request = presentation.begin(context: current)
+        XCTAssertTrue(presentation.complete(result, for: request))
+        let equality = try measure("fullOriginalContextEquality", iterations: 256) { _ in
+            current == equivalent ? 1 : 0
+        }
+        XCTAssertEqual(equality, 256)
+
+        let guarded = try measure("originalGuardedSegmentLookup", iterations: 256) { index in
+            let segment = first[(index * 17) % first.count]
+            let side: Alignment.Side = index.isMultiple(of: 2) ? .first : .second
+            guard let match = result.match(for: segment.id, on: side, context: equivalent) else {
+                throw Alignment.Failure.missingMatch
+            }
+            return match.first.ordinal + 1
+        }
+        XCTAssertEqual(guarded, (0..<256).reduce(0) { $0 + (($1 * 17) % 4_096) + 1 })
+
+        let indexed = try measure("originalIndexedMatchPosition", iterations: 4_096) { index in
+            guard let position = result.position(of: result.matches[index].id) else {
+                throw Alignment.Failure.missingMatch
+            }
+            return position
+        }
+        XCTAssertEqual(indexed, 4_096 * 4_097 / 2)
+
+        let navigation = try measure("originalIndexedNextNavigation", iterations: 8_192) { index in
+            let currentID = result.matches[index % result.matches.count].id
+            guard let match = result.moving(.next, after: currentID) else {
+                throw Alignment.Failure.missingMatch
+            }
+            return match.first.ordinal + 1
+        }
+        XCTAssertEqual(navigation, 2 * 4_096 * 4_097 / 2)
+
+        // The existing row path asks Presentation.result and then match(context:)
+        // for each menu destination. This is the same pair of full guards over
+        // a concrete 64-row window in each pane, with no View/render simulation.
+        let window = (0..<64).map { first[$0 * 61].id }
+        let rowGuards = try measure("originalTwoGuards64RowsPerPane", iterations: 4) { _ in
+            var hits = 0
+            for segmentID in window {
+                for side in Alignment.Side.allCases {
+                    guard let accepted = presentation.result(context: equivalent),
+                          accepted.match(for: segmentID, on: side, context: equivalent) != nil else {
+                        throw Alignment.Failure.missingMatch
+                    }
+                    hits += 1
+                }
+            }
+            return hits
+        }
+        XCTAssertEqual(rowGuards, 4 * 64 * 2)
+
+        let actions = try measure("originalFullDTOExplicitAction", iterations: 4) { index in
+            let selected = result.matches[index * 61]
+            let accepted = try result.validatedMatch(selected.id, context: equivalent, left: left, right: right)
+            return accepted.first.ordinal + 1
+        }
+        XCTAssertEqual(actions, (0..<4).reduce(0) { $0 + $1 * 61 + 1 })
+
+        // Establish exact retained input bytes outside every timed interval.
+        let leftBytes = try bytes(left), rightBytes = try bytes(right)
+        func digest(_ value: Data) -> String {
+            SHA256.hash(data: value).map { String(format: "%02x", $0) }.joined()
+        }
+        let report: [String: Any] = [
+            "schema": "pinkha-alignment-profile-v1",
+            "productBaseline": "32c498245f6742dc4a2b170bdd92dc03d3240ce4",
+            "leftSegments": first.count, "rightSegments": second.count, "sharedSegments": result.matches.count,
+            "leftDocumentSHA256": digest(leftBytes), "rightDocumentSHA256": digest(rightBytes),
+            "leftDocumentBytes": leftBytes.count, "rightDocumentBytes": rightBytes.count,
+            "leftCaptureID": leftID.uuidString, "rightCaptureID": rightID.uuidString,
+            "generation": generation.uuidString,
+            "inputRelation": "Same deterministic original-fixture-derived 4096/8192 segment payloads as the unchanged long acceptance method; fixed capture/generation UUIDs are stated explicitly.",
+            "measurementBoundary": "Debug original PinkhaKit API timings. Indexed position/next are existing dictionary APIs, not an unguarded segment-map substitute. No mounted body/frame/device or speed improvement claim.",
+            "measurements": measurements
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
+        if let destination = ProcessInfo.processInfo.environment["PINKHA_ALIGNMENT_PROFILE_OUTPUT"] {
+            let folder = URL(fileURLWithPath: destination, isDirectory: true)
+            XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            try leftBytes.write(to: folder.appendingPathComponent("left-4096.json"), options: [.atomic])
+            try rightBytes.write(to: folder.appendingPathComponent("right-8192.json"), options: [.atomic])
+            try encoded.write(to: folder.appendingPathComponent("profile.json"), options: [.atomic])
+        }
+        print("PINKHA_ALIGNMENT_PROFILE " + (try XCTUnwrap(String(data: encoded, encoding: .utf8))))
+    }
+
 }
