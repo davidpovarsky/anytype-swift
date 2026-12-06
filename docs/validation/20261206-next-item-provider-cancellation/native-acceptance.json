@@ -1,0 +1,281 @@
+{
+  "schema": "pinkha-original-provider-cancellation-acceptance-v1",
+  "at": "2026-12-06T06:24:34.941460+00:00",
+  "source_head": "8df42546244e21ba455e2f17d3afcdcb5f05a93d",
+  "baseline_head": "100ea8a701f3b68fdaa5e8a22f8296fd8e4402c3",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "asana_task": "1221198142985321",
+  "result": "NATIVE_ORIGINAL_COMPONENT_PASS",
+  "actual_native": {
+    "pid": 97174,
+    "exit": 0,
+    "finished": "2026-12-06T06:22:10.112112+00:00",
+    "input_count": 4,
+    "inputs_unchanged": true,
+    "bindings_unchanged": true,
+    "uncompiled_callers_unchanged": true
+  },
+  "source_inputs": {
+    "AnyTypeTests/Services/NSItemProviderCancellationTests.swift": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e",
+    "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+    "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift": "452ebd96fa91133d57012a898c17c7680e54e6b23741515f9f5d24a355352866",
+    "docs/validation/20261206-next-item-provider-cancellation/component/Package.swift": "7ffb10590e3405eda1052279e666d66a5fd95d59d8936d54cdc0ac174c7b5bf8"
+  },
+  "source_bindings": {
+    "docs/validation/20261206-next-item-provider-cancellation/component/Sources/NSItemProvider+Async.swift": {
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift",
+      "target": "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift",
+      "sha256": "452ebd96fa91133d57012a898c17c7680e54e6b23741515f9f5d24a355352866"
+    },
+    "docs/validation/20261206-next-item-provider-cancellation/component/Tests/NSItemProviderCancellationTests.swift": {
+      "symlink": "../../../../../AnyTypeTests/Services/NSItemProviderCancellationTests.swift",
+      "target": "AnyTypeTests/Services/NSItemProviderCancellationTests.swift",
+      "sha256": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e"
+    },
+    "docs/validation/20261206-next-item-provider-cancellation/component/Tests/NSItemProviderFilePreservationTests.swift": {
+      "symlink": "../../../../../AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift",
+      "target": "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift",
+      "sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f"
+    }
+  },
+  "uncompiled_original_callers": {
+    "Anytype/Sources/ServiceLayer/Block/File/FileActionsService.swift": "40a3a56636379471e049789a961c1edbadab41d82c00e44f83d439c4f54eb343",
+    "Anytype/Sources/ServiceLayer/Block/Pastboard/Operations/PasteboardTask.swift": "7a4382e61fa96c5beb5f2fec62e0a73fe2606a2941717503d2a222ad4f5a6bc3"
+  },
+  "command": [
+    "xcodebuild",
+    "test",
+    "-scheme",
+    "OriginalItemProviderFileValidation",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-destination",
+    "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+    "-jobs",
+    "1",
+    "-parallel-testing-enabled",
+    "NO",
+    "-test-timeouts-enabled",
+    "YES",
+    "-default-test-execution-time-allowance",
+    "30",
+    "-maximum-test-execution-time-allowance",
+    "60",
+    "-only-testing:OriginalItemProviderFileValidationTests",
+    "-resultBundlePath",
+    "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/candidate16-native-r2.xcresult",
+    "CODE_SIGNING_ALLOWED=NO",
+    "OTHER_SWIFT_FLAGS=$(inherited) -j1"
+  ],
+  "destination_observed": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift_compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "Foundation_header": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSItemProvider.h",
+    "sha256": "90ff2d9b3eda300aafbe6faf1647380d9a78775221cb1263323eb923feafd339"
+  },
+  "external_dependencies": [],
+  "baseline_packet": {
+    "at": "2026-12-06T06:20:29.478085+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-baseline7-r1-catalyst.tar.gz",
+    "bytes": 109618099,
+    "sha256": "4642c0f564d3505493bb419897b3c65b90c7fafa3ce11826286e429520d3f030",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 1648,
+    "head": "100ea8a701f3b68fdaa5e8a22f8296fd8e4402c3",
+    "status": "NATIVE_ORIGINAL_BASELINE_FAILURE_RETAINED",
+    "native_exit": 65,
+    "tests_executed": 7,
+    "passed": 3,
+    "failed": 4,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+        "name": "testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+        "result": "Failed",
+        "durationInSeconds": 0.5148229598999023
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+        "name": "testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+        "result": "Failed",
+        "durationInSeconds": 2.147304058074951
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+        "name": "testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+        "result": "Failed",
+        "durationInSeconds": 1.0456699132919312
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+        "name": "testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.0659400224685669
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+        "name": "testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+        "result": "Failed",
+        "durationInSeconds": 1.0666249990463257
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testNativeProgressCancellationReachesRegisteredProvider()",
+        "name": "testNativeProgressCancellationReachesRegisteredProvider()",
+        "result": "Passed",
+        "durationInSeconds": 0.009875059127807617
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+        "name": "testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+        "result": "Passed",
+        "durationInSeconds": 0.012138009071350098
+      }
+    ],
+    "source_inputs": 4,
+    "source_bindings": 3,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "candidate_packet": {
+    "at": "2026-12-06T06:23:20.227027+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-candidate16-r2-catalyst.tar.gz",
+    "bytes": 510025,
+    "sha256": "e01dbf19190dcc635eccb08867b54bfc712511040a2ea89cc5f4b090ed9b606b",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 104,
+    "head": "8df42546244e21ba455e2f17d3afcdcb5f05a93d",
+    "status": "NATIVE_ORIGINAL_COMPONENT_PASS",
+    "native_exit": 0,
+    "tests_executed": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+        "name": "testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.0037540197372436523
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+        "name": "testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+        "result": "Passed",
+        "durationInSeconds": 0.0056819915771484375
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+        "name": "testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+        "result": "Passed",
+        "durationInSeconds": 0.0038199424743652344
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+        "name": "testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.014915943145751953
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+        "name": "testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+        "result": "Passed",
+        "durationInSeconds": 0.004055976867675781
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testNativeProgressCancellationReachesRegisteredProvider()",
+        "name": "testNativeProgressCancellationReachesRegisteredProvider()",
+        "result": "Passed",
+        "durationInSeconds": 0.020533084869384766
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCancellationTests/testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+        "name": "testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+        "result": "Passed",
+        "durationInSeconds": 0.007831931114196777
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+        "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+        "result": "Passed",
+        "durationInSeconds": 0.0230330228805542
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+        "name": "testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.011308073997497559
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+        "name": "testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+        "result": "Passed",
+        "durationInSeconds": 0.006229996681213379
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+        "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+        "result": "Passed",
+        "durationInSeconds": 0.006837964057922363
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+        "name": "testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.002054929733276367
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+        "name": "testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+        "result": "Passed",
+        "durationInSeconds": 0.005073070526123047
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+        "name": "testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+        "result": "Passed",
+        "durationInSeconds": 0.005055904388427734
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+        "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+        "result": "Passed",
+        "durationInSeconds": 0.011075019836425781
+      },
+      {
+        "nodeIdentifier": "NSItemProviderFilePreservationTests/testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+        "name": "testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+        "result": "Passed",
+        "durationInSeconds": 0.006183981895446777
+      }
+    ],
+    "source_inputs": 4,
+    "source_bindings": 3,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "root_source_review": "CLEAR for original request state, actual Progress outside lock, callback lifetime and owned unpublished cleanup",
+  "fixtures_unchanged": {
+    "new7": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e",
+    "prior9": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f"
+  },
+  "not_run": [
+    "Original App",
+    "Mounted paste/import/upload",
+    "Document picker",
+    "Engine acknowledgement",
+    "iPhone",
+    "iPad",
+    "Deterministic instrumented mid-copy suspension"
+  ],
+  "limitation": "Actual Progress cancellation is propagated; an arbitrary third-party provider is not guaranteed to stop its own internal work. This is not full App/device acceptance. No native replay after seal."
+}

@@ -1,19 +1,36 @@
-# Original NSItemProvider cancellation
+# Original file-provider cancellation — accepted component
 
-Task 1221198142985321; conversation conv-255b921ab603498188a57fe1ea49dfdb.
+Task1221198142985321. Conversation conv-255b921ab603498188a57fe1ea49dfdb; actual agent agent-3f0aa566e5f5467cb3a39b8f30884658.
 
-The original paste/file callers await a checked continuation without cancellation settlement and discard the actual Foundation Progress. A provider that does not complete can hold a cancelled import indefinitely. The qualified preservation source b581 remains the baseline; original nine preservation fixtures and both App consumers remain byte-identical.
+## Result
 
-This isolated source starts at current qualified40d plus a normal merge of frozenb581. It adds seven genuine Foundation-provider fixtures and an explicitly named component containing the exact original entire helper through source symlinks. No copied models, provider subclass, fabricated callback, SDK producer, simulator, or App substitute. Test registration stores only the actual completion supplied by Foundation; every bounded cancellation failure requests its release and handles late registration. The native Progress control records actual platform behavior separately.
+The actual original Foundation helper passed **16/16 native methods,0failed,0skipped** on the observed arm64 Mac Catalyst destination on2026-12-06 at06:22:10UTC. Accepted source8df42546244e21ba455e2f17d3afcdcb5f05a93d; actual xcodebuild child97174/exit0. This is the seven new cancellation methods plus all nine byte-identical preservation methods in one cohort. Four source inputs, three original-source symlinks, the installed Foundation header and both uncompiled original App callers remained unchanged throughout.
 
-Baseline methods: native Progress cancellation control; pre-cancel; held provider/late success; cancellation inside native registration; late native error; preserved positive publication;24 concurrent completion/cancel races. The original nine preservation methods are included unchanged in the target but are not selected for the baseline. Candidate acceptance will execute the changed helper against both the new cases and all original nine.
+The earlier unchanged cancellation baseline100ea8a701f3b68fdaa5e8a22f8296fd8e4402c3 ran at06:17:31–06:17:52UTC and failed14 assertions in four methods:3PASS/4FAIL. Its actual native Progress cancellation control passed. Pre-cancel still dispatched and published a file; held/registration cancellation did not settle until real completion release; the late native error replaced cancellation. Every bounded fixture requests the real Foundation-supplied completion, including registration arriving late, so this reproduction did not leave an unbounded original await. Native child94022/exit65 and its complete failed runtime remain preserved.
 
-Current status: source preparation only, native NOT_RUN. Full App/paste/upload/engine ACK/iPhone/iPad remain NOT_RUN. Native evidence must retain failures and full binary/xcresult before any owned cache reuse.
+## Product behavior
 
-## Actual baseline and candidate
+Only Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift changes. A private NSLock-protected request state installs and settles the original checked continuation once. Cancellation before continuation installation returns CancellationError without starting the provider. In-flight cancellation settles the await and cancels the actual Progress returned by Foundation; cancellation racing Progress installation is forwarded when that actual Progress becomes available.
 
-Source100ea8 ran on the real observed arm64 Mac Catalyst destination at06:17:31–06:17:52 UTC. Native94022 exit65:3PASS/4FAIL,14 assertions. Pre-cancel still requested and published a file; cancelled held/registration requests waited until real callback release and published late files; late provider error replaced cancellation. Native Progress propagation, concurrent single-result baseline and acknowledged success controls passed. All4 sources/3 symlinks, original callers and Foundation header remained identical. The full failure packet4642c0f5 contains1,648 verified members and the actual binary/xcresult. Its controller/child process group is terminal, and source/binaries were sealed before cache reuse.
+Native callbacks, file I/O, continuation resumption and Progress.cancel are all outside the lock. Foundation's original callback still contains the full copy before its temporary input expires. A late callback after cancellation does no import. If cancellation wins while an owned copy is running, its subsequent successful copy is not published and only that request's new child directory is removed. A successfully published file is not retracted by later cancellation.
 
-Candidate source changes only the original helper. A private synchronized request state settles the checked continuation once, stores/cancels the actual returned Progress even when cancellation races native registration, and does not perform native callbacks, resumption, I/O or Progress.cancel under its lock. The original callback still owns the complete copy. A callback arriving after cancellation does nothing; if cancellation wins during copying, only the newly allocated unpublished directory is removed. An accepted success is not retracted by later cancellation. Both original callers and all16 fixture bodies remain unchanged.
+The earlier duplicate-name preservation contract remains: original basename and exact bytes, unique owned child directory, no pre-delete of shared paths, native errors preserved, cleanup restricted to a child this invocation created. FileActionsService and PasteboardTask remain byte-identical.
 
-Candidate native16 (new7 plus original9) NOT_RUN at this source freeze. Whole App/paste/upload/engine ACK/device NOT_RUN.
+## Genuine scope and fixtures
+
+The explicitly named OriginalItemProviderFileValidation component compiles the entire actual original helper and actual App test files through three symlinks. It uses the original iOS17/Swift6 platform contract and real Apple Foundation/XCTest/UniformTypeIdentifiers, with zero external packages. It does not supply a copied SDK, fake model, NSItemProvider subclass, or fabricated native completion.
+
+Seven new methods cover the direct native Progress control, already-cancelled tasks, a provider withheld until after cancellation, cancellation from real registration, late provider error, acknowledged publication followed by cancellation, and24 genuine completion/cancel races. All nine prior preservation bodies/helpers are byte-identical. The native race test checks exactly one observed result and that only published owned directories plus the unrelated marker survive. It does not instrument a deterministic mid-copy suspension or promise that every third-party provider stops its own internal work.
+
+Root independently reviewed the128-line original product source CLEAR. The accepted result is component-only. **Original App/paste/upload/document picker/engine acknowledgement/iPhone/iPad remain NOT_RUN.** No native rerun was performed after sealing.
+
+## Full custody
+
+Both packets use exact internal manifest.json, with every regular member's size/SHA256 and every symlink target checked. There are no hardlink/directory members. Actual test binaries, modules, object, full xcresult/log, command, controller, source bindings, source and closure receipts were sealed before any owned4ee cache reuse. System Apple frameworks are linked through their actual installed binary paths; they are not copied into the packet.
+
+- Original baseline7: original-provider-cancellation-baseline7-r1-catalyst.tar.gz;109618099bytes;SHA2564642c0f564d3505493bb419897b3c65b90c7fafa3ce11826286e429520d3f030;1648verifiedmembers.
+- Accepted candidate16: original-provider-cancellation-candidate16-r2-catalyst.tar.gz;510025bytes;SHA256e01dbf19190dcc635eccb08867b54bfc712511040a2ea89cc5f4b090ed9b606b;104verifiedmembers.
+- Common Mac1 directory: /Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence.
+- Full structured native/source receipt: native-acceptance.json.
+
+The large failed packet retains Xcode failure diagnostics; the small successful packet contains the complete small Foundation-only component and its successful result. Both owned child/process groups were verified absent with ESRCH, and both exact managed native leases are finished. Source/packets remain frozen; native allocation is released.
