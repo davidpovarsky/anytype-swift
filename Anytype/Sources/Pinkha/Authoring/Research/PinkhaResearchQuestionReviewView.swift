@@ -7,6 +7,14 @@ import TorahInspectorCore
 struct PinkhaResearchQuestionReviewView: View {
     let model: PinkhaResearchWorkspaceModel
     let question: PinkhaOpenQuestion
+    let study: PinkhaResearchQuestionStudyControls?
+
+    init(model: PinkhaResearchWorkspaceModel, question: PinkhaOpenQuestion,
+         study: PinkhaResearchQuestionStudyControls? = nil) {
+        self.model = model
+        self.question = question
+        self.study = study
+    }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var removal = PinkhaResearchQuestionRemoval()
@@ -33,6 +41,7 @@ struct PinkhaResearchQuestionReviewView: View {
     var body: some View {
         NavigationStack {
             Form {
+                studyControls
                 Section(tr("קושיה", "Question")) {
                     AnytypeText(question.text, style: .bodyRegular)
                         .textSelection(.enabled)
@@ -72,7 +81,7 @@ struct PinkhaResearchQuestionReviewView: View {
                 }
                 Section {
                     Button(role: .destructive) {
-                        guard removal.canBegin, model.canEdit(), !model.isSaving, !model.isLoading else { return }
+                        guard !studyInteractionBlocked, removal.canBegin, model.canEdit(), !model.isSaving, !model.isLoading else { return }
                         cancelSourceNavigation()
                         do {
                             let request = try PinkhaResearchQuestionRemoval.Request(question: question)
@@ -84,7 +93,7 @@ struct PinkhaResearchQuestionReviewView: View {
                     } label: {
                         Text(tr("הסרת הקושיה", "Remove question"))
                     }
-                    .disabled(!removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)
+                    .disabled(studyInteractionBlocked || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)
                     .accessibilityIdentifier("pinkha-question-remove")
                     if removal.isInFlight {
                         ProgressView(tr("מסיר את הקושיה…", "Removing question…"))
@@ -109,7 +118,7 @@ struct PinkhaResearchQuestionReviewView: View {
                     set: { if !$0 { removal.cancelConfirmation() } }),
                 titleVisibility: .visible, presenting: removal.request) { request in
                     Button(tr("הסרת הקושיה", "Remove question"), role: .destructive) {
-                        guard removal.confirm(request) else { return }
+                        guard !studyInteractionBlocked, removal.confirm(request) else { return }
                         removalTask = Task {
                             if await removal.perform(request, operation: { request in
                                 try await model.removeQuestion(request)
@@ -143,6 +152,69 @@ struct PinkhaResearchQuestionReviewView: View {
             removalTask = nil
         }
         .accessibilityIdentifier("pinkha-question-review")
+    }
+
+
+    private var studyInteractionBlocked: Bool {
+        guard let study else { return false }
+        return study.isBusy || !study.isCurrent || study.isMissing
+    }
+
+    @ViewBuilder
+    private var studyControls: some View {
+        if let study {
+            Section {
+                AnytypeText(tr("קושיה \(study.position) מתוך \(study.count)",
+                               "Question \(study.position) of \(study.count)"), style: .bodyRegular)
+                    .accessibilityIdentifier("pinkha-question-study-position")
+                AnytypeText(tr("הסבב כולל את הקושיות שהוצגו בעת פתיחתו, בסדר המקורי שלהן.",
+                               "This working set contains the questions displayed when it was opened, in their original order."),
+                            style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                HStack {
+                    Button(tr("הקודמת", "Previous"), systemImage: "chevron.backward", action: study.previous)
+                        .disabled(!study.hasPrevious || !study.isCurrent || study.isBusy)
+                        .accessibilityIdentifier("pinkha-question-study-previous")
+                    Spacer()
+                    Button(tr("הבאה", "Next"), systemImage: "chevron.forward", action: study.next)
+                        .disabled(!study.hasNext || !study.isCurrent || study.isBusy)
+                        .accessibilityIdentifier("pinkha-question-study-next")
+                }
+                .buttonStyle(.borderless)
+                Button(tr("למקום במסמך", "Go to document location"), action: study.open)
+                    .disabled(studyInteractionBlocked)
+                    .accessibilityIdentifier("pinkha-question-study-open")
+                Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution"), action: study.edit)
+                    .disabled(studyInteractionBlocked || !model.canEdit())
+                    .accessibilityIdentifier("pinkha-question-study-edit")
+                if study.isMissing {
+                    AnytypeText(tr("הקושיה אינה קיימת בקריאה העדכנית. הטקסט האחרון שנקרא נשאר כאן לעיון.",
+                                   "This question is absent from the current read. Its last accepted text remains available here."),
+                                style: .bodyRegular).foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-question-study-missing")
+                } else if !study.isCurrent {
+                    AnytypeText(tr("הרשימה השתנתה או אינה זמינה. רענן את הסבב לפני מעבר או עריכה.",
+                                   "The snapshot changed or is unavailable. Refresh this working set before navigating or editing."),
+                                style: .bodyRegular).foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-question-study-stale")
+                }
+                if study.missingCount > 0 {
+                    AnytypeText(tr("\(study.missingCount) קושיות מן הסבב אינן קיימות בקריאה העדכנית.",
+                                   "\(study.missingCount) questions in this working set are absent from the current read."),
+                                style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                }
+                if let error = study.error {
+                    AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
+                        .foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-question-study-error")
+                }
+                if study.isBusy { ProgressView() }
+                Button(tr("רענון הקושיות שבסבב", "Refresh this working set"), action: study.refresh)
+                    .disabled(study.isBusy || model.isSaving)
+                    .accessibilityIdentifier("pinkha-question-study-refresh")
+            }
+            .disabled(removal.isInFlight || removal.phase == .confirming || sourceNavigationID != nil)
+        }
     }
 
     @ViewBuilder
@@ -190,7 +262,7 @@ struct PinkhaResearchQuestionReviewView: View {
                         .accessibilityIdentifier("pinkha-question-source-related")
                     }
                     .buttonStyle(.borderless)
-                    .disabled(sourceNavigationID != nil || removal.isInFlight || removal.phase == .confirming)
+                    .disabled(studyInteractionBlocked || sourceNavigationID != nil || removal.isInFlight || removal.phase == .confirming)
                 }
                 if projection.unavailableRecordCount > 0 {
                     AnytypeText(tr("חלק מקישורי המקורות אינם זמינים לפתיחה.",
@@ -199,7 +271,7 @@ struct PinkhaResearchQuestionReviewView: View {
                         .accessibilityIdentifier("pinkha-question-sources-incomplete")
                 }
                 Button(tr("רענון מקורות", "Refresh sources")) { retrySources() }
-                    .disabled(removal.isInFlight || sourceNavigationID != nil)
+                    .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil)
                     .accessibilityIdentifier("pinkha-question-sources-refresh")
             } else {
                 AnytypeText(sourceLoad.error.map { PinkhaResearchErrorText.message($0, hebrew: he) }
@@ -209,7 +281,7 @@ struct PinkhaResearchQuestionReviewView: View {
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-question-sources-unavailable")
                 Button(tr("ניסיון נוסף", "Try again")) { retrySources() }
-                    .disabled(model.isLoading || removal.isInFlight)
+                    .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight)
                     .accessibilityIdentifier("pinkha-question-sources-retry")
             }
             if sourceNavigationID != nil {
@@ -254,7 +326,7 @@ struct PinkhaResearchQuestionReviewView: View {
     }
 
     private func navigate(to row: PinkhaResearchQuestionSources.Row, related: Bool) {
-        guard sourceNavigationID == nil, !removal.isInFlight, removal.phase != .confirming,
+        guard !studyInteractionBlocked, sourceNavigationID == nil, !removal.isInFlight, removal.phase != .confirming,
               let visible = activeSources, (try? visible.selection(for: row)) != nil else { return }
         let input = visible.input
         let navigationID = UUID()
@@ -270,7 +342,7 @@ struct PinkhaResearchQuestionReviewView: View {
                 let current = try await model.questionSources(for: input)
                 let selection = try current.selection(for: row)
                 try Task.checkCancellation()
-                guard sourceNavigationID == navigationID, sourceLoad.input == input,
+                guard !studyInteractionBlocked, sourceNavigationID == navigationID, sourceLoad.input == input,
                       !removal.isInFlight, removal.phase != .confirming,
                       let visible = activeSources else { return }
                 _ = try visible.selection(for: row)
