@@ -59,10 +59,10 @@ modelframeworks=phase("model-frameworks","PBXFrameworksBuildPhase",[buildfile("m
 testframeworks=phase("test-frameworks","PBXFrameworksBuildPhase",[buildfile("test-link-model",modelproduct)]+[buildfile("test-link-"+str(i),r) for i,r in enumerate(sdkrefs)])
 # Copy the original sealed frameworks unchanged; no RemoveHeaders/CodeSignOnCopy rewriting.
 embed=phase("test-embed-original-frameworks","PBXCopyFilesBuildPhase",[buildfile("embed-model",modelproduct)]+[buildfile("embed-"+str(i),r) for i,r in enumerate(sdkrefs)],dstPath="",dstSubfolderSpec="10",name="Embed unchanged original framework closure")
-# Only original dynamic-model declarations are exposed here. The original
+# Only genuine original model and transitive Logger declarations are exposed here. The original
 # AsyncTools package and all of its SwiftPM dependencies compile normally.
 # No old static AsyncTools declaration/implementation from the editor host is loaded.
-module_names=["AnytypeCore","Services","ProtobufMessages","SwiftProtobuf","Logger","AppTarget","Factory","SecureService","NotificationsCore","AnyCryptoSwift","BigInt","Crypto","Logging"]
+module_names=["AnytypeCore","Services","ProtobufMessages","SwiftProtobuf","Logger","AppTarget","Factory","SecureService","NotificationsCore","AnyCryptoSwift","BigInt","Crypto","Logging","Pulse","PulseProxy","PulseUI"]
 module_root=out/"SDKModules";module_root.mkdir()
 declarations={}
 for name in module_names:

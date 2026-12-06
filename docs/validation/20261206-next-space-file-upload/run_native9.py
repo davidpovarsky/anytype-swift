@@ -149,10 +149,8 @@ try:
  r["generated"]=info;inputs=json.loads(pathlib.Path(info["inputs"]).read_text())
  sources={p:v["sha256"] for p,v in inputs["sources"].items()}
  r["source_inputs_before"]=sources
- sdkBefore={}
- for module in ["AnytypeCore","Services","ProtobufMessages","SwiftProtobuf","Logger","AppTarget","Factory","SecureService","NotificationsCore","AnyCryptoSwift","BigInt","Crypto","Logging"]:
-  for p in (dist/"Modules"/(module+".swiftmodule")).iterdir():
-   if p.is_file():sdkBefore[str(p.relative_to(dist))]=sha(p)
+ sdkBefore=dict(inputs["sdk_declarations"])
+ for name,expected in sdkBefore.items():assert sha(dist/name)==expected
  for name in inputs["framework_closure"]:
   f=dist/"Frameworks"/(name+".framework")
   for parent,dirs,files in os.walk(f):
