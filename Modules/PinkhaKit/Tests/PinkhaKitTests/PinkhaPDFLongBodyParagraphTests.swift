@@ -214,6 +214,211 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
         print("PDF_LONG_BODY_ORACLE_SHA256 \(lbSHA(bytes))")
     }
 
+
+    func testBoundedOriginalBodyProfilesMatchImmutableWholeOracleAndFollowingParagraph() throws {
+        let original = lbOriginalParagraph(sourceText(repetitions: 200), size: 12)
+        let oracle = try originalBodyOracle()
+        XCTAssertEqual(oracle["sourceUTF8"] as? String, lbHex(Data(original.string.utf8)))
+        XCTAssertEqual(oracle["defaultTypesetterReturnedNil"] as? Bool, true)
+        XCTAssertEqual(oracle["productionUnboundedLayoutOption"] as? Bool, false)
+        let widths = try XCTUnwrap(oracle["widths"] as? [[String: Any]])
+        XCTAssertEqual(widths.count, 2)
+        var observed: [[String: Any]] = []
+        for (index, geometry) in widths.enumerated() {
+            let width = CGFloat(try XCTUnwrap(geometry["width"] as? Double))
+            let height = CGFloat(try XCTUnwrap(geometry["height"] as? Double))
+            XCTAssertEqual(width, index == 0 ? 487.28 : 231.64)
+            XCTAssertEqual(height, index == 0 ? 721.89 : 709)
+            let expectedPages = try XCTUnwrap(geometry["pages"] as? [[String: Any]])
+            let expectedHeight = try XCTUnwrap(geometry["originalPlanningHeight"] as? Double)
+            let actual = try PinkhaPDFExport.nativeParagraphPages(original, width: width,
+                height: height, paragraphSpacing: 8)
+            XCTAssertEqual(actual.boundedParagraphs, 1)
+            XCTAssertEqual(Double(actual.measuredHeight), expectedHeight)
+            XCTAssertEqual(actual.pages.count, expectedPages.count)
+            var cursor = 0, records: [[String: Any]] = []
+            for (pageIndex, page) in actual.pages.enumerated() {
+                guard pageIndex < expectedPages.count else { throw PinkhaDocumentExportError.exportFailed }
+                let expectedPage = expectedPages[pageIndex]
+                let expectedRange = try XCTUnwrap(expectedPage["range"] as? [Int])
+                XCTAssertEqual(lbRange(page.range), expectedRange)
+                XCTAssertEqual(page.range.location, cursor)
+                cursor += page.range.length
+                let expectedLines = try XCTUnwrap(expectedPage["lines"] as? [[String: Any]])
+                let lines = try actualLines(page, original: original)
+                try compare(lines, with: expectedLines, label: "whole-original-width\(width)-page\(pageIndex)")
+                records.append(["range": lbRange(page.range), "usedHeight": Double(page.usedHeight), "lines": lines])
+            }
+            XCTAssertEqual(cursor, original.length)
+
+            // This independently constructed complete final-page control keeps
+            // the original paragraph tail's real rounding phase. A one-line
+            // surrogate cannot supply paragraph-end spacing.
+            let lastExpected = try XCTUnwrap(expectedPages.last)
+            let lastRange = try XCTUnwrap(lastExpected["range"] as? [Int])
+            guard lastRange.count == 2, lastRange[0] >= 0, lastRange[1] > 0,
+                  lastRange[0] + lastRange[1] == original.length else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            let following = lbOriginalParagraph("פסקהמקוריתאחרי", size: 12)
+            let completeTail = NSMutableAttributedString(attributedString:
+                original.attributedSubstring(from: NSRange(location: lastRange[0], length: lastRange[1])))
+            completeTail.append(following)
+            let completeControl = try PinkhaPDFExport.nativeParagraphPages(completeTail,
+                width: width, height: height, paragraphSpacing: 8)
+            XCTAssertEqual(completeControl.boundedParagraphs, 0)
+            let combined = NSMutableAttributedString(attributedString: original)
+            combined.append(following)
+            let actualCombined = try PinkhaPDFExport.nativeParagraphPages(combined,
+                width: width, height: height, paragraphSpacing: 8)
+            XCTAssertEqual(actualCombined.boundedParagraphs, 1)
+            let standaloneFollowing = try PinkhaPDFExport.nativeParagraphPages(following,
+                width: width, height: height, paragraphSpacing: 8)
+            XCTAssertEqual(standaloneFollowing.boundedParagraphs, 0)
+            XCTAssertEqual(Double(actualCombined.measuredHeight),
+                           expectedHeight + Double(standaloneFollowing.measuredHeight))
+            let finalPages = Array(actualCombined.pages.dropFirst(actual.pages.count - 1))
+            XCTAssertEqual(finalPages.count, completeControl.pages.count)
+            var finalRecords: [[String: Any]] = []
+            for (pageIndex, actualPage) in finalPages.enumerated() {
+                guard pageIndex < completeControl.pages.count else { throw PinkhaDocumentExportError.exportFailed }
+                let controlPage = completeControl.pages[pageIndex]
+                XCTAssertEqual(actualPage.range.location - lastRange[0], controlPage.range.location)
+                XCTAssertEqual(actualPage.range.length, controlPage.range.length)
+                XCTAssertEqual(actualPage.usedHeight, controlPage.usedHeight)
+                let actualLines = try self.actualLines(actualPage, original: combined)
+                let controlLines = try self.actualLines(controlPage, original: completeTail,
+                                                        sourceIndexAdjustment: lastRange[0], expectsBounded: false)
+                try compare(actualLines, with: controlLines, label: "complete-final-tail-width\(width)-page\(pageIndex)")
+                finalRecords.append(["actualRange": lbRange(actualPage.range),
+                    "controlRange": lbRange(controlPage.range), "usedHeight": Double(actualPage.usedHeight),
+                    "actualLines": actualLines, "originalCompleteControlLines": controlLines])
+            }
+            observed.append(["width": Double(width), "height": Double(height),
+                "actualPages": records, "originalPlanningHeight": expectedHeight,
+                "actualPlanningHeight": Double(actual.measuredHeight), "followingControl": finalRecords])
+        }
+        try saveDiagnostic(["originalOracleSHA256": Self.originalBodyOracleSHA256, "geometries": observed],
+                           name: "bounded-original-body-oracle-comparison")
+        print("PDF_LONG_BODY_BOUNDED_ORACLE widths=2 exactSource=12431 productionUnbounded=false")
+    }
+
+    func testUnprovedBodyProfilesAndSourceContextsRemainExcluded() throws {
+        let base = sourceText(repetitions: 200)
+        let textCases: [(String, String)] = [
+            ("Latin", base + "A"), ("digits", base + "1"), ("bidi embedding", base + "\u{202B}"),
+            ("directional isolate", base + "\u{2067}"), ("nonbreaking space", base + "\u{00A0}"),
+            ("orphan niqqud", "\u{05B0}" + base), ("joiner", base + "\u{200D}"),
+            ("unknown punctuation", base + "!"), ("unproved word cut", String(repeating: "א", count: 12430))
+        ]
+        var values = textCases.map { ($0.0, lbOriginalParagraph($0.1, size: 12)) }
+        for name in ["footnote font in body metrics", "external link", "different foreground", "footnote metrics in body"] {
+            let value = NSMutableAttributedString(attributedString: lbOriginalParagraph(base, size: 12))
+            let full = NSRange(location: 0, length: value.length)
+            if name == "footnote font in body metrics" {
+                let originalFont = lbOriginalParagraph(base, size: 9.5).attribute(
+                    NSAttributedString.Key(kCTFontAttributeName as String), at: 0, effectiveRange: nil)!
+                value.addAttribute(NSAttributedString.Key(kCTFontAttributeName as String),
+                                   value: originalFont, range: full)
+            } else if name == "external link" {
+                value.addAttribute(.link, value: external, range: NSRange(location: 10, length: 3))
+            } else if name == "different foreground" {
+                value.addAttribute(NSAttributedString.Key(kCTForegroundColorAttributeName as String),
+                                   value: CGColor(srgbRed: 0.2, green: 0.3, blue: 0.4, alpha: 1), range: full)
+            } else {
+                value.addAttribute(NSAttributedString.Key(kCTParagraphStyleAttributeName as String),
+                                   value: lbParagraphStyle(footnote: true), range: full)
+            }
+            values.append((name, value))
+        }
+        var originalWholeAccepted = 0, refused = 0
+        for (name, value) in values {
+            let complete = CTTypesetterCreateWithAttributedStringAndOptions(value, nil)
+            if complete != nil {
+                let actual = try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
+                    height: 721.89, paragraphSpacing: 8)
+                XCTAssertEqual(actual.boundedParagraphs, 0, name)
+                originalWholeAccepted += 1
+            } else {
+                XCTAssertThrowsError(try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
+                    height: 721.89, paragraphSpacing: 8), name) { error in
+                    guard case PinkhaDocumentExportError.unsupportedBlock = error else {
+                        return XCTFail("Unexpected original refusal for \(name): \(error)")
+                    }
+                }
+                refused += 1
+            }
+        }
+        XCTAssertEqual(originalWholeAccepted + refused, 13)
+        print("PDF_LONG_BODY_NEGATIVE_CONTEXTS wholeAccepted=\(originalWholeAccepted) refused=\(refused) bounded=0")
+    }
+
+    // Replaced only with the separately sealed original capture before any
+    // candidate test admission. Candidate output never supplies this value.
+    private static let originalBodyOracleSHA256 = "PENDING_ORIGINAL_NATIVE_CAPTURE"
+
+    private func originalBodyOracle() throws -> [String: Any] {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { root.deleteLastPathComponent() }
+        let file = root.appendingPathComponent(
+            "docs/validation/20261206-next-pdf-long-body-paragraph/whole-body-original-oracle.json")
+        let bytes = try Data(contentsOf: file)
+        XCTAssertEqual(lbSHA(bytes), Self.originalBodyOracleSHA256)
+        guard lbSHA(bytes) == Self.originalBodyOracleSHA256 else { throw PinkhaDocumentExportError.exportFailed }
+        return try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+    }
+
+    private func actualLines(_ page: PinkhaPDFExport.NativeParagraphPageTrace,
+                             original: NSAttributedString, sourceIndexAdjustment: Int = 0,
+                             expectsBounded: Bool = true) throws -> [[String: Any]] {
+        var values: [[String: Any]] = []
+        for drawing in page.frames {
+            if expectsBounded { XCTAssertLessThanOrEqual(drawing.text.length, 4096) }
+            guard drawing.sourceOffset >= 0,
+                  drawing.text.length <= original.length - drawing.sourceOffset else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            let expected = (original.string as NSString).substring(with:
+                NSRange(location: drawing.sourceOffset, length: drawing.text.length))
+            XCTAssertEqual(Data(drawing.text.string.utf8), Data(expected.utf8))
+            let lines = CTFrameGetLines(drawing.frame) as! [CTLine]
+            guard drawing.lineCount > 0, drawing.lineCount <= lines.count else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var origins = [CGPoint](repeating: .zero, count: drawing.lineCount)
+            CTFrameGetLineOrigins(drawing.frame, CFRange(location: 0, length: drawing.lineCount), &origins)
+            let box = CTFrameGetPath(drawing.frame).boundingBox
+            for index in 0..<drawing.lineCount {
+                var line = try lbOffsetLineRecord(lines[index], offset: drawing.sourceOffset + sourceIndexAdjustment)
+                line["origin"] = [Double(box.minX + origins[index].x), Double(box.minY + origins[index].y)]
+                values.append(line)
+            }
+        }
+        return values
+    }
+
+    private func compare(_ actual: [[String: Any]], with expected: [[String: Any]], label: String) throws {
+        XCTAssertEqual(actual.count, expected.count, label)
+        for index in actual.indices {
+            guard index < expected.count else { throw PinkhaDocumentExportError.exportFailed }
+            var measured = actual[index], original = expected[index]
+            let measuredOrigin = try XCTUnwrap(measured.removeValue(forKey: "origin") as? [Double])
+            let originalOrigin = try XCTUnwrap(original.removeValue(forKey: "origin") as? [Double])
+            guard measuredOrigin.count == 2, originalOrigin.count == 2 else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            // Every native glyph/run/index/font/metric remains byte-exact.
+            // Native frame translation can sum floating coordinates; its
+            // fixed one-millionth-point bound is chosen before this capture.
+            XCTAssertEqual(lbSHA(try lbJSON(measured)), lbSHA(try lbJSON(original)), "\(label) line\(index)")
+            for coordinate in 0..<2 {
+                XCTAssertTrue(measuredOrigin[coordinate].isFinite && originalOrigin[coordinate].isFinite)
+                XCTAssertEqual(measuredOrigin[coordinate], originalOrigin[coordinate], accuracy: 0.000001,
+                               "\(label) line\(index) origin\(coordinate)")
+            }
+        }
+    }
+
     private func verify(_ data: Data, repetitions: Int, table: Bool, artifact: String) throws {
         try save(data, name: artifact + ".pdf")
         try PinkhaPDFExport.validateGeneratedStructure(data)
@@ -647,5 +852,24 @@ private func lbLineRecord(_ line: CTLine) -> [String: Any] {
 
 
 private func lbRange(_ value: CFRange) -> [Int] { [value.location, value.length] }
+
+private func lbOffsetLineRecord(_ line: CTLine, offset: Int) throws -> [String: Any] {
+    var record = lbLineRecord(line)
+    var lineRange = try XCTUnwrap(record["range"] as? [Int])
+    guard lineRange.count == 2, lineRange[0] >= 0 else { throw PinkhaDocumentExportError.exportFailed }
+    lineRange[0] += offset; record["range"] = lineRange
+    var runs = try XCTUnwrap(record["runs"] as? [[String: Any]])
+    for index in runs.indices {
+        var range = try XCTUnwrap(runs[index]["range"] as? [Int])
+        let indices = try XCTUnwrap(runs[index]["indices"] as? [Int])
+        guard range.count == 2, range[0] >= 0, indices.allSatisfy({ $0 >= 0 }) else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        range[0] += offset; runs[index]["range"] = range
+        runs[index]["indices"] = indices.map { $0 + offset }
+    }
+    record["runs"] = runs
+    return record
+}
 
 #endif
