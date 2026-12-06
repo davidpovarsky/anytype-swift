@@ -1,0 +1,41 @@
+{
+  "source_base": "72671ff6ba5a520a71e7edd32016c0fafd939192",
+  "files": {
+    "Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift": {
+      "sha256": "b54a01ca82bb7a59e9939bdc39e80f8e941d38404f7fa35fe36860b23421bb65",
+      "bytes": 3830
+    },
+    "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift": {
+      "sha256": "892d9e23b11abddf1b14026801538c4b24f4dfc953d65a6af38b1c26d909212f",
+      "bytes": 9706
+    },
+    "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.ListDelete.swift": {
+      "sha256": "3355cb85b096cc8f257f31500ebb1a02f66f6daf613ffe28ef5f08067d65e27f",
+      "bytes": 11064
+    },
+    "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Object.Close.swift": {
+      "sha256": "049b1fa0a88e98b468965aba4196733a64727bd11b67c381435d2278a2548aff",
+      "bytes": 10750
+    },
+    "Modules/Services/Sources/Services/ObjectLifecycleService/ObjectLifecycleService.swift": {
+      "sha256": "b4080dbf842f9c97fb5c1ceb4e258a13463f4ce25f33f2d9a6ea38b86c7b35dc",
+      "bytes": 1649
+    },
+    "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift": {
+      "sha256": "f0895d4936bd06eca1abb5d6c98b21616f4caf477f126161dc3fa2f1ae7d77ff",
+      "bytes": 22394
+    }
+  },
+  "ListDelete_request_fields": [
+    "objectIds"
+  ],
+  "Close_request_fields": [
+    "contextID",
+    "objectID",
+    "spaceID"
+  ],
+  "Close_response": "error only; no conditional-delete acknowledgement exposed",
+  "flag_boundary": "editorDeleteEmpty is an original creation flag; no atomic cleanup authority inferred",
+  "coordinator_behavior": "draftSpaceIds.remove only if deleteDraftIfEmpty returns true; false retains existing UI bookkeeping",
+  "scope": "Swift API and callsite proof only; original engine implementation not reimplemented or assumed safe"
+}
