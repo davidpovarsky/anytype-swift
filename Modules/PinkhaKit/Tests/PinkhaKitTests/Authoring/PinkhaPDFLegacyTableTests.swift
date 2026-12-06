@@ -181,8 +181,7 @@ final class PinkhaPDFLegacyTableTests: XCTestCase {
         var rootValue: CGPDFDictionaryRef?
         XCTAssertTrue(CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &rootValue))
         let root = try XCTUnwrap(rootValue)
-        var nodes: [Node] = [], visited = Set<UInt>(), valid = true
-        func key(_ dictionary: CGPDFDictionaryRef) -> UInt { UInt(bitPattern: dictionary) }
+        var nodes: [Node] = [], visited: [CGPDFDictionaryRef] = [], valid = true
         func references(_ dictionary: CGPDFDictionaryRef) throws -> [CGPDFDictionaryRef] {
             var object: CGPDFObjectRef?
             guard CGPDFDictionaryGetObject(dictionary, "K", &object), let object else { return [] }
@@ -206,7 +205,8 @@ final class PinkhaPDFLegacyTableTests: XCTestCase {
             return CGPDFStringCopyTextString(value) as String?
         }
         func walk(_ dictionary: CGPDFDictionaryRef, parent: CGPDFDictionaryRef, depth: Int) throws {
-            guard depth < 12, visited.insert(key(dictionary)).inserted else { throw PinkhaDocumentExportError.exportFailed }
+            guard depth < 12, !visited.contains(where: { $0 == dictionary }) else { throw PinkhaDocumentExportError.exportFailed }
+            visited.append(dictionary)
             var name: UnsafePointer<CChar>?, actualParent: CGPDFDictionaryRef?, pg: CGPDFDictionaryRef?, id = CGPDFInteger(-1)
             guard CGPDFDictionaryGetName(dictionary, "S", &name), let name else { throw PinkhaDocumentExportError.exportFailed }
             let role = String(cString: name), children = try references(dictionary)
@@ -240,13 +240,14 @@ final class PinkhaPDFLegacyTableTests: XCTestCase {
         let leaves = nodes.filter { $0.role == "Span" || $0.role == "Figure" }
         var parentTree: CGPDFDictionaryRef?, nums: CGPDFArrayRef?
         var treeValid = CGPDFDictionaryGetDictionary(root, "ParentTree", &parentTree)
-        var physical: [String] = [], mapped = Set<UInt>(), emptyCount = 0
+        var physical: [String] = [], mapped: [CGPDFDictionaryRef] = [], emptyCount = 0
         if let parentTree, CGPDFDictionaryGetArray(parentTree, "Nums", &nums), let nums,
            CGPDFArrayGetCount(nums) == 2 * document.numberOfPages {
             for index in 0..<document.numberOfPages {
                 let page = try XCTUnwrap(document.page(at: index + 1))
                 var pageKey = CGPDFInteger(-1), numberKey = CGPDFInteger(-2), entries: CGPDFArrayRef?
-                treeValid = treeValid && CGPDFDictionaryGetInteger(try XCTUnwrap(page.dictionary), "StructParents", &pageKey) &&
+                let pageDictionary = try XCTUnwrap(page.dictionary)
+                treeValid = treeValid && CGPDFDictionaryGetInteger(pageDictionary, "StructParents", &pageKey) &&
                     CGPDFArrayGetInteger(nums, 2 * index, &numberKey) && pageKey == numberKey
                 guard CGPDFArrayGetArray(nums, 2 * index + 1, &entries), let entries else { treeValid = false; continue }
                 let content = try contentIDs(page)
@@ -259,8 +260,10 @@ final class PinkhaPDFLegacyTableTests: XCTestCase {
                     guard CGPDFObjectGetValue(object, .dictionary, &element), let element, let leaf = node(element) else {
                         treeValid = false; continue
                     }
+                    let unique = !mapped.contains(where: { $0 == element })
+                    mapped.append(element)
                     treeValid = treeValid && ["Span", "Figure"].contains(leaf.role) && leaf.page == index + 1 &&
-                        leaf.mcid == id && mapped.insert(key(element)).inserted
+                        leaf.mcid == id && unique
                     map[id] = leaf
                 }
                 let unused = Set(content.ids).subtracting(map.keys)
