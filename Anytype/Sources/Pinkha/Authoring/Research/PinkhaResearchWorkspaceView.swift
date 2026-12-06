@@ -225,7 +225,7 @@ struct PinkhaResearchWorkspaceView: View {
                         .buttonStyle(.borderless)
                     }
                 }
-                if batch.hasPendingLoads {
+                if batch.hasQueuedLoads {
                     Button(tr("עצירת הטעינה", "Stop loading")) { model.cancelPendingSourceDrop() }
                 }
                 if batch.hasPausedLoads {

@@ -89,6 +89,7 @@ public struct PinkhaResearchSourceDrop: Sendable {
     public var presentationID: UUID? { review?.id }
     public var hasPendingSave: Bool { entries.contains { $0.savingID != nil } }
     public var hasPendingLoads: Bool { entries.contains { $0.phase == .loading } }
+    public var hasQueuedLoads: Bool { entries.contains { $0.phase == .loading || $0.phase == .waiting } }
     public var hasPausedLoads: Bool { entries.contains { $0.phase == .paused } }
     public var savedCount: Int { entries.filter { $0.phase == .saved }.count }
     public var skippedCount: Int { entries.filter { $0.phase == .skipped }.count }
