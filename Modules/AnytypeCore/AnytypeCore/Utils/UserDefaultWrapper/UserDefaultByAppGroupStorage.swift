@@ -26,8 +26,8 @@ public final class UserDefaultByAppGroupStorage<T: Codable & Sendable>: @uncheck
             if let optional = newValue as? AnyOptional, optional.isNil {
                 userDefaultsRemoveObject(forKey: key)
             } else {
-                // Convert newValue to data
-                let data = try? JSONEncoder().encode(newValue)
+                // A failed encoding must preserve both existing storage domains.
+                guard let data = try? JSONEncoder().encode(newValue) else { return }
                 
                 // Set value to UserDefaults
                 userDefaultsSet(data, forKey: key)
