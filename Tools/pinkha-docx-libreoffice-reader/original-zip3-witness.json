@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha.existing-docx-reader-witness.v1",
+  "scope": "Complete small original ZIP3 document; not long-document, pagination or Word acceptance.",
+  "artifact": {
+    "sha256": "1a228908d6f96122621395e1d0b84447088b32d3e768567fa3cc914468563f6d",
+    "bytes": 15471,
+    "sourceFixtureSHA256": "947c513554cab6472502d80fb25d3f67de5b4a4b1439f1ea68adc474a2c020dc",
+    "sourceFixtureMethod": "testOriginalAdapterWritesCompleteUnchangedPackageAndNativeImages"
+  },
+  "nativeExport": {
+    "endedUTC": "2026-12-05T21:24:52.753391+00:00",
+    "logSHA256": "f74b37692f1ccca3a546251438649aeaabb34bcf2c3bcbcbab4275aaff1a0825",
+    "adapterSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "inputs": 226,
+    "exit": 0,
+    "originalPackageParts": {
+      "[Content_Types].xml": "0359e0e9e63a9c0754cb838dc57a244c34c45dcabc1542f470296d8929e79469",
+      "customXml/item1.xml": "043ac3e0354b43aefcb9a9103a5d01544ef8204109ba5bc1d2106d83f1f3fca9",
+      "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+      "word/document.xml": "9b946022da9342e9336b9e1ee2015bdbd1dcd8ae61006c42b155b81b123a8b7d",
+      "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+      "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+      "word/styles.xml": "bc4eef0cad846701778edb467c0426257a2c5a09f7b93b50017ff6375b62ada8",
+      "word/_rels/document.xml.rels": "e0a4f72bfaefeeec2c325f2b8d8de17ff909f3e2e9364eceea3e316d78c6d3f0",
+      "word/_rels/footnotes.xml.rels": "b28f9ddd8ad10c01d697ab252a965b78698dd706e7cd7853de3751859fce428a",
+      "word/footnotes.xml": "f3098d1d0a719f4ef638229c51289f62fc15e084df0a7ab1289557cbc044df8b",
+      "word/media/image1.png": "012fc4e28f3257e2bc528b3834d7f6ab4f5656a75c6d09f5c3f231fc0f2a56f3",
+      "word/media/image2.jpg": "fade33234458f89997be07366fd7d0df52a6f13761e566734a3f34221c19d76d"
+    }
+  },
+  "originalSource": {
+    "title": "מסמך תמונות & מקורות",
+    "body": "עִיּוּן English é 😀",
+    "linkText": "English",
+    "linkTarget": "https://example.org/source?a=1&b=2",
+    "table": {
+      "rows": [
+        [
+          "תא ראשון"
+        ]
+      ],
+      "headerRows": [
+        0
+      ]
+    },
+    "note": {
+      "id": "1",
+      "calloutAfter": "English",
+      "bodyText": "",
+      "imagePart": "word/media/image2.jpg"
+    },
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "sha256": "012fc4e28f3257e2bc528b3834d7f6ab4f5656a75c6d09f5c3f231fc0f2a56f3",
+        "role": "body",
+        "width": 32,
+        "height": 16
+      },
+      {
+        "part": "word/media/image2.jpg",
+        "sha256": "fade33234458f89997be07366fd7d0df52a6f13761e566734a3f34221c19d76d",
+        "role": "footnote",
+        "width": 16,
+        "height": 24
+      }
+    ]
+  },
+  "rules": {
+    "unicodeNormalization": false,
+    "requiredTableCount": 1,
+    "requiredImageCount": 2,
+    "requireUniqueReachableNote": true,
+    "requireAllOriginalTextInOrder": true,
+    "unsupportedMediaReencoding": "UNQUALIFIED_REQUIRES_ORIGINAL_IMAGEIO_PIXEL_COMPARISON",
+    "renderedPagination": false,
+    "MicrosoftWord": false,
+    "wholeApp": false
+  }
+}
