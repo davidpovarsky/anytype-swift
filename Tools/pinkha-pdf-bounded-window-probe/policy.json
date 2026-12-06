@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha.bounded-context-diagnostic.v1",
+  "scope": "Tools-only original CoreText context equivalence; no product or pagination adoption",
+  "windowLimitUTF16": 4096,
+  "maxNativeWindows": 512,
+  "constructorOptions": null,
+  "forcedEmbedding": false,
+  "disableBidi": false,
+  "unboundedOption": false,
+  "allowedScalars": {
+    "letters": "U+05D0..U+05EA",
+    "marks": "U+0591..U+05BD,U+05BF,U+05C1..U+05C2,U+05C4..U+05C5,U+05C7; only after Hebrew base or attached mark",
+    "separators": "original U+0020 space and U+002E full stop",
+    "terminator": "one original final U+000A appended by unchanged original paragraph helper"
+  },
+  "cutRule": "Start0 or immediately after original ASCII space; nonfinal end is immediately after original ASCII space; no added source/terminators/attributes. Reject otherwise.",
+  "lookaheadRule": "If native frame reaches an artificial window end, discard its complete last native line and advance only through preceding complete lines; retained source tail overlaps next window.",
+  "attributes": {
+    "font": "original Helvetica9.5 with original fallback",
+    "baseDirection": "rightToLeft",
+    "alignment": "right",
+    "paragraphSpacing": 5,
+    "lineSpacingAdjustment": 1.5,
+    "headIndent": 0,
+    "tailIndent": 0,
+    "firstLineHeadIndent": 0,
+    "foreground": "original gray0/alpha1; original terminator omits foreground"
+  },
+  "nativeGeometry": {
+    "width": 475,
+    "height": 600
+  },
+  "immutableInputs": {
+    "sourceUTF8SHA256": "c75168fd5682dbb49fb934119c5d1c096fc1137a2a55d95a7e59c09afebd9235",
+    "control2SHA256": "a764e0e49f35af088d1dad5b8888fa092e272177b985e5ba2009331923c95c28",
+    "wholeLayoutSHA256": "4934d5c0bad8d552370983a0f739219056730bd6b3bb045e9dcf48f9e3c4d5f4"
+  },
+  "comparison": {
+    "lines": 118,
+    "allLineJSON": "byte-exact after only original UTF16 offset translation; every glyph/font/status/range/index/position/advance/width/bounds",
+    "horizontalLineOrigins": "exact",
+    "pointedWords": 200,
+    "originalPerWordTolerance": 0.000001,
+    "requiredObservedMaximumPositionError": 0,
+    "shortControl": "byte-exact original full record",
+    "verticalPagination": "unqualified, all actual origins retained",
+    "oracleReplay": false
+  },
+  "negativeCases": [
+    "mixedLatin",
+    "digits",
+    "bidiOverride",
+    "isolate",
+    "orphanMark",
+    "markAfterSpace",
+    "nonbreakingSpace",
+    "joiner",
+    "interiorParagraphSeparator",
+    "emoji",
+    "insideBaseMarkCluster",
+    "insideWord",
+    "oversizedWordWithoutSpace"
+  ],
+  "primarySources": [
+    "https://www.unicode.org/reports/tr9/tr9-52.html",
+    "https://developer.apple.com/documentation/coretext/ctframesettercreateframe(_:_:_:_:)"
+  ],
+  "primarySourceLimit": "UAX9 constant bidi-level inference supports this hypothesis only; it does not prove native shaping, line breaking or pagination."
+}
