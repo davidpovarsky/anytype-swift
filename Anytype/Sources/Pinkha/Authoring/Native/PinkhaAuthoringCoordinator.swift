@@ -330,6 +330,14 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request) {
+        performAfterDismiss { [weak self] in
+            guard let self, let editor = self.editor else { return }
+            do { try request.open(from: editor) }
+            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
+        }
+    }
+
     func openBacklinks(_ request: PinkhaNativeBacklinks.Request) {
         performAfterDismiss { [weak self] in
             guard let self, let editor = self.editor else { return }
@@ -757,7 +765,8 @@ private struct PinkhaAuthoringWorkspaceView: View {
         case .sidebar:
             PinkhaAuthoringSidebarView(model: controller.sidebar,
                 openAssociation: { controller.openDocumentAssociation($0) },
-                openBacklinks: { controller.openBacklinks($0) }) {
+                openBacklinks: { controller.openBacklinks($0) },
+                openLinkedDocument: { controller.openLinkedDocument($0) }) {
                 if hasLibraryNavigation {
                     HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
                 } else {

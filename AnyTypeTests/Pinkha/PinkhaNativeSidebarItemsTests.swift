@@ -120,6 +120,33 @@ final class PinkhaNativeSidebarItemsTests: XCTestCase {
         XCTAssertNotEqual(renamed, retargeted)
     }
 
+    func testLinksRetainOriginalTargetIdentityAndOpeningAvailability() {
+        let targets = ["", "uncached", "live", "archived", "deleted"]
+        let projection = PinkhaNativeSidebarItems(blocks: targets.enumerated().map { index, target in
+            block("link-\(index)", .link(.empty(targetBlockID: target)))
+        }, linkLabel: { link in
+            guard link.targetBlockID != "uncached" else { return nil }
+            return .init(title: "Same title", archived: link.targetBlockID == "archived",
+                         deleted: link.targetBlockID == "deleted")
+        }, fileName: { _ in XCTFail("Link projection must not fetch files"); return nil })
+        XCTAssertEqual(projection.links.map(\.targetObjectID), targets)
+        XCTAssertEqual(projection.links.map(\.canOpenTarget), [false, false, true, true, false])
+        XCTAssertEqual(projection.links.map(\.id), targets.indices.map { "link-\($0)" })
+    }
+
+    func testRetargetingCannotHideBehindUnchangedLabelsOrCanonicalEquivalentIDs() {
+        func projection(_ blockID: String, _ target: String) -> PinkhaNativeSidebarItems {
+            .init(blocks: [block(blockID, .link(.empty(targetBlockID: target)))],
+                  linkLabel: { _ in .init(title: "Same title", archived: false, deleted: false) },
+                  fileName: { _ in nil })
+        }
+        XCTAssertNotEqual(projection("link", "before"), projection("link", "after"))
+        let composed = "é", decomposed = "e\u{0301}"
+        XCTAssertEqual(composed, decomposed)
+        XCTAssertNotEqual(projection("link", composed), projection("link", decomposed))
+        XCTAssertNotEqual(projection(composed, "target"), projection(decomposed, "target"))
+    }
+
     private func block(_ id: String, _ content: BlockContent) -> BlockInformation {
         .init(id: id, content: content, backgroundColor: nil, horizontalAlignment: .left,
             childrenIds: [], configurationData: .init(backgroundColor: nil), fields: [:])
