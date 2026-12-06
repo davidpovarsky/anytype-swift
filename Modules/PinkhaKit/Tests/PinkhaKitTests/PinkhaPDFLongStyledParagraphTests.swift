@@ -431,7 +431,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             return ["name": name, "atOriginalUTF16Offset": 0, "attributes": attributes]
         }
         try saveDiagnostic(numericWitnesses, name: "styled-negative-native-value-types")
-        var acceptedWhole = 0, refused = 0, canonicalizedAccepted = 0
+        var acceptedWhole = 0, refused = 0, canonicalizedAccepted = 0, approvedFootnoteStyles = 0
         var observations: [[String: Any]] = []
         for (name, value, spacing) in values {
             let whole = CTTypesetterCreateWithAttributedStringAndOptions(value, nil)
@@ -483,6 +483,15 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                     "consumedRanges": consumed])
                 continue
             }
+            if footnoteStyles.contains(where: { "footnote " + $0.0 == name }) {
+                let evidence = try PinkhaPDFLongStyledFootnoteTests.verifyApprovedOriginalFootnoteStyle(
+                    name, original: value, spacing: spacing)
+                approvedFootnoteStyles += 1
+                observations.append(["name": name, "outcome": "original9.5-glyph-and-native-bitmap-qualified",
+                    "originalWholeAccepted": whole != nil, "reference": evidence,
+                    "historicalR4": "Original five refusals remain preserved; this is the explicitly new feature disposition."])
+                continue
+            }
             if let (key, expected) = unsupportedNumbers[name] {
                 let raw = try XCTUnwrap(value.attribute(key, at: 0, effectiveRange: nil) as AnyObject?)
                 XCTAssertEqual(CFGetTypeID(raw), CFNumberGetTypeID(), name)
@@ -518,10 +527,11 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(acceptedWhole + refused, 21)
+        XCTAssertEqual(acceptedWhole + refused, 16)
+        XCTAssertEqual(approvedFootnoteStyles, 5)
         XCTAssertEqual(canonicalizedAccepted, 4)
         try saveDiagnostic(observations, name: "styled-negative-contexts")
-        print("PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=\(canonicalizedAccepted) unsupported=21 wholeAccepted=\(acceptedWhole) refused=\(refused) old26=UNCHANGED")
+        print("PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=\(canonicalizedAccepted) unsupported=16 approvedOriginalFootnoteStyles=\(approvedFootnoteStyles) wholeAccepted=\(acceptedWhole) refused=\(refused) old26=UNCHANGED")
     }
 
     private func verifyShortDecorationPainting(_ decoratedData: Data, table: Bool, legacy: Bool) throws {

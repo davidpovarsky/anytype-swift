@@ -175,6 +175,62 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
 
 
 
+
+    func testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting() throws {
+        let original = styledParagraph(repetitions: 200)
+        _ = try lfCompareOriginalFootnoteCase("mixed-sixteen", original: original, spacing: 5)
+    }
+
+    /// This is called only for the five exact previously refused style values
+    /// retained by the original styled-body fixture. All other cases stay on
+    /// their original canonical-integer or unsupported-context branch.
+    static func verifyApprovedOriginalFootnoteStyle(_ name: String, original: NSAttributedString,
+                                                   spacing: CGFloat) throws -> [String: Any] {
+        let names = ["footnote bold": "bold", "footnote italic": "italic",
+                     "footnote bold italic": "bold-italic", "footnote underline": "underline",
+                     "footnote strike": "strike"]
+        let reference = try XCTUnwrap(names[name])
+        XCTAssertEqual(spacing, 5)
+        guard spacing == 5 else { throw PinkhaDocumentExportError.exportFailed }
+        return try lfCompareOriginalFootnoteCase(reference, original: original, spacing: spacing)
+    }
+
+    private func verifyOriginalLongFootnoteHorizontalPlacement(_ document: PDFDocument,
+                                                              table: Bool) throws -> [[String: Any]] {
+        let oracle = try lfReadOriginalFootnoteOracle()
+        let controls = try XCTUnwrap(oracle["originalShortIndentationControls"] as? [[String: Any]])
+        XCTAssertEqual(controls.count, 2)
+        var observations: [[String: Any]] = []
+        for control in controls {
+            let legacy = try XCTUnwrap(control["legacy"] as? Bool)
+            let variants = try XCTUnwrap(control["variants"] as? [[String: Any]])
+            let inset = variants.filter { $0["inset"] as? Bool == true }
+            XCTAssertEqual(inset.count, 1)
+            let original = try XCTUnwrap(inset.first)
+            let markers = try XCTUnwrap(original["markers"] as? [String: [String: Any]])
+            for token in table ? [noteReset] : [noteGrandchild, noteReset] {
+                let expected = try XCTUnwrap(markers[token])
+                let measured = try originalMarkerWitness(token, in: document)
+                XCTAssertEqual(measured["sourceUTF8"] as? String, expected["sourceUTF8"] as? String)
+                XCTAssertEqual(measured["selectedUTF8"] as? String, expected["selectedUTF8"] as? String)
+                let a = try XCTUnwrap(measured["bounds"] as? [Double])
+                let b = try XCTUnwrap(expected["bounds"] as? [Double])
+                guard a.count == 4, b.count == 4 else { throw PinkhaDocumentExportError.exportFailed }
+                // Horizontal location and the original marker shape are stable
+                // across note pages. The short control's y is never substituted.
+                for index in [0, 2, 3] {
+                    XCTAssertEqual(a[index], b[index], accuracy: 0.05,
+                                   "Original physical40/reset0 marker \(token), legacy control=\(legacy)")
+                }
+                observations.append(["tokenUTF8": lfHex(Data(token.utf8)), "originalLegacy": legacy,
+                    "originalControl": expected, "actual": measured,
+                    "comparedBoundsCoordinates": [0, 2, 3], "tolerance": 0.05,
+                    "yAndFullDocumentRasterParity": "NOT_ASSERTED"])
+            }
+        }
+        return observations
+    }
+
     /// A small genuine original PDF is sufficient to witness the horizontal
     /// meaning of relative20/40 and reset0. Its y placement is not substituted
     /// for the long note's independently paginated continuation.
@@ -680,8 +736,13 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
         }
         XCTAssertEqual(reciprocalEdges, [[0, 1], [1, 0]], "Exactly one directed edge each way between the two distinct original annotations")
         XCTAssertEqual(Set(endpointNames), Set(["original-body-reference", "original-root-note"]))
+        let longIndentation: [[String: Any]]
+        if repetitions == 200 {
+            longIndentation = try verifyOriginalLongFootnoteHorizontalPlacement(pdf, table: table)
+        } else { longIndentation = [] }
         let signature: [String: Any] = ["tags": tags, "pages": pages, "annotations": annotations,
             "imagePlacement": imagePlacement, "reciprocalEdges": reciprocalEdges, "endpointWitnesses": endpointWitnesses,
+            "originalHorizontalPlacement": longIndentation,
             "pointedWords": wordObservations, "expectedSourceUTF8": lfHex(Data(expected.utf8)),
             "copyGate": "Separate original strict804 failure remains open; this route does not normalize"]
         let signatureData = try lfJSON(signature)
@@ -1209,6 +1270,218 @@ private func lfOriginalNativeBitmap(_ lines: [LFOriginalLineDrawing], region: CG
         }
     }
     return (bytes, width, height, nonWhite)
+}
+
+
+private let lfOriginalFootnoteOracleSHA256 = "PENDING_SEPARATELY_SEALED_ORIGINAL_9_5_ORACLE"
+
+private func lfFootnoteOracleDirectory() -> URL {
+    var root = URL(fileURLWithPath: #filePath)
+    for _ in 0..<5 { root.deleteLastPathComponent() }
+    return root.appendingPathComponent("docs/validation/20261206-next-pdf-long-styled-footnote")
+}
+
+private func lfReadOriginalFootnoteOracle() throws -> [String: Any] {
+    let bytes = try Data(contentsOf: lfFootnoteOracleDirectory()
+        .appendingPathComponent("whole-styled-footnote-original-oracle.json"))
+    XCTAssertEqual(lfSHA(bytes), lfOriginalFootnoteOracleSHA256)
+    guard lfSHA(bytes) == lfOriginalFootnoteOracleSHA256 else { throw PinkhaDocumentExportError.exportFailed }
+    let value = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+    XCTAssertEqual(value["schema"] as? String, "pinkha-original-whole-styled-footnote-oracle/1")
+    XCTAssertEqual(value["productionUnboundedLayoutOption"] as? Bool, false)
+    XCTAssertEqual(value["testOnlyExplicitComputeOptIn"] as? Bool, true)
+    return value
+}
+
+private func lfReadBoundOriginalArtifact(_ binding: [String: Any]) throws -> Data {
+    let name = try XCTUnwrap(binding["file"] as? String)
+    let size = try XCTUnwrap(binding["bytes"] as? Int)
+    let hash = try XCTUnwrap(binding["sha256"] as? String)
+    guard name == URL(fileURLWithPath: name).lastPathComponent, !name.contains(".."),
+          size > 0, size <= 64 * 1024 * 1024 else { throw PinkhaDocumentExportError.exportFailed }
+    let bytes = try Data(contentsOf: lfFootnoteOracleDirectory().appendingPathComponent(name))
+    XCTAssertEqual(bytes.count, size); XCTAssertEqual(lfSHA(bytes), hash)
+    guard bytes.count == size, lfSHA(bytes) == hash else { throw PinkhaDocumentExportError.exportFailed }
+    return bytes
+}
+
+private func lfNativePageWitness(_ page: PinkhaPDFExport.NativeParagraphPageTrace,
+                                 original: NSAttributedString, sourceIndexAdjustment: Int = 0,
+                                 expectsBounded: Bool)
+    throws -> (records: [[String: Any]], drawings: [LFOriginalLineDrawing]) {
+    var records: [[String: Any]] = [], drawings: [LFOriginalLineDrawing] = []
+    for drawing in page.frames {
+        if expectsBounded { XCTAssertLessThanOrEqual(drawing.text.length, 4096) }
+        guard drawing.sourceOffset >= 0, drawing.sourceOffset <= original.length,
+              drawing.text.length <= original.length - drawing.sourceOffset else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        let expected = (original.string as NSString).substring(with:
+            NSRange(location: drawing.sourceOffset, length: drawing.text.length))
+        XCTAssertEqual(Data(drawing.text.string.utf8), Data(expected.utf8))
+        let lines = CTFrameGetLines(drawing.frame) as! [CTLine]
+        guard drawing.lineCount > 0, drawing.lineCount <= lines.count else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        var origins = [CGPoint](repeating: .zero, count: drawing.lineCount)
+        CTFrameGetLineOrigins(drawing.frame, CFRange(location: 0, length: drawing.lineCount), &origins)
+        let box = CTFrameGetPath(drawing.frame).boundingBox
+        for index in 0..<drawing.lineCount {
+            let offset = drawing.sourceOffset + sourceIndexAdjustment
+            let origin = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+            var record = try lfOffsetLineRecord(lines[index], offset: offset)
+            record["originalStrikeOperands"] = lfOriginalStrikeOperands(lines[index], sourceOffset: offset)
+            record["origin"] = [Double(origin.x), Double(origin.y)]
+            records.append(record)
+            drawings.append(.init(line: lines[index], origin: origin, sourceOffset: offset))
+        }
+    }
+    return (records, drawings)
+}
+
+private func lfCompareOriginalLines(_ actual: [[String: Any]], _ expected: [[String: Any]], label: String) throws {
+    XCTAssertEqual(actual.count, expected.count, label)
+    guard actual.count == expected.count else { throw PinkhaDocumentExportError.exportFailed }
+    for index in actual.indices {
+        var a = actual[index], b = expected[index]
+        let originA = try XCTUnwrap(a.removeValue(forKey: "origin") as? [Double])
+        let originB = try XCTUnwrap(b.removeValue(forKey: "origin") as? [Double])
+        guard originA.count == 2, originB.count == 2 else { throw PinkhaDocumentExportError.exportFailed }
+        XCTAssertEqual(lfSHA(try lfJSON(a)), lfSHA(try lfJSON(b)), "\(label) complete native glyph/run/font/index/strike record \(index)")
+        for coordinate in 0..<2 {
+            XCTAssertTrue(originA[coordinate].isFinite && originB[coordinate].isFinite)
+            XCTAssertEqual(originA[coordinate], originB[coordinate], accuracy: 0.000001,
+                           "\(label) original absolute origin \(index)/\(coordinate)")
+        }
+    }
+}
+
+private func lfSaveCandidateObservation(_ bytes: Data, name: String) throws {
+    let root = try XCTUnwrap(ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"])
+    let url = URL(fileURLWithPath: root).appendingPathComponent(name)
+    guard !FileManager.default.fileExists(atPath: url.path) else { throw PinkhaDocumentExportError.exportFailed }
+    try bytes.write(to: url, options: .atomic)
+}
+
+private func lfCompareOriginalFootnoteCase(_ name: String, original: NSAttributedString,
+                                          spacing: CGFloat) throws -> [String: Any] {
+    let oracle = try lfReadOriginalFootnoteOracle()
+    let bindings = try XCTUnwrap(oracle["cases"] as? [[String: Any]])
+    let selected = bindings.filter { $0["name"] as? String == name }
+    XCTAssertEqual(selected.count, 1)
+    let record = try XCTUnwrap(JSONSerialization.jsonObject(with:
+        lfReadBoundOriginalArtifact(try XCTUnwrap(selected.first))) as? [String: Any])
+    XCTAssertEqual(record["name"] as? String, name)
+    XCTAssertEqual(record["fontSize"] as? Double, 9.5)
+    XCTAssertEqual(record["paragraphSpacing"] as? Double, 5)
+    XCTAssertEqual(record["lineSpacing"] as? Double, 1.5)
+    XCTAssertEqual(record["sourceUTF8"] as? String, lfHex(Data(original.string.utf8)))
+    XCTAssertEqual(try lfJSON(lfInputRuns(original)), try lfJSON(XCTUnwrap(record["inputStyleRuns"])))
+    XCTAssertEqual(try lfJSON(lfOriginalFontFactoryRecords()), try lfJSON(XCTUnwrap(oracle["fontFactory"])))
+    XCTAssertEqual(spacing, 5)
+    let defaultNil = CTTypesetterCreateWithAttributedStringAndOptions(original, nil) == nil
+    XCTAssertEqual(defaultNil, record["defaultTypesetterReturnedNil"] as? Bool)
+    let geometries = try XCTUnwrap(record["geometries"] as? [[String: Any]])
+    XCTAssertEqual(geometries.count, name == "mixed-sixteen" ? 2 : 1)
+    var geometryObservations: [[String: Any]] = []
+    for (geometryIndex, geometry) in geometries.enumerated() {
+        let width = CGFloat(try XCTUnwrap(geometry["width"] as? Double))
+        let height = CGFloat(try XCTUnwrap(geometry["height"] as? Double))
+        XCTAssertEqual(width, name == "mixed-sixteen" ? (geometryIndex == 0 ? 467.28 : 221.64) : 487.28)
+        XCTAssertEqual(height, name == "mixed-sixteen" && geometryIndex == 1 ? 709 : 721.89)
+        let pages = try XCTUnwrap(geometry["pages"] as? [[String: Any]])
+        let expectedHeight = try XCTUnwrap(geometry["originalPlanningHeight"] as? Double)
+        let actual = try PinkhaPDFExport.nativeParagraphPages(original, width: width, height: height, paragraphSpacing: spacing)
+        XCTAssertEqual(actual.boundedParagraphs, defaultNil ? 1 : 0)
+        XCTAssertEqual(Double(actual.measuredHeight), expectedHeight)
+        XCTAssertEqual(actual.pages.count, pages.count)
+        var cursor = 0, observations: [[String: Any]] = []
+        for (pageIndex, page) in actual.pages.enumerated() {
+            guard pageIndex < pages.count else { throw PinkhaDocumentExportError.exportFailed }
+            let expected = pages[pageIndex]
+            XCTAssertEqual(lfRange(page.range), try XCTUnwrap(expected["range"] as? [Int]))
+            XCTAssertEqual(page.range.location, cursor)
+            cursor += page.range.length
+            let witness = try lfNativePageWitness(page, original: original, expectsBounded: defaultNil)
+            try lfCompareOriginalLines(witness.records, try XCTUnwrap(expected["lines"] as? [[String: Any]]),
+                label: "original9.5-\(name)-\(geometryIndex)-\(pageIndex)")
+            let bitmap = try XCTUnwrap(expected["nativeBitmap"] as? [String: Any])
+            let regionValues = try XCTUnwrap(bitmap["region"] as? [Double])
+            guard regionValues.count == 4, regionValues.allSatisfy(\.isFinite),
+                  regionValues[2] > 0, regionValues[3] > 0 else { throw PinkhaDocumentExportError.exportFailed }
+            let region = CGRect(x: regionValues[0], y: regionValues[1], width: regionValues[2], height: regionValues[3])
+            let compressed = try lfReadBoundOriginalArtifact([
+                "file": try XCTUnwrap(bitmap["file"]),
+                "bytes": try XCTUnwrap(bitmap["compressedBytes"]),
+                "sha256": try XCTUnwrap(bitmap["compressedSHA256"])])
+            let originalPixels = try (compressed as NSData).decompressed(using: .zlib) as Data
+            XCTAssertEqual(originalPixels.count, try XCTUnwrap(bitmap["rawBytes"] as? Int))
+            XCTAssertEqual(lfSHA(originalPixels), try XCTUnwrap(bitmap["rawSHA256"] as? String))
+            let painted = try lfOriginalNativeBitmap(witness.drawings, region: region)
+            XCTAssertEqual(painted.width, try XCTUnwrap(bitmap["width"] as? Int))
+            XCTAssertEqual(painted.height, try XCTUnwrap(bitmap["height"] as? Int))
+            XCTAssertGreaterThan(try XCTUnwrap(bitmap["nonWhitePixels"] as? Int), 0)
+            let changed = zip(painted.bytes, originalPixels).reduce(0) { $0 + ($1.0 == $1.1 ? 0 : 1) }
+            XCTAssertEqual(painted.bytes.count, originalPixels.count)
+            XCTAssertEqual(changed, 0, "Every original native RGBA byte remains exact")
+            XCTAssertEqual(painted.bytes, originalPixels, "No threshold, normalization, geometry fitting or byte omission")
+            let candidateCompressed = try (painted.bytes as NSData).compressed(using: .zlib) as Data
+            XCTAssertEqual(try (candidateCompressed as NSData).decompressed(using: .zlib) as Data, painted.bytes)
+            let filename = "footnote-candidate-\(name)-\(geometryIndex)-\(pageIndex).rgba.deflate"
+            try lfSaveCandidateObservation(candidateCompressed, name: filename)
+            observations.append(["range": lfRange(page.range), "usedHeight": Double(page.usedHeight),
+                "lines": witness.records, "bitmapRegionFromOriginal": regionValues,
+                "actualBitmapFile": filename, "actualCompressedSHA256": lfSHA(candidateCompressed),
+                "actualRawSHA256": lfSHA(painted.bytes), "originalRawSHA256": lfSHA(originalPixels),
+                "changedRGBABytes": changed, "pixelTolerance": 0, "scope": "native component, not PDFKit or complete PDF parity"])
+        }
+        XCTAssertEqual(cursor, original.length)
+
+        let last = try XCTUnwrap(pages.last)
+        let range = try XCTUnwrap(last["range"] as? [Int])
+        guard range.count == 2, range[0] >= 0, range[1] > 0, range[0] + range[1] == original.length else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        let following = lfOriginalParagraph("פסקתבקרהמקוריתאחרי", size: 9.5)
+        let tail = NSMutableAttributedString(attributedString:
+            original.attributedSubstring(from: NSRange(location: range[0], length: range[1])))
+        tail.append(following)
+        _ = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(tail, nil))
+        let originalControl = try PinkhaPDFExport.nativeParagraphPages(tail, width: width, height: height, paragraphSpacing: spacing)
+        XCTAssertEqual(originalControl.boundedParagraphs, 0)
+        let combined = NSMutableAttributedString(attributedString: original)
+        combined.append(following)
+        let combinedActual = try PinkhaPDFExport.nativeParagraphPages(combined, width: width, height: height, paragraphSpacing: spacing)
+        XCTAssertEqual(combinedActual.boundedParagraphs, defaultNil ? 1 : 0)
+        let standalone = try PinkhaPDFExport.nativeParagraphPages(following, width: width, height: height, paragraphSpacing: spacing)
+        XCTAssertEqual(standalone.boundedParagraphs, 0)
+        XCTAssertEqual(Double(combinedActual.measuredHeight), expectedHeight + Double(standalone.measuredHeight))
+        let finalPages = Array(combinedActual.pages.dropFirst(actual.pages.count - 1))
+        XCTAssertEqual(finalPages.count, originalControl.pages.count)
+        var finalWitnesses: [[String: Any]] = []
+        for (index, page) in finalPages.enumerated() {
+            guard index < originalControl.pages.count else { throw PinkhaDocumentExportError.exportFailed }
+            let control = originalControl.pages[index]
+            XCTAssertEqual(page.range.location - range[0], control.range.location)
+            XCTAssertEqual(page.range.length, control.range.length)
+            XCTAssertEqual(page.usedHeight, control.usedHeight)
+            let a = try lfNativePageWitness(page, original: combined, expectsBounded: defaultNil)
+            let b = try lfNativePageWitness(control, original: tail, sourceIndexAdjustment: range[0], expectsBounded: false)
+            try lfCompareOriginalLines(a.records, b.records, label: "whole-final-tail9.5-\(name)-\(index)")
+            finalWitnesses.append(["actualRange": lfRange(page.range), "controlRange": lfRange(control.range),
+                                   "usedHeight": Double(page.usedHeight), "actualLines": a.records, "originalControlLines": b.records])
+        }
+        geometryObservations.append(["width": Double(width), "height": Double(height),
+            "originalPlanningHeight": expectedHeight, "actualPlanningHeight": Double(actual.measuredHeight),
+            "pages": observations, "originalFinalTailControl": finalWitnesses])
+    }
+    let observation: [String: Any] = ["name": name, "originalOracleSHA256": lfOriginalFootnoteOracleSHA256,
+        "originalDefaultNil": defaultNil, "geometries": geometryObservations,
+        "productionUnboundedLayoutOption": false, "copy804AndColor69": "OPEN"]
+    try lfSaveCandidateObservation(lfJSON(observation), name: "footnote-candidate-original-comparison-\(name).json")
+    return ["name": name, "originalOracleSHA256": lfOriginalFootnoteOracleSHA256,
+            "originalDefaultNil": defaultNil, "geometryCount": geometries.count,
+            "nativeGlyphAndBitmapComparison": "assertions recorded in dedicated case artifact"]
 }
 
 #endif
