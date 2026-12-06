@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-original-chat-preload-source/1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "task": "1221199780413391",
+  "base": "70368ca1a879b1e5411b7c7d32de6378c422f741",
+  "allocated_audit_base": "ea0dd43af041775f64839285d201bb6ba374454f",
+  "original_state_blob": "4ecb82ae368b33aad62c56310ec08bef1425c530",
+  "original_handler_blob": "cda3fa34f22fc91de6ae3c8c8516d64f6004ff57",
+  "original_linked_object_blob": "850cc7fc33184b4d1b663872d680c2d2957ec5de",
+  "baseline_scope": "Exact original State behavior plus original dependency-constructor seam; same original supplier in Handler.",
+  "native": "NOT_RUN",
+  "app": "NOT_RUN",
+  "middleware_ack": "NOT_CLAIMED",
+  "source": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/ChatAttachmentState.swift",
+      "sha256": "54d06e53b7226c849523175b4b97201f1ee2ee5a33daf3dad57ff0836f926381"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/ChatAttachmentHandler.swift",
+      "sha256": "c7a1feb301252cb417ad9e71ac3949ac1f295780be7d31843b17e74ca3cf990a"
+    },
+    {
+      "path": "AnyTypeTests/Chat/ChatAttachmentStatePreloadTests.swift",
+      "sha256": "fac59c65bf00740896f3336b60e5e66a0548a1bc32d70eb3a345b70e9a9ff3d7"
+    }
+  ],
+  "tests": 10,
+  "completion_witness": "Read-only Mirror captures actual private Task handles before retirement, awaits original Task.value with finite independent completion flag. Unexpected/ambiguous shapes fail closed. Dependency deinit and inFlight==0 gate owned fixture deletion; incomplete drains retain fixtures.",
+  "backend_boundary": "Opaque preload IDs do not establish unique ownership. No automatic late-result discard. Existing explicit current-owner discard is preserved.",
+  "audit": [
+    {
+      "host": "Mac1",
+      "path": "/Users/m1/builds/pinkha-next-255b921a/chat-preload-audit-mac1-20261206-1205.json",
+      "sha256": "1db96dee63bb5feb559b23bfddf091329b361a659b9336b68838bc514a25e7b9",
+      "worktrees": 91,
+      "commons": 18
+    },
+    {
+      "host": "Mac2",
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/chat-preload-audit-mac2-20261206-1205.json",
+      "sha256": "62bab8d5e18e559c13b63efc1dd53d8459c869bc2f3909416638875e91bf1747",
+      "worktrees": 53,
+      "commons": 37
+    },
+    {
+      "host": "GCP",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/chat-preload-audit-gcp-20261206-1205.json",
+      "sha256": "f18250893a6a42f7315d3f891e962a8d2a7bad2fc8c264aef0a921dbf66e362c",
+      "worktrees": 31
+    }
+  ],
+  "unknown_registration_boundary": "Historical 65 GCP +1 Mac1 missing registrations remain unknown; no release inferred.",
+  "source_closure": "Genuine original ChatLinkedObject, FileData, MessageAttachmentDetails, Icon and ChatLocalBookmark source closure under investigation. No fake models, no copied predicate, no substitute SDK. Native controller and resource allocation not yet created."
+}

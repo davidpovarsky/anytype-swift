@@ -8,8 +8,7 @@ import _PhotosUI_SwiftUI
 @MainActor
 final class ChatAttachmentState {
 
-    @Injected(\.fileActionsService)
-    private var fileActionsService: any FileActionsServiceProtocol
+    private let fileActionsService: any FileActionsServiceProtocol
     
     private let linkedObjectsSubject = CurrentValueSubject<[ChatLinkedObject], Never>([])
     private let attachmentsDownloadingSubject = CurrentValueSubject<Bool, Never>(false)
@@ -20,8 +19,9 @@ final class ChatAttachmentState {
     
     let spaceId: String
 
-    nonisolated init(spaceId: String) {
+    nonisolated init(spaceId: String, fileActionsService: any FileActionsServiceProtocol) {
         self.spaceId = spaceId
+        self.fileActionsService = fileActionsService
     }
     
     var linkedObjectsPublisher: AnyPublisher<[ChatLinkedObject], Never> {

@@ -91,7 +91,7 @@ final class ChatAttachmentHandler: ChatAttachmentHandlerProtocol {
 
     init(spaceId: String) {
         self.spaceId = spaceId
-        self.state = ChatAttachmentState(spaceId: spaceId)
+        self.state = ChatAttachmentState(spaceId: spaceId, fileActionsService: Container.shared.fileActionsService())
     }
     
     // MARK: - Public Methods
