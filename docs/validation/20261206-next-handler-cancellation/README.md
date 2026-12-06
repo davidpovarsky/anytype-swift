@@ -1,8 +1,16 @@
-# Corrected unchanged-product baseline — native R2 pending
+# Actual original baseline — 6 PASS / 1 FAIL
 
-R1 is a retained fixture compilation failure with zero tests. The original product remains unchanged. Two concurrency bodies use a proper async suspension gate; all seven methods and29 assertions remain. See FIXTURE_ASYNC_GATE.md and baseline7-r1-packet.json. Corrected native/Thread Sanitizer execution is still NOT_RUN.
+The corrected unchanged-product baseline10dde84ad4bfdbc19b92c2cd14c4a0cb2d38480a ran all seven methods under native Thread Sanitizer and ended07:48:01UTC, exit65. Six passed. During real captured-state destruction via original CancellableHandler.cancel and Combine.AnyCancellable.cancel, reentry observed snapshotCount1 instead of0. The original native stack, exact executed binary and full xcresult/log are retained.
 
-## Earlier frozen baseline description
+The sanitizer compile flag and loaded runtime are observed. **No Thread Sanitizer data-race diagnostic was emitted.** Three separate Thread Performance Checker QoS warnings remain visible. This is an actual observable-state failure during destruction, not an invented sanitizer report.
+
+The candidate d96af73e7a47502f14721b90587f5a87bd064f69 retains the exact same corrected seven-method fixture SHA f5e209d9636cabb13f6326a0fb2ce4d3a9b219b7d04061e743b47c8738158bf9, including all29 assertion calls. Only the private original cell differs. Candidate execution is still pending; source review alone is not acceptance.
+
+Packet: /Users/m1/builds/pinkha-next-255b921a/handler-cancellation-evidence/original-handler-cancellation-baseline7-r2-native-red.tar.gz
+
+137229902 bytes; SHA256 cf4cb05688c8777107fa0d799f354bf005f5424f9c770f743112722c7ce6a863; 2387 members all verified; manifest.json. All70 original inputs and658 dependency source files/three pins remained stable. Native/resolver PID/groups were closed before sealing or reuse. The R1 zero-test fixture compiler failure remains separately retained; see FIXTURE_ASYNC_GATE.md.
+
+## Original scope and provenance
 
 # Original HandlerStorage cancellation cell
 
