@@ -446,7 +446,8 @@ private final class DownloadLifecycleHarness {
             XCTAssertTrue(invalidated, "Cleanup must observe actual native invalidation")
             XCTAssertTrue(retired, "Cleanup must observe release of the real forwarding delegate")
         }
-        await server.stopAndDrain()
+        let serverDrained = await server.stopAndDrain()
+        drained = drained && serverDrained
         if drained {
             output.removeOwnedHandoffs(filename: server.filename, expectedBytes: bytes)
         } else {
@@ -460,6 +461,7 @@ private final class DownloadLifecycleHarness {
 // transport failure, download temporary file and delegate lifecycle.
 @MainActor
 private final class DownloadLifecycleHTTPServer {
+    private static var retainedUndrained: [DownloadLifecycleHTTPServer] = []
     let filename = "PinkhaLifecycle-\(UUID()) מקור 100%25.bin"
     let requestReceived = DownloadLifecycleSignal()
     private(set) var paths: [String] = []
@@ -471,10 +473,16 @@ private final class DownloadLifecycleHTTPServer {
     private let disconnect: Bool
     private var held: [(NWConnection, String)] = []
     private var isHolding: Bool
+    // Retain every accepted connection until actual native cancellation. A
+    // successful send or receive callback is not a connection-lifetime fence.
     private var connections: [ObjectIdentifier: NWConnection] = [:]
+    private var cancelledConnections: Set<ObjectIdentifier> = []
+    private var pendingCallbacks = 0
+    private var listenerCancelled = false
+    private let networkDrained = DownloadLifecycleSignal()
+    private var didSignalDrain = false
     private var ready: CheckedContinuation<URL, any Error>?
     private var readinessTimeout: Task<Void, Never>?
-    private let stopped = DownloadLifecycleSignal()
     private var isStopped = false
     private var didStart = false
 
@@ -495,15 +503,33 @@ private final class DownloadLifecycleHTTPServer {
             precondition(ready == nil && !didStart)
             ready = continuation
             didStart = true
+            // All Network callbacks run on this fixture's serial native queue.
+            // Enqueue their observations on the main queue in that same order;
+            // do not turn them into independently scheduled unstructured Tasks.
             listener.stateUpdateHandler = { [weak self] state in
-                Task { @MainActor in self?.stateChanged(state) }
+                DispatchQueue.main.async {
+                    self?.stateChanged(state)
+                }
             }
             listener.newConnectionHandler = { [weak self] connection in
-                Task { @MainActor in
-                    guard let self, !self.isStopped else { connection.cancel(); return }
-                    self.connections[ObjectIdentifier(connection)] = connection
+                DispatchQueue.main.async {
+                    guard let self else { connection.cancel(); return }
+                    let id = ObjectIdentifier(connection)
+                    self.connections[id] = connection
+                    connection.stateUpdateHandler = { [weak self] state in
+                        DispatchQueue.main.async {
+                            guard let self else { return }
+                            if case .cancelled = state {
+                                self.cancelledConnections.insert(id)
+                                self.signalDrainIfReady()
+                            }
+                        }
+                    }
                     connection.start(queue: self.queue)
-                    self.receiveRequest(on: connection, prefix: Data())
+                    // An already delivered connection stays owned and observed
+                    // even when Stop precedes its main-queue observation.
+                    if self.isStopped { connection.cancel() }
+                    else { self.receiveRequest(on: connection, prefix: Data()) }
                 }
             }
             readinessTimeout = Task { @MainActor [weak self] in
@@ -524,27 +550,44 @@ private final class DownloadLifecycleHTTPServer {
         for (connection, path) in pending { sendResponse(on: connection, path: path) }
     }
 
-    func stopAndDrain() async {
+    @discardableResult
+    func stopAndDrain() async -> Bool {
         if !isStopped {
             isStopped = true
             readinessTimeout?.cancel()
             readinessTimeout = nil
             listener.cancel()
             for connection in connections.values { connection.cancel() }
-            connections.removeAll()
             held.removeAll()
             let ready = ready
             self.ready = nil
             ready?.resume(throwing: DownloadLifecycleFixtureError.stopped)
+            signalDrainIfReady()
         }
-        if didStart {
-            let closed = await stopped.wait()
-            XCTAssertTrue(closed, "The owned loopback listener must actually close")
-        }
+        guard didStart else { return true }
+        // This waits for the actual listener and every accepted connection's
+        // cancelled state, and every registered send/receive completion to be
+        // processed. Elapsed silence never supplies a successful fence.
+        let closed = await networkDrained.wait()
+        XCTAssertTrue(closed,
+            "Native server drain incomplete: listener=\(listenerCancelled), connections=\(cancelledConnections.count)/\(connections.count), pending callbacks=\(pendingCallbacks)")
+        if !closed { Self.retainedUndrained.append(self) }
+        return closed
+    }
+
+    private func signalDrainIfReady() {
+        guard isStopped, listenerCancelled, pendingCallbacks == 0,
+              connections.keys.allSatisfy({ cancelledConnections.contains($0) }),
+              !didSignalDrain else { return }
+        didSignalDrain = true
+        networkDrained.signal()
     }
 
     private func stateChanged(_ state: NWListener.State) {
-        if case .cancelled = state { stopped.signal() }
+        if case .cancelled = state {
+            listenerCancelled = true
+            signalDrainIfReady()
+        }
         guard let ready else { return }
         switch state {
         case .ready:
@@ -571,9 +614,16 @@ private final class DownloadLifecycleHTTPServer {
     }
 
     private func receiveRequest(on connection: NWConnection, prefix: Data) {
+        pendingCallbacks += 1
         connection.receive(minimumIncompleteLength: 1, maximumLength: 16384) { [weak self] data, _, complete, error in
-            Task { @MainActor in
-                guard let self, !self.isStopped else { connection.cancel(); return }
+            DispatchQueue.main.async {
+                guard let self else { connection.cancel(); return }
+                defer {
+                    self.pendingCallbacks -= 1
+                    precondition(self.pendingCallbacks >= 0)
+                    self.signalDrainIfReady()
+                }
+                guard !self.isStopped else { connection.cancel(); return }
                 let request = prefix + (data ?? Data())
                 if request.range(of: Data("\r\n\r\n".utf8)) != nil {
                     let line = String(decoding: request, as: UTF8.self).components(separatedBy: "\r\n").first ?? ""
@@ -584,7 +634,6 @@ private final class DownloadLifecycleHTTPServer {
                     else { self.sendResponse(on: connection, path: path) }
                 } else if complete || error != nil || request.count > 65536 {
                     connection.cancel()
-                    self.connections.removeValue(forKey: ObjectIdentifier(connection))
                 } else {
                     self.receiveRequest(on: connection, prefix: request)
                 }
@@ -596,7 +645,6 @@ private final class DownloadLifecycleHTTPServer {
         guard !isStopped else { connection.cancel(); return }
         if disconnect {
             connection.cancel()
-            connections.removeValue(forKey: ObjectIdentifier(connection))
             return
         }
         let isRedirect = redirects && path == "/attachment.bin"
@@ -618,10 +666,14 @@ private final class DownloadLifecycleHTTPServer {
         headers += ["", ""]
         var response = Data(headers.joined(separator: "\r\n").utf8)
         response.append(responseBody)
+        pendingCallbacks += 1
         connection.send(content: response, completion: .contentProcessed { [weak self] _ in
-            Task { @MainActor in
+            DispatchQueue.main.async {
                 connection.cancel()
-                self?.connections.removeValue(forKey: ObjectIdentifier(connection))
+                guard let self else { return }
+                self.pendingCallbacks -= 1
+                precondition(self.pendingCallbacks >= 0)
+                self.signalDrainIfReady()
             }
         })
     }

@@ -1,0 +1,81 @@
+{
+  "schema": "pinkha.original-file-download-lifecycle.fixture-drain.v1",
+  "source_parent": "f05eac606c5f22cb8c47e395334f37287ffdb2b1",
+  "task": "1221198706377035",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "reason": "Independent peer review found listener-only server cleanup did not observe actual accepted NWConnection cancellations and its result was omitted from the harness drain decision.",
+  "initial_attempt": {
+    "status": "CONTROLLER_FAILED",
+    "started": "2026-12-06T08:37:58.908823+00:00",
+    "controller_pid": 47036,
+    "native_dispatched": false,
+    "dependency_resolution_dispatched": false,
+    "error_type": "AssertionError",
+    "error": "",
+    "finished": "2026-12-06T08:37:59.021468+00:00",
+    "children": [],
+    "owned_child_closure": []
+  },
+  "actual_guard_readback": {
+    "at": "2026-12-06T08:39:18.697356+00:00",
+    "packet": {
+      "native_exit": 0,
+      "passed": 7,
+      "all_members_verified": true,
+      "cache_reuse_allowed_after_this_complete_seal": true
+    },
+    "packet_actual_sha256": "975d86cfca83aaca96009a1a98d99fd6d89bc27d0960c380b822c7534fec6297",
+    "lease": {
+      "state": "finished",
+      "owned_child_closure": [
+        {
+          "label": "resolve",
+          "pid": 2775,
+          "pid_exists": false,
+          "group_exists": false
+        },
+        {
+          "label": "native",
+          "pid": 4357,
+          "pid_exists": false,
+          "group_exists": false
+        }
+      ]
+    },
+    "cache_existence": {
+      "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8": {
+        "exists": true,
+        "symlink": false
+      },
+      "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8": {
+        "exists": true,
+        "symlink": false
+      },
+      "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c": {
+        "exists": false,
+        "symlink": false
+      }
+    },
+    "source_exists": false,
+    "lease_exists": false
+  },
+  "product_unchanged": true,
+  "prior8_sha256": "a18db44e14df3bcf08cdaf7c13aa7c7329abacd28aa139de8c85fbb6e50699a2",
+  "original12_fixture_sha256": "0e55358ac0f5f82912f46711fc8b0a8259d9225afa097229a21e0c1d024f284e",
+  "corrected_fixture_sha256": "efe709f09f30b68bc7d066e480d5c0ac23858966659cb2a1c05f70f43ea91a72",
+  "test_method_bodies_unchanged": true,
+  "changes": [
+    "Keep every genuine accepted NWConnection until its actual .cancelled state is observed.",
+    "Count registered send/receive callbacks until their actual native completion is processed; no quiet-window or fabricated terminal event.",
+    "Serial native queue observations are forwarded FIFO through DispatchQueue.main, including connections delivered before Stop whose main-queue observation is later.",
+    "stopAndDrain returns the combined real listener/connection/pending-callback fence, and the harness includes that Bool before removing only its exact own handoff files.",
+    "Any failed drain retains the server and harness inputs; all prior semantic and lifecycle assertions stay unchanged."
+  ],
+  "native_status": "R1 ended before source materialization/dependency resolution/compiler: missing original managed package-download cache. New fixture has not been compiled or executed.",
+  "nonclaims": [
+    "No original App/device/document-picker qualification.",
+    "No evidence of all Foundation internals being deallocated; these are actual owned session/delegate/listener/connection/request callback fences.",
+    "No altered HTTP acceptance policy or product fix in this baseline continuation."
+  ]
+}
