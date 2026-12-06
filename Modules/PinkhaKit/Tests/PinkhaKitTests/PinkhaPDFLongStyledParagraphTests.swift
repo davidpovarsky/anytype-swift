@@ -454,7 +454,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                     let floating = CFNumberIsFloatType(number)
                     if !lossless || floating || integer != 1 { canonical = false }
                     covered += range.length
-                    consumed.append(["range": lsRange(range), "typeID": Int(CFGetTypeID(raw)),
+                    consumed.append(["range": [range.location, range.length], "typeID": Int(CFGetTypeID(raw)),
                         "isFloatingStorage": floating, "int64ReadLossless": lossless, "int64Value": integer])
                 }
                 XCTAssertTrue(canonical, name)
@@ -471,7 +471,8 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                 for (index, page) in actual.pages.enumerated() {
                     guard index < integerControl.pages.count else { throw PinkhaDocumentExportError.exportFailed }
                     let control = integerControl.pages[index]
-                    XCTAssertEqual(page.range, control.range, name)
+                    XCTAssertEqual(page.range.location, control.range.location, name)
+                    XCTAssertEqual(page.range.length, control.range.length, name)
                     try compare(actualLines(page, original: value, expectsBounded: whole == nil),
                         with: actualLines(control, original: originalInteger, expectsBounded: whole == nil),
                         label: "actual-canonical-integer1-\(name)-page\(index)")
