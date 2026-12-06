@@ -1,0 +1,198 @@
+{
+  "schema": "pinkha-chat-original-sdk-compile-history-v1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "product_source": "070e5b2fecba84b0b909f8032010b03df34a1a19",
+  "current_controller_source": "abfd0bef31d7d85271ba3d4e8a0d12bb8a4b6111",
+  "r1": {
+    "source": "4b72332ea6a6bf19c66c0cf222da036930c0504b",
+    "actual_state_emit_exit": 1,
+    "fixture_typecheck": "NOT_RUN",
+    "runtime_tests": 0,
+    "source_inputs": 8,
+    "original_declaration_inputs": 7434,
+    "owned_pid": 85110,
+    "group_closed": true,
+    "raw_receipt_sha256": "8d5c017596c8dd81f76f024c649a696179fb5705649b8b017216d63775e42941",
+    "packet": {
+      "path": "/Users/m1/builds/pinkha-next-chat-preload-255b921a/evidence/chat-preload-import-r1-failure.tar.gz",
+      "bytes": 78666502,
+      "sha256": "623e359d970ac83d3bcec4c05c5405bef77a8adf1051217509241ec10993835f",
+      "manifest": "manifest.json",
+      "archive_members": 348
+    },
+    "reason": "Original sealed module compiler requirements were not fully mapped into direct driver arguments. R1 used Xcode spelling 5.0 and omitted actual observed C++ interoperability options. Raw failures, complete compiler cache and source/declaration custody retained."
+  },
+  "r2": {
+    "receipt": {
+      "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+      "all_owned_processes_closed": true,
+      "capacity_before": {
+        "at": "2026-12-06T14:07:56.269375+00:00",
+        "available_memory_estimate": 6012954214,
+        "dynamic_os_memory": 2147483648,
+        "free_disk": 20159979520,
+        "live_allocations": [
+          {
+            "disk": 3221225472,
+            "lease": {
+              "before_bytes": 22817701888,
+              "child_pid": 87852,
+              "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+              "ephemeral": false,
+              "estimate_incremental_bytes": 3221225472,
+              "job_key": "e3550f5715301b02eaed04de",
+              "package_key": "d01f5ec1f95b0485c973c839",
+              "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+              "pid": 87847,
+              "profile": "hanlin-integrated-ios27",
+              "project": "HanlinAI",
+              "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+              "started": "2026-12-06T14:01:09.770812+00:00",
+              "state": "running",
+              "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+              "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+            },
+            "memory": null,
+            "missing_memory": "UNKNOWN, not zero",
+            "path": "/Users/m1/.local/state/mac-storage/leases/e3550f5715301b02eaed04de.json"
+          }
+        ],
+        "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%",
+        "optional_unknown_memory": "Preserved as unknown; actual available memory plus all explicit positive pending estimates apply under canonical policy.",
+        "original_app_future_disk": 10737418240,
+        "os_disk": 4294967296,
+        "own_disk": 2147483648,
+        "own_memory": 2684354560,
+        "process_counts": "Diagnostic only; no numerical headcount/load/simulator gate",
+        "required_disk": 20434649088,
+        "required_memory": 4966055936,
+        "root_source_disk": 33554432,
+        "root_source_memory": 134217728
+      },
+      "cohort": "candidate",
+      "controller_exit_code": 125,
+      "controller_sha256": "2298bd1a3aa83073b78382827d1e72576fb5521340b7282b452f4a4dac0f7b01",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "error": "AssertionError('NO_DISPATCH: actual original import phase disk does not fit')",
+      "exception_owned_cleanup": [],
+      "finished_at": "2026-12-06T14:07:56.271373+00:00",
+      "free_after": 20159967232,
+      "lock_paths": [
+        "/Users/m1/.local/state/mac-storage/locks/6375cb9466c58bc56390c8c6.workspace.lock",
+        "/Users/m1/builds/pinkha-next-chat-preload-255b921a/native-import.lock",
+        "/Users/m1/.local/state/mac-storage/locks/adca0d8ad101c9620d1737ac.chat-import.lock"
+      ],
+      "original_nominal_type_binding": [
+        {
+          "blob": "1cdad58eaf2505ec9010f43d36fe26c8cb7f945c",
+          "path": "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift",
+          "scope": "Whole file exact current70368/f34: original FileData, FileUploadingSource, Sendable protocol and convenience methods. No duplicate local definitions.",
+          "sha256": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b"
+        },
+        {
+          "blob": "850cc7fc33184b4d1b663872d680c2d2957ec5de",
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Models/ChatLinkedObject.swift",
+          "scope": "Whole file exact current70368/f34; original nominal types.",
+          "sha256": "a3df22a1a678374544433bff9ca6cc620bdeba0582ddc3f449faf128f05f4146"
+        },
+        {
+          "blob": "f7d8268364d284f8c90abde1811563f33d075473",
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/MessageAttachmentDetails.swift",
+          "scope": "Whole file exact current70368/f34.",
+          "sha256": "3f4459f7d5b6ae234c1211e44a040f0e2b1ebe77e6745946f1faa0b72692ffd0"
+        },
+        {
+          "current_blob": "138789b623cd916e92f401f859958741b90313fb",
+          "original_blob": "138789b623cd916e92f401f859958741b90313fb",
+          "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Icon.swift",
+          "scope": "Whole file exact current70368/f34."
+        },
+        {
+          "consumed_model_prefix_sha256": "84679f078eb4042a142904d9c5d8f0a125de9d86cfd0b44eec83106d7abb98b9",
+          "consumed_prefix_bytes": 558,
+          "current_blob": "aafc2f1b4d7555b564de9c3f66e7d763196d9500",
+          "original_blob": "9da9888e66cec5c0344ae6a258b46d90630a05b3",
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/InputPanel/Attachments/ChatLocalBookmarkView.swift",
+          "scope": "Only original ChatLocalBookmark stored model and placeholder prefix match. Later original View .if syntax differs; View not part of this component's acceptance."
+        }
+      ],
+      "owned_process_closure": [],
+      "policy_inputs": {
+        "/Users/m1/AGENTS.md": {
+          "present": true,
+          "required": true,
+          "sha256": "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
+        },
+        "/Users/m1/builds/AGENTS.md": {
+          "errno": 2,
+          "exception": "FileNotFoundError(2, 'No such file or directory')",
+          "present": false,
+          "required": false
+        }
+      },
+      "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+      "schema": "pinkha-original-chat-sdk-import-v1",
+      "scope": "Actual original testable SDK import, exact State module emission and unchanged-fixture-body typecheck only; no runtime/App/Handler/RPC/preload-ID ownership acceptance",
+      "source_inputs_before": {
+        "AnyTypeTests/Chat/ChatAttachmentStatePreloadTests.swift": "fac59c65bf00740896f3336b60e5e66a0548a1bc32d70eb3a345b70e9a9ff3d7",
+        "Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Icon.swift": "b4f5977f56af5bd8a90137b61f93f91d33018280ab8cf2305b49d5668e15d002",
+        "Anytype/Sources/PresentationLayer/Modules/Chat/ChatAttachmentState.swift": "96ed40f45175c6d49c6446fad2d3afad15b2e4d13b1bf4701f00017bffb40e9e",
+        "Anytype/Sources/PresentationLayer/Modules/Chat/Models/ChatLinkedObject.swift": "a3df22a1a678374544433bff9ca6cc620bdeba0582ddc3f449faf128f05f4146",
+        "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/InputPanel/Attachments/ChatLocalBookmarkView.swift": "04f2f45ba38f41a5fde1aafdb6f485dee60e1cc7c94252559d3ce626ccf9b559",
+        "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/MessageAttachmentDetails.swift": "3f4459f7d5b6ae234c1211e44a040f0e2b1ebe77e6745946f1faa0b72692ffd0",
+        "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b",
+        "docs/validation/20261206-next-chat-preload-ownership/genuine-sdk-source-binding.json": "101789085657165598d27c4b9506a9442a5663f6dd1d54c7d85db5b9ecad1349",
+        "docs/validation/20261206-next-chat-preload-ownership/original-driver-flag-mapping.json": "e857bf90dfb7f265b19d72b79764845fe1e02494c89178d1fbe94b14b1cab710"
+      },
+      "source_sha": "abfd0bef31d7d85271ba3d4e8a0d12bb8a4b6111",
+      "started_at": "2026-12-06T14:07:53.635843+00:00",
+      "status": "CONTROLLER_ERROR",
+      "storage_plan": {
+        "derived": "/Users/m1/caches/managed/derived/adca0d8ad101c9620d1737ac",
+        "job_key": "adca0d8ad101c9620d1737ac",
+        "package_key": "fc4a1ad630888a32dea3987f",
+        "packages": "/Users/m1/caches/managed/packages/fc4a1ad630888a32dea3987f",
+        "profile": "OriginalChatPreloadImport-ios272-f34-Swift642",
+        "project": "Anytype / Pinkha",
+        "sources": "/Users/m1/caches/managed/sources/adca0d8ad101c9620d1737ac",
+        "workspace": "/Users/m1/builds/pinkha-next-chat-preload-255b921a/source",
+        "workspace_lock_key": "6375cb9466c58bc56390c8c6.workspace.lock"
+      },
+      "storage_plan_command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/pinkha-next-chat-preload-255b921a/source",
+        "--project",
+        "Anytype / Pinkha",
+        "--profile",
+        "OriginalChatPreloadImport-ios272-f34-Swift642",
+        "--dependency-file",
+        "/Users/m1/builds/pinkha-next-chat-preload-255b921a/source/docs/validation/20261206-next-chat-preload-ownership/genuine-sdk-source-binding.json"
+      ],
+      "swift_version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+      "tests_run": 0,
+      "toolchain": "Xcode 27.2\nBuild version 27B52",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-next-chat-preload-255b921a/source/docs/validation/20261206-next-chat-preload-ownership/run_original_sdk_import.py\", line 294, in <module>\n    capacity(\"capacity_before\")\n  File \"/Users/m1/builds/pinkha-next-chat-preload-255b921a/source/docs/validation/20261206-next-chat-preload-ownership/run_original_sdk_import.py\", line 160, in capacity\n    assert observation[\"free_disk\"] > disk_required, \"NO_DISPATCH: actual original import phase disk does not fit\"\nAssertionError: NO_DISPATCH: actual original import phase disk does not fit\n"
+    },
+    "packet": {
+      "path": "/Users/m1/builds/pinkha-next-chat-preload-255b921a/evidence/chat-preload-import-r2-no-dispatch.tar.gz",
+      "bytes": 3862,
+      "sha256": "56bb5e4a2ed7b37344526bf9e2b10a4d0246439c0ad474f965186e8226938c23",
+      "manifest": "manifest.json",
+      "manifest_sha256": "e2f7e3695b0c24651b43cd9c920091028f3bd7d196e76e9cf49be796bccda8d7",
+      "manifest_members": 2,
+      "archive_members": 3,
+      "member_type_counts": {
+        "file": 1,
+        "directory": 1,
+        "symlink": 0
+      },
+      "all_members_verified": true,
+      "finished_at": "2026-12-06T14:15:44.078912+00:00",
+      "native_replayed": false
+    }
+  },
+  "scope": "Compile-only feasibility remains incomplete. No runtime tests, Handler/full-App acceptance, RPC acknowledgement, or opaque preload-ID retirement authority are inferred. Product and all ten fixture bodies remain unchanged. The corrected controller may run only after a genuine capacity change with all original reservations preserved."
+}
