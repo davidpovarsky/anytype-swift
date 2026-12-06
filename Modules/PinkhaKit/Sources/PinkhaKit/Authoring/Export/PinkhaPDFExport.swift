@@ -388,7 +388,7 @@ public enum PinkhaPDFExport {
     }
 
     /// Keep CoreText's work limit enabled. Try the complete original paragraph
-    /// first. Only a refused, precisely admitted plain Hebrew footnote may use
+    /// first. Only a refused, precisely admitted plain Hebrew paragraph may use
     /// bounded original context; all paragraph identities and source offsets
     /// remain intact through native line and page layout.
     private final class ParagraphLayout {
@@ -435,7 +435,14 @@ public enum PinkhaPDFExport {
             }
 
             static func admits(_ text: NSAttributedString, paragraphSpacing: CGFloat) -> Bool {
-                guard paragraphSpacing == 5, text.length > limit,
+                let fontSize: CGFloat
+                let lineSpacing: CGFloat
+                switch paragraphSpacing {
+                case 5: fontSize = 9.5; lineSpacing = 1.5
+                case 8: fontSize = 12; lineSpacing = 3
+                default: return false
+                }
+                guard text.length > limit,
                       text.string.utf16.count == text.length else { return false }
                 let scalars = Array(text.string.unicodeScalars)
                 var sawLetter = false, attachedToBase = false
@@ -461,8 +468,8 @@ public enum PinkhaPDFExport {
                 let font = fontValue as! CTFont
                 let style = styleValue as! CTParagraphStyle
                 guard CTFontCopyPostScriptName(font) as String == "Helvetica",
-                      CTFontGetSize(font) == 9.5,
-                      CFEqual(font, PinkhaPDFExport.font(size: 9.5)) else { return false }
+                      CTFontGetSize(font) == fontSize,
+                      CFEqual(font, PinkhaPDFExport.font(size: fontSize)) else { return false }
                 var direction = CTWritingDirection.natural
                 var alignment = CTTextAlignment.natural
                 guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,
@@ -470,7 +477,7 @@ public enum PinkhaPDFExport {
                       CTParagraphStyleGetValueForSpecifier(style, .alignment,
                     MemoryLayout<CTTextAlignment>.size, &alignment), alignment == .right else { return false }
                 let metrics: [(CTParagraphStyleSpecifier, CGFloat)] = [
-                    (.paragraphSpacing, 5), (.lineSpacingAdjustment, 1.5),
+                    (.paragraphSpacing, paragraphSpacing), (.lineSpacingAdjustment, lineSpacing),
                     (.headIndent, 0), (.tailIndent, 0), (.firstLineHeadIndent, 0)
                 ]
                 for (key, expected) in metrics {
