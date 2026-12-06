@@ -1,0 +1,51 @@
+{
+  "allExistingAssertionsAndExpectedValuesUnchanged": true,
+  "at": "2026-12-06T19:16:42.760922+00:00",
+  "controllerSHA256": "22fb6872340c51e94d76b6308c9726292ea84341518af0245b3b32855ecd1098",
+  "correctedFixtureSHA256": "6b318e32aeb9691d6908e245a36330a16fca0901311d48ad5ef6910ac48146a7",
+  "declaration": {
+    "gitBlob": "c2a3cebe261098b479dfb3bd3b512f47bad58019",
+    "line": 93,
+    "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+    "sha256": "65d02f47a757ae8da13fa20f9d4a20a74267be412789dc428ed249489787dc7b",
+    "text": "case heading(Int)"
+  },
+  "diff": "--- 11df fixture\n+++ corrected enum case spelling\n@@ -51,7 +51,7 @@\n                 let plain = try makeFixture(earlyNote: false, longLate: true, rtl: rtl)\n                 let headingText = bodyText(\"KeepHeading\")\n                 let heading = try PinkhaAuthoringBlock(id: \"keep-heading\", text: .init(text: headingText),\n-                    style: .heading(level: 2), direction: rtl ? .rightToLeft : .leftToRight)\n+                    style: .heading(2), direction: rtl ? .rightToLeft : .leftToRight)\n                 var blocks = plain.snapshot.blocks\n                 blocks.insert(heading, at: prefixCount)\n                 var paragraphs = plain.paragraphBytes\n",
+  "executedMethods": 0,
+  "failedFixtureSHA256": "6e928a7ac74166b89713a348f5d6776ace19b3a446c6704e134760677d6cad1e",
+  "failedPacket": {
+    "actualMethods": {
+      "failed": [],
+      "passed": [],
+      "started": []
+    },
+    "allMembersIndependentlyReadBack": true,
+    "at": "2026-12-06T19:15:54.882458+00:00",
+    "binaryMembers": 0,
+    "bytes": 28724183,
+    "dependencyInputs": 417,
+    "indexedMembers": 773,
+    "manifestMember": "pinkha-pdf-note-reservation-candidate-r1-20261206/manifest.json",
+    "manifestSHA256": "93943cd121bab3a6c5cb6be182c9f138313de7cf051aa08ab2e79ac1ec37d154",
+    "nativeExit": 1,
+    "packet": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/delivery/pinkha-pdf-note-reservation-candidate-r1-20261206.tar.gz",
+    "phase": "candidate-r1",
+    "reconciliation": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/coordination/candidate-r1-native-reconciliation.json",
+    "reconciliationSHA256": "bfc5a298c00b5d387b62e665daa87cafb4a650501163aeb43d48257d57136379",
+    "regularMembers": 774,
+    "schema": "pinkha-original-note-reservation-seal-v1",
+    "sha256": "bfe84782a182c60003da3bc91409322e04b6fc76cce15c864a8c2d7cde6b4153",
+    "source": "11df03ea87340412ff4b1691bec33f2201e1ca3f",
+    "sourceInputs": 284
+  },
+  "failedPhase": "candidate-r1",
+  "failedSource": "11df03ea87340412ff4b1691bec33f2201e1ca3f",
+  "helperSHA256": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+  "lastExecutedBundle": "original baseline544 two failed methods,38 exact members; no candidate test ran",
+  "onlySourceChange": ".heading(level: 2) to .heading(2), matching original enum case",
+  "original34ReferenceInputsUnchanged": true,
+  "originalSixFixturesAnd26ControlsUnchanged": true,
+  "schema": "pinkha-original-reservation-heading-case-spelling-correction/1",
+  "wholeFixtureInverseRestoresExecutedCompileSource": true,
+  "writerSHA256": "fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79"
+}

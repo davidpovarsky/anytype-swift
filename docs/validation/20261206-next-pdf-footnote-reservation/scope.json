@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-original-pdf-footnote-reservation-source-scope/1",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "task": "1221201896290568",
+  "parentTask": "1221195729950908",
+  "sourceAllocation": "Root explicitly allocated original Writer.render/page-plan logic, NEW fixture and scoped docs after fresh Asana/HB/Git/all-host audit.",
+  "base": "3c27581eb16de9d96fae23b37cd5eafa8bb831c7",
+  "nativeBase": "f2ef89958fdc4d45bce7ddbb076b767ae057f8f4",
+  "currentRootAtPreclaim": "5a11a929ec4a5e4127b1c4e0872dd16ac315f58c",
+  "writerPreimageSHA256": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+  "helperFrozenSHA256": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+  "hypothesisStatus": "SOURCE_DERIVED_NOT_REPRODUCED",
+  "hypothesis": "Notes from the full-height initial page reserve space even when their reference disappears from the smaller body. Reclaim only space for the original prefix before excluded references; preserve legitimate anchor deferral.",
+  "oldGuards": "No BoundedParagraph/font/glyph/CMap/ActualText/helper/work-limit/old26/copy804/color69 change.",
+  "allowedPaths": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift",
+    "docs/validation/20261206-next-pdf-footnote-reservation/"
+  ],
+  "baselineMethods": [
+    "PinkhaPDFFootnoteReservationTests/testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference",
+    "PinkhaPDFFootnoteReservationTests/testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve"
+  ],
+  "controls": [
+    "Same real body/reference with short notes proves initial late-anchor inclusion.",
+    "Same complete prefix with only its own early short note proves unused prefix capacity and original geometry.",
+    "Original long note alone proves real continuation and incompatible late-anchor geometry.",
+    "Actual long-note document preserves every original source paragraph, original order, page membership and unique reciprocal endpoints."
+  ],
+  "native": "NOT_RUN",
+  "compiler": "NOT_RUN",
+  "newCacheUse": false,
+  "scopeBudget": {
+    "diskBytes": 67108864,
+    "memoryBytes": 134217728
+  },
+  "priorRootVerification": {
+    "path": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/root-complete-verification-r1.json",
+    "sha256": "d94ac84e942143a8427c57889646535f1c6d5b18bb980d71a3a952df48dcca35",
+    "nativeReplay": false,
+    "live38Preserved": true
+  },
+  "audits": [
+    {
+      "host": "Mac1",
+      "path": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/next-reservation-preclaim/ownership-mac1-r1.json",
+      "sha256": "f56f302455684f0f091aab302467f90753af2865e5414cac1e337a537259a04a",
+      "observed": 260,
+      "relevant": 59
+    },
+    {
+      "host": "Mac2",
+      "path": "/Users/m1/builds/pinkha-next-pdf-reservation-preclaim-255b921a/ownership-mac2-r1.json",
+      "sha256": "c7e0518a4d1a845f701ff81a8b7026eec1ae032dd83acda5032ee44b18e9a051",
+      "observed": 265,
+      "relevant": 34
+    },
+    {
+      "host": "GCP",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-footnote-reservation-preclaim/ownership-gcp-r1.json",
+      "sha256": "e58df6113051c21bc6747c5380d7ff85541d28b5d2d9ecc49b5e569a0354f062",
+      "observed": 488,
+      "relevant": 4
+    }
+  ],
+  "heartbeat": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-footnote-reservation-preclaim/heartbeat-r1.json",
+    "sha256": "cfa094723d598d4bfe58dad8a1a2e4c6073d584816b67ee53eab13f600a5bd01",
+    "staleIsNotRelease": true
+  },
+  "ownershipLimits": "All previous missing/bare/permission/depth/truncated discovery remains UNKNOWN. Historical Mac2 9f1834 and GCP550c/508f dirty originals are retained. No tree, lock, lease or device was modified.",
+  "peerStatements": "Engine and Research explicitly have no writes in Export/PDF/footnotes; both retain their own unrelated source scopes.",
+  "peerSourceAssessment": "Research independently reviewed exact e09/f2ef and found reachable ordinary-paragraph overreservation, with legitimate anchor deferral distinguished. No measured native result."
+}

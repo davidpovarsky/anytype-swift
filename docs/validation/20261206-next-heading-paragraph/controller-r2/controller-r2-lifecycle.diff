@@ -1,0 +1,275 @@
+--- run-heading-paragraph10-mac1-r1.py
++++ run-heading-paragraph10-mac1-r2-lifecycle.py
+@@ -2,7 +2,7 @@
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/heading-paragraph")
+ nativeRoot=root.parent/"heading-paragraph-native"
+-evidence=nativeRoot/"mac1-heading-paragraph-r1-warm"
++evidence=nativeRoot/"mac1-heading-paragraph-r2-lifecycle-reviewed"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ cache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -20,7 +20,7 @@
+ def exception_hook(kind,value,tb):
+  current=globals().get("receipt",{"source":source})
+  current["controllerError"]={"type":kind.__name__,"message":str(value),"traceback":"".join(traceback.format_exception(kind,value,tb))}
+- current["nativeDispatched"]="nativeProcess" in globals()
++ current["nativeDispatched"]=bool(current.get("nativeDispatched")) or any(label=="Original full PinkhaKit Core10" for label,child in globals().get("ownedChildren",[]))
+  current["controllerErrorAt"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  (evidence/"controller-error.json").write_text(json.dumps(current,indent=2,sort_keys=True))
+  sys.__excepthook__(kind,value,tb)
+@@ -162,7 +162,7 @@
+ assert len(expectedDependency)==417
+ (evidence/"prior-fc4-dependency-manifest.json").write_bytes(priorDependencyBytes)
+ cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaHeadingParagraphInsertionTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-paragraph-r1-warm",
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-paragraph-r2-lifecycle-reviewed",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"EXISTING_ORIGINAL_FC4_WARM_CACHE","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+@@ -170,8 +170,8 @@
+  "sdk":run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"]),
+   "cacheReuse":"Own original research warm cache. Previous2d6 comparison11 receipt48693519, packet a0fb39d2, root verification726adf29 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Original d959 failure remains sealed as fc689; its superseded live88 are not a current cache witness. No borrowed cache.",
+   "dispatchNote":"Parent-allocated original Sidebar heading-to-paragraph consumer. Exact selected native path/payload/configuration and publication generation; one-use request retirement and no invented generated ID. Genuine full original PinkhaKit Core10, three App files syntax parse ONLY. Actual original Context permission/capture/Task tracking/ACK/Undo/mounted UI/device remain NOT_RUN.",
+-  "priorAttempt":"First HeadingParagraph native attempt; no earlier execution is inferred. Prior document-comparison R1 compile failure and actual R2 eleven passes remain separate and immutable."}
+-plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-heading-paragraph10-warm-Mac1-R1"],30))
++  "priorAttempt":"This R2 corrects the unexecuted R1 controller only: four exact old pointers, masked child registration and permanent owned-identity retirement. No HeadingParagraph method or grammar child has run before this allocated phase. Prior document-comparison R1 compile failure and actual R2 eleven passes remain separate and immutable."}
++plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-heading-paragraph10-warm-Mac1-R2"],30))
+ assert plan["workspace"]==str(root)
+ storageState=pathlib.Path("/Users/m1/.local/state/mac-storage")
+ workspaceLease=(storageState/"locks"/plan["workspace_lock_key"]).open("a+")
+@@ -184,41 +184,92 @@
+ assert not storageLeasePath.exists()
+ storageLease=None
+ ownedChildren=[]
++retiredChildren={}
+ def save_storage_lease():
+  if storageLease is None:return
+  temp=storageLeasePath.with_suffix(".tmp")
+  temp.write_text(json.dumps(storageLease,indent=2,sort_keys=True))
+  os.replace(temp,storageLeasePath)
++def observe_owned_closure(child):
++ group=direct_pids(2,child.pid,allow_empty=True)
++ checks=[]
++ for kind in ["pid","processGroup"]:
++  try:
++   (os.kill(child.pid,0) if kind=="pid" else os.killpg(child.pid,0))
++   checks.append({"kind":kind,"closed":False,"result":"present; no identity/reusedPID action inferred"})
++  except ProcessLookupError:checks.append({"kind":kind,"closed":True,"result":"ESRCH"})
++  except Exception as error:checks.append({"kind":kind,"closed":False,"error":repr(error)})
++ code=child.poll()
++ return {"pid":child.pid,"waitedCode":code,"group":group,"checks":checks,
++  "verified":code is not None and not group["pids"] and all(x["closed"] for x in checks)}
++def record_owned_closure(child):
++ try:observation=observe_owned_closure(child)
++ except Exception as error:observation={"pid":child.pid,"verified":False,"observationError":repr(error)}
++ if id(child) not in retiredChildren and observation["verified"]:
++  retiredChildren[id(child)]={**observation,"identityRetiredAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"futureSignalAuthority":False}
++ if id(child) in retiredChildren:
++  return {**retiredChildren[id(child)],"currentNumericObservation":observation,"reacquiresSignalAuthority":False}
++ return observation
+ def close_storage_lease():
+  if storageLease is None:return
+  closure={"at":datetime.datetime.now(datetime.timezone.utc).isoformat()}
++ previous_mask=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM})
+  try:
+   children=[]
+   for label,child in ownedChildren:
+-   ownGroup=direct_pids(2,child.pid,allow_empty=True)
+-   checks=[]
+-   for kind in ["pid","processGroup"]:
+-    try:
+-     (os.kill(child.pid,0) if kind=="pid" else os.killpg(child.pid,0))
+-     checks.append({"kind":kind,"closed":False,"result":"present; no identity/reusedPID action inferred"})
+-    except ProcessLookupError:checks.append({"kind":kind,"closed":True,"result":"ESRCH"})
+-    except Exception as error:checks.append({"kind":kind,"closed":False,"error":repr(error)})
+-   children.append({"label":label,"pid":child.pid,"waitedCode":child.poll(),"group":ownGroup,"checks":checks,
+-    "verified":child.poll() is not None and not ownGroup["pids"] and all(x["closed"] for x in checks)})
++   cleanup=None
++   if id(child) not in retiredChildren and child.poll() is None:
++    try:cleanup={"waitedCode":terminate_own(child)}
++    except Exception as error:cleanup={"error":repr(error)}
++   children.append({"label":label,**record_owned_closure(child),"cleanup":cleanup})
+   closure.update(children=children,verified=all(x["verified"] for x in children),
+-   reason="Every actual native/grammar child waited, exact PID and process group absent; empty owned child list means no compiler dispatched.")
++   reason="Every actual native/grammar Popen is waited and first verified PID/group closure is retained. Later numeric observations never reacquire signal authority. Empty owned list means no compiler dispatched.")
+  except Exception as error:closure.update(verified=False,error=repr(error))
+- receipt["managedLeaseClosure"]=closure
+- if closure["verified"]:
+-  storageLease.update(state="finished",closure_state="verified",finished=closure["at"],
+-   exit_code=receipt.get("exitCode",125),after_bytes=shutil.disk_usage(root).free)
+- else:
+-  storageLease.update(state="running",closure_state="pending",closure_error=closure,
+-   controller_exit=receipt.get("exitCode",125))
+- save_storage_lease()
+- (evidence/"managed-lease-closure.json").write_text(json.dumps(closure,indent=2,sort_keys=True))
+- (evidence/"receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True))
+-
++ closure["at"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
++ try:
++  receipt["managedLeaseClosure"]=closure
++  if closure["verified"]:
++   storageLease.update(state="finished",closure_state="verified",finished=closure["at"],
++    exit_code=receipt.get("exitCode",125),after_bytes=shutil.disk_usage(root).free)
++  else:
++   storageLease.update(state="running",closure_state="pending",closure_error=closure,
++    controller_exit=receipt.get("exitCode",125))
++  save_storage_lease()
++  (evidence/"managed-lease-closure.json").write_text(json.dumps(closure,indent=2,sort_keys=True))
++  (evidence/"receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True))
++ finally:
++  signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
++def launch_owned(command,label,out,environment=None):
++ previous_mask=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM})
++ child=None
++ try:
++  envelope=("import json,os,signal,sys; "
++   "signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1]))); "
++   "argv=json.loads(sys.argv[2]); os.execvpe(argv[0],argv,os.environ)")
++  launch=[sys.executable,"-c",envelope,json.dumps(sorted(int(x) for x in previous_mask)),json.dumps(command)]
++  child=subprocess.Popen(launch,stdout=out,stderr=subprocess.STDOUT,start_new_session=True,cwd=root,env=environment)
++  ownedChildren.append((label,child))
++  entry={"label":label,"pid":child.pid,"pgid":child.pid,"originalCommand":command,"samePIDExecEnvelope":True,
++   "registeredBeforeSignalUnmask":True,"at":datetime.datetime.now(datetime.timezone.utc).isoformat()}
++  storageLease.setdefault("owned_children",[]).append(entry)
++  storageLease["child_pid"]=child.pid
++  if label=="Original full PinkhaKit Core10":
++   receipt["nativeDispatched"]=True;receipt["pid"]=child.pid
++  receipt.setdefault("ownedLaunches",[]).append(entry)
++  save_storage_lease()
++  (evidence/"receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True))
++  return child
++ except BaseException:
++  if child is not None:
++   if not any(retained is child for _,retained in ownedChildren):ownedChildren.append((label,child))
++   terminate_own(child)
++  raise
++ finally:
++  signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
++def interrupt_owned(signum,frame):
++ raise InterruptedError("Owned HeadingParagraph phase interrupted by signal "+str(signum))
++for caughtSignal in [signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM]:
++ signal.signal(caughtSignal,interrupt_owned)
+ atexit.register(close_storage_lease)
+ 
+ receipt["sourceReviews"]=[{"reviewer":"/root/engine_editor","reviewedSource":"21a64d2fda154fbb2022703c5d69da776f771ee9","result":"CORE_TEN_FIXTURES_CLEAR","binding":"Original HeadingMoveIntent.Node e7115f22 independently read; Core14c4d3/test439287 remain exact.","text":"Full selected path binds exact UTF8 IDs, ordered children, native Data and all optional configuration fields. Missing links, cycles and ambiguous keys are rejected. Retained request retires before refusal and never rearms. Ten tests cover all heading levels and 4096 original-shaped path; no native insertion/ACK claim."},{"reviewer":"/root","reviewedSource":"21a64d2fda154fbb2022703c5d69da776f771ee9","result":"APP_SOURCE_CLEAR","text":"Explicit event retains original Context/handler identity; full current path/wire/configuration/generation and one-use synchronous capture precede original tracked Task/ACK. Stale feedback epochs and lifecycle cancellation preserved. No generated block/focus promise; App typecheck/mounted/provider/Undo remain NOT_RUN."}]
+@@ -321,9 +372,9 @@
+ def peer_matches(agent):
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+- {"owner":"Root resumed private cold5GiB/512MiB plus integration/source256MiB/256MiB","disk":5*1024**3+256*1024**2,"memory":768*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+- {"owner":"Engine VideoPreviewStorage/PendingShare source only; no Mac1 native allocated","disk":64*1024**2,"memory":128*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+- {"owner":"PDF one footnote-reservation candidate9 native allocated/pending, own warm cache","disk":1024**3,"memory":3*1024**3//2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
++ {"owner":"Root cold phase actually closed19:13; source/intake256MiB/256MiB only","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
++ {"owner":"Engine prospective original Video baseline10, conservatively retained before allocation","disk":2*1024**3,"memory":3*1024**3//2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++ {"owner":"PDF corrected reservation9 R2 allocated/pending, own warm cache","disk":1024**3,"memory":3*1024**3//2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
+ ]
+ pendingDisk=0;pendingMemory=0
+ for item in announced:
+@@ -369,11 +420,18 @@
+ storageLease={**plan,"derived":str(cache),"sources":str(dep),"packages":str(downloads),"state":"running","pid":os.getpid(),"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"estimate_incremental_bytes":512*1024**2,"estimate_incremental_memory_bytes":3*1024**3//2,"estimate_incremental_processes":85,"before_bytes":receipt["freeBefore"],"ephemeral":False,"execution":"actual full original PinkhaKit SwiftPM test using unchanged original fc4 warm dependency; no miniature graph","agent_id":"agent-30674a23edc04dc3b3771c6d255c64dd","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","run":"chat-b7578f4c020e43849da5337f9fd906ab"}
+ save_storage_lease()
+ def terminate_own(process):
+- if process.poll() is not None:return process.returncode
+- os.killpg(process.pid,signal.SIGTERM)
+- try:return process.wait(timeout=10)
+- except subprocess.TimeoutExpired:
+-  os.killpg(process.pid,signal.SIGKILL);return process.wait(timeout=10)
++ if id(process) in retiredChildren:return process.returncode
++ if process.poll() is None:
++  try:os.killpg(process.pid,signal.SIGTERM)
++  except ProcessLookupError:pass
++  try:process.wait(timeout=10)
++  except subprocess.TimeoutExpired:
++   if process.poll() is None:
++    try:os.killpg(process.pid,signal.SIGKILL)
++    except ProcessLookupError:pass
++   process.wait(timeout=10)
++ record_owned_closure(process)
++ return process.returncode
+ assert before==manifest() and configBefore==configs(),"source, Package.resolved or mirrors changed before test"
+ assert output(["git","-C",str(dep),"rev-parse","HEAD"]).strip()==expectedKit
+ assert output(["git","-C",str(dep),"status","--porcelain"])==""
+@@ -390,17 +448,16 @@
+  grammarCommand=["/usr/bin/xcrun","swiftc","-frontend","-parse",str(app)]
+  grammarLog=evidence/(app.stem+"-grammar.log")
+  with grammarLog.open("w") as out:
+-  grammarProcess=subprocess.Popen(grammarCommand,stdout=out,stderr=subprocess.STDOUT,start_new_session=True,cwd=root)
+-  ownedChildren.append(("App syntax parse: "+app.name,grammarProcess))
+-  try:grammarCode=grammarProcess.wait(timeout=30)
+-  except subprocess.TimeoutExpired:grammarCode=terminate_own(grammarProcess)
+- grammarGroup=direct_pids(2,grammarProcess.pid,allow_empty=True)
+- grammarChecks=[]
+- for kind in ["pid","processGroup"]:
++  grammarProcess=launch_owned(grammarCommand,"App syntax parse: "+app.name,out)
+   try:
+-   (os.kill(grammarProcess.pid,0) if kind=="pid" else os.killpg(grammarProcess.pid,0))
+-   grammarChecks.append({"kind":kind,"closed":False,"result":"present"})
+-  except ProcessLookupError:grammarChecks.append({"kind":kind,"closed":True,"result":"ESRCH"})
++   try:grammarCode=grammarProcess.wait(timeout=30)
++   except subprocess.TimeoutExpired:grammarCode=terminate_own(grammarProcess)
++  except BaseException:
++   terminate_own(grammarProcess)
++   raise
++  finally:grammarClosure=record_owned_closure(grammarProcess)
++ grammarGroup=grammarClosure.get("group",{"pids":["unverified"]})
++ grammarChecks=grammarClosure.get("checks",[{"closed":False,"result":"closure unverified"}])
+  grammarResult={"path":str(app.relative_to(root)),"sha256":hashlib.sha256(app.read_bytes()).hexdigest(),
+   "command":grammarCommand,"pid":grammarProcess.pid,"exitCode":grammarCode,"group":grammarGroup,"checks":grammarChecks,
+   "closureVerified":not grammarGroup["pids"] and all(x["closed"] for x in grammarChecks),
+@@ -412,25 +469,27 @@
+ receipt["appGrammarNote"]="Three exact original-type App files syntax parse only: native paragraph adapter, existing Sidebar consumer, and six App fixtures. No App typecheck, mounted original Context permissions/capture/ACK/Undo/window/device acceptance. Core10 executes full original PinkhaKit separately."
+ nativeEnvironment=dict(os.environ)
+ with (evidence/"swift-test.log").open("w") as log:
+- nativeProcess=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,cwd=root,env=nativeEnvironment)
+- ownedChildren.append(("Original full PinkhaKit Core10",nativeProcess))
+- receipt["pid"]=nativeProcess.pid
+- receipt["nativeDispatched"]=True
+- storageLease["child_pid"]=nativeProcess.pid
+- save_storage_lease()
++ nativeProcess=launch_owned(cmd,"Original full PinkhaKit Core10",log,nativeEnvironment)
+  save_progress("swift-test-dispatched",{"pid":nativeProcess.pid,"command":cmd})
+  (evidence/"pid.json").write_text(json.dumps({"pid":nativeProcess.pid,"source":source}))
+- try:receipt["exitCode"]=nativeProcess.wait(timeout=420)
+- except subprocess.TimeoutExpired:
+-  receipt["timeout"]=True;receipt["exitCode"]=terminate_own(nativeProcess)
++ try:
++  try:receipt["exitCode"]=nativeProcess.wait(timeout=420)
++  except subprocess.TimeoutExpired:
++   receipt["timeout"]=True;receipt["exitCode"]=terminate_own(nativeProcess)
++ except BaseException:
++  terminate_own(nativeProcess)
++  raise
++ finally:
++  receipt["nativeImmediateClosure"]=record_owned_closure(nativeProcess)
+ save_progress("swift-test-terminal",{"exitCode":receipt["exitCode"],"timeout":receipt.get("timeout",False)})
+ receipt["oldSourcePointersAfter"]={}
+-for path,value in preparation["originalMetadata"].items():
+- if "/heading-move/" not in path:continue
+- p=pathlib.Path(path)
++assert len(oldPointerPaths)==4 and set(preparation["originalMetadata"])=={str(p) for p in oldPointerPaths}
++for p in oldPointerPaths:
++ path=str(p);value=preparation["originalMetadata"][path]
+  afterPointer={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size} if p.exists() else None
+  receipt["oldSourcePointersAfter"][path]=afterPointer
+  assert afterPointer==value,{"oldSourcePointerChanged":path,"before":value,"after":afterPointer}
++assert len(receipt["oldSourcePointersAfter"])==4 and set(receipt["oldSourcePointersAfter"])=={str(p) for p in oldPointerPaths}
+ receipt["oldSourcePointersUnchanged"]=True
+ assert ownedPin.read_bytes()==ownedPinBefore,"own retention pin changed"
+ receipt["ownedRetentionPinUnchanged"]=True
+@@ -486,10 +545,12 @@
+ 
+ try:
+  receipt["nativeAfter"]=native_state()
+- receipt["ownProcessGroupAfter"]=direct_pids(2,nativeProcess.pid,allow_empty=True)
++ nativeClosure=record_owned_closure(nativeProcess)
++ receipt["nativeOwnedClosure"]=nativeClosure
++ receipt["ownProcessGroupAfter"]=nativeClosure.get("group",{"pids":["unverified"]})
+  receipt["ownNativeAfter"]=receipt["ownProcessGroupAfter"]["pids"]
+- receipt["nativeProcessClosureVerified"]=not receipt["ownNativeAfter"] and nativeProcess.poll() is not None
+- receipt["processClosureScope"]="Actual launched SwiftPM child exited and its own process group is empty; no claim about absence of foreign native jobs."
++ receipt["nativeProcessClosureVerified"]=nativeClosure["verified"] and not receipt["ownNativeAfter"] and nativeProcess.poll() is not None
++ receipt["processClosureScope"]="Actual launched SwiftPM Popen waited and its first verified original PID/group closure is retained; subsequent numeric observations cannot regain signal authority. No claim about foreign native jobs."
+ except Exception as error:
+  receipt["nativeProcessClosureVerified"]=False
+  receipt["postflightError"]=repr(error)
