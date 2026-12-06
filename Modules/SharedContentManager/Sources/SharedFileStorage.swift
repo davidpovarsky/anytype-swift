@@ -72,14 +72,15 @@ final class SharedFileStorage: SharedFileStorageProtocol {
     func saveImageToGroup(image: UIImage, name: String) throws -> URL {
         try Task.checkCancellation()
         try validateFileName(name)
-        // Retain the existing UIImage encoding policy. File-backed images above
-        // are copied as their exact bytes, without passing through this encoder.
-        guard let data = image.jpegData(compressionQuality: 0.5) else {
+        // UIImage has no original encoded byte stream to copy. PNG preserves
+        // alpha without introducing JPEG compression. File-backed images above
+        // continue through the separate exact-byte copy path.
+        guard let data = image.pngData() else {
             throw SharedContentManagerError.common
         }
         let folder = try reserveDirectory()
         do {
-            let target = folder.appendingPathComponent("\(name).jpg", isDirectory: false)
+            let target = folder.appendingPathComponent("\(name).png", isDirectory: false)
             try data.write(to: target, options: .atomic)
             try Task.checkCancellation()
             return target
