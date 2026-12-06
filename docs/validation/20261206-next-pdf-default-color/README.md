@@ -18,10 +18,22 @@ Apple's primary CGColor API documentation identifies `init(gray:alpha:)` as Gene
 
 ## Acceptance boundary
 
-Status: **NOT_RUN / UNQUALIFIED**.
+Status at the original source checkpoint: **NOT_RUN / UNQUALIFIED**. The actual run below is now **REJECTED_NO_PRODUCT_INTAKE**.
 
 The original three-method fixture remains SHA256 `0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb`. The original cross-format fixture remains `e9afb27ea0d2bf76f8054cb7780cce0a86d31b31a02832948fa6abe37bacdad4`. Every numeric/color/copy/completeness/footnote assertion stays active. The original native adapter and exact app ZIP pin are used with the full original PinkhaKit dependency. The inherited runner is byte-exact SHA256 `6cee58cdb194f1b10549d55ad277ffa9dc15126e6654422612037da172f1e388`.
 
 No total number of evaluated assertions is inferred from the failure count. The new gate reports four method outcomes and actual XCTest failures separately.
 
 A fresh external admission controller must bind live ownership, actual memory/process/disk budgets, exact source and private cache before the one four-method native run. No App capture, device, Microsoft Word, long-paragraph work-limit or full PDF-copy gate is claimed. No prior order/ActualText experiment is replayed.
+
+## Actual R1: rejected
+
+The frozen source `3a1c4597d47e7afd0075b583f34b8e093bceb1b2` ran the original four methods on the actual Mac1 Xcode 27.0 toolchain. Native execution ended at **2026-12-06 08:03:47 UTC**: **2 methods passed, 2 failed, with 69 failed assertions and zero unexpected failures**. The cross-format method accounts for 63 failures; the original three-method PDF suite accounts for six. No total evaluated-assertion count is inferred.
+
+All 272 preflight inputs remained unchanged. The one additional postflight input is the genuinely resolved component `Package.resolved`. The original Kit `fc4b0aca`, ZIPFoundation `02b6abe5`, native adapter and both fixture files remain exact and clean. The actual native PID and process group closed with ESRCH and the owned lease is finished.
+
+The native PDF content stream confirms the candidate changed the black note label/default operators from gray `Cs1` to zero RGB `Cs2`. Nevertheless, the actual per-unit PDFKit RGBA JSON and extracted text JSON are byte-identical to historical R1. The candidate is **REJECTED_NO_PRODUCT_INTAKE**; it must not be integrated or described as a color repair. Original RGB-to-RGB attribution failures remain unresolved.
+
+The immutable packet is `5fd3d1501113a227e8ab5aa089bc3e0217e2db675524142a6dc975d91344680e` (25,062,125 bytes), with 924 regular members, 832 verified source/dependency bindings, 766 CAS objects and all 48 actual native product files (31,162,601 bytes). Every member was independently read back after sealing. The packet also preserves the actual historical R1 log/artifacts and the closed R1–R7 packet identity. See `actual-rejected-r1.json` for exact hashes and scope.
+
+The source-publication case-alias failure occurred after the original source push and before native execution. Its corrected canonical docs publication and the original failure are preserved. No test, source assertion, numeric threshold, drawing order or whole-document requirement was changed to obtain this result. There is no additional native run for this docs-only handoff.
