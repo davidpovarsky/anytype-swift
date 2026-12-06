@@ -101,6 +101,7 @@ final class NSItemProviderCallbackDrainTests: XCTestCase {
         let cancellationFinished = await Self.wait([returned])
         XCTAssertEqual(cancellationFinished, .completed)
         if cancellationFinished == .completed { await cancelling.value }
+        if active.observation.settlements == 1 { await active.task.drainAndRelease() }
         XCTAssertTrue(request.progress.isCancelled)
         guard await Self.drain([request], active: [active], fixture: fixture) else { return }
         Self.assertCompleteNativeDrain(request)
@@ -134,6 +135,7 @@ final class NSItemProviderCallbackDrainTests: XCTestCase {
         let cancellationFinished = await Self.wait([returned])
         XCTAssertEqual(cancellationFinished, .completed)
         if cancellationFinished == .completed { await cancelling.value }
+        if active.observation.settlements == 1 { await active.task.drainAndRelease() }
         XCTAssertTrue(request.progress.isCancelled)
         guard await Self.drain([request], active: [active], fixture: fixture) else { return }
         Self.assertCompleteNativeDrain(request)
@@ -153,6 +155,7 @@ final class NSItemProviderCallbackDrainTests: XCTestCase {
         await Self.expectCompletion([active.observation.finished], timeout: 1)
         request.delivery.release(url: fixture.source)
         await Self.expectCompletion([request.probe.progressInstalled])
+        if active.observation.settlements == 1 { await active.task.drainAndRelease() }
         XCTAssertTrue(request.progress.isCancelled)
         guard await Self.drain([request], active: [active], fixture: fixture) else { return }
         Self.assertCompleteNativeDrain(request)

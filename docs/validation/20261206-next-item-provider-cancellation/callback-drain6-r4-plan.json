@@ -5,9 +5,9 @@
   "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
   "run_id": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
   "task": "1221198142985321",
-  "parent": "e326a39fed31ce8e11570ddaf8611496a03b0c73",
+  "parent": "5e493acc6511b56147854228fe3fd360d64f6809",
   "source_path": "AnyTypeTests/Services/NSItemProviderCallbackDrainTests.swift",
-  "source_sha256": "1f9015d074a3f538ca4ae69bcfd3ce1e359f98d592d11c729a4a6e1e6cdddcd3",
+  "source_sha256": "da88330299220f13552d5ec8dbb6816b4edad6715dced81507ec6a44f800cac0",
   "native_status": "NOT_RUN",
   "method_count": 6,
   "retained_r3_packet": {
@@ -103,5 +103,6 @@
     "app_and_device": "NOT_RUN",
     "previous16": "Not rerun: exact original sources and native packets retained",
     "admission": "Fresh actual Mac leases/disk/memory/numeric processes, original cache locks and complete R3 custody required; no CI/platform substitution"
-  }
+  },
+  "registration_fence": "When the original Task outcome exists, await/release that exact Task before asserting returned Progress cancellation, so the registration-return/product-install interval cannot race the assertion."
 }
