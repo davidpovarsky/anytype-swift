@@ -1,0 +1,243 @@
+{
+  "App_paste_upload_engine_ACK_document_picker_iPhone_iPad": "NOT_RUN",
+  "actual_passed_methods": 9,
+  "actual_test_cases": [
+    {
+      "durationInSeconds": 0.023319005966186523,
+      "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.009591937065124512,
+      "name": "testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.005057930946350098,
+      "name": "testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.0061119794845581055,
+      "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.003587007522583008,
+      "name": "testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.004904985427856445,
+      "name": "testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.004806041717529297,
+      "name": "testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.008816957473754883,
+      "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "result": "Passed"
+    },
+    {
+      "durationInSeconds": 0.00541996955871582,
+      "name": "testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+      "result": "Passed"
+    }
+  ],
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "asana": "1221198089514746",
+  "at": "2026-12-06T05:57:12.863621+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "external_dependencies": [],
+  "input_count": 3,
+  "native_replay_for_documentation": false,
+  "new9_fixture_sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+  "original3_fixture_sha256": "2d3c5415437bc7c10e67d2966a72270f0403c3df5153e62d608e8de512af3a31",
+  "original_Foundation_header": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSItemProvider.h",
+    "sha256": "90ff2d9b3eda300aafbe6faf1647380d9a78775221cb1263323eb923feafd339"
+  },
+  "phase_results": {
+    "baseline3-native-r1": {
+      "finished": "2026-12-06T05:42:20.048153+00:00",
+      "head": "8445510ce94327506d58780228cb06d6aae1641a",
+      "native_exit": 65,
+      "native_pid": 79143,
+      "packet": {
+        "actual_cases": [
+          {
+            "durationInSeconds": 0.47749507427215576,
+            "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+            "result": "Failed"
+          },
+          {
+            "durationInSeconds": 0.007429003715515137,
+            "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+            "result": "Failed"
+          },
+          {
+            "durationInSeconds": 0.008693933486938477,
+            "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+            "result": "Failed"
+          }
+        ],
+        "all_members_verified": true,
+        "at": "2026-12-06T05:44:15.201185+00:00",
+        "bytes": 109087144,
+        "cache_reuse_allowed_only_after_this_seal": true,
+        "failed": 3,
+        "head": "8445510ce94327506d58780228cb06d6aae1641a",
+        "internal_manifest": "manifest.json",
+        "members": 1634,
+        "native_exit": 65,
+        "passed": 0,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-baseline3-r1-catalyst.tar.gz",
+        "sha256": "ada03eb711521b08433de335ac6b16b40b43c7156b4296a5f445f37f957deb38",
+        "skipped": 0,
+        "source_bindings": 2,
+        "source_inputs": 3,
+        "status": "NATIVE_ORIGINAL_BASELINE_FAILURE_RETAINED",
+        "tests_executed": 3
+      },
+      "started": "2026-12-06T05:42:01.197528+00:00",
+      "summary": {
+        "failedTests": 3,
+        "passedTests": 0,
+        "result": "Failed",
+        "skippedTests": 0,
+        "totalTestCount": 3
+      }
+    },
+    "candidate9-native-r2": {
+      "finished": "2026-12-06T05:51:00.420945+00:00",
+      "head": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b",
+      "native_exit": 0,
+      "native_pid": 81670,
+      "packet": {
+        "actual_cases": [
+          {
+            "durationInSeconds": 0.023319005966186523,
+            "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.009591937065124512,
+            "name": "testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testFailedCopyRemovesOnlyItsNewDirectoryAndRetainsEarlierFiles()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.005057930946350098,
+            "name": "testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testFileAtRequestedDirectoryIsPreservedOnActualIOFailure()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.0061119794845581055,
+            "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.003587007522583008,
+            "name": "testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testProviderReportedErrorPreservesNativeErrorAndExistingFiles()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.004904985427856445,
+            "name": "testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testReadOnlyDirectoryFailureRetainsEarlierImportsAndSource()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.004806041717529297,
+            "name": "testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testRegisteredSourceAlreadyInsideCacheKeepsItsBytesAndIdentity()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.008816957473754883,
+            "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+            "result": "Passed"
+          },
+          {
+            "durationInSeconds": 0.00541996955871582,
+            "name": "testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+            "nodeIdentifier": "NSItemProviderFilePreservationTests/testUnicodeBasenameAndBinaryBytesSurviveProviderTemporaryLifetime()",
+            "result": "Passed"
+          }
+        ],
+        "all_members_verified": true,
+        "at": "2026-12-06T05:52:42.311423+00:00",
+        "bytes": 354413,
+        "cache_reuse_allowed_only_after_this_seal": true,
+        "failed": 0,
+        "head": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b",
+        "internal_manifest": "manifest.json",
+        "members": 87,
+        "native_exit": 0,
+        "passed": 9,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-candidate9-r2-catalyst.tar.gz",
+        "sha256": "1b582e96fea732c2bb102b8adcd2628cd4cf4b0cdacf11834b56e4c295da51ab",
+        "skipped": 0,
+        "source_bindings": 2,
+        "source_inputs": 3,
+        "status": "NATIVE_ORIGINAL_COMPONENT_PASS",
+        "tests_executed": 9
+      },
+      "started": "2026-12-06T05:50:56.405748+00:00",
+      "summary": {
+        "failedTests": 0,
+        "passedTests": 9,
+        "result": "Passed",
+        "skippedTests": 0,
+        "totalTestCount": 9
+      }
+    }
+  },
+  "product_source_head": "e7c52eaa1e9acc92b2ed4a68418a04f4e501619b",
+  "provider_cancellation_and_Progress": "Original behavior unchanged; not qualified by these preservation cases",
+  "removing_only_added6_and_Darwin_import_recovers_original3": true,
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "schema": "pinkha-original-item-provider-file-qualified-component-v1",
+  "source_bindings": {
+    "docs/validation/20261206-next-item-provider-file-preservation/component/Sources/NSItemProvider+Async.swift": {
+      "sha256": "ef3c4d2ed16536c716869b365a7f588204da62d0f541acf05655cabf72f1aece",
+      "symlink": "../../../../../Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift",
+      "target": "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift"
+    },
+    "docs/validation/20261206-next-item-provider-file-preservation/component/Tests/NSItemProviderFilePreservationTests.swift": {
+      "sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+      "symlink": "../../../../../AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift",
+      "target": "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift"
+    }
+  },
+  "source_inputs": {
+    "AnyTypeTests/Services/NSItemProviderFilePreservationTests.swift": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+    "Anytype/Sources/ServiceLayer/Block/File/Models/NSItemProvider+Async.swift": "ef3c4d2ed16536c716869b365a7f588204da62d0f541acf05655cabf72f1aece",
+    "docs/validation/20261206-next-item-provider-file-preservation/component/Package.swift": "7ffb10590e3405eda1052279e666d66a5fd95d59d8936d54cdc0ac174c7b5bf8"
+  },
+  "uncompiled_callers": {
+    "Anytype/Sources/ServiceLayer/Block/File/FileActionsService.swift": "40a3a56636379471e049789a961c1edbadab41d82c00e44f83d439c4f54eb343",
+    "Anytype/Sources/ServiceLayer/Block/Pastboard/Operations/PasteboardTask.swift": "7a4382e61fa96c5beb5f2fec62e0a73fe2606a2941717503d2a222ad4f5a6bc3"
+  }
+}

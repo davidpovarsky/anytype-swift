@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-06T05:44:15.201185+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-files-preservation-evidence/original-provider-baseline3-r1-catalyst.tar.gz",
+  "bytes": 109087144,
+  "sha256": "ada03eb711521b08433de335ac6b16b40b43c7156b4296a5f445f37f957deb38",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 1634,
+  "head": "8445510ce94327506d58780228cb06d6aae1641a",
+  "status": "NATIVE_ORIGINAL_BASELINE_FAILURE_RETAINED",
+  "native_exit": 65,
+  "tests_executed": 3,
+  "passed": 0,
+  "failed": 3,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "name": "testConcurrentSameNameProvidersKeepEveryDistinctPayload()",
+      "result": "Failed",
+      "durationInSeconds": 0.47749507427215576
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "name": "testPreexistingSameNameFileIsNotReplacedByProvider()",
+      "result": "Failed",
+      "durationInSeconds": 0.007429003715515137
+    },
+    {
+      "nodeIdentifier": "NSItemProviderFilePreservationTests/testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "name": "testSequentialSameNameProvidersRetainBothOriginalFiles()",
+      "result": "Failed",
+      "durationInSeconds": 0.008693933486938477
+    }
+  ],
+  "source_inputs": 3,
+  "source_bindings": 2,
+  "cache_reuse_allowed_only_after_this_seal": true
+}
