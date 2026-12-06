@@ -467,9 +467,22 @@ public enum PinkhaPDFExport {
                       CFGetTypeID(styleValue) == CTParagraphStyleGetTypeID() else { return false }
                 let font = fontValue as! CTFont
                 let style = styleValue as! CTParagraphStyle
-                guard CTFontCopyPostScriptName(font) as String == "Helvetica",
-                      CTFontGetSize(font) == fontSize,
-                      CFEqual(font, PinkhaPDFExport.font(size: fontSize)) else { return false }
+                let bodyStyles = paragraphSpacing == 8
+                let originalBodyFonts: [CTFont] = bodyStyles ? [
+                    PinkhaPDFExport.font(size: 12),
+                    PinkhaPDFExport.font(size: 12, styles: [.bold]),
+                    PinkhaPDFExport.font(size: 12, styles: [.italic]),
+                    PinkhaPDFExport.font(size: 12, styles: [.bold, .italic])
+                ] : []
+                if bodyStyles {
+                    guard CTFontGetSize(font) == fontSize,
+                          originalBodyFonts.contains(where: { CFEqual(font, $0) }) else { return false }
+                } else {
+                    // Preserve the original uniform plain footnote admission.
+                    guard CTFontCopyPostScriptName(font) as String == "Helvetica",
+                          CTFontGetSize(font) == fontSize,
+                          CFEqual(font, PinkhaPDFExport.font(size: fontSize)) else { return false }
+                }
                 var direction = CTWritingDirection.natural
                 var alignment = CTTextAlignment.natural
                 guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,
@@ -485,9 +498,10 @@ public enum PinkhaPDFExport {
                     guard CTParagraphStyleGetValueForSpecifier(style, key, MemoryLayout<CGFloat>.size, &actual),
                           actual == expected else { return false }
                 }
-                let allowed: Set<NSAttributedString.Key> = [
+                var allowed: Set<NSAttributedString.Key> = [
                     fontKey, paragraphKey, colorKey, indentationKey, rightToLeftKey
                 ]
+                if bodyStyles { allowed.formUnion([.underlineStyle, .strikethroughStyle]) }
                 let black = CGColor(gray: 0, alpha: 1)
                 let originalIndent = first[indentationKey] as? NSNumber
                 let originalRTL = first[rightToLeftKey] as? Bool
@@ -496,12 +510,30 @@ public enum PinkhaPDFExport {
                 text.enumerateAttributes(in: NSRange(location: 0, length: text.length), options: []) { values, range, stop in
                     guard Set(values.keys).isSubset(of: allowed),
                           let nextFont = values[fontKey] as AnyObject?,
-                          CFGetTypeID(nextFont) == CTFontGetTypeID(), CFEqual(nextFont, font),
+                          CFGetTypeID(nextFont) == CTFontGetTypeID(),
+                          (bodyStyles ? originalBodyFonts.contains(where: { CFEqual(nextFont, $0) }) : CFEqual(nextFont, font)),
                           let nextStyle = values[paragraphKey] as AnyObject?,
                           CFGetTypeID(nextStyle) == CTParagraphStyleGetTypeID(), CFEqual(nextStyle, style),
                           values[indentationKey] as? NSNumber == originalIndent,
                           values[rightToLeftKey] as? Bool == originalRTL else {
                         admitted = false; stop.pointee = true; return
+                    }
+                    if bodyStyles {
+                        let decorationKeys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
+                        for key in decorationKeys {
+                            if let value = values[key] as AnyObject? {
+                                guard CFGetTypeID(value) == CFNumberGetTypeID() else {
+                                    admitted = false; stop.pointee = true; return
+                                }
+                                let number = value as! CFNumber
+                                var raw: Int64 = 0
+                                guard !CFNumberIsFloatType(number),
+                                      CFNumberGetValue(number, .sInt64Type, &raw),
+                                      raw == Int64(NSUnderlineStyle.single.rawValue) else {
+                                    admitted = false; stop.pointee = true; return
+                                }
+                            }
+                        }
                     }
                     if let color = values[colorKey] as AnyObject? {
                         if CFGetTypeID(color) != CGColor.typeID || !CFEqual(color, black) {
