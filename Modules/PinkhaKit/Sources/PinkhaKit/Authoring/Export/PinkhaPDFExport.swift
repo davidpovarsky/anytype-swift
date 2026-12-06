@@ -1394,11 +1394,13 @@ public enum PinkhaPDFExport {
                    let title = metadata[outlineTitleKey] as? String,
                    let level = (metadata[outlineLevelKey] as? NSNumber)?.intValue,
                    emittedOutlineNames.insert(name).inserted {
-                    var ascent: CGFloat = 0, descent: CGFloat = 0
-                    let width = CGFloat(CTLineGetTypographicBounds(line, &ascent, &descent, nil))
-                    let bounds = CGRect(x: origin.x, y: origin.y - descent,
-                                        width: max(1, width), height: max(1, ascent + descent))
-                    guard outlinePageNumber > 0, bounds.minX.isFinite, bounds.maxY.isFinite,
+                    // An outline targets the original drawn glyphs. Typographic
+                    // side bearings can fall outside PDFKit's selectable line.
+                    let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+                        .offsetBy(dx: origin.x, dy: origin.y)
+                    guard !bounds.isNull, !bounds.isEmpty,
+                          bounds.minX.isFinite, bounds.minY.isFinite,
+                          bounds.maxX.isFinite, bounds.maxY.isFinite, outlinePageNumber > 0,
                           let source = outlineSourcesByName[name], source.name.utf8.elementsEqual(name.utf8),
                           (source.sourceID ?? "export-title").utf8.elementsEqual(sourceID.utf8),
                           source.title.utf8.elementsEqual(title.utf8), source.level == level,
