@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-06T06:58:31.368973+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-callback-drain6-r3-catalyst.tar.gz",
+  "bytes": 111135440,
+  "sha256": "6c208097db83721e7a46621bc306b130f70c205f9a0ba19457da7d45f5ad47d4",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 1721,
+  "head": "5154103c1802ecfd94184e0bb37a9c31f0f72015",
+  "status": "NATIVE_CALLBACK_OBSERVER_FAILURE_RETAINED",
+  "native_exit": 65,
+  "tests_executed": 6,
+  "passed": 3,
+  "failed": 3,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+      "name": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+      "result": "Failed",
+      "durationInSeconds": 0.6984269618988037
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+      "name": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+      "result": "Failed",
+      "durationInSeconds": null
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+      "name": "testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+      "result": "Passed",
+      "durationInSeconds": 0.015931010246276855
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+      "name": "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+      "result": "Passed",
+      "durationInSeconds": 0.01771092414855957
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+      "name": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+      "result": "Failed",
+      "durationInSeconds": null
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCallbackDrainTests/testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+      "name": "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+      "result": "Passed",
+      "durationInSeconds": 0.025989055633544922
+    }
+  ],
+  "source_inputs": 5,
+  "source_bindings": 4,
+  "cache_reuse_allowed_only_after_this_seal": true
+}

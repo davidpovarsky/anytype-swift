@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-native-callback-lifetime-source-plan-v1",
+  "recorded_at_utc": "2026-12-06 07:07:25 UTC",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run_id": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "task": "1221198142985321",
+  "parent": "5e493acc6511b56147854228fe3fd360d64f6809",
+  "source_path": "AnyTypeTests/Services/NSItemProviderCallbackDrainTests.swift",
+  "source_sha256": "da88330299220f13552d5ec8dbb6816b4edad6715dced81507ec6a44f800cac0",
+  "native_status": "NOT_RUN",
+  "method_count": 6,
+  "retained_r3_packet": {
+    "at": "2026-12-06T06:58:31.368973+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-callback-drain6-r3-catalyst.tar.gz",
+    "bytes": 111135440,
+    "sha256": "6c208097db83721e7a46621bc306b130f70c205f9a0ba19457da7d45f5ad47d4",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 1721,
+    "head": "5154103c1802ecfd94184e0bb37a9c31f0f72015",
+    "status": "NATIVE_CALLBACK_OBSERVER_FAILURE_RETAINED",
+    "native_exit": 65,
+    "tests_executed": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "name": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "result": "Failed",
+        "durationInSeconds": 0.6984269618988037
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "name": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "name": "testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "result": "Passed",
+        "durationInSeconds": 0.015931010246276855
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "name": "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "result": "Passed",
+        "durationInSeconds": 0.01771092414855957
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "name": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "name": "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "result": "Passed",
+        "durationInSeconds": 0.025989055633544922
+      }
+    ],
+    "source_inputs": 5,
+    "source_bindings": 4,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "unchanged_product_sha256": "452ebd96fa91133d57012a898c17c7680e54e6b23741515f9f5d24a355352866",
+  "unchanged_previous7_sha256": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e",
+  "unchanged_previous9_sha256": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+  "unchanged_component_manifest_sha256": "7ffb10590e3405eda1052279e666d66a5fd95d59d8936d54cdc0ac174c7b5bf8",
+  "instrumentation": {
+    "native_super_invocations": 1,
+    "native_identifier_and_url_error_unchanged": true,
+    "actual_returned_progress": true,
+    "probe_progress_is_weak": true,
+    "sentinel_owned_only_by_actual_native_completion": true,
+    "sentinel_has_no_back_edge_from_probe": true,
+    "withExtendedLifetime_spans_original_completion_and_return_observer": true,
+    "every_native_invocation_is_forwarded_and_recorded": true,
+    "every_native_return_is_matched": true,
+    "gate_only_first_native_invocation": true,
+    "gate_timeout_seconds": 8,
+    "first_return_is_not_terminal": true,
+    "cleanup": "Open first gate, release actual producer completions, cancel/await original Tasks, explicitly cancel actual retained native Progress, wait real registration return, release only fixture provider/Progress/registered Progress/Task owners, then await actual native closure deinit.",
+    "cleanup_cancel_note": "Explicit native cleanup cancellation may itself produce another callback. It is forwarded and counted. No claim of natural callback retirement without cleanup cancellation.",
+    "retirement_timeout": "FAIL and preserve owned fixture; never force/synthesize sentinel release",
+    "positive_control": "Original native success, original provider error and actual Progress cancellation; exact returned Progress identity while alive; every actual forwarded native URL/error identity and file bytes compared after real retirement.",
+    "task_settlement_invariant": "Exactly one original Swift await outcome; Foundation callbacks are not assumed singleton",
+    "mid_copy": "NOT_RUN / not instrumented"
+  },
+  "native_plan": {
+    "allocation": "NONE at source publication",
+    "future_disk_bytes": 536870912,
+    "future_memory_bytes": 1073741824,
+    "future_processes": 40,
+    "component": "OriginalItemProviderFileValidation",
+    "selection": "OriginalItemProviderFileValidationTests/NSItemProviderCallbackDrainTests",
+    "source_inputs": 5,
+    "original_source_bindings": 4,
+    "app_and_device": "NOT_RUN",
+    "previous16": "Not rerun: exact original sources and native packets retained",
+    "admission": "Fresh actual Mac leases/disk/memory/numeric processes, original cache locks and complete R3 custody required; no CI/platform substitution"
+  },
+  "registration_fence": "When the original Task outcome exists, await/release that exact Task before asserting returned Progress cancellation, so the registration-return/product-install interval cannot race the assertion."
+}

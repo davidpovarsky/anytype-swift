@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-06T06:20:29.478085+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-baseline7-r1-catalyst.tar.gz",
+  "bytes": 109618099,
+  "sha256": "4642c0f564d3505493bb419897b3c65b90c7fafa3ce11826286e429520d3f030",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 1648,
+  "head": "100ea8a701f3b68fdaa5e8a22f8296fd8e4402c3",
+  "status": "NATIVE_ORIGINAL_BASELINE_FAILURE_RETAINED",
+  "native_exit": 65,
+  "tests_executed": 7,
+  "passed": 3,
+  "failed": 4,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+      "name": "testAlreadyCancelledTaskDoesNotRequestAProviderOrPublishFiles()",
+      "result": "Failed",
+      "durationInSeconds": 0.5148229598999023
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+      "name": "testCancellationInsideRealRegistrationDoesNotLoseReturnedProgress()",
+      "result": "Failed",
+      "durationInSeconds": 2.147304058074951
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+      "name": "testCancellationSettlesBeforeCompletionAndLateSuccessCannotPublish()",
+      "result": "Failed",
+      "durationInSeconds": 1.0456699132919312
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+      "name": "testConcurrentCompletionAndCancellationPreserveExactlyOneOutcomeAndFiles()",
+      "result": "Passed",
+      "durationInSeconds": 0.0659400224685669
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+      "name": "testLateProviderErrorDoesNotReplaceAnAcceptedCancellation()",
+      "result": "Failed",
+      "durationInSeconds": 1.0666249990463257
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testNativeProgressCancellationReachesRegisteredProvider()",
+      "name": "testNativeProgressCancellationReachesRegisteredProvider()",
+      "result": "Passed",
+      "durationInSeconds": 0.009875059127807617
+    },
+    {
+      "nodeIdentifier": "NSItemProviderCancellationTests/testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+      "name": "testSuccessfulPublicationIsPreservedAfterLaterTaskCancellation()",
+      "result": "Passed",
+      "durationInSeconds": 0.012138009071350098
+    }
+  ],
+  "source_inputs": 4,
+  "source_bindings": 3,
+  "cache_reuse_allowed_only_after_this_seal": true
+}
