@@ -121,6 +121,7 @@ before = inputs()
 (work / "inputs-before.json").write_text(json.dumps(before, indent=2, sort_keys=True))
 env = dict(os.environ, DEVELOPER_DIR=str(developer), TMPDIR=str(work / "tmp") + "/",
     PINKHA_NATIVE_EXPORT_ARTIFACTS=str(work / "artifacts"),
+    PINKHA_AUTHORING_ARTIFACTS=str(work / "artifacts"),
     PINKHA_ORIENTATION_ENCODED_INPUTS=str(image_root),
     PINKHA_ORIENTATION_PHASE="candidate", PINKHA_ORIENTATION_BASELINE_CONTROLS=str(baseline_controls))
 argv = [str(swift), "test", "--package-path", str(stage),
