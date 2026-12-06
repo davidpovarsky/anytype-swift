@@ -1,0 +1,141 @@
+--- original-styled-footnote-root-intake-r1.py
++++ document-comparison-root-intake-r2.py
+@@ -3,9 +3,9 @@
+ P=pathlib.Path;GIB=1024**3;MIB=1024**2
+ CONV="conv-255b921ab603498188a57fe1ea49dfdb";AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ ROOT=P("/Users/m1/builds/pinkha-next-root-cache-restore-255b921a")
+-base=P("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-styled-footnote-20261206");assert not base.exists();base.mkdir()
++base=P("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-document-comparison-controller-20261206");assert not base.exists();base.mkdir()
+ DISK=256*MIB;RAM=256*MIB
+-ledger=P("/Users/m1/.local/state/mac-storage/leases");leasePath=ledger/"pinkha-next-root-styled-footnote-intake-255b921a-r1.json";assert not leasePath.exists()
++ledger=P("/Users/m1/.local/state/mac-storage/leases");leasePath=ledger/"pinkha-next-root-document-comparison-intake-255b921a-r1.json";assert not leasePath.exists()
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(path,deadline=None):
+  h=hashlib.sha256()
+@@ -24,10 +24,10 @@
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==os.geteuid()==501
+ assert sha("/Users/m1/AGENTS.md")=="5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+ assert sha("/Users/m1/.local/share/mac-storage/mac_storage.py")=="612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+-specs=json.loads("[{\"label\":\"styled-footnote\",\"leaf\":\"3c27581eb16de9d96fae23b37cd5eafa8bb831c7\",\"source\":\"f2ef89958fdc4d45bce7ddbb076b767ae057f8f4\",\"proof\":\"/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/root-complete-verification-r1.json\",\"proofSHA256\":\"d94ac84e942143a8427c57889646535f1c6d5b18bb980d71a3a952df48dcca35\",\"allowedPaths\":[\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledFootnoteTests.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift\"],\"allowedPrefixes\":[\"docs/validation/20261206-next-pdf-long-styled-footnote/\"],\"facts\":{\"actualCandidateMethodsPassed\":6,\"actualBaselineMethods\":2,\"actualBaselineAssertionFailures\":4,\"originalOracleMethodsPassed\":1,\"outerSHA256\":\"bb0d44546eba4b5fa10c904102f8d1a798fe343806dbde868257ad78d0894570\",\"outerMembers\":56,\"outerIndexed\":55,\"sourceBindingsPerPhase\":281,\"kitBindingsPerPhase\":417,\"binaryMembersPerPhase\":38,\"originalArtifacts\":34,\"originalArtifactBytes\":107626084,\"bitmapPairs\":23,\"shortFidelityPreexistingFieldsUnchanged\":4,\"threeNativeLeasesFinished\":true,\"candidateChildrenClosed\":2,\"fourLocksAvailable\":true,\"productionUnboundedCoreTextEnabled\":false,\"copy804\":\"OPEN\",\"color69\":\"OPEN\",\"dynamicFirstNoteReserve\":\"NOT_ASSERTED\",\"fullFinalPDFRGBA\":\"NOT_ASSERTED\",\"fullApp\":\"NOT_RUN\"},\"description\":\"The original PDF writer now admits only the explicitly qualified long styled footnote profiles through bounded paragraph layout. Actual descendant notes and canonical table notes preserve complete source content, images, original style painting and reciprocal links in modern and legacy exports. Two original baseline methods failed four assertions; one explicit original reference capture passed; all six candidate methods passed with zero failures. Root independently verified every byte of all three phase packets, 281 source and 417 original Kit bindings per phase, 38 sealed products per phase plus the live candidate bundle, all34 immutable original references,23 native bitmap comparisons and unchanged preexisting fields in four short fidelity controls. The original26 negatives remain and unqualified styles/contexts remain refused. The original unbounded CoreText path is disabled in production. Copy804, color69, dynamic first-note reservation, full-final-PDF RGBA and full App/device acceptance remain open; this is component qualification only.\"}]")
+-spec=json.loads("{\"peers\":[{\"agent_id\":\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":536870912,\"memoryBytes\":1610612736},{\"agent_id\":\"agent-3f0aa566e5f5467cb3a39b8f30884658\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":134217728},{\"agent_id\":\"agent-ebb7b5e133444fe2b05edab1e3730b6d\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":134217728}]}")
++specs=json.loads("[{\"label\":\"document-comparison\",\"leaf\":\"e99cdf107989fc59a0430bbe7412bf489bcd46ad\",\"source\":\"2d6cd6c96f83068169b2a40d751c4aef912a7f7a\",\"proof\":\"/Users/m1/builds/pinkha-next-255b921a/evidence/intake-document-comparison-20261206/root-verification-r2.json\",\"proofSHA256\":\"726adf29884ef545b8b4803b2827d6c13967e425ceab8d527df456376d48586c\",\"allowedPaths\":[\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonTests.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift\"],\"allowedPrefixes\":[\"docs/validation/20261206-next-document-comparison/\"],\"facts\":{\"actualNativeMethodsPassed\":11,\"actualNativeFailed\":0,\"actualAppGrammarFilesPassed\":3,\"packetSHA256\":\"a0fb39d2ec445091973cd0537da091b3a04094f5670130061f0610a2e2b73295\",\"packetMembers\":819,\"packetIndexed\":818,\"sourceGitBindings\":287,\"originalKitGitBindings\":417,\"supplementalOriginalGitBindings\":2,\"actualSealedAndLiveBinaryMembers\":38,\"actualOriginalChildrenClosed\":4,\"threeLocksAvailable\":true,\"sourceFiveExactAcrossNativeLeaf\":true,\"retainedCompileFailure\":{\"methodsExecuted\":0,\"packetMembers\":854,\"indexedFiles\":853,\"actualCompileProducts\":88,\"correction\":\"Two try tokens only; complete inverse preserves failed fixture and all product bytes.\"},\"nativeSource\":\"2d6cd6c96f83068169b2a40d751c4aef912a7f7a\",\"testedQualifiedBase\":\"5a11a929ec4a5e4127b1c4e0872dd16ac315f58c\",\"rootIndependentProofSHA256\":\"726adf29884ef545b8b4803b2827d6c13967e425ceab8d527df456376d48586c\",\"AppTypecheck\":\"NOT_RUN\",\"mountedOwnerProviderReader\":\"NOT_RUN\",\"device\":\"NOT_RUN\",\"fullIDEA09\":\"OPEN\",\"nativeReplay\":false,\"ownerDeviceUIObligationsReleased\":false},\"description\":\"The original research workspace can prepare a comparison of two explicitly selected source occurrences already recorded in a document, preserving ordered duplicate occurrences and the complete original source/edition payload witness. The existing comparison and reader routes retain native owner authority, current scope and actual dismissal checks. Actual original PinkhaKit Core11 passed with zero failures on 2d6cd6c; three App files passed grammar only. Root independently verified all819 packet members,287 source Git bindings,417 original Kit bindings,2 supplemental original bindings,38 sealed and live binary members, the four original child closures and three free locks. The retained first attempt executed zero methods after a two-token fixture compilation failure; its complete854-member packet and88 compile products remain. Native execution used qualified base5a11; unrelated later Root PDF changes do not imply whole-union replay. App typecheck, mounted original owner/provider/reader, physical device and full IDEA09 acceptance remain open.\"}]")
++spec=json.loads("{\"peers\":[{\"agent_id\":\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":134217728},{\"agent_id\":\"agent-3f0aa566e5f5467cb3a39b8f30884658\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":134217728},{\"agent_id\":\"agent-ebb7b5e133444fe2b05edab1e3730b6d\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":1073741824,\"memoryBytes\":1610612736}]}")
+ r={"schema":"pinkha-root-bounded-source-intake/1","at":utc(),"status":"PREFLIGHT","steps":[],"sourceSHA256":sha(__file__),"ownDiskBytes":DISK,"ownMemoryBytes":RAM,"nativeReplay":False}
+-handles=[];lease=None;env=dict(os.environ,LC_ALL="C")
++handles=[];retired={};lease=None;env=dict(os.environ,LC_ALL="C")
+ def save():write(base/"receipt.json",r)
+ def closed(p):
+  result={"pid":p.pid,"pgid":p.pid,"exit":p.poll(),"reaped":p.poll() is not None}
+@@ -36,7 +36,16 @@
+   except ProcessLookupError:result[key]="ESRCH"
+   except PermissionError:result[key]="EPERM"
+  return result
++def record_closure(p):
++ observation=closed(p)
++ if id(p) not in retired and observation["reaped"] and observation["pidState"]==observation["groupState"]=="ESRCH":
++  retired[id(p)]={**observation,"identityRetiredAt":utc(),"futureSignalAuthority":False}
++ if id(p) in retired:
++  return {**retired[id(p)],"currentNumericObservation":observation,"reacquiresSignalAuthority":False}
++ return observation
+ def stop_owned(p):
++ if id(p) in retired:
++  return {"actions":[],"identityAlreadyRetired":True,"closure":retired[id(p)]}
+  actions=[]
+  if p.poll() is None:
+   try:os.killpg(p.pid,signal.SIGTERM);actions.append("TERM")
+@@ -47,21 +56,36 @@
+     try:os.killpg(p.pid,signal.SIGKILL);actions.append("KILL")
+     except ProcessLookupError:actions.append("KILL_ESRCH")
+    p.wait(timeout=8)
+- return {"actions":actions,"closure":closed(p)}
++ return {"actions":actions,"closure":record_closure(p)}
+ def command(argv,label,timeout=30,accepted=(0,)):
+  out=base/(label+".stdout");err=base/(label+".stderr")
++ entry={"label":label,"argv":argv,"started":utc()}
++ p=None
+  with out.open("xb") as of,err.open("xb") as ef:
+-  p=subprocess.Popen(argv,stdout=of,stderr=ef,start_new_session=True,env=env)
+-  entry={"label":label,"argv":argv,"pid":p.pid,"pgid":p.pid,"started":utc()}
+-  handles.append((p,entry));r["steps"].append(entry)
+-  if lease is not None:lease["children"].append({"pid":p.pid,"pgid":p.pid,"label":label});write(leasePath,lease)
+-  save()
+-  try:p.wait(timeout=timeout)
+-  except subprocess.TimeoutExpired:
+-   entry["timeout"]=True;entry["cleanup"]=stop_owned(p);raise
++  try:
++   previous_mask=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM})
++   try:
++    envelope=("import json,os,signal,sys; "
++     "signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1]))); "
++     "argv=json.loads(sys.argv[2]); os.execvpe(argv[0],argv,os.environ)")
++    launch=[sys.executable,"-c",envelope,json.dumps(sorted(int(x) for x in previous_mask)),json.dumps(argv)]
++    p=subprocess.Popen(launch,stdout=of,stderr=ef,start_new_session=True,env=env)
++    entry.update(pid=p.pid,pgid=p.pid,exactOriginalArgvExecSamePID=True,launchMaskRestoredBeforeOriginalExec=True)
++    handles.append((p,entry));r["steps"].append(entry)
++    if lease is not None:lease["children"].append({"pid":p.pid,"pgid":p.pid,"label":label});write(leasePath,lease)
++    save()
++   finally:
++    signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
++   p.wait(timeout=timeout)
++  except BaseException as error:
++   entry["interruption"]=repr(error)
++   if isinstance(error,subprocess.TimeoutExpired):entry["timeout"]=True
++   if p is not None:entry["cleanup"]=stop_owned(p)
++   raise
+   finally:
+-   entry.update(finished=utc(),closure=closed(p),stdoutSHA256=sha(out),stderrSHA256=sha(err));save()
+- assert p.returncode in accepted and entry["closure"]["pidState"]==entry["closure"]["groupState"]=="ESRCH",entry
++   if p is not None:
++    entry.update(finished=utc(),closure=record_closure(p),stdoutSHA256=sha(out),stderrSHA256=sha(err));save()
++ assert p.returncode in accepted and id(p) in retired and entry["closure"]["pidState"]==entry["closure"]["groupState"]=="ESRCH",entry
+  return out,err
+ def read_command(argv,label,timeout=30,accepted=(0,)):
+  out,err=command(argv,label,timeout,accepted);assert err.stat().st_size==0,{"stderr":str(err)}
+@@ -125,7 +149,7 @@
+  available=hw*int(match.group(1))//100;free=shutil.disk_usage(base).free
+  r["admission"]={"liveLeases":live,"explicitFinished":terminal,"peers":peers,"freeDisk":free,
+   "requiredDisk":disk+4*GIB+DISK+5*GIB,"availableMemory":available,"requiredMemory":memory+2*GIB+RAM+512*MIB,
+-   "prospectiveRootColdForecast":{"diskBytes":5*GIB,"memoryBytes":512*MIB},
++   "prospectiveRootColdForecast":{"diskBytes":5*GIB,"memoryBytes":512*MIB,"suspendedByRoot":False,"newDeclarationAfterPreservedR1Suspension":True},
+   "unknownMemoryPolicy":"Unknown remains explicit and ownership held; actual measured free memory and known/max forecasts apply",
+   "processCountsAreNotGates":True,"at":utc()}
+  save();assert free>=r["admission"]["requiredDisk"] and available>=r["admission"]["requiredMemory"],"Actual disk/RAM admission failed"
+@@ -137,7 +161,7 @@
+   return out.read_bytes()
+  with (root/".root-intake.lock").open("a+") as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  assert g("rev-parse","HEAD").decode().strip()=="5a11a929ec4a5e4127b1c4e0872dd16ac315f58c"
++  assert g("rev-parse","HEAD").decode().strip()=="b584894397e60a66a74584e4515e0137c0472bc5"
+   branch=g("branch","--show-current").decode().strip();assert branch=="codex/chatgpt-wave15-next-qualified-cohort-20261205"
+   before=g("status","--porcelain","-z");assert len([x for x in before.split(b"\0") if x])==19
+   assert g("diff","--cached","--name-only")==b""
+@@ -168,7 +192,7 @@
+    g("push","origin","HEAD:refs/heads/"+branch)
+    assert g("ls-remote","origin","refs/heads/"+branch).decode().split()[0]==head
+    out={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"label":s["label"],"head":head,"previousHead":previous,"merge":merge,"source":s["source"],"leaf":s["leaf"],"normalPush":True,"proofSHA256":s["proofSHA256"],"receiptSHA256":sha(d/"receipt.json"),"preexistingStatusUnchanged":True,"nativeReplay":False}
+-   ev=root/"evidence"/("intake-"+s["label"]+"-20261206");ev.mkdir(exist_ok=True);dest=ev/"publication-r1.json";assert not dest.exists();dest.write_text(json.dumps(out,indent=2)+"\n");publications.append(out)
++   ev=root/"evidence"/("intake-"+s["label"]+"-controller-20261206");ev.mkdir(exist_ok=True);dest=ev/"publication-r1.json";assert not dest.exists();dest.write_text(json.dumps(out,indent=2)+"\n");publications.append(out)
+   return {"publications":publications,"head":g("rev-parse","HEAD").decode().strip(),"statusRecords":19}
+  
+ def alarm(s,f):raise TimeoutError("Finite root source intake deadline")
+@@ -178,7 +202,7 @@
+ try:
+  signal.alarm(480)
+  admission()
+- lease={"project":"Anytype / Pinkha","workspace":str(base),"state":"running","pid":os.getpid(),"started":utc(),"estimate_incremental_bytes":DISK,"estimate_memory_bytes":RAM,"agent_id":AGENT,"conversation_id":CONV,"purpose":"Qualified styled footnote normal Git intake; no native tests","children":[{"pid":p.pid,"pgid":p.pid,"label":e["label"]} for p,e in handles]}
++ lease={"project":"Anytype / Pinkha","workspace":str(base),"state":"running","pid":os.getpid(),"started":utc(),"estimate_incremental_bytes":DISK,"estimate_memory_bytes":RAM,"agent_id":AGENT,"conversation_id":CONV,"purpose":"Qualified document comparison Core11 normal Git intake; no native tests","children":[{"pid":p.pid,"pgid":p.pid,"label":e["label"]} for p,e in handles]}
+  write(leasePath,lease)
+  r["publication"]=perform_intake();r["status"]="QUALIFIED_SOURCE_NORMAL_PUSHED"
+ except BaseException as exc:
+@@ -186,9 +210,9 @@
+ finally:
+  signal.alarm(0)
+  for p,e in handles:
+-  if p.poll() is None:e["cleanup"]=stop_owned(p)
++  if id(p) not in retired and p.poll() is None:e["cleanup"]=stop_owned(p)
+   e["finalObservation"]=closed(p)
+- done=all(e["closure"]["reaped"] and e["closure"]["pidState"]==e["closure"]["groupState"]=="ESRCH" for _,e in handles)
++ done=all(id(p) in retired and e.get("closure",{}).get("reaped") and e["closure"]["pidState"]==e["closure"]["groupState"]=="ESRCH" for p,e in handles)
+  r.update(finished=utc(),allActualChildrenClosedAtReturn=done,currentNumericObservationsAreNotNewSignalAuthority=True,controllerRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+  if lease is not None:
+   lease.update(state="finished" if done else "running",closure_state="verified" if done else "pending",finished=utc() if done else None,exit_code=0 if r["status"]=="QUALIFIED_SOURCE_NORMAL_PUSHED" else 1);write(leasePath,lease)
