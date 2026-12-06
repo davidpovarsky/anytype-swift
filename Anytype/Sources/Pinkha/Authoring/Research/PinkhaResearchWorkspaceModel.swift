@@ -345,12 +345,19 @@ final class PinkhaResearchWorkspaceModel {
         return input
     }
 
-    func validateSourceQuestionsInput(_ input: PinkhaResearchSourceQuestions.Input) throws {
+    /// Body reads need only the original owner and the accepted snapshot key.
+    /// The private source/question arrays change only in reload(), and save()
+    /// retires this key before awaiting any mutation, including uncertain writes.
+    func validateSourceQuestionsSnapshot(_ input: PinkhaResearchSourceQuestions.Input) throws {
         guard let nativeOwner else { throw Failure.missingNativeOwner }
         try nativeOwner.validateOwnership()
-        guard !isLoading, questionTopicInput?.questionSnapshotID == input.questionSnapshotID else {
-            throw PinkhaResearchError.missingItem
-        }
+        guard !isLoading, !isSaving else { throw PinkhaResearchError.missingItem }
+        try input.validatePresentationSnapshot(spaceID: repository.spaceID, objectID: repository.objectID,
+            questionSnapshotID: questionTopicInput?.questionSnapshotID)
+    }
+
+    func validateSourceQuestionsInput(_ input: PinkhaResearchSourceQuestions.Input) throws {
+        try validateSourceQuestionsSnapshot(input)
         try input.validate(sources: sources, questions: questions,
                            spaceID: repository.spaceID, objectID: repository.objectID)
     }
@@ -395,7 +402,7 @@ final class PinkhaResearchWorkspaceModel {
     func validateCollectedSourceReviewSnapshot(_ input: PinkhaCollectedSourceReview.Input) throws {
         guard let nativeOwner else { throw Failure.missingNativeOwner }
         try nativeOwner.validateOwnership()
-        guard !isLoading, sourceSnapshotID == input.sourceSnapshotID else {
+        guard !isLoading, !isSaving, sourceSnapshotID == input.sourceSnapshotID else {
             throw PinkhaResearchError.missingItem
         }
         try input.validateScope(spaceID: repository.spaceID, objectID: repository.objectID)
@@ -556,14 +563,33 @@ final class PinkhaResearchWorkspaceModel {
 
     /// A modal must await this result, rather than infer success from the shared
     /// error that unrelated reads can replace. Cancellation remains a failure.
+    /// Retire both accepted and in-flight source/question reads. An earlier reload
+    /// cannot publish its pre-mutation snapshot, and a thrown native mutation is
+    /// not evidence that the old metadata remained unchanged.
+    private func retireResearchSnapshot() {
+        loadGeneration = UUID()
+        sourceSnapshotID = nil
+        questionTopicInput = nil
+        questionTopicLoad.discard()
+        isLoading = false
+    }
+
     private func save(requiredPermissions: Set<EditorDocumentWritePermission> = [],
                       _ operation: @escaping @MainActor @Sendable () async throws -> Void) async throws {
         guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
         isSaving = true
+        retireResearchSnapshot()
         defer { isSaving = false }
-        guard let nativeOwner else { throw Failure.missingNativeOwner }
-        try await nativeOwner.performMutation(contextId: repository.objectID,
-            requiredPermissions: requiredPermissions, operation: operation)
+        do {
+            guard let nativeOwner else { throw Failure.missingNativeOwner }
+            try await nativeOwner.performMutation(contextId: repository.objectID,
+                requiredPermissions: requiredPermissions, operation: operation)
+        } catch {
+            // A concurrent refresh may have started while the write was pending.
+            // Retire that generation too; preserve the actual failure/uncertainty.
+            retireResearchSnapshot()
+            throw error
+        }
         await reload()
     }
 
