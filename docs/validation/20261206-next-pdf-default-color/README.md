@@ -6,7 +6,7 @@ This source branch continues the current qualified cohort `e6a6a05fded712e37f7d7
 
 The original foreground implementation from author source `6a5cc412b28219764a97f9a3af842fa27fc836cf`, previously adopted at `8786296b7a15f4eef48d978878107959e4faf2eb`, is carried onto the qualified writer in `e1b100cc06515a02be5b6b5f7650da380053e767`. The source bindings retain exact SHA256 equality for the entire foreground-aware span sweep, the opaque sRGB source-attribute block, note-default guard, and final-fragment-start marker sampling. The current independently qualified reference index, complete table continuations, strict legacy witnesses, native heading destinations and image orientation remain in place.
 
-The prior actual R1 test cohort ran four unchanged methods: two passed and two failed, with 69 assertions. R4 and R5 repeated the same 69 failures; R2 and R3 failed compilation. R6 reduced the assertion count while damaging logical copying, and R7 introduced native structure errors; both remain rejected. The immutable prior packet is `c4210678d129fa3b2fd6456639d2350b8ed2f2aa8d09a758404264f79e9657d5` (42,240,628 bytes). These are historical actual results, not a rerun on the current whole cohort.
+The prior actual R1 test cohort ran four unchanged methods: two passed and two failed, with 69 failed assertions (0 unexpected), not a total-assertion denominator. R4 and R5 repeated the same 69 failures; R2 and R3 failed compilation. R6 reduced the assertion count while damaging logical copying, and R7 introduced native structure errors; both remain rejected. The immutable prior packet is `c4210678d129fa3b2fd6456639d2350b8ed2f2aa8d09a758404264f79e9657d5` (42,240,628 bytes). These are historical actual results, not a rerun on the current whole cohort.
 
 ## Narrow candidate
 
@@ -21,5 +21,7 @@ Apple's primary CGColor API documentation identifies `init(gray:alpha:)` as Gene
 Status: **NOT_RUN / UNQUALIFIED**.
 
 The original three-method fixture remains SHA256 `0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb`. The original cross-format fixture remains `e9afb27ea0d2bf76f8054cb7780cce0a86d31b31a02832948fa6abe37bacdad4`. Every numeric/color/copy/completeness/footnote assertion stays active. The original native adapter and exact app ZIP pin are used with the full original PinkhaKit dependency. The inherited runner is byte-exact SHA256 `6cee58cdb194f1b10549d55ad277ffa9dc15126e6654422612037da172f1e388`.
+
+No total number of evaluated assertions is inferred from the failure count. The new gate reports four method outcomes and actual XCTest failures separately.
 
 A fresh external admission controller must bind live ownership, actual memory/process/disk budgets, exact source and private cache before the one four-method native run. No App capture, device, Microsoft Word, long-paragraph work-limit or full PDF-copy gate is claimed. No prior order/ActualText experiment is replayed.

@@ -32,9 +32,40 @@
     "AnyTypeTests/Pinkha/Authoring/PinkhaNativeTextColorCrossFormatTests.swift": "e9afb27ea0d2bf76f8054cb7780cce0a86d31b31a02832948fa6abe37bacdad4",
     "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTextColorExportTests.swift": "0688f20722ab2164f9eaf7e5649e1d3b275c4126524ad82563502a3813563dcb"
   },
+  "historicalFailureReconciliation": {
+    "R1_R4_R5": {
+      "XCTestFailures": 69,
+      "crossFormatFailures": 63,
+      "executedMethods": 4,
+      "failedMethods": 2,
+      "passedMethods": 2,
+      "threePDFMethodFailures": 6,
+      "unexpectedFailures": 0
+    },
+    "R2_R3": {
+      "executedMethods": 0,
+      "outcome": "COMPILE_FAILURE"
+    },
+    "R6": {
+      "XCTestFailures": 51,
+      "copyRegressionRetained": true,
+      "executedMethods": 4,
+      "failedMethods": 2,
+      "passedMethods": 2,
+      "unexpectedFailures": 0
+    },
+    "R7": {
+      "XCTestFailures": 68,
+      "executedMethods": 4,
+      "failedMethods": 3,
+      "passedMethods": 1,
+      "unexpectedFailures": 2
+    },
+    "totalAssertionCount": "NOT_INFERRED"
+  },
   "minimalCandidateDiff": "diff --git a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\nindex ad05b467..8cedd49f 100644\n--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n+++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\n@@ -790,7 +790,7 @@ public enum PinkhaPDFExport {\n                 if root.textColor != nil || root.inlineStyles.contains(where: { $0.textColor != nil }) {\n                     // This synthetic label keeps the original export default;\n                     // the following original note text retains its own color.\n-                    attributes[colorKey] = CGColor(gray: 0, alpha: 1)\n+                    attributes[colorKey] = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n                 }\n                 let text = NSMutableAttributedString(string: \"\\(entry.number). \", attributes: attributes)\n                 text.addAttributes([\n@@ -970,7 +970,7 @@ public enum PinkhaPDFExport {\n                         throw PinkhaDocumentExportError.unresolvedFootnotes\n                     }\n                     attributes[colorKey] = text.attribute(colorKey, at: prefix + fragment.range.location,\n-                        effectiveRange: nil) ?? CGColor(gray: 0, alpha: 1)\n+                        effectiveRange: nil) ?? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n                 }\n                 attributes[destinationKey] = \"pinkha-footnote-reference-\\(entry.number)\"\n                 attributes[targetKey] = \"pinkha-footnote-\\(entry.number)\"\n@@ -1070,9 +1070,14 @@ public enum PinkhaPDFExport {\n             default: baseStyles = []\n             }\n             let baseFont = font(size: size, styles: baseStyles)\n+            let hasTextColors = block.textColor != nil || block.inlineStyles.contains { $0.textColor != nil }\n+            // Keep the original gray default for colorless source. Already-colored\n+            // content uses the same explicit sRGB space for its black defaults.\n+            let defaultColor = hasTextColors ? CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)\n+                : CGColor(gray: 0, alpha: 1)\n             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [\n                 fontKey: baseFont, paragraphKey: paragraph,\n-                colorKey: CGColor(gray: 0, alpha: 1)\n+                colorKey: defaultColor\n             ])\n             var fonts = [baseStyles: baseFont]\n             var sweep = InlineStyleSweep(block.inlineStyles)\n",
   "nativeStatus": "NOT_RUN",
-  "oldActualBaseline": "R1 8786296b original4 methods:2PASS/2FAIL,69 assertions; full current cohort differs in later independently qualified table/image/outline/index behavior, not in the exact color bodies bound above.",
+  "oldActualBaseline": "R1 8786296b original4 methods:2PASS/2FAIL,69 failed assertions (0 unexpected); total evaluated assertions is not recorded. Full current cohort differs in later independently qualified table/image/outline/index behavior, not in the exact color bodies bound above.",
   "originalColorSource": "8786296b7a15f4eef48d978878107959e4faf2eb",
   "originalColorWriterSHA256": "c23c39d73dabeba568540a5561aa453e9ff8c4591f0bfd68b184e1e507da44ba",
   "originalForegroundAuthorSource": "6a5cc412b28219764a97f9a3af842fa27fc836cf",
