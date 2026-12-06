@@ -1,0 +1,92 @@
+{
+  "schema": "pinkha-original-shared-uiimage-handoff-v1",
+  "source": "b51790c9c885a2f98384a2de5e136162e4648a95",
+  "product": "8fe3b3ad20bdb4d0b926b1e9966cc2ff5654fd38",
+  "baseline_source": "578a5170fb1642771c0b95641683f02b2a7a38d4",
+  "scope": {
+    "product": "Modules/SharedContentManager/Sources/SharedFileStorage.swift saveImageToGroup",
+    "new_fixture": "Modules/SharedContentManager/Tests/SharedContentManagerTests/SharedImagePreservationTests.swift",
+    "existing_fixture_change": "Only PHOTO.jpg -> PHOTO.png; all other original26 fixture bytes/bodies preserved"
+  },
+  "baseline": {
+    "native_exit": 65,
+    "tests": 10,
+    "passed": 3,
+    "failed": 7,
+    "assertion_failures": 40,
+    "controller_exit": 125,
+    "custody_completion_sha256": "9497f6374a6404338a408cc629753a7171fc4c4e7b1785814952e7fcfa82117c",
+    "native_controller_sha256": "9f1f6763f866a675d97584c79ec0b22af96a11964d89991c174de4bda04230b0",
+    "separate_completion_reader_sha256": "e096d537f36fc630d4f2bd9fc03ca9d628e55c51211dc60529d622d837e82401"
+  },
+  "candidate": {
+    "native_exit": 0,
+    "controller_exit": 0,
+    "tests": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "exact_class_counts": {
+      "SharedContentPreservationTests": 17,
+      "SharedImagePreservationTests": 10,
+      "SharedItemProviderCancellationTests": 7,
+      "SharedTextRepresentationTests": 2
+    },
+    "receipt_sha256": "feb25c7de4a83de36fcd60c8d5602790f0ab5562bec4e435c9cf9b37e6299c1d",
+    "source_inputs": 85,
+    "dependency_inputs": 1028,
+    "native_products_members": 124,
+    "xcresult_members": 159
+  },
+  "packets": [
+    {
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-baseline10-r1-no-dispatch.tar.gz",
+      "bytes": 17391,
+      "sha256": "4a164a796027dadb9952c6b0a84933c8d5e8e029efe0d48ba050a962470e43ad",
+      "members": 6,
+      "scope": "Initial controller-only no dispatch; zero tests"
+    },
+    {
+      "all_members_verified": true,
+      "archive_members": 1995,
+      "bytes": 129860527,
+      "finished_at": "2026-12-06T13:45:48.925537+00:00",
+      "manifest": "manifest.json",
+      "manifest_members": 1994,
+      "manifest_sha256": "1066a9feeb34fc0f899fcbf97e221fdd6f4b68832ab4b6d6c8c376bcf98a64f2",
+      "member_type_counts": {
+        "directory": 154,
+        "file": 1828,
+        "symlink": 12
+      },
+      "native_replayed": false,
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-baseline10-r2-complete.tar.gz",
+      "sha256": "8b1e880711048e615843bc31d12a4287f809b0a17d05307db12d1e808f0b7d2f"
+    },
+    {
+      "all_members_verified": true,
+      "archive_members": 429,
+      "bytes": 17740874,
+      "finished_at": "2026-12-06T13:54:10.755141+00:00",
+      "manifest": "manifest.json",
+      "manifest_members": 428,
+      "manifest_sha256": "ac9049a2ecf91f71b39920f3fba54996d47f335937beafc351d9cfc3d2d0c2b1",
+      "member_type_counts": {
+        "directory": 92,
+        "file": 324,
+        "symlink": 12
+      },
+      "native_replayed": false,
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-candidate36-r1-complete.tar.gz",
+      "sha256": "0fac6ca6acd859b98176af0db78834ba39302f8535800489c29e523f1843b766"
+    }
+  ],
+  "boundaries": [
+    "Native full original package Catalyst; no fake types, no package/pin changes",
+    "UIKit-rendered sRGB RGBA visual fidelity, alpha and8orientations; no encoded-original UIImage byte/ICC/HDR/16bit claim",
+    "URL/file-backed PNG/JPEG remain exact bytes and names",
+    "Mounted App, Share extension, device picker and real middleware PNG acceptance NOT_RUN",
+    "No test replay; original failures and controller-only receipts retained"
+  ],
+  "native_reservation": "Closed; no further cache writes planned for this accepted cohort"
+}

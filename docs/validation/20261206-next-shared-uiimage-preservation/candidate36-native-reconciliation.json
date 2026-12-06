@@ -1,0 +1,295 @@
+{
+  "actual_counts": {
+    "failedTests": 0,
+    "passedTests": 36,
+    "skippedTests": 0,
+    "totalTestCount": 36
+  },
+  "all_actual_case_ids_match": true,
+  "all_owned_processes_closed": true,
+  "app_extension_device_rpc": "NOT_RUN",
+  "baseline_completion_reader_sha256": "e096d537f36fc630d4f2bd9fc03ca9d628e55c51211dc60529d622d837e82401",
+  "baseline_native_controller_sha256": "9f1f6763f866a675d97584c79ec0b22af96a11964d89991c174de4bda04230b0",
+  "cases": [
+    {
+      "duration": "0,0057s",
+      "name": "testAcknowledgedFileCleanupPreservesStagingOtherFeaturesAndLegacyCacheFiles()",
+      "nodeIdentifier": "SharedContentPreservationTests/testAcknowledgedFileCleanupPreservesStagingOtherFeaturesAndLegacyCacheFiles()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,029s",
+      "name": "testAllExtensionItemsAndSuggestedConversationPersistInOriginalSchema()",
+      "nodeIdentifier": "SharedContentPreservationTests/testAllExtensionItemsAndSuggestedConversationPersistInOriginalSchema()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0038s",
+      "name": "testAnEmptyFirstExtensionItemDoesNotDiscardLaterItems()",
+      "nodeIdentifier": "SharedContentPreservationTests/testAnEmptyFirstExtensionItemDoesNotDiscardLaterItems()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0078s",
+      "name": "testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles()",
+      "nodeIdentifier": "SharedContentPreservationTests/testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0053s",
+      "name": "testCancellationWhileOriginalProviderLoadsCannotPublishOrClearPrevious()",
+      "nodeIdentifier": "SharedContentPreservationTests/testCancellationWhileOriginalProviderLoadsCannotPublishOrClearPrevious()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0072s",
+      "name": "testCompetingManagerCannotPublishFromStaleProviderSnapshot()",
+      "nodeIdentifier": "SharedContentPreservationTests/testCompetingManagerCannotPublishFromStaleProviderSnapshot()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,025s",
+      "name": "testConcurrentEqualFilenamesRetainEveryOriginalByteAndName()",
+      "nodeIdentifier": "SharedContentPreservationTests/testConcurrentEqualFilenamesRetainEveryOriginalByteAndName()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0028s",
+      "name": "testCopyFailureAndUnownedCleanupDoNotDeleteOtherData()",
+      "nodeIdentifier": "SharedContentPreservationTests/testCopyFailureAndUnownedCleanupDoNotDeleteOtherData()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,07s",
+      "name": "testImageNamesCannotEscapeAndEqualNamesDoNotOverwrite()",
+      "nodeIdentifier": "SharedContentPreservationTests/testImageNamesCannotEscapeAndEqualNamesDoNotOverwrite()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0088s",
+      "name": "testLateOldAcknowledgementPreservesNewHandoffAndFiles()",
+      "nodeIdentifier": "SharedContentPreservationTests/testLateOldAcknowledgementPreservesNewHandoffAndFiles()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0062s",
+      "name": "testLaterItemFailurePreservesPreviousHandoffAndCleansOnlyCurrentStaging()",
+      "nodeIdentifier": "SharedContentPreservationTests/testLaterItemFailurePreservesPreviousHandoffAndCleansOnlyCurrentStaging()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0055s",
+      "name": "testOldAcknowledgementCannotDeleteFilesReferencedByUpdatedPayload()",
+      "nodeIdentifier": "SharedContentPreservationTests/testOldAcknowledgementCannotDeleteFilesReferencedByUpdatedPayload()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,013s",
+      "name": "testRealConcurrentFileProvidersPreserveOrderAndDuplicateNames()",
+      "nodeIdentifier": "SharedContentPreservationTests/testRealConcurrentFileProvidersPreserveOrderAndDuplicateNames()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,006s",
+      "name": "testReentrantImportAndClearRefuseWhileOriginalProviderIsPending()",
+      "nodeIdentifier": "SharedContentPreservationTests/testReentrantImportAndClearRefuseWhileOriginalProviderIsPending()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,00063s",
+      "name": "testSharedDIPreservesOneOriginalActorPerProcess()",
+      "nodeIdentifier": "SharedContentPreservationTests/testSharedDIPreservesOneOriginalActorPerProcess()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0045s",
+      "name": "testUnscopedClearAndUnversionedSaveCannotEraseExistingHandoff()",
+      "nodeIdentifier": "SharedContentPreservationTests/testUnscopedClearAndUnversionedSaveCannotEraseExistingHandoff()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0036s",
+      "name": "testUnsupportedProviderFailsWholeImportAndRemovesOnlyNewFiles()",
+      "nodeIdentifier": "SharedContentPreservationTests/testUnsupportedProviderFailsWholeImportAndRemovesOnlyNewFiles()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0024s",
+      "name": "testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+      "nodeIdentifier": "SharedImagePreservationTests/testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,019s",
+      "name": "testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+      "nodeIdentifier": "SharedImagePreservationTests/testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0024s",
+      "name": "testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+      "nodeIdentifier": "SharedImagePreservationTests/testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,021s",
+      "name": "testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+      "nodeIdentifier": "SharedImagePreservationTests/testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0048s",
+      "name": "testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+      "nodeIdentifier": "SharedImagePreservationTests/testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0049s",
+      "name": "testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+      "nodeIdentifier": "SharedImagePreservationTests/testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0051s",
+      "name": "testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+      "nodeIdentifier": "SharedImagePreservationTests/testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0038s",
+      "name": "testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+      "nodeIdentifier": "SharedImagePreservationTests/testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0035s",
+      "name": "testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+      "nodeIdentifier": "SharedImagePreservationTests/testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0047s",
+      "name": "testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+      "nodeIdentifier": "SharedImagePreservationTests/testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0024s",
+      "name": "testAllSiblingAwaitsCancelWithoutAnyNativeCallback()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testAllSiblingAwaitsCancelWithoutAnyNativeCallback()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0012s",
+      "name": "testCancellationSettlesBeforeOriginalProviderCompletes()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testCancellationSettlesBeforeOriginalProviderCompletes()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0072s",
+      "name": "testManagerCancellationCleansStagingAndReleasesImportBeforeLateFileCallback()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testManagerCancellationCleansStagingAndReleasesImportBeforeLateFileCallback()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,012s",
+      "name": "testNativeCallbackAndCancellationRaceSettlesExactlyOnce()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testNativeCallbackAndCancellationRaceSettlesExactlyOnce()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,002s",
+      "name": "testNativeProviderErrorIsPreservedWithoutReclassification()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testNativeProviderErrorIsPreservedWithoutReclassification()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0024s",
+      "name": "testOriginalTextAndFileURLValuesRemainExact()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testOriginalTextAndFileURLValuesRemainExact()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,00081s",
+      "name": "testPrecancelledTaskDoesNotStartNativeProvider()",
+      "nodeIdentifier": "SharedItemProviderCancellationTests/testPrecancelledTaskDoesNotStartNativeProvider()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,002s",
+      "name": "testNativeUTF8AndUTF16RepresentationsRetainExactText()",
+      "nodeIdentifier": "SharedTextRepresentationTests/testNativeUTF8AndUTF16RepresentationsRetainExactText()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,0015s",
+      "name": "testRegisteredNSStringRetainsEveryUnicodeScalar()",
+      "nodeIdentifier": "SharedTextRepresentationTests/testRegisteredNSStringRetainsEveryUnicodeScalar()",
+      "result": "Passed"
+    }
+  ],
+  "class_counts": {
+    "SharedContentPreservationTests": 17,
+    "SharedImagePreservationTests": 10,
+    "SharedItemProviderCancellationTests": 7,
+    "SharedTextRepresentationTests": 2
+  },
+  "closure": [
+    {
+      "id": 92443,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "id": 92443,
+      "kind": "pgid",
+      "result": "ESRCH"
+    },
+    {
+      "id": 92553,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "id": 92553,
+      "kind": "pgid",
+      "result": "ESRCH"
+    },
+    {
+      "id": 92563,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "id": 92563,
+      "kind": "pgid",
+      "result": "ESRCH"
+    }
+  ],
+  "dependency_count": 1028,
+  "finished_at": "2026-12-06T13:52:39.715976+00:00",
+  "lease": {
+    "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-shared-image-255b921a-candidate36-r1.json",
+    "sha256": "017dfadec4ee7c2055fb6142558e05e37a56096b2434c0caabb7a209d7311335",
+    "state": "finished"
+  },
+  "native_controller_sha256": "ce4538beae794ad8cd1ff2ff0d4d14bc553f11e53a7372e1388516bdd8ee3657",
+  "native_replayed": false,
+  "original_pin_revisions": {
+    "96a2f8a0fa41e9e09af4585e2724c4e825410b91": "/Users/m1/caches/managed/sources/c1e9153a0bf5f62ab05a635e/checkouts/swift-log",
+    "c102aaa266ac69a26d08ee6861da710283988e3b": "/Users/m1/caches/managed/sources/c1e9153a0bf5f62ab05a635e/checkouts/Pulse",
+    "c6fe6442e6a64250495669325044052e113e990c": "/Users/m1/caches/managed/sources/c1e9153a0bf5f62ab05a635e/checkouts/swift-protobuf"
+  },
+  "products_members": 124,
+  "profile_fidelity_boundary": "Visible UIKit-rendered sRGB RGBA; not encoded ICC/HDR/16bit or original encoded UIImage bytes",
+  "raw_receipt": {
+    "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/candidate36-r1/receipt.json",
+    "sha256": "0f1ef43e501e326f200efa0155a4a50b5295514aee606d62d66bb1b50e1fd3e9"
+  },
+  "schema": "pinkha-original-shared-uiimage-qualified-candidate-v1",
+  "source": "b51790c9c885a2f98384a2de5e136162e4648a95",
+  "source_and_dependencies_stable": true,
+  "source_count": 85,
+  "status": "ORIGINAL_PACKAGE_CATALYST_36_PASS",
+  "xcresult_members": 159
+}

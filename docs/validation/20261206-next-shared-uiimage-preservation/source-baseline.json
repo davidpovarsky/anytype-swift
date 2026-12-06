@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "asana_task": "1221200082233367",
+  "base": "a3d233191ebb197c3730659436c526b21c35630c",
+  "source_preimages": {
+    "storage": {
+      "path": "Modules/SharedContentManager/Sources/SharedFileStorage.swift",
+      "blob": "db618b27baf907ea9ef451317b016be7eaed8c05",
+      "sha256": "ca528be8859435705950ea9025cd589b7ef4274668fc49a585a26ce45004dc8f"
+    },
+    "preservation": {
+      "path": "Modules/SharedContentManager/Tests/SharedContentManagerTests/SharedContentPreservationTests.swift",
+      "blob": "541183e17943bd047ac4b4369ca7e4b61365ce27",
+      "sha256": "9f55cf6d96a44e780b03703a3269e16a822968da71e14d852181991c8e3754f6"
+    }
+  },
+  "prior26": {
+    "source": "50f4521ab8e7418b9cef06a4bbb327a892e414a7",
+    "same_current_blobs": {
+      "preservation17": "541183e17943bd047ac4b4369ca7e4b61365ce27",
+      "unicode2": "840a11d41407d18b3bfe92956a320fa4ffbe3319",
+      "cancellation7": "8fc30ab0eca98fd73b3f5a05b37522fdb3a1dfcd"
+    },
+    "candidate_allowed_change": "Only XCTAssertEqual(a.lastPathComponent, \"PHOTO.jpg\") becomes \"PHOTO.png\"; every other existing byte is unchanged."
+  },
+  "new_fixture": {
+    "path": "Modules/SharedContentManager/Tests/SharedContentManagerTests/SharedImagePreservationTests.swift",
+    "sha256": "83f96d8c80d9b604c6dc56d19923b96280cf1e70d849f3fa6f07368c1842c873",
+    "methods": [
+      "testTransparentPixelsAndAlphaSurviveOriginalImageStorage",
+      "testOpaqueHighFrequencyColorsAreNotLossilyRecompressed",
+      "testAllEightOriginalUIImageOrientationsKeepVisualContent",
+      "testDisplayP3ImageKeepsNativeRenderedColorAndAlpha",
+      "testUIImageScaleDoesNotReduceEncodedPixelDimensions",
+      "testPNGContainerAndUnicodeFilenameReopenFromWrittenFile",
+      "testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory",
+      "testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff",
+      "testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes",
+      "testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName"
+    ],
+    "state": "NOT_RUN",
+    "boundaries": "Real UIKit/CGImage/ImageIO/filesystem and original SharedFileStorage; exact visible RGBA8 comparison, all eight orientations, DisplayP3 rendered to explicit sRGB, physical pixels, genuine PNG type, concurrent names, cancellation, actual occupied-path error, unchanged PNG/JPEG file bytes. This does not prove arbitrary HDR/16-bit/animated content, original encoded UIImage bytes, cross-process extension or middleware acceptance."
+  },
+  "audit": {
+    "mac1": {
+      "path": "/Users/m1/builds/pinkha-next-255b921a/shared-uiimage-audit-mac1-20261206-1247.json",
+      "sha256": "4f198dd6ba0cbf95dd3c829ced2da788957310cb95352ab55d48e166b8d4e5b1",
+      "bytes": 108038,
+      "commons": 18,
+      "worktrees": 94,
+      "dirty": [],
+      "missing_unknown": 0,
+      "errors": [],
+      "active_leases": 2
+    },
+    "mac2": {
+      "at": "2026-12-06T12:46:59.903622+00:00",
+      "worktrees": 53,
+      "commons": 37,
+      "dirty": [],
+      "errors": [],
+      "stored_in_session": true,
+      "no_host_receipt_write_due_disk_hold": true
+    },
+    "gcp": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/shared-uiimage-audit-gcp-20261206-1247.json",
+      "sha256": "f0fa78b3a0cf7b2c0899a820669ea38fc4d92e7d15667248bc0b247e62d8ed89",
+      "bytes": 105689,
+      "worktrees": 31,
+      "missing_unknown": 0,
+      "dirty": [],
+      "errors": [],
+      "heartbeat_selected_count": 135,
+      "heartbeat_recent": [
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+          "state": "working",
+          "stage": "IDEA06 TopicDocuments original Core10 PASS12:40:20; grammar3exit0; native/lease closed; sealing277/417/38",
+          "evidence": "Source382de3d;logc56cf599;receipt492f9495;closurea255584e.10realmethodsPASS;fulloriginalKitfc4,277source+417depsstable,38binarysealed.Only0.2GiB/256MiBcustody;App/SDK/provider/device NOT_RUN.",
+          "at": 1796561106,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+          "state": "working",
+          "stage": "IDEA06 TopicDocuments original Core10 PASS12:40:20; grammar3exit0; native/lease closed; sealing277/417/38",
+          "evidence": "Source382de3d;logc56cf599;receipt492f9495;closurea255584e.10realmethodsPASS;fulloriginalKitfc4,277source+417depsstable,38binarysealed.Only0.2GiB/256MiBcustody;App/SDK/provider/device NOT_RUN.",
+          "at": 1796561106,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+          "state": "working",
+          "stage": "Chat preload request ownership source",
+          "evidence": "Asana1221199780413391; audited3hosts; State+constructor+10fixtures drafting; original SDK/models held; native NOT_RUN; source64MiB/128MiB; no cache/device lease",
+          "at": 1796559866,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+          "state": "working",
+          "stage": "Chat preload request ownership source",
+          "evidence": "Asana1221199780413391; audited3hosts; State+constructor+10fixtures drafting; original SDK/models held; native NOT_RUN; source64MiB/128MiB; no cache/device lease",
+          "at": 1796559866,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+          "state": "working",
+          "stage": "Long body/table baseline283bef published; original writer93c unchanged; peer review before actual baseline2",
+          "evidence": "New genuine full-doc fixtures + separate TEST-ONLY whole-body oracle. Own warm1GiB/1.5GiB native pending, none running. Strictcopy804/color69 OPEN. Allhost claim1221199798217797.",
+          "at": 1796559819,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+          "state": "working",
+          "stage": "Long body/table baseline283bef published; original writer93c unchanged; peer review before actual baseline2",
+          "evidence": "New genuine full-doc fixtures + separate TEST-ONLY whole-body oracle. Own warm1GiB/1.5GiB native pending, none running. Strictcopy804/color69 OPEN. Allhost claim1221199798217797.",
+          "at": 1796559819,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+          "state": "working",
+          "stage": "root-f6bb-upload18-integrated-three-product-lanes",
+          "evidence": "Root f6bb4fc integrated verified original upload18; child1221199517727697 closed, parent OPEN. Snapshot16 independent closure-schema correction pending. PDF804 exact-copy OPEN. Chat/topic-docs/long-body lanes active. NEXT31 sent12:15:49Z id1a24b48243669cc9.",
+          "at": 1796559631,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17"
+        },
+        {
+          "project": "Anytype / Pinkha",
+          "project_id": "7853a1da0910baa288f733d9bac9188b",
+          "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+          "state": "working",
+          "stage": "root-f6bb-upload18-integrated-three-product-lanes",
+          "evidence": "Root f6bb4fc integrated verified original upload18; child1221199517727697 closed, parent OPEN. Snapshot16 independent closure-schema correction pending. PDF804 exact-copy OPEN. Chat/topic-docs/long-body lanes active. NEXT31 sent12:15:49Z id1a24b48243669cc9.",
+          "at": 1796559631,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17"
+        },
+        {
+          "project": "7853a1da0910baa288f733d9bac9188b",
+          "project_id": "77f31085a9f301de182854d361d7a848",
+          "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+          "state": "stopped",
+          "stage": "Reporting correction: project ID was passed as a name; no separate project work",
+          "evidence": "Own09:07 report used an ID in --project and created a duplicate name. Original verified project Anytype / Pinkha and same conversation/agent/run remain authoritative. No source/native work belongs to this duplicate.",
+          "at": 1796548162,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d"
+        },
+        {
+          "project": "7853a1da0910baa288f733d9bac9188b",
+          "project_id": "77f31085a9f301de182854d361d7a848",
+          "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+          "state": "stopped",
+          "stage": "Reporting correction: project ID was passed as a name; no separate project work",
+          "evidence": "Own09:07 report used an ID in --project and created a duplicate name. Original verified project Anytype / Pinkha and same conversation/agent/run remain authoritative. No source/native work belongs to this duplicate.",
+          "at": 1796548162,
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d"
+        }
+      ]
+    },
+    "historical_missing": "Prior65GCP/1Mac1 missing registrations remain UNKNOWN. Their absence from current pruned worktree list is not ownership release.",
+    "asana_project_metadata": {
+      "tasks": 161,
+      "all_pages_read": true,
+      "shared_parent": "1221195927519406",
+      "cancellation_child": "1221195926280573"
+    },
+    "peer_consumer_review": "Research inspected two original App consumers, original ActionService/FileActions/FileService and opaque SharedContent URL schema. No JPEG-only or suffix precondition found. Native RPC PNG acceptance not inferred."
+  },
+  "original_policy": {
+    "upstream_commit": "b6c1cd7eb114b3ccdff2e58cabea58fd721e6476",
+    "upstream_title": "IOS-2184 Refactoring",
+    "f34_blob": "46d593d881e276c42d5f14731a4148c10385142d",
+    "existing": "UIImage jpegData(compressionQuality:0.5), name.jpg",
+    "allocated": "UIImage PNG encoding/name.png; original file-backed copy byte-exact and all staging/cancellation/ACK/API preserved."
+  },
+  "genuine_native_route": {
+    "package_sha256": "16b8f3160b32bb74c3e05f7d51e1bf3a5719732398d2d4046df5cacf2370d173",
+    "historical_full_original26": "72d1c4a72fce19e26b55a14e7dcf53ed0f52cbcc",
+    "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+    "current_native": "NOT_RUN; new current source must be freshly built/tested after reviewed runner/admission; no SDK or substitute modules.",
+    "pins": [
+      {
+        "identity": "pulse",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/kean/Pulse",
+        "state": {
+          "branch": "5.1.2",
+          "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+        }
+      },
+      {
+        "identity": "swift-log",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-log",
+        "state": {
+          "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+        }
+      },
+      {
+        "identity": "swift-protobuf",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-protobuf",
+        "state": {
+          "branch": "1.32.0",
+          "revision": "c6fe6442e6a64250495669325044052e113e990c"
+        }
+      }
+    ]
+  }
+}

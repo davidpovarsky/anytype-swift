@@ -1,0 +1,197 @@
+{
+  "actual_cases": [
+    {
+      "duration": "0,014s",
+      "name": "testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+      "nodeIdentifier": "SharedImagePreservationTests/testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,63s",
+      "name": "testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+      "nodeIdentifier": "SharedImagePreservationTests/testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,0055s",
+      "name": "testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+      "nodeIdentifier": "SharedImagePreservationTests/testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,052s",
+      "name": "testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+      "nodeIdentifier": "SharedImagePreservationTests/testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,0084s",
+      "name": "testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+      "nodeIdentifier": "SharedImagePreservationTests/testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,0044s",
+      "name": "testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+      "nodeIdentifier": "SharedImagePreservationTests/testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+      "result": "Passed"
+    },
+    {
+      "duration": "0,011s",
+      "name": "testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+      "nodeIdentifier": "SharedImagePreservationTests/testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,0092s",
+      "name": "testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+      "nodeIdentifier": "SharedImagePreservationTests/testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,0055s",
+      "name": "testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+      "nodeIdentifier": "SharedImagePreservationTests/testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+      "result": "Failed"
+    },
+    {
+      "duration": "0,011s",
+      "name": "testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+      "nodeIdentifier": "SharedImagePreservationTests/testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+      "result": "Failed"
+    }
+  ],
+  "actual_counts": {
+    "failedTests": 7,
+    "passedTests": 3,
+    "skippedTests": 0,
+    "totalTestCount": 10
+  },
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "all_owned_processes_closed": true,
+  "assertion_failures": 40,
+  "cache_owner_before_sha256": "cd2486bc4ac04f0b2babf30476b0b48ca5b317929288fb4be40440b7b491e7f1",
+  "cache_reuse_safe": true,
+  "closure_original": [
+    {
+      "group_closed": true,
+      "observed_at": "2026-12-06T13:35:24.629779+00:00",
+      "parent_exit": 0,
+      "parent_reaped": true,
+      "pgid": 81430,
+      "phase": "resolve",
+      "pid": 81430
+    },
+    {
+      "group_closed": true,
+      "observed_at": "2026-12-06T13:35:24.629799+00:00",
+      "parent_exit": 0,
+      "parent_reaped": true,
+      "pgid": 81592,
+      "phase": "destinations",
+      "pid": 81592
+    },
+    {
+      "group_closed": true,
+      "observed_at": "2026-12-06T13:35:24.629803+00:00",
+      "parent_exit": 65,
+      "parent_reaped": true,
+      "pgid": 81598,
+      "phase": "native",
+      "pid": 81598
+    }
+  ],
+  "closure_rechecked": [
+    {
+      "at": "2026-12-06T13:43:35.186220+00:00",
+      "id": 81430,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "at": "2026-12-06T13:43:35.186225+00:00",
+      "id": 81430,
+      "kind": "pgid",
+      "result": "ESRCH"
+    },
+    {
+      "at": "2026-12-06T13:43:35.186228+00:00",
+      "id": 81592,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "at": "2026-12-06T13:43:35.186231+00:00",
+      "id": 81592,
+      "kind": "pgid",
+      "result": "ESRCH"
+    },
+    {
+      "at": "2026-12-06T13:43:35.186234+00:00",
+      "id": 81598,
+      "kind": "pid",
+      "result": "ESRCH"
+    },
+    {
+      "at": "2026-12-06T13:43:35.186236+00:00",
+      "id": 81598,
+      "kind": "pgid",
+      "result": "ESRCH"
+    }
+  ],
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "custody_sealed": true,
+  "dependency_count": 1028,
+  "executed_controller_sha256": "e096d537f36fc630d4f2bd9fc03ca9d628e55c51211dc60529d622d837e82401",
+  "finished_at": "2026-12-06T13:43:36.613368+00:00",
+  "fixture_owner_contract": {
+    "independent_root_and_marker_uuids": true,
+    "prior_reader_failure_preserved": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2-custody-completion/receipt.json",
+    "source_sha256": "83f96d8c80d9b604c6dc56d19923b96280cf1e70d849f3fa6f07368c1842c873"
+  },
+  "lease": {
+    "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-shared-image-255b921a-baseline10-r2.json",
+    "sha256": "8eb95d9e057cee59d0223a0b0401fafec3ef7cf085a1215ffb17565af132df73",
+    "state": "finished"
+  },
+  "lock_paths": [
+    "/Users/m1/.local/state/mac-storage/locks/8aee0c8def0fd5744db9ea6a.workspace.lock",
+    "/Users/m1/builds/pinkha-next-shared-image-255b921a/native-cache.lock",
+    "/Users/m1/.local/state/mac-storage/locks/a8409caad6c0a033a3180356.packages.lock"
+  ],
+  "native_log_summary_line": "Executed 10 tests, with 40 failures (0 unexpected) in 0.752 (0.757) seconds",
+  "native_products": {
+    "cache_and_sealed_copy_equal": true,
+    "manifest": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2/native-products-manifest.json",
+    "members": 124,
+    "sha256": "97eb161004db31a76710e749d0c8d22015af1c12f6dde9f2df46f9476272a3c9"
+  },
+  "native_replayed": false,
+  "original_controller_status": "CONTROLLER_ERROR_RETAINED",
+  "raw_phase_manifest_sha256": "d782f8d6138d98185aff6970ac6ae0f88c0f059690d380f8622a6edddf7921b9",
+  "raw_phase_unchanged": true,
+  "raw_receipt": {
+    "controller_exit_code": 125,
+    "native_exit_code": 65,
+    "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2/receipt.json",
+    "sha256": "36d1be9a07fc7e796e8c502a3a455efa924592f177ec326e64da951589cc285d"
+  },
+  "retained_failed_fixtures": {
+    "count": 7,
+    "manifest": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2-custody-completion-r2/retained-fixtures.json",
+    "sha256": "b9f73b893c63ecadcce39dc7b95ac738611a6727a01f9bcd62f961b8acac7e3f"
+  },
+  "schema": "pinkha-shared-uiimage-custody-completion-v1",
+  "source_and_dependencies_stable": true,
+  "source_copy": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2-custody-completion-r2/executed-source",
+  "source_count": 85,
+  "started_at": "2026-12-06T13:43:35.185245+00:00",
+  "status": "BASELINE_NATIVE_RED_CUSTODY_COMPLETED_SEPARATELY",
+  "xcresult_custody": {
+    "manifest": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2-custody-completion-r2/xcresult-manifest.json",
+    "members": 1619,
+    "outside_reused_cache": true,
+    "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/baseline10-r2/SharedImagePreservation.xcresult",
+    "sha256": "193ec2e52a1aeef60d6952127a55789170d2f8dad7c920213ba7f094451d2e73"
+  }
+}

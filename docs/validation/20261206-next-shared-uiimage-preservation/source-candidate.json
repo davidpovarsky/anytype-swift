@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "baseline": "caf76e7855b764572e1c52ba03216ed9a1beabb5",
+  "base_root": "a3d233191ebb197c3730659436c526b21c35630c",
+  "task": "1221200082233367",
+  "product_sha256": "adaa77a7dffc5e809065e63ada2855107c08ffee0b6bf1a2174f14785dcdd97f",
+  "new10_sha256": "83f96d8c80d9b604c6dc56d19923b96280cf1e70d849f3fa6f07368c1842c873",
+  "prior26": {
+    "only_change": "SharedContentPreservationTests.testImageNamesCannotEscapeAndEqualNamesDoNotOverwrite: expected PHOTO.jpg becomes PHOTO.png",
+    "literal_inverse_restores_entire_original_file": true,
+    "all_other_25_methods_and_helpers_unchanged": true,
+    "new10_baseline_candidate_byte_identical": true
+  },
+  "product_scope": "Original saveImageToGroup encoder and matching suffix only. Public protocol, storage reservation/error/cancellation/cleanup/lock and file-backed copy remain unchanged.",
+  "native": "NOT_RUN; no acceptance inferred from source"
+}
