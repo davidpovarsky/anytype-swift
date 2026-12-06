@@ -47,11 +47,11 @@ try:
  own=(2 if args.phase=="build" else 6)*1024**3;shared=4*1024**3;planned=max(0,10*1024**3-original);free=freebytes()
  r["capacity"]={"free_before":free,"own_peak_increment":own,"shared_os_margin":shared,"planned_original_app_headroom":planned,"other_growth":other,"live_leases":live,"required":own+shared+planned+other,"own_peak_memory_estimate":2684354560,"memory_pressure":run(["memory_pressure","-Q"]),"swap":run(["sysctl","vm.swapusage"])}
  assert free>own+shared+planned+other,"NO_DISPATCH: measured next phase does not fit live allocations"
- ps=run(["ps","-axo","pid,uid,comm"])
- rows=ps.splitlines()[1:];uidCount=sum(1 for x in rows if len(x.split())>1 and x.split()[1]==str(os.getuid()))
- uidlimit=int(run(["sysctl","-n","kern.maxprocperuid"]));globalLimit=int(run(["sysctl","-n","kern.maxproc"]))
- r["process_capacity"]={"uid_count":uidCount,"uid_limit":uidlimit,"global_count":len(rows),"global_limit":globalLimit,"own_increment_estimate":220}
- assert uidlimit-uidCount>220 and globalLimit-len(rows)>220,"NO_DISPATCH: exact process need"
+ import importlib.util
+ reader=pathlib.Path(__file__).with_name("native_process_capacity.py")
+ spec=importlib.util.spec_from_file_location("original_quick49_process_capacity",reader)
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ r["process_capacity"]=module.read_process_capacity(dev,220,d/"process-capacity.json")
  leasepath=state/"leases"/(plan["job_key"]+".direct-native49-"+args.attempt+".json");assert not leasepath.exists()
  lease={**plan,"state":"running","pid":os.getpid(),"started":now(),"estimate_incremental_bytes":own,"estimate_memory_bytes":2684354560,"before_bytes":free,"execution":"original source/test iOSSimulator component; genuine sealed binary models; no SDK compiler"}
  ls();save()
