@@ -61,6 +61,39 @@ def read_inputs(repo, cohort):
         "newPackageResolved": "Must be produced by the actual original Xcode resolver, then pinned and verified before native test."}
 
 def checked_existing(component, expected):
+    component = P(component)
+    target_roots = {"Sources", "Tests"}
+    expected_nodes = {name: "directory" for name in target_roots}
+    for rel in expected:
+        relative = P(rel)
+        assert not relative.is_absolute() and relative.as_posix() == rel
+        assert ".." not in relative.parts
+        if relative.parts[0] in target_roots:
+            expected_nodes[rel] = "file"
+            for parent in relative.parents:
+                if parent != P("."):
+                    expected_nodes[parent.as_posix()] = "directory"
+        else:
+            assert rel == "Package.swift", rel
+    observed = set()
+    pending = [component/name for name in sorted(target_roots)]
+    while pending:
+        path = pending.pop()
+        attributes = path.lstat()
+        assert attributes.st_uid == 501 and not path.is_symlink()
+        assert path.resolve() == path
+        relative = path.relative_to(component).as_posix()
+        if stat.S_ISDIR(attributes.st_mode):
+            kind = "directory"
+        else:
+            assert stat.S_ISREG(attributes.st_mode), relative
+            kind = "file"
+        assert expected_nodes.get(relative) == kind, ("Unexpected target input", relative, kind)
+        assert relative not in observed
+        observed.add(relative)
+        if kind == "directory":
+            pending.extend(sorted(path.iterdir(), key=str))
+    assert observed == set(expected_nodes), ("Target input membership differs", observed)
     for rel, item in expected.items():
         raw = regular(component/rel)
         assert len(raw) == item["bytes"] and sha(raw) == item["sha256"], rel
