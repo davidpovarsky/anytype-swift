@@ -1,0 +1,128 @@
+{
+  "source_head": "9f2362b3ecea3aa67e0eca6b56a1302a7250bc63",
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/url-identity/Modules/AnytypeCore",
+  "started": "2026-12-06T00:10:21.563222+00:00",
+  "qualification": "Full original AnytypeCore package: six unchanged compatibility methods and thirteen URL identity methods, no app/device claim",
+  "dependencies_before": {
+    "pulse": {
+      "head": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "tracked_dirty": ""
+    },
+    "swift-log": {
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "tracked_dirty": ""
+    },
+    "swift-protobuf": {
+      "head": "c6fe6442e6a64250495669325044052e113e990c",
+      "tracked_dirty": ""
+    }
+  },
+  "resolution": {
+    "command": [
+      "xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-255b921a/url-identity/Modules/AnytypeCore",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/resolution",
+      "--skip-update",
+      "resolve"
+    ],
+    "exit": 0,
+    "resolved_pins": {
+      "pulse": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "swift-log": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "swift-protobuf": "c6fe6442e6a64250495669325044052e113e990c"
+    },
+    "host_matches": {
+      "pulse": true,
+      "swift-log": true,
+      "swift-protobuf": true
+    },
+    "consumer_sha256": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd"
+  },
+  "pid": 11108,
+  "exit": 65,
+  "finished": "2026-12-06T00:10:43.413159+00:00",
+  "input_count": 61,
+  "inputs_unchanged": true,
+  "dependencies_unchanged": true,
+  "log_sha256": "5ce19adc99f9a6da4b5231ea768a9197eb4933c088e9efdc266bf7e1780a5e3b",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 3,
+        "passedTests": 16,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AnytypeCore \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 3,
+    "finishTime": 1796515842.346,
+    "passedTests": 16,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796515826.027,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "XCTAssertEqual failed: (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-&-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%7B%22ship_from%22:%22RU%22,%22sku_id%22:%2212000019661167164%22%7D&pdp_npi=2@dis!RUB!15%C2%A0444,15%20%D1%80%D1%83%D0%B1.!10%C2%A0810,91%20%D1%80%D1%83%D0%B1.!!!!!@21135c3a16612697582432384ede90!12000019661167164!gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\") is not equal to (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-%252526-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%25257B%252522ship_from%252522%25253A%252522RU%252522%25252C%252522sku_id%252522%25253A%25252212000019661167164%252522%25257D&pdp_npi=2%252540dis%252521RUB%25252115%2525C2%2525A0444%25252C15%252520%D1%80%D1%83%D0%B1.%25252110%2525C2%2525A0810%25252C91%252520%D1%80%D1%83%D0%B1.%252521%252521%252521%252521%252521%25254021135c3a16612697582432384ede90%25252112000019661167164%252521gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 15,
+        "testIdentifierString": "AnytypeURLTests/test_createFromString_to_URL()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AnytypeURLTests/test_createFromString_to_URL",
+        "testName": "test_createFromString_to_URL()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-&-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%7B%22ship_from%22:%22RU%22,%22sku_id%22:%2212000019661167164%22%7D&pdp_npi=2@dis!RUB!15%C2%A0444,15%20%D1%80%D1%83%D0%B1.!10%C2%A0810,91%20%D1%80%D1%83%D0%B1.!!!!!@21135c3a16612697582432384ede90!12000019661167164!gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\") is not equal to (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-%252526-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%25257B%252522ship_from%252522%25253A%252522RU%252522%25252C%252522sku_id%252522%25253A%25252212000019661167164%252522%25257D&pdp_npi=2%252540dis%252521RUB%25252115%2525C2%2525A0444%25252C15%252520%D1%80%D1%83%D0%B1.%25252110%2525C2%2525A0810%25252C91%252520%D1%80%D1%83%D0%B1.%252521%252521%252521%252521%252521%25254021135c3a16612697582432384ede90%25252112000019661167164%252521gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 19,
+        "testIdentifierString": "AnytypeURLTests/test_createFromURLString_to_URL()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AnytypeURLTests/test_createFromURLString_to_URL",
+        "testName": "test_createFromURLString_to_URL()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"https://example.com/%D7%91%D6%B0%D6%BC%D7%A8%D6%B5%D7%90%D7%A9%D6%B4%D7%81%D7%99%D7%AA%25252F%D7%90?%D7%9E%D7%A7%D7%95%D7%A8=%D7%A9%D7%91%D7%AA%252526%D7%A2%D7%9E%D7%95%D7%93%25253D%D7%91%F0%9F%93%96&lang=%D7%A2%D7%91%D7%A8%D7%99%D7%AA#%D7%94%D7%A2%D7%A8%D7%94%252523%D7%90\") is not equal to (\"https://example.com/%D7%91%D6%B0%D6%BC%D7%A8%D6%B5%D7%90%D7%A9%D6%B4%D7%81%D7%99%D7%AA%2F%D7%90?%D7%9E%D7%A7%D7%95%D7%A8=%D7%A9%D7%91%D7%AA%26%D7%A2%D7%9E%D7%95%D7%93%3D%D7%91%F0%9F%93%96&lang=%D7%A2%D7%91%D7%A8%D7%99%D7%AA#%D7%94%D7%A2%D7%A8%D7%94%23%D7%90\")",
+        "targetName": "AnytypeCoreTests",
+        "testIdentifier": 9,
+        "testIdentifierString": "AnytypeURLIdentityTests/testMixedHebrewUnicodeRemainsReadableWithoutChangingQueryIdentity()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AnytypeURLIdentityTests/testMixedHebrewUnicodeRemainsReadableWithoutChangingQueryIdentity",
+        "testName": "testMixedHebrewUnicodeRemainsReadableWithoutChangingQueryIdentity()"
+      }
+    ],
+    "title": "Test - AnytypeCore",
+    "topInsights": [
+      {
+        "category": "Common Failures",
+        "impact": "66% of failures",
+        "text": "2 runs of 2 tests failed with XCTAssertEqual failed: (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-&-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%7B%22ship_from%22:%22RU%22,%22sku_id%22:%2212000019661167164%22%7D&pdp_npi=2@dis!RUB!15%C2%A0444,15%20%D1%80%D1%83%D0%B1.!10%C2%A0810,91%20%D1%80%D1%83%D0%B1.!!!!!@21135c3a16612697582432384ede90!12000019661167164!gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\") is not equal to (\"[Optional(https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-%252526-Bookmarks?node-id=12395:1153), Optional(https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%25257B%252522ship_from%252522%25253A%252522RU%252522%25252C%252522sku_id%252522%25253A%25252212000019661167164%252522%25257D&pdp_npi=2%252540dis%252521RUB%25252115%2525C2%2525A0444%25252C15%252520%D1%80%D1%83%D0%B1.%25252110%2525C2%2525A0810%25252C91%252520%D1%80%D1%83%D0%B1.%252521%252521%252521%252521%252521%25254021135c3a16612697582432384ede90%25252112000019661167164%252521gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO), Optional(https://en.wikipedia.org/wiki/Live_%E2%80%93_Friday_the_13th), Optional(https://en.wikipedia.org/wiki/Can%C3%A3_River), Optional(https://xn--80ajghhoc2aj1c8b.xn--p1ai), Optional(https://a/b#c)]\")"
+      },
+      {
+        "category": "Longest Test Runs",
+        "impact": "97% of duration",
+        "text": "1 longest test run with outlier durations exceeding 0.42s (three standard deviations)"
+      }
+    ],
+    "totalTestCount": 19
+  }
+}
