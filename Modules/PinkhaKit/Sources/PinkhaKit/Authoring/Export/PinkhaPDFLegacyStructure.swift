@@ -64,7 +64,7 @@ enum PinkhaPDFLegacyStructure {
             throw PinkhaDocumentExportError.exportFailed
         }
         var pdf = try ClassicPDF(data)
-        let updates = try pdf.outlineUpdates(outlines)
+        let updates = try pdf.outlineUpdates(outlines, modern: modernFigureCount != nil)
         if let count = modernFigureCount {
             guard count >= 0, tables == nil else { throw PinkhaDocumentExportError.exportFailed }
             try PinkhaPDFExport.validateGeneratedStructure(data)
@@ -741,7 +741,7 @@ enum PinkhaPDFLegacyStructure {
             return abs(value - expected) <= nativeCoordinateUnit(expected) * 0.500001
         }
 
-        mutating func outlineUpdates(_ witness: OutlineWitness) throws -> [Int: Data] {
+        mutating func outlineUpdates(_ witness: OutlineWitness, modern: Bool) throws -> [Int: Data] {
             guard Set(witness.sources.map(\.name)).count == witness.sources.count,
                   Set(witness.sources.compactMap(\.sourceID)).count ==
                     witness.sources.compactMap(\.sourceID).count,
@@ -807,7 +807,8 @@ enum PinkhaPDFLegacyStructure {
                 throw PinkhaDocumentExportError.exportFailed
             }
             var nativeElements: [Int: CGPDFDictionaryRef] = [:]
-            try collectNativeElements(documentID, dictionary: nativeDocument, into: &nativeElements)
+            try collectNativeElements(documentID, dictionary: nativeDocument, into: &nativeElements,
+                                      implicitModernType: modern)
             let pageSet = Set(pages)
             var spans: [Int: [OutlineSpan]] = [:]
             var nativeSpanIDs = Set<Int>()
@@ -1178,10 +1179,15 @@ enum PinkhaPDFLegacyStructure {
 
 
         mutating func collectNativeElements(_ number: Int, dictionary: CGPDFDictionaryRef,
-            into native: inout [Int: CGPDFDictionaryRef], depth: Int = 0) throws {
+            into native: inout [Int: CGPDFDictionaryRef], depth: Int = 0,
+            implicitModernType: Bool = false) throws {
             guard depth < 64, native[number] == nil else { throw PinkhaDocumentExportError.exportFailed }
             let value = try object(number)
-            guard value["Type"]?.name == "StructElem" else { throw PinkhaDocumentExportError.exportFailed }
+            // Only the separately validated modern CoreGraphics tree may omit
+            // optional /Type; the original legacy default remains explicit.
+            guard value["Type"]?.name == "StructElem" || (implicitModernType && value["Type"] == nil) else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
             native[number] = dictionary
             guard let content = value["K"] else { return }
             if content.integer != nil { return }
@@ -1197,14 +1203,16 @@ enum PinkhaPDFLegacyStructure {
                 for (index, id) in ids.enumerated() {
                     var child: CGPDFDictionaryRef?
                     guard CGPDFArrayGetDictionary(array, index, &child), let child else { throw PinkhaDocumentExportError.exportFailed }
-                    try collectNativeElements(id, dictionary: child, into: &native, depth: depth + 1)
+                    try collectNativeElements(id, dictionary: child, into: &native, depth: depth + 1,
+                                              implicitModernType: implicitModernType)
                 }
             } else {
                 var child: CGPDFDictionaryRef?
                 guard ids.count == 1, CGPDFDictionaryGetDictionary(dictionary, "K", &child), let child else {
                     throw PinkhaDocumentExportError.exportFailed
                 }
-                try collectNativeElements(ids[0], dictionary: child, into: &native, depth: depth + 1)
+                try collectNativeElements(ids[0], dictionary: child, into: &native, depth: depth + 1,
+                                          implicitModernType: implicitModernType)
             }
         }
 
