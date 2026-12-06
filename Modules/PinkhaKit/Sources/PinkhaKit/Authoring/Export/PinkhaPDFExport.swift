@@ -497,7 +497,7 @@ public enum PinkhaPDFExport {
                         admitted = false; stop.pointee = true; return
                     }
                     if let color = values[colorKey] as AnyObject? {
-                        if CFGetTypeID(color) != CGColorGetTypeID() || !CFEqual(color, black) {
+                        if CFGetTypeID(color) != CGColor.typeID || !CFEqual(color, black) {
                             admitted = false; stop.pointee = true
                         }
                     } else if range.location != text.length - 1 || range.length != 1 {
