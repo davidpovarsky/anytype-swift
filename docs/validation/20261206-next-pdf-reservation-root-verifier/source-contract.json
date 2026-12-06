@@ -1,10 +1,10 @@
 {
   "schema": "pinkha-root-reservation-verifier-source-contract/1",
-  "sourceSHA256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9",
-  "sourceBytes": 43014,
+  "sourceSHA256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b",
+  "sourceBytes": 44257,
   "inputSHA256": "39c2199d409d49bec2cc48f72c05a54f8a78dfafc77c2a054236944c906ecb89",
   "inputBytes": 95539,
-  "sourceGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r1.py",
+  "sourceGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r2.py",
   "inputGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-input-r1.json",
   "executionSurface": "Mac1, original immutable packet paths; Root owns transport, invocation and acceptance",
   "rootExpectedHEAD": "e8b7064b0aae93d424066bf3faa4a3189f60a906",
@@ -26,5 +26,61 @@
     "nativeReplay": false,
     "cacheMutation": false
   },
-  "acceptanceOwner": "Root"
+  "acceptanceOwner": "Root",
+  "activeSourceFile": "pdf-reservation-root-verifier-r2.py",
+  "previousSource": {
+    "file": "pdf-reservation-root-verifier-r1.py",
+    "sha256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9",
+    "bytes": 43014,
+    "commit": "e423ca72178030dbeb0fe9afbfabe04923454ad6"
+  },
+  "correctionPreparation": {
+    "schema": "pinkha-root-reservation-verifier-source-correction/1",
+    "at": "2026-12-06T20:36:12.569331+00:00",
+    "previous": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r1.py",
+      "bytes": 43014,
+      "sha256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9"
+    },
+    "source": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r2.py",
+      "bytes": 44257,
+      "sha256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b"
+    },
+    "input": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-input-r1.json",
+      "bytes": 95539,
+      "sha256": "39c2199d409d49bec2cc48f72c05a54f8a78dfafc77c2a054236944c906ecb89"
+    },
+    "changedFunctionsOnly": [
+      "git",
+      "snapshot_root"
+    ],
+    "moduleObservationChange": "Separate numericPID/numericPGID and pidProbe/groupProbe",
+    "protectedOriginals": [
+      "Modules/AnytypeCore/Package.resolved",
+      "Tools/OriginalQuickCaptureStorageValidation/Package.resolved",
+      "evidence/bounded-context-root-verification-20261206.json"
+    ],
+    "postSpawnSetupInsideOwnedCleanupFinally": true,
+    "astParsedOnly": true,
+    "verifierExecuted": false,
+    "nativeExecuted": false,
+    "rootHeadMutation": false,
+    "bounds": {
+      "seconds": 300,
+      "memoryBytes": 268435456
+    }
+  },
+  "candidatePhysicalHeadObservation": {
+    "path": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/coordination/root-verifier-source-candidate-head-observation-r1.json",
+    "sha256": "92e281730f0ebe05152bebd71ab13213481f56bade12d9dbaa332b6657501887",
+    "HEAD": "ee6afcfaef00928f88735562aa36bfa77418510f",
+    "at": "2026-12-06T20:36:28.874508+00:00"
+  },
+  "additionalProtectedOriginals": [
+    "Modules/AnytypeCore/Package.resolved",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved",
+    "evidence/bounded-context-root-verification-20261206.json"
+  ]
 }

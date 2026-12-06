@@ -1,0 +1,38 @@
+{
+  "schema": "pinkha-root-reservation-verifier-source-correction/1",
+  "at": "2026-12-06T20:36:12.569331+00:00",
+  "previous": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r1.py",
+    "bytes": 43014,
+    "sha256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9"
+  },
+  "source": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r2.py",
+    "bytes": 44257,
+    "sha256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b"
+  },
+  "input": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-input-r1.json",
+    "bytes": 95539,
+    "sha256": "39c2199d409d49bec2cc48f72c05a54f8a78dfafc77c2a054236944c906ecb89"
+  },
+  "changedFunctionsOnly": [
+    "git",
+    "snapshot_root"
+  ],
+  "moduleObservationChange": "Separate numericPID/numericPGID and pidProbe/groupProbe",
+  "protectedOriginals": [
+    "Modules/AnytypeCore/Package.resolved",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved",
+    "evidence/bounded-context-root-verification-20261206.json"
+  ],
+  "postSpawnSetupInsideOwnedCleanupFinally": true,
+  "astParsedOnly": true,
+  "verifierExecuted": false,
+  "nativeExecuted": false,
+  "rootHeadMutation": false,
+  "bounds": {
+    "seconds": 300,
+    "memoryBytes": 268435456
+  }
+}
