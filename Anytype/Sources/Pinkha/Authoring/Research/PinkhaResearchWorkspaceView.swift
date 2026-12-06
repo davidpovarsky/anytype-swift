@@ -15,6 +15,8 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var showsQuestionEditor = false
     @State private var editingQuestion: PinkhaOpenQuestion?
     @State private var reviewingQuestion: PinkhaOpenQuestion?
+    @State private var questionStudy: PinkhaResearchQuestionStudySession?
+    @State private var questionStudyEditor: PinkhaResearchQuestionStudy.Editor?
     @State private var groupingSource: PinkhaCollectedSource?
     @State private var sourceForQuestions: PinkhaCollectedSource?
     @State private var reviewingCollectedSource: PinkhaCollectedSource?
@@ -29,6 +31,9 @@ struct PinkhaResearchWorkspaceView: View {
     var body: some View {
         @Bindable var model = model
         let sourceDropDismissalID = model.sourceDropPresentationID
+        let studySession = questionStudy
+        let studyDismissalID = studySession?.state.reviewID
+        let studyEditor = questionStudyEditor
         NavigationStack {
             VStack(spacing: 0) {
                 Picker(tr("תצוגה", "View"), selection: $tab) {
@@ -115,9 +120,22 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(isPresented: $showsSourcePicker) {
                 sourcePicker
             }
-            .sheet(isPresented: $showsQuestionEditor, onDismiss: { Task { await model.reload() } }) {
+            .sheet(isPresented: $showsQuestionEditor, onDismiss: {
+                questionEditorDidDismiss(studyEditor, session: studySession)
+            }) {
                 PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)
             }
+            .sheet(item: Binding(
+                get: { questionStudy?.presentation },
+                set: { value in
+                    if case nil = value, let studyDismissalID, questionStudy === studySession {
+                        studySession?.hideReview(studyDismissalID)
+                    }
+                }), onDismiss: {
+                    questionStudyDidDismiss(studyDismissalID, session: studySession)
+                }) { _ in
+                    if let studySession { PinkhaResearchQuestionStudyView(session: studySession) }
+                }
             .sheet(item: $reviewingQuestion, onDismiss: { Task { await model.reload() } }) { question in
                 PinkhaResearchQuestionReviewView(model: model, question: question)
             }
@@ -150,6 +168,9 @@ struct PinkhaResearchWorkspaceView: View {
                 model.relatedAccessDidChange($0)
                 model.questionTopicsAccessDidChange($0)
                 model.sourceDropAccessDidChange()
+                if let sender = $0.object as? TorahInspectorRepository, sender === model.inspectorRepository {
+                    questionStudy?.retire()
+                }
             }
             .onDisappear {
                 relatedRetryTask?.cancel()
@@ -159,8 +180,50 @@ struct PinkhaResearchWorkspaceView: View {
                 questionTopicRetryTask = nil
                 model.cancelQuestionTopicLoad()
                 model.cancelPendingSourceDrop()
+                questionStudy?.retire()
             }
             .accessibilityIdentifier("pinkha-research-workspace")
+        }
+    }
+
+
+    private func startQuestionStudy(at questionID: UUID? = nil) {
+        guard !showsQuestionEditor, questionStudyEditor == nil, reviewingQuestion == nil,
+              !showsSourcePicker, groupingSource == nil, sourceForQuestions == nil,
+              reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments,
+              model.pendingSourceCapture == nil,
+              questionStudy == nil || questionStudy?.isClosed == true else { return }
+        do {
+            let state = try model.makeQuestionStudy(startingAt: questionID)
+            questionStudy = PinkhaResearchQuestionStudySession(model: model, state: state)
+        } catch {
+            model.error = error
+        }
+    }
+
+    private func questionStudyDidDismiss(_ presentationID: UUID?,
+                                         session: PinkhaResearchQuestionStudySession?) {
+        guard let presentationID, let session, questionStudy === session else { return }
+        session.reviewDidDismiss(presentationID) { editor in
+            guard questionStudy === session, !showsQuestionEditor, questionStudyEditor == nil,
+                  reviewingQuestion == nil, !showsSourcePicker, groupingSource == nil,
+                  sourceForQuestions == nil, reviewingCollectedSource == nil,
+                  !showsComparison, !showsSharedDocuments, model.pendingSourceCapture == nil else { return false }
+            editingQuestion = editor.input.question
+            questionStudyEditor = editor
+            showsQuestionEditor = true
+            return true
+        }
+    }
+
+    private func questionEditorDidDismiss(_ editor: PinkhaResearchQuestionStudy.Editor?,
+                                          session: PinkhaResearchQuestionStudySession?) {
+        if let editor, let session {
+            guard questionStudy === session, questionStudyEditor?.id == editor.id else { return }
+            questionStudyEditor = nil
+            session.editorDidDismiss(editor.id)
+        } else if questionStudyEditor == nil {
+            Task { await model.reload() }
         }
     }
 
@@ -401,6 +464,12 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .accessibilityIdentifier("pinkha-research-question-kind")
             questionTopicControls
+            if !model.filteredQuestions.isEmpty {
+                Button(tr("סקירה רציפה של הקושיות המוצגות", "Review displayed questions"),
+                       systemImage: "rectangle.stack") { startQuestionStudy() }
+                    .disabled(model.isLoading || model.isSaving)
+                    .accessibilityIdentifier("pinkha-question-study-start")
+            }
             if model.filteredQuestions.isEmpty && (model.questionTopicFilter == nil || model.activeQuestionTopics != nil) {
                 AnytypeText(model.hasSearchQuery || model.questionKindFilter != nil || model.questionTopicFilter != nil
                     ? tr("לא נמצאו קושיות מתאימות", "No matching questions")
@@ -438,6 +507,10 @@ struct PinkhaResearchWorkspaceView: View {
                     Button(tr("הצגת הקושיה והתירוץ", "View question and resolution")) {
                         reviewingQuestion = question
                     }
+                    Button(tr("סקירה רציפה מכאן", "Review from this question")) {
+                        startQuestionStudy(at: question.id)
+                    }
+                    .disabled(model.isLoading || model.isSaving)
                     Button(tr("עריכה", "Edit")) {
                         editingQuestion = question
                         showsQuestionEditor = true
