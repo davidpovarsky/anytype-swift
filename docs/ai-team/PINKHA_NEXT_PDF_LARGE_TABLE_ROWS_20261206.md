@@ -27,3 +27,9 @@ R2 (f79841ea): only the corrected small control was run, actual1 PASS at 2026-12
 The production delta now shares original complete-paragraph cell typesetters across strictly advancing layout fragments. It retains original table/row IDs and modern cell ownership across pages. Each reference is attached only to the fragment containing the actual marker offset. Rows that fit a fresh page return the original layout object. No glyph ordering, color, image or legacy-parser change is included.
 
 Candidate native3 is NOT_RUN. The old explicit 80-paragraph refusal test remains unchanged until this feature passes its full positive assertions.
+
+## Actual candidate qualification
+
+Native R5 at64cbb64d passed all4 methods at00:27:20 UTC, Mac1/Xcode27.0,241stableinputs/417exactKitfc4files. LogSHA4d57639124208620de3645059c2c59bba4bafed51c04651ad2a988e03ae60310. Body row6pages, note-table4pages and singleRTLparagraph3pages are complete in both modern andlegacy output; paired raster hashes match acrossboth tag paths. Full fitting-control signatures are byte-exact R2. All frozen source inputs and actual native bundles are retained.
+
+The original80paragraph refusal block is now replaced by stronger whole-source paragraph/niqqud uniqueness, selected bounds, finite ordered pages and original identity assertions. Its preceding fitting and deferred-note assertions and original ParentTree/MCID verifier are unchanged. Only the method name additionally reflects the newpositivebehavior. Focused native qualification of this updatedoriginalmethod is pending. One exact fragment-boundary marker case is also beingadded following independentparentreview. No furtherproductionedit accompanies either.
