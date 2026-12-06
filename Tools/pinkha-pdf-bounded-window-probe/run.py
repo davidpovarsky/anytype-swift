@@ -229,14 +229,31 @@ try:
 except Exception as error:
  plan.update({'error':repr(error),'errorType':type(error).__name__,'finished':utc()})
  if child is not None and child.returncode is None:
-  try:os.killpg(child.pid,signal.SIGTERM)
-  except ProcessLookupError:pass
-  try:child.wait(timeout=3)
-  except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait(timeout=5)
+  try:
+   try:os.killpg(child.pid,signal.SIGTERM)
+   except ProcessLookupError:pass
+   try:child.wait(timeout=3)
+   except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait(timeout=5)
+  except Exception as cleanupError:plan['ownedCleanupError']=repr(cleanupError)
+ closed=child is None
+ closure={'nativeChildEverStarted':child is not None,'capturedPID':child.pid if child is not None else None}
+ if child is not None:
+  try:
+   for label,identifier in [('pid',child.pid),('group',child.pid)]:
+    try:(os.kill if label=='pid' else os.killpg)(identifier,0);closure[label]='STILL_PRESENT'
+    except ProcessLookupError:closure[label]='ESRCH'
+    except PermissionError:closure[label]='EPERM'
+   closure['groupInfo']=groupInfo(child.pid)
+   closed=child.returncode is not None and closure.get('pid')=='ESRCH' and closure.get('group')=='ESRCH' and not closure['groupInfo']['pids']
+  except Exception as closureError:closure['error']=repr(closureError)
+ plan['errorPathClosure']=closure;plan['ownedClosureVerified']=closed
  plan['outcome']='CONTROLLER_ERROR_AFTER_DISPATCH' if plan['nativeStarted'] else 'NO_DISPATCH'
  result=125;plan['controllerExit']=result;save()
- if leasePath is not None and leasePath.exists() and (child is None or child.returncode is not None):
-  lease=json.loads(leasePath.read_text());lease.update({'state':'finished','finished':utc(),'exit':result,'error':repr(error)});leasePath.write_text(json.dumps(lease,indent=2)+'\n')
+ if leasePath is not None and leasePath.exists():
+  lease=json.loads(leasePath.read_text())
+  lease.update({'state':'finished' if closed else 'running','exit':result,'error':repr(error),'errorPathClosure':closure,'closure_state':'verified' if closed else 'pending'})
+  if closed:lease['finished']=utc()
+  leasePath.write_text(json.dumps(lease,indent=2)+'\n')
 summary={k:v for k,v in plan.items() if k not in ['processSamples','uidPIDs','globalPIDs','liveLeases','memory']}
 if (work/'result-controller.json').exists():summary['result']=json.loads((work/'result-controller.json').read_text())
 for label in ['compile','runtime']:
