@@ -1,0 +1,181 @@
+{
+  "allocationSHA256": "b1cac5560e6b12c9121575abf3513a5cd4c62718b80a5f6a55e2e976b9c911e4",
+  "base": "1e640c7058d04649cd826a05cefc3258be79baf7",
+  "behaviour": [
+    "Nest one selected heading and actual native subtree under its immediately previous native sibling if that sibling is an eligible heading.",
+    "Move that subtree out immediately after its actual heading parent.",
+    "Explicit selected-only preparation, exact full path/subtree/target native values, original owner/permission/protected admission, one-use capture before Task and original tracked ACK/Undo.",
+    "Retire reviews and old feedback on replacement, cancellation, source/owner/lifecycle changes; suppress an older style error after a new hierarchy review.",
+    "No following-sibling section inference, heading-level rewrite, optimistic hierarchy, alternate editor or writer."
+  ],
+  "branch": "codex/chatgpt-wave15-next-heading-hierarchy-20261206",
+  "budget": {
+    "native": 0,
+    "sourceDiskBytes": 67108864,
+    "sourceMemoryBytes": 268435456
+  },
+  "claimStory": "1221204688622623",
+  "claimTask": "1220172423938123",
+  "originalRouteProof": {
+    "allPointerPIDsAndGroupsObservedAbsent": true,
+    "at": "2026-12-06T22:48:30.916663+00:00",
+    "cacheActions": false,
+    "nativeTests": 0,
+    "observedContract": {
+      "boundary": "Source contract only, no live native owner, mounted App, RPC, or backend acceptance established",
+      "capturedCommand": "EditorCapturedRichCommand.move(targetContextID:targetID:position:)",
+      "permission": "ManagedAnyCompleteDocument.permitsRichCommand invokes original operation; current editable row, no drafts/read task, same object, nonprotected target parent and subtree outside target remain mandatory",
+      "position": {
+        "bottom": "after",
+        "inner": "lastChild",
+        "top": "before"
+      },
+      "postcondition": "Original requirePlacement requires target.id parent and final sibling for lastChild; original saved evidence/owner admission remains required"
+    },
+    "readOnlyPointerProcesses": [
+      66279,
+      66325,
+      66467,
+      66589,
+      66649
+    ],
+    "schema": "pinkha-original-heading-placement-contract-read/1",
+    "source": "e57f1c8a285f48cc01b2230bca735d9894173aea",
+    "sourceEdits": false,
+    "sources": [
+      {
+        "bytes": 9582,
+        "gitBlob": "c90c9e7934a239026bb581c95b0bdbd6052ba184",
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift",
+        "sha256": "e81466ee4f414e7b873e109f88a91194e196c060d6964adccb38810cdd0b2885"
+      },
+      {
+        "bytes": 5650,
+        "gitBlob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorCapturedTextInput.swift",
+        "sha256": "af623dc850e7741c65678ac0e3ce13c4c46870d34fc5401be87e797c9b52fc8f"
+      },
+      {
+        "bytes": 881,
+        "gitBlob": "50f050ddd3ec66d0f839f77e68851e5486e2b8ab",
+        "path": "Modules/Services/Sources/Models/Block/Common/BlockPosition.swift",
+        "sha256": "1166d84991ba31fdc3078b85d4133c2085c86161b7fbea20e39a387e871938c7"
+      },
+      {
+        "bytes": 9167,
+        "gitBlob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3",
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift",
+        "sha256": "ea8e963045f0bfa03f3ae730bbb5eae224e1812bdebba990f8ca3409bdf190ea"
+      },
+      {
+        "bytes": 47094,
+        "gitBlob": "12e488700fdeafb8d6ab85199300496af2adb36f",
+        "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+        "sha256": "f9c676cac569bbe71efdc4dcc82c8a286de6d74806ece73576adcfc7040363f5"
+      },
+      {
+        "bytes": 23918,
+        "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+        "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+        "sha256": "0f714607d058542037eaf8896102d4ab9e9333030ac0e3b085b68d0658a34041"
+      },
+      {
+        "bytes": 28567,
+        "gitBlob": "63fd82938016d2389d2ee2036903133b9df49d72",
+        "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift",
+        "sha256": "38effcc6897fb1511b90aeb3da4de267fc5edbe29e48bf45db3de262f52bf6b3"
+      }
+    ]
+  },
+  "ownershipUnion": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/ownership-union-r1.json",
+    "sha256": "ccccff1ed89ce33767fa1eb4e6d5eca1a88f0b8ab2bb91cc8a8e33e0556e66fa"
+  },
+  "readOnlyOriginals": [
+    "EditorCapturedTextInput.swift",
+    "ManagedAnyCompleteRichInput.swift",
+    "ManagedAnyCompleteDocument.swift",
+    "BlockPosition.swift",
+    "PinkhaNativeBlockTraversal.swift",
+    "PinkhaNativeHeadingStyle.swift",
+    "PinkhaHeadingMoveIntent.swift"
+  ],
+  "schema": "pinkha-heading-hierarchy-source-plan/1",
+  "source": {
+    "AnyTypeTests/Pinkha/PinkhaNativeHeadingHierarchyTests.swift": {
+      "bytes": 11851,
+      "gitBlob": "ff769ed2cc9641d3284c1f7c24413a45809f804c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-r1/AnyTypeTests/Pinkha/PinkhaNativeHeadingHierarchyTests.swift",
+      "sha256": "9ad7aaf1a656a2e12b22f544412c5e73f1f85c3c8046c82efed40a3dbe077fad"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "bytes": 93992,
+      "gitBlob": "eda35f198ce063b2c836a12cca06ed61e1c70441",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "sha256": "2c1ab2e5c8a39d664a5f0ae575f3e9f3849a609910156085cf98966be58ff162"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift": {
+      "bytes": 11042,
+      "gitBlob": "e926a3dbe4000b05c7f32c62db12c1890b212247",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift",
+      "sha256": "344d4f6c4c8b7b646c9c969c57053c66464eb5513fbf6c71234f5b3f29ec1d85"
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift": {
+      "bytes": 7729,
+      "gitBlob": "5f23eeb73bb8d2f79dbf8af3c04b4d6fdc0d2496",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift",
+      "sha256": "b375005a2cc4fc8967df2f1611c73ffa9d9c4a343c06a332c32d7b11e7ca4be5"
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift": {
+      "bytes": 15371,
+      "gitBlob": "22c676311e5155811079765557f419895d7e2d7c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-r1/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift",
+      "sha256": "abe46991511b34a32f4b1885fceba9ef9ee51ccfbf16386e6ffc4e13a9bec68e"
+    }
+  },
+  "sourceStage": {
+    "error": null,
+    "exitCode": 0,
+    "remoteJSONLines": [
+      {
+        "admission": {
+          "availableMemory": 8761733283,
+          "freeDisk": 7125155840,
+          "requiredDisk": 7012876288,
+          "requiredMemory": 2684354560
+        },
+        "allOwnedChildrenClosed": true,
+        "cacheReadOrMutation": false,
+        "children": 16,
+        "error": null,
+        "nativeDispatched": false,
+        "receiptBytes": 973623,
+        "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-preclaim/source-stage-r1.json",
+        "receiptSHA256": "fb22274c36407707bbab62ae578eee0c6d47951fd786ab21f0371e013fc256dc",
+        "sourceBytes": 1774239,
+        "sourceCount": 105,
+        "sourcePrepared": true,
+        "status": "SOURCE_PREPARED"
+      }
+    ],
+    "transport": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-stage-r1-transport.json",
+    "transportClosure": {
+      "groupState": "ESRCH",
+      "pgid": 1581088,
+      "pid": 1581088,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    "transportSHA256": "5ee1fa6280925c06142377b96babc2e42b695bd9855c22149acb2091a711f2ab"
+  },
+  "tests": {
+    "AppOriginalTypeMethods": 6,
+    "AppTypecheck": "NOT_RUN",
+    "CoreMethods": 10,
+    "executed": false,
+    "grammar": "NOT_RUN",
+    "mountedCaptureACKUndo": "NOT_RUN",
+    "native": 0
+  }
+}

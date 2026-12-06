@@ -1,0 +1,77 @@
+{
+  "candidateSHA256": "2c1ab2e5c8a39d664a5f0ae575f3e9f3849a609910156085cf98966be58ff162",
+  "inverseRestoresWholeOriginal": true,
+  "originalGitBlob": "7e0852618d5e92dfe5fefa38188ea27a23d26831",
+  "originalSHA256": "4f0f03b8d0f571d30609f2233fd9dfbbd01143224d49ed2bba794b11a86c7575",
+  "replacements": [
+    {
+      "after": "    @Published private(set) var headingParagraphReview: HeadingParagraphReview?\n    @Published private(set) var headingHierarchyReview: HeadingHierarchyReview?\n",
+      "before": "    @Published private(set) var headingParagraphReview: HeadingParagraphReview?\n"
+    },
+    {
+      "after": "    @MainActor\n    struct HeadingHierarchyReview {\n        let id = UUID()\n        let title: String\n        let requests: [PinkhaNativeHeadingHierarchy.Request]\n        let context: PinkhaNativeBlockNavigation.Context\n    }\n\n    @MainActor\n    struct HeadingParagraphReview {",
+      "before": "    @MainActor\n    struct HeadingParagraphReview {"
+    },
+    {
+      "after": "    private var headingParagraphOperationEpoch = UUID()\n    private var headingHierarchyOperationEpoch = UUID()\n",
+      "before": "    private var headingParagraphOperationEpoch = UUID()\n"
+    },
+    {
+      "after": "                         in context: PinkhaNativeBlockNavigation.Context) {\n        cancelHeadingParagraphReview()\n        cancelHeadingHierarchyReview()\n        let hierarchyEpoch = headingHierarchyOperationEpoch\n",
+      "before": "                         in context: PinkhaNativeBlockNavigation.Context) {\n        cancelHeadingParagraphReview()\n"
+    },
+    {
+      "after": "            try PinkhaNativeHeadingStyle.perform(expected: snapshot, level: level, in: context) { [weak self] failure in\n                guard let self, self.observing, self.isCurrent(),\n                      self.headingHierarchyOperationEpoch == hierarchyEpoch,",
+      "before": "            try PinkhaNativeHeadingStyle.perform(expected: snapshot, level: level, in: context) { [weak self] failure in\n                guard let self, self.observing, self.isCurrent(),"
+    },
+    {
+      "after": "    func prepareHeadingMove(for row: PinkhaDocumentOutline.Row) {\n        cancelHeadingHierarchyReview()\n        cancelHeadingParagraphReview()",
+      "before": "    func prepareHeadingMove(for row: PinkhaDocumentOutline.Row) {\n        cancelHeadingParagraphReview()"
+    },
+    {
+      "after": "    func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row) {\n        cancelHeadingHierarchyReview()\n        cancelHeadingParagraphReview()",
+      "before": "    func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row) {\n        cancelHeadingParagraphReview()"
+    },
+    {
+      "after": "    /// One selected-heading projection after an explicit menu action. Existing\n    /// native parent/child order supplies the choices; no row evaluation does it.\n    func prepareHeadingHierarchy(for row: PinkhaDocumentOutline.Row) {\n        cancelHeadingHierarchyReview()\n        cancelHeadingMoveReview()\n        cancelHeadingParagraphReview()\n        do {\n            guard canPrepareHeadingMove(for: row), let makeSearchContext else {\n                throw PinkhaNativeHeadingHierarchy.Failure.unavailable\n            }\n            let context = try makeSearchContext()\n            guard context.document === document else { throw PinkhaNativeHeadingHierarchy.Failure.changed }\n            _ = try context.validate()\n            let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,\n                container: document.infoContainer)\n            let values = try PinkhaNativeHeadingHierarchy.snapshots(spaceID: document.spaceId,\n                objectID: document.objectId, generation: headingMoveGeneration, blockID: row.id, traversal: traversal)\n            let matching = values.filter {\n                $0.blockID.utf8.elementsEqual(row.id.utf8) && $0.value.headingLevel == row.heading.level\n            }\n            let requests = matching.compactMap { try? PinkhaNativeHeadingHierarchy.prepare($0, in: context) }\n            guard let first = requests.first,\n                  case .text(let text) = first.snapshot.subtree[0].content else {\n                throw PinkhaNativeHeadingHierarchy.Failure.unavailable\n            }\n            headingHierarchyReview = HeadingHierarchyReview(title: text.text, requests: requests, context: context)\n            error = nil\n        } catch {\n            guard observing, isCurrent() else { return }\n            self.error = PinkhaAuthoringMessages.message(for: error)\n        }\n    }\n\n    func cancelHeadingHierarchyReview(reviewID: UUID? = nil) {\n        if let reviewID {\n            guard headingHierarchyReview?.id == reviewID else { return }\n        }\n        headingHierarchyOperationEpoch = UUID()\n        headingHierarchyReview?.requests.forEach { $0.retire() }\n        if headingHierarchyReview != nil { headingHierarchyReview = nil }\n        // Already captured original Tasks keep their native ACK/Undo lifetime.\n    }\n\n    func changeHeadingParent(requestID: UUID, reviewID: UUID) {\n        guard let review = headingHierarchyReview, review.id == reviewID,\n              let request = review.requests.first(where: { $0.id == requestID }) else { return }\n        let context = review.context\n        let operationEpoch = UUID()\n        headingHierarchyOperationEpoch = operationEpoch\n        do {\n            guard observing, isCurrent(), document.isOpened else {\n                throw PinkhaNativeHeadingHierarchy.Failure.unavailable\n            }\n            guard context.document === document else { throw PinkhaNativeHeadingHierarchy.Failure.changed }\n            _ = try context.validate()\n            headingHierarchyReview = nil\n            for other in review.requests where other.id != requestID { other.retire() }\n            try request.perform(generation: headingMoveGeneration) { [weak self] failure in\n                guard let self, self.observing, self.isCurrent(),\n                      self.headingHierarchyOperationEpoch == operationEpoch,\n                      context.document === self.document,\n                      (try? context.validate()) != nil else { return }\n                self.rebuild()\n                self.error = PinkhaAuthoringMessages.message(for: failure)\n            }\n            // A returned capture is not a saved move. Only native publication\n            // changes the tree; there is no optimistic order or focus promise.\n        } catch {\n            review.requests.forEach { $0.retire() }\n            guard observing, isCurrent(), headingHierarchyOperationEpoch == operationEpoch else { return }\n            rebuild()\n            self.error = PinkhaAuthoringMessages.message(for: error)\n        }\n    }\n\n    func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool) {",
+      "before": "    func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool) {"
+    },
+    {
+      "after": "        observing = false\n        cancelHeadingHierarchyReview()\n        cancelHeadingMoveReview()",
+      "before": "        observing = false\n        cancelHeadingMoveReview()"
+    },
+    {
+      "after": "        headingMoveGeneration = UUID()\n        cancelHeadingHierarchyReview()\n        cancelHeadingMoveReview()",
+      "before": "        headingMoveGeneration = UUID()\n        cancelHeadingMoveReview()"
+    },
+    {
+      "after": "                model.cancelDocumentSearch(); model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview()\n                model.cancelHeadingHierarchyReview()",
+      "before": "                model.cancelDocumentSearch(); model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview()"
+    },
+    {
+      "after": "            if facet != .outline {\n                model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview(); model.cancelHeadingHierarchyReview()\n            }",
+      "before": "            if facet != .outline { model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview() }"
+    },
+    {
+      "after": "            model.cancelHeadingParagraphReview()\n            model.cancelHeadingHierarchyReview()\n        }\n    }\n\n    private var documentContents",
+      "before": "            model.cancelHeadingParagraphReview()\n        }\n    }\n\n    private var documentContents"
+    },
+    {
+      "after": "            if model.state.documentFacet == .outline, let review = model.headingParagraphReview {\n                headingParagraphControls(review)\n            }\n            if model.state.documentFacet == .outline, let review = model.headingHierarchyReview {\n                headingHierarchyControls(review)\n            }\n",
+      "before": "            if model.state.documentFacet == .outline, let review = model.headingParagraphReview {\n                headingParagraphControls(review)\n            }\n"
+    },
+    {
+      "after": "    private func headingHierarchyControls(_ review: PinkhaAuthoringSidebarModel.HeadingHierarchyReview) -> some View {\n        VStack(alignment: .leading, spacing: 8) {\n            HStack {\n                Text(text(\"שינוי הורה לכותרת\", \"Change heading parent\")).font(.headline)\n                Spacer()\n                Button { model.cancelHeadingHierarchyReview(reviewID: review.id) } label: {\n                    Image(systemName: \"xmark\").frame(width: 44, height: 44)\n                }\n                .buttonStyle(.plain)\n                .accessibilityLabel(text(\"ביטול שינוי ההורה\", \"Cancel parent change\"))\n                .accessibilityIdentifier(\"pinkha.authoring.heading.hierarchy.cancel\")\n            }\n            Text(review.title.isEmpty ? Loc.untitled : review.title)\n                .lineLimit(2)\n                .accessibilityIdentifier(\"pinkha.authoring.heading.hierarchy.title\")\n            if let first = review.requests.first {\n                Text(text(\"הכותרת ו־\\(first.snapshot.nestedBlockCount) הבלוקים המקוננים שלה יועברו יחד.\",\n                    \"The heading and its \\(first.snapshot.nestedBlockCount) nested blocks will move together.\"))\n                    .font(.caption)\n                    .foregroundStyle(Color.Text.secondary)\n            }\n            ForEach(review.requests, id: \\.id) { request in\n                Button {\n                    model.changeHeadingParent(requestID: request.id, reviewID: review.id)\n                } label: {\n                    VStack(alignment: .leading, spacing: 4) {\n                        Label(request.snapshot.operation == .nestUnderPreviousHeading\n                            ? text(\"קינון תחת הכותרת האחות הקודמת\", \"Nest under previous sibling heading\")\n                            : text(\"הוצאה אחרי כותרת ההורה\", \"Move out after parent heading\"),\n                            systemImage: request.snapshot.operation == .nestUnderPreviousHeading ? \"arrow.down\" : \"arrow.up\")\n                        Text(request.snapshot.targetTitle.isEmpty ? Loc.untitled : request.snapshot.targetTitle)\n                            .font(.caption)\n                            .foregroundStyle(Color.Text.secondary)\n                            .lineLimit(2)\n                    }\n                    .frame(maxWidth: .infinity, alignment: .leading)\n                    .padding(.vertical, 8)\n                }\n                .buttonStyle(.plain)\n                .accessibilityIdentifier(\"pinkha.authoring.heading.hierarchy.\\(request.snapshot.operation.rawValue).\\(request.snapshot.blockID)\")\n            }\n        }\n        .padding(12)\n        .background(Color.Background.secondary)\n        .accessibilityElement(children: .contain)\n        .accessibilityIdentifier(\"pinkha.authoring.heading.hierarchy.review\")\n    }\n\n    private func headingParagraphControls(_ review: PinkhaAuthoringSidebarModel.HeadingParagraphReview) -> some View {",
+      "before": "    private func headingParagraphControls(_ review: PinkhaAuthoringSidebarModel.HeadingParagraphReview) -> some View {"
+    },
+    {
+      "after": "                                    .accessibilityIdentifier(\"pinkha.authoring.heading.paragraph.\\(row.id)\")\n                                    Button {\n                                        model.prepareHeadingHierarchy(for: row)\n                                    } label: {\n                                        Label(text(\"שינוי הורה לכותרת…\", \"Change heading parent…\"), systemImage: \"arrow.up.arrow.down\")\n                                    }\n                                    .accessibilityIdentifier(\"pinkha.authoring.heading.hierarchy.\\(row.id)\")\n",
+      "before": "                                    .accessibilityIdentifier(\"pinkha.authoring.heading.paragraph.\\(row.id)\")\n"
+    },
+    {
+      "after": "                    model.cancelHeadingParagraphReview()\n                    model.cancelHeadingHierarchyReview()\n                    keyboardFocusedID",
+      "before": "                    model.cancelHeadingParagraphReview()\n                    keyboardFocusedID"
+    }
+  ],
+  "schema": "pinkha-heading-hierarchy-sidebar-inverse/1"
+}
