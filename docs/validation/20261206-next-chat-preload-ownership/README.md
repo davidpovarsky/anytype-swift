@@ -31,3 +31,14 @@ Baseline 20ee2c75da93784110b07d0b7538a93979a684c5 remains independently addressa
 Each entry in the existing preloadTasks dictionary now contains a local request UUID, original FileData and the original Task. Dispatch/publication requires that exact current request and unambiguous original file membership. Completion removes only its own matching request. Membership removal/clear first retire dictionary entries, then publish through the original subject, then cancel only the old captured handles; synchronous subscribers cannot cause an older path to cancel a newer handle. No late opaque-ID discard is added.
 
 The original original-file path bytes, type, size and temporary flag are checked without canonical-ID normalization. Invalid update indices return without creating a preload. All native/App/backend gates above remain open until actual qualified execution.
+
+
+## Genuine original SDK closure and actual capacity boundary
+
+The source was independently reviewed CLEAR by the root and research workers. The original enabled-testing AnytypeOriginalEditor module and actual original nominal model/protocol declarations were located read-only in the sealed f34 distribution. Full inventory is 45 frameworks and 60 bundles, with the exact original external-consumer import flags retained. This is preparation, not successful downstream import or runtime qualification.
+
+The distribution requires Xcode27.2 / Swift6.4.2. Mac1 currently has only Xcode27.0. Mac2 had 9,822,670,848 free bytes at12:34:19UTC, below the held original App10GiB plus4GiB OS disk margin even before this component's allocation. No new Chat source tree, cache, compiler, simulator or device was created. Both ten-case baseline and candidate remain NOT_RUN.
+
+See genuine-sdk-source-binding.json for whole-file versus consumed-declaration identity, exact original compiler provenance and proposed import-only adaptation. The later Bookmark View differs in original producer syntax; only its unchanged consumed model prefix is admitted. The current-root constructor census remains pending; the original f34 census found only the original Handler. No full App closure is claimed.
+
+The separately recorded closed-upload-cache-inventory.json is read-only eligibility evidence. It is not cleanup authorization; all caches, sources, SDK products and immutable runtime packets remain intact.

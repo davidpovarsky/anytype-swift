@@ -1,0 +1,1210 @@
+{
+  "read_only": true,
+  "deletion_authorized": false,
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "at": "2026-12-06T12:45:36.086637+00:00",
+  "own_owner_receipt": "/Users/m1/builds/pinkha-next-upload-255b921a/original-package-cache-owner.json",
+  "own_owner_sha256": "bc732ccdabf5eeff99a09419184cab6344342915ec3b98984826630eb85673bc",
+  "closed_paths": [
+    {
+      "path": "/Users/m1/caches/managed/derived/cdb7978a3a46d6dd87d9f957",
+      "allocated_kib": 592732
+    },
+    {
+      "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38",
+      "allocated_kib": 3538488
+    }
+  ],
+  "package_details": {
+    "subtree_bytes": [
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/artifacts",
+        "exit": 0,
+        "stdout": "0\t/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/artifacts\n",
+        "stderr": ""
+      },
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/workspace-state.json",
+        "exit": 0,
+        "stdout": "4\t/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/workspace-state.json\n",
+        "stderr": ""
+      },
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts",
+        "exit": 0,
+        "stdout": "15556\t/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts\n",
+        "stderr": ""
+      },
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories",
+        "exit": 0,
+        "stdout": "3522928\t/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories\n",
+        "stderr": ""
+      }
+    ],
+    "checkouts": [
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-async-algorithms",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-async-algorithms",
+        "symlink": false,
+        "head": {
+          "exit": 0,
+          "out": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97\n",
+          "err": ""
+        },
+        "status": {
+          "exit": 0,
+          "out": "",
+          "err": ""
+        }
+      },
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-collections",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-collections",
+        "symlink": false,
+        "head": {
+          "exit": 0,
+          "out": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e\n",
+          "err": ""
+        },
+        "status": {
+          "exit": 0,
+          "out": "",
+          "err": ""
+        }
+      }
+    ],
+    "workspace_state": {
+      "sha256": "275671eded622a6101e3d58cc5970addec9b6eea1eae7c29ed2a9fcd64b22d89",
+      "object_keys": [
+        "artifacts",
+        "dependencies",
+        "prebuilts"
+      ],
+      "dependencies": [
+        {
+          "basedOn": null,
+          "packageRef": {
+            "identity": "asynctools",
+            "kind": "fileSystem",
+            "location": "/Users/m1/builds/pinkha-next-upload-255b921a/lifetime-source/Modules/AsyncTools",
+            "name": "AsyncTools"
+          },
+          "state": {
+            "name": "fileSystem",
+            "path": "/Users/m1/builds/pinkha-next-upload-255b921a/lifetime-source/Modules/AsyncTools"
+          },
+          "subpath": "asynctools"
+        },
+        {
+          "basedOn": null,
+          "packageRef": {
+            "identity": "swift-async-algorithms",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-async-algorithms",
+            "name": "swift-async-algorithms"
+          },
+          "state": {
+            "checkoutState": {
+              "branch": "1.0.3",
+              "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+            },
+            "name": "sourceControlCheckout"
+          },
+          "subpath": "swift-async-algorithms"
+        },
+        {
+          "basedOn": null,
+          "packageRef": {
+            "identity": "swift-collections",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-collections.git",
+            "name": "swift-collections"
+          },
+          "state": {
+            "checkoutState": {
+              "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+              "version": "1.3.0"
+            },
+            "name": "sourceControlCheckout"
+          },
+          "subpath": "swift-collections"
+        }
+      ],
+      "artifacts": []
+    }
+  },
+  "final_bare_and_managed_source_inspection": {
+    "at": "2026-12-06T12:45:36.086637+00:00",
+    "managed_sources": {
+      "path": "/Users/m1/caches/managed/sources/cdb7978a3a46d6dd87d9f957",
+      "exists": false,
+      "is_symlink": false,
+      "realpath": "/Users/m1/caches/managed/sources/cdb7978a3a46d6dd87d9f957"
+    },
+    "repositories": [
+      {
+        "name": "Amplitude-Swift-f5395aa3",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Amplitude-Swift-f5395aa3",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Amplitude-Swift-f5395aa3",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "2d70b042af01fc4f60acf71bf042285607fec048c88bb725a802e657c10033f5"
+      },
+      {
+        "name": "AmplitudeCore-Swift-c96eb1e9",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/AmplitudeCore-Swift-c96eb1e9",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/AmplitudeCore-Swift-c96eb1e9",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "1935b592b6961f497ac22f06129e2cfe079fedd6aed58c9e7ba88a5fbcf167fc"
+      },
+      {
+        "name": "BigInt-7b87d7d1",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/BigInt-7b87d7d1",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/BigInt-7b87d7d1",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e97627303e62dddea449a03d601086ad35796ded9d16c0777514749d85f8c035"
+      },
+      {
+        "name": "BitByteData-bf51a21f",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/BitByteData-bf51a21f",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/BitByteData-bf51a21f",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e47230079df54cc8e598640567965cf4923a3230856e836e2b03eb1a2831fb13"
+      },
+      {
+        "name": "Cache-bdea7113",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Cache-bdea7113",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Cache-bdea7113",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "623d92754550b7fdb634163baf845851495d5d9265e3751787285b881a10f421"
+      },
+      {
+        "name": "ConfettiSwiftUI-d47c7099",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ConfettiSwiftUI-d47c7099",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ConfettiSwiftUI-d47c7099",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "f2b0f444081b48032b29bbe668db71ddb2a1c662263e8da444972c7a49f61890"
+      },
+      {
+        "name": "CoreXLSX-48ee352c",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/CoreXLSX-48ee352c",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/CoreXLSX-48ee352c",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "c0b8903475788367462f2dfd5ae3639c5f9b12783371048c66b129d13722371a"
+      },
+      {
+        "name": "DeviceKit-798789f2",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/DeviceKit-798789f2",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/DeviceKit-798789f2",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "c84e862dd2e2b42155d3efa0b499dbfb78ac209a29e0428e6d7d0d97102fb89f"
+      },
+      {
+        "name": "Factory-25e11c6f",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Factory-25e11c6f",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Factory-25e11c6f",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "b269cbac7d522a1f0c6c7abafff842ef571197639c9b1630e29a82951b0db879"
+      },
+      {
+        "name": "FloatingPanel-f92b491a",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/FloatingPanel-f92b491a",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/FloatingPanel-f92b491a",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "825e83f1058ba45ede398462f63028b4f8f830bf8c2ac6d3b2c65383108a9994"
+      },
+      {
+        "name": "GoogleAppMeasurement-37058032",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleAppMeasurement-37058032",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleAppMeasurement-37058032",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "f891f7240e26fbfeb9d1fc944645c72376b51ad275c66429d13492569504f6bc"
+      },
+      {
+        "name": "GoogleDataTransport-26106d20",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleDataTransport-26106d20",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleDataTransport-26106d20",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "8949a6572f47edbcb6af55b6d828943bfcbfd93e7bb9e11a91435124fa1244f4"
+      },
+      {
+        "name": "GoogleUtilities-5d0bbdf0",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleUtilities-5d0bbdf0",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/GoogleUtilities-5d0bbdf0",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "8b0c5700d7d88dda6efb27a65c6bdd362642a2b21f18c5d1df866b3b7cb0362e"
+      },
+      {
+        "name": "Highlightr-e527cd41",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Highlightr-e527cd41",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Highlightr-e527cd41",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "afd0e5e4f2093bcfb89d29df19d6aa5e76376e65b737a99a0854a58e7ea6dd24"
+      },
+      {
+        "name": "Kingfisher-adb94c78",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Kingfisher-adb94c78",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Kingfisher-adb94c78",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "90a91122640dc1bcc4441c1e09f89a3b5ae328e73a9f723b2c5857c253ac39e5"
+      },
+      {
+        "name": "LLM.swift-d214dc29",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LLM.swift-d214dc29",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LLM.swift-d214dc29",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "d8cb035ebe79ffde3cf3146332fba27b6bbff80a6b6c61f0fde6ce27e79059dd"
+      },
+      {
+        "name": "LRUCache-00a2ef34",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LRUCache-00a2ef34",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LRUCache-00a2ef34",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "3b41d692d4109970f8027681032a49ebfaf5f184c5b92c5d238bf9ea6c2cdf31"
+      },
+      {
+        "name": "LaTeXSwiftUI-3a474fef",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LaTeXSwiftUI-3a474fef",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/LaTeXSwiftUI-3a474fef",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "ab83df307607d1e42ff8810299eb6ca5ca554e923a68d67f6f97b0137b0ee668"
+      },
+      {
+        "name": "Maktabah-7323c00d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Maktabah-7323c00d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Maktabah-7323c00d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "294c47bf4b70adfa615c64a0d7e21cac64faef90dc5a2ad01c1b8b9471853b82"
+      },
+      {
+        "name": "MarkdownUI-44553e3e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/MarkdownUI-44553e3e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/MarkdownUI-44553e3e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "80260600e49a8a3192836faf97d9c54a08a4e9318ca3d1ce88d8fc5519c24a05"
+      },
+      {
+        "name": "MathJaxSwift-d09d5ff4",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/MathJaxSwift-d09d5ff4",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/MathJaxSwift-d09d5ff4",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e551c8eecaf9a0970fe971bbc923959d20bba680208f8f4e0342f566d014f448"
+      },
+      {
+        "name": "NetworkImage-30fb7cbe",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/NetworkImage-30fb7cbe",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/NetworkImage-30fb7cbe",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "044ffcc6f16a2f031006239131c78e9ec30daa880d6f6fea0e6248899e8e352d"
+      },
+      {
+        "name": "Pulse-852d31cb",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Pulse-852d31cb",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Pulse-852d31cb",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "891058fcfdb167c08c9ea98dc3658d38a119a2dc71a908569f836e9b5e821cfa"
+      },
+      {
+        "name": "QRCode-4caad48e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/QRCode-4caad48e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/QRCode-4caad48e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "25239b4eac5d76e08762a106609af204541cce7d578993d630f4a882fd781479"
+      },
+      {
+        "name": "RichTextKit-990fddcb",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/RichTextKit-990fddcb",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/RichTextKit-990fddcb",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "46adcf9779ee51d121c293c4eafa5890bfafe3b7fb98a01cfbcd0b79cc5c2de3"
+      },
+      {
+        "name": "SWCompression-8e28bbdd",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SWCompression-8e28bbdd",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SWCompression-8e28bbdd",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "f0aa03a2ce0bf43bb72a14346543ffc7ccaabdda9a21df3ebc038bd9a36ec3bc"
+      },
+      {
+        "name": "ShimmerSwift-40ac058e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ShimmerSwift-40ac058e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ShimmerSwift-40ac058e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "671e8f85f4974d22b1983981d952e5aeafdda3c875cff605a1822e17b63c12f1"
+      },
+      {
+        "name": "SwiftDraw-418747c2",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftDraw-418747c2",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftDraw-418747c2",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "365a02a31574becb7bd33775d7c7d685765c239e453f9e42d4ed91e8cbd8e92e"
+      },
+      {
+        "name": "SwiftEntryKit-c2ef4797",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftEntryKit-c2ef4797",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftEntryKit-c2ef4797",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "c21bf3457b21d8ac6b51f5cf33f8d14399cd31b55c4f0e61bbb417aff1e58d8f"
+      },
+      {
+        "name": "SwiftImageReadWrite-57989e50",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftImageReadWrite-57989e50",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftImageReadWrite-57989e50",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e3cafdb35ed13cc61edad3214363d7b2b9ca9a977ad0ea18093a74c6dc538762"
+      },
+      {
+        "name": "SwiftSoup-04d4e63a",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftSoup-04d4e63a",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftSoup-04d4e63a",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "bed682a0813a594f306d9aaf97a80bb957ae1bb36535161e222b157fe385dd71"
+      },
+      {
+        "name": "SwiftUI-Shimmer-ce75b137",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftUI-Shimmer-ce75b137",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftUI-Shimmer-ce75b137",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "062dc7a7e40a48697f2829ab49170fcb6d2faf0478d3fbaa2d09cbf3d0d911fa"
+      },
+      {
+        "name": "SwiftyJSON-5ca3ee64",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftyJSON-5ca3ee64",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/SwiftyJSON-5ca3ee64",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "a71c1605f6881ff09308481f596191c5746e8a41a6ef4380511cb67a2e52dad8"
+      },
+      {
+        "name": "TorahInspectorKit-776a6c0e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/TorahInspectorKit-776a6c0e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/TorahInspectorKit-776a6c0e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "91c3cc0dbf50cfd2b0f1573b97555614b57262df11de257ae7462f12e5abcc93"
+      },
+      {
+        "name": "WrappingHStack-86a5da78",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/WrappingHStack-86a5da78",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/WrappingHStack-86a5da78",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "851beafcc3904727d04ffdd76c686677837a3577e4a588ce2a1ed5d98368bfcb"
+      },
+      {
+        "name": "XMLCoder-94bf5468",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/XMLCoder-94bf5468",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/XMLCoder-94bf5468",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "252ef3db5db9c9a94ae5a96c83c9df5877317a7e7d22ce879273e7b7c2ac2341"
+      },
+      {
+        "name": "Yams-fd9f2519",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Yams-fd9f2519",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/Yams-fd9f2519",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "784673d4194cbb3d1d6064a93b97ee16832f110f9d3f1621bdfbb80123a20819"
+      },
+      {
+        "name": "ZIPFoundation-789121e4",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ZIPFoundation-789121e4",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ZIPFoundation-789121e4",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "378c6e8f3ab24726dc961e00622268209319754cea0aedc29f1043b09c6a46aa"
+      },
+      {
+        "name": "a2ui-e5dea5ea",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/a2ui-e5dea5ea",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/a2ui-e5dea5ea",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "2c35a8e09eab444546841d68c19dbaa2f482a072f396dadface84fa713f17835"
+      },
+      {
+        "name": "abseil-cpp-binary-d18c01be",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/abseil-cpp-binary-d18c01be",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/abseil-cpp-binary-d18c01be",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "56370d21c34ea9261b4927281ba00d4bb325fee9a62f8a53207aff82d8fcb8ee"
+      },
+      {
+        "name": "analytics-connector-ios-44cb2568",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/analytics-connector-ios-44cb2568",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/analytics-connector-ios-44cb2568",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "9629e6abc16c6be3a3674507bdfd9fa0cd289bee196d9475e8db69ccdb75ab7d"
+      },
+      {
+        "name": "any-crypto-swift-c1d2ef46",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/any-crypto-swift-c1d2ef46",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/any-crypto-swift-c1d2ef46",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "ab2eb9b8e7efd7c7f472c8969a0b681034d540c174429763c997de4d9dd080b2"
+      },
+      {
+        "name": "app-check-bee8a00f",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/app-check-bee8a00f",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/app-check-bee8a00f",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "d9f56f832304efa63e927bdf79e95dbb131bd960a5f6ef69d948485fd885aa90"
+      },
+      {
+        "name": "equatable-d6ffb625",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/equatable-d6ffb625",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/equatable-d6ffb625",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "4126b5b7bd72245d9f04163f0c81f0f1a1a6b002554c901e4c151cfa00fa390f"
+      },
+      {
+        "name": "eventsource-24732f58",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/eventsource-24732f58",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/eventsource-24732f58",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "2700ad41537ac9f0cd90a89eaaf385fa1da5dc25e7efeac7c580095a2dfe8fa6"
+      },
+      {
+        "name": "firebase-ios-sdk-1072ecca",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/firebase-ios-sdk-1072ecca",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/firebase-ios-sdk-1072ecca",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "b22d452bfb0d22d24eb3069a6d39aba2f341e2df88d0561afcf367bb2f052967"
+      },
+      {
+        "name": "grpc-binary-ce96860d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/grpc-binary-ce96860d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/grpc-binary-ce96860d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "75085fbb006bdec1934391ab0d49b55900eef3a524efc63b95f9c8f19fbfd504"
+      },
+      {
+        "name": "gtm-session-fetcher-23567c8d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/gtm-session-fetcher-23567c8d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/gtm-session-fetcher-23567c8d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "399d161a8ed842c9a42fd007e0ed2d075479afc8b47e8a9dadd0d5d0dc8cb2e8"
+      },
+      {
+        "name": "hanlin-streaming-markdown-73b721f8",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/hanlin-streaming-markdown-73b721f8",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/hanlin-streaming-markdown-73b721f8",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "bf47651a6db48304b41e1d8aee6f3d2b9093d214cc00bb2d0caf081b13b9a122"
+      },
+      {
+        "name": "highlightswift-5aff10be",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/highlightswift-5aff10be",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/highlightswift-5aff10be",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "c5bdf72c6fe35cdcbcf4da483676b471553641f9e60589654ea7144bcc012a52"
+      },
+      {
+        "name": "interop-ios-for-google-sdks-3779b7b2",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/interop-ios-for-google-sdks-3779b7b2",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/interop-ios-for-google-sdks-3779b7b2",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "b376ce3c68910d83472a4f36a4fedf5943869140e35829b3c6721d1ec13ac327"
+      },
+      {
+        "name": "ios-spm-a698ba0f",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ios-spm-a698ba0f",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/ios-spm-a698ba0f",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "71fa5cd732ebfc9a776e09af969b850c0b7ac1a92904872ea670794346fdf28b"
+      },
+      {
+        "name": "iosMath-9bb9de1d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/iosMath-9bb9de1d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/iosMath-9bb9de1d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "317b60995534090e87a69513f7477a4f699de658eb7d2718771e44d36f136c55"
+      },
+      {
+        "name": "leveldb-a66e184b",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/leveldb-a66e184b",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/leveldb-a66e184b",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e7e7956b17d3633fcca35df0aa040b84000744918aa2744955c04683db9a892c"
+      },
+      {
+        "name": "nanopb-22b0fa9d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/nanopb-22b0fa9d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/nanopb-22b0fa9d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "62233e0e758ecf2525990bdc57e46905cf634255cccab2626a873c26996f6b2e"
+      },
+      {
+        "name": "opentelemetry-swift-core-67427d09",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/opentelemetry-swift-core-67427d09",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/opentelemetry-swift-core-67427d09",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "76e45faa45ac983a933c7d4c0dfdbacc817cdf6262ddafa93b68912b9a4cdd19"
+      },
+      {
+        "name": "promises-8c4acc3e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/promises-8c4acc3e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/promises-8c4acc3e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "f1f9e718d17033d7d0914eae697e95f683a226768319797eba8269ed04f97e0a"
+      },
+      {
+        "name": "sentry-cocoa-447a335c",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/sentry-cocoa-447a335c",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/sentry-cocoa-447a335c",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "416b2629ae49ffafac40b39875788516d72573df214810142f74cf68f99df93e"
+      },
+      {
+        "name": "swift-ai-sdk-3a198367",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-ai-sdk-3a198367",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-ai-sdk-3a198367",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "1daf1569f4feb37165ea609cc70dcccf51f2a6509da6e8fff1a1486e463e3640"
+      },
+      {
+        "name": "swift-argument-parser-54a11a8d",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-argument-parser-54a11a8d",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-argument-parser-54a11a8d",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "08891f12c95b703a15b62aa86a2aeacb1e233c7b111ba9e6bb39ef17e00b5e45"
+      },
+      {
+        "name": "swift-asn1-7065ad2c",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-asn1-7065ad2c",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-asn1-7065ad2c",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "d52388571d9ac47ee7f4b70ef2a8c3a2d6fea33369bf95682cdd7221ed15b1f5"
+      },
+      {
+        "name": "swift-async-algorithms-c3a8d752",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-async-algorithms-c3a8d752",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-async-algorithms-c3a8d752",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "4e56a4413d1b7e992106ff4959626fcbc23edb0347edc846f626a707fb471c4a"
+      },
+      {
+        "name": "swift-atomics-7429e549",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-atomics-7429e549",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-atomics-7429e549",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "649c8bce7480d52cdc162f8a695ff2fda4aa8554a6d2570c731003e375956f30"
+      },
+      {
+        "name": "swift-cmark-8e53c1c0",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-cmark-8e53c1c0",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-cmark-8e53c1c0",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "ffbf9f643db397729bc083c646ee005946a75aac6b2a511082ab3e76d327080d"
+      },
+      {
+        "name": "swift-collections-9a58d5cf",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-collections-9a58d5cf",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-collections-9a58d5cf",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "e69bc3b4bd5f5b1865c5997ba1d866c9b4e2c92e8ca32076756e446a23914da1"
+      },
+      {
+        "name": "swift-crypto-7e0614ea",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-crypto-7e0614ea",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-crypto-7e0614ea",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "b1de9452c016bd4536a95127a43bc66575a718d7b3402818cdad3204c89a5157"
+      },
+      {
+        "name": "swift-html-entities-bc8fc2f4",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-html-entities-bc8fc2f4",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-html-entities-bc8fc2f4",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "23d91f44cdd868824686ed2f56a3069d26fe013141ab7599f8b0fb8bc195e673"
+      },
+      {
+        "name": "swift-json-schema-17d2c331",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-json-schema-17d2c331",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-json-schema-17d2c331",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "3dfb313e485f0ef0d763dba0e810f9eea9b8c5f7a21b4a5034fdeacca3dbcafa"
+      },
+      {
+        "name": "swift-log-ba8887eb",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-log-ba8887eb",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-log-ba8887eb",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "0df09d32f6f6ef16a38ec9a290179592c2c181bdef93c89b0dc631538c458f44"
+      },
+      {
+        "name": "swift-markdown-5ccdcf70",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-markdown-5ccdcf70",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-markdown-5ccdcf70",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "476f0258e308f29566972513971286c1b9aafeaa0881d9c1be12d7a37460eaf5"
+      },
+      {
+        "name": "swift-nio-a9bb6d62",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-nio-a9bb6d62",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-nio-a9bb6d62",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "6c8adccafa24ee94cc9029aceab82c4879b3e28b91064931b4d7ba852610827f"
+      },
+      {
+        "name": "swift-protobuf-88c150a7",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-protobuf-88c150a7",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-protobuf-88c150a7",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "433ff1acb14fd436193911b105830219edeb1f33426e5cf69dcd487a83249e03"
+      },
+      {
+        "name": "swift-qrcode-generator-2526d9ab",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-qrcode-generator-2526d9ab",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-qrcode-generator-2526d9ab",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "f46edf0a412ef0ca64b45716170a1fc0e871f068fd61b3a66838e291127fdbec"
+      },
+      {
+        "name": "swift-sdk-3e9a50c8",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-sdk-3e9a50c8",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-sdk-3e9a50c8",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "d63e19a05caa3eeeca99d29dc066ee1cfda6290b66ddc767745efa6805faf138"
+      },
+      {
+        "name": "swift-syntax-e1f983d3",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-syntax-e1f983d3",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-syntax-e1f983d3",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "010d1cd57fb5abd4069259475313897a15160ad396fa03fbf3f9964d469a263a"
+      },
+      {
+        "name": "swift-system-5815d4b7",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-system-5815d4b7",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-system-5815d4b7",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "6ae874b9e0f06e1561e0cde5776fe9d3a7921437dcc999373b7280c6859a4eaf"
+      },
+      {
+        "name": "swift-tree-sitter-8abf6026",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-tree-sitter-8abf6026",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-tree-sitter-8abf6026",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "9aabf5fcfc9634c421721667624aa15c18a515d1a2e5e68bd604371cee94d474"
+      },
+      {
+        "name": "tree-sitter-b30084d0",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/tree-sitter-b30084d0",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/tree-sitter-b30084d0",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "db484f4730e9dd44907045fdfa3d8bfeb6ede1eed412e3a673bada4d1d6c5690"
+      },
+      {
+        "name": "tree-sitter-bash-d1551ad7",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/tree-sitter-bash-d1551ad7",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/tree-sitter-bash-d1551ad7",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "57af8779d19f1e5a2ca6b39269a14354c09b13575b1b98fa7c027ef6905630e0"
+      },
+      {
+        "name": "zstd-bc97cb5e",
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/zstd-bc97cb5e",
+        "realpath": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/zstd-bc97cb5e",
+        "symlink": false,
+        "bare": {
+          "exit": 0,
+          "out": "true\n",
+          "err": ""
+        },
+        "alternates": null,
+        "config_sha256": "1684605f14a7c5450fad219f3872d280dca555418e10bc72b3c660b104cb6309"
+      }
+    ],
+    "checkout_alternates": [
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-async-algorithms",
+        "resolved_alternates": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-async-algorithms/.git/objects/info/alternates",
+        "value": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-async-algorithms-c3a8d752/objects\n"
+      },
+      {
+        "path": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-collections",
+        "resolved_alternates": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/checkouts/swift-collections/.git/objects/info/alternates",
+        "value": "/Users/m1/caches/managed/packages/0d3530f4b5b78796325dfa38/repositories/swift-collections-9a58d5cf/objects\n"
+      }
+    ],
+    "read_only": true
+  },
+  "limitations": [
+    "Both paths are closed downstream consumer caches, not original SDK/source products. Original source and packets remain outside them.",
+    "Eleven matching finished own leases referenced the same unique paths; this does not release unrelated foreign leases.",
+    "No open handles observed by bounded lsof for either exact path at12:37:05.",
+    "Two checkout object alternates point only into this same package cache; deleting individual bare entries independently would break those checkouts.",
+    "Potential4.23GB alone is insufficient for protected Mac2 future+OS margins and new Chat phase.",
+    "No deletion, cache mutation or original producer ownership release occurred."
+  ]
+}
