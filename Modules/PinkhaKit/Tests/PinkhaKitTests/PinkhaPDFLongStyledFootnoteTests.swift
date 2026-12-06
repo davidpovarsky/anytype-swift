@@ -173,6 +173,155 @@ final class PinkhaPDFLongStyledFootnoteTests: XCTestCase {
         XCTAssertEqual(long.blocks.map(\.children), originalChildren)
     }
 
+
+    /// One finite reference capture on the unchanged original writer source.
+    /// Explicit whole-context compute is confined to this test-only method.
+    func testCaptureImmutableOriginalWholeStyledFootnoteOracle() throws {
+        guard ProcessInfo.processInfo.environment["PINKHA_CAPTURE_STYLED_FOOTNOTE_ORACLE"] == "20261206" else {
+            throw XCTSkip("Original9.5 reference capture requires its separately admitted recorded controller")
+        }
+        let artifactRoot = try XCTUnwrap(ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"])
+        let target = URL(fileURLWithPath: artifactRoot).appendingPathComponent("whole-styled-footnote-original-oracle.json")
+        guard !FileManager.default.fileExists(atPath: target.path) else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        let source = sourceText(repetitions: 200)
+        XCTAssertEqual(source.utf16.count, 12430)
+        XCTAssertEqual(lfSHA(Data(source.utf8)), "c75168fd5682dbb49fb934119c5d1c096fc1137a2a55d95a7e59c09afebd9235")
+        let ordinary: [(String, PinkhaAuthoringInlineStyle)] = [
+            ("bold", [.bold]), ("italic", [.italic]), ("bold-italic", [.bold, .italic]),
+            ("underline", [.underline]), ("strike", [.strikethrough])
+        ]
+        var cases: [(String, NSAttributedString, [(String, CGFloat, CGFloat)])] = [
+            ("mixed-sixteen", styledParagraph(repetitions: 200), [
+                ("descendant-continuation", 467.28, 721.89),
+                ("two-column-note-cell", 221.64, 709)
+            ])
+        ]
+        for (name, styles) in ordinary {
+            let value = lfOriginalStyledParagraph(source,
+                spans: [.init(range: NSRange(location: 0, length: source.utf16.count), styles: styles)],
+                size: 9.5)
+            cases.append((name, value, [("original-five-style-control", 487.28, 721.89)]))
+        }
+        XCTAssertEqual(cases.count, 6)
+        var caseBindings: [[String: Any]] = []
+        for (name, original, geometries) in cases {
+            try Task.checkCancellation()
+            XCTAssertEqual(original.length, 12431)
+            let defaultSetter = CTTypesetterCreateWithAttributedStringAndOptions(original, nil)
+            // This observed result is not fabricated from the expected refusal:
+            // a genuine complete-constructor success remains the original path.
+            let originalDefaultReturnedNil = defaultSetter == nil
+            let options = [kCTTypesetterOptionAllowUnboundedLayout: true] as CFDictionary
+            let wholeSetter = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(original, options))
+            let frameSetter = CTFramesetterCreateWithTypesetter(wholeSetter)
+            var geometryRecords: [[String: Any]] = []
+            for (geometryName, width, height) in geometries {
+                try Task.checkCancellation()
+                var pages: [[String: Any]] = []
+                var offset = 0
+                while offset < original.length {
+                    try Task.checkCancellation()
+                    guard pages.count < 32 else { throw PinkhaDocumentExportError.exportFailed }
+                    let frame = CTFramesetterCreateFrame(frameSetter, CFRange(location: offset, length: 0),
+                        CGPath(rect: CGRect(x: 0, y: 0, width: width, height: height), transform: nil), nil)
+                    let visible = CTFrameGetVisibleStringRange(frame)
+                    XCTAssertEqual(visible.location, offset)
+                    guard visible.location == offset, visible.length > 0,
+                          visible.length <= original.length - offset else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    let nativeLines = CTFrameGetLines(frame) as! [CTLine]
+                    guard !nativeLines.isEmpty else { throw PinkhaDocumentExportError.exportFailed }
+                    var origins = [CGPoint](repeating: .zero, count: nativeLines.count)
+                    CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+                    var cursor = offset, lineRecords: [[String: Any]] = [], drawLines: [LFOriginalLineDrawing] = []
+                    for (index, line) in nativeLines.enumerated() {
+                        let range = CTLineGetStringRange(line)
+                        guard range.location == cursor, range.length > 0,
+                              range.location + range.length <= visible.location + visible.length,
+                              origins[index].x.isFinite, origins[index].y.isFinite else {
+                            throw PinkhaDocumentExportError.exportFailed
+                        }
+                        var record = lfLineRecord(line)
+                        record["origin"] = [Double(origins[index].x), Double(origins[index].y)]
+                        record["originalStrikeOperands"] = lfOriginalStrikeOperands(line, sourceOffset: 0)
+                        lineRecords.append(record)
+                        drawLines.append(.init(line: line, origin: origins[index], sourceOffset: 0))
+                        cursor += range.length
+                    }
+                    XCTAssertEqual(cursor, visible.location + visible.length)
+                    let region = try lfOriginalBitmapRegion(drawLines,
+                        frame: CGRect(x: 0, y: 0, width: width, height: height))
+                    let raster = try lfOriginalNativeBitmap(drawLines, region: region)
+                    XCTAssertGreaterThan(raster.nonWhitePixels, 0, "Every original reference page contains real native ink")
+                    let compressed = try (raster.bytes as NSData).compressed(using: .zlib) as Data
+                    let restored = try (compressed as NSData).decompressed(using: .zlib) as Data
+                    XCTAssertEqual(restored, raster.bytes, "Lossless storage preserves every original RGBA byte")
+                    guard restored == raster.bytes else { throw PinkhaDocumentExportError.exportFailed }
+                    let filename = "footnote-original-\(name)-\(geometryName)-\(pages.count).rgba.deflate"
+                    let url = URL(fileURLWithPath: artifactRoot).appendingPathComponent(filename)
+                    guard !FileManager.default.fileExists(atPath: url.path) else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    try save(compressed, name: filename)
+                    pages.append([
+                        "range": lfRange(visible), "lines": lineRecords,
+                        "nativeBitmap": ["file": filename, "compressedBytes": compressed.count,
+                            "compressedSHA256": lfSHA(compressed), "rawBytes": raster.bytes.count,
+                            "rawSHA256": lfSHA(raster.bytes), "width": raster.width, "height": raster.height,
+                            "region": lfRect(region), "scale": 2, "nonWhitePixels": raster.nonWhitePixels,
+                            "format": "sRGB/8-bit/premultipliedLast/byteOrder32Big/RGBA",
+                            "storage": "Foundation NSData .zlib; raw DEFLATE per installed NSData.h",
+                            "roundTripByteExact": true,
+                            "scope": "original native CoreText bitmap component; not PDFKit/full-document pagination"]])
+                    offset += visible.length
+                }
+                XCTAssertEqual(offset, original.length)
+                let suggested = CTFramesetterSuggestFrameSizeWithConstraints(frameSetter,
+                    CFRange(location: 0, length: 0), nil,
+                    CGSize(width: width, height: .greatestFiniteMagnitude), nil)
+                guard suggested.width.isFinite, suggested.height.isFinite, suggested.height > 0 else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                geometryRecords.append(["name": geometryName, "width": Double(width), "height": Double(height),
+                    "sourceUTF16": original.length, "pages": pages,
+                    "suggestedSize": [Double(suggested.width), Double(suggested.height)],
+                    "originalPlanningHeight": Double(ceil(suggested.height + 5))])
+                print("PDF_STYLED_FOOTNOTE_ORACLE case=\(name) width=\(width) height=\(height) pages=\(pages.count) sourceUTF16=\(original.length)")
+            }
+            let record: [String: Any] = [
+                "schema": "pinkha-original-whole-styled-footnote-case/1",
+                "name": name, "sourceUTF8": lfHex(Data(original.string.utf8)),
+                "defaultTypesetterReturnedNil": originalDefaultReturnedNil,
+                "fontSize": 9.5, "paragraphSpacing": 5, "lineSpacing": 1.5,
+                "inputStyleRuns": lfInputRuns(original), "geometries": geometryRecords]
+            let bytes = try lfJSON(record)
+            let filename = "whole-styled-footnote-original-\(name).json"
+            let url = URL(fileURLWithPath: artifactRoot).appendingPathComponent(filename)
+            guard !FileManager.default.fileExists(atPath: url.path) else { throw PinkhaDocumentExportError.exportFailed }
+            try save(bytes, name: filename)
+            caseBindings.append(["name": name, "file": filename, "bytes": bytes.count, "sha256": lfSHA(bytes),
+                                 "defaultTypesetterReturnedNil": originalDefaultReturnedNil])
+        }
+        let originalInput = styledParagraph(repetitions: 200)
+        XCTAssertEqual(Set(styledSpans(repetitions: 200).map { $0.styles.rawValue }).union([0]).count, 16)
+        let observation: [String: Any] = [
+            "schema": "pinkha-original-whole-styled-footnote-oracle/1",
+            "sourceUTF8": lfHex(Data(originalInput.string.utf8)), "sourceUTF16": originalInput.length,
+            "fontFactory": lfOriginalFontFactoryRecords(), "cases": caseBindings,
+            "testOnlyExplicitComputeOptIn": true, "productionUnboundedLayoutOption": false,
+            "productionWriterSHA256": "f73523b57d2cf0e28f5c2a3b180438c54c4ae801c1bf6394da138957398b3d76",
+            "pixelScope": "Native original CTLineDraw and original strike operands only; exact full RGBA. Not a PDF renderer or PDFKit replacement.",
+            "dynamicFirstNoteReserveQualification": "NOT_ASSERTED",
+            "fullDocumentRelative40AndReset0PhysicalQualification": "PENDING_GENUINE_ORIGINAL_CONTROL",
+            "copy804AndColor69": "OPEN"]
+        let bytes = try lfJSON(observation)
+        try save(bytes, name: "whole-styled-footnote-original-oracle.json")
+        print("PDF_STYLED_FOOTNOTE_ORACLE_SHA256 \(lfSHA(bytes))")
+    }
+
     private func verifyShortDecorationPainting(_ decoratedData: Data, table: Bool, legacy: Bool) throws {
         let decorated = try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: decoratedData as CFData))))
         let decoratedPDF = try XCTUnwrap(PDFDocument(data: decoratedData))
@@ -801,6 +950,134 @@ private func lfOffsetLineRecord(_ line: CTLine, offset: Int) throws -> [String: 
     }
     record["runs"] = runs
     return record
+}
+
+
+private struct LFOriginalLineDrawing {
+    let line: CTLine
+    let origin: CGPoint
+    let sourceOffset: Int
+}
+
+/// Same native operands as the original writer's unchanged strike branch.
+/// These are recorded independently from its bounded layout input.
+private func lfOriginalStrikeOperands(_ line: CTLine, sourceOffset: Int) -> [[String: Any]] {
+    var values: [[String: Any]] = []
+    for run in CTLineGetGlyphRuns(line) as! [CTRun] {
+        let attributes = CTRunGetAttributes(run) as NSDictionary
+        let struck = (attributes[NSAttributedString.Key.strikethroughStyle] as? NSNumber)?.intValue ?? 0
+        guard struck != 0, CTRunGetGlyphCount(run) > 0 else { continue }
+        var ascent: CGFloat = 0, descent: CGFloat = 0
+        let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil))
+        let range = CTRunGetStringRange(run)
+        let start = CTLineGetOffsetForStringIndex(line, range.location, nil)
+        let end = CTLineGetOffsetForStringIndex(line, range.location + range.length, nil)
+        values.append(["range": [range.location + sourceOffset, range.length],
+            "start": Double(start), "end": Double(end), "typographicWidth": Double(width),
+            "ascent": Double(ascent), "descent": Double(descent),
+            "relativeStrokeX": Double(min(start, end)), "relativeStrokeY": Double(ascent * 0.35),
+            "lineWidth": 0.6, "gray": 0, "alpha": 1])
+    }
+    return values
+}
+
+/// The immutable whole-context frame defines this region before a candidate
+/// exists. Preserve every glyph/decor overhang plus the declared fixed1pt edge.
+private func lfOriginalBitmapRegion(_ lines: [LFOriginalLineDrawing], frame: CGRect) throws -> CGRect {
+    var bounds = frame
+    for drawing in lines {
+        guard drawing.origin.x.isFinite, drawing.origin.y.isFinite else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        let glyph = CTLineGetBoundsWithOptions(drawing.line, .useGlyphPathBounds)
+        if !glyph.isNull, !glyph.isEmpty {
+            guard glyph.minX.isFinite, glyph.minY.isFinite, glyph.maxX.isFinite, glyph.maxY.isFinite else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            bounds = bounds.union(glyph.offsetBy(dx: drawing.origin.x, dy: drawing.origin.y))
+        }
+        for run in CTLineGetGlyphRuns(drawing.line) as! [CTRun] {
+            let attributes = CTRunGetAttributes(run) as NSDictionary
+            let underline = (attributes[NSAttributedString.Key.underlineStyle] as? NSNumber)?.intValue ?? 0
+            guard underline != 0, CTRunGetGlyphCount(run) > 0 else { continue }
+            let rawFont = try XCTUnwrap(attributes[kCTFontAttributeName] as AnyObject?)
+            guard CFGetTypeID(rawFont) == CTFontGetTypeID() else { throw PinkhaDocumentExportError.exportFailed }
+            let font = rawFont as! CTFont
+            let position = CTFontGetUnderlinePosition(font), thickness = CTFontGetUnderlineThickness(font)
+            guard position.isFinite, thickness.isFinite, thickness > 0 else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var ascent: CGFloat = 0, descent: CGFloat = 0
+            let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil))
+            let range = CTRunGetStringRange(run)
+            let start = CTLineGetOffsetForStringIndex(drawing.line, range.location, nil)
+            let end = CTLineGetOffsetForStringIndex(drawing.line, range.location + range.length, nil)
+            bounds = bounds.union(CGRect(x: drawing.origin.x + min(start, end),
+                y: drawing.origin.y + position - thickness, width: max(width, abs(end - start)),
+                height: thickness * 2))
+        }
+        for operation in lfOriginalStrikeOperands(drawing.line, sourceOffset: drawing.sourceOffset) {
+            guard let x = operation["relativeStrokeX"] as? Double,
+                  let y = operation["relativeStrokeY"] as? Double,
+                  let width = operation["typographicWidth"] as? Double,
+                  [x, y, width].allSatisfy(\.isFinite), width >= 0 else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            bounds = bounds.union(CGRect(x: drawing.origin.x + CGFloat(x) - 0.3,
+                y: drawing.origin.y + CGFloat(y) - 0.3, width: CGFloat(width) + 0.6, height: 0.6))
+        }
+    }
+    guard bounds.minX.isFinite, bounds.minY.isFinite, bounds.maxX.isFinite, bounds.maxY.isFinite else {
+        throw PinkhaDocumentExportError.exportFailed
+    }
+    let left = floor(bounds.minX - 1), bottom = floor(bounds.minY - 1)
+    return CGRect(x: left, y: bottom, width: ceil(bounds.maxX + 1) - left,
+                  height: ceil(bounds.maxY + 1) - bottom)
+}
+
+/// A reference bitmap of original public CoreText operations. It does not
+/// create PDF data, change the product renderer or replace source glyphs.
+private func lfOriginalNativeBitmap(_ lines: [LFOriginalLineDrawing], region: CGRect)
+    throws -> (bytes: Data, width: Int, height: Int, nonWhitePixels: Int) {
+    let scale: CGFloat = 2
+    let width = Int(ceil(region.width * scale)), height = Int(ceil(region.height * scale))
+    guard region.minX.isFinite, region.minY.isFinite, width > 0, height > 0,
+          width <= 2048, height <= 2048 else { throw PinkhaDocumentExportError.exportFailed }
+    let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+    let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+        bytesPerRow: width * 4, space: space,
+        bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
+    context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+    context.scaleBy(x: scale, y: scale)
+    context.translateBy(x: -region.minX, y: -region.minY)
+    context.setFillColor(CGColor(gray: 0, alpha: 1))
+    context.textMatrix = .identity
+    for drawing in lines {
+        try Task.checkCancellation()
+        context.textPosition = drawing.origin
+        CTLineDraw(drawing.line, context)
+        for operation in lfOriginalStrikeOperands(drawing.line, sourceOffset: drawing.sourceOffset) {
+            guard let x = operation["relativeStrokeX"] as? Double,
+                  let y = operation["relativeStrokeY"] as? Double,
+                  let width = operation["typographicWidth"] as? Double else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            context.setStrokeColor(CGColor(gray: 0, alpha: 1))
+            context.setLineWidth(0.6)
+            context.move(to: CGPoint(x: drawing.origin.x + CGFloat(x), y: drawing.origin.y + CGFloat(y)))
+            context.addLine(to: CGPoint(x: drawing.origin.x + CGFloat(x + width), y: drawing.origin.y + CGFloat(y)))
+            context.strokePath()
+        }
+    }
+    let bytes = Data(bytes: try XCTUnwrap(context.data), count: width * height * 4)
+    var nonWhite = 0
+    for index in stride(from: 0, to: bytes.count, by: 4) {
+        if bytes[index] != 255 || bytes[index + 1] != 255 || bytes[index + 2] != 255 || bytes[index + 3] != 255 {
+            nonWhite += 1
+        }
+    }
+    return (bytes, width, height, nonWhite)
 }
 
 #endif
