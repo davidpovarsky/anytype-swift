@@ -1,10 +1,10 @@
 # Original VideoPreviewStorage native qualification plan
 
-**Source only. No generator, Swift/Xcode build, dependency resolution or native test has run for this component.** Root reviewed the one-line production repair and constructor seam; Research independently reviewed all ten fixtures against the actual pinned Cache APIs and the original AVAssetWriter lifetime.
+**R1 resolved the original Cache and compiled the original service, then failed in the new test movie helper before any method ran. The complete compile-only packet is sealed. This supported-callback correction is source-only.** Root reviewed the one-line production repair and constructor seam; Research independently reviewed all ten fixtures against the actual pinned Cache APIs and the original AVAssetWriter lifetime.
 
 ## Actual code and dependency identity
 
-Both source branches contain the entire original App file `Anytype/Sources/ServiceLayer/VideoPreviewStorage/VideoPreviewStorage.swift`. Baseline blob `63ca768c8b4a6eabff0ecc85730c4e22ed4875a9` differs from upstream `07cfda11bf4492c8da5c1655823dc8a1aa6e2282` only by the reviewed internal concrete-storage initializer and internal nested key. Candidate blob `7375dca619d5c552eb9ad7c8cb1d2c8aa9ef8e6a` adds only successful completed-task retirement before the original synchronous cache write. The full ten-method fixture is byte-identical in both branches: blob `4256d8eff9f490c5d9a859f5ce903c9ad65126ef`.
+Both source branches contain the entire original App file `Anytype/Sources/ServiceLayer/VideoPreviewStorage/VideoPreviewStorage.swift`. Baseline blob `63ca768c8b4a6eabff0ecc85730c4e22ed4875a9` differs from upstream `07cfda11bf4492c8da5c1655823dc8a1aa6e2282` only by the reviewed internal concrete-storage initializer and internal nested key. Candidate blob `7375dca619d5c552eb9ad7c8cb1d2c8aa9ef8e6a` adds only successful completed-task retirement before the original synchronous cache write. The full ten-method fixture is byte-identical in both branches: blob `d3bab6b6f4aa9166792ee5e3ff609052a53d9bf5`.
 
 `prepare_component.py` copies those two complete source files unchanged into the explicit downstream `OriginalVideoPreviewComponent` test harness. It does not extract a method, copy model definitions into substitutes, replace a decoder/cache, modify the App project, or produce an SDK. The preexisting conditional test import is selected with one package test-target define. The original default initializer, protocol, UIImage decoder and every test body remain unchanged.
 
@@ -34,8 +34,8 @@ The complete original source and full original Cache tracked files are hash/Git-
 - Full App, mounted video UI, automatic memory-pressure/disk eviction, all codecs, deterministic mid-decoder cancellation and performance throughput: **NOT_RUN / NOT_ASSERTED**.
 
 Published controller SHA-256: `52ed0a9b032d4cb0c719ebe7c2b07ba5be6370542b1686e5ca1de707de69fb74`.
-Generator SHA-256: `56cade3f64e810dbcb8863a39f1372b3c559e717f394544741d185e7468d5670`.
-Plan SHA-256: `39bf2a7583408bafa552ea0496651421e0f580650263d974b99a068fbca46dda`.
+Generator SHA-256: `87c5e5412a9f1a2d72e7398415e250596804262d978ed3af5985f6e33ce1ac09`.
+Plan SHA-256: `dab44abb620a4848f6ac035aa0ea42f7f5b67442ccc21beaddb3168e11345851`.
 
 ## Pre-native target membership correction
 
@@ -52,3 +52,7 @@ Kernel RSS fields are high-water observations for the controller and reaped chil
 ## Updated PDF allocation before any Video dispatch
 
 Root subsequently allocated one corrected PDF reservation9 R2 at source2970. Before executing the prepared source-stage3, the PDF peer forecast is restored to 1 GiB disk / 1.5 GiB RAM. Root source256/256, conservative Research512MiB/1.5GiB, own2GiB/1.5GiB and all source/runtime guards remain exact. The b407 plan and unexecuted first source-stage3 draft remain historical evidence; no Video child or native admission occurred under their earlier PDF custody forecast.
+
+## Actual compile-only R1 preserved before the supported callback repair
+
+See R1_COMPILE_FAILURE.md and r1-compile-custody.json for the immutable 291-member packet and actual zero-method result. Only the fixture movie-finishing helper and its queue-fence description changed; all ten method bodies and original production files are byte-identical. The preparer changes only the expected fixture Git blob, and native-plan.json changes only its generator SHA. The new helper consumes the actual supported AVAssetWriter completion and retains the original append ordering, bounded wait, own submission-queue fence and failure retention. A corrected baseline and subsequent candidate are both still NOT_RUN.

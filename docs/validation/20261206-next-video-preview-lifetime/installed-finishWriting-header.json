@@ -1,0 +1,224 @@
+{
+  "bytes": 38620,
+  "excerpt": [
+    [
+      247,
+      "/// This method should not be called concurrently with -[AVAssetWriterInput appendSampleBuffer:] or -[AVAssetWriterInputPixelBufferAdaptor appendPixelBuffer:withPresentationTime:]."
+    ],
+    [
+      248,
+      "- (void)cancelWriting;"
+    ],
+    [
+      249,
+      ""
+    ],
+    [
+      250,
+      "/// Completes the writing of the output file."
+    ],
+    [
+      251,
+      "/// "
+    ],
+    [
+      252,
+      "/// This method is deprecated. Use finishWritingWithCompletionHandler: instead."
+    ],
+    [
+      253,
+      "/// "
+    ],
+    [
+      254,
+      "/// This method will block until writing is finished. When this method returns successfully, the file being written by the receiver is complete and ready to use."
+    ],
+    [
+      255,
+      "/// "
+    ],
+    [
+      256,
+      "/// Because this method is blocking and can take a long time to execute (especially with shouldOptimizeForNetworkUse set to YES), it should not be called from the main thread. Doing so can cause the finishWriting operation to fail."
+    ],
+    [
+      257,
+      "/// "
+    ],
+    [
+      258,
+      "/// If writing cannot be finished, this method returns NO. Clients can check the values of the status and error properties for more information on why writing could not be finished."
+    ],
+    [
+      259,
+      "/// "
+    ],
+    [
+      260,
+      "/// This method should not be called concurrently with -[AVAssetWriterInput appendSampleBuffer:] or -[AVAssetWriterInputPixelBufferAdaptor appendPixelBuffer:withPresentationTime:]."
+    ],
+    [
+      261,
+      "/// "
+    ],
+    [
+      262,
+      "/// - Returns: A BOOL indicating whether writing successfully finished."
+    ],
+    [
+      263,
+      "- (BOOL)finishWriting API_DEPRECATED_WITH_REPLACEMENT(\"finishWritingWithCompletionHandler:\", macos(10.7, 10.9), ios(4.1, 6.0), tvos(9.0, 9.0)) API_UNAVAILABLE(watchos, visionos);"
+    ],
+    [
+      264,
+      ""
+    ],
+    [
+      265,
+      "/// Marks all unfinished inputs as finished and completes the writing of the output file."
+    ],
+    [
+      266,
+      "/// "
+    ],
+    [
+      267,
+      "/// This method returns immediately and causes its work to be performed asynchronously."
+    ],
+    [
+      268,
+      "/// "
+    ],
+    [
+      269,
+      "/// When the writing of the output file is finished, or if a failure or a cancellation occurs in the meantime, the specified handler will be invoked to indicate completion of the operation. To determine whether the operation succeeded, your handler can check the value of AVAssetWriter.status. If the status is AVAssetWriterStatusFailed, AVAsset.error will contain an instance of NSError that describes the failure."
+    ],
+    [
+      270,
+      "/// "
+    ],
+    [
+      271,
+      "/// To guarantee that all sample buffers are successfully written, ensure all calls to -[AVAssetWriterInput appendSampleBuffer:] or -[AVAssetWriterInputPixelBufferAdaptor appendPixelBuffer:withPresentationTime:] have returned before invoking this method."
+    ],
+    [
+      272,
+      "- (void)finishWritingWithCompletionHandler:(void (^ NS_SWIFT_SENDABLE)(void))handler API_AVAILABLE(macos(10.9), ios(6.0), tvos(9.0), visionos(1.0)) API_UNAVAILABLE(watchos);"
+    ],
+    [
+      273,
+      ""
+    ],
+    [
+      274,
+      "@end"
+    ],
+    [
+      275,
+      ""
+    ],
+    [
+      276,
+      "API_AVAILABLE(macos(10.7), ios(4.1), tvos(9.0), visionos(1.0)) API_UNAVAILABLE(watchos)"
+    ],
+    [
+      277,
+      "@interface AVAssetWriter (AVAssetWriterFileTypeSpecificProperties)"
+    ],
+    [
+      278,
+      ""
+    ],
+    [
+      279,
+      "/// For file types that support movie fragments, specifies the frequency at which movie fragments should be written."
+    ],
+    [
+      280,
+      "/// "
+    ],
+    [
+      281,
+      "/// When movie fragments are used, a partially written asset whose writing is unexpectedly interrupted can be successfully opened and played up to multiples of the specified time interval. The default value of this property is kCMTimeInvalid, which indicates that movie fragments should not be used."
+    ],
+    [
+      282,
+      "/// "
+    ],
+    [
+      283,
+      "/// When using movie fragments, for best writing performance to external storage devices, set the movieFragmentInterval to 10 seconds or greater."
+    ],
+    [
+      284,
+      "/// "
+    ],
+    [
+      285,
+      "/// This property cannot be set after writing has started."
+    ],
+    [
+      286,
+      "@property (nonatomic) CMTime movieFragmentInterval;"
+    ],
+    [
+      287,
+      ""
+    ],
+    [
+      288,
+      "/// For file types that support movie fragments, specifies the interval at which initial movie fragment should be written."
+    ],
+    [
+      289,
+      "/// "
+    ],
+    [
+      290,
+      "/// This property is irrelevant if the movieFragmentInterval property is not set. The default value is kCMTimeInvalid, which indicates that the interval for initial movie fragment is same as the one specified by movieFragmentInterval property."
+    ],
+    [
+      291,
+      "/// "
+    ],
+    [
+      292,
+      "/// This property cannot be set after writing has started."
+    ],
+    [
+      293,
+      "@property (nonatomic) CMTime initialMovieFragmentInterval API_AVAILABLE(macos(14.0), ios(17.0), tvos(17.0), visionos(1.0)) API_UNAVAILABLE(watchos);"
+    ],
+    [
+      294,
+      ""
+    ],
+    [
+      295,
+      "/// For file types that support movie fragments, specifies the initial movie fragment sequence number."
+    ],
+    [
+      296,
+      "/// "
+    ],
+    [
+      297,
+      "/// The value must be equal to or greater than 1."
+    ],
+    [
+      298,
+      "/// "
+    ],
+    [
+      299,
+      "/// The default value is 1."
+    ],
+    [
+      300,
+      "/// "
+    ]
+  ],
+  "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVAssetWriter.h",
+  "realpath": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AVFoundation.framework/Versions/A/Headers/AVAssetWriter.h",
+  "sha256": "3f273a0bdd13ebf8cc4a882fe39d996a790fd67c714e68aab27dbc30d2707484"
+}

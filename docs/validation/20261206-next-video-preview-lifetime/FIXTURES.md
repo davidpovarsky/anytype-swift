@@ -1,6 +1,6 @@
 # Genuine video-preview lifetime fixtures
 
-Status: source-only; all ten methods are NOT_RUN. The original baseline and repaired candidate share the entire fixture file byte-for-byte. No native dispatch is authorized by this document.
+Status: R1 compiled the original service and Cache, but the new movie helper failed to compile before all ten methods. The complete failed packet is preserved; this supported-callback helper correction is source-only and every method remains NOT_RUN. The original baseline and repaired candidate share the entire fixture file byte-for-byte. No native dispatch is authorized by this document.
 
 The tests use the actual original VideoPreviewStorage actor and actual Cache.Storage from the application's pinned Cache 24e471 package. The only seam is dependency construction with the original concrete optional Storage and original key. Neither image generation nor Task creation is substituted. The original default initializer remains exact.
 
@@ -23,9 +23,9 @@ These ordinary concurrent calls do not instrument a deterministic mid-decoder ca
 
 ## Native movie and cleanup boundary
 
-AVAssetWriter writes two actual H.264 frames in a newly owned MOV file. An original requestMediaDataWhenReady callback runs on a private serial queue. Calls to append return before original markAsFinished/endSession and the native synchronous finishWriting call. The installed SDK documents that successful synchronous return means file writing is complete; it is used only on the private non-main queue. No fake native callback, manual substitute decoded frame, timer-success assumption, or global interception is used.
+AVAssetWriter writes two actual H.264 frames in a newly owned MOV file. An original requestMediaDataWhenReady callback runs on a private serial queue. Calls to append return before original markAsFinished/endSession and the supported native finishWriting(completionHandler:) call. The actual installed SDK documents callback invocation after native writing finishes, fails or is cancelled; the fixture reads the actual status in that callback. No fake native callback, manual substitute decoded frame, timer-success assumption, or global interception is used.
 
-The test waits a bounded actual terminal expectation and a separately observed serial-queue return fence. A timeout/error/assertion failure retains the owned directory. A hung synchronous writer never permits fixture deletion; the later finite native controller must retain failure evidence and verify its actual process closure. Structured Task groups join all preview children, including on error, before the fixture can clean up.
+The test waits a bounded actual terminal expectation and a separately observed serial submission-queue fence. This fence does not assert retirement of the native callback block. A timeout/error/assertion failure retains the owned directory. A missing native completion never permits fixture deletion; the later finite native controller must retain failure evidence and verify its actual process closure. Structured Task groups join all preview children, including on error, before the fixture can clean up.
 
 Cleanup checks the exact owner marker and canonical temporary parent, waits all actual successful writer drains, removes only the fixture's cache and directory, and retains original movie bytes as keepAlways XCTest attachments. No shared VideoPreviewCache directory is used by tests.
 
