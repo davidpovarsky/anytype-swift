@@ -1,0 +1,27 @@
+# Original Space upload Task lifetime and cancellation
+
+Task 1221199517727697. Worker agent-3f0aa566e5f5467cb3a39b8f30884658, conversation conv-255b921ab603498188a57fe1ea49dfdb. Source base: qualified 9fb318083eb38cafb2cb1801963109c995ac6811, including the normally integrated upload security-scope f134 delivery.
+
+## Product boundary
+
+The original service used separately synchronized dictionary operations, created a Task before registering it, and published nil-error success from cancelAllUploads while the Task could still return a second terminal result. The current original logout consumer calls that API. This continuation changes only private registration/cancellation/terminal ownership and ordered publication in the original SpaceFileUploadService.
+
+The actual Task is registered while the same private lock guards its admission. Cancellation removes each active registration and queues CancellationError; actual Task.cancel occurs outside the lock. A late completion can publish only while it still owns that registration. A single private publisher preserves the lock's event order while calling the original AsyncToManyStream outside the registry lock. No await, external handler invocation or last Task-handle release occurs under that lock.
+
+This is cooperative local cancellation and publication ownership. Already-issued file/RPC operations may complete. No middleware rollback, atomic logout drain, durable ACK, actual external picker grant or whole App qualification is claimed.
+
+## Preserved original components
+
+The original protocol and public methods, security-scoped copy helper, ServicesDI factory, FileActionsServiceProtocol/implementation, ImagePicker types, Auth/LoginStateService and full AsyncTools package remain unchanged. Previous nine upload test bytes remain SHA256 1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184.
+
+## New genuine fixture boundary
+
+Nine new methods run the actual service and Tasks with the original protocol/model types, owned real FileManager copies and the original AsyncToManyStream. A deliberately cancellation-uncooperative protocol fixture opens its real checked-continuation gate and then returns or throws; its response is explicitly not an RPC ACK. The fixture records Task.isCancelled and exact original/copied bytes.
+
+The original stream buffersNewest(1), so stream observations never prove a publication count. Late-state tests instead release all owned service/dependency references after opening every gate and wait for actual dependency deinit. The original service owns that dependency, and every original task owns the service until its closure returns; this provides a genuine lifetime fence. Only then does a fresh iterator read the stable last original state. Timed-out lifetime or observer drains fail and retain all owned files. The 128 fast empty-batch method is a stress/lifetime control, not proof that a particular register-after-finish interleaving occurred.
+
+Original baseline and candidate will compile the same fixture bytes. Baseline executes these nine new methods; candidate executes these nine plus the prior nine unchanged. At this source freeze, native compilation/execution are NOT_RUN.
+
+## Ownership and routing
+
+Fresh exact-path audit covered Mac1 86 worktrees/18 commons, Mac2 52/37, GCP31 current worktrees, current Asana engine/editor/task owners and Heartbeat, and GitHub9fb exact preimages. No overlapping dirty path was found. Historical 65 GCP plus one Mac1 missing registrations remain UNKNOWN; they do not release ownership. Source-only forecast64 MiB/128 MiB; no native/cache/device allocation yet. A future genuine f34 SDK-model/full-original-AsyncTools gate requires exact source/pins, current RAM/disk/device ownership and canonical mac-process-admission-policy-20261202. Process counts remain diagnostics.
