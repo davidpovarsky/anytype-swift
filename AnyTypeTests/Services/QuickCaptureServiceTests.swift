@@ -1,6 +1,8 @@
 import Foundation
 import Testing
-import Services
+@testable import Services
+import Combine
+import SwiftProtobuf
 import AnytypeCore
 import AsyncTools
 import ProtobufMessages
@@ -11,18 +13,25 @@ final class QuickCaptureServiceTests {
     private let storage: CaptureDraftStorageStub
     private let middleware: CaptureMiddlewareStub
     private let service: QuickCaptureService
+    private let types: CaptureTypeProviderStub
 
     init() {
         let storage = CaptureDraftStorageStub()
         let middleware = CaptureMiddlewareStub()
         self.storage = storage
         self.middleware = middleware
+        let types = CaptureTypeProviderStub()
+        self.types = types
         Container.shared.quickCaptureDraftStorage.register { storage }
         Container.shared.objectLifecycleService.register { middleware }
         Container.shared.objectActionsService.register { middleware }
         Container.shared.searchMiddleService.register { middleware }
         Container.shared.crossSpaceSearchMiddleService.register { middleware }
         Container.shared.participantsStorage.register { CaptureParticipantsStub() }
+        Container.shared.objectTypeProvider.register { types }
+        Container.shared.activeSpaceManager.register { CaptureActiveSpaceStub() }
+        Container.shared.blockService.register { middleware }
+        Container.shared.pasteboardMiddleService.register { middleware }
         service = QuickCaptureService()
     }
 
@@ -33,6 +42,10 @@ final class QuickCaptureServiceTests {
         Container.shared.searchMiddleService.reset()
         Container.shared.crossSpaceSearchMiddleService.reset()
         Container.shared.participantsStorage.reset()
+        Container.shared.objectTypeProvider.reset()
+        Container.shared.activeSpaceManager.reset()
+        Container.shared.blockService.reset()
+        Container.shared.pasteboardMiddleService.reset()
     }
 
     @Test func emptyDraftIsPermanentlyDeletedBeforePointerIsCleared() async throws {
@@ -211,6 +224,153 @@ final class QuickCaptureServiceTests {
         #expect(flags.isHidden == false)
     }
 
+
+    @Test func completeMoveDeletesOnlyTheVerifiedSourceAndKeepsTheTargetPointer() async throws {
+        await configureMove()
+        let result = try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        #expect(result.id == "copy")
+        #expect(await middleware.deletedIds == ["draft"])
+        #expect(await middleware.previewReads == ["draft", "copy", "draft", "copy"])
+        #expect(storage.draftObjectId(spaceId: "space") == nil)
+        #expect(storage.draftObjectId(spaceId: "target-space") == "copy")
+    }
+
+    @Test func moveWithLostFormattingKeepsBothRecoverableDrafts() async {
+        var target = moveView(target: true)
+        target.blocks[1].text.clearMarks()
+        await configureMove(target: [target])
+        await expectMoveRefusal()
+        #expect(await middleware.previewReads == ["draft", "copy"])
+    }
+
+    @Test func moveWithChangedSourceNativeDataNeverDeletesIt() async {
+        var changed = moveView()
+        changed.blocks[1].verticalAlign = .bottom
+        await configureMove(source: [moveView(), changed])
+        await expectMoveRefusal()
+        #expect(await middleware.previewReads == ["draft", "copy", "draft"])
+    }
+
+    @Test func moveRechecksTargetAfterTheSourceReadSuspends() async {
+        var changed = moveView(target: true)
+        changed.blocks[1].text.text = "A later remote edit"
+        await configureMove(target: [moveView(target: true), changed])
+        await expectMoveRefusal()
+        #expect(await middleware.previewReads == ["draft", "copy", "draft", "copy"])
+    }
+
+    @Test func failedMoveReadbackKeepsBothPointersAndNeverDeletes() async {
+        await configureMove(target: [])
+        await #expect(throws: CaptureTestError.self) {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        expectBothPointers()
+        #expect(await middleware.deletedIds.isEmpty)
+    }
+
+    @Test func failedMoveDeletionKeepsBothRecoverablePointers() async {
+        await configureMove()
+        await middleware.failDelete()
+        await #expect(throws: CaptureTestError.self) {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        expectBothPointers()
+        #expect(await middleware.deletedIds.isEmpty)
+    }
+
+    @Test func missingCrossSpaceTypeDoesNotFallBackOrDeleteTheSource() async {
+        await configureMove()
+        types.failTargetMapping.value = true
+        await #expect(throws: CaptureTestError.self) {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        #expect(await middleware.createdCalls == 0)
+        #expect(await middleware.deletedIds.isEmpty)
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(storage.draftObjectId(spaceId: "target-space") == nil)
+    }
+
+    @Test func cancellationAfterPasteKeepsBothDraftsAndNeverDeletes() async {
+        await configureMove()
+        await middleware.cancelOnPaste()
+        let service = service
+        let move = Task {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        await #expect(throws: CancellationError.self) { try await move.value }
+        expectBothPointers()
+        #expect(await middleware.deletedIds.isEmpty)
+    }
+
+    @Test func targetWithWrongTypeOrSpaceNeverAuthorizesSourceDeletion() async {
+        for changedFields in [
+            ["type": "wrong-type".protobufValue],
+            ["spaceId": "wrong-space".protobufValue]
+        ] {
+            var changed = moveView(target: true)
+            changed.details[0].details.fields.merge(changedFields) { _, new in new }
+            await configureMove(target: [changed])
+            await #expect(throws: QuickCaptureError.self) {
+                try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+            }
+            expectBothPointers()
+            #expect(await middleware.deletedIds.isEmpty)
+            // A retained partial target is deliberately not discoverable as a
+            // disposable empty draft for the second independent fixture variant.
+            storage.setDraftObjectId(nil, spaceId: "target-space")
+        }
+    }
+
+    private func configureMove(
+        source: [ObjectViewModel]? = nil, target: [ObjectViewModel]? = nil
+    ) async {
+        await middleware.configureMove(
+            source: source ?? [moveView()], target: target ?? [moveView(target: true)],
+            created: moveDetails(target: true)
+        )
+    }
+
+    private func expectMoveRefusal() async {
+        await #expect(throws: QuickCaptureError.self) {
+            try await service.moveDraft(objectId: "draft", from: "space", to: "target-space")
+        }
+        expectBothPointers()
+        #expect(await middleware.deletedIds.isEmpty)
+    }
+
+    private func expectBothPointers() {
+        #expect(storage.draftObjectId(spaceId: "space") == "draft")
+        #expect(storage.draftObjectId(spaceId: "target-space") == "copy")
+    }
+
+    private func moveDetails(target: Bool) -> ObjectDetails {
+        ObjectDetails(id: target ? "copy" : "draft", values: [
+            "isHidden": true.protobufValue, "isDraft": true.protobufValue,
+            "spaceId": (target ? "target-space" : "space").protobufValue,
+            "type": (target ? "target-type" : "source-type").protobufValue,
+            "creator": "me".protobufValue
+        ])
+    }
+
+    private func moveView(target: Bool = false) -> ObjectViewModel {
+        let details = moveDetails(target: target)
+        let bodyID = target ? "copy-body" : "source-body"
+        return .with {
+            $0.rootID = details.id
+            $0.blocks = [
+                .with { $0.id = details.id; $0.smartblock = .init(); $0.childrenIds = [bodyID] },
+                .with {
+                    $0.id = bodyID
+                    $0.text.text = "Keep"
+                    $0.text.marks.marks = [.with {
+                        $0.type = .bold; $0.range.from = 0; $0.range.to = 4
+                    }]
+                }
+            ]
+            $0.details = [.with { $0.id = details.id; $0.details.fields = details.values }]
+        }
+    }
+
     private func writtenFlags(_ details: [BundledDetails]?) -> (isDraft: Bool?, isHidden: Bool?) {
         var flags: (isDraft: Bool?, isHidden: Bool?) = (nil, nil)
         for detail in details ?? [] {
@@ -258,10 +418,10 @@ private final class CaptureDraftStorageStub: QuickCaptureDraftStorageProtocol, S
 }
 
 private final class CaptureParticipantsStub: ParticipantsStorageProtocol, Sendable {
-    let participants = [Participant(
+    let participants = ["space", "target-space"].map { spaceId in Participant(
         id: "me", localName: "", globalName: "", icon: nil, status: .active, permission: .owner,
-        identity: "", identityProfileLink: "", spaceId: "space", type: ""
-    )]
+        identity: "", identityProfileLink: "", spaceId: spaceId, type: ""
+    ) }
     private let stream = AsyncToManyStream<[Participant]>()
     var participantsSequence: AnyAsyncSequence<[Participant]> { stream.eraseToAnyAsyncSequence() }
     func startSubscription() async { }
@@ -272,6 +432,11 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     private var snapshot: ObjectViewModel?
     private var records = [ObjectDetails]()
     private var deleteFails = false
+    private var moveViews: [String: [ObjectViewModel]]?
+    private var createdDraft: ObjectDetails?
+    fileprivate var cancelsOnPaste = false
+    private(set) var previewReads = [String]()
+    private(set) var createdCalls = 0
     private(set) var deletedIds = [String]()
     private(set) var detailWrites = [(contextID: String, details: [BundledDetails])]()
     private(set) var archiveCalls = 0
@@ -279,8 +444,19 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func setView(_ view: ObjectViewModel) { snapshot = view }
     func setSearchRecords(_ records: [ObjectDetails]) { self.records = records }
     func failDelete() { deleteFails = true }
+    func cancelOnPaste() { cancelsOnPaste = true }
+    func configureMove(source: [ObjectViewModel], target: [ObjectViewModel], created: ObjectDetails) {
+        moveViews = ["draft": source, "copy": target]
+        createdDraft = created
+    }
 
     func openForPreview(contextId: String, spaceId: String) async throws -> ObjectViewModel {
+        if var views = moveViews?[contextId] {
+            previewReads.append(contextId)
+            guard let first = views.first else { throw CaptureTestError.unavailable }
+            if views.count > 1 { views.removeFirst(); moveViews?[contextId] = views }
+            return first
+        }
         guard let snapshot else { throw CaptureTestError.unavailable }
         return snapshot
     }
@@ -298,9 +474,9 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
 
     func search(data: SearchRequest) async throws -> [ObjectDetails] {
         if let ids = data.filters.first(where: { $0.relationKey == "id" })?.value.listValue.values.map(\.stringValue) {
-            return records.filter { ids.contains($0.id) }
+            return records.filter { $0.spaceId == data.spaceId && ids.contains($0.id) }
         }
-        return records.filter { $0.values["isDraft"]?.boolValue == true }
+        return records.filter { $0.spaceId == data.spaceId && $0.values["isDraft"]?.boolValue == true }
             .sorted { ($0.createdDate ?? .distantPast) > ($1.createdDate ?? .distantPast) }
     }
 
@@ -311,7 +487,11 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     }
 
     func setArchive(objectIds: [String], _ isArchived: Bool) async throws { archiveCalls += 1 }
-    func createObject(name: String, typeUniqueKey: ObjectTypeUniqueKey, shouldDeleteEmptyObject: Bool, shouldSelectType: Bool, shouldSelectTemplate: Bool, spaceId: String, origin: ObjectOrigin, templateId: String?, createdInContext: String, createdInContextRef: String, additionalDetails: [BundledDetails]) async throws -> ObjectDetails { throw CaptureTestError.unavailable }
+    func createObject(name: String, typeUniqueKey: ObjectTypeUniqueKey, shouldDeleteEmptyObject: Bool, shouldSelectType: Bool, shouldSelectTemplate: Bool, spaceId: String, origin: ObjectOrigin, templateId: String?, createdInContext: String, createdInContextRef: String, additionalDetails: [BundledDetails]) async throws -> ObjectDetails {
+        createdCalls += 1
+        guard let createdDraft else { throw CaptureTestError.unavailable }
+        return createdDraft
+    }
     func setPin(objectIds: [String], _ isPinned: Bool) async throws { throw CaptureTestError.unavailable }
     func setLocked(_ isLocked: Bool, objectId: String) async throws { throw CaptureTestError.unavailable }
     func updateLayout(contextID: String, value: Int) async throws { throw CaptureTestError.unavailable }
@@ -328,4 +508,84 @@ private actor CaptureMiddlewareStub: ObjectLifecycleServiceProtocol, ObjectActio
     func redo(objectId: String) async throws { throw CaptureTestError.unavailable }
     func move(dashboadId: String, blockId: String, dropPositionblockId: String, position: Anytype_Model_Block.Position) async throws { throw CaptureTestError.unavailable }
     func createSet(name: String, iconEmoji: Emoji?, setOfObjectType: String, spaceId: String) async throws -> ObjectDetails { throw CaptureTestError.unavailable }
+}
+
+
+// These are the original service protocols at the existing App unit-test boundary.
+// Controlled RPC readbacks exercise QuickCaptureService itself; they do not qualify
+// a live middleware clone, cross-device transaction or the full application.
+private final class CaptureActiveSpaceStub: ActiveSpaceManagerProtocol, Sendable {
+    private let stream = AsyncToManyStream<AccountInfo?>()
+    var workspaceInfoStream: AnyAsyncSequence<AccountInfo?> { stream.eraseToAnyAsyncSequence() }
+    var workspaceInfo: AccountInfo? { nil }
+    func setActiveSpace(spaceId: String?) async throws -> AccountInfo? { nil }
+    func prepareSpaceForPreview(spaceId: String) async { }
+    func prepareWidgets() async { }
+    func startSubscription() async { }
+    func stopSubscription() async { }
+}
+
+private final class CaptureTypeProviderStub: ObjectTypeProviderProtocol, Sendable {
+    let failTargetMapping = AtomicStorage(false)
+    var syncPublisher: AnyPublisher<Void, Never> { Just(()).eraseToAnyPublisher() }
+    func setDefaultObjectType(type: ObjectType, spaceId: String, route: AnalyticsDefaultObjectTypeChangeRoute) { }
+    func defaultObjectType(spaceId: String) throws -> ObjectType { type(spaceId: spaceId) }
+    func defaultObjectTypePublisher(spaceId: String) -> AnyPublisher<ObjectType, Never> {
+        Just(type(spaceId: spaceId)).eraseToAnyPublisher()
+    }
+    func objectType(id: String) throws -> ObjectType { type(spaceId: id == "source-type" ? "space" : "target-space") }
+    func objectType(recommendedLayout: DetailsLayout, spaceId: String) throws -> ObjectType { type(spaceId: spaceId) }
+    func objectType(uniqueKey: ObjectTypeUniqueKey, spaceId: String) throws -> ObjectType {
+        if failTargetMapping.value { throw CaptureTestError.unavailable }
+        return type(spaceId: spaceId)
+    }
+    func objectTypes(spaceId: String) -> [ObjectType] { [type(spaceId: spaceId)] }
+    func deletedObjectType(id: String) -> ObjectType { type(spaceId: "space") }
+    func startSubscription(spaceId: String) async { }
+    func stopSubscription() async { }
+    func prepareData(spaceId: String) async { }
+    private func type(spaceId: String) -> ObjectType {
+        ObjectType(details: ObjectDetails(id: spaceId == "space" ? "source-type" : "target-type", values: [
+            "uniqueKey": "ot-note".protobufValue, "spaceId": spaceId.protobufValue
+        ]))
+    }
+}
+
+extension CaptureMiddlewareStub: PasteboardMiddlewareServiceProtocol, BlockServiceProtocol {
+    func copy(blockInformations: [BlockInformation], objectId: String, selectedTextRange: NSRange) async throws -> PasteboardCopyResult? {
+        let blocks = try blockInformations.map { information in
+            guard let block = BlockInformationConverter.convert(information: information) else {
+                throw CaptureTestError.unavailable
+            }
+            return try block.jsonString()
+        }
+        return PasteboardCopyResult(textSlot: "", htmlSlot: "", blockSlot: blocks)
+    }
+    func pasteBlock(_ blocks: [String], objectId: String, context: PasteboardActionContext) async throws -> PasteboardPasteResult {
+        if cancelsOnPaste { withUnsafeCurrentTask { $0?.cancel() } }
+        return PasteboardPasteResult(caretPosition: 0, isSameBlockCaret: false, blockIds: ["copy-body"])
+    }
+    func addFirstBlock(contextId: String, info: BlockInformation) async throws -> String { "paste-focus" }
+
+    func pasteText(_ text: String, objectId: String, context: PasteboardActionContext) async throws -> PasteboardPasteResult { throw CaptureTestError.unavailable }
+    func pasteHTML(_ html: String, objectId: String, context: PasteboardActionContext) async throws -> PasteboardPasteResult { throw CaptureTestError.unavailable }
+    func pasteFiles(_ files: [PasteboardFile], objectId: String, context: PasteboardActionContext) async throws -> PasteboardPasteResult { throw CaptureTestError.unavailable }
+    func cut(blockInformations: [BlockInformation], objectId: String, selectedTextRange: NSRange) async throws -> PasteboardCopyResult? { throw CaptureTestError.unavailable }
+    func add(contextId: String, targetId: String, info: BlockInformation, position: BlockPosition) async throws -> String { throw CaptureTestError.unavailable }
+    func delete(contextId: String, blockIds: [String]) async throws { throw CaptureTestError.unavailable }
+    func duplicate(contextId: String, targetId: String, blockIds: [String], position: BlockPosition) async throws { throw CaptureTestError.unavailable }
+    func move(contextId: String, blockIds: [String], targetContextID: String, dropTargetID: String, position: BlockPosition) async throws { throw CaptureTestError.unavailable }
+    func setAlign(objectId: String, blockIds: [String], alignment: LayoutAlignment) async throws { throw CaptureTestError.unavailable }
+    func setBackgroundColor(objectId: String, blockIds: [String], color: MiddlewareColor) async throws { throw CaptureTestError.unavailable }
+    func setFields(objectId: String, blockId: String, fields: BlockFields) async throws { throw CaptureTestError.unavailable }
+    func setBlockColor(objectId: String, blockIds: [String], color: MiddlewareColor) async throws { throw CaptureTestError.unavailable }
+    func replace(objectId: String, blockIds: [String], targetId: String) async throws { throw CaptureTestError.unavailable }
+    func replaceBlock(contextId: String, blockId: String, info: BlockInformation) async throws -> String { throw CaptureTestError.unavailable }
+    func move(objectId: String, blockId: String, targetId: String, position: Anytype_Model_Block.Position) async throws { throw CaptureTestError.unavailable }
+    func moveToPage(objectId: String, blockIds: [String], pageId: String) async throws { throw CaptureTestError.unavailable }
+    func setLinkAppearance(objectId: String, blockIds: [String], appearance: BlockLink.Appearance) async throws { throw CaptureTestError.unavailable }
+    func changeMarkup(objectId: String, blockIds: [String], markType: MarkupType) async throws { throw CaptureTestError.unavailable }
+    func lastBlockId(from objectId: String, spaceId: String) async throws -> String { throw CaptureTestError.unavailable }
+    func convertChildrenToObjects(contextId: String, blocksIds: [String], typeUniqueKey: ObjectTypeUniqueKey, templateId: String) async throws -> [String] { throw CaptureTestError.unavailable }
+    func createBlockLink(contextId: String, targetId: String, spaceId: String, details: [BundledDetails], typeUniqueKey: ObjectTypeUniqueKey, position: BlockPosition, templateId: String) async throws -> String { throw CaptureTestError.unavailable }
 }

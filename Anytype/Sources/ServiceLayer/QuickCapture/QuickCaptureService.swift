@@ -138,7 +138,7 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
         }
         let source = try await draftContent(objectId: objectId, spaceId: sourceSpaceId)
         let copiedBlocks: [String]
-        if source.content.copyableBlocks.contains(where: { !$0.content.isEmpty }) {
+        if source.content.copyableBlocks.isNotEmpty {
             copiedBlocks = try await pasteboardMiddleService.copy(
                 blockInformations: source.content.copyableBlocks,
                 objectId: objectId,
@@ -160,8 +160,10 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
 
         // Keep both pointers throughout copying. Even a partial paste remains recoverable.
         draftStorage.setDraftObjectId(target.id, spaceId: targetSpaceId)
+        var pastePlaceholderId: String?
         if copiedBlocks.isNotEmpty {
             let firstBlockId = try await blockService.addFirstBlock(contextId: target.id, info: .emptyText)
+            pastePlaceholderId = firstBlockId
             _ = try await pasteboardMiddleService.pasteBlock(
                 copiedBlocks, objectId: target.id,
                 context: .focused(blockId: firstBlockId, range: NSRange(location: 0, length: 0))
@@ -173,19 +175,30 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
             details: [.name(source.content.name), .description(source.content.description)]
         )
         let copied = try await draftContent(objectId: target.id, spaceId: targetSpaceId)
-        guard copied.content.contains(source.content) else { throw QuickCaptureError.contentCopyFailed }
+        guard copied.details.type.utf8.elementsEqual(target.type.utf8),
+              copied.content.contains(source.content, ignoringEmptyPlaceholder: pastePlaceholderId) else {
+            throw QuickCaptureError.contentCopyFailed
+        }
 
         // Re-read immediately before deletion: neither publication nor a concurrent edit
         // may turn a successful copy into permission to delete different content.
         let currentSource = try await draftContent(objectId: objectId, spaceId: sourceSpaceId)
         guard currentSource.content == source.content else { throw QuickCaptureError.contentCopyFailed }
+        // The source read above can suspend while the target changes. Require a fresh
+        // complete target readback too; an earlier successful paste is not a receipt
+        // for content that has since disappeared. This is not a cross-client CAS.
+        let currentTarget = try await draftContent(objectId: target.id, spaceId: targetSpaceId)
+        guard currentTarget.details.type.utf8.elementsEqual(target.type.utf8),
+              currentTarget.content.contains(currentSource.content, ignoringEmptyPlaceholder: pastePlaceholderId) else {
+            throw QuickCaptureError.contentCopyFailed
+        }
         try Task.checkCancellation()
         // Destination bookkeeping precedes destruction. Cancellation can leave duplicates,
         // but must never leave the only remaining copy without a pointer.
         draftStorage.setLastCaptureSpaceId(targetSpaceId)
         try await objectActionsService.delete(objectIds: [objectId])
         forgetDeletedDraft(objectId: objectId, spaceId: sourceSpaceId)
-        return copied.details
+        return currentTarget.details
     }
 
     // MARK: - Draft resolution
@@ -277,16 +290,17 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
 
     private func draftContent(objectId: String, spaceId: String) async throws -> (details: ObjectDetails, content: QuickCaptureDraftContent) {
         let model = try await objectLifecycleService.openForPreview(contextId: objectId, spaceId: spaceId)
-        guard model.rootID == objectId,
-              model.blocks.contains(where: { $0.id == objectId }),
-              let rawDetails = model.details.first(where: { $0.id == objectId }) else {
+        guard model.rootID.utf8.elementsEqual(objectId.utf8),
+              model.blocks.contains(where: { $0.id.utf8.elementsEqual(objectId.utf8) }),
+              let rawDetails = model.details.first(where: { $0.id.utf8.elementsEqual(objectId.utf8) }) else {
             throw QuickCaptureError.draftUnavailable
         }
         let details = ObjectDetails(id: objectId, values: rawDetails.details.fields)
-        guard isDraft(details, spaceId: spaceId) else { throw QuickCaptureError.draftUnavailable }
+        guard details.spaceId.utf8.elementsEqual(spaceId.utf8),
+              isDraft(details, spaceId: spaceId) else { throw QuickCaptureError.draftUnavailable }
         let blocks = model.blocks.compactMap { BlockInformationConverter.convert(block: $0) }
         guard blocks.count == model.blocks.count else { throw QuickCaptureError.contentCopyFailed }
-        return (details, QuickCaptureDraftContent(details: details, blocks: blocks))
+        return (details, QuickCaptureDraftContent(details: details, blocks: blocks, nativeBlocks: model.blocks))
     }
 
     private func clearPointer(objectId: String, spaceId: String) {
@@ -305,10 +319,11 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
 
     private func createDraft(spaceId: String, sourceTypeId: String? = nil) async throws -> ObjectDetails {
         let type: ObjectType
-        if let sourceTypeId,
-           let sourceType = try? objectTypeProvider.objectType(id: sourceTypeId),
-           let targetType = try? objectTypeProvider.objectType(uniqueKey: sourceType.uniqueKey, spaceId: spaceId) {
-            type = targetType
+        if let sourceTypeId {
+            // A failed cross-space type lookup must not silently replace the user's
+            // type with the default and then authorize deletion of the original.
+            let sourceType = try objectTypeProvider.objectType(id: sourceTypeId)
+            type = try objectTypeProvider.objectType(uniqueKey: sourceType.uniqueKey, spaceId: spaceId)
         } else {
             type = try objectTypeProvider.defaultObjectType(spaceId: spaceId)
         }
