@@ -64,8 +64,14 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
                 XCTAssertTrue(bounds.minX.isFinite && bounds.minY.isFinite &&
                               bounds.maxX.isFinite && bounds.maxY.isFinite && !bounds.isEmpty)
                 XCTAssertTrue(page.bounds(for: .mediaBox).insetBy(dx: -0.01, dy: -0.01).contains(bounds))
-                let glyphs = (range.location..<NSMaxRange(range)).map { offset in
-                    page.characterBounds(at: offset).offsetBy(dx: -bounds.minX, dy: -bounds.minY)
+                // These offsets belong to page.string's logical UTF16 domain.
+                // The retained original-PDF inspection proves that numeric
+                // characterBounds indices select different content in these PDFs.
+                let glyphs = try (range.location..<NSMaxRange(range)).map { offset in
+                    let selectedUnit = try XCTUnwrap(page.selection(for:
+                        NSRange(location: offset, length: 1)))
+                    return selectedUnit.bounds(for: page)
+                        .offsetBy(dx: -bounds.minX, dy: -bounds.minY)
                 }
                 XCTAssertEqual(glyphs.count, pointed.utf16.count)
                 for glyph in glyphs {
