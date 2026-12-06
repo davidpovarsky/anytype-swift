@@ -1,0 +1,53 @@
+--- r4
++++ r5
+@@ -141,21 +141,32 @@
+   and v.get("runtime")=="com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+   and v.get("workspace")=="/Users/m1/builds/cherri-complete202-final-20261202-01/source")
+ def admission():
++ # Reuse the exact reviewed canonical lifecycle and legacy finite-phase reader.
++ # Its six immutable legacy bindings do not release source/UI/device/future owners.
++ helperPath=ROOT/"source-inputs"/"canonical-phase-accounting-r2.py"
++ proofDirectory=ROOT/"source-inputs"/"canonical-phase-proof-inputs"
++ hs=helperPath.lstat();ps=proofDirectory.lstat()
++ assert stat.S_ISREG(hs.st_mode) and hs.st_uid==501 and helperPath.resolve()==helperPath and not helperPath.is_symlink()
++ assert stat.S_ISDIR(ps.st_mode) and ps.st_uid==501 and proofDirectory.resolve()==proofDirectory and not proofDirectory.is_symlink()
++ helperBytes=helperPath.read_bytes()
++ assert len(helperBytes)==6408 and hashlib.sha256(helperBytes).hexdigest()=="77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
++ accounting={"__name__":"pinkha_owned_phase_accounting"}
++ exec(compile(helperBytes,str(helperPath),"exec"),accounting)
++ for name in accounting["PROOF_FILES"]:
++  path=proofDirectory/name;s=path.lstat()
++  assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and s.st_size<1024*1024 and path.resolve()==path and not path.is_symlink()
++ r["accountingHelperSHA256"]=hashlib.sha256(helperBytes).hexdigest()
++ r["legacyPhasePrimaryProofs"]=accounting["validate_proofs"](proofDirectory)
+  diskKeys=["estimate_incremental_bytes","estimatedIncrementalBytes","estimated_incremental_bytes","diskBudgetBytes","incremental_bytes"]
+  memoryKeys=["estimate_incremental_memory_bytes","estimate_memory_bytes","estimatedMemoryBytes","estimated_memory_bytes","memoryBudgetBytes","memory_bytes","ram_bytes"]
+  live=[];terminal=[]
+  for path in sorted(ledger.glob("*.json")):
+   raw=path.read_bytes();v=json.loads(raw);assert isinstance(v,dict)
+   value=v.get("state")
+-  # Original mac_storage.py612cb uses lifecycle state, not business outcome.
+-  # A completed phase does not release any workspace/UI/device/future ownership.
+-  closure=v.get("closure_state")
+-  closure=closure.strip().lower() if isinstance(closure,str) else closure
+   item={"path":str(path),"sha256":hashlib.sha256(raw).hexdigest()}
+-  if value=="finished" and not v.get("closure_pending",False) and closure not in ("pending","unverified"):
+-   terminal.append({**item,"state":value,"businessStatus":v.get("status"),
+-     "closure_state":v.get("closure_state"),"closure_pending":v.get("closure_pending"),
+-     "queryRestorationPending":v.get("queryRestorationPending"),"ownerAndUIObligationsReleased":False});continue
++  classification=accounting["classify_resource_phase"](v,path,item["sha256"])
++  if classification["terminal"]:
++   terminal.append({**item,"classification":classification,"record":v});continue
+   disk=amount(v,diskKeys);memory=amount(v,memoryKeys)
+   assert disk is not None or known_device(v),{"unquantifiedHeldDisk":item,"state":value}
+   assert not (v.get("agent_id")==AGENT and v.get("conversation_id")==CONV and
+@@ -176,7 +187,8 @@
+  match=re.search(r"System-wide memory free percentage:\s*(\d+)%",mp);assert match
+  available=hw*int(match.group(1))//100;free=shutil.disk_usage(base).free
+  r["admission"]={"liveLeases":live,"explicitFinished":terminal,"peers":peers,"freeDisk":free,
+-  "requiredDisk":disk+4*GIB+DISK,"availableMemory":available,"requiredMemory":memory+2*GIB+RAM,
++  "requiredDisk":disk+4*GIB+DISK+32*MIB,"availableMemory":available,"requiredMemory":memory+2*GIB+RAM+256*MIB,
++   "separateRootSourceForecast":{"diskBytes":32*MIB,"memoryBytes":256*MIB},
+   "unknownMemoryPolicy":"Unknown remains explicit and ownership held; actual measured free memory and known/max forecasts apply",
+   "processCountsAreNotGates":True,"at":utc()}
+  save();assert free>=r["admission"]["requiredDisk"] and available>=r["admission"]["requiredMemory"],"Actual disk/RAM admission failed"
