@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha-original-provider-callback-lifetime-acceptance-v1",
+  "recorded_at": "2026-12-06T07:23:22.247466+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "task": "1221198142985321",
+  "frozen_source": "c86d5df0c3bcfe53dd71a347155369a58a9fa52f",
+  "native_phase": "callback-drain6-native-r5",
+  "native_finished": "2026-12-06T07:18:32.872137+00:00",
+  "native_exit": 0,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "source_hashes": {
+    "product": "452ebd96fa91133d57012a898c17c7680e54e6b23741515f9f5d24a355352866",
+    "original7": "1798150b766fbff71d0ee19235fce64db87d2b8b59c0894ce13c877fe5d18f3e",
+    "original9": "da101218c32bf6604e787b62723aa219c276a36efd597d956de0edf80684c37f",
+    "observer6": "da88330299220f13552d5ec8dbb6816b4edad6715dced81507ec6a44f800cac0",
+    "manifest": "7ffb10590e3405eda1052279e666d66a5fd95d59d8936d54cdc0ac174c7b5bf8"
+  },
+  "source_inputs": 5,
+  "source_bindings": 4,
+  "inputs_unchanged": true,
+  "bindings_unchanged": true,
+  "uncompiled_callers": {
+    "Anytype/Sources/ServiceLayer/Block/File/FileActionsService.swift": "40a3a56636379471e049789a961c1edbadab41d82c00e44f83d439c4f54eb343",
+    "Anytype/Sources/ServiceLayer/Block/Pastboard/Operations/PasteboardTask.swift": "7a4382e61fa96c5beb5f2fec62e0a73fe2606a2941717503d2a222ad4f5a6bc3"
+  },
+  "toolchain": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift_compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "destination": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "Foundation_header": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSItemProvider.h",
+    "sha256": "90ff2d9b3eda300aafbe6faf1647380d9a78775221cb1263323eb923feafd339"
+  },
+  "linkage": {
+    "binary_sha256": "a8d12b18a3a24fce43fa88962e605406b6793132cb340257e9a1b1ee05dcb54c",
+    "otool_L": "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalItemProviderFileValidationTests.xctest/Contents/MacOS/OriginalItemProviderFileValidationTests:\n\t@rpath/XCTest.framework/Versions/A/XCTest (compatibility version 0.0.0, current version 25228.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25228.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/iOSSupport/System/Library/Frameworks/UIKit.framework/Versions/A/UIKit (compatibility version 1.0.0, current version 9127.0.84, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.0.10, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 382.5.3, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 917.0.1)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+    "dwarfdump_uuid": "UUID: A192E3C7-44EE-3146-9E93-E900C8713E35 (arm64) /Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalItemProviderFileValidationTests.xctest/Contents/MacOS/OriginalItemProviderFileValidationTests\n"
+  },
+  "accepted_packet": {
+    "at": "2026-12-06T07:23:22.247466+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-callback-drain6-r5-catalyst.tar.gz",
+    "bytes": 825108,
+    "sha256": "4b41ccfde0e3ef1931bed2488131b81491d4f30d5c52a149fe9f1f2995f94401",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 93,
+    "head": "c86d5df0c3bcfe53dd71a347155369a58a9fa52f",
+    "status": "NATIVE_CALLBACK_LIFETIME6_PASS",
+    "native_exit": 0,
+    "tests_executed": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "name": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "result": "Passed",
+        "durationInSeconds": 0.00913095474243164
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "name": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "result": "Passed",
+        "durationInSeconds": 0.020007967948913574
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "name": "testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "result": "Passed",
+        "durationInSeconds": 0.004085898399353027
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "name": "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "result": "Passed",
+        "durationInSeconds": 0.03231501579284668
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "name": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "result": "Passed",
+        "durationInSeconds": 0.008594036102294922
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "name": "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "result": "Passed",
+        "durationInSeconds": 0.007156014442443848
+      }
+    ],
+    "source_inputs": 5,
+    "source_bindings": 4,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "prior_red_packet": {
+    "at": "2026-12-06T06:58:31.368973+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-callback-drain6-r3-catalyst.tar.gz",
+    "bytes": 111135440,
+    "sha256": "6c208097db83721e7a46621bc306b130f70c205f9a0ba19457da7d45f5ad47d4",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 1721,
+    "head": "5154103c1802ecfd94184e0bb37a9c31f0f72015",
+    "status": "NATIVE_CALLBACK_OBSERVER_FAILURE_RETAINED",
+    "native_exit": 65,
+    "tests_executed": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "name": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "result": "Failed",
+        "durationInSeconds": 0.6984269618988037
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "name": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "name": "testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "result": "Passed",
+        "durationInSeconds": 0.015931010246276855
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "name": "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "result": "Passed",
+        "durationInSeconds": 0.01771092414855957
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "name": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "name": "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "result": "Passed",
+        "durationInSeconds": 0.025989055633544922
+      }
+    ],
+    "source_inputs": 5,
+    "source_bindings": 4,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "r4_no_dispatch": {
+    "started": "2026-12-06T07:15:00.301239+00:00",
+    "phase": "before-materialization",
+    "native_dispatched": false,
+    "memory_free_percent": 25,
+    "memory_total": 17179869184,
+    "own_increment_memory": 1073741824,
+    "concurrent_memory": 2013265920,
+    "margin_memory": 1610612736,
+    "source_materialized": false,
+    "lease_created": false
+  },
+  "prior_raw16_packet": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-candidate16-r2-catalyst.tar.gz",
+    "sha256": "e01dbf19190dcc635eccb08867b54bfc712511040a2ea89cc5f4b090ed9b606b",
+    "bytes": 510025,
+    "passed": 16,
+    "failed": 0,
+    "qualification_limitation": "Original fixture task-drain alone did not prove every native callback returned; new six separately qualify the actual lifetime fence on exact same original product/7/9."
+  },
+  "acceptance_boundary": [
+    "Actual real NSItemProvider, native Progress identity/cancellation and unchanged production helper.",
+    "Every native consumer invocation and return is retained; real closure-only sentinel deinit proves retirement after explicit fixture-owned Task/provider/Progress release and cleanup cancellation.",
+    "Native Foundation duplicate callbacks are not suppressed; no fabricated value, timer quiet-window or first-return-only final signal.",
+    "All source/provider/copy/foreign-neighbor checks run only after a successful fence; timeout remains failure with retained inputs.",
+    "Prior seven and nine test sources are unchanged and compiled in R5 but not re-executed; do not label this as one22-method run."
+  ],
+  "still_not_run": [
+    "Deterministic mid-copy suspension",
+    "Natural native callback lifetime without explicit cleanup cancellation",
+    "Full App paste/upload/document-picker and device acceptance"
+  ]
+}
