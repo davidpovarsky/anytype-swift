@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-06T07:40:53.689555+00:00",
+  "raw_log_sha256": "0d0d1feed08c24db75958e6b05e43a2f8ff65e396125583254b684687ac70199",
+  "test_count": 0,
+  "compile_errors": [
+    {
+      "line": 2125,
+      "text": "/Users/m1/builds/pinkha-next-255b921a/handler-cancellation-baseline/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift:92:29: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead"
+    },
+    {
+      "line": 2129,
+      "text": "    |                             `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead"
+    },
+    {
+      "line": 2139,
+      "text": "/Users/m1/builds/pinkha-next-255b921a/handler-cancellation-baseline/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift:171:25: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead"
+    },
+    {
+      "line": 2143,
+      "text": "    |                         `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead"
+    }
+  ],
+  "actual_swift_sanitizer_flag_observed": true,
+  "raw_controller_detector_note": "The immutable R1 raw boolean looked only for unescaped -sanitize=thread. Xcode logged -sanitize\\=thread; this supplementary read does not rewrite the original result. No sanitizer runtime executed.",
+  "product_race_reproduced": false
+}

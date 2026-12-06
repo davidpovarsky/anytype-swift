@@ -88,8 +88,9 @@ final class HandlerStorageCancellationTests: XCTestCase {
             let workersFinished = XCTestExpectation(description: "Original cancellation workers \(round)")
             workersFinished.expectedFulfillmentCount = 4
             let gateFailures = CancellationCounter()
+            let readerStart = CancellationAsyncStartGate()
             let reader = Task.detached {
-                guard start.wait(timeout: .now() + 5) == .success else { return -1 }
+                await readerStart.wait()
                 var invalidSnapshots = 0
                 for _ in 0..<128 {
                     let handlers = await storage.handlers()
@@ -113,7 +114,8 @@ final class HandlerStorageCancellationTests: XCTestCase {
                     }
                 }
             }
-            for _ in 0..<5 { start.signal() }
+            await readerStart.open()
+            for _ in 0..<4 { start.signal() }
             let completion = await XCTWaiter.fulfillment(of: [workersFinished], timeout: 10)
             XCTAssertEqual(completion, .completed)
             let invalidSnapshots = await reader.value
@@ -167,8 +169,9 @@ final class HandlerStorageCancellationTests: XCTestCase {
         let start = DispatchSemaphore(value: 0)
         let cancelled = XCTestExpectation(description: "Prior native tokens cancelled")
         let gateFailures = CancellationCounter()
+        let additionsStart = CancellationAsyncStartGate()
         let additions = Task.detached {
-            guard start.wait(timeout: .now() + 5) == .success else { return [NativeCancellationToken]() }
+            await additionsStart.wait()
             var retained: [NativeCancellationToken] = []
             for id in 1_000..<1_128 {
                 retained.append(NativeCancellationToken(await storage.addHandler(handler: { id })))
@@ -184,7 +187,7 @@ final class HandlerStorageCancellationTests: XCTestCase {
             }
             oldTokens.forEach { $0.cancel() }
         }
-        start.signal()
+        await additionsStart.open()
         start.signal()
         let completion = await XCTWaiter.fulfillment(of: [cancelled], timeout: 10)
         XCTAssertEqual(completion, .completed)
@@ -268,5 +271,27 @@ private final class CancellationReentryObservation: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         return completed
+    }
+}
+
+/// Suspend Swift Tasks without blocking a cooperative executor. Only the
+/// synchronous Dispatch workers use the separate bounded semaphore barrier.
+private actor CancellationAsyncStartGate {
+    private var isOpen = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func wait() async {
+        guard !isOpen else { return }
+        await withCheckedContinuation { continuation in
+            waiters.append(continuation)
+        }
+    }
+
+    func open() {
+        guard !isOpen else { return }
+        isOpen = true
+        let pending = waiters
+        waiters.removeAll()
+        for waiter in pending { waiter.resume() }
     }
 }

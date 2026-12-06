@@ -1,6 +1,6 @@
-# Private cell candidate — native qualification pending
+# Original HandlerStorage private-cell candidate — native pending
 
-This branch follows the frozen baseline59a2e5479dc87c33cb21603f97e3993c1769d559. Only the original private CancellableHandler state is synchronized. The removed handler is retained until after unlocking so captured user state may re-enter safely. All seven fixture bodies are byte-identical to the baseline; no original consumer or manifest changed. Baseline and candidate native/TSan results remain **NOT_RUN** until actual admitted execution.
+The unchanged-product corrected baseline is10dde84ad4bfdbc19b92c2cd14c4a0cb2d38480a; the original R1 fixture compilation failure59a2 remains sealed. This branch normally merges that fixture correction into the already reviewed2cc private-lock candidate. Product SHA256 ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e is unchanged; the corrected seven-method fixture is exactly shared with the baseline. Native/Thread Sanitizer acceptance remains NOT_RUN. See FIXTURE_ASYNC_GATE.md for the two coordination-body changes and preserved29 assertions.
 
 # Original HandlerStorage cancellation cell
 
