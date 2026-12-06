@@ -85,3 +85,7 @@ Sidebar Tasks/Files/link navigation and original export work remain in the share
 Engine source review of initial `c2dc288abcaaad8c16e5f2f85e283ec046a96464` found that a late result of an explicit visible refresh could recreate a review already closed by the user. The follow-up binds Refresh to its originating visible review ID. Either that actual binding close or that actual onDismiss retires the matching refresh, so neither late success nor failure can reopen it. The intentional hidden refresh after the original editor dismisses has no originating visible review and survives old review callbacks.
 
 The tenth focused method covers both close-callback orderings, both late outcomes and the legitimate hidden editor-refresh control. All original nine method bodies and helpers are byte-identical. No native attempt preceded this correction; the initial source and the review finding remain preserved. This is a production lifetime repair and additive regression coverage, not an assertion relaxation.
+
+## Later native qualification
+
+The exact ca4d source subsequently passed all ten focused methods on 2026-12-06 at 08:20:17 UTC. [Actual native10 result, complete custody and remaining App gates](pinkha-question-study-native10-20261206.md). The earlier NOT_RUN statements above record the state at source publication.
