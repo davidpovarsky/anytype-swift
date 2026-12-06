@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One source-bound full-original PinkhaKit styled-footnote baseline gate; copy/color gates remain distinct."""
-import pathlib,subprocess,json,datetime,shutil,os,fcntl,resource,re,hashlib,signal,sys,ctypes,time,errno,collections
+import pathlib,subprocess,json,datetime,shutil,os,fcntl,resource,re,hashlib,signal,sys,ctypes,time,errno,collections,importlib.util
 sys.dont_write_bytecode=True
 spec=json.loads(sys.argv[1])
 base=pathlib.Path(spec['base']);repo=pathlib.Path(spec['repository'])
@@ -94,25 +94,28 @@ try:
   uidPIDs=None;globalPIDs=None
  soft,hard=resource.getrlimit(resource.RLIMIT_NPROC)
  uidLimit=min(peruid,soft) if soft>=0 else peruid
+ accountingPath=pathlib.Path(__file__).with_name('canonical-phase-accounting-r2.py')
+ assert sha(accountingPath)=='77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6'
+ accountingSpec=importlib.util.spec_from_file_location('pinkha_pdf_original_phase_accounting',accountingPath)
+ assert accountingSpec is not None and accountingSpec.loader is not None
+ accounting=importlib.util.module_from_spec(accountingSpec);accountingSpec.loader.exec_module(accounting)
+ plan['canonicalPhaseAccounting']={'path':str(accountingPath),'sha256':sha(accountingPath),
+  'proofs':accounting.validate_proofs(accountingPath.parent/'canonical-phase-proof-inputs'),
+  'ownerAndUIObligationsReleased':False}
  registry=pathlib.Path('/Users/m1/.local/state/mac-storage/leases');leases=[]
  finishedPhases=[];plan['finishedResourcePhases']=finishedPhases
  knownActivePhasePaths=set(spec.get('knownActiveFinitePhaseLeasePaths',[]))
  assert all(isinstance(path,str) and str(pathlib.Path(path).parent)==str(registry) for path in knownActivePhasePaths)
  plan['knownActiveFinitePhaseLeasePaths']=sorted(knownActivePhasePaths)
  for p in sorted(registry.glob('*.json')):
-  v=json.loads(p.read_text())
-  # The canonical lifecycle field closes the finite resource phase.
-  # Business-status text is retained; it does not release separate owner/UI duties.
-  # Current concrete same-phase execution overrides terminal accounting through
-  # the exact current ownership-review list, never a reused PID or record age.
-  explicitFinished=v.get('state')=='finished'
-  closureState=str(v.get('closure_state','')).strip().lower()
-  closurePending=bool(v.get('closure_pending',False)) or closureState in ['pending','unverified']
-  if explicitFinished and not closurePending and str(p) not in knownActivePhasePaths:
-   finishedPhases.append({'path':str(p),'sha256':sha(p),'record':v,
+  raw=p.read_bytes();v=json.loads(raw);rawSHA=hashlib.sha256(raw).hexdigest()
+  executionEvidence=({'path':str(p),'basis':'Current exact ownership review identifies concrete same-phase execution'}
+   if str(p) in knownActivePhasePaths else None)
+  classification=accounting.classify_resource_phase(v,str(p),rawSHA,execution_evidence=executionEvidence)
+  if classification['terminal']:
+   finishedPhases.append({'path':str(p),'sha256':rawSHA,'record':v,
     'finiteResourcePhaseClosed':True,'ownerUIObligationsUnchanged':True,
-    'otherReservationsAndProtectedDeviceUnchanged':True,
-    'classificationBasis':'Canonical state finished; no explicit pending/unverified closure or current concrete same-phase execution. No status fallback, PID-reuse or age inference.'})
+    'otherReservationsAndProtectedDeviceUnchanged':True,'classification':classification})
    continue
   identity=[]
   for field in ['pid','child_pid']:
@@ -131,7 +134,8 @@ try:
    assert deviceOnly, 'Cannot quantify a live build allocation: '+str(p)
   for field in diskFields+memoryFields:
    assert isinstance(v[field],int) and not isinstance(v[field],bool) and v[field]>=0,(str(p),field)
-  leases.append({'path':str(p),'record':v,'observedPIDExecutableOnly':identity,'ownershipNotInferredFromReusedPID':True,
+  leases.append({'path':str(p),'sha256':rawSHA,'record':v,'resourcePhaseClassification':classification,
+   'observedPIDExecutableOnly':identity,'ownershipNotInferredFromReusedPID':True,
    'declaredDiskFields':diskFields,'declaredMemoryFields':memoryFields,
    'allocationType':'original_exclusive_device_reservation' if deviceOnly and not diskFields else 'declared_build_allocation',
    'unknownDiskForecast':None if diskFields else 'UNKNOWN, not zero; original named device remains protected',
