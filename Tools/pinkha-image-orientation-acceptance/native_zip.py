@@ -21,8 +21,11 @@ if args.jobs < 1 or args.timeout < 1:
     parser.error("--jobs and --timeout must be positive")
 repo = pathlib.Path(__file__).resolve().parents[2]
 work = pathlib.Path(args.work_dir).resolve()
+work.relative_to(repo.parent)
 work.mkdir(parents=True, exist_ok=False)
 cache = pathlib.Path(args.scratch_path).resolve() if args.scratch_path else work / "cache"
+if cache != pathlib.Path("/Users/m1/builds/pinkha-next-pdf-rows-255b921a/native-cache"):
+    cache.relative_to(repo.parent)
 cache.mkdir(parents=True, exist_ok=True)
 cache_lock = (cache / ".owner.lock").open("a")
 fcntl.flock(cache_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -46,6 +49,8 @@ image_manifest = pathlib.Path(args.image_manifest).resolve()
 if hashlib.sha256(image_manifest.read_bytes()).hexdigest() != args.image_manifest_sha:
     raise SystemExit("Sealed actual ImageIO input manifest changed")
 image_root = pathlib.Path(args.image_inputs).resolve()
+image_root.relative_to(repo.parent)
+image_manifest.relative_to(repo.parent)
 image_files = json.loads(image_manifest.read_text())
 expected_names = {f"{kind}-{orientation}-96x48.{ext}" for kind, ext in [("public.png", "png"), ("public.jpeg", "jpg")] for orientation in range(1, 9)}
 if set(image_files) != expected_names:
@@ -53,7 +58,8 @@ if set(image_files) != expected_names:
 for name, digest_value in image_files.items():
     if hashlib.sha256((image_root / name).read_bytes()).hexdigest() != digest_value:
         raise SystemExit("Native encoded input changed: " + name)
-lock = json.loads((repo / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_text())
+app_pin = repo / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+lock = json.loads(app_pin.read_text())
 zip_pin = next(pin for pin in lock["pins"] if pin["identity"].lower() == "zipfoundation")
 expected_zip_revision = "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
 if zip_pin["state"]["revision"] != expected_zip_revision:
@@ -88,7 +94,7 @@ def inputs():
         for path in sorted(directory.rglob("*")):
             if path.is_file() and not set(path.relative_to(directory).parts).intersection({".git", ".build"}):
                 result[str(path)] = digest(path)
-    for path in (adapter, fixture, corruption_fixture, image_manifest, pathlib.Path(__file__).resolve(), *(image_root / name for name in image_files)):
+    for path in (adapter, fixture, corruption_fixture, app_pin, image_manifest, pathlib.Path(__file__).resolve(), *(image_root / name for name in image_files)):
         result[str(path)] = digest(path)
     return result
 
@@ -111,12 +117,12 @@ env = dict(os.environ, DEVELOPER_DIR=str(developer), TMPDIR=str(work / "tmp") + 
     PINKHA_NATIVE_EXPORT_ARTIFACTS=str(work / "artifacts"),
     PINKHA_ORIENTATION_ENCODED_INPUTS=str(image_root))
 argv = [str(swift), "test", "--package-path", str(stage),
-    "--scratch-path", str(cache), "--jobs", str(args.jobs),
+    "--scratch-path", str(cache), "--cache-path", str(repo.parent / "download-cache"), "--jobs", str(args.jobs),
     "--filter", args.filter]
 timed_out = False
 with (work / "native.log").open("w") as log:
     process = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
-    (work / "native-process.json").write_text(json.dumps({"pid": process.pid, "own_process_group": process.pid, "argv": argv}, indent=2))
+    (work / "native-process.json").write_text(json.dumps({"pid": process.pid, "ownProcessGroup": process.pid, "argv": argv}, indent=2))
     try:
         return_code = process.wait(timeout=args.timeout)
     except subprocess.TimeoutExpired:
@@ -143,7 +149,7 @@ for checkout in sorted((cache / "checkouts").glob("*")):
 pins = {pathlib.Path(d["path"]).name.lower(): d["head"]["stdout"].strip() for d in dependencies}
 pins_match = pins.get("zipfoundation") == expected_zip_revision and pins.get("torahinspectorkit") == "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
 dependencies_clean = all(d["head"]["exit"] == 0 and d["status"]["exit"] == 0 and not d["status"]["stdout"].strip() for d in dependencies)
-result = {"command": argv, "exit": return_code, "timed_out": timed_out,
+result = {"sourceSHA": args.source_sha, "command": argv, "exit": return_code, "timed_out": timed_out,
     "dependency_pins_exact": pins_match, "dependencies_clean": dependencies_clean,
     "finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "input_count": len(before), "changed_inputs": changed,
