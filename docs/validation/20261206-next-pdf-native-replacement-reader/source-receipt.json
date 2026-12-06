@@ -1,0 +1,142 @@
+{
+  "base": "63f4682983bc40f28288f3bb5728d7f32da899f2",
+  "sourceOnly": true,
+  "native": "NOT_RUN",
+  "originalProductHashes": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0"
+  },
+  "copyReceipt": {
+    "UTC": "2026-12-06T11:57:10.733896+00:00",
+    "originalHost": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "originalReadUTC": "2026-12-06T11:53:39.416417+00:00",
+    "originalReadOnly": true,
+    "copies": [
+      {
+        "name": "before",
+        "path": "/Users/m1/builds/pinkha-next-pdf-native-replacement-255b921a/inputs/native-combining-before.pdf",
+        "original": "/Users/m1/builds/pinkha-next-pdf-255b921a/native-r4/artifacts/native-combining-before.pdf",
+        "bytes": 8087,
+        "sha256": "4bdf2cc0a6bd6c57437d658da0d5ad56406309b579fe161cbeb7ff2999ae1a06"
+      },
+      {
+        "name": "after",
+        "path": "/Users/m1/builds/pinkha-next-pdf-native-replacement-255b921a/inputs/native-combining-after.pdf",
+        "original": "/Users/m1/builds/pinkha-next-pdf-255b921a/native-r4/artifacts/native-combining-after.pdf",
+        "bytes": 8611,
+        "sha256": "637bcbefb002c4110d68f919ab3e2ab6e6fe1f01eb2cd9cd47d80d5ca1516d7f"
+      }
+    ],
+    "priorPacket": {
+      "baseExists": true,
+      "packetExists": true,
+      "files": [
+        {
+          "member": "pdf-images-legacy-20261205/manifest.json",
+          "bytes": 54211,
+          "sha256": "ffe5730f3383cd48ecc40fbbf2f499ebd96da8233f40d7e7b7ccdc4c56504b16"
+        },
+        {
+          "member": "pdf-images-legacy-20261205/native-r4/artifacts/native-combining-after.pdf",
+          "bytes": 8611,
+          "sha256": "637bcbefb002c4110d68f919ab3e2ab6e6fe1f01eb2cd9cd47d80d5ca1516d7f"
+        },
+        {
+          "member": "pdf-images-legacy-20261205/native-r4/artifacts/native-combining-before.pdf",
+          "bytes": 8087,
+          "sha256": "4bdf2cc0a6bd6c57437d658da0d5ad56406309b579fe161cbeb7ff2999ae1a06"
+        }
+      ],
+      "packetSHA256": "35646960561e28cdfa400088426622a8374f515acfa4a73eb463f2ce653ec4ca",
+      "observedPhaseDirs": [
+        {
+          "path": "/Users/m1/builds/pinkha-next-pdf-255b921a/native-r4",
+          "members": [
+            "inputs-after.json",
+            "swift-test.log",
+            "xcode-version.stdout",
+            "artifacts",
+            "swift-version.stdout",
+            "result.json",
+            "storage-status.stderr",
+            "storage-status.stdout",
+            "swift-version.stderr",
+            "xcode-version.stderr",
+            "inputs-before.json",
+            "storage-plan.stdout",
+            "start.json",
+            "head.stderr",
+            "head.stdout",
+            "storage-plan.stderr"
+          ]
+        }
+      ],
+      "originalArtifacts": [
+        {
+          "path": "/Users/m1/builds/pinkha-next-pdf-255b921a/native-r4/artifacts/native-combining-before.pdf",
+          "bytes": 8087,
+          "sha256": "4bdf2cc0a6bd6c57437d658da0d5ad56406309b579fe161cbeb7ff2999ae1a06"
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-next-pdf-255b921a/native-r4/artifacts/native-combining-after.pdf",
+          "bytes": 8611,
+          "sha256": "637bcbefb002c4110d68f919ab3e2ab6e6fe1f01eb2cd9cd47d80d5ca1516d7f"
+        }
+      ]
+    },
+    "originalFixture": {
+      "source": "12d81b69c5e3a220274699e75c5aab3f5801d00f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyActualTextTests.swift",
+      "sha256": "4a9b506e20c815e5d1051f3e67a767e30ff95c9e83c32dcd03be9b5bfa730759",
+      "currentFileByteExact": true
+    }
+  },
+  "runnerBasis": "c215 original PDFKit inspector plus retained postflight log parser correction38c23",
+  "runnerChanges": [
+    [
+      "Finite original PDFKit read-only inspection. Does not generate or rewrite PDF.",
+      "Finite original PDFKit read of two hash-bound existing native ActualText PDFs. No generation or rewrite."
+    ],
+    [
+      "'Tools/pinkha-pdf-text-geometry-inspection','docs/validation/20261206-next-pdf-text-geometry',",
+      "'Tools/pinkha-pdf-native-replacement-reader','docs/validation/20261206-next-pdf-native-replacement-reader',"
+    ],
+    [
+      "'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift']).split",
+      "'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift',\n  'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift',\n  'Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyActualTextTests.swift']).split"
+    ],
+    [
+      "Original installed PDFKit reads four immutable original R3 PDFs; no writer/renderer/acceptance-test mutation or product acceptance.",
+      "Original installed PDFKit reads two immutable native combining-cluster PDFs; no writer/renderer/acceptance-test mutation or product acceptance."
+    ],
+    [
+      "assert sha(fixture)=='8132caf3351a63fe0b8a372e8869aae4a825c5cf7e825a9b1dd2175c85e7e2af'",
+      "assert sha(fixture)=='6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0'\n  helper=repo/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift'\n  assert sha(helper)=='ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68'"
+    ],
+    [
+      "'original-PDFKit-index-inspection-'+spec['phase']",
+      "'original-PDFKit-replacement-reader-'+spec['phase']"
+    ],
+    [
+      "'pinkha-next-pdfkit-index-255b921a-'+spec['phase']",
+      "'pinkha-next-pdfkit-replacement-255b921a-'+spec['phase']"
+    ],
+    [
+      "'profile':'original-PDFKit-index-inspection'",
+      "'profile':'original-PDFKit-replacement-reader'"
+    ],
+    [
+      "Tools/pinkha-pdf-text-geometry-inspection/PDFTextGeometryInspection.swift",
+      "Tools/pinkha-pdf-native-replacement-reader/NativeReplacementTextReader.swift"
+    ],
+    [
+      "executable=work/'PDFTextGeometryInspection'",
+      "executable=work/'NativeReplacementTextReader'"
+    ],
+    [
+      "pinkha-original-pdfkit-index-inspection-summary-v1",
+      "pinkha-native-replacement-reader-summary-v1"
+    ]
+  ]
+}
