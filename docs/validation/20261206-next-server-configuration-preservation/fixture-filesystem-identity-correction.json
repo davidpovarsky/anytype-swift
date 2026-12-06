@@ -1,0 +1,17 @@
+{
+  "original_fixture_sha256": "3ad1bda05b65b7aef55ade5689d086e6c60933e40b0c215729149900d93a87b6",
+  "corrected_fixture_sha256": "b32befbc2c1a340c6e7c5ea06e12262f5f0844cda5d6e0e830a9dcb996c136f7",
+  "native_original_head": "4fb105cae7953586083bacf1e6d99d5ac8c43e35",
+  "actual_r3": {
+    "passed": 5,
+    "failed": 8,
+    "tests": 13,
+    "native_exit": 65
+  },
+  "correction": "Only four filesystem URL assertions now compare actual realpath UTF-8 and existing inode; three observed Darwin /var aliases plus the same assertion in self-import. No native/source/network identifiers normalized.",
+  "inverse_recovers_entire_original_fixture": true,
+  "all_other_assertions_byte_identical": true,
+  "methods": 13,
+  "corrected_baseline_native": "NOT_RUN",
+  "candidate_native": "NOT_RUN"
+}
