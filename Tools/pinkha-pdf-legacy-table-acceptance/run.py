@@ -14,6 +14,7 @@ ap.add_argument("--source-sha", required=True)
 ap.add_argument("--jobs", type=int, default=1)
 ap.add_argument("--filter", default="PinkhaPDFLegacyTableTests")
 ap.add_argument("--fixture-sha", required=True)
+ap.add_argument("--witness-sha")
 ap.add_argument("--timeout", type=int, default=480)
 args = ap.parse_args()
 if args.jobs < 1 or args.timeout < 1:
@@ -47,6 +48,9 @@ if source_head["exit"] or source_head["stdout"].strip() != args.source_sha:
 kit = repo / "Modules/PinkhaKit"
 fixtures = [repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableTests.swift"]
 expected = [args.fixture_sha]
+if args.witness_sha:
+    fixtures.append(repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableWitnessTests.swift")
+    expected.append(args.witness_sha)
 for source, digest in zip(fixtures, expected):
     if sha(source) != digest:
         raise SystemExit("Frozen product fixture bytes changed: " + str(source))
