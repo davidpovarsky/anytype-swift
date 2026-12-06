@@ -268,7 +268,11 @@ try:
   before=packageManifest();write(work/'inputs-before.json',before)
   additionalExpected=spec.get('additionalInputFiles',{})
   allowedOracle='docs/validation/20261206-next-pdf-long-styled-paragraph/whole-styled-original-oracle.json'
-  assert additionalExpected=={}, 'Original baseline/oracle phase has no candidate-supplied oracle; capture and pin separately first'
+  if 'testBoundedOriginalStyledProfilesMatchImmutableWholeOracleAndOriginalPainting' in spec['methods']:
+   assert not spec.get('captureOriginalStyledOracle',False)
+   assert additionalExpected=={allowedOracle:{'bytes':28068934,'sha256':'53b2d7f0b8d18f4bc2ebe84820e433292b83f9268f8305c488e5601b6b569778'}}
+  else:
+   assert additionalExpected=={}, 'Original baseline/oracle phase has no candidate-supplied oracle; capture and pin separately first'
   def additionalManifest():
    values={}
    for name,expected in additionalExpected.items():

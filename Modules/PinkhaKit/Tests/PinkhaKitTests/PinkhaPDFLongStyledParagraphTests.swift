@@ -670,7 +670,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
 
     // Replaced only with the separately sealed original capture before any
     // candidate test admission. Candidate output never supplies this value.
-    private static let originalStyledOracleSHA256 = "PENDING_SEPARATE_IMMUTABLE_ORIGINAL_STYLED_ORACLE"
+    private static let originalStyledOracleSHA256 = "53b2d7f0b8d18f4bc2ebe84820e433292b83f9268f8305c488e5601b6b569778"
 
     private func originalStyledOracle() throws -> [String: Any] {
         var root = URL(fileURLWithPath: #filePath)
