@@ -1393,21 +1393,25 @@ public enum PinkhaPDFExport {
                    let sourceID = metadata[outlineSourceKey] as? String,
                    let title = metadata[outlineTitleKey] as? String,
                    let level = (metadata[outlineLevelKey] as? NSNumber)?.intValue,
-                   emittedOutlineNames.insert(name).inserted {
+                   !emittedOutlineNames.contains(name) {
                     // An outline targets the original drawn glyphs. Typographic
                     // side bearings can fall outside PDFKit's selectable line.
                     let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
                         .offsetBy(dx: origin.x, dy: origin.y)
-                    guard !bounds.isNull, !bounds.isEmpty,
-                          bounds.minX.isFinite, bounds.minY.isFinite,
-                          bounds.maxX.isFinite, bounds.maxY.isFinite, outlinePageNumber > 0,
-                          let source = outlineSourcesByName[name], source.name.utf8.elementsEqual(name.utf8),
-                          (source.sourceID ?? "export-title").utf8.elementsEqual(sourceID.utf8),
-                          source.title.utf8.elementsEqual(title.utf8), source.level == level,
-                          destinations.insert(name).inserted else { throw PinkhaDocumentExportError.exportFailed }
-                    context.addDestination(name as CFString, at: CGPoint(x: bounds.minX, y: bounds.maxY))
-                    outlineNodes.append(.init(source: source, pageNumber: outlinePageNumber,
-                                              ordinal: ordinal, actual: actual, bounds: bounds))
+                    // Empty source lines still draw, tag and advance above.
+                    // Consume the heading identity only at its first glyph line.
+                    if !bounds.isNull, !bounds.isEmpty {
+                        guard bounds.minX.isFinite, bounds.minY.isFinite,
+                              bounds.maxX.isFinite, bounds.maxY.isFinite, outlinePageNumber > 0,
+                              let source = outlineSourcesByName[name], source.name.utf8.elementsEqual(name.utf8),
+                              (source.sourceID ?? "export-title").utf8.elementsEqual(sourceID.utf8),
+                              source.title.utf8.elementsEqual(title.utf8), source.level == level,
+                              emittedOutlineNames.insert(name).inserted,
+                              destinations.insert(name).inserted else { throw PinkhaDocumentExportError.exportFailed }
+                        context.addDestination(name as CFString, at: CGPoint(x: bounds.minX, y: bounds.maxY))
+                        outlineNodes.append(.init(source: source, pageNumber: outlinePageNumber,
+                                                  ordinal: ordinal, actual: actual, bounds: bounds))
+                    }
                 }
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
