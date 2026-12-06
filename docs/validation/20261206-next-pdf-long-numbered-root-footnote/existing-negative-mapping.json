@@ -1,0 +1,90 @@
+{
+  "base": "e8b7064b0aae93d424066bf3faa4a3189f60a906",
+  "existing26": {
+    "attributeInputsPerProfile": [
+      "wrong original font/profile",
+      "external URL .link at originalUTF16[10,3]",
+      "nonblack sRGB foreground",
+      "wrong paragraph metrics"
+    ],
+    "count": 26,
+    "disposition": "All exact existing source values and assertions remain byte-exact. Original default whole-constructor success must use boundedParagraphs0; otherwise original unsupportedBlock refusal remains.",
+    "profiles": [
+      "original footnote9.5/5/1.5 at475x600",
+      "original body12/8/3 at487.28x721.89"
+    ],
+    "textInputs": [
+      "Latin suffix A",
+      "digit suffix1",
+      "bidi embeddingU202B",
+      "directional isolateU2067",
+      "NBSPU00A0",
+      "orphan-niqqud prefixU05B0",
+      "joinerU200D",
+      "punctuation !",
+      "12430 Alefs with no ordinary-space cut"
+    ]
+  },
+  "existingStyled25": {
+    "changes": "NONE; all existing method bytes retained",
+    "consumedCanonicalInteger1": 4,
+    "qualifiedFootnoteStyles": 5,
+    "unsupported": 16
+  },
+  "frozenMethodBodies": [
+    {
+      "fileSHA256": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0",
+      "gitBlob": "2f576bfc5ac3a0a57b21679f2ba508311ecbf851",
+      "method": "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+      "methodBytes": 3091,
+      "methodSHA256": "1388f928970b9d4b062a902f423f7d9a14fb1620c70fff1610c8bead19329bc1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift",
+      "unchanged": true
+    },
+    {
+      "fileSHA256": "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211",
+      "gitBlob": "243ef17d8396ec5014ace8fade43c56bba0a9cf1",
+      "method": "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+      "methodBytes": 3164,
+      "methodSHA256": "d7c75ccd8002f1a65b4b0bc22130cf387199ff0c62e72ad4f6c0c497e5452d6a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift",
+      "unchanged": true
+    },
+    {
+      "fileSHA256": "2932137b38bcc05829c924295a51fd5c441caf6ad1cffb23c02af55b8bcbeaee",
+      "gitBlob": "dbeeb619f690db1a09e46b53ec66bb70b65fc999",
+      "method": "testUnprovedFontAndDecorationContextsRemainExcluded",
+      "methodBytes": 12500,
+      "methodSHA256": "db944a44050fd5c75dad8cce559ff78859a27842f75d5310f6ca04d73ca03764",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift",
+      "unchanged": true
+    }
+  ],
+  "newInputs": {
+    "differenceFromOldSuffixDigit": "Old base+'1' has a source suffix digit without original generated prefix, internal metadata or original list column. It remains unchanged; this baseline is a distinct original producer route, not an allowlist exception.",
+    "differenceFromOldURL": "Original internal destination/target string keys are not external .link URL admission. Old source URL values remain unchanged.",
+    "generatedPrefix": [
+      "1. ",
+      "12. ",
+      "1. 7. ",
+      "12. 7. "
+    ],
+    "hanging": "Original plain root returns unchanged. Original numbered-list root measures the combined prefix using its actual attributed font; firstLineHeadIndent0 and continuationIndent measured width.",
+    "metadata": "Only original Writer adds destination/target to native generated note-number digits and reciprocal superscript body reference.",
+    "noteNumbers": [
+      1,
+      12
+    ],
+    "oracle": "NOT_CAPTURED; no test-only whole-context opt-in in this scope",
+    "rootStyles": [
+      "original .paragraph",
+      "original .numbered(7)"
+    ],
+    "runtime": "NOT_RUN",
+    "sourceSHA256": "c75168fd5682dbb49fb934119c5d1c096fc1137a2a55d95a7e59c09afebd9235",
+    "sourceUTF16Units": 12430
+  },
+  "schema": "pinkha-numbered-root-existing-controls/1",
+  "sourceOnly": true,
+  "writerChanges": false
+}
