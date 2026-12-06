@@ -1,0 +1,93 @@
+{
+  "schema": "pinkha-original-upload9-scoped-intake-v1",
+  "at": "2026-12-06T11:03:41.778959+00:00",
+  "previous_head": "4f1c272987d29c2df067b385f8ff312050790e51",
+  "leaf": "f13400daf158646b37a9e515ac312aa1a9a64e4f",
+  "tested_source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+  "merge": "d4f691a42965f485c07f0d5870c5453656eb9dd9",
+  "merge_tree": "1335350875a3842e6e05ed65f5edc4dee2e56818",
+  "scope": [
+    "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift",
+    "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+    "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+    "docs/validation/20261206-next-space-file-upload/README.md",
+    "docs/validation/20261206-next-space-file-upload/candidate-source.json",
+    "docs/validation/20261206-next-space-file-upload/controller-r1-error.json",
+    "docs/validation/20261206-next-space-file-upload/current-mac-owner-policy.json",
+    "docs/validation/20261206-next-space-file-upload/native-component-receipt.json",
+    "docs/validation/20261206-next-space-file-upload/native-preflight-ownership.json",
+    "docs/validation/20261206-next-space-file-upload/native-r2-import-closure.json",
+    "docs/validation/20261206-next-space-file-upload/native-r3-platform-observation.json",
+    "docs/validation/20261206-next-space-file-upload/native-r4-canonical-memory-policy.json",
+    "docs/validation/20261206-next-space-file-upload/native-r6-file-read-error.json",
+    "docs/validation/20261206-next-space-file-upload/native-recipe-source-status.json",
+    "docs/validation/20261206-next-space-file-upload/native_process_capacity.py",
+    "docs/validation/20261206-next-space-file-upload/original-model-source-identity.json",
+    "docs/validation/20261206-next-space-file-upload/ownership-gcp.json",
+    "docs/validation/20261206-next-space-file-upload/ownership-mac1.json",
+    "docs/validation/20261206-next-space-file-upload/ownership-mac2.json",
+    "docs/validation/20261206-next-space-file-upload/packet-index.json",
+    "docs/validation/20261206-next-space-file-upload/plan-input-locality.json",
+    "docs/validation/20261206-next-space-file-upload/prepare_native_project.py",
+    "docs/validation/20261206-next-space-file-upload/run_native9.py",
+    "docs/validation/20261206-next-space-file-upload/scope.json",
+    "docs/validation/20261206-next-space-file-upload/source-stage-r1-no-dispatch.json"
+  ],
+  "proof_sha256": "fe3dc670f5a0ac53fcb8ad37a3123d7446e683de7c2c433b0046342197459999",
+  "same_fixture": {
+    "path": "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift",
+    "sha256": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+    "methods": 9,
+    "both_cohorts_identical": true,
+    "initial_fixture": "d59c5a5a5c1668a86a3b2b3d0330c339e8a52261a5d7fa3ba764a6e8fbc10949",
+    "corrections": [
+      "R3 proved native Simulator startAccessing=true; record the actual result instead of falsely requiring false. Preserve all copy/error/content/batch assertions.",
+      "R6 proved original copyItem returns NSFileReadNoSuchFileError260 for missing source; replace only the generic NSFileNoSuchFileError4 constant. Preserve the domain, requests, upload-empty and original-file assertions."
+    ],
+    "mock_boundary": "Original FileActionsServiceProtocol unit double performs actual isolated FileManager copy/metadata reads; responses are not middleware RPC acknowledgements."
+  },
+  "one_changed_native_input": "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+  "actual_baseline": {
+    "source": "ebeff71ea9a574d305d27a096fe9bf5bd70125e5",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_candidate": {
+    "source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "genuine_graph": {
+    "compiler": "Xcode27.2 / Swift6.4.2 swiftlang-6.4.2.1.9",
+    "destination": "iPhone17 / iOSSimulator27.2 / arm64",
+    "sdk_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "sdk_qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "dynamic_framework_subset": 13,
+    "declaration_module_directories": 16,
+    "sdk_inputs": 116,
+    "whole_sdk_inventory": 45,
+    "qualification": "Original selected binary/model closure only, same toolchain. Whole current Services/App and DI hook are not compiled/qualified by this component.",
+    "original_async_tools_package": "Current complete original Modules/AsyncTools with unchanged manifest/source; no second SDK AsyncTools implementation",
+    "pins": {
+      "swift-async-algorithms": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+      "swift-collections": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e"
+    },
+    "resolved_lock_sha256": "73c8205c9041a8ee110aa74177a90b577a5eb73347c3011f2ec2d43c92fef29d"
+  },
+  "open_gates": [
+    "Real false-return success branch remains NOT_RUN: every measured synthetic iOS Simulator access observation was true.",
+    "True externally granted document-picker URL and balanced grant lifetime remain NOT_RUN.",
+    "Current whole App/ServicesDI hook, physical picker/device and middleware upload acknowledgement remain NOT_RUN.",
+    "No task-registry cancellation/Auth/logout acceptance from these9.",
+    "No full-product/TestFlight acceptance."
+  ],
+  "task_completed": false,
+  "native_replays": 0,
+  "preserved_preexisting_deleted_docs": 16,
+  "original_pins": {
+    "Modules/AnytypeCore/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd",
+    "Tools/OriginalQuickCaptureStorageValidation/Package.resolved": "2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd"
+  }
+}

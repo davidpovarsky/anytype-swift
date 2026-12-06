@@ -1,0 +1,7 @@
+# Original SpaceFileUploadService: scoped integration
+
+Each original batch child now attempts the existing synchronous copy and metadata read. An unsuccessful additional security-scope grant does not silently finish the entire batch. Only a successful grant is balanced by defer around the original synchronous read lifetime; the existing async uploader receives the original independent cache copy. The factory injects the original FileActionsService. No producer, protocol, SDK, photo/camera, registry or cancellation behavior is replaced.
+
+Root independently verified the corrected original baseline9 and candidate9: exactly the same fixture,16 source/config inputs,863 genuine dependency Git inputs,116 original qualified SDK inputs and107 full actual runtime product members per cohort. All eight historical packet hashes, raw xcresult summaries/cases, actual logs, original controller Git bytes and closed process/device/lease receipts were verified. Only the original service differs across the two native cohorts. Original failed fixture premises and no-dispatch records remain preserved.
+
+Both cohorts passed9 tests with0 failures/skips. Every synthetic Simulator URL actually returned true for security-scoped access. Therefore the false-return branch, externally granted picker URL lifetime, real middleware upload acknowledgement, current full App/ServicesDI and device acceptance remain NOT_RUN. These passing controls are regression evidence, not a reproduced baseline product failure. The task remains OPEN and this intake triggers no native replay or release.

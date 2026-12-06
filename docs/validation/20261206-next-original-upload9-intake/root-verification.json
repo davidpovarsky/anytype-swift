@@ -1,0 +1,199 @@
+{
+  "schema": "pinkha-root-original-upload9-verification-v1",
+  "at": "2026-12-06T11:00:19.853569+00:00",
+  "leaf": "f13400daf158646b37a9e515ac312aa1a9a64e4f",
+  "product_source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+  "historyAll8PacketHashesVerified": [
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r1-controller-failure.tar.gz",
+      "bytes": 6099258,
+      "sha256": "1e61834ad722144171caa85087c405c142fcb610149529557cb3fc19b25d9bdf"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r2-native-build-failure.tar.gz",
+      "bytes": 8469691,
+      "sha256": "6f1440bcb5a7a5920a2e0910a641724f84719849f3e93f0bfc158d71f4d9f54a"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r3-native-premise-failure.tar.gz",
+      "bytes": 125576175,
+      "sha256": "e564630bc12e031cccf2eaba6c15f6d7508a5963b70b0ab6550206687af35c81"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r4-no-dispatch.tar.gz",
+      "bytes": 22080,
+      "sha256": "4abb5e7b340370dde741b48cc07aae6f28d4105e87fa6afcdc5be096f0d9b626"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r5-no-native-dispatch.tar.gz",
+      "bytes": 127052,
+      "sha256": "8546df4ef713b9208fd25dc97f41619bb23abf9b03f8b88c57643c5db1ba818a"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r6-native-error-classification-failure.tar.gz",
+      "bytes": 125393559,
+      "sha256": "1914b7a9f367580431f484d5997388e0465c38ec249ab293c91a4bc577d455d2"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r7-native-pass.tar.gz",
+      "bytes": 79752156,
+      "sha256": "21c845696275498b743f8af23e1836454039c2ab67805d134a47219dad926ef6"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-candidate9-r8-native-pass.tar.gz",
+      "bytes": 79752662,
+      "sha256": "3beddbc3d5a39233e79bd6e8eca5b1d110b404ba3d56ffaaec286ea779453abe"
+    }
+  ],
+  "cohorts": [
+    {
+      "phase": "baseline9-r7",
+      "source": "ebeff71ea9a574d305d27a096fe9bf5bd70125e5",
+      "packet": {
+        "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r7-native-pass.tar.gz",
+        "bytes": 79752156,
+        "sha256": "21c845696275498b743f8af23e1836454039c2ab67805d134a47219dad926ef6",
+        "manifest": "manifest.json",
+        "members": 1074,
+        "files": 1055,
+        "symlinks": 18,
+        "manifest_sha256": "2580c11f6b622fedeb999da14336abe5dd0aea3acc760a4705eaed5b56c69269"
+      },
+      "sourceGitBindings": 16,
+      "dependencyGitBindings": 863,
+      "originalSDKLiveInputBindings": 116,
+      "runtimeMembers": 107,
+      "runtimeBytes": 264038645,
+      "native9": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "nativeAccessObservedFalse": false,
+      "rawPublicExact": true,
+      "allOwnedClosed": true,
+      "simulator": "Shutdown",
+      "sourceInputs": {
+        "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+        "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+        "Anytype/Sources/PresentationLayer/Common/SwiftUI/ImagePickerView/ImagePickerView.swift": "8ba8cc3a8dff9aa5b6c87a9b0c33d8dc4e614f7bb9849d862c820d5dd1565e8c",
+        "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b",
+        "Anytype/Sources/ServiceLayer/ServicesDI.swift": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+        "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift": "f32f2ec3a2c32c6621bef330259a931a8c705b8d7c9fb9cd754eef9513f0f219",
+        "Modules/AsyncTools/Package.swift": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd",
+        "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncThrottle.swift": "ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift": "72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncUpdateStream.swift": "39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876",
+        "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3",
+        "Modules/AsyncTools/Sources/AsyncTools/MergeFirstValue.swift": "e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd",
+        "Modules/AsyncTools/Sources/AsyncTools/Task+Extensions.swift": "3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6",
+        "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+      }
+    },
+    {
+      "phase": "candidate9-r8",
+      "source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+      "packet": {
+        "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-candidate9-r8-native-pass.tar.gz",
+        "bytes": 79752662,
+        "sha256": "3beddbc3d5a39233e79bd6e8eca5b1d110b404ba3d56ffaaec286ea779453abe",
+        "manifest": "manifest.json",
+        "members": 1074,
+        "files": 1055,
+        "symlinks": 18,
+        "manifest_sha256": "4fa8dea435de13b1b06e5d6dffd5203271f6e168e5c23109f932ff0eed6a3ce4"
+      },
+      "sourceGitBindings": 16,
+      "dependencyGitBindings": 863,
+      "originalSDKLiveInputBindings": 116,
+      "runtimeMembers": 107,
+      "runtimeBytes": 264049902,
+      "native9": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "nativeAccessObservedFalse": false,
+      "rawPublicExact": true,
+      "allOwnedClosed": true,
+      "simulator": "Shutdown",
+      "sourceInputs": {
+        "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+        "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+        "Anytype/Sources/PresentationLayer/Common/SwiftUI/ImagePickerView/ImagePickerView.swift": "8ba8cc3a8dff9aa5b6c87a9b0c33d8dc4e614f7bb9849d862c820d5dd1565e8c",
+        "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b",
+        "Anytype/Sources/ServiceLayer/ServicesDI.swift": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+        "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift": "50918860612f2da6800b24f611b5e7fc51eff57eeb2fdb1ffa7ea81ab4085c38",
+        "Modules/AsyncTools/Package.swift": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd",
+        "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncThrottle.swift": "ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift": "72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f",
+        "Modules/AsyncTools/Sources/AsyncTools/AsyncUpdateStream.swift": "39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876",
+        "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3",
+        "Modules/AsyncTools/Sources/AsyncTools/MergeFirstValue.swift": "e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd",
+        "Modules/AsyncTools/Sources/AsyncTools/Task+Extensions.swift": "3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6",
+        "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+      }
+    }
+  ],
+  "onlyChangedSourceInput": "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+  "sameFixtureExact": true,
+  "openGates": [
+    "Real false-return success branch remains NOT_RUN: every measured synthetic iOS Simulator access observation was true.",
+    "True externally granted document-picker URL and balanced grant lifetime remain NOT_RUN.",
+    "Current whole App/ServicesDI hook, physical picker/device and middleware upload acknowledgement remain NOT_RUN.",
+    "No task-registry cancellation/Auth/logout acceptance from these9.",
+    "No full-product/TestFlight acceptance."
+  ],
+  "nativeReplays": 0,
+  "sourceMutations": 0,
+  "readerCorrection": {
+    "r1": "stopped at R4/R5 path-vs-archive retained descriptor before any native action",
+    "r2": "read original alternate key and actual shared sequential source checkout; no raw changes"
+  },
+  "controllerGitBindings": [
+    {
+      "phase": "baseline9-r7",
+      "bindings": [
+        {
+          "path": "controller/native_process_capacity.py",
+          "sha256": "987f198caaaf585ccbad0fa9e4df153e2331145ef1af1906d30ba5f5c41ba5be",
+          "sourceGitExact": true
+        },
+        {
+          "path": "controller/prepare_native_project.py",
+          "sha256": "720e0fa5908e06eabfaff79e797a53bd7b8f0364eb1842e722df3cc849f0692f",
+          "sourceGitExact": true
+        },
+        {
+          "path": "controller/run_native9.py",
+          "sha256": "eaa504fe0c137d02688c7414c003b1f8328789f0d26f5b0a6f3a36f299c9b541",
+          "sourceGitExact": true
+        }
+      ]
+    },
+    {
+      "phase": "candidate9-r8",
+      "bindings": [
+        {
+          "path": "controller/native_process_capacity.py",
+          "sha256": "987f198caaaf585ccbad0fa9e4df153e2331145ef1af1906d30ba5f5c41ba5be",
+          "sourceGitExact": true
+        },
+        {
+          "path": "controller/prepare_native_project.py",
+          "sha256": "720e0fa5908e06eabfaff79e797a53bd7b8f0364eb1842e722df3cc849f0692f",
+          "sourceGitExact": true
+        },
+        {
+          "path": "controller/run_native9.py",
+          "sha256": "eaa504fe0c137d02688c7414c003b1f8328789f0d26f5b0a6f3a36f299c9b541",
+          "sourceGitExact": true
+        }
+      ]
+    }
+  ]
+}
