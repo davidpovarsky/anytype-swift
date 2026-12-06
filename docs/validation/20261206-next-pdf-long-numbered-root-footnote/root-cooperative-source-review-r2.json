@@ -1,0 +1,74 @@
+{
+  "schema": "pinkha-root-numbered-cooperative-source-review/1",
+  "at": "2026-12-06T22:23:14.844967+00:00",
+  "status": "SOURCE_CLEAR_FOR_FINAL_BINDING_AND_SOURCE_ONLY_STAGE; NATIVE_UNALLOCATED",
+  "source": "27759903b7abe28c75f732c30aea1fcfbc585099",
+  "files": [
+    {
+      "role": "controller",
+      "oldSHA256": "3648fe6c02e7d91ed8fc685d92609003e8b5f3d481196a9ce3cec23da3e136f7",
+      "newSHA256": "2348056b7ffbb1d22f36f7a3667cfd009b290d52a19e72bef445f65305cc2f3a",
+      "newBytes": 36355,
+      "changedFunctions": [
+        "cmd",
+        "runNative"
+      ],
+      "addedFunctions": [
+        "requestCancellation",
+        "checkCancellation"
+      ],
+      "unchangedFunctions": 14,
+      "removedFunctions": []
+    },
+    {
+      "role": "wrapper",
+      "oldSHA256": "e6e890a57bbac3657f39cd110c151217d7b86db2573e5f2ec5ec4becbfabca3a",
+      "newSHA256": "269d3577f1a442ba23345f0c2df05afa7136d5c52d5add80f17baf083f8dccaa",
+      "newBytes": 3795,
+      "changedFunctions": [],
+      "addedFunctions": [
+        "requestCancellation"
+      ],
+      "unchangedFunctions": 0,
+      "removedFunctions": []
+    },
+    {
+      "role": "supervisor",
+      "oldSHA256": "0109ed21d59f8296f13e77ff145cc766b98e04aaa26a5b0505dd9fef2613fffc",
+      "newSHA256": "fd22040dcb1ab51bc692dbb76e8f1f6c7effae333d2fd006c7ecea2964695398",
+      "newBytes": 12355,
+      "changedFunctions": [
+        "cleanup",
+        "reconcile"
+      ],
+      "addedFunctions": [],
+      "unchangedFunctions": 11,
+      "removedFunctions": []
+    },
+    {
+      "role": "transport",
+      "oldSHA256": "25e39970ce6ed9480c15cd19dd6f1fd41f2486d7c6120efbf2b7fb9990e186f7",
+      "newSHA256": "3620a72b5016cceaf8e4d8f380512304cb325589035e1328415dae904b319402",
+      "newBytes": 7902,
+      "changedFunctions": [],
+      "addedFunctions": [],
+      "unchangedFunctions": 9,
+      "removedFunctions": []
+    }
+  ],
+  "reviewed": [
+    "Full new delta and nested lifetime context read by Root",
+    "Flag-only TERM/HUP/INT handlers preserve wrapper and controller during cooperative cancellation",
+    "Synchronous cancellation checks stop subsequent ordinary commands/native phases; owned active native group uses original TERM then2s KILL plus bounded cleanup",
+    "Native raw resolveExit/testExit stay verbatim; cancellation/negative child outcomes map controller and lease and OS to125; wrapper keeps controllerReturncode separately",
+    "Outer owned wrapper group waits40s for original controller native-group drainage before final owned-group escalation; hard900 with SSH930 and cleanup reserve",
+    "Reconciliation checks exact result/lease/controller/wrapper outcome domains, fresh read-only PID/group absence; signals never derived from old lease PIDs",
+    "Original product Writer/helper/fixture and old copy/color acceptance are untouched; source review is not native test success"
+  ],
+  "stageRequired": [
+    "Rebind accurate peers and matching spec hashes in all final source files",
+    "Public source readback and exact Mac source-only stage closure",
+    "Fresh canonical admission and separate ONE native grant"
+  ],
+  "nativeInvocations": 0
+}

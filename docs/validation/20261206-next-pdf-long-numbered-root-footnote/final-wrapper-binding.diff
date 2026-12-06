@@ -1,0 +1,13 @@
+--- reviewed-wrapper
++++ final-wrapper
+@@ -69,8 +69,8 @@
+                     break
+             assert captured, 'Controller communication/closure pending after cooperative cleanup; remote reservation remains held'
+ base=pathlib.Path('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+-specPath=base/'baseline-r1-final-spec-r2.json'
+-assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='4692bf4a649ba38d69898a898961d91b252b712327a2f51f9f0796cd98bcf810'
++specPath=base/'baseline-r1-final-spec-cooperative-r2.json'
++assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='1fd6b139eeb6a56f96cf355c5d9028ce9ed740367b19ec148ba934332a4d3008'
+ spec=json.loads(specPath.read_text())
+ freeze=spec['sourceFreeze']
+ assert freeze['source']==spec['source']=='27759903b7abe28c75f732c30aea1fcfbc585099'

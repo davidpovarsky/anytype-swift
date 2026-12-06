@@ -1,0 +1,99 @@
+--- original3648-controller
++++ cooperative-controller-proposal
+@@ -3,6 +3,14 @@
+ import pathlib,subprocess,json,datetime,shutil,os,fcntl,resource,re,hashlib,signal,sys,ctypes,time,errno,collections,importlib.util
+ sys.dont_write_bytecode=True
+ spec=json.loads(sys.argv[1])
++CANCEL=None
++def requestCancellation(signum,frame):
++ global CANCEL
++ CANCEL=signum  # Flag only: no asynchronous raise, reaping or PID signalling.
++for cancellationSignal in (signal.SIGTERM,signal.SIGHUP,signal.SIGINT):
++ signal.signal(cancellationSignal,requestCancellation)
++def checkCancellation():
++ if CANCEL is not None:raise InterruptedError('Owned controller cancellation signal '+str(CANCEL))
+ base=pathlib.Path(spec['base']);repo=pathlib.Path(spec['repository'])
+ work=base/spec['phase'];admit=base/(spec['phase']+'-admission.json')
+ assert not work.exists() and not admit.exists();work.mkdir()
+@@ -17,7 +25,9 @@
+   for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+  return h.hexdigest()
+ def cmd(a,timeout=20):
++ checkCancellation()
+  r=subprocess.run(a,capture_output=True,text=True,timeout=timeout,env=globals().get('env'))
++ checkCancellation()
+  return {'argv':a,'exit':r.returncode,'stdout':r.stdout,'stderr':r.stderr}
+ def checked(a,timeout=20):
+  r=cmd(a,timeout);assert r['exit']==0,r;return r['stdout']
+@@ -49,6 +59,7 @@
+ save()
+ leasePath=None;child=None;result=125;records=[];locks=[];before=None
+ try:
++ checkCancellation()
+  policy=pathlib.Path('/Users/m1/AGENTS.md')
+  assert sha(policy)=='5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc'
+  (work/'host-AGENTS.md').write_bytes(policy.read_bytes())
+@@ -170,6 +181,7 @@
+  plan['taskInfoSelfTest']=selfInfo
+  def runNative(argv,name,deadline):
+   global child
++  checkCancellation()
+   begin=utc();beginMono=time.monotonic();stopReason=None;stoppedAt=None;sentKill=False;observations=[];usage=None
+   with (work/(name+'.log')).open('w') as log:
+    child=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+@@ -178,6 +190,7 @@
+    lease.update({'state':'running','child_pid':child.pid,'phase':name});leasePath.write_text(json.dumps(lease,indent=2)+'\n')
+    plan['nativeStarted']=True;save()
+    while True:
++    if CANCEL is not None and stopReason is None:stopReason='supervisor-cancellation-signal-'+str(CANCEL)
+     waited,status,usage=os.wait4(child.pid,os.WNOHANG)
+     if waited:
+      assert waited==child.pid;child.returncode=os.waitstatus_to_exitcode(status);break
+@@ -193,6 +206,8 @@
+      try:os.killpg(child.pid,signal.SIGKILL)
+      except ProcessLookupError:pass
+      sentKill=True
++    if CANCEL is not None and sentKill and time.monotonic()-stoppedAt>10:
++     raise RuntimeError('Owned native cancellation did not reap within the bounded grace; preserve pending closure')
+     time.sleep(0.05)
+   closure={}
+   for label,identifier in [('pid',child.pid),('group',child.pid)]:
+@@ -200,7 +215,7 @@
+    except ProcessLookupError:closure[label]='ESRCH'
+    except PermissionError:closure[label]='EPERM'
+   group=groupInfo(child.pid)
+-  record.update({'exit':child.returncode,'stopReason':stopReason,'sentSIGKILL':sentKill,'endUTC':utc(),'wallSeconds':time.monotonic()-beginMono,'logSHA256':sha(work/(name+'.log')),'wait4ReapedExactOwnPID':True,'userCPUSeconds':usage.ru_utime,'systemCPUSeconds':usage.ru_stime,'kernelMaximumRSSNativeUnits':usage.ru_maxrss,'kernelRSSPlatform':sys.platform,'observedOwnedGroupResidentBytesPeak':max((v['aggregateResidentBytes'] for v in observations),default=None),'closure':closure,'finalGroup':group})
++  record.update({'exit':child.returncode,'stopReason':stopReason,'cancellationSignal':CANCEL,'sentSIGKILL':sentKill,'endUTC':utc(),'wallSeconds':time.monotonic()-beginMono,'logSHA256':sha(work/(name+'.log')),'wait4ReapedExactOwnPID':True,'userCPUSeconds':usage.ru_utime,'systemCPUSeconds':usage.ru_stime,'kernelMaximumRSSNativeUnits':usage.ru_maxrss,'kernelRSSPlatform':sys.platform,'observedOwnedGroupResidentBytesPeak':max((v['aggregateResidentBytes'] for v in observations),default=None),'closure':closure,'finalGroup':group})
+   (work/(name+'-resident-samples.json')).write_text(json.dumps(observations,indent=2)+'\n')
+   records.append(record);(work/'native-phases.json').write_text(json.dumps(records,indent=2)+'\n')
+   assert all(v=='ESRCH' for v in closure.values()) and not group['pids'],closure
+@@ -397,7 +412,7 @@
+   sameInputs=before==after and additionalBefore==additionalAfter and not status.strip()
+   sameDependency=depBefore is not None and depBefore==depAfter==expectedDependency
+   namesCorrect=collections.Counter(started)==collections.Counter(spec['methods'])
+-  methodAcceptance=(testExit==0 and namesCorrect and collections.Counter(passed)==collections.Counter(spec['methods']) and not failed)
++  methodAcceptance=(CANCEL is None and testExit==0 and namesCorrect and collections.Counter(passed)==collections.Counter(spec['methods']) and not failed)
+   closed=all(all(v=='ESRCH' for v in record['closure'].values()) and not record['finalGroup']['pids'] for record in records)
+   outcome={'source':spec['source'],'phase':spec['phase'],'repository':str(repo),'cache':str(cache),
+    'resolveExit':resolveExit,'testExit':testExit,'phases':records,'inputsStable':sameInputs,
+@@ -412,13 +427,16 @@
+    'changedInputs':{p:[before.get(p),after.get(p)] for p in before.keys()|after.keys() if before.get(p)!=after.get(p)},
+    'controllerSHA256':sha(pathlib.Path(__file__)),'artifactFiles':bundleManifest(work/'artifacts'),
+    'cacheBytes':sum(p.stat().st_size for p in cache.rglob('*') if p.is_file() and not p.is_symlink())}
++  assert closed
++  rawOutcomeExit=0 if outcome['nativeAcceptance'] else (testExit or resolveExit or 1)
++  result=125 if CANCEL is not None or rawOutcomeExit<0 else rawOutcomeExit
++  if CANCEL is not None:outcome['nativeAcceptance']=False
++  outcome.update(cancellationSignal=CANCEL,rawOutcomeExit=rawOutcomeExit,controllerOutcomeExit=result)
+   write(work/'result-controller.json',outcome)
+-  assert closed
+-  result=0 if outcome['nativeAcceptance'] else (testExit or resolveExit or 1)
+-  plan.update(outcome='NATIVE_TERMINAL',controllerExit=result,finished=utc());save()
++  plan.update(outcome='NATIVE_TERMINAL',controllerExit=result,rawOutcomeExit=rawOutcomeExit,cancellationSignal=CANCEL,finished=utc());save()
+   lease.update(state='finished',finished=plan['finished'],exit=result,closure_state='verified');write(leasePath,lease)
+ except Exception as error:
+- plan.update({'error':repr(error),'errorType':type(error).__name__,'finished':utc()})
++ plan.update({'error':repr(error),'errorType':type(error).__name__,'cancellationSignal':CANCEL,'resolveExit':globals().get('resolveExit'),'testExit':globals().get('testExit'),'finished':utc()})
+  if child is not None and child.returncode is None:
+   try:
+    try:os.killpg(child.pid,signal.SIGTERM)
