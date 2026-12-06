@@ -1,6 +1,6 @@
 # Continuous review of the current question working set
 
-Status: source implementation; nine focused Core tests NOT_RUN at this source publication. App grammar parses are source checks, not App typecheck or mounted acceptance.
+Status: source implementation; ten focused Core tests NOT_RUN at this follow-up publication. Initial source c2dc contained nine unchanged methods. App grammar parses are source checks, not App typecheck or mounted acceptance.
 
 Conversation: `conv-255b921ab603498188a57fe1ea49dfdb`  
 Agent: `agent-30674a23edc04dc3b3771c6d255c64dd`  
@@ -79,3 +79,9 @@ The six changed/new Swift files parse on the real Mac toolchain. The original An
 | 09 Comparison | Handed original two-pane differences and Find/Previous/Next retained |
 
 Sidebar Tasks/Files/link navigation and original export work remain in the shared integration base; their distinct App/component acceptance gates are not upgraded by this change.
+
+## Independent review correction before native qualification
+
+Engine source review of initial `c2dc288abcaaad8c16e5f2f85e283ec046a96464` found that a late result of an explicit visible refresh could recreate a review already closed by the user. The follow-up binds Refresh to its originating visible review ID. Either that actual binding close or that actual onDismiss retires the matching refresh, so neither late success nor failure can reopen it. The intentional hidden refresh after the original editor dismisses has no originating visible review and survives old review callbacks.
+
+The tenth focused method covers both close-callback orderings, both late outcomes and the legitimate hidden editor-refresh control. All original nine method bodies and helpers are byte-identical. No native attempt preceded this correction; the initial source and the review finding remain preserved. This is a production lifetime repair and additive regression coverage, not an assertion relaxation.

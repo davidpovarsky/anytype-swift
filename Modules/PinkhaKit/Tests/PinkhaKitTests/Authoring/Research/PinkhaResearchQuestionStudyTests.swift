@@ -226,6 +226,41 @@ final class PinkhaResearchQuestionStudyTests: XCTestCase {
         XCTAssertEqual(value.entries.map(\.id), [a.id, b.id])
     }
 
+
+    func testClosingVisibleRefreshRetiresLateOutcomesButHiddenEditorRefreshSurvives() throws {
+        let q = try question(1)
+        for closesBindingFirst in [true, false] {
+            var value = try study([q])
+            let presentation = value.reviewID
+            let refresh = try XCTUnwrap(value.beginRefresh())
+            if closesBindingFirst { value.hideReview(presentation) }
+            XCTAssertNil(value.reviewDidDismiss(presentation))
+            XCTAssertEqual(value.phase, .retired)
+            XCTAssertFalse(try value.complete(refresh, questions: [q], snapshotID: UUID(),
+                                              spaceID: "space", objectID: "document"))
+            XCTAssertFalse(value.fail(refresh))
+            XCTAssertNil(value.visibleReviewID)
+            XCTAssertNil(value.begin(.edit))
+            XCTAssertEqual(value.current.question.text, q.text)
+        }
+
+        var value = try study([q])
+        let reviewID = value.reviewID
+        let edit = try XCTUnwrap(value.begin(.edit))
+        XCTAssertTrue(value.accept(edit))
+        let dismissed = try XCTUnwrap(value.reviewDidDismiss(reviewID))
+        let editor = try XCTUnwrap(value.admitEditor(dismissed))
+        let hiddenRefresh = try XCTUnwrap(value.editorDidDismiss(editor.id))
+        value.hideReview(reviewID)
+        XCTAssertNil(value.reviewDidDismiss(reviewID))
+        XCTAssertEqual(value.phase, .refreshing)
+        XCTAssertTrue(try value.complete(hiddenRefresh, questions: [q], snapshotID: UUID(),
+                                         spaceID: "space", objectID: "document"))
+        XCTAssertNotEqual(value.visibleReviewID, reviewID)
+        XCTAssertNotNil(value.visibleReviewID)
+        XCTAssertEqual(value.phase, .reviewing)
+    }
+
     func testLongWorkingSetNavigatesEveryCapturedQuestionWithoutAddingOrReordering() throws {
         let questions = try (1...2_048).map { try question($0, text: "קושיה \($0) אבג — exact \($0)") }
         var value = try study(questions)

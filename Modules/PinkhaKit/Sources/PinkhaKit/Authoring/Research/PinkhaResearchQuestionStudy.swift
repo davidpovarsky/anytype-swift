@@ -75,6 +75,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         public let id: UUID
         public let sessionID: UUID
         fileprivate let epoch: UUID
+        /// Nil only for the intentional hidden refresh after editor dismissal.
+        fileprivate let originatingReviewID: UUID?
     }
 
     public let id = UUID()
@@ -181,9 +183,11 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     /// It cannot admit an editor or acknowledge a write.
     public mutating func hideReview(_ presentationID: UUID) {
         guard presentationID == reviewID else { return }
-        if phase == .reviewing || phase == .checking {
-            // An interactive close cancels a still-pending edit intent. A late
-            // native read must not convert that close into an editor handoff.
+        if phase == .reviewing || phase == .checking
+            || (phase == .refreshing && refresh?.originatingReviewID == presentationID) {
+            // Closing a visible refresh also retires it; its late completion
+            // cannot recreate this presentation. A hidden post-editor refresh
+            // has no originating visible review and survives its old callbacks.
             retire()
         } else {
             reviewIsVisible = false
@@ -191,8 +195,12 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     }
 
     public mutating func reviewDidDismiss(_ presentationID: UUID) -> Action? {
-        guard presentationID == reviewID,
-              phase == .reviewing || phase == .checking || phase == .dismissingReview else { return nil }
+        guard presentationID == reviewID else { return nil }
+        if phase == .refreshing, refresh?.originatingReviewID == presentationID {
+            retire()
+            return nil
+        }
+        guard phase == .reviewing || phase == .checking || phase == .dismissingReview else { return nil }
         reviewIsVisible = false
         guard phase == .dismissingReview, let action else {
             retire()
@@ -283,7 +291,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     }
 
     private mutating func startRefresh() -> Refresh {
-        let request = Refresh(id: UUID(), sessionID: id, epoch: epoch)
+        let request = Refresh(id: UUID(), sessionID: id, epoch: epoch,
+                              originatingReviewID: reviewIsVisible ? reviewID : nil)
         refresh = request
         needsRefresh = true
         phase = .refreshing
