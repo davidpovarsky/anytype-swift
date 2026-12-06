@@ -19,13 +19,27 @@ public enum PinkhaPDFExport {
     // Exercise the existing older-platform tagging path on a current native SDK.
     // The public export entry always chooses tagging by platform availability.
     static func data(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool) throws -> Data {
+        let generated = try generatedData(for: snapshot, legacyTags: legacyTags)
+        let data: Data
+        if let witness = generated.tables {
+            data = try PinkhaPDFLegacyStructure.complete(generated.data, tables: witness)
+        } else {
+            data = try PinkhaPDFLegacyStructure.complete(generated.data)
+        }
+        try validateGeneratedStructure(data)
+        return data
+    }
+
+    /// The original writer and its ephemeral legacy proof remain one operation.
+    /// Internal access lets native acceptance retain the untouched generated file.
+    static func generatedData(for snapshot: PinkhaDocumentExportSnapshot, legacyTags: Bool)
+        throws -> (data: Data, tables: PinkhaPDFLegacyStructure.TableWitness?) {
         let snapshot = try snapshot.validated(supportsImages: true)
         let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
         guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
         var writer = Writer(snapshot: snapshot, projection: projection, legacyTags: legacyTags)
-        let data = try PinkhaPDFLegacyStructure.complete(writer.render())
-        try validateGeneratedStructure(data)
-        return data
+        let raw = try writer.render()
+        return (raw, writer.legacyTableCapture?.sealed(for: raw))
     }
 
     /// Read the actual generated PDF with the public platform parser. Some
@@ -153,6 +167,8 @@ public enum PinkhaPDFExport {
         let tableID: String
         let rowID: String
         let cellFrames: [Range<Int>]
+        let cellOriginals: [String?]
+        let cellSourceRanges: [Range<Int>]
     }
 
     private struct ImageDrawing {
@@ -313,6 +329,10 @@ public enum PinkhaPDFExport {
             }
             guard !result.isEmpty else { throw PinkhaDocumentExportError.exportFailed }
             return result
+        }
+
+        var sourceRanges: [Range<Int>] {
+            fragment?.ranges ?? cells.map { 0..<($0?.text.length ?? 0) }
         }
 
         func containsReference(at offset: Int, column: Int) -> Bool {
@@ -503,7 +523,7 @@ public enum PinkhaPDFExport {
                         header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil },
                         tableID: row.tableID, rowID: row.id, cellFrames: rendered.cells.map {
                             (start + $0.lowerBound)..<(start + $0.upperBound)
-                        }))
+                        }, cellOriginals: row.cells.map { $0?.text.string }, cellSourceRanges: row.sourceRanges))
                     cursor = NSMaxRange(range)
                     top += height
                     index += 1
@@ -595,6 +615,7 @@ public enum PinkhaPDFExport {
         var references: [Reference] = []
         var notes: [Int: NSAttributedString] = [:]
         var destinations = Set<String>()
+        var legacyTableCapture: PinkhaPDFLegacyStructure.TableCapture?
 
         init(snapshot: PinkhaDocumentExportSnapshot, projection: PinkhaFootnoteProjection,
              legacyTags: Bool) {
@@ -691,6 +712,7 @@ public enum PinkhaPDFExport {
                 try Task.checkCancellation()
                 pageNumber += 1
                 context.beginPDFPage(nil)
+                legacyTableCapture?.page = pageNumber
                 if let pending = pendingNotes {
                     let frame = try pending.layout.makePage(from: pending.offset, in: content)
                     let consumed = frame.range.length
@@ -1012,7 +1034,7 @@ public enum PinkhaPDFExport {
             }
         }
 
-        func tagRenderers(in context: CGContext) throws -> TaggedRenderers {
+        mutating func tagRenderers(in context: CGContext) throws -> TaggedRenderers {
             #if compiler(>=6.4) && (os(iOS) || os(macOS))
             if #available(iOS 27.0, macOS 27.0, *), !legacyTags {
                 let document = CGPDFStructureElement(tagType: .document, attributes: .init(
@@ -1083,23 +1105,57 @@ public enum PinkhaPDFExport {
                 }, tableRow: tableRow)
             }
             #endif
+            let originals = snapshot.blocks.compactMap { block -> PinkhaPDFLegacyStructure.TableWitness.Original? in
+                block.table.map { .init(id: block.id, table: $0) }
+            }
+            let capture = originals.isEmpty ? nil : PinkhaPDFLegacyStructure.TableCapture(originals: originals)
+            legacyTableCapture = capture
             let line: TaggedLineRenderer = { line, actual in
                 let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
                 CGPDFContextBeginTag(context, .span, properties as CFDictionary)
                 CTLineDraw(line, context)
                 CGPDFContextEndTag(context)
             }
-            return TaggedRenderers(line: line, emptyRow: { row in
+            let ordinaryLine: TaggedLineRenderer = { shaped, actual in
+                capture?.span(actual)
+                try line(shaped, actual)
+            }
+            let tableRow: ((TableRowDrawing) throws -> [TaggedLineRenderer])?
+            if let capture {
+                tableRow = { row in
+                    let index = try capture.row(tableID: row.tableID, rowID: row.rowID,
+                        header: row.header, texts: row.cellOriginals, ranges: row.cellSourceRanges)
+                    // These genuine native containers are balanced on this page
+                    // and contain no paint. Original flat Span drawing follows.
+                    CGPDFContextBeginTag(context, .table, [:] as CFDictionary)
+                    CGPDFContextBeginTag(context, .tableRow, [:] as CFDictionary)
+                    for _ in 0..<row.columns {
+                        CGPDFContextBeginTag(context, row.header ? .tableHeaderCell : .tableDataCell, [:] as CFDictionary)
+                        CGPDFContextEndTag(context)
+                    }
+                    CGPDFContextEndTag(context)
+                    CGPDFContextEndTag(context)
+                    return (0..<row.columns).map { column -> TaggedLineRenderer in
+                        return { shaped, actual in
+                            capture.span(actual, fragment: index, column: column)
+                            try line(shaped, actual)
+                        }
+                    }
+                }
+            } else { tableRow = nil }
+            return TaggedRenderers(line: ordinaryLine, emptyRow: { row in
+                capture?.span("")
                 let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: ""]
                 CGPDFContextBeginTag(context, .span, properties as CFDictionary)
                 Self.paintTableRow(row, in: context)
                 CGPDFContextEndTag(context)
             }, image: { image in
+                capture?.figure(image.fileName)
                 let properties: [CFString: Any] = [CGPDFTagProperty.alternativeText.rawValue: image.fileName]
                 CGPDFContextBeginTag(context, .figure, properties as CFDictionary)
                 Self.paintImage(image, in: context)
                 CGPDFContextEndTag(context)
-            })
+            }, tableRow: tableRow)
         }
 
         private static func paintImage(_ image: ImageDrawing, in context: CGContext) {
