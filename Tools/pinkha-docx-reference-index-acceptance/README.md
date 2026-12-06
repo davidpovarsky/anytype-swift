@@ -18,4 +18,26 @@ inferred. Corrected baseline8ca06e and this candidate require the IDENTICAL test
 and all60 output parts byte-for-byte; original6 color methods also remain gates.
 Timing is diagnostic on a shared host, not a device or global speedup claim.
 
-Status: candidate SOURCE_ONLY; native candidate NOT_RUN.
+Historical publication status at d8be5e46: SOURCE_ONLY; candidate had not yet run.
+
+## Actual native acceptance recorded 2026-12-06
+
+Corrected baseline 8ca06ebca12e3fc8826c1c856a460f9564d74d48 passed the frozen
+reference-cost method. Candidate d8be5e46f8a6c03c4fecd5a45b592be1325e7bcf then
+passed 7/7 methods (the same method plus all six original DOCX color methods)
+on Mac2, Xcode 27.2 / Swift 6.4.2, jobs=1. All 237 source inputs and all 417
+original TorahInspectorKit fc4b0aca inputs remained unchanged.
+
+The 60 complete DOCX parts were byte-identical to the corrected baseline; the
+sole source difference was the immutable reference index in the original writer.
+Candidate log SHA256 a459b8af4f29d3c9ab0146e7506b594ec0d7b98b78deb187a4c3812f8e9a02ff.
+Exact comparison SHA256 0c661cf32086a3dc8fa652d6e0bd3105c378e4430f2ae6a29971b9da3f6b7ed1.
+
+Closed packet pinkha-docx-reference-index-20261205.tar.gz is 26,530,727 bytes,
+SHA256 f722d418e20a21b6405ff2eb238b047093dd4fdc6ffc31212df8a8975e110e84,
+with 999 indexed files plus manifest, original source and actual native bundles.
+It preserves the initial separator-fixture failures and candidate R1 preflight
+timeout without crediting either as a passing run. Object-store restore remains
+a separate evidence-delivery gate. Shared-host timings include a 142.6-second
+outlier and do not establish a stable performance factor. Full App/device/SDK
+acceptance is not claimed by these component results.
