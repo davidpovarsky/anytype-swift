@@ -345,7 +345,9 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
 
 
     /// The original two13-case methods remain byte exact in their original
-    /// files; these21 cases add only new style/decoration boundary risks.
+    /// files. Preserve all21 constructed inputs from the rejected R2 fixture:
+    /// four arrive as canonical integer1, and17 remain unsupported contexts.
+    /// Four additional native fractional/negative values prove real refusal.
     func testUnprovedFontAndDecorationContextsRemainExcluded() throws {
         let source = sourceText(repetitions: 200)
         let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
@@ -373,6 +375,10 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         changed("floating strike", [.strikethroughStyle: NSNumber(value: 1.0)])
         changed("unknown underline color", [.underlineColor: CGColor(gray: 0, alpha: 1)])
         changed("unknown strike color", [.strikethroughColor: CGColor(gray: 0, alpha: 1)])
+        changed("fractional underline", [.underlineStyle: NSNumber(value: 1.25)])
+        changed("fractional strike", [.strikethroughStyle: NSNumber(value: 1.25)])
+        changed("negative underline", [.underlineStyle: NSNumber(value: -1)])
+        changed("negative strike", [.strikethroughStyle: NSNumber(value: -1)])
         let footnoteStyles: [(String, PinkhaAuthoringInlineStyle)] = [
             ("bold", [.bold]), ("italic", [.italic]), ("bold italic", [.bold, .italic]),
             ("underline", [.underline]), ("strike", [.strikethrough])
@@ -382,10 +388,21 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                 spans: [.init(range: NSRange(location: 0, length: source.utf16.count), styles: style)], size: 9.5)
             values.append(("footnote " + name, value, 5))
         }
-        XCTAssertEqual(values.count, 21)
-        // NSNumber may choose storage independently of its source initializer.
-        // Preserve the actual native value type before applying any admission
-        // assertion; this does not change an input or its expected refusal.
+        XCTAssertEqual(values.count, 25)
+        // These are the same four source initializers retained in R2. Their
+        // consumed native attributes are canonical integer1 on this toolchain.
+        // Assert that fact, rather than attributing an initializer's lost type
+        // to the value the production guard actually receives.
+        let canonicalIntegers: [String: NSAttributedString.Key] = [
+            "boolean underline": .underlineStyle, "floating underline": .underlineStyle,
+            "boolean strike": .strikethroughStyle, "floating strike": .strikethroughStyle
+        ]
+        let unsupportedNumbers: [String: (NSAttributedString.Key, Double)] = [
+            "fractional underline": (.underlineStyle, 1.25),
+            "fractional strike": (.strikethroughStyle, 1.25),
+            "negative underline": (.underlineStyle, -1),
+            "negative strike": (.strikethroughStyle, -1)
+        ]
         let numericWitnesses: [[String: Any]] = values.map { name, value, _ in
             let keys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
             var attributes: [[String: Any]] = []
@@ -414,30 +431,96 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
             return ["name": name, "atOriginalUTF16Offset": 0, "attributes": attributes]
         }
         try saveDiagnostic(numericWitnesses, name: "styled-negative-native-value-types")
-        var acceptedWhole = 0, refused = 0
+        var acceptedWhole = 0, refused = 0, canonicalizedAccepted = 0
         var observations: [[String: Any]] = []
         for (name, value, spacing) in values {
             let whole = CTTypesetterCreateWithAttributedStringAndOptions(value, nil)
+            if let key = canonicalIntegers[name] {
+                let originalInteger = NSMutableAttributedString(attributedString: styledParagraph(repetitions: 200))
+                originalInteger.addAttribute(key, value: NSUnderlineStyle.single.rawValue,
+                    range: NSRange(location: 0, length: originalInteger.length - 1))
+                XCTAssertTrue(value.isEqual(to: originalInteger), name)
+                var covered = 0, canonical = true
+                var consumed: [[String: Any]] = []
+                value.enumerateAttribute(key, in: NSRange(location: 0, length: value.length - 1),
+                                         options: []) { raw, range, _ in
+                    guard let raw = raw as AnyObject?, CFGetTypeID(raw) == CFNumberGetTypeID() else {
+                        canonical = false
+                        return
+                    }
+                    let number = raw as! CFNumber
+                    var integer: Int64 = 0
+                    let lossless = CFNumberGetValue(number, .sInt64Type, &integer)
+                    let floating = CFNumberIsFloatType(number)
+                    if !lossless || floating || integer != 1 { canonical = false }
+                    covered += range.length
+                    consumed.append(["range": lsRange(range), "typeID": Int(CFGetTypeID(raw)),
+                        "isFloatingStorage": floating, "int64ReadLossless": lossless, "int64Value": integer])
+                }
+                XCTAssertTrue(canonical, name)
+                XCTAssertEqual(covered, value.length - 1, name)
+                guard canonical, covered == value.length - 1 else { throw PinkhaDocumentExportError.exportFailed }
+                let actual = try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
+                    height: 721.89, paragraphSpacing: spacing)
+                let integerControl = try PinkhaPDFExport.nativeParagraphPages(originalInteger, width: 487.28,
+                    height: 721.89, paragraphSpacing: spacing)
+                XCTAssertEqual(actual.boundedParagraphs, whole == nil ? 1 : 0, name)
+                XCTAssertEqual(actual.boundedParagraphs, integerControl.boundedParagraphs, name)
+                XCTAssertEqual(actual.measuredHeight, integerControl.measuredHeight, name)
+                XCTAssertEqual(actual.pages.count, integerControl.pages.count, name)
+                for (index, page) in actual.pages.enumerated() {
+                    guard index < integerControl.pages.count else { throw PinkhaDocumentExportError.exportFailed }
+                    let control = integerControl.pages[index]
+                    XCTAssertEqual(page.range, control.range, name)
+                    try compare(actualLines(page, original: value, expectsBounded: whole == nil),
+                        with: actualLines(control, original: originalInteger, expectsBounded: whole == nil),
+                        label: "actual-canonical-integer1-\(name)-page\(index)")
+                }
+                canonicalizedAccepted += 1
+                observations.append(["name": name, "outcome": "supported-consumed-canonical-integer1",
+                    "originalWholeAccepted": whole != nil, "bounded": actual.boundedParagraphs,
+                    "consumedRanges": consumed])
+                continue
+            }
+            if let (key, expected) = unsupportedNumbers[name] {
+                let raw = try XCTUnwrap(value.attribute(key, at: 0, effectiveRange: nil) as AnyObject?)
+                XCTAssertEqual(CFGetTypeID(raw), CFNumberGetTypeID(), name)
+                guard CFGetTypeID(raw) == CFNumberGetTypeID() else { throw PinkhaDocumentExportError.exportFailed }
+                let number = raw as! CFNumber
+                let boxed = try XCTUnwrap(raw as? NSNumber)
+                XCTAssertEqual(boxed.doubleValue, expected, name)
+                XCTAssertEqual(CFNumberIsFloatType(number), expected == 1.25, name)
+                guard boxed.doubleValue == expected,
+                      CFNumberIsFloatType(number) == (expected == 1.25) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+            }
             if whole != nil {
                 let actual = try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
                     height: 721.89, paragraphSpacing: spacing)
                 XCTAssertEqual(actual.boundedParagraphs, 0, name)
                 acceptedWhole += 1
-                observations.append(["name": name, "originalWholeAccepted": true, "bounded": actual.boundedParagraphs])
+                observations.append(["name": name, "outcome": "original-whole-accepted",
+                                     "originalWholeAccepted": true, "bounded": actual.boundedParagraphs])
             } else {
-                XCTAssertThrowsError(try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
-                    height: 721.89, paragraphSpacing: spacing), name) { error in
-                    guard case PinkhaDocumentExportError.unsupportedBlock = error else {
-                        return XCTFail("Unexpected original refusal for \(name): \(error)")
-                    }
+                do {
+                    let unexpected = try PinkhaPDFExport.nativeParagraphPages(value, width: 487.28,
+                        height: 721.89, paragraphSpacing: spacing)
+                    XCTFail("Unsupported native context unexpectedly accepted: \(name)")
+                    observations.append(["name": name, "outcome": "unexpected-acceptance",
+                                         "originalWholeAccepted": false, "bounded": unexpected.boundedParagraphs])
+                } catch {
+                    guard case PinkhaDocumentExportError.unsupportedBlock = error else { throw error }
+                    refused += 1
+                    observations.append(["name": name, "outcome": "original-refusal",
+                                         "originalWholeAccepted": false, "bounded": 0])
                 }
-                refused += 1
-                observations.append(["name": name, "originalWholeAccepted": false, "bounded": 0])
             }
         }
         XCTAssertEqual(acceptedWhole + refused, 21)
+        XCTAssertEqual(canonicalizedAccepted, 4)
         try saveDiagnostic(observations, name: "styled-negative-contexts")
-        print("PDF_LONG_STYLED_NEGATIVES cases=21 wholeAccepted=\(acceptedWhole) refused=\(refused) bounded=0 old26=UNCHANGED")
+        print("PDF_LONG_STYLED_NATIVE_VALUES originalInputs=21 addedUnsupported=4 canonicalIntegerControls=\(canonicalizedAccepted) unsupported=21 wholeAccepted=\(acceptedWhole) refused=\(refused) old26=UNCHANGED")
     }
 
     private func verifyShortDecorationPainting(_ decoratedData: Data, table: Bool, legacy: Bool) throws {
@@ -504,6 +587,48 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         return (count, count == 0 ? nil : [left, firstRow, right - left + 1, lastRow - firstRow + 1])
     }
 
+    /// Exact opaque black is native ink; original header gray and border gray
+    /// are separately measured with the same original colors and bitmap space.
+    /// This classification does not remove any pixel from the RGBA comparison.
+    private func measuredBlackInk(_ data: Data, width: Int, height: Int) throws -> (pixels: Int, bounds: [Int]?) {
+        guard width > 0, height > 0, width <= 2048, height <= 2048,
+              data.count == width * height * 4 else { throw PinkhaDocumentExportError.exportFailed }
+        var count = 0, left = width, right = -1, firstRow = height, lastRow = -1
+        for offset in stride(from: 0, to: data.count, by: 4) {
+            if data[offset] == 0, data[offset + 1] == 0,
+               data[offset + 2] == 0, data[offset + 3] == 255 {
+                let x = (offset / 4) % width, row = (offset / 4) / width
+                count += 1; left = min(left, x); right = max(right, x)
+                firstRow = min(firstRow, row); lastRow = max(lastRow, row)
+            }
+        }
+        return (count, count == 0 ? nil : [left, firstRow, right - left + 1, lastRow - firstRow + 1])
+    }
+
+    private func originalNativeBackgrounds() throws -> [[UInt8]] {
+        let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = try XCTUnwrap(CGContext(data: nil, width: 3, height: 1,
+            bitsPerComponent: 8, bytesPerRow: 12, space: space,
+            bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue))
+        // Original white canvas, original table header fill, original border.
+        let colors = [CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1),
+                      CGColor(gray: 0.94, alpha: 1), CGColor(gray: 0.55, alpha: 1)]
+        for (index, color) in colors.enumerated() {
+            context.setFillColor(color)
+            context.fill(CGRect(x: CGFloat(index), y: 0, width: 1, height: 1))
+        }
+        let bytes = Data(bytes: try XCTUnwrap(context.data), count: 12)
+        let pixels = (0..<3).map { Array(bytes[($0 * 4)..<($0 * 4 + 4)]) }
+        for pixel in pixels {
+            XCTAssertEqual(pixel[3], 255)
+            XCTAssertGreaterThan(pixel[0], 0); XCTAssertGreaterThan(pixel[1], 0); XCTAssertGreaterThan(pixel[2], 0)
+        }
+        XCTAssertEqual(pixels[0], [255, 255, 255, 255])
+        XCTAssertNotEqual(pixels[0], pixels[1])
+        XCTAssertNotEqual(pixels[1], pixels[2])
+        return pixels
+    }
+
     private func differingPixels(_ first: Data, _ second: Data) -> Int {
         guard first.count == second.count, first.count % 4 == 0 else {
             XCTFail("Mismatched original raster dimensions")
@@ -555,6 +680,7 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
         let geometries = try XCTUnwrap(oracle["widths"] as? [[String: Any]])
         let full = sourceText(repetitions: 200)
         let completeAttributed = styledParagraph(repetitions: 200)
+        let backgrounds = try originalNativeBackgrounds()
         var observed: [[String: Any]] = []
         for (geometryIndex, geometry) in geometries.enumerated() {
             let table = geometryIndex == 1
@@ -573,26 +699,63 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                         throw PinkhaDocumentExportError.exportFailed
                     }
                     let final = originalRange[0] + originalRange[1] == completeAttributed.length
-                    let contentRange = NSRange(location: originalRange[0], length: originalRange[1] - (final ? 1 : 0))
+                    var controlEnd = originalRange[0] + originalRange[1]
+                    var nextOriginalLine: [Int]? = nil
+                    if !final {
+                        guard pageIndex + 1 < expectedPages.count else { throw PinkhaDocumentExportError.exportFailed }
+                        let nextLines = try XCTUnwrap(expectedPages[pageIndex + 1]["lines"] as? [[String: Any]])
+                        let nextLine = try XCTUnwrap(nextLines.first)
+                        let nextRange = try XCTUnwrap(nextLine["range"] as? [Int])
+                        guard nextRange.count == 2, nextRange[0] == controlEnd, nextRange[1] > 0,
+                              nextRange[1] <= completeAttributed.length - controlEnd else {
+                            throw PinkhaDocumentExportError.exportFailed
+                        }
+                        controlEnd += nextRange[1]
+                        nextOriginalLine = nextRange
+                    }
+                    // Keep the original physical-page break inside a continuing
+                    // paragraph. A terminal LF on the tested line changes native
+                    // underline/strike endpoints even when every glyph is equal.
+                    // The single lookahead line comes only from the sealed oracle.
+                    let controlContainsFinalLF = controlEnd == completeAttributed.length
+                    let contentRange = NSRange(location: originalRange[0],
+                        length: controlEnd - originalRange[0] - (controlContainsFinalLF ? 1 : 0))
                     let controlSnapshot = try paintingSnapshot(contentRange, table: table)
-                    let controlAttributed = completeAttributed.attributedSubstring(from: NSRange(
-                        location: originalRange[0], length: originalRange[1]))
-                    // Only the explicitly known writer LF is accounted for;
-                    // no trimming/normalization of arbitrary source or reader text.
+                    let controlAttributed = NSMutableAttributedString(attributedString:
+                        completeAttributed.attributedSubstring(from: contentRange))
+                    controlAttributed.append(completeAttributed.attributedSubstring(from:
+                        NSRange(location: completeAttributed.length - 1, length: 1)))
                     let expectedControl = (full as NSString).substring(with: contentRange) + "\n"
-                    let originalFragment = controlAttributed.string + (final ? "" : "\n")
-                    XCTAssertEqual(Data(expectedControl.utf8), Data(originalFragment.utf8))
-                    XCTAssertLessThanOrEqual(contentRange.length + 1, 4096)
+                    XCTAssertEqual(Data(controlAttributed.string.utf8), Data(expectedControl.utf8))
+                    XCTAssertLessThanOrEqual(controlAttributed.length, 4096)
+                    _ = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(controlAttributed, nil))
+                    let controlTrace = try PinkhaPDFExport.nativeParagraphPages(controlAttributed,
+                        width: table ? 231.64 : 487.28, height: table ? 709 : 721.89, paragraphSpacing: 8)
+                    XCTAssertEqual(controlTrace.boundedParagraphs, 0)
+                    let firstControlPage = try XCTUnwrap(controlTrace.pages.first)
+                    XCTAssertEqual(firstControlPage.range.location, 0)
+                    XCTAssertEqual(firstControlPage.range.length, originalRange[1])
+                    let firstControlLines = try actualLines(firstControlPage, original: controlAttributed,
+                        sourceIndexAdjustment: originalRange[0], expectsBounded: false)
+                    let originalLines = try XCTUnwrap(expectedPage["lines"] as? [[String: Any]])
+                    try compare(firstControlLines, with: originalLines,
+                                label: "genuine-continuing-original-\(table)-\(mode)-page\(pageIndex)")
                     let controlData = try PinkhaPDFExport.data(for: controlSnapshot, legacyTags: legacy)
                     let controlPDF = try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: controlData as CFData))))
-                    XCTAssertEqual(controlPDF.numberOfPages, 1)
+                    XCTAssertEqual(controlPDF.numberOfPages, final ? 1 : 2)
                     let region = try originalInkRegion(expectedPage, geometry: geometry, table: table)
                     let longPage = try XCTUnwrap(longPDF.page(at: pageIndex + 1))
                     let controlPage = try XCTUnwrap(controlPDF.page(at: 1))
                     let actual = try paint(longPage, region: region)
                     let original = try paint(controlPage, region: region)
                     XCTAssertEqual(actual.width, original.width); XCTAssertEqual(actual.height, original.height)
-                    let originalInk = try measuredInk(original.data, width: original.width, height: original.height)
+                    let originalNonWhite = try measuredInk(original.data, width: original.width, height: original.height)
+                    let originalInk = try measuredBlackInk(original.data, width: original.width, height: original.height)
+                    let background = backgrounds[table ? 1 : 0]
+                    let cornerOffsets = [0, (original.width - 1) * 4,
+                        (original.height - 1) * original.width * 4, original.data.count - 4]
+                    let cornerPixels = cornerOffsets.map { Array(original.data[$0..<($0 + 4)]) }
+                    for corner in cornerPixels { XCTAssertEqual(corner, background) }
                     XCTAssertGreaterThan(originalInk.pixels, 0, "Every genuine original page control contains visible native ink")
                     let inkBounds = try XCTUnwrap(originalInk.bounds)
                     XCTAssertGreaterThan(inkBounds[0], 0); XCTAssertGreaterThan(inkBounds[1], 0)
@@ -607,7 +770,14 @@ final class PinkhaPDFLongStyledParagraphTests: XCTestCase {
                     try save(original.data, name: prefix + "-original.rgba")
                     observed.append(["table": table, "legacy": legacy, "page": pageIndex,
                         "originalRange": originalRange, "controlSourceRange": [contentRange.location, contentRange.length],
-                        "onlyExtraControlTerminator": !final, "crop": lsRect(region), "scale": 2,
+                        "onlyExtraControlTerminator": !controlContainsFinalLF,
+                        "originalNextLineRange": nextOriginalLine as Any? ?? NSNull(),
+                        "controlWholeAccepted": true, "controlBoundedParagraphs": controlTrace.boundedParagraphs,
+                        "controlFirstPageLines": firstControlLines, "originalBackgroundRGBA": background,
+                        "originalCornerRGBA": cornerPixels, "originalNativeBackgroundPalette": backgrounds,
+                        "originalNonWhitePixels": originalNonWhite.pixels,
+                        "originalNonWhiteBoundsInMemoryPixels": originalNonWhite.bounds as Any? ?? NSNull(),
+                        "crop": lsRect(region), "scale": 2,
                         "width": actual.width, "height": actual.height, "changedPixels": changed,
                         "originalControlInkPixels": originalInk.pixels,
                         "originalControlInkBoundsInMemoryPixels": inkBounds,
