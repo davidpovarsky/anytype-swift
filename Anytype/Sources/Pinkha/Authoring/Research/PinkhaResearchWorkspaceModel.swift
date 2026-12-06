@@ -628,6 +628,22 @@ final class PinkhaResearchWorkspaceModel {
         Container.shared.pasteboardHelper().setItems(textSlot: text, htmlSlot: nil, blocksSlots: nil)
     }
 
+
+    /// Same full canonical supplier and original read owner as citation review.
+    /// No basket collection or provider-text request occurs at this boundary.
+    func documentReferenceComparisonInput(_ scope: PinkhaDocumentReferenceComparison.Scope) async throws
+        -> PinkhaDocumentReferenceComparison.Input {
+        try await citationReviewInput(scope)
+    }
+
+    /// Called after actual comparison-sheet dismissal and a fresh full-record
+    /// comparison. Preserve the original renderer's exact source selection.
+    func openDocumentReferenceComparison(_ selection: TorahInspectorSelection,
+                                         scope: PinkhaDocumentReferenceComparison.Scope) throws {
+        try validateCitationReviewScope(scope)
+        openSource(selection)
+    }
+
     func topicDocumentsInput() throws -> PinkhaResearchTopicDocuments.Input {
         guard let sourceSnapshotID else { throw PinkhaResearchError.missingItem }
         let input = try PinkhaResearchTopicDocuments.Input(sources: sources, group: groupFilter,
