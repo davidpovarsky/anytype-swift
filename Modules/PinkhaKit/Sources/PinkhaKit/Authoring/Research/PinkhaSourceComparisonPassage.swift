@@ -191,8 +191,19 @@ public enum PinkhaSourceComparisonPassage {
         }
 
         public func invalidate(scope: Scope?) {
-            guard isReviewing, request?.scope != scope else { return }
-            clearReview()
+            guard request?.scope != scope else { return }
+            switch phase {
+            case .reviewing:
+                clearReview()
+            case .queued:
+                // No original write has been admitted yet.
+                retire()
+            default:
+                // The operation revalidates scope synchronously before admission.
+                // The original save then retires/reloads its own snapshot while
+                // inserting. Only its original owner/receipt can acknowledge it.
+                break
+            }
         }
 
         @discardableResult

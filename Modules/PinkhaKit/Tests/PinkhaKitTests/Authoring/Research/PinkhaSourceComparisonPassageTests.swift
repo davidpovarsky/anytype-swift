@@ -222,7 +222,7 @@ final class PinkhaSourceComparisonPassageTests: XCTestCase {
     }
 
     @MainActor
-    func testSelectionClearsOnlyForItsPaneOrAcceptedScopeAndCanBeCancelledBeforeWrite() throws {
+    func testSelectionClearsOnlyForItsPaneOrAcceptedScopeAndCanBeCancelledBeforeWrite() async throws {
         let (fixture, _) = try editions()
         let first = try request(fixture), second = try request(fixture, side: .second)
         let state = Passage.Presentation()
@@ -241,6 +241,17 @@ final class PinkhaSourceComparisonPassageTests: XCTestCase {
         state.invalidate(scope: nil)
         XCTAssertNil(state.request)
         XCTAssertTrue(state.canSelect)
+        for changedScope in [nil, scope()] as [Passage.Scope?] {
+            let queued = Passage.Presentation()
+            XCTAssertTrue(queued.select(first))
+            XCTAssertTrue(queued.begin(first))
+            queued.invalidate(scope: changedScope)
+            XCTAssertEqual(queued.phase, .retired)
+            XCTAssertFalse(queued.canSelect)
+            XCTAssertFalse(queued.begin(first))
+            let dispatched = await queued.perform(first) { _ in XCTFail("Changed queued scope must not dispatch") }
+            XCTAssertFalse(dispatched)
+        }
     }
 
     @MainActor
@@ -258,6 +269,11 @@ final class PinkhaSourceComparisonPassageTests: XCTestCase {
             XCTAssertTrue(state.isInFlight)
             let duplicate = await state.perform(request) { _ in XCTFail("Duplicate operation must not run") }
             XCTAssertFalse(duplicate)
+            // Original save intentionally retires and reloads its own snapshot.
+            // This state control does not impersonate a native write or ACK.
+            state.invalidate(scope: nil)
+            state.invalidate(scope: .init(spaceID: request.scope.spaceID,
+                objectID: request.scope.objectID, snapshotID: UUID()))
             await Task.yield()
             XCTAssertEqual(state.phase, .inserting(request.id))
         }
