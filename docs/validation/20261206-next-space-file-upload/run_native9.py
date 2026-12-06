@@ -10,7 +10,7 @@ dist=pathlib.Path("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor
 state=pathlib.Path("/Users/m1/.local/state/mac-storage")
 r={"source_sha":args.source,"started_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"PREFLIGHT","scope":"Original SpaceFileUploadService9 with genuine f34 binary models and full original AsyncTools package; original protocol mock unit boundary, no real RPC/App/picker true-grant/current-full-SDK acceptance","expected_methods":9}
 r["phase"]=args.phase
-lease=None;leasepath=None;sim=None;child=None;device_lock=None
+lease=None;leasepath=None;sim=None;child=None;resolver=None;device_lock=None
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(cmd,timeout=30):
@@ -23,12 +23,13 @@ def ls():
  if lease is not None:
   p=leasepath.with_suffix(".tmp");p.write_text(json.dumps(lease,indent=2));os.replace(p,leasepath)
 def finish():
- if child is not None and child.poll() is None:
-  os.killpg(child.pid,signal.SIGTERM)
-  try:child.wait(timeout=10)
-  except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait()
-  r["exception_owned_child_reaped"]=child.returncode
-  save()
+ for label,owned in [("resolver",resolver),("native",child)]:
+  if owned is not None and owned.poll() is None:
+   os.killpg(owned.pid,signal.SIGTERM)
+   try:owned.wait(timeout=10)
+   except subprocess.TimeoutExpired:os.killpg(owned.pid,signal.SIGKILL);owned.wait()
+   r["exception_owned_"+label+"_reaped"]=owned.returncode
+   save()
  if sim is not None and r.get("dispatch_at") and not r.get("simulator_return_state"):
   shutdown=subprocess.run(["xcrun","simctl","shutdown",sim],capture_output=True,text=True,env=env,timeout=25)
   r["exception_owned_simulator_shutdown"]={"returncode":shutdown.returncode,"stdout":shutdown.stdout,"stderr":shutdown.stderr};save()
@@ -49,6 +50,14 @@ try:
  package_lock=(state/"locks"/(plan["package_key"]+".packages.lock")).open("a+");fcntl.flock(package_lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
  assert pathlib.Path(plan["packages"]).parent==pathlib.Path("/Users/m1/caches/managed/packages")
  r["package_cache_preexisting"]=pathlib.Path(plan["packages"]).exists()
+ cache_owner_path=work/"original-package-cache-owner.json"
+ cache_identity={"workspace":str(work),"agent_id":"agent-3f0aa566e5f5467cb3a39b8f30884658","run":"chat-f5a7a372d31b4181a25a185af4a8ccc8","packages":plan["packages"],"derived":plan["derived"],"package_key":plan["package_key"]}
+ if pathlib.Path(plan["packages"]).exists() or pathlib.Path(plan["derived"]).exists():
+  assert cache_owner_path.is_file(),"NO_DISPATCH: preexisting cache needs actual owned custody, not a matching key alone"
+  assert json.loads(cache_owner_path.read_text())["identity"]==cache_identity,"NO_DISPATCH: preexisting cache has another owner"
+ elif cache_owner_path.exists():
+  assert json.loads(cache_owner_path.read_text())["identity"]==cache_identity
+ r["cache_identity"]=cache_identity
  live=[]
  for f in (state/"leases").glob("*.json"):
   try:
@@ -125,6 +134,8 @@ try:
  leasepath=state/"leases"/(plan["job_key"]+".direct-upload9-"+args.attempt+".json");assert not leasepath.exists()
  lease={**plan,"state":"running","pid":os.getpid(),"started":now(),"estimate_incremental_bytes":own,"estimate_memory_bytes":2684354560,"before_bytes":free,"execution":"original Space upload source/test iOSSimulator component; real f34 binary models plus original AsyncTools package; no SDK producer","agent_id":"agent-3f0aa566e5f5467cb3a39b8f30884658","run":"chat-f5a7a372d31b4181a25a185af4a8ccc8","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","estimate_processes":220,"source_head":args.source,"simulator":handed["udid"]}
  ls();save()
+ if not cache_owner_path.exists():
+  cache_owner_path.write_text(json.dumps({"identity":cache_identity,"created_at":now(),"first_source":args.source,"lease":str(leasepath)},indent=2)+"\n")
  generator=repo/"docs/validation/20261206-next-space-file-upload/prepare_native_project.py"
  r["generator_sha256"]=sha(generator)
  info=json.loads(run([sys.executable,str(generator),"--output",str(d/"project")],timeout=120))
@@ -143,8 +154,6 @@ try:
     if p.is_file() and not p.is_symlink():sdkBefore[str(p.relative_to(dist))]=sha(p)
  sdkBefore["QUALIFICATION.json"]=sha(dist/"QUALIFICATION.json");r["sdk_inputs_before"]=sdkBefore
  r["toolchain"]=run([dev+"/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","--version"]);assert "swiftlang-6.4.2.1.9" in r["toolchain"]
- r["project_list"]=json.loads(run([dev+"/usr/bin/xcodebuild","-list","-json","-project",info["project"]]))
- assert "OriginalSpaceFileUploadValidation" in r["project_list"]["project"]["schemes"]
  if args.phase=="test":
   sim=handed["udid"];r["simulator"]=handed
  else:r["simulator"]=None
@@ -186,6 +195,8 @@ try:
    if p.is_file():dependency_before[str(p)]=sha(p)
  assert set(actual_repos)==set(p["state"]["revision"] for p in expected.values())
  r["dependency_repositories"]=actual_repos;r["dependency_inputs_before"]=dependency_before
+ r["project_list"]=json.loads(run([dev+"/usr/bin/xcodebuild","-list","-json","-project",info["project"],"-clonedSourcePackagesDirPath",plan["packages"],"-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile"],timeout=45))
+ assert "OriginalSpaceFileUploadValidation" in r["project_list"]["project"]["schemes"]
  post_live=[]
  for f in (state/"leases").glob("*.json"):
   if f==leasepath:continue
