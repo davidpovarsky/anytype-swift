@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "asana_task": "1221197897770903",
+  "branch": "codex/chatgpt-wave15-next-image-orientation-20261206",
+  "source_head": "1acf6ac51d3b8532e7b0d6745d92cb3f4e206b91",
+  "production_orientation": "2a84ac1e54772657427c0355b1d91131df2f3f4b",
+  "production_display_preservation": "6cd428d08762d1ff0c4ec8769a70a408c4fd46f0",
+  "native_base": "/Users/m1/builds/pinkha-next-image-orientation-255b921a",
+  "phases": [
+    {
+      "phase": "native-image-orientation-baseline-r1",
+      "outcome": "COMPILE_FAIL; zero tests; new fixture lacked conditional FoundationXML import",
+      "manifest_sha256": "e6795b0c1134e725d908f79b244d813f6b63aa8c5cd773d7fe55d451a2d7b7a7"
+    },
+    {
+      "phase": "native-image-orientation-baseline-r2",
+      "outcome": "2 methods:1 PASS/1 FAIL;14 unsupported orientation assertions",
+      "manifest_sha256": "f952885768f6f63201768497e0afb94c91cddbeb7981ea4ca25b48d93ab38441"
+    },
+    {
+      "phase": "native-image-orientation-candidate-r3",
+      "outcome": "5 methods:4 PASS/1 FAIL;304 unchanged numeric color assertions",
+      "manifest_sha256": "504e59fccc57928834185dcfd0ac158305944ca9b7fc01f0b99ef04529ca0ce3"
+    },
+    {
+      "phase": "native-image-orientation-candidate-r4",
+      "outcome": "Single corner method:32 PDF cases PASS; explicit sRGB fixture correction only",
+      "manifest_sha256": "2b1ef4328506cf5a8f13b4988e925850e89c62c70867bd059479d2ff1c850c9e"
+    },
+    {
+      "phase": "native-image-orientation-zip-r5",
+      "outcome": "2 methods PASS:16 actual original ZIP outputs/all parts and original corruption guard; reader pending at phase",
+      "manifest_sha256": "c0e7034b476453ae285445c95b443e0548f87ef89f0d2ad2a126da1999bbf1cd"
+    },
+    {
+      "phase": "native-docx-reader-r6",
+      "outcome": "Installed QuickLook:6 PASS/10 FAIL; EXIF plus DrawingML orientation/dimensions wrong",
+      "manifest_sha256": "d630ccac6b4756802d8128f42a03e7c6fca556652cda95859eaf761c6ec31afb"
+    },
+    {
+      "phase": "native-raw-media-identity-r7b",
+      "outcome": "Tools-only diagnostic1 PASS:16 real ZIP outputs, raw media unchanged, identity xfrm/display extent",
+      "manifest_sha256": "8f286c9c6b178e062ac65f6b6c85a5d620fd8738e5f2c72429f9afc9b81537bd"
+    },
+    {
+      "phase": "native-docx-identity-reader-r7c",
+      "outcome": "Tools-only installed QuickLook diagnostic16 PASS; unchanged sealed R6 verifier; no product/Word acceptance",
+      "manifest_sha256": "6170abdf0b706563b6d6bfd1ed58e45d22947357f0797225165c8cdd47e30631"
+    },
+    {
+      "phase": "native-image-orientation-preservation-r8",
+      "outcome": "COMPILE_FAIL; zero tests; new fixture XML/file local ext redeclaration; raw cache products explicitly not attributed as executed",
+      "manifest_sha256": "02b83f975070c48a8a67b174cb54ac276c8ba422cd608b479a48faeeabaf1ed5"
+    },
+    {
+      "phase": "native-image-orientation-preservation-r9",
+      "outcome": "10 actual methods PASS; whole native ZIP, originals, profile/depth/alpha/pixels, large document/cancellation, original controls/tables/corruption",
+      "manifest_sha256": "9e42a73fbf2f6ba59f37d2dbc3e384fa8d986fc870974089c4d3446d465a0d76"
+    },
+    {
+      "phase": "native-docx-preservation-reader-r10",
+      "outcome": "Installed QuickLook16 PASS; original RGB/corners/aspect plus added physical size checks; first-page scope",
+      "manifest_sha256": "fe943d69ef6195c5d8690494d9c7fd218f6e500737ce7fa270ec9f9549042f53"
+    }
+  ],
+  "operational_no_dispatch": [
+    "evidence/identity-r7-source-no-dispatch.json",
+    "native-raw-media-identity-r7-admission.json"
+  ],
+  "exact_original_controls_sha256": "75a059602e1182b3afe8ee3222b0540a41188e199d23840e0718e2732bf7fbbc",
+  "accepted_native_r9": {
+    "source": "1acf6ac51d3b8532e7b0d6745d92cb3f4e206b91",
+    "finished_utc": "2026-12-06T07:07:28Z",
+    "input_count": 284,
+    "methods": 10,
+    "failures": 0,
+    "log_sha256": "a4a03ca66869bedfe8083e00371cbe67117a1159b9782b594dbc4fe729aa1ac8",
+    "result_sha256": "653a2781c6b1e4b5d5051c35b2eea1b6b870c9700f731fef719a607d5b942910",
+    "original_adapter_sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "kit_pin": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "zip_pin": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+  },
+  "accepted_reader_r10": {
+    "finished_utc": "2026-12-06T07:09:03Z",
+    "reader": "Installed Apple QuickLook via original qlmanage",
+    "cases": 16,
+    "failures": 0,
+    "verifier_source_sha256": "ad53f16070ddd7b0b334c20d8b5d02a4800f5c2bc32682d88e09f9ae513160bc",
+    "verifier_binary_sha256": "1807136570d23b70bda08a83e801a7aed95ec1356ea74636193d9d807a34ac99",
+    "result_sha256": "1adcc42f3ec31ae6ec8b27aabf61e08af39e1b500d5f5e943cc93c31a64a21a8",
+    "verification_sha256": "f2657ae998ac326f643a972bba6a0dafc50d6219e27017b2febdba936912fce9",
+    "viewed_thumbnails": [
+      {
+        "name": "public.png-1.docx.png",
+        "sha256": "065b4ac12e6f68c09b29c4907480b188d55febeb723500be8a806751b0cdf5bd"
+      },
+      {
+        "name": "public.png-6.docx.png",
+        "sha256": "aef77621e78da4d636e122a891c9c6c3d4347c8292ae93c6aa5bf86b9bccaf6a"
+      }
+    ]
+  },
+  "large_case": {
+    "paragraphs": 512,
+    "image_blocks": 3,
+    "pixels_per_image": [
+      2048,
+      1536
+    ],
+    "complete_parts": 16,
+    "export_nanoseconds": 953990375,
+    "test_lifetime_peak_rss_bytes": 232603648,
+    "test_lifetime_peak_rss_before_bytes": 81215488,
+    "cancel_request_to_return_nanoseconds": 30666,
+    "cancellation_boundary": "Requested after actual export invocation-start signal plus1ms; not proof of interruption inside ImageIO",
+    "peak_scope": "Darwin test process lifetime peak includes fixture setup, not isolated allocation peak"
+  },
+  "limitations": [
+    "Original UIKit capture11 remains NOT_RUN; next actual original SDK graph audit is separate",
+    "Microsoft Word rendering/edit round-trip NOT_RUN",
+    "Installed QuickLook thumbnails cover first page, not complete multipage/footnote presentation",
+    "Rotated CMYK/float/unsupported bitmap tuples fail explicitly; no full-format support claim",
+    "No relaxation of original corruption/animation/fence/color/copy/work-limit tests",
+    "Prior strict PDF RGB63/69, mixed80 logical-copy and default CoreText long-paragraph gate remain open"
+  ]
+}
