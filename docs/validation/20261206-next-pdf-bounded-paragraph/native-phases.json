@@ -1,0 +1,1036 @@
+[
+  {
+    "phase": "baseline-r1",
+    "source": "2ea2422a4522e3960783eab70fe7b80922217716",
+    "finished": "2026-12-06T09:50:04.688292+00:00",
+    "resolveExit": 0,
+    "testExit": 1,
+    "startedMethods": [
+      "testOriginalSinglePointedFootnotePreservesFullSourceGeometryAndReciprocalLinks"
+    ],
+    "passedMethods": [],
+    "failedMethods": [
+      "testOriginalSinglePointedFootnotePreservesFullSourceGeometryAndReciprocalLinks"
+    ],
+    "nativeCaseSummaries": [
+      [
+        "1",
+        "3",
+        "1"
+      ],
+      [
+        "1",
+        "3",
+        "1"
+      ],
+      [
+        "1",
+        "3",
+        "1"
+      ]
+    ],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "01f678e1aa94baef7c09a1545bf7b8f81bf366311d45b76b3e789fe15acd368e",
+    "fixtureSHA256": "7afb4b4300abf679b224350a3af0fff40db8168ddb24cde3662a30dca9d77466",
+    "controllerSHA256": "52fbce32c6a4ff39ea9328ab4598858ddced2878e069b519a13572a95714cc35",
+    "binary": {
+      "executableMembers": [
+        "Contents/MacOS/PinkhaKitTests"
+      ],
+      "manifestSHA256": "5099b4c8c6c552d2cfaf5a35dcd37c743114c0362b70fa0a67e59cd481c8a795",
+      "members": 38,
+      "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularFiles": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/baseline-r1/sealed-native-products/PinkhaKitTests.xctest"
+    },
+    "artifacts": {
+      "single-paragraph-short-modern.pdf": {
+        "bytes": 22228,
+        "mode": 420,
+        "sha256": "d915cf6ac8596220b63bd5ca4b3765858ab805237c6b79b339d47137dc47688a"
+      }
+    },
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/baseline/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T09:48:50.164062+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 75899,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73187328,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "54dc095dda46c5d01cc8b5a9bcf0e06d45c39ec08213a094be02ddaf5c9c1ef9",
+        "observedOwnedGroupResidentBytesPeak": 26574848,
+        "ownProcessGroup": 75899,
+        "phase": "resolve",
+        "pid": 75899,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T09:48:47.476018+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.689798,
+        "userCPUSeconds": 0.9425319999999999,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 2.6880560000000004
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/baseline/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests/testOriginalSinglePointedFootnotePreservesFullSourceGeometryAndReciprocalLinks"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T09:50:04.449286+00:00",
+        "exit": 1,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 76039,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 563855360,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "93c9b1da20b7abc6685e9a33cc4a1fd32ef7d259141d7fe65e4c57d2c6c37aac",
+        "observedOwnedGroupResidentBytesPeak": 480329728,
+        "ownProcessGroup": 76039,
+        "phase": "native-test",
+        "pid": 76039,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T09:48:50.309487+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 8.133285,
+        "userCPUSeconds": 65.598519,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 74.140184458
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T09:53:57.760553+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-baseline-r1-20261206.tar.gz",
+      "bytes": 10451437,
+      "sha256": "00599e8519f81f5b05d3f99fa9dcbfd67cb77a6d598cb3aca7b9b088f29751d9",
+      "regularMembers": 747,
+      "indexedMembers": 746,
+      "manifest": "pinkha-pdf-bounded-paragraph-baseline-r1-20261206/manifest.json",
+      "manifestSHA256": "9462571f01b2f78b9869096e5383f8a0258693bdf9b52ac3339f7ef3c2324dcc",
+      "resultSHA256": "299ae71c5b1fc83acc1945a44a701d97e0bf04d35558a4f444c763f4aa72f9a1",
+      "binaryManifestSHA256": "5099b4c8c6c552d2cfaf5a35dcd37c743114c0362b70fa0a67e59cd481c8a795",
+      "result": {
+        "methods": 1,
+        "failed": 1,
+        "failures": 3,
+        "unexpected": 1
+      },
+      "closureVerified": true,
+      "allMembersReadback": true,
+      "oracleLastLines": [
+        {
+          "range": [
+            12220,
+            108
+          ],
+          "width": 469.215576171875,
+          "ascent": 9.1845703125,
+          "descent": 2.184814453125
+        },
+        {
+          "range": [
+            12328,
+            103
+          ],
+          "width": 451.245361328125,
+          "ascent": 9.1845703125,
+          "descent": 2.184814453125
+        }
+      ],
+      "oracleLastOrigins": [
+        [
+          8.423828125,
+          341
+        ],
+        [
+          23.754638671875,
+          328.5
+        ]
+      ]
+    }
+  },
+  {
+    "phase": "candidate-r1",
+    "source": "d3746d7de3ff93e27f898c9e96658aa3ffb32d03",
+    "finished": "2026-12-06T10:14:48.410134+00:00",
+    "resolveExit": 0,
+    "testExit": 1,
+    "startedMethods": [],
+    "passedMethods": [],
+    "failedMethods": [],
+    "nativeCaseSummaries": [],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "a093c83f27e8d26aa780971bcf1d4b84dc75469f8770c0e1b2c85390470e97da",
+    "fixtureSHA256": "0d1cb9ad0ead5d810a4dc201c0cd21603f146194df90ac0e8a410fb4c04e24fb",
+    "controllerSHA256": "12f1d304296a8a125a382bf1fc460d2ba7bc33a2ba10c639aeff4b8b82bd6780",
+    "binary": null,
+    "artifacts": {},
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T10:14:36.764102+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 84400,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73236480,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedOwnedGroupResidentBytesPeak": 26230784,
+        "ownProcessGroup": 84400,
+        "phase": "resolve",
+        "pid": 84400,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:14:35.035655+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.45169299999999996,
+        "userCPUSeconds": 0.649529,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 1.728506458
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T10:14:48.259811+00:00",
+        "exit": 1,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 84456,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 366247936,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "d64d5e1e9eb7f4b510ec4e607d0feb470dacf6fe43618f56518b1b0b8fc8752c",
+        "observedOwnedGroupResidentBytesPeak": 356581376,
+        "ownProcessGroup": 84456,
+        "phase": "native-test",
+        "pid": 84456,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:14:36.965659+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 1.720337,
+        "userCPUSeconds": 9.832938,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 11.294177208
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T10:19:58.019221+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-candidate-r1-compile-20261206.tar.gz",
+      "bytes": 1874495,
+      "sha256": "5f6aa97046524bfcd647d5c458ffcb9c6dc3876628d940e5d7084cdbffb0d179",
+      "regularMembers": 707,
+      "indexedMembers": 706,
+      "manifest": "pinkha-pdf-bounded-paragraph-candidate-r1-compile-20261206/manifest.json",
+      "manifestSHA256": "40385bc52ccf16e3ae48fe40ab97da2b758532b51b159d889246d00eb8d0e96d",
+      "resultSHA256": "f893dcce60c16dcb4f2c52dbe3ea2d60463f533a943d9a8fbe7602d67f0a7401",
+      "nativeMethods": 0,
+      "closureVerified": true,
+      "allMembersReadback": true,
+      "diagnostics": [
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift:500:50: error: 'CGColorGetTypeID()' has been replaced by property 'CGColor.typeID'"
+      ]
+    }
+  },
+  {
+    "phase": "candidate-r2",
+    "source": "bef435113ec4a2f821207d2ce524f40dbd2e4809",
+    "finished": "2026-12-06T10:21:41.842826+00:00",
+    "resolveExit": 0,
+    "testExit": 1,
+    "startedMethods": [],
+    "passedMethods": [],
+    "failedMethods": [],
+    "nativeCaseSummaries": [],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+    "fixtureSHA256": "0d1cb9ad0ead5d810a4dc201c0cd21603f146194df90ac0e8a410fb4c04e24fb",
+    "controllerSHA256": "12f1d304296a8a125a382bf1fc460d2ba7bc33a2ba10c639aeff4b8b82bd6780",
+    "binary": null,
+    "artifacts": {},
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T10:20:48.692501+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 86471,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73187328,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedOwnedGroupResidentBytesPeak": 25477120,
+        "ownProcessGroup": 86471,
+        "phase": "resolve",
+        "pid": 86471,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:20:47.477350+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.21862099999999998,
+        "userCPUSeconds": 0.621178,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 1.2151892910000002
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T10:21:41.677545+00:00",
+        "exit": 1,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 86525,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 470925312,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "5bd7abc178fe6f794847293b602416bdb3216760452991778f08fe3f864cd571",
+        "observedOwnedGroupResidentBytesPeak": 340705280,
+        "ownProcessGroup": 86525,
+        "phase": "native-test",
+        "pid": 86525,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:20:48.896323+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 3.512964,
+        "userCPUSeconds": 48.906252,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 52.781340458
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T10:22:37.825805+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-candidate-r2-compile-20261206.tar.gz",
+      "bytes": 1883145,
+      "sha256": "3b920e3447e1c976abb9b0a7370c531db62224d528f5514d05d47dfe3244e6d8",
+      "regularMembers": 707,
+      "indexedMembers": 706,
+      "manifest": "pinkha-pdf-bounded-paragraph-candidate-r2-compile-20261206/manifest.json",
+      "manifestSHA256": "c1db310a04955747fb471e1dd06a489d7bfdfb04b8e4bb9b7cee015840456e2f",
+      "resultSHA256": "de29cc816c3758b567ee3637402b4ef13624b1343e495a139e06fbe43fa963d2",
+      "nativeMethods": 0,
+      "closureVerified": true,
+      "allMembersReadback": true,
+      "diagnostics": [
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: warning: 'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\u001b\\DeprecatedDeclaration\u001b]8;;\u001b\\]",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: warning: 'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\u001b\\DeprecatedDeclaration\u001b]8;;\u001b\\]",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSpaceNotesProjectionTests.swift:61:17: warning: 'current' mutated after capture by sendable closure",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: warning: 'permitted' mutated after capture by sendable closure",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift:249:79: error: ambiguous use of 'greatestFiniteMagnitude'",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift:251:79: error: ambiguous use of 'greatestFiniteMagnitude'",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift:254:24: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions"
+      ]
+    }
+  },
+  {
+    "phase": "candidate-r3",
+    "source": "f31b56324a7c7bfeb6b0e9e72458f4884ce1d87f",
+    "finished": "2026-12-06T10:24:04.079440+00:00",
+    "resolveExit": 0,
+    "testExit": 1,
+    "startedMethods": [
+      "testOriginalEndSpacingAndFollowingParagraphMatchNativeShortControl",
+      "testOriginalKeepGroupDefersHeadingWithFirstBoundedFootnoteLine",
+      "testOriginalLongFootnoteCellKeepsCanonicalRowsEmptyCellsAndReturn",
+      "testOriginalParagraphPaginationMatchesSealedWholeContextOracle",
+      "testOriginalSinglePointedFootnotePreservesFullSourceGeometryAndReciprocalLinks",
+      "testUnprovedContextsNeverSelectBoundedParagraphLayout"
+    ],
+    "passedMethods": [
+      "testOriginalKeepGroupDefersHeadingWithFirstBoundedFootnoteLine",
+      "testOriginalLongFootnoteCellKeepsCanonicalRowsEmptyCellsAndReturn",
+      "testOriginalParagraphPaginationMatchesSealedWholeContextOracle",
+      "testUnprovedContextsNeverSelectBoundedParagraphLayout"
+    ],
+    "failedMethods": [
+      "testOriginalEndSpacingAndFollowingParagraphMatchNativeShortControl",
+      "testOriginalSinglePointedFootnotePreservesFullSourceGeometryAndReciprocalLinks"
+    ],
+    "nativeCaseSummaries": [
+      [
+        "6",
+        "12190",
+        "0"
+      ],
+      [
+        "6",
+        "12190",
+        "0"
+      ],
+      [
+        "6",
+        "12190",
+        "0"
+      ]
+    ],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+    "fixtureSHA256": "3e639ebd4f7ad5e629c9ecd2765005e44f0f9be158c8773c325b45ff4da473bb",
+    "controllerSHA256": "12f1d304296a8a125a382bf1fc460d2ba7bc33a2ba10c639aeff4b8b82bd6780",
+    "binary": {
+      "executableMembers": [
+        "Contents/MacOS/PinkhaKitTests"
+      ],
+      "manifestSHA256": "76f4b88981d4eb1858d709ae6aa379e4c743100a0249010274cb0c7f8ca4d73a",
+      "members": 38,
+      "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularFiles": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r3/sealed-native-products/PinkhaKitTests.xctest"
+    },
+    "artifacts": {
+      "bounded-footnote-table-false.pdf": {
+        "bytes": 163634,
+        "mode": 420,
+        "sha256": "941f37a78ac4eb7a6ec1621cde2801749800fcc1edb15a3c79060aa54ff597d1"
+      },
+      "bounded-footnote-table-raw-false.pdf": {
+        "bytes": 163634,
+        "mode": 420,
+        "sha256": "941f37a78ac4eb7a6ec1621cde2801749800fcc1edb15a3c79060aa54ff597d1"
+      },
+      "bounded-footnote-table-raw-true.pdf": {
+        "bytes": 172670,
+        "mode": 420,
+        "sha256": "906fbb54dfe85f3b0770aba9a4327e7e2c446239c1508d8be3ac7c0da563793e"
+      },
+      "bounded-footnote-table-tags-false.json": {
+        "bytes": 60050,
+        "mode": 420,
+        "sha256": "2bea4afafbbd2ebe6b566b417db019d81f32da0121b49a920b9a2f06e5706bec"
+      },
+      "bounded-footnote-table-tags-true.json": {
+        "bytes": 60050,
+        "mode": 420,
+        "sha256": "2bea4afafbbd2ebe6b566b417db019d81f32da0121b49a920b9a2f06e5706bec"
+      },
+      "bounded-footnote-table-true.pdf": {
+        "bytes": 302889,
+        "mode": 420,
+        "sha256": "e71da88fa5fb18b339624376ae4ea0db556609f22da25e07bc072a59aab51701"
+      },
+      "bounded-original-end-spacing.json": {
+        "bytes": 169,
+        "mode": 420,
+        "sha256": "e3a53dca624609c843a77330942efc4c5ca05712acc8e5ba1b7d4ea0f3c3e505"
+      },
+      "bounded-original-pagination.json": {
+        "bytes": 4952572,
+        "mode": 420,
+        "sha256": "4934d5c0bad8d552370983a0f739219056730bd6b3bb045e9dcf48f9e3c4d5f4"
+      },
+      "single-paragraph-long-legacy.pdf": {
+        "bytes": 141040,
+        "mode": 420,
+        "sha256": "7193505ef33575f7334ccda24922fc025e47788e95e9bd44175f1d612f494904"
+      },
+      "single-paragraph-long-modern.pdf": {
+        "bytes": 136360,
+        "mode": 420,
+        "sha256": "17d8a40682e8b6503c3189c9caf34a7b89c5e64cf1642df6a5c1e575fcf4b6ee"
+      },
+      "single-paragraph-short-legacy.pdf": {
+        "bytes": 22837,
+        "mode": 420,
+        "sha256": "259f49e912b9eada136339f29317699b16ac54499a0904bb7ca005f8215a485a"
+      },
+      "single-paragraph-short-modern.pdf": {
+        "bytes": 22228,
+        "mode": 420,
+        "sha256": "8a28f0f6e6ec5bef59c22b360ef7aa2044fa80a1954ea35521aa4181ffc2a2ba"
+      }
+    },
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T10:23:25.189829+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 87545,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73236480,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedOwnedGroupResidentBytesPeak": 25477120,
+        "ownProcessGroup": 87545,
+        "phase": "resolve",
+        "pid": 87545,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:23:23.917632+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.424747,
+        "userCPUSeconds": 0.5871069999999999,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 1.2722023329999999
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T10:24:03.847442+00:00",
+        "exit": 1,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 87592,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 470515712,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "5c1f0db82f041077946d2d1f563158511a99d6cd7890cf3fee20a149dc7d9e7e",
+        "observedOwnedGroupResidentBytesPeak": 410091520,
+        "ownProcessGroup": 87592,
+        "phase": "native-test",
+        "pid": 87592,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:23:25.356444+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 3.188556,
+        "userCPUSeconds": 34.236743,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 38.491222166
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T10:27:20.532956+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-candidate-r3-native-20261206.tar.gz",
+      "bytes": 11263956,
+      "sha256": "a45d5dbe4a11bd3b13eb71236b31b108971af873984d7734815046fad4a6d3d7",
+      "regularMembers": 760,
+      "indexedMembers": 759,
+      "manifest": "pinkha-pdf-bounded-paragraph-candidate-r3-native-20261206/manifest.json",
+      "manifestSHA256": "27411f9790c4abce7c603f1a78dad6c92858190d2c8db74b50fb3efcbc0b9c43",
+      "resultSHA256": "5bea20b323ef4309aa788b0a1bd6a3bb94f1248e21e8532c8f71d19b99632276",
+      "binaryManifestSHA256": "76f4b88981d4eb1858d709ae6aa379e4c743100a0249010274cb0c7f8ca4d73a",
+      "binaryRegularFiles": 38,
+      "nativeMethods": 6,
+      "passed": 4,
+      "failed": 2,
+      "assertionFailures": 12190,
+      "unexpected": 0,
+      "closureVerified": true,
+      "allMembersReadback": true
+    }
+  },
+  {
+    "phase": "candidate-r4-control",
+    "source": "b44de7277dede41b7b4d0ca917815a76bd729a92",
+    "finished": "2026-12-06T10:32:14.679396+00:00",
+    "resolveExit": 0,
+    "testExit": 0,
+    "startedMethods": [
+      "testOriginalCompleteTailControlExplainsRejectedSpacingPremise"
+    ],
+    "passedMethods": [
+      "testOriginalCompleteTailControlExplainsRejectedSpacingPremise"
+    ],
+    "failedMethods": [],
+    "nativeCaseSummaries": [
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ]
+    ],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+    "fixtureSHA256": "0853f15367f8c0ddc64e6d43d7a13c1768e45c5ebc481ca0a3f9bdb93aa9dded",
+    "controllerSHA256": "12f1d304296a8a125a382bf1fc460d2ba7bc33a2ba10c639aeff4b8b82bd6780",
+    "binary": {
+      "executableMembers": [
+        "Contents/MacOS/PinkhaKitTests"
+      ],
+      "manifestSHA256": "230c7dd4b5d5e3e171b3405d201184d612b70bacc5471abde09164c5de7835c9",
+      "members": 38,
+      "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularFiles": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r4-control/sealed-native-products/PinkhaKitTests.xctest"
+    },
+    "artifacts": {
+      "original-complete-tail-spacing-controls.json": {
+        "bytes": 990146,
+        "mode": 420,
+        "sha256": "e608ff3377e2ba5ceea0a6a8acb99e2dd49600473c1176bb576a81ab85374a4e"
+      }
+    },
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T10:32:07.793989+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 91190,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73105408,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedOwnedGroupResidentBytesPeak": 25722880,
+        "ownProcessGroup": 91190,
+        "phase": "resolve",
+        "pid": 91190,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:32:06.413856+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.27299799999999996,
+        "userCPUSeconds": 0.627361,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 1.3801930410000003
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests[./]testOriginalCompleteTailControlExplainsRejectedSpacingPremise"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T10:32:14.536758+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 91246,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 471793664,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "a313f8ad11049c572a1e9a663e1935313d728f3c65fa9794a1fd4a28219613fe",
+        "observedOwnedGroupResidentBytesPeak": 426819584,
+        "ownProcessGroup": 91246,
+        "phase": "native-test",
+        "pid": 91246,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:32:07.994547+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 1.277118,
+        "userCPUSeconds": 5.421816,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 6.542226166999999
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T10:33:29.973036+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-candidate-r4-control-native-20261206.tar.gz",
+      "bytes": 10622188,
+      "sha256": "3952523a92f8c56df69491512f5d72b11ed71367a6cfd1e8ef643bd8d86fd581",
+      "regularMembers": 749,
+      "indexedMembers": 748,
+      "manifest": "pinkha-pdf-bounded-paragraph-candidate-r4-control-native-20261206/manifest.json",
+      "manifestSHA256": "1583c588ba6a67a4d217ff2700b092f75a5758f48e2746b938992e437f7a28ba",
+      "resultSHA256": "9dbe1fac7eae0c866b80febb7e027cf21623048ec5091ddb84e65747f432e71d",
+      "binaryManifestSHA256": "230c7dd4b5d5e3e171b3405d201184d612b70bacc5471abde09164c5de7835c9",
+      "binaryRegularFiles": 38,
+      "nativeMethods": 1,
+      "passed": 1,
+      "failed": 0,
+      "assertionFailures": 0,
+      "unexpected": 0,
+      "closureVerified": true,
+      "allMembersReadback": true
+    }
+  },
+  {
+    "phase": "candidate-r5-spacing",
+    "source": "fa1038770dd05ee532fa698c23cf9daffae31857",
+    "finished": "2026-12-06T10:39:43.594223+00:00",
+    "resolveExit": 0,
+    "testExit": 0,
+    "startedMethods": [
+      "testOriginalEndSpacingAndFollowingParagraphMatchNativeShortControl"
+    ],
+    "passedMethods": [
+      "testOriginalEndSpacingAndFollowingParagraphMatchNativeShortControl"
+    ],
+    "failedMethods": [],
+    "nativeCaseSummaries": [
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ]
+    ],
+    "inputCount": 266,
+    "dependencyCount": 417,
+    "inputsStable": true,
+    "dependencyStable": true,
+    "ownedClosureVerified": true,
+    "writerSHA256": "93c00a6d55b80da34718667c40b398fa334c781622f3b63538a780e0a37f96bb",
+    "fixtureSHA256": "8132caf3351a63fe0b8a372e8869aae4a825c5cf7e825a9b1dd2175c85e7e2af",
+    "controllerSHA256": "12f1d304296a8a125a382bf1fc460d2ba7bc33a2ba10c639aeff4b8b82bd6780",
+    "binary": {
+      "executableMembers": [
+        "Contents/MacOS/PinkhaKitTests"
+      ],
+      "manifestSHA256": "9bcd1aca1236171e9bdf8799cecfc2cc56be10da75535fb54dfcc569ad0d76b1",
+      "members": 38,
+      "original": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+      "regularFiles": 38,
+      "sealed": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate-r5-spacing/sealed-native-products/PinkhaKitTests.xctest"
+    },
+    "artifacts": {
+      "bounded-original-end-spacing.json": {
+        "bytes": 171,
+        "mode": 420,
+        "sha256": "9b07cfbb31fa21dda45a9430bd419792fc9507373511fd3a6dde5cdb799b09da"
+      }
+    },
+    "processPhases": [
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "package",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "resolve"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 180,
+        "endUTC": "2026-12-06T10:39:36.939416+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 93671,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 73302016,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedOwnedGroupResidentBytesPeak": 25640960,
+        "ownProcessGroup": 93671,
+        "phase": "resolve",
+        "pid": 93671,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:39:35.362157+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 0.44491899999999995,
+        "userCPUSeconds": 0.626084,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 1.577279541
+      },
+      {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFBoundedParagraphTests[./]testOriginalEndSpacingAndFollowingParagraphMatchNativeShortControl"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T10:39:43.445104+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 93723,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 471564288,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "b03d0b15e711e5603a15bf3aa51ef791fcf202f4e892c9a1b734188bb7b6141d",
+        "observedOwnedGroupResidentBytesPeak": 422674432,
+        "ownProcessGroup": 93723,
+        "phase": "native-test",
+        "pid": 93723,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T10:39:37.122135+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 1.190589,
+        "userCPUSeconds": 5.397453,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 6.322991375000001
+      }
+    ],
+    "packet": {
+      "UTC": "2026-12-06T10:41:35.625160+00:00",
+      "packet": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/delivery/pinkha-pdf-bounded-paragraph-candidate-r5-spacing-native-20261206.tar.gz",
+      "bytes": 10584987,
+      "sha256": "72bba65b9480b77190f2d13baa697201ed24be7103ad66708ade721b4e6eaada",
+      "regularMembers": 750,
+      "indexedMembers": 749,
+      "manifest": "pinkha-pdf-bounded-paragraph-candidate-r5-spacing-native-20261206/manifest.json",
+      "manifestSHA256": "61bf7507f8d53a6ed6578654c59b94cd97bf7121069bff07ab0efd19cb6ec7cf",
+      "resultSHA256": "e5c9123b3ce164a85b6c7a53a1a1c439085db2fa776af59d3b35863241227fcb",
+      "binaryManifestSHA256": "9bcd1aca1236171e9bdf8799cecfc2cc56be10da75535fb54dfcc569ad0d76b1",
+      "binaryRegularFiles": 38,
+      "nativeMethods": 1,
+      "passed": 1,
+      "failed": 0,
+      "assertionFailures": 0,
+      "unexpected": 0,
+      "closureVerified": true,
+      "allMembersReadback": true
+    }
+  }
+]
