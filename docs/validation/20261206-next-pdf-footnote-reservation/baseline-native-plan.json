@@ -1,0 +1,78 @@
+{
+  "schema": "pinkha-original-note-reservation-baseline-native-plan/1",
+  "sourceParent": "b45819a7f70da78d7b73de5fa38908007ad5c4b6",
+  "qualifiedRoot": "b584894397e60a66a74584e4515e0137c0472bc5",
+  "controllerSHA256": "8eef42712e942b888cc8a53db0cd8da8a411c3253a89bfe83fed52385d322c8c",
+  "specTemplate": {
+    "base": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a",
+    "repository": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/baseline",
+    "phase": "baseline-r1",
+    "source": "SOURCE_AFTER_CONTROLLER_PUBLICATION",
+    "cache": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+    "cacheMode": "WARM_EXCLUSIVE",
+    "diskBytes": 1073741824,
+    "memoryBytes": 1610612736,
+    "writerSHA256": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+    "fixtureSHA256": "4d3b330447bf99ef9469a59079b9c08d1d191ad90ea0d3a678d9a333d9fb0569",
+    "filter": "PinkhaPDFFootnoteReservationTests/(testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference|testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve)",
+    "classes": [
+      "PinkhaPDFFootnoteReservationTests"
+    ],
+    "methods": [
+      "testLateFootnoteDoesNotReserveSpaceBeforeItsVisibleReference",
+      "testEarlierShortNoteDoesNotInheritExcludedLaterNoteReserve"
+    ],
+    "captureOriginalStyledOracle": false,
+    "captureOriginalFootnoteOracle": false,
+    "captureOriginalBodyOracle": false,
+    "additionalInputFiles": {},
+    "knownActiveFinitePhaseLeasePaths": [],
+    "previous": {
+      "receipt": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate-r1/result-controller.json",
+      "receiptSHA256": "c40939fc19c9ece18992bfb8e08a73c9035b563549863a3469b57cb4ba1b62fd",
+      "manifest": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate-r1/binary-manifest.json",
+      "manifestSHA256": "4f1498ef726dd7a83b64d8c2a87a9a70775043d49dc5842b727fc8815578a997",
+      "bundle": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate-r1/sealed-native-products/PinkhaKitTests.xctest",
+      "closedPacket": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/delivery/pinkha-pdf-long-styled-footnote-candidate-r1-20261206.tar.gz",
+      "closedPacketSHA256": "cd85b7f606e9c42a33831e200e69ae4b55f88a2edd5cf6a07c235bfbdf50b20a",
+      "reconciliation": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/candidate-r1-native-reconciliation.json",
+      "reconciliationSHA256": "f8f5a29a4dddb8abe830ba50929630a1831106df6a504105fecb24133eda5011",
+      "completePacket": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/delivery/pinkha-pdf-long-styled-footnote-complete-20261206.tar.gz",
+      "completePacketSHA256": "bb0d44546eba4b5fa10c904102f8d1a798fe343806dbde868257ad78d0894570",
+      "independentRootProof": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/root-complete-verification-r1.json",
+      "independentRootProofSHA256": "d94ac84e942143a8427c57889646535f1c6d5b18bb980d71a3a952df48dcca35"
+    },
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 5637144576,
+        "memoryBytes": 805306368,
+        "processes": 12,
+        "reason": "Root explicitly confirmed prospective private cold5GiB/512MiB plus integration metadata256MiB/256MiB; no compiler or cache overlap."
+      },
+      {
+        "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "memoryBytes": 134217728,
+        "processes": 2,
+        "reason": "Engine current source-only64MiB/128MiB; no Mac1 native allocated."
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "memoryBytes": 134217728,
+        "processes": 2,
+        "reason": "Research Core11 and immutable handoff closed; native and custody explicitly released. Current source-only64MiB/128MiB."
+      }
+    ]
+  },
+  "allocation": "NOT_YET_ALLOCATED",
+  "native": "NOT_RUN",
+  "sourceReviews": {
+    "fixtureResearch": "b458 CLEAR construction/source/tagged order; original nonthrowing initializer confirmed",
+    "fixtureEngine": "b458 CLEAR native geometry/reciprocal/non-overlap source premises"
+  }
+}
