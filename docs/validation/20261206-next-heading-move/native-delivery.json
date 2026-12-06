@@ -1,0 +1,199 @@
+{
+  "schema": "pinkha-heading-move-native-delivery/1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "claimID": "1221200592453619",
+  "parentTask": "1220172423938123",
+  "branch": "codex/chatgpt-wave15-next-heading-move-20261206",
+  "nativeSource": "5f14c6226efedfcaf0667ef996298396ef9a3142",
+  "qualifiedBase": "3b699f36afd6cc053b736238c4926a8191b66b7a",
+  "sourceToDeliveryAllowedChanges": [
+    "docs/validation/20261206-next-heading-move/native-delivery.md",
+    "docs/validation/20261206-next-heading-move/native-delivery.json"
+  ],
+  "productScope": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingMoveIntent.swift": {
+      "size": 7738,
+      "sha256": "a515629fdbda41eb1a605934cdbc3454acf06276f8262666d3d8eeff5857b9ca"
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingMoveIntentTests.swift": {
+      "size": 13090,
+      "sha256": "bba135a44c4138665ae55fb0613dc882df462f17fd19e8f0913d1c5493f96fcf"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift": {
+      "size": 9582,
+      "sha256": "e81466ee4f414e7b873e109f88a91194e196c060d6964adccb38810cdd0b2885"
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeHeadingMoveTests.swift": {
+      "size": 9619,
+      "sha256": "2a1e51cf8ee638f5bd31e064b48dd7b6a2df5a8fa2926dc8dc4193a5182dd9f0"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "size": 78464,
+      "sha256": "e2152dd0851b0d71b9a2328d9f7e55e13f906a3680a159f6c8917b1a1158abdc"
+    }
+  },
+  "behavior": {
+    "scope": "One actual H1-H4 native heading plus its real native descendants; before previous or after next actual sibling. No flat section/following-sibling paragraph batch.",
+    "preparation": "Explicit user action only; one retained traversal and selected-only original native/protobuf/configuration witness.",
+    "action": "Current Context, owner and permissions; original synchronous captured .move before Task and original trackRichCommandTask; original save/ACK/Undo remain original implementations.",
+    "lifetime": "Separate review UUID and operation epoch; stale prior action failure cannot rebuild, dismiss or error on replacement review.",
+    "toggleHeadings": "UNCHANGED_REFUSED",
+    "optimisticReorder": false,
+    "alternateQueue": false,
+    "uncapturedFallback": false
+  },
+  "native": {
+    "job": "job_8473557f589f",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "xcode": "27.0",
+    "swift": "6.4",
+    "sourceInputs": 285,
+    "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "dependencyInputs": 417,
+    "started": "2026-12-06T16:49:02.347787+00:00",
+    "ended": "2026-12-06T16:50:18.555440+00:00",
+    "nativePID": 73171,
+    "controllerExit": 0,
+    "nativeExit": 0,
+    "timeout": false,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "methods": [
+      "test4096NestedNativeBlocksKeepExactOneMoveAndOrderedWitness",
+      "testAmbiguousEquivalentNativeKeysAreRefusedBeforeTargetSelection",
+      "testAnyDescendantOrNeighborNativePayloadChangeRejectsEvenWithSameIDs",
+      "testCapturedValueRemainsImmutableAndCannotRepeatAfterActualReorder",
+      "testEveryCapturedHierarchyOrderAndGenerationChangeRejectsPriorAction",
+      "testExactScopeIdentityAndNativeMetadataNeverNormalizeUnicode",
+      "testFirstAndLastNativeSiblingHaveNoInventedAdjacentTarget",
+      "testMissingRepeatedReorderedCyclicAndForeignSubtreesAreRefused",
+      "testMovesOneHeadingAgainstActualNativeSiblingOrderInBothDirections",
+      "testReparentedHeadingAndAncestorValueChangesRejectPriorMenu"
+    ],
+    "command": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-255b921a/heading-move/Modules/PinkhaKit",
+      "--scratch-path",
+      "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review",
+      "--cache-path",
+      "/Users/m1/caches/pinkha-next-255b921a-outline-filter",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "1",
+      "--filter",
+      "PinkhaHeadingMoveIntentTests"
+    ],
+    "inputsUnchanged": true,
+    "dependencyUnchanged": true,
+    "configurationUnchanged": true,
+    "bodySizeControl": "4096 native nodes; component intent only, no mounted performance claim"
+  },
+  "App": {
+    "grammar": [
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift",
+        "sha256": "e81466ee4f414e7b873e109f88a91194e196c060d6964adccb38810cdd0b2885",
+        "pid": 73167,
+        "exitCode": 0
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNativeHeadingMoveTests.swift",
+        "sha256": "2a1e51cf8ee638f5bd31e064b48dd7b6a2df5a8fa2926dc8dc4193a5182dd9f0",
+        "pid": 73169,
+        "exitCode": 0
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+        "sha256": "e2152dd0851b0d71b9a2328d9f7e55e13f906a3680a159f6c8917b1a1158abdc",
+        "pid": 73170,
+        "exitCode": 0
+      }
+    ],
+    "originalModelTests": 6,
+    "originalModelTestsResult": "NOT_RUN",
+    "fullTypecheck": "NOT_RUN",
+    "mountedPermissionsCaptureNativeACKUndoDevice": "NOT_RUN"
+  },
+  "closure": {
+    "receiptSHA256": "80901d7becac19300e0ae57b5d3c4374785e1a44761a515e3a9124a2b27089cc",
+    "independentReceiptSHA256": "c87f0a964eb96959e4ee7c8e65915fd30b511ff44de69ae7678a62a4963b5eaa",
+    "childIDs": [
+      73167,
+      73169,
+      73170,
+      73171
+    ],
+    "allActualPIDAndGroupsClosed": true,
+    "ownLocksFree": 3,
+    "managedLease": "/Users/m1/.local/state/mac-storage/leases/1b02fd7529872dde9af186e7.direct-swiftpm.json",
+    "managedLeaseSHA256": "e27db06fc0b44f1679acee052b1eabac03a267170f93414a1d325850d4e0bf4b",
+    "managedLeaseState": "finished",
+    "managedLeaseClosure": "verified"
+  },
+  "evidence": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-move-native/heading-move-5f14c62-evidence.tar.gz",
+    "bytes": 13454804,
+    "sha256": "ed73500af6cf827af5cbbfcaa6cb62477f913852e6a85b22345d77b5a509cc41",
+    "regularMembers": 1168,
+    "indexedFiles": 1167,
+    "manifestPath": "heading-move-5f14c62-evidence-r3/manifest.json",
+    "manifestSchema": "pinkha-evidence-files/1",
+    "manifestSHA256": "ae1b6ffd2a454dfe41423909358c76e2a8cee27badad0fd126674ba9efe9542c",
+    "nativePrefix": "heading-move-5f14c62-evidence-r3/native-r2",
+    "sourceInputs": 285,
+    "dependencyInputs": 417,
+    "supplementalOriginalGitInputs": 12,
+    "sourceSymlinks": 0,
+    "binaryMembers": 38,
+    "logSHA256": "9256ce51e559f654e9f049fb2e96dbaff9f9924b902e6c8c672cec8828cc320a",
+    "binaryManifestSHA256": "35d797597ec4f99cb161c5ddb635953384bd7cadefb5fcf691298256c5b2604e",
+    "testExecutableSHA256": "ae4b5a703e995b5633f7e46a37af2ec7a5bf0cea148a219e05b5d2fdb71b4437",
+    "indexNotes": "Manifest counts include retained partial assembly1/source copies, all R1 no-dispatch and R2 raw receipts. Native input count remains285."
+  },
+  "resourceAccounting": {
+    "canonicalPolicySHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "helperSHA256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6",
+    "runnerSHA256": "621fc9c0bea15bd46b42217f8f7e39fa45b68cb2f3b9f997c4f120e7733d0e1b",
+    "specSHA256": "e031d5e7d70bc0398a3de1def42860561eb0973d16618e04bdaeeb8e38a2181a",
+    "policy": "Normalized explicit lifecycle state is separate from business outcome. Only exact6 prior raw path/hash/primary-proof bindings plus fresh declared IDs classify historical failed phases. Pending/unverified/concrete active execution stays held. No generic status fallback or headcount gate.",
+    "ownerUIDeviceWorkspaceObligationsReleased": false
+  },
+  "retainedFailures": [
+    {
+      "phase": "R1 native attempt",
+      "outcome": "NO_DISPATCH",
+      "nativeMethods": 0,
+      "grammarChildren": 0,
+      "innerControllerExit": 1,
+      "outerExit": 0,
+      "receiptSHA256": "d5c6ae9913b456ab3cb5afb8c44ae648a3216ad49bc00e87406248856424ea62",
+      "reason": "Agent-added secondary-status accounting refused a completed finite observer phase; original canonical policy subsequently read and applied with root/peer review."
+    },
+    {
+      "phase": "R2 preparation",
+      "outcome": "NO_NATIVE",
+      "reason": "Initial case-sensitive finished-state draft refused original FINISHED schema; normalized original state handling restored. Preparation errors retained."
+    },
+    {
+      "phase": "R2 local envelope reader",
+      "outcome": "TRANSPORT_PARSER_ONLY",
+      "reason": "Initial last-line JSON assumption saw a trailing XCTest summary. Raw actual0 exits and unique structured receipt reconciled; no rerun."
+    },
+    {
+      "phase": "Evidence assembly1",
+      "outcome": "PARTIAL_STAGE_RETAINED",
+      "reason": "Supplemental original BaseDocumentProtocol.swift was tracked but not materialized in sparse checkout. New assembly reads supplemental contracts from exact frozen Git blobs with hash/mode binding."
+    }
+  ],
+  "sourceReview": {
+    "engine": "Core10 b7b258 source CLEAR; bytes unchanged through5f14.",
+    "root": "Final5f14 App/event/feedback source CLEAR; reviewed final621fc9/e031/helper77ffe before actual R2 dispatch."
+  },
+  "qualification": "Component Core10 PASS and three App grammar checks only; all original mounted App/device and overall Sidebar acceptance remain open."
+}

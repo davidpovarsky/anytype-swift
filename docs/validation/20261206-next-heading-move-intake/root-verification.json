@@ -1,0 +1,123 @@
+{
+  "schema": "pinkha-root-heading-move-verification/1",
+  "at": "2026-12-06T17:12:01.995179+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "source": "5f14c6226efedfcaf0667ef996298396ef9a3142",
+  "leaf": "70d67f1d07fbf97fc76c3aae424e58278ba9ab9f",
+  "packet": {
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-move-native/heading-move-5f14c62-evidence.tar.gz",
+    "bytes": 13454804,
+    "sha256": "ed73500af6cf827af5cbbfcaa6cb62477f913852e6a85b22345d77b5a509cc41",
+    "regularMembers": 1168,
+    "indexedFiles": 1167,
+    "manifestPath": "heading-move-5f14c62-evidence-r3/manifest.json",
+    "manifestSchema": "pinkha-evidence-files/1",
+    "manifestSHA256": "ae1b6ffd2a454dfe41423909358c76e2a8cee27badad0fd126674ba9efe9542c",
+    "nativePrefix": "heading-move-5f14c62-evidence-r3/native-r2",
+    "sourceInputs": 285,
+    "dependencyInputs": 417,
+    "supplementalOriginalGitInputs": 12,
+    "sourceSymlinks": 0,
+    "binaryMembers": 38,
+    "logSHA256": "9256ce51e559f654e9f049fb2e96dbaff9f9924b902e6c8c672cec8828cc320a",
+    "binaryManifestSHA256": "35d797597ec4f99cb161c5ddb635953384bd7cadefb5fcf691298256c5b2604e",
+    "testExecutableSHA256": "ae4b5a703e995b5633f7e46a37af2ec7a5bf0cea148a219e05b5d2fdb71b4437",
+    "indexNotes": "Manifest counts include retained partial assembly1/source copies, all R1 no-dispatch and R2 raw receipts. Native input count remains285."
+  },
+  "sourceGitBindings": 285,
+  "originalKitGitBindings": 417,
+  "supplementalOriginalGitBindings": 12,
+  "actualBinaryMembers": 38,
+  "actualNativePassed": 10,
+  "actualAppGrammarOnly": 3,
+  "allFourOwnedChildrenClosed": true,
+  "currentActualChildObservations": [
+    {
+      "pid": 73167,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "pid": 73169,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "pid": 73170,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "pid": 73171,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "leaseFinished": "2026-12-06T16:50:18.663146+00:00",
+  "sourceFiveExactAcrossNativeLeaf": true,
+  "receiptSHA256": "80901d7becac19300e0ae57b5d3c4374785e1a44761a515e3a9124a2b27089cc",
+  "closureSHA256": "c87f0a964eb96959e4ee7c8e65915fd30b511ff44de69ae7678a62a4963b5eaa",
+  "sourceReview": "Engine original Core10 reviewed; root original native capture/permission/Context/ACK and event-only selection with review+operation epoch reviewed. No replacement tree, original save or Undo mechanism.",
+  "boundaries": {
+    "grammar": [
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift",
+        "sha256": "e81466ee4f414e7b873e109f88a91194e196c060d6964adccb38810cdd0b2885",
+        "pid": 73167,
+        "exitCode": 0
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNativeHeadingMoveTests.swift",
+        "sha256": "2a1e51cf8ee638f5bd31e064b48dd7b6a2df5a8fa2926dc8dc4193a5182dd9f0",
+        "pid": 73169,
+        "exitCode": 0
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+        "sha256": "e2152dd0851b0d71b9a2328d9f7e55e13f906a3680a159f6c8917b1a1158abdc",
+        "pid": 73170,
+        "exitCode": 0
+      }
+    ],
+    "originalModelTests": 6,
+    "originalModelTestsResult": "NOT_RUN",
+    "fullTypecheck": "NOT_RUN",
+    "mountedPermissionsCaptureNativeACKUndoDevice": "NOT_RUN"
+  },
+  "retainedFailures": [
+    {
+      "phase": "R1 native attempt",
+      "outcome": "NO_DISPATCH",
+      "nativeMethods": 0,
+      "grammarChildren": 0,
+      "innerControllerExit": 1,
+      "outerExit": 0,
+      "receiptSHA256": "d5c6ae9913b456ab3cb5afb8c44ae648a3216ad49bc00e87406248856424ea62",
+      "reason": "Agent-added secondary-status accounting refused a completed finite observer phase; original canonical policy subsequently read and applied with root/peer review."
+    },
+    {
+      "phase": "R2 preparation",
+      "outcome": "NO_NATIVE",
+      "reason": "Initial case-sensitive finished-state draft refused original FINISHED schema; normalized original state handling restored. Preparation errors retained."
+    },
+    {
+      "phase": "R2 local envelope reader",
+      "outcome": "TRANSPORT_PARSER_ONLY",
+      "reason": "Initial last-line JSON assumption saw a trailing XCTest summary. Raw actual0 exits and unique structured receipt reconciled; no rerun."
+    },
+    {
+      "phase": "Evidence assembly1",
+      "outcome": "PARTIAL_STAGE_RETAINED",
+      "reason": "Supplemental original BaseDocumentProtocol.swift was tracked but not materialized in sparse checkout. New assembly reads supplemental contracts from exact frozen Git blobs with hash/mode binding."
+    }
+  ],
+  "readerCorrection": {
+    "priorSourceSHA256": "22effb45a17d3d345af7f017b48112c85531176131049a122550b5fddd5e8c99",
+    "priorResultSHA256": "660085a231320502c7fa695d3ac23b3a6ab8e525d5a369fdfa7f5dd00bd6e0dc",
+    "observationSHA256": "fdb275f3a6b6684e46159d78786cf25158aebb916a546d3a27181bf65dc1b6c8",
+    "reason": "R1 equated tarPOSIXpermissions with Gitlogicalmode. Original SwiftPM Kit dana actual0444 exactly matches archive0444 while canonical Git100644 records logicalnonexecutable state. R2 independently checks all417 native actualPOSIXmodes/bytes againstretainedarchive and still binds exact Gitmode/blob plus executablebits. No source/packet/native replay."
+  },
+  "nativeReplay": false,
+  "maxRSSBytes": 33652736
+}
