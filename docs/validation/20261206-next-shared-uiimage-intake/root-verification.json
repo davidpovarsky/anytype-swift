@@ -1,0 +1,368 @@
+{
+  "schema": "pinkha-root-shared-uiimage-paired-verification-v1",
+  "at": "2026-12-06T14:09:52.879438+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "rootHead": "3808e4b46e39f45d69da5cd5b0a4749798836030",
+  "nativeReplay": false,
+  "packets": [
+    {
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-baseline10-r1-no-dispatch.tar.gz",
+      "bytes": 17391,
+      "sha256": "4a164a796027dadb9952c6b0a84933c8d5e8e029efe0d48ba050a962470e43ad",
+      "members": 6,
+      "manifestSHA256": "2573c4a7e4acf3b1a01b7dd4531ac7dc8bda16473536c1ae6d65928f2efc3282",
+      "allMembersVerified": true
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-baseline10-r2-complete.tar.gz",
+      "bytes": 129860527,
+      "sha256": "8b1e880711048e615843bc31d12a4287f809b0a17d05307db12d1e808f0b7d2f",
+      "members": 1995,
+      "manifestSHA256": "1066a9feeb34fc0f899fcbf97e221fdd6f4b68832ab4b6d6c8c376bcf98a64f2",
+      "allMembersVerified": true
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-shared-image-255b921a/evidence/shared-image-candidate36-r1-complete.tar.gz",
+      "bytes": 17740874,
+      "sha256": "0fac6ca6acd859b98176af0db78834ba39302f8535800489c29e523f1843b766",
+      "members": 429,
+      "manifestSHA256": "ac9049a2ecf91f71b39920f3fba54996d47f335937beafc351d9cfc3d2d0c2b1",
+      "allMembersVerified": true
+    }
+  ],
+  "phases": [
+    {
+      "source": "578a5170fb1642771c0b95641683f02b2a7a38d4",
+      "counts": {
+        "failedTests": 7,
+        "passedTests": 3,
+        "skippedTests": 0,
+        "totalTestCount": 10
+      },
+      "assertionFailures": 40,
+      "nativeExit": 65,
+      "controllerExit": 125,
+      "sourceGitBindings": 85,
+      "sourcePinnedNonGit": [],
+      "sourceInputs": 85,
+      "dependencyGitBindings": 1028,
+      "dependencyRevisions": [
+        "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+        "c102aaa266ac69a26d08ee6861da710283988e3b",
+        "c6fe6442e6a64250495669325044052e113e990c"
+      ],
+      "nativeProducts": 124,
+      "xcresultMembers": 1619,
+      "nativeControllerSHA256": "9f1f6763f866a675d97584c79ec0b22af96a11964d89991c174de4bda04230b0",
+      "rawReceiptSHA256": "36d1be9a07fc7e796e8c502a3a455efa924592f177ec326e64da951589cc285d",
+      "completionSHA256": "9497f6374a6404338a408cc629753a7171fc4c4e7b1785814952e7fcfa82117c",
+      "cases": [
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+          "result": "Failed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+          "result": "Failed"
+        }
+      ],
+      "ownedClosure": [
+        {
+          "at": "2026-12-06T13:43:35.186220+00:00",
+          "id": 81430,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "at": "2026-12-06T13:43:35.186225+00:00",
+          "id": 81430,
+          "kind": "pgid",
+          "result": "ESRCH"
+        },
+        {
+          "at": "2026-12-06T13:43:35.186228+00:00",
+          "id": 81592,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "at": "2026-12-06T13:43:35.186231+00:00",
+          "id": 81592,
+          "kind": "pgid",
+          "result": "ESRCH"
+        },
+        {
+          "at": "2026-12-06T13:43:35.186234+00:00",
+          "id": 81598,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "at": "2026-12-06T13:43:35.186236+00:00",
+          "id": 81598,
+          "kind": "pgid",
+          "result": "ESRCH"
+        }
+      ],
+      "leaseSHA256": "8eb95d9e057cee59d0223a0b0401fafec3ef7cf085a1215ffb17565af132df73",
+      "allSourceAndCustodyVerified": true
+    },
+    {
+      "source": "b51790c9c885a2f98384a2de5e136162e4648a95",
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 36,
+        "skippedTests": 0,
+        "totalTestCount": 36
+      },
+      "assertionFailures": 0,
+      "nativeExit": 0,
+      "controllerExit": 0,
+      "sourceGitBindings": 85,
+      "sourcePinnedNonGit": [],
+      "sourceInputs": 85,
+      "dependencyGitBindings": 1028,
+      "dependencyRevisions": [
+        "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+        "c102aaa266ac69a26d08ee6861da710283988e3b",
+        "c6fe6442e6a64250495669325044052e113e990c"
+      ],
+      "nativeProducts": 124,
+      "xcresultMembers": 159,
+      "nativeControllerSHA256": "ce4538beae794ad8cd1ff2ff0d4d14bc553f11e53a7372e1388516bdd8ee3657",
+      "rawReceiptSHA256": "0f1ef43e501e326f200efa0155a4a50b5295514aee606d62d66bb1b50e1fd3e9",
+      "completionSHA256": "feb25c7de4a83de36fcd60c8d5602790f0ab5562bec4e435c9cf9b37e6299c1d",
+      "cases": [
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testAcknowledgedFileCleanupPreservesStagingOtherFeaturesAndLegacyCacheFiles()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testAllExtensionItemsAndSuggestedConversationPersistInOriginalSchema()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testAnEmptyFirstExtensionItemDoesNotDiscardLaterItems()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testAnotherManagerAcknowledgesOldHandoffWithoutDeletingPendingProviderFiles()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testCancellationWhileOriginalProviderLoadsCannotPublishOrClearPrevious()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testCompetingManagerCannotPublishFromStaleProviderSnapshot()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testConcurrentEqualFilenamesRetainEveryOriginalByteAndName()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testCopyFailureAndUnownedCleanupDoNotDeleteOtherData()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testImageNamesCannotEscapeAndEqualNamesDoNotOverwrite()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testLateOldAcknowledgementPreservesNewHandoffAndFiles()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testLaterItemFailurePreservesPreviousHandoffAndCleansOnlyCurrentStaging()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testOldAcknowledgementCannotDeleteFilesReferencedByUpdatedPayload()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testRealConcurrentFileProvidersPreserveOrderAndDuplicateNames()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testReentrantImportAndClearRefuseWhileOriginalProviderIsPending()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testSharedDIPreservesOneOriginalActorPerProcess()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testUnscopedClearAndUnversionedSaveCannotEraseExistingHandoff()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedContentPreservationTests/testUnsupportedProviderFailsWholeImportAndRemovesOnlyNewFiles()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testActualStorageFailurePreservesOccupiedPathAndUnrelatedBytes()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testAllEightOriginalUIImageOrientationsKeepVisualContent()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testAlreadyCancelledImageWriteCreatesNoStagingOrHandoff()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testConcurrentEqualImageNamesRetainEachImageAndOwnedDirectory()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testDisplayP3ImageKeepsNativeRenderedColorAndAlpha()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testFileBackedPNGAndJPEGKeepEveryOriginalEncodedByteAndName()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testOpaqueHighFrequencyColorsAreNotLossilyRecompressed()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testPNGContainerAndUnicodeFilenameReopenFromWrittenFile()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testTransparentPixelsAndAlphaSurviveOriginalImageStorage()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedImagePreservationTests/testUIImageScaleDoesNotReduceEncodedPixelDimensions()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testAllSiblingAwaitsCancelWithoutAnyNativeCallback()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testCancellationSettlesBeforeOriginalProviderCompletes()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testManagerCancellationCleansStagingAndReleasesImportBeforeLateFileCallback()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testNativeCallbackAndCancellationRaceSettlesExactlyOnce()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testNativeProviderErrorIsPreservedWithoutReclassification()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testOriginalTextAndFileURLValuesRemainExact()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedItemProviderCancellationTests/testPrecancelledTaskDoesNotStartNativeProvider()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedTextRepresentationTests/testNativeUTF8AndUTF16RepresentationsRetainExactText()",
+          "result": "Passed"
+        },
+        {
+          "nodeIdentifier": "SharedTextRepresentationTests/testRegisteredNSStringRetainsEveryUnicodeScalar()",
+          "result": "Passed"
+        }
+      ],
+      "ownedClosure": [
+        {
+          "id": 92443,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "id": 92443,
+          "kind": "pgid",
+          "result": "ESRCH"
+        },
+        {
+          "id": 92553,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "id": 92553,
+          "kind": "pgid",
+          "result": "ESRCH"
+        },
+        {
+          "id": 92563,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "id": 92563,
+          "kind": "pgid",
+          "result": "ESRCH"
+        }
+      ],
+      "leaseSHA256": "017dfadec4ee7c2055fb6142558e05e37a56096b2434c0caabb7a209d7311335",
+      "allSourceAndCustodyVerified": true
+    }
+  ],
+  "initialControllerOnly": {
+    "source": "21c3725376faf1205b1fb2fc66837c81fdf52c24",
+    "status": "CONTROLLER_ERROR",
+    "tests": 0,
+    "controllerExit": 125
+  },
+  "unchangedOriginal26": "All existing original26 source bytes match current qualified root except one required PHOTO.jpg to PHOTO.png expectation.",
+  "productSHA256": "adaa77a7dffc5e809065e63ada2855107c08ffee0b6bf1a2174f14785dcdd97f",
+  "new10FixtureByteExactAcrossPair": true,
+  "boundaries": [
+    "Full original SharedContentManager Catalyst package only.",
+    "Native UIKit-rendered sRGB visual RGBA, alpha,8orientations and scale; no original encoded UIImage bytes/ICC/HDR/16bit claim.",
+    "File-backed PNG/JPEG bytes/names unchanged.",
+    "App/Share extension/device/middleware PNG ACK remain NOT_RUN."
+  ],
+  "maxRSSBytes": 34160640,
+  "status": "VERIFIED",
+  "rootReaderCorrections": "R1 reader assumed every dependency item was a regular file. R2 verifies original symlink target against exact Git blob and lstat/readlink; no native/source/manifest change or replay."
+}

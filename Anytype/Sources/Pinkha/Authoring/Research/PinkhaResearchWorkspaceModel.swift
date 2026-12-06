@@ -595,6 +595,39 @@ final class PinkhaResearchWorkspaceModel {
         return review
     }
 
+    func citationReviewScope() throws -> PinkhaResearchCitationReview.Scope {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, !isSaving, let sourceSnapshotID else { throw PinkhaResearchError.missingItem }
+        return try .init(spaceID: repository.spaceID, objectID: repository.objectID,
+                         snapshotID: sourceSnapshotID)
+    }
+
+    func validateCitationReviewScope(_ scope: PinkhaResearchCitationReview.Scope) throws {
+        guard try citationReviewScope() == scope else { throw PinkhaResearchCitationReview.Failure.changed }
+    }
+
+    /// Reuse the full original canonical supplier, including per-location
+    /// records/custom labels. availableSources() is a different deduped picker.
+    func citationReviewInput(_ scope: PinkhaResearchCitationReview.Scope) async throws
+        -> PinkhaResearchCitationReview.Input {
+        try Task.checkCancellation()
+        try validateCitationReviewScope(scope)
+        guard let readQuestionTopics else { throw Failure.missingTopicReader }
+        let records = try await readNative { try await readQuestionTopics() }
+        try Task.checkCancellation()
+        try validateCitationReviewScope(scope)
+        return try .init(scope: scope, records: records)
+    }
+
+    /// The View calls this synchronously after its full fresh-record/format/
+    /// request validation. No suspension separates the last owner check and the
+    /// original clipboard invocation. This does not modify document metadata.
+    func copyCitationText(_ text: String, scope: PinkhaResearchCitationReview.Scope) throws {
+        try validateCitationReviewScope(scope)
+        Container.shared.pasteboardHelper().setItems(textSlot: text, htmlSlot: nil, blocksSlots: nil)
+    }
+
     func topicDocumentsInput() throws -> PinkhaResearchTopicDocuments.Input {
         guard let sourceSnapshotID else { throw PinkhaResearchError.missingItem }
         let input = try PinkhaResearchTopicDocuments.Input(sources: sources, group: groupFilter,

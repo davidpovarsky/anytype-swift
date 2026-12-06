@@ -78,7 +78,7 @@ final class SharedContentPreservationTests: XCTestCase {
         let a = try fixture.storage.saveImageToGroup(image: image, name: "PHOTO")
         let b = try fixture.storage.saveImageToGroup(image: image, name: "PHOTO")
         XCTAssertNotEqual(a, b)
-        XCTAssertEqual(a.lastPathComponent, "PHOTO.jpg")
+        XCTAssertEqual(a.lastPathComponent, "PHOTO.png")
         XCTAssertEqual(try Data(contentsOf: a), try Data(contentsOf: b))
         XCTAssertNotNil(UIImage(contentsOfFile: a.path))
     }

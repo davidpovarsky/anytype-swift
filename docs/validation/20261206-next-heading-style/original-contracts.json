@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-original-consumer-contract-v1",
+  "originals": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorCapturedTextInput.swift",
+      "blob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "blob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift",
+      "blob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "blob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "blob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteSourceFence.swift",
+      "blob": "9e5678311cc24bfeb57c915f921e00e1adeb9450",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only contract"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+      "blob": "12e488700fdeafb8d6ab85199300496af2adb36f",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only capture/dispatch/accept contract"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift",
+      "blob": "63fd82938016d2389d2ee2036903133b9df49d72",
+      "ref": "a3d233191ebb197c3730659436c526b21c35630c",
+      "role": "original read-only capture/dispatch/accept contract"
+    }
+  ],
+  "test_target": {
+    "projectBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "target": "03C5C53F22DFD90C00DD91DE",
+    "group": "3D0DC0E12DFC9BC000E555FD",
+    "groupPath": "AnytypeTests",
+    "gitPath": "AnyTypeTests/Pinkha/PinkhaNativeHeadingStyleTests.swift",
+    "discovery": "Original fileSystemSynchronizedGroups; no target membership exception for PinkhaNativeHeadingStyleTests.swift; Mac filesystem case insensitive. Source membership only; full App NOT_RUN.",
+    "exception": "3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};\n"
+  },
+  "flow": [
+    "Sidebar retains actual native heading snapshot and original menu Context",
+    "Action validates retained account/window/document/owner Context, native permissions and exact current hierarchy/text/marks/style",
+    "Original synchronous captureRichCommand(.style) before Task",
+    "Original trackRichCommandTask; original submission owns retained input, owner.performMutation, dispatchRich/acceptRich, refusal and reconciliation",
+    "Visible level only from original sync publication; no optimistic heading mutation, new write queue, substitute ACK or Undo"
+  ],
+  "refusals": [
+    "Toggle headings and nonheading blocks",
+    "Unsupported/noncaptured original route",
+    "Changed path, raw text, marks, child order, scope or owner",
+    "Pending original draft/read, protected native row, current permissions or original capture refusal"
+  ],
+  "acceptance": "Core10 and original App6 fixtures are SOURCE ONLY at this commit; no App typecheck/mount/route/Undo/device acceptance."
+}
