@@ -144,7 +144,7 @@ final class PinkhaPDFLargeTableRowTests: XCTestCase {
         let noteAnchor = try anchor("33000000-0000-0000-0000-000000000001")
         let source = try PinkhaSemanticText(text: "ControlLeft e\u{301}").capturing(noteAnchor,
             range: NSRange(location: 0, length: "ControlLeft".utf16.count)).after
-        let table = PinkhaAuthoringTable(columnIDs: ["left", "right", "missing"], rows: [
+        let table = PinkhaAuthoringTable(columnIDs: ["control-column-left", "control-column-right", "control-column-missing"], rows: [
             .init(id: "control-header", isHeader: true, cellBlockIDs: ["left", "right", nil]),
             .init(id: "control-bottom", isHeader: false, cellBlockIDs: [nil, "bottom", nil])
         ])
