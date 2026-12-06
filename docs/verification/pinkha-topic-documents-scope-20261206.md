@@ -60,3 +60,9 @@ At this source publication, these methods are NOT_RUN. Original App grammar, App
 |09 comparison|Original panes/edition/Find/differences/passage insertion/alignment|Mounted source reading/insertion and full App/device acceptance|
 
 This continuation does not close the parent IDEA06 or broader project. The worker continues fresh requirement and ownership scans after the actual component handoff.
+
+## Pre-native source composition
+
+The feature was first published as c1bf0d81f089dcdb97164e4c0605e3ff55f4ae4b. Current qualified root70368ca1a879b1e5411b7c7d32de6378c422f741 was then normally merged; all five feature/test files remain byte-exact. The original comparison snapshot16 integration and current PDF logical-range fixture are preserved. No earlier native qualification is attributed to this new union.
+
+The first publication attempt failed while encoding a non-BMP test-fixture glyph, before staging/commit/native; it left only the newly owned test file empty. The exact empty-file state was checked, JSON escapes were preserved through the decoder, and the unchanged intended test text was written successfully. The complete transport failure remains in the private evidence alongside the earlier pre-write stdin encoding failure. Neither failure was a Swift compilation or test run.
