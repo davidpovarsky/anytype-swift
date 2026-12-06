@@ -17,6 +17,7 @@ ap.add_argument("--fixture-sha", required=True)
 ap.add_argument("--witness-sha")
 ap.add_argument("--structure-sha")
 ap.add_argument("--precision-sha")
+ap.add_argument("--leading-sha")
 ap.add_argument("--timeout", type=int, default=480)
 args = ap.parse_args()
 if args.jobs < 1 or args.timeout < 1:
@@ -59,6 +60,9 @@ if args.structure_sha:
 if args.precision_sha:
     fixtures.append(repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlinePrecisionProbeTests.swift")
     expected.append(args.precision_sha)
+if args.leading_sha:
+    fixtures.append(repo / "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineLeadingLineTests.swift")
+    expected.append(args.leading_sha)
 for source, digest in zip(fixtures, expected):
     if sha(source) != digest:
         raise SystemExit("Frozen product fixture bytes changed: " + str(source))
