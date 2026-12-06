@@ -90,10 +90,12 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
     // This phase does not acquire or bypass document-provider authorization.
     func installAuthorizedConfiguration(from filePath: URL, setupAsCurrent: Bool) throws {
         if let storageFailure { throw storageFailure }
-        try? FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+        // Read the complete authorized source before touching the installed file.
+        // This also permits reimporting the currently installed configuration.
+        let data = try Data(contentsOf: filePath)
+        try FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
         let destination = storagePath.appendingPathComponent(filePath.lastPathComponent)
-        try? FileManager.default.removeItem(at: destination)
-        try FileManager.default.copyItem(at: filePath, to: destination)
+        try data.write(to: destination, options: .atomic)
         if setupAsCurrent {
             setupCurrentConfiguration(config: .file(filePath.lastPathComponent))
         }
@@ -105,10 +107,9 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
             if let storageFailure { throw storageFailure }
             guard let yamlString = fileBase64Content.decodedBase64(), let data = yamlString.data(using: .utf8) else { throw ServerError.badEncoding }
             
-            try? FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
+            try FileManager.default.createDirectory(at: storagePath, withIntermediateDirectories: false)
             let destination = storagePath.appendingPathComponent(Constants.deeplinkProvidedConfigName)
-            try? FileManager.default.removeItem(at: destination)
-            try data.write(to: destination)
+            try data.write(to: destination, options: .atomic)
             
             if setupAsCurrent {
                 setupCurrentConfiguration(config: .file(Constants.deeplinkProvidedConfigName))
@@ -163,8 +164,10 @@ final class ServerConfigurationStorage: ServerConfigurationStorageProtocol, Send
     
     static func validateServerFile(in storagePath: URL,
                                    selection: UserDefaultStorage<NetworkServerConfig>) throws {
-        let items = (try? FileManager.default.contentsOfDirectory(at: storagePath,
-                                                                 includingPropertiesForKeys: nil)) ?? []
+        // A real I/O error is not evidence that the selected file is absent.
+        // The initializer preserves the preference and reports storage failure.
+        let items = try FileManager.default.contentsOfDirectory(at: storagePath,
+                                                               includingPropertiesForKeys: nil)
         let configs: [NetworkServerConfig] = [.anytype, .localOnly]
             + items.map { .file($0.lastPathComponent) }
         if !configs.contains(selection.value) {
