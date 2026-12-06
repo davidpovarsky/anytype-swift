@@ -29,6 +29,7 @@ enum PinkhaNativeSourceLocations {
         let fields: FieldsWitness
     }
 
+    @MainActor
     final class Loaded {
         let projection: PinkhaDocumentSourceLocations.Projection
         private let read: Read
@@ -71,6 +72,7 @@ enum PinkhaNativeSourceLocations {
 
     /// Captured only by an explicit row action. The Host retains this one-use
     /// request until its actual overlay dismissal, or uses an uncovered sidebar.
+    @MainActor
     final class Request {
         private let selection: PinkhaDocumentSourceLocations.Selection
         private let original: Read
@@ -184,6 +186,7 @@ enum PinkhaNativeSourceLocations {
     /// association metadata. Retain opaque original field bytes separately.
     /// A real publication revalidates them once; layout wakes do not re-encode
     /// a large canonical payload. No field name/schema is copied or written.
+    @MainActor
     fileprivate final class FieldsWitness {
         private struct Field: Equatable {
             let key: Data

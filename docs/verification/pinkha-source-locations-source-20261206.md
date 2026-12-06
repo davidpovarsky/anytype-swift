@@ -33,3 +33,7 @@ No earlier component result is reused as acceptance for this feature. Future nat
 ## Actual source preparation
 
 The isolated worktree was created at the exact e131817 base after live ownership/source-only capacity checks. The first UTF-8 transport attempt stopped in Python source decoding before any file write; its raw error is retained. An ASCII transport successor wrote only the allocated paths. At2026-12-06T10:03:56.045428Z all six `xcrun swiftc -frontend -parse` operations exited0. These are syntax parses only. No App typecheck or native test execution is claimed. See the accompanying grammar receipt for exact source hashes.
+
+## Explicit actor boundary correction
+
+A standalone Swift6 language check on the actual Mac compiler confirmed that a nested class does not inherit an enclosing @MainActor enum. Its original diagnostic is retained in the actor-boundary receipt; it is not an App typecheck or a product/SDK test. The three new classes which access original UIKit/session state (Loaded, Request, FieldsWitness) now declare @MainActor explicitly. The lock-protected publication Counter remains nonisolated and Sendable. Core and all ten fixture bodies are unchanged. The corrected App helper is grammar-parsed only; genuine original full-App typecheck/runtime remains NOT_RUN.
