@@ -130,6 +130,96 @@ final class QuickCaptureDraftStorageTests: XCTestCase {
         XCTAssertNil(first.lastCaptureSpaceId())
         XCTAssertNil(second.lastCaptureSpaceId())
     }
+
+    func testAcknowledgementClearsOnlyTheExactCurrentPointer() throws {
+        let fixture = DraftPointerPreferences()
+        defer { fixture.removeOwnedKeys() }
+        let storage = fixture.makeStorage()
+        storage.setDraftObjectId("current-native-id", spaceId: "space")
+
+        storage.clearDraftObjectId("current-native-id", spaceId: "space")
+
+        XCTAssertNil(storage.draftObjectId(spaceId: "space"))
+        XCTAssertEqual(try fixture.persistedDrafts(), [:])
+    }
+
+    func testLateOldAcknowledgementPreservesReplacementAcrossInstances() throws {
+        let fixture = DraftPointerPreferences()
+        defer { fixture.removeOwnedKeys() }
+        let oldOperation = fixture.makeStorage()
+        let newOperation = fixture.makeStorage()
+        oldOperation.setDraftObjectId("old-id", spaceId: "space")
+        newOperation.setDraftObjectId("replacement-id", spaceId: "space")
+
+        oldOperation.clearDraftObjectId("old-id", spaceId: "space")
+
+        XCTAssertEqual(oldOperation.draftObjectId(spaceId: "space"), "replacement-id")
+        XCTAssertEqual(newOperation.draftObjectId(spaceId: "space"), "replacement-id")
+        XCTAssertEqual(try fixture.persistedDrafts(), ["space": "replacement-id"])
+    }
+
+    func testAcknowledgementRequiresExactNativeIDBytes() throws {
+        let fixture = DraftPointerPreferences()
+        defer { fixture.removeOwnedKeys() }
+        let storage = fixture.makeStorage()
+        let stored = "native-%2F-cafe\u{0301}"
+        let differentBytes = "native-%2F-café"
+        XCTAssertNotEqual(Array(stored.utf8), Array(differentBytes.utf8))
+        storage.setDraftObjectId(stored, spaceId: "space")
+
+        storage.clearDraftObjectId(differentBytes, spaceId: "space")
+        storage.clearDraftObjectId("native-/-cafe\u{0301}", spaceId: "space")
+
+        let retained = try XCTUnwrap(storage.draftObjectId(spaceId: "space"))
+        XCTAssertEqual(Array(retained.utf8), Array(stored.utf8))
+        XCTAssertEqual(Array(try XCTUnwrap(fixture.persistedDrafts()["space"]).utf8), Array(stored.utf8))
+        storage.clearDraftObjectId(stored, spaceId: "space")
+        XCTAssertNil(storage.draftObjectId(spaceId: "space"))
+    }
+
+    func testConcurrentOldAcknowledgementsNeverRemoveNewPointers() throws {
+        let fixture = DraftPointerPreferences()
+        defer { fixture.removeOwnedKeys() }
+        let acknowledgements = fixture.makeStorage()
+        let replacements = fixture.makeStorage()
+        for index in 0..<128 {
+            acknowledgements.setDraftObjectId("old-\(index)", spaceId: "space-\(index)")
+        }
+        acknowledgements.setDraftObjectId("unrelated", spaceId: "unrelated-space")
+
+        DispatchQueue.concurrentPerform(iterations: 8) { worker in
+            for offset in 0..<32 {
+                let action = worker + offset * 8
+                let index = action / 2
+                if action.isMultiple(of: 2) {
+                    acknowledgements.clearDraftObjectId("old-\(index)", spaceId: "space-\(index)")
+                } else {
+                    replacements.setDraftObjectId("new-\(index)", spaceId: "space-\(index)")
+                }
+            }
+        }
+
+        var expected = Dictionary(uniqueKeysWithValues: (0..<128).map { ("space-\($0)", "new-\($0)") })
+        expected["unrelated-space"] = "unrelated"
+        XCTAssertEqual(try fixture.persistedDrafts(), expected)
+        XCTAssertEqual(Set(acknowledgements.draftObjectIds()), Set(expected.values))
+        XCTAssertEqual(Set(replacements.draftObjectIds()), Set(expected.values))
+    }
+
+    func testAcknowledgementIsScopedToItsOriginalSpace() throws {
+        let fixture = DraftPointerPreferences()
+        defer { fixture.removeOwnedKeys() }
+        let storage = fixture.makeStorage()
+        storage.setDraftObjectId("shared-object-spelling", spaceId: "space-a")
+        storage.setDraftObjectId("shared-object-spelling", spaceId: "space-b")
+
+        storage.clearDraftObjectId("shared-object-spelling", spaceId: "space-a")
+        storage.clearDraftObjectId("shared-object-spelling", spaceId: "missing-space")
+
+        XCTAssertNil(storage.draftObjectId(spaceId: "space-a"))
+        XCTAssertEqual(storage.draftObjectId(spaceId: "space-b"), "shared-object-spelling")
+        XCTAssertEqual(try fixture.persistedDrafts(), ["space-b": "shared-object-spelling"])
+    }
 }
 
 private struct DraftPointerPreferences: Sendable {

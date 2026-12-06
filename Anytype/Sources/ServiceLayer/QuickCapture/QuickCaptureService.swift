@@ -295,8 +295,7 @@ final class QuickCaptureService: QuickCaptureServiceProtocol, Sendable {
                 drafts: discovery.drafts.filter { $0.id != objectId }, isComplete: discovery.isComplete
             )
         }
-        guard draftStorage.draftObjectId(spaceId: spaceId) == objectId else { return }
-        draftStorage.setDraftObjectId(nil, spaceId: spaceId)
+        draftStorage.clearDraftObjectId(objectId, spaceId: spaceId)
     }
 
     private func markDraftTypeAsUsed(objectId: String, spaceId: String) async {

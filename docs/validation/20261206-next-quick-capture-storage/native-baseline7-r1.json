@@ -1,0 +1,122 @@
+{
+  "source_head": "5db8343fe6497055c3a5876e69d5fcfda5622920",
+  "cwd": "/Users/m1/builds/pinkha-next-255b921a/quick-capture-storage/Tools/OriginalQuickCaptureStorageValidation",
+  "started": "2026-12-06T01:12:46.976033+00:00",
+  "destination_observed": "\t\t{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:00006020-001C403E2233C01E, name:My Mac }",
+  "destination_command": [
+    "xcodebuild",
+    "-showdestinations",
+    "-scheme",
+    "OriginalQuickCaptureStorageValidation-Package",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/4ee751f99d99d279d094e0a8",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/5c6a74b407fb0599192dc16c",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "dependencies_before": {
+    "pulse": {
+      "head": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "tracked_dirty": ""
+    },
+    "swift-log": {
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "tracked_dirty": ""
+    },
+    "swift-protobuf": {
+      "head": "c6fe6442e6a64250495669325044052e113e990c",
+      "tracked_dirty": ""
+    }
+  },
+  "scope": "Named exact-source original storage component with full original AnytypeCore. Seven native storage/defaults tests; App/service/SDK/device integration NOT_RUN. Constructor key-injection adaptation only, original storage operation bodies unchanged.",
+  "pid": 43630,
+  "exit": 65,
+  "timed_out": false,
+  "finished": "2026-12-06T01:13:49.761341+00:00",
+  "input_count": 67,
+  "inputs_unchanged": true,
+  "dependencies_unchanged": true,
+  "log_sha256": "a7204af00a8b6995f6a891926a75590ad8b425260fd95cdc62770a99547fcda3",
+  "summary_command_exit": 0,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "00006020-001C403E2233C01E",
+          "deviceName": "My Mac",
+          "modelName": "Mac mini",
+          "osBuildNumber": "26A428",
+          "osVersion": "27.0",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 5,
+        "passedTests": 2,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "OriginalQuickCaptureStorageValidation-Package \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 5,
+    "finishTime": 1796519628.376,
+    "passedTests": 2,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796519568.073,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "XCTAssertEqual failed: (\"[\"draft-170-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-216-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-215-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-169-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-177-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-206-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-186-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-1-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-197-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-187-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-212-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-3-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-209-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-201-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-208-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-185-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-190-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-167-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-204-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-210-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-181-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-213-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-175-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-173-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-211-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-166-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-168-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-172-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-205-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-178-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-164-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-199-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-176-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-182-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-195-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-202-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-2-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-0-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-174-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-161-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-4-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-162-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-188-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-198-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-189-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-165-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-196-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-207-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-183-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-180-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-203-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-214-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-160-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-163-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-179-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-191-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-200-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-192-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-184-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-5-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-171-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-194-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-193-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\"]\") is not equal to (\"[\"draft-174-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-216-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-14-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-45-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-1-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-247-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-84-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-56-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-128-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-133-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-235-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-49-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-39-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-168-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-32-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-166-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-30-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-61-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-231-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-229-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-189-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-74-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-219-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-184-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-114-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-73-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-177-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-35-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-199-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-131-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-119-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-10-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-244-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-62-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-220-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-18-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-97-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-206-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-210-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-58-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-121-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-75-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-21-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-64-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-81-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-197-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-225-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-200-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-78-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-196-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-207-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-36-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-7-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-52-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-67-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-105-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-221-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-194-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-90-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-233-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-63-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-101-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-144-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-204-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-103-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-211-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-82-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-102-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-236-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-191-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-19-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-24-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-69-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-139-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-147-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-213-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-5-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-180-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-37-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-65-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-79-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-195-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-124-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-87-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-96-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-38-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-12-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-86-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-145-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-83-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-239-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-29-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-234-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-171-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-108-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-16-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-185-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-104-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-4-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-60-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-55-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-190-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-178-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-43-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-243-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-242-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-72-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-186-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-27-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-251-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-182-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-59-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-159-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-232-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-175-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-140-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-154-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-248-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-71-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-47-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-149-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-80-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-148-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-9-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-132-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-91-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-15-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-163-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-53-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-183-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-150-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-77-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-173-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-146-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-143-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-198-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-135-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-2-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-129-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-46-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-224-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-125-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-164-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-13-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-169-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-130-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-228-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-85-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-99-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-50-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-205-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-33-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-157-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-95-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-11-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-123-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-250-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-112-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-115-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-153-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-70-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-54-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-215-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-209-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-116-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-170-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-241-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-255-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-117-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-172-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-237-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-28-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-76-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-122-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-41-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-68-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-88-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-0-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-238-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-240-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-152-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-44-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-106-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-26-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-193-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-48-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-203-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-89-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-17-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-155-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-192-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-118-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-201-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-42-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-57-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-3-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-212-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-109-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-226-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-100-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-107-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-181-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-127-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-138-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-142-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-246-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-113-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-208-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-160-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-111-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-214-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-66-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-93-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-22-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-137-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-20-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-98-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-92-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-162-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-110-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-40-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-156-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-254-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-253-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-120-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-223-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-31-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-252-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-202-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-188-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-158-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-230-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-217-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-179-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-187-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-136-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-134-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-165-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-218-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-6-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-176-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-34-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-161-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-245-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-25-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-23-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-8-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-51-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-151-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-141-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-249-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-227-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-222-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-126-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-167-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\", \"draft-94-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\"]\")",
+        "targetName": "OriginalQuickCaptureStorageValidationTests",
+        "testIdentifier": 1,
+        "testIdentifierString": "QuickCaptureDraftStorageTests/testConcurrentSpacesKeepEveryDraftPointer()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalQuickCaptureStorageValidation/OriginalQuickCaptureStorageValidationTests/QuickCaptureDraftStorageTests/testConcurrentSpacesKeepEveryDraftPointer",
+        "testName": "testConcurrentSpacesKeepEveryDraftPointer()"
+      },
+      {
+        "failureText": "XCTAssertNil failed: \"retired-draft\"",
+        "targetName": "OriginalQuickCaptureStorageValidationTests",
+        "testIdentifier": 2,
+        "testIdentifierString": "QuickCaptureDraftStorageTests/testDefaultsResetDoesNotResurrectEarlierSessionPointers()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalQuickCaptureStorageValidation/OriginalQuickCaptureStorageValidationTests/QuickCaptureDraftStorageTests/testDefaultsResetDoesNotResurrectEarlierSessionPointers",
+        "testName": "testDefaultsResetDoesNotResurrectEarlierSessionPointers()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"old-native-id\")\")",
+        "targetName": "OriginalQuickCaptureStorageValidationTests",
+        "testIdentifier": 3,
+        "testIdentifierString": "QuickCaptureDraftStorageTests/testIndependentInstanceReadsCurrentReplacement()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalQuickCaptureStorageValidation/OriginalQuickCaptureStorageValidationTests/QuickCaptureDraftStorageTests/testIndependentInstanceReadsCurrentReplacement",
+        "testName": "testIndependentInstanceReadsCurrentReplacement()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"[\"draft-a\"]\") is not equal to (\"[\"draft-b\", \"draft-a\"]\")",
+        "targetName": "OriginalQuickCaptureStorageValidationTests",
+        "testIdentifier": 4,
+        "testIdentifierString": "QuickCaptureDraftStorageTests/testIndependentInstancesPreserveEachOthersSpaceUpdates()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalQuickCaptureStorageValidation/OriginalQuickCaptureStorageValidationTests/QuickCaptureDraftStorageTests/testIndependentInstancesPreserveEachOthersSpaceUpdates",
+        "testName": "testIndependentInstancesPreserveEachOthersSpaceUpdates()"
+      },
+      {
+        "failureText": "XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"space-%2F-\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd\")\")",
+        "targetName": "OriginalQuickCaptureStorageValidationTests",
+        "testIdentifier": 6,
+        "testIdentifierString": "QuickCaptureDraftStorageTests/testLastCaptureSpaceReadsThePersistedIdentityAfterReset()",
+        "testIdentifierURL": "test://com.apple.xcode/OriginalQuickCaptureStorageValidation/OriginalQuickCaptureStorageValidationTests/QuickCaptureDraftStorageTests/testLastCaptureSpaceReadsThePersistedIdentityAfterReset",
+        "testName": "testLastCaptureSpaceReadsThePersistedIdentityAfterReset()"
+      }
+    ],
+    "title": "Test - OriginalQuickCaptureStorageValidation-Package",
+    "topInsights": [],
+    "totalTestCount": 7
+  }
+}

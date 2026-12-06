@@ -247,6 +247,12 @@ private final class CaptureDraftStorageStub: QuickCaptureDraftStorageProtocol, S
     func draftObjectId(spaceId: String) -> String? { ids.value[spaceId] }
     func draftObjectIds() -> [String] { Array(ids.value.values) }
     func setDraftObjectId(_ objectId: String?, spaceId: String) { ids.access { $0[spaceId] = objectId } }
+    func clearDraftObjectId(_ objectId: String, spaceId: String) {
+        ids.access {
+            guard let currentId = $0[spaceId], currentId.utf8.elementsEqual(objectId.utf8) else { return }
+            $0[spaceId] = nil
+        }
+    }
     func lastCaptureSpaceId() -> String? { "space" }
     func setLastCaptureSpaceId(_ spaceId: String) { }
 }
