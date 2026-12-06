@@ -4,9 +4,19 @@ final class FileDownloader {
     let session = URLSession.shared
 
     func downloadData(url: URL) async throws -> Data {
-        let (data, _) = try await session.data(from: url)
+        let (data, response) = try await session.data(from: url)
+        try Self.validateResponse(response)
 
         return data
+    }
+
+    /// Preserve Foundation redirect and non-HTTP behavior, but never publish
+    /// an HTTP error page as the requested attachment.
+    static func validateResponse(_ response: URLResponse) throws {
+        if let response = response as? HTTPURLResponse,
+           !(200..<300).contains(response.statusCode) {
+            throw URLError(.badServerResponse)
+        }
     }
 
     /// Retain each download in its own system-created temporary directory.
