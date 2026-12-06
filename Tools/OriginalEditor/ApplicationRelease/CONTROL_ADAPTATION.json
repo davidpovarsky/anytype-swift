@@ -260,6 +260,24 @@
       "original_sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_native_device_export.py": {
+      "current_sha256": "64dd4425f1cd9664fc229fd938f47cdcd82eb6badff6de054b684d78e60445c6",
+      "edits": [
+        {
+          "after": "PROFILE = HERE / 'application-native-device-exports.json'",
+          "before": "PROFILE = HERE / 'HostedSDK/native-device-exports.json'",
+          "count": 1
+        },
+        {
+          "after": "    from hosted_native_simulator_signing import regular_file, read_profiles as original_profiles\n    from application_native_source_identity import source_identity as original_identity",
+          "before": "    from hosted_native_simulator_signing import (regular_file,\n        read_profiles as original_profiles, source_identity as original_identity)",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_native_device_export.py",
+      "original_sha256": "34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/application_native_simulator_signing.py": {
       "current_sha256": "9c942334b53ccbec3a3faea27f63a06d128f461a79b5205d033ad55db6ded2a5",
       "edits": [
@@ -330,6 +348,24 @@
       "original_path": "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py",
       "original_sha256": "a859a1297023d9e7d7dead3fd3a21f51f020644616c9410356a0777dcc02d3f7",
       "original_source": "45c2f50e10775ba89a76c0c04a4e9505f78509ce"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_python_device_export.py": {
+      "current_sha256": "6f15f64591629baf4a26cb392d7d57c47d650e4da6751e180295ddf9b6e37be3",
+      "edits": [
+        {
+          "after": "PROFILE = HERE / 'application-native-python-device-export.json'",
+          "before": "PROFILE = HERE / 'HostedSDK/native-python-device-export.json'",
+          "count": 1
+        },
+        {
+          "after": "def source_identity(root, contract):\n    from application_python_device_source import source_identity as original_application_device_identity\n    return original_application_device_identity(root, contract)",
+          "before": "def source_identity(root, contract):\n    from hosted_native_simulator_signing import (regular_file,\n        read_profiles as read_original, source_identity as original_identity)\n    root = Path(root).resolve(strict=True)\n    identity = original_identity(root, read_original())\n    catalog = json.loads(regular_file(root / 'Tools/Hanlin/assistant_native_artifacts.json', root))\n    selected = [row for row in catalog['artifacts'] if row['target'] == 'Python']\n    require(len(selected) == 1\n            and all(selected[0][key] == contract['artifact'][key] for key in ['bytes', 'checksum', 'url'])\n            and catalog['sourceCommit'] == contract['artifact']['catalog_source'],\n            'Original Python device archive differs from the genuine catalog')\n    device = [row for row in selected[0]['libraries'] if row['platform'] == 'ios' and row.get('variant') is None]\n    require(device == [{'architectures': ['arm64'], 'binary': 'ios-arm64/Python.framework/Python',\n                        'binarySHA256': contract['profile']['files']['Python']['sha256'],\n                        'identifier': 'ios-arm64', 'platform': 'ios', 'variant': None}],\n            'Original Python device member differs from the canonical source declaration')\n    prepared = root / 'Dependencies/Hanlin'\n    marker = json.loads(regular_file(prepared / '.pinkha-source.json', root))\n    prefix = contract['prepared_framework_path'] + '/'\n    marked = {name[len(prefix):]: value for name, value in marker['files'].items() if name.startswith(prefix)}\n    expected = {name: row['sha256'] for name, row in contract['profile']['files'].items()}\n    require(marked == expected and len(marked) == 287,\n            'Genuine prepared Python source membership or bytes differ')\n    metadata, files, selected = observe_original(prepared / contract['prepared_framework_path'],\n                                                 contract['profile'])\n    return {**identity, 'prepared_framework_path': contract['prepared_framework_path'],\n            'matched_prepared_source_files': len(files),\n            'actual_prepared_directory_modes': {name: row['mode'] for name, row in metadata.items()\n                                                if row['kind'] == 'directory'},\n            'upstream_zip_directory_modes_presumed': False,\n            'selected_original_signature': selected['proof']['original_selected_signature'],\n            'device_archive': contract['artifact'], 'sdk_accepted': False}\n",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_python_device_export.py",
+      "original_sha256": "2ee65d10bde6a9e30c2dcc60a99605ac4360d583a9e82b9d0f2f3f5429c2b630",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
       "current_sha256": "e94586c70182fcedc4ed799e878ba0b8eaecc06078ba69c474eb53a696f78df4",
@@ -642,7 +678,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "9dfc38a71ccdf5c9ffbef4f07d403669741d051e3a53c70d854c4fcecbb6c648",
+      "current_sha256": "35d9a01ddee15d9e625b5d143d0fd1452df6994d3579a539c5d145a9661c7b03",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -737,6 +773,16 @@
         {
           "after": "            elif platform_name == 'iphonesimulator' and name in ADDITIONAL_NATIVE_NAMES:\n                seals.append(prepare_additional_native_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:",
           "before": "            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:",
+          "count": 1
+        },
+        {
+          "after": "from application_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export",
+          "before": "from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export",
+          "count": 1
+        },
+        {
+          "after": "from application_python_device_export import prepare_python_device_export",
+          "before": "from hosted_python_device_export import prepare_python_device_export",
           "count": 1
         }
       ],

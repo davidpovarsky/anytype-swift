@@ -84,8 +84,8 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
         prepare_native_simulator_export, preserve_original_simulator_seal)
     from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,
         prepare_native_simulator_export as prepare_additional_native_export)
-    from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export
-    from hosted_python_device_export import prepare_python_device_export
+    from application_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export
+    from application_python_device_export import prepare_python_device_export
     exported = work / 'distribution'
     products = work / 'producer-derived' / ('Build/Products/' + CONFIGURATION + '-' + platform_name)
     dynamic, seals = [], []
