@@ -179,6 +179,7 @@ public enum PinkhaPDFExport {
         let image: CGImage
         let box: CGRect
         let fileName: String
+        let orientation: PinkhaAuthoringImage.Orientation
     }
 
     private enum DrawingItem {
@@ -193,6 +194,8 @@ public enum PinkhaPDFExport {
     private final class ImageLayout {
         let image: CGImage
         let fileName: String
+        let orientation: PinkhaAuthoringImage.Orientation
+        let displaySize: CGSize
         let alignment: PinkhaAuthoringAlignment
         let rtl: Bool
         let maximumHeight: CGFloat
@@ -207,14 +210,16 @@ public enum PinkhaPDFExport {
                 throw PinkhaDocumentExportError.exportFailed
             }
             self.image = image; self.fileName = payload.fileName
+            self.orientation = payload.orientation
+            self.displaySize = CGSize(width: payload.displayPixelWidth, height: payload.displayPixelHeight)
             self.alignment = alignment; self.rtl = rtl
             self.maximumHeight = maximumHeight; self.spacing = spacing
         }
 
         func size(width: CGFloat) throws -> CGSize {
-            let scale = min(1, width / CGFloat(image.width), maximumHeight / CGFloat(image.height))
+            let scale = min(1, width / displaySize.width, maximumHeight / displaySize.height)
             guard scale.isFinite, scale > 0 else { throw PinkhaDocumentExportError.exportFailed }
-            return CGSize(width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
+            return CGSize(width: displaySize.width * scale, height: displaySize.height * scale)
         }
 
         func height(width: CGFloat) throws -> CGFloat { ceil(try size(width: width).height) + spacing }
@@ -230,7 +235,7 @@ public enum PinkhaPDFExport {
             }
             return ImageDrawing(image: image,
                 box: CGRect(x: x, y: pageHeight - box.minY - size.height, width: size.width, height: size.height),
-                fileName: fileName)
+                fileName: fileName, orientation: orientation)
         }
     }
 
@@ -1273,7 +1278,39 @@ public enum PinkhaPDFExport {
 
         private static func paintImage(_ image: ImageDrawing, in context: CGContext) {
             context.saveGState()
-            context.draw(image.image, in: image.box)
+            if image.orientation == .up {
+                // Keep the previously qualified upright painting byte-for-byte.
+                context.draw(image.image, in: image.box)
+            } else {
+                // The original CGImage still contains the provider's encoded
+                // pixels. Transform only the drawing coordinate system; no
+                // normalized/reencoded image or replacement renderer is created.
+                let size = image.orientation.swapsDimensions
+                    ? CGSize(width: image.box.height, height: image.box.width)
+                    : image.box.size
+                let w = size.width, h = size.height
+                let transform: CGAffineTransform
+                switch image.orientation {
+                case .up: transform = .identity
+                case .upMirrored:
+                    transform = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: w, ty: 0)
+                case .down:
+                    transform = CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: w, ty: h)
+                case .downMirrored:
+                    transform = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: h)
+                case .leftMirrored:
+                    transform = CGAffineTransform(a: 0, b: -1, c: -1, d: 0, tx: h, ty: w)
+                case .right:
+                    transform = CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: w)
+                case .rightMirrored:
+                    transform = CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0)
+                case .left:
+                    transform = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: h, ty: 0)
+                }
+                context.translateBy(x: image.box.minX, y: image.box.minY)
+                context.concatenate(transform)
+                context.draw(image.image, in: CGRect(origin: .zero, size: size))
+            }
             context.restoreGState()
         }
 

@@ -1,0 +1,1166 @@
+{
+  "source": "2a84ac1e54772657427c0355b1d91131df2f3f4b",
+  "phase": "candidate-r3",
+  "nativeUTC": "2026-12-06T05:59:54Z",
+  "outcome": "4_PASS_1_FAIL_304_ASSERTIONS_RETAINED",
+  "logSHA": "80307f5d061b6510475f35c5db18e26f6c8cfe7f2a172f5e259b8621b8ce544b",
+  "finding": {
+    "methodLines": [
+      "Test Case '-[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testEveryNativeOrientationRetainsProviderBytesAndDisplayDimensions]' passed (0.014 seconds).",
+      "Test Case '-[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalDOCXKeepsNativeMediaAndOrientedDrawingGeometry]' passed (0.068 seconds).",
+      "Test Case '-[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster]' failed (3.476 seconds).",
+      "Test Case '-[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testQuarterTurnImagesKeepNativeTableFootnotesAndWholePagination]' passed (0.607 seconds).",
+      "Test Case '-[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testUprightAndTextOnlyControlsKeepCompleteOriginalOutput]' passed (0.051 seconds)."
+    ],
+    "errorCounts": {
+      "all": 304,
+      "png": 192,
+      "jpeg": 112
+    },
+    "firstErrors": [
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"9\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"24\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"14\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"16\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"14\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"15\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"7\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"27\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"6\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"7\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"12\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation",
+      "/Users/m1/builds/pinkha-next-image-orientation-255b921a/native-image-orientation-candidate-r3/component/Tests/PinkhaImageOrientationExportTests.swift:86: error: -[PinkhaOriginalImageOrientationAcceptanceTests.PinkhaImageOrientationExportTests testOriginalPDFPaintsEveryRotationAndMirrorWithItsEncodedRaster] : XCTAssertLessThanOrEqual failed: (\"5\") is greater than (\"3\") - Original public.png/1/legacy=false corner orientation"
+    ],
+    "PNGColorChunks": [
+      {
+        "kind": "sRGB",
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "hex": "00"
+      }
+    ],
+    "PDFColorSpaceTokens": [
+      " [ /PDF /Text /ImageB /ImageC /ImageI ] /ColorSpace << /Cs1 5 0 R",
+      " /Width 96 /Height 48 /Interpolate true /ColorSpace"
+    ],
+    "originalCornerRGBs": [
+      [
+        224,
+        32,
+        48
+      ],
+      [
+        16,
+        144,
+        48
+      ],
+      [
+        24,
+        64,
+        224
+      ],
+      [
+        224,
+        176,
+        24
+      ]
+    ],
+    "comparisons": [
+      {
+        "type": "public.png",
+        "orientation": 1,
+        "legacy": false,
+        "corners": [
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            231,
+            188,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 1,
+        "legacy": true,
+        "corners": [
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            231,
+            188,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 2,
+        "legacy": false,
+        "corners": [
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            31,
+            91,
+            230
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 2,
+        "legacy": true,
+        "corners": [
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            31,
+            91,
+            230
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 3,
+        "legacy": false,
+        "corners": [
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            233,
+            56,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 3,
+        "legacy": true,
+        "corners": [
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            233,
+            56,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 4,
+        "legacy": false,
+        "corners": [
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            0,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 4,
+        "legacy": true,
+        "corners": [
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            0,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 5,
+        "legacy": false,
+        "corners": [
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            233,
+            56,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 5,
+        "legacy": true,
+        "corners": [
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            233,
+            56,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 6,
+        "legacy": false,
+        "corners": [
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            31,
+            91,
+            230
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 6,
+        "legacy": true,
+        "corners": [
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            31,
+            91,
+            230
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 7,
+        "legacy": false,
+        "corners": [
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            231,
+            188,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 7,
+        "legacy": true,
+        "corners": [
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            0,
+            158,
+            63
+          ],
+          [
+            231,
+            188,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 8,
+        "legacy": false,
+        "corners": [
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            0,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.png",
+        "orientation": 8,
+        "legacy": true,
+        "corners": [
+          [
+            31,
+            91,
+            230
+          ],
+          [
+            233,
+            56,
+            62
+          ],
+          [
+            231,
+            188,
+            29
+          ],
+          [
+            0,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 1,
+        "legacy": false,
+        "corners": [
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            231,
+            189,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 1,
+        "legacy": true,
+        "corners": [
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            231,
+            189,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 2,
+        "legacy": false,
+        "corners": [
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            32,
+            91,
+            231
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 2,
+        "legacy": true,
+        "corners": [
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            32,
+            91,
+            231
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 3,
+        "legacy": false,
+        "corners": [
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            233,
+            57,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 3,
+        "legacy": true,
+        "corners": [
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            233,
+            57,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 4,
+        "legacy": false,
+        "corners": [
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            1,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 4,
+        "legacy": true,
+        "corners": [
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            1,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          421,
+          710,
+          97,
+          49
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 5,
+        "legacy": false,
+        "corners": [
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            233,
+            57,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 5,
+        "legacy": true,
+        "corners": [
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            233,
+            57,
+            62
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 6,
+        "legacy": false,
+        "corners": [
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            32,
+            91,
+            231
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 6,
+        "legacy": true,
+        "corners": [
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            32,
+            91,
+            231
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 7,
+        "legacy": false,
+        "corners": [
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            231,
+            189,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 7,
+        "legacy": true,
+        "corners": [
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            1,
+            158,
+            63
+          ],
+          [
+            231,
+            189,
+            29
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 8,
+        "legacy": false,
+        "corners": [
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            1,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      },
+      {
+        "type": "public.jpeg",
+        "orientation": 8,
+        "legacy": true,
+        "corners": [
+          [
+            32,
+            91,
+            231
+          ],
+          [
+            233,
+            57,
+            62
+          ],
+          [
+            231,
+            189,
+            29
+          ],
+          [
+            1,
+            158,
+            63
+          ]
+        ],
+        "matchesSameNativeUprightExactly": true,
+        "bounds": [
+          469,
+          662,
+          49,
+          97
+        ]
+      }
+    ],
+    "all32MatchUprightNativeExactly": true
+  },
+  "primary": [
+    "https://developer.apple.com/documentation/coregraphics/cgcolor",
+    "https://developer.apple.com/documentation/coregraphics/cgcolorspace/srgb"
+  ],
+  "correction": "Only exact-RGB corner fixture requests CGColor(srgbRed:...). Original default/control fixture, expected components, independent corner mapping, PNG3/JPEG12 bounds and production source unchanged.",
+  "nextNative": "NOT_RUN; corrected corner method only32 cases, after root archive admission window."
+}

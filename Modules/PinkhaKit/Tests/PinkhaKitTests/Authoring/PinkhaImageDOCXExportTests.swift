@@ -20,12 +20,11 @@ final class PinkhaImageDOCXExportTests: XCTestCase {
         }
     }
 
-    func testIncompleteUnsupportedAndRotatedImagesFailWithoutTransformingBytes() throws {
+    func testIncompleteAndUnsupportedImagesFailWithoutTransformingBytes() throws {
         let png = try imageData()
         let jpeg = try imageData(format: "public.jpeg")
-        let rotated = try imageData(format: "public.jpeg", orientation: 6)
         let gif = try imageData(format: "com.compuserve.gif")
-        for (name, data) in [("empty", Data()), ("unrecognized", Data("not an image".utf8)), ("truncatedPNG", Data(png.dropLast(16))), ("truncatedJPEG", Data(jpeg.dropLast(2))), ("rotatedJPEG", rotated), ("GIF", gif)] {
+        for (name, data) in [("empty", Data()), ("unrecognized", Data("not an image".utf8)), ("truncatedPNG", Data(png.dropLast(16))), ("truncatedJPEG", Data(jpeg.dropLast(2))), ("GIF", gif)] {
             XCTAssertThrowsError(try PinkhaAuthoringImage(nativeObjectID: "file",
                 fileName: "source", data: data), name)
         }

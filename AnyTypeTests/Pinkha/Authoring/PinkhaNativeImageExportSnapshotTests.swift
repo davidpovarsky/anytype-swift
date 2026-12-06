@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import ImageIO
 import PinkhaKit
 import ProtobufMessages
 import Services
@@ -120,11 +121,9 @@ final class PinkhaNativeImageExportSnapshotTests: XCTestCase {
 
     func testUnsupportedUIImageIsRefusedBeforeProviderSerializesData() async throws {
         let ordinary = try provider()
-        let pixels = try XCTUnwrap(ordinary.image.cgImage)
-        let rotated = UIImage(cgImage: pixels, scale: 1, orientation: .right)
         let animated = try XCTUnwrap(UIImage.animatedImage(
             with: [ordinary.image, ordinary.image], duration: 1))
-        for image in [rotated, animated, UIImage()] {
+        for image in [animated, UIImage()] {
             var dataReads = 0
             await assertFailure {
                 try await PinkhaNativeImageExportCapture.capture(
@@ -135,6 +134,66 @@ final class PinkhaNativeImageExportSnapshotTests: XCTestCase {
                     })
             }
             XCTAssertEqual(dataReads, 0)
+        }
+    }
+
+    func testEveryNativeOrientationUsesMatchingUIKitNamesAndExactProviderBytes() async throws {
+        let names: [(Int, UIImage.Orientation, PinkhaAuthoringImage.Orientation)] = [
+            (1, .up, .up), (2, .upMirrored, .upMirrored),
+            (3, .down, .down), (4, .downMirrored, .downMirrored),
+            (5, .leftMirrored, .leftMirrored), (6, .right, .right),
+            (7, .rightMirrored, .rightMirrored), (8, .left, .left)
+        ]
+        for format in ["public.png", "public.jpeg"] {
+            for (encoded, uiOrientation, coreOrientation) in names {
+                let supplied = try orientedProvider(format: format, orientation: encoded)
+                XCTAssertEqual(supplied.image.imageOrientation, uiOrientation)
+                let bytes = try XCTUnwrap(supplied.data())
+                let raw = fixture()
+                let before = try raw.map { try $0.serializedData() }
+                var providerReads = 0
+                var dataReads = 0
+                let result = try await PinkhaNativeImageExportCapture.capture(
+                    blocks: raw, rootID: "document", forNavigation: false, validate: {},
+                    read: { _ in
+                        providerReads += 1
+                        return .init(image: supplied.image, fileName: supplied.fileName,
+                            data: { dataReads += 1; return bytes })
+                    })
+                let captured = try XCTUnwrap(result["image-a"])
+                XCTAssertEqual(providerReads, 1)
+                XCTAssertEqual(dataReads, 1)
+                XCTAssertEqual(captured.image.orientation, coreOrientation)
+                XCTAssertEqual(captured.image.data, bytes)
+                XCTAssertEqual(captured.image.pixelWidth, 4)
+                XCTAssertEqual(captured.image.pixelHeight, 3)
+                XCTAssertEqual(captured.image.displayPixelWidth, encoded >= 5 ? 3 : 4)
+                XCTAssertEqual(captured.image.displayPixelHeight, encoded >= 5 ? 4 : 3)
+                XCTAssertEqual(Data(captured.image.nativeObjectID.utf8), Data("original-file".utf8))
+                XCTAssertEqual(Data(captured.image.fileName.utf8), Data(supplied.fileName.utf8))
+                XCTAssertEqual(try raw.map { try $0.serializedData() }, before)
+            }
+        }
+    }
+
+    func testDifferentUIKitAndEncodedOrientationsAreRefusedAfterOneDataRead() async throws {
+        for encoded in 1...8 {
+            let supplied = try orientedProvider(format: "public.jpeg", orientation: encoded)
+            let pixels = try XCTUnwrap(supplied.image.cgImage)
+            // Both are genuine supported orientations, but they describe
+            // different display semantics for these exact encoded bytes.
+            let mismatch: UIImage.Orientation = encoded == 1 ? .right : .up
+            let image = UIImage(cgImage: pixels, scale: 1, orientation: mismatch)
+            var dataReads = 0
+            await assertFailure {
+                try await PinkhaNativeImageExportCapture.capture(
+                    blocks: self.fixture(), rootID: "document", forNavigation: false, validate: {},
+                    read: { _ in
+                        .init(image: image, fileName: supplied.fileName,
+                            data: { dataReads += 1; return supplied.data() })
+                    })
+            }
+            XCTAssertEqual(dataReads, 1, "A recognized orientation requires exact encoded-data agreement.")
         }
     }
 
@@ -233,6 +292,22 @@ final class PinkhaNativeImageExportSnapshotTests: XCTestCase {
                     })
                 }
             }
+    }
+
+    private func orientedProvider(format: String, orientation: Int)
+        throws -> PinkhaNativeImageExportCapture.ProviderImage {
+        let ordinary = try provider()
+        let pixels = try XCTUnwrap(ordinary.image.cgImage)
+        let bytes = NSMutableData()
+        let destination = try XCTUnwrap(CGImageDestinationCreateWithData(
+            bytes, format as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, pixels,
+            [kCGImagePropertyOrientation as String: orientation] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(destination))
+        let data = bytes as Data
+        let image = try XCTUnwrap(UIImage(data: data))
+        return .init(image: image, fileName: "מָקוֹר e\u{0301}.\(format == "public.png" ? "png" : "jpg")",
+                     data: { data })
     }
 
     private func provider(width: Int = 4, height: Int = 3)
