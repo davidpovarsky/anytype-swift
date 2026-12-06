@@ -347,7 +347,7 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         let last = try XCTUnwrap(lines.first { ($0.record["range"] as? [Int]) == [12328, 103] })
         let next = try XCTUnwrap(lines.first { ($0.record["range"] as? [Int])?.first == original.length })
 
-        let tail = original.attributedSubstring(from: NSRange(location: 12328, length: 103))
+        let tail = original.attributedSubstring(from: NSRange(location: 10112, length: 2319))
         let controlText = NSMutableAttributedString(attributedString: tail)
         controlText.append(following)
         let control = try PinkhaPDFExport.nativeParagraphPages(controlText, width: 475,
@@ -355,11 +355,22 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         XCTAssertEqual(control.boundedParagraphs, 0)
         XCTAssertEqual(control.pages.count, 1)
         let controlLines = try bpLines(try XCTUnwrap(control.pages.first))
-        XCTAssertEqual(controlLines.count, 2)
-        let controlFirst = try XCTUnwrap(controlLines.first)
+        XCTAssertEqual(controlLines.count, 23)
+        XCTAssertEqual(lines.count, controlLines.count)
+        let controlLastOriginal = try XCTUnwrap(controlLines.dropLast().last)
         let controlNext = try XCTUnwrap(controlLines.last)
-        XCTAssertEqual(last.origin.y - next.origin.y, controlFirst.origin.y - controlNext.origin.y)
+        XCTAssertEqual(last.origin.y - next.origin.y, controlLastOriginal.origin.y - controlNext.origin.y)
         XCTAssertEqual(next.origin.x, controlNext.origin.x)
+        XCTAssertEqual(lines.map(\.origin), controlLines.map(\.origin))
+        var originalControlRecords: [[String: Any]] = []
+        for drawing in try XCTUnwrap(control.pages.first).frames {
+            let originalLines = CTFrameGetLines(drawing.frame) as! [CTLine]
+            for line in originalLines.prefix(drawing.lineCount) {
+                originalControlRecords.append(try bpOriginalOffsetRecord(line,
+                    offset: 10112 + drawing.sourceOffset))
+            }
+        }
+        XCTAssertEqual(try bpJSON(lines.map(\.record)), try bpJSON(originalControlRecords))
 
         let tailTypesetter = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(tail, nil))
         let nextTypesetter = try XCTUnwrap(CTTypesetterCreateWithAttributedStringAndOptions(following, nil))
@@ -367,9 +378,11 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
             CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: CGFloat.greatestFiniteMagnitude), nil)
         let nextSize = CTFramesetterSuggestFrameSizeWithConstraints(CTFramesetterCreateWithTypesetter(nextTypesetter),
             CFRange(location: 0, length: 0), nil, CGSize(width: 475, height: CGFloat.greatestFiniteMagnitude), nil)
-        // The independent whole oracle puts its first baseline at9 and last
-        // at1471.5 in continuous600-point page coordinates: advance1462.5.
-        let expectedOriginalHeight: CGFloat = ceil(CGFloat(1462.5) + tailSize.height + 5)
+        // Original oracle4934d5 puts the final page's first baseline at1209
+        // versus9 on page1: advance1200. The independent default complete-tail
+        // control R4 (e608ff33) preserves the same22-line rounding phase.
+        // A separately rounded one-line tail plus1462.5 was disproved in R4.
+        let expectedOriginalHeight: CGFloat = ceil(CGFloat(1200) + tailSize.height + 5)
         let expectedFollowingHeight: CGFloat = ceil(nextSize.height + 5)
         let expected = expectedOriginalHeight + expectedFollowingHeight
         XCTAssertEqual(trace.measuredHeight, expected)
@@ -377,7 +390,7 @@ final class PinkhaPDFBoundedParagraphTests: XCTestCase {
         let record: [String: Any] = [
             "actualHeight": Double(trace.measuredHeight), "expectedOriginalHeight": Double(expected),
             "actualParagraphGap": Double(last.origin.y - next.origin.y),
-            "originalShortParagraphGap": Double(controlFirst.origin.y - controlNext.origin.y),
+            "originalShortParagraphGap": Double(controlLastOriginal.origin.y - controlNext.origin.y),
             "pages": trace.pages.count, "sourceUTF16": combined.length
         ]
         try saveDiagnostic(try bpJSON(record), fileName: "bounded-original-end-spacing.json")
