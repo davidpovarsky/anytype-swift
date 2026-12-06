@@ -78,7 +78,7 @@ final class SpaceFileUploadServiceTests: XCTestCase {
             let state = try await fixture.run([missing], spaceID: "missing-space")
             let error = try XCTUnwrap(state.error as NSError?)
             XCTAssertEqual(error.domain, NSCocoaErrorDomain)
-            XCTAssertEqual(error.code, NSFileNoSuchFileError)
+            XCTAssertEqual(error.code, NSFileReadNoSuchFileError)
             XCTAssertEqual(fixture.actions.copyRequests.map(\.absoluteString), [missing.absoluteString])
             XCTAssertTrue(fixture.actions.uploads.isEmpty)
             XCTAssertFalse(FileManager.default.fileExists(atPath: missing.path))
