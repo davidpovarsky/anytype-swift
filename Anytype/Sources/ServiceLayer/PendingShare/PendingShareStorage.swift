@@ -11,6 +11,11 @@ final class PendingShareStorage: PendingShareStorageProtocol, @unchecked Sendabl
 
     private let lock = NSLock()
     private let key = "PendingShareStates"
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
 
     func pendingState(for spaceId: String) -> PendingShareState? {
         lock.lock()
@@ -41,12 +46,12 @@ final class PendingShareStorage: PendingShareStorageProtocol, @unchecked Sendabl
     // MARK: - Private
 
     private func loadAll() -> [PendingShareState] {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return [] }
+        guard let data = defaults.data(forKey: key) else { return [] }
         return (try? JSONDecoder().decode([PendingShareState].self, from: data)) ?? []
     }
 
     private func saveAll(_ states: [PendingShareState]) {
         let data = try? JSONEncoder().encode(states)
-        UserDefaults.standard.set(data, forKey: key)
+        defaults.set(data, forKey: key)
     }
 }

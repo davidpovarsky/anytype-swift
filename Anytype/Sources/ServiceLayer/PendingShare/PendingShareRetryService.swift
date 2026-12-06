@@ -10,12 +10,19 @@ protocol PendingShareServiceProtocol: AnyObject, Sendable {
 
 actor PendingShareService: PendingShareServiceProtocol {
 
-    @Injected(\.pendingShareStorage)
-    private var storage: any PendingShareStorageProtocol
-    @Injected(\.workspaceService)
-    private var workspaceService: any WorkspaceServiceProtocol
-    @Injected(\.participantSpacesStorage)
-    private var participantSpacesStorage: any ParticipantSpacesStorageProtocol
+    private let storage: any PendingShareStorageProtocol
+    private let workspaceService: any WorkspaceServiceProtocol
+    private let participantSpacesStorage: any ParticipantSpacesStorageProtocol
+
+    init(
+        storage: any PendingShareStorageProtocol,
+        workspaceService: any WorkspaceServiceProtocol,
+        participantSpacesStorage: any ParticipantSpacesStorageProtocol
+    ) {
+        self.storage = storage
+        self.workspaceService = workspaceService
+        self.participantSpacesStorage = participantSpacesStorage
+    }
 
     private var runningSpaceIds = Set<String>()
 
