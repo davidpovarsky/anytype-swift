@@ -93,6 +93,121 @@ final class FileDownloaderPreservationTests: XCTestCase {
         XCTAssertEqual(output.deliveredURLs.count, 1)
         XCTAssertEqual(output.closeRequests, 0)
     }
+    func testMissingAndEmptySuggestedNamesKeepBytesOutsideSharedTemporaryRoot() throws {
+        let files = try DownloadPreservationFiles()
+        defer { files.removeSyntheticFiles() }
+        let sharedRoot = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let witness = try files.source(bytes: Data("retained witness \(UUID())".utf8))
+        let witnessBytes = try Data(contentsOf: witness)
+
+        for name: String? in [nil, "", ".", ".."] {
+            let bytes = Data("missing-name payload \(UUID())".utf8)
+            let source = try files.source(bytes: bytes)
+            let destination = try FileDownloader.moveDownloadedFile(
+                at: source, suggestedFilename: name)
+            files.record(destination, bytes: bytes)
+
+            XCTAssertEqual(destination.lastPathComponent, "download")
+            XCTAssertNotEqual(destination.deletingLastPathComponent().resolvingSymlinksInPath(), sharedRoot)
+            XCTAssertEqual(try Data(contentsOf: destination), bytes)
+            XCTAssertFalse(FileManager.default.fileExists(atPath: source.path))
+            XCTAssertEqual(try Data(contentsOf: witness), witnessBytes)
+        }
+    }
+
+    func testPathAndNULNamesCannotEscapeOwnedHandoffDirectory() throws {
+        let files = try DownloadPreservationFiles()
+        defer { files.removeSyntheticFiles() }
+        let witness = try files.source(bytes: Data("path witness \(UUID())".utf8))
+        let witnessBytes = try Data(contentsOf: witness)
+        let names = ["../escape-\(UUID()).bin", "nested/attachment.bin", witness.path, "before\0after"]
+
+        for name in names {
+            let bytes = Data("unsafe-name payload \(UUID())".utf8)
+            let source = try files.source(bytes: bytes)
+            let destination = try FileDownloader.moveDownloadedFile(
+                at: source, suggestedFilename: name)
+            files.record(destination, bytes: bytes)
+
+            XCTAssertEqual(destination.lastPathComponent, "download")
+            XCTAssertNotEqual(destination.resolvingSymlinksInPath(), witness.resolvingSymlinksInPath())
+            XCTAssertEqual(try Data(contentsOf: destination), bytes)
+            XCTAssertEqual(try Data(contentsOf: witness), witnessBytes)
+        }
+    }
+
+    func testUnicodeAndLiteralPercentSuggestedNamesArePreserved() throws {
+        let files = try DownloadPreservationFiles()
+        defer { files.removeSyntheticFiles() }
+        let names = [
+            "מקור \(UUID()) 100%25.pdf",
+            "Cafe\u{301} \(UUID()) 📖.bin",
+            "literal%2Fseparator \(UUID()).txt",
+            "back\\slash \(UUID()).bin"
+        ]
+
+        for name in names {
+            let bytes = Data("named payload \(UUID())".utf8)
+            let source = try files.source(bytes: bytes)
+            let destination = try FileDownloader.moveDownloadedFile(
+                at: source, suggestedFilename: name)
+            files.record(destination, bytes: bytes)
+
+            XCTAssertTrue(destination.lastPathComponent.utf8.elementsEqual(name.utf8))
+            XCTAssertEqual(try Data(contentsOf: destination), bytes)
+        }
+    }
+
+    func testFailedMoveKeepsAnEarlierSuccessfulHandoffReadable() throws {
+        let files = try DownloadPreservationFiles()
+        defer { files.removeSyntheticFiles() }
+        let name = "PinkhaDownload-\(UUID()).bin"
+        let bytes = Data("retained successful handoff \(UUID())".utf8)
+        let source = try files.source(bytes: bytes)
+        let first = try FileDownloader.moveDownloadedFile(at: source, suggestedFilename: name)
+        files.record(first, bytes: bytes)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: source.path))
+
+        XCTAssertThrowsError(try FileDownloader.moveDownloadedFile(
+            at: source, suggestedFilename: name))
+        XCTAssertEqual(try Data(contentsOf: first), bytes)
+        XCTAssertEqual(first.lastPathComponent, name)
+    }
+
+    func testConcurrentSameNameMovesKeepEveryIndependentFile() async throws {
+        let files = try DownloadPreservationFiles()
+        defer { files.removeSyntheticFiles() }
+        let name = "PinkhaDownload-\(UUID()).bin"
+        let inputs: [(URL, Data)] = try (0..<16).map { index in
+            let bytes = Data("concurrent \(index) \(UUID())".utf8)
+            return (try files.source(bytes: bytes), bytes)
+        }
+        var delivered: [(URL, Data)] = []
+        try await withThrowingTaskGroup(of: (URL, Data).self) { group in
+            for (source, bytes) in inputs {
+                group.addTask {
+                    let destination = try FileDownloader.moveDownloadedFile(
+                        at: source, suggestedFilename: name)
+                    return (destination, bytes)
+                }
+            }
+            for try await (destination, bytes) in group {
+                files.record(destination, bytes: bytes)
+                delivered.append((destination, bytes))
+            }
+        }
+
+        XCTAssertEqual(delivered.count, inputs.count)
+        XCTAssertEqual(Set(delivered.map { $0.0.resolvingSymlinksInPath() }).count, inputs.count)
+        for (destination, bytes) in delivered {
+            XCTAssertEqual(destination.lastPathComponent, name)
+            XCTAssertEqual(try Data(contentsOf: destination), bytes)
+        }
+        for (source, _) in inputs {
+            XCTAssertFalse(FileManager.default.fileExists(atPath: source.path))
+        }
+    }
+
 }
 
 private enum DownloadPreservationFixtureError: Error {
@@ -256,5 +371,39 @@ private final class DownloadPreservationHTTPFixture {
                 }
             }
         }
+    }
+}
+
+@MainActor
+private final class DownloadPreservationFiles {
+    private let root: URL
+    private var handoffs: [(URL, Data)] = []
+
+    init() throws {
+        root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PinkhaDownloadFixture-\(UUID())", isDirectory: true)
+        guard !FileManager.default.fileExists(atPath: root.path) else {
+            throw CocoaError(.fileWriteFileExists)
+        }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+    }
+
+    func source(bytes: Data) throws -> URL {
+        let url = root.appendingPathComponent(UUID().uuidString, isDirectory: false)
+        try bytes.write(to: url, options: .withoutOverwriting)
+        return url
+    }
+
+    func record(_ url: URL, bytes: Data) {
+        handoffs.append((url, bytes))
+    }
+
+    func removeSyntheticFiles() {
+        // Only remove known files with this fixture's unique bytes. Never
+        // remove a returned parent directory, even after a failed assertion.
+        for (url, bytes) in handoffs where (try? Data(contentsOf: url)) == bytes {
+            try? FileManager.default.removeItem(at: url)
+        }
+        try? FileManager.default.removeItem(at: root)
     }
 }
