@@ -1,0 +1,175 @@
+{
+  "at": "2026-12-06T08:54:27.350623+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/file-download-lifecycle-evidence/original-file-download-lifecycle-candidate20-r3-native-pass.tar.gz",
+  "bytes": 27471852,
+  "sha256": "3e510bec5a62b1d19ba5049283bbf65745a0108204a03d6b2cb86f004e631272",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 1196,
+  "head": "e38187c24eca331e07af85fe77c9d1f7d0f38ba8",
+  "status": "NATIVE_ORIGINAL_DOWNLOAD_LIFECYCLE_20_PASS",
+  "native_exit": 0,
+  "tests_executed": 20,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testConcurrentSameNameMovesKeepEveryIndependentFile()",
+      "name": "testConcurrentSameNameMovesKeepEveryIndependentFile()",
+      "result": "Passed",
+      "durationInSeconds": 0.009009003639221191
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "name": "testExistingSyntheticTemporaryFileIsNotReplacedByDownload()",
+      "result": "Passed",
+      "durationInSeconds": 0.038745999336242676
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testFailedMoveKeepsAnEarlierSuccessfulHandoffReadable()",
+      "name": "testFailedMoveKeepsAnEarlierSuccessfulHandoffReadable()",
+      "result": "Passed",
+      "durationInSeconds": 0.0027359724044799805
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testMissingAndEmptySuggestedNamesKeepBytesOutsideSharedTemporaryRoot()",
+      "name": "testMissingAndEmptySuggestedNamesKeepBytesOutsideSharedTemporaryRoot()",
+      "result": "Passed",
+      "durationInSeconds": 0.0036809444427490234
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testPathAndNULNamesCannotEscapeOwnedHandoffDirectory()",
+      "name": "testPathAndNULNamesCannotEscapeOwnedHandoffDirectory()",
+      "result": "Passed",
+      "durationInSeconds": 0.003842949867248535
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "name": "testRepeatedDownloadsKeepDistinctFilesAndBothOriginalContents()",
+      "result": "Passed",
+      "durationInSeconds": 0.009563922882080078
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "name": "testSuccessfulDownloadPreservesSuggestedFilenameAndExactBinaryBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.006416916847229004
+    },
+    {
+      "nodeIdentifier": "FileDownloaderPreservationTests/testUnicodeAndLiteralPercentSuggestedNamesArePreserved()",
+      "name": "testUnicodeAndLiteralPercentSuggestedNamesArePreserved()",
+      "result": "Passed",
+      "durationInSeconds": 0.004181981086730957
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testActualFinishCallbackCannotPublishAfterOriginalCancelBeforeForwarding()",
+      "name": "testActualFinishCallbackCannotPublishAfterOriginalCancelBeforeForwarding()",
+      "result": "Passed",
+      "durationInSeconds": 0.005087018013000488
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testActualProgressCallbackCannotMutateCancelledPresentation()",
+      "name": "testActualProgressCallbackCannotMutateCancelledPresentation()",
+      "result": "Passed",
+      "durationInSeconds": 0.014275074005126953
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testBenignNativeInvalidationDoesNotTurnSuccessIntoAnError()",
+      "name": "testBenignNativeInvalidationDoesNotTurnSuccessIntoAnError()",
+      "result": "Passed",
+      "durationInSeconds": 0.0039010047912597656
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testDataDownloaderPreservesSuccessfulHTTPBoundariesAndEmptyData()",
+      "name": "testDataDownloaderPreservesSuccessfulHTTPBoundariesAndEmptyData()",
+      "result": "Passed",
+      "durationInSeconds": 0.010246992111206055
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testDataDownloaderRejectsHTTPErrorBeforePreviewCanPersistItsBody()",
+      "name": "testDataDownloaderRejectsHTTPErrorBeforePreviewCanPersistItsBody()",
+      "result": "Passed",
+      "durationInSeconds": 0.005202054977416992
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testDefaultNativeRedirectFollowsToTheOriginalSuccessfulPayload()",
+      "name": "testDefaultNativeRedirectFollowsToTheOriginalSuccessfulPayload()",
+      "result": "Passed",
+      "durationInSeconds": 0.007789015769958496
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testDoneClosesAFailedDownloadOnceWithoutPublishingErrorBytes()",
+      "name": "testDoneClosesAFailedDownloadOnceWithoutPublishingErrorBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.003643035888671875
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testDownloadPreservesAllSuccessfulStatusBoundariesAndExactBytes()",
+      "name": "testDownloadPreservesAllSuccessfulStatusBoundariesAndExactBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.01288294792175293
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testHTTPErrorBodiesAreNotHandedToTheDocumentPicker()",
+      "name": "testHTTPErrorBodiesAreNotHandedToTheDocumentPicker()",
+      "result": "Passed",
+      "durationInSeconds": 0.006536006927490234
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testRealConnectionFailureReportsErrorWithoutDownloadHandoff()",
+      "name": "testRealConnectionFailureReportsErrorWithoutDownloadHandoff()",
+      "result": "Passed",
+      "durationInSeconds": 0.004323005676269531
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testRepeatedCancelClosesOnceAndReleasesHeldNativeRequest()",
+      "name": "testRepeatedCancelClosesOnceAndReleasesHeldNativeRequest()",
+      "result": "Passed",
+      "durationInSeconds": 0.002606987953186035
+    },
+    {
+      "nodeIdentifier": "FileDownloadingLifecycleTests/testSuccessFailureAndCancelInvalidateTheirActualSessionAndRetireDelegate()",
+      "name": "testSuccessFailureAndCancelInvalidateTheirActualSessionAndRetireDelegate()",
+      "result": "Passed",
+      "durationInSeconds": 0.007444024085998535
+    }
+  ],
+  "source_input_count": 86,
+  "source_binding_count": 5,
+  "dependency_count": 3,
+  "dependency_source_count": 658,
+  "partial_product_paths": [
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidation.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidation.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCore.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AnytypeCore.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PackageFrameworks/AnytypeCore.framework",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Loc.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Loc.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logger.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logger.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PackageFrameworks/Logger.framework",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AppTarget.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/AppTarget.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Pulse.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Pulse.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseUI.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseUI.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseProxy.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/PulseProxy.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logging.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Logging.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/SwiftProtobuf.o",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/SwiftProtobuf.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidationTests.xctest",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidationTests.swiftmodule",
+    "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/Loc_Loc.bundle"
+  ],
+  "executed_test_binary": {
+    "path": "/Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidationTests.xctest/Contents/MacOS/OriginalFileDownloadValidationTests",
+    "sha256": "88da35dbcf29fc59c8c03ab9e82a1e93efbf5337342f9f474a40ea379e362fd2",
+    "dwarfdump_uuid": "UUID: 7F35B361-7AF4-3A52-AAC0-6B3B2D49B991 (arm64) /Users/m1/caches/managed/derived/4ee751f99d99d279d094e0a8/Build/Products/Debug-maccatalyst/OriginalFileDownloadValidationTests.xctest/Contents/MacOS/OriginalFileDownloadValidationTests\n"
+  },
+  "cache_reuse_allowed_after_this_complete_seal": true
+}
