@@ -186,8 +186,8 @@ final class PinkhaDocumentReferenceComparisonTests: XCTestCase {
     }
 
     func testExactUTF8ScopeAndRecordAliasesCannotAuthorizeComparisonOrReader() throws {
-        XCTAssertNotEqual(try scope("spacé"), scope("space\u{301}"))
-        XCTAssertNotEqual(try scope(object: "objé"), scope(object: "obje\u{301}"))
+        XCTAssertNotEqual(try scope("spacé"), try scope("space\u{301}"))
+        XCTAssertNotEqual(try scope(object: "objé"), try scope(object: "obje\u{301}"))
         var first = record(); first.item.labelHe = "é"
         let records = [first, record("other")]
         var state = try selected(records)
