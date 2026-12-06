@@ -1,0 +1,707 @@
+{
+  "schema": "pinkha-owned-source-scope-v1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "base": "971772ca4f7dfa80f42219e7ea0eb143c9b13d36",
+  "claim_story": "1221200080786356",
+  "parent_task": "1220172423938123",
+  "scope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingStyleIntent.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingStyleIntentTests.swift",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingStyle.swift",
+    "AnyTypeTests/Pinkha/PinkhaNativeHeadingStyleTests.swift",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+  ],
+  "native_status": "NOT_RUN",
+  "app_status": "NOT_RUN",
+  "source_budget": {
+    "disk_bytes": 67108864,
+    "memory_bytes": 134217728
+  },
+  "audits": [
+    {
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "at": "2026-12-06T13:09:37.109598+00:00",
+      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-style-preclaim/ownership-mac1-r1.json",
+      "bytes": 113846,
+      "sha256": "19b6845795cb320d1ea88974bad5ff48234223de13f9c5753b3a0a5460bd022f",
+      "rows": 127,
+      "commonCount": 34,
+      "discoveredGitCandidates": 17,
+      "walked": 28001,
+      "truncated": true,
+      "absent": 5,
+      "dirty": [
+        {
+          "path": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/source-11872789",
+          "head": "11872789671040677ceef1294410b50e20abdde7",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 1,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/actions-anytype/anytype-swift/anytype-swift/.git/objects\nerror: Could not read 67d86e2e3199fe63f258f060089c62acb4b689a5\n",
+          "statusCode": 0,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/actions-anytype/anytype-swift/anytype-swift/.git/objects\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/_preflight/native-git-recovery-27370-20261125/authenticated-depth2.git",
+          "head": "86a6dde354947be9329fe1e8f4d45a433fe488c4",
+          "branch": null,
+          "common": ".",
+          "treeCode": 0,
+          "tree": "",
+          "treeError": "",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "fatal: this operation must be run in a work tree\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-fresh-abi-source-controls-20261128/attempt-1/native-git-fixture",
+          "head": "b18e6733605deb4086ee95aa4cf755404746cf51",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-e973cc74/heart/.git/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-e973cc74/heart/.git/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-fresh-current-abi-20261128/source",
+          "head": "52a62b04817d279ed560396fa5f57a1662372ace",
+          "branch": "refs/heads/codex/anytype-wave1-sdk-admission-20261127",
+          "common": ".git",
+          "treeCode": 1,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-wave1-sdk-20261127/source/.git/objects\nerror: Could not read 0e74f2d1f284a2adb30f3b99a17f24f255f5ab9e\n",
+          "statusCode": 0,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-wave1-sdk-20261127/source/.git/objects\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-pro03-unified-documents-20261201/historical-provenance-recovery-b10eee28/extracted/anytype-formal-original-swift-abi-b10eee28/heart",
+          "head": "b18e6733605deb4086ee95aa4cf755404746cf51",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-heart-state-lifetime-3ed3ce91/heart/.git/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-heart-state-lifetime-3ed3ce91/heart/.git/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-pro03-unified-documents-20261201/historical-provenance-recovery-e973cc74/extracted/anytype-formal-original-swift-abi-e973cc74/heart",
+          "head": "b18e6733605deb4086ee95aa4cf755404746cf51",
+          "branch": "refs/heads/codex/otzaria-anytype-headsync-hash-state-20261126",
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-b10eee28/heart/.git/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-b10eee28/heart/.git/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        }
+      ],
+      "liveLeaseCount": 2,
+      "leaseErrors": [],
+      "elapsed": 15.615696917000001,
+      "errorCount": 6
+    },
+    {
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "at": "2026-12-06T13:09:37.475977+00:00",
+      "path": "/Users/m1/builds/pinkha-next-research-255b921a/heading-style-preclaim/ownership-mac2-r1.json",
+      "bytes": 72430,
+      "sha256": "7d42ca801608d57efa03d416836c86281ff87e472943435dbbb493bfb8fee118",
+      "rows": 83,
+      "commonCount": 58,
+      "discoveredGitCandidates": 23,
+      "walked": 28001,
+      "truncated": true,
+      "absent": 0,
+      "dirty": [
+        {
+          "path": "/Users/m1/builds/pinkha-final01-migration-journal-20261203/dependency-sources/TorahInspectorKit",
+          "head": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/TorahInspectorKit-776a6c0e/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/TorahInspectorKit-776a6c0e/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final01-migration-journal-20261203/dependency-sources/swift-asn1",
+          "head": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/swift-asn1-7065ad2c/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/swift-asn1-7065ad2c/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        },
+        {
+          "path": "/Users/m1/builds/pinkha-final01-migration-journal-20261203/dependency-sources/swift-crypto",
+          "head": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "branch": null,
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/swift-crypto-7e0614ea/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-testflight-nomulticast-20261203/source-packages/repositories/swift-crypto-7e0614ea/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        }
+      ],
+      "liveLeaseCount": 0,
+      "leaseErrors": [],
+      "elapsed": 11.204238416,
+      "errorCount": 0
+    },
+    {
+      "host": "development-server",
+      "at": "2026-12-06T13:09:56.441091+00:00",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-style-preclaim/ownership-gcp-r1.json",
+      "bytes": 318119,
+      "sha256": "62f4d1fcf9f44644ff7aba25a26e6d8c9a3640b715b23117b4029b2187a1d9d9",
+      "rows": 290,
+      "commonCount": 25,
+      "discoveredGitCandidates": 48,
+      "walked": 21300,
+      "truncated": true,
+      "absent": 215,
+      "dirty": [
+        {
+          "path": "/mnt/development/projects/agent-workspaces/pinkha-final01-migration-20261203",
+          "head": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+          "branch": "refs/heads/codex/chatgpt-wave15-final01-migration-20261203",
+          "common": ".git",
+          "treeCode": 128,
+          "tree": "",
+          "treeError": "error: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nerror: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nerror: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nfatal: not a tree object\n",
+          "statusCode": 128,
+          "status": "",
+          "statusError": "error: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nerror: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nerror: unable to normalize alternate object path: /mnt/development/projects/pinkha-managed-notebook-interoperability-20261201/.git/objects\nfatal: bad object HEAD\n",
+          "physical": {}
+        }
+      ],
+      "liveLeaseCount": 0,
+      "leaseErrors": [],
+      "elapsed": 32.88198874500813,
+      "errorCount": 44
+    }
+  ],
+  "heartbeat": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-style-preclaim/heartbeat-r1.json",
+    "bytes": 92698,
+    "sha256": "5a8a676a358c05481fe969fd80bf04c66f0aca8ed70cd346f908fa22c1613fc4",
+    "total": 1049,
+    "relevant": 107,
+    "errors": []
+  },
+  "inbox": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-style-preclaim/inbox-r1.json",
+    "bytes": 72443,
+    "sha256": "b10ba03b744b85db69bd288545223883e55e6ee149ac83cdc4a63000a8c1798d",
+    "code": 0
+  },
+  "refs": {
+    "owner": [
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-basket-source-identity-20261204",
+        "sha": "e013d8025a9611a8655f40e7f02c5f80faa109c3"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-checkbox-snapshot-20261204",
+        "sha": "8ef68abac39efe82e23029655ff2cb5d7849daa3"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-component-dependency-join-20261204",
+        "sha": "6c719526838ef4c2860a0b88668a9068728bd692"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-document-search-20261204",
+        "sha": "0b37aae96e1ca2fe02684bf26ad3adeacbfdb6dc"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-export-indentation-20261204",
+        "sha": "9d8ca6d90ac5d3ac3082b9f415a8947481db2091"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-export-presentation-20261204",
+        "sha": "0c3cd726bd4d55742ab568a2cc1a5173b5b49fe0"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-footnote-draft-20261204",
+        "sha": "995497bcb0f586d3a766b5ec05658cd8f7324e01"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-heart-component-generator-20261204",
+        "sha": "cd58d8c927acd29597e9c7bbe2a5335638ad29a5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-native-image-export-20261204",
+        "sha": "0896cfcb63056b23ae21e1eabacd97244ef562fe"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-native-table-export-20261204",
+        "sha": "e2707db705032e616f9e3216d0a83508b052c717"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-pdf-heading-flow-20261204",
+        "sha": "62db21309a500f63d7762b2ecc16f606e9c3f7df"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-pdf-inline-cost-20261204",
+        "sha": "786ec59720d66e171cbdbbb24c28e6432af24409"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-pdf-list-wrap-20261204",
+        "sha": "0aec3c1827c15db11f059fa461d2e4e150a2be75"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-pdf-table-structure-20261204",
+        "sha": "6185b660eb180f176c1739d21a7fee55998c3d33"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-pdf-text-color-20261204",
+        "sha": "15787205a358a284acdc062b9f631a20f91da8be"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-reference-interaction-20261204",
+        "sha": "dd17a9c6f4681a285b611f8bd5ca42aedebb9981"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-backlinks-20261204",
+        "sha": "4797921389811a8452d6d007017d0856c16e2588"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-facets-20261204",
+        "sha": "11dbf0c23c136927449bdc0a1ea77a9dc2e20f6e"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-keyboard-20261204",
+        "sha": "ef35fa4ee28b9014fec08fec7ca8af6dcbbc385a"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-links-20261204",
+        "sha": "e92aaa3a59d4a6a0b5930c6c8fe15cbe08769454"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-scroll-20261204",
+        "sha": "5ec644b8e2e3e8fc2c06e4da61afd8978701f73e"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-sources-20261204",
+        "sha": "50169235e8c8a6e13b0c737d1242a6ba631c1979"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-sidebar-updates-20261204",
+        "sha": "5e64f8796d9c993f8199d4eb0129f9bbee2e1cdc"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-table-cross-format-20261204",
+        "sha": "7193e681d1fe162fab937891e088cf491e64c49c"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-table-reveal-20261204",
+        "sha": "9e4a517d7d101325e846e33903791fd3fa09f395"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-text-color-cross-format-20261204",
+        "sha": "409243172a7b9e722d8ff7c19f34423aa1f97386"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-pro02-text-color-export-20261204",
+        "sha": "0cabc8040ec770b7c9adb935df70bd589fc82499"
+      }
+    ],
+    "current": [
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-atomic-publication-20261206",
+        "sha": "6b5ab09cd1d8746b00011f5f7cf793b8b29a3da9"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-attachment-preview-20261206",
+        "sha": "72a41b058006516a3b24573ca6a551e335fc04cb"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-chat-preload-baseline-20261206",
+        "sha": "20ee2c75da93784110b07d0b7538a93979a684c5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-chat-preload-ownership-20261206",
+        "sha": "fd668fafdc9dff2102d26ec4ae13a15544d3a117"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-color-cohort-20261205",
+        "sha": "3988a26d4016e8c9d693b1c24daf5f58a6e20520"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-20261205",
+        "sha": "84f5a81a35d5c22c3143a55ce1a5fdf01b816714"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-alignment-20261206",
+        "sha": "673b5611f43ca886bd79a7ea0b5198c7aca7b29b"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-alignment-navigation-20261206",
+        "sha": "b36411beeb9dc9d8addab3123b4812698652a03d"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-alignment-performance-20261206",
+        "sha": "9dbab2ed658cdd55c89b0b224010993ced48942b"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-find-20261206",
+        "sha": "ab39d477f29f0e2aeba0a86bd04a68a1dc899765"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-comparison-passage-20261206",
+        "sha": "9e65819b0b6aa2f1ead8fa24a67cbb327ef0d441"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-defaults-preservation-20261206",
+        "sha": "5d0b31e5d43b6a542e126f3f12f4dab14b814198"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-docx-images-20261205",
+        "sha": "52f52770c75940d01293b0a98ea92f6d2bc2d784"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-docx-libreoffice-255b921a-20261206",
+        "sha": "a6efe7a9de3305331ed617fa53df193196f33bd6"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-docx-reader-20261206",
+        "sha": "ffbab01c3eae005c3aa05c8312cc5942e09bf80b"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-docx-reference-cost-20261205",
+        "sha": "d8be5e46f8a6c03c4fecd5a45b592be1325e7bcf"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-file-download-candidate-20261206",
+        "sha": "56d44d671d493124f49e1cb361f67252e864e172"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-file-download-lifecycle-20261206",
+        "sha": "a8249e398e674698d1a19835676c1430f64b7906"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-file-download-lifecycle-baseline-20261206",
+        "sha": "2a1fc2a148d47088445ec4e53601ed4a305dff78"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-file-download-preservation-20261206",
+        "sha": "0c496519adf343ab7f495489306ab8cba670eaae"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-handler-cancellation-20261206",
+        "sha": "b8e06834f3f9a80e4ef5f2bc10ad0530db69e4c4"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-handler-cancellation-baseline-20261206",
+        "sha": "58078260b6f40d5dd0cdca1449572ef34cebf9b9"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-image-orientation-20261206",
+        "sha": "9008d1ba22cabd7d693f323a5491e2db62d4ae03"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-callback-drain-20261206",
+        "sha": "e326a39fed31ce8e11570ddaf8611496a03b0c73"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-callback-lifetime-20261206",
+        "sha": "e21ffbd2609995a0e10fad17b65b2d0c9aa182d1"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-cancellation-baseline-20261206",
+        "sha": "100ea8a701f3b68fdaa5e8a22f8296fd8e4402c3"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-cancellation-candidate-20261206",
+        "sha": "f806bf7640a9a3df29e8e4ac4a19cb9d8db12fd7"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-files-baseline-20261206",
+        "sha": "8445510ce94327506d58780228cb06d6aae1641a"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-item-provider-files-candidate-20261206",
+        "sha": "b58126b5b045890bf1c019a4118e39283a5272ee"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-linked-document-open-20261206",
+        "sha": "a97cca7d975cd9b2da211012681df7cdf99c14d8"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-native-image-capture-20261205",
+        "sha": "04d48b2853721eb20d10730f59e95a3a4c0865cd"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-notification-delivery-20261205",
+        "sha": "8b06b5cc28dc50c5594a11cbb22adb913f528130"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-outline-filter-20261205",
+        "sha": "e97d0033b49718c207f41e578cfe98f0b6a99cfc"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-bounded-paragraph-20261206",
+        "sha": "f6bc1a388d37721bc5429ebb127cc2fd7aa548a7"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-bounded-paragraph-baseline-20261206",
+        "sha": "2ea2422a4522e3960783eab70fe7b80922217716"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-bounded-rtl-20261206",
+        "sha": "50582ef67a36e04fd9b0c574fbc7d0f4dec9b6cb"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-bounded-window-20261206",
+        "sha": "6fa146e48dddc36f7ab9ffea823f3061023abde9"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-color-run-isolation-20261205",
+        "sha": "ae920d7c30b1c1f86e6a01da9858eb01d39c29b5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-colors-20261205",
+        "sha": "8786296b7a15f4eef48d978878107959e4faf2eb"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-default-color-20261206",
+        "sha": "314142eac9df3bd289bd6cb40b848468a47c12ce"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-effort-probe-20261206",
+        "sha": "89fdb02dd0872070228253df87f0900203b97762"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-heading-navigation-20261206",
+        "sha": "40d840b5c4638a12624f7d92d785aa692e6204c7"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-images-20261205",
+        "sha": "0d6dcd537baf833f7d13f47b28a70c98637e2261"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-index-intake-20261205",
+        "sha": "c92c45db09274f45430b8cbc1694f7c8584abf01"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-inline-20261205",
+        "sha": "532464700ad6b8192e2f79b060c0733b497ed278"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-large-table-control-20261206",
+        "sha": "4e220f25ecef8d5cdc607ffcd9757a5e2e0f96e6"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-large-table-rows-20261206",
+        "sha": "9cde6a60c8779a47b8695a6daa09beff1a109d62"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-legacy-table-20261206",
+        "sha": "485c8af8962e7abae397f0849abc9400fd7802a1"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-logical-range-20261206",
+        "sha": "63f4682983bc40f28288f3bb5728d7f32da899f2"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-long-body-20261206",
+        "sha": "37d44a0722bf4ed44ea5d5ba48cd8448b6077b29"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-long-body-candidate-20261206",
+        "sha": "fa505f0165474a37bd7e3b87f21d6b89ff8f297a"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-native-replacement-20261206",
+        "sha": "505bf3ddc89e803db86939c5b9bfd25aa2f018ca"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-reference-index-20261205",
+        "sha": "755a37c6d639e989a3276061761558b4b3e4e536"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-reference-index-v2-20261205",
+        "sha": "cc2b23fd9ae4c218b700f71801b00943d16a2747"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-pdf-text-geometry-20261206",
+        "sha": "87d60bc936ea6deb684fe35b7e325baed22c8318"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-qualified-cohort-20261205",
+        "sha": "a3d233191ebb197c3730659436c526b21c35630c"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-question-presentation-20261206",
+        "sha": "3e91f0e7fd855aaaef127f6579c54aaf654ae181"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-question-review-20261205",
+        "sha": "7566a717a1442cf7421ab92ed0b20089c6481e3d"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-question-sources-20261206",
+        "sha": "ab06555976a85e8b52b6827ba570ac2f71519ea2"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-question-study-20261206",
+        "sha": "dd5da4700aa57a31c0222d9762ad5678589b9358"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-quick-capture-empty-cleanup-20261206",
+        "sha": "07adb89bae4b8928188495a188cb8a87982924ff"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-quick-capture-lifetime-20261206",
+        "sha": "72671ff6ba5a520a71e7edd32016c0fafd939192"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-quick-capture-move-20261206",
+        "sha": "3fa810492252dfe238e360d66d11af9103644cc6"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-quick-capture-storage-20261206",
+        "sha": "08e157386e93ca1ee3ee83480be71f57b2022e0a"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-quick-move-sdk-consumer-20261206",
+        "sha": "1a6f0279f136099cf3f922a598233d308c15e71d"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-reference-review-20261205",
+        "sha": "c50293243c73413ae22514fe6cff3870b06dff7f"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-related-navigation-20261205",
+        "sha": "62943fa618e3027580af7dcbd0ee01d73ec80915"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-retained-excerpt-20261206",
+        "sha": "0a437df5701c085f53175971d2d134f5081596ef"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-revision-review-20261205",
+        "sha": "4aac998ee478527c61bd6b07e87a44c6920d3ee7"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-server-config-baseline-20261206",
+        "sha": "1916b87ca7cc560ccfe23203e49bb32ddc172ff4"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-server-config-candidate-20261206",
+        "sha": "e8d57a99245fa30b8e2019b70452bef1612bb3ce"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-share-cancellation-20261205",
+        "sha": "817ca617fcc612280e853b5ad5b933c421271ff1"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-share-native26-20261205",
+        "sha": "50f4521ab8e7418b9cef06a4bbb327a892e414a7"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-share-preservation-20261205",
+        "sha": "c5f14928acc11aabed733d684256563138853596"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-shared-documents-20261206",
+        "sha": "ed636b57804fad0e2d07fca9776062279616d8dd"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-shared-uiimage-baseline-20261206",
+        "sha": "caf76e7855b764572e1c52ba03216ed9a1beabb5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-shared-uiimage-preservation-20261206",
+        "sha": "8fe3b3ad20bdb4d0b926b1e9966cc2ff5654fd38"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-source-drop-review-20261206",
+        "sha": "97c5b9b205f815874a7a21fea38c138130d99623"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-source-locations-20261206",
+        "sha": "0ac8151a62f6930afd935d39c1bee5e04dc15314"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-source-questions-20261206",
+        "sha": "1c7eb33bab9d92797887ed0572c04c3d9f6bb6f5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-space-file-upload-20261206",
+        "sha": "f13400daf158646b37a9e515ac312aa1a9a64e4f"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-space-upload-lifetime-20261206",
+        "sha": "31f37ae75825ceb6ac1888a855e53123655a81e3"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-space-upload-lifetime-baseline-20261206",
+        "sha": "165a218f49ea03e377cfac01a8e48ed9a72ee8b2"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-space-upload-native-baseline-20261206",
+        "sha": "ebeff71ea9a574d305d27a096fe9bf5bd70125e5"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-task-completion-20261206",
+        "sha": "64a6cbf98c27499277c3589cd9d8ee62989e94ef"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-topic-documents-20261206",
+        "sha": "ab9b896ec7e8a185863ac928ada75a569cafd18e"
+      },
+      {
+        "ref": "refs/heads/codex/chatgpt-wave15-next-url-identity-20261206",
+        "sha": "de8286713eeebc1fb5cae87fb3e9f3cddb7e976d"
+      }
+    ],
+    "prs": [
+      {
+        "number": 2,
+        "title": "Add native Anytype sharing and return edits for standalone MiniApps",
+        "sha": "4ce34f33ae515840bfbc9458f5904438200987de"
+      },
+      {
+        "number": 1,
+        "title": "[DRAFT] Named AI team coordination (docs only)",
+        "sha": "4a3c85ba765d10ee98b95c1fd68a2648ec7cc8a7"
+      }
+    ]
+  },
+  "policies": {
+    "host": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",
+    "repo": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+    "nested": [
+      "AGENTS.md"
+    ]
+  },
+  "unknowns": "Missing registrations, broken original alternates/bare metadata and bounded discovery remain UNKNOWN. No original ownership, data or repository was repaired or released."
+}
