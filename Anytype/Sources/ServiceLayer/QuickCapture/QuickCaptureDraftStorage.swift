@@ -14,8 +14,16 @@ protocol QuickCaptureDraftStorageProtocol: AnyObject, Sendable {
 final class QuickCaptureDraftStorage: QuickCaptureDraftStorageProtocol, Sendable {
 
     // [SpaceId: draft ObjectId]
-    private let storage = UserDefaultStorage<[String: String]>(key: "UserData.QuickCaptureDrafts", defaultValue: [:])
-    private let lastSpaceStorage = UserDefaultStorage<String>(key: "UserData.QuickCaptureLastSpace", defaultValue: "")
+    private let storage: UserDefaultStorage<[String: String]>
+    private let lastSpaceStorage: UserDefaultStorage<String>
+
+    init(
+        draftsKey: String = "UserData.QuickCaptureDrafts",
+        lastSpaceKey: String = "UserData.QuickCaptureLastSpace"
+    ) {
+        storage = UserDefaultStorage(key: draftsKey, defaultValue: [:])
+        lastSpaceStorage = UserDefaultStorage(key: lastSpaceKey, defaultValue: "")
+    }
 
     func draftObjectId(spaceId: String) -> String? {
         storage.value[spaceId]

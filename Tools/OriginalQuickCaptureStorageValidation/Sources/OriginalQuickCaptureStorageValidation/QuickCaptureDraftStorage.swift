@@ -1,0 +1,1 @@
+../../../../Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift
