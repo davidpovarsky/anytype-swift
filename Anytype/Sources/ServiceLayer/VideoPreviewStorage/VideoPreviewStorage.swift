@@ -53,6 +53,7 @@ actor VideoPreviewStorage: VideoPreviewStorageProtocol {
 
         do {
             let image = try await task.value
+            taskCache[key] = nil
             try? storage?.setObject(image, forKey: key)
             return image
         } catch {
