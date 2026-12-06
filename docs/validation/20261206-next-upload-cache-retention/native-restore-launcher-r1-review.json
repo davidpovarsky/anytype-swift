@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha.native-restore-launcher-source-review/1",
+  "status": "SOURCE_PREPARED_NO_DISPATCH",
+  "source_path": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-launcher-r1.py",
+  "native_spec": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-r1-spec.json",
+    "bytes": 2914,
+    "sha256": "b304b6ab3b2c134f0ba606e620205f63ccde9f8515cb29703c1cdd53dfdc5e86"
+  },
+  "archive": {
+    "bytes": 4226498560,
+    "sha256": "4fd857535ca35ecedff06d909e4103c74746fc80da26955a7eadeb1c9b0e80d7"
+  },
+  "allocation": {
+    "source_only": true,
+    "gcp_planned_metadata_bytes": 33554432,
+    "gcp_planned_memory_bytes": 268435456,
+    "mac_native_budget": "Root R5 independently enforces14GiB/512MiB plus separate32MiB/256MiB and actual owners"
+  },
+  "limits": {
+    "active_seconds": 2250,
+    "cleanup_reserve_seconds": 150,
+    "archive_stdin_seconds": 900,
+    "independent_read_seconds": 60,
+    "source_hash_seconds": 180,
+    "automatic_retries": 0,
+    "cache_deletion_authorized": false,
+    "private_cold": "SEPARATE_NOT_RUN"
+  },
+  "closure_contract": [
+    "Archive fd is O_NOFOLLOW and exact size/hash bound before send; sent bytes are hashed and pre/post/final original inode signatures compared.",
+    "Remote wrapper uses a dedicated own process group and owns the exact pinned native-controller child. Neither shell syntax nor credentials are modified.",
+    "Local SSH exit is independent from remote actual receipt/lease/children/PID+PGID closure, including wrapper identity.",
+    "Remote native receipt must bind original attempt/controller/spec/source inventory/birthtime and every actual native step; actual live lease must be finished and verified.",
+    "Errors retain partial archive/output. Unknown closure yields125 and running/closure_pending lease; no retransfer or ownership release.",
+    "Success requires original native transfer/tar/native-restoration gates, exact archive and0exit, with private cold still pending."
+  ],
+  "checks": [
+    "Python AST only for launcher and both embedded remote programs; no SSH or native phase executed.",
+    "Initial draft source11d2c61a retained before binding the now-provided immutable native spec directly."
+  ],
+  "pending_root_review": true,
+  "source_sha256": "5503e806b9ae95882973319f6a064c4bf4d18edcc5832bd7f80246359466c05a",
+  "source_bytes": 36780,
+  "ast": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-launcher-r1.py",
+    "bytes": 36780,
+    "sha256": "5503e806b9ae95882973319f6a064c4bf4d18edcc5832bd7f80246359466c05a",
+    "git_blob_sha1": "adb8ace4633f6e44384051809ac0e7197a793725",
+    "pythonAST": "PASS",
+    "embeddedPythonAST": [
+      {
+        "name": "REMOTE_WRAPPER",
+        "sha256": "5dd29a60ac3c490bed475754a889893c4bbe947d5318a29af007be7bd43c652a",
+        "bytes": 5848
+      },
+      {
+        "name": "REMOTE_SNAPSHOT",
+        "sha256": "6f6e913b689985f292e63403868f86d787ba2873f7e808b0087dc5af280e00fd",
+        "bytes": 2541
+      }
+    ],
+    "execution": "NOT_RUN",
+    "source_draft_preserved": "/mnt/development/projects/evidence/pinkha-next-255b921a/closed-cache-native-restore-launcher-r1-source-draft1.py"
+  },
+  "prepared_at": "2026-12-06 16:59:57 UTC"
+}
