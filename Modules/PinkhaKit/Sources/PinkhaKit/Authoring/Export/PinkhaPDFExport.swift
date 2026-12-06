@@ -151,6 +151,7 @@ public enum PinkhaPDFExport {
         let header: Bool
         let isEmpty: Bool
         let tableID: String
+        let rowID: String
         let cellFrames: [Range<Int>]
     }
 
@@ -219,22 +220,40 @@ public enum PinkhaPDFExport {
         let images: [ImageDrawing]
         let drawingOrder: [DrawingItem]
         let range: CFRange
+        let usedHeight: CGFloat
     }
 
     /// Layout only: every materialized cell uses the same complete-paragraph
     /// CoreText engine as ordinary text. A missing native cell stays missing.
     private final class TableRowLayout {
+        private struct Fragment {
+            let width: CGFloat
+            let height: CGFloat
+            let ranges: [Range<Int>]
+        }
+
         let tableID: String
         let id: String
         let cells: [ParagraphLayout?]
         let isHeader: Bool
         private let padding: CGFloat = 6
+        private let fragment: Fragment?
 
         init(tableID: String, id: String, cells: [ParagraphLayout?], isHeader: Bool) {
             self.tableID = tableID; self.id = id; self.cells = cells; self.isHeader = isHeader
+            fragment = nil
+        }
+
+        private init(original: TableRowLayout, fragment: Fragment) {
+            tableID = original.tableID; id = original.id; cells = original.cells
+            isHeader = original.isHeader; self.fragment = fragment
         }
 
         func height(width: CGFloat) throws -> CGFloat {
+            if let fragment {
+                guard width == fragment.width else { throw PinkhaDocumentExportError.exportFailed }
+                return fragment.height
+            }
             let columnWidth = width / CGFloat(cells.count)
             let innerWidth = columnWidth - padding * 2
             guard innerWidth.isFinite, innerWidth > 0 else {
@@ -248,6 +267,58 @@ public enum PinkhaPDFExport {
             return ceil(height + padding * 2)
         }
 
+        /// Only a row taller than a fresh page gets continuation carriers.
+        /// Every carrier shares the complete original cell typesetters and IDs;
+        /// the visible UTF-16 ranges never become replacement source blocks.
+        func fragments(width: CGFloat, maximumHeight: CGFloat) throws -> [TableRowLayout] {
+            guard fragment == nil, maximumHeight.isFinite, maximumHeight > padding * 2 else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            if try height(width: width) <= maximumHeight { return [self] }
+            let budget = floor(maximumHeight)
+            let innerWidth = width / CGFloat(cells.count) - padding * 2
+            let inner = CGRect(x: padding, y: padding, width: innerWidth, height: budget - padding * 2)
+            var offsets = Array(repeating: 0, count: cells.count)
+            var result: [TableRowLayout] = []
+            while cells.enumerated().contains(where: { offsets[$0.offset] < ($0.element?.text.length ?? 0) }) {
+                try Task.checkCancellation()
+                var ranges: [Range<Int>] = []
+                var allFinished = true
+                var used: CGFloat = 16
+                var advanced = false
+                for (column, cell) in cells.enumerated() {
+                    try Task.checkCancellation()
+                    let start = offsets[column]
+                    guard let cell, start < cell.text.length else {
+                        ranges.append(start..<start)
+                        continue
+                    }
+                    let page = try cell.makePage(from: start, in: inner)
+                    let end = start + page.range.length
+                    guard page.range.location == start, end > start, end <= cell.text.length else {
+                        throw PinkhaDocumentExportError.unsupportedBlock("Native table row \(id) cannot advance its original cell text on a fresh PDF page.")
+                    }
+                    ranges.append(start..<end)
+                    offsets[column] = end
+                    advanced = true
+                    allFinished = allFinished && end == cell.text.length
+                    used = max(used, page.usedHeight)
+                }
+                guard advanced else { throw PinkhaDocumentExportError.exportFailed }
+                // Incomplete cells keep the exact planning height. The final
+                // fragment may release unused space to the next original row.
+                let height = allFinished ? min(budget, ceil(used + padding * 2)) : budget
+                result.append(TableRowLayout(original: self,
+                    fragment: Fragment(width: width, height: height, ranges: ranges)))
+            }
+            guard !result.isEmpty else { throw PinkhaDocumentExportError.exportFailed }
+            return result
+        }
+
+        func containsReference(at offset: Int, column: Int) -> Bool {
+            fragment?.ranges[column].contains(offset) ?? true
+        }
+
         func frames(in box: CGRect) throws -> (frames: [(CTFrame, NSAttributedString)], cells: [Range<Int>]) {
             let width = box.width / CGFloat(cells.count)
             var frames: [(CTFrame, NSAttributedString)] = []
@@ -256,11 +327,13 @@ public enum PinkhaPDFExport {
                 try Task.checkCancellation()
                 let start = frames.count
                 guard let cell else { cellFrames.append(start..<start); continue }
+                let range = fragment?.ranges[column] ?? (0..<cell.text.length)
+                guard !range.isEmpty else { cellFrames.append(start..<start); continue }
                 let inner = CGRect(x: box.minX + CGFloat(column) * width + padding,
                     y: box.minY + padding, width: width - padding * 2, height: box.height - padding * 2)
-                let page = try cell.makePage(from: 0, in: inner)
-                guard page.range.length == cell.text.length else {
-                    throw PinkhaDocumentExportError.unsupportedBlock("Native table row \(id) cannot fit its complete cell text in the PDF page.")
+                let page = try cell.makePage(from: range.lowerBound, in: inner)
+                guard page.range.location == range.lowerBound, page.range.length == range.count else {
+                    throw PinkhaDocumentExportError.unsupportedBlock("Native table row \(id) cannot fit its complete planned cell text in the PDF page.")
                 }
                 frames.append(contentsOf: page.frames)
                 cellFrames.append(start..<frames.count)
@@ -428,7 +501,7 @@ public enum PinkhaPDFExport {
                     tableRows.append(.init(box: CGRect(x: rowBox.minX, y: pageHeight - rowBox.maxY,
                         width: rowBox.width, height: rowBox.height), columns: row.cells.count,
                         header: row.isHeader, isEmpty: row.cells.allSatisfy { $0 == nil },
-                        tableID: row.tableID, cellFrames: rendered.cells.map {
+                        tableID: row.tableID, rowID: row.id, cellFrames: rendered.cells.map {
                             (start + $0.lowerBound)..<(start + $0.upperBound)
                         }))
                     cursor = NSMaxRange(range)
@@ -471,7 +544,7 @@ public enum PinkhaPDFExport {
                 index += 1
             }
             return TextPage(frames: frames, tableRows: tableRows, images: images, drawingOrder: drawingOrder,
-                            range: CFRange(location: offset, length: cursor - offset))
+                            range: CFRange(location: offset, length: cursor - offset), usedHeight: max(0, top - box.minY))
         }
 
         func height(width: CGFloat) throws -> CGFloat {
@@ -743,10 +816,12 @@ public enum PinkhaPDFExport {
             if includeCitations, !block.citations.isEmpty {
                 text.append(attributed(block, footnote: footnote, relativeTo: root))
             }
+            let indentation = block.exportIndentation(relativeTo: root).points
             for row in table.rows {
                 try Task.checkCancellation()
                 var cells: [ParagraphLayout?] = []
-                for id in row.cellBlockIDs {
+                var rowReferences: [(column: Int, reference: Reference)] = []
+                for (column, id) in row.cellBlockIDs.enumerated() {
                     guard let id else { cells.append(nil); continue }
                     guard let cell = blocksByID[id] else { throw PinkhaDocumentExportError.invalidSnapshot }
                     let cellText: NSAttributedString
@@ -755,22 +830,26 @@ public enum PinkhaPDFExport {
                     } else {
                         let (rendered, matching) = referencedText(cell, relativeTo: block)
                         cellText = rendered
-                        // A whole row is one pagination unit. Its original
-                        // markers still use the exact shaped cell text offsets.
-                        for reference in matching {
-                            references.append(.init(offset: text.length, number: reference.number))
-                        }
+                        rowReferences.append(contentsOf: matching.map { (column, $0) })
                     }
                     cells.append(try ParagraphLayout(cellText, pageHeight: page.height, paragraphSpacing: footnote ? 5 : 8))
                 }
                 let layout = TableRowLayout(tableID: block.id, id: row.id, cells: cells, isHeader: row.isHeader)
-                // This newline is a layout carrier, never passed to CoreText,
-                // painted, copied as source, or emitted as logical ActualText.
-                text.append(NSAttributedString(string: "\n", attributes: [
-                    tableRowKey: layout,
-                    indentationKey: block.exportIndentation(relativeTo: root).points,
-                    rightToLeftKey: block.direction.isRightToLeft(locale: snapshot.locale)
-                ]))
+                let fragments = try layout.fragments(width: content.width - CGFloat(indentation), maximumHeight: content.height)
+                for fragment in fragments {
+                    for item in rowReferences where fragment.containsReference(at: item.reference.offset, column: item.column) {
+                        // A note belongs only to the continuation containing its
+                        // original shaped marker, never to every row fragment.
+                        references.append(.init(offset: text.length, number: item.reference.number))
+                    }
+                    // Layout carriers never enter persisted block identities,
+                    // CoreText, copied source text or logical ActualText.
+                    text.append(NSAttributedString(string: "\n", attributes: [
+                        tableRowKey: fragment,
+                        indentationKey: indentation,
+                        rightToLeftKey: block.direction.isRightToLeft(locale: snapshot.locale)
+                    ]))
+                }
             }
         }
 
@@ -950,6 +1029,7 @@ public enum PinkhaPDFExport {
                 // Keep one native table element across physical pages. Cells
                 // own their original shaped line spans in physical column order.
                 var tables: [String: CGPDFStructureElement] = [:]
+                var rowCells: [String: [String: [CGPDFStructureElement]]] = [:]
                 let tableRow: (TableRowDrawing) throws -> [TaggedLineRenderer] = { row in
                     let table: CGPDFStructureElement
                     if let existing = tables[row.tableID] {
@@ -959,11 +1039,21 @@ public enum PinkhaPDFExport {
                         guard document.addChild(table) == 0 else { throw PinkhaDocumentExportError.exportFailed }
                         tables[row.tableID] = table
                     }
-                    let rowElement = CGPDFStructureElement(tagType: .tableRow)
-                    guard table.addChild(rowElement) == 0 else { throw PinkhaDocumentExportError.exportFailed }
-                    return try (0..<row.columns).map { _ in
-                        let cell = CGPDFStructureElement(tagType: row.header ? .tableHeaderCell : .tableDataCell)
-                        guard rowElement.addChild(cell) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                    let cells: [CGPDFStructureElement]
+                    if let existing = rowCells[row.tableID]?[row.rowID] {
+                        guard existing.count == row.columns else { throw PinkhaDocumentExportError.exportFailed }
+                        cells = existing
+                    } else {
+                        let rowElement = CGPDFStructureElement(tagType: .tableRow)
+                        guard table.addChild(rowElement) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                        cells = try (0..<row.columns).map { _ in
+                            let cell = CGPDFStructureElement(tagType: row.header ? .tableHeaderCell : .tableDataCell)
+                            guard rowElement.addChild(cell) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                            return cell
+                        }
+                        rowCells[row.tableID, default: [:]][row.rowID] = cells
+                    }
+                    return cells.map { cell -> TaggedLineRenderer in
                         return { line, actual in
                             let element = CGPDFStructureElement(tagType: .span, attributes: .init(actualText: actual))
                             guard let content = context.beginMarkedContentSequence(.span) else { throw PinkhaDocumentExportError.exportFailed }

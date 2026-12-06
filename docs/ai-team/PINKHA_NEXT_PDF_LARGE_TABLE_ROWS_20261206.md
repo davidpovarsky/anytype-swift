@@ -17,3 +17,13 @@ The new fixture requires full long body rows, an actual long note-table row and 
 ## Status
 
 Baseline fixture source prepared; native tests NOT_RUN. The production writer is the accepted baseline. No claim of completion, PDF color acceptance, general mixed-direction copy acceptance, full App or device acceptance is made.
+
+## Actual baseline and first implementation
+
+R1 (5236d636, Mac1/Xcode27.0): actual new3 failed. Both long valid rows hit the original fresh-page refusal; the small control exposed a new-fixture column/block identifier collision. The strict original table validator was retained.
+
+R2 (f79841ea): only the corrected small control was run, actual1 PASS at 2026-12-06T00:21:12Z. Only test metadata column IDs changed. Both long fixtures and every assertion remain unchanged. Full modern output signature3697e888d87bf9f7bd6dcfc0d81d0e461cfdd4ed06de3b162914036faf9c79da and legacy signaturee00eedb276b9b09b75845d0c15ea6844cf67d340432d638e14b8d662c1146892 cover all raster bytes, selected text, structure and annotation geometry. 241 original package inputs remained stable, exact Kitfc4 clean. Both phases retain all source/dependency inputs and actual test bundles before cache reuse.
+
+The production delta now shares original complete-paragraph cell typesetters across strictly advancing layout fragments. It retains original table/row IDs and modern cell ownership across pages. Each reference is attached only to the fragment containing the actual marker offset. Rows that fit a fresh page return the original layout object. No glyph ordering, color, image or legacy-parser change is included.
+
+Candidate native3 is NOT_RUN. The old explicit 80-paragraph refusal test remains unchanged until this feature passes its full positive assertions.
