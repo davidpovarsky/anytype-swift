@@ -1,0 +1,7 @@
+# Original loaded-comparison-passage intake
+
+The original comparison now permits an explicit selection from an already loaded source passage. It displays the exact text, reference, edition, provider and license, then submits the unchanged original Transfer through the existing insertSource/native receipt authority. Full source/DTO/segment/scope/generation identity is frozen and revalidated. Queued stale scope cannot dispatch; the original save's own snapshot retirement/reload cannot substitute for a failed or successful native acknowledgement. No automatic retry or replacement editor/store is introduced.
+
+Independent root verification covers all814 packet members,270 original Git input blobs,417 original fc4 dependency blobs,38 actual native binary members and all10 raw native test cases. The real original symlink's literal and regular source identities are verified separately. The first packet assembly error is retained; no native replay. Three handoff changes are documentation only. The actual three-way merge tree is checked because the feature and root independently merged the same earlier QuestionStudy source; all other committed paths,16 unrelated unstaged historical deletions and both original local package locks remain.
+
+Actual full-package native Core10 passed. App grammar3 is not typecheck, mounted comparison, actual provider/native insertion/ACK/Undo or iPad/iPhone acceptance. Those gates remain open.
