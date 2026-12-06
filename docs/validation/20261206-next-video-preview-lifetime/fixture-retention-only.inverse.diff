@@ -1,0 +1,28 @@
+--- next-always-retain-fixture.swift
++++ R2-actual-fixture.swift
+@@ -195,7 +195,8 @@
+     }
+ 
+     private func withFixture(_ body: (Fixture) async throws -> Void) async throws {
+-        guard testRun != nil else { throw FixtureError.missingTestRun }
++        guard let run = testRun else { throw FixtureError.missingTestRun }
++        let failuresBefore = run.failureCount
+         let fixture = try Fixture()
+         do {
+             try await body(fixture)
+@@ -204,10 +205,11 @@
+                 fixture.retain(reason: "writer drain incomplete", test: self)
+                 return
+             }
+-            // XCTest may publish an async assertion to its run after this
+-            // checkpoint. Always retain this bounded fixture after real drain;
+-            // the native evidence collector owns any later audited retirement.
+-            fixture.retain(reason: "completed and drained; retained for bounded native audit", test: self)
++            guard run.failureCount == failuresBefore else {
++                fixture.retain(reason: "assertion failure", test: self)
++                return
++            }
++            try fixture.removeOwnedFiles()
+         } catch {
+             fixture.retain(reason: String(describing: error), test: self)
+             throw error

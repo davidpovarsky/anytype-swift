@@ -1,0 +1,377 @@
+{
+  "schema": "pinkha-video-root-verifier-inputs/1",
+  "repository": "davidpovarsky/anytype-swift",
+  "qualifiedSource": "abac1221258435fa0fb4656cf1e4130a691b306a",
+  "docsOnlyParent": "abac1221258435fa0fb4656cf1e4130a691b306a",
+  "deliveryLeaf": "RESOLVE_FROM_DOCS_ONLY_COMMIT_CONTAINING_THIS_SPEC",
+  "owner": {
+    "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+  },
+  "verifierPurpose": "read-only complete packet, source, fixture inverse, original Cache and actual closure verification; no native replay",
+  "product": {
+    "path": "Anytype/Sources/ServiceLayer/VideoPreviewStorage/VideoPreviewStorage.swift",
+    "originalUpstreamBlob": "07cfda11bf4492c8da5c1655823dc8a1aa6e2282",
+    "baselineSeamBlob": "63ca768c8b4a6eabff0ecc85730c4e22ed4875a9",
+    "candidateBlob": "7375dca619d5c552eb9ad7c8cb1d2c8aa9ef8e6a",
+    "behavior": "Retire the successful completed Task before the unchanged synchronous original Cache write; retain original same-key coalescing and failure paths."
+  },
+  "fixture": {
+    "path": "AnyTypeTests/Services/VideoPreviewStorageLifetimeTests.swift",
+    "baselineBlob": "d3bab6b6f4aa9166792ee5e3ff609052a53d9bf5",
+    "candidateBlob": "bbf1faae6c5fb0d8aac2511f5b403778a034526d",
+    "candidateSHA256": "553fbf3949e7da6c3858b0d48130206c1488a04f4b70b11edce0dda9320ce271",
+    "allTenMethodBodiesAndAssertionsUnchanged": true,
+    "onlySharedHelperDifference": "Always retain owned fixture after actual writer drain; remove failureCount-dependent successful deletion. Exact two-hunk inverse retained."
+  },
+  "packets": [
+    {
+      "id": "baseline-r1",
+      "archive": {
+        "bytes": 1151379,
+        "members": 291,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/video-preview-baseline-r1-complete.tar.gz",
+        "phaseMembers": 277,
+        "sha256": "869c04d14e664e972c541c1fc25db964055699b1a6a3793fbcc978130bbc52fd"
+      },
+      "archiveManifest": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r1-complete/archive-manifest.json",
+        "sha256": "2afe39568b26144913fd7fe32717564508c790f050868cc2a696bd00d3b33ebf"
+      },
+      "sealReceipt": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r1-complete/receipt.json",
+        "sha256": "69d6f0609c47d2af84589832c533a28d1d27c1593d63d84278c4efdd9262496c"
+      },
+      "source": "d5676b4f1795325050578cc2922e82078ceb345d",
+      "expected": {
+        "nativeMethods": 0,
+        "nativeExit": 65,
+        "source": 16,
+        "dependency": 90,
+        "products": 25,
+        "xcresult": 20,
+        "phaseNodes": 277,
+        "archiveMembers": 291
+      },
+      "products": {
+        "manifestSHA256": "72c79364badf75bcc686dbfbd4281c9a3a56d4ac3c751755e821b3c639310a16",
+        "members": 25,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r1/native-products"
+      },
+      "xcresult": {
+        "manifestSHA256": "03d600aa3dd8a7d09a25862dccaef3e3dcdd36384e69661c3f28b2b96874d88f",
+        "members": 20,
+        "outsideReusedCache": true,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r1/VideoPreviewLifetime.xcresult"
+      }
+    },
+    {
+      "id": "baseline-r2",
+      "archive": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/video-preview-baseline-r2-complete.tar.gz",
+        "bytes": 113666225,
+        "sha256": "7ea0f13a3647bf8b138374162d4e1a02dad2b0c212a6cd61c15f835f3eb6cf49",
+        "members": 2200,
+        "phaseMembers": 2140
+      },
+      "archiveManifest": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r2-complete-r2/archive-manifest.json",
+        "sha256": "37c06b20b455525468cfd50dec73304b429169a980b0665bb42005c91ff14b22"
+      },
+      "sealReceipt": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r2-complete-r2/receipt.json",
+        "sha256": "34412ce35a9bde994ff895b54fa87869488104676ddee10dc9d00d77170fc798"
+      },
+      "source": "3138037bc37331f5bae3962482778884150ef269",
+      "expected": {
+        "nativeMethods": 10,
+        "passed": 5,
+        "failed": 5,
+        "skipped": 0,
+        "failedAssertions": 7,
+        "nativeExit": 65,
+        "source": 20,
+        "dependency": 90,
+        "products": 39,
+        "xcresult": 1864,
+        "phaseNodes": 2140,
+        "archiveMembers": 2200,
+        "movieExports": 12,
+        "textWitnesses": 0,
+        "retainedFailedDirectories": "NOT_PROVEN"
+      },
+      "products": {
+        "manifestSHA256": "3ab4561b32bcb28e33a487250bc32148307434735dae13034bc7ac681894b7bf",
+        "members": 39,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r2/native-products"
+      },
+      "xcresult": {
+        "manifestSHA256": "0bac3670a8554840f2f3a6077a90a9516ad4b518081d5d3518a512fddb409a65",
+        "members": 1864,
+        "outsideReusedCache": true,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/baseline-r2/VideoPreviewLifetime.xcresult"
+      }
+    },
+    {
+      "id": "candidate-r1",
+      "archive": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/video-preview-candidate-r1-complete.tar.gz",
+        "bytes": 1782804,
+        "sha256": "34470819466afdca700c0409cfab57402db2c88ba7dc3f5878c799978cc9cd7f",
+        "members": 499,
+        "phaseMembers": 387
+      },
+      "archiveManifest": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1-complete/archive-manifest.json",
+        "sha256": "f2cb6b3369db2c913696a6ebc63f99a41cb8440c63899de96c077147df515440"
+      },
+      "sealReceipt": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1-complete/receipt.json",
+        "sha256": "e423c82c0e344fdb6a7902cb42bb65f6e4dde8318617ec48e16c5f53d7e8a92e"
+      },
+      "source": "abac1221258435fa0fb4656cf1e4130a691b306a",
+      "expected": {
+        "nativeMethods": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "nativeExit": 0,
+        "source": 27,
+        "dependency": 90,
+        "products": 39,
+        "xcresult": 104,
+        "phaseNodes": 387,
+        "archiveMembers": 499,
+        "movieExports": 12,
+        "textWitnesses": 10,
+        "retainedDirectories": 10,
+        "retainedFileBytes": 16902
+      },
+      "products": {
+        "manifestSHA256": "0f8eb6e07c89de993ff79014fe64057fb957c3c0f41770b2b29a91753637c526",
+        "members": 39,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1/native-products"
+      },
+      "xcresult": {
+        "manifestSHA256": "6b058b5a7b11793f54c1596914de2665ced0ca058a0f1c67e7864fdfc4fece71",
+        "members": 104,
+        "outsideReusedCache": true,
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1/VideoPreviewLifetime.xcresult"
+      }
+    }
+  ],
+  "perPacketBindings": {
+    "rawReceipt": "phase/receipt.json",
+    "actualCases": "phase/actual-cases.json",
+    "xcresultSummary": "phase/xcresult-summary.stdout",
+    "xcresultTests": "phase/xcresult-tests.stdout",
+    "nativeStdout": "phase/native.stdout",
+    "nativeStderr": "phase/native.stderr",
+    "originalSourcePrefix": "phase/original-source",
+    "originalSourceManifest": "phase/original-source-copy-manifest.json",
+    "sourceBefore": "phase/source-inputs-before.json",
+    "sourceAfter": "phase/source-inputs-after.json",
+    "componentPrefix": "phase/component-inputs",
+    "componentManifest": "phase/component-source-manifest.json",
+    "componentBefore": "phase/component-inputs-before.json",
+    "dependenciesPrefix": "phase/original-dependencies/24e47109e31b2031cb26e25cc1b81b607496066c",
+    "dependenciesBefore": "phase/dependency-inputs-before.json",
+    "dependenciesAfter": "phase/dependency-inputs-after.json",
+    "resolvedPin": "phase/resolved-pin.json",
+    "productsPrefix": "phase/native-products",
+    "productsManifest": "phase/native-products-manifest.json",
+    "xcresultPrefix": "phase/VideoPreviewLifetime.xcresult",
+    "xcresultManifest": "phase/xcresult-manifest.json",
+    "note": "Compile-only baseline has zero actual methods; verifier must not fabricate runtime cases there."
+  },
+  "exactOriginalCache": {
+    "repository": "hyperoslo/Cache",
+    "revision": "24e47109e31b2031cb26e25cc1b81b607496066c",
+    "version": "7.4.0",
+    "trackedFiles": 90
+  },
+  "codeBindings": {
+    "controllerPath": "docs/validation/20261206-next-video-preview-lifetime/run_original_catalyst.py",
+    "controllerSHA256": "52ed0a9b032d4cb0c719ebe7c2b07ba5be6370542b1686e5ca1de707de69fb74",
+    "generatorPath": "docs/validation/20261206-next-video-preview-lifetime/prepare_component.py",
+    "candidateGeneratorSHA256": "8ba1a9f16002d702c514269428b4ffc5ef3787af435f1c0966ce19871554a077",
+    "planPath": "docs/validation/20261206-next-video-preview-lifetime/native-plan.json",
+    "candidatePlanSHA256": "7ee1a4e4100a8eadfb2f2d1524dba6796617ce1908b0e5ddbc02b7f69f94600f",
+    "candidateWrapperMember": "metadata/launch-candidate-r1.py",
+    "candidateWrapperSHA256": "e9a0139c5e6a894d0817a7781224e35d4c3345bff66335df23b15fa61d7ff864",
+    "candidateCollectorMember": "metadata/seal-candidate-r1.py",
+    "candidateCollectorSHA256": "7467446e685c997ea68c0af8af6d7eb144b719cd33a4d3e829ffe452cec12a31",
+    "baselineSourceGitBindings": "Use each packet's immutable source SHA for whole controller/generator/plan/source blobs, not latest branch bytes."
+  },
+  "fixtureInverses": {
+    "r1ToR2": "docs/validation/20261206-next-video-preview-lifetime/fixture-only-r2.diff",
+    "r2ToCandidate": "docs/validation/20261206-next-video-preview-lifetime/fixture-retention-only.diff",
+    "candidateToR2": "docs/validation/20261206-next-video-preview-lifetime/fixture-retention-only.inverse.diff",
+    "retentionProof": "docs/validation/20261206-next-video-preview-lifetime/fixture-retention-source-proof.json",
+    "allTenMethodBodiesUnchanged": true,
+    "helperOnlyDifferences": "Supported native AVAssetWriter completion for R2; exactly two always-retain helper hunks for candidate.",
+    "baselineAfterRetentionPolicySibling": "cf97decb06423259e966570e63015aca8b922929",
+    "baselineSiblingNative": "NOT_RUN"
+  },
+  "retainedCandidate": {
+    "index": "metadata/retained-fixtures.json",
+    "indexSHA256": "697e9a535374f58e1e73732aef9e6cb48d414bae164d76a9aa0ef994fec2461e",
+    "directoryPrefix": "metadata/retained-fixtures",
+    "attachmentManifest": "metadata/native-attachments/manifest.json",
+    "attachmentManifestSHA256": "1ea3824e6d749a8af7654aa75f732078e6efd7e7aae1a79719eb0f030dcd50ed",
+    "textPrefix": "Retained owned video-preview fixture at ",
+    "reason": "completed and drained; retained for bounded native audit",
+    "nativeTextWitnesses": 10,
+    "nativeMovieExports": 12,
+    "ownerBytes": "actual UUID from exact original Foundation directory name",
+    "canonicalAlias": "Observed /var path canonicalizes to original /private/var/folders path; no synthetic path replacement.",
+    "sourceBeforeAfterUnchanged": true
+  },
+  "closure": {
+    "candidateInnerReceipt": "82530e6e39d24c91234bdc1dc24585f653d397d5ee89fe00c5b7050ec5c4f7ea",
+    "candidateWrapperReceipt": "8d8ff6d2ce56830e194ce5b10da5f8b124cc709ead6294f27a55bbf6505ce1d7",
+    "nativeLease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-video-preview-255b921a-candidate-r1.json",
+      "sha256": "7b15884c5d8f163f62cda88e53ca6995dcba6a141373a787fbf023205addf50e"
+    },
+    "wrapperLease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-video-preview-255b921a-candidate-r1-launch.json",
+      "sha256": "e8f59c996fe37577900ead771625fb420caef7647145b8ddc2301f3ffcd1efe9"
+    },
+    "candidateClosedPIDPairs": 29,
+    "attachmentReader": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xcresulttool",
+        "export",
+        "attachments",
+        "--path",
+        "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1/VideoPreviewLifetime.xcresult",
+        "--output-path",
+        "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/candidate-r1-complete/metadata/native-attachments"
+      ],
+      "pid": 12207,
+      "pgid": 12207,
+      "exit": 0,
+      "pidAbsent": true,
+      "groupAbsent": true,
+      "reapedIdentityNeverSignalled": true
+    },
+    "allPhases": "Bind actual raw receipt owner/attempt/source/controller, wait result, finished lease and preserved process/group closure per packet. Historical retired numeric identities never grant later signal authority.",
+    "currentNativeAllocation": 0,
+    "currentMac1TotalSourceAndCustody": {
+      "diskBytes": 322122547,
+      "ramBytes": 268435456
+    },
+    "extraSimultaneousMac1SourceBudget": false
+  },
+  "stageHistory": {
+    "r6": "Actual NO_CHECKOUT / zero native; unique merge-base premise rejected by actual local graph.",
+    "r6ReceiptSHA256": "52613e681f7b283be0ac4eec0d618ed5bc2c3aeab35cb5fb77800788edb7735e",
+    "r6LeaseSHA256": "cd8253f60db3591ca37a3ef6fc98f5e3f88df68724c64df53949c2adb1fb6704",
+    "readOnlyAncestrySHA256": "0f206640f5dd88069377c59cc107ecd8ece5add334829e4f1588b96922155fe1",
+    "readOnlyParentGraphSHA256": "7bb11b49f7af8237abf1d7222d1537a9170fc6244f2fec061dffc7248fe3a50e",
+    "actualCommonAncestors": [
+      "c60fe404543387bc70b563ec8ed6cafb14585d29",
+      "b584894397e60a66a74584e4515e0137c0472bc5"
+    ],
+    "r7": {
+      "status": "EXACT_SPARSE_SOURCE_STAGED_NATIVE_NOT_RUN",
+      "error": null,
+      "source": "abac1221258435fa0fb4656cf1e4130a691b306a",
+      "allActualChildrenClosed": true,
+      "finished": "2026-12-06T20:41:20.849316+00:00",
+      "nativeTests": 0,
+      "compiler": false,
+      "generator": false,
+      "receipt": {
+        "path": "/Users/m1/builds/pinkha-next-video-preview-255b921a/evidence/source-stage-r7.json",
+        "sha256": "94dad43d796303e646a1a143dc894bf9e2b5582d36e27fa9b18a89baf5fc85fc",
+        "bytes": 180836
+      },
+      "lease": {
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-video-preview-255b921a-source-r7.json",
+        "sha256": "24eaea3d5ba7116671cc4f6bc2e3bbb024069563f8dceb3fe4cc3ef8233ea45a"
+      },
+      "admission": {
+        "freeDisk": 12088889344,
+        "requiredDisk": 8388608000,
+        "availableMemory": 9277129359,
+        "requiredMemory": 5771362304,
+        "at": "2026-12-06T20:41:18.270844+00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "method": "testCancelledCallerDoesNotChangeOtherCallersOriginalPreview()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheDoesNotHideDeletedSource()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheDoesNotRetainCompletedTaskImage()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheRegeneratesReplacedMovie()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testConcurrentSameKeyRequestsUseOneOriginalCachedPreview()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testDistinctURLsAndSizesReleaseTheirCompletedResultsAfterEviction()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testMissingMovieFailureCanRetryWhenRealFileAppears()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testNilOriginalCacheDoesNotHideReplacedMovie()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testOriginalCacheHitStillWorksAfterSourceRemoval()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testRealCacheRemovalPositiveControlReleasesNativeImage()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    }
+  ],
+  "limits": {
+    "fullAppRuntime": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "automaticMemoryPressureEvictionTiming": "NOT_CLAIMED",
+    "newPromptCallerCancellation": "NOT_CLAIMED",
+    "performanceBenchmark": "NOT_CLAIMED",
+    "originalMemoryCacheCountLimit": 100,
+    "diskConfigurationUnchanged": true,
+    "historicalR2RetainedDirectories": "NOT_PROVEN"
+  }
+}
