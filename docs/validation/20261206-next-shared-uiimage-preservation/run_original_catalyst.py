@@ -48,6 +48,7 @@ locks = []
 lease = None
 leasepath = None
 active_child = None
+owned_children = []
 cache_owner_path = WORK / "native-cache-owner.json"
 exit_code = 125
 
@@ -185,14 +186,41 @@ def group_closed(pid):
         return True
 
 def stop_owned(child):
+    # Signal only while the exact Popen parent is still ours and unreaped.
+    # A reaped parent with a live group is retained as CLOSURE_PENDING; do not
+    # signal a numeric old PGID without a separate proven member identity.
+    actions = []
     if child.poll() is None:
-        os.killpg(child.pid, signal.SIGTERM)
+        try:
+            os.killpg(child.pid, signal.SIGTERM)
+            actions.append("SIGTERM_OWN_LIVE_PARENT_GROUP")
+        except ProcessLookupError:
+            actions.append("GROUP_ESRCH_DURING_TERM_RACE")
         try:
             child.wait(timeout=10)
         except subprocess.TimeoutExpired:
-            os.killpg(child.pid, signal.SIGKILL)
-            child.wait(timeout=10)
-    return child.returncode
+            if child.poll() is None:
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    actions.append("SIGKILL_OWN_LIVE_PARENT_GROUP")
+                except ProcessLookupError:
+                    actions.append("GROUP_ESRCH_DURING_KILL_RACE")
+            try:
+                child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                actions.append("OWN_PARENT_WAIT_TIMEOUT")
+    return {"parent_exit": child.poll(), "group_closed": group_closed(child.pid),
+            "actions": actions}
+
+def observe_owned_closure():
+    observations = []
+    for label, child in owned_children:
+        parent_exit = child.poll()
+        observations.append({"phase": label, "pid": child.pid, "pgid": child.pid,
+                             "parent_reaped": parent_exit is not None,
+                             "parent_exit": parent_exit,
+                             "group_closed": group_closed(child.pid), "observed_at": now()})
+    return observations
 
 def bounded(label, command, timeout):
     global active_child
@@ -202,7 +230,10 @@ def bounded(label, command, timeout):
     with (phase / (label + ".log")).open("xb") as log:
         active_child = subprocess.Popen(command, cwd=package, env=env, stdout=log,
                                         stderr=subprocess.STDOUT, start_new_session=True)
+        owned_children.append((label, active_child))
         r[label]["pid"] = active_child.pid
+        r[label]["pgid"] = active_child.pid
+        lease.setdefault("owned_children", []).append({"phase": label, "pid": active_child.pid, "pgid": active_child.pid})
         lease["child_pid"] = active_child.pid
         lease["phase"] = label
         lease_save()
@@ -210,7 +241,8 @@ def bounded(label, command, timeout):
         try:
             code = active_child.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
-            code = stop_owned(active_child)
+            r[label]["timeout_cleanup"] = stop_owned(active_child)
+            code = active_child.poll()
             r[label]["timed_out"] = True
         r[label].update(exit_code=code, finished_at=now(),
                         group_closed=group_closed(active_child.pid),
@@ -360,6 +392,7 @@ try:
         assert cache_owner_path.is_file(), "NO_DISPATCH: cache already exists without own proof"
         owner = json.loads(cache_owner_path.read_text())
         assert owner["identity"] == identity, "NO_DISPATCH: another cache owner"
+        assert not owner.get("active_phase"), "NO_DISPATCH: prior cache owner phase is not retired"
         prior = owner.get("last_sealed_phase")
         assert prior and (P(prior) / "receipt.json").is_file(), "Prior cache use is not fully sealed"
         prior_receipt = json.loads((P(prior) / "receipt.json").read_text())
@@ -369,6 +402,9 @@ try:
     capacity("capacity_before")
     if not cache_owner_path.exists():
         write_json(cache_owner_path, {"identity": identity, "first_admitted_at": now()})
+    owner = json.loads(cache_owner_path.read_text())
+    owner["active_phase"] = str(phase)
+    write_json(cache_owner_path, owner)
     for k in ["derived", "sources", "packages"]:
         P(plan[k]).mkdir(parents=True, exist_ok=True)
     leasepath = STATE / "leases" / ("pinkha-next-shared-image-255b921a-" + args.attempt + ".json")
@@ -432,10 +468,17 @@ try:
     r["source_and_dependencies_stable"] = True
     retain_native_products(plan)
     retain_failed_fixtures()
-    r["cache_reuse_safe"] = True
-    owner = json.loads(cache_owner_path.read_text())
-    owner["last_sealed_phase"] = str(phase)
-    write_json(cache_owner_path, owner)
+    if result.exists():
+        result_before = tree_inputs(result)
+        write_json(phase / "xcresult-manifest.json", result_before)
+        assert result_before == tree_inputs(result), "Actual xcresult changed during sealing"
+        r["xcresult_custody"] = {"path": str(result), "members": len(result_before),
+                                "manifest_sha256": sha(phase / "xcresult-manifest.json"),
+                                "location_outside_reused_caches": True}
+    else:
+        r["xcresult_custody"] = {"present": False, "reason": "Native command emitted no xcresult"}
+    r["custody_sealed"] = True
+    r["cache_reuse_safe"] = False  # Only final verified process closure may release it.
     # Detailed original runtime case names are reconciled from the retained xcresult
     # tree before any broader qualification. A compiler exit is never a test pass.
     if args.cohort == "candidate36" and code == 0:
@@ -449,17 +492,50 @@ except BaseException as error:
     r.update(status="CONTROLLER_ERROR", error=repr(error), traceback=traceback.format_exc())
     exit_code = 125
 finally:
-    if active_child is not None:
-        r["exception_owned_child_exit"] = stop_owned(active_child)
-        r["exception_owned_child_group_closed"] = group_closed(active_child.pid)
+    cleanup = []
+    for label, child in owned_children:
+        if child.poll() is None:
+            try:
+                cleanup.append({"phase": label, **stop_owned(child)})
+            except BaseException as error:
+                cleanup.append({"phase": label, "error": repr(error)})
+    r["exception_owned_cleanup"] = cleanup
+    closure = observe_owned_closure()
+    r["owned_process_closure"] = closure
+    all_closed = all(x["parent_reaped"] and x["group_closed"] for x in closure)
+    r["all_owned_processes_closed"] = all_closed
     r["finished_at"] = now()
     r["controller_exit_code"] = exit_code
     r["free_after"] = freebytes()
     if lease is not None:
-        lease.update(state="finished", finished=now(), exit_code=exit_code, after_bytes=r["free_after"])
-        lease.pop("child_pid", None)
+        lease["owned_process_closure"] = closure
+        lease["exit_code"] = exit_code
+        lease["after_bytes"] = r["free_after"]
+        if all_closed:
+            lease.update(state="finished", finished=now())
+            lease.pop("child_pid", None)
+            r["lease_finished"] = True
+        else:
+            # Keep this declared allocation visible to the original ledger.
+            # Preserve child handles and existing running state; no false release.
+            lease.update(state="running", phase="CLOSURE_PENDING",
+                         closure_pending=True, controller_returned_at=now())
+            r["lease_finished"] = False
+            r["status"] = "CLOSURE_PENDING"
+            r["cache_reuse_safe"] = False
+            exit_code = 125
+            r["controller_exit_code"] = exit_code
         lease_save()
-        r["lease_finished"] = True
+    r["cache_reuse_safe"] = bool(all_closed and r.get("custody_sealed")
+                                 and r.get("source_and_dependencies_stable"))
+    if cache_owner_path.exists() and lease is not None:
+        owner = json.loads(cache_owner_path.read_text())
+        if r["cache_reuse_safe"]:
+            owner["last_sealed_phase"] = str(phase)
+            owner.pop("active_phase", None)
+        else:
+            owner["active_phase"] = str(phase)
+        write_json(cache_owner_path, owner)
     save()
     for f in reversed(locks):
         fcntl.flock(f.fileno(), fcntl.LOCK_UN)
