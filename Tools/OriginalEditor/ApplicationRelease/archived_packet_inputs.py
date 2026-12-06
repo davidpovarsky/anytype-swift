@@ -72,6 +72,11 @@ def debug_control_binding(path,expected_sha256,before):
     require(str(q.get("run_id"))==str(before["run_id"])
             and str(q.get("run_attempt"))==str(before["run_attempt"])=="1",
             "Debug control transport cannot substitute a Release execution")
-    return {"source_sha":q["source_sha"],"run_id":str(before["run_id"]),"run_attempt":"1",
+    result = {"source_sha":q["source_sha"],"run_id":str(before["run_id"]),"run_attempt":"1",
             "local_execution_sha256":identity["local_execution_sha256"],
             "observation":observation}
+    from application_postbuild_input import qualified_postbuild_proof
+    postbuild = qualified_postbuild_proof(q)
+    if postbuild is not None:
+        result["postbuild_execution"] = postbuild
+    return result

@@ -31,7 +31,7 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
                     [('source_sha', 'head_sha'), ('run_id', 'run_id'), ('run_attempt', 'run_attempt')]),
             'Original Clang compiler receipt identity differs')
     maps, includes = clang_arguments(collection['compiler_arguments'])
-    from hosted_hanlin_clang import HanlinDeclarations
+    from application_hanlin_clang import HanlinDeclarations
     local = HanlinDeclarations(derived, exported, collection, source, lock_path)
     package_root = unaliased(derived / 'SourcePackages/checkouts', derived, True)
     generated = unaliased(derived / ('Build/Intermediates.noindex/GeneratedModuleMaps-' + platform_name), derived, True)

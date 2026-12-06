@@ -9,6 +9,50 @@
       "original_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_clang_product_closure.py": {
+      "current_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91",
+      "edits": [
+        {
+          "after": "from application_hanlin_clang import HanlinDeclarations",
+          "before": "from hosted_hanlin_clang import HanlinDeclarations",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_clang_product_closure.py",
+      "original_sha256": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py": {
+      "current_sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c",
+      "edits": [
+        {
+          "after": "from application_local_execution import current_identity",
+          "before": "from local_execution import current_identity",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/consumer_failure_capture.py",
+      "original_sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_framework_consumer_retention.py": {
+      "current_sha256": "f3cec74c2aaae8ab66403638dc9aa6ff8bcef0b4881660c9beec8694404735eb",
+      "edits": [
+        {
+          "after": "from application_framework_profile import BRANCH, REPOSITORY, sha256",
+          "before": "from hosted_framework_profile import HOSTED_BRANCH as BRANCH, REPOSITORY, sha256",
+          "count": 1
+        },
+        {
+          "after": "from application_local_execution import current_identity",
+          "before": "from local_execution import current_identity",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_framework_consumer_retention.py",
+      "original_sha256": "939e6786d5aa24c5de1eca4e1ebf9b76ceee9892c328276bf3d1cbfe23cbcd47",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/application_framework_products.py": {
       "current_sha256": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d",
       "edits": [
@@ -30,6 +74,89 @@
       ],
       "original_path": "Tools/OriginalEditor/framework_products.py",
       "original_sha256": "8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_hanlin_clang.py": {
+      "current_sha256": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff",
+      "edits": [
+        {
+          "after": "PIN_PATH = Path(__file__).with_name('application-hanlin-clang-source.json')",
+          "before": "PIN_PATH = 'Tools/OriginalEditor/HostedSDK/hanlin-clang-source.json'",
+          "count": 1
+        },
+        {
+          "after": "REVISION = '50b69740252c519d46a46ec0e766b17cf25c8064'",
+          "before": "REVISION = '9bcdecfc829d446a773a78b249e894e204b1bcaa'",
+          "count": 1
+        },
+        {
+          "after": "pin_raw = stable_bytes(unaliased(PIN_PATH, Path(__file__).parent, False))",
+          "before": "pin_raw = stable_bytes(unaliased(self.root / PIN_PATH, self.root, False))",
+          "count": 1
+        },
+        {
+          "after": "self.pin.get('schema') == 'otzaria.original-application-hanlin-clang-source/1'",
+          "before": "self.pin.get('schema') == 'otzaria.original-hanlin-clang-source/1'",
+          "count": 1
+        },
+        {
+          "after": "len(self.maps) == 5 and len(self.headers) == 30 and len(self.roots) == 7\n                and len(set(self.maps + self.headers)) == 35",
+          "before": "len(self.maps) == 2 and len(self.headers) == 5 and len(self.roots) == 3\n                and len(set(self.maps + self.headers)) == 7",
+          "count": 1
+        },
+        {
+          "after": "        source_pin = stable_bytes(unaliased(self.root / 'Tools/Hanlin/application-sdk50b.lock.json', self.root, False))\n        preparation = stable_bytes(unaliased(self.root / 'Tools/Hanlin/prepare_application_sdk.py', self.root, False))\n        application = source['assistant_dependency_source']['application_sdk']\n        require(json.loads(source_pin)['revision'] == REVISION\n                and source['assistant_dependency_source']['hanlin_source'] == REVISION\n                and application['mode'] == 'application-v1'\n                and application['sourceContractSHA256'] == self.pin['original_application_source_contract_sha256'],\n                'Original application Hanlin preparation/source identity differs')\n        marker_raw = stable_bytes(unaliased(self.prepared / '.hanlin-sdk/installation.json', self.prepared, False))\n        native_raw = stable_bytes(unaliased(self.prepared / '.hanlin-sdk/native-artifacts-installed.json', self.prepared, False))\n        require(identity(marker_raw)['sha256'] == application['originalInstallationSHA256']\n                and identity(native_raw)['sha256'] == application['originalNativeInstallationSHA256']\n                and source['assistant_dependency_source']['nativeInputs']['catalogSHA256']\n                    == self.pin['original_native_catalog_sha256'],\n                'Original application installation or native catalog differs')\n        canonical = unaliased(self.root / 'build/application50b-clang-source', self.root, True)\n",
+          "before": "        source_pin = stable_bytes(unaliased(self.root / 'Tools/Hanlin/source.json', self.root, False))\n        preparation = stable_bytes(unaliased(self.root / 'Tools/Hanlin/prepare_sdk.py', self.root, False))\n        require(identity(source_pin) == self.pin['original_source_pin']\n                and identity(preparation) == self.pin['original_preparation_helper']\n                and json.loads(source_pin)['revision'] == REVISION\n                and source['assistant_dependency_source']['hanlin_source'] == REVISION,\n                'Original Hanlin preparation/source identity differs')\n        marker_raw = stable_bytes(unaliased(self.prepared / '.pinkha-source.json', self.prepared, False))\n        marker = json.loads(marker_raw)\n        require(marker.get('revision') == REVISION\n                and marker.get('assistantCapabilities') == json.loads(source_pin)['assistantCapabilities']\n                and marker.get('nativeInputs', {}).get('catalogSHA256')\n                    == marker['assistantCapabilities']['nativeCatalogSHA256'],\n                'Prepared Hanlin source marker differs from original preparation')\n        canonical = unaliased(self.root / 'build/hanlin-source', self.root, True)\n",
+          "count": 1
+        },
+        {
+          "after": "and raw == actual,",
+          "before": "and raw == actual and marker['files'].get(name) == expected['sha256'],",
+          "count": 1
+        },
+        {
+          "after": "'manifest_path': str(PIN_PATH),",
+          "before": "'manifest_path': PIN_PATH,",
+          "count": 1
+        },
+        {
+          "after": "retain(PIN_PATH, 'application-hanlin-clang-source.json', owned_root=Path(__file__).parent)",
+          "before": "retain(root / PIN_PATH, 'hanlin-clang-source.json')",
+          "count": 1
+        },
+        {
+          "after": "retain(root / 'Tools/Hanlin/application-sdk50b.lock.json', 'Hanlin-source.json')",
+          "before": "retain(root / 'Tools/Hanlin/source.json', 'Hanlin-source.json')",
+          "count": 1
+        },
+        {
+          "after": "retain(root / 'Tools/Hanlin/prepare_application_sdk.py', 'Hanlin-prepare_sdk.py')",
+          "before": "retain(root / 'Tools/Hanlin/prepare_sdk.py', 'Hanlin-prepare_sdk.py')",
+          "count": 1
+        },
+        {
+          "after": "retain(root / 'Dependencies/Hanlin/.hanlin-sdk/installation.json', 'Hanlin-prepared-source.json')",
+          "before": "retain(root / 'Dependencies/Hanlin/.pinkha-source.json', 'Hanlin-prepared-source.json')",
+          "count": 1
+        },
+        {
+          "after": "pin = json.loads(PIN_PATH.read_bytes())",
+          "before": "pin = json.loads((root / PIN_PATH).read_bytes())",
+          "count": 1
+        },
+        {
+          "after": "the 35 reviewed declarations already compiled",
+          "before": "the seven reviewed declarations already compiled",
+          "count": 1
+        },
+        {
+          "after": "all 35 reviewed",
+          "before": "all seven reviewed",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_hanlin_clang.py",
+      "original_sha256": "5285b2e4078bce7ee8d1d1bd8b28ff257b31e2a46da82ad3cec4cda0ebc9a040",
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": {
@@ -55,16 +182,54 @@
       "original_sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
+      "current_sha256": "e94586c70182fcedc4ed799e878ba0b8eaecc06078ba69c474eb53a696f78df4",
+      "edits": [
+        {
+          "after": "    result = {\"source_sha\":q[\"source_sha\"],\"run_id\":str(before[\"run_id\"]),\"run_attempt\":\"1\",\n            \"local_execution_sha256\":identity[\"local_execution_sha256\"],\n            \"observation\":observation}\n    from application_postbuild_input import qualified_postbuild_proof\n    postbuild = qualified_postbuild_proof(q)\n    if postbuild is not None:\n        result[\"postbuild_execution\"] = postbuild\n    return result",
+          "before": "    return {\"source_sha\":q[\"source_sha\"],\"run_id\":str(before[\"run_id\"]),\"run_attempt\":\"1\",\n            \"local_execution_sha256\":identity[\"local_execution_sha256\"],\n            \"observation\":observation}",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py",
+      "original_sha256": "0c5ff80243b407e392c24c964c59c5771a9edba2094b6f20e42cecb365ce602c",
+      "original_source": "9e26543d5fc567e84508e2897d367bffc1e4ff05"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py": {
+      "current_sha256": "ab57b45655d9afb0ef2f3dff8ba541f86e0006f392187f367c23c2f46acf0efe",
+      "edits": [
+        {
+          "after": "from application_framework_profile import TARGET, sha256, source_observation",
+          "before": "from hosted_framework_profile import TARGET, sha256, source_observation",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py",
+      "original_sha256": "a52a93e2367ad01c39aa47466578f62711184772962d6b526c9a61323c6d6132",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/collect_release_graphs.py": {
-      "current_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5",
-      "edits": [],
+      "current_sha256": "1fbffa8521e1e3e74a97e6004c08bab48c88ac91b5383fbdb2a9b679686ffb34",
+      "edits": [
+        {
+          "after": "from application_framework_profile import TARGET, sha256, source_observation",
+          "before": "from hosted_framework_profile import TARGET, sha256, source_observation",
+          "count": 1
+        }
+      ],
       "original_path": "Tools/OriginalEditor/HostedRelease/collect_release_graphs.py",
       "original_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
     "Tools/OriginalEditor/ApplicationRelease/release_clang.py": {
-      "current_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
-      "edits": [],
+      "current_sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602",
+      "edits": [
+        {
+          "after": "from application_hanlin_clang import HanlinDeclarations",
+          "before": "from hosted_hanlin_clang import HanlinDeclarations",
+          "count": 1
+        }
+      ],
       "original_path": "Tools/OriginalEditor/HostedRelease/release_clang.py",
       "original_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
@@ -196,6 +361,79 @@
       "original_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": {
+      "current_sha256": "e3b2675260cf7dccea6db603aac25f3e1753c8e04801f6c41017a1cc98f45a91",
+      "edits": [
+        {
+          "after": "from application_clang_product_closure import export_clang_declarations",
+          "before": "from hosted_clang_product_closure import export_clang_declarations",
+          "count": 1
+        },
+        {
+          "after": "from application_hanlin_clang import retain_actual_clang_inputs",
+          "before": "from hosted_hanlin_clang import retain_actual_clang_inputs",
+          "count": 1
+        },
+        {
+          "after": "from application_consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular",
+          "before": "from consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular",
+          "count": 1
+        },
+        {
+          "after": "from application_framework_consumer_retention import retain_built_consumer",
+          "before": "from hosted_framework_consumer_retention import retain_built_consumer",
+          "count": 1
+        },
+        {
+          "after": "    root, evidence, work = args.root.resolve(), args.evidence.resolve(), args.work.resolve()\n    require(not args.source_only, 'This explicit continuation must execute its real post-build gates')\n    from application_postbuild_input import admission, prepare_runtime, verify_end\n    context = admission(args)\n    profile = read_manifest()\n    before = context['before']\n    control = context['compiled_control']\n    receipt['execution_control'] = control\n    receipt['control_sha'] = control['controller']['sha']\n    receipt['postbuild_execution'] = context['postbuild_execution']\n    receipt.update(source_sha=before['head_sha'], run_id=before['run_id'], run_attempt=before['run_attempt'],\n                   execution_identity=before['execution_identity'])\n    from application_native_sdk_input import verify as verify_import_abi\n    require(args.import_abi_receipt and args.import_abi_receipt.resolve() == args.build_evidence.resolve() / 'original-native-adoption.json',\n            'Continuation must retain the actual original native input owner')\n    installation = verify_import_abi(root, args.import_abi_receipt, args.import_abi_sha256, before)\n    require(installation == context['original']['heart'], 'Original native component changed after framework build')\n    write(evidence / 'import-abi-before.json', installation)\n    sys.path.insert(0, str(root / 'Tools/Hanlin'))\n    from application_hanlin_input import verify as verify_hanlin\n    hanlin_before = verify_hanlin(root / 'Dependencies/Hanlin')\n    require(hanlin_before == json.loads((args.build_evidence / 'original-hanlin-snapshot.json').read_text()),\n            'Original canonical SDK input changed after framework build')\n    write(evidence / 'original-hanlin-snapshot.json', hanlin_before)\n    preflight = prepare_runtime(root, evidence, before['execution_identity'])\n    sdk = command(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version'], root, evidence, 'actual-simulator-sdk', 30).strip()\n    require(sdk == context['original']['sdk'], 'Post-build SDK differs from actual compiler')\n    swift = command(['xcrun', 'swiftc', '--version'], root, evidence, 'actual-swift', 30).strip()\n    require(swift == context['original']['swift'], 'Post-build Swift differs from actual compiler')\n    receipt.update(preflight=preflight, sdk=sdk, swift=swift, heart=installation,\n                   original_app_runtime='NOT_RUN', editable_mount='API_DECLARED_NATIVE_UI_NOT_RUN', native_editor_ui_tests=0)\n    udid = preflight['selected']['ipad']['udid']\n    destination = 'platform=iOS Simulator,id=' + udid\n    derived = context['derived']\n    receipt.update(original_framework_build='PASS',\n                   original_framework_build_origin=str(args.build_evidence),\n                   original_framework_build_control=control,\n                   current_framework_builds=0,\n                   strict_dependency_resolution=context['original']['strict_dependency_resolution'],\n                   phase='CONTINUATION_ORIGINAL_COMPILED_OUTPUTS')\n    write(evidence / 'execution.json', receipt)\n",
+          "before": "    root, evidence, work = args.root.resolve(), args.evidence.resolve(), args.work.resolve()\n    require(evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not work.is_relative_to(evidence) and not evidence.is_relative_to(work), 'Unowned or overlapping CI output')\n    profile = read_manifest()\n    before = source_observation(root)\n    from application_debug_cache import observe_control\n    control = observe_control(args.control_root)\n    receipt['execution_control'] = control\n    receipt['control_sha'] = control['controller']['sha']\n    initial_path = evidence / 'source-before.json'\n    if initial_path.exists():\n        require(json.loads(initial_path.read_text()) == before, 'Source changed since initial CI admission')\n    else:\n        write(initial_path, before)\n    receipt.update(source_sha=before['head_sha'], run_id=before['run_id'], run_attempt=before['run_attempt'],\n                   execution_identity=before['execution_identity'])\n    if args.source_only:\n        receipt.update(status='SOURCE_BOUND_FRAMEWORK_RUNTIME_NOT_RUN')\n        return\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64', 'Actual Apple silicon execution is required')\n    require(not work.exists(), 'Refusing stale producer/consumer work directory')\n    work.mkdir(parents=True)\n    preflight = json.loads((evidence / 'preflight/preflight.json').read_text())\n    require(preflight.get('status') == 'PREFLIGHT_PASS_UI_NOT_RUN'\n            and preflight.get('source_sha') == before['head_sha'] and preflight.get('run_id') == before['run_id']\n            and preflight.get('run_attempt') == before['run_attempt'], 'Original actual Xcode/OS27 preflight differs')\n    require(args.import_abi_receipt, 'The application SDK requires its explicit complete original native donor')\n    if args.import_abi_receipt:\n        from application_native_sdk_input import verify as verify_import_abi\n        require(before['execution_identity']['producer_kind'] == 'local-mac',\n                'The application SDK requires genuine current Mac producer identity')\n        installation = verify_import_abi(root, args.import_abi_receipt, args.import_abi_sha256, before)\n        write(evidence / 'import-abi-before.json', installation)\n    else:\n        require(before['execution_identity']['producer_kind'] == 'github-actions',\n                'A local SDK build must use the qualified new Import ABI')\n        installation = json.loads((evidence / 'heart/heart-installation.json').read_text())\n        require(installation.get('status') == 'PASS' and installation.get('app_source_sha') == before['head_sha']\n                and installation.get('source_run_id') == '44203168617', 'Original Heart producer/install identity differs')\n        heart = json.loads((root / 'Dependencies/Middleware/PinkhaNativeHeartBuild.json').read_text())\n        require(heart.get('status') == 'PASS' and heart.get('marker') == installation['marker'], 'Installed Heart marker differs')\n        for item in heart['artifacts']:\n            member = root / 'Dependencies/Middleware/Lib.xcframework' / item['path']\n            require(member.resolve().is_relative_to((root / 'Dependencies/Middleware/Lib.xcframework').resolve())\n                    and sha256(member) == item['sha256'], 'Verified Heart source changed')\n    sys.path.insert(0, str(root / 'Tools/Hanlin'))\n    from application_hanlin_input import verify as verify_hanlin\n    hanlin_before = verify_hanlin(root / 'Dependencies/Hanlin')\n    write(evidence / 'original-hanlin-snapshot.json', hanlin_before)\n    sdk = command(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version'], root, evidence, 'actual-simulator-sdk', 30).strip()\n    require(sdk.split('.')[0] == '27', 'Framework SDK is not the reviewed OS27 SDK')\n    swift = command(['xcrun', 'swiftc', '--version'], root, evidence, 'actual-swift', 30).strip()\n    receipt.update(preflight=preflight, sdk=sdk, swift=swift, heart=installation,\n                   original_app_runtime='NOT_RUN', editable_mount='API_DECLARED_NATIVE_UI_NOT_RUN', native_editor_ui_tests=0)\n    udid = preflight['selected']['ipad']['udid']\n    from application_debug_cache import select_compiler_input\n    require(not args.derived_cache_seed and not args.qualified_cache_seed,\n            'Current warm validation cannot mix a different cache policy')\n    derived, cache = select_compiler_input(root, before, args, work)\n    receipt['retained_compiler_cache'] = cache\n    write(evidence / 'retained-compiler-cache.json', cache)\n    if args.derived_cache_seed:\n        seed = args.derived_cache_seed.resolve()\n        donor = Path(installation.get('abi_reuse', {}).get('donor_root', ''))\n        require(seed.is_dir() and not seed.is_symlink() and not derived.exists(),\n                'The retained cache must be real and the destination fresh')\n        if getattr(args, 'qualified_cache_seed', False):\n            from qualified_cache_seed import verify as verify_qualified_cache\n            receipt['qualified_cache_input'] = verify_qualified_cache(\n                root, seed, before, installation, evidence)\n        else:\n            require(donor.is_absolute() and seed == donor / 'build/SDK-Work/producer-derived-preserved',\n                    'Cache reuse requires the independently verified original ABI donor')\n        processes = subprocess.check_output(['ps', 'axo', 'command'], text=True)\n        require(not any(str(seed) in line and ('xcodebuild ' in line or 'swift-frontend ' in line)\n                        for line in processes.splitlines()),\n                'The retained original compiler cache is in active use')\n        # APFS clones are independent writable files, not hard links. This seeds\n        # compiler/dependency cache only; the normal current-source build,\n        # source closure, binary, symbol graph and consumer gates all still run.\n        command(['cp', '-cR', str(seed), str(derived)], root, evidence,\n                'clone-retained-compiler-cache', 600)\n        receipt['compiler_cache'] = {'origin': str(seed), 'owned_clone': str(derived),\n                                    'grants_product_acceptance': False}\n        # An actual current-source Swift invocation rejected a copied SwiftShims\n        # PCM because Clang embeds the old module-cache absolute path. Preserve\n        # complete owned cache directories, including compressed metadata, and\n        # let Xcode create current-path modules. Never mutate the retained donor.\n        retired = work / 'retained-seed-clang-caches'\n        retired.mkdir()\n        cache_rows = []\n        for relative in ('ModuleCache.noindex', 'SDKExplicitPrecompiledModules',\n                         'Build/Intermediates.noindex/ExplicitPrecompiledModules'):\n            source = derived / relative\n            if not source.exists():\n                continue\n            require(source.is_dir() and not source.is_symlink()\n                    and source.resolve().is_relative_to(derived.resolve()),\n                    'Inherited Clang cache escapes the owned clone')\n            members = []\n            for item in sorted(source.rglob('*')):\n                if item.is_symlink():\n                    members.append({'path': str(item.relative_to(source)),\n                                    'kind': 'symlink', 'target': os.readlink(item)})\n                elif item.is_file():\n                    members.append({'path': str(item.relative_to(source)), 'kind': 'file',\n                                    'bytes': item.stat().st_size, 'sha256': sha256(item)})\n                else:\n                    require(item.is_dir(), 'Special file in inherited Clang cache')\n            target = retired / relative\n            target.parent.mkdir(parents=True, exist_ok=True)\n            require(not target.exists(), 'Refusing to overwrite retained cache evidence')\n            os.rename(source, target)\n            cache_rows.append({'source_relative_path': relative, 'retained_path': str(target),\n                               'members': members})\n        write(evidence / 'inherited-clang-cache-retirement.json', {\n            'reason': 'ACTUAL_NONRELOCATABLE_CLANG_CACHE_PATH_FAILURE',\n            'source_donor_unchanged': True, 'owned_clone_only': str(derived),\n            'grants_product_acceptance': False, 'caches': cache_rows})\n        from relocate_seed_artifacts import relocate\n        receipt['compiler_cache']['artifact_relocation'] = relocate(\n            root, seed, derived, evidence, work)\n        if getattr(args, 'qualified_cache_seed', False):\n            from qualified_cache_seed import relocate_git\n            receipt['compiler_cache']['git_relocation'] = relocate_git(seed, derived, evidence)\n    destination = 'platform=iOS Simulator,id=' + udid\n    flags = ['OTHER_SWIFT_FLAGS=$(inherited) -D PINKHA_NATIVE_DERIVED $(ORIGINAL_EDITOR_SYMBOL_GRAPH_FLAGS)', 'ONLY_ACTIVE_ARCH=YES',\n             'ARCHS=arm64', 'SWIFT_OPTIMIZATION_LEVEL=-Onone', 'CODE_SIGN_IDENTITY=-',\n             'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGNING_REQUIRED=YES', 'PROVISIONING_PROFILE_SPECIFIER=']\n    build = ['xcodebuild', 'build', '-project', str(root / 'Anytype.xcodeproj'), '-scheme', TARGET,\n             '-configuration', 'Debug-Anytype', '-destination', destination, '-derivedDataPath', str(derived),\n             '-resultBundlePath', str(evidence / 'framework-build.xcresult'),\n             '-onlyUsePackageVersionsFromResolvedFile', *flags]\n    receipt['phase'] = 'STRICT_SHARED_PACKAGE_RESOLUTION'\n    write(evidence / 'execution.json', receipt)\n    command(['xcodebuild', '-resolvePackageDependencies', '-project', str(root / 'Anytype.xcodeproj'),\n             '-scheme', TARGET, '-configuration', 'Debug-Anytype', '-destination', destination,\n             '-derivedDataPath', str(derived), '-onlyUsePackageVersionsFromResolvedFile'],\n            root, evidence, 'exact-package-resolution', 900)\n    require(source_observation(root) == before, 'Strict resolver changed a committed source or lock')\n    if args.derived_cache_seed:\n        from relocate_seed_artifacts import verify_resolved_paths\n        receipt['compiler_cache']['resolved_path_admission'] = verify_resolved_paths(root, derived, evidence)\n    receipt['strict_dependency_resolution'] = 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'\n    receipt['phase'] = 'ORIGINAL_FRAMEWORK_BUILD'\n    write(evidence / 'execution.json', receipt)\n    command(build, root, evidence, 'framework-build', 6000)\n    receipt['original_framework_build'] = 'PASS'\n",
+          "count": 1
+        },
+        {
+          "after": "str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py')",
+          "before": "str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py')",
+          "count": 1
+        },
+        {
+          "after": "'--sdk', sdk_path, '--output-dir', str(graph_directory),\n             '--build-evidence', str(args.build_evidence)],",
+          "before": "'--sdk', sdk_path, '--output-dir', str(graph_directory)],",
+          "count": 1
+        },
+        {
+          "after": "str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py')",
+          "before": "str(root / 'Tools/OriginalEditor/consumer_failure_capture.py')",
+          "count": 1
+        },
+        {
+          "after": "verify_end(args, receipt['postbuild_execution'])",
+          "before": "require(observe_control(args.control_root) == control, 'Actual external Debug control changed during execution')",
+          "count": 1
+        },
+        {
+          "after": "    parser.add_argument('--build-evidence', type=Path, required=True)\n    parser.add_argument('--compiled-control-root', type=Path, required=True)",
+          "before": "    parser.add_argument('--compiler-input', choices=['fresh', 'retained-same-source'], required=True)\n    parser.add_argument('--retained-build-evidence', type=Path)\n    parser.add_argument('--retained-derived-data', type=Path)",
+          "count": 1
+        },
+        {
+          "after": "    # No fresh compiler or cache policy is accepted by this post-build continuation.",
+          "before": "    parser.add_argument('--derived-cache-seed', type=Path)\n    parser.add_argument('--qualified-cache-seed', action='store_true',\n                        help='Verify the separately qualified owned cache policy before cloning')",
+          "count": 1
+        },
+        {
+          "after": "    from application_postbuild_input import prepare_evidence_root\n    args.evidence = prepare_evidence_root(args.root, args.evidence, args.work, args.build_evidence)",
+          "before": "    args.evidence.mkdir(parents=True, exist_ok=True)",
+          "count": 1
+        },
+        {
+          "after": "    require(exported_proof['files'] == context['original_distribution']['files']\n            and exported_proof['bytes'] == context['original_distribution']['bytes'],\n            'Re-exported compiler products differ from the immutable native02 binary closure')\n    receipt['original_framework_reexport'] = {\n        'status': 'EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES',\n        'original_manifest_sha256': sha256(args.build_evidence / 'framework-distribution.json'),\n        'files': len(exported_proof['files']), 'bytes': exported_proof['bytes'],\n        'new_framework_builds': 0}\n    write(evidence / 'original-reexport-byte-identity.json', receipt['original_framework_reexport'])\n    write(evidence / 'framework-distribution.json', exported_proof)\n    # Preserve actual compiler graphs/headers before packaging can fail.",
+          "before": "    write(evidence / 'framework-distribution.json', exported_proof)\n    # Preserve actual compiler graphs/headers before packaging can fail.",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py",
+      "original_sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1",
+      "original_source": "9e26543d5fc567e84508e2897d367bffc1e4ff05"
+    },
     "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": {
       "current_sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1",
       "edits": [
@@ -230,7 +468,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "d18b9b1688db1ae8a0a28f0ff2bbe0f6c97f340a2822f453881d9c9eba7d9998",
+      "current_sha256": "a1afbe4a7d0b2475c0676e2bf0c0d867dd5cfecd37f4816d2bd251b86ea5d569",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -305,6 +543,11 @@
         {
           "after": "    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'\n    config['debug_execution_control'] = receipt['debug_execution_control']",
           "before": "    config['abi_provenance'] = 'otzaria.original-archived-native-application-input/1'",
+          "count": 1
+        },
+        {
+          "after": "from application_hanlin_clang import retain_actual_clang_inputs",
+          "before": "from hosted_hanlin_clang import retain_actual_clang_inputs",
           "count": 1
         }
       ],

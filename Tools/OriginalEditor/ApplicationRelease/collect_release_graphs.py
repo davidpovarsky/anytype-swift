@@ -14,7 +14,7 @@ from pathlib import Path
 import shlex
 import stat
 
-from hosted_framework_profile import TARGET, sha256, source_observation
+from application_framework_profile import TARGET, sha256, source_observation
 from pbx_source import require
 
 

@@ -199,7 +199,7 @@ def execute(args, receipt, execution, descriptor, control):
     from collect_release_graphs import collect
     from release_surface import verify_public_surface
     from release_clang import export_clang_declarations
-    from hosted_hanlin_clang import retain_actual_clang_inputs
+    from application_hanlin_clang import retain_actual_clang_inputs
     from release_consumer_project import consumer_project
     from release_ownership import verify_ownership
     from application_native_sdk_input import verify as verify_abi
