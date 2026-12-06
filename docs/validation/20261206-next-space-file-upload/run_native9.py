@@ -94,8 +94,6 @@ try:
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  r["process_capacity"]=module.read_process_capacity(dev,220,d/"process-capacity.json")
  pc=r["process_capacity"]
- assert pc["uid_limit"]-pc["uid_count"]>352 and pc["global_limit"]-pc["global_count"]>352,"NO_DISPATCH: native220 plus root/source/OS132 process headroom"
- r["additional_process_margin"]=132
  # Exact path/argument inspection complements numeric capacity without inferring
  # absence or ownership from process counts. Only relevant matches are retained.
  raw=json.loads((d/"process-capacity.json").read_text())
@@ -214,8 +212,8 @@ try:
  assert memory_after>required_post_memory,"NO_DISPATCH: native memory no longer fits"
  assert r["capacity_after_resolution"]["free"]>own+shared+10*1024**3+sum(x["lease"]["estimate_incremental_bytes"] for x in post_live),"NO_DISPATCH: next native disk phase no longer fits"
  post_pc=module.read_process_capacity(dev,220,d/"process-capacity-before-native.json")
- assert post_pc["uid_limit"]-post_pc["uid_count"]>352 and post_pc["global_limit"]-post_pc["global_count"]>352
  r["process_capacity_before_native"]=post_pc
+ r["process_count_admission"]="DIAGNOSTIC_ONLY per actual /Users/m1/AGENTS.md mac-process-admission-policy-20261202; no numerical count/headroom/simulator cap"
  current_devices=json.loads(run(["xcrun","simctl","list","devices","available","--json"]))["devices"]
  current_device=[x for ds in current_devices.values() for x in ds if x["udid"]==handed["udid"]]
  assert len(current_device)==1 and current_device[0]["state"]=="Shutdown","NO_DISPATCH: handed device became active"

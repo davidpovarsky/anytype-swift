@@ -1,0 +1,18 @@
+{
+  "schema": "original-space-upload-current-mac-owner-policy/1",
+  "read_at": "2026-12-06T09:56:00Z",
+  "path": "/Users/m1/AGENTS.md",
+  "sha256": "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b",
+  "section": "mac-process-admission-policy-20261202",
+  "directive": "Process counts, launchd/ulimit headroom, simulator counts and old EAGAIN incidents are diagnostic observations only, not automatic admission gates. Resume authorized independent Apple builds and simulator tests without arbitrary caps; diagnose and recover only if macOS refuses a spawn or a specific job demonstrates material resource exhaustion.",
+  "changes": [
+    "Remove agent-added process numerical/headroom guards from next unexecuted controller and reader",
+    "Retain exact diagnostic count/OS limit/PID records",
+    "Retain actual disk, memory, SDK owner, device identity and private cache guards",
+    "Preserve all historical raw failures/controller versions"
+  ],
+  "runner_sha256": "ffd58afed9bd0e66c874b285949cd10f5e2f6e5675715795df1ab6ce18481ca1",
+  "reader_sha256": "987f198caaaf585ccbad0fa9e4df153e2331145ef1af1906d30ba5f5c41ba5be",
+  "product_or_fixture_changed": false,
+  "native_tests": 0
+}
