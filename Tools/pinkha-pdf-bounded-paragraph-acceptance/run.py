@@ -43,11 +43,16 @@ plan={'UTC':utc(),'source':spec['source'],'host':os.uname().nodename,'phase':spe
  'RSSGuard':'Installed proc_taskinfo; own process group only, 20Hz aggregate RSS samples and exact wait4 rusage. Sampling is not an OS hard reservation.',
  'developerDirectory':'/Applications/Xcode.app/Contents/Developer',
  'testFilter':spec['filter'],'expectedMethods':spec['methods'],
+ 'processPolicy':'Owner directive in /Users/m1/AGENTS.md: PID counts and inherited/kernel headroom are diagnostic only; no numerical process-count or simulator admission gate. Actual spawn errors remain failures. OS limits are never modified.',
  'scope':'Original entire PinkhaKit + exact original fc4 dependency; selected native PDF methods only; no App/release claim.'}
 def save():write(admit,plan)
 save()
 leasePath=None;child=None;result=125;records=[];locks=[];before=None
 try:
+ policy=pathlib.Path('/Users/m1/AGENTS.md')
+ assert sha(policy)=='5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc'
+ (work/'host-AGENTS.md').write_bytes(policy.read_bytes())
+ plan['hostPolicySHA256']=sha(policy)
  assert os.getuid()==os.geteuid()==501
  header=pathlib.Path('/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/proc_info.h')
  libHeader=header.parent.parent/'libproc.h'
@@ -76,11 +81,17 @@ try:
   pids=list(array)[:returned//4]
   assert len(pids)==len(set(pids)) and all(p>=0 for p in pids)
   return {'type':kind,'typeinfo':info,'sizingBytes':requested,'allocatedBytes':size,'returnedBytes':returned,'pids':pids,'completeBuffer':True}
- samples=[{'all':get(1,0),'uid':get(4,os.geteuid()),'ruid':get(5,os.getuid())} for _ in range(2)]
- for sample in samples:
-  assert all(os.getpid() in sample[k]['pids'] for k in ['all','uid','ruid'])
- uidPIDs=sorted(set().union(*(set(s[k]['pids']) for s in samples for k in ['uid','ruid'])))
- globalPIDs=sorted(set().union(*(set(s['all']['pids']) for s in samples)))
+ samples=[];uidPIDs=None;globalPIDs=None
+ try:
+  samples=[{'all':get(1,0),'uid':get(4,os.geteuid()),'ruid':get(5,os.getuid())} for _ in range(2)]
+  for sample in samples:
+   assert all(os.getpid() in sample[k]['pids'] for k in ['all','uid','ruid'])
+  uidPIDs=sorted(set().union(*(set(s[k]['pids']) for s in samples for k in ['uid','ruid'])))
+  globalPIDs=sorted(set().union(*(set(s['all']['pids']) for s in samples)))
+ except Exception as observationError:
+  plan['numericProcessObservationError']=repr(observationError)
+  plan['numericProcessObservationStatus']='UNKNOWN, not an admission gate'
+  uidPIDs=None;globalPIDs=None
  soft,hard=resource.getrlimit(resource.RLIMIT_NPROC)
  uidLimit=min(peruid,soft) if soft>=0 else peruid
  registry=pathlib.Path('/Users/m1/.local/state/mac-storage/leases');leases=[]
@@ -92,7 +103,7 @@ try:
    pid=v.get(field)
    if not isinstance(pid,int) or pid<=0:continue
    b=ctypes.create_string_buffer(4096);ctypes.set_errno(0);n=lib.proc_pidpath(pid,b,len(b))
-   identity.append({'field':field,'pid':pid,'presentInAllPIDSnapshot':pid in globalPIDs,'pathReturn':n,'errno':ctypes.get_errno(),'executable':b.value.decode(errors='replace') if n>0 else None})
+   identity.append({'field':field,'pid':pid,'presentInAllPIDSnapshot':pid in globalPIDs if globalPIDs is not None else None,'pathReturn':n,'errno':ctypes.get_errno(),'executable':b.value.decode(errors='replace') if n>0 else None})
   estimate=v.get('estimate_incremental_bytes',0)
   assert isinstance(estimate,int) and estimate>=0
   leases.append({'path':str(p),'record':v,'observedPIDExecutableOnly':identity,'ownershipNotInferredFromReusedPID':True})
@@ -190,13 +201,13 @@ try:
  assert not collisions,collisions
  plan.update({'processAPI':'installed libproc proc_listpids, two complete snapshots; conservative UID/RUID and global unions',
  'procHeaderSHA':sha(header),'libprocHeaderSHA':sha(libHeader),'processSamples':samples,
- 'uidPIDs':uidPIDs,'globalPIDs':globalPIDs,'uidCount':len(uidPIDs),'globalCount':len(globalPIDs),'uidLimit':uidLimit,
+ 'uidPIDs':uidPIDs,'globalPIDs':globalPIDs,'uidCount':len(uidPIDs) if uidPIDs is not None else None,'globalCount':len(globalPIDs) if globalPIDs is not None else None,'uidLimit':uidLimit,
  'rlimit':[soft,hard],'kernMaxProc':maximum,'kernMaxProcPerUID':peruid,
  'diskFree':shutil.disk_usage(base).free,'liveLeases':leases,'foreignIncrementalBytes':declared,'diskBudget':budget,
  'memory':mem,'memoryAvailableEstimate':available,'foreignDeclaredMemoryBytes':foreignMemory,'memoryBudget':memoryBudget,
  'processBudget':processBudget,'measurementUTC':utc(),'overlappingManagedLeases':collisions})
  save()
- if plan['diskFree']<budget or available<memoryBudget or uidLimit-len(uidPIDs)<processBudget or maximum-len(globalPIDs)<processBudget:
+ if plan['diskFree']<budget or available<memoryBudget:
   plan.update(outcome='NO_DISPATCH',controllerExit=2,finished=utc());result=2;save()
  else:
   assert checked(['git','-C',str(repo),'rev-parse','HEAD']).strip()==spec['source']
