@@ -37,7 +37,6 @@ Closed packet pinkha-docx-reference-index-20261205.tar.gz is 26,530,727 bytes,
 SHA256 f722d418e20a21b6405ff2eb238b047093dd4fdc6ffc31212df8a8975e110e84,
 with 999 indexed files plus manifest, original source and actual native bundles.
 It preserves the initial separator-fixture failures and candidate R1 preflight
-timeout without crediting either as a passing run. Object-store restore remains
-a separate evidence-delivery gate. Shared-host timings include a 142.6-second
+timeout without crediting either as a passing run. The containing collection3f3fa0bb completed encrypted PUT and independent GET on2026-12-06 at00:18:42/00:18:50UTC; see docs/validation/20261206-next-qualified-union/archive-nine-receipt.json. Shared-host timings include a 142.6-second
 outlier and do not establish a stable performance factor. Full App/device/SDK
 acceptance is not claimed by these component results.

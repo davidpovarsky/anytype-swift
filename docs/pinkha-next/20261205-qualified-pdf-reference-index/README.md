@@ -26,7 +26,7 @@ match both original index controls exactly.
 Closed packet pinkha-qualified-pdf-reference-20261206.tar.gz is 9,609,751 bytes,
 SHA256 10ac11a24aa87e9151f330ec1ba29752d4189c5d94ee904642226aab4481a0a3,
 with 709 indexed files, frozen source/dependencies and actual native bundle.
-Object-store restore remains a separate evidence-delivery gate.
+The containing collection3f3fa0bb completed encrypted PUT and independent GET on2026-12-06 at00:18:42/00:18:50UTC; see docs/validation/20261206-next-qualified-union/archive-nine-receipt.json.
 
 PDF colors remain unresolved; this focused index result does not change any
 color/copy gate or establish full App/device/SDK acceptance.
