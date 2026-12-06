@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-06T05:26:58.808007+00:00",
+  "path": "/Users/m1/builds/pinkha-next-255b921a/server-configuration-preservation-evidence/original-component-candidate14-r6-catalyst.tar.gz",
+  "bytes": 28607478,
+  "sha256": "d2330bdd99fbede34b948460c6ae28e5ddd40319dfc16938b205f032a70e91f3",
+  "internal_manifest": "manifest.json",
+  "all_members_verified": true,
+  "members": 464,
+  "head": "6c57c0cc82c9e70cf819b2f273be680378c74a05",
+  "status": "NATIVE_CANDIDATE_PASS",
+  "native_exit": 0,
+  "tests_executed": 14,
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "actual_cases": [
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testBase64ReplacementIsAtomicForConcurrentReaders()",
+      "name": "testBase64ReplacementIsAtomicForConcurrentReaders()",
+      "result": "Passed",
+      "durationInSeconds": 0.05079507827758789
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testConfirmedMissingConfigurationKeepsOriginalAnytypeFallback()",
+      "name": "testConfirmedMissingConfigurationKeepsOriginalAnytypeFallback()",
+      "result": "Passed",
+      "durationInSeconds": 0.0029540061950683594
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()",
+      "name": "testCopiedConfigurationPreservesNonUTF8BytesAndRequestedFilename()",
+      "result": "Passed",
+      "durationInSeconds": 0.003495931625366211
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testDirectoryAtYAMLPathIsRetainedWhenWriteFails()",
+      "name": "testDirectoryAtYAMLPathIsRetainedWhenWriteFails()",
+      "result": "Passed",
+      "durationInSeconds": 0.020885944366455078
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testLegacyMigrationRetainsSelectedFile()",
+      "name": "testLegacyMigrationRetainsSelectedFile()",
+      "result": "Passed",
+      "durationInSeconds": 0.003358006477355957
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMalformedBase64RetainsPreviousFileAndSelection()",
+      "name": "testMalformedBase64RetainsPreviousFileAndSelection()",
+      "result": "Passed",
+      "durationInSeconds": 0.0037080049514770508
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMigrationConflictRetainsBothOriginalFilesAndSelection()",
+      "name": "testMigrationConflictRetainsBothOriginalFilesAndSelection()",
+      "result": "Passed",
+      "durationInSeconds": 0.002928018569946289
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()",
+      "name": "testMissingCopySourcePreservesInstalledFileAndSelectionWithoutPublishing()",
+      "result": "Passed",
+      "durationInSeconds": 0.0025310516357421875
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testOriginalCodableRepresentationsRoundTripWithoutSchemaChange()",
+      "name": "testOriginalCodableRepresentationsRoundTripWithoutSchemaChange()",
+      "result": "Passed",
+      "durationInSeconds": 0.0006719827651977539
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testReadOnlyDirectoryAndFilePreserveSelectionAndBytesAfterActualWriteFailure()",
+      "name": "testReadOnlyDirectoryAndFilePreserveSelectionAndBytesAfterActualWriteFailure()",
+      "result": "Passed",
+      "durationInSeconds": 0.0036240816116333008
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testReimportingInstalledFilePreservesExactBytes()",
+      "name": "testReimportingInstalledFilePreservesExactBytes()",
+      "result": "Passed",
+      "durationInSeconds": 0.0030499696731567383
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testStoragePathReplacedByFileIsPreservedByBothImportRoutes()",
+      "name": "testStoragePathReplacedByFileIsPreservedByBothImportRoutes()",
+      "result": "Passed",
+      "durationInSeconds": 0.0035609006881713867
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()",
+      "name": "testSuccessfulBase64ReplacementPreservesExactUTF8AndReopens()",
+      "result": "Passed",
+      "durationInSeconds": 0.003938913345336914
+    },
+    {
+      "nodeIdentifier": "ServerConfigurationStoragePreservationTests/testValidationReadFailureRetainsSelectedNetwork()",
+      "name": "testValidationReadFailureRetainsSelectedNetwork()",
+      "result": "Passed",
+      "durationInSeconds": 0.0030879974365234375
+    }
+  ],
+  "source_inputs": 292,
+  "source_bindings": 3,
+  "cache_reuse_allowed_only_after_this_seal": true
+}

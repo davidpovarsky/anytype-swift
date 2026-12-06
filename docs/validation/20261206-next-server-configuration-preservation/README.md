@@ -1,4 +1,4 @@
-# Original server-configuration preservation — frozen baseline
+# Original server-configuration preservation — qualified component14
 
 Conversation conv-255b921ab603498188a57fe1ea49dfdb; worker agent-3f0aa566e5f5467cb3a39b8f30884658 / chat-f5a7a372d31b4181a25a185af4a8ccc8.
 Asana: https://app.asana.com/0/1219604672449660/1221197850964067
@@ -30,4 +30,43 @@ The user explicitly requests original-engine/storage preservation. AGENTS.md sta
 
 The named OriginalServerConfigurationValidation package consumes the real App sources by symlink and depends on full unchanged original AnytypeCore and PinkhaKit packages. PinkhaKit retains TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea. Original Core consumed pins are retained; generated lock/source inputs must be measured before native compilation.
 
-Baseline native: NOT_RUN at publication. App/connection/security-scoped document-picker/iPhone/iPad: NOT_RUN. No migration suite or producer suite is rerun, and no power-loss/crash-durability or cross-process selection atomicity is claimed.
+At the first baseline publication, baseline native was NOT_RUN. The actual later results follow below. App/connection/security-scoped document-picker/iPhone/iPad: NOT_RUN. No migration suite or producer suite is rerun, and no power-loss/crash-durability or cross-process selection atomicity is claimed.
+
+## Actual native acceptance and retained failures
+
+The corrected component passed all **14 XCTest methods** on 2026-12-06 at **05:21:04 UTC**, native PID 70771, exit 0, with no skipped or expected-failure cases. The observed destination was real arm64 Mac Catalyst on Mac1, Xcode 27.0 / 27A266a. It did not boot a simulator. Product and fixture source was frozen at **6c57c0cc82c9e70cf819b2f273be680378c74a05**.
+
+| Phase | Actual source | Result | What it establishes |
+| --- | --- | --- | --- |
+| R3 original baseline13 | 4fb105cae7953586083bacf1e6d99d5ac8c43e35 | 5 PASS / 8 FAIL | Five genuine storage defects plus three Darwin URL-alias fixture failures |
+| R4 unchanged baseline13, filesystem assertions corrected | 1916b87ca7cc560ccfe23203e49bb32ddc172ff4 | 8 PASS / 5 FAIL | All five genuine failures remain with correct filesystem-identity assertions |
+| R5 first candidate13 | d0657dd05c34a48c83b8a3f368f9ccb00f0024a7 | 9 PASS / 4 FAIL | Propagating Cocoa516 for an existing directory blocked four valid success paths |
+| R6 corrected candidate14 | 6c57c0cc82c9e70cf819b2f273be680378c74a05 | 14 PASS / 0 FAIL | Corrected13 are unchanged; one additive actual-file guard verifies both import routes |
+
+R4 changes only four URL assertions to compare actual realpath and inode. Inverting those four changes and removing the helper restores the whole original R3 fixture exactly. No native ID, network selection, byte, content, publication, or failure assertion was canonicalized or weakened. R6 adds one method; removing only that method restores the entire R4/R5 fixture (SHA256 b32befbc2c1a340c6e7c5ea06e12262f5f0844cda5d6e0e830a9dcb996c136f7).
+
+The accepted original implementation reads the authorized source before destination mutation and writes with Foundation's atomic replacement. It propagates genuine directory-enumeration failures so initialization retains the selected network. Directory preparation accepts only Cocoa file-exists after actual FileManager attributes prove the existing item is a directory. Regular files, symbolic links and every other error remain rejected. The original normal confirmed-missing-YAML fallback, schema, keys, factory, migration and security-scoped entry point remain unchanged.
+
+The complete native source closure comprises **292 measured Git source inputs**, **3 actual-source symlink bindings**, and **4 exact original dependency revisions**. All were unchanged through R6. The generated package lock is the genuine original resolver output, SHA256 20ff63ea1ea9bbb2e9c4389c1a993de8c1b125a1f575e5f28e4253fd8b7865ca. No module or original data type was replaced.
+
+## Full evidence packets
+
+All packets reside in the owned Mac1 directory:
+`/Users/m1/builds/pinkha-next-255b921a/server-configuration-preservation-evidence`.
+
+| Packet | Bytes | SHA256 | Members |
+| --- | ---: | --- | ---: |
+| original-component-baseline13-r3-catalyst.tar.gz | 138569130 | f1440ba9771f8a59814a3dcf50a7d55d71fce3ee47e3d9aecf06889ad3006b52 | 2021 |
+| original-component-baseline13-r4-catalyst.tar.gz | 248696599 | 5514c6d69f5247c045e7a47dd4ccf04d8fb4d60752261fa3941dcfa869adf216 | 3648 |
+| original-component-candidate13-r5-catalyst.tar.gz | 139566215 | fb7ee64aa87db101e2a0bcdd58e561f9b4211ef3745ab14c0f6a03d3abe892ce | 2013 |
+| original-component-candidate14-r6-catalyst.tar.gz | 28607478 | d2330bdd99fbede34b948460c6ae28e5ddd40319dfc16938b205f032a70e91f3 | 464 |
+
+Each packet's exact internal index is **manifest.json**. Its `files` map stores each regular member's byte count and SHA256 or each symlink's exact target. Every member was verified when sealed. There are no archive hardlinks or directory entries. The index itself is the one additional member. R6 includes full actual xcresult, native log, test tree, original-source inputs, the actual test bundle and original linked package/framework closure. All earlier failures are retained in their own full packets; their raw receipts are also published here.
+
+See `native-acceptance.json`, `candidate14-native-r6-start.json`, `candidate14-native-r6-result.json`, `candidate14-native-r6-test-tree.json` and `candidate14-native-r6-packet.json` for exact source, command, process and runtime identities. The native process was reaped before sealing; no replay was used for the documentation commit.
+
+## Qualification boundary
+
+This accepts the bounded original storage component and its real filesystem behavior. **Original App, connection/authentication, public security-scoped document-picker, iPhone and iPad acceptance remain NOT_RUN.** The component compiles the single original Codable enum and storage source; the unchanged original protobuf/analytics extensions remain App source and are not compiled in this component.
+
+Concurrent-reader assertions prove complete old-or-new bytes for the exercised Foundation replacement, not power-loss or crash durability. This does not establish a cross-process transaction between configuration files and UserDefaults. Original producers, middleware, SDK, Go, Journal, Heart and network-policy ownership remain untouched.
