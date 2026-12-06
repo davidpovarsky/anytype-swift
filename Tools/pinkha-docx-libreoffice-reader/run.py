@@ -182,8 +182,16 @@ def inspect_pdf(pdf, source_zip, witness, out):
                 and abs(link["to"][1] - target["bbox"][1]) <= 30)
     forward = [l for l in links if upper and l["page_index"] == upper["page"]
                and overlaps(l["from"], upper["bbox"]) and targets_near(l, lower)]
+    # A real reader may make the native note content (here the exact original
+    # JPEG) the return target's hit area. Requiring only the separate digit
+    # incorrectly rejects an existing reciprocal link. Bound the extra region
+    # to the uniquely matched original note image beside this exact note.
+    note_return_regions = [lower["bbox"]] if lower else []
+    if lower and len(matched["footnote"]) == 1 and matched["footnote"][0]["page"] == lower["page"]:
+        note_return_regions.extend(r for r in matched["footnote"][0]["rects"]
+                                   if abs(r[1] - lower["bbox"][1]) <= 40)
     backward = [l for l in links if lower and l["page_index"] == lower["page"]
-                and overlaps(l["from"], lower["bbox"]) and targets_near(l, upper)]
+                and any(overlaps(l["from"], r) for r in note_return_regions) and targets_near(l, upper)]
     note_image_near_note = bool(lower and len(matched["footnote"]) == 1
         and matched["footnote"][0]["page"] == lower["page"]
         and abs(matched["footnote"][0]["rects"][0][1] - lower["bbox"][1]) <= 40)
@@ -206,6 +214,7 @@ def inspect_pdf(pdf, source_zip, witness, out):
               "additional_pdf_image_objects_require_visual_review": [r for r in observed_images
                   if all(r["rgba_sha256"] != m["rgba_sha256"] for m in original_media.values())],
               "digits": digits, "forward": forward, "backward": backward,
+              "note_return_regions": note_return_regions,
               "no_unicode_normalization": True, "no_pdf_text_replacement": True,
               "Word_acceptance": False, "whole_App_acceptance": False,
               "long_document_acceptance": False, "visual_review": "PENDING"}
