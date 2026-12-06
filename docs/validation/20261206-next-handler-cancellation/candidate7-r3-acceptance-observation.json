@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-06T08:07:44.448564+00:00",
+  "raw_log_sha256": "ad5ca4f9944b2d4acaa5440d3e6fefd837b8ff6e5b981f68d3dafadad60587e5",
+  "test_count": 7,
+  "passed": 7,
+  "failed": 0,
+  "baseline_comparison": {
+    "source": "10dde84ad4bfdbc19b92c2cd14c4a0cb2d38480a",
+    "packet_sha256": "cf4cb05688c8777107fa0d799f354bf005f5424f9c770f743112722c7ce6a863",
+    "inputs": 70,
+    "only_changed_input": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+    "fixture_sha256": "f5e209d9636cabb13f6326a0fb2ce4d3a9b219b7d04061e743b47c8738158bf9",
+    "dependencies_exact": true,
+    "original_uncompiled_callers_exact": true
+  },
+  "actual_swift_sanitizer_flag_observed": true,
+  "sanitizer_runtime_in_log_observed": true,
+  "thread_sanitizer_data_race_warning_lines": [],
+  "runtime_warnings": [
+    {
+      "issueType": "Runtime Warning",
+      "message": "Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file:///Users/m1/builds/pinkha-next-255b921a/handler-cancellation-candidate-r3/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift"
+    },
+    {
+      "issueType": "Runtime Warning",
+      "message": "Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file:///Users/m1/builds/pinkha-next-255b921a/handler-cancellation-candidate-r3/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift"
+    },
+    {
+      "issueType": "Runtime Warning",
+      "message": "Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file:///Users/m1/builds/pinkha-next-255b921a/handler-cancellation-candidate-r3/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift"
+    }
+  ],
+  "observation": "Same genuine full-original-Core seven-case fixture as retained baseline R2 now passes7/7 with only the private HandlerStorage cell changed. The genuine capture-destruction re-entry observes retired/empty snapshot as required. Thread Sanitizer compiler flag and native test/runtime observations are retained literally; no ThreadSanitizer data-race diagnostic was emitted. Three separate Thread Performance Checker QoS warnings remain recorded. This is bounded original Core acceptance, not general race-freedom or App/Services acceptance."
+}
