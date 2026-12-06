@@ -1,10 +1,12 @@
 import Foundation
 import Combine
-import os
 
 public final class AtomicPublishedStorage<T: Sendable>: @unchecked Sendable {
     
-    private let lock = OSAllocatedUnfairLock()
+    // CurrentValueSubject invokes subscribers synchronously. Keep publication
+    // serialized while allowing a subscriber to read or update this storage
+    // again on the same thread before send returns.
+    private let lock = NSRecursiveLock()
     private let subject: CurrentValueSubject<T, Never>
     
     public init(_ value: T) {
