@@ -57,7 +57,7 @@ try:
  ls();save()
  generator=repo/"tools/validation/original_quick_capture_move/prepare_native_project.py"
  r["generator_sha256"]=sha(generator)
- info=json.loads(run(["python3",str(generator),"--output",str(d/"project")]))
+ info=json.loads(run([sys.executable,str(generator),"--output",str(d/"project")],timeout=120))
  r["generated"]=info;inputs=json.loads(pathlib.Path(info["inputs"]).read_text())
  sources={p:v["sha256"] for p,v in inputs["sources"].items()}
  r["source_inputs_before"]=sources

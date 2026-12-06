@@ -4,7 +4,13 @@ import argparse,hashlib,json,os,pathlib,plistlib,re,subprocess
 ap=argparse.ArgumentParser();ap.add_argument("--output",required=True);args=ap.parse_args()
 repo=pathlib.Path(__file__).resolve().parents[3];out=pathlib.Path(args.output);out.mkdir(parents=True,exist_ok=False)
 sdkbase=pathlib.Path("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work");dist=sdkbase/"distribution"
-def run(a):return subprocess.check_output(a,text=True).strip()
+def run(a):return subprocess.check_output(a,text=True,timeout=30).strip()
+def sha_file(path):
+ h=hashlib.sha256()
+ with path.open("rb") as f:
+  for chunk in iter(lambda:f.read(1048576),b""):h.update(chunk)
+ return h.hexdigest()
+(out/"generation-progress.json").write_text(json.dumps({"phase":"started","pid":os.getpid()}))
 p=sdkbase/"external-consumer/OriginalEditorConsumer.xcodeproj/project.pbxproj"
 obj=json.loads(run(["plutil","-convert","json","-o","-",str(p)]))["objects"]
 original=next(v["buildSettings"] for v in obj.values() if v.get("isa")=="XCBuildConfiguration" and "SWIFT_INCLUDE_PATHS" in v.get("buildSettings",{}))
@@ -18,7 +24,8 @@ while pending:
  for line in run(["otool","-L",str(binary)]).splitlines()[1:]:
   m=re.match(r"@rpath/([^/]+)\.framework/\1$",line.strip().split(" (")[0])
   if m and m.group(1)!=name:deps.append(m.group(1))
- closure[name]={"dependencies":deps,"binary_sha256":hashlib.sha256(binary.read_bytes()).hexdigest()}
+ (out/"generation-progress.json").write_text(json.dumps({"phase":"hashing-original-framework","framework":name,"pid":os.getpid()}))
+ closure[name]={"dependencies":deps,"binary_sha256":sha_file(binary)}
  pending+=deps
 assert len(closure)==13
 objects={}
