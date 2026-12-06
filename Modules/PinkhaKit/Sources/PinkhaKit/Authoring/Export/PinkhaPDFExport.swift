@@ -467,22 +467,16 @@ public enum PinkhaPDFExport {
                       CFGetTypeID(styleValue) == CTParagraphStyleGetTypeID() else { return false }
                 let font = fontValue as! CTFont
                 let style = styleValue as! CTParagraphStyle
-                let bodyStyles = paragraphSpacing == 8
-                let originalBodyFonts: [CTFont] = bodyStyles ? [
-                    PinkhaPDFExport.font(size: 12),
-                    PinkhaPDFExport.font(size: 12, styles: [.bold]),
-                    PinkhaPDFExport.font(size: 12, styles: [.italic]),
-                    PinkhaPDFExport.font(size: 12, styles: [.bold, .italic])
-                ] : []
-                if bodyStyles {
-                    guard CTFontGetSize(font) == fontSize,
-                          originalBodyFonts.contains(where: { CFEqual(font, $0) }) else { return false }
-                } else {
-                    // Preserve the original uniform plain footnote admission.
-                    guard CTFontCopyPostScriptName(font) as String == "Helvetica",
-                          CTFontGetSize(font) == fontSize,
-                          CFEqual(font, PinkhaPDFExport.font(size: fontSize)) else { return false }
-                }
+                // Only the exact original factories for the already-proved
+                // body12/8/3 or footnote9.5/5/1.5 profile are eligible.
+                let originalFonts: [CTFont] = [
+                    PinkhaPDFExport.font(size: fontSize),
+                    PinkhaPDFExport.font(size: fontSize, styles: [.bold]),
+                    PinkhaPDFExport.font(size: fontSize, styles: [.italic]),
+                    PinkhaPDFExport.font(size: fontSize, styles: [.bold, .italic])
+                ]
+                guard CTFontGetSize(font) == fontSize,
+                      originalFonts.contains(where: { CFEqual(font, $0) }) else { return false }
                 var direction = CTWritingDirection.natural
                 var alignment = CTTextAlignment.natural
                 guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,
@@ -498,10 +492,10 @@ public enum PinkhaPDFExport {
                     guard CTParagraphStyleGetValueForSpecifier(style, key, MemoryLayout<CGFloat>.size, &actual),
                           actual == expected else { return false }
                 }
-                var allowed: Set<NSAttributedString.Key> = [
-                    fontKey, paragraphKey, colorKey, indentationKey, rightToLeftKey
+                let allowed: Set<NSAttributedString.Key> = [
+                    fontKey, paragraphKey, colorKey, indentationKey, rightToLeftKey,
+                    .underlineStyle, .strikethroughStyle
                 ]
-                if bodyStyles { allowed.formUnion([.underlineStyle, .strikethroughStyle]) }
                 let black = CGColor(gray: 0, alpha: 1)
                 let originalIndent = first[indentationKey] as? NSNumber
                 let originalRTL = first[rightToLeftKey] as? Bool
@@ -511,27 +505,25 @@ public enum PinkhaPDFExport {
                     guard Set(values.keys).isSubset(of: allowed),
                           let nextFont = values[fontKey] as AnyObject?,
                           CFGetTypeID(nextFont) == CTFontGetTypeID(),
-                          (bodyStyles ? originalBodyFonts.contains(where: { CFEqual(nextFont, $0) }) : CFEqual(nextFont, font)),
+                          originalFonts.contains(where: { CFEqual(nextFont, $0) }),
                           let nextStyle = values[paragraphKey] as AnyObject?,
                           CFGetTypeID(nextStyle) == CTParagraphStyleGetTypeID(), CFEqual(nextStyle, style),
                           values[indentationKey] as? NSNumber == originalIndent,
                           values[rightToLeftKey] as? Bool == originalRTL else {
                         admitted = false; stop.pointee = true; return
                     }
-                    if bodyStyles {
-                        let decorationKeys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
-                        for key in decorationKeys {
-                            if let value = values[key] as AnyObject? {
-                                guard CFGetTypeID(value) == CFNumberGetTypeID() else {
-                                    admitted = false; stop.pointee = true; return
-                                }
-                                let number = value as! CFNumber
-                                var raw: Int64 = 0
-                                guard !CFNumberIsFloatType(number),
-                                      CFNumberGetValue(number, .sInt64Type, &raw),
-                                      raw == Int64(NSUnderlineStyle.single.rawValue) else {
-                                    admitted = false; stop.pointee = true; return
-                                }
+                    let decorationKeys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
+                    for key in decorationKeys {
+                        if let value = values[key] as AnyObject? {
+                            guard CFGetTypeID(value) == CFNumberGetTypeID() else {
+                                admitted = false; stop.pointee = true; return
+                            }
+                            let number = value as! CFNumber
+                            var raw: Int64 = 0
+                            guard !CFNumberIsFloatType(number),
+                                  CFNumberGetValue(number, .sInt64Type, &raw),
+                                  raw == Int64(NSUnderlineStyle.single.rawValue) else {
+                                admitted = false; stop.pointee = true; return
                             }
                         }
                     }

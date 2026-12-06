@@ -1,0 +1,557 @@
+{
+  "actualNativeSource": "f2ef89958fdc4d45bce7ddbb076b767ae057f8f4",
+  "at": "2026-12-06T17:40:53.216607+00:00",
+  "bitmaps": {
+    "allStoredRepresentationsEqual": true,
+    "comparedNativePages": 23,
+    "proof": "docs/validation/20261206-next-pdf-long-styled-footnote/candidate-native-bitmaps.json"
+  },
+  "nativeRerunForDocumentation": false,
+  "notQualified": {
+    "dynamicFirstNoteReserveReferenceParity": "NOT_ASSERTED",
+    "fullAppRuntime": "NOT_RUN",
+    "fullDocumentFinalPDFRasterParity": "NOT_ASSERTED",
+    "numberedLongRoot": "Still excluded; no new support claim",
+    "originalPDFKitExactUTF8Copy804": "OPEN; not replayed or weakened",
+    "originalTextColor69": "OPEN; not replayed or weakened"
+  },
+  "originalArtifactBytes": 107626084,
+  "originalArtifactFiles": 34,
+  "originalArtifactsUnchangedBeforeAfterCandidate": true,
+  "originalOracleManifestSHA256": "ed0d532e4290c8d2afc801a52054d56ced68b1b6700efb2c130e3b452317a504",
+  "phases": {
+    "baseline-r1": {
+      "actualMethods": {
+        "failed": [
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages"
+        ],
+        "passed": [],
+        "started": [
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages"
+        ]
+      },
+      "actualSource": "9a91d54714a1b1b967fd3cfb9c8dd3020995a5f6",
+      "additionalInputs": 0,
+      "artifactCount": 24,
+      "binaryManifestSHA256": "36c555b98b0476f8a79becf1532b56b29bede70fdceb3102efc1dd8a9b48d40f",
+      "closure": [
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 74101,
+          "phase": "resolve",
+          "pid": 74101
+        },
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 74155,
+          "phase": "native-test",
+          "pid": 74155
+        }
+      ],
+      "controllerSHA256": "9936c5168b0f6d79571136bb74f27431f66b0d683f76629d46ecef434b608d8e",
+      "dependencyInputs": 417,
+      "executedBinaryMembers": 38,
+      "finishedUTC": "2026-12-06T16:51:54.031279+00:00",
+      "fixtureSHA256": "72b92d0c543984d14befc9671bb6350fff13c33e7ad043b2eb572fd20d9b06aa",
+      "leasePath": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-styled-footnote-255b921a-baseline-r1.json",
+      "leaseSHA256": "5447c31e029083e1dcf3a3e73b76396ad1a9c666e92b1d9bf2c28122c2031665",
+      "locksAvailable": [
+        "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/native-workspace.lock",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache.lock",
+        "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/native-workspace.lock",
+        "/Users/m1/.local/state/mac-storage/locks/6b8e4fdd110b589ba9d0b5b8.workspace.lock"
+      ],
+      "logSHA256": "26d1c9129047d57caa84f415a71801858f27d9e2bdc1f02e99b339c82fff915c",
+      "native": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/baseline/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFLongStyledFootnoteTests/(testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks|testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages)"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T16:51:53.797681+00:00",
+        "exit": 1,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 74155,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 525074432,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "26d1c9129047d57caa84f415a71801858f27d9e2bdc1f02e99b339c82fff915c",
+        "observedOwnedGroupResidentBytesPeak": 389840896,
+        "ownProcessGroup": 74155,
+        "phase": "native-test",
+        "pid": 74155,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T16:50:39.517089+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 4.8191939999999995,
+        "userCPUSeconds": 68.762122,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 74.28078550000001
+      },
+      "packet": {
+        "actualMethods": {
+          "failed": [
+            "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+            "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages"
+          ],
+          "passed": [],
+          "started": [
+            "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+            "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages"
+          ]
+        },
+        "allMembersIndependentlyReadBack": true,
+        "at": "2026-12-06T16:54:49.797503+00:00",
+        "binaryMembers": 38,
+        "bytes": 12300617,
+        "dependencyInputs": 417,
+        "indexedMembers": 796,
+        "manifestMember": "pinkha-pdf-long-styled-footnote-baseline-r1-20261206/manifest.json",
+        "manifestSHA256": "989ffd79b90825c5a5271820e13c5b79e4700c46fc0ba229b1fd502e4355b564",
+        "nativeExit": 1,
+        "packet": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/delivery/pinkha-pdf-long-styled-footnote-baseline-r1-20261206.tar.gz",
+        "phase": "baseline-r1",
+        "reconciliation": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/baseline-r1-native-reconciliation.json",
+        "reconciliationSHA256": "cad10803891dc84ecb684ab6a1100c8558698fba8078a19a24c3c17030cff27f",
+        "regularMembers": 797,
+        "schema": "pinkha-original-long-styled-footnote-seal-v1",
+        "sha256": "528d34b3812ecf39089ea633b526d8e8c97682df1fd134c5cdf663e711d3215d",
+        "source": "9a91d54714a1b1b967fd3cfb9c8dd3020995a5f6",
+        "sourceInputs": 281
+      },
+      "publicRecords": {
+        "binary-manifest.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/binary-manifest.json",
+        "executed-spec.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/executed-spec.json",
+        "native-reconciliation.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/native-reconciliation.json",
+        "native-test.log": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/native-test.log",
+        "phase-seal.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/phase-seal.json",
+        "result-controller.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/baseline-r1/result-controller.json"
+      },
+      "receiptSHA256": "028a691103bd8e0315058cb1c1a0772bc1116c96906f074530a9cf9b3b8800f3",
+      "sourceInputs": 281,
+      "testExit": 1,
+      "writerSHA256": "f73523b57d2cf0e28f5c2a3b180438c54c4ae801c1bf6394da138957398b3d76",
+      "xctest": {
+        "assertionFailures": 4,
+        "methods": 2,
+        "rawSummaries": [
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            2,
+            4,
+            0
+          ]
+        ],
+        "unexpectedFailures": 0
+      }
+    },
+    "candidate-r1": {
+      "actualMethods": {
+        "failed": [],
+        "passed": [
+          "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+          "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+          "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+          "testUnprovedFontAndDecorationContextsRemainExcluded"
+        ],
+        "started": [
+          "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+          "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+          "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+          "testUnprovedFontAndDecorationContextsRemainExcluded"
+        ]
+      },
+      "actualSource": "f2ef89958fdc4d45bce7ddbb076b767ae057f8f4",
+      "additionalInputs": 34,
+      "artifactCount": 59,
+      "binaryManifestSHA256": "4f1498ef726dd7a83b64d8c2a87a9a70775043d49dc5842b727fc8815578a997",
+      "closure": [
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 96408,
+          "phase": "resolve",
+          "pid": 96408
+        },
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 96468,
+          "phase": "native-test",
+          "pid": 96468
+        }
+      ],
+      "controllerSHA256": "166b87e2cfd083159401a105664d986bc418a01554215b810cb71f2cfc79da83",
+      "dependencyInputs": 417,
+      "executedBinaryMembers": 38,
+      "finishedUTC": "2026-12-06T17:33:10.185142+00:00",
+      "fixtureSHA256": "b3f0c5ed42584f28f22a4abc69341f91d4f066e1207d5594c4ee524f2be89611",
+      "leasePath": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-styled-footnote-255b921a-candidate-r1.json",
+      "leaseSHA256": "47b11968d2e1e86907a190ccb2fabe69a578fdb2be1845605c03cc5dbe2e7ca4",
+      "locksAvailable": [
+        "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/native-workspace.lock",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache.lock",
+        "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/native-workspace.lock",
+        "/Users/m1/.local/state/mac-storage/locks/1db3b4ba69eb06e489af24be.workspace.lock"
+      ],
+      "logSHA256": "b0519f26f04a10cc597fde34ba6597a41a148073f78390e0711a36c8185d6a05",
+      "native": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/candidate/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFLongStyledFootnoteTests/(testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks|testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages|testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting)|PinkhaPDFLongStyledParagraphTests/testUnprovedFontAndDecorationContextsRemainExcluded|PinkhaPDFLongBodyParagraphTests/testUnprovedBodyProfilesAndSourceContextsRemainExcluded|PinkhaPDFBoundedParagraphTests/testUnprovedContextsNeverSelectBoundedParagraphLayout"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T17:33:04.731688+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 96468,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 497172480,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "b0519f26f04a10cc597fde34ba6597a41a148073f78390e0711a36c8185d6a05",
+        "observedOwnedGroupResidentBytesPeak": 326664192,
+        "ownProcessGroup": 96468,
+        "phase": "native-test",
+        "pid": 96468,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T17:29:58.162377+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 11.009364,
+        "userCPUSeconds": 124.293129,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 186.570015167
+      },
+      "packet": {
+        "actualMethods": {
+          "failed": [],
+          "passed": [
+            "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+            "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+            "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+            "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+            "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+            "testUnprovedFontAndDecorationContextsRemainExcluded"
+          ],
+          "started": [
+            "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+            "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+            "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+            "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+            "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+            "testUnprovedFontAndDecorationContextsRemainExcluded"
+          ]
+        },
+        "allMembersIndependentlyReadBack": true,
+        "at": "2026-12-06T17:34:49.738084+00:00",
+        "binaryMembers": 38,
+        "bytes": 27865548,
+        "dependencyInputs": 417,
+        "indexedMembers": 863,
+        "manifestMember": "pinkha-pdf-long-styled-footnote-candidate-r1-20261206/manifest.json",
+        "manifestSHA256": "2f4f1e75b90b0590b91a6e36e8d4bcf030352a9300f092f93526c8e90238fc6e",
+        "nativeExit": 0,
+        "packet": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/delivery/pinkha-pdf-long-styled-footnote-candidate-r1-20261206.tar.gz",
+        "phase": "candidate-r1",
+        "reconciliation": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/candidate-r1-native-reconciliation.json",
+        "reconciliationSHA256": "f8f5a29a4dddb8abe830ba50929630a1831106df6a504105fecb24133eda5011",
+        "regularMembers": 864,
+        "schema": "pinkha-original-long-styled-footnote-seal-v1",
+        "sha256": "cd85b7f606e9c42a33831e200e69ae4b55f88a2edd5cf6a07c235bfbdf50b20a",
+        "source": "f2ef89958fdc4d45bce7ddbb076b767ae057f8f4",
+        "sourceInputs": 281
+      },
+      "publicRecords": {
+        "binary-manifest.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/binary-manifest.json",
+        "executed-spec.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/executed-spec.json",
+        "native-reconciliation.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/native-reconciliation.json",
+        "native-test.log": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/native-test.log",
+        "phase-seal.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/phase-seal.json",
+        "result-controller.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/candidate-r1/result-controller.json"
+      },
+      "receiptSHA256": "c40939fc19c9ece18992bfb8e08a73c9035b563549863a3469b57cb4ba1b62fd",
+      "sourceInputs": 281,
+      "testExit": 0,
+      "writerSHA256": "e09ab92055dbe0da787761fc972c6ea71a6cb30582eb52861ebb07b5513e1581",
+      "xctest": {
+        "assertionFailures": 0,
+        "methods": 6,
+        "rawSummaries": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "unexpectedFailures": 0
+      }
+    },
+    "original-oracle-r1": {
+      "actualMethods": {
+        "failed": [],
+        "passed": [
+          "testCaptureImmutableOriginalWholeStyledFootnoteOracle"
+        ],
+        "started": [
+          "testCaptureImmutableOriginalWholeStyledFootnoteOracle"
+        ]
+      },
+      "actualSource": "4b9ae458ce13285bada15ddff412f79002ecfcd2",
+      "additionalInputs": 0,
+      "artifactCount": 34,
+      "binaryManifestSHA256": "55d23a85b77e2ce3e341a20198d7bc0327dad53b62abd5cf8ef61445502772e6",
+      "closure": [
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 80381,
+          "phase": "resolve",
+          "pid": 80381
+        },
+        {
+          "checks": {
+            "group": "ESRCH",
+            "pid": "ESRCH"
+          },
+          "libprocGroupBytes": 0,
+          "pgid": 80430,
+          "phase": "native-test",
+          "pid": 80430
+        }
+      ],
+      "controllerSHA256": "b20df438c34762ecdbc14ec721d611ee3cfa33d450080b03c3b588ccdb3694f8",
+      "dependencyInputs": 417,
+      "executedBinaryMembers": 38,
+      "finishedUTC": "2026-12-06T17:06:50.114851+00:00",
+      "fixtureSHA256": "a7ba1d0941b9a2f29e5bb1dc359b1071a7cd1e08ca859d5376a3a5facac3089f",
+      "leasePath": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-styled-footnote-255b921a-original-oracle-r1.json",
+      "leaseSHA256": "f362f83614909362d4de0f51d3d26f9e059911a152b1e37858df9680f0085b0a",
+      "locksAvailable": [
+        "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/native-workspace.lock",
+        "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache.lock",
+        "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/native-workspace.lock",
+        "/Users/m1/.local/state/mac-storage/locks/2e98c1913eb55edc6313cb14.workspace.lock"
+      ],
+      "logSHA256": "b5a428792d0dd405d3d67c6cad6bf5564e15a95ed7dd2c4982c109db34d93617",
+      "native": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/oracle/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache",
+          "--cache-path",
+          "/Users/m1/builds/pinkha-next-pdf-default-color-255b921a/color-download-cache",
+          "--disable-automatic-resolution",
+          "--jobs",
+          "1",
+          "--filter",
+          "PinkhaPDFLongStyledFootnoteTests/testCaptureImmutableOriginalWholeStyledFootnoteOracle"
+        ],
+        "closure": {
+          "group": "ESRCH",
+          "pid": "ESRCH"
+        },
+        "deadlineSeconds": 480,
+        "endUTC": "2026-12-06T17:06:49.875386+00:00",
+        "exit": 0,
+        "finalGroup": {
+          "aggregateResidentBytes": 0,
+          "allocatedBytes": 20096,
+          "group": 80430,
+          "pids": [],
+          "returnedBytes": 0,
+          "tasks": []
+        },
+        "kernelMaximumRSSNativeUnits": 524697600,
+        "kernelRSSPlatform": "darwin",
+        "logSHA256": "b5a428792d0dd405d3d67c6cad6bf5564e15a95ed7dd2c4982c109db34d93617",
+        "observedOwnedGroupResidentBytesPeak": 410304512,
+        "ownProcessGroup": 80430,
+        "phase": "native-test",
+        "pid": 80430,
+        "sampledAggregateResidentStopBytes": 1610612736,
+        "sentSIGKILL": false,
+        "startUTC": "2026-12-06T17:05:32.459146+00:00",
+        "stopReason": null,
+        "systemCPUSeconds": 5.262518,
+        "userCPUSeconds": 71.260313,
+        "wait4ReapedExactOwnPID": true,
+        "wallSeconds": 77.416431542
+      },
+      "packet": {
+        "actualMethods": {
+          "failed": [],
+          "passed": [
+            "testCaptureImmutableOriginalWholeStyledFootnoteOracle"
+          ],
+          "started": [
+            "testCaptureImmutableOriginalWholeStyledFootnoteOracle"
+          ]
+        },
+        "allMembersIndependentlyReadBack": true,
+        "at": "2026-12-06T17:09:19.762227+00:00",
+        "binaryMembers": 38,
+        "bytes": 19138105,
+        "dependencyInputs": 417,
+        "indexedMembers": 804,
+        "manifestMember": "pinkha-pdf-long-styled-footnote-original-oracle-r1-20261206/manifest.json",
+        "manifestSHA256": "fb4b1bf541c0fd29b04adbaf3b88c060bfb522b2cfe31f51e976043deed06b69",
+        "nativeExit": 0,
+        "packet": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/delivery/pinkha-pdf-long-styled-footnote-original-oracle-r1-20261206.tar.gz",
+        "phase": "original-oracle-r1",
+        "reconciliation": "/Users/m1/builds/pinkha-next-pdf-styled-footnote-255b921a/coordination/original-oracle-r1-native-reconciliation.json",
+        "reconciliationSHA256": "1d53fc21954ff552c89a65481543f2ab6176f04a4e10662668a6160e7ff88cff",
+        "regularMembers": 805,
+        "schema": "pinkha-original-long-styled-footnote-seal-v1",
+        "sha256": "ae8107fb4af49276894372d9f1e62ff6b275f035e9182e1360aedd5681ccff12",
+        "source": "4b9ae458ce13285bada15ddff412f79002ecfcd2",
+        "sourceInputs": 281
+      },
+      "publicRecords": {
+        "binary-manifest.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/binary-manifest.json",
+        "executed-spec.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/executed-spec.json",
+        "native-reconciliation.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/native-reconciliation.json",
+        "native-test.log": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/native-test.log",
+        "phase-seal.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/phase-seal.json",
+        "result-controller.json": "docs/validation/20261206-next-pdf-long-styled-footnote/native-phases/original-oracle-r1/result-controller.json"
+      },
+      "receiptSHA256": "08db0c612c7d5541e546769bf2ee66f794761aefd16768b29df623b18a75e9c6",
+      "sourceInputs": 281,
+      "testExit": 0,
+      "writerSHA256": "f73523b57d2cf0e28f5c2a3b180438c54c4ae801c1bf6394da138957398b3d76",
+      "xctest": {
+        "assertionFailures": 0,
+        "methods": 1,
+        "rawSummaries": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "unexpectedFailures": 0
+      }
+    }
+  },
+  "productionUnboundedCoreTextOption": false,
+  "qualifiedScope": [
+    "Original uniform or mixed original font/decorations in eligible long9.5/5/1.5 pointed-Hebrew footnote descendants and table cells.",
+    "Genuine original modern and legacy export routes, canonical table cell identities/text, image order/pixels, distinct reciprocal note links and original source preservation.",
+    "Original immutable glyph/run/font/trait/index/metric and native CTLineDraw/strike bitmap comparison for six cases across seven geometries,23 page bitmaps.",
+    "Actual long descendant and table grandchild/reset horizontal dimensions against original short controls; no substitution of y or pagination.",
+    "Five original uniform footnote style cases accepted;16 unsupported and4 canonical integer controls retained; original13+13 negative controls byte-exact."
+  ],
+  "schema": "pinkha-long-styled-footnote-native-qualification/1",
+  "sourceBoundaries": "docs/validation/20261206-next-pdf-long-styled-footnote/native-source-boundaries.json",
+  "testOnlyOriginalOracleExplicitComputeOptIn": true
+}
