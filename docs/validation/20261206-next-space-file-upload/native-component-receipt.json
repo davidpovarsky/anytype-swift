@@ -1,0 +1,528 @@
+{
+  "schema": "pinkha-original-space-upload-component/1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "task": "1221198932668467",
+  "product_source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+  "base": "e22d5471040920fb50530a0510b0aa37104555a7",
+  "status": "ORIGINAL_SERVICE_COMPONENT_REGRESSION_9_PASS; security-scope platform acceptance remains incomplete",
+  "task_completed": false,
+  "source_review": "Parent independently reviewed original service and actual FileActionsService copy+metadata lifetime: CLEAR. Research independently reviewed original initializer seam and9 fixture boundary: CLEAR.",
+  "product": {
+    "service": "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+    "sha256": "50918860612f2da6800b24f611b5e7fc51eff57eeb2fdb1ffa7ea81ab4085c38",
+    "factory_path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+    "factory_sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+    "behavior": "Each original task-group child attempts the original synchronous copy+metadata call; a false startAccessing return does not silently finish the whole batch. Only a true acquisition is balanced by defer(stopAccessing) around that synchronous lifetime. Async upload consumes the original independent FileData cache.",
+    "excluded": "Original protocols/types/providers, upload task registry/cancellation, photo and camera paths, SDK/Any/Heart/Journal/Auth producers unchanged"
+  },
+  "fixture": {
+    "path": "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift",
+    "sha256": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+    "methods": 9,
+    "both_cohorts_identical": true,
+    "initial_fixture": "d59c5a5a5c1668a86a3b2b3d0330c339e8a52261a5d7fa3ba764a6e8fbc10949",
+    "corrections": [
+      "R3 proved native Simulator startAccessing=true; record the actual result instead of falsely requiring false. Preserve all copy/error/content/batch assertions.",
+      "R6 proved original copyItem returns NSFileReadNoSuchFileError260 for missing source; replace only the generic NSFileNoSuchFileError4 constant. Preserve the domain, requests, upload-empty and original-file assertions."
+    ],
+    "mock_boundary": "Original FileActionsServiceProtocol unit double performs actual isolated FileManager copy/metadata reads; responses are not middleware RPC acknowledgements."
+  },
+  "baseline": {
+    "source": "ebeff71ea9a574d305d27a096fe9bf5bd70125e5",
+    "started": "2026-12-06T10:38:29.433881+00:00",
+    "terminal": "2026-12-06T10:40:42.185133+00:00",
+    "status": "TEST_COMMAND_EXIT_0_PENDING_RESULT_RECONCILIATION",
+    "native_exit": 0,
+    "controller_postflight": {
+      "at": "2026-12-06T10:42:29.066137+00:00",
+      "closure": {
+        "controller_pid_closed": true,
+        "controller_group_closed": true,
+        "resolver_pid_closed": true,
+        "resolver_group_closed": true,
+        "native_pid_closed": true,
+        "native_group_closed": true
+      },
+      "device": {
+        "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/7784B887-894C-4A96-A9E1-583059B6585C/data",
+        "dataPathSize": 1371361280,
+        "logPath": "/Users/m1/Library/Logs/CoreSimulator/7784B887-894C-4A96-A9E1-583059B6585C",
+        "udid": "7784B887-894C-4A96-A9E1-583059B6585C",
+        "lastUsedAt": "2026-12-06T10:40:06Z",
+        "isAvailable": true,
+        "logPathSize": 36864,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+        "state": "Shutdown",
+        "name": "PinkhaNextQuickMove-255b921a"
+      },
+      "source_count": 16,
+      "dependency_count": 863,
+      "sdk_input_count": 116,
+      "all_before_inputs_reverified": true,
+      "all_owned_leases_finished": true
+    },
+    "source_inputs": {
+      "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+      "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+      "Anytype/Sources/PresentationLayer/Common/SwiftUI/ImagePickerView/ImagePickerView.swift": "8ba8cc3a8dff9aa5b6c87a9b0c33d8dc4e614f7bb9849d862c820d5dd1565e8c",
+      "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b",
+      "Anytype/Sources/ServiceLayer/ServicesDI.swift": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+      "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift": "f32f2ec3a2c32c6621bef330259a931a8c705b8d7c9fb9cd754eef9513f0f219",
+      "Modules/AsyncTools/Package.swift": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd",
+      "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncThrottle.swift": "ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift": "72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncUpdateStream.swift": "39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876",
+      "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3",
+      "Modules/AsyncTools/Sources/AsyncTools/MergeFirstValue.swift": "e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd",
+      "Modules/AsyncTools/Sources/AsyncTools/Task+Extensions.swift": "3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6",
+      "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+    },
+    "source_after_equal": true,
+    "dependencies": 863,
+    "dependency_after_equal": true,
+    "sdk_inputs": 116,
+    "sdk_after_equal": true,
+    "test_summary": {
+      "totalTestCount": 9,
+      "passedTests": 9,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "testFailures": [],
+      "title": "Test - OriginalSpaceFileUploadValidation"
+    },
+    "test_cases": [
+      {
+        "name": "testBatchErrorDoesNotRemoveTheOriginalReadableAttachment()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testBatchErrorDoesNotRemoveTheOriginalReadableAttachment()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testConcurrentSpacesKeepTheirOwnFileAndTerminalContext()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testConcurrentSpacesKeepTheirOwnFileAndTerminalContext()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testEmptyBatchFinishesWithoutCreatingOrUploadingAFile()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testEmptyBatchFinishesWithoutCreatingOrUploadingAFile()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testIndependentCopiedBytesSurviveSourceRemovalWhileUploadIsAwaiting()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testIndependentCopiedBytesSurviveSourceRemovalWhileUploadIsAwaiting()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testLargerBatchAttemptsEveryOriginalURLWithoutFilenameCollisions()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testLargerBatchAttemptsEveryOriginalURLWithoutFilenameCollisions()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testMissingFileReturnsTheActualFilesystemErrorInsteadOfEmptySuccess()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testMissingFileReturnsTheActualFilesystemErrorInsteadOfEmptySuccess()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testOriginalUploadErrorIsReturnedAfterTheRealCopy()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testOriginalUploadErrorIsReturnedAfterTheRealCopy()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testReadableLocalFileIsCopiedAndUploadedWithObservedNativeAccess()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testReadableLocalFileIsCopiedAndUploadedWithObservedNativeAccess()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testWholeBatchPreservesDuplicateBasenamesUnicodeAndExactBytes()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testWholeBatchPreservesDuplicateBasenamesUnicodeAndExactBytes()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      }
+    ],
+    "native_access_observations": [
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=missing-input-159D70D9-0E8E-461D-BB5C-F49C1F45BCF9.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=local.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=same.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=same.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=הערות & קישורים.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=café.txt observed=true"
+    ],
+    "log_sha256": "1428a14b10a857c3043301103a8c9ced08f6c3eaddb5a75f2fa35f43df901dd0",
+    "summary_sha256": "7773df0a58f2fa18049fce005311baa884a9d852666723349198af7c2b9f9a3a",
+    "tree_sha256": "991bbc19ffbe60991b572563bfa85bb0fa8f0aa2f087aaf45baca42f963fca61",
+    "runtime": {
+      "runtime_members": 107,
+      "regular_files": 107,
+      "symlinks": 0,
+      "regular_bytes": 264038645,
+      "actual_test_artifacts": {
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest.dSYM/Contents/Resources/DWARF/OriginalSpaceFileUploadTests": {
+          "bytes": 3204096,
+          "sha256": "9aa308de8e4af128a130e63ed77f2a7aa942bcf6732b158a4bf4c2cbb3b1e07b",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest/Frameworks/OriginalSpaceFileUploadValidation.framework/OriginalSpaceFileUploadValidation": {
+          "bytes": 3451280,
+          "sha256": "6cdf48cb1ab6ee7c70d35d43405617ad105af60bd8623ae3e4f9eb3039e63c7f",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest/OriginalSpaceFileUploadTests": {
+          "bytes": 465680,
+          "sha256": "18d520269a0a7813fef3a4ed648649f65474ef511ccf3978b47e9e5aa78190a7",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadValidation.framework.dSYM/Contents/Resources/DWARF/OriginalSpaceFileUploadValidation": {
+          "bytes": 5697144,
+          "sha256": "7056c3f0c9c03eee920e95923547d4846a66f2d6a9db935f38aaea36e1a3452f",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadValidation.framework/OriginalSpaceFileUploadValidation": {
+          "bytes": 3451280,
+          "sha256": "6cdf48cb1ab6ee7c70d35d43405617ad105af60bd8623ae3e4f9eb3039e63c7f",
+          "type": "file"
+        }
+      }
+    }
+  },
+  "candidate": {
+    "source": "4ffa9942478b9d90a26afb75419b9cb278ac78f1",
+    "started": "2026-12-06T10:44:21.870449+00:00",
+    "terminal": "2026-12-06T10:45:42.918830+00:00",
+    "status": "TEST_COMMAND_EXIT_0_PENDING_RESULT_RECONCILIATION",
+    "native_exit": 0,
+    "controller_postflight": {
+      "at": "2026-12-06T10:46:14.694474+00:00",
+      "closure": {
+        "controller_pid_closed": true,
+        "controller_group_closed": true,
+        "resolver_pid_closed": true,
+        "resolver_group_closed": true,
+        "native_pid_closed": true,
+        "native_group_closed": true
+      },
+      "device": {
+        "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/7784B887-894C-4A96-A9E1-583059B6585C/data",
+        "dataPathSize": 1372733440,
+        "logPath": "/Users/m1/Library/Logs/CoreSimulator/7784B887-894C-4A96-A9E1-583059B6585C",
+        "udid": "7784B887-894C-4A96-A9E1-583059B6585C",
+        "lastUsedAt": "2026-12-06T10:45:12Z",
+        "isAvailable": true,
+        "logPathSize": 36864,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+        "state": "Shutdown",
+        "name": "PinkhaNextQuickMove-255b921a"
+      },
+      "source_count": 16,
+      "dependency_count": 863,
+      "sdk_input_count": 116,
+      "all_before_inputs_reverified": true,
+      "all_owned_leases_finished": true
+    },
+    "source_inputs": {
+      "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+      "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9",
+      "Anytype/Sources/PresentationLayer/Common/SwiftUI/ImagePickerView/ImagePickerView.swift": "8ba8cc3a8dff9aa5b6c87a9b0c33d8dc4e614f7bb9849d862c820d5dd1565e8c",
+      "Anytype/Sources/ServiceLayer/Block/File/FileActionsServiceProtocol.swift": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b",
+      "Anytype/Sources/ServiceLayer/ServicesDI.swift": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+      "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift": "50918860612f2da6800b24f611b5e7fc51eff57eeb2fdb1ffa7ea81ab4085c38",
+      "Modules/AsyncTools/Package.swift": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd",
+      "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncThrottle.swift": "ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncToPublisher.swift": "72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f",
+      "Modules/AsyncTools/Sources/AsyncTools/AsyncUpdateStream.swift": "39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876",
+      "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3",
+      "Modules/AsyncTools/Sources/AsyncTools/MergeFirstValue.swift": "e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd",
+      "Modules/AsyncTools/Sources/AsyncTools/Task+Extensions.swift": "3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6",
+      "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+    },
+    "source_after_equal": true,
+    "dependencies": 863,
+    "dependency_after_equal": true,
+    "sdk_inputs": 116,
+    "sdk_after_equal": true,
+    "test_summary": {
+      "totalTestCount": 9,
+      "passedTests": 9,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "testFailures": [],
+      "title": "Test - OriginalSpaceFileUploadValidation"
+    },
+    "test_cases": [
+      {
+        "name": "testBatchErrorDoesNotRemoveTheOriginalReadableAttachment()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testBatchErrorDoesNotRemoveTheOriginalReadableAttachment()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testConcurrentSpacesKeepTheirOwnFileAndTerminalContext()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testConcurrentSpacesKeepTheirOwnFileAndTerminalContext()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testEmptyBatchFinishesWithoutCreatingOrUploadingAFile()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testEmptyBatchFinishesWithoutCreatingOrUploadingAFile()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testIndependentCopiedBytesSurviveSourceRemovalWhileUploadIsAwaiting()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testIndependentCopiedBytesSurviveSourceRemovalWhileUploadIsAwaiting()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testLargerBatchAttemptsEveryOriginalURLWithoutFilenameCollisions()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testLargerBatchAttemptsEveryOriginalURLWithoutFilenameCollisions()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testMissingFileReturnsTheActualFilesystemErrorInsteadOfEmptySuccess()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testMissingFileReturnsTheActualFilesystemErrorInsteadOfEmptySuccess()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testOriginalUploadErrorIsReturnedAfterTheRealCopy()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testOriginalUploadErrorIsReturnedAfterTheRealCopy()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testReadableLocalFileIsCopiedAndUploadedWithObservedNativeAccess()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testReadableLocalFileIsCopiedAndUploadedWithObservedNativeAccess()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      },
+      {
+        "name": "testWholeBatchPreservesDuplicateBasenamesUnicodeAndExactBytes()",
+        "nodeIdentifier": "SpaceFileUploadServiceTests/testWholeBatchPreservesDuplicateBasenamesUnicodeAndExactBytes()",
+        "result": "Passed",
+        "nodeType": "Test Case"
+      }
+    ],
+    "native_access_observations": [
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=missing-input-00C0927E-9CFC-47DA-BA7F-1CAEC59CF1CA.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=local.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=same.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=same.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=הערות & קישורים.txt observed=true",
+      "ORIGINAL_UPLOAD_NATIVE_ACCESS isFileURL=true name=café.txt observed=true"
+    ],
+    "log_sha256": "6740a05452928d64e18933bc4eda1cf3adb2b8922e21554107322bd7cae6b68b",
+    "summary_sha256": "1a38a10721d8a1f0fa18cc59fa684810696ba0cf258a12b7ff837c3ab3f92888",
+    "tree_sha256": "cafd855f24415f39043177e1f588291b0c9710c5289f12b4aeabf62d85cdb79a",
+    "runtime": {
+      "runtime_members": 107,
+      "regular_files": 107,
+      "symlinks": 0,
+      "regular_bytes": 264049902,
+      "actual_test_artifacts": {
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest.dSYM/Contents/Resources/DWARF/OriginalSpaceFileUploadTests": {
+          "bytes": 3204124,
+          "sha256": "383dd9045202b968f4f25d037cd727e7eee945191d0c40353b7fc1d12e12e2e4",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest/Frameworks/OriginalSpaceFileUploadValidation.framework/OriginalSpaceFileUploadValidation": {
+          "bytes": 3453088,
+          "sha256": "7220d078c4ad07e82134edf67af4a468f3943d5c4a8add9904339c06d63962b6",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadTests.xctest/OriginalSpaceFileUploadTests": {
+          "bytes": 465680,
+          "sha256": "bcd5a4974cc1ae145ed29326a80d593f2485325a9a4339cd53ee4304a6fd21c0",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadValidation.framework.dSYM/Contents/Resources/DWARF/OriginalSpaceFileUploadValidation": {
+          "bytes": 5702636,
+          "sha256": "a20d11be41b27f052035677853403237a25f9b1304758393c5e9d7c2e16bde2e",
+          "type": "file"
+        },
+        "runtime-products/Debug-iphonesimulator/OriginalSpaceFileUploadValidation.framework/OriginalSpaceFileUploadValidation": {
+          "bytes": 3453088,
+          "sha256": "7220d078c4ad07e82134edf67af4a468f3943d5c4a8add9904339c06d63962b6",
+          "type": "file"
+        }
+      }
+    }
+  },
+  "source_binding": {
+    "all16_source_configuration_inputs_checked": true,
+    "only_changed_input": "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+    "baseline_service_sha256": "f32f2ec3a2c32c6621bef330259a931a8c705b8d7c9fb9cd754eef9513f0f219",
+    "candidate_service_sha256": "50918860612f2da6800b24f611b5e7fc51eff57eeb2fdb1ffa7ea81ab4085c38"
+  },
+  "genuine_graph": {
+    "compiler": "Xcode27.2 / Swift6.4.2 swiftlang-6.4.2.1.9",
+    "destination": "iPhone17 / iOSSimulator27.2 / arm64",
+    "sdk_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "sdk_qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "dynamic_framework_subset": 13,
+    "declaration_module_directories": 16,
+    "sdk_inputs": 116,
+    "whole_sdk_inventory": 45,
+    "qualification": "Original selected binary/model closure only, same toolchain. Whole current Services/App and DI hook are not compiled/qualified by this component.",
+    "original_async_tools_package": "Current complete original Modules/AsyncTools with unchanged manifest/source; no second SDK AsyncTools implementation",
+    "pins": {
+      "swift-async-algorithms": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+      "swift-collections": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e"
+    },
+    "resolved_lock_sha256": "73c8205c9041a8ee110aa74177a90b577a5eb73347c3011f2ec2d43c92fef29d"
+  },
+  "history": [
+    {
+      "phase": "R1",
+      "native_tests": 0,
+      "outcome": "Python controller alias error after successful genuine resolver"
+    },
+    {
+      "phase": "R2",
+      "native_tests": 0,
+      "outcome": "Actual build exit65: missing sealed Pulse/PulseProxy/PulseUI declarations; fixed only by consuming the three genuine original modules"
+    },
+    {
+      "phase": "R3",
+      "native_tests": 9,
+      "passed": 6,
+      "failed": 3,
+      "assertions": 6,
+      "outcome": "Fixture universal false-grant premise failed; not product-red"
+    },
+    {
+      "phase": "R4",
+      "native_tests": 0,
+      "outcome": "Agent-added optional-RAM-field requirement stopped admission; canonical policy proved fields optional and preserved measured resource/owner guards"
+    },
+    {
+      "phase": "R5",
+      "native_tests": 0,
+      "outcome": "Actual available memory dropped4.12GB below unchanged4.97GB requirement after resolver; no native dispatch"
+    },
+    {
+      "phase": "R6",
+      "native_tests": 9,
+      "passed": 8,
+      "failed": 1,
+      "assertions": 1,
+      "outcome": "Wrong fixture generic missing-file error constant; not product-red"
+    },
+    {
+      "phase": "R7",
+      "native_tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "outcome": "Corrected unchanged original baseline controls pass"
+    },
+    {
+      "phase": "R8",
+      "native_tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "outcome": "Candidate same controls pass"
+    }
+  ],
+  "packets": [
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r1-controller-failure.tar.gz",
+      "bytes": 6099258,
+      "sha256": "1e61834ad722144171caa85087c405c142fcb610149529557cb3fc19b25d9bdf",
+      "manifest": "manifest.json",
+      "members": 910,
+      "files": 894,
+      "symlinks": 15,
+      "manifest_sha256": "594555237172b2d27e8545fd6d3b4c4399bf99476561e9cced76e5f5d4625f36"
+    },
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r2-native-build-failure.tar.gz",
+      "bytes": 8469691,
+      "sha256": "6f1440bcb5a7a5920a2e0910a641724f84719849f3e93f0bfc158d71f4d9f54a",
+      "manifest": "manifest.json",
+      "members": 961,
+      "files": 945,
+      "symlinks": 15,
+      "manifest_sha256": "cbe791aef1a89e8a87fcf5c4930d6422740ef88e0307a119ec7f2cac9c03ceaf"
+    },
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r3-native-premise-failure.tar.gz",
+      "bytes": 125576175,
+      "sha256": "e564630bc12e031cccf2eaba6c15f6d7508a5963b70b0ab6550206687af35c81",
+      "manifest": "manifest.json",
+      "members": 2106,
+      "files": 2087,
+      "symlinks": 18,
+      "manifest_sha256": "b9513d60dd950d8325292294917fc86c820f077c2e294eba48d9a42880740d07"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r4-no-dispatch.tar.gz",
+      "sha256": "4abb5e7b340370dde741b48cc07aae6f28d4105e87fa6afcdc5be096f0d9b626",
+      "bytes": 22080,
+      "members": 9,
+      "manifest": "manifest.json",
+      "manifest_sha256": "80aa2ba8e6e5b9b9a1b578fd9ee82c92353fefca59d137e9bbf339838e11e501"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r5-no-native-dispatch.tar.gz",
+      "sha256": "8546df4ef713b9208fd25dc97f41619bb23abf9b03f8b88c57643c5db1ba818a",
+      "bytes": 127052,
+      "members": 33,
+      "manifest": "manifest.json",
+      "manifest_sha256": "f64222e08d6f13d38ccc4691e496f442b2a93a417838d1030d307520af6c0491"
+    },
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r6-native-error-classification-failure.tar.gz",
+      "bytes": 125393559,
+      "sha256": "1914b7a9f367580431f484d5997388e0465c38ec249ab293c91a4bc577d455d2",
+      "manifest": "manifest.json",
+      "members": 2086,
+      "files": 2067,
+      "symlinks": 18,
+      "manifest_sha256": "a6f39dc31022798f1951557866cbf6c608a850f9654087181b2590e8d050b0bc"
+    },
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r7-native-pass.tar.gz",
+      "bytes": 79752156,
+      "sha256": "21c845696275498b743f8af23e1836454039c2ab67805d134a47219dad926ef6",
+      "manifest": "manifest.json",
+      "members": 1074,
+      "files": 1055,
+      "symlinks": 18,
+      "manifest_sha256": "2580c11f6b622fedeb999da14336abe5dd0aea3acc760a4705eaed5b56c69269"
+    },
+    {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-candidate9-r8-native-pass.tar.gz",
+      "bytes": 79752662,
+      "sha256": "3beddbc3d5a39233e79bd6e8eca5b1d110b404ba3d56ffaaec286ea779453abe",
+      "manifest": "manifest.json",
+      "members": 1074,
+      "files": 1055,
+      "symlinks": 18,
+      "manifest_sha256": "4fa8dea435de13b1b06e5d6dffd5203271f6e168e5c23109f932ff0eed6a3ce4"
+    }
+  ],
+  "manifest_semantics": "Each tar contains manifest.json indexing regular-file size/SHA256 and symlink target. All members and actual current source/dependency/SDK inputs were re-read before custody. Runtime-products is the complete actual Products directory copied before cache reuse, not a rebuilt substitute.",
+  "metadata_reconciliation": "R2/R3 immutable packet descriptors retained inherited R1/zero-build wording; native-r3-platform-observation.json explicitly reconciles those stale labels to actual build/test/runtime data. No raw packet was rewritten. Subsequent packets use actual phase labels.",
+  "open_gates": [
+    "Real false-return success branch remains NOT_RUN: every measured synthetic iOS Simulator access observation was true.",
+    "True externally granted document-picker URL and balanced grant lifetime remain NOT_RUN.",
+    "Current whole App/ServicesDI hook, physical picker/device and middleware upload acknowledgement remain NOT_RUN.",
+    "No task-registry cancellation/Auth/logout acceptance from these9.",
+    "No full-product/TestFlight acceptance."
+  ]
+}

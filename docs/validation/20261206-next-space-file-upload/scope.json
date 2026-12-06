@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "claim": "1221198932668467",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "base": "e22d5471040920fb50530a0510b0aa37104555a7",
+  "branch": "codex/chatgpt-wave15-next-space-file-upload-20261206",
+  "product_paths": [
+    "Anytype/Sources/ServiceLayer/SpaceFileUploadService/SpaceFileUploadService.swift",
+    "Anytype/Sources/ServiceLayer/ServicesDI.swift"
+  ],
+  "new_fixture": "AnyTypeTests/Services/SpaceFileUploadServiceTests.swift",
+  "original_upstream": {
+    "repository": "anyproto/anytype-swift",
+    "ref": "7f4faf14",
+    "sha256": "c90d84f901f224fb3dca30f0a50cd2d6672bf759c22fd6d35e5ca5eda1d4f1eb",
+    "exact_current_source": true
+  },
+  "baseline": {
+    "native_status": "NOT_RUN",
+    "methods": 9,
+    "test_sha256": "d59c5a5a5c1668a86a3b2b3d0330c339e8a52261a5d7fa3ba764a6e8fbc10949",
+    "service_sha256": "f32f2ec3a2c32c6621bef330259a931a8c705b8d7c9fb9cd754eef9513f0f219",
+    "factory_sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+    "method_bodies_unchanged": true,
+    "adaptation": "Only dependency initialization moves to the original singleton factory. The original protocol/type definitions and original file-upload method, task registry, cancellation, photo and image methods are unchanged."
+  },
+  "source_ownership": {
+    "asana": [
+      "1220709693515208",
+      "1221167731052345",
+      "1221195729950908"
+    ],
+    "mac1_worktrees": 80,
+    "mac2_worktrees": 51,
+    "gcp_worktrees": 31,
+    "gcp_missing_registrations_unknown": 65,
+    "mac1_missing_registrations_unknown": 1,
+    "exact_worktree_dirty_paths": [],
+    "bare_metadata_exceptions": "Two unborn HEADs and one bare worktree-status rejection retained in full records; these are not source-release evidence."
+  },
+  "sdk": {
+    "qualification_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution/QUALIFICATION.json",
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "control": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+    "same_toolchain_only": true,
+    "compiler": "Swift 6.4.2 swiftlang-6.4.2.1.9; Xcode 27.2",
+    "selected_subset": "NOT_YET_ADMITTED",
+    "symbols": "The prebuilt AsyncTools symbols live in AnytypeOriginalEditor, not Services/Core. Native preparation must resolve a genuine original-package component without loading two AsyncTools implementations."
+  },
+  "exclusions": [
+    "SDK/Any/Heart/Journal producers",
+    "FileActionsServiceProtocol and FileActionsService implementations",
+    "ImagePickerView/MediaType definitions",
+    "upload cancellation and active-task registry",
+    "global cache cleanup",
+    "new file access policy",
+    "remote upload ACK or full App acceptance"
+  ],
+  "qualification_limits": [
+    "FileActionsServiceProtocol mocks are ordinary unit-test boundaries using genuine owned filesystem I/O, not middleware ACKs.",
+    "The actual Foundation false-grant local-URL case is required, not simulated.",
+    "A true externally granted security-scoped picker URL has not been exercised; App/picker acceptance remains open.",
+    "No native test or grammar result is claimed at this source freeze."
+  ]
+}

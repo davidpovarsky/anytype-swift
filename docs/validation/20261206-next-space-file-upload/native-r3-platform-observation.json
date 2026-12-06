@@ -1,0 +1,54 @@
+{
+  "schema": "original-upload-native-platform-premise-correction/1",
+  "retained_phase": "baseline9-r3",
+  "source": "64520c022cdff29c09d5885dc59100a1392ae001",
+  "started_at": "2026-12-06T10:10:28.193729Z",
+  "finished_at": "2026-12-06T10:12:10.840466Z",
+  "actual_native": {
+    "exit": 65,
+    "passed": 6,
+    "failed": 3,
+    "skipped": 0,
+    "total": 9,
+    "failed_assertions": 6,
+    "device": "7784B887-894C-4A96-A9E1-583059B6585C",
+    "runtime": "iOS Simulator27.2",
+    "source_inputs": 16,
+    "dependencies": 863,
+    "sdk_inputs": 116
+  },
+  "failure": "Three fixtures assumed an ordinary owned URL must return false from Foundation startAccessingSecurityScopedResource. The real iOS Simulator returned true, including for the fixture missing-file URL. The helper threw before the copy/error assertions; this is not a reproduced product defect.",
+  "correction": {
+    "only_universal_false_assumption_removed": true,
+    "all_copy_error_content_batch_assertions_retained": true,
+    "old_fixture_sha256": "d59c5a5a5c1668a86a3b2b3d0330c339e8a52261a5d7fa3ba764a6e8fbc10949",
+    "next_fixture_sha256": "1688eb43cd4fa086e86d30c9e34656f670303e6392c7611a091178d0f6ee4b07",
+    "method_rename": {
+      "from": "testReadableLocalFileWithoutAdditionalGrantIsCopiedAndUploaded",
+      "to": "testReadableLocalFileIsCopiedAndUploadedWithObservedNativeAccess"
+    },
+    "native_value_recorded_without_override": true,
+    "observation_balances_only_actual_true_return": true,
+    "product_changed": false,
+    "methods": 9
+  },
+  "limits": [
+    "No real false-return success path proved by these iOS Simulator inputs",
+    "A true return on a synthetic Simulator URL is not acceptance of a real document-picker security grant",
+    "Service start/stop balance is source-reviewed, not an instrumented grant-count proof",
+    "Protocol fixtures are not real middleware ACKs; App/picker/device integration remains unrun"
+  ],
+  "packet": {
+    "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r3-native-premise-failure.tar.gz",
+    "bytes": 125576175,
+    "sha256": "e564630bc12e031cccf2eaba6c15f6d7508a5963b70b0ab6550206687af35c81",
+    "manifest": "manifest.json",
+    "members": 2106
+  },
+  "metadata_correction": {
+    "raw_manifest_phase": "original-upload9-baseline-controller-r1",
+    "actual_phase": "original-upload9-baseline9-r3-native-premise-failure",
+    "raw_sdk_custody_contains": "zero-build",
+    "actual": "R3 actually built and executed nine tests; full executed Build/Products are included as runtime-products, including original embedded frameworks. Original external SDK declarations were rehashed; their read-only symlinks remain external. Raw descriptor fields are retained, not silently rewritten. R2 likewise retains stale R1 phase text but is actual failed build65 with0tests and partial-products."
+  }
+}

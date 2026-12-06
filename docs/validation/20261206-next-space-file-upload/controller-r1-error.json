@@ -1,0 +1,18 @@
+{
+  "schema": "original-space-upload-controller-r1-correction/1",
+  "status": "CONTROLLER_ERROR_BEFORE_NATIVE",
+  "baseline_source": "7fd27278c66db17da3c2b140c36d6b08dd16df91",
+  "job": "job_5a13a3c171e6",
+  "finished_at": "2026-12-06T10:00:20.438309Z",
+  "error": "AttributeError: 'str' object has no attribute 'read_process_capacity' after module name loop shadowed diagnostic reader",
+  "native_tests": 0,
+  "resolver_exit": 0,
+  "resolved_original_pins": [
+    "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+    "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e"
+  ],
+  "fix": "Rename only the imported Python diagnostic-reader binding; do not change product, source fixtures, package graph, flags, original SDK or resource policy.",
+  "old_runner_sha256": "91bd7840dca40abb64b1466fa7decc8eb255cd7bddc2d0398ff9eb2470525a04",
+  "next_runner_sha256": "b2e9c13db1911ce685d13d8bdf55ca4e85eead3b080a9ec75c858ecb6e1adcc2",
+  "retained_native_path": "/Users/m1/builds/pinkha-next-upload-255b921a/baseline9-r1"
+}

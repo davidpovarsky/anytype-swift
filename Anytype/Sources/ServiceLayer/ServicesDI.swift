@@ -534,7 +534,7 @@ extension Container {
     }
     
     var spaceFileUploadService: Factory<any SpaceFileUploadServiceProtocol> {
-        self { SpaceFileUploadService() }.singleton
+        self { SpaceFileUploadService(fileActionsService: Container.shared.fileActionsService()) }.singleton
     }
     
     var experimentalFeaturesStorage: Factory<any ExperimentalFeaturesStorageProtocol> {

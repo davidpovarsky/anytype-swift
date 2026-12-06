@@ -1,0 +1,17 @@
+{
+  "schema": "original-space-upload-native-controller-preflight/1",
+  "source_parent": "1043526ff4b49da64dda9d7e1e10fd10f4d8815c",
+  "created_at": "2026-12-06T09:53:00Z",
+  "reason": "Before first execution, protect unrelated managed package caches and keep scheme enumeration in the same resolved original private package cache; retain own resolver termination on exceptional exit.",
+  "product_changed": false,
+  "fixture_changed": false,
+  "old_runner_sha256": "456f5e074f192356f56f3c47a768c16734196b725b998c737cc29db1b9674134",
+  "runner_sha256": "c27bc201f6c99174ecca29794265002752f5d9cfd96c9eed59548841e2e5ab8f",
+  "native_tests_run": 0,
+  "stage": "SOURCE_ONLY",
+  "scope": [
+    "Require explicit this-workspace cache-owner identity for preexisting package/DerivedData cache",
+    "Resolve original graph before scheme enumeration and pass private cache/strict original lock flags to enumeration",
+    "Track only actual owned resolver/native process handles for exception cleanup"
+  ]
+}

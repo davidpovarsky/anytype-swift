@@ -1,0 +1,117 @@
+{
+  "schema": "pinkha-original-upload-native/1",
+  "at": "2026-12-06T10:37:17.665943Z",
+  "scope": "Original SpaceFileUploadService9 genuine iOS27.2 component; no current fullApp/picker/real middleware qualification",
+  "prior_source": "248dc9d6a9ef86c1be2ddd27ea1c2ff56aa1b633",
+  "r6": {
+    "job": "job_8fd1c73b96ac",
+    "controller": 78301,
+    "native": 78482,
+    "terminal": "2026-12-06T10:36:00.351906Z",
+    "exit": 65,
+    "total": 9,
+    "passed": 8,
+    "failed": 1,
+    "skipped": 0,
+    "failure": "The missing-file assertion expected generic NSFileNoSuchFileError=4; the actual FileManager.copyItem error propagated as NSCocoaErrorDomain / NSFileReadNoSuchFileError=260.",
+    "product_defect_reproduced": false,
+    "actual_access_observation": "true on these owned synthetic iOS Simulator URLs; no forced false or permission outcome",
+    "packet": {
+      "archive": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r6-native-error-classification-failure.tar.gz",
+      "bytes": 125393559,
+      "sha256": "1914b7a9f367580431f484d5997388e0465c38ec249ab293c91a4bc577d455d2",
+      "manifest": "manifest.json",
+      "members": 2086,
+      "files": 2067,
+      "symlinks": 18,
+      "manifest_sha256": "a6f39dc31022798f1951557866cbf6c608a850f9654087181b2590e8d050b0bc"
+    }
+  },
+  "fixture": {
+    "before_sha256": "1688eb43cd4fa086e86d30c9e34656f670303e6392c7611a091178d0f6ee4b07",
+    "after_sha256": "1d8948bf1ced3aeb67f2ff5a0092c0e3c59a17fb52203f74ea25424fc0d34184",
+    "only_change": "XCTAssertEqual(error.code, NSFileNoSuchFileError) -> XCTAssertEqual(error.code, NSFileReadNoSuchFileError)",
+    "unchanged": "All9 methods and every domain/copy/upload/bytes/batch/source preservation assertion otherwise byte-identical; same corrected fixture on original baseline and candidate",
+    "native_corrected_fixture": "NOT_RUN"
+  },
+  "custody": {
+    "actual_controller_resolver_native_groups": "ESRCH before sealing",
+    "simulator": "7784B887-894C-4A96-A9E1-583059B6585C actual Shutdown; no erase/reset",
+    "source_inputs": 16,
+    "dependency_inputs": 863,
+    "sdk_inputs": 116,
+    "all_inputs_rehashed": true,
+    "actual_executed_products": "runtime-products retained before cache reuse"
+  },
+  "no_dispatch_history": {
+    "r4": {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r4-no-dispatch.tar.gz",
+      "sha256": "4abb5e7b340370dde741b48cc07aae6f28d4105e87fa6afcdc5be096f0d9b626",
+      "bytes": 22080,
+      "members": 9,
+      "manifest": "manifest.json",
+      "manifest_sha256": "80aa2ba8e6e5b9b9a1b578fd9ee82c92353fefca59d137e9bbf339838e11e501"
+    },
+    "r5": {
+      "path": "/Users/m1/builds/pinkha-next-upload-255b921a/evidence/original-space-upload-baseline9-r5-no-native-dispatch.tar.gz",
+      "sha256": "8546df4ef713b9208fd25dc97f41619bb23abf9b03f8b88c57643c5db1ba818a",
+      "bytes": 127052,
+      "members": 33,
+      "manifest": "manifest.json",
+      "manifest_sha256": "f64222e08d6f13d38ccc4691e496f442b2a93a417838d1030d307520af6c0491",
+      "postflight": {
+        "at": "2026-12-06T10:33:51.725380+00:00",
+        "phase": "baseline9-r5",
+        "source": "248dc9d6a9ef86c1be2ddd27ea1c2ff56aa1b633",
+        "scope": "Original dependency resolver exited 0, native memory guard refused before any compiler/test or simulator boot; not a product test failure",
+        "native_builds": 0,
+        "native_tests": 0,
+        "actual_closure": {
+          "74695": {
+            "pid": true,
+            "group": true
+          },
+          "75163": {
+            "pid": true,
+            "group": true
+          }
+        },
+        "stable_inputs": {
+          "source_inputs_before": {
+            "count": 16,
+            "all_rehashed": true
+          },
+          "dependency_inputs_before": {
+            "count": 863,
+            "all_rehashed": true
+          },
+          "sdk_inputs_before": {
+            "count": 116,
+            "all_rehashed": true
+          }
+        },
+        "simulator": {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/7784B887-894C-4A96-A9E1-583059B6585C/data",
+          "dataPathSize": 1269833728,
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/7784B887-894C-4A96-A9E1-583059B6585C",
+          "udid": "7784B887-894C-4A96-A9E1-583059B6585C",
+          "lastUsedAt": "2026-12-06T10:11:07Z",
+          "isAvailable": true,
+          "logPathSize": 36864,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+          "state": "Shutdown",
+          "name": "PinkhaNextQuickMove-255b921a"
+        },
+        "native_memory_available": 4123168604,
+        "native_memory_required": 4966055936
+      }
+    }
+  },
+  "open": [
+    "False-return success path not executed on this platform",
+    "True document-picker security grant and stop balance not instrumented",
+    "Original whole App/ServicesDI hook not compiled by this component",
+    "Protocol mock responses are not actual RPC acknowledgements"
+  ],
+  "prior_metadata": "R2/R3 immutable descriptor errors are reconciled explicitly in native-r3-platform-observation.json; the R6 packet has the correct phase and actual-runtime wording."
+}
