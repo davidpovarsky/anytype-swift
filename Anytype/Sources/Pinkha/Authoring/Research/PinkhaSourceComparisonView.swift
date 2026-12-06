@@ -40,10 +40,18 @@ struct PinkhaSourceComparisonView: View {
     @State private var findTaskID: UUID?
     @State private var selectedFindID: String?
     @State private var showsFindMatches = false
+    @State private var showsAlignment = false
+    @State private var showsAlignmentMatches = false
+    @State private var alignmentGeneration = UUID()
+    @State private var alignmentPresentation = PinkhaSourceComparisonAlignment.Presentation()
+    @State private var alignmentTask: Task<Void, Never>?
+    @State private var alignmentTaskID: UUID?
+    @State private var selectedAlignmentID: String?
 
     private typealias Differences = PinkhaSourceComparisonDifferences
     private typealias Find = PinkhaSourceComparisonFind
     private typealias Passage = PinkhaSourceComparisonPassage
+    private typealias Alignment = PinkhaSourceComparisonAlignment
 
     private enum ChoosingPane: String, Identifiable {
         case first, second
@@ -96,12 +104,20 @@ struct PinkhaSourceComparisonView: View {
     private var rightDocument: TorahTextDocument? {
         rightPane.matches(right) ? rightPane.document : nil
     }
-    private var hasAlignedSegments: Bool {
-        guard let leftDocument, let rightDocument,
-              leftDocument.providerID == rightDocument.providerID else { return false }
-        return !Set(leftDocument.segments.map(\.canonicalRef))
-            .isDisjoint(with: rightDocument.segments.map(\.canonicalRef))
+    private var alignmentContext: Alignment.Context {
+        .init(left: leftRequestID.input, right: rightRequestID.input,
+              leftRetry: leftRetryGeneration, rightRetry: rightRetryGeneration,
+              generation: alignmentGeneration)
     }
+
+    private var activeAlignment: Alignment? {
+        guard !anyInsertionInFlight, !leftPane.isLoading, !rightPane.isLoading,
+              leftPane.error == nil, rightPane.error == nil,
+              leftDocument != nil, rightDocument != nil else { return nil }
+        return alignmentPresentation.result(context: alignmentContext)
+    }
+
+    private var hasAlignedSegments: Bool { activeAlignment?.matches.isEmpty == false }
 
     private var differencePair: Differences.Pair? {
         guard let leftInput = leftRequestID.input, let rightInput = rightRequestID.input else { return nil }
@@ -137,6 +153,7 @@ struct PinkhaSourceComparisonView: View {
                 }
                 .padding()
                 if showsFind { findControls.padding(.horizontal).padding(.bottom, 8) }
+                if showsAlignment { alignmentControls.padding(.horizontal).padding(.bottom, 8) }
                 if showsTextDifferences {
                     differenceStatus(comparison)
                         .padding(.horizontal).padding(.bottom, 8)
@@ -209,6 +226,13 @@ struct PinkhaSourceComparisonView: View {
                         .accessibilityIdentifier("pinkha-comparison-find-toggle")
                 }
                 ToolbarItem(placement: .primaryAction) {
+                    Toggle(isOn: $showsAlignment) { Image(systemName: "arrow.left.arrow.right") }
+                        .toggleStyle(.button)
+                        .disabled(anyInsertionInFlight)
+                        .accessibilityLabel(tr("ניווט בקטעים משותפים", "Navigate shared passages"))
+                        .accessibilityIdentifier("pinkha-comparison-alignment-toggle")
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Toggle(isOn: $synchronizesScroll) { Image(systemName: "link") }
                         .toggleStyle(.button)
                         .disabled(!hasAlignedSegments)
@@ -228,6 +252,7 @@ struct PinkhaSourceComparisonView: View {
             .task(id: rightRequestID) { await loadRight() }
             .onDisappear {
                 retireFind()
+                retireAlignment()
                 insertion.retire()
                 passage.retire()
                 differencePresentation.invalidate()
@@ -237,7 +262,11 @@ struct PinkhaSourceComparisonView: View {
             .onChange(of: showsFind) { _, enabled in if !enabled { retireFind() } }
             .onChange(of: findQuery) { _, _ in retireFind() }
             .onChange(of: locale.identifier) { _, _ in retireFind() }
-            .onChange(of: anyInsertionInFlight) { _, active in if active { retireFind() } }
+            .onChange(of: anyInsertionInFlight) { _, active in
+                if active { retireFind(); retireAlignment() }
+                else { refreshAlignment() }
+            }
+            .onChange(of: showsAlignment) { _, enabled in if enabled { refreshAlignment() } }
             .onChange(of: currentPassageScope) { _, scope in
                 // save() retires its own accepted snapshot before the original
                 // write. That transient nil cannot stand in for a failed write.
@@ -249,14 +278,8 @@ struct PinkhaSourceComparisonView: View {
             .onChange(of: hasAlignedSegments) { _, aligned in
                 if !aligned { synchronizesScroll = false }
             }
-            .onChange(of: leftVisibleSegment) { _, id in
-                if synchronizesScroll, let id, rightDocument?.segments.contains(where: { $0.id == id }) == true,
-                   rightVisibleSegment != id { rightVisibleSegment = id }
-            }
-            .onChange(of: rightVisibleSegment) { _, id in
-                if synchronizesScroll, let id, leftDocument?.segments.contains(where: { $0.id == id }) == true,
-                   leftVisibleSegment != id { leftVisibleSegment = id }
-            }
+            .onChange(of: leftVisibleSegment) { _, id in synchronizeAlignment(from: .first, segmentID: id) }
+            .onChange(of: rightVisibleSegment) { _, id in synchronizeAlignment(from: .second, segmentID: id) }
             .sheet(item: $choosingPane) { pane in
                 PinkhaSourceComparisonChoiceView(sources: sources,
                     selection: pane == .first ? $leftID : $rightID,
@@ -387,6 +410,178 @@ struct PinkhaSourceComparisonView: View {
         } catch {
             passage.clearReview()
             navigationError = error
+        }
+    }
+
+    private var alignmentControls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            AnytypeText(tr("קטעים משותפים", "Shared passages"), style: .uxTitle2Semibold)
+            AnytypeText(tr(
+                "ההתאמה משתמשת במזהים קנוניים זהים של אותו ספק ובהקשר ספר תואם. היא מוגבלת לקטעים שכבר נטענו ואינה קובעת שהטקסטים זהים.",
+                "Alignment uses identical canonical references from the same provider and compatible book context. It covers only loaded passages and does not imply identical text."),
+                style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+            if alignmentPresentation.isPreparing(context: alignmentContext) {
+                ProgressView(tr("מכין ניווט בקטעים הטעונים", "Preparing loaded-passage navigation"))
+            } else if let error = alignmentPresentation.failure(context: alignmentContext) {
+                AnytypeText(comparisonErrorMessage(error), style: .caption1Regular)
+                Button(tr("ניסיון נוסף", "Try again")) { refreshAlignment() }
+            } else if let result = activeAlignment {
+                if let reason = result.unavailableReason {
+                    AnytypeText(alignmentUnavailableText(reason), style: .caption1Regular)
+                        .accessibilityIdentifier("pinkha-comparison-alignment-unavailable")
+                } else {
+                    ForEach(Alignment.Side.allCases) { side in
+                        AnytypeText(alignmentCoverage(result, side: side), style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    if result.matches.isEmpty {
+                        AnytypeText(tr("אין מזהי קטעים משותפים בטקסטים הטעונים.",
+                                       "The loaded texts have no shared passage references."), style: .bodyRegular)
+                            .accessibilityIdentifier("pinkha-comparison-alignment-empty")
+                    } else {
+                        HStack {
+                            Button(tr("הקטע הקודם", "Previous passage")) { moveAlignment(.previous, in: result) }
+                                .accessibilityIdentifier("pinkha-comparison-alignment-previous")
+                            AnytypeText(tr("\(result.position(of: selectedAlignmentID) ?? 0) מתוך \(result.matches.count)",
+                                           "\(result.position(of: selectedAlignmentID) ?? 0) of \(result.matches.count)"),
+                                        style: .caption1Regular)
+                                .accessibilityIdentifier("pinkha-comparison-alignment-position")
+                            Button(tr("הקטע הבא", "Next passage")) { moveAlignment(.next, in: result) }
+                                .accessibilityIdentifier("pinkha-comparison-alignment-next")
+                        }
+                        DisclosureGroup(isExpanded: $showsAlignmentMatches) {
+                            ScrollView {
+                                LazyVStack(alignment: .leading, spacing: 8) {
+                                    ForEach(result.matches) { match in
+                                        Button { selectAlignment(match, in: result) } label: {
+                                            HStack {
+                                                AnytypeText(he ? match.first.hebrewRef ?? match.first.canonicalRef
+                                                            : match.first.canonicalRef, style: .bodyRegular)
+                                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                                if match.id == selectedAlignmentID { Image(systemName: "checkmark") }
+                                            }
+                                            .foregroundStyle(Color.Text.primary)
+                                        }
+                                        .accessibilityIdentifier("pinkha-comparison-alignment-match-\(match.id)")
+                                    }
+                                }
+                            }
+                            .frame(maxHeight: 180)
+                        } label: {
+                            AnytypeText(tr("כל הקטעים המשותפים, בסדר המקור הראשון (\(result.matches.count))",
+                                           "Shared passages in first-source order (\(result.matches.count))"),
+                                        style: .caption1Regular)
+                        }
+                    }
+                }
+            } else {
+                AnytypeText(tr("יש לטעון את שני המקורות כדי להכין ניווט משותף.",
+                               "Load both sources to prepare shared navigation."), style: .caption1Regular)
+            }
+        }
+        .disabled(anyInsertionInFlight)
+        .accessibilityIdentifier("pinkha-comparison-alignment")
+    }
+
+    private func alignmentCoverage(_ result: Alignment, side: Alignment.Side) -> String {
+        let name = side == .first ? tr("מקור ראשון", "First source") : tr("מקור שני", "Second source")
+        let version = result.document(for: side)?.version
+        let edition = version.map { he ? $0.versionTitleInHebrew ?? $0.versionTitle : $0.versionTitle } ?? ""
+        let unmatched = result.unmatchedCount(for: side) ?? 0
+        return name + (edition.isEmpty ? "" : " · " + edition) + ": "
+            + tr("\(result.matches.count) קטעים משותפים מתוך \(result.loadedCount(for: side)); \(unmatched) ללא מקביל טעון.",
+                 "\(result.matches.count) shared of \(result.loadedCount(for: side)) loaded; \(unmatched) without a loaded counterpart.")
+    }
+
+    private func alignmentUnavailableText(_ reason: Alignment.UnavailableReason) -> String {
+        switch reason {
+        case .notLoaded:
+            tr("יש לטעון את שני המקורות.", "Both sources must be loaded.")
+        case .noSegments:
+            tr("אין קטעים טעונים באחד המקורות.", "One source has no loaded passages.")
+        case .missingProvenance:
+            tr("פרטי זיהוי המקור אינם מספיקים לניווט משותף.", "Source identity is insufficient for shared navigation.")
+        case .incompatibleSources:
+            tr("המקורות אינם מאותו ספק ובהקשר ספר תואם.", "The sources do not share a provider and compatible book context.")
+        case .ambiguousTargets:
+            tr("מזהי הקטעים אינם חד־משמעיים; אפשר להשתמש בקורא המקורי.",
+               "Passage targets are ambiguous; the original reader remains available.")
+        }
+    }
+
+    private func refreshAlignment() {
+        guard !anyInsertionInFlight, !leftPane.isLoading, !rightPane.isLoading,
+              leftPane.error == nil, rightPane.error == nil,
+              let leftDocument, let rightDocument else { return }
+        let context = alignmentContext
+        guard alignmentPresentation.result(context: context) == nil,
+              !alignmentPresentation.isPreparing(context: context) else { return }
+        alignmentTask?.cancel()
+        let request = alignmentPresentation.begin(context: context)
+        let worker = Task.detached(priority: .userInitiated) {
+            try Alignment(context: context, left: leftDocument, right: rightDocument)
+        }
+        alignmentTaskID = request.id
+        alignmentTask = Task { @MainActor in
+            defer {
+                if alignmentTaskID == request.id { alignmentTask = nil; alignmentTaskID = nil }
+            }
+            do {
+                let result = try await withTaskCancellationHandler {
+                    try await worker.value
+                } onCancel: {
+                    worker.cancel()
+                }
+                try Task.checkCancellation()
+                guard alignmentContext == context, !leftPane.isLoading, !rightPane.isLoading,
+                      leftPane.error == nil, rightPane.error == nil else { return }
+                _ = alignmentPresentation.complete(result, for: request)
+            } catch {
+                _ = alignmentPresentation.fail(error, for: request)
+            }
+        }
+    }
+
+    private func retireAlignment() {
+        alignmentGeneration = UUID()
+        alignmentTask?.cancel()
+        alignmentTask = nil
+        alignmentTaskID = nil
+        selectedAlignmentID = nil
+        alignmentPresentation.invalidate()
+    }
+
+    private func moveAlignment(_ direction: Alignment.Direction, in result: Alignment) {
+        guard let next = result.moving(direction, after: selectedAlignmentID) else { return }
+        selectAlignment(next, in: result)
+    }
+
+    private func selectAlignment(_ expected: Alignment.Match, in result: Alignment,
+                                 counterpartOf side: Alignment.Side? = nil) {
+        guard !anyInsertionInFlight, let current = activeAlignment, current.id == result.id else { return }
+        do {
+            let match = try current.validatedMatch(expected.id, context: alignmentContext,
+                                                    left: leftDocument, right: rightDocument)
+            selectedAlignmentID = match.id
+            if side != .first { leftVisibleSegment = match.first.id }
+            if side != .second { rightVisibleSegment = match.second.id }
+        } catch {
+            retireAlignment()
+            navigationError = error
+        }
+    }
+
+    private func synchronizeAlignment(from side: Alignment.Side, segmentID: String?) {
+        guard synchronizesScroll, let segmentID, let result = activeAlignment,
+              let match = result.match(for: segmentID, on: side, context: alignmentContext) else { return }
+        selectedAlignmentID = match.id
+        if side == .first {
+            if rightVisibleSegment?.utf8.elementsEqual(match.second.id.utf8) != true {
+                rightVisibleSegment = match.second.id
+            }
+        } else if leftVisibleSegment?.utf8.elementsEqual(match.first.id.utf8) != true {
+            leftVisibleSegment = match.first.id
         }
     }
 
@@ -752,6 +947,15 @@ struct PinkhaSourceComparisonView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id(segment.id)
                             .contextMenu {
+                                if let alignment = activeAlignment,
+                                   let match = alignment.match(for: segment.id, on: id == "first" ? .first : .second,
+                                                               context: alignmentContext) {
+                                    Button(tr("הצגת הקטע המקביל", "Show counterpart")) {
+                                        selectAlignment(match, in: alignment, counterpartOf: id == "first" ? .first : .second)
+                                    }
+                                    .disabled(anyInsertionInFlight)
+                                    .accessibilityIdentifier("pinkha-comparison-\(id)-counterpart-\(segment.id)")
+                                }
                                 Button(tr("פתיחת קטע", "Open segment")) {
                                     guard !anyInsertionInFlight else { return }
                                     open(document: document, pane: state, source: source, segmentRef: segment.canonicalRef)
@@ -874,6 +1078,7 @@ struct PinkhaSourceComparisonView: View {
         leftPassageGeneration = UUID()
         passage.invalidate(side: .first)
         retireFind()
+        retireAlignment()
         differencePresentation.begin(differencePair)
         let request = leftRequestID
         let source = left
@@ -883,8 +1088,10 @@ struct PinkhaSourceComparisonView: View {
         guard !Task.isCancelled, leftRequestID == request,
               leftPane.matches(source) else { return }
         retireFind()
+        retireAlignment()
         leftVisibleSegment = source?.excerpt?.canonicalRef ?? leftPane.document?.segments.first?.id
         refreshDifferences()
+        refreshAlignment()
     }
 
     private func loadRight() async {
@@ -892,6 +1099,7 @@ struct PinkhaSourceComparisonView: View {
         rightPassageGeneration = UUID()
         passage.invalidate(side: .second)
         retireFind()
+        retireAlignment()
         differencePresentation.begin(differencePair)
         let request = rightRequestID
         let source = right
@@ -901,8 +1109,10 @@ struct PinkhaSourceComparisonView: View {
         guard !Task.isCancelled, rightRequestID == request,
               rightPane.matches(source) else { return }
         retireFind()
+        retireAlignment()
         rightVisibleSegment = source?.excerpt?.canonicalRef ?? rightPane.document?.segments.first?.id
         refreshDifferences()
+        refreshAlignment()
     }
 
     private func open(document: TorahTextDocument, pane: PinkhaSourceComparisonPane,
