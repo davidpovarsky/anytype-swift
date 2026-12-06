@@ -17,6 +17,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var reviewingQuestion: PinkhaOpenQuestion?
     @State private var groupingSource: PinkhaCollectedSource?
     @State private var sourceForQuestions: PinkhaCollectedSource?
+    @State private var reviewingCollectedSource: PinkhaCollectedSource?
     @State private var showsComparison = false
     @State private var relatedRetryTask: Task<Void, Never>?
     @State private var questionTopicRetryTask: Task<Void, Never>?
@@ -123,6 +124,9 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(item: $sourceForQuestions, onDismiss: { Task { await model.reload() } }) { source in
                 PinkhaResearchSourceQuestionsView(model: model, source: source)
             }
+            .sheet(item: $reviewingCollectedSource) { source in
+                PinkhaCollectedSourceReviewView(model: model, source: source)
+            }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
             }
@@ -200,6 +204,9 @@ struct PinkhaResearchWorkspaceView: View {
                         .disabled(model.isLoading)
                         .accessibilityIdentifier("pinkha-source-linked-questions")
                         if source.excerpt != nil {
+                            Button(tr("קריאת הקטע שנשמר", "Read saved excerpt")) { reviewingCollectedSource = source }
+                                .disabled(model.isLoading)
+                                .accessibilityIdentifier("pinkha-source-review-saved-excerpt")
                             Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
                                 Task { await model.quote(source) }
                             }.disabled(!model.canEdit())
@@ -271,10 +278,20 @@ struct PinkhaResearchWorkspaceView: View {
             guard !model.isLoading else { return }
             sourceForQuestions = source
         }
+        let accessibleRow = Group {
+            if source.excerpt != nil {
+                row.accessibilityAction(named: Text(tr("קריאת הקטע שנשמר", "Read saved excerpt"))) {
+                    guard !model.isLoading else { return }
+                    reviewingCollectedSource = source
+                }
+            } else {
+                row
+            }
+        }
         if let transfer = try? source.transferForInsertion() {
-            row.onDrag { transfer.itemProvider }
+            accessibleRow.onDrag { transfer.itemProvider }
         } else {
-            row
+            accessibleRow
         }
     }
 
