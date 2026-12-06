@@ -6,6 +6,8 @@ import UIKit
 @Observable
 final class FileDownloadingViewModel: NSObject {
 
+    typealias SessionFactory = @MainActor (any URLSessionDownloadDelegate) -> URLSession
+
     private(set) var isErrorOccured: Bool = false
     private(set) var bytesLoaded: Double = 0
     private(set) var bytesExpected: Double = 0
@@ -17,12 +19,18 @@ final class FileDownloadingViewModel: NSObject {
     @ObservationIgnored
     private weak var output: (any FileDownloadingModuleOutput)?
     
-    init(url: URL, output: some FileDownloadingModuleOutput) {
+    init(
+        url: URL,
+        output: some FileDownloadingModuleOutput,
+        sessionFactory: SessionFactory = { delegate in
+            URLSession(configuration: .default, delegate: delegate, delegateQueue: .main)
+        }
+    ) {
         self.output = output
         
         super.init()
         
-        self.downloadFileAt(url)
+        self.downloadFileAt(url, sessionFactory: sessionFactory)
     }
     
 }
@@ -92,8 +100,8 @@ extension FileDownloadingViewModel: URLSessionDownloadDelegate {
 
 private extension FileDownloadingViewModel {
     
-    private func downloadFileAt(_ url: URL) {
-        let urlSession = URLSession(configuration: .default, delegate: self, delegateQueue: .main)
+    private func downloadFileAt(_ url: URL, sessionFactory: SessionFactory) {
+        let urlSession = sessionFactory(self)
         let task = urlSession.downloadTask(with: url)
         self.task = task
         task.resume()
