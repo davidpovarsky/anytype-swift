@@ -2,7 +2,7 @@
 
 This isolated documentation branch supplies source for Root's independent mechanical verification. The worker parsed the Python AST, checked the immutable input, read the physical candidate HEAD and published source. It has not executed the verifier or replayed native tests. Root owns invocation and acceptance.
 
-The active source is `pdf-reservation-root-verifier-r2.py`, SHA-256 `5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b`. The earlier unexecuted `pdf-reservation-root-verifier-r1.py` remains preserved. The exact GCP source and input paths are recorded in `source-contract.json`. Execution targets Mac1, where the original packets, Git objects, Kit checkout, live and sealed products, leases and locks reside.
+The active source is `pdf-reservation-root-verifier-r3.py`, SHA-256 `787c33ccd9f6d0754930c6196586432ded7cf458d7d7027c1526df5172283183`. The earlier `pdf-reservation-root-verifier-r1.py` and `pdf-reservation-root-verifier-r2.py` remain preserved. The exact GCP source and input paths are recorded in `source-contract.json`. Execution targets Mac1, where the original packets, Git objects, Kit checkout, live and sealed products, leases and locks reside.
 
 The input is the exact 95,539-byte specification `39c2199d`. It binds native source `2970`, public leaf `ee6af`, complete packet `d5eb` and all four raw phase outcomes: baseline two methods with 72 failures; R1 compile only, zero methods and 121 Products nodes; R2 no dispatch; and candidate nine methods with zero failures.
 
@@ -17,6 +17,14 @@ The traversal decodes one native line dictionary at a time because the largest o
 The corrected revision preserves numeric PID and PGID separately from existence probes. Its cleanup `finally` covers every post-spawn selector, pipe and registration setup step; a nested `finally` retains owned-process cleanup even if closing a pipe raises. Root snapshots now include the two named protected untracked dependency pins and the exact bounded-context evidence file in addition to tracked pins, full status and refs.
 
 All other function and class AST bodies remain identical. Limits and numerical assertions remain unchanged. The preparation receipt records AST parsing only, and the physical candidate observation reads the original Git reference files twice without launching Git or changing source.
+
+## Bounded bitmap correction after Root execution
+
+Root's first actual read-only attempt passed archive, Git and phase checks, then failed the unchanged 256 MiB aggregate historical RSS guard while holding two complete decoded bitmap buffers. The original failure receipt `52a1f42c` remains retained; it produced no proof and caused no native replay.
+
+Revision R3 changes only that decode and comparison block. It reads at most 64 KiB of compressed input at a time and yields fixed 64 KiB raw chunks, except the final shorter chunk. Every byte is still compared exactly. Each stream has an independent incremental SHA-256 and byte count, with the same expected length and original digest. Raw-DEFLATE EOF, unused data, unconsumed tail and trailing compressed bytes are checked strictly. Generators close on success or failure.
+
+The exact inverse restores all R2 source bytes. Top-level function and class AST bodies, the 979 native-line comparisons, the 23 bitmap pairs, numerical thresholds and 300-second/256-MiB bounds remain unchanged. This worker performed AST parsing and source publication only; Root owns the next actual verifier invocation.
 
 ## Process and acceptance boundaries
 

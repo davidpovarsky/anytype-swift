@@ -1,10 +1,10 @@
 {
   "schema": "pinkha-root-reservation-verifier-source-contract/1",
-  "sourceSHA256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b",
-  "sourceBytes": 44257,
+  "sourceSHA256": "787c33ccd9f6d0754930c6196586432ded7cf458d7d7027c1526df5172283183",
+  "sourceBytes": 45505,
   "inputSHA256": "39c2199d409d49bec2cc48f72c05a54f8a78dfafc77c2a054236944c906ecb89",
   "inputBytes": 95539,
-  "sourceGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r2.py",
+  "sourceGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r3.py",
   "inputGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-input-r1.json",
   "executionSurface": "Mac1, original immutable packet paths; Root owns transport, invocation and acceptance",
   "rootExpectedHEAD": "e8b7064b0aae93d424066bf3faa4a3189f60a906",
@@ -27,12 +27,12 @@
     "cacheMutation": false
   },
   "acceptanceOwner": "Root",
-  "activeSourceFile": "pdf-reservation-root-verifier-r2.py",
+  "activeSourceFile": "pdf-reservation-root-verifier-r3.py",
   "previousSource": {
-    "file": "pdf-reservation-root-verifier-r1.py",
-    "sha256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9",
-    "bytes": 43014,
-    "commit": "e423ca72178030dbeb0fe9afbfabe04923454ad6"
+    "file": "pdf-reservation-root-verifier-r2.py",
+    "sha256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b",
+    "bytes": 44257,
+    "commit": "97b81b24bf2f033e47fd71e3079ba2db8b6104f0"
   },
   "correctionPreparation": {
     "schema": "pinkha-root-reservation-verifier-source-correction/1",
@@ -82,5 +82,55 @@
     "Modules/AnytypeCore/Package.resolved",
     "Tools/OriginalQuickCaptureStorageValidation/Package.resolved",
     "evidence/bounded-context-root-verification-20261206.json"
-  ]
+  ],
+  "earlierSource": {
+    "file": "pdf-reservation-root-verifier-r1.py",
+    "sha256": "325faf8ada34910064a537e5faa3a7cd6833871e227f7ebea5528a9a706055a9",
+    "bytes": 43014,
+    "commit": "e423ca72178030dbeb0fe9afbfabe04923454ad6"
+  },
+  "bitmapCorrectionPreparation": {
+    "schema": "pinkha-root-reservation-verifier-bounded-bitmap-source-correction/1",
+    "at": "2026-12-06T20:41:31.782978+00:00",
+    "previous": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r2.py",
+      "bytes": 44257,
+      "sha256": "5aca56765481fa172f8e860729078c1b5f8453fc391cf91e0bbf01e61483cf3b"
+    },
+    "source": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-r3.py",
+      "bytes": 45505,
+      "sha256": "787c33ccd9f6d0754930c6196586432ded7cf458d7d7027c1526df5172283183"
+    },
+    "preservedRootExecutionFailure": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-reservation-root-verifier-execution-r1.json",
+      "sha256": "52a1f42c21e8b1f87297af59be9e5be1e5ce8f93559719c556b48aac2cde08dc",
+      "failure": "Fixed 256 MiB aggregate historical RSS guard during whole two-bitmap decode",
+      "proofProduced": false,
+      "nativeReplay": false
+    },
+    "exactInverseRestoresPreviousSource": true,
+    "unchangedTopLevelFunctionAndClassAST": true,
+    "onlyChangedSection": "raw-DEFLATE bitmap decode/comparison",
+    "compressedReadBytes": 65536,
+    "uncompressedOutputChunkBytes": 65536,
+    "fullByteEquality": true,
+    "independentIncrementalSHA256AndByteCounts": true,
+    "strictEOFUnusedAndUnconsumedTailChecks": true,
+    "existingOriginalLineRecords": 979,
+    "existingBitmapPairs": 23,
+    "bounds": {
+      "seconds": 300,
+      "memoryBytes": 268435456
+    },
+    "astParsedOnly": true,
+    "verifierExecutedByWorker": false,
+    "nativeExecuted": false
+  },
+  "rootPriorExecution": {
+    "outcome": "FAILED_READ_ONLY_MEMORY_BOUND",
+    "receiptSHA256": "52a1f42c21e8b1f87297af59be9e5be1e5ce8f93559719c556b48aac2cde08dc",
+    "proofProduced": false,
+    "nativeReplay": false
+  }
 }
