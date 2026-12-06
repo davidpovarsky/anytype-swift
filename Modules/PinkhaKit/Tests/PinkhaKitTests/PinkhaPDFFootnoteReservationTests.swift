@@ -44,6 +44,71 @@ final class PinkhaPDFFootnoteReservationTests: XCTestCase {
         try verifyReservation(earlyNote: true)
     }
 
+    func testDeferredFootnoteKeepsItsOriginalHeadingWithTheReference() throws {
+        for rtl in [false, true] {
+            for legacy in [false, true] {
+                let mode = "keep-group-" + (rtl ? "rtl" : "ltr") + "-" + (legacy ? "legacy" : "modern")
+                let plain = try makeFixture(earlyNote: false, longLate: true, rtl: rtl)
+                let headingText = bodyText("KeepHeading")
+                let heading = try PinkhaAuthoringBlock(id: "keep-heading", text: .init(text: headingText),
+                    style: .heading(level: 2), direction: rtl ? .rightToLeft : .leftToRight)
+                var blocks = plain.snapshot.blocks
+                blocks.insert(heading, at: prefixCount)
+                var paragraphs = plain.paragraphBytes
+                paragraphs.insert(Data((headingText + "\n").utf8), at: prefixCount)
+                var body = plain.bodyMarkers
+                body.insert("KeepHeading", at: prefixCount)
+                func originalFixture(keepingPrefix: Bool) -> Fixture {
+                    let remove = keepingPrefix ? 0 : prefixCount
+                    return Fixture(snapshot: .init(spaceID: "reservation-space", objectID: "reservation-document",
+                        title: "", localeIdentifier: "he", blocks: Array(blocks.dropFirst(remove))),
+                        paragraphBytes: Array(paragraphs.dropFirst(remove)),
+                        bodyMarkers: Array(body.dropFirst(remove)),
+                        prefixMarkers: keepingPrefix ? plain.prefixMarkers : [],
+                        noteMarkers: plain.noteMarkers, endpoints: plain.endpoints)
+                }
+                // This original group starts on a fresh page, with its actual
+                // note already visible. No excluded reference can select the
+                // candidate refinement in this independent control.
+                let control = try render(originalFixture(keepingPrefix: false), legacy: legacy,
+                                         name: mode + "-original-group-control")
+                let prefix = try render(makeFixture(earlyNote: false, longLate: false, rtl: rtl, prefixOnly: true),
+                                        legacy: legacy, name: mode + "-original-prefix-control")
+                let actual = try render(originalFixture(keepingPrefix: true), legacy: legacy,
+                                        name: mode + "-original-full-document")
+                XCTAssertEqual(prefix.document.pageCount, 1)
+                var comparisons: [[String: Any]] = []
+                for token in plain.prefixMarkers {
+                    let expected = try XCTUnwrap(prefix.locations[token])
+                    let observed = try XCTUnwrap(actual.locations[token])
+                    XCTAssertEqual(expected.index, 0)
+                    XCTAssertEqual(observed.index, 0)
+                    compare(observed.bounds, expected.bounds, token)
+                    compare(observed.lineBounds, expected.lineBounds, token + " original prefix line")
+                    comparisons.append(["token": token, "controlPage": expected.index, "actualPage": observed.index,
+                        "controlLine": rect(expected.lineBounds), "actualLine": rect(observed.lineBounds)])
+                }
+                for token in ["KeepHeading", "LateAnchor", "BodyTail", "LateRoot"] {
+                    let expected = try XCTUnwrap(control.locations[token])
+                    let observed = try XCTUnwrap(actual.locations[token])
+                    XCTAssertEqual(expected.index, 0, "The original complete group fits its fresh page")
+                    XCTAssertEqual(observed.index, 1, "The original heading stays with its deferred reference")
+                    compare(observed.bounds, expected.bounds, token)
+                    compare(observed.lineBounds, expected.lineBounds, token + " original group line")
+                    comparisons.append(["token": token, "controlPage": expected.index, "actualPage": observed.index,
+                        "controlLine": rect(expected.lineBounds), "actualLine": rect(observed.lineBounds)])
+                }
+                XCTAssertGreaterThan(try XCTUnwrap(actual.locations[marker("Child", childCount - 1)]).index, 1)
+                XCTAssertEqual(actual.document.pageCount, control.document.pageCount + 1)
+                try saveJSON(["schema": "pinkha-original-footnote-reservation-keep-group-witness/1",
+                    "mode": mode, "groupControl": control.observations, "prefixControl": prefix.observations,
+                    "actual": actual.observations, "comparisons": comparisons,
+                    "sourceGeometryTolerance": Double(tolerance)],
+                    name: mode + "-keep-group-witness.json")
+            }
+        }
+    }
+
     private func marker(_ prefix: String, _ index: Int) -> String {
         let alphabet = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
         return prefix + String(alphabet[index / alphabet.count]) + String(alphabet[index % alphabet.count])
