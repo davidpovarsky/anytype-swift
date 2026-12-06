@@ -22,7 +22,7 @@ PRODUCT_BLOBS = {
     "baseline10": "63ca768c8b4a6eabff0ecc85730c4e22ed4875a9",
     "candidate10": "7375dca619d5c552eb9ad7c8cb1d2c8aa9ef8e6a",
 }
-FIXTURE_BLOB = "d3bab6b6f4aa9166792ee5e3ff609052a53d9bf5"
+FIXTURE_BLOB = "bbf1faae6c5fb0d8aac2511f5b403778a034526d"
 CACHE = {"identity": "cache", "kind": "remoteSourceControl",
          "location": "https://github.com/hyperoslo/Cache.git",
          "state": {"revision": "24e47109e31b2031cb26e25cc1b81b607496066c", "version": "7.4.0"}}

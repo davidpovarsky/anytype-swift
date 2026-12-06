@@ -195,8 +195,7 @@ final class VideoPreviewStorageLifetimeTests: XCTestCase {
     }
 
     private func withFixture(_ body: (Fixture) async throws -> Void) async throws {
-        guard let run = testRun else { throw FixtureError.missingTestRun }
-        let failuresBefore = run.failureCount
+        guard testRun != nil else { throw FixtureError.missingTestRun }
         let fixture = try Fixture()
         do {
             try await body(fixture)
@@ -205,11 +204,10 @@ final class VideoPreviewStorageLifetimeTests: XCTestCase {
                 fixture.retain(reason: "writer drain incomplete", test: self)
                 return
             }
-            guard run.failureCount == failuresBefore else {
-                fixture.retain(reason: "assertion failure", test: self)
-                return
-            }
-            try fixture.removeOwnedFiles()
+            // XCTest may publish an async assertion to its run after this
+            // checkpoint. Always retain this bounded fixture after real drain;
+            // the native evidence collector owns any later audited retirement.
+            fixture.retain(reason: "completed and drained; retained for bounded native audit", test: self)
         } catch {
             fixture.retain(reason: String(describing: error), test: self)
             throw error
