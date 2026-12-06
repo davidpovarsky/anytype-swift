@@ -1,0 +1,206 @@
+{
+  "schema": "pinkha.original.quick.native49.v1",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+  "task": "1221197134070804",
+  "qualified_source": "6fb9c55b194fa4a7e2d8d9af3546df0054eb465f",
+  "original_product": "3fa810492252dfe238e360d66d11af9103644cc6",
+  "qualified_original_source_inputs": {
+    "AnyTypeTests/Services/QuickCaptureDraftTests.swift": "efa0c2c15cad55c3be40fd08629ecd628c6a3ff323b89b907302f80f0f504d50",
+    "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift": "d2ee99e38f23df03c4c096ec7cbd337ad4ba7840a00c30924e2c201adfa0b456",
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift": "fa3439886758884570c0fa7d06e6d756165e97b1182d43a802bd0794955c52e9"
+  },
+  "sdk_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "sdk_qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+  "sdk_file_count": 91,
+  "original_framework_copies": [
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "AnytypeCore"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "AppTarget_-256A0C750C206F_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "Logger"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "Logging_35C93DA702091ECE_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 9,
+      "framework": "SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "ProtobufMessages"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "Services"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "NotificationsCore_5AD5AD79262EBF4_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "Factory_32A9B87E1196645F_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "SecureService"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 9,
+      "framework": "Crypto_17A3B1FFC41E47_PackageProduct"
+    },
+    {
+      "byte_exact": true,
+      "files": 3,
+      "framework": "BigInt_175F1397B99A03_PackageProduct"
+    }
+  ],
+  "all_original_source_sdk_inputs_unchanged": true,
+  "build": {
+    "attempt": "R7",
+    "native_pid": 17425,
+    "exit": 0,
+    "finished": "2026-12-06T06:57:31.341027Z",
+    "tests": 0,
+    "log_sha256": "4c90aea62608196617cb7ea488ef25bdf1d65abd6d07c278de279509c5d76295",
+    "sealed_manifest_sha256": "fb099b0fde65fd857771018fcca3be7092172b6be430685e6b47dc69bceb7de4"
+  },
+  "native": {
+    "attempt": "R8",
+    "dispatch": "2026-12-06T07:01:15.354207+00:00",
+    "finished": "2026-12-06T07:02:11.973396+00:00",
+    "native_pid": 23565,
+    "exit": 0,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "source_method_names_match_xcresult": true,
+    "method_names": [
+      "QuickCaptureDraftTests/untouchedRestoredDraftNavigatesWithoutPrompt()",
+      "QuickCaptureDraftTests/clearedDraftNavigatesEvenAfterEditing()",
+      "QuickCaptureDraftTests/editedTextMovesUnlessDestinationHoldsContent()",
+      "QuickCaptureDraftTests/explicitPublishedFlagWinsOverHidden()",
+      "QuickCaptureDraftTests/legacyHiddenDraftSurvivesMissingFlagAndCreator()",
+      "QuickCaptureDraftTests/draftFlagRequiresExplicitValue()",
+      "QuickCaptureDraftTests/onlyDraftsWithIndexedContentMarkTheirSpace()",
+      "QuickCaptureDraftTests/knownForeignCreatorIsRejectedButUnknownParticipantDoesNotHideDraft()",
+      "QuickCaptureDraftTests/deletedAndArchivedObjectsAreNeverDrafts()",
+      "QuickCaptureDraftTests/discoveryRequestsEveryConsumedFieldAndEveryParticipant()",
+      "QuickCaptureDraftTests/partialDiscoveryRetainsKnownDraftsWithoutClaimingAbsence()",
+      "QuickCaptureDraftTests/bodyOnlyAndAttachmentOnlyDraftsAreNotEmpty()",
+      "QuickCaptureDraftTests/fullyEmptyDraftCanBeCleanedUpWithOrWithoutPlaceholderBlocks()",
+      "QuickCaptureDraftTests/titleOrDescriptionAlonePreventsEmptyDraftCleanup()",
+      "QuickCaptureDraftTests/headerTextSurvivesEvenWhenDetailsHaveNotCaughtUp()",
+      "QuickCaptureDraftTests/nestedAndUnsupportedBlocksPreventCleanup()",
+      "QuickCaptureDraftTests/whitespaceIsPreservedInsteadOfBeingTreatedAsFullyEmpty()",
+      "QuickCaptureDraftTests/textLandingDoesNotProveAttachmentWasCopied()",
+      "QuickCaptureDraftTests/copyVerificationChecksAllTextAndRepeatedAttachments()",
+      "QuickCaptureMovePreservationTests/copiedTextRetainsInlineMarks()",
+      "QuickCaptureMovePreservationTests/copiedTextRetainsWholeBlockColor()",
+      "QuickCaptureMovePreservationTests/copiedCheckboxRetainsCheckedState()",
+      "QuickCaptureMovePreservationTests/copiedFileRetainsItsActualTarget()",
+      "QuickCaptureMovePreservationTests/copiedLinkRetainsItsActualTarget()",
+      "QuickCaptureMovePreservationTests/copiedFieldsRetainAllValues()",
+      "QuickCaptureMovePreservationTests/copiedBlockRetainsColorAndAlignment()",
+      "QuickCaptureMovePreservationTests/copiedHierarchyRetainsChildRelationships()",
+      "QuickCaptureMovePreservationTests/copiedBlockOrderCannotBeReversed()",
+      "QuickCaptureMovePreservationTests/copiedTextRetainsExactUnicodeBytes()",
+      "QuickCaptureMovePreservationTests/emptyRichBlockIsNotDiscardable()",
+      "QuickCaptureMovePreservationTests/tableColumnStructureCannotDisappear()",
+      "QuickCaptureMovePreservationTests/copiedMetadataRetainsExactUnicodeBytes()",
+      "QuickCaptureMovePreservationTests/unchangedPlainTextAcceptsNewNativeBlockIDs()",
+      "QuickCaptureMovePreservationTests/unchangedRichContentAcceptsNewNativeBlockIDs()",
+      "QuickCaptureMovePreservationTests/completeNativeClonePreservesHeaderAndBodyWithNewIDs()",
+      "QuickCaptureMovePreservationTests/nativeVerticalAlignmentAndRestrictionsAreNotProjectedAway()",
+      "QuickCaptureMovePreservationTests/nativeFileHashMetadataAndCompletionMustSurvive()",
+      "QuickCaptureMovePreservationTests/remappedAssetIDAloneDoesNotProveACompleteClone()",
+      "QuickCaptureMovePreservationTests/unknownNativeFieldsCannotDisappearOrAuthorizeAnUnprovenRebind()",
+      "QuickCaptureMovePreservationTests/nativeSharedTableCellsKeepTheirExactGraph()",
+      "QuickCaptureMovePreservationTests/internalLinksMustRebindToTheActualCopiedNode()",
+      "QuickCaptureMovePreservationTests/metadataCannotKeepReferencesToRetiredSourceNodes()",
+      "QuickCaptureMovePreservationTests/allOriginalUserPropertiesMustBePreserved()",
+      "QuickCaptureMovePreservationTests/userPropertiesCannotRetainADeletedSourceReference()",
+      "QuickCaptureMovePreservationTests/onlyTheIdentifiedCompletelyEmptyPastePlaceholderCanBeIgnored()",
+      "QuickCaptureMovePreservationTests/malformedNativeGraphsNeverAuthorizeDeletion()",
+      "QuickCaptureMovePreservationTests/exactSourceRecheckIncludesNativeFieldsLostByTheProjection()",
+      "QuickCaptureMovePreservationTests/exactSourceRecheckRejectsCanonicallyEquivalentReplacementIDs()",
+      "QuickCaptureMovePreservationTests/longNativeHierarchyUsesTheCompleteIterativeGraph()"
+    ],
+    "summary_sha256": "e5bbb096fe87a41744a57c79b5a022878753d62bb94f95f2c8565d62c3bf62eb",
+    "tree_sha256": "92d09ba2e79bdc3934c1800350d562c24848437216fc351259488f85ba1a32ff",
+    "log_sha256": "106145a01160046b710a97287876ffad789facec5fe3287ab60fba04ee3ff0ed",
+    "reconciliation_custody_sha256": "8e06b78193d51b9c7f6853744b68d248a2190317d9b711dc4116fd03ee5d7340",
+    "sealed_files": 83,
+    "sealed_bytes": 243136462,
+    "processes_groups_esrch": true,
+    "own_simulator_state": "Shutdown",
+    "initial_shutdown149": "Device was already Shutdown; actual fresh identity/state verified."
+  },
+  "packet": {
+    "at": "2026-12-06T07:10:41.175739+00:00",
+    "source": "6fb9c55b194fa4a7e2d8d9af3546df0054eb465f",
+    "bundle": "/Users/m1/builds/pinkha-next-root-255b921a/quick-move-sdk-consumer/native49-final-custody/original-quick-capture-native49-20261206.tar.gz",
+    "bytes": 152840379,
+    "sha256": "4e2ee9c2a5b309674510104514da7287493aadefe1b25a11a2ebf3cf47dbae3b",
+    "members": 351,
+    "manifest_sha256": "85a05888400a5ccd06e30770ab4236ec6a4b5df151dd1b627ee326a0bbffb98e",
+    "all_members_and_originals_verified": true,
+    "r7_build": "actualPASS/0tests",
+    "r8_native": "actual49PASS/0FAIL/0SKIP/0expectedfail",
+    "r7_seal_sha256": "fb099b0fde65fd857771018fcca3be7092172b6be430685e6b47dc69bceb7de4",
+    "r8_seal_sha256": "8e06b78193d51b9c7f6853744b68d248a2190317d9b711dc4116fd03ee5d7340",
+    "sources_retained": true,
+    "cold_archive_put_get": false,
+    "admission": {
+      "required": 19327352832,
+      "live_foreign": [
+        {
+          "file": "e3550f5715301b02eaed04de.json",
+          "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+          "bytes": 3221225472
+        }
+      ]
+    },
+    "scope": "OriginalDraft helper49 using realSDK13;Service41/App/fullSDK45/Kit1742/device/conditionaldeleteNOT_RUN"
+  },
+  "historical_failures_retained": [
+    "R5ps timeout before native",
+    "R6 insufficient disk with actualHanlin/SDKfuture/OS retained",
+    "Earlier preparation/controller evidence in native49 packet"
+  ],
+  "remaining_gates": {
+    "Service41": "NOT_RUN: fulloriginalApp Factory/protocol graph held; no extracted/copied substitutes",
+    "current_full_sdk45": "NOT_RUN",
+    "Kit1742_consumer": "NOT_RUN",
+    "App_UI_devices_live_engine": "NOT_RUN",
+    "automatic_move_and_empty_cleanup": "Require genuine original conditional-delete contract; native helper equality never grants asynchronous delete authority",
+    "release": "NOT_ACCEPTED"
+  }
+}
