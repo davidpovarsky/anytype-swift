@@ -38,7 +38,7 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
                 XCTAssertEqual(fixture.snapshot.blocks.map(\.text), originalText)
                 XCTAssertEqual(fixture.snapshot.blocks.map(\.inlineStyles), originalStyles)
                 XCTAssertEqual(fixture.snapshot.blocks.map(\.table), originalTables)
-                if !legacy {
+                do {
                     XCTAssertEqual(graph["tableCount"] as? Int, 1, name)
                     XCTAssertEqual(graph["rowCount"] as? Int, 2, name)
                     XCTAssertEqual(graph["headerCellCount"] as? Int, 2, name)
@@ -61,12 +61,11 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
                         XCTAssertEqual(graph["tableRowPages"] as? [[Int]], [[1], [2]], name)
                         XCTAssertEqual(graph["originalSurroundingTextOrder"] as? Bool, true, name)
                     }
-                } else {
-                    // This is a fidelity control, not a claim of legacy table accessibility.
-                    XCTAssertEqual(graph["tableCount"] as? Int, 0, "Legacy fallback remains the original flat path.")
-                    XCTAssertEqual(graph["parentTreeValid"] as? Bool, true, name)
                 }
-                print("NATIVE_TABLE_HIERARCHY \(name) pages=\(pdf.pageCount) modernSemantics=\(!legacy)")
+                let unused = try XCTUnwrap(graph["unusedEmptyMCIDs"] as? Int)
+                if legacy { XCTAssertGreaterThan(unused, 0, "Only proven-empty native scaffold MCIDs may be unowned.") }
+                else { XCTAssertEqual(unused, 0, "The original modern mapping remains complete.") }
+                print("NATIVE_TABLE_HIERARCHY \(name) pages=\(pdf.pageCount) fullTableSemantics=true")
             }
         }
         #else
@@ -330,7 +329,7 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
         }
         var parentTree: CGPDFDictionaryRef?, numbers: CGPDFArrayRef?
         var parentTreeValid = CGPDFDictionaryGetDictionary(root, "ParentTree", &parentTree)
-        var mapped = 0
+        var mapped = 0, unusedEmptyMCIDs = 0
         var physicalActualText: [String] = []
         var mappedSpanNodes: [CGPDFDictionaryRef] = []
         if let parentTree, CGPDFDictionaryGetArray(parentTree, "Nums", &numbers), let numbers,
@@ -370,7 +369,10 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
                     pageMapped.insert(mcid)
                 }
                 let witness = try contentIDs(nativePage)
-                parentTreeValid = parentTreeValid && witness.valid && pageMapped == witness.ids
+                let unused = witness.ids.subtracting(pageMapped)
+                parentTreeValid = parentTreeValid && witness.valid && pageMapped.isSubset(of: witness.ids) &&
+                    unused.isDisjoint(with: witness.nonempty)
+                unusedEmptyMCIDs += unused.count
                 physicalActualText.append(witness.ordered.map { textByMCID[$0] ?? "" }.joined())
             }
         } else { parentTreeValid = false }
@@ -379,7 +381,7 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
                 "dataCellCount": nodes.filter { $0.role == "TD" }.count,
                 "spanCount": spans.count, "emptySpans": spans.filter { $0.actualText == "" }.count,
                 "parentLinksValid": parentsValid, "tableHierarchyValid": tableHierarchyValid,
-                "parentTreeValid": parentTreeValid, "mappedSpans": mapped,
+                "parentTreeValid": parentTreeValid, "mappedSpans": mapped, "unusedEmptyMCIDs": unusedEmptyMCIDs,
                 "actualText": spans.compactMap(\.actualText).joined(),
                 "roles": nodes.map(\.role), "cellActualText": cellActualText,
                 "cellSpanCounts": cells.map { $0.children.count },
@@ -390,6 +392,8 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
     private final class ContentIDs {
         var ids = Set<Int>()
         var ordered: [Int] = []
+        var stack: [Int?] = []
+        var nonempty = Set<Int>()
         var depth = 0
         var valid = true
     }
@@ -414,13 +418,16 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
             if CGPDFDictionaryGetInteger(properties, "MCID", &id) {
                 if id < 0 || !state.ids.insert(Int(id)).inserted { state.valid = false }
                 else { state.ordered.append(Int(id)) }
-            }
+                state.stack.append(Int(id))
+            } else { state.stack.append(nil) }
         }
         CGPDFOperatorTableSetCallback(operators, "BMC") { scanner, info in
             guard let info else { return }
             let state = Unmanaged<ContentIDs>.fromOpaque(info).takeUnretainedValue()
             var name: UnsafePointer<CChar>?
             if !CGPDFScannerPopName(scanner, &name) || name == nil { state.valid = false }
+            state.nonempty.formUnion(state.stack.compactMap { $0 })
+            state.stack.append(nil)
             state.depth += 1
             if state.depth > 16 { state.valid = false }
         }
@@ -428,11 +435,26 @@ final class PinkhaPDFTableStructureTests: XCTestCase {
             guard let info else { return }
             let state = Unmanaged<ContentIDs>.fromOpaque(info).takeUnretainedValue()
             state.depth -= 1
-            if state.depth < 0 { state.valid = false }
+            if state.depth < 0 || state.stack.isEmpty { state.valid = false }
+            else { state.stack.removeLast() }
+        }
+        // Null ParentTree slots must cover native scopes containing no paint,
+        // text or graphics-state operations. Every real leaf remains mapped
+        // once above; the modern path still requires zero unused MCIDs.
+        for op in ["b", "B", "b*", "B*", "BT", "c", "cm", "CS", "cs", "d", "d0", "d1", "ET",
+                   "f", "F", "f*", "G", "g", "gs", "h", "i", "j", "J", "K", "k", "l", "m", "M",
+                   "n", "q", "Q", "re", "RG", "rg", "ri", "s", "S", "SC", "sc", "SCN", "scn",
+                   "sh", "T*", "Tc", "Td", "TD", "Tf", "Tj", "TJ", "TL", "Tm", "Tr", "Ts", "Tw",
+                   "Tz", "v", "w", "W", "W*", "y", "'", "\"", "Do", "BI", "ID", "EI", "MP", "DP", "BX", "EX"] {
+            CGPDFOperatorTableSetCallback(operators, op) { _, info in
+                guard let info else { return }
+                let state = Unmanaged<ContentIDs>.fromOpaque(info).takeUnretainedValue()
+                state.nonempty.formUnion(state.stack.compactMap { $0 })
+            }
         }
         let scanner = CGPDFScannerCreate(content, operators, Unmanaged.passUnretained(witness).toOpaque())
         defer { CGPDFScannerRelease(scanner) }
-        if !CGPDFScannerScan(scanner) || witness.depth != 0 { witness.valid = false }
+        if !CGPDFScannerScan(scanner) || witness.depth != 0 || !witness.stack.isEmpty { witness.valid = false }
         return witness
     }
 

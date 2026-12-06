@@ -164,6 +164,167 @@ final class PinkhaPDFLegacyTableWitnessTests: XCTestCase {
         }
     }
 
+
+    func testFootnoteTableContinuationRetainsEachCanonicalTable() throws {
+        let bodyTokens = (0..<70).map { String(format: "BodyCanonical%03d", $0) }
+        let noteTokens = (0..<80).map { String(format: "NoteCanonical%03d", $0) }
+        let bodyText = bodyTokens.joined(separator: "\n"), noteText = noteTokens.joined(separator: "\n")
+        let reference = bodyTokens[5]
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "multi-space", objectID: "multi-object",
+            id: XCTUnwrap(UUID(uuidString: "77000000-0000-0000-0000-000000000071")))
+        let marked = try PinkhaSemanticText(text: bodyText).capturing(anchor,
+            range: (bodyText as NSString).range(of: reference)).after
+        let bodyTable = PinkhaAuthoringTable(columnIDs: ["body-left", "body-right"], rows: [
+            .init(id: "body-long-row", isHeader: true, cellBlockIDs: ["body-long", nil]),
+            .init(id: "body-footer-row", isHeader: false, cellBlockIDs: ["body-footer", nil])
+        ])
+        let noteTable = PinkhaAuthoringTable(columnIDs: ["note-left", "note-right"], rows: [
+            .init(id: "note-long-row", isHeader: false, cellBlockIDs: ["note-long", nil])
+        ])
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: "multi-space", objectID: "multi-object", title: "",
+            localeIdentifier: "he_IL", blocks: [
+                try .init(id: "body-table", text: .init(text: ""), children: bodyTable.materializedCellBlockIDs,
+                          direction: .leftToRight, table: bodyTable),
+                .init(id: "body-long", text: marked, direction: .leftToRight),
+                try .init(id: "body-footer", text: .init(text: "BodyCanonicalFooter"), direction: .leftToRight),
+                try .init(id: "note-table", text: .init(text: ""), children: noteTable.materializedCellBlockIDs,
+                          direction: .leftToRight, footnoteAnchor: anchor, table: noteTable),
+                try .init(id: "note-long", text: .init(text: noteText), direction: .leftToRight)
+            ])
+        let source = snapshot.blocks
+        let generated = try PinkhaPDFExport.generatedData(for: snapshot, legacyTags: true)
+        let witness = try XCTUnwrap(generated.tables)
+        XCTAssertEqual(witness.originals.map(\.id), ["body-table", "note-table"])
+        for identity in [("body-table", "body-long-row"), ("note-table", "note-long-row")] {
+            let fragments = witness.fragments.filter { $0.tableID == identity.0 && $0.rowID == identity.1 }
+            XCTAssertGreaterThan(fragments.count, 1, identity.0)
+            XCTAssertGreaterThan(Set(fragments.map(\.page)).count, 1, identity.0)
+        }
+        let data = try PinkhaPDFLegacyStructure.complete(generated.data, tables: witness)
+        try PinkhaPDFExport.validateGeneratedStructure(data)
+        try save(generated.data, "multiple-footnote-tables-raw.pdf")
+        try save(data, "multiple-footnote-tables-completed.pdf")
+        XCTAssertTrue(data.starts(with: generated.data))
+        XCTAssertEqual(try pixels(generated.data), try pixels(data))
+        let pdf = try XCTUnwrap(PDFDocument(data: data)), rawPDF = try XCTUnwrap(PDFDocument(data: generated.data))
+        XCTAssertTrue((pdf.string ?? "").utf8.elementsEqual((rawPDF.string ?? "").utf8))
+        XCTAssertGreaterThan(pdf.pageCount, 3); XCTAssertLessThan(pdf.pageCount, 14)
+        for marker in bodyTokens + noteTokens + ["BodyCanonicalFooter"] {
+            let matches = pdf.findString(marker, withOptions: [])
+            XCTAssertEqual(matches.count, 1, marker)
+            let match = try XCTUnwrap(matches.first), page = try XCTUnwrap(match.pages.first)
+            XCTAssertEqual(match.pages.count, 1)
+            let bounds = match.bounds(for: page)
+            XCTAssertFalse(bounds.isEmpty || bounds.isNull)
+            XCTAssertTrue(CGRect(x: 53, y: 59, width: 246, height: 724).contains(bounds), marker)
+        }
+
+        let cg = try XCTUnwrap(CGPDFDocument(XCTUnwrap(CGDataProvider(data: data as CFData))))
+        let catalog = try XCTUnwrap(cg.catalog)
+        var rootValue: CGPDFDictionaryRef?
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(catalog, "StructTreeRoot", &rootValue))
+        let root = try XCTUnwrap(rootValue)
+        var visited: [CGPDFDictionaryRef] = [], tables: [CGPDFDictionaryRef] = []
+        var roles: [String] = []
+        func children(_ dictionary: CGPDFDictionaryRef) throws -> [CGPDFDictionaryRef] {
+            var object: CGPDFObjectRef?
+            guard CGPDFDictionaryGetObject(dictionary, "K", &object), let object else { return [] }
+            if CGPDFObjectGetType(object) == .integer { return [] }
+            if CGPDFObjectGetType(object) == .dictionary {
+                var child: CGPDFDictionaryRef?
+                XCTAssertTrue(CGPDFObjectGetValue(object, .dictionary, &child))
+                return [try XCTUnwrap(child)]
+            }
+            var array: CGPDFArrayRef?
+            XCTAssertTrue(CGPDFObjectGetValue(object, .array, &array))
+            let values = try XCTUnwrap(array)
+            return try (0..<CGPDFArrayGetCount(values)).map { index in
+                var child: CGPDFDictionaryRef?
+                XCTAssertTrue(CGPDFArrayGetDictionary(values, index, &child))
+                return try XCTUnwrap(child)
+            }
+        }
+        func role(_ dictionary: CGPDFDictionaryRef) throws -> String {
+            var value: UnsafePointer<CChar>?
+            XCTAssertTrue(CGPDFDictionaryGetName(dictionary, "S", &value))
+            return String(cString: try XCTUnwrap(value))
+        }
+        func walk(_ dictionary: CGPDFDictionaryRef, parent: CGPDFDictionaryRef, depth: Int) throws {
+            guard depth < 12, !visited.contains(where: { $0 == dictionary }) else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            visited.append(dictionary)
+            var actualParent: CGPDFDictionaryRef?
+            XCTAssertTrue(CGPDFDictionaryGetDictionary(dictionary, "P", &actualParent))
+            XCTAssertTrue(actualParent == parent)
+            let kind = try role(dictionary); roles.append(kind)
+            if kind == "Table" { tables.append(dictionary); XCTAssertEqual(try role(parent), "Document") }
+            for child in try children(dictionary) { try walk(child, parent: dictionary, depth: depth + 1) }
+        }
+        for child in try children(root) { try walk(child, parent: root, depth: 0) }
+        XCTAssertEqual(tables.count, 2)
+        XCTAssertEqual(roles.filter { $0 == "TR" }.count, 3)
+        XCTAssertEqual(roles.filter { $0 == "TH" }.count, 2)
+        XCTAssertEqual(roles.filter { $0 == "TD" }.count, 4)
+        let expected = [
+            [bodyText.replacingOccurrences(of: reference, with: reference + "1") + "\n", "", "BodyCanonicalFooter\n", ""],
+            [noteText + "\n", ""]
+        ]
+        var actualTables: [[String]] = []
+        for (tableIndex, table) in tables.enumerated() {
+            let rows = try children(table)
+            XCTAssertEqual(rows.count, tableIndex == 0 ? 2 : 1)
+            var actualCells: [String] = []
+            for (rowIndex, row) in rows.enumerated() {
+                XCTAssertEqual(try role(row), "TR")
+                let cells = try children(row); XCTAssertEqual(cells.count, 2)
+                for cell in cells {
+                    XCTAssertEqual(try role(cell), tableIndex == 0 && rowIndex == 0 ? "TH" : "TD")
+                    var actual = ""
+                    for span in try children(cell) {
+                        XCTAssertEqual(try role(span), "Span")
+                        var text: CGPDFStringRef?
+                        XCTAssertTrue(CGPDFDictionaryGetString(span, "ActualText", &text))
+                        actual += try XCTUnwrap(CGPDFStringCopyTextString(XCTUnwrap(text)) as String?)
+                    }
+                    actualCells.append(actual)
+                }
+            }
+            actualTables.append(actualCells)
+            XCTAssertEqual(actualCells.count, expected[tableIndex].count)
+            for (actual, expectedCell) in zip(actualCells, expected[tableIndex]) {
+                XCTAssertTrue(actual.utf8.elementsEqual(expectedCell.utf8))
+            }
+        }
+        var links: [(PDFPage, PDFAnnotation, PDFDestination)] = []
+        for index in 0..<pdf.pageCount {
+            let page = try XCTUnwrap(pdf.page(at: index))
+            for annotation in page.annotations {
+                if let target = annotation.destination {
+                    links.append((page, annotation, target))
+                    XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                }
+            }
+        }
+        XCTAssertEqual(links.count, 2)
+        for (page, annotation, target) in links {
+            let returns = links.filter { $0.0 === target.page && $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.point) }
+            XCTAssertEqual(returns.count, 1)
+            let returning = try XCTUnwrap(returns.first)
+            XCTAssertTrue(returning.2.page === page)
+            XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(returning.2.point))
+        }
+        XCTAssertEqual(snapshot.blocks.map(\.id), source.map(\.id))
+        XCTAssertEqual(snapshot.blocks.map(\.text), source.map(\.text))
+        XCTAssertEqual(snapshot.blocks.map(\.table), source.map(\.table))
+        XCTAssertEqual(snapshot.blocks.map(\.children), source.map(\.children))
+        let record: [String: Any] = ["pages": pdf.pageCount, "roles": roles, "cellActualText": actualTables,
+            "fragments": witness.fragments.map { ["table": $0.tableID, "row": $0.rowID, "page": $0.page] as [String: Any] },
+            "originalPrefix": data.starts(with: generated.data), "reciprocalLinks": links.count]
+        try save(try JSONSerialization.data(withJSONObject: record, options: [.prettyPrinted, .sortedKeys]),
+                 "multiple-footnote-tables-structure.json")
+    }
+
     private func snapshot(long: Bool) throws -> PinkhaDocumentExportSnapshot {
         let table = PinkhaAuthoringTable(columnIDs: ["left", "right"], rows: [
             .init(id: "original-row", isHeader: true, cellBlockIDs: ["original-left", "original-right"])

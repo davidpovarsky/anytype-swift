@@ -62,8 +62,8 @@ enum PinkhaPDFLegacyStructure {
 
         func row(tableID: String, rowID: String, header: Bool,
                  texts: [String?], ranges: [Range<Int>]) throws -> Int {
-            guard page > 0, let table = witness.originals.first(where: { $0.id == tableID })?.table,
-                  let row = table.rows.first(where: { $0.id == rowID }),
+            guard page > 0, let table = witness.originals.first(where: { PinkhaPDFLegacyStructure.sameUTF8($0.id, tableID) })?.table,
+                  let row = table.rows.first(where: { PinkhaPDFLegacyStructure.sameUTF8($0.id, rowID) }),
                   row.isHeader == header, texts.count == table.columnIDs.count,
                   ranges.count == texts.count, row.cellBlockIDs.count == texts.count else {
                 throw PinkhaDocumentExportError.exportFailed
@@ -103,6 +103,26 @@ enum PinkhaPDFLegacyStructure {
         return try pdf.completeTables(witness)
     }
 
+    /// Provenance compares the original code units, never Unicode canonical
+    /// equivalence. Different combining orders and normalized identity aliases
+    /// cannot substitute for the exact native Writer capture.
+    private static func sameUTF8(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
+    }
+    private static func sameUTF8(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case (.none, .none): true
+        case (.some(let left), .some(let right)): sameUTF8(left, right)
+        default: false
+        }
+    }
+    private static func sameUTF8(_ lhs: [String], _ rhs: [String]) -> Bool {
+        lhs.count == rhs.count && zip(lhs, rhs).allSatisfy { sameUTF8($0.0, $0.1) }
+    }
+    private static func sameUTF8(_ lhs: [String?], _ rhs: [String?]) -> Bool {
+        lhs.count == rhs.count && zip(lhs, rhs).allSatisfy { sameUTF8($0.0, $0.1) }
+    }
+
     private static func validate(_ witness: TableWitness) throws {
         guard !witness.originals.isEmpty,
               Set(witness.originals.map(\.id)).count == witness.originals.count else {
@@ -124,14 +144,14 @@ enum PinkhaPDFLegacyStructure {
         for fragment in witness.fragments {
             try Task.checkCancellation()
             guard fragment.page > 0,
-                  let table = witness.originals.first(where: { $0.id == fragment.tableID })?.table,
-                  fragment.columnIDs == table.columnIDs, fragment.cells.count == table.columnIDs.count,
-                  let rowIndex = table.rows.firstIndex(where: { $0.id == fragment.rowID }) else {
+                  let table = witness.originals.first(where: { sameUTF8($0.id, fragment.tableID) })?.table,
+                  sameUTF8(fragment.columnIDs, table.columnIDs), fragment.cells.count == table.columnIDs.count,
+                  let rowIndex = table.rows.firstIndex(where: { sameUTF8($0.id, fragment.rowID) }) else {
                 throw PinkhaDocumentExportError.exportFailed
             }
             let row = table.rows[rowIndex]
             guard row.isHeader == fragment.header,
-                  row.cellBlockIDs == fragment.cells.map(\.sourceID) else { throw PinkhaDocumentExportError.exportFailed }
+                  sameUTF8(row.cellBlockIDs, fragment.cells.map(\.sourceID)) else { throw PinkhaDocumentExportError.exportFailed }
             let previous = starts[fragment.tableID]?[fragment.rowID]
             if previous == nil {
                 guard rowIndex == nextRows[fragment.tableID, default: 0] else { throw PinkhaDocumentExportError.exportFailed }
@@ -144,8 +164,9 @@ enum PinkhaPDFLegacyStructure {
                 activeRows[fragment.tableID] = fragment.rowID
                 originalText[fragment.tableID, default: [:]][fragment.rowID] = fragment.cells.map(\.original)
             } else {
-                guard activeRows[fragment.tableID] == fragment.rowID,
-                      originalText[fragment.tableID]?[fragment.rowID] == fragment.cells.map(\.original),
+                guard sameUTF8(activeRows[fragment.tableID], fragment.rowID),
+                      let previousText = originalText[fragment.tableID]?[fragment.rowID],
+                      sameUTF8(previousText, fragment.cells.map(\.original)),
                       previous != fragment.cells.map({ $0.original?.utf16.count ?? 0 }) else {
                     throw PinkhaDocumentExportError.exportFailed
                 }
@@ -207,7 +228,7 @@ enum PinkhaPDFLegacyStructure {
             for (column, cell) in fragment.cells.enumerated() {
                 let expected = (cell.original as NSString?)?.substring(with:
                     NSRange(location: cell.range.lowerBound, length: cell.range.count)) ?? ""
-                guard rendered[index][column] == expected else { throw PinkhaDocumentExportError.exportFailed }
+                guard sameUTF8(rendered[index][column], expected) else { throw PinkhaDocumentExportError.exportFailed }
             }
         }
     }
@@ -1010,7 +1031,7 @@ enum PinkhaPDFLegacyStructure {
                           Set((element.entries ?? []).map(\.key)).isSubset(of: ["Type", "S", "P", "K", "Pg", "ActualText"]),
                           element["ActualText"]?.isString == true,
                           CGPDFDictionaryGetString(nativeElement, "ActualText", &text), let text,
-                          CGPDFStringCopyTextString(text) as String? == actual,
+                          sameUTF8(CGPDFStringCopyTextString(text) as String?, actual),
                           let mcid = element["K"]?.integer, mcid >= 0, mcid < offsets.count,
                           mappings[page]?[mcid] == nil else { throw PinkhaDocumentExportError.exportFailed }
                     mappings[page, default: [:]][mcid] = number
@@ -1033,7 +1054,7 @@ enum PinkhaPDFLegacyStructure {
                           Set((element.entries ?? []).map(\.key)).isSubset(of: ["Type", "S", "P", "K", "Pg", "Alt"]),
                           element["Alt"]?.isString == true,
                           CGPDFDictionaryGetString(nativeElement, "Alt", &text), let text,
-                          CGPDFStringCopyTextString(text) as String? == alternative,
+                          sameUTF8(CGPDFStringCopyTextString(text) as String?, alternative),
                           let mcid = element["K"]?.integer, mcid >= 0, mcid < offsets.count,
                           mappings[page]?[mcid] == nil else { throw PinkhaDocumentExportError.exportFailed }
                     mappings[page, default: [:]][mcid] = number
