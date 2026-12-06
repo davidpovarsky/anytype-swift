@@ -1,0 +1,81 @@
+{
+  "source": "092fc00de8fe5153c98323fef96453279a98c117",
+  "outcome": "PASS_12_ORIGINAL_STORAGE_COMPONENT",
+  "pass": 12,
+  "fail": 0,
+  "skip": 0,
+  "exit": 0,
+  "archive": "/Users/m1/builds/pinkha-next-255b921a/quick-capture-storage-evidence/original-cohort-candidate12-r2-catalyst.tar.gz",
+  "bytes": 18665631,
+  "sha256": "164e9be1b7cdfedc3b238dd32714625b5b8eff7764b262eb918ad8c8e8c3215f",
+  "input_count": 67,
+  "log_sha256": "51ac372706f665237235280d17f71ad94bfcfa7b0a597db568a88dd7676467f5",
+  "finished": "2026-12-06T01:17:37.440263+00:00",
+  "runtime_methods": [
+    {
+      "name": "testAcknowledgementClearsOnlyTheExactCurrentPointer()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testAcknowledgementClearsOnlyTheExactCurrentPointer()"
+    },
+    {
+      "name": "testAcknowledgementIsScopedToItsOriginalSpace()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testAcknowledgementIsScopedToItsOriginalSpace()"
+    },
+    {
+      "name": "testAcknowledgementRequiresExactNativeIDBytes()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testAcknowledgementRequiresExactNativeIDBytes()"
+    },
+    {
+      "name": "testConcurrentOldAcknowledgementsNeverRemoveNewPointers()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testConcurrentOldAcknowledgementsNeverRemoveNewPointers()"
+    },
+    {
+      "name": "testConcurrentSpacesKeepEveryDraftPointer()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testConcurrentSpacesKeepEveryDraftPointer()"
+    },
+    {
+      "name": "testDefaultsResetDoesNotResurrectEarlierSessionPointers()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testDefaultsResetDoesNotResurrectEarlierSessionPointers()"
+    },
+    {
+      "name": "testIndependentInstanceReadsCurrentReplacement()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testIndependentInstanceReadsCurrentReplacement()"
+    },
+    {
+      "name": "testIndependentInstancesPreserveEachOthersSpaceUpdates()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testIndependentInstancesPreserveEachOthersSpaceUpdates()"
+    },
+    {
+      "name": "testIntentionalNilOnlyRemovesItsRequestedSpace()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testIntentionalNilOnlyRemovesItsRequestedSpace()"
+    },
+    {
+      "name": "testLastCaptureSpaceReadsThePersistedIdentityAfterReset()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testLastCaptureSpaceReadsThePersistedIdentityAfterReset()"
+    },
+    {
+      "name": "testLateOldAcknowledgementPreservesReplacementAcrossInstances()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testLateOldAcknowledgementPreservesReplacementAcrossInstances()"
+    },
+    {
+      "name": "testOriginalCodablePointersSurviveFreshWrapperReopen()",
+      "result": "Passed",
+      "nodeIdentifier": "QuickCaptureDraftStorageTests/testOriginalCodablePointersSurviveFreshWrapperReopen()"
+    }
+  ],
+  "context_only_not_native_inputs": {
+    "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift": "eea95c233b794ecb3f709776da2d6eee468a4842aaaba25d772f23b6917dc204",
+    "AnyTypeTests/Services/QuickCaptureServiceTests.swift": "60068ea7bfce8557685d99b8f20d09266ccb89d343986f7523f9fafc033457f9"
+  },
+  "scope": "Real original storage source compiled via verified symlink with full original AnytypeCore; twelve XCTest cases using UUID-keyed genuine UserDefaults. In-process transactions and sequential reset/fresh-wrapper behavior only. App/service integration, external-process/global-reset atomicity, crash durability and device acceptance NOT_RUN."
+}
