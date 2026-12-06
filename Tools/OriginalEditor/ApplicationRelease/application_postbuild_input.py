@@ -123,8 +123,13 @@ def admission(args):
             'Original products unavailable or consumer continuation already started')
     original_distribution=work/'distribution'
     expected=read(origin/'framework-distribution.json')
-    require(inventory(original_distribution)==expected['files'],
-            'Original unqualified export changed before continuation')
+    from application_postbuild_predecessor import verify_predecessor
+    previous=verify_predecessor(root,work)
+    retained_original=work/'distribution-native02-partial-preserved'
+    require(retained_original.is_dir() and not retained_original.is_symlink()
+            and retained_original.resolve(strict=True)==retained_original
+            and inventory(retained_original)==expected['files'],
+            'Original native02 pre-signing export changed before continuation')
     for name in ('local-execution.json','source-before.json','original-native-adoption.json'):
         raw=(origin/name).read_bytes()
         with (evidence/name).open('xb') as stream:stream.write(raw)
@@ -137,16 +142,18 @@ def admission(args):
        'root':str(root),'evidence_root':str(evidence),'work_root':str(work),
        'host':machine_identity(),'argv':list(sys.orig_argv),
        'started_at':stamp(),'acceptance':'PROVENANCE_ONLY_NOT_ACCEPTANCE',
-       'new_framework_builds':0,'original_failed_execution_preserved':True}
+       'new_framework_builds':0,'original_failed_execution_preserved':True,
+       'predecessor':previous}
     write_new(evidence/'postbuild-execution.json',value)
-    retained=work/'distribution-native02-partial-preserved'
+    retained=work/'distribution-postbuild01-partial-preserved'
     require(not retained.exists(),'Prior unqualified export preservation already exists')
     original_distribution.rename(retained)
-    require(inventory(retained)==expected['files'] and not original_distribution.exists(),
-            'Unqualified export preservation changed bytes')
+    require(inventory(retained)==previous['partial_export_files'] and not original_distribution.exists(),
+            'Original failed signing export preservation changed bytes')
     write_new(evidence/'original-partial-export-preserved.json',{
        'original':str(original_distribution),'preserved_at':str(retained),
-       'manifest_sha256':sha256(origin/'framework-distribution.json'),
+       'manifest_sha256':previous['partial_export_manifest_sha256'],
+       'preserved_failure_execution_id':previous['execution_id'],
        'bytes_deleted':0,'qualification_transferred':False})
     return {'original':old,'before':before,'original_distribution':expected,'compiled_control':compiled,
             'postbuild_execution':value,'derived':derived}
@@ -187,6 +194,9 @@ def verify_end(args,proof):
             'Actual post-build controller changed during execution')
     require(observe_control(args.compiled_control_root)==proof['compiled_control'],
             'Original compiler controller changed during continuation')
+    from application_postbuild_predecessor import verify_predecessor
+    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)
+            ==proof['predecessor'],'Original failed post-build predecessor changed')
 
 def qualified_postbuild_proof(qualification):
     """Retain both genuine execution owners when Release carries the Debug proof."""
@@ -213,4 +223,7 @@ def qualified_postbuild_proof(qualification):
     require(controller_observation(Path(proof['controller']['root']))==proof['controller']
             and observe_control(Path(proof['compiled_control']['controller']['root']))==proof['compiled_control'],
             'Current physical continuation or compiler controller differs')
+    from application_postbuild_predecessor import verify_predecessor
+    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)
+            ==proof['predecessor'],'Qualified continuation lost its failed predecessor')
     return proof

@@ -80,7 +80,7 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
     from hosted_framework_profile import TARGET
     from release_install_names import verify_framework_install_name
     from release_signing import seal_framework
-    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,
+    from application_native_simulator_signing import (NAMES, PRESERVED_NAMES,
         prepare_native_simulator_export, preserve_original_simulator_seal)
     from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export
     from hosted_python_device_export import prepare_python_device_export

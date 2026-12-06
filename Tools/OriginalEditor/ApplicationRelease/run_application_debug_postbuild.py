@@ -27,7 +27,7 @@ from application_hanlin_clang import retain_actual_clang_inputs
 from application_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation
 from application_framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
-from hosted_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
+from application_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
                                               prepare_native_simulator_export)
 from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,
                                         diagnose_generated_package_exports, prepare_anycrypto_simulator_export)

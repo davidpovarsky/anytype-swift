@@ -182,6 +182,72 @@
       "original_sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_native_simulator_signing.py": {
+      "current_sha256": "9c942334b53ccbec3a3faea27f63a06d128f461a79b5205d033ad55db6ded2a5",
+      "edits": [
+        {
+          "after": "def source_identity(root, contract):\n    from application_native_source_identity import source_identity as actual_application_source\n    return actual_application_source(root, contract)",
+          "before": "def source_identity(root, contract):\n    root = Path(root).resolve(strict=True)\n    files = {}\n    for name, expected in contract['source_files'].items():\n        raw = regular_file(root / name, root)\n        require({'bytes': len(raw), 'sha256': digest(raw)} == expected,\n                'Original Hanlin source/catalog/preparation helper differs')\n        files[name] = expected\n    pin = json.loads(regular_file(root / 'Tools/Hanlin/source.json', root))\n    catalog = json.loads(regular_file(root / 'Tools/Hanlin/assistant_native_artifacts.json', root))\n    require(pin['revision'] == REVISION\n            and pin['assistantCapabilities']['nativeCatalogSHA256']\n                == files['Tools/Hanlin/assistant_native_artifacts.json']['sha256'],\n            'Original Hanlin native source identity differs')\n    prepared = root / 'Dependencies/Hanlin'\n    marker_raw = regular_file(prepared / '.pinkha-source.json', root)\n    marker = json.loads(marker_raw)\n    name = contract['prepared_package_path']\n    package_raw = regular_file(prepared / name, root)\n    package = {'bytes': len(package_raw), 'sha256': digest(package_raw),\n               'git_blob': hashlib.sha1(b'blob ' + str(len(package_raw)).encode()\n                                       + b'\\0' + package_raw).hexdigest()}\n    require(package == contract['prepared_package']\n            and marker.get('revision') == REVISION\n            and marker.get('assistantCapabilities') == pin['assistantCapabilities']\n            and marker.get('nativeInputs', {}).get('catalogSHA256')\n                == pin['assistantCapabilities']['nativeCatalogSHA256']\n            and marker.get('files', {}).get(name) == package['sha256'],\n            'Prepared Hanlin package differs from its authentic source marker')\n    python = [a for a in catalog['artifacts'] if a['target'] == 'Python']\n    expected = contract['profiles']['Python.framework']\n    require(len(python) == 1\n            and all(python[0][k] == expected['artifact'][k] for k in ['url', 'checksum', 'bytes'])\n            and catalog['sourceCommit'] == expected['artifact']['catalog_source']\n            and any(v['variant'] == 'simulator'\n                    and v['binarySHA256'] == expected['files']['Python']['sha256']\n                    for v in python[0]['libraries']), 'Original Python catalog artifact differs')\n    declarations = {**contract['profiles'], **contract['preserved_profiles']}\n    for framework in sorted(set(declarations) - {'Python.framework'}):\n        name = declarations[framework]['executable']\n        artifact = declarations[framework]['artifact']\n        declaration = ('.binaryTarget(name: \"' + name + '\", url: \"' + artifact['url']\n                       + '\", checksum: \"' + artifact['checksum'] + '\")').encode()\n        require(package_raw.count(declaration) == 1, 'Original native binary target declaration differs')\n    return {'source_kind': 'PINNED_GIT_PREPARED_HANLIN_NATIVE_ARTIFACTS',\n            'revision': REVISION, 'source_files': files, 'prepared_package': package,\n            'prepared_source_marker': {'bytes': len(marker_raw), 'sha256': digest(marker_raw)}}\n",
+          "count": 1
+        },
+        {
+          "after": "PROFILE = HERE / 'native-simulator-signing-original.json'",
+          "before": "PROFILE = HERE / 'HostedSDK/native-simulator-signing.json'",
+          "count": 1
+        },
+        {
+          "after": "e, 'native_post_signature': 'PASS',\n            'sdk_qualification': False, 'consumer_qualification': False, 'native_editor_ui_tests': 0}\n",
+          "before": "e, 'native_post_signature': 'PASS',\n            'sdk_qualification': False, 'consumer_qualification': False, 'native_editor_ui_tests': 0}\n\n\n",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_native_simulator_signing.py",
+      "original_sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py": {
+      "current_sha256": "55c31e127e7862ff96915b9ad85fa9c6a6c5e57209b45a7f2445bf582c8d9816",
+      "edits": [
+        {
+          "after": "    from application_postbuild_predecessor import verify_predecessor\n    previous=verify_predecessor(root,work)\n    retained_original=work/'distribution-native02-partial-preserved'\n    require(retained_original.is_dir() and not retained_original.is_symlink()\n            and retained_original.resolve(strict=True)==retained_original\n            and inventory(retained_original)==expected['files'],\n            'Original native02 pre-signing export changed before continuation')",
+          "before": "    require(inventory(original_distribution)==expected['files'],\n            'Original unqualified export changed before continuation')",
+          "count": 1
+        },
+        {
+          "after": "       'new_framework_builds':0,'original_failed_execution_preserved':True,\n       'predecessor':previous}",
+          "before": "       'new_framework_builds':0,'original_failed_execution_preserved':True}",
+          "count": 1
+        },
+        {
+          "after": "retained=work/'distribution-postbuild01-partial-preserved'",
+          "before": "retained=work/'distribution-native02-partial-preserved'",
+          "count": 1
+        },
+        {
+          "after": "    require(inventory(retained)==previous['partial_export_files'] and not original_distribution.exists(),\n            'Original failed signing export preservation changed bytes')",
+          "before": "    require(inventory(retained)==expected['files'] and not original_distribution.exists(),\n            'Unqualified export preservation changed bytes')",
+          "count": 1
+        },
+        {
+          "after": "       'manifest_sha256':previous['partial_export_manifest_sha256'],\n       'preserved_failure_execution_id':previous['execution_id'],\n       'bytes_deleted':0,'qualification_transferred':False})",
+          "before": "       'manifest_sha256':sha256(origin/'framework-distribution.json'),\n       'bytes_deleted':0,'qualification_transferred':False})",
+          "count": 1
+        },
+        {
+          "after": "    require(observe_control(args.compiled_control_root)==proof['compiled_control'],\n            'Original compiler controller changed during continuation')\n    from application_postbuild_predecessor import verify_predecessor\n    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)\n            ==proof['predecessor'],'Original failed post-build predecessor changed')",
+          "before": "    require(observe_control(args.compiled_control_root)==proof['compiled_control'],\n            'Original compiler controller changed during continuation')",
+          "count": 1
+        },
+        {
+          "after": "            'Current physical continuation or compiler controller differs')\n    from application_postbuild_predecessor import verify_predecessor\n    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)\n            ==proof['predecessor'],'Qualified continuation lost its failed predecessor')\n    return proof",
+          "before": "            'Current physical continuation or compiler controller differs')\n    return proof",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py",
+      "original_sha256": "a859a1297023d9e7d7dead3fd3a21f51f020644616c9410356a0777dcc02d3f7",
+      "original_source": "45c2f50e10775ba89a76c0c04a4e9505f78509ce"
+    },
     "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
       "current_sha256": "e94586c70182fcedc4ed799e878ba0b8eaecc06078ba69c474eb53a696f78df4",
       "edits": [
@@ -362,7 +428,7 @@
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": {
-      "current_sha256": "e3b2675260cf7dccea6db603aac25f3e1753c8e04801f6c41017a1cc98f45a91",
+      "current_sha256": "6c894ed563b1d46e6207a9d33ad8d988f518352aa1c42d8b3843560ac94bb13c",
       "edits": [
         {
           "after": "from application_clang_product_closure import export_clang_declarations",
@@ -428,6 +494,11 @@
           "after": "    require(exported_proof['files'] == context['original_distribution']['files']\n            and exported_proof['bytes'] == context['original_distribution']['bytes'],\n            'Re-exported compiler products differ from the immutable native02 binary closure')\n    receipt['original_framework_reexport'] = {\n        'status': 'EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES',\n        'original_manifest_sha256': sha256(args.build_evidence / 'framework-distribution.json'),\n        'files': len(exported_proof['files']), 'bytes': exported_proof['bytes'],\n        'new_framework_builds': 0}\n    write(evidence / 'original-reexport-byte-identity.json', receipt['original_framework_reexport'])\n    write(evidence / 'framework-distribution.json', exported_proof)\n    # Preserve actual compiler graphs/headers before packaging can fail.",
           "before": "    write(evidence / 'framework-distribution.json', exported_proof)\n    # Preserve actual compiler graphs/headers before packaging can fail.",
           "count": 1
+        },
+        {
+          "after": "from application_native_simulator_signing import (",
+          "before": "from hosted_native_simulator_signing import (",
+          "count": 1
         }
       ],
       "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py",
@@ -468,7 +539,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "a1afbe4a7d0b2475c0676e2bf0c0d867dd5cfecd37f4816d2bd251b86ea5d569",
+      "current_sha256": "4be14ad0e128d7d069de7500df3794d7b2df17def27ca1c92169b55ef56c5c66",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -548,6 +619,11 @@
         {
           "after": "from application_hanlin_clang import retain_actual_clang_inputs",
           "before": "from hosted_hanlin_clang import retain_actual_clang_inputs",
+          "count": 1
+        },
+        {
+          "after": "from application_native_simulator_signing import (",
+          "before": "from hosted_native_simulator_signing import (",
           "count": 1
         }
       ],
