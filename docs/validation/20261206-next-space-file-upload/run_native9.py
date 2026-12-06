@@ -100,8 +100,8 @@ try:
  import importlib.util
  reader=pathlib.Path(__file__).with_name("native_process_capacity.py")
  spec=importlib.util.spec_from_file_location("original_quick49_process_capacity",reader)
- module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
- r["process_capacity"]=module.read_process_capacity(dev,220,d/"process-capacity.json")
+ capacity_reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(capacity_reader)
+ r["process_capacity"]=capacity_reader.read_process_capacity(dev,220,d/"process-capacity.json")
  pc=r["process_capacity"]
  # Exact path/argument inspection complements numeric capacity without inferring
  # absence or ownership from process counts. Only relevant matches are retained.
@@ -220,7 +220,7 @@ try:
  r["capacity_after_resolution"]={"free":freebytes(),"memory_pressure":pressure_after,"live_leases":post_live,"required_memory":required_post_memory,"available_memory":memory_after}
  assert memory_after>required_post_memory,"NO_DISPATCH: native memory no longer fits"
  assert r["capacity_after_resolution"]["free"]>own+shared+10*1024**3+sum(x["lease"]["estimate_incremental_bytes"] for x in post_live),"NO_DISPATCH: next native disk phase no longer fits"
- post_pc=module.read_process_capacity(dev,220,d/"process-capacity-before-native.json")
+ post_pc=capacity_reader.read_process_capacity(dev,220,d/"process-capacity-before-native.json")
  r["process_capacity_before_native"]=post_pc
  r["process_count_admission"]="DIAGNOSTIC_ONLY per actual /Users/m1/AGENTS.md mac-process-admission-policy-20261202; no numerical count/headroom/simulator cap"
  current_devices=json.loads(run(["xcrun","simctl","list","devices","available","--json"]))["devices"]
