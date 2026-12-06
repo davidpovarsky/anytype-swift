@@ -43,16 +43,15 @@ public final class UserDefaultStorage<T: Codable & Sendable>: @unchecked Sendabl
             lock.lock()
             defer { lock.unlock() }
             
-            data = newValue
-            
             if let optional = newValue as? AnyOptional, optional.isNil {
+                data = newValue
                 UserDefaults.standard.removeObject(forKey: key)
             } else {
-                // Convert newValue to data
-                let data = try? JSONEncoder().encode(newValue)
+                // A failed encoding must preserve both the cache and the saved value.
+                guard let encodedData = try? JSONEncoder().encode(newValue) else { return }
                 
-                // Set value to UserDefaults
-                UserDefaults.standard.set(data, forKey: key)
+                data = newValue
+                UserDefaults.standard.set(encodedData, forKey: key)
             }
         }
     }
