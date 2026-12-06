@@ -1273,7 +1273,7 @@ private func lfOriginalNativeBitmap(_ lines: [LFOriginalLineDrawing], region: CG
 }
 
 
-private let lfOriginalFootnoteOracleSHA256 = "PENDING_SEPARATELY_SEALED_ORIGINAL_9_5_ORACLE"
+private let lfOriginalFootnoteOracleSHA256 = "ed0d532e4290c8d2afc801a52054d56ced68b1b6700efb2c130e3b452317a504"
 
 private func lfFootnoteOracleDirectory() -> URL {
     var root = URL(fileURLWithPath: #filePath)
