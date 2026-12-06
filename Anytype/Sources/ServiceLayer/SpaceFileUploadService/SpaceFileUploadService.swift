@@ -49,9 +49,8 @@ final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
         runUploadTask(spaceId: spaceId) {
             try await withThrowingTaskGroup(of: Void.self) { group in
                 for url in urls {
-                    guard url.startAccessingSecurityScopedResource() else { return }
                     group.addTask {
-                        let data = try self.fileActionsService.createFileData(fileUrl: url)
+                        let data = try self.createFileDataWithSecurityScopedAccess(url)
                         _ = try await self.fileActionsService.uploadFileObject(spaceId: spaceId, data: data, origin: .none)
                     }
                 }
@@ -83,6 +82,18 @@ final class SpaceFileUploadService: SpaceFileUploadServiceProtocol {
     }
 
     // MARK: - Private
+
+    private func createFileDataWithSecurityScopedAccess(_ url: URL) throws -> FileData {
+        let hasSecurityScopedAccess = url.startAccessingSecurityScopedResource()
+        defer {
+            if hasSecurityScopedAccess {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        // A sandbox-local URL may need no additional grant. Let the original
+        // copy and metadata read report the actual file-access outcome.
+        return try fileActionsService.createFileData(fileUrl: url)
+    }
 
     private func runUploadTask(spaceId: String, work: @Sendable @escaping () async throws -> Void) {
         let taskId = UUID()
