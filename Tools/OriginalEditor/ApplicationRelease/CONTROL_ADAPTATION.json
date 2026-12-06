@@ -9,6 +9,84 @@
       "original_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_additional_native_seals.py": {
+      "current_sha256": "b9b50ac1f3f52d74df845f3db3f953f1f849e5b55cd0d2276744e6e1e39b9acc",
+      "edits": [
+        {
+          "after": "Constrained export-only seals for two exact original simulator FAT products.",
+          "before": "Constrained export-only seals for three exact original simulator FAT products.",
+          "count": 1
+        },
+        {
+          "after": "PROFILE = HERE / 'application-additional-native-signing.json'",
+          "before": "PROFILE = HERE / 'HostedSDK/native-simulator-signing.json'",
+          "count": 1
+        },
+        {
+          "after": "REVISION = 'f34d0ffecf613c1219ac5bab00ae2bde2ca03507'",
+          "before": "REVISION = '9bcdecfc829d446a773a78b249e894e204b1bcaa'",
+          "count": 1
+        },
+        {
+          "after": "NAMES = {'TNSWidgets.framework', 'llama.framework'}",
+          "before": "NAMES = {'Python.framework', 'libssh2.framework', 'openssl.framework'}",
+          "count": 1
+        },
+        {
+          "after": "PRESERVED_NAMES = set()",
+          "before": "PRESERVED_NAMES = {'awk.framework', 'curl_ios.framework', 'files.framework',\n                   'ios_system.framework', 'tar.framework', 'text.framework'}",
+          "count": 1
+        },
+        {
+          "after": "PROFILE_SHA256 = '7987faeb6e9cca16de666e350fff9fe8680ee42808f442067282756dc37237fc'",
+          "before": "PROFILE_SHA256 = 'cc3146e24bfd3d8a5e049443c8533607d388ca5149f8ddf1d74912e30fd3f421'",
+          "count": 1
+        },
+        {
+          "after": "'otzaria.pinned-additional-native-simulator-export-seals/1'",
+          "before": "'otzaria.pinned-native-simulator-export-seals/1'",
+          "count": 1
+        },
+        {
+          "after": "def source_identity(root, contract, products):\n    from application_additional_native_source import source_identity as original_additional_source\n    return original_additional_source(root, contract, products)",
+          "before": "def source_identity(root, contract):\n    root = Path(root).resolve(strict=True)\n    files = {}\n    for name, expected in contract['source_files'].items():\n        raw = regular_file(root / name, root)\n        require({'bytes': len(raw), 'sha256': digest(raw)} == expected,\n                'Original Hanlin source/catalog/preparation helper differs')\n        files[name] = expected\n    pin = json.loads(regular_file(root / 'Tools/Hanlin/source.json', root))\n    catalog = json.loads(regular_file(root / 'Tools/Hanlin/assistant_native_artifacts.json', root))\n    require(pin['revision'] == REVISION\n            and pin['assistantCapabilities']['nativeCatalogSHA256']\n                == files['Tools/Hanlin/assistant_native_artifacts.json']['sha256'],\n            'Original Hanlin native source identity differs')\n    prepared = root / 'Dependencies/Hanlin'\n    marker_raw = regular_file(prepared / '.pinkha-source.json', root)\n    marker = json.loads(marker_raw)\n    name = contract['prepared_package_path']\n    package_raw = regular_file(prepared / name, root)\n    package = {'bytes': len(package_raw), 'sha256': digest(package_raw),\n               'git_blob': hashlib.sha1(b'blob ' + str(len(package_raw)).encode()\n                                       + b'\\0' + package_raw).hexdigest()}\n    require(package == contract['prepared_package']\n            and marker.get('revision') == REVISION\n            and marker.get('assistantCapabilities') == pin['assistantCapabilities']\n            and marker.get('nativeInputs', {}).get('catalogSHA256')\n                == pin['assistantCapabilities']['nativeCatalogSHA256']\n            and marker.get('files', {}).get(name) == package['sha256'],\n            'Prepared Hanlin package differs from its authentic source marker')\n    python = [a for a in catalog['artifacts'] if a['target'] == 'Python']\n    expected = contract['profiles']['Python.framework']\n    require(len(python) == 1\n            and all(python[0][k] == expected['artifact'][k] for k in ['url', 'checksum', 'bytes'])\n            and catalog['sourceCommit'] == expected['artifact']['catalog_source']\n            and any(v['variant'] == 'simulator'\n                    and v['binarySHA256'] == expected['files']['Python']['sha256']\n                    for v in python[0]['libraries']), 'Original Python catalog artifact differs')\n    declarations = {**contract['profiles'], **contract['preserved_profiles']}\n    for framework in sorted(set(declarations) - {'Python.framework'}):\n        name = declarations[framework]['executable']\n        artifact = declarations[framework]['artifact']\n        declaration = ('.binaryTarget(name: \"' + name + '\", url: \"' + artifact['url']\n                       + '\", checksum: \"' + artifact['checksum'] + '\")').encode()\n        require(package_raw.count(declaration) == 1, 'Original native binary target declaration differs')\n    return {'source_kind': 'PINNED_GIT_PREPARED_HANLIN_NATIVE_ARTIFACTS',\n            'revision': REVISION, 'source_files': files, 'prepared_package': package,\n            'prepared_source_marker': {'bytes': len(marker_raw), 'sha256': digest(marker_raw)}}\n",
+          "count": 1
+        },
+        {
+          "after": "(layout['signature'] is None) == expected['signature_absent']",
+          "before": "(layout['signature'] is None) == (index == 0)",
+          "count": 1
+        },
+        {
+          "after": "stderr.decode().strip() == str(path) + ': ' + read_profiles()['profiles'][path.name]['expected_original_error']",
+          "before": "stderr.decode().strip() == str(path) + ': code object is not signed at all'",
+          "count": 1
+        },
+        {
+          "after": "{name for name in before_files if before_files[name] != after_files[name]}\n                    == {executable} | ({SEAL} if SEAL in before_files else set()),",
+          "before": "{name for name in before_files if before_files[name] != after_files[name]} == {executable},",
+          "count": 1
+        },
+        {
+          "after": "    source = source_identity(root, contract, products)\n    return seal_pinned_export",
+          "before": "    source = source_identity(root, contract)\n    return seal_pinned_export",
+          "count": 1
+        },
+        {
+          "after": "    source = source_identity(root, contract, products)\n    profile = contract['preserved_profiles'][name]",
+          "before": "    source = source_identity(root, contract)\n    profile = contract['preserved_profiles'][name]",
+          "count": 1
+        },
+        {
+          "after": "e, 'native_post_signature': 'PASS',\n            'sdk_qualification': False, 'consumer_qualification': False, 'native_editor_ui_tests': 0}\n",
+          "before": "e, 'native_post_signature': 'PASS',\n            'sdk_qualification': False, 'consumer_qualification': False, 'native_editor_ui_tests': 0}\n\n\n",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/hosted_native_simulator_signing.py",
+      "original_sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+      "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
     "Tools/OriginalEditor/ApplicationRelease/application_clang_product_closure.py": {
       "current_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91",
       "edits": [
@@ -206,7 +284,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py": {
-      "current_sha256": "55c31e127e7862ff96915b9ad85fa9c6a6c5e57209b45a7f2445bf582c8d9816",
+      "current_sha256": "d5edb3e0b108be447d1c422dfa1cc5fb3f134f16784503366f0e5cdb4ce55878",
       "edits": [
         {
           "after": "    from application_postbuild_predecessor import verify_predecessor\n    previous=verify_predecessor(root,work)\n    retained_original=work/'distribution-native02-partial-preserved'\n    require(retained_original.is_dir() and not retained_original.is_symlink()\n            and retained_original.resolve(strict=True)==retained_original\n            and inventory(retained_original)==expected['files'],\n            'Original native02 pre-signing export changed before continuation')",
@@ -241,6 +319,11 @@
         {
           "after": "            'Current physical continuation or compiler controller differs')\n    from application_postbuild_predecessor import verify_predecessor\n    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)\n            ==proof['predecessor'],'Qualified continuation lost its failed predecessor')\n    return proof",
           "before": "            'Current physical continuation or compiler controller differs')\n    return proof",
+          "count": 1
+        },
+        {
+          "after": "retained=work/'distribution-postbuild02-partial-preserved'",
+          "before": "retained=work/'distribution-postbuild01-partial-preserved'",
           "count": 1
         }
       ],
@@ -428,7 +511,7 @@
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": {
-      "current_sha256": "6c894ed563b1d46e6207a9d33ad8d988f518352aa1c42d8b3843560ac94bb13c",
+      "current_sha256": "f714dcc6ae52f90f2fb964822479b90887b29a4d946b2d0bbc87bf49fca31fb0",
       "edits": [
         {
           "after": "from application_clang_product_closure import export_clang_declarations",
@@ -499,6 +582,26 @@
           "after": "from application_native_simulator_signing import (",
           "before": "from hosted_native_simulator_signing import (",
           "count": 1
+        },
+        {
+          "after": "from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,\n    prepare_native_simulator_export as prepare_additional_native_export)\nfrom pbx_source import require\n",
+          "before": "from pbx_source import require\n",
+          "count": 1
+        },
+        {
+          "after": "elif name in NATIVE_SIMULATOR_NAMES | ADDITIONAL_NATIVE_NAMES:",
+          "before": "elif name in NATIVE_SIMULATOR_NAMES:",
+          "count": 1
+        },
+        {
+          "after": "                    native_signer = prepare_additional_native_export if name in ADDITIONAL_NATIVE_NAMES else prepare_native_simulator_export\n                    transformation = native_signer(root, products, exported, evidence, name, command)",
+          "before": "                    transformation = prepare_native_simulator_export(root, products, exported, evidence, name, command)",
+          "count": 1
+        },
+        {
+          "after": "                allowed_changed = {prefix + executable}\n                if name in ADDITIONAL_NATIVE_NAMES and prefix + '_CodeSignature/CodeResources' in exported_proof['files']:\n                    allowed_changed.add(prefix + '_CodeSignature/CodeResources')\n                require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}\n                        and {path for path in exported_proof['files']\n                             if after_signing[path] != exported_proof['files'][path]} == allowed_changed,\n                        'Pinned native sealing changed unrelated distribution bytes')",
+          "before": "                require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}\n                        and {path for path in exported_proof['files']\n                             if after_signing[path] != exported_proof['files'][path]} == {prefix + executable},\n                        'Pinned native sealing changed unrelated distribution bytes')",
+          "count": 1
         }
       ],
       "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py",
@@ -539,7 +642,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
-      "current_sha256": "4be14ad0e128d7d069de7500df3794d7b2df17def27ca1c92169b55ef56c5c66",
+      "current_sha256": "9dfc38a71ccdf5c9ffbef4f07d403669741d051e3a53c70d854c4fcecbb6c648",
       "edits": [
         {
           "after": "require(xcode == 'Xcode 27.2\\nBuild version 27B52' and os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer', 'The explicit actual Xcode27.2 application toolchain is required')",
@@ -624,6 +727,16 @@
         {
           "after": "from application_native_simulator_signing import (",
           "before": "from hosted_native_simulator_signing import (",
+          "count": 1
+        },
+        {
+          "after": "    from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,\n        prepare_native_simulator_export as prepare_additional_native_export)\n    from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export",
+          "before": "    from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export",
+          "count": 1
+        },
+        {
+          "after": "            elif platform_name == 'iphonesimulator' and name in ADDITIONAL_NATIVE_NAMES:\n                seals.append(prepare_additional_native_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:",
+          "before": "            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:",
           "count": 1
         }
       ],

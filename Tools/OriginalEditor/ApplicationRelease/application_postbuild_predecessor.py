@@ -1,20 +1,20 @@
-"""The one closed signing-preflight failure retained by the second continuation."""
-import json,stat
+"""Two explicit closed failures retained by the native-seal continuation."""
+import importlib.util,json,stat
 from pathlib import Path
 from application_framework_profile import sha256
 from application_framework_products import inventory
 from release_contract import controller_observation
 from pbx_source import require
-PIN=Path(__file__).with_name('postbuild01-closed-inputs.json')
+PIN=Path(__file__).with_name('postbuild02-closed-inputs.json')
 SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'
-CONTROL='45c2f50e10775ba89a76c0c04a4e9505f78509ce'
-EXECUTION='local-412f612d-feca-49f3-9c06-018317a6efb9'
+CONTROL='f457074bee12f15ea805306ba04a7a4909ca7f1b'
+EXECUTION='local-87cbfb06-d6fc-4157-9d8d-197f74a6874c'
 def validate_failure(record,execution,postbuild):
     require(record.get('schema')=='otzaria.original-editor.closed-postbuild-predecessor/1'
             and record.get('source_sha')==SOURCE and record.get('execution_id')==EXECUTION
             and record.get('controller',{}).get('sha')==CONTROL
             and record.get('status')=='FAIL'
-            and record.get('error')=='Aliased native source input'
+            and record.get('error')=='Actual command failed: framework-signature-34'
             and execution.get('status')=='FAIL' and execution.get('finished_at')
             and execution.get('phase')=='CONTINUATION_ORIGINAL_COMPILED_OUTPUTS'
             and execution.get('error_type')=='ValueError'
@@ -31,7 +31,10 @@ def validate_failure(record,execution,postbuild):
             and postbuild.get('controller')==record['controller']
             and postbuild.get('anchor_sha256')==record['original_inputs_sha256']
             and postbuild.get('compiled_owner')==record['compiled_owner']
-            and postbuild.get('compiled_control')==record['compiled_control'],
+            and postbuild.get('compiled_control')==record['compiled_control']
+            and postbuild.get('predecessor')==record.get('previous_predecessor')
+            and record.get('previous_predecessor',{}).get('execution_id')=='local-412f612d-feca-49f3-9c06-018317a6efb9'
+            and record['previous_predecessor']['controller']['sha']=='45c2f50e10775ba89a76c0c04a4e9505f78509ce',
             'Different or unclosed original signing-preflight failure')
 def verify_predecessor(root,work,*,preserved_export=False):
     root,work=Path(root),Path(work)
@@ -55,7 +58,15 @@ def verify_predecessor(root,work,*,preserved_export=False):
             and sha256(e/'postbuild-execution.json')==record['postbuild_execution_sha256']
             and controller_observation(Path(record['controller']['root']))==record['controller'],
             'Closed predecessor source or actual controller changed')
-    name='distribution-postbuild01-partial-preserved' if preserved_export else 'distribution'
+    # Execute the unchanged, hash-bound N2 verifier for the earlier E3 failure.
+    old_root=Path(record['controller']['root'])
+    old_module=old_root/'Tools/OriginalEditor/ApplicationRelease/application_postbuild_predecessor.py'
+    spec=importlib.util.spec_from_file_location('original_f457_predecessor',old_module)
+    require(spec is not None and spec.loader is not None,'Missing original predecessor verifier')
+    previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
+    require(previous.verify_predecessor(root,work,preserved_export=True)==record['previous_predecessor'],
+            'Earlier closed E3 failure or preserved export changed')
+    name='distribution-postbuild02-partial-preserved' if preserved_export else 'distribution'
     partial=work/name
     require(partial.is_dir() and not partial.is_symlink() and partial.resolve(strict=True)==partial
             and inventory(partial)==record['partial_export_files'],

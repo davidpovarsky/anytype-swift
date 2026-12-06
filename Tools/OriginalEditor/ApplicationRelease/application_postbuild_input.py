@@ -145,7 +145,7 @@ def admission(args):
        'new_framework_builds':0,'original_failed_execution_preserved':True,
        'predecessor':previous}
     write_new(evidence/'postbuild-execution.json',value)
-    retained=work/'distribution-postbuild01-partial-preserved'
+    retained=work/'distribution-postbuild02-partial-preserved'
     require(not retained.exists(),'Prior unqualified export preservation already exists')
     original_distribution.rename(retained)
     require(inventory(retained)==previous['partial_export_files'] and not original_distribution.exists(),

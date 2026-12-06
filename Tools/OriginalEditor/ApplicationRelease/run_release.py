@@ -82,6 +82,8 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
     from release_signing import seal_framework
     from application_native_simulator_signing import (NAMES, PRESERVED_NAMES,
         prepare_native_simulator_export, preserve_original_simulator_seal)
+    from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,
+        prepare_native_simulator_export as prepare_additional_native_export)
     from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export
     from hosted_python_device_export import prepare_python_device_export
     exported = work / 'distribution'
@@ -98,6 +100,8 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
             dynamic.append(name)
             if platform_name == 'iphonesimulator' and name in NAMES:
                 seals.append(prepare_native_simulator_export(root, products, exported, evidence, name, command))
+            elif platform_name == 'iphonesimulator' and name in ADDITIONAL_NATIVE_NAMES:
+                seals.append(prepare_additional_native_export(root, products, exported, evidence, name, command))
             elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:
                 seals.append(preserve_original_simulator_seal(root, products, exported, evidence, name, command))
             elif platform_name == 'iphoneos' and name in DEVICE_NAMES:
