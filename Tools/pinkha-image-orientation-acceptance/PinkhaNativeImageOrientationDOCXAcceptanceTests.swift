@@ -129,8 +129,8 @@ final class PinkhaNativeImageOrientationDOCXAcceptanceTests: XCTestCase {
                 let layer = try only(doc, "imgLayer")
                 XCTAssertEqual(layer.attribute(forName: "r:embed")?.stringValue, "image1")
                 XCTAssertEqual(try doc.nodes(forXPath: "//*[local-name()='imgEffect']").count, 0)
-                let ext = try XCTUnwrap(properties.parent as? XMLElement)
-                XCTAssertEqual(ext.attribute(forName: "uri")?.stringValue,
+                let extensionElement = try XCTUnwrap(properties.parent as? XMLElement)
+                XCTAssertEqual(extensionElement.attribute(forName: "uri")?.stringValue,
                     "{BEBA8EAE-BF5A-486c-A8C5-ECC9F3942E4B}")
                 for path in ["word/_rels/document.xml.rels", "word/_rels/footnotes.xml.rels"] {
                     let rels = try XMLDocument(data: XCTUnwrap(parts[path]), options: [])
