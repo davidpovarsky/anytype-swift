@@ -601,9 +601,10 @@ public enum PinkhaPDFExport {
                     }
                     if cursor == text.length {
                         let height = try ParagraphLayout.usedHeight(frame, setter: context.setter, localStart: 0,
-                            visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing)
+                            visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing,
+                            precedingHeight: top - box.minY)
                         return Page(frames: frames, range: CFRange(location: start, length: cursor - start),
-                                    usedHeight: top - box.minY + height)
+                                    usedHeight: height)
                     }
                     break // the actual physical page, not the source window, ended
                 }
@@ -752,7 +753,8 @@ public enum PinkhaPDFExport {
 
         private static func usedHeight(_ frame: CTFrame, setter: CTFramesetter, localStart: Int,
                                        visibleLength: Int, in remaining: CGRect,
-                                       paragraphSpacing: CGFloat) throws -> CGFloat {
+                                       paragraphSpacing: CGFloat, precedingHeight: CGFloat = 0) throws -> CGFloat {
+            guard precedingHeight.isFinite, precedingHeight >= 0 else { throw PinkhaDocumentExportError.exportFailed }
             let size = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: localStart, length: visibleLength), nil,
                 CGSize(width: remaining.width, height: .greatestFiniteMagnitude), nil)
             let lines = CTFrameGetLines(frame) as! [CTLine]
@@ -764,7 +766,9 @@ public enum PinkhaPDFExport {
                 _ = CTLineGetTypographicBounds(last, nil, &descent, nil)
                 textHeight = remaining.height - origin.y + descent
             }
-            let used = ceil(max(size.height, textHeight + paragraphSpacing))
+            // Context-window advances are part of this one original paragraph.
+            // Round only once at its actual end, including a fractional advance.
+            let used = ceil(precedingHeight + max(size.height, textHeight + paragraphSpacing))
             guard used.isFinite && used > 0 else { throw PinkhaDocumentExportError.exportFailed }
             return used
         }
