@@ -895,8 +895,14 @@ enum PinkhaPDFLegacyStructure {
                       let rect = CGRect(dictionaryRepresentation: line.bounds.dictionaryRepresentation) else {
                     throw PinkhaDocumentExportError.exportFailed
                 }
-                for (number, expectedCoordinate) in zip(fit.dropFirst(2), [rect.minX, rect.minY, rect.maxX, rect.maxY]) {
-                    guard nativeCoordinate(try scalar(number), matches: Double(expectedCoordinate)) else {
+                // Retained native outline output serializes rectangle edges through
+                // single precision before its seven-significant-digit PDF form.
+                // The original caller point and XYZ matching remain Double.
+                // Keep the same half-unit bound; do not enlarge a tolerance to
+                // hide the observed native representation conversion.
+                let nativeEdges = [rect.minX, rect.minY, rect.maxX, rect.maxY].map { Double(Float($0)) }
+                for (number, expectedCoordinate) in zip(fit.dropFirst(2), nativeEdges) {
+                    guard nativeCoordinate(try scalar(number), matches: expectedCoordinate) else {
                         throw PinkhaDocumentExportError.exportFailed
                     }
                 }
