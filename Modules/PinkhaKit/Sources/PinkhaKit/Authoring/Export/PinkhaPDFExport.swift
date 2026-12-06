@@ -821,6 +821,19 @@ public enum PinkhaPDFExport {
             return low
         }
 
+        /// Stop before the original paragraph that owns a deferred reference,
+        /// including preceding headings that must stay with that paragraph.
+        /// This is a source boundary, never a slice of its CoreText context.
+        func boundaryBeforeKeepGroup(containing offset: Int) throws -> Int? {
+            var index = paragraphIndex(at: offset)
+            guard index < ranges.count, ranges[index].location <= offset else { return nil }
+            while index > 0, keepsWithNext(index - 1) {
+                try Task.checkCancellation()
+                index -= 1
+            }
+            return ranges[index].location
+        }
+
         func tableRowRange(at offset: Int) -> CFRange? {
             let index = paragraphIndex(at: offset)
             guard index < ranges.count, ranges[index].location == offset, tableRow(index) != nil else { return nil }
@@ -1229,6 +1242,38 @@ public enum PinkhaPDFExport {
                             reserve = 0
                             bodyFrame = try layout.makePage(from: offset, in: content,
                                                            until: firstRow.location + firstRow.length)
+                        }
+                    }
+                    // An excluded later reference must not reserve space for
+                    // the still-unreferenced prefix. Make one bounded expansion,
+                    // stopping before that reference's original paragraph/group.
+                    // Never reintroduce a reference or iterate reserve estimates.
+                    if reserve > 0, bodyFrame.range.length > 0 {
+                        let end = bodyFrame.range.location + bodyFrame.range.length
+                        let initialEnd = initial.range.location + initial.range.length
+                        if let deferred = references.filter({ $0.offset >= end && $0.offset < initialEnd })
+                            .map(\.offset).min(),
+                           let boundary = try layout.boundaryBeforeKeepGroup(containing: deferred), boundary > end {
+                            let retained = references.indices.filter {
+                                references[$0].offset >= offset && references[$0].offset < end
+                            }
+                            let reduced = try noteReserve(for: noteText(in: bodyFrame.range))
+                            if reduced < reserve {
+                                try Task.checkCancellation()
+                                let expandedBox = CGRect(x: content.minX, y: content.minY, width: content.width,
+                                    height: content.height - (reduced > 0 ? reduced + 18 : 0))
+                                let expanded = try layout.makePage(from: offset, in: expandedBox, until: boundary)
+                                let expandedEnd = expanded.range.location + expanded.range.length
+                                let expandedReferences = references.indices.filter {
+                                    references[$0].offset >= offset && references[$0].offset < expandedEnd
+                                }
+                                if expanded.range.location == offset, expanded.range.length > bodyFrame.range.length,
+                                   expandedEnd <= boundary, expandedReferences == retained {
+                                    reserve = reduced
+                                    bodyBox = expandedBox
+                                    bodyFrame = expanded
+                                }
+                            }
                         }
                     }
                     let visible = bodyFrame.range
