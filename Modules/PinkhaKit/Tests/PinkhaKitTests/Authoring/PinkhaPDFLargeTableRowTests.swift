@@ -225,6 +225,121 @@ final class PinkhaPDFLargeTableRowTests: XCTestCase {
         }
     }
 
+    func testPageFittingMaterializedEmptyAndNilCellsRetainNativeOutput() throws {
+        let table = PinkhaAuthoringTable(columnIDs: ["empty-control-left", "empty-control-center", "empty-control-right"], rows: [
+            .init(id: "empty-control-header", isHeader: true, cellBlockIDs: ["empty-first", "empty-filled", nil]),
+            .init(id: "empty-control-bottom", isHeader: false, cellBlockIDs: ["empty-last", nil, nil])
+        ])
+        let source = snapshot([
+            try tableRoot(table, id: "empty-control-table"),
+            try .init(id: "empty-first", text: .init(text: ""), direction: .rightToLeft),
+            try .init(id: "empty-filled", text: .init(text: "EmptyControlFilled"), direction: .leftToRight),
+            try .init(id: "empty-last", text: .init(text: ""), direction: .leftToRight)
+        ])
+        let original = witness(source)
+        for legacy in [false, true] {
+            let name = "materialized-empty-control-" + (legacy ? "legacy" : "modern")
+            let (data, pdf) = try export(source, legacy: legacy, name: name)
+            XCTAssertEqual(pdf.pageCount, 1)
+            try assertCell("EmptyControlFilled", column: 1, columns: 3, in: pdf)
+            let tags = try taggedSnapshot(data)
+            let logical = (tags["actualText"] as? [String] ?? []).joined()
+            XCTAssertEqual(logical.filter { !$0.isWhitespace }, "EmptyControlFilled")
+            if !legacy {
+                let roles = tags["roles"] as? [String] ?? []
+                XCTAssertEqual(roles.filter { $0 == "Table" }.count, 1)
+                XCTAssertEqual(roles.filter { $0 == "TR" }.count, 2)
+                XCTAssertEqual(roles.filter { $0 == "TH" }.count, 3)
+                XCTAssertEqual(roles.filter { $0 == "TD" }.count, 3)
+            }
+            XCTAssertEqual(witness(source), original)
+            XCTAssertEqual(source.blocks[0].children, ["empty-first", "empty-filled", "empty-last"])
+            XCTAssertNil(source.blocks[0].table?.rows[0].cellBlockIDs[2])
+            XCTAssertTrue(source.blocks[1].text.text.isEmpty)
+            XCTAssertTrue(source.blocks[3].text.text.isEmpty)
+            try record(data, name: name)
+        }
+    }
+
+    func testMarkerAtActualFragmentBoundaryOwnsExactlyOneNote() throws {
+        let tokens = (0..<90).map { marker("Boundary", $0) }
+        let originalText = tokens.joined(separator: "\n")
+        let table = PinkhaAuthoringTable(columnIDs: ["boundary-left-column", "boundary-right-column", "boundary-missing-column"], rows: [
+            .init(id: "boundary-original-row", isHeader: false, cellBlockIDs: ["boundary-left", "boundary-right", nil])
+        ])
+        let plain = snapshot([
+            try tableRoot(table, id: "boundary-table"),
+            try .init(id: "boundary-left", text: .init(text: originalText), direction: .leftToRight),
+            try .init(id: "boundary-right", text: .init(text: "BoundarySide"), direction: .leftToRight)
+        ])
+        for legacy in [false, true] {
+            let mode = legacy ? "legacy" : "modern"
+            let (_, probe) = try export(plain, legacy: legacy, name: "boundary-original-layout-" + mode)
+            var firstContinued: Int?
+            for index in tokens.indices {
+                let page = try XCTUnwrap(unique(tokens[index], in: probe).pages.first)
+                if probe.index(for: page) > 0 { firstContinued = index; break }
+            }
+            let boundary = try XCTUnwrap(firstContinued)
+            XCTAssertGreaterThan(boundary, 0)
+            let priorPage = try XCTUnwrap(unique(tokens[boundary - 1], in: probe).pages.first)
+            let nextPage = try XCTUnwrap(unique(tokens[boundary], in: probe).pages.first)
+            XCTAssertLessThan(probe.index(for: priorPage), probe.index(for: nextPage))
+            let insertion = (originalText as NSString).range(of: tokens[boundary]).location
+            XCTAssertGreaterThan(insertion, 0)
+            XCTAssertEqual((originalText as NSString).character(at: insertion - 1), 10)
+            let noteAnchor = try anchor("55000000-0000-0000-0000-000000000001")
+            // This genuine semantic capture ends at the first continued
+            // paragraph. The marker starts that fragment, at the previous
+            // fragment's exclusive end; there is no private layout oracle.
+            let semantic = try PinkhaSemanticText(text: originalText).capturing(noteAnchor,
+                range: NSRange(location: 0, length: insertion)).after
+            let source = snapshot([
+                try tableRoot(table, id: "boundary-table"),
+                .init(id: "boundary-left", text: semantic, direction: .leftToRight),
+                try .init(id: "boundary-right", text: .init(text: "BoundarySide"), direction: .leftToRight),
+                try .init(id: "boundary-note", text: .init(text: "BoundaryFootnote"), direction: .leftToRight,
+                          footnoteAnchor: noteAnchor)
+            ])
+            let original = witness(source)
+            let name = "exact-marker-boundary-" + mode
+            let (data, pdf) = try export(source, legacy: legacy, name: name)
+            XCTAssertLessThan(pdf.pageCount, 12)
+            for token in tokens { try assertCell(token, column: 0, columns: 3, in: pdf) }
+            let previous = try XCTUnwrap(unique(tokens[boundary - 1], in: pdf).pages.first)
+            let continued = try unique(tokens[boundary], in: pdf)
+            let continuedPage = try XCTUnwrap(continued.pages.first)
+            XCTAssertEqual(pdf.index(for: previous), probe.index(for: priorPage))
+            XCTAssertEqual(pdf.index(for: continuedPage), probe.index(for: nextPage))
+            XCTAssertLessThan(pdf.index(for: previous), pdf.index(for: continuedPage))
+            try assertReciprocalNotes(in: pdf, expected: ["1"])
+            let bodyMarkers = continuedPage.annotations.filter { $0.destination != nil && $0.url == nil }
+            XCTAssertEqual(bodyMarkers.count, 1)
+            let marker = try XCTUnwrap(bodyMarkers.first)
+            XCTAssertEqual(continuedPage.selection(for: marker.bounds)?.string, "1")
+            XCTAssertLessThanOrEqual(marker.bounds.maxX, continued.bounds(for: continuedPage).minX + 0.5)
+            let notePage = try XCTUnwrap(unique("BoundaryFootnote", in: pdf).pages.first)
+            XCTAssertGreaterThan(pdf.index(for: notePage), pdf.index(for: continuedPage))
+            let tags = try taggedSnapshot(data)
+            let logical = (tags["actualText"] as? [String] ?? []).joined()
+            try assertOnce("BoundarySide\n", in: logical)
+            try assertOnce("1. BoundaryFootnote\n", in: logical)
+            let cell = logical.replacingOccurrences(of: "BoundarySide\n", with: "")
+                .replacingOccurrences(of: "1. BoundaryFootnote\n", with: "")
+            let originalString = originalText as NSString
+            let expected = originalString.substring(to: insertion) + "1" +
+                originalString.substring(from: insertion) + "\n"
+            XCTAssertTrue(cell.utf8.elementsEqual(expected.utf8))
+            if !legacy {
+                let roles = tags["roles"] as? [String] ?? []
+                XCTAssertEqual(roles.filter { $0 == "TR" }.count, 1)
+                XCTAssertEqual(roles.filter { $0 == "TD" }.count, 3)
+            }
+            XCTAssertEqual(witness(source), original)
+            try record(data, name: name)
+        }
+    }
+
     private func marker(_ prefix: String, _ index: Int) -> String {
         prefix + String(UnicodeScalar(97 + index / 26)!) + String(UnicodeScalar(97 + index % 26)!)
     }
