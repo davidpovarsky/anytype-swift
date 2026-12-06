@@ -240,9 +240,15 @@ def main():
         assert witness["artifact"]["sourceFixtureSHA256"] == ORIGINAL_FIXTURE_SHA
         with zipfile.ZipFile(input_path) as z:
             expected = witness["nativeExport"]["originalPackageParts"]
-            assert len(z.namelist()) == len(set(z.namelist())) == 12
-            assert set(z.namelist()) == set(expected)
+            members = z.infolist()
+            files = [i for i in members if not i.is_dir()]
+            directories = [i for i in members if i.is_dir()]
+            assert len(z.namelist()) == len(set(z.namelist())) == 17
+            assert len(files) == 12 and {i.filename for i in files} == set(expected)
+            assert {i.filename for i in directories} == {"customXml/", "_rels/", "word/", "word/_rels/", "word/media/"}
+            assert all(i.file_size == 0 and i.CRC == 0 for i in directories)
             assert all(digest(z.read(name)) == h for name, h in expected.items())
+            report["original_zip_members"] = {"files": 12, "empty_directories": 5, "all_part_hashes_exact": True}
         program = shutil.which("soffice")
         assert program and os.environ.get("CODEX_PRIMARY_RUNTIME_ROOT") in str(pathlib.Path(program).resolve())
         version = subprocess.run([program, "--version"], capture_output=True, text=True, timeout=15)
