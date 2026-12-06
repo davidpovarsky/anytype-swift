@@ -23,6 +23,7 @@ final class PinkhaResearchWorkspaceModel {
     private let readQuestionTopics: (@MainActor @Sendable () async throws -> [TorahStoredAssociationRecord])?
 
     private(set) var sources: [PinkhaCollectedSource] = []
+    private(set) var sourceSnapshotID: UUID?
     private(set) var questions: [PinkhaOpenQuestion] = []
     private(set) var isLoading = false
     private(set) var isSaving = false
@@ -168,6 +169,7 @@ final class PinkhaResearchWorkspaceModel {
         let generation = UUID()
         loadGeneration = generation
         isLoading = true
+        sourceSnapshotID = nil
         questionTopicInput = nil
         questionTopicLoad.discard()
         defer { if loadGeneration == generation { isLoading = false } }
@@ -180,6 +182,7 @@ final class PinkhaResearchWorkspaceModel {
             try Task.checkCancellation()
             guard loadGeneration == generation else { return }
             sources = newSources
+            sourceSnapshotID = generation
             questions = newQuestions
             // Build the exact location input once per accepted native question
             // snapshot, not on every SwiftUI body or row read in a long document.
@@ -375,6 +378,40 @@ final class PinkhaResearchWorkspaceModel {
         try Task.checkCancellation()
         try validateSourceQuestionsInput(input)
         return .init(input: input, records: records)
+    }
+
+    func collectedSourceReviewInput(for source: PinkhaCollectedSource) throws -> PinkhaCollectedSourceReview.Input {
+        guard let sourceSnapshotID else { throw PinkhaResearchError.missingItem }
+        let input = try PinkhaCollectedSourceReview.Input(source: source,
+            spaceID: repository.spaceID, objectID: repository.objectID, sourceSnapshotID: sourceSnapshotID)
+        try validateCollectedSourceReviewSnapshot(input)
+        _ = try input.source(in: sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        return input
+    }
+
+    /// Sources are replaced only by reload(), which retires this generation
+    /// synchronously and publishes it only after accepting the original read.
+    /// Body validation therefore does not re-encode the basket or retained text.
+    func validateCollectedSourceReviewSnapshot(_ input: PinkhaCollectedSourceReview.Input) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, sourceSnapshotID == input.sourceSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        try input.validateScope(spaceID: repository.spaceID, objectID: repository.objectID)
+    }
+
+    func collectedSourceReview(for input: PinkhaCollectedSourceReview.Input) async throws -> PinkhaCollectedSourceReview {
+        try Task.checkCancellation()
+        try validateCollectedSourceReviewSnapshot(input)
+        _ = try input.source(in: sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        let current = try await readNative { [repository] in try await repository.sources() }
+        let review = try PinkhaCollectedSourceReview(input: input, sources: current,
+            spaceID: repository.spaceID, objectID: repository.objectID)
+        try Task.checkCancellation()
+        try validateCollectedSourceReviewSnapshot(input)
+        _ = try input.source(in: sources, spaceID: repository.spaceID, objectID: repository.objectID)
+        return review
     }
 
     func openCollectedSource(_ source: PinkhaCollectedSource, related: Bool = false) {
