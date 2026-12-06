@@ -53,7 +53,6 @@ def read_process_capacity(developer_dir, required_increment, destination):
               "uid_count": len(uid_pids), "uid_limit": effective_uid_limit, "kernel_uid_limit": peruid,
               "global_count": len(all_pids), "global_limit": maximum, "rlimit_nproc": list(limits),
               "own_increment_estimate": required_increment, "samples": samples,
-              "limitations": "Count equivalence only. No foreign compiler absence or ownership release inferred; original live leases, future producer reserve, cache locks, SDK and source guards remain required."}
+              "limitations": "Diagnostic observations only under original owner mac-process-admission-policy-20261202. No numerical process-count/headroom/simulator cap. No foreign compiler absence or ownership release inferred; original memory/disk/live leases, cache locks, SDK and source guards remain required."}
     pathlib.Path(destination).write_text(json.dumps(result, indent=2) + "\n")
-    assert effective_uid_limit - len(uid_pids) > required_increment and maximum - len(all_pids) > required_increment, "NO_DISPATCH: exact process need"
     return {key: value for key, value in result.items() if key != "samples"}
