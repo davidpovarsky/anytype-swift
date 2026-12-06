@@ -1,0 +1,91 @@
+{
+  "schema": "pinkha-root-native-replacement-negative-verification-v1",
+  "at": "2026-12-06T12:33:34.698801+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "source": "c446d9457f32a0fc211ec989552b75251ea5cd6c",
+  "leaf": "505bf3ddc89e803db86939c5b9bfd25aa2f018ca",
+  "packetSHA256": "c8246b30e91a5f68bdebb41744f62cfec4073464d6e90696cf75a1f406d138ff",
+  "members": 49,
+  "indexed": 48,
+  "sourceGitBindings": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyActualTextTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift",
+    "Tools/pinkha-pdf-native-replacement-reader/NativeReplacementTextReader.swift",
+    "Tools/pinkha-pdf-native-replacement-reader/run.py",
+    "docs/validation/20261206-next-pdf-native-replacement-reader/README.md",
+    "docs/validation/20261206-next-pdf-native-replacement-reader/ownership-audit.json",
+    "docs/validation/20261206-next-pdf-native-replacement-reader/source-receipt.json"
+  ],
+  "original12d81FixtureExact": true,
+  "originalPDFs": [
+    {
+      "path": "/Users/m1/builds/pinkha-next-pdf-native-replacement-255b921a/inputs/native-combining-after.pdf",
+      "sha256": "637bcbefb002c4110d68f919ab3e2ab6e6fe1f01eb2cd9cd47d80d5ca1516d7f",
+      "bytes": 8611
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-next-pdf-native-replacement-255b921a/inputs/native-combining-before.pdf",
+      "sha256": "4bdf2cc0a6bd6c57437d658da0d5ad56406309b579fe161cbeb7ff2999ae1a06",
+      "bytes": 8087
+    }
+  ],
+  "exactInstalledHeaders": 5,
+  "executedBinarySHA256": "4dabc5dfd930c903571cb7e6b52ddeafea350d36010163f8b9b441b2d5d6759c",
+  "actualExits": [
+    0,
+    0
+  ],
+  "ownedProcessGroupsClosed": true,
+  "leaseFinishedVerified": true,
+  "rawInspectionSHA256": "aece8c9826dcce01342bf298898732c4d3896efd9c4f4ea5b7ee49a4871e639f",
+  "observations": [
+    {
+      "name": "before",
+      "pdfSHA256": "4bdf2cc0a6bd6c57437d658da0d5ad56406309b579fe161cbeb7ff2999ae1a06",
+      "sourceUTF16": 15,
+      "allNativeStringUTF16": 14,
+      "allNativeScalarAt7": 233,
+      "sourceExactCopy": false,
+      "literalSourceRanges": 0,
+      "literalNFDRanges": 0,
+      "NFCComparisonRanges": [
+        {
+          "length": 1,
+          "location": 7
+        }
+      ]
+    },
+    {
+      "name": "after",
+      "pdfSHA256": "637bcbefb002c4110d68f919ab3e2ab6e6fe1f01eb2cd9cd47d80d5ca1516d7f",
+      "sourceUTF16": 15,
+      "allNativeStringUTF16": 14,
+      "allNativeScalarAt7": 233,
+      "sourceExactCopy": false,
+      "literalSourceRanges": 0,
+      "literalNFDRanges": 0,
+      "NFCComparisonRanges": [
+        {
+          "length": 1,
+          "location": 7
+        }
+      ]
+    }
+  ],
+  "interpretation": "Before/after equality is true, but both native outputs compose source NFD into NFC. This is not positive evidence of source-exact extraction and does not distinguish ignored ActualText from other native composition.",
+  "exactCopyGate": "OPEN",
+  "nativeReplays": 0,
+  "productionChanges": false,
+  "productAcceptance": "NOT_ASSERTED",
+  "maxRSSBytes": 18481152,
+  "priorReaderAttempt": {
+    "attempt": "r1",
+    "outcome": "SCHEMA_KEY_ERROR_ONLY",
+    "requested": "logicalUnitSelections",
+    "actual": "unitSelections",
+    "nativeReplayed": false
+  }
+}
