@@ -27,6 +27,87 @@ enum PinkhaPDFLegacyStructure {
     }
 
 
+
+    /// Ephemeral headings captured from the original Writer. The native point is
+    /// supplied to addDestination while its first original shaped line is drawn.
+    /// Names are caller identities, not a claim that CoreGraphics serializes a
+    /// name tree. Completion binds only an existing native XYZ object.
+    struct OutlineWitness {
+        struct Source {
+            let name: String
+            let sourceID: String?
+            let sourceIndex: Int?
+            let title: String
+            let level: Int
+        }
+        struct Line {
+            let source: Source
+            let page: Int
+            let ordinal: Int
+            let actual: String
+            let bounds: CGRect
+            let point: CGPoint
+        }
+        var sources: [Source]
+        var lines: [Line]
+        var rawDigest: Data
+        func sealed(for data: Data) -> Self {
+            var copy = self; copy.rawDigest = Data(SHA256.hash(data: data)); return copy
+        }
+    }
+
+    static func complete(_ data: Data, outlines: OutlineWitness,
+                         tables: TableWitness?, modernFigureCount: Int?) throws -> Data {
+        try Task.checkCancellation()
+        guard outlines.rawDigest == Data(SHA256.hash(data: data)),
+              !outlines.sources.isEmpty, outlines.lines.count == outlines.sources.count else {
+            throw PinkhaDocumentExportError.exportFailed
+        }
+        var pdf = try ClassicPDF(data)
+        let updates = try pdf.outlineUpdates(outlines)
+        if let count = modernFigureCount {
+            guard count >= 0, tables == nil else { throw PinkhaDocumentExportError.exportFailed }
+            try PinkhaPDFExport.validateGeneratedStructure(data)
+            return try pdf.canonicalizeFigureAlternatives(expectedCount: count, additionalUpdates: updates)
+        }
+        if let tables {
+            guard tables.rawDigest == outlines.rawDigest, !tables.fragments.isEmpty else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            try validate(tables)
+            return try pdf.completeTables(tables, additionalUpdates: updates)
+        }
+        return try pdf.complete(additionalUpdates: updates)
+    }
+
+    private struct OutlineSpan {
+        let id: Int
+        let mcid: Int
+        let actual: String
+    }
+    private final class OutlineProof {
+        let witness: OutlineWitness
+        let pages: [Int]
+        let children: [[Int]]
+        let spans: [Int: [OutlineSpan]]
+        let destinations: [Int: [Int: (Double, Double)]]
+        var visited = Set<Int>()
+        var destinationsUsed = Set<Int>()
+        var updates: [Int: Data] = [:]
+        init(witness: OutlineWitness, pages: [Int], children: [[Int]],
+             spans: [Int: [OutlineSpan]], destinations: [Int: [Int: (Double, Double)]]) {
+            self.witness = witness; self.pages = pages; self.children = children
+            self.spans = spans; self.destinations = destinations
+        }
+    }
+
+    private static func sameOutlineSource(_ left: OutlineWitness.Source,
+                                          _ right: OutlineWitness.Source) -> Bool {
+        sameUTF8(left.name, right.name) && sameUTF8(left.sourceID, right.sourceID) &&
+        left.sourceIndex == right.sourceIndex && sameUTF8(left.title, right.title) &&
+        left.level == right.level
+    }
+
     /// Ephemeral proof produced while this Writer emits its own legacy tags.
     /// It is never decoded from a document and never persists source identities.
     struct TableWitness {
@@ -636,7 +717,226 @@ enum PinkhaPDFLegacyStructure {
         }
 
 
-        mutating func canonicalizeFigureAlternatives(expectedCount: Int) throws -> Data {
+
+        /// This is the observed fresh CoreGraphics metadata representation:
+        /// seven significant decimal digits. Half a serialization unit admits
+        /// native rounding only; a second target within two units is ambiguous.
+        /// The original XYZ bytes are referenced, never recomputed or rewritten.
+        func nativeCoordinateUnit(_ expected: Double) -> Double {
+            if expected == 0 { return 0 }
+            return pow(10, floor(log10(abs(expected))) - 6)
+        }
+
+        func scalar(_ value: Value) throws -> Double {
+            guard value.reference == nil, value.name == nil, value.array == nil,
+                  value.entries == nil, !value.isString,
+                  let result = Double(String(decoding: bytes[value.range], as: UTF8.self)),
+                  result.isFinite else { throw PinkhaDocumentExportError.exportFailed }
+            return result
+        }
+
+        func nativeCoordinate(_ value: Double, matches expected: Double) -> Bool {
+            guard value.isFinite, expected.isFinite else { return false }
+            if expected == 0 { return value == 0 }
+            return abs(value - expected) <= nativeCoordinateUnit(expected) * 0.500001
+        }
+
+        mutating func outlineUpdates(_ witness: OutlineWitness) throws -> [Int: Data] {
+            guard Set(witness.sources.map(\.name)).count == witness.sources.count,
+                  Set(witness.sources.compactMap(\.sourceID)).count ==
+                    witness.sources.compactMap(\.sourceID).count,
+                  witness.sources.filter({ $0.sourceID == nil }).count <= 1 else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var roots: [Int] = [], children = Array(repeating: [Int](), count: witness.sources.count)
+            var ancestors: [Int] = [], previousPage = 0, previousOrdinal = -1
+            for (index, source) in witness.sources.enumerated() {
+                let line = witness.lines[index]
+                guard sameOutlineSource(source, line.source), source.level >= 0,
+                      !source.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      line.page > 0, line.page >= previousPage, line.ordinal >= 0,
+                      line.page != previousPage || line.ordinal > previousOrdinal,
+                      !line.actual.isEmpty, line.bounds.width > 0, line.bounds.height > 0,
+                      [line.bounds.minX, line.bounds.minY, line.bounds.maxX, line.bounds.maxY,
+                       line.point.x, line.point.y].allSatisfy(\.isFinite),
+                      line.point.x == line.bounds.minX, line.point.y == line.bounds.maxY else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                if let sourceID = source.sourceID, let sourceIndex = source.sourceIndex {
+                    guard !sourceID.isEmpty, sourceIndex >= 0,
+                          sameUTF8(source.name, "pinkha-outline-block-\(sourceIndex)") else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                } else {
+                    guard source.sourceID == nil, source.sourceIndex == nil, source.level == 0,
+                          index == 0, sameUTF8(source.name, "pinkha-outline-document-title") else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                }
+                previousPage = line.page; previousOrdinal = line.ordinal
+                while let previous = ancestors.last, witness.sources[previous].level >= source.level {
+                    ancestors.removeLast()
+                }
+                if let parent = ancestors.last { children[parent].append(index) }
+                else { roots.append(index) }
+                ancestors.append(index)
+            }
+            for number in 1..<offsets.count where offsets[number] > 0 {
+                try Task.checkCancellation(); _ = try object(number)
+            }
+            guard let catalogID = trailer["Root"]?.reference else { throw PinkhaDocumentExportError.exportFailed }
+            let catalog = try object(catalogID)
+            guard catalog["Type"]?.name == "Catalog",
+                  let outlineID = catalog["Outlines"]?.reference,
+                  let pagesID = catalog["Pages"]?.reference,
+                  let structureID = catalog["StructTreeRoot"]?.reference else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var pages: [Int] = [], visitedPages = Set<Int>()
+            try collectPages(pagesID, parent: nil, into: &pages, visited: &visitedPages, depth: 0)
+            guard witness.lines.allSatisfy({ $0.page <= pages.count }),
+                  let provider = CGDataProvider(data: data as CFData), let native = CGPDFDocument(provider),
+                  native.numberOfPages == pages.count, let nativeCatalog = native.catalog else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var nativeOutline: CGPDFDictionaryRef?, nativeStructure: CGPDFDictionaryRef?, nativeDocument: CGPDFDictionaryRef?
+            guard CGPDFDictionaryGetDictionary(nativeCatalog, "Outlines", &nativeOutline), let nativeOutline,
+                  CGPDFDictionaryGetDictionary(nativeCatalog, "StructTreeRoot", &nativeStructure), let nativeStructure,
+                  CGPDFDictionaryGetDictionary(nativeStructure, "K", &nativeDocument), let nativeDocument,
+                  let documentID = (try object(structureID))["K"]?.reference else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var nativeElements: [Int: CGPDFDictionaryRef] = [:]
+            try collectNativeElements(documentID, dictionary: nativeDocument, into: &nativeElements)
+            let pageSet = Set(pages)
+            var spans: [Int: [OutlineSpan]] = [:]
+            var nativeSpanIDs = Set<Int>()
+            for (id, dictionary) in nativeElements {
+                let value = try object(id)
+                if value["S"]?.name != "Span" { continue }
+                var text: CGPDFStringRef?
+                guard let page = value["Pg"]?.reference, pageSet.contains(page),
+                      let mcid = value["K"]?.integer, mcid >= 0,
+                      CGPDFDictionaryGetString(dictionary, "ActualText", &text), let text,
+                      let actual = CGPDFStringCopyTextString(text) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                spans[page, default: []].append(.init(id: id, mcid: mcid, actual: actual as String))
+                nativeSpanIDs.insert(id)
+            }
+            guard Set(cache.filter({ $0.value["S"]?.name == "Span" }).keys) == nativeSpanIDs else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            for page in pages {
+                let list = (spans[page] ?? []).sorted { $0.mcid < $1.mcid }
+                guard Set(list.map(\.mcid)).count == list.count else { throw PinkhaDocumentExportError.exportFailed }
+                spans[page] = list
+            }
+            var destinations: [Int: [Int: (Double, Double)]] = [:]
+            for (id, value) in cache {
+                guard let array = value.array, array.count > 1, array[1].name == "XYZ" else { continue }
+                guard array.count == 5, let page = array[0].reference, pageSet.contains(page),
+                      try scalar(array[4]) == 0 else { throw PinkhaDocumentExportError.exportFailed }
+                destinations[page, default: [:]][id] = (try scalar(array[2]), try scalar(array[3]))
+            }
+            let root = try object(outlineID)
+            guard Set(root.entries?.map(\.key) ?? []).isSubset(of: ["First", "Last", "Count"]),
+                  root["Count"]?.integer == -roots.count else { throw PinkhaDocumentExportError.exportFailed }
+            let proof = OutlineProof(witness: witness, pages: pages, children: children,
+                                     spans: spans, destinations: destinations)
+            try proveOutlineChildren(parent: outlineID, value: root, native: nativeOutline,
+                                     expected: roots, proof: proof, depth: 0)
+            let originalNodes = Set(cache.filter {
+                $0.value["Title"] != nil && ($0.value["Dest"] != nil || $0.value["A"] != nil ||
+                                            $0.value["First"] != nil || $0.value["Last"] != nil)
+            }.keys)
+            guard proof.visited.count == witness.sources.count, proof.visited == originalNodes,
+                  proof.destinationsUsed.count == witness.sources.count else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            return proof.updates
+        }
+
+        mutating func proveOutlineChildren(parent: Int, value: Value, native: CGPDFDictionaryRef,
+                                           expected: [Int], proof: OutlineProof, depth: Int) throws {
+            guard depth < 64 else { throw PinkhaDocumentExportError.exportFailed }
+            if expected.isEmpty {
+                guard value["First"] == nil, value["Last"] == nil, value["Count"] == nil else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                return
+            }
+            guard let first = value["First"]?.reference, let last = value["Last"]?.reference else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            var next: Int? = first, previous: Int?
+            var dictionary: CGPDFDictionaryRef?
+            guard CGPDFDictionaryGetDictionary(native, "First", &dictionary) else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            for (position, index) in expected.enumerated() {
+                try Task.checkCancellation()
+                guard let id = next, let nodeNative = dictionary, proof.visited.insert(id).inserted else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                let node = try object(id), source = proof.witness.sources[index], line = proof.witness.lines[index]
+                let page = proof.pages[line.page - 1]
+                let childIndices = proof.children[index]
+                var title: CGPDFStringRef?
+                guard Set(node.entries?.map(\.key) ?? []).isSubset(of:
+                        ["Title", "Dest", "Count", "First", "Last", "Prev", "Next"]),
+                      (previous == nil ? node["Prev"] == nil : node["Prev"]?.reference == previous),
+                      node["Count"]?.integer == (childIndices.isEmpty ? nil : childIndices.count),
+                      CGPDFDictionaryGetString(nodeNative, "Title", &title), let title,
+                      let decoded = CGPDFStringCopyTextString(title), sameUTF8(decoded as String, source.title),
+                      let fit = node["Dest"]?.array, fit.count == 6, fit[0].reference == page,
+                      fit[1].name == "FitR",
+                      let rect = CGRect(dictionaryRepresentation: line.bounds.dictionaryRepresentation) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                for (number, expectedCoordinate) in zip(fit.dropFirst(2), [rect.minX, rect.minY, rect.maxX, rect.maxY]) {
+                    guard nativeCoordinate(try scalar(number), matches: Double(expectedCoordinate)) else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                }
+                guard let spans = proof.spans[page], spans.indices.contains(line.ordinal),
+                      sameUTF8(spans[line.ordinal].actual, line.actual) else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                let x = Double(line.point.x), y = Double(line.point.y)
+                let near = (proof.destinations[page] ?? [:]).filter {
+                    abs($0.value.0 - x) <= nativeCoordinateUnit(x) * 2 &&
+                    abs($0.value.1 - y) <= nativeCoordinateUnit(y) * 2
+                }
+                guard near.count == 1, let destination = near.first,
+                      nativeCoordinate(destination.value.0, matches: x),
+                      nativeCoordinate(destination.value.1, matches: y),
+                      proof.destinationsUsed.insert(destination.key).inserted else {
+                    throw PinkhaDocumentExportError.exportFailed
+                }
+                proof.updates[id] = try editedDictionary(node, removing: ["Dest"],
+                    adding: ["/Dest \(destination.key) 0 R", "/Parent \(parent) 0 R"])
+                try proveOutlineChildren(parent: id, value: node, native: nodeNative,
+                                         expected: childIndices, proof: proof, depth: depth + 1)
+                previous = id; next = node["Next"]?.reference
+                if position == expected.count - 1 {
+                    guard id == last, node["Next"] == nil else { throw PinkhaDocumentExportError.exportFailed }
+                } else {
+                    guard next != nil else { throw PinkhaDocumentExportError.exportFailed }
+                    dictionary = nil
+                    guard CGPDFDictionaryGetDictionary(nodeNative, "Next", &dictionary) else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                }
+            }
+        }
+
+        func mergingOutlineUpdates(_ extra: [Int: Data], into updates: inout [Int: Data]) throws {
+            guard Set(updates.keys).isDisjoint(with: extra.keys) else { throw PinkhaDocumentExportError.exportFailed }
+            for (id, value) in extra { updates[id] = value }
+        }
+
+        mutating func canonicalizeFigureAlternatives(expectedCount: Int, additionalUpdates: [Int: Data] = [:]) throws -> Data {
             // A fresh modern CoreGraphics file has no unresolved references or
             // incremental history. It can reserve unused zero-offset slots. ClassicPDF already rejects encryption and
             // object/xref streams, and validates every classic xref entry.
@@ -665,6 +965,7 @@ enum PinkhaPDFLegacyStructure {
             try collectFigureAlternatives(documentID, parent: structureID, pageIDs: Set(pageIDs),
                 visited: &visited, counts: &counts, figures: &figures, updates: &updates, depth: 0)
             guard figures == expectedCount else { throw PinkhaDocumentExportError.exportFailed }
+            try mergingOutlineUpdates(additionalUpdates, into: &updates)
             guard !updates.isEmpty else { return data }
             let freed = (1..<offsets.count).filter { offsets[$0] == 0 }
             return try appendingFigureUpdates(updates, freed: freed)
@@ -762,7 +1063,7 @@ enum PinkhaPDFLegacyStructure {
             return result
         }
 
-        mutating func complete() throws -> Data {
+        mutating func complete(additionalUpdates: [Int: Data] = [:]) throws -> Data {
             for number in 1..<offsets.count where offsets[number] != 0 {
                 try Task.checkCancellation(); _ = try object(number)
             }
@@ -836,6 +1137,7 @@ enum PinkhaPDFLegacyStructure {
             }
             parentTree.append(contentsOf: " ] >>".utf8); updates[parentID] = parentTree
             updates[structureID] = try editedDictionary(structure, removing: ["IDTree"], adding: ["/ParentTreeNextKey \(pageIDs.count)"])
+            try mergingOutlineUpdates(additionalUpdates, into: &updates)
             let freed = (1..<offsets.count).filter { offsets[$0] == 0 && $0 != parentID }
             guard freed.contains(identityID) else { throw PinkhaDocumentExportError.exportFailed }
             var result = data; result.append(10); var changed: [Int: (Int, Int, String)] = [:]
@@ -917,7 +1219,7 @@ enum PinkhaPDFLegacyStructure {
             return value
         }
 
-        mutating func completeTables(_ witness: TableWitness) throws -> Data {
+        mutating func completeTables(_ witness: TableWitness, additionalUpdates: [Int: Data] = [:]) throws -> Data {
             for number in 1..<offsets.count where offsets[number] > 0 {
                 try Task.checkCancellation(); _ = try object(number)
             }
@@ -1111,6 +1413,7 @@ enum PinkhaPDFLegacyStructure {
             parentTree.append(contentsOf: " ] >>".utf8); updates[parentID] = parentTree
             updates[structureID] = try editedDictionary(structure, removing: ["IDTree"],
                 adding: ["/ParentTreeNextKey \(pageIDs.count)"])
+            try mergingOutlineUpdates(additionalUpdates, into: &updates)
             var freed = Set((1..<offsets.count).filter { offsets[$0] == 0 && $0 != parentID })
             freed.formUnion(retired)
             guard freed.contains(identityID), freed.isDisjoint(with: updates.keys) else { throw PinkhaDocumentExportError.exportFailed }
