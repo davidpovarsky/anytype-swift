@@ -200,4 +200,52 @@ final class AnytypeURLIdentityTests: XCTestCase {
             XCTAssertNil(URLComponents(url: restored.url, resolvingAgainstBaseURL: false)?.host)
         }
     }
+
+    func testEveryEscapedReservedCharacterKeepsTheNativeTarget() throws {
+        let escapes = [
+            "%3A", "%2F", "%3F", "%23", "%5B", "%5D", "%40", "%21", "%24",
+            "%26", "%27", "%28", "%29", "%2A", "%2B", "%2C", "%3B", "%3D",
+            "%25", "%5C", "%41"
+        ]
+        for escape in escapes {
+            let input = "https://example.com/p" + escape + "admin%3D1?q=a" + escape + "b#note" + escape
+            let original = try XCTUnwrap(URL(string: input))
+            let parsed = try XCTUnwrap(AnytypeURL(string: input))
+            let saved = AnytypeURL(url: original).absoluteString
+            let restored = try XCTUnwrap(AnytypeURL(string: saved))
+
+            XCTAssertEqual(parsed.url.absoluteString, input, escape)
+            XCTAssertEqual(saved, input, escape)
+            XCTAssertEqual(restored.url, original, escape)
+        }
+    }
+
+    func testLiteralInvalidPercentAndUnicodeDoNotReencodeExistingEscapes() throws {
+        let input = "https://example.com/א%name%2Fב?value=%25&plain=100%"
+        let expected = "https://example.com/%D7%90%25name%2F%D7%91?value=%25&plain=100%25"
+        let parsed = try XCTUnwrap(AnytypeURL(string: input))
+        let saved = AnytypeURL(url: parsed.url).absoluteString
+        let restored = try XCTUnwrap(AnytypeURL(string: saved))
+
+        XCTAssertEqual(parsed.absoluteString, input)
+        XCTAssertEqual(parsed.url.absoluteString, expected)
+        XCTAssertEqual(restored.url.absoluteString, expected)
+    }
+
+    func testOriginalBrowserInputsKeepCanonicalTargetsThroughSaveEditAndRead() throws {
+        let fixtures: [(input: String, canonical: String)] = [
+            ("https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-–-WebClipper-%26-Bookmarks?node-id=12395%3A1153", "https://www.figma.com/file/zXl9RNoINX07RXg2qZtfKP/Mobile-%E2%80%93-WebClipper-%26-Bookmarks?node-id=12395%3A1153"),
+            ("https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%7B%22ship_from%22%3A%22RU%22%2C%22sku_id%22%3A%2212000019661167164%22%7D&pdp_npi=2%40dis%21RUB%2115%C2%A0444%2C15%20руб.%2110%C2%A0810%2C91%20руб.%21%21%21%21%21%4021135c3a16612697582432384ede90%2112000019661167164%21gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO", "https://aliexpress.ru/item/1005001632872336.html?pdp_ext_f=%7B%22ship_from%22%3A%22RU%22%2C%22sku_id%22%3A%2212000019661167164%22%7D&pdp_npi=2%40dis%21RUB%2115%C2%A0444%2C15%20%D1%80%D1%83%D0%B1.%2110%C2%A0810%2C91%20%D1%80%D1%83%D0%B1.%21%21%21%21%21%4021135c3a16612697582432384ede90%2112000019661167164%21gdf&sku_id=12000019661167167&spm=a2g0o.tm800090009.9265972970.1.670a1fa2bYJ3bO")
+        ]
+        for fixture in fixtures {
+            let parsed = try XCTUnwrap(AnytypeURL(string: fixture.input))
+            let saved = AnytypeURL(url: parsed.url).absoluteString
+            let restored = try XCTUnwrap(AnytypeURL(string: saved))
+
+            XCTAssertEqual(parsed.absoluteString, fixture.input)
+            XCTAssertEqual(parsed.url.absoluteString, fixture.canonical)
+            XCTAssertEqual(restored.url.absoluteString, fixture.canonical)
+            XCTAssertEqual(restored.url, parsed.url)
+        }
+    }
 }

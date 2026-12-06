@@ -6,12 +6,9 @@ public struct AnytypeURL: Hashable, Sendable {
     private let sourceURL: URL
 
     public init?(string: String) {
-        // Establish component boundaries before decoding readable characters.
-        // The same representation is persisted by bookmarks and edited again.
         guard string.isNotEmpty,
-              let components = URLComponents(string: string),
-              let readable = Self.readableString(from: components),
-              let url = URLComponents(string: readable)?.url else {
+              let components = Self.encodedComponents(from: string),
+              let url = components.url else {
             return nil
         }
         sourceString = string
@@ -32,42 +29,71 @@ public struct AnytypeURL: Hashable, Sendable {
         sourceURL
     }
 
+    // Foundation remains the parser. Encode invalid input characters first:
+    // automatic encoding of a mixed Unicode/escaped component would otherwise
+    // encode its existing '%' signs again on supported native runtimes.
+    private static let urlCharacters = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/?#[]@!$&'()*+,;=%"
+    )
+
+    private static func encodedComponents(from string: String) -> URLComponents? {
+        let escapedPercents = string.split(separator: "%", omittingEmptySubsequences: false)
+            .enumerated()
+            .map { index, part -> String in
+                guard index > 0 else { return String(part) }
+                let hex = part.prefix(2)
+                if hex.count == 2, UInt8(hex, radix: 16) != nil {
+                    return "%" + part
+                }
+                return "%25" + part
+            }
+            .joined()
+        guard let encoded = escapedPercents.addingPercentEncoding(withAllowedCharacters: urlCharacters),
+              var components = URLComponents(string: encoded, encodingInvalidCharacters: false) else {
+            return nil
+        }
+
+        // Retain Foundation's original authority/IDNA interpretation. In
+        // particular, an unescaped Unicode hostname still becomes its native
+        // IDNA hostname, while an already encoded hostname stays encoded.
+        if let originalHost = URLComponents(string: string)?.percentEncodedHost {
+            components.percentEncodedHost = originalHost
+        }
+        return components
+    }
+
     private static func readableString(from components: URLComponents) -> String? {
         guard let encoded = components.string else { return nil }
-
-        // Keep escaped delimiters as data. In particular, preserve a path colon
-        // so a relative URL cannot acquire a scheme, and preserve encoded '+'
-        // separately from a literal '+' in form-style queries.
-        let parts: [(Range<String.Index>?, String)] = [
-            (components.rangeOfUser, "%:/?#[]@"),
-            (components.rangeOfPassword, "%:/?#[]@"),
-            (components.rangeOfPath, "%:/?#.+"),
-            (components.rangeOfQuery, "%&=+/?#"),
-            (components.rangeOfFragment, "%#")
+        let parts = [
+            components.rangeOfUser,
+            components.rangeOfPassword,
+            components.rangeOfPath,
+            components.rangeOfQuery,
+            components.rangeOfFragment
         ]
         var result = ""
         var cursor = encoded.startIndex
-        for (range, delimiters) in parts {
+        for range in parts {
             guard let range else { continue }
             result += encoded[cursor..<range.lowerBound]
-            result += decodeReadableCharacters(String(encoded[range]), preserving: delimiters)
+            result += decodeReadableCharacters(String(encoded[range]))
             cursor = range.upperBound
         }
         result += encoded[cursor...]
         return result
     }
 
-    private static func decodeReadableCharacters(_ encoded: String, preserving delimiters: String) -> String {
-        // Protect selected escapes from Foundation's single decoding pass.
-        // An encoded percent must stay encoded to avoid decoding literal
-        // sequences such as "%252F" a second time after persistence.
+    private static func decodeReadableCharacters(_ encoded: String) -> String {
+        // Only reveal characters that input preparation will encode again.
+        // Keep every escaped URI character, including all reserved characters,
+        // percent, plus and dots, so a saved/editable value retains its target.
         let protected = encoded.split(separator: "%", omittingEmptySubsequences: false)
             .enumerated()
             .map { index, part -> String in
                 guard index > 0 else { return String(part) }
                 let hex = part.prefix(2)
                 if hex.count == 2, let byte = UInt8(hex, radix: 16),
-                   delimiters.utf8.contains(byte) || byte < 0x20 || byte == 0x7F {
+                   urlCharacters.contains(UnicodeScalar(byte)) || byte < 0x20 || byte == 0x7F || byte == 0x5C {
                     return "%25" + part
                 }
                 return "%" + part
