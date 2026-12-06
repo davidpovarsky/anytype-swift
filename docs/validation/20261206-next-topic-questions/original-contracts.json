@@ -1,0 +1,54 @@
+{
+  "schema": "pinkha-topic-questions-original-contracts/1",
+  "base": "e8b7064b0aae93d424066bf3faa4a3189f60a906",
+  "originals": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "blob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "use": "Original collected captures, question DTOs and group selection rule"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "blob": "be0f29a283f4add40afee3fd73869b2b35579751",
+      "use": "Original per-capture canonical membership and question resolver"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "blob": "5c49e0831ec1e19daa4c70ca0a367fc6aefca81d",
+      "use": "Original ordered group capture witness; no related-documents provider query"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "blob": "70bccaf29adc576e6759579e67e76098c7fdee72",
+      "use": "Original full ordered-record witness, including shadow fields and Date bits; no formatter call"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+      "blob": "83638be99078bcbd27adc15e9dd7ae15120eece3",
+      "use": "Existing review/openQuestion consumers and original read authorization pattern"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "blob": "861c1ee7d86701972b960a96a50048a8419659e7",
+      "use": "Original full question/resolution review content, write ACK and lifetime"
+    }
+  ],
+  "modelBefore": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+    "blob": "040a77d1a4afd7e023009793950409f531289d9b"
+  },
+  "viewBefore": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+    "blob": "c73ea29b2b3b30603869e7b34a2667254a67b6f7"
+  },
+  "originalKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "readBoundary": "Original readNative/owner + sources/questions before and after original readQuestionTopics; full current scope/generations/payload revalidation after detached projection and before original action.",
+  "publicBoundaries": {
+    "core": "NOT_RUN",
+    "AppGrammar": "NOT_RUN",
+    "AppTypecheck": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "nativeQuestionOpen": "NOT_RUN",
+    "device": "NOT_RUN"
+  }
+}
