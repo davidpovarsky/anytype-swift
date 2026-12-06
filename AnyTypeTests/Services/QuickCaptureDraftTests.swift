@@ -2,7 +2,11 @@ import Foundation
 import Testing
 import Services
 import AnytypeCore
+#if canImport(OriginalQuickCaptureMoveValidation)
+@testable import OriginalQuickCaptureMoveValidation
+#else
 @testable import Anytype
+#endif
 
 struct QuickCaptureDraftTests {
     @Test func untouchedRestoredDraftNavigatesWithoutPrompt() {
