@@ -118,9 +118,12 @@ try:
  researchPending=max(0,plan['announcedResearchDiskBytes']-researchRegistered)
  budget=declared+researchPending+plan['ownIncrementalBytes']+plan['sharedOSBytes']+plan['otherArtifactBytes']
  plan['researchRegisteredDiskBytes']=researchRegistered;plan['researchUnregisteredPendingDiskBytes']=researchPending
- foreignMemory=sum(x['record'].get('estimatedMemoryBytes',x['record'].get('estimated_memory_bytes',0)) for x in leases)
- assert isinstance(foreignMemory,int) and foreignMemory>=0
- researchMemoryRegistered=sum(x['record'].get('estimatedMemoryBytes',x['record'].get('estimated_memory_bytes',0)) for x in leases if x['record'].get('agent_id')=='agent-30674a23edc04dc3b3771c6d255c64dd')
+ def declaredMemory(record):
+  values=[record.get(key,0) for key in ['estimate_incremental_memory_bytes','estimatedMemoryBytes','estimated_memory_bytes']]
+  assert all(isinstance(value,int) and not isinstance(value,bool) and value>=0 for value in values)
+  return max(values)
+ foreignMemory=sum(declaredMemory(x['record']) for x in leases)
+ researchMemoryRegistered=sum(declaredMemory(x['record']) for x in leases if x['record'].get('agent_id')=='agent-30674a23edc04dc3b3771c6d255c64dd')
  # The announced research memory is already in the 5.5GiB combined forecast.
  # Retain all other declared owners and any excess above that explicit forecast.
  plan['memoryBudget']+=foreignMemory-min(plan['announcedResearchMemoryBytes'],researchMemoryRegistered)
