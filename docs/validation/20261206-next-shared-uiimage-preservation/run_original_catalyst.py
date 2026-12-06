@@ -139,7 +139,25 @@ def live_allocations():
         if str(value.get("state", value.get("status", ""))).lower() not in ["running", "building", "queued", "reserved"]:
             continue
         disk = value.get("estimate_incremental_bytes")
-        assert isinstance(disk, int) and disk >= 0, "Cannot quantify a declared live disk allocation: " + str(path)
+        device_only = (
+            value.get("schema") == "cherri-app109-owned-device-reservation/1"
+            and value.get("exclusiveDeviceScope") is True
+            and re.fullmatch(r"[0-9A-Fa-f-]{36}", str(value.get("uuid", ""))) is not None
+            and isinstance(value.get("runtime"), str)
+            and isinstance(value.get("workspace"), str)
+        )
+        if disk is None and device_only:
+            # This original schema reserves only the named device. Preserve its
+            # ownership and UNKNOWN growth; do not reinterpret it as a zero-byte
+            # build lease or a blanket hold on unrelated native Catalyst work.
+            result.append({"path": str(path), "lease": value,
+                           "allocation_type": "original_exclusive_device_reservation",
+                           "disk_forecast": None, "memory_forecast": None,
+                           "missing_memory": "UNKNOWN, not zero",
+                           "device_ownership_preserved": True,
+                           "our_destination_uses_this_device": False})
+            continue
+        assert isinstance(disk, int) and disk >= 0, "Cannot quantify a declared live build allocation: " + str(path)
         memory = value.get("estimate_memory_bytes", value.get("estimate_incremental_memory_bytes"))
         assert memory is None or (isinstance(memory, int) and memory >= 0)
         # No lease is released based on age, process-count inference or missing optional RAM.
@@ -159,7 +177,7 @@ def capacity(label):
     # Count those small forecasts even if a future matching lease also exists: conservative.
     peer_disk = (32 + 64 + 64) * MIB
     peer_ram = 3 * 128 * MIB
-    other_disk = sum(item["disk_forecast"] for item in live)
+    other_disk = sum(item["disk_forecast"] for item in live if item["disk_forecast"] is not None)
     other_ram = sum(item["memory_forecast"] for item in live if item["memory_forecast"] is not None)
     required_disk = 3 * GIB + 4 * GIB + peer_disk + other_disk
     required_ram = 2 * GIB + 2 * GIB + peer_ram + other_ram
