@@ -106,6 +106,16 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         return request
     }
 
+    func prepareLinkedDocument(_ item: PinkhaNativeSidebarItems.LinkItem) throws -> PinkhaNativeLinkedDocument.Request {
+        guard observing, isCurrent(), document.isOpened, let makeSearchContext,
+              links.contains(where: { $0 == item }) else { throw PinkhaNativeLinkedDocument.Failure.changed }
+        let context = try makeSearchContext()
+        guard context.document === document else { throw PinkhaNativeLinkedDocument.Failure.unavailable }
+        let request = try PinkhaNativeLinkedDocument.Request(item: item, context: context)
+        error = nil
+        return request
+    }
+
     func updateDocumentSearchQuery(_ query: String) {
         guard searchState.updateQuery(query) else { return }
         searchTask?.cancel(); searchTask = nil
@@ -410,16 +420,19 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var close: (() -> Void)?
     var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
     var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
+    var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
+         openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
         self.close = close
         self.openAssociation = openAssociation
         self.openBacklinks = openBacklinks
+        self.openLinkedDocument = openLinkedDocument
         self.library = library()
     }
 
@@ -777,35 +790,52 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     facetStatus(isEmpty: model.links.isEmpty,
                         empty: text("קישורי המסמך יופיעו כאן", "Document links appear here"))
                     ForEach(model.links) { item in
-                        Button { model.navigate(item.id) } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "link")
-                                    .frame(width: 24)
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    AnytypeText(linkTitle(item), style: .previewTitle2Medium)
-                                        .foregroundStyle(item.targetState == .available
-                                            ? Color.Text.primary : Color.Text.secondary)
-                                    if let status = linkStatus(item.targetState) {
-                                        Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+                        HStack(spacing: 0) {
+                            Button { model.navigate(item.id) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "link")
+                                        .frame(width: 24)
+                                        .accessibilityHidden(true)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        AnytypeText(linkTitle(item), style: .previewTitle2Medium)
+                                            .foregroundStyle(item.targetState == .available
+                                                ? Color.Text.primary : Color.Text.secondary)
+                                        if let status = linkStatus(item.targetState) {
+                                            Text(status).font(.caption).foregroundStyle(Color.Text.secondary)
+                                        }
                                     }
+                                    .multilineTextAlignment(.leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(minHeight: 44)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 4)
+                                .contentShape(Rectangle())
                             }
-                            .frame(minHeight: 44)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 4)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(linkAccessibilityLabel(item))
+                            .accessibilityHint(text("מעבר לבלוק הקישור בעורך", "Go to link block in editor"))
+                            .accessibilityIdentifier("pinkha.authoring.link.\(item.id)")
+                            .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                proxy.scrollTo($0, anchor: .center)
+                            }
+                            .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
+                            if let openLinkedDocument {
+                                Button {
+                                    do { openLinkedDocument(try model.prepareLinkedDocument(item)) }
+                                    catch { model.reportNavigationFailure(error) }
+                                } label: {
+                                    Image(systemName: "arrow.up.forward.square")
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(!item.canOpenTarget)
+                                .accessibilityLabel(text("פתח מסמך מקושר", "Open linked document") + ": " + linkTitle(item))
+                                .accessibilityIdentifier("pinkha.authoring.link.open.\(item.id)")
+                                .padding(.trailing, 8)
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(linkAccessibilityLabel(item))
-                        .accessibilityHint(text("מעבר לבלוק הקישור בעורך", "Go to link block in editor"))
-                        .accessibilityIdentifier("pinkha.authoring.link.\(item.id)")
-                        .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
-                            proxy.scrollTo($0, anchor: .center)
-                        }
-                        .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
                         .id(item.id)
                     }
                 }

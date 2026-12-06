@@ -31,8 +31,19 @@ struct PinkhaNativeSidebarItems: Equatable {
         }
 
         let id: String
+        let targetObjectID: String
         let title: String?
         let targetState: TargetState
+
+        var canOpenTarget: Bool {
+            !targetObjectID.isEmpty && (targetState == .available || targetState == .archived)
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.id.utf8.elementsEqual(rhs.id.utf8)
+                && lhs.targetObjectID.utf8.elementsEqual(rhs.targetObjectID.utf8)
+                && lhs.title == rhs.title && lhs.targetState == rhs.targetState
+        }
     }
 
     let tasks: [TaskItem]
@@ -62,7 +73,8 @@ struct PinkhaNativeSidebarItems: Equatable {
                 else if let label {
                     state = label.deleted ? .deleted : (label.archived ? .archived : .available)
                 } else { state = .unavailable }
-                links.append(.init(id: block.id, title: label?.title, targetState: state))
+                links.append(.init(id: block.id, targetObjectID: link.targetBlockID,
+                    title: label?.title, targetState: state))
             default:
                 break
             }
