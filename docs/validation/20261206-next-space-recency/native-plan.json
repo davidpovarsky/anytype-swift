@@ -47,16 +47,16 @@
     {
       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
-      "diskBytes": 67108864,
-      "memoryBytes": 134217728,
-      "scope": "Research current source-only. Any later explicit native allocation must be rebound before execution."
+      "diskBytes": 214748365,
+      "memoryBytes": 268435456,
+      "scope": "Research Topic R1 actually closed compile-only at21:30; current custody ceiling0.2GiB/256MiB only. Any new native forecast must be rebound before dispatch."
     },
     {
       "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
       "diskBytes": 167772160,
-      "memoryBytes": 134217728,
-      "scope": "PDF conservative last explicit source-only forecast. Any later native allocation must be rebound before execution."
+      "memoryBytes": 536870912,
+      "scope": "Root-allocated PDF source-R4 merge160MiB/512MiB after actual aggregate source failures; no PDF native."
     }
   ],
   "deadlines": {
@@ -79,5 +79,19 @@
   "threadSanitizer": "NOT_REQUESTED",
   "crossInstanceAtomicity": "NOT_CLAIMED",
   "crossProcessAtomicity": "NOT_CLAIMED",
-  "durability": "NOT_CLAIMED"
+  "durability": "NOT_CLAIMED",
+  "sourcePreparationBudget": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "normalSourceMerges": {
+    "qualifiedRoot": "144d1816a51dbe0bf69dda606e175b1fd51f2b11",
+    "baseline": "40489ff85d58c9019a87aedae17e75d60c9fdef8",
+    "candidate": "f50740cbe166c0e7d4d0421f1eda7aab96ca7569",
+    "actualNativeTests": 0,
+    "sourceStageReceiptSHA256": "061e90c76c75a8d0d026e35ca69a94e7c7c4d7466376f2b330f910a2a8638893",
+    "sourceStageLeaseSHA256": "e20ae59e15971f188375c5bdf49f45f87fc9909dd2d15ed9ca091b9de4c0ba2e",
+    "rootObjectAlternate": "/Users/m1/builds/pinkha-next-255b921a/repository.git/objects",
+    "rootObjectOwnerReleased": false
+  }
 }
