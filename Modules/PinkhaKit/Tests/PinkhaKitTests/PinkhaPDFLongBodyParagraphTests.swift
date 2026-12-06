@@ -355,7 +355,7 @@ final class PinkhaPDFLongBodyParagraphTests: XCTestCase {
 
     // Replaced only with the separately sealed original capture before any
     // candidate test admission. Candidate output never supplies this value.
-    private static let originalBodyOracleSHA256 = "PENDING_ORIGINAL_NATIVE_CAPTURE"
+    private static let originalBodyOracleSHA256 = "9388c530d2efcf0d7d531561fec3bb3849815adafff16275ffd1afbfda27debf"
 
     private func originalBodyOracle() throws -> [String: Any] {
         var root = URL(fileURLWithPath: #filePath)

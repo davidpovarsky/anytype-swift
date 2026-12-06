@@ -251,6 +251,24 @@ try:
   write(leasePath,lease)
   plan.update(outcome='ADMITTED',leasePath=str(leasePath));save()
   before=packageManifest();write(work/'inputs-before.json',before)
+  additionalExpected=spec.get('additionalInputFiles',{})
+  allowedOracle='docs/validation/20261206-next-pdf-long-body-paragraph/whole-body-original-oracle.json'
+  assert additionalExpected=={allowedOracle:{'bytes':11755666,'sha256':'9388c530d2efcf0d7d531561fec3bb3849815adafff16275ffd1afbfda27debf'}}
+  def additionalManifest():
+   values={}
+   for name,expected in additionalExpected.items():
+    path=repo/name
+    assert path.is_file() and not path.is_symlink()
+    actual={'bytes':path.stat().st_size,'sha256':sha(path)}
+    assert actual==expected,(name,actual,expected)
+    blob=checked(['git','-C',str(repo),'rev-parse',spec['source']+':'+name]).strip()
+    assert checked(['git','-C',str(repo),'hash-object',str(path)]).strip()==blob
+    values[name]={**actual,'gitBlob':blob}
+   return values
+  additionalBefore=additionalManifest();write(work/'additional-inputs-before.json',additionalBefore)
+  for name,value in additionalBefore.items():
+   path=work/'additional-source-inputs'/name;path.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copy2(repo/name,path);assert sha(path)==value['sha256']
   for relative,value in before.items():
    p=work/'source-inputs'/relative;p.parent.mkdir(parents=True,exist_ok=True)
    p.write_bytes((repo/relative).read_bytes());assert sha(p)==value['sha256']
@@ -304,6 +322,7 @@ try:
    assert checked(['git','-C',str(dep),'rev-parse','HEAD']).strip()==expectedKit
    assert not checked(['git','-C',str(dep),'status','--porcelain']).strip()
   after=packageManifest();write(work/'inputs-after.json',after)
+  additionalAfter=additionalManifest();write(work/'additional-inputs-after.json',additionalAfter)
   status=checked(['git','-C',str(repo),'status','--porcelain'])
   logPath=work/'native-test.log';logText=logPath.read_text() if logPath.exists() else ''
   classes=spec.get('classes',['PinkhaPDFLongBodyParagraphTests'])
@@ -326,7 +345,7 @@ try:
     'regularFiles':sum('sha256' in value for value in sealedBundle.values()),
     'manifestSHA256':sha(work/'binary-manifest.json'),
     'executableMembers':[name for name in sealedBundle if name.startswith('Contents/MacOS/')]}
-  sameInputs=before==after and not status.strip()
+  sameInputs=before==after and additionalBefore==additionalAfter and not status.strip()
   sameDependency=depBefore is not None and depBefore==depAfter==expectedDependency
   namesCorrect=collections.Counter(started)==collections.Counter(spec['methods'])
   methodAcceptance=(testExit==0 and namesCorrect and collections.Counter(passed)==collections.Counter(spec['methods']) and not failed)
@@ -334,6 +353,7 @@ try:
   outcome={'source':spec['source'],'phase':spec['phase'],'repository':str(repo),'cache':str(cache),
    'resolveExit':resolveExit,'testExit':testExit,'phases':records,'inputsStable':sameInputs,
    'dependencyStable':sameDependency,'inputCount':len(before),'dependencyCount':len(depBefore or {}),
+   'additionalInputsStable':additionalBefore==additionalAfter,'additionalInputCount':len(additionalBefore),'additionalInputs':additionalBefore,
    'expectedMethods':spec['methods'],'startedMethods':started,'passedMethods':passed,'failedMethods':failed,
    'nativeCaseSummaries':summaries,'methodSetMatches':namesCorrect,'nativeAcceptance':methodAcceptance and sameInputs and sameDependency and closed,
    'ownedClosureVerified':closed,'binary':binary,'gitStatusAfter':status,'finished':utc(),
