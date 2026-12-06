@@ -1,0 +1,120 @@
+{
+  "schema": "pinkha-native-callback-fence-r3-observation-v1",
+  "recorded_at": "2026-12-06T06:52:29.232931+00:00",
+  "source": "5154103c1802ecfd94184e0bb37a9c31f0f72015",
+  "job": "job_f02b55c295ef",
+  "native_pid": 52263,
+  "native_exit": 65,
+  "finished": "2026-12-06T06:51:46.267362+00:00",
+  "actual": {
+    "methods": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0
+  },
+  "failures": [
+    {
+      "failureText": "XCTAssertEqual failed: (\"2\") is not equal to (\"1\")",
+      "targetName": "OriginalItemProviderFileValidationTests",
+      "testIdentifier": 1,
+      "testIdentifierString": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+      "testIdentifierURL": "test://com.apple.xcode/OriginalItemProviderFileValidation/OriginalItemProviderFileValidationTests/NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt",
+      "testName": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()"
+    },
+    {
+      "failureText": "Crash: xctest",
+      "targetName": "OriginalItemProviderFileValidationTests",
+      "testIdentifier": 2,
+      "testIdentifierString": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+      "testIdentifierURL": "test://com.apple.xcode/OriginalItemProviderFileValidation/OriginalItemProviderFileValidationTests/NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport",
+      "testName": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()"
+    },
+    {
+      "failureText": "API violation - multiple calls made to -[XCTestExpectation fulfill] for actual Foundation callback entered observer. (NSInternalInconsistencyException)",
+      "targetName": "OriginalItemProviderFileValidationTests",
+      "testIdentifier": 5,
+      "testIdentifierString": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+      "testIdentifierURL": "test://com.apple.xcode/OriginalItemProviderFileValidation/OriginalItemProviderFileValidationTests/NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues",
+      "testName": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()"
+    }
+  ],
+  "closure": [
+    {
+      "kind": "pid",
+      "absent": true,
+      "kernel": "ESRCH"
+    },
+    {
+      "kind": "process_group",
+      "absent": true,
+      "kernel": "ESRCH"
+    }
+  ],
+  "raw_log_sha256": "fcea525a28ec030f0f2bec663486452231f3975537b2a27727637e7f2da8806f",
+  "packet": {
+    "at": "2026-12-06T06:58:31.368973+00:00",
+    "path": "/Users/m1/builds/pinkha-next-255b921a/item-provider-cancellation-evidence/original-provider-cancellation-callback-drain6-r3-catalyst.tar.gz",
+    "bytes": 111135440,
+    "sha256": "6c208097db83721e7a46621bc306b130f70c205f9a0ba19457da7d45f5ad47d4",
+    "internal_manifest": "manifest.json",
+    "all_members_verified": true,
+    "members": 1721,
+    "head": "5154103c1802ecfd94184e0bb37a9c31f0f72015",
+    "status": "NATIVE_CALLBACK_OBSERVER_FAILURE_RETAINED",
+    "native_exit": 65,
+    "tests_executed": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0,
+    "actual_cases": [
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "name": "testActualNativeErrorForwardedAfterCancellationDoesNotReplaceIt()",
+        "result": "Failed",
+        "durationInSeconds": 0.6984269618988037
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "name": "testActualNativeSuccessForwardedAfterCancellationLeavesNoImport()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "name": "testCancellationDuringRegistrationDrainsActualConsumerCallback()",
+        "result": "Passed",
+        "durationInSeconds": 0.015931010246276855
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "name": "testConcurrentNativeCallbacksReturnBeforeFilesystemPostconditions()",
+        "result": "Passed",
+        "durationInSeconds": 0.01771092414855957
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "name": "testObserverReturnsOriginalProgressAndForwardsActualNativeValues()",
+        "result": "Failed",
+        "durationInSeconds": null
+      },
+      {
+        "nodeIdentifier": "NSItemProviderCallbackDrainTests/testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "name": "testSuccessfulOriginalCopyIsVerifiedAfterConsumerFence()",
+        "result": "Passed",
+        "durationInSeconds": 0.025989055633544922
+      }
+    ],
+    "source_inputs": 5,
+    "source_bindings": 4,
+    "cache_reuse_allowed_only_after_this_seal": true
+  },
+  "interpretation": "Observed native Foundation cancellation may deliver another completion after an earlier callback. The observer's singleton expectation caused over-fulfilment and xctest exceptions. A first callback-return signal is not proof of all native callback retirement; this raw3/3 result does not qualify cancellation cleanup. No product, old7/9, assertion body or runtime artifact is rewritten.",
+  "next": "Approved test-only closure-lifetime sentinel with every native invocation/return recorded and exact native positive controls; source/native successor not yet executed.",
+  "separate_os_ips_found": 0,
+  "crash_custody": "Original crash records/backtraces retained in the complete xcresult and log; no separate OS report was found for exact xctest52447/52943.",
+  "scope_limits": [
+    "Original App and device NOT_RUN",
+    "Deterministic mid-copy instrumentation NOT_RUN",
+    "Historical raw16 retains its known witness limitation"
+  ]
+}

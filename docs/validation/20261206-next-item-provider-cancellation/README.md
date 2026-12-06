@@ -2,7 +2,7 @@
 
 ## Current correction, 2026-12-06
 
-The actual R2 result remains **16 PASS / 0 FAIL / 0 SKIP**. Independent fixture review later found that task settlement and provider-completion return did not prove that every late production consumer callback had returned. Cancellation intake and task closure are therefore **held** pending the additive genuine Foundation consumer-callback fence described in [CALLBACK_DRAIN.md](CALLBACK_DRAIN.md). The six new observer methods are **NOT_RUN**. The original product, seven cancellation methods, nine preservation methods and historical raw acceptance receipt are unchanged.
+The actual R2 result remains **16 PASS / 0 FAIL / 0 SKIP**. Independent fixture review later found that task settlement and provider-completion return did not prove that every late production consumer callback had returned. Cancellation intake and task closure are therefore **held** pending the additive genuine Foundation consumer-callback fence described in [CALLBACK_DRAIN.md](CALLBACK_DRAIN.md). The six new observer methods actually executed as R3: **3 PASS / 3 FAIL**, including native xctest exception/crash records. Their incorrect singleton-native-callback assumption is retained and described in [CALLBACK_DRAIN_R3.md](CALLBACK_DRAIN_R3.md). The approved closure-lifetime successor is not yet executed. The original product, seven cancellation methods, nine preservation methods and historical raw acceptance receipt are unchanged.
 
 The following R2 report is retained as historical evidence. Its former "accepted component" wording does not override the current late-callback qualification hold.
 
