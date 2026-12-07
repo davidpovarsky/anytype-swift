@@ -1,0 +1,20 @@
+--- preserved-unexecuted-e246
++++ dependent-ssh-r2
+@@ -3,12 +3,12 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r1'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r1.py'
+-PAYLOAD=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r1-payload.json'
+-STAGE_SHA='715ddb4ca5c41eed9cace02c32d4554e4bbcd52515bd51de963be86a92854e65'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r2'
++REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r2.py'
++PAYLOAD=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r1/hebrew-punctuation-baseline-full-seal-r1-payload.json'
++STAGE_SHA='69783d4f4838344a11a108cf819b3b44ebb168a120c5bee1794adb217d1efe06'
+ PAYLOAD_SHA='0f32e906779a585dfe1a961cd3fe60eecdb360c18bed5835564fc9a25d8f73aa'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-full-seal-r1.py'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-full-seal-r2.py'
+ OUT=DIRECTORY/'full-seal-r1-transport.stdout'
+ ERR=DIRECTORY/'full-seal-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'full-seal-r1-transport.json'
