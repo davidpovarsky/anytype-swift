@@ -1,0 +1,11 @@
+--- reviewed-r1
++++ retained-r2
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,base64,subprocess,os,signal,time,datetime,traceback
+-B=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-proposal-r1")
+-files={'excerpt-find-root-intake-r1.py': ('excerpt-find-root-intake-r1.py', 'cc52bc5123dccd8bf941b3b901ccc7ab481041a9dbeb25bd3886545dea2bbc47')}
++B=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-proposal-r2-current-peers")
++files={'excerpt-find-root-intake-r1.py': ('excerpt-find-root-intake-r1.py', '237be9deba945764670cdc2ea4523d981204b9c4b6c517b62d0a7047db50c43e')}
+ payload={}
+ for name,(local,expected) in files.items():
+  data=(B/local).read_bytes();assert hashlib.sha256(data).hexdigest()==expected
