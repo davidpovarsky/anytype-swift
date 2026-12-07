@@ -1,0 +1,86 @@
+--- source-controller-draft-fc38.py
++++ freeze_original_media_source.py
+@@ -34,12 +34,13 @@
+ WORK = P("/Users/m1/builds/pinkha-next-media-cache-heating-255b921a")
+ CONTROL_ROOT = P("/Users/m1/builds/pinkha-next-media-source-controls-255b921a")
+ PRODUCER = P("/Users/m1/builds/otz-integration-sdk-82e3b3e5")
++PRODUCER_REPOSITORY = PRODUCER/"original-editor-producer"
+ DIST = PRODUCER/"original-editor-producer/build/application50b-debug02-work/distribution"
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode_27.2.app/Contents/Developer")
+ SOURCE = "d2d747e40f3bf58d5a28ca019a1c1991831b10a1"
+ MANIFEST_SHA = "1d9ca5a54c3776e3a112e763c52f6eb4998b2ce46a5d778baa45e856f061dc41"
+-SDK_CONTRACT_SHA = "5b57cc66cba30055c51d365375f14245fac09fd6dd5447d8e466c4d7bfc610be"
++SDK_CONTRACT_SHA = "6accf39b3aa78a9340166d1df043266dde76a5bbde73cf9308bf16d18aaa9f51"
+ RECIPE_SHA = "cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649"
+ BINDING_SHA = "a2fac01466430bfaeb9c5f69de372fb4ed49ec6506e7ad8a0b92a25eaf745677"
+ NATIVE_CONTROLLER_SHA = "80c599261a4110e8f11c637e0207ce647b8ff2707833b934a436a974b434b92d"
+@@ -501,20 +502,21 @@
+                    for x in live), "NO_DISPATCH: own source root already has an active owner"
+ 
+ def protected_producer_snapshot(label):
+-    assert PRODUCER.is_dir() and PRODUCER.resolve() == PRODUCER and not PRODUCER.is_symlink()
+-    gdir = P(git_at(PRODUCER,"rev-parse","--absolute-git-dir"))
+-    common_text = git_at(PRODUCER,"rev-parse","--git-common-dir")
+-    common = P(common_text) if P(common_text).is_absolute() else PRODUCER/common_text
++    assert PRODUCER_REPOSITORY.is_dir() and PRODUCER_REPOSITORY.resolve() == PRODUCER_REPOSITORY and not PRODUCER_REPOSITORY.is_symlink()
++    gdir = P(git_at(PRODUCER_REPOSITORY,"rev-parse","--absolute-git-dir"))
++    common_text = git_at(PRODUCER_REPOSITORY,"rev-parse","--git-common-dir")
++    common = P(common_text) if P(common_text).is_absolute() else PRODUCER_REPOSITORY/common_text
+     common = common.resolve()
+     assert gdir.is_dir() and gdir.resolve() == gdir and common.is_dir()
+-    values = {"HEAD":git_at(PRODUCER,"rev-parse","HEAD"),
+-              "symbolicHEAD":git_at(PRODUCER,"rev-parse","--symbolic-full-name","HEAD"),
+-              "refs":git_at(PRODUCER,"show-ref","--head")}
++    values = {"HEAD":git_at(PRODUCER_REPOSITORY,"rev-parse","HEAD"),
++              "symbolicHEAD":git_at(PRODUCER_REPOSITORY,"rev-parse","--symbolic-full-name","HEAD"),
++              "refs":git_at(PRODUCER_REPOSITORY,"show-ref","--head")}
+     row,out,err = command("producer-status-"+label,
+-        ["/usr/bin/git","-c","core.fsmonitor=false","-C",str(PRODUCER),
++        ["/usr/bin/git","-c","core.fsmonitor=false","-C",str(PRODUCER_REPOSITORY),
+          "status","--porcelain=v1","-z","--untracked-files=no"],30)
+     assert row["exit"] == 0 and out.stat().st_size <= 8*MIB
+     values["trackedStatus"] = {"bytes":out.stat().st_size,"sha256":sha(out)}
++    assert values["HEAD"] == sdk_contract["source"], "Protected original f34 producer changed"
+     files = {}
+     for p in sorted(set([gdir/"HEAD",gdir/"index",gdir/"config",
+                          common/"config",common/"packed-refs"])):
+@@ -527,7 +529,7 @@
+                          "signature":node_signature(before)}
+         assert node_signature(p.lstat()) == node_signature(before)
+     assert not os.path.lexists(gdir/"index.lock")
+-    value = {"root":str(PRODUCER),"gitDir":str(gdir),"commonDir":str(common),
++    value = {"root":str(PRODUCER_REPOSITORY),"gitDir":str(gdir),"commonDir":str(common),
+              "values":values,"files":files,"trackedCleanRequired":False,
+              "untrackedOriginalSourceTouched":False}
+     put(phase/("protected-producer-"+label+".json"),value)
+@@ -774,6 +776,7 @@
+ assert len(sdk_contract["requiredCompleteTrees"]) == sdk_contract["treeCount"] == 106
+ assert sdk_contract["source"] == recipe["source_model"] == binding["original_sdk"]["source"]
+ assert sdk_contract["distribution"] == str(DIST)
++assert sdk_contract["producerRepository"] == str(PRODUCER_REPOSITORY)
+ assert sdk_contract["originalPhaseEdges"] == recipe["original_phases"]
+ assert sdk_contract["qualificationSHA256"] == binding["original_sdk"]["qualification_sha256"]
+ for item in spec["reviewInputs"]:
+@@ -825,11 +828,18 @@
+     observe_budget("preflight",True)
+     # The native toolchain is not executed here. Its actual version checks remain
+     # mandatory inside the later reviewed native controller.
+-    safe_directory(DEV)
++    assert DEV.is_dir() and not DEV.is_symlink() and DEV.resolve() == DEV
++    assert DEV.lstat().st_uid in (0,501)
+     version = DEV.parent/"version.plist"
+-    raw_version = plain_exact(version)
++    vstat = version.lstat()
++    assert stat.S_ISREG(vstat.st_mode) and not version.is_symlink()
++    assert version.resolve() == version and vstat.st_uid in (0,501) and vstat.st_size <= MIB
++    raw_version = version.read_bytes()
++    assert node_signature(version.lstat()) == node_signature(vstat)
+     r["installedXcodeVersionFile"] = {"path":str(version),"bytes":len(raw_version),
+-        "sha256":hashlib.sha256(raw_version).hexdigest(),"compilerExecuted":False}
++        "sha256":hashlib.sha256(raw_version).hexdigest(),"uid":vstat.st_uid,
++        "signature":node_signature(vstat),"compilerExecuted":False,
++        "actualXcodeAndSwiftVersionCommandsRemainNativeGate":True}
+     r["lock_paths"] = [acquire(LEDGER/"locks"/"pinkha-media-source-255b921a.lock")]
+     assert not os.path.lexists(WORK)
+     WORK.mkdir(mode=0o700)

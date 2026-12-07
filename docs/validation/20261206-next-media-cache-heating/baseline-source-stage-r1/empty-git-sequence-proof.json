@@ -1,0 +1,43 @@
+{
+  "allExited": true,
+  "commands": [
+    {
+      "argv": [
+        "init",
+        "--quiet",
+        "--template=",
+        "--initial-branch",
+        "media-source-freeze"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--",
+        "/AGENTS.md",
+        "/Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "schema": "pinkha.media-source-sparse-sequence-probe/1",
+  "scope": "Empty GCP scratch Git only; no repository source, network, Mac, compiler or native command",
+  "success": true
+}

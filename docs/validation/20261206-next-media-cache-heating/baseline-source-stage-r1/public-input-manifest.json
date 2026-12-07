@@ -1,0 +1,941 @@
+{
+  "baselineProductSource": "e4b4448086ca331d4dee3dfc6393cb068a64ca4d",
+  "candidateProductSource": "b09079e1893b13dedc2bf8f4dcea1b347dab2601",
+  "commitChain": [
+    {
+      "parents": [
+        "1aa9a6f43a4fff48640291a621341bae0abdb1cf"
+      ],
+      "sha": "d2d747e40f3bf58d5a28ca019a1c1991831b10a1",
+      "tree": "766c82eb50d2bcd78c2ecd2b568decdd4f8f3d82"
+    },
+    {
+      "parents": [
+        "fa4d5e660201bc126969a8b65b4d2721d539fc7f"
+      ],
+      "sha": "1aa9a6f43a4fff48640291a621341bae0abdb1cf",
+      "tree": "613cef748b4bc664fc93b6c52cf90f075be717e6"
+    },
+    {
+      "parents": [
+        "5c8909e50378f5e8fcfb5d79194535bb2098049e"
+      ],
+      "sha": "fa4d5e660201bc126969a8b65b4d2721d539fc7f",
+      "tree": "f09d35abe62b04dbb418b6981596dff6ed7186d3"
+    },
+    {
+      "parents": [
+        "4735be5af6c963aca6f3eba99410ac4e0b06309e"
+      ],
+      "sha": "5c8909e50378f5e8fcfb5d79194535bb2098049e",
+      "tree": "354dbee779606f81a7b5f846256a431e8e22b290"
+    },
+    {
+      "parents": [
+        "e4b4448086ca331d4dee3dfc6393cb068a64ca4d"
+      ],
+      "sha": "4735be5af6c963aca6f3eba99410ac4e0b06309e",
+      "tree": "8771b4fd6f5709da1e2bda02e5f38a983a6d4eac"
+    },
+    {
+      "parents": [
+        "1e640c7058d04649cd826a05cefc3258be79baf7"
+      ],
+      "sha": "e4b4448086ca331d4dee3dfc6393cb068a64ca4d",
+      "tree": "f0e0d1438c4d36efb7bb60593df5d4adec65c82c"
+    }
+  ],
+  "compiledServiceFiles": 1,
+  "documentationFiles": 48,
+  "fileCount": 61,
+  "files": [
+    {
+      "bytes": 8646,
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "mode": "100644",
+      "path": "AGENTS.md",
+      "role": "repository_policy",
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+      "type": "blob"
+    },
+    {
+      "bytes": 1429,
+      "gitBlob": "6dc4618149173c2068979b3d4df074dfe52c69d6",
+      "mode": "100644",
+      "path": "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift",
+      "role": "product",
+      "sha256": "2d94bbeb685798966e08bfbc7ab655d7845efb5a456649dd2d4c7739cbd5b39b",
+      "type": "blob"
+    },
+    {
+      "bytes": 19236,
+      "gitBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "mode": "100644",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "role": "metadata",
+      "sha256": "e71081867e4b8adc7756283f44547dba24cb99d38f68c6ab98afc8fa729fd423",
+      "type": "blob"
+    },
+    {
+      "bytes": 32042,
+      "gitBlob": "1b456e44fc110d1d66edf99f8ed631c950c3998b",
+      "mode": "100644",
+      "path": "AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift",
+      "role": "fixture",
+      "sha256": "a5564ff85cc5d79902644cac197e8c31fe4157643145b9e5a68e0ed46fc1d288",
+      "type": "blob"
+    },
+    {
+      "bytes": 1778,
+      "gitBlob": "7357ff0f2cb6364e581168ba09c3545b9cf1a2b0",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/admission-witness.md",
+      "role": "documentation",
+      "sha256": "a58b95c4931525bb9ec08ceb17f229fd8b34e1a2bbabed85935ca35d47ba9a24",
+      "type": "blob"
+    },
+    {
+      "bytes": 410,
+      "gitBlob": "435323f2768c8343ef42647df1ef7b90ef1b4349",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/baseline-seam.diff",
+      "role": "documentation",
+      "sha256": "561f78af9cd490d2a712703efafe81ac21a257b8ed3c625c8e533aa03f56abfb",
+      "type": "blob"
+    },
+    {
+      "bytes": 342,
+      "gitBlob": "24f6fd244119a9513f5810f1cbba7db0414fbd85",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/factory-only.diff",
+      "role": "documentation",
+      "sha256": "1fdd0050e6f2a0cf3bff1152f228d8e647dd22882e1a6c7d7191161b6addf8a2",
+      "type": "blob"
+    },
+    {
+      "bytes": 3312,
+      "gitBlob": "85f7ee51d5b0e3e28db50c694dcddf95347178c9",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/original-contracts.json",
+      "role": "documentation",
+      "sha256": "c58750d0de48eaebbdadb912be2103fa9ed1265b914b170679da16123bb62c28",
+      "type": "blob"
+    },
+    {
+      "bytes": 2825,
+      "gitBlob": "beb4dcef6b327cfb71c676cf2de79943365abf82",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/ownership-and-allocation.json",
+      "role": "documentation",
+      "sha256": "dfea4cae8c3e951f61577e2ee27a83fb018771e68f419d9b0099bc1465f1575b",
+      "type": "blob"
+    },
+    {
+      "bytes": 6751,
+      "gitBlob": "fb0d5c77b24740eed47cddafa71f07ae7b710ac9",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/README.md",
+      "role": "documentation",
+      "sha256": "f96a2c4adc889f4c58f8240569f9e5bbabe3f90a2058541508331a73d99f4db4",
+      "type": "blob"
+    },
+    {
+      "bytes": 1413,
+      "gitBlob": "43b44a4506e142972c6b98722197236c317b9eef",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/allocation-template.json",
+      "role": "documentation",
+      "sha256": "fcab943ad0bce92f7f5afa4811d4194cd44d72511158c667e78d7dd8ec2fda57",
+      "type": "blob"
+    },
+    {
+      "bytes": 65706,
+      "gitBlob": "fce78d18995d3ee99ca01e74380fe03221d87fe1",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/controller-r1.diff",
+      "role": "documentation",
+      "sha256": "bf7a4318afd6b87a6ae3dd14645bab511059bf494d53350fe1e541446fe96ade",
+      "type": "blob"
+    },
+    {
+      "bytes": 128432,
+      "gitBlob": "92621235150551be10f62202a68b9aa9260d0691",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/controller-replacements.json",
+      "role": "documentation",
+      "sha256": "79a06ac01b471edc259e12f53e178af21e86c80abf7b3d246a856b51280a4b62",
+      "type": "blob"
+    },
+    {
+      "bytes": 2381,
+      "gitBlob": "8d21a8d586cf2ec6e9dbb83f0f8a1a43437e179f",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/controller-source-derivation-corrected.json",
+      "role": "documentation",
+      "sha256": "7f4f76bac96bc6494dc5fdebaec2ea0463501fb3010309b2330ab53b12aff89e",
+      "type": "blob"
+    },
+    {
+      "bytes": 1460,
+      "gitBlob": "0b985573a935c82132362bfe955555db0753738a",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/controller-source-derivation.json",
+      "role": "documentation",
+      "sha256": "9982d1aef2debc2aaea5c9ab178d3d4eb0d5a9546d38a29c3cfe4afb797859a4",
+      "type": "blob"
+    },
+    {
+      "bytes": 1975,
+      "gitBlob": "2b6e41089330b329394f470701952fa440d2a2a7",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/controller-source-preparation-r1.json",
+      "role": "documentation",
+      "sha256": "7a11ab004ed45938c7563946448a74cfe56b4a625587a2c158fba6cf52df64b2",
+      "type": "blob"
+    },
+    {
+      "bytes": 7384,
+      "gitBlob": "c0e34054f7ee96e32cf8433411a414712d7b27d0",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/hosted-native-source-plan.json",
+      "role": "documentation",
+      "sha256": "444c3c017bcf1be5d31273e8f8a22c3255bfc7f677e1025a68e562749df39b60",
+      "type": "blob"
+    },
+    {
+      "bytes": 2675,
+      "gitBlob": "fc681c08edac870f76bd3bf26f7d0a56d9dbb385",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/lifecycle-peer-review.json",
+      "role": "documentation",
+      "sha256": "7033e38f123877f9119032d698b7b1ea38b895bda746cf45c503ad351b7d05a6",
+      "type": "blob"
+    },
+    {
+      "bytes": 841,
+      "gitBlob": "5c1625024d7fcfea2c2a2a11655cd5c8c314b1cd",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/r1-to-r2.diff",
+      "role": "documentation",
+      "sha256": "b16ddef654aef761f430360f58bd82434aa484d8bce32e7002f7b52629996b9d",
+      "type": "blob"
+    },
+    {
+      "bytes": 6579,
+      "gitBlob": "1dbdb6dd3fb9b63ab3929a64890f331d6445ae21",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/README.md",
+      "role": "documentation",
+      "sha256": "821dd72b11375f5d75cd0901f2547a07de04c7e91a41083e3bc5aaeb292dcb8f",
+      "type": "blob"
+    },
+    {
+      "bytes": 75043,
+      "gitBlob": "8743df7f6a0a33ba83b1c382d3307a915c8badb2",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1/run_original_hosted_baseline.py",
+      "role": "documentation",
+      "sha256": "80c599261a4110e8f11c637e0207ce647b8ff2707833b934a436a974b434b92d",
+      "type": "blob"
+    },
+    {
+      "bytes": 4586,
+      "gitBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/current-ProtobufMessages-Package.swift",
+      "role": "documentation",
+      "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734",
+      "type": "blob"
+    },
+    {
+      "bytes": 1126,
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/current-Services-Package.swift",
+      "role": "documentation",
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021",
+      "type": "blob"
+    },
+    {
+      "bytes": 21698,
+      "gitBlob": "f0d1a9893e068553a43a79351f5cb4ea6eb779db",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/generator-r1.diff",
+      "role": "documentation",
+      "sha256": "4af2c3aab7121b34b13c7ae683b0ad6a43a24d5024b0b3877b6c88ba0051bdc7",
+      "type": "blob"
+    },
+    {
+      "bytes": 18064,
+      "gitBlob": "88f551256ccbb0df403720d08e8fc6be44e24ad1",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/generator-replacements.json",
+      "role": "documentation",
+      "sha256": "605a16fe3c53fc3191e4a97cf9dadc25456d9a3c6003a6ffbd510374671c7881",
+      "type": "blob"
+    },
+    {
+      "bytes": 3140,
+      "gitBlob": "08ad4eb87b62895759711105a6d7143be91396f9",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/generator-source-preparation-receipt.json",
+      "role": "documentation",
+      "sha256": "b2fa6ac990e93fba02f3c45b5b085eb15102c7c669e90df5e4a8a06f144bb4e5",
+      "type": "blob"
+    },
+    {
+      "bytes": 5655,
+      "gitBlob": "5dc1aba440879052209a6ec6e488ac41b092f560",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/genuine-sdk-source-binding.json",
+      "role": "documentation",
+      "sha256": "a2fac01466430bfaeb9c5f69de372fb4ed49ec6506e7ad8a0b92a25eaf745677",
+      "type": "blob"
+    },
+    {
+      "bytes": 5253,
+      "gitBlob": "5a27b2b7216f7dcd1250488c4815919f1f56e9b0",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/ORIGINAL-HOST-RUNTIME-PREPARATION.md",
+      "role": "documentation",
+      "sha256": "147555deda4eff6a3c7d7f097b4755165fe0e0660d1e01fd16e1ff3813ef21e6",
+      "type": "blob"
+    },
+    {
+      "bytes": 40194,
+      "gitBlob": "7c76e4ef7f8b00d6390ed9b3103a76f2bdc860b8",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/original-runtime-host-recipe.json",
+      "role": "documentation",
+      "sha256": "cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649",
+      "type": "blob"
+    },
+    {
+      "bytes": 4537,
+      "gitBlob": "12be01837d657d54a8f8e6ca99b873b4c37d4674",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/original-source-binding-receipt.json",
+      "role": "documentation",
+      "sha256": "66e8f2abff1b7a26f5fb1744a390ba33cea3b10043c03f60e49280c0fc8de4a3",
+      "type": "blob"
+    },
+    {
+      "bytes": 36169,
+      "gitBlob": "9dec6920de9122e066bb7aa8ece7d4e2fe5e5d24",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/prepare_original_runtime_project.py",
+      "role": "documentation",
+      "sha256": "14b483e2b952a36879daee4bb3186343f05dba28c964e5be8d82bbe58fb5599b",
+      "type": "blob"
+    },
+    {
+      "bytes": 6354,
+      "gitBlob": "181f450764666188cf519fcf582d6445dbce0219",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-source-r1/runtime-source-plan.json",
+      "role": "documentation",
+      "sha256": "76677c8d7250f5d0a2716c9af95469970e6f4b6d3bc275931071dd2c140d36b9",
+      "type": "blob"
+    },
+    {
+      "bytes": 1504,
+      "gitBlob": "fd3f85577f8303a40c9f9ecda3db6c15ddedd1d4",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/allocation-template.json",
+      "role": "documentation",
+      "sha256": "1072dd83b0f436639716e20a791603f4d995d0f16bf95d0bc2938f1c8724b6d9",
+      "type": "blob"
+    },
+    {
+      "bytes": 2681,
+      "gitBlob": "fc09ee73323a08ed94de85df53c799bcaa03bc9e",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/existing-ubuntu-mac2-route-binding.json",
+      "role": "documentation",
+      "sha256": "4337447b6c456b24b72bf06c8d6387959f9b991cc2ab8c891af104b2b947c515",
+      "type": "blob"
+    },
+    {
+      "bytes": 26106,
+      "gitBlob": "6ee3f9c3cbc8cf26b27848b151dcb44451c9aafa",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/gcp_launcher_ubuntu_r2.py",
+      "role": "documentation",
+      "sha256": "331b8249f04f08114371711a4ad30bf58730ae649f25b70ca1a29f934820a0b6",
+      "type": "blob"
+    },
+    {
+      "bytes": 26110,
+      "gitBlob": "fcfb6ea8344c10acde662d45ae9d16c5344dbf3c",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/gcp_launcher.py",
+      "role": "documentation",
+      "sha256": "318a4725252adfd8bddb5a634af39c9b8f169caf69c2ce33f6d5e4cf2d4afdac",
+      "type": "blob"
+    },
+    {
+      "bytes": 1743,
+      "gitBlob": "5e2b2295b3cfcb7f87baec4a9faab17263c66637",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/launch-spec-template.json",
+      "role": "documentation",
+      "sha256": "b9043d90a928328326402c7c5aa6162d71a4880b41371b1f3b8f877d48403f9c",
+      "type": "blob"
+    },
+    {
+      "bytes": 1743,
+      "gitBlob": "970f0f1a9e7eb4ad4b6ea53b910f5e1b431dab7f",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/launch-spec-ubuntu-r2-template.json",
+      "role": "documentation",
+      "sha256": "864ff968aa3aefc5e90ca8af0987eb0a6d34c152d5eb0a9c985445e0c7c885b7",
+      "type": "blob"
+    },
+    {
+      "bytes": 1127,
+      "gitBlob": "92f52267f44d81b50dc5432e6c85b08365431344",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/launcher-source-preparation.json",
+      "role": "documentation",
+      "sha256": "1f5b66fe2dd51fdc70040c9064e6a3d2ef3d9edd13ad861a753ab953f9811117",
+      "type": "blob"
+    },
+    {
+      "bytes": 3281,
+      "gitBlob": "118b690a5d02b9ca47f4910441cf51dd99a3b0a1",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/lifecycle-peer-review.json",
+      "role": "documentation",
+      "sha256": "a24325a520954f70216dcc36a79144a4cbcc2597bffa08993c67430cbe5de99e",
+      "type": "blob"
+    },
+    {
+      "bytes": 7385,
+      "gitBlob": "04ffe866602dc08d21e38759728a1e7ce8678c8d",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/outer-source-plan-ubuntu-r2.json",
+      "role": "documentation",
+      "sha256": "a7aea33f6deea301d389dc46f396f65042670cecc568dc95e55eeb205e7a3ac3",
+      "type": "blob"
+    },
+    {
+      "bytes": 7051,
+      "gitBlob": "62679d9b2f14eaaddf4600ffb9f5f7e200b6339a",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/outer-source-plan.json",
+      "role": "documentation",
+      "sha256": "6dd5b6cd4cece31a1546a748323d381ed0cf02840162ed1a88a641460d53dafa",
+      "type": "blob"
+    },
+    {
+      "bytes": 2091,
+      "gitBlob": "512009f2e235635b4f2993b34ced9eeb5eb34184",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/README-ubuntu-r2.md",
+      "role": "documentation",
+      "sha256": "fe94c72ed47da5d40e6cb360ba8424fb52f7a55a2e0a3944fa5a7bc964c2765e",
+      "type": "blob"
+    },
+    {
+      "bytes": 5191,
+      "gitBlob": "2659acbf1bbe78c31fc3a3cf65c68a154a5b70ef",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/README.md",
+      "role": "documentation",
+      "sha256": "ca38c69785cdf5304cd268f778a770066869dcabaf26497b33d4d6d0de24ab37",
+      "type": "blob"
+    },
+    {
+      "bytes": 1545,
+      "gitBlob": "d21794304bb2add36ed857f65491624f67f65ac6",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/remote_cancel_request.py",
+      "role": "documentation",
+      "sha256": "477f9e1f00b38f2eb89a2edd2932229ee397b944ddad9b1c52b5e66fd3366298",
+      "type": "blob"
+    },
+    {
+      "bytes": 6877,
+      "gitBlob": "a7274eeacca0bb1b444741d2df752464899af37d",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/remote_closure_snapshot.py",
+      "role": "documentation",
+      "sha256": "e96c7d050f5dc0186e807f7169102a6962e8f724450ab9e312368832f6a2c216",
+      "type": "blob"
+    },
+    {
+      "bytes": 17854,
+      "gitBlob": "c2aacc7f995cc4be32329f146854ed7350631376",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/remote_supervisor.py",
+      "role": "documentation",
+      "sha256": "0fdc9f5d0bd8600d8007697e1dd998290b545799adc3374a6f18cf428323726c",
+      "type": "blob"
+    },
+    {
+      "bytes": 1162,
+      "gitBlob": "e364f422757abfdbef6071494de488d57393279f",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/source-packet-preparation.json",
+      "role": "documentation",
+      "sha256": "2f7421aca1eac9e305410e1e1483d83de6328a56180d64cfe70a2e521588e79c",
+      "type": "blob"
+    },
+    {
+      "bytes": 758,
+      "gitBlob": "5455a362ccb27ea032b54ce812fb6f80684defa6",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/supervisor-source-preparation.json",
+      "role": "documentation",
+      "sha256": "fc45dbfb172b1aab61552ba5ffecff6fd78fad6a4ba5e6a66cd2b616de2b8b9f",
+      "type": "blob"
+    },
+    {
+      "bytes": 1665,
+      "gitBlob": "4afedf0d3ab6ba4bde9a43be0f721da7dd32f9b5",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/ubuntu-route-correction-derivation.json",
+      "role": "documentation",
+      "sha256": "7e8d42649b9c53cf153fe94e15e06306ee7bdbd57e3a9c58e96d3d9aad73cee8",
+      "type": "blob"
+    },
+    {
+      "bytes": 501,
+      "gitBlob": "43c8e9d558fc5e79db2849e1c41415ac702e0086",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/runtime-supervisor-source-r1/ubuntu-route-r1-to-r2.diff",
+      "role": "documentation",
+      "sha256": "0c6990c40eedc6543831502e57611deb2276a11513984a29ae3088698e22718d",
+      "type": "blob"
+    },
+    {
+      "bytes": 3306,
+      "gitBlob": "621a4531cc38b31e8a461864c76ca9c488114488",
+      "mode": "100644",
+      "path": "docs/validation/20261206-next-media-cache-heating/source-inverse-proof.json",
+      "role": "documentation",
+      "sha256": "5a4e5a36eddc206b18a9dd58b7a3eb52f530af8231302809346a227be26ab2c4",
+      "type": "blob"
+    },
+    {
+      "bytes": 4586,
+      "gitBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "mode": "100644",
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "role": "metadata",
+      "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734",
+      "type": "blob"
+    },
+    {
+      "bytes": 5124,
+      "gitBlob": "a7e58a624262978db22d7e738559a0dbfc7df278",
+      "mode": "100644",
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ObjectType.Layout.swift",
+      "role": "metadata",
+      "sha256": "a9e5a2438d1cdc86c64e7db481d9e21708be3aff78c0f99a3d60ffc77fa92d3b",
+      "type": "blob"
+    },
+    {
+      "bytes": 1126,
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "mode": "100644",
+      "path": "Modules/Services/Package.swift",
+      "role": "metadata",
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021",
+      "type": "blob"
+    },
+    {
+      "bytes": 38265,
+      "gitBlob": "0f0ef610389ea633f3b892764b6cd24077c2b165",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+      "role": "metadata",
+      "sha256": "04d2434697110393810793139d534e0c80ec44f538142780e9b2f1536d983bcb",
+      "type": "blob"
+    },
+    {
+      "bytes": 17613,
+      "gitBlob": "582d3789fe7390a09791a2694f5b61b70db43c46",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Generated/BundledPropertyKey.swift",
+      "role": "metadata",
+      "sha256": "bd2a7746a4feece5cfff856239d77390f37d8ae18b76bf336db13f40bde110a1",
+      "type": "blob"
+    },
+    {
+      "bytes": 4336,
+      "gitBlob": "d1f7a6f1e6fc4447f6a49f34141b9235561f2612",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift",
+      "role": "metadata",
+      "sha256": "da7aab9c2c068d163b6b2483a2d4df5e5b30a1693b85d4b8efec89bbeb05f449",
+      "type": "blob"
+    },
+    {
+      "bytes": 140,
+      "gitBlob": "369f86cf96f07b19cd32c237da62505c964b58dd",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Models/Details/Entities/DetailsLayout.swift",
+      "role": "metadata",
+      "sha256": "70b08657f65cef657c0c55531e16b5cd6a8840b42876e390e3d7e3f5898ac725",
+      "type": "blob"
+    },
+    {
+      "bytes": 1823,
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "role": "metadata",
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778",
+      "type": "blob"
+    },
+    {
+      "bytes": 5696,
+      "gitBlob": "ca980931818d16ceaa6adfd2b3f3bd55d71e1b87",
+      "mode": "100644",
+      "path": "Modules/Services/Sources/Services/FileService/FileService.swift",
+      "role": "metadata",
+      "sha256": "c1565716c43a37add2ccfeb1f235ef3a17c673a742af7c2fc28fd1d0576987d6",
+      "type": "blob"
+    }
+  ],
+  "fixtureFiles": 1,
+  "fixtureMethods": 14,
+  "metadataFiles": 10,
+  "regularBytes": 715826,
+  "repository": "https://github.com/davidpovarsky/anytype-swift.git",
+  "repositoryPolicies": 1,
+  "rootContext": {
+    "base": "1e640c7058d04649cd826a05cefc3258be79baf7",
+    "changedFiles": [
+      {
+        "blob": "d684d6f7c3326057c81dacdd4e7a73321f4c1502",
+        "path": "AnyTypeTests/Services/SpaceRecencyStorageTests.swift",
+        "status": "added"
+      },
+      {
+        "blob": "89dabea641dca102a47b65be2d8cd15de37a925f",
+        "path": "Anytype/Sources/ServiceLayer/SpaceRecency/SpaceRecencyStorage.swift",
+        "status": "modified"
+      },
+      {
+        "blob": "8474e75479bbfcff729f5d9392ab36c2e7590e57",
+        "path": "docs/validation/20261206-next-space-recency-intake/README.md",
+        "status": "added"
+      },
+      {
+        "blob": "ba49c431cf321e22e4cf45d2502a544126963e59",
+        "path": "docs/validation/20261206-next-space-recency-intake/receipt.json",
+        "status": "added"
+      },
+      {
+        "blob": "8ff259a4ac666ee4513e13a6d8d6977542696b7b",
+        "path": "docs/validation/20261206-next-space-recency-intake/root-verification.json",
+        "status": "added"
+      },
+      {
+        "blob": "5fa09cd5ba87bdde3a03e1499572dd9c1451b052",
+        "path": "docs/validation/20261206-next-space-recency/ComponentPackage.swift",
+        "status": "added"
+      },
+      {
+        "blob": "b54f06fb4d33eeb0f83a264ff3d0e382944676c2",
+        "path": "docs/validation/20261206-next-space-recency/NATIVE_ROUTE.md",
+        "status": "added"
+      },
+      {
+        "blob": "bcc2dc6bf5317cc65154d1653ad0ffa17183d782",
+        "path": "docs/validation/20261206-next-space-recency/SCOPE.md",
+        "status": "added"
+      },
+      {
+        "blob": "c77ebd6e160c9cd6403de8a9e52497573934f95f",
+        "path": "docs/validation/20261206-next-space-recency/SOURCE_MERGE.md",
+        "status": "added"
+      },
+      {
+        "blob": "38e566a79b7e98f0736341ecf7d143282e0ea4d6",
+        "path": "docs/validation/20261206-next-space-recency/WARM_CANDIDATE.md",
+        "status": "added"
+      },
+      {
+        "blob": "d6ed4574f9d7a67fa40952f3813c1a7de7d404bb",
+        "path": "docs/validation/20261206-next-space-recency/actual-case-mapping.json",
+        "status": "added"
+      },
+      {
+        "blob": "3baed382957cb87c58ddb8ec9539cfdf0ca0e087",
+        "path": "docs/validation/20261206-next-space-recency/baseline-seam.diff",
+        "status": "added"
+      },
+      {
+        "blob": "1d7bf3a2ef95a5ebbcb9fbe8be8cb6c97aec85ed",
+        "path": "docs/validation/20261206-next-space-recency/candidate.diff",
+        "status": "added"
+      },
+      {
+        "blob": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+        "path": "docs/validation/20261206-next-space-recency/canonical-phase-accounting-r2.py",
+        "status": "added"
+      },
+      {
+        "blob": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+        "path": "docs/validation/20261206-next-space-recency/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+        "status": "added"
+      },
+      {
+        "blob": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+        "path": "docs/validation/20261206-next-space-recency/canonical-phase-proof-inputs/legacy-primary.json",
+        "status": "added"
+      },
+      {
+        "blob": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+        "path": "docs/validation/20261206-next-space-recency/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+        "status": "added"
+      },
+      {
+        "blob": "4735677158593f34d7170d8d3f6f931c85297c8d",
+        "path": "docs/validation/20261206-next-space-recency/controller-equivalence.json",
+        "status": "added"
+      },
+      {
+        "blob": "69fa03c4be9cd18f792d05bceccd473f7c131eb4",
+        "path": "docs/validation/20261206-next-space-recency/delivery.json",
+        "status": "added"
+      },
+      {
+        "blob": "1f881676b4d878ac4d50c6facc4cb67477c197c0",
+        "path": "docs/validation/20261206-next-space-recency/dependency-identity.json",
+        "status": "added"
+      },
+      {
+        "blob": "d2b010a627c4c86ecae30c46fd1cc3791314a238",
+        "path": "docs/validation/20261206-next-space-recency/export_candidate_attachments_r1.py",
+        "status": "added"
+      },
+      {
+        "blob": "c01ad67709c622587738066b780b1456b17dd752",
+        "path": "docs/validation/20261206-next-space-recency/native-manifest-bindings.json",
+        "status": "added"
+      },
+      {
+        "blob": "11aa8f53a05c132888ced61b8f2cb85026f67864",
+        "path": "docs/validation/20261206-next-space-recency/native-plan.json",
+        "status": "added"
+      },
+      {
+        "blob": "392a5bfa95d78956fa860e321993bdf02de24125",
+        "path": "docs/validation/20261206-next-space-recency/native-qualification.md",
+        "status": "added"
+      },
+      {
+        "blob": "ac052df98e7309a57da4cbf1f0ed28fe39d1569c",
+        "path": "docs/validation/20261206-next-space-recency/normal-merge-plan.json",
+        "status": "added"
+      },
+      {
+        "blob": "3cbb0936474bcf3d1af318df13cd80b31774c136",
+        "path": "docs/validation/20261206-next-space-recency/original-module-identity.json",
+        "status": "added"
+      },
+      {
+        "blob": "c51ecda7e2fb922364dbb9df5f8eaaf28b238e0f",
+        "path": "docs/validation/20261206-next-space-recency/prepare_component.py",
+        "status": "added"
+      },
+      {
+        "blob": "d2049e165030b080a4702df64e07292dd93b6151",
+        "path": "docs/validation/20261206-next-space-recency/run_original_catalyst.py",
+        "status": "added"
+      },
+      {
+        "blob": "3e350f34e1d5a3a8f637ab65168fca07d2a97ac6",
+        "path": "docs/validation/20261206-next-space-recency/seal_candidate_r1.py",
+        "status": "added"
+      },
+      {
+        "blob": "f72139f5cf7ef6a0093c23b1210a0678319d6aac",
+        "path": "docs/validation/20261206-next-space-recency/source-history.json",
+        "status": "added"
+      },
+      {
+        "blob": "7a96515b81ee0ac423f53225b649bd3401bc1264",
+        "path": "docs/validation/20261206-next-space-recency/source-merge-r1/compact-source-result.json",
+        "status": "added"
+      },
+      {
+        "blob": "d504b9a989d673a548bc7dca3cf9ba43936fe823",
+        "path": "docs/validation/20261206-next-space-recency/source-merge-r1/execution-plan.json",
+        "status": "added"
+      },
+      {
+        "blob": "026b30d716eb20e77716b3ca2c5cd979b61155a5",
+        "path": "docs/validation/20261206-next-space-recency/source-merge-r1/launch_source_merge.py",
+        "status": "added"
+      },
+      {
+        "blob": "60e57c98523887da754483faca4c873d04b2d996",
+        "path": "docs/validation/20261206-next-space-recency/source-merge-r1/public-parents.json",
+        "status": "added"
+      },
+      {
+        "blob": "df0d71a13eae3758a0293a55bef852e3eaf33686",
+        "path": "docs/validation/20261206-next-space-recency/source-merge-r1/source_merge.py",
+        "status": "added"
+      },
+      {
+        "blob": "247a63db50ceb6fe91c9c3c51dfc5c209dbd5c71",
+        "path": "docs/validation/20261206-next-space-recency/source-preimages.json",
+        "status": "added"
+      },
+      {
+        "blob": "6c8235e60db2083e8add3c26968a20f48aa33a90",
+        "path": "docs/validation/20261206-next-space-recency/warm-candidate-budget.json",
+        "status": "added"
+      },
+      {
+        "blob": "17935225a61f5e6e2e56dde0977c71be46db2abc",
+        "path": "docs/validation/20261206-next-space-recency/warm-controller-inverse.json",
+        "status": "added"
+      },
+      {
+        "blob": "0c1158d18d7eefbf2188cae5901f756aefcf506b",
+        "path": "docs/validation/20261206-next-space-recency/warm-controller.diff",
+        "status": "added"
+      }
+    ],
+    "comparisonStatus": "ahead",
+    "current": "065c3e893bdcf9765ab3890e5bb2236a33393aff",
+    "scope": "Current Root context only. Baseline remains exact d2d747; no Root checkout/ref/index mutation or normal merge is performed in this source stage.",
+    "sourceScopeOverlap": [],
+    "totalCommits": 10
+  },
+  "schema": "pinkha.original-media-source-public-inputs/1",
+  "sourceSHA": "d2d747e40f3bf58d5a28ca019a1c1991831b10a1",
+  "sourceTree": "766c82eb50d2bcd78c2ecd2b568decdd4f8f3d82",
+  "sparseAncestors": [
+    {
+      "directory": "",
+      "policy": {
+        "mode": "100644",
+        "path": "AGENTS.md",
+        "sha": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+        "size": 8646,
+        "type": "blob",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7"
+      },
+      "tree": "766c82eb50d2bcd78c2ecd2b568decdd4f8f3d82"
+    },
+    {
+      "directory": "Anytype",
+      "policy": null,
+      "tree": "647e48e53b8e20ea2ce39fa1a43bad461e3bc2b4"
+    },
+    {
+      "directory": "AnyTypeTests",
+      "policy": null,
+      "tree": "d15f3deff1e249a494786596acdbab0a59d9efe0"
+    },
+    {
+      "directory": "Modules",
+      "policy": null,
+      "tree": "72a0b77a9cfb5ef75ca5f5acb8bea8072524cda3"
+    },
+    {
+      "directory": "docs",
+      "policy": null,
+      "tree": "1851bae396a0503c602cca35d17d125a4329f84f"
+    },
+    {
+      "directory": "Anytype/Sources",
+      "policy": null,
+      "tree": "85981de2581473a013e1f08e20fbcd135ae27cee"
+    },
+    {
+      "directory": "AnyTypeTests/Services",
+      "policy": null,
+      "tree": "4b7f66264e4bb775f065e197f71c59440a1e4ee8"
+    },
+    {
+      "directory": "Modules/ProtobufMessages",
+      "policy": null,
+      "tree": "fc1db0fe0b233954a63ea86187fc67084b860370"
+    },
+    {
+      "directory": "Modules/Services",
+      "policy": null,
+      "tree": "a83266a989497cee2fad5121fefa2c0a000693f2"
+    },
+    {
+      "directory": "docs/validation",
+      "policy": null,
+      "tree": "9bebf4533604e47283b3724b18c19e612f7a457c"
+    },
+    {
+      "directory": "Anytype/Sources/ServiceLayer",
+      "policy": null,
+      "tree": "1e98232a31464721d4a028bc11425e6bf10c6e83"
+    },
+    {
+      "directory": "Modules/ProtobufMessages/Sources",
+      "policy": null,
+      "tree": "a1d259bcedb8e4d0f00ca3f15b278b6b55ed24a9"
+    },
+    {
+      "directory": "Modules/Services/Sources",
+      "policy": null,
+      "tree": "a09c6654794ced5884f6817c6847ef702fee707e"
+    },
+    {
+      "directory": "docs/validation/20261206-next-media-cache-heating",
+      "policy": null,
+      "tree": "1112d5d834b3e774493c94fe1b4621a0d0599c06"
+    },
+    {
+      "directory": "Anytype/Sources/ServiceLayer/MediaCacheHeating",
+      "policy": null,
+      "tree": "75c9f54c2195f8235976899559cc13fba9348b3c"
+    },
+    {
+      "directory": "Modules/ProtobufMessages/Sources/Protocol",
+      "policy": null,
+      "tree": "b8f93af87cebb8a66f1dde3101e9f4ccae7905cd"
+    },
+    {
+      "directory": "Modules/Services/Sources/Generated",
+      "policy": null,
+      "tree": "7cc84e48d5cbe6ba253bcc7aefbe236da61ed4fd"
+    },
+    {
+      "directory": "Modules/Services/Sources/Models",
+      "policy": null,
+      "tree": "d5c3a21a946e0621ed7c9a19d92bab09b63c2b9f"
+    },
+    {
+      "directory": "Modules/Services/Sources/Services",
+      "policy": null,
+      "tree": "9899fab3a46366bc300a378002a595c4781f2c8b"
+    },
+    {
+      "directory": "Modules/ProtobufMessages/Sources/Protocol/Models",
+      "policy": null,
+      "tree": "37c7aa9aba178029c3cb2257aa0de635790e58d3"
+    },
+    {
+      "directory": "Modules/Services/Sources/Models/Details",
+      "policy": null,
+      "tree": "815a47bae7d20b9d534c872a1162ea040be229ea"
+    },
+    {
+      "directory": "Modules/Services/Sources/Services/FileService",
+      "policy": null,
+      "tree": "a38c06dc50b68ddd4a38b0d60cdf1fc56b27c733"
+    },
+    {
+      "directory": "Modules/Services/Sources/Models/Details/Entities",
+      "policy": null,
+      "tree": "f1db1c00490e338f11b9b6851af3181e706776a6"
+    }
+  ],
+  "status": "PUBLIC_GIT_ONLY_NOT_PHYSICAL_FREEZE"
+}

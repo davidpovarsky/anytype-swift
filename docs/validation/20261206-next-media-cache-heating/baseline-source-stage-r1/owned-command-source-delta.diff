@@ -1,0 +1,16 @@
+--- reviewed80c599-command
++++ source-stage-command
+@@ -38,11 +38,12 @@
+             signal.pthread_sigmask(signal.SIG_SETMASK,old)
+         end = min(time.monotonic()+timeout,HARD_DEADLINE if cleanup else DEADLINE)
+         while True:
++            observe_budget("owned-command-"+label)
+             if not cleanup and not finalizing and cancel_requested is not None:
+                 raise InterruptedError("Owned controller received cooperative cancellation")
+             if time.monotonic() >= end:
+                 raise TimeoutError("Actual owned command exceeded finite deadline")
+-            if outpath.stat().st_size + errpath.stat().st_size > 128*MIB:
++            if outpath.stat().st_size + errpath.stat().st_size > 8*MIB:
+                 raise RuntimeError("Actual owned command exceeded retained log budget")
+             if reap_owned(p):
+                 break
