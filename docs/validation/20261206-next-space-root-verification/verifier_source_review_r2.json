@@ -1,0 +1,44 @@
+{
+  "allFunctionsByteIdenticalToR1": true,
+  "atUTC": "2026-12-07T00:01:02.309672+00:00",
+  "bytes": 44245,
+  "componentBinding": "Original marker31264451 separately verified; exact Sources/Tests membership and whole Package/Package.resolved bytes; original .swiftpm support retained separately",
+  "functionCount": 30,
+  "nativeReplay": false,
+  "newTransportRequirement": "Use immutable file-backed stdin, not resumable communicate(input) PIPE. Persist failure inside outer exception handling after owned SSH cleanup.",
+  "original22LifecycleReadFunctionsExact": true,
+  "originalR1": {
+    "independentReadbackSHA256": "c42f1a3744b48d5ff60650f8892a0edc8227b1d9108bed1e54c4d9d3b569b68d",
+    "job": "job_9bb4f23b3c10",
+    "nativeRuns": 0,
+    "proofAbsent": true,
+    "readerAbsent": true,
+    "sourceSHA256": "1942010d51ffe02c94fe1d0d5cc56cc09bc823b33ca96dea8b5634a40e507198",
+    "status": "TRANSPORT_FAILED_BEFORE_REMOTE_READER_DISPATCH"
+  },
+  "replacements": [
+    {
+      "after": "INPUT_ROOT=BASE/'coordination/root-independent-space-r2'",
+      "before": "INPUT_ROOT=BASE/'coordination/root-independent-space-r1'"
+    },
+    {
+      "after": "OUT=BASE/'evidence/root-complete-verification-r2.json'",
+      "before": "OUT=BASE/'evidence/root-complete-verification-r1.json'"
+    },
+    {
+      "after": "candidateSource=candidateDependencies=candidateComponent=candidateComponentInputs=None",
+      "before": "candidateSource=candidateDependencies=candidateComponent=None"
+    },
+    {
+      "after": "  candidateSource=source;candidateDependencies=deps;candidateComponent=component;candidateComponentInputs=componentInputs",
+      "before": "  candidateSource=source;candidateDependencies=deps;candidateComponent=component"
+    },
+    {
+      "after": "componentRoot=P(S['actualLiveComponent'])\nownerPath=regular(componentRoot/'.original-component-owner.json','3126445115b6d030875934259801cc9eeca1f48f109dbd388b2e6e6bbc6c99b1',8192)\nownerBytes=ownerPath.read_bytes();owner=json.loads(ownerBytes)\nassert owner['schema']=='pinkha-original-space-recency-component/1' and owner['source']==NATIVE and owner['cohort']=='candidate9'\nassert owner['agent_id']==D['owner']['agent'] and owner['conversation_id']==D['owner']['conversation'] and owner['root']==str(componentRoot)\nassert owner['files']==candidateComponentInputs\n# The original generator owns a marker and Xcode's .swiftpm support directory.\n# Bind these separately; they were never part of the sealed nine-node source copy.\ntop={p.name:{'mode':stat.S_IMODE(p.lstat().st_mode),'kind':'directory' if p.is_dir() else 'file','symlink':p.is_symlink()} for p in componentRoot.iterdir()}\nassert set(top)=={'.original-component-owner.json','.swiftpm','Package.swift','Package.resolved','Sources','Tests'}\nassert all(not row['symlink'] for row in top.values()) and top['.swiftpm']['kind']=='directory'\nliveInputs={}\nfor name in ('.','Package.swift','Package.resolved'):\n p=componentRoot if name=='.' else componentRoot/name;st=p.lstat()\n if name=='.':actual={'type':'directory','mode':stat.S_IMODE(st.st_mode)}\n else:\n  regular(p);actual={'type':'file','mode':stat.S_IMODE(st.st_mode),'bytes':st.st_size,'sha256':fs(p)}\n assert actual==norm_node(candidateComponent[name]),name\n liveInputs[name]=actual\nfor prefix in ('Sources','Tests'):\n expected={'.':norm_node(candidateComponent[prefix])}\n expected.update({name[len(prefix)+1:]:norm_node(row) for name,row in candidateComponent.items() if name.startswith(prefix+'/')})\n observed=current_nodes(componentRoot/prefix);assert observed==expected,prefix\n liveInputs[prefix]=observed\nassert fs(ownerPath)==h(ownerBytes)\nproof['liveComponent']={'owner':owner,'ownerSHA256':h(ownerBytes),'ownerBytes':len(ownerBytes),'exactSourceAndTestMembership':liveInputs,'originalSupportTopLevel':top,'supportContentsUnchangedByVerifier':True}",
+      "before": "assert current_nodes(S['actualLiveComponent'])=={n:norm_node(v) for n,v in candidateComponent.items()}"
+    }
+  ],
+  "schema": "pinkha-root-space-verifier-r2-source-review/1",
+  "sourceSHA256": "9aa222a2f58a0c3ccc33d5730d94aaf03f752877706497031eff26547b282aec",
+  "status": "SOURCE_CLEAR_NOT_EXECUTED"
+}
