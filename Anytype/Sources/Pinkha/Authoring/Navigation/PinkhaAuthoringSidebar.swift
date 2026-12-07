@@ -13,6 +13,17 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var headingMoveReview: HeadingMoveReview?
     @Published private(set) var headingParagraphReview: HeadingParagraphReview?
     @Published private(set) var headingHierarchyReview: HeadingHierarchyReview?
+    @Published private(set) var headingDestinationReview: HeadingDestinationReview?
+
+    @MainActor
+    struct HeadingDestinationReview {
+        let id = UUID()
+        let catalog: PinkhaNativeHeadingDestination.Catalog
+        let context: PinkhaNativeBlockNavigation.Context
+        let target: PinkhaNativeHeadingDestination.Choice?
+        let requests: [PinkhaNativeHeadingDestination.Request]
+    }
+
 
     @MainActor
     struct HeadingHierarchyReview {
@@ -68,6 +79,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var headingMoveOperationEpoch = UUID()
     private var headingParagraphOperationEpoch = UUID()
     private var headingHierarchyOperationEpoch = UUID()
+    private var headingDestinationOperationEpoch = UUID()
     private var orderedBlockIDs: [String] = []
     private var taskBlockIDs: Set<String> = []
     private var attachmentBlockIDs: Set<String> = []
@@ -249,6 +261,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                          in context: PinkhaNativeBlockNavigation.Context) {
         cancelHeadingParagraphReview()
         cancelHeadingHierarchyReview()
+        cancelHeadingDestinationReview()
         let hierarchyEpoch = headingHierarchyOperationEpoch
         do {
             guard observing, isCurrent(), document.isOpened else {
@@ -291,6 +304,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     /// selected-heading review is displayed inside the existing Sidebar.
     func prepareHeadingMove(for row: PinkhaDocumentOutline.Row) {
         cancelHeadingHierarchyReview()
+        cancelHeadingDestinationReview()
         cancelHeadingParagraphReview()
         cancelHeadingMoveReview()
         do {
@@ -368,6 +382,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     /// or creates a captured command. The review keeps its original Context.
     func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row) {
         cancelHeadingHierarchyReview()
+        cancelHeadingDestinationReview()
         cancelHeadingParagraphReview()
         cancelHeadingMoveReview()
         do {
@@ -440,6 +455,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     /// native parent/child order supplies the choices; no row evaluation does it.
     func prepareHeadingHierarchy(for row: PinkhaDocumentOutline.Row) {
         cancelHeadingHierarchyReview()
+        cancelHeadingDestinationReview()
         cancelHeadingMoveReview()
         cancelHeadingParagraphReview()
         do {
@@ -506,6 +522,123 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         } catch {
             review.requests.forEach { $0.retire() }
             guard observing, isCurrent(), headingHierarchyOperationEpoch == operationEpoch else { return }
+            rebuild()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    /// Explicit preparation retains one native traversal and selected subtree.
+    /// Choosing rows in the review never rescans the whole document.
+    func prepareHeadingDestination(for row: PinkhaDocumentOutline.Row) {
+        cancelHeadingDestinationReview()
+        cancelHeadingHierarchyReview()
+        cancelHeadingMoveReview()
+        cancelHeadingParagraphReview()
+        do {
+            guard canPrepareHeadingMove(for: row), let makeSearchContext else {
+                throw PinkhaNativeHeadingDestination.Failure.unavailable
+            }
+            let context = try makeSearchContext()
+            guard context.document === document else { throw PinkhaNativeHeadingDestination.Failure.changed }
+            _ = try context.validate()
+            let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer)
+            let catalog = try PinkhaNativeHeadingDestination.catalog(spaceID: document.spaceId,
+                objectID: document.objectId, generation: headingMoveGeneration, blockID: row.id, traversal: traversal)
+            guard catalog.blockID.utf8.elementsEqual(row.id.utf8),
+                  catalog.headingLevel == row.heading.level, !catalog.choices.isEmpty else {
+                throw PinkhaNativeHeadingDestination.Failure.unavailable
+            }
+            headingDestinationReview = HeadingDestinationReview(catalog: catalog,
+                context: context, target: nil, requests: [])
+            error = nil
+        } catch {
+            guard observing, isCurrent() else { return }
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func cancelHeadingDestinationReview(reviewID: UUID? = nil) {
+        if let reviewID {
+            guard headingDestinationReview?.id == reviewID else { return }
+        }
+        headingDestinationOperationEpoch = UUID()
+        headingDestinationReview?.requests.forEach { $0.retire() }
+        if headingDestinationReview != nil { headingDestinationReview = nil }
+        // A captured original Task keeps its save/ACK/Undo lifetime.
+    }
+
+    func chooseHeadingDestination(targetID: String, reviewID: UUID) {
+        guard let review = headingDestinationReview, review.id == reviewID else { return }
+        // Retire the prior selection before publishing any replacement choice.
+        cancelHeadingDestinationReview(reviewID: reviewID)
+        do {
+            guard observing, isCurrent(), document.isOpened,
+                  review.context.document === document,
+                  review.catalog.generation == headingMoveGeneration else {
+                throw PinkhaNativeHeadingDestination.Failure.changed
+            }
+            _ = try review.context.validate()
+            guard let target = review.catalog.choices.first(where: { $0.id.utf8.elementsEqual(targetID.utf8) }) else {
+                throw PinkhaNativeHeadingDestination.Failure.changed
+            }
+            let values = try review.catalog.snapshots(targetID: targetID)
+            let requests = values.compactMap { try? PinkhaNativeHeadingDestination.prepare($0, in: review.context) }
+            guard !requests.isEmpty else { throw PinkhaNativeHeadingDestination.Failure.unavailable }
+            headingDestinationReview = HeadingDestinationReview(catalog: review.catalog,
+                context: review.context, target: target, requests: requests)
+            error = nil
+        } catch {
+            guard observing, isCurrent() else { return }
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func chooseAnotherHeadingDestination(reviewID: UUID) {
+        guard let review = headingDestinationReview, review.id == reviewID else { return }
+        cancelHeadingDestinationReview(reviewID: reviewID)
+        do {
+            guard observing, isCurrent(), document.isOpened,
+                  review.context.document === document,
+                  review.catalog.generation == headingMoveGeneration else {
+                throw PinkhaNativeHeadingDestination.Failure.changed
+            }
+            _ = try review.context.validate()
+            headingDestinationReview = HeadingDestinationReview(catalog: review.catalog,
+                context: review.context, target: nil, requests: [])
+            error = nil
+        } catch {
+            guard observing, isCurrent() else { return }
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    func moveHeadingToDestination(requestID: UUID, reviewID: UUID) {
+        guard let review = headingDestinationReview, review.id == reviewID,
+              let request = review.requests.first(where: { $0.id == requestID }) else { return }
+        let context = review.context
+        let operationEpoch = UUID()
+        headingDestinationOperationEpoch = operationEpoch
+        do {
+            guard observing, isCurrent(), document.isOpened else {
+                throw PinkhaNativeHeadingDestination.Failure.unavailable
+            }
+            guard context.document === document else { throw PinkhaNativeHeadingDestination.Failure.changed }
+            _ = try context.validate()
+            headingDestinationReview = nil
+            for other in review.requests where other.id != requestID { other.retire() }
+            try request.perform(generation: headingMoveGeneration) { [weak self] failure in
+                guard let self, self.observing, self.isCurrent(),
+                      self.headingDestinationOperationEpoch == operationEpoch,
+                      context.document === self.document,
+                      (try? context.validate()) != nil else { return }
+                self.rebuild()
+                self.error = PinkhaAuthoringMessages.message(for: failure)
+            }
+            // A returned capture is not a saved move or a focus promise.
+        } catch {
+            review.requests.forEach { $0.retire() }
+            guard observing, isCurrent(), headingDestinationOperationEpoch == operationEpoch else { return }
             rebuild()
             self.error = PinkhaAuthoringMessages.message(for: error)
         }
@@ -721,6 +854,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         cancelDocumentSearch(clearQuery: true)
         observing = false
         cancelHeadingHierarchyReview()
+        cancelHeadingDestinationReview()
         cancelHeadingMoveReview()
         cancelHeadingParagraphReview()
         headingMoveGeneration = UUID()
@@ -735,6 +869,9 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     private func rebuild() {
+        // Retire this review even when a close/replacement notification can no
+        // longer rebuild an editable document.
+        cancelHeadingDestinationReview()
         guard observing, isCurrent(), document.isOpened else { return }
         headingMoveGeneration = UUID()
         cancelHeadingHierarchyReview()
@@ -883,7 +1020,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("pinkha.authoring.sidebar.page")
                 if let close {
-                    Button(action: close) { Image(systemName: "xmark").frame(width: 44, height: 44) }
+                    Button { model.cancelHeadingDestinationReview(); close() } label: {
+                        Image(systemName: "xmark").frame(width: 44, height: 44)
+                    }
                         .buttonStyle(.plain)
                         .accessibilityLabel(text("סגירת סרגל הניווט", "Close navigation sidebar"))
                         .accessibilityIdentifier("pinkha.authoring.sidebar.close")
@@ -918,14 +1057,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             keyboardFocusedID = nil
             if page != .document {
                 model.cancelDocumentSearch(); model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview()
-                model.cancelHeadingHierarchyReview()
+                model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()
             }
         }
         .onChange(of: model.state.documentFacet) { _, facet in
             keyboardFocusedID = nil
             if facet != .search { model.cancelDocumentSearch() }
             if facet != .outline {
-                model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview(); model.cancelHeadingHierarchyReview()
+                model.cancelHeadingMoveReview(); model.cancelHeadingParagraphReview(); model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()
             }
         }
         .onDisappear {
@@ -933,7 +1072,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             model.cancelDocumentSearch()
             model.cancelHeadingMoveReview()
             model.cancelHeadingParagraphReview()
-            model.cancelHeadingHierarchyReview()
+            model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()
         }
     }
 
@@ -956,6 +1095,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             if model.state.documentFacet == .outline, let review = model.headingHierarchyReview {
                 headingHierarchyControls(review)
             }
+            if model.state.documentFacet == .outline, let review = model.headingDestinationReview {
+                headingDestinationControls(review)
+            }
 
             switch model.state.documentFacet {
             case .outline: outline
@@ -968,6 +1110,89 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
     }
 
+
+    private func headingDestinationControls(_ review: PinkhaAuthoringSidebarModel.HeadingDestinationReview) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(text("העברה לכותרת נבחרת", "Move to chosen heading")).font(.headline)
+                Spacer()
+                Button { model.cancelHeadingDestinationReview(reviewID: review.id) } label: {
+                    Image(systemName: "xmark").frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(text("ביטול ההעברה", "Cancel move"))
+                .accessibilityIdentifier("pinkha.authoring.heading.destination.cancel")
+            }
+            Text(review.catalog.title.isEmpty ? Loc.untitled : review.catalog.title)
+                .lineLimit(2)
+                .accessibilityIdentifier("pinkha.authoring.heading.destination.title")
+            Text(text("הכותרת ו־\(review.catalog.nestedBlockCount) הבלוקים המקוננים שלה יועברו יחד.",
+                "The heading and its \(review.catalog.nestedBlockCount) nested blocks will move together."))
+                .font(.caption)
+                .foregroundStyle(Color.Text.secondary)
+            if let target = review.target {
+                Text(text("יעד: \(target.title.isEmpty ? Loc.untitled : target.title)",
+                    "Destination: \(target.title.isEmpty ? Loc.untitled : target.title)"))
+                    .font(.subheadline)
+                    .lineLimit(2)
+                    .accessibilityIdentifier("pinkha.authoring.heading.destination.selected")
+                ForEach(review.requests, id: \.id) { request in
+                    Button {
+                        model.moveHeadingToDestination(requestID: request.id, reviewID: review.id)
+                    } label: {
+                        Text(headingDestinationPlacementTitle(request.snapshot.placement))
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("pinkha.authoring.heading.destination.confirm.\(request.snapshot.placement.rawValue)")
+                }
+                Button { model.chooseAnotherHeadingDestination(reviewID: review.id) } label: {
+                    Label(text("בחירת יעד אחר", "Choose another destination"), systemImage: "list.bullet")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("pinkha.authoring.heading.destination.chooseAgain")
+            } else {
+                Text(text("בחר כותרת יעד במסמך", "Choose a destination heading in this document"))
+                    .font(.subheadline)
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(review.catalog.choices) { choice in
+                            Button {
+                                model.chooseHeadingDestination(targetID: choice.id, reviewID: review.id)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(choice.title.isEmpty ? Loc.untitled : choice.title)
+                                        .lineLimit(2)
+                                    Text(text("כותרת \(choice.headingLevel)", "Heading \(choice.headingLevel)"))
+                                        .font(.caption)
+                                        .foregroundStyle(Color.Text.secondary)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .padding(.vertical, 4)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("pinkha.authoring.heading.destination.target.\(choice.id)")
+                        }
+                    }
+                }
+                .frame(maxHeight: 200)
+                .accessibilityIdentifier("pinkha.authoring.heading.destination.choices")
+            }
+        }
+        .padding(12)
+        .background(Color.Background.secondary)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("pinkha.authoring.heading.destination.review")
+    }
+
+    private func headingDestinationPlacementTitle(_ placement: PinkhaHeadingDestinationIntent.Placement) -> String {
+        switch placement {
+        case .before: text("העברה לפני כותרת היעד", "Move before destination heading")
+        case .after: text("העברה אחרי כותרת היעד", "Move after destination heading")
+        case .lastChild: text("העברה כילד האחרון של כותרת היעד", "Move as destination heading's last child")
+        }
+    }
 
     private func headingHierarchyControls(_ review: PinkhaAuthoringSidebarModel.HeadingHierarchyReview) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1653,6 +1878,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                         Label(text("שינוי הורה לכותרת…", "Change heading parent…"), systemImage: "arrow.up.arrow.down")
                                     }
                                     .accessibilityIdentifier("pinkha.authoring.heading.hierarchy.\(row.id)")
+                                    Button {
+                                        model.prepareHeadingDestination(for: row)
+                                    } label: {
+                                        Label(text("העברה לכותרת נבחרת…", "Move to chosen heading…"),
+                                            systemImage: "arrow.up.arrow.down")
+                                    }
+                                    .accessibilityIdentifier("pinkha.authoring.heading.destination.\(row.id)")
                                 }
                                 if model.canChangeNativeChapters, let expanded = model.nativeChapters[row.id] {
                                     Button {
@@ -1681,7 +1913,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .onChange(of: model.outlineQuery) { _, _ in
                     model.cancelHeadingMoveReview()
                     model.cancelHeadingParagraphReview()
-                    model.cancelHeadingHierarchyReview()
+                    model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()
                     keyboardFocusedID = nil
                     restoreOutlineScroll(in: proxy)
                 }
