@@ -1,0 +1,126 @@
+--- accepted-parent
++++ controller.diff
+@@ -4,14 +4,14 @@
+ P=pathlib.Path
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-with-original-references')
++REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline')
+ BASE=REPO.parent
+-BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'
+-OLD='dd3724011258f5a8a748fee179ef511d71ecee02'
+-NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'
++BRANCH='codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207'
++OLD='546644d4984b371a4fe528d1060e59468e67bf81'
++NEW='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+-OUT=BASE/'coordination/candidate-launch-copy-r2.json'
++OUT=BASE/'coordination/hebrew-punctuation-launch-copy-r1.json'
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not OUT.exists() and not OUT.is_symlink()
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=256*1024**2
+@@ -193,9 +193,9 @@
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ MIB=1024**2
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-launch-copy-r2.json')
+-STAGE=BASE/'coordination/candidate-launch-copy-r2.py'
+-EXPECTED={'numbered-root-candidate-controller-r1.py': ('ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4', 41406), 'candidate-numbered-root-r1-spec.json': ('68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282', 52135), 'run-candidate-numbered-root-r1.py': ('fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83', 8217), 'candidate-numbered-root-r1-remote.py': ('2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf', 12491)}
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-hebrew-punctuation-launch-copy-r1.json')
++STAGE=BASE/'coordination/hebrew-punctuation-launch-copy-r1.py'
++EXPECTED={'hebrew-punctuation-baseline-controller-r1.py': ('ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da', 44844), 'hebrew-punctuation-baseline-r1-spec.json': ('b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517', 61421), 'run-hebrew-punctuation-baseline-r1.py': ('4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426', 8458), 'hebrew-punctuation-baseline-r1-remote.py': ('b7da52fa2f11716691c4ffd21f8875e12e825bc585d3e86b2ccf573d27739664', 12678)}
+ HELPER={'canonical-phase-accounting-r2.py':('77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6',6408),
+  'canonical-phase-proof-inputs/root-cold-r4-receipt.json':('5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415',11508),
+  'canonical-phase-proof-inputs/legacy-primary.json':('e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448',29808),
+@@ -205,9 +205,9 @@
+ assert set(payload['files'])==set(EXPECTED)
+ sourceCode=globals()['EXECUTED_STAGE_SOURCE'];sourceCodeSHA=globals()['EXECUTED_STAGE_SHA256']
+ assert isinstance(sourceCode,bytes) and len(sourceCode)<64*1024 and h(sourceCode)==sourceCodeSHA
+-result={'schema':'pinkha-numbered-root-cooperative-source-stage/1','started':now(),'nativeExecuted':False,'cacheMutation':False,'gitMutation':False,'refMutation':False,
++result={'schema':'pinkha-hebrew-punctuation-cooperative-launch-copy/1','started':now(),'nativeExecuted':False,'cacheMutation':False,'gitMutation':False,'refMutation':False,
+  'expectedRoot':NEW,'nativeSource':OLD,'sourceBudgetBytes':160*MIB,'memoryBudgetBytes':256*MIB,'controllerSourceSHA256':sourceCodeSHA,
+- 'sourceControllerPID':os.getpid(),'sourceControllerPGID':os.getpgrp(),'publicLeaf':'d4fbf4ffd24b2cbac09d02f2fb3ff56fa25f0b69','publicReadback':payload['publicReadback'],'mutationStarted':False}
++ 'sourceControllerPID':os.getpid(),'sourceControllerPGID':os.getpgrp(),'publicLeaf':'4d9aed83a542b1348a6dcc49b4dc5738f78c3094','publicReadback':payload['publicReadback'],'mutationStarted':False}
+ leaseCreated=False;closed=False
+ def regular_bytes(path,expectedHash=None,expectedBytes=None):
+     p=P(path);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501 and p.resolve()==p
+@@ -237,16 +237,22 @@
+         assert typ==b'blob' and mode in [b'100644',b'100755']
+         data=regular_bytes(REPO/n);assert blob(data)==oid.decode(),n
+         source[n]={'bytes':len(data),'sha256':h(data),'gitBlob':oid.decode()}
+-    assert len(source)==294
++    assert len(source)==297
+     expected={FIXTURE:'68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift':'b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift':'ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68',
+-      'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c'}
++      'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c',
++      'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift':'d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21'}
+     for n,d in expected.items():assert source[n]['sha256']==d
+     # Source-copy checks immutable input bytes only. It never opens native
+     # cache output; actual live+sealed38 members stay mandatory in native preflight.
+     freeze=spec['sourceFreezeFile'];regular_bytes(freeze['path'],freeze['sha256'],freeze['bytes'])
+     assert json.loads(P(freeze['path']).read_text())==spec['sourceFreeze']
++    freezeInputs={}
++    for entry in spec['sourceFreeze']['files']:
++        data=regular_bytes(entry['path'],entry['sha256'],entry['bytes'])
++        freezeInputs[entry['path']]={'bytes':len(data),'sha256':h(data)}
++    assert len(freezeInputs)==6
+     tree={}
+     for row in git('ls-tree','-rz',OLD,'--',DOCS,'docs/validation/20261206-next-pdf-long-styled-footnote/').split(b'\0'):
+         if not row:continue
+@@ -268,8 +274,10 @@
+     # this source stage never opens or changes a native cache output.
+     prior=BASE/'original-context-reference-r1/binary-manifest.json'
+     assert fs(prior)=='af88e32f6729cff004f8e3fc0e892f78d42a9447a1e8fbc2dbde03a179ebabaf'
++    current=BASE/'candidate-numbered-root-r1/binary-manifest.json'
++    assert fs(current)=='45b39395d0238442a9801a8de319f0a2af133e62a1ceb1046c89835589a3cbf9'
+     return {'rootHead':rootHead,'rootStatusBase64':base64.b64encode(rootStatus).decode(),'rootRefsBase64':base64.b64encode(ref).decode(),'rootPins':pins,
+-            'ownHead':ownHead,'ownStatusBase64':base64.b64encode(ownStatus).decode(),'source':source,'sourceCount':len(source),'prior38ManifestSHA256':fs(prior),'retainedRed38ManifestSHA256':fs(redManifest),'originalReferences':refs,'referenceCount':len(refs),'sourceFreezeSHA256':fs(freeze['path'])}
++            'ownHead':ownHead,'ownStatusBase64':base64.b64encode(ownStatus).decode(),'source':source,'sourceCount':len(source),'prior38ManifestSHA256':fs(prior),'retainedRed38ManifestSHA256':fs(redManifest),'originalReferences':refs,'referenceCount':len(refs),'sourceFreezeSHA256':fs(freeze['path']),'sourceFreezeInputs':freezeInputs,'currentCandidate38ManifestSHA256':fs(current)}
+ def create_file(path,data):
+     p=P(path);assert p.parent.resolve()==p.parent and not os.path.lexists(p)
+     with p.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+@@ -295,9 +303,9 @@
+         row.update(diskBytes=db if fields else 'UNKNOWN_PROTECTED_DEVICE',memoryBytes=mb if mf else 'UNKNOWN',ownerAndUIObligationsReleased=False)
+         held.append(row);disk+=db;memory+=mb
+         assert v.get('workspace') not in (str(BASE),str(REPO)),('same workspace held',str(p))
+-    specBytes=payload['files']['candidate-numbered-root-r1-spec.json'].encode();assert h(specBytes)==EXPECTED['candidate-numbered-root-r1-spec.json'][0]
++    specBytes=payload['files']['hebrew-punctuation-baseline-r1-spec.json'].encode();assert h(specBytes)==EXPECTED['hebrew-punctuation-baseline-r1-spec.json'][0]
+     spec=json.loads(specBytes);peers=payload['sourceCopyPeers'];pendingDisk=pendingMemory=0
+-    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'Current Root source, read-only proof and normal intake: 256 MiB disk / 256 MiB RAM. No allocated native, archive or restoration phase; all current foreign records remain accounted independently. Historical process field is diagnostic only.'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 2214592512, 'memoryBytes': 1879048192, 'processes': 100, 'reason': 'Conservative announced TaskStream proposal2GiB disk/1.5GiB RAM plus Engine source64MiB/256MiB; not a claim of actual native dispatch. Root sequences its actual baseline before this candidate. Exact canonical live overlap deduction remains unchanged; all foreign owners retained.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 603979776, 'memoryBytes': 1879048192, 'processes': 85, 'reason': 'Conservative retained Study native+source footprint576MiB/1792MiB; actual Study native closed with remaining success custody at preparation. This is a conservative forecast, not a running-phase claim. Exact canonical peer overlap accounting remains unchanged.'}]
++    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution; retained processes field diagnostic only, never an admission gate.', 'scope': 'CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 100, 'reason': 'CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted. Retained processes field is diagnostic only, never an admission gate.', 'scope': 'CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 85, 'reason': 'CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0. Retained processes field is diagnostic only, never an admission gate.', 'scope': 'CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0.'}]
+     for peer in peers:
+         matches=[x for x in held if x['record'].get('agent_id')==peer['agent_id'] and x['record'].get('conversation_id')==peer['conversation_id']]
+         pd=max(0,peer['diskBytes']-sum(x['diskBytes'] for x in matches if isinstance(x['diskBytes'],int)))
+@@ -312,11 +320,11 @@
+     assert free>=requiredDisk and available>=requiredMemory,'source admission refused before any copy'
+     assert not LEASE.exists() and not STAGE.exists()
+     for name in EXPECTED:
+-        target=BASE/name if name=='candidate-numbered-root-r1-spec.json' else BASE/'coordination'/name
++        target=BASE/name if name=='hebrew-punctuation-baseline-r1-spec.json' else BASE/'coordination'/name
+         assert not os.path.lexists(target),str(target)
+     for name,(digest,size) in HELPER.items():regular_bytes(BASE/'coordination'/name,digest,size)
+     result['existingCanonicalHelperHashes']={name:h(regular_bytes(BASE/'coordination'/name,digest,size)) for name,(digest,size) in HELPER.items()}
+-    for n in ['candidate-numbered-root-r1','candidate-numbered-root-r1-admission.json']:
++    for n in ['hebrew-punctuation-baseline-r1','hebrew-punctuation-baseline-r1-admission.json']:
+         assert not os.path.lexists(BASE/n),n
+     before=snapshots();result['before']=before
+     stageLease={'schema':'pinkha-pdf-cooperative-source-phase/1','project':'Anytype / Pinkha','state':'running','pid':os.getpid(),
+@@ -328,13 +336,13 @@
+     for name,(digest,size) in EXPECTED.items():
+         b=payload['files'][name].encode();assert len(b)==size and h(b)==digest
+         if name.endswith('.py'):ast.parse(b)
+-        target=BASE/name if name=='candidate-numbered-root-r1-spec.json' else BASE/'coordination'/name
++        target=BASE/name if name=='hebrew-punctuation-baseline-r1-spec.json' else BASE/'coordination'/name
+         copies.append(create_file(target,b))
+     for name,(digest,size) in HELPER.items():
+         assert h(regular_bytes(BASE/'coordination'/name,digest,size))==result['existingCanonicalHelperHashes'][name]
+     after=snapshots();assert before==after,'Original source, Root status/refs/pins or prior manifest changed'
+     assert not ACTIVE and all(not row.get('groupObservationAfterRetirement') for row in RETIRED.values())
+-    result.update(status='SOURCE_ONLY_STAGED_VERIFIED',after=after,copiedFiles=copies,allSource294Unchanged=True,root19StatusAndRefsAndPinsUnchanged=True)
++    result.update(status='SOURCE_ONLY_STAGED_VERIFIED',after=after,copiedFiles=copies,allSource297Unchanged=True,root19StatusAndRefsAndPinsUnchanged=True)
+     closed=True
+ except BaseException as error:
+     result.update(status='SOURCE_STAGE_FAILED' if result['mutationStarted'] else 'SOURCE_NO_DISPATCH',error=repr(error))

@@ -1,0 +1,46 @@
+--- accepted-parent
++++ ssh.diff
+@@ -1,14 +1,14 @@
+ #!/usr/bin/env python3
+-"""One finite create-only copy of frozen candidate10 launch files; no native, cache or Git mutation."""
++"""One finite create-only copy of frozen punctuation baseline2 launch files; no native, cache or Git mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-candidate-launch-copy-r2'
+-REFERENCE=DIRECTORY/'candidate-launch-copy-r2.py'
+-PAYLOAD=DIRECTORY/'candidate-launch-copy-r2-payload.json'
+-STAGE_SHA='fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc'
+-PAYLOAD_SHA='78e1887ddead2e8b5c5fdae00e726725919a5b2e9d4fa231f2ae188fd63d27d2'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-launch-copy-r2.py'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-launch-copy-r1'
++REFERENCE=DIRECTORY/'hebrew-punctuation-launch-copy-r1.py'
++PAYLOAD=DIRECTORY/'hebrew-punctuation-launch-copy-r1-payload.json'
++STAGE_SHA='617bbe58c5231d087ee12d2077caa9e30c2fc3adb0ddee89725480a3eac2d777'
++PAYLOAD_SHA='11855b0d8b82ee2546fc3656da0bb7f5cc31ecb49455767b7bfab01e0d10763e'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-launch-copy-r1.py'
+ OUT=DIRECTORY/'launch-copy-r1-transport.stdout'
+ ERR=DIRECTORY/'launch-copy-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'launch-copy-r1-transport.json'
+@@ -16,8 +16,8 @@
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-numbered-root-original-reference-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'referenceSource':'dd3724011258f5a8a748fee179ef511d71ecee02','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
++r={'schema':'pinkha-hebrew-punctuation-launch-copy-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'referenceSource':'546644d4984b371a4fe528d1060e59468e67bf81','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -77,8 +77,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==26443 and sha(REFERENCE)==STAGE_SHA
+-assert PAYLOAD.stat().st_size==119592 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==27537 and sha(REFERENCE)==STAGE_SHA
++assert PAYLOAD.stat().st_size==133866 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
