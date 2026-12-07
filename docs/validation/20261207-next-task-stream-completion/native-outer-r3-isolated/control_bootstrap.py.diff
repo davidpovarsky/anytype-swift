@@ -1,0 +1,39 @@
+--- executed-r2/control_bootstrap.py
++++ isolated-r3/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROL_SHA="785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
++CONTROL_SHA="92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,9 +106,9 @@
+     assert obj["schema"]=="pinkha.task-stream-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r1-[0-9]{8}-[0-9]{4}",obj["attempt"])
++    assert re.fullmatch("baseline-r2-[0-9]{8}-[0-9]{4}",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+-    assert len(expected)==32 and set(obj["files"])==expected
++    assert len(expected)==35 and set(obj["files"])==expected
+     files={}
+     for name,item in obj["files"].items():
+         rel=Path(name)
+@@ -147,7 +147,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-r2";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():

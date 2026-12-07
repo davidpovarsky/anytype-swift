@@ -1,0 +1,94 @@
+{
+  "all18FunctionsExact": true,
+  "bytes": 22205,
+  "configurationWrites": 0,
+  "existingSSHConfigurationReadStableMetadataExcludesAtimeOnly": true,
+  "nativeInvocations": 0,
+  "originalActualSHA256": "ec14d51b38fab2dbce19ab2d4da627a96b70e4acf414e3a8b990fd8d4a7e9320",
+  "replacements": [
+    {
+      "after": "TRANSPORT_ROOT=BASE/\"task-stream-completion-preclaim/native-outer-r3-isolated\"",
+      "before": "TRANSPORT_ROOT=BASE/\"task-stream-completion-preclaim/native-outer-r2\"",
+      "count": 1
+    },
+    {
+      "after": "SOURCE_ROOT=BASE/\"task-stream-completion-preclaim/native-controller-r4-isolated-baseline\"",
+      "before": "SOURCE_ROOT=BASE/\"task-stream-completion-preclaim/native-controller-r2\"",
+      "count": 1
+    },
+    {
+      "after": "/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a",
+      "before": "/Users/m1/builds/pinkha-next-task-stream-completion-255b921a",
+      "count": 1
+    },
+    {
+      "after": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+      "before": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+      "count": 1
+    },
+    {
+      "after": "25ca574936653167da6caecc53d421ecfcf227e8970e8da3ffecb84705a79d8a",
+      "before": "f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e",
+      "count": 1
+    },
+    {
+      "after": "b46b0cf40308c1ec908bc66677621c03c1ad211dc7197dbb53f7467076231d17",
+      "before": "7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0",
+      "count": 1
+    },
+    {
+      "after": "764573807632e834c78551adc980d1eafebb3e0b8a09f043ebec40e9398d3621",
+      "before": "a473ac6478e2afc022bedf0139b9802ff133ffee5e2c0c43849cd176e874449b",
+      "count": 1
+    },
+    {
+      "after": "05dcebab8b741fdf3c40a2950cb88d5ab2a0ac3130af1bffa1a8df013dc6890b",
+      "before": "641372588935a5d35fd8ef56ea7666c7acf6acc9a520b7a265764aca5aa90fd5",
+      "count": 1
+    },
+    {
+      "after": "78cac52c6d0ef9dea95c54a1da413b13c6ec9c3b75dc8fb40c21053323b41e6a",
+      "before": "466ff5ba4a255c72212d4d8ee9b5ece615f61e21b842adc81921862d57f1e72f",
+      "count": 1
+    },
+    {
+      "after": "\"baseline-r2-[0-9]{8}-[0-9]{4}\"",
+      "before": "\"baseline-r1-[0-9]{8}-[0-9]{4}\"",
+      "count": 1
+    },
+    {
+      "after": "control=CONTROL_ROOT+\"/native-r2\"",
+      "before": "control=CONTROL_ROOT+\"/native-r1\"",
+      "count": 1
+    },
+    {
+      "after": "SOURCE_ROOT/\"root-controller-source-review-r4.json\"",
+      "before": "SOURCE_ROOT/\"root-controller-source-review-r2.json\"",
+      "count": 1
+    },
+    {
+      "after": "\"UNBOUND_ROOT_REVIEW_OF_92D15_ISOLATED_CONTROLLER\"",
+      "before": "\"d48056877614f8def41e3c5f187f0ef233501e6c4bb20414398316ea50a596e1\"",
+      "count": 1
+    },
+    {
+      "after": "assert len(fixed_inputs)==34",
+      "before": "assert len(fixed_inputs)==31",
+      "count": 1
+    },
+    {
+      "after": "assert len(payload_files)==35",
+      "before": "assert len(payload_files)==32",
+      "count": 1
+    },
+    {
+      "after": "    after=path.lstat()\n    assert (st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_nlink,st.st_size,st.st_mtime_ns,st.st_ctime_ns)==(\n        after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_nlink,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n    assert digest(configuration_raw)==item[\"sha256\"], \"Existing authorized SSH configuration changed\"",
+      "before": "    assert path.lstat()==st and digest(configuration_raw)==item[\"sha256\"], \"Existing authorized SSH configuration changed\"",
+      "count": 1
+    }
+  ],
+  "schema": "pinkha.task-stream-isolated-launcher-template-inverse/1",
+  "sourceSHA256": "2cae714e104027eade8dc32421ac6086d692d2e79ed2335b77464e560583cbdc",
+  "status": "SOURCE_ONLY_ONE_ROOT_REVIEW_HASH_UNBOUND",
+  "wholeInverseExact": true
+}

@@ -1,0 +1,40 @@
+--- executed-r2/remote_supervisor.py
++++ isolated-r3/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+ SOURCE = "808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA = "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
++CONTROLLER_SHA = "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -55,7 +55,7 @@
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r1"
++CONTROL = CONTROL_ROOT/"native-r2"
+ CONTROLLER = CONTROL/"run_original_task_stream_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
+@@ -223,13 +223,13 @@
+     assert sha(args.allocation_plan)==args.allocation_plan_sha256
+     if v["exit"]==0:
+         assert v["status"]=="ACTUAL_BASELINE13_PASS_ALL_CUSTODY_CLOSED"
+-        assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance"))
++        assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance","priorFailureStable"))
+         assert v["sourceInputCount"]==15 and v["sourceInputBytes"]==54669 and v["tests_run"]==13
+         assert v["actualCases"]["passed"]==13 and v["actualCases"]["failed"]==0 and v["actualCases"]["complete13"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+         assert r["innerLease"]["state"]=="finished"
+     r["nativeResult"]={k:v.get(k) for k in ("status","exit","sourceStable","dependenciesStable",
+-        "tests_run","nativeExit","nativeAcceptance","custodyComplete","cacheReuseSafe","actualCases","error")}
++        "tests_run","nativeExit","nativeAcceptance","custodyComplete","cacheReuseSafe","actualCases","priorFailureStable","error")}
+     r["originalChildClosureCount"]=sum(x.get("launchStarted") is True for x in v["commands"])
+     return v
+ 

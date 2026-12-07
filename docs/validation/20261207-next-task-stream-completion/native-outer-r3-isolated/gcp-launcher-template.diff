@@ -1,0 +1,84 @@
+--- executed-ec14-gcp_launcher.py
++++ isolated-launcher.template.py
+@@ -3,22 +3,22 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r2"
+-SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r2"
++TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r3-isolated"
++SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r4-isolated-baseline"
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-task-stream-controls-255b921a"
+-WORK="/Users/m1/builds/pinkha-next-task-stream-completion-255b921a"
++WORK="/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a"
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA="785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
+-NATIVE_SPEC_SHA="f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e"
+-SUPERVISOR_SHA="7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0"
+-BOOTSTRAP_SHA="a473ac6478e2afc022bedf0139b9802ff133ffee5e2c0c43849cd176e874449b"
+-CANCEL_SHA="641372588935a5d35fd8ef56ea7666c7acf6acc9a520b7a265764aca5aa90fd5"
+-SNAPSHOT_SHA="466ff5ba4a255c72212d4d8ee9b5ece615f61e21b842adc81921862d57f1e72f"
++CONTROLLER_SHA="92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
++NATIVE_SPEC_SHA="25ca574936653167da6caecc53d421ecfcf227e8970e8da3ffecb84705a79d8a"
++SUPERVISOR_SHA="b46b0cf40308c1ec908bc66677621c03c1ad211dc7197dbb53f7467076231d17"
++BOOTSTRAP_SHA="764573807632e834c78551adc980d1eafebb3e0b8a09f043ebec40e9398d3621"
++CANCEL_SHA="05dcebab8b741fdf3c40a2950cb88d5ab2a0ac3130af1bffa1a8df013dc6890b"
++SNAPSHOT_SHA="78cac52c6d0ef9dea95c54a1da413b13c6ec9c3b75dc8fb40c21053323b41e6a"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()
+@@ -229,8 +229,8 @@
+        "cancelReaderSHA256":CANCEL_SHA,"closureReaderSHA256":SNAPSHOT_SHA,
+        "launcherSHA256":args.expected_launcher_sha256}.items():assert spec[key]==value,key
+ assert spec["rootAuthorizationReference"]
+-assert re.fullmatch("baseline-r1-[0-9]{8}-[0-9]{4}",spec["attempt"])
+-control=CONTROL_ROOT+"/native-r1";assert spec["control"]==control
++assert re.fullmatch("baseline-r2-[0-9]{8}-[0-9]{4}",spec["attempt"])
++control=CONTROL_ROOT+"/native-r2";assert spec["control"]==control
+ assert spec["nativeDiskBytes"]==2*1024**3 and spec["nativeMemoryBytes"]==1536*MIB
+ assert spec["sourceDiskBytes"]==64*MIB and spec["sourceMemoryBytes"]==256*MIB
+ assert spec["outerTotalSeconds"]==1350 and spec["candidateAuthorized"] is False
+@@ -247,8 +247,8 @@
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+ expected_reviews={
+-    "controller":{"path":str(SOURCE_ROOT/"root-controller-source-review-r2.json"),
+-                  "sha256":"d48056877614f8def41e3c5f187f0ef233501e6c4bb20414398316ea50a596e1"},
++    "controller":{"path":str(SOURCE_ROOT/"root-controller-source-review-r4.json"),
++                  "sha256":"UNBOUND_ROOT_REVIEW_OF_92D15_ISOLATED_CONTROLLER"},
+     "package":{"path":str(BASE/"task-stream-research-package-review-r2.json"),
+                "sha256":"bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1"},
+     "original-source":{"path":str(BASE/"task-stream-root-source-review-r1.json"),
+@@ -268,7 +268,10 @@
+     assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and path.resolve()==path
+     assert st.st_uid==item["uid"] and st.st_size==item["bytes"] and st.st_size<=MIB
+     configuration_raw=path.read_bytes()
+-    assert path.lstat()==st and digest(configuration_raw)==item["sha256"], "Existing authorized SSH configuration changed"
++    after=path.lstat()
++    assert (st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_nlink,st.st_size,st.st_mtime_ns,st.st_ctime_ns)==(
++        after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_nlink,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++    assert digest(configuration_raw)==item["sha256"], "Existing authorized SSH configuration changed"
+ bootstrap_code=plain(TRANSPORT_ROOT/"control_bootstrap.py",64*1024).decode()
+ CANCEL_CODE=plain(TRANSPORT_ROOT/"cancel_native.py",64*1024).decode()
+ SNAPSHOT_CODE=plain(TRANSPORT_ROOT/"read_native_closure.py",64*1024).decode()
+@@ -284,13 +287,13 @@
+ for row in native_spec["inputs"]:
+     name=row["path"];assert not Path(name).is_absolute() and ".." not in Path(name).parts
+     fixed_inputs["inputs/"+name]=(SOURCE_ROOT/"inputs"/name,row["sha256"])
+-assert len(fixed_inputs)==31
++assert len(fixed_inputs)==34
+ payload_files={}
+ for name,(path,expected) in fixed_inputs.items():
+     data=plain(path,MIB);assert digest(data)==expected,name
+     payload_files[name]={"bytes":len(data),"sha256":expected,"base64":base64.b64encode(data).decode()}
+ payload_files["root-allocation.json"]={"bytes":len(allocation_raw),"sha256":spec["allocationSHA256"],"base64":base64.b64encode(allocation_raw).decode()}
+-assert len(payload_files)==32 and sum(x["bytes"] for x in payload_files.values())<=MIB
++assert len(payload_files)==35 and sum(x["bytes"] for x in payload_files.values())<=MIB
+ payload={"schema":"pinkha.task-stream-native-control-payload/1","agent_id":AGENT,"conversation_id":CONVERSATION,
+          "run":RUN,"source":SOURCE,"attempt":spec["attempt"],"files":payload_files}
+ payload_raw=(json.dumps(payload,sort_keys=True)+"\n").encode();assert len(payload_raw)<=2*MIB

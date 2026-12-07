@@ -1,0 +1,11 @@
+--- executed-r2/cancel_native.py
++++ isolated-r3/cancel_native.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ root=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-assert CFG["control"]==str(root/"native-r1")
++assert CFG["control"]==str(root/"native-r2")
+ allocation=CFG["allocationRecord"];raw=CFG["allocationRaw"].encode()
+ assert hashlib.sha256(raw).hexdigest()==CFG["allocationSHA256"] and json.loads(raw)==allocation
+ assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"

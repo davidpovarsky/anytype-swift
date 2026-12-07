@@ -1,0 +1,108 @@
+{
+  "attempt": "baseline-r2-20261207-0540",
+  "automaticRetry": false,
+  "candidateNotAuthorized": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+  "changes": [
+    "New distinct work/control/attempt and exact controller/spec bindings.",
+    "Three accepted prior-failure inputs increase payload32 to35 with unchanged byte ceilings.",
+    "Supervisor/observer explicitly require priorFailureStable for zero-exit qualification and retain the field in raw results.",
+    "Existing SSH configuration remains byte/hash bound; stable lstat comparison excludes read-induced atime only. No configuration writes."
+  ],
+  "deadlinesSeconds": {
+    "controllerCleanup": 120,
+    "controllerWork": 900,
+    "native": 420,
+    "outerHard": 1350,
+    "resolve": 180,
+    "supervisorHard": 1115,
+    "supervisorWork": 1025
+  },
+  "hashes": {
+    "bootstrap": "764573807632e834c78551adc980d1eafebb3e0b8a09f043ebec40e9398d3621",
+    "cancel": "05dcebab8b741fdf3c40a2950cb88d5ab2a0ac3130af1bffa1a8df013dc6890b",
+    "controller": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+    "launcherTemplate": "2cae714e104027eade8dc32421ac6086d692d2e79ed2335b77464e560583cbdc",
+    "observer": "78cac52c6d0ef9dea95c54a1da413b13c6ec9c3b75dc8fb40c21053323b41e6a",
+    "spec": "25ca574936653167da6caecc53d421ecfcf227e8970e8da3ffecb84705a79d8a",
+    "supervisor": "b46b0cf40308c1ec908bc66677621c03c1ad211dc7197dbb53f7467076231d17"
+  },
+  "invariants": {
+    "all11OtherSupervisorFunctionsExact": true,
+    "all18LauncherFunctionsExact": true,
+    "all5BootstrapFunctionsExact": true,
+    "all5ObserverFunctionsExact": true,
+    "bootstrapPayload35FilesBelowOriginal1MiBRaw2MiBEnvelope": true,
+    "maskedSpawnAndSoleWait4RetirementUnchanged": true,
+    "noNumericSignalAuthority": true,
+    "sourceController14LifecycleFunctionsExact": true
+  },
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "newPaths": {
+    "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2",
+    "existenceCheckedOnlyAtFutureAdmission": true,
+    "noReuseOfFailedWorkspace": true,
+    "workspace": "/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a"
+  },
+  "priorActualFailure": {
+    "archiveSHA256": "31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1",
+    "custodyFirstExit": 1,
+    "custodySecondExit": 0,
+    "manualNativeForecastReleased": true,
+    "members": 277,
+    "outerExit": 125,
+    "rawPendingStillCounted": true,
+    "rawPendingSupervisorSHA256": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002",
+    "resolveExit": 1,
+    "rootDispositionSHA256": "33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886",
+    "tests": 0
+  },
+  "proposedResources": {
+    "allUnknownAndForeignHolds": true,
+    "nativeDiskBytes": 2147483648,
+    "nativeMemoryBytes": 1610612736,
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 268435456,
+        "label": "root",
+        "memoryBytes": 268435456,
+        "note": "Current Root source/read forecast. Root reported Study intake CCD294; no original owner release."
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "label": "research",
+        "memoryBytes": 268435456,
+        "note": "Actual Research native and custody closed; current source64MiB/256MiB, per explicit owner report."
+      },
+      {
+        "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 1778384896,
+        "label": "pdf",
+        "memoryBytes": 536870912,
+        "note": "Root explicit conservative next PDF custody1536MiB/256MiB plus source160MiB/256MiB. Actual PDF candidate10 native closed; this is a future custody forecast, not a native allocation."
+      }
+    ],
+    "sourceDiskBytes": 67108864,
+    "sourceMemoryBytes": 268435456
+  },
+  "remainingBindings": [
+    "Exact Root review hash of isolated controller",
+    "Final launcher hash after that single binding",
+    "Separate exact Root allocation and final launch spec"
+  ],
+  "schema": "pinkha.task-stream-isolated-baseline-outer-source-plan/1",
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "sourcePublic": "efc291a329c08fd197b2182217f186158f26e3bd",
+  "status": "SOURCE_ONLY_NOT_ALLOCATED",
+  "wholeOriginalPackage": {
+    "dependencyMembers": 1067,
+    "files": 15,
+    "fixtureMethods": 13,
+    "manifestAndRealLockUnchanged": true
+  }
+}

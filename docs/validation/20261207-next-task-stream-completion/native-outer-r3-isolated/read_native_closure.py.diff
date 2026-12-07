@@ -1,0 +1,29 @@
+--- executed-r2/read_native_closure.py
++++ isolated-r3/read_native_closure.py
+@@ -2,8 +2,8 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1")
++assert work==Path("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2")
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-task-stream-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.task-stream-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
+@@ -123,12 +123,13 @@
+             assert inner["exit"]!=0 and inner["nativeDispatched"] is False and inner["cacheReuseSafe"] is False
+         qualified=(inner["exit"]==0 and inner["nativeAcceptance"] is True and inner["tests_run"]==13
+             and inner.get("custodyComplete") is True and inner.get("sourceStable") is True
+-            and inner.get("dependenciesStable") is True and inner["cacheReuseSafe"] is True)
++            and inner.get("dependenciesStable") is True and inner["cacheReuseSafe"] is True
++            and inner.get("priorFailureStable") is True)
+         if inner["exit"]==0:
+             assert qualified
+             assert inner["actualCases"]["passed"]==13 and inner["actualCases"]["failed"]==0 and inner["actualCases"]["complete13"] is True
+             assert inner["completeCustody"]["allMembersReadBack"] is True and inner["completeCustody"]["liveTreesStable"] is True
+         r.update(supervisorExit=outer["exitCode"],allOriginalProcessesClosed=True,nativeQualified=qualified,
+                  nativeResult={k:inner.get(k) for k in ("status","exit","tests_run","nativeExit","nativeAcceptance",
+-                   "sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","actualCases","error")})
++                   "sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","actualCases","priorFailureStable","error")})
+ print(json.dumps(r,sort_keys=True))
