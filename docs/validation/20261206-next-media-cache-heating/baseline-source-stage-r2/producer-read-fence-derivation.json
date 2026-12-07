@@ -1,0 +1,70 @@
+{
+  "byteExactUnchangedFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "reap_owned",
+    "current_child_closure",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "capacity",
+    "interrupted",
+    "phase_signature",
+    "plain_exact",
+    "safe_directory",
+    "node_signature",
+    "allocated_owned_bytes",
+    "observe_budget",
+    "original_ownership",
+    "read_sdk_tree",
+    "original_sdk_snapshot",
+    "verify_original_host_graph",
+    "verify_git_chain",
+    "source_snapshot"
+  ],
+  "changedFunctions": [
+    "git_at",
+    "protected_producer_snapshot"
+  ],
+  "deltaSHA256": "82fc6932721a4c93e36c73da7a1bfd350e336bf19c244edd0b2026700e15bc3f",
+  "execution": {
+    "Mac": 0,
+    "compiler": 0,
+    "device": 0,
+    "generator": 0,
+    "native": 0
+  },
+  "forwardAndInverseByteExact": true,
+  "metadataBindings": "Spec changes only controller hash; allocation template changes only controller and spec hashes; receipt contract changes only controller identity and explanatory short label.",
+  "originalReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-media668-bounded-source-review-r1.json",
+    "sha256": "1276a41f7e8d9b3895eca13a4d9cade0770ff9700ee886ae17575f35c2605d84"
+  },
+  "parentCommit": "8a50b649de75a3c5aabe08a924baff79b02610f9",
+  "parentControllerBytes": 51206,
+  "parentControllerSHA256": "668cd2c3ef486b4c8b0bf65f5184e53d5549563fde90d828cb073acf0a7f06a9",
+  "previousStatus": "668cd and its8a50 publication remain preserved UNEXECUTED",
+  "replacements": [
+    {
+      "new": "def git_at(root, *arguments, timeout=30):\n    argv = [\"/usr/bin/git\",\"-c\",\"core.hooksPath=/dev/null\",\"-c\",\"gc.auto=0\",\n            \"-c\",\"maintenance.auto=false\",\"-c\",\"core.fsmonitor=false\",\n            \"-c\",\"core.autocrlf=false\",\"-C\",str(root),*arguments]\n    if P(root) == PRODUCER_REPOSITORY:\n        argv = [\"/usr/bin/env\",\"GIT_NO_LAZY_FETCH=1\",\"GIT_ALLOW_PROTOCOL=\",\n                argv[0],\"-c\",\"protocol.allow=never\",*argv[1:]]\n    return run(argv,timeout)\n",
+      "old": "def git_at(root, *arguments, timeout=30):\n    return run([\"/usr/bin/git\",\"-c\",\"core.hooksPath=/dev/null\",\"-c\",\"gc.auto=0\",\n                \"-c\",\"maintenance.auto=false\",\"-c\",\"core.fsmonitor=false\",\n                \"-c\",\"core.autocrlf=false\",\"-C\",str(root),*arguments],timeout)\n"
+    },
+    {
+      "new": "        [\"/usr/bin/env\",\"GIT_NO_LAZY_FETCH=1\",\"GIT_ALLOW_PROTOCOL=\",\n         \"/usr/bin/git\",\"-c\",\"protocol.allow=never\",\"-c\",\"core.fsmonitor=false\",\n         \"-C\",str(PRODUCER_REPOSITORY),\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=no\"],30)\n",
+      "old": "        [\"/usr/bin/git\",\"-c\",\"core.fsmonitor=false\",\"-C\",str(PRODUCER_REPOSITORY),\n         \"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=no\"],30)\n"
+    }
+  ],
+  "schema": "pinkha.original-media-source-producer-read-fence/1",
+  "scope": "Only original PRODUCER_REPOSITORY Git commands, including direct tracked status, get per-process GIT_NO_LAZY_FETCH=1, empty GIT_ALLOW_PROTOCOL and command-line protocol.allow=never. No original config/ref/object writes; missing promisor objects must fail without download. Own explicit fetch/checkout arguments remain unchanged.",
+  "sourceControllerBytes": 51489,
+  "sourceControllerSHA256": "c8ed5176a29fab51dae47d06d97b7da811010d37603f8de56d7efdd3679c0c63",
+  "sourceStageSpecSHA256": "040bfb4c7785bac675abbbcd13545415edd59b2f4f4324b3e08f0224a3c097f2",
+  "status": "SOURCE_ONLY_AST_NOT_EXECUTED",
+  "unchanged": "All source/native product and fourteen fixtures,61-input manifest,106-tree SDK contract,ownership/resource/deadline/lifecycle/receipt gates remain unchanged. No object-store mutation is claimed or observed; this is a pre-execution preventive fence."
+}

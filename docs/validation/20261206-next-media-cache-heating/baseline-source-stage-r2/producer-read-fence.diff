@@ -1,0 +1,31 @@
+--- 668cd/freeze_original_media_source.py
++++ producer-fence-r2/freeze_original_media_source.py
+@@ -471,9 +471,13 @@
+     assert observed <= SOURCE_MEMORY, "Observed own kernel high-water sum exceeded its source allocation"
+ 
+ def git_at(root, *arguments, timeout=30):
+-    return run(["/usr/bin/git","-c","core.hooksPath=/dev/null","-c","gc.auto=0",
+-                "-c","maintenance.auto=false","-c","core.fsmonitor=false",
+-                "-c","core.autocrlf=false","-C",str(root),*arguments],timeout)
++    argv = ["/usr/bin/git","-c","core.hooksPath=/dev/null","-c","gc.auto=0",
++            "-c","maintenance.auto=false","-c","core.fsmonitor=false",
++            "-c","core.autocrlf=false","-C",str(root),*arguments]
++    if P(root) == PRODUCER_REPOSITORY:
++        argv = ["/usr/bin/env","GIT_NO_LAZY_FETCH=1","GIT_ALLOW_PROTOCOL=",
++                argv[0],"-c","protocol.allow=never",*argv[1:]]
++    return run(argv,timeout)
+ 
+ def original_ownership(label):
+     row,out,err = command("original-processes-"+label,
+@@ -512,8 +516,9 @@
+               "symbolicHEAD":git_at(PRODUCER_REPOSITORY,"rev-parse","--symbolic-full-name","HEAD"),
+               "refs":git_at(PRODUCER_REPOSITORY,"show-ref","--head")}
+     row,out,err = command("producer-status-"+label,
+-        ["/usr/bin/git","-c","core.fsmonitor=false","-C",str(PRODUCER_REPOSITORY),
+-         "status","--porcelain=v1","-z","--untracked-files=no"],30)
++        ["/usr/bin/env","GIT_NO_LAZY_FETCH=1","GIT_ALLOW_PROTOCOL=",
++         "/usr/bin/git","-c","protocol.allow=never","-c","core.fsmonitor=false",
++         "-C",str(PRODUCER_REPOSITORY),"status","--porcelain=v1","-z","--untracked-files=no"],30)
+     assert row["exit"] == 0 and out.stat().st_size <= 8*MIB
+     values["trackedStatus"] = {"bytes":out.stat().st_size,"sha256":sha(out)}
+     assert values["HEAD"] == sdk_contract["source"], "Protected original f34 producer changed"
