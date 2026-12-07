@@ -1,0 +1,46 @@
+{
+  "allFunctionsByteExact": true,
+  "atUTC": "2026-12-07T00:47:23.868501+00:00",
+  "changes": [
+    {
+      "after": "sys.dont_write_bytecode=True\nos.environ[\"GIT_NO_LAZY_FETCH\"]=\"1\";os.environ[\"GIT_OPTIONAL_LOCKS\"]=\"0\"",
+      "before": "sys.dont_write_bytecode=True",
+      "count": 1
+    },
+    {
+      "after": "replica-retirement-preflight-r2-20261207",
+      "before": "replica-retirement-preflight-r1-20261207",
+      "count": 1
+    },
+    {
+      "after": "pinkha-next-root-replica-preflight-255b921a-r2.json",
+      "before": "pinkha-next-root-replica-preflight-255b921a-r1.json",
+      "count": 1
+    },
+    {
+      "after": "[\"git\",\"--no-optional-locks\",\"-C\",str(repo)",
+      "before": "[\"git\",\"-C\",str(repo)",
+      "count": 4
+    },
+    {
+      "after": " repo=P(\"/Users/m1/builds/pinkha-next-255b921a/color-cohort\")\n gitPointer=repo/\".git\";plain(gitPointer,4096)\n pointer=gitPointer.read_text();assert pointer.startswith(\"gitdir: \") and len(pointer.splitlines())==1\n gitDir=P(pointer[8:].strip());assert gitDir.is_absolute() and gitDir.resolve()==gitDir\n common=P(\"/Users/m1/builds/pinkha-next-255b921a/repository.git\")\n assert gitDir.is_relative_to(common/\"worktrees\") and gitDir.stat().st_uid==501\n gitGuardPaths=[gitPointer,gitDir/\"index\",common/\"config\"]\n for guardPath in gitGuardPaths:plain(guardPath,64*MIB)\n gitBefore={str(guardPath):{\"identity\":identity(guardPath),\"sha256\":sha(guardPath)} for guardPath in gitGuardPaths}\n r[\"gitPrivateFilesBefore\"]=gitBefore\n",
+      "before": " repo=P(\"/Users/m1/builds/pinkha-next-255b921a/color-cohort\")\n",
+      "count": 1
+    },
+    {
+      "after": " assert protected_snapshot()==protectedBefore\n gitAfter={str(guardPath):{\"identity\":identity(guardPath),\"sha256\":sha(guardPath)} for guardPath in gitGuardPaths}\n assert gitAfter==gitBefore,\"Root Git pointer/index/config changed\"\n r[\"gitPrivateFilesAfter\"]=gitAfter\n",
+      "before": " assert protected_snapshot()==protectedBefore\n",
+      "count": 1
+    }
+  ],
+  "deletionAuthorized": false,
+  "exactInverse": true,
+  "executed": false,
+  "nativeProductTests": 0,
+  "parentSHA256": "05b22122fbec1b72758db5b49872e1f5c01a8215fc07f2ec59cdcdfd7f1132b4",
+  "priorR1Executed": false,
+  "reason": "Prevent optional Git index refresh and lazy-fetch; independently preserve exact Root Git pointer/index/common config before and after.",
+  "schema": "pinkha-root-replica-readonly-source-derivation/2",
+  "sourceBytes": 30359,
+  "sourceSHA256": "6865a386bba8e4a6a396eb2de41352433f3ee4a29eee32f3d5868e23befdef3a"
+}
