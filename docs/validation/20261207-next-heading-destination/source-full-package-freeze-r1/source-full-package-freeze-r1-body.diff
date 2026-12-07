@@ -1,0 +1,44 @@
+--- accepted-2819/body.py
++++ heading-destination/body.py
+@@ -1,12 +1,12 @@
+  if r['status']=='ADMITTED':
+   nativeLock=(root/'.research-native.lock').open('a+');fcntl.flock(nativeLock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  lock=(root/'.excerpt-find-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  parent=root/'source-study'
++  lock=(root/'.heading-destination-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++  parent=root/'excerpt-find'
+   r['parentBefore']={'head':command(['git','-C',str(parent),'rev-parse','HEAD']).strip(),'status':command(['git','-C',str(parent),'status','--porcelain'])}
+-  assert r['parentBefore']=={'head':'22302a3bc44717d13f1d65f14658fd886d0a40a8','status':'?? .storage-pin\n'}
++  assert r['parentBefore']=={'head':'307b962d3c1e3dcd0543b8fdbd61b6147735f366','status':'?? .storage-pin\n'}
+   parentPin=parent/'.storage-pin';pinStat=parentPin.lstat();pinRaw=parentPin.read_bytes()
+   assert stat.S_ISREG(pinStat.st_mode) and not parentPin.is_symlink() and stat.S_IMODE(pinStat.st_mode)==0o644
+-  assert len(pinRaw)==426 and hashlib.sha256(pinRaw).hexdigest()=='f5077d635dbe0f53b0039f992f41530f006044587b87dbb80a261b1e5fafb65e'
++  assert len(pinRaw)==433 and hashlib.sha256(pinRaw).hexdigest()=='43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189'
+   r['parentPinBefore']={'bytes':len(pinRaw),'sha256':hashlib.sha256(pinRaw).hexdigest(),'mode':stat.S_IMODE(pinStat.st_mode)}
+   assert command(['git','-C',str(parent),'config','--get','extensions.worktreeConfig']).strip()=='true'
+   oldPointers=[parent/'Modules/PinkhaKit/Package.swift',parent/'Modules/PinkhaKit/Package.resolved',parent/'.swiftpm/configuration/mirrors.json',parent/'Modules/PinkhaKit/.swiftpm/configuration/mirrors.json']
+@@ -41,13 +41,13 @@
+    assert not p.is_symlink() and stat.S_ISREG(p.lstat().st_mode) and len(raw)==value['bytes'] and hashlib.sha256(raw).hexdigest()==value['sha256'],name
+    blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();assert blob==value['gitBlob'],name
+    actual[name]={'size':len(raw),'sha256':value['sha256'],'gitBlob':blob}
+-  pin={'agent_id':r['agent_id'],'conversation_id':r['conversation_id'],'claimTask':CFG['claim'],'source':CFG['source'],'purpose':'ExcerptFind isolated full-package source freeze under '+CFG['allocationSHA']+'; no compiler/native/cache action; Study, Topic and Heading evidence remain protected.'}
++  pin={'agent_id':r['agent_id'],'conversation_id':r['conversation_id'],'claimTask':CFG['claim'],'source':CFG['source'],'purpose':'HeadingDestination isolated full-package source freeze under '+CFG['allocationSHA']+'; no compiler/native/cache action; Excerpt, Study, Topic and Heading evidence remain protected.'}
+   with (work/'.storage-pin').open('x') as f:f.write(json.dumps(pin,sort_keys=True,indent=2)+'\n')
+   package=work/'Modules/PinkhaKit'
+   files=sorted(p for p in package.rglob('*') if (p.is_file() or p.is_symlink()) and '.build' not in p.parts and '.swiftpm' not in p.parts)+[work/n for n in CFG['apps']]
+   manifest={str(p.relative_to(work)):{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files}
+   expected={row['path']:row for row in CFG['trackedInputs']}
+-  assert set(manifest)==set(expected) and len(manifest)==298
++  assert set(manifest)==set(expected) and len(manifest)==301
+   treeRaw=command(['git','-C',str(work),'ls-tree','-r','-z','HEAD','--','Modules/PinkhaKit',*CFG['apps']])
+   bindings={}
+   for item in treeRaw.split('\0'):
+@@ -86,7 +86,7 @@
+   r['parentPinAfter']={'bytes':len(pinRawAfter),'sha256':hashlib.sha256(pinRawAfter).hexdigest(),'mode':stat.S_IMODE(pinStatAfter.st_mode)}
+   assert r['parentPinAfter']==r['parentPinBefore']
+   assert command(['git','-C',str(work),'status','--porcelain'])=='?? .storage-pin\n'
+-  frozen={'schema':'pinkha-excerpt-find-native-source-freeze/1','source':CFG['source'],'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCount':len(manifest),'sourceBytes':sum(x['size'] for x in manifest.values()),'sourceManifest':manifest,'sourceGitBindings':bindings,'scope':actual,'grammarPaths':CFG['apps'],'originalContracts':supplementary,'originalContractsCount':len(supplementary),'priorSourceStudyPointersBefore':pointerBefore,'priorSourceStudyPointersAfter':pointerAfter,'originalDependency':CFG['originalDependency'],'gitOnlyMapSHA256':CFG['gitOnlyMapSHA256'],'sourceOnly':True,'native':0}
++  frozen={'schema':'pinkha-heading-destination-native-source-freeze/1','source':CFG['source'],'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCount':len(manifest),'sourceBytes':sum(x['size'] for x in manifest.values()),'sourceManifest':manifest,'sourceGitBindings':bindings,'scope':actual,'grammarPaths':CFG['apps'],'originalContracts':supplementary,'originalContractsCount':len(supplementary),'priorExcerptFindPointersBefore':pointerBefore,'priorExcerptFindPointersAfter':pointerAfter,'originalDependency':CFG['originalDependency'],'gitOnlyMapSHA256':CFG['gitOnlyMapSHA256'],'sourceOnly':True,'native':0}
+   freezePath=pre/'native-source-freeze-r1.json';assert not freezePath.exists()
+   freezePath.write_text(json.dumps(frozen,sort_keys=True,indent=2)+'\n')
+   r.update(sourcePrepared=True,status='SOURCE_PREPARED',scope=actual,sourceCount=len(manifest),sourceManifest=manifest,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,

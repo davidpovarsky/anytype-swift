@@ -1,0 +1,18 @@
+--- accepted-32519/launcher.py
++++ heading-destination/launcher.py
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r1")
+ SCRIPT=BASE/"source-full-package-freeze-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='2819c69b8d954daadaaa6194503ad6b38d7e75a1744c8f020b922d397abf6fe1'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='bc8682ec8b0655352228249667c014f68daee7358e76e94991b0b1050b197807'
+ RECEIPT=BASE/"source-full-package-freeze-r1-transport.json"
+ OUT=BASE/"source-full-package-freeze-r1-stdout.bin"
+ ERR=BASE/"source-full-package-freeze-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-excerpt-find-source-freeze-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-source-freeze-transport/1","source":"80dcc7332da3e0a46621df15c7461364b70e50e2","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
