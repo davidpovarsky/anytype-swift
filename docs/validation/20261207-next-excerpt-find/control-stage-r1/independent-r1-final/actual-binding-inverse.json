@@ -1,0 +1,76 @@
+{
+  "MacInvocations": 0,
+  "actualStageTransport": {
+    "bytes": 2415,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/final-controller-stage-r1-transport.json",
+    "sha256": "a431eef8e61f39ac0f6f73726e5e7e314266e2e39847bce5204000bf36530169"
+  },
+  "launcher": {
+    "child": {
+      "bytes": 6849,
+      "gitBlob": "e5e56c691426de1c8a97dcf8a781dccfa3cac9ea",
+      "name": "launch-control-independent-read-r1.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/launch-control-independent-read-r1.py",
+      "sha256": "4f98b2b2bfda9b8623235097f20609dcc6d9cfb1b30f5e760b997f866e882fb8"
+    },
+    "functionsExact": [
+      "save",
+      "observe",
+      "stop",
+      "interrupted"
+    ],
+    "parentSHA256": "f59fba208bc5432c9a61e98c84e1ebe4ed7db378cfed52541fe888d0cd0252c5",
+    "replacements": [
+      {
+        "count": 1,
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final",
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-template-r1"
+      },
+      {
+        "count": 1,
+        "new": "c32f840479ae63cc601b2ae9599e41bef21fc16b3883cd8af318ee5598b3a642",
+        "old": "UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256"
+      },
+      {
+        "count": 1,
+        "new": "EXPECTED_STAGE_RECEIPT_BYTES=1167977",
+        "old": "EXPECTED_STAGE_RECEIPT_BYTES=\"UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_BYTES\""
+      },
+      {
+        "count": 1,
+        "new": "4511911ea137692217f431f2d86ea54b5943f2c9db11d644deb94ee7da0722ca",
+        "old": "fa0cafe48260a90f69a29cfa2db3019662061d0fc71eb6b1720b687fd785175d"
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "reader": {
+    "child": {
+      "bytes": 9993,
+      "gitBlob": "5907ee8386e63ce3e9be390eee8f4b835083cb57",
+      "name": "control-independent-read-r1.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/control-independent-read-r1.py",
+      "sha256": "4511911ea137692217f431f2d86ea54b5943f2c9db11d644deb94ee7da0722ca"
+    },
+    "functionsExact": [
+      "h",
+      "bind"
+    ],
+    "parentSHA256": "fa0cafe48260a90f69a29cfa2db3019662061d0fc71eb6b1720b687fd785175d",
+    "replacements": [
+      {
+        "count": 1,
+        "new": "c32f840479ae63cc601b2ae9599e41bef21fc16b3883cd8af318ee5598b3a642",
+        "old": "UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256"
+      },
+      {
+        "count": 1,
+        "new": "EXPECTED_CONTROLLER_PID=16570",
+        "old": "EXPECTED_CONTROLLER_PID=\"UNBOUND_ACTUAL_CONTROL_STAGE_CONTROLLER_PID\""
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "schema": "pinkha-excerpt-find-control-independent-actual-binding-inverse/1",
+  "sourceOnly": true
+}
