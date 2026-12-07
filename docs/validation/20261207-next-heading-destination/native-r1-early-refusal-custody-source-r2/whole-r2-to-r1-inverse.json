@@ -1,0 +1,65 @@
+{
+  "current": {
+    "bytes": 11022,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-source-r2/seal-gcp-refusal-r2.py",
+    "sha256": "659de5851a3b6948115a0366499aff82bad5f06729657d5f085b1bd027565906"
+  },
+  "forward": [
+    [
+      "C=HD/\"native-r1-early-refusal-custody-r1\"",
+      "C=HD/\"native-r1-early-refusal-custody-r2\""
+    ],
+    [
+      "assert not os.path.lexists(C)\n",
+      "assert not os.path.lexists(C)\nPRESERVED_FAILURES=json.loads('{\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/failure-diagnostic-r1.json\": \"beb088a0fec5b9b8f795d7d0e42608cc3344fd120e2c0ca21ead4630221de055\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/heading-destination-native-r1-refusal.tar.gz\": \"0c782f59c16ee78dd3d3210e6b9578cf3dcef9289b630fa25a3c40db7c840815\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/manifest.json\": \"e6f79619dc752b07a77bdf108b693c2deced7782031f57dd6ab3f9cab0f43564\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/seal-gcp-refusal-r1.py\": \"1c32f8c1967473da9508a035d41bb665d1d3af9c169d66e895f3c04410643046\"}')\nfor failurePath,failureSHA in PRESERVED_FAILURES.items():assert hashlib.sha256(pathlib.Path(failurePath).read_bytes()).hexdigest()==failureSHA\n"
+    ],
+    [
+      "for p in extra:\n",
+      "extra.extend(pathlib.Path(p) for p in PRESERVED_FAILURES)\nfor p in extra:\n"
+    ],
+    [
+      "sealer=C/\"seal-gcp-refusal-r1.py\"",
+      "sealer=C/\"seal-gcp-refusal-r2.py\""
+    ],
+    [
+      "info.mode==row[\"mode\"]",
+      "stat.S_IMODE(info.mode)==row[\"mode\"]"
+    ]
+  ],
+  "inverse": [
+    [
+      "stat.S_IMODE(info.mode)==row[\"mode\"]",
+      "info.mode==row[\"mode\"]"
+    ],
+    [
+      "sealer=C/\"seal-gcp-refusal-r2.py\"",
+      "sealer=C/\"seal-gcp-refusal-r1.py\""
+    ],
+    [
+      "extra.extend(pathlib.Path(p) for p in PRESERVED_FAILURES)\nfor p in extra:\n",
+      "for p in extra:\n"
+    ],
+    [
+      "assert not os.path.lexists(C)\nPRESERVED_FAILURES=json.loads('{\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/failure-diagnostic-r1.json\": \"beb088a0fec5b9b8f795d7d0e42608cc3344fd120e2c0ca21ead4630221de055\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/heading-destination-native-r1-refusal.tar.gz\": \"0c782f59c16ee78dd3d3210e6b9578cf3dcef9289b630fa25a3c40db7c840815\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/manifest.json\": \"e6f79619dc752b07a77bdf108b693c2deced7782031f57dd6ab3f9cab0f43564\", \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/seal-gcp-refusal-r1.py\": \"1c32f8c1967473da9508a035d41bb665d1d3af9c169d66e895f3c04410643046\"}')\nfor failurePath,failureSHA in PRESERVED_FAILURES.items():assert hashlib.sha256(pathlib.Path(failurePath).read_bytes()).hexdigest()==failureSHA\n",
+      "assert not os.path.lexists(C)\n"
+    ],
+    [
+      "C=HD/\"native-r1-early-refusal-custody-r2\"",
+      "C=HD/\"native-r1-early-refusal-custody-r1\""
+    ]
+  ],
+  "parent": {
+    "bytes": 9900,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/seal-gcp-refusal-r1.py",
+    "sha256": "1c32f8c1967473da9508a035d41bb665d1d3af9c169d66e895f3c04410643046"
+  },
+  "preservedFailures": {
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/failure-diagnostic-r1.json": "beb088a0fec5b9b8f795d7d0e42608cc3344fd120e2c0ca21ead4630221de055",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/heading-destination-native-r1-refusal.tar.gz": "0c782f59c16ee78dd3d3210e6b9578cf3dcef9289b630fa25a3c40db7c840815",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/manifest.json": "e6f79619dc752b07a77bdf108b693c2deced7782031f57dd6ab3f9cab0f43564",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/seal-gcp-refusal-r1.py": "1c32f8c1967473da9508a035d41bb665d1d3af9c169d66e895f3c04410643046"
+  },
+  "sameFunctionDefinitions": 2,
+  "schema": "heading-native-refusal-gcp-sealer-r2-whole-inverse/1",
+  "wholeForwardAndInverseExact": true
+}

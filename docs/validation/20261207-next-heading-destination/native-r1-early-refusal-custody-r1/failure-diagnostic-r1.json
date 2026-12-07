@@ -1,0 +1,52 @@
+{
+  "completedMetadataDiagnosis": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd4966ded3ec446db5631c9aba4aa529/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.16,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"firstInput\": {\"input\": \"canonical-legacy-failure-primary-20261206-1641.json\", \"isfile\": true, \"type\": \"0\", \"size\": 29808, \"mode\": 33188, \"expectedMode\": 420, \"modeMasked\": 420, \"uid\": 0, \"gid\": 1003, \"linkname\": \"\", \"semanticRegularMetadataExact\": true}, \"inputs\": 63, \"allSemanticallyExact\": true, \"nonExact\": [], \"retainedFiles\": [{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/heading-destination-native-r1-refusal.tar.gz\", \"bytes\": 62, \"sha256\": \"0c782f59c16ee78dd3d3210e6b9578cf3dcef9289b630fa25a3c40db7c840815\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/manifest.json\", \"bytes\": 53812, \"sha256\": \"e6f79619dc752b07a77bdf108b693c2deced7782031f57dd6ab3f9cab0f43564\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-early-refusal-custody-r1/seal-gcp-refusal-r1.py\", \"bytes\": 9900, \"sha256\": \"1c32f8c1967473da9508a035d41bb665d1d3af9c169d66e895f3c04410643046\"}], \"partialArchive\": {\"parseError\": \"ReadError\", \"message\": \"empty file\", \"accepted\": false}, \"noOriginalInputWrite\": true}",
+    "returncode": 0,
+    "sudo": true
+  },
+  "conclusion": "TarInfo.gettarinfo mode includes S_IFREG before serialization; stat.S_IMODE yields original exact420. All63 regular member metadata match, no hardlinks. R1 partial gzip is empty/unaccepted. No original file, Mac, native or observer action repeated.",
+  "initialDiagnosticReadFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a551a510d36a43acba5418b07cfb0fbe/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.43,
+    "hub_request_id": "hreq_b57a6636bac24622",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a551a510d36a43acba5418b07cfb0fbe/script.py\", line 10, in <module>\n    with tarfile.open(C/\"heading-destination-native-r1-refusal.tar.gz\",\"r:gz\") as tf:names=tf.getnames()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 1904, in open\n    return func(name, filemode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 1959, in gzopen\n    t = cls.taropen(name, mode, fileobj, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 1936, in taropen\n    return cls(name, mode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 1794, in __init__\n    self.firstmember = self.next()\n                       ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 2793, in next\n    raise ReadError(\"empty file\") from None\ntarfile.ReadError: empty file",
+    "returncode": 1,
+    "sudo": true
+  },
+  "proposedCorrection": "Only compare stat.S_IMODE(info.mode) before addfile; preserve exact post-archive mode check and all original source/failure bytes.",
+  "schema": "heading-native-refusal-gcp-sealer-r1-preserved-diagnostic/1",
+  "sealerFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0830a5218c154385b387cb9148a8c366/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.32,
+    "hub_request_id": "hreq_ebc5ad80ed6d4017",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0830a5218c154385b387cb9148a8c366/script.py\", line 79, in <module>\n    info=tf.gettarinfo(str(p),arcname=row[\"archivePath\"]);assert info.isfile() and info.size==row[\"bytes\"] and info.mode==row[\"mode\"] and info.uid==row[\"uid\"] and info.gid==row[\"gid\"]\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  }
+}
