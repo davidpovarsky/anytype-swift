@@ -1,0 +1,22 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r1/run-heading-destination10-mac1.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/run-heading-destination10-mac1-r2.template.py
+@@ -1,6 +1,6 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-SOURCE_STAGE_BINDINGS={"freeze":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r1.json","bytes":"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES","sha256":"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256"},"receipt":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r1.json","bytes":"UNBOUND_ACTUAL_SOURCE_RECEIPT_BYTES","sha256":"UNBOUND_ACTUAL_SOURCE_RECEIPT_SHA256"},"closure":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r1-independent-closure.json","bytes":"UNBOUND_ACTUAL_SOURCE_CLOSURE_BYTES","sha256":"UNBOUND_ACTUAL_SOURCE_CLOSURE_SHA256"},"children":"UNBOUND_ACTUAL_SOURCE_CHILD_COUNT","observations":"UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT","closureChildrenField":"UNBOUND_ACTUAL_SOURCE_CLOSURE_CHILDREN_FIELD"}
++SOURCE_STAGE_BINDINGS={"freeze":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json","bytes":"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES","sha256":"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256"},"receipt":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json","bytes":"UNBOUND_ACTUAL_SOURCE_RECEIPT_BYTES","sha256":"UNBOUND_ACTUAL_SOURCE_RECEIPT_SHA256"},"closure":{"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json","bytes":"UNBOUND_ACTUAL_SOURCE_CLOSURE_BYTES","sha256":"UNBOUND_ACTUAL_SOURCE_CLOSURE_SHA256"},"children":"UNBOUND_ACTUAL_SOURCE_CHILD_COUNT","observations":"UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT","closureChildrenField":"UNBOUND_ACTUAL_SOURCE_CLOSURE_CHILDREN_FIELD"}
+ assert "UNBOUND" not in json.dumps(SOURCE_STAGE_BINDINGS,sort_keys=True), "Source-only template: actual full package source phase and independent closure required."
+ HEADING_ROOT_PROOF={"bytes":1325339,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json","sha256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a"}
+ assert all("UNBOUND" not in HEADING_ROOT_PROOF[k] for k in ("path","sha256")) and HEADING_ROOT_PROOF["bytes"]>0, "Source-only template: actual independent Heading Root proof and separate native grant required."
+@@ -17,9 +17,9 @@
+ assert downloads.exists(), "original owned downloads cache is required"
+ lease=(root.parent/".research-native.lock").open("a+")
+ fcntl.flock(lease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-source="80dcc7332da3e0a46621df15c7461364b70e50e2"
++source="d4712b7042d0928f902e1b06a5cf114c685291bd"
+ expectedKit="fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+-apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift","AnyTypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift","Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"]]
++apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift","AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift","Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"]]
+ def save_progress(stage, data=None):
+  entry={"stage":stage,"time":datetime.datetime.now(datetime.timezone.utc).isoformat(),"data":data}
+  with (evidence/"progress.jsonl").open("a") as f:f.write(json.dumps(entry,sort_keys=True)+"\n")

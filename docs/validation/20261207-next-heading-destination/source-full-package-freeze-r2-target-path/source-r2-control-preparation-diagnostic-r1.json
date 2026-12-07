@@ -1,0 +1,12 @@
+{
+  "MacInvocation": false,
+  "atUTC": "2026-12-07T13:57:09.049985+00:00",
+  "native": false,
+  "operation": "Create source-only successor with exact whole inverses",
+  "outcome": "INVERSE_PREPARATION_ASSERTION_BEFORE_OUTPUT_DIRECTORY_CREATION",
+  "productMutation": false,
+  "reason": "Generic successor basename also occurs in its new directory, so a reverse count expected4 but observed5. Narrow each replacement to its exact quoted filename.",
+  "returncode": 1,
+  "schema": "pinkha-heading-source-r2-preparation-diagnostic/1",
+  "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f22f3151f32e48368eff75c36397f6f9/script.py\", line 51, in <module>\n    ln=derive(lb,lops);assert defs(lb.decode())==defs(ln.decode()) and len(defs(ln.decode()))==4\n       ^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f22f3151f32e48368eff75c36397f6f9/script.py\", line 23, in derive\n    assert inv.count(op['after'])==op['count'],(op['after'],inv.count(op['after']))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('source-full-package-freeze-r2', 5)"
+}
