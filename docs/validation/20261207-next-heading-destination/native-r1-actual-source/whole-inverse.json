@@ -1,0 +1,355 @@
+{
+  "all23ControllerDefinitionsByteExact": true,
+  "controllerOperations": [
+    {
+      "count": 1,
+      "new": "\"bytes\":190731",
+      "old": "\"bytes\":\"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES\""
+    },
+    {
+      "count": 1,
+      "new": "\"sha256\":\"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb\"",
+      "old": "\"sha256\":\"UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256\""
+    },
+    {
+      "count": 1,
+      "new": "\"bytes\":1736604",
+      "old": "\"bytes\":\"UNBOUND_ACTUAL_SOURCE_RECEIPT_BYTES\""
+    },
+    {
+      "count": 1,
+      "new": "\"sha256\":\"cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a\"",
+      "old": "\"sha256\":\"UNBOUND_ACTUAL_SOURCE_RECEIPT_SHA256\""
+    },
+    {
+      "count": 1,
+      "new": "\"bytes\":16876",
+      "old": "\"bytes\":\"UNBOUND_ACTUAL_SOURCE_CLOSURE_BYTES\""
+    },
+    {
+      "count": 1,
+      "new": "\"sha256\":\"6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173\"",
+      "old": "\"sha256\":\"UNBOUND_ACTUAL_SOURCE_CLOSURE_SHA256\""
+    },
+    {
+      "count": 1,
+      "new": "\"children\":30",
+      "old": "\"children\":\"UNBOUND_ACTUAL_SOURCE_CHILD_COUNT\""
+    },
+    {
+      "count": 1,
+      "new": "\"observations\":31",
+      "old": "\"observations\":\"UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT\""
+    },
+    {
+      "count": 1,
+      "new": "\"closureChildrenField\":\"historicalAll30ChildrenClosed\"",
+      "old": "\"closureChildrenField\":\"UNBOUND_ACTUAL_SOURCE_CLOSURE_CHILDREN_FIELD\""
+    }
+  ],
+  "controllerParent": {
+    "bytes": 102577,
+    "gitBlob": "054e87caa06f9ff026069cfa02a3b4c9bc644c93",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/run-heading-destination10-mac1-r2.template.py",
+    "sha256": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146"
+  },
+  "controllerReplacementScope": "Only the complete SOURCE_STAGE_BINDINGS assignment, before its immediately following UNBOUND guard. Apply nine old-to-new substitutions in order, inverse reverse order within that header; unchanged integers elsewhere are excluded.",
+  "schema": "heading301-native-actual-source-whole-inverse/1",
+  "specOperations": [
+    {
+      "new": 3,
+      "old": 2,
+      "oldExists": true,
+      "path": [
+        "controlRevision"
+      ]
+    },
+    {
+      "new": 102465,
+      "old": 102577,
+      "oldExists": true,
+      "path": [
+        "runner",
+        "bytes"
+      ]
+    },
+    {
+      "new": "18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52",
+      "old": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146",
+      "oldExists": true,
+      "path": [
+        "runner",
+        "sha256"
+      ]
+    },
+    {
+      "new": 190731,
+      "old": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES",
+      "oldExists": true,
+      "path": [
+        "frozenSource",
+        "bytes"
+      ]
+    },
+    {
+      "new": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb",
+      "old": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256",
+      "oldExists": true,
+      "path": [
+        "frozenSource",
+        "sha256"
+      ]
+    },
+    {
+      "new": true,
+      "old": "UNBOUND_ACTUAL_SOURCE_CLOSURE",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "allOwnedChildrenClosed"
+      ]
+    },
+    {
+      "new": 30,
+      "old": "UNBOUND_ACTUAL_SOURCE_CHILD_COUNT",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "children"
+      ]
+    },
+    {
+      "new": "historicalAll30ChildrenClosed",
+      "old": "UNBOUND_ACTUAL_SOURCE_CLOSURE_CHILDREN_FIELD",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "closureChildrenField"
+      ]
+    },
+    {
+      "new": 31,
+      "old": "UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "currentObservations"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 16876,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json",
+        "sha256": "6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173"
+      },
+      "old": {
+        "bytes": "UNBOUND_ACTUAL_SOURCE_CLOSURE_BYTES",
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json",
+        "sha256": "UNBOUND_ACTUAL_SOURCE_CLOSURE_SHA256"
+      },
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "independentClosure"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 190731,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json",
+        "sha256": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb"
+      },
+      "old": {
+        "bytes": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES",
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json",
+        "sha256": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256"
+      },
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "physicalSourceFreeze"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 1736604,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json",
+        "sha256": "cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a"
+      },
+      "old": {
+        "bytes": "UNBOUND_ACTUAL_SOURCE_RECEIPT_BYTES",
+        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json",
+        "sha256": "UNBOUND_ACTUAL_SOURCE_RECEIPT_SHA256"
+      },
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "receipt"
+      ]
+    },
+    {
+      "new": true,
+      "old": "UNBOUND_ACTUAL_SOURCE_PREPARED_OUTCOME",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "sourcePrepared"
+      ]
+    },
+    {
+      "new": "ACTUAL_SOURCE_STAGE_AND_INDEPENDENT_CLOSURE_VERIFIED",
+      "old": "NOT_RUN_SOURCE_ONLY_PROPOSAL",
+      "oldExists": true,
+      "path": [
+        "qualifiedSourceStage",
+        "status"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 3504,
+        "gitBlob": "4e3a2b2516b3727c095b906a398476917099f748",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-target-path/independent-r1/root-actual-source-and-closure-review-r1.json",
+        "sha256": "68eb3620734b43e8dadc561edf622de8a6ac469c364d3c72647ec0af1eebab3c"
+      },
+      "old": null,
+      "oldExists": false,
+      "path": [
+        "qualifiedSourceStage",
+        "rootAcceptance"
+      ]
+    },
+    {
+      "new": "83eac610282470663ef9ae493070ee4576f07d49",
+      "old": "UNBOUND_AFTER_PDF_CUSTODY_AND_QUALIFIED_EXCERPT_INTAKE",
+      "oldExists": true,
+      "path": [
+        "qualifiedRoot"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 101494,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-independent-closure-r1/independent-closure.original.json",
+        "sha256": "a6b888dd1bb80038e479c281d31f81ec8c40d3cbf406d3de25bdfa14dfb93358"
+      },
+      "old": {
+        "bytes": "UNBOUND_ACTUAL_QUALIFIED_EXCERPT_INTAKE_CLOSURE_BYTES",
+        "path": "UNBOUND_ACTUAL_QUALIFIED_EXCERPT_INTAKE_CLOSURE_PATH",
+        "sha256": "UNBOUND_ACTUAL_QUALIFIED_EXCERPT_INTAKE_CLOSURE_SHA256"
+      },
+      "oldExists": true,
+      "path": [
+        "qualifiedRootIntakeClosure"
+      ]
+    },
+    {
+      "new": "83eac610282470663ef9ae493070ee4576f07d49",
+      "old": "UNBOUND_AFTER_PDF_CUSTODY_AND_QUALIFIED_EXCERPT_INTAKE",
+      "oldExists": true,
+      "path": [
+        "currentQualifiedRootObserved",
+        "atExecution"
+      ]
+    },
+    {
+      "new": "Qualified Root83e was independently accepted by f84631 after the actual Excerpt intake; source301 and independent closure are accepted by68eb362. This is the coordination witness for a separately granted future native phase, not a new live Git probe. Historical CDD source base and d164 custody snapshot remain unchanged; original fresh native gates remain mandatory.",
+      "old": "Historical source base CDD remains exact. Root-at-execution must be bound to the actual later qualified intake and separately allocated; no fresh Git probe or current Root mutation is performed by this template. Historical d164 proof snapshot remains unchanged.",
+      "oldExists": true,
+      "path": [
+        "currentQualifiedRootObserved",
+        "observationBoundary"
+      ]
+    },
+    {
+      "new": {
+        "bytes": 2787,
+        "gitBlob": "b0cc908ba32896320c5013ca24f28f76886bdecd",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-independent-closure-r1/root-actual-intake-full-read-and-closure-review-r1.json",
+        "sha256": "f84631a8dca6253827ad72f3efc2a7ea16db3ec9c6f05d3cdae222ecfa87eb3e"
+      },
+      "old": null,
+      "oldExists": false,
+      "path": [
+        "currentQualifiedRootObserved",
+        "acceptedIntakeReview"
+      ]
+    },
+    {
+      "new": "ACTUAL_SOURCE_AND_ROOT_WITNESSES_BOUND_NATIVE_AWAIT_ROOT_GRANT",
+      "old": "UNBOUND_SOURCE_ONLY_TEMPLATE_NOT_ALLOCATED_NOT_RUN",
+      "oldExists": true,
+      "path": [
+        "reviewStateAtFreeze"
+      ]
+    },
+    {
+      "new": "Actual Excerpt qualified intake83e and its independent closure are accepted byf84631; no native execution authority is inferred.",
+      "old": "Actual qualified Excerpt normal intake after PDF custody must close before Root-at-execution bindings and a separate Research Mac window.",
+      "oldExists": true,
+      "path": [
+        "pendingConditions",
+        0
+      ]
+    },
+    {
+      "new": "Actual source301/13/four-pointer phasecf92/freeze3b017 and independent31-identity closure6683 are accepted by Root68eb362; native and grammar remain NOT_RUN.",
+      "old": "ONE separately allocated full-package source301/13/four-pointer freeze and its actual independent closure; all physical source binding placeholders remain UNBOUND before that.",
+      "oldExists": true,
+      "path": [
+        "pendingConditions",
+        1
+      ]
+    },
+    {
+      "new": "This immutable successor binds the actual original source/closure and accepted Root witness. Whole-source/public review, create-only controls with closure, then a distinct exact native grant remain required.",
+      "old": "Bind the exact actual source receipt/hash/child observations and future Root witness in a distinct immutable successor; complete independent source review/public readback then a separate native allocation.",
+      "oldExists": true,
+      "path": [
+        "pendingConditions",
+        2
+      ]
+    },
+    {
+      "new": {
+        "execution": "UNEXECUTED_TEMPLATE_PRESERVED",
+        "rootReview": {
+          "bytes": 4585,
+          "gitBlob": "02bef275afa4e19c45482f9a3e73a2763c8e5e38",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/root-target-corrected-control-source-review-r1.json",
+          "sha256": "16bf03c848f467d870a611e334ca6baf52ada02bfc68a73fb37ebcc582df0914"
+        },
+        "runner": {
+          "bytes": 102577,
+          "gitBlob": "054e87caa06f9ff026069cfa02a3b4c9bc644c93",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/run-heading-destination10-mac1-r2.template.py",
+          "sha256": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146"
+        },
+        "spec": {
+          "bytes": 67810,
+          "gitBlob": "23fcf08a701a9e47e8bfbd9e87fc405571988ed6",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/native-spec-r2.template.json",
+          "sha256": "512f65b0be497b2a1c4ae3272db4b39c94f7b3d33c53ff80fa34bc6c07b8d1ae"
+        }
+      },
+      "old": null,
+      "oldExists": false,
+      "path": [
+        "priorTargetCorrectedNativeTemplate"
+      ]
+    }
+  ],
+  "specParent": {
+    "bytes": 67810,
+    "gitBlob": "23fcf08a701a9e47e8bfbd9e87fc405571988ed6",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/native-spec-r2.template.json",
+    "sha256": "512f65b0be497b2a1c4ae3272db4b39c94f7b3d33c53ff80fa34bc6c07b8d1ae"
+  },
+  "specSerialization": {
+    "ensure_ascii": false,
+    "indent": 2,
+    "sort_keys": false
+  },
+  "wholeControllerForwardInverseExact": true,
+  "wholeSpecForwardInverseExact": true
+}

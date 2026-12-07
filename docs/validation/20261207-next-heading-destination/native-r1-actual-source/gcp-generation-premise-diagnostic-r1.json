@@ -1,0 +1,21 @@
+{
+  "correction": "Inverse matches the exact JSON key:value pair within SOURCE_STAGE_BINDINGS rather than the bare numeric token, which also occurs in SHA strings. Candidate runtime source remains exactly nine literal bindings; no control gate changed.",
+  "failure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_03f810f38a854228a198d4c0b6e02342/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.31,
+    "hub_request_id": "hreq_abbeb30c2a794384",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_03f810f38a854228a198d4c0b6e02342/script.py\", line 36, in <module>\n    assert first.count(op[\"new\"])==op[\"count\"],op\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'old': '\"UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT\"', 'new': '31', 'count': 1}",
+    "returncode": 1,
+    "sudo": true
+  },
+  "schema": "heading301-native-binding-generator-premise-diagnostic/1",
+  "scope": "GCP source construction only; no candidate directory or files had been created at the failing line; no Mac/native/cache action."
+}
