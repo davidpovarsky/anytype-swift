@@ -1,0 +1,164 @@
+--- actual617bbe
++++ filename-core12-copy
+@@ -4,14 +4,14 @@
+ P=pathlib.Path
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline')
++REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/document-filename-core12')
+ BASE=REPO.parent
+-BRANCH='codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207'
+-OLD='546644d4984b371a4fe528d1060e59468e67bf81'
+-NEW='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'
++BRANCH='codex/chatgpt-wave15-next-export-document-filename-core12-source-20261207'
++OLD='0852e47bc5894c28f8281c649c5c26557c207762'
++NEW='83eac610282470663ef9ae493070ee4576f07d49'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+-OUT=BASE/'coordination/hebrew-punctuation-launch-copy-r1.json'
++OUT=BASE/'coordination/document-filename-core12-launch-copy-r1.json'
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not OUT.exists() and not OUT.is_symlink()
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=256*1024**2
+@@ -193,9 +193,9 @@
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ MIB=1024**2
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-hebrew-punctuation-launch-copy-r1.json')
+-STAGE=BASE/'coordination/hebrew-punctuation-launch-copy-r1.py'
+-EXPECTED={'hebrew-punctuation-baseline-controller-r1.py': ('ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da', 44844), 'hebrew-punctuation-baseline-r1-spec.json': ('b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517', 61421), 'run-hebrew-punctuation-baseline-r1.py': ('4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426', 8458), 'hebrew-punctuation-baseline-r1-remote.py': ('b7da52fa2f11716691c4ffd21f8875e12e825bc585d3e86b2ccf573d27739664', 12678)}
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-document-filename-core12-launch-copy-r1.json')
++STAGE=BASE/'coordination/document-filename-core12-launch-copy-r1.py'
++EXPECTED={'document-filename-core12-controller-r1.py': ('e412e3fb156246cb4ce6aa555476d7b8432fd5ce9003ee4298a766d3ba28b4fc', 50939), 'document-filename-core12-r1-spec.json': ('006fc8a81e93e8673701a17720173683c6c6bda73f5be437c81c1de0ce64b380', 76089), 'run-document-filename-core12-r1.py': ('912ddd1fa37b41730cf3b4f92bc588b91bf16a5de6f13f50e7727cb4a37ca4ce', 8432), 'document-filename-core12-r1-remote.py': ('cc0f7a643e1cd2e14bfd753838804a89810569dcbe4d0950cad364c3bfdbd205', 12656)}
+ HELPER={'canonical-phase-accounting-r2.py':('77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6',6408),
+  'canonical-phase-proof-inputs/root-cold-r4-receipt.json':('5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415',11508),
+  'canonical-phase-proof-inputs/legacy-primary.json':('e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448',29808),
+@@ -205,9 +205,9 @@
+ assert set(payload['files'])==set(EXPECTED)
+ sourceCode=globals()['EXECUTED_STAGE_SOURCE'];sourceCodeSHA=globals()['EXECUTED_STAGE_SHA256']
+ assert isinstance(sourceCode,bytes) and len(sourceCode)<64*1024 and h(sourceCode)==sourceCodeSHA
+-result={'schema':'pinkha-hebrew-punctuation-cooperative-launch-copy/1','started':now(),'nativeExecuted':False,'cacheMutation':False,'gitMutation':False,'refMutation':False,
++result={'schema':'pinkha-document-filename-core12-cooperative-launch-copy/1','started':now(),'nativeExecuted':False,'cacheMutation':False,'gitMutation':False,'refMutation':False,
+  'expectedRoot':NEW,'nativeSource':OLD,'sourceBudgetBytes':160*MIB,'memoryBudgetBytes':256*MIB,'controllerSourceSHA256':sourceCodeSHA,
+- 'sourceControllerPID':os.getpid(),'sourceControllerPGID':os.getpgrp(),'publicLeaf':'4d9aed83a542b1348a6dcc49b4dc5738f78c3094','publicReadback':payload['publicReadback'],'mutationStarted':False}
++ 'sourceControllerPID':os.getpid(),'sourceControllerPGID':os.getpgrp(),'publicLeaf':'fe007ec56740451f3e10631a7ea388ec79c74cb6','publicReadback':payload['publicReadback'],'mutationStarted':False}
+ leaseCreated=False;closed=False
+ def regular_bytes(path,expectedHash=None,expectedBytes=None):
+     p=P(path);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501 and p.resolve()==p
+@@ -237,12 +237,13 @@
+         assert typ==b'blob' and mode in [b'100644',b'100755']
+         data=regular_bytes(REPO/n);assert blob(data)==oid.decode(),n
+         source[n]={'bytes':len(data),'sha256':h(data),'gitBlob':oid.decode()}
+-    assert len(source)==297
++    assert len(source)==300
+     expected={FIXTURE:'68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift':'b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift':'ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68',
+       'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c',
+-      'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift':'d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21'}
++      'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift':'25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef',
++      'Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift':'9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8'}
+     for n,d in expected.items():assert source[n]['sha256']==d
+     # Source-copy checks immutable input bytes only. It never opens native
+     # cache output; actual live+sealed38 members stay mandatory in native preflight.
+@@ -253,6 +254,49 @@
+         data=regular_bytes(entry['path'],entry['sha256'],entry['bytes'])
+         freezeInputs[entry['path']]={'bytes':len(data),'sha256':h(data)}
+     assert len(freezeInputs)==6
++    frozenSource=json.loads(regular_bytes(spec['sourceFreeze']['receipt'],spec['frozenSourceReceiptSHA256']))
++    assert frozenSource['status']=='SOURCE_FROZEN_PUBLISHED_COMMIT' and frozenSource['newSource']==OLD and frozenSource['sourceCount']==300
++    assert frozenSource['expectedRoot']==NEW and frozenSource['sourceManifest']==source
++    assert frozenSource['parents']==['c4e644ee051470ceaecaa54d88cac51769b54ab5']
++    assert frozenSource['rootBefore']==frozenSource['rootAfter'] and frozenSource['punctuationBefore']==frozenSource['punctuationAfter']
++    assert frozenSource['publicRefMutation'] is False and frozenSource['oldNativeCacheNotAccessed'] is True
++    assert len(spec['sourceProductFiles'])==4
++    ownProductFiles={}
++    for name,row in spec['sourceProductFiles'].items():
++        safe_rel(name);data=regular_bytes(REPO/name,row['sha256'],row['bytes'])
++        assert blob(data)==row['gitBlob']==git('rev-parse',OLD+':'+name).decode().strip()
++        ownProductFiles[name]={'bytes':len(data),'sha256':h(data),'gitBlob':row['gitBlob']}
++    punctuationRepo=BASE/'hebrew-punctuation-baseline';punctuationPhase=BASE/'hebrew-punctuation-baseline-r1'
++    punctuationHead='546644d4984b371a4fe528d1060e59468e67bf81';expectedPunctuation=frozenSource['punctuationBefore']
++    assert git('rev-parse','HEAD',where=punctuationRepo).decode().strip()==punctuationHead
++    punctuationStatus=git('status','--porcelain=v1','-z','--untracked-files=all',where=punctuationRepo);assert punctuationStatus==b''
++    punctuation={}
++    for row in git('ls-tree','-rz',punctuationHead,'--','Modules/PinkhaKit',where=punctuationRepo).split(b'\0'):
++        if not row:continue
++        metadata,name=row.split(b'\t',1);mode,typ,oid=metadata.split();n=name.decode();safe_rel(n)
++        assert typ==b'blob' and mode in [b'100644',b'100755'] and n not in punctuation
++        data=regular_bytes(punctuationRepo/n);assert blob(data)==oid.decode()
++        punctuation[n]={'bytes':len(data),'sha256':h(data),'gitBlob':oid.decode()}
++    assert len(punctuation)==297 and punctuation==expectedPunctuation['package']
++    assert set(punctuation)==set(x.decode() for x in git('ls-files','-z','--','Modules/PinkhaKit',where=punctuationRepo).split(b'\0') if x)
++    punctuationInputs=regular_bytes(punctuationPhase/'inputs-after.json','1efebb138a4491baf147d6c49bce7b74d95b3c4cf5d01859e70f0002d5c2e0b4')
++    assert json.loads(punctuationInputs)=={n:{k:v[k] for k in ('bytes','sha256')} for n,v in punctuation.items()}
++    punctuationResultBytes=regular_bytes(punctuationPhase/'result-controller.json','f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000')
++    punctuationResult=json.loads(punctuationResultBytes)
++    assert punctuationResult['source']==punctuationHead and punctuationResult['inputCount']==297 and punctuationResult['dependencyCount']==417
++    assert punctuationResult['nativeAcceptance'] is False and punctuationResult['nativeCaseSummaries']==[['2','20','0'],['2','20','0'],['2','20','0']]
++    assert punctuationResult['ownedClosureVerified'] and punctuationResult['inputsStable'] and punctuationResult['dependencyStable']
++    assert len(punctuationResult['artifactFiles'])==82 and punctuationResult['binary']['members']==38
++    punctuationManifest=regular_bytes(punctuationPhase/'binary-manifest.json','33ffdaa18d009b2d57c8e3e8460a7176c579e7fb09376c90e2fd9a3c544eb722')
++    assert len(json.loads(punctuationManifest))==38 and expectedPunctuation['nativeCacheMembersRead'] is False
++    punctuationName='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'
++    assert punctuation[punctuationName]['sha256']=='d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21' and punctuationName not in source
++    for name,digest in frozenSource['exactProtectedHashes'].items():assert source[name]['sha256']==punctuation[name]['sha256']==digest
++    punctuationRefs=git('for-each-ref','--format=%(refname) %(objectname)',where=punctuationRepo).decode()
++    punctuationIndex=P(git('rev-parse','--path-format=absolute','--git-path','index',where=punctuationRepo).decode().strip())
++    punctuationConfig=P(git('rev-parse','--path-format=absolute','--git-common-dir',where=punctuationRepo).decode().strip())/'config'
++    assert punctuationRefs==expectedPunctuation['refs'] and fs(punctuationIndex)==expectedPunctuation['indexSHA256'] and fs(punctuationConfig)==expectedPunctuation['configSHA256']
++    punctuationSnapshot={'source':punctuationHead,'sourceCount':297,'package':punctuation,'refs':punctuationRefs,'indexSHA256':fs(punctuationIndex),'configSHA256':fs(punctuationConfig),'nativeResultSHA256':h(punctuationResultBytes),'nativeManifestSHA256':h(punctuationManifest),'current38Scope':'MANIFEST_ONLY_NO_CACHE_MEMBER_READ','actualRedMethods':2,'actualAssertions':20,'artifactFilesRead':False}
+     tree={}
+     for row in git('ls-tree','-rz',OLD,'--',DOCS,'docs/validation/20261206-next-pdf-long-styled-footnote/').split(b'\0'):
+         if not row:continue
+@@ -277,7 +321,7 @@
+     current=BASE/'candidate-numbered-root-r1/binary-manifest.json'
+     assert fs(current)=='45b39395d0238442a9801a8de319f0a2af133e62a1ceb1046c89835589a3cbf9'
+     return {'rootHead':rootHead,'rootStatusBase64':base64.b64encode(rootStatus).decode(),'rootRefsBase64':base64.b64encode(ref).decode(),'rootPins':pins,
+-            'ownHead':ownHead,'ownStatusBase64':base64.b64encode(ownStatus).decode(),'source':source,'sourceCount':len(source),'prior38ManifestSHA256':fs(prior),'retainedRed38ManifestSHA256':fs(redManifest),'originalReferences':refs,'referenceCount':len(refs),'sourceFreezeSHA256':fs(freeze['path']),'sourceFreezeInputs':freezeInputs,'currentCandidate38ManifestSHA256':fs(current)}
++            'ownHead':ownHead,'ownStatusBase64':base64.b64encode(ownStatus).decode(),'source':source,'sourceCount':len(source),'prior38ManifestSHA256':fs(prior),'retainedRed38ManifestSHA256':fs(redManifest),'originalReferences':refs,'referenceCount':len(refs),'sourceFreezeSHA256':fs(freeze['path']),'sourceFreezeInputs':freezeInputs,'currentCandidate38ManifestSHA256':fs(current),'protectedPunctuationSnapshot':punctuationSnapshot,'ownProductFiles':ownProductFiles}
+ def create_file(path,data):
+     p=P(path);assert p.parent.resolve()==p.parent and not os.path.lexists(p)
+     with p.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+@@ -303,9 +347,9 @@
+         row.update(diskBytes=db if fields else 'UNKNOWN_PROTECTED_DEVICE',memoryBytes=mb if mf else 'UNKNOWN',ownerAndUIObligationsReleased=False)
+         held.append(row);disk+=db;memory+=mb
+         assert v.get('workspace') not in (str(BASE),str(REPO)),('same workspace held',str(p))
+-    specBytes=payload['files']['hebrew-punctuation-baseline-r1-spec.json'].encode();assert h(specBytes)==EXPECTED['hebrew-punctuation-baseline-r1-spec.json'][0]
++    specBytes=payload['files']['document-filename-core12-r1-spec.json'].encode();assert h(specBytes)==EXPECTED['document-filename-core12-r1-spec.json'][0]
+     spec=json.loads(specBytes);peers=payload['sourceCopyPeers'];pendingDisk=pendingMemory=0
+-    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution; retained processes field diagnostic only, never an admission gate.', 'scope': 'CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 100, 'reason': 'CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted. Retained processes field is diagnostic only, never an admission gate.', 'scope': 'CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 85, 'reason': 'CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0. Retained processes field is diagnostic only, never an admission gate.', 'scope': 'CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0.'}]
++    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'Root current explicit coordination/source forecast; no inference of new Root native or intake allocation.', 'scope': 'CURRENT conservative Root source/coordination256MiB/256MiB; qualifiedRoot83e unchanged during current queue.'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 2751463424, 'memoryBytes': 2415919104, 'processes': 100, 'reason': 'Exact current Root grant a6aa4c independently read. Canonical matching same-agent/conversation live lease overlap deduction unchanged; actual PDF native remains unallocated and sequenced after its actual boundary.', 'scope': 'CURRENT Root-granted ONE original Dictionary baseline10 native2560MiB/2048MiB plus source64MiB/256MiB; total2624MiB/2304MiB retained until actual owned closure and Root custody disposition, no release inferred.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 85, 'reason': 'Exact actual Root704bc1 disposition; no Research native/custody allocation. Future actual peer changes require an explicit reviewed successor or conservative retained forecast.', 'scope': 'CURRENT Research source64MiB/256MiB after actual Heading native refusal complete custody and Root704bc1 ended-only disposition; physical caches/evidence and original owners held.'}]
+     for peer in peers:
+         matches=[x for x in held if x['record'].get('agent_id')==peer['agent_id'] and x['record'].get('conversation_id')==peer['conversation_id']]
+         pd=max(0,peer['diskBytes']-sum(x['diskBytes'] for x in matches if isinstance(x['diskBytes'],int)))
+@@ -320,11 +364,11 @@
+     assert free>=requiredDisk and available>=requiredMemory,'source admission refused before any copy'
+     assert not LEASE.exists() and not STAGE.exists()
+     for name in EXPECTED:
+-        target=BASE/name if name=='hebrew-punctuation-baseline-r1-spec.json' else BASE/'coordination'/name
++        target=BASE/name if name=='document-filename-core12-r1-spec.json' else BASE/'coordination'/name
+         assert not os.path.lexists(target),str(target)
+     for name,(digest,size) in HELPER.items():regular_bytes(BASE/'coordination'/name,digest,size)
+     result['existingCanonicalHelperHashes']={name:h(regular_bytes(BASE/'coordination'/name,digest,size)) for name,(digest,size) in HELPER.items()}
+-    for n in ['hebrew-punctuation-baseline-r1','hebrew-punctuation-baseline-r1-admission.json']:
++    for n in ['document-filename-core12-r1','document-filename-core12-r1-admission.json']:
+         assert not os.path.lexists(BASE/n),n
+     before=snapshots();result['before']=before
+     stageLease={'schema':'pinkha-pdf-cooperative-source-phase/1','project':'Anytype / Pinkha','state':'running','pid':os.getpid(),
+@@ -336,13 +380,13 @@
+     for name,(digest,size) in EXPECTED.items():
+         b=payload['files'][name].encode();assert len(b)==size and h(b)==digest
+         if name.endswith('.py'):ast.parse(b)
+-        target=BASE/name if name=='hebrew-punctuation-baseline-r1-spec.json' else BASE/'coordination'/name
++        target=BASE/name if name=='document-filename-core12-r1-spec.json' else BASE/'coordination'/name
+         copies.append(create_file(target,b))
+     for name,(digest,size) in HELPER.items():
+         assert h(regular_bytes(BASE/'coordination'/name,digest,size))==result['existingCanonicalHelperHashes'][name]
+     after=snapshots();assert before==after,'Original source, Root status/refs/pins or prior manifest changed'
+     assert not ACTIVE and all(not row.get('groupObservationAfterRetirement') for row in RETIRED.values())
+-    result.update(status='SOURCE_ONLY_STAGED_VERIFIED',after=after,copiedFiles=copies,allSource297Unchanged=True,root19StatusAndRefsAndPinsUnchanged=True)
++    result.update(status='SOURCE_ONLY_STAGED_VERIFIED',after=after,copiedFiles=copies,allSource300Unchanged=True,protectedPunctuation297Unchanged=True,root19StatusAndRefsAndPinsUnchanged=True)
+     closed=True
+ except BaseException as error:
+     result.update(status='SOURCE_STAGE_FAILED' if result['mutationStarted'] else 'SOURCE_NO_DISPATCH',error=repr(error))
