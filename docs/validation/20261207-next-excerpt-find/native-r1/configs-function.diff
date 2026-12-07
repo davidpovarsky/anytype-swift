@@ -1,0 +1,16 @@
+--- actual-8cf9-configs
++++ ExcerptFind-configs
+@@ -1,2 +1,13 @@
+ def configs():
+- return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in configsPaths}+ result={}
++ for p in configsPaths:
++  try:pointerStat=p.lstat()
++  except FileNotFoundError:pointerStat=None
++  if pointerStat is None:
++   result[str(p.relative_to(root))]=None
++  else:
++   assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{"unexpectedPointerType":str(p),"mode":pointerStat.st_mode}
++   pointerRaw=p.read_bytes()
++   assert len(pointerRaw)==pointerStat.st_size,{"pointerSizeChanged":str(p)}
++   result[str(p.relative_to(root))]=hashlib.sha256(pointerRaw).hexdigest()
++ return result

@@ -1,0 +1,325 @@
+{
+  "actualExtractedFunctionsOnly": true,
+  "at": "2026-12-07T06:45:20.849562+00:00",
+  "cases": [
+    {
+      "expectedCorrectedAcceptance": true,
+      "index": 0,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-absent/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-absent/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "absent",
+      "results": {
+        "corrected": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": true,
+      "index": 0,
+      "input": [
+        {
+          "bytes": 15,
+          "mode": 420,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-regular/.swiftpm/configuration/mirrors.json",
+          "sha256": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9",
+          "type": "file"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-regular/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "regular",
+      "results": {
+        "corrected": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9",
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9",
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 0,
+      "input": [
+        {
+          "mode": 511,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-same_bytes_symlink/.swiftpm/configuration/mirrors.json",
+          "target": "original.json",
+          "type": "symlink"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-same_bytes_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "same_bytes_symlink",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-same_bytes_symlink/.swiftpm/configuration/mirrors.json', 'mode': 41471}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9",
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 0,
+      "input": [
+        {
+          "mode": 511,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-dangling_symlink/.swiftpm/configuration/mirrors.json",
+          "target": "missing.json",
+          "type": "symlink"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-dangling_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "dangling_symlink",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-dangling_symlink/.swiftpm/configuration/mirrors.json', 'mode': 41471}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 0,
+      "input": [
+        {
+          "mode": 1517,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-directory/.swiftpm/configuration/mirrors.json",
+          "type": "directory"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-directory/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "directory",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-directory/.swiftpm/configuration/mirrors.json', 'mode': 17901}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": false,
+          "error": "[Errno 21] Is a directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path0-directory/.swiftpm/configuration/mirrors.json'",
+          "errorType": "IsADirectoryError"
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": true,
+      "index": 1,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-absent/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-absent/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        }
+      ],
+      "kind": "absent",
+      "results": {
+        "corrected": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": true,
+      "index": 1,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-regular/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "bytes": 15,
+          "mode": 420,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-regular/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "sha256": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9",
+          "type": "file"
+        }
+      ],
+      "kind": "regular",
+      "results": {
+        "corrected": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9"
+          }
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9"
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 1,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-same_bytes_symlink/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "mode": 511,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-same_bytes_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "target": "original.json",
+          "type": "symlink"
+        }
+      ],
+      "kind": "same_bytes_symlink",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-same_bytes_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json', 'mode': 41471}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": "208c8e5c2d4b5095cd1f86bc16089069aaf56429f5430d7c38c569569f6b95d9"
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 1,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-dangling_symlink/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "mode": 511,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-dangling_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "target": "missing.json",
+          "type": "symlink"
+        }
+      ],
+      "kind": "dangling_symlink",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-dangling_symlink/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json', 'mode': 41471}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": true,
+          "value": {
+            ".swiftpm/configuration/mirrors.json": null,
+            "Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null
+          }
+        }
+      }
+    },
+    {
+      "expectedCorrectedAcceptance": false,
+      "index": 1,
+      "input": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-directory/.swiftpm/configuration/mirrors.json",
+          "type": "absent"
+        },
+        {
+          "mode": 1517,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-directory/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json",
+          "type": "directory"
+        }
+      ],
+      "kind": "directory",
+      "results": {
+        "corrected": {
+          "accepted": false,
+          "error": "{'unexpectedPointerType': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-directory/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json', 'mode': 17901}",
+          "errorType": "AssertionError"
+        },
+        "parent": {
+          "accepted": false,
+          "error": "[Errno 21] Is a directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-r1/configs-focused-inputs-r1/path1-directory/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json'",
+          "errorType": "IsADirectoryError"
+        }
+      }
+    }
+  ],
+  "correctedFunctionSHA256": "16559b30fd2c80c71a2f4c48948369919c352860166514bc723f5348fe9ca249",
+  "foreignReadsOrWrites": 0,
+  "macInvocations": 0,
+  "native": 0,
+  "parentFalseAccepts": 4,
+  "parentFunctionSHA256": "4aa662f877b079bfc17e7b272737ab2ae8668deed191c5c16cccafdb37f87267",
+  "schema": "pinkha-excerpt-find-configs-type-focused-evidence/1",
+  "scope": "Only actual inherited configs() functions against ten own GCP fixtures; no product test or native acceptance.",
+  "total": 10
+}
