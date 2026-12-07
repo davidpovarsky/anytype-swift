@@ -1,0 +1,22 @@
+--- actual-launcher9b20
++++ fresh-R2-unbound
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_COLD_GRANT_SHA256="cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
++ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_NATIVE_R2"
+ assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final")
+-SCRIPT=BASE/"native-cold-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3'
+-RECEIPT=BASE/"native-cold-r1-transport.json"
+-OUT=BASE/"native-cold-r1-stdout.bin"
+-ERR=BASE/"native-cold-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1")
++SCRIPT=BASE/"native-cold-r2-remote-dispatch.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104'
++RECEIPT=BASE/"native-cold-r2-transport.json"
++OUT=BASE/"native-cold-r2-stdout.bin"
++ERR=BASE/"native-cold-r2-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-destination-cold-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":1200,"outerWaitSeconds":1500,"state":"preparing"}
+ p=None;retired=False

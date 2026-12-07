@@ -1,0 +1,98 @@
+{
+  "atUTC": "2026-12-07T20:40:33.857696+00:00",
+  "consumedR1Job": "job_56dc3637f12a",
+  "invoked": false,
+  "launcher": {
+    "all4FunctionsExact": true,
+    "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/launch-native-cold-r2.py",
+    "childSHA256": "84bef3dd6b0d892940e39412573063233c50af680660a6429467f132991c9d16",
+    "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final/launch-native-cold-r1.py",
+    "parentSHA256": "9b20f6d7c882b6289a349bdf539fb9d463643499a7fc8743e35aaecf61ceeb27",
+    "steps": [
+      {
+        "after": "UNBOUND_ROOT_HEADING_COLD_NATIVE_R2",
+        "before": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b",
+        "count": 1
+      },
+      {
+        "after": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1",
+        "before": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final",
+        "count": 1
+      },
+      {
+        "after": "native-cold-r2-remote-dispatch.py",
+        "before": "native-cold-r1-remote-dispatch.py",
+        "count": 1
+      },
+      {
+        "after": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+        "before": "79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3",
+        "count": 1
+      },
+      {
+        "after": "native-cold-r2-transport.json",
+        "before": "native-cold-r1-transport.json",
+        "count": 1
+      },
+      {
+        "after": "native-cold-r2-stdout.bin",
+        "before": "native-cold-r1-stdout.bin",
+        "count": 1
+      },
+      {
+        "after": "native-cold-r2-stderr.bin",
+        "before": "native-cold-r1-stderr.bin",
+        "count": 1
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  },
+  "native1200Outer1500Alarm1530Unchanged": true,
+  "nativeAuthority": "UNBOUND",
+  "remote": {
+    "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/native-cold-r2-remote-dispatch.py",
+    "childSHA256": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+    "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final/native-cold-r1-remote-dispatch.py",
+    "parentSHA256": "79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3",
+    "steps": [
+      {
+        "after": "UNBOUND_ROOT_HEADING_COLD_NATIVE_R2",
+        "before": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b",
+        "count": 1
+      },
+      {
+        "after": "run-heading-destination10-mac1-cold-r2.py",
+        "before": "run-heading-destination10-mac1-cold-r1.py",
+        "count": 1
+      },
+      {
+        "after": "native-spec-cold-r2.json",
+        "before": "native-spec-cold-r1.json",
+        "count": 1
+      },
+      {
+        "after": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+        "before": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7",
+        "count": 2
+      },
+      {
+        "after": "fe05a2068b7496a384569709c58aa9e28c529f9ac256032264778e64f4fb8385",
+        "before": "a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c",
+        "count": 2
+      },
+      {
+        "after": "mac1-heading-destination-cold-r2",
+        "before": "mac1-heading-destination-cold-r1",
+        "count": 1
+      },
+      {
+        "after": "controller-cold-r2-dispatch.json",
+        "before": "controller-cold-r1-dispatch.json",
+        "count": 1
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  },
+  "sameStrictSSHFileBackedInputActualHandleRegistrationAndRetirement": true,
+  "schema": "pinkha-heading-fresh-cold-r2-native-transport-whole-inverse/1"
+}
