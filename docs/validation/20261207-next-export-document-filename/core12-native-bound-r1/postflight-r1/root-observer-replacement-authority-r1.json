@@ -1,0 +1,272 @@
+{
+  "atUTC": "2026-12-07T18:28:05.136925+00:00",
+  "currentTask": {
+    "data": {
+      "actual_time_minutes": null,
+      "assignee": null,
+      "assignee_status": "upcoming",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-12-07T15:26:22.306Z",
+      "due_at": null,
+      "due_on": null,
+      "followers": [
+        {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        }
+      ],
+      "gid": "1221241530544072",
+      "hearted": false,
+      "hearts": [],
+      "liked": false,
+      "likes": [],
+      "memberships": [
+        {
+          "project": {
+            "gid": "1219604672449660",
+            "name": "Pinkha × Anytype — Torah Integration (T0–T7)",
+            "resource_subtype": "default_project",
+            "resource_type": "project"
+          },
+          "section": {
+            "gid": "1219604672449676",
+            "name": "Untitled section",
+            "resource_type": "section"
+          }
+        }
+      ],
+      "modified_at": "2026-12-07T18:26:40.704Z",
+      "name": "Export — preserve safe original document titles in PDF/DOCX filenames",
+      "notes": "Source-only implementation allocated by Root on qualified 83eac610282470663ef9ae493070ee4576f07d49.\n\nOwner: PDF/export lane, agent-ebb7b5e133444fe2b05edab1e3730b6d; conversation conv-255b921ab603498188a57fe1ea49dfdb; run chat-63658821a11f4f64b8e22df46a7427eb.\n\nGrant: /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-preclaim-r1/root-source-allocation-r1.json — 7740 bytes, SHA256 53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8.\n\nExact scope:\n- Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift\n- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift\n- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift\n- AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift\n- docs/validation/20261207-next-export-document-filename/\n\nProduct gap: the original adapter exports every document as Pinkha.pdf/Pinkha.docx even though the authorized immutable snapshot already contains its genuine title and the original ShareLink uses that file URL.\n\nImplementation: a safe, deterministic title-derived lastPathComponent; trim original whitespace/newline convention, replace separators/controls in filename only, preserve Hebrew/Unicode graphemes and bounded UTF8, original Pinkha fallback and controlled actual-format extension. Keep original per-export UUID, writers, immutable snapshot, ZIP/atomic writes and all cleanup behavior unchanged.\n\nPreclaim: 8981f35424d12f8865ebeb2b663d287037c95b9ef5432df776f33ff87d82c441; fresh three-host ownership summary 794dd05328055f901953f88d7020e07a33e09f40b98dc80f93a0a314cdcbdea7, all 2434 read children closed. New paths absent; no exact dirty collision. Unknown/original UI, Writer, DOCX/image/provider owners remain held.\n\nBranch: codex/chatgpt-wave15-next-export-document-filename-20261207 (isolated normal child of 83eac).\n\nResources: source 160 MiB disk / 256 MiB RAM. Native 0; custody 0. No Mac source-stage/build/test allocation.\n\nValidation to prepare: original PinkhaKit filename contract tests plus two genuine original-adapter PDF/DOCX methods under AnytypeTests, with original generic-name baseline before candidate when separately allocated. All runtime results currently NOT_RUN.\n\nBroader gates remain OPEN: punctuation 2 FAIL / 20 assertions; copy804, color69, full document/PDF/App/Word/device. This source task cannot close them.\n\nIMPLEMENTED SOURCE MILESTONE — runtime remains NOT_RUN\n\nNormal isolated publication: 0852e47bc5894c28f8281c649c5c26557c207762, branch codex/chatgpt-wave15-next-export-document-filename-20261207. Base83eac; ahead2/behind0. Exactly four code paths and17 own docs. Initial c4e644 remains preserved; second commit corrects only original-contract metadata fields and records that diagnostic.\n\nFull21-file/343176-byte public readback independently rehashed against frozen GCP bytes: /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/full-public-readback-r1.json,20102B,SHA7f04fe28e5cb9bd75e3faded51d8df7a53920c4eff6431c4ad1026bacf571fb7.\n\nCode: adapter2109B/SHA5e0f7e03945ebc268579e2276a71dd939cfe83ac3083220c59ede7051a050d5c; helper1841B/25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef; Core12 fixture6855B/9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8; genuine App2 fixture13801B/13850baaa1d2770bef52177c9221914ca6e55a540ab26a1195013e508ae9a29f.\n\nWhole adapter inverse75046189 restores exact original1997B/1fccff, changing only the two output filename expressions. Original full package has298 inputs; candidate adds only helper/test to300. Original UUID, snapshot/title/body, writers, ZIP/atomic/cancellation/cleanup and UI/PBX remain unchanged.\n\nFilename contract: <=240 UTF8 bytes including controlled actual extension, full extended graphemes, scalar-specific separator/control replacement, no percent decoding or normalization, original Pinkha fallback. Existing title suffix remains literal title text (Report.PDF.docx for DOCX), so final extension always declares the actual format.\n\nPrepared original App2 fixture uses only existing APIs and eight exports per format; it can run first against the original generic-name adapter. Full actual files retained as XCTest attachments; DOCX compares every original part byte, PDF compares native complete pages and records complete unmodified originals and generation metadata. No copied writer or substitute document model.\n\nCurrent resources remain source160MiB/256MiB, native0/custody0. Grammar, typecheck, native baseline and candidate are NOT_RUN; source-stage/native bindings are UNBOUND and require separate allocation. Task remains OPEN. Existing punctuation2FAIL20, copy804/color69/fullPDF/App/Word/device gates remain OPEN.\n\n2026-12-07 — Complete source review and original Core12 proposal\n\nRoot whole product source review6c30d35b (5269B) and independent Engine reviewefaba02f (17410B) are SOURCE CLEAR only; Core12 and genuine App2 remain NOT_RUN. Full reviews, Root's retained GCP-only checker diagnostic/source and original publication readback are now public in normal docs-only child0bd89b9f21d0f411378bc2d24c65d697343491f8, with fixed product0852 unchanged.\n\nConcrete original whole-PinkhaKit Core12 template: /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/. Controller50939B/e412e3fb156246cb4ce6aa555476d7b8432fd5ce9003ee4298a766d3ba28b4fc; spec66067B/eb0e70e7458d40a263582b25ca00c9ee90e0f6095f5d5b22a14ac7ca5e0c728f; wrapper1d5ba008, remote b5b1866b, strict SSH40048f74. Whole original package300 +dependency417 +all71 reference inputs. Full17/15/17/16 source inverses and26-field spec inverse retain original runtime functions and bounds; exact current punctuation2FAIL20/82/live38 and dd372/043/277 sealed histories remain protected. All actual source-stage/copy/native bindings and results are UNBOUND/null.\n\nFull22 public bodies470554B independently rehashed against GCP originals: core12-native-template-r1/full-public-readback-r1.json21229B, SHAb3e05b2c00ec4b0fa1d0d200049c14f668b6374773969af5ad8fa8557150da46. Source-stage preparation continues only. No Mac/compiler/cache/native/custody action or new resource allocation. Current source160MiB/256MiB. Root queues any next PDF native after actual Heading phase closure/disposition; Heading uses a different cache and cannot qualify PDF cache reuse. App2 stays in original AnytypeTests with original host/owner binding required; no alternate target or copied writer/model.\n\nFilename Core12 source-stage publication milestone — SOURCE ONLY / NOT_RUN\nNormal isolated public leaf f69f476f8c640c9b25b0b83678743371584f2921 freezes the create-only stage controller5e53c1fe, spec0ad3df14, payloadb73349e6 and SSH52e20ae8. Full18-file831,805B public readback is exact (604ef48048c509e81153339409fa19abcb3b7c16bf948679982c6ea494dd4544); stage control/spec/whole payload inverses restore the actually accepted punctuation source-stage parents. All27 inherited controller definitions including TaskInfo and all9 SSH definitions remain byte-exact; new punctuation_source_snapshot preserves actual297/red2FAIL20/82/current38 metadata before and after. Original277,043,dd372 histories, Root19/pins, all71 references and old writer/helper/fixtures remain protected.\nFixed original filename product branch reads exact0852e47bc5894c28f8281c649c5c26557c207762; stage inputs contain21 complete published files343,176B and the canonical300-path full PinkhaKit map. Stage512MiB/512MiB is only proposed, UNBOUND and unallocated. GCP source160MiB/256MiB remains current; native0/custody0. Research Heading576MiB/1792MiB remains held pending actual closure/disposition; no release is inferred from the reported no-child refusal.\nRoot completed native-template source review9f25165154170595be570cd33e1c53dc94571990d99490e978db14562084bc0f; it and the complete stage readback are published/read back at bfe17a14307998d0501b821e01dd8c29250ddfde. Runtime e412/eb0e and fixed product0852 remain unchanged. The GCP generator's omitted-return TypeError is preserved with its minimal source-only correction; it did not invoke Mac or native. Core12 and genuine AnytypeTests App2 remain NOT_RUN; original App host ownership is unbound, with no alternate target. No product, adapter, PDF/DOCX payload, full-App, copy804 or color69 acceptance is claimed.\n\n\nRoot-granted ONE source stage — pending actual dispatch/outcome\nRoot grant bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6 follows actual Heading ended disposition704bc1b4. Exact bound controller94243157/spec816d4869/payloadb73349e6/SSHc9e3790f is public a19c95144d9d16adb694aea5082730bfc4b94bfe, with all11 files595,504B read back exactly (982d39a8). The one-use invocation b92fa8be and readback are fully public at66b7309d71496327ce99dcab8b4c3185bbd44fe1. Only the grant's one Research64/256 literal, seven allowed spec fields and five SSH bindings change; all28/9 current runtime definitions remain exact.\nMac source512MiB/512MiB temporarily replaces this lane's Mac source forecast; GCP preparation160MiB/256MiB is unchanged. Root256/256, Engine64/256 and Research64/256 are current source forecasts; all native0. One fresh canonical admission, original300/340-second bounds and all original input/ref/status/pin/ownership guards are mandatory; failure consumes the grant. Actual source result and independent closure remain pending. Core12/App2 native remain unallocated and NOT_RUN.\n\n\n[2026-12-07 actual original source stage]\nExactly one Root-granted source stage job_e3a197ca3fd7 passed at 17:05:52.906 UTC, source0852e47bc5894c28f8281c649c5c26557c207762 and full300 original PinkhaKit inputs; native/resolver/cache invocations0. Actual Mac receipt2,615,865 B SHA f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d,427 retired/active0. Exact GCP transport ba212002d0f09b1a84f01aba8af42e9b9be9cdb36a05fae09c48566f78199015 closed. The old punctuation297/red2FAIL20 and all original38 manifest histories remain protected.\nIndependent source observation submitted once as job_b6d72fa05ca6 under the existing bcc083 source grant: source1d5654/SSHdf1999, public898ffff405da9707ed814d8ba20e55901bac3c0c, complete7-file270,098 B public byte/Git readback ad208e92. Pending actual observation/disposition; temporary Mac512MiB/512MiB remains held, GCPsource160/256. Core12/App2 remain NOT_RUN; no Native grant or retry.\n\n\n[2026-12-07 17:19:40 UTC — actual source stage accepted]\nRoot independently accepted complete actual source stage and postflight: review58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b (6,508 B), ended-only disposition4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7 (1,270 B), both at /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/.\nFull raw f317, closure06b790 and freeze cfa066 passed whole stdout roundtrip; source300 and protected289/292/294/297 inputs, all71×3 references,21 own files and Root83e/status19/pins remain exact.427 source children+controller20879 and65 observer children are closed; source lock free and lease d60abd finished. Both GCP SSH2134958/2143707 and controllers2134957/2143706 freshly absent. No native/cache invocation.\nRoot RELEASED only ended temporary source512MiB/512MiB. Current PDF allocation is source160MiB/256MiB, native0/custody0; physical sources/cache/evidence and all original owner obligations remain protected. Core12 and App2 are NOT_RUN, task remains OPEN. Exact actualfreeze/control materialization proposal is next source-only work; Engine Dictionary native2560MiB/2048MiB plus64/256 is now pending and will be fully retained. No PDF dispatch until separate actual boundary/grant.\n\n\n[2026-12-07 — actual source delivery and Core12 control proposals published]\nComplete actual source delivery is public adcfd24aa840576425b16eaa470d88f7e861a1f3:29 full bodies674,720 B, full public/readback e308b685, including exact Root58c128/4b6d dispositions, all raw f317/06b790/cfa066 via six complete stdout fragments, and terminal-reader Root345ed/Enginee60f SOURCE CLEAR. Current source160MiB/256MiB, native0/custody0.\nActual-source-bound native proposal is public fe007ec56740451f3e10631a7ea388ec79c74cb6:12 full files224,512 B/readback56bdd529; entire e412 controller unchanged, spec006fc8a8, wrapper912ddd1f, remotecc0f7a64, SSHc46f5c01. Exact eleven-field spec reverse and1/2/4 runtime bindings preserve all methods/helpers/limits; actual Engine Dictionary held2624MiB/2304MiB remains fully accounted, no release inferred from its failed terminal.\nConcrete create-only controls proposal public adf4fb76dd6d6e03dc44848cde678c86fdfa21a6:11 full bodies281,033 B/readback054970a9; controller58dfe4cb, payload4b6aec60, SSHe3ae435e. Four payload files148,116 B+copycontroller32,500 B fit inside existing source160/256 with additional allocation0. Original300/340s, full300/own4/protectedpunctuation297,71refs/Root19 remain; only snapshots changes,18 otherASTdefs+9SSH exact. Copy and Native remain UNALLOCATED/NOT_RUN, no Mac invocation. Root review/grant is the next execution gate. App2 remains separate genuine original target/host gate; no alternative testhost or product acceptance.\n\n\n[2026-12-07 — ONE create-only control copy allocated]\nRoot complete source review4bfd5bcd (14550 B) and one-copy grantedf03981 (7950 B) are published/read back at aed13d0e3f4131d24b255e6041ab577c2d0c05e9 with exact same-PID invocation23299bd6. All three complete public bodies24,912 B and Git blobs equal the frozen GCP sources; readback2391 B SHAea23512a76d309b9302aebd20386fc00830bd9097264e957355cb1b4e212b058.\nExactly one58dfe/4b6aec/e3ae source-only control copy is now authorized under original fresh canonical guards and300/340s bounds, inside existing160MiB/256MiB with additional0. Engine2624MiB/2304MiB remains held; Root256/256 and Research64/256 remain counted. Actual copy and independent closure are pending; no Native grant or test invocation. Core12/App2 remain NOT_RUN. Two GCP-only publication-checker escape predicates failed before any Mac/copy invocation; their exact sources/results are retained and corrected without changing runtime sources.\n\n\n[2026-12-07 18:03 UTC — actual controls copy and independent closure PASS]\nExactly one job_20a65283ee12 completed17:53:32/exit0 under Rootedf039. All five files were created and verified; raw1,852,907 B SHAb2ab2061, transport7ecb1a00. Original fresh source admission observed64,648,003,584 B free >=11,844,714,496 B required and RAM9,105,330,667 B >=4,831,838,208 B, retaining Engine2624MiB/2304MiB.\nOne actual-bound independent observer job_949fc51cc5f3 completed18:00:41/exit0; full135,894 B proofda9c7f46, transport31745cb4. Whole427,899 B stdout33e0c4b6 reconstitutes every byte of raw/closure/703 B finished leaseb6bdaa77. Fresh source controller43007+42 children and20 observer children are absent, source lockfree; full300/own4/71references and protected punctuation297/red2FAIL20/current38 manifest+three historical manifests, Root83e/status19/refs/pins all exact. Actual native cache members were not read.\nGCP reconciliation /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-launch-copy-r1/postflight-r1/actual-copy-full-readback-and-gcp-closure-r1.json7,476 B SHAfb352234591d298b118c812f569be9bfecc0fc90d2120056bb4260a898201f1f proves fresh SSH2165789/2169333 PID+PGID absent and controllers2165788/2169332 PID absent. Observer source/binding/publication15a09487dcad7812afbc144c805549a389e439a7 is full18files555,408 B/readback84a22f07; Root0ebf source review included.\nCurrent PDF remains source160MiB/256MiB; additional allocation0, native0/custody0. Root actual acceptance and separate Core12 grant remain pending; neither source-copy success nor closure qualifies Core12/App2/product. Engine full2624/2304 remains held despite accepted producer closure. No retry, source mutation or native invocation.\n\n\n[2026-12-07 — ONE original Core12 native phase granted]\nRoot accepted the exact actual control-copy/postflight via d224a85f (6061 B), then issued ONE original Core12 grant10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9 (10812 B). Exact grant/acceptance/immutable same-PID invocationbc45df07 are public0f024ac3a4685755ef55a89b3fba0fdad8780f75; all3 bodies19,660 B plus Git IDs read back exactly. Full readback1cf166fb (2460 B) is itself public/read back ataf8433c2684853a0042763cd0ba759072269a79e.\nCurrent PDF manual native1024MiB disk/1536MiB RAM plus source160/256 totals1184MiB/1792MiB, pending actual dispatch/admission/result and full custody/disposition. Engine2624/2304 remains fully counted; Research64/256 and Root256/256 unchanged. Root independently accepted Engine producer closure df6eebd7 without releasing its resources.\nOne unchanged e412/006fc/912ddd/cc0f7a/c46f5 original PinkhaKit Core12 attempt is authorized, with original j1 command,12 exact methods, full300/dependency417/71refs and actual current punctuation live+sealed38 plus3 older sealed bundles mandatory before cache reuse. Original180/480/840/900/930 limits and fresh canonical guards remain. Failure consumes the grant; no retry, App2, device or alternate target. Actual tests remain NOT_RUN until observed; all raw outcomes and full custody are mandatory. Broader PDF/DOCX/App/copy804/color69/punctuation2FAIL20 gates remain OPEN.\n\n\n[2026-12-07 18:09:59 UTC — ACTUAL original Core12 12/12 PASS; independent closure and custody pending]\nONE job_2e6d991130e8 completed in89.05s/exit0. Original resolve0/test0; all12 exact PinkhaDocumentExportFileNameTests methods started and passed, failedMethods empty. Native result8d735371 and outera0630749 are bound by GCP transport8a9e7568 (5872B); original300 source/dependency417 counts retained. No App2/device/alternate target was run.\nThe reviewed terminal observer is now bound only to this actual result: f4e863c2/2eb6aebd with full2+3 inverseb6b5846f; all30 observer and9SSH definitions unchanged. Publication/full readback and one read-only postflight under existing10ee grant are next. No native retry.\nManual native1024MiB/1536MiB plus source160/256 TOTAL1184MiB/1792MiB remains HELD until full actual evidence/custody and Root disposition. Engine2624/2304 also remains held. App2, broader PDF/DOCX/copy804/color69 and original punctuation2FAIL20 remain OPEN; Core12 success does not close those gates.\n\n\n[2026-12-07 18:25 UTC — terminal observer request infrastructure error; no repeated invocation]\nThe exact f4e863/2eb6 observer and create-only invoker99ad are public c79f840; complete 10-body/380,087 B readback6987c932 is public14502aa9. ONE background invocation request returned MCP -32603 Internal error without a job ID. It was not resubmitted. Exact GCP intent/stdout/stderr/stdin/transport/readback were absent at18:22:12 and18:25:11; the latter finite192-process scan found no exact runtime argv or matching request-bootstrap SHA. Sentinel diagnosis is inconclusive; notification snapshot had zero running and no matching own job, without acknowledgement/deletion. Reconciliation8,331 B SHA41a07c04 and all raw failure/state records are retained in native-bound-r1/postflight-r1/dispatch-reconciliation-r1/. No historical closure or native failure is invented.\nThe native Core12 result remains actual12PASS. PDF total1184/1792 and Engine2624/2304 remain held; independent terminal/custody and Root disposition pending. No product/runtime change, native retry, App2, cache retirement or owner release.\n",
+      "num_hearts": 0,
+      "num_likes": 0,
+      "parent": {
+        "gid": "1219882515725832",
+        "name": "[שלב 3][P2] כתיבה ארוכה וכלי לימוד מתקדמים — תשעת הרעיונות",
+        "resource_subtype": "default_task",
+        "resource_type": "task"
+      },
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221241530544072",
+      "projects": [
+        {
+          "gid": "1219604672449660",
+          "name": "Pinkha × Anytype — Torah Integration (T0–T7)",
+          "resource_subtype": "default_project",
+          "resource_type": "project"
+        }
+      ],
+      "resource_subtype": "default_task",
+      "resource_type": "task",
+      "start_at": null,
+      "start_on": null,
+      "subtasks": [],
+      "tags": [],
+      "workspace": {
+        "gid": "1219597879016953",
+        "name": "My Company",
+        "resource_type": "workspace"
+      }
+    }
+  },
+  "freshPathAbsence": [
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/one-independent-native-postflight-intent-r1.json"
+    },
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.transport.json"
+    },
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stdout"
+    },
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stderr"
+    },
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stdin"
+    },
+    {
+      "lexists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/readback"
+    }
+  ],
+  "publicInvokerCommit": "c79f840ed52e7baeb160f4f4aa20af30bee52146",
+  "publicInvokerGitBlob": "3616ddde6ed5ebd29f81a2695ae3f39412dba17a",
+  "reconciliation": {
+    "allExpectedObserverArtifactsAbsent": true,
+    "atUTC": "2026-12-07T18:25:11.575596+00:00",
+    "diagnosis": "Inconclusive service diagnosis. Exact intent/output/process evidence is absent at this observation; no historical non-dispatch or unknown-job closure is invented. No second invocation.",
+    "inputs": [
+      {
+        "bytes": 3049,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/invoke-one-independent-native-postflight-r1.py",
+        "sha256": "99ad449bfa92f8b0f38f5b59d89dac876cc3d0ce4d3349a4603846fa059b4014"
+      },
+      {
+        "bytes": 45066,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-native-independent-r1.py",
+        "sha256": "f4e863c2dba9a1a6538377f010b14a95540d69ccd482828625f5fe4ec9de6522"
+      },
+      {
+        "bytes": 67862,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-native-independent-r1-ssh.py",
+        "sha256": "2eb6aebdf6d90ccfbe4a1aaac94be4eb370583278393458563063fae5e6d53f8"
+      },
+      {
+        "bytes": 7123,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/full-public-readback-r1.json",
+        "sha256": "6987c93238d0cd381c52d5b75bf996ab6c39689dd91f30d164f575e47e39f29c"
+      }
+    ],
+    "manualHoldMiB": [
+      1184,
+      1792
+    ],
+    "nativeReplays": 0,
+    "notificationSnapshot": {
+      "acknowledgementsOrDeletes": 0,
+      "completedJobIDs": [
+        "job_21375ee9f443",
+        "job_a4f588161f05",
+        "job_e580d852085d",
+        "job_3a0fef71569c",
+        "job_e02b4d2aa39f",
+        "job_bb2ad31f5e58",
+        "job_62a2aaf19ff7"
+      ],
+      "matchingOwnCompleted": [],
+      "orphaned": [
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_5214fb13e91e",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 632s after launch, past the 500s ceiling this job was given",
+          "tool": "script_run"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_87e60a4f8148",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 1800s after launch, past the 750s ceiling this job was given",
+          "tool": "script_run"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_b3a77fda3f8d",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 765s after launch, past the 600s ceiling this job was given",
+          "tool": "exec"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_735089152fd2",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 1828s after launch, past the 700s ceiling this job was given",
+          "tool": "exec"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_8b7744f74a36",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 1831s after launch, past the 700s ceiling this job was given",
+          "tool": "exec"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_0f25d6771d20",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 1833s after launch, past the 700s ceiling this job was given",
+          "tool": "exec"
+        },
+        {
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_5bc9a55b6894",
+          "note": "the result never reached us; whether it finished on the host is unknown. Check the host before re-running anything with side effects.",
+          "reason": "no result 778s after launch, past the 550s ceiling this job was given",
+          "tool": "exec"
+        }
+      ],
+      "running": []
+    },
+    "paths": [
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/one-independent-native-postflight-intent-r1.json"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.transport.json"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stdout"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stderr"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/document-filename-core12-r1-independent.stdin"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/readback"
+      }
+    ],
+    "processScan": {
+      "bootstrapSHA256": "6710d535fa786170d2f9621258d4ab661792cbecb353c59534096a2132999b14",
+      "count": 192,
+      "exactMatches": []
+    },
+    "requestReturnedJobID": false,
+    "requestToolError": "MCP -32603 Internal error",
+    "savedFiles": [
+      {
+        "bytes": 226,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/invocation-request-error-r1.json",
+        "sha256": "2cbd291447676909182560202a6ea62f7078176eb795187332dcd644511f274c"
+      },
+      {
+        "bytes": 1932,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/first-gcp-path-observation-r1.json",
+        "sha256": "ddb4abd5490b7af15616298e207cc4e33f7dc586aa79c0d565bc7a023a99f05e"
+      },
+      {
+        "bytes": 700,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/sentinel-connected-state-r1.json",
+        "sha256": "25107fd64b570cea1b10b9d9da937a22d1322aa1fb90f76b56796909094b0433"
+      },
+      {
+        "bytes": 2817,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/sentinel-inconclusive-diagnosis-r1.json",
+        "sha256": "5da37fda533607f370971b1be765f3841dc2342268949e2cc571a10af3aaa919"
+      },
+      {
+        "bytes": 33237,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/notification-snapshot-r1.json",
+        "sha256": "fc559cfa0f9b7f485be81176b411ea651e1810ccf4f7b38fce89b0f1909fbb7c"
+      },
+      {
+        "bytes": 405,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/postflight-r1/dispatch-reconciliation-r1/exact-request-script-r1.py",
+        "sha256": "6710d535fa786170d2f9621258d4ab661792cbecb353c59534096a2132999b14"
+      }
+    ],
+    "schema": "pinkha-filename-native-observer-unknown-dispatch-reconciliation/1",
+    "submittedTimeoutSeconds": 175
+  }
+}
