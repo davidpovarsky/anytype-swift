@@ -1,0 +1,25 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/launch-cold-control-independent-read-r2.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/launch-cold-control-independent-read-r2.py
+@@ -1,10 +1,10 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1")
+ SCRIPT=BASE/"cold-control-independent-read-r2.py"
+-EXPECTED_STAGE_RECEIPT_SHA256="UNBOUND_ACTUAL_COLD_R2_STAGE_RECEIPT_SHA256"
+-EXPECTED_STAGE_RECEIPT_BYTES=None
++EXPECTED_STAGE_RECEIPT_SHA256="a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b"
++EXPECTED_STAGE_RECEIPT_BYTES=1495720
+ assert "UNBOUND" not in EXPECTED_STAGE_RECEIPT_SHA256 and type(EXPECTED_STAGE_RECEIPT_BYTES) is int and EXPECTED_STAGE_RECEIPT_BYTES>0
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='12c9a79c698c7a0b60fa84b9b0dada440508e7801f102b2d6b6898df4b49c12c'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='f21f33a6e938a0a625c2ede79460606f1ad39adde3bff5090fd84681c3f7c26d'
+ RECEIPT=BASE/"cold-control-independent-read-r2-transport.json"
+ OUT=BASE/"cold-control-independent-read-r2-stdout.bin"
+ ERR=BASE/"cold-control-independent-read-r2-stderr.bin"
+@@ -66,7 +66,7 @@
+  assert proof["nativeDispatched"] is False and proof["grammarDispatched"] is False and proof["cacheReadOrMutation"] is False
+  assert proof["stagedFileCount"]==21 and proof["stagedNodeCount"]==22 and len(proof["stagedControls"])==21 and proof["controlCopyOnly"] is True
+  assert proof["stagedControlBytes"]==927190 and proof["allExistingNativeControlNodesUnchanged"] and proof["oldWarmRefusalPhaseUnchanged"]
+- assert proof["coldRuntimePhaseCreated"] is False and proof["rootStageGrantSHA256"]=="UNBOUND_ROOT_HEADING_COLD_R2_STAGE" and proof["coldNativeGrantSHA256"]=="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ assert proof["coldRuntimePhaseCreated"] is False and proof["rootStageGrantSHA256"]=="a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d" and proof["coldNativeGrantSHA256"]=="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+  target=BASE/"cold-control-independent-closure-r2.json"
+  with target.open("xb") as f:f.write(raw)
+  receiptRaw=base64.b64decode(value["sourceReceiptBase64"],validate=True);receiptBinding=proof["receipt"]

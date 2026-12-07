@@ -1,0 +1,56 @@
+{
+  "all21ExpectedFullControlBindingsMatchRootActualPayloadReview": true,
+  "atUTC": "2026-12-07T21:22:24.921278+00:00",
+  "expectedPayloadBytes": 927190,
+  "pendingActualBindings": [
+    "Exact actual successful source-stage receipt SHA256 and byte length, source controller PID/PGID, actual a7de source-stage grant.",
+    "Exact final reader dependentSHA in launcher and same actual receipt/stage grant fields.",
+    "Calculate actualBase64ReceiptLength+fullProofBound+framing<=2MiB before invocation; no guessed or widened cap.",
+    "Separate Root one-read allocation record and complete fixed-ref bound-source readback; no Native."
+  ],
+  "result": "SOURCE_CLEAR_PENDING_ACTUAL_STAGE_RESULT_BINDINGS_AND_SEPARATE_ONE_READ_GRANT",
+  "schema": "pinkha-root-heading-cold-r2-independent-template-source-review/1",
+  "unchangedReadLimits": {
+    "contracts13": true,
+    "oldBytes32MiB": true,
+    "oldMember8MiB": true,
+    "oldNodes4096": true,
+    "proof64KiB": true,
+    "remote150Outer180Alarm210": true,
+    "source301": true,
+    "stderr1MiB": true,
+    "stdout2MiB": true
+  },
+  "wholeInverses": [
+    {
+      "allFunctionBodiesExact": 2,
+      "child": {
+        "bytes": 18103,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/cold-control-independent-read-r2.template.py",
+        "sha256": "12c9a79c698c7a0b60fa84b9b0dada440508e7801f102b2d6b6898df4b49c12c"
+      },
+      "exactWholeForwardAndReverseSteps": 12,
+      "label": "reader",
+      "parent": {
+        "bytes": 18158,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1/cold-control-independent-read-r1.py",
+        "sha256": "ad47df02f97227ef41ae1e26ab5b853abd6865271942e850105d2b3241970369"
+      }
+    },
+    {
+      "allFunctionBodiesExact": 4,
+      "child": {
+        "bytes": 7262,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/launch-cold-control-independent-read-r2.template.py",
+        "sha256": "a47d1a6a5d920edfab052a73c29ab3d392f8447d252ead175fc73011b46cf9df"
+      },
+      "exactWholeForwardAndReverseSteps": 13,
+      "label": "launcher",
+      "parent": {
+        "bytes": 7316,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1/launch-cold-control-independent-read-r1.py",
+        "sha256": "ba329808543cb255cac5cf87aa12601c8fc0b28ac624ad07237b2b5b9c00685a"
+      }
+    }
+  ]
+}

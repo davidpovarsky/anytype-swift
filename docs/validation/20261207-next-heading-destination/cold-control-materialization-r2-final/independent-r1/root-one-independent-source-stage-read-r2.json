@@ -1,0 +1,74 @@
+{
+  "actualSourceStage": {
+    "bytes": 3478,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/root-observed-source-stage-result-r1.json",
+    "sha256": "db7a01d74ee6ff00d8502004a76c208172e34d86f1ea8a3666020e74c8929b41"
+  },
+  "allowedBindingOnly": [
+    "Reader: exactly expected actual receiptSHA,bytes,controllerPID and single source-stage grant literal; all other bytes/2functions remain exact.",
+    "Launcher: exactly expected actual receiptSHA,bytes,stagegrant and dependent final readerSHA; all other bytes/4functions/bounds/BASE remain exact.",
+    "Create-only final independent-r1 filenames; retain every R1 and unbound template. Full exact forward/reverse and fixed-ref public readback of both bound bodies plus this grant before one invocation."
+  ],
+  "atUTC": "2026-12-07T21:23:38.440743+00:00",
+  "authorization": {
+    "MacReadAndSingleCreateOnlyProof": true,
+    "NativeOrCompiler": false,
+    "additionalReservation": 0,
+    "alarmSeconds": 210,
+    "existingMacSourceMiB": [
+      64,
+      256
+    ],
+    "immediateAfterExactBindingAndPublicReadback": true,
+    "noAdditionalRootPause": true,
+    "oneInvocationMaximum": 1,
+    "outerSeconds": 180,
+    "remoteSeconds": 150,
+    "retry": false,
+    "separateGCPSourceMiB": [
+      256,
+      512
+    ]
+  },
+  "bindings": {
+    "conditionalNativeGrantSHA256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+    "controllerPGID": 97955,
+    "controllerPID": 97955,
+    "receiptBytes": 1495720,
+    "receiptSHA256": "a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b",
+    "sourceStageGrantSHA256": "a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d"
+  },
+  "closure": "Read actual complete source receipt and proof, fresh process observations/locks and actual GCP transport closure; no numeric observation grants signalling authority; no Native until separate Root actual acceptance/activation.",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "envelopeBound": {
+    "completeProofMaximumBytes": 65536,
+    "derivedUpperBound": 2061880,
+    "headroomBytes": 35272,
+    "justification": "Original json.dumps ensure_ascii output for a structured proof is no larger than its original indented64KiB complete raw bound; metadata/path/framing fit2KiB. Receipt payload is strict base64, requiring no JSON escapes.",
+    "metadataAndFramingReserveBytes": 2048,
+    "receiptBase64Bytes": 1994296,
+    "unchangedStdoutCap": 2097152
+  },
+  "ownerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "schema": "pinkha-root-one-cold-r2-source-stage-independent-read-grant/1",
+  "task": "1221229866970859",
+  "templateReview": {
+    "bytes": 2723,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/root-independent-template-whole-source-review-r1.json",
+    "sha256": "429baa539ae408abe37b622d0c212470e5432b2842c72f895bd802da1a86c9ff"
+  },
+  "templates": {
+    "launcher": {
+      "bytes": 7262,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/launch-cold-control-independent-read-r2.template.py",
+      "sha256": "a47d1a6a5d920edfab052a73c29ab3d392f8447d252ead175fc73011b46cf9df"
+    },
+    "reader": {
+      "bytes": 18103,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/cold-control-independent-read-r2.template.py",
+      "sha256": "12c9a79c698c7a0b60fa84b9b0dada440508e7801f102b2d6b6898df4b49c12c"
+    }
+  }
+}
