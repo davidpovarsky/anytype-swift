@@ -1,0 +1,12 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-template-r1/launch-native-r1.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/launch-native-r1.py
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-template-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final")
+ SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='611ed76f0c84f51c4be8d13a6a4e430050d38042c221bbcf7eefe3e8ce1d77a1'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='2847485421357de677998f327934040889af7ba6d3840c540bffd38040e4004c'
+ RECEIPT=BASE/"native-r1-transport.json"
+ OUT=BASE/"native-r1-stdout.bin"
+ ERR=BASE/"native-r1-stderr.bin"
