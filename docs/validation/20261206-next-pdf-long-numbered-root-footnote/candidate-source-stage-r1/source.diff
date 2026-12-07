@@ -1,0 +1,254 @@
+--- accepted-original-reference-source-stage-r3.py
++++ proposed-numbered-root-candidate-source-stage-r1.py
+@@ -1,28 +1,33 @@
+ #!/usr/bin/env python3
+-"""One isolated ORIGINAL reference source stage; no native, resolver or cache mutation."""
++"""One isolated original-reference-bound CANDIDATE source stage; no native, resolver or cache mutation."""
+ import base64,ctypes,datetime,errno,fcntl,gc,hashlib,importlib.util,json,os,pathlib,re,resource,selectors,shutil,signal,socket,stat,subprocess,sys,time
+ P=pathlib.Path
+ sys.dont_write_bytecode=True
+ spec=json.loads(sys.argv[1]);inputs=json.loads(sys.argv[2])
+-assert spec['schema']=='pinkha-numbered-root-original-reference-source-stage-spec/1'
++assert spec['schema']=='pinkha-numbered-root-candidate-source-stage-spec/1'
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+ BASE=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+ BASELINE=BASE/'baseline'
+-REPO=BASE/'original-context-reference'
+-BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206'
+-OLD='ac53601c045a6397fe72853d0942fa7a7c8c024d'
+-NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'
++REPO=BASE/'candidate-with-original-references'
++ORIGINAL_REFERENCE=BASE/'original-context-reference'
++ORIGINAL_REFERENCE_HEAD='0434644ea14d526e5e4583237deaa2022a9332f9'
++ORIGINAL_PHASE=BASE/'original-context-reference-r1'
++WRITER='Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift'
++BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'
++OLD='e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84'
++NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'
+ BASELINE_HEAD='27759903b7abe28c75f732c30aea1fcfbc585099'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+ CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'
+-OUT=BASE/'coordination/original-context-reference-source-stage-r3.json'
+-STAGE=BASE/'coordination/original-context-reference-source-stage-r3.py'
+-SPEC_PATH=BASE/'coordination/original-context-reference-source-stage-r3-spec.json'
+-INPUT_PATH=BASE/'coordination/original-context-reference-source-stage-r3-inputs.json'
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r3.json')
++OUT=BASE/'coordination/numbered-root-candidate-source-stage-r1.json'
++STAGE=BASE/'coordination/numbered-root-candidate-source-stage-r1.py'
++SPEC_PATH=BASE/'coordination/numbered-root-candidate-source-stage-r1-spec.json'
++INPUT_PATH=BASE/'coordination/numbered-root-candidate-source-stage-r1-inputs.json'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-reference-source-r1.json')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ for path in (REPO,OUT,STAGE,SPEC_PATH,INPUT_PATH,LEASE):assert not os.path.lexists(path),str(path)
++SOURCE_DISK=512*1024**2
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=512*1024**2
+ CANCEL=None; ACTIVE={}; RETIRED={}; SERIAL=0; CHILD_MAX_RSS=0; CHILD_SAMPLE_PEAK=0
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+@@ -293,28 +298,88 @@
+     if stat.S_ISREG(v.st_mode):logical+=v.st_size;allocated+=v.st_blocks*512
+  for p in (STAGE,SPEC_PATH,INPUT_PATH,OUT):
+   if p.exists():v=p.stat();logical+=v.st_size;allocated+=v.st_blocks*512
+- assert allocated<=160*1024**2,('new isolated source exceeds allocated160MiB',allocated)
++ assert allocated<=SOURCE_DISK,('new isolated source exceeds allocated512MiB',allocated)
+  return {'logicalBytes':logical,'allocatedBytes':allocated,'nodes':nodes}
+ def stage_git(*args,network=False):
+  value=git(*args,network=network)
+  result['sourceGrowthObservations'].append(source_growth())
+  return value
+ 
+-result={'schema':'pinkha-numbered-root-original-reference-source-stage/1','started':now(),'nativeExecuted':False,
+- 'cacheMutation':False,'resolverExecuted':False,'sourceBudgetBytes':160*1024**2,'memoryBudgetBytes':512*1024**2,
++def reference_source_snapshot():
++ assert git('rev-parse','HEAD',where=ORIGINAL_REFERENCE).decode().strip()==ORIGINAL_REFERENCE_HEAD
++ status=git('status','--porcelain=v1','-z','--untracked-files=all',where=ORIGINAL_REFERENCE);assert status==b''
++ package=package_map(ORIGINAL_REFERENCE);assert len(package)==292
++ original=json.loads((ORIGINAL_PHASE/'inputs-after.json').read_bytes())
++ assert {n:{k:v[k] for k in ('bytes','sha256')} for n,v in package.items()}==original
++ assert package[WRITER]['sha256']=='fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79'
++ assert package[CONTEXT]['sha256']=='3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab'
++ index=P(git('rev-parse','--path-format=absolute','--git-path','index',where=ORIGINAL_REFERENCE).decode().strip())
++ config=P(git('rev-parse','--path-format=absolute','--git-common-dir',where=ORIGINAL_REFERENCE).decode().strip())/'config'
++ return {'source':ORIGINAL_REFERENCE_HEAD,'status':base64.b64encode(status).decode(),'package':package,
++  'refs':git('for-each-ref','--format=%(refname) %(objectname)',where=ORIGINAL_REFERENCE).decode(),'indexSHA256':fs(index),'configSHA256':fs(config)}
++
++def reference_inputs():
++ rows=inputs['referenceInputs'];oldCount=newCount=0
++ nativePath=ORIGINAL_PHASE/'result-controller.json'
++ assert fs(nativePath)=='cbfc5dc56516ddeab3a8fd8712d556d6c37b310dc129360f027bde69a8c4addc'
++ native=json.loads(nativePath.read_bytes());assert native['originalReferenceCaptureOnly'] and native['nativeAcceptance'] and native['passedMethods']==['testCaptureImmutableOriginalNumberedRootOracle']
++ newNames=set()
++ for name,row in sorted(rows.items()):
++  safe_rel(name);path=P(row['sourcePath']);s=path.lstat()
++  assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and s.st_uid==501 and path.resolve()==path
++  assert s.st_size==row['bytes'] and stat.S_IMODE(s.st_mode)==row['mode']==420
++  if row['alreadyTracked']:
++   assert row['origin']=='PREVIOUS_QUALIFIED_STYLED_FOOTNOTE_ORACLE' and path==ROOT/name
++   assert name.startswith('docs/validation/20261206-next-pdf-long-styled-footnote/')
++   assert git('rev-parse',NEW+':'+name,where=ROOT).decode().strip()==row['gitBlob'];oldCount+=1
++  else:
++   assert row['origin']=='ACTUAL_ORIGINAL_REFERENCE_043_70a618'
++   assert name==DOCS+path.name and path==ORIGINAL_PHASE/'artifacts'/path.name
++   assert native['artifactFiles'][path.name]=={k:row[k] for k in ('bytes','mode','sha256')};newNames.add(path.name);newCount+=1
++  hh=hashlib.sha256();gg=hashlib.sha1(('blob '+str(s.st_size)+'\0').encode());count=0
++  with path.open('rb') as f:
++   for chunk in iter(lambda:f.read(65536),b''):budget();hh.update(chunk);gg.update(chunk);count+=len(chunk)
++  assert count==row['bytes'] and hh.hexdigest()==row['sha256'] and gg.hexdigest()==row['gitBlob']
++ assert oldCount==34 and newCount==37 and newNames==set(native['artifactFiles'])
++ assert rows[DOCS+'numbered-root-original-oracle.json']['sha256']=='70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402'
++ return rows
++
++def copy_and_commit_original_references(rows):
++ added=[]
++ for name,row in sorted(rows.items()):
++  p=REPO/safe_rel(name)
++  if not row['alreadyTracked']:
++   assert not os.path.lexists(p);sourcePath=P(row['sourcePath'])
++   assert fs(sourcePath)==row['sha256']
++   with sourcePath.open('rb') as src,p.open('xb') as dst:
++    for chunk in iter(lambda:src.read(65536),b''):budget();dst.write(chunk)
++   p.chmod(row['mode']);assert fs(sourcePath)==row['sha256'];added.append(name)
++  s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501
++  assert s.st_size==row['bytes'] and stat.S_IMODE(s.st_mode)==row['mode'] and fs(p)==row['sha256']
++  assert stage_git('hash-object','-w','--',str(p)).decode().strip()==row['gitBlob']
++ assert len(added)==37
++ stage_git('add','--',*added)
++ actual=stage_git('diff','--cached','--name-status','-z').decode().split('\0');assert actual[-1]=='';actual=actual[:-1]
++ assert len(actual)==74 and {actual[i+1] for i in range(0,len(actual),2)}==set(added) and all(actual[i]=='A' for i in range(0,len(actual),2))
++ stage_git('commit','-m','test(pdf): retain exact original numbered-root reference inputs')
++ return added
++
++result={'schema':'pinkha-numbered-root-candidate-source-stage/1','started':now(),'nativeExecuted':False,
++ 'cacheMutation':False,'resolverExecuted':False,'sourceBudgetBytes':SOURCE_DISK,'memoryBudgetBytes':512*1024**2,
+  'expectedRoot':NEW,'oldSource':OLD,'testedBaselineSource':BASELINE_HEAD,'branch':BRANCH,
+  'sourceGrowthObservations':[],'status':'SOURCE_NO_DISPATCH','sourceCreated':False,'leaseCreated':False}
+ lease=None;heldLock=None;code=125
+ try:
+- assert spec['referenceCommit']==OLD and spec['qualifiedRoot']==NEW and spec['testedBaselineCommit']==BASELINE_HEAD
+- assert spec['repository']==str(REPO) and spec['sourceBytes']==160*1024**2 and spec['sourceMemoryBytes']==LIMIT
++ assert spec['candidateCommit']==OLD and spec['qualifiedRoot']==NEW and spec['testedBaselineCommit']==BASELINE_HEAD
++ assert spec['repository']==str(REPO) and spec['sourceBytes']==SOURCE_DISK and spec['sourceMemoryBytes']==LIMIT
+  assert spec['nativeInvocations']==0 and spec['totalSeconds']==300 and spec['perGitSeconds']==45
+- assert spec['branch']==BRANCH and spec['phase']=='original-context-reference-source-stage-r3'
++ assert spec['branch']==BRANCH and spec['phase']=='numbered-root-candidate-source-stage-r1'
+  actualSource=globals().get('EXECUTED_STAGE_SOURCE')
+  assert isinstance(actualSource,bytes) and h(actualSource)==spec['controllerSHA256']
+  assert h(sys.argv[2].encode())==spec['inputsSHA256']
+- assert inputs['schema']=='pinkha-numbered-root-original-reference-source-inputs/1' and inputs['source']==OLD
+- assert len(inputs['files'])==8
++ assert inputs['schema']=='pinkha-numbered-root-candidate-source-inputs/1' and inputs['source']==OLD
++ assert len(inputs['files'])==12 and len(inputs['referenceInputs'])==71
++ assert sum(v['bytes'] for v in inputs['referenceInputs'].values())==239563156
+  assert fs(P('/Users/m1/AGENTS.md'))=='5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc'
+  ap=BASELINE/DOCS/'canonical-phase-accounting-r2.py'
+  assert fs(ap)=='77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6'
+@@ -334,14 +399,14 @@
+   db=max([v[k] for k in fields],default=0);mb=max([v[k] for k in mf],default=0)
+   row.update(diskBytes=db if fields else 'UNKNOWN_PROTECTED_DEVICE',memoryBytes=mb if mf else 'UNKNOWN',ownerAndUIObligationsReleased=False)
+   held.append(row);disk+=db;memory+=mb
+-  assert v.get('workspace') not in (str(BASE),str(BASELINE),str(REPO)),('same source workspace held',str(p))
++  assert v.get('workspace') not in (str(BASE),str(BASELINE),str(REPO),str(ORIGINAL_REFERENCE)),('same source workspace held',str(p))
+  free=shutil.disk_usage(BASE).free
+  mp=owned(['/usr/bin/memory_pressure','-Q']).decode();hw=int(owned(['/usr/sbin/sysctl','-n','hw.memsize']).decode())
+  pct=int(re.search(r'System-wide memory free percentage:\s*(\d+)%',mp).group(1));available=hw*pct//100
+  peers=spec['peers'];assert len(peers)==3
+  expectedPeers={'agent-47d24eb4e77347f6a89ad79ed46edd17':(256*1024**2,256*1024**2),
+  'agent-3f0aa566e5f5467cb3a39b8f30884658':(64*1024**2,256*1024**2),
+- 'agent-30674a23edc04dc3b3771c6d255c64dd':(64*1024**2,256*1024**2)}
++ 'agent-30674a23edc04dc3b3771c6d255c64dd':(576*1024**2,1792*1024**2)}
+  assert {p['agent_id']:(p['diskBytes'],p['memoryBytes']) for p in peers}==expectedPeers
+  pendingDisk=pendingMemory=0
+  for peer in peers:
+@@ -350,12 +415,13 @@
+   peer['pendingDisk']=max(0,peer['diskBytes']-sum(r['diskBytes'] for r in matches if isinstance(r['diskBytes'],int)))
+   peer['pendingMemory']=max(0,peer['memoryBytes']-sum(r['memoryBytes'] for r in matches if isinstance(r['memoryBytes'],int)))
+   pendingDisk+=peer['pendingDisk'];pendingMemory+=peer['pendingMemory']
+- requiredDisk=disk+pendingDisk+160*1024**2+4*1024**3
++ requiredDisk=disk+pendingDisk+SOURCE_DISK+4*1024**3
+  requiredMemory=memory+pendingMemory+LIMIT+int(1.5*1024**3)
+  result['admission']={'at':now(),'freeDisk':free,'requiredDisk':requiredDisk,'availableMemory':available,'requiredMemory':requiredMemory,
+   'memoryPressure':mp,'held':held,'closedFinitePhases':closed,'peers':peers,'unknownOwnerAndDeviceHoldsRetained':True,'processCountsAreAdmissionGates':False}
+  assert free>=requiredDisk and available>=requiredMemory,'source admission refused before Git mutation'
+  rootBefore=snapshot(ROOT,root=True);baselineBefore=snapshot(BASELINE)
++ referenceBefore=reference_source_snapshot();references=reference_inputs()
+  assert rootBefore['head']==NEW and h(base64.b64decode(rootBefore['status']))=='3852ef91bbcba5f1bd20479010c7911185a6e10cac5f31082696dc3c819e79b3'
+  assert baselineBefore['head']==BASELINE_HEAD and baselineBefore['status']==''
+  originalInputs=json.loads((BASE/'baseline-r1/inputs-after.json').read_bytes())
+@@ -367,19 +433,19 @@
+  assert origin in ('https://github.com/davidpovarsky/anytype-swift.git','https://github.com/davidpovarsky/anytype-swift','git@github.com:davidpovarsky/anytype-swift.git','ssh://git@github.com/davidpovarsky/anytype-swift.git'),'existing origin is outside the exact allowed original repository routes'
+  result['originalOriginSHA256']=h(origin.encode())
+  objectStores=[]
+- for original in (BASELINE,ROOT):
++ for original in (BASELINE,ROOT,ORIGINAL_REFERENCE):
+   q=P(git('rev-parse','--path-format=absolute','--git-path','objects',where=original).decode().strip()).resolve()
+   assert q.is_dir() and q.is_absolute() and str(q).startswith('/Users/m1/')
+   if str(q) not in objectStores:objectStores.append(str(q))
+- heldLock=(BASE/'coordination/original-reference-source-mutation.lock').open('a+')
++ heldLock=(BASE/'coordination/candidate-reference-source-mutation.lock').open('a+')
+  fcntl.flock(heldLock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+  lease={'schema':'pinkha-numbered-root-original-reference-source-phase/1','state':'running','workspace':str(REPO),
+   'pid':os.getpid(),'pgid':os.getpgrp(),'started':now(),'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d',
+-  'conversation_id':'conv-255b921ab603498188a57fe1ea49dfdb','estimate_incremental_bytes':160*1024**2,
++  'conversation_id':'conv-255b921ab603498188a57fe1ea49dfdb','estimate_incremental_bytes':SOURCE_DISK,
+   'estimate_incremental_memory_bytes':LIMIT,'nativeInvocations':0,'closure_pending':True,'closure_state':'pending'}
+  write_new(LEASE,(json.dumps(lease,indent=2,sort_keys=True)+'\n').encode());result['leaseCreated']=True
+  write_new(STAGE,actualSource);write_new(SPEC_PATH,sys.argv[1].encode());write_new(INPUT_PATH,sys.argv[2].encode())
+- result.update(status='SOURCE_STAGE_RUNNING',rootBefore=rootBefore,baselineBefore=baselineBefore,baselinePackageBefore=baselinePackageBefore)
++ result.update(status='SOURCE_STAGE_RUNNING',rootBefore=rootBefore,baselineBefore=baselineBefore,baselinePackageBefore=baselinePackageBefore,originalReferenceBefore=referenceBefore,referenceInputs=references)
+  # Fresh own Git store; existing original object stores are READ-ONLY alternates.
+  # No source worktree, ref, index, config, native cache or artifact is changed in either original repository.
+  git('init',str(REPO),where=BASE);result['sourceCreated']=True
+@@ -400,10 +466,14 @@
+   oid=owned(['git','-c','core.fsmonitor=false','-c','protocol.allow=never','-C',str(REPO),'hash-object','-w','--stdin'],b).decode().strip()
+   assert oid==row['gitBlob'] and stage_git('cat-file','blob',oid)==b
+   materialized.append({k:v for k,v in row.items() if k!='content'}|{'path':name})
+- assert CONTEXT in inputs['files']
++ assert CONTEXT in inputs['files'] and WRITER in inputs['files']
++ # Seed only this new object store from exact previously-qualified reference bytes.
++ for name,row in sorted(references.items()):
++  if row['alreadyTracked']:
++   assert stage_git('hash-object','-w','--',row['sourcePath']).decode().strip()==row['gitBlob']
+  stage_git('config','core.sparseCheckout','true')
+  stage_git('config','core.sparseCheckoutCone','false')
+- sparse='/Modules/PinkhaKit/\n/'+DOCS+'context-source-r1/\n/'+DOCS+'canonical-phase-accounting-r2.py\n/'+DOCS+'canonical-phase-proof-inputs/\n'
++ sparse='/Modules/PinkhaKit/\n/'+DOCS+'context-source-r1/\n/'+DOCS+'candidate-source-r1/\n/'+DOCS+'candidate-real-oracle-r1/\n/'+DOCS+'canonical-phase-accounting-r2.py\n/'+DOCS+'canonical-phase-proof-inputs/\n'+''.join('/'+name+'\n' for name in sorted(references))
+  write_new(REPO/'.git/info/sparse-checkout',sparse.encode())
+  stage_git('checkout','-b',BRANCH,OLD)
+  assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''
+@@ -415,23 +485,32 @@
+  parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[OLD,NEW]
+  assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''
+  changed=stage_git('diff','--name-only',NEW,newHead).decode().splitlines()
+- assert changed and all(n in (FIXTURE,CONTEXT) or n.startswith(DOCS) for n in changed),changed
++ assert changed and all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in changed),changed
+  for n,d in spec['protectedHashes'].items():assert fs(REPO/safe_rel(n))==d,(n,'post-merge')
+  package=package_map(REPO);rootPackageTree=tree_map(ROOT,NEW)
+  for n,row in package.items():
+-  if n not in (FIXTURE,CONTEXT):
++  if n not in (WRITER,FIXTURE,CONTEXT):
+    assert rootPackageTree[n]==row['gitBlob'],(n,'qualified Root package parity')
+  assert set(package)==set(rootPackageTree)|{FIXTURE,CONTEXT}
+- assert fs(REPO/DOCS/'context-source-r1/original-numbered-root-reference-controller-r1.py')=='a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc'
++ mergeHead=newHead;mergeParents=parents
++ addedReferences=copy_and_commit_original_references(references)
++ newHead=stage_git('rev-parse','HEAD').decode().strip();assert newHead!=mergeHead
++ parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[mergeHead]
++ assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''
++ assert package_map(REPO)==package
++ finalChanged=stage_git('diff','--name-only',NEW,newHead).decode().splitlines()
++ assert finalChanged and all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in finalChanged)
++ for n,row in references.items():assert stage_git('rev-parse','HEAD:'+n).decode().strip()==row['gitBlob']
+  result['sourceGrowthObservations'].append(source_growth())
+  # Normal push only; a changed public branch causes refusal, never a force update.
+  assert stage_git('ls-remote','origin','refs/heads/'+BRANCH,network=True).decode().split()[0]==OLD
+  result['push']=stage_git('push','origin','HEAD:refs/heads/'+BRANCH,network=True).decode()
+  remoteAfter=stage_git('ls-remote','origin','refs/heads/'+BRANCH,network=True).decode();assert remoteAfter.split()[0]==newHead
+  rootAfter=snapshot(ROOT,root=True);baselineAfter=snapshot(BASELINE);baselinePackageAfter=package_map(BASELINE)
++ referenceAfter=reference_source_snapshot();assert referenceAfter==referenceBefore and reference_inputs()==references
+  assert rootAfter==rootBefore and baselineAfter==baselineBefore and baselinePackageAfter==baselinePackageBefore
+  assert not ACTIVE and all(not v['groupObservationAfterRetirement'] for v in RETIRED.values())
+- result.update(status='SOURCE_NORMAL_MERGE_PUBLISHED',newSource=newHead,parents=parents,changedFromQualifiedRoot=changed,
++ result.update(status='SOURCE_NORMAL_MERGE_PUBLISHED',newSource=newHead,parents=parents,mergeHead=mergeHead,mergeParents=mergeParents,changedFromQualifiedRoot=finalChanged,addedOriginalReferences=addedReferences,referenceCount=71,referenceBytes=239563156,originalReferenceAfter=referenceAfter,
+   sourceCount=len(package),sourceManifest=package,exactProtectedHashes=spec['protectedHashes'],materializedOwnGitObjects=materialized,
+   publicBefore=remoteBefore,publicAfter=remoteAfter,rootAfter=rootAfter,baselineAfter=baselineAfter,
+   baselinePackageAfter=baselinePackageAfter,oldNativeCacheNotAccessed=True)
