@@ -1,0 +1,61 @@
+--- accepted406e
++++ UNBOUND-punctuation-transfer
+@@ -1,19 +1,23 @@
+ #!/usr/bin/env python3
+-"""Read-only exact original reference custody and independent current closure; no native replay."""
++"""UNBOUND read-only exact punctuation red-baseline packet transfer; no native replay."""
+ import base64,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,tarfile,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-with-original-references')
+-BASE=REPO.parent;WORK=BASE/'candidate-numbered-root-r1'
+-BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'
+-OLD='dd3724011258f5a8a748fee179ef511d71ecee02';NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'
+-FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
++REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline')
++BASE=REPO.parent;WORK=BASE/'hebrew-punctuation-baseline-r1'
++BRANCH='codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207'
++OLD='546644d4984b371a4fe528d1060e59468e67bf81';NEW='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'
++FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-OUT=BASE/'coordination/candidate-numbered-root-r1-packet-transfer-r1.json'
+-SEAL_EXPECTED={'active': 0, 'allOwnChildGroupsClosed': True, 'bytes': 1130188, 'error': None, 'manifest': {'bytes': 359603, 'nodeCount': 1254, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-manifest.json', 'regularBytes': 553617112, 'regularFiles': 1105, 'sha256': '4b0f5c34284e70070761d18952e83dce07ebdc583b0b03c1dfb536ca6bde1df2'}, 'nativeExecuted': False, 'packet': {'bytes': 49812194, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-20261207.tar.gz', 'sha256': '1533dbbb4de6ecff7b4231b20ba30ed1b52331412779783d843c6bf81196aa01'}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-full-seal-result.json', 'retired': 16, 'sha256': '28fa3ba886cf6243e4833d623e96a91aea509facc35f83b3a3c4552f0fe59286', 'sourceControllerPGID': 92127, 'sourceControllerPID': 92127, 'status': 'CANDIDATE_FULL_PACKET_SEALED'}
+-EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 0, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json', 'leaseSHA256': '8a8dcaa90c925b5689a9c300eb9aef98bacbf02cf44db7fa302b4625aad12cef', 'nativeResult': {'dependencyCount': 417, 'failedMethods': [], 'inputCount': 294, 'nativeAcceptance': True, 'ownedClosureVerified': True, 'passedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-numbered-root-r1/result-controller.json', 'resolveExit': 0, 'sha256': '6739450a9f9961224da9fa8783de21ad80a7ee7b2f2ff14965d4fe60c95309aa', 'startedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'testExit': 0}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-outer.json', 'receiptSHA256': 'a747f95c874e050c4aa0aa1adf66d351744e5675ca456c30c2aff9bed3683e1c', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
++OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-packet-transfer-r1.json'
++SEAL_EXPECTED={'active': 0, 'allOwnChildGroupsClosed': True, 'bytes': 1390285, 'error': None, 'manifest': {'bytes': 338371, 'nodeCount': 1179, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-manifest.json', 'regularBytes': 308518670, 'regularFiles': 1024, 'sha256': '6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947'}, 'nativeExecuted': False, 'packet': {'bytes': 32969833, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz', 'sha256': '92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-seal-result.json', 'retired': 34, 'sha256': '5404dd015c8f3b72f237c34f350b0d82a671ac1142366b69f7567bd192646c88', 'sourceControllerPGID': 82666, 'sourceControllerPID': 82666, 'status': 'BASELINE_FULL_PACKET_SEALED'}
++EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 1, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json', 'leaseSHA256': 'ba3d8f779a65bd5827139bf39857acd1e75c46c4f8e274914903d992417fffc4', 'nativeResult': {'dependencyCount': 417, 'failedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'inputCount': 297, 'nativeAcceptance': False, 'ownedClosureVerified': True, 'passedMethods': [], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1/result-controller.json', 'resolveExit': 0, 'sha256': 'f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000', 'startedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'testExit': 1}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer.json', 'receiptSHA256': 'ea97bddfc83efbfcb996330e5a652bdd048c41b61c737a07adfc54931e7fdb24', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
++CUSTODY_EXPECTED=None
++assert isinstance(CUSTODY_EXPECTED,dict), 'UNBOUND actual successful independent custody observer; transfer forbidden'
++assert set(CUSTODY_EXPECTED)=={'path','bytes','sha256','observerPID','observerPGID','childCount'}
++assert CUSTODY_EXPECTED['path']=='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure-r2.json'
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not os.path.lexists(OUT)
+ START=time.monotonic();DEADLINE=START+120;LIMIT=256*MIB
+@@ -302,13 +306,21 @@
+ def record(p):
+  p=P(p);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501
+  return {'path':str(p),'bytes':s.st_size,'sha256':fs(p)}
+-proof={'schema':'pinkha-candidate-numbered-root-exact-packet-transfer/1','status':'VERIFYING','at':now(),
++proof={'schema':'pinkha-hebrew-punctuation-baseline-exact-packet-transfer/1','status':'VERIFYING','at':now(),'nativeManualHoldReleased':False,'baselineObservationOnly':True,
+  'pid':os.getpid(),'pgid':os.getpgrp(),'nativeInvocations':0,'sourceMutation':False,'cacheMutation':False,'bounds':{'seconds':120,'memoryBytes':LIMIT}}
+ code=125
+ try:
+- previous=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-full-custody-independent-closure.json')
+- original=j(previous,'0b357f317fcf596ea39485acb1d76653a8b5fca444ae3a8aca88b051003b92cd')
+- assert original['status']=='CANDIDATE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' and original['allOwnObserverGroupsClosed']
++ previous=P(CUSTODY_EXPECTED['path'])
++ original=j(previous,CUSTODY_EXPECTED['sha256'])
++ assert record(previous)=={key:CUSTODY_EXPECTED[key] for key in ['path','bytes','sha256']}
++ assert original['status']=='BASELINE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' and original['allOwnObserverGroupsClosed']
++ assert original['observerPID']==CUSTODY_EXPECTED['observerPID'] and original['observerPGID']==CUSTODY_EXPECTED['observerPGID']
++ assert len(original['observerChildren'])==CUSTODY_EXPECTED['childCount'] and original['observerActivePIDs']==[]
++ assert original['source']==OLD and original['baselineObservationOnly'] is True and original['actualComponentNativeAcceptance'] is False
++ assert original['nativeManualHoldReleased'] is False and original['productAcceptance']=='NOT_ASSERTED'
++ assert original['caseRecords']['assertionFailures']==20 and len(original['caseRecords']['cases'])==40
++ assert original['artifactCount']==82 and original['artifactLogicalBytes']==3141784
++ assert original['fullArchiveReadback']=={'nodeCount':1179,'regularFiles':1024,'regularBytes':308518670,'allBytesAndMetadataExact':True,'currentPhaseAndMetadataTreesExact':True}
+  observations=[observe(original['observerPID'],original['observerPGID'])]
+  observations += [observe(v['pid'],v['pgid']) for v in original['observerChildren']]
+  assert all(closed(v) for v in observations)
