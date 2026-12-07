@@ -1,0 +1,87 @@
+{
+  "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "atUTC": "2026-12-07T14:04:20.885196+00:00",
+  "findings": [],
+  "inverse": {
+    "allNineOriginalFunctionsByteExact": true,
+    "bytes": 25179,
+    "operations": 26,
+    "parent": {
+      "bytes": 39068,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/hebrew-punctuation-packet-transfer-r1-ssh.py",
+      "sha256": "28187288b22a61f7e2ba0157e2d34a331ee6d9c6e4825da9f0d452ecdd5f3d71"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/whole-client-source-inverse-r2.json",
+    "sha256": "117684f5b6c450da9a56d330540dfedbd4105f0cc64a7885872c5e9ef95772c2",
+    "wholeForwardAndReverseIndependentlyExact": true
+  },
+  "notPerformed": {
+    "MacQuery": true,
+    "archiveRead": true,
+    "cacheMutation": true,
+    "native": true,
+    "resourceRelease": true,
+    "sharedRefMutation": true,
+    "verifierInvocation": true
+  },
+  "public": {
+    "commit": "c54f8e99e2561a22d68ed3de591b7b063f6d9f29",
+    "completeBytesExact": true,
+    "gitBlob": "2e5a9b49c26190afd8e65a8d5c46c9769cb311e9",
+    "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py"
+  },
+  "retainedManifest": {
+    "bytes": 338371,
+    "directories": 155,
+    "nativeOutcome": "ORIGINAL_BASELINE_2_FAIL_20_ASSERTIONS_0_UNEXPECTED",
+    "nodes": 1179,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/readback/archive-manifest.json",
+    "productAcceptance": "NOT_ASSERTED",
+    "regularBytes": 308518670,
+    "regularFiles": 1024,
+    "sha256": "6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947"
+  },
+  "reviewed": [
+    "CompressedPipe",
+    "GzipStream",
+    "manifest_checked",
+    "verify_stream",
+    "exact caller packet/EOF and zero-exit conjunction; remaining lifecycle belongs to Root full review"
+  ],
+  "reviewer": "/root/research_workspace",
+  "schema": "pinkha-research-punctuation-root-stream-parser-source-review/1",
+  "scopeLimit": "Bounded source review only. Root owns complete policy/admission, grant, signal/handle lifecycle, actual stream execution and independent disposition.",
+  "source": {
+    "bytes": 49057,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py",
+    "sha256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8"
+  },
+  "sourceReasoning": [
+    "CompressedPipe uses only the owned SSH stdout handle, nonblocking selector waits with budget checks, fixed65536-byte os.read, exact compressed maximum/count/hash and explicit EOF. No packet is retained.",
+    "GzipStream bounds each decoder output and each consumer read to65536 bytes, preserves unconsumed input between bounded decoder calls, drains internally pending output, fails truncated input, and rejects unused data or another compressed chunk after the single gzip member ends.",
+    "The decoded total is bounded512MiB. Header/trailer completion and actual stdout EOF are required after tarfile reaches its end marker; the final exact compressed size32969833 and SHA92f8 cover every compressed byte.",
+    "The exact338371-byte manifest hash binds all1179 canonical relative names and only regular files/directories. Every streamed member must be unique and present; regular size plus full chunkedSHA and directory type/size are checked. Exact mode/uid/gid/type dictionaries must match the immutable manifest.",
+    "Final map equality and counts require1024 files,155 directories and308518670 regular bytes. No extraction, no path-based read of an archive member and no tar link resolution occurs.",
+    "Successful stream verification alone does not accept remote closure: the actual caller additionally requires strictSSH zero exit, exact remote streamed byte/hash proof, original unchanged-after-read and zero spawned children. Failure remains separate and cannot release the hold.",
+    "Existing original2FAIL/20 assertion disposition is explicit; source review neither converts it to product acceptance nor asserts stream/native execution."
+  ],
+  "status": "SOURCE_CLEAR_REQUESTED_STREAM_PARSER_SLICE",
+  "unchangedBoundary": {
+    "embeddedRemoteSHA256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce",
+    "originalFunctionNames": [
+      "now",
+      "sha",
+      "cancel",
+      "group",
+      "observation",
+      "signal_owned",
+      "retire",
+      "wait_once",
+      "cleanup"
+    ],
+    "sourceBudgetMiB": [
+      64,
+      256
+    ]
+  }
+}
