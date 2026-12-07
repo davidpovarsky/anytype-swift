@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha.dictionary-actual-custody-observer-whole-inverse/1",
+  "parent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/failure-custody-r3-pdf-forecast/independent-closure/read-current-originals.py",
+    "bytes": 13317,
+    "sha256": "4574d831050245d6d996237a4ba58879aa89d967807e31b2ba2b9bbaadb3216b"
+  },
+  "child": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/read-current-originals-r1.py",
+    "bytes": 17080,
+    "sha256": "36cb0ae26834f9cfb5f4b7a4f0bdccbc6874db7d80d8a0ffc25c993e28a02306"
+  },
+  "operations": [
+    {
+      "old": "import os,json,hashlib,base64,stat,signal,datetime,socket,fcntl,ctypes,tarfile,time",
+      "new": "import os,json,hashlib,base64,stat,signal,datetime,socket,fcntl,ctypes,tarfile,time,resource",
+      "expectedCount": 1
+    },
+    {
+      "old": "signal.alarm(40)\nDEADLINE=time.monotonic()+38",
+      "new": "signal.alarm(480)\nDEADLINE=time.monotonic()+450",
+      "expectedCount": 1
+    },
+    {
+      "old": "/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs",
+      "new": "/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a/baseline-r1-budget-race",
+      "expectedCount": 1
+    },
+    {
+      "old": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1",
+      "new": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1",
+      "expectedCount": 1
+    },
+    {
+      "old": "/Users/m1/builds/pinkha-next-task-stream-completion-255b921a",
+      "new": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a",
+      "expectedCount": 1
+    },
+    {
+      "old": "ATTEMPT=\"baseline-r1-20261207-0400\"",
+      "new": "ATTEMPT=\"baseline-r1-20261207\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "pinkha-next-task-stream-255b921a-baseline-r1-failure-custody-r2.json",
+      "new": "pinkha-next-synchronized-dictionary-255b921a-baseline-r1-failure-custody.json",
+      "expectedCount": 1
+    },
+    {
+      "old": "7bc70d1a80e5b378e8b8f58ad7b7d90c4706a09697c7b3dd235ef13b2e7e5d95",
+      "new": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2",
+      "expectedCount": 2
+    },
+    {
+      "old": "ORIGINAL_RESOLVE_FAILURE_SEALED_NO_NATIVE_REPLAY",
+      "new": "ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY",
+      "expectedCount": 1
+    },
+    {
+      "old": "assert r[\"nativeInvocations\"]==0 and r[\"oldNativeTests\"]==0",
+      "new": "assert r[\"nativeInvocations\"]==0 and r[\"oldNativeTests\"] is None and r[\"actualCases\"] is None\nassert r[\"oldResolveExit\"]==0 and r[\"oldNativeExit\"]==-15 and r[\"oldNativeDispatched\"] is True\nassert r[\"oldNativeResult\"]==\"BUILD_INTERRUPTED_AFTER_OWNED_BUDGET_SAMPLING_ERROR\"\nassert r[\"cacheReuseAuthorized\"] is False and r[\"originalOwnersReleased\"] is False",
+      "expectedCount": 1
+    },
+    {
+      "old": "fixed=[65683,65699,65701,65703,65705,65708,65713,65716,65718,65720,65724,73449,73456,73457]",
+      "new": "fixed=[34736,34749,34750,34751,34752,34755,34756,34757,34758,34782,35048,35049,35050,35053,35054,35055,35056,35057,35058,35060,35074,35075,35076,35079,35081,35086,35088,35091,35093,35094,35096,35100,35101,35102,35106,35108,35109,35110,35111,35112,35114,35116,35117,35121,35123,35127,35130,35138,35144,35146,35150]",
+      "expectedCount": 1
+    },
+    {
+      "old": "pinkha-task-stream-255b921a-",
+      "new": "pinkha-synchronized-dictionary-255b921a-",
+      "expectedCount": 3
+    },
+    {
+      "old": "len(rows)==manifest[\"members\"]==277",
+      "new": "len(rows)==manifest[\"members\"]==8219",
+      "expectedCount": 1
+    },
+    {
+      "old": "assert r[\"originalFailureArchive\"]=={\"path\":str(archive),\"bytes\":50799703,\"sha256\":\"31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1\",\"members\":277,\"fileBytes\":55471273,\"allMembersReadBack\":True,\"fullOriginalTreesStable\":True,\"hardlinkTopologyAndXattrsRecordedInManifest\":True,\"noRestoreOrDeletionQualification\":True}\nassert archive.stat().st_size==50799703 and stream_hash(archive)==\"31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1\"",
+      "new": "EXPECTED_ARCHIVE=json.loads(\"{\\\"allMembersReadBack\\\":true,\\\"bytes\\\":522521190,\\\"fileBytes\\\":40348995666,\\\"fullOriginalTreesStable\\\":true,\\\"hardlinkTopologyAndXattrsRecordedInManifest\\\":true,\\\"members\\\":8219,\\\"noSparseLayoutRestoreOrDeletionQualification\\\":true,\\\"originalAllocationMetadataRecorded\\\":true,\\\"path\\\":\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a/baseline-r1-budget-race/complete-original-failure.tar.gz\\\",\\\"sha256\\\":\\\"3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9\\\",\\\"sparseLogicalBytesPreserved\\\":true}\")\nassert r[\"originalFailureArchive\"]==EXPECTED_ARCHIVE\nassert archive.stat().st_size==EXPECTED_ARCHIVE[\"bytes\"] and stream_hash(archive)==EXPECTED_ARCHIVE[\"sha256\"]",
+      "expectedCount": 1
+    },
+    {
+      "old": "assert seen==set(rows) and total==55471273",
+      "new": "assert seen==set(rows) and total==40348995666\nassert manifest[\"originalSparseFilesNotRewritten\"] is True and manifest[\"sparseExtentRestorationQualified\"] is False\nassert manifest[\"allocationBlocksRecorded\"] is True",
+      "expectedCount": 1
+    },
+    {
+      "old": "PREVIOUS=OUT.parent/\"baseline-r1-resolve-failure\"\nPREVIOUS_LEASE=LEDGER/\"leases\"/\"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json\"\ndef native_path(name):\n if name==\"original-controls\":return OLD\n if name.startswith(\"original-controls/\"):return OLD/name.removeprefix(\"original-controls/\")\n if name==\"original-workspace\":return WORK\n if name.startswith(\"original-workspace/\"):return WORK/name.removeprefix(\"original-workspace/\")\n if name==\"previous-failed-custody\":return PREVIOUS\n if name.startswith(\"previous-failed-custody/\"):return PREVIOUS/name.removeprefix(\"previous-failed-custody/\")\n if name==\"previous-failed-custody-lease.json\":return PREVIOUS_LEASE\n if name.startswith(\"original-leases/\"):\n  assert name in (\"original-leases/inner.json\",\"original-leases/supervisor.json\")\n  return LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+(\"-supervisor\" if name.endswith(\"supervisor.json\") else \"\")+\".json\")\n assert name.startswith(\"original-locks/\") and name.count(\"/\")==1\n return LEDGER/\"locks\"/name.split(\"/\",1)[1]",
+      "new": "def native_path(name):\n    if name==\"original-controls\" or name.startswith(\"original-controls/\"):return OLD/name.removeprefix(\"original-controls/\") if name!=\"original-controls\" else OLD\n    if name==\"original-workspace\" or name.startswith(\"original-workspace/\"):return WORK/name.removeprefix(\"original-workspace/\") if name!=\"original-workspace\" else WORK\n    if name.startswith(\"original-leases/\"):\n        assert name in (\"original-leases/inner.json\",\"original-leases/supervisor.json\")\n        suffix=\"-supervisor\" if name.endswith(\"/supervisor.json\") else \"\"\n        return LEDGER/\"leases\"/(\"pinkha-next-synchronized-dictionary-255b921a-\"+ATTEMPT+suffix+\".json\")\n    assert name.startswith(\"original-locks/\") and name.count(\"/\")==1\n    return LEDGER/\"locks\"/name.split(\"/\",1)[1]\n",
+      "expectedCount": 1
+    },
+    {
+      "old": " nonempty_xattrs+=bool(attrs)\n assert stable(a)==stable(p.lstat())",
+      "new": " nonempty_xattrs+=bool(attrs)\n assert a.st_blocks==row[\"blocks512\"] and a.st_blocks*512==row[\"allocatedBytes\"]\n assert stable(a)==stable(p.lstat()) and p.lstat().st_blocks==a.st_blocks",
+      "expectedCount": 1
+    },
+    {
+      "old": " remaining();members.add(name)\n a=p.lstat()",
+      "new": " remaining();assert len(members)<8219 and name not in members;members.add(name)\n a=p.lstat()",
+      "expectedCount": 1
+    },
+    {
+      "old": "for name,p in [(\"original-controls\",OLD),(\"original-workspace\",WORK),(\"previous-failed-custody\",PREVIOUS),(\"previous-failed-custody-lease.json\",PREVIOUS_LEASE),(\"original-leases/inner.json\",LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\".json\")),(\"original-leases/supervisor.json\",LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\"-supervisor.json\"))]:\n collect(p,name)",
+      "new": "for name,p in [(\"original-controls\",OLD),(\"original-workspace\",WORK),(\"original-leases/inner.json\",LEDGER/\"leases\"/(\"pinkha-next-synchronized-dictionary-255b921a-\"+ATTEMPT+\".json\")),(\"original-leases/supervisor.json\",LEDGER/\"leases\"/(\"pinkha-next-synchronized-dictionary-255b921a-\"+ATTEMPT+\"-supervisor.json\"))]:\n collect(p,name)",
+      "expectedCount": 1
+    },
+    {
+      "old": "expected={\n str(OLD/\"run_original_task_stream_baseline.py\"):\"785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f\",\n str(OLD/\"native-spec.json\"):\"f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e\",\n str(OLD/\"root-allocation.json\"):\"734501df4d848a16b643d308b39485aae49ab08c12149f8063ae5caa13d8ba57\",\n str(OLD/\"remote_supervisor.py\"):\"7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0\",\n str(OLD/\"evidence\"/ATTEMPT/\"receipt.json\"):\"7332ebcfa3b4bc286786782841ee839f60b919352ac7345c9e350184743bc026\",\n str(OLD/\"evidence\"/ATTEMPT/\"execution-receipt-before-seal.json\"):\"cda1bb655397afa3963f77cf6dc2d9e132e99c488cdfa906499f3321cbe4abee\",\n str(OLD/(ATTEMPT+\"-supervisor.json\")):\"e87a9c2638b921e513ce5cf9dcc278803f53421c2d4348f40f50d2745f9982c0\",\n str(WORK/\".task-stream-owner.json\"):\"2c1382e65708a10fc79ad7cbee01cdf01d82af180aad9602d3929c10a49dc5ce\",\n str(LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\".json\")):\"164b43fcdc9eff15afbebc870e8c2d945a57446bf5198607bd6599219c7c4c47\",\n str(LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\"-supervisor.json\")):\"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002\"\n}",
+      "new": "expected=json.loads(\"{\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/run_original_anytypecore_baseline.py\\\":\\\"90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/native-spec.json\\\":\\\"90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/root-allocation.json\\\":\\\"22e21e130a78ac5ec5c91b2c3286df9d5d0da64bb63db10db3e2d6e6ef5f1ed8\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/remote_supervisor.py\\\":\\\"78edefb681def4dd49722fd53038ec098fe8ee0a9e21bdea369725ceb628ec47\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-package-inputs.json\\\":\\\"fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-dependency-git-map.json\\\":\\\"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/before-native-dependencies.json\\\":\\\"bd7c4af58907ecefe4117bcfbcf920a0ce96078554a6cc7a7fe3258d9e812042\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/execution-receipt-before-seal.json\\\":\\\"0bafd843d33adf53bde7467d6f326b1f6a7d4cf934643551831f1cea6e3579e2\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stderr\\\":\\\"52a61ed81e9982a4d19f28921850bc95b5cea592c255dbb388c3eb166c3b8bce\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stdout\\\":\\\"f31eb0ac22a3fb02533813c3b85392f24a968f8d6e54e9a8193e564d1913435d\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/receipt.json\\\":\\\"e28a6bf6167216d8ba3c5a777ebf3be88bd0bcd13682c8c16217a9ffa67438ef\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolved-pin-before.json\\\":\\\"5d0327e5bf30292ef8ee7538c6d24875e2b1aec546f17b1b22a2fca1c0b6ed97\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolver-outputs-before.json\\\":\\\"5f8c00906b4be6fa6ca9f594c9cf77f8c862e6b1d42a5ca270bb43cf5d792fd7\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-after-final.json\\\":\\\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-before.json\\\":\\\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/baseline-r1-20261207-supervisor.json\\\":\\\"98440ad2aef7fe2eae0539c912ed78be04d81e11969c2b5b70a55a15409f86a0\\\",\\\"/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/.synchronized-dictionary-owner.json\\\":\\\"c1a80f7b37028d0415b7a74a122686dc8a0a4a5d051f0c9b11c1ed06e2c261e6\\\",\\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207.json\\\":\\\"2b195b928976392424c996c5ffb7745731eb2f83e2eb0833f31095c340e77b3b\\\",\\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207-supervisor.json\\\":\\\"c191741221d32c3d0e0e1d73922c5dd5c7cb5f938456854f088d7197aac1f896\\\"}\")",
+      "expectedCount": 1
+    },
+    {
+      "old": "manifest,_=read(OLD/\"inputs\"/\"whole-original-package.json\",\"40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255\")\nrows=[x for x in json.loads(manifest)[\"files\"] if x[\"sha\"]!=\"1066477df6395743ac8e101785a02a0bd3037a81\"]\nassert len(rows)==15 and sum(x[\"bytes\"] for x in rows)==54669\npackage=[]\nfor row in rows:\n b,item=read(WORK/\"source\"/row[\"path\"],row[\"sha256\"])\n assert len(b)==row[\"bytes\"] and hashlib.sha1((\"blob \"+str(len(b))+\"\\0\").encode()+b).hexdigest()==row[\"sha\"]\n package.append(item)\npin,_=read(WORK/\"source\"/\"Modules/AsyncTools/Package.resolved\",\"8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba\")\nassert len(pin)==685\n",
+      "new": "package_manifest,_=read(OLD/\"inputs\"/\"original-package-inputs.json\",\"fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1\")\npm=json.loads(package_manifest)\nassert pm[\"baseline\"]==\"dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e\" and pm[\"originalFileCount\"]==68\npackage_rows=pm[\"baselineFiles\"];assert len(package_rows)==69\npackage=[]\nfor name,row in sorted(package_rows.items()):\n assert name.startswith((\"Modules/AnytypeCore/\",\"Modules/Logger/\",\"Modules/AppTarget/\")) and row[\"gitMode\"]==\"100644\"\n b,item=read(WORK/\"source\"/name,row[\"sha256\"])\n assert len(b)==row[\"bytes\"] and hashlib.sha1((\"blob \"+str(len(b))+\"\\0\").encode()+b).hexdigest()==row[\"gitBlob\"]\n package.append(item)\nassert sum(x[\"bytes\"] for x in package)==139949\n",
+      "expectedCount": 1
+    },
+    {
+      "old": "assert stat.S_ISDIR((OLD/\"evidence\"/ATTEMPT/\".build\").lstat().st_mode)\nprint(json.dumps({\"schema\":\"pinkha.task-stream-complete-failure-independent-closure/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\"files\":files,\"observations\":observations,\"locks\":locks,\"originalBindings\":originals,\"original15Files\":package,\"actualResolveExit\":1,\"nativeTests\":0,\"originalRawPendingLeaseUnchanged\":True,\"custodyPass\":True,\"archive\":r[\"originalFailureArchive\"],\"all277MembersIndependentlyReadAndMatched\":True,\"all277OriginalNodesAndRawXattrsCurrentlyExact\":True,\"nonemptyXattrNodes\":nonempty_xattrs,\"actualCustodyControllerAndChildrenClosed\":True,\"firstFailedCustodyFullyIncluded\":True,\"noSourceOrLeaseWrites\":True,\"resourceReleaseRequiresRootDisposition\":True},sort_keys=True))\n",
+      "new": "assert len(originals)==19 and len(observations)==54\nsummary={\"schema\":\"pinkha.synchronized-dictionary-complete-failure-independent-closure/1\",\n \"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\n \"files\":files,\"observations\":observations,\"locks\":locks,\"originalBindings\":originals,\"original69Files\":package,\n \"actualResolveExit\":0,\"actualNativeExit\":-15,\"actualTests\":None,\"actualCases\":None,\n \"originalRawResultAndLeasesUnchanged\":True,\"custodyPass\":True,\"archive\":r[\"originalFailureArchive\"],\n \"all8219MembersIndependentlyReadAndMatched\":True,\"all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact\":True,\n \"logicalFileBytes\":total,\"nonemptyXattrNodes\":nonempty_xattrs,\"actualCustodyControllerAndChildrenClosed\":True,\n \"noSourceOrLeaseWrites\":True,\"sparseExtentRestoreOrDeletionQualified\":False,\"resourceReleaseRequiresRootDisposition\":True}\npayload=json.dumps(summary,sort_keys=True)\nassert len(payload.encode())<=16*MIB\nassert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=232*MIB\nprint(payload)\n",
+      "expectedCount": 1
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "unchangedDefinitions": [
+    "remaining",
+    "stable",
+    "read",
+    "native_xattrs",
+    "stream_hash",
+    "absent"
+  ],
+  "changedDefinitions": [
+    "native_path",
+    "collect"
+  ],
+  "operationCount": 22
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "pinkha.dictionary-independent-custody-outer-whole-inverse/1",
+  "parent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py",
+    "bytes": 6595,
+    "sha256": "68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389"
+  },
+  "child": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/launch-current-originals-r1.template.py",
+    "bytes": 8538,
+    "sha256": "12b415bffc30535883b1b5d42a34bb45fffe6ccd878f391f9012b3f6daa81ce7"
+  },
+  "operations": [
+    {
+      "old": "\"\"\"One failure-custody SSH invocation; no replay of the resolver or tests.\"\"\"",
+      "new": "\"\"\"One independent read-only custody/archive observation; no native replay.\"\"\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers\")",
+      "new": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1\")",
+      "expectedCount": 1
+    },
+    {
+      "old": "SOURCE=BASE/\"seal_original_failure_r2.py\"",
+      "new": "SOURCE=BASE/\"read-current-originals-r1.py\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "EXPECTED=\"7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2\"",
+      "new": "EXPECTED=\"36cb0ae26834f9cfb5f4b7a4f0bdccbc6874db7d80d8a0ffc25c993e28a02306\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "ROOT_GRANT_SHA256=\"49e60383fca59c1240529301f64aeca89ce315b9fa93e9b7deb0fb6740b4d8b0\"",
+      "new": "ROOT_GRANT_SHA256=\"UNBOUND_ROOT_INDEPENDENT_CUSTODY_READ_GRANT\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "ROOT_GRANT_PATH=BASE/\"root-one-failure-custody-grant-r1.json\"",
+      "new": "ROOT_GRANT_PATH=BASE/\"root-one-independent-custody-read-grant-r1.json\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "assert re.fullmatch(\"[a-f0-9]{64}\",ROOT_GRANT_SHA256),\"UNBOUND_ROOT_FAILURE_CUSTODY_GRANT\"",
+      "new": "assert re.fullmatch(\"[a-f0-9]{64}\",ROOT_GRANT_SHA256),\"UNBOUND_ROOT_INDEPENDENT_CUSTODY_READ_GRANT\"",
+      "expectedCount": 1
+    },
+    {
+      "old": "<exact-dictionary-failure-custody7b1e0d29>",
+      "new": "<exact-dictionary-custody-independent-read36cb0ae2>",
+      "expectedCount": 1
+    },
+    {
+      "old": "pinkha.synchronized-dictionary-original-failure-custody-transport/1",
+      "new": "pinkha.synchronized-dictionary-complete-custody-readonly-transport/1",
+      "expectedCount": 1
+    },
+    {
+      "old": "signal.alarm(630)",
+      "new": "signal.alarm(540)",
+      "expectedCount": 1
+    },
+    {
+      "old": "end=time.monotonic()+600",
+      "new": "end=time.monotonic()+510",
+      "expectedCount": 1
+    },
+    {
+      "old": "# Inner owns a480s work/540s hard bound and its two real read commands.",
+      "new": "# Reader owns a450s work/480s alarm bound and launches no child commands.",
+      "expectedCount": 1
+    },
+    {
+      "old": "<=8*1024**2",
+      "new": "<=16*1024**2",
+      "expectedCount": 1
+    },
+    {
+      "old": "            assert v[\"status\"]==\"ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY\" and v[\"exit\"]==0\n            assert v[\"allOwnChildrenClosed\"] is True and v[\"originalFailureCustodyComplete\"] is True\n            r[\"actualCustodyResult\"]=v",
+      "new": "            assert v[\"schema\"]==\"pinkha.synchronized-dictionary-complete-failure-independent-closure/1\"\n            assert v[\"custodyPass\"] is True and v[\"actualCustodyControllerAndChildrenClosed\"] is True\n            assert v[\"all8219MembersIndependentlyReadAndMatched\"] is True\n            assert v[\"all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact\"] is True\n            assert v[\"archive\"][\"sha256\"]==\"3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9\"\n            assert v[\"archive\"][\"bytes\"]==522521190 and v[\"archive\"][\"members\"]==8219\n            assert v[\"archive\"][\"fileBytes\"]==v[\"logicalFileBytes\"]==40348995666\n            assert len(v[\"observations\"])==54 and all(x[\"pidAbsent\"] and x[\"groupAbsent\"] for x in v[\"observations\"])\n            assert len(v[\"locks\"])==3 and all(x[\"free\"] is True for x in v[\"locks\"])\n            assert len(v[\"original69Files\"])==69 and sum(x[\"bytes\"] for x in v[\"original69Files\"])==139949\n            assert len(v[\"originalBindings\"])==19 and v[\"originalRawResultAndLeasesUnchanged\"] is True\n            assert v[\"actualResolveExit\"]==0 and v[\"actualNativeExit\"]==-15 and v[\"actualTests\"] is None and v[\"actualCases\"] is None\n            assert v[\"noSourceOrLeaseWrites\"] is True and v[\"resourceReleaseRequiresRootDisposition\"] is True\n            assert v[\"sparseExtentRestoreOrDeletionQualified\"] is False\n            assert v[\"files\"][\"source\"][\"sha256\"]==\"7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2\"\n            r[\"actualCustodyResult\"]={k:v[k] for k in (\"schema\",\"atUTC\",\"readerPID\",\"readerPGID\",\"custodyPass\",\"archive\",\"logicalFileBytes\",\"nonemptyXattrNodes\",\"actualCustodyControllerAndChildrenClosed\",\"noSourceOrLeaseWrites\",\"resourceReleaseRequiresRootDisposition\")}\n            r[\"actualCustodyResult\"].update(observationCount=54,originalSourceCount=69,originalBindingsCount=19,\n                all8219MembersIndependentlyReadAndMatched=True,all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact=True,\n                fullRawPath=str(OUTPUT/\"stdout.txt\"),fullRawSHA256=r[\"stdout.txt\"][\"sha256\"],fullRawBytes=r[\"stdout.txt\"][\"bytes\"])",
+      "expectedCount": 1
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "allThreeDefinitionsExact": [
+    "absent",
+    "interrupted",
+    "write"
+  ],
+  "operationCount": 14
+}
