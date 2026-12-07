@@ -1,0 +1,338 @@
+--- executed-native-spec-r2.json
++++ proposed-native-spec-r3.json
+@@ -143,11 +143,11 @@
+     "--filter",
+     "PinkhaResearchTopicQuestionsTests"
+   ],
+-  "controlRevision": 2,
++  "controlRevision": 3,
+   "controllerPredecessor": {
+-    "bytes": 44508,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-paragraph-native/run-heading-paragraph10-mac1-r2-lifecycle.py",
+-    "sha256": "c768ae988c8d4d683b968c84d1dd1a48cdd9319eff26dc47b7634600276be818"
++    "bytes": 45344,
++    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/run-topic-questions10-mac1-r2-peer-source-budget.py",
++    "sha256": "d083472668148fd35632f4317fffaa58b8e4e5eee61d3ba0b295444a41728bf6"
+   },
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "deadlineSeconds": 420,
+@@ -165,11 +165,35 @@
+     "testSixtyFourCapturesAnd8192MatchesPreserveOrderAndRealCancellation",
+     "testUnicodeScopeAndCanonicalIdentityRemainByteExactWhileGroupUsesOriginalRule"
+   ],
++  "fixtureCorrection": {
++    "change": "Assign the original customMetadata dictionary using original TorahAssociationDisplayFormatter.customLabelKey in two fixture mutations; no replacement model or optional no-op.",
++    "completeTwoReplacementInverse": true,
++    "correctedFixtureBlob": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6",
++    "correctedFixtureBytes": 27095,
++    "correctedFixtureSHA256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a",
++    "diffSHA256": "5bbb9709b962a8fbce22e3c1f1c0a614da58eaa4a7db784104ec94cbc7e0bb04",
++    "methodsAndAssertionsUnchanged": true,
++    "originalFixtureBlob": "6111c3b9098113898ad221783d79324743bed30c",
++    "originalFixtureSHA256": "db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69",
++    "originalFormatter": {
++      "blob": "3cc33287817400a7e8983ac6eaf0ab4279876756",
++      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
++      "sha256": "3ed0139f08f1318861b19dcee44fe00c82087ed93862213f467390f1ab9606dd"
++    },
++    "originalModels": {
++      "blob": "e9bcec8e147ccd196d6d585bc5d1198b7d023078",
++      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
++      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1"
++    },
++    "proofSHA256": "63bf3dab69818272986430e8395286a2b606e9cd95a78ac73643d8490099ea27",
++    "publicSource": "c9fea61d2b88456051c58fc858280208ba6ccd18"
++  },
+   "frozenSource": {
+-    "bytes": 161624,
++    "bytes": 161764,
+     "count": 293,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/native-source-freeze-r1.json",
+-    "sha256": "ce3f8904dd189245c3746784c4fb7da2ee616411ede0c50d890e5bc6e8c94570"
++    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/native-source-freeze-r2.json",
++    "sha256": "7fa97d10f71f16a5128d7ce83740e3a54e50edc6fe08ce461c7504034c27230f",
++    "sourceBytes": 3435570
+   },
+   "grammar": {
+     "boundary": "Syntax only; no App typecheck, mounted UI, original native question route or device acceptance.",
+@@ -202,15 +226,24 @@
+     "source": "2d6cd6c96f83068169b2a40d751c4aef912a7f7a"
+   },
+   "incrementalDiskBytes": 536870912,
+-  "nativeAttemptNumber": 1,
++  "nativeAttemptNumber": 2,
+   "nativeMemoryBytes": 1610612736,
+   "newControllerChanges": [
+-    "TopicQuestions scope, filter, three original App grammar paths and complete source freeze; product source stays separate from docs-only publication.",
+-    "Bind actual Heading10 receipt, immutable full packet, sealed/live38, root proofb271, corrected independent closure, numeric supplement and finished lease snapshot. Retain original comparison success/failure packets.",
+-    "Use all four exact prior Heading original metadata pointers before/after; assert all checked.",
+-    "Preserve accepted c768 masked child launch, same-PID exec envelope, retained Popen identities, permanent first-closure retirement and bounded cleanup without renewed numeric signal authority.",
+-    "Preserve original canonical77ffe accounting/proofs, original417 Kit, manifests/pins/config checks, every resource/OS threshold and deadline; no process-count admission gate."
++    "Distinct second actual native phase; R1 compile-only evidence retained.",
++    "Only two original-API fixture accesses corrected after full R1 failure custody.",
++    "Fresh actual corrected-source freeze.",
++    "Bind actual source stage, not synthetic expected manifest.",
++    "Exact corrected fixture, ten methods/assertions unchanged.",
++    "Distinct actual attempt label.",
++    "Distinct managed phase key; no old lease reuse.",
++    "Truthful prior failure retained; no acceptance weakening.",
++    "Bind full failed first phase/Products/closed lease and exact two-field inverse before second native cache use."
+   ],
++  "originalLifecycleController": {
++    "bytes": 44508,
++    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-paragraph-native/run-heading-paragraph10-mac1-r2-lifecycle.py",
++    "sha256": "c768ae988c8d4d683b968c84d1dd1a48cdd9319eff26dc47b7634600276be818"
++  },
+   "originalSupplementalContracts": {
+     "bindings": {
+       "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift": {
+@@ -282,17 +315,35 @@
+       "disk": 67108864,
+       "memory": 268435456,
+       "owner": "/root/engine_editor",
+-      "scope": "Root explicitly raised current Engine source RAM to256MiB after actual peer source aggregate memory refusal; disk64MiB. Video native and custody remain closed."
++      "scope": "Current Engine source64MiB/256MiB; Video native/custody closed and SpaceRecency native unallocated."
+     },
+     {
+       "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+       "disk": 167772160,
+       "memory": 268435456,
+       "owner": "/root/pdf_export",
+-      "scope": "Root explicitly raised current PDF source RAM to256MiB after actual b556 source-phase aggregate memory refusal with Git peak117587968B; disk160MiB. No PDF native allocated."
++      "scope": "PDF R5 source merge277599 actually closed40 children; finite512MiB RAM phase released. Current source160MiB/256MiB, native0, per explicit worker closure. Fresh actual leases still counted."
+     }
+   ],
+-  "phase": "mac1-topic-questions-r1-warm",
++  "phase": "mac1-topic-questions-r2-fixture-api-corrected",
++  "previousExecutedControl": {
++    "meaning": "Control revision2 actually drove native attempt1/compile-only0; original control revision1 was never executed.",
++    "rootReview": {
++      "bytes": 1293,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/root-controller-r2-final-review.json",
++      "sha256": "23d5fc2d89edbda61893c16c286561deb105f33626b75b50cdd0f3d8fdd4a568"
++    },
++    "runner": {
++      "bytes": 45344,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/run-topic-questions10-mac1-r2-peer-source-budget.py",
++      "sha256": "d083472668148fd35632f4317fffaa58b8e4e5eee61d3ba0b295444a41728bf6"
++    },
++    "spec": {
++      "bytes": 22472,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/native-spec-r2.json",
++      "sha256": "944b29eb762d00ee15b7933a0d40d64b2e2fe1663e71f09e97b37f87fa6b9491"
++    }
++  },
+   "priorCompileFailure": {
+     "appGrammarFilesPassed": 3,
+     "closedChildren": 4,
+@@ -315,6 +366,16 @@
+     },
+     "receiptSHA256": "ab2d81fa2d9aca4091145548dc0c9990660bacccffaed6983f3a7ad6e2a4362f",
+     "source": "d959aa20d3ed52085c0cc6566342e58beb0dc6ef"
++  },
++  "priorControlResourceSuccessor": {
++    "changes": [
++      "Engine source64MiB disk, memory128MiB→256MiB",
++      "PDF source160MiB disk, memory128MiB→256MiB"
++    ],
++    "fullInverseToUnexecuted36710": true,
++    "phaseUnchanged": true,
++    "reason": "Actual peer source aggregate-memory evidence led Root to explicitly increase both peer source RAM reservations before allocation. No test threshold, own native budget or lifecycle change.",
++    "sourceUnchanged": true
+   },
+   "priorCustody": {
+     "binaryManifest": "/Users/m1/builds/pinkha-next-255b921a/heading-paragraph-native/mac1-heading-paragraph-r2-lifecycle-reviewed/binary-manifest.json",
+@@ -343,6 +404,18 @@
+     "rootProofSHA256": "b271fc1de1d672081e2b9c0776b78714ca91dab9452b53b9ce9cbbe3b9c8b367",
+     "source": "2ebbf65d740d487bfe6abd263fbbd35aa48321eb"
+   },
++  "priorQualifiedSourceStage": {
++    "allOwnedCommandGroups": 21,
++    "bytes": 769407,
++    "cacheReadOrMutation": false,
++    "ended": "2026-12-06T21:06:28.480299+00:00",
++    "native": false,
++    "outerSSHClosed": true,
++    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/source-merge-freeze-r1.json",
++    "sha256": "84ecd752127e1fa3472b135871e7dd6666a0a781b6d17eeafa0647a7ea5352f2",
++    "source": "556a6b62391dca6fa5cc4c485f0e75bb09abec07",
++    "sourceCount": 293
++  },
+   "priorSourceStage": {
+     "allOwnedChildrenClosed": true,
+     "bytes": 654363,
+@@ -354,6 +427,74 @@
+     "source": "3cd020a97a9105cf50f789dde4d00b5d7f9c1ded",
+     "sourceCount": 290
+   },
++  "priorTopicCompileFailure": {
++    "appGrammarFilesPassed": 3,
++    "closedChildren": 4,
++    "exactFixtureError": "Two nonexistent customLabel field assignments in own new fixture; both original assertions and all methods preserved after original customMetadata API correction.",
++    "exitCode": 1,
++    "finishedLease": {
++      "bytes": 3645,
++      "finished": "2026-12-06T21:30:00.992476+00:00",
++      "path": "/Users/m1/.local/state/mac-storage/leases/85a5477b93e449a9106ca141.direct-swiftpm.json",
++      "sha256": "d022eebce062d6e1b5f6b69a986a9a532c45d4749d1b2a459b62fa84911cb9ff"
++    },
++    "fullSourceInputs": 293,
++    "independentClosure": {
++      "bytes": 85287,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/mac1-topic-questions-r1-warm/independent-failure-readback-r1/receipt.json",
++      "sha256": "c1656fccbc0aa35c6fc52c69c8bdf6e4acbdd3dea042d8d8ce0c0dd97b41e45a"
++    },
++    "log": {
++      "bytes": 21101,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/mac1-topic-questions-r1-warm/swift-test.log",
++      "sha256": "507f9d86849e92b65905d5fc0889ac54ec5c9e87ded8f2083c7e7b49b71f4f3f"
++    },
++    "nativeEnded": "2026-12-06T21:30:00.889642+00:00",
++    "nativeMethods": 0,
++    "nativeStarted": "2026-12-06T21:29:17.154519+00:00",
++    "originalKitInputs": 417,
++    "packet": {
++      "bytes": 25990856,
++      "indexedFiles": 962,
++      "manifestPath": "topic-questions-556a6b-compile-failure-r1/manifest.json",
++      "manifestSHA256": "c49664dee403e27ad536871d58bdef0088789f818762711512a294f779dc9ada",
++      "manifestSchema": "pinkha-evidence-files/1",
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-556a6b-compile-failure-r1.tar.gz",
++      "regularMembers": 963,
++      "sha256": "91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e"
++    },
++    "priorPackagingFailure": {
++      "bytes": 1809,
++      "independentClosure": {
++        "bytes": 624,
++        "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/compile-failure-seal-r1-independent-closure.json",
++        "sha256": "b6c67820f595387907aa849a790f9dd0d4c15a2be7ac44149a6d67b732bed903"
++      },
++      "nativeReplay": false,
++      "noStageCreated": true,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/compile-failure-seal-r1-controller.json",
++      "sha256": "0068da131730cf2d949a3ca4139c9480b15d16774ff3432461dc03345efa55b6"
++    },
++    "products": {
++      "bytes": 78721045,
++      "liveIdentityRequiredBeforeReuse": true,
++      "newTestExecutionClaim": false,
++      "nodes": 121,
++      "packetRequired": true,
++      "regularFiles": 88
++    },
++    "receipt": {
++      "bytes": 839981,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/mac1-topic-questions-r1-warm/receipt.json",
++      "sha256": "7ee5ce04f085e54d773332ba02709514f1d2649d42ce1ef8843e400dbeedce92"
++    },
++    "sealer": {
++      "bytes": 733109,
++      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/compile-failure-seal-r2-controller.json",
++      "sha256": "7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830"
++    },
++    "source": "556a6b62391dca6fa5cc4c485f0e75bb09abec07"
++  },
+   "priorUnexecutedController": {
+     "grammarChildren": 0,
+     "meaning": "Preserved unexecuted control revision; no compiler attempt or product failure implied.",
+@@ -378,29 +519,39 @@
+   "qualificationBoundary": "Core10 full original-package tests of captured group/canonical membership, complete full-payload and scope witnesses, retired requests/actions, original resolver/codec behavior and real cancellation. App3 grammar only; App typecheck, mounted UI, original question route, device NOT_RUN.",
+   "qualifiedRoot": "144d1816a51dbe0bf69dda606e175b1fd51f2b11",
+   "qualifiedSourceStage": {
+-    "allOwnedCommandGroups": 21,
+-    "bytes": 769407,
++    "allOwnedCommandGroups": 20,
++    "bytes": 850768,
+     "cacheReadOrMutation": false,
+-    "ended": "2026-12-06T21:06:28.480299+00:00",
++    "jobFinishedAt": "2026-12-06T21:44:41.637944+00:00",
++    "mutation": "One exact fast-forward556a→c9fea; public branch already fixed; no push.",
+     "native": false,
++    "outerSSH": {
++      "groupState": "ESRCH",
++      "pgid": 1477660,
++      "pid": 1477660,
++      "pidState": "ESRCH",
++      "reaped": true,
++      "verified": true
++    },
+     "outerSSHClosed": true,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/source-merge-freeze-r1.json",
+-    "sha256": "84ecd752127e1fa3472b135871e7dd6666a0a781b6d17eeafa0647a7ea5352f2",
+-    "source": "556a6b62391dca6fa5cc4c485f0e75bb09abec07",
+-    "sourceCount": 293
++    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/source-fixture-correction-r2.json",
++    "sha256": "697fe22851a42100d3015e53368574091d2ef21a2d58759aa230bcfe0637a4b4",
++    "source": "c9fea61d2b88456051c58fc858280208ba6ccd18",
++    "sourceBytes": 3435570,
++    "sourceCount": 293,
++    "transport": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/source-fixture-correction-r2-transport.json",
++      "sha256": "3eff0e8afc9011f67a4374f7402418f086cf3639cda4bf17d1f4d85cf9c21f2c"
++    }
+   },
+   "resourceObservationBoundary": "Source-stage free bytes/RAM are historical source observations, not native admission. Every live Mac1 lease and current peer forecast is reread at native dispatch. HQ09 cf299294 and its separate compiler future are Mac2 per Root's actual dual-host2110 receipt124a7438, not added to Mac1.",
+   "resourceSuccessor": {
+-    "changes": [
+-      "Engine source64MiB disk, memory128MiB→256MiB",
+-      "PDF source160MiB disk, memory128MiB→256MiB"
+-    ],
+-    "fullInverseToUnexecuted36710": true,
+-    "phaseUnchanged": true,
+-    "reason": "Actual peer source aggregate-memory evidence led Root to explicitly increase both peer source RAM reservations before allocation. No test threshold, own native budget or lifecycle change.",
+-    "sourceUnchanged": true
+-  },
+-  "reviewStateAtFreeze": "FULL_36710_CONTROLLER_AND_PRODUCT_REVIEW_CLEAR; ONLY_TWO_PEER_SOURCE_MEMORY_ROWS_PENDING_SUCCESSOR_REVIEW_AND_NATIVE_GRANT",
++    "changes": [],
++    "newNativeAllocationRequired": true,
++    "peerMemoryBytesUnchangedFromExecutedControl": true,
++    "reason": "The temporary PDF R5 source512MiB phase actually closed before this spec freeze; explicit current PDF160/256, Engine64/256, Root256/256 retain exactly the executed controller's numerical forecasts. Fresh actual owner leases remain mandatory."
++  },
++  "reviewStateAtFreeze": "ORIGINAL_CORE10_APP3_SOURCE_AND_EXACT_TWO_API_FIXTURES_CLEAR; FINAL_CORRECTED_CONTROLLER_SPEC_REVIEW_AND_SEPARATE_NATIVE_ALLOCATION_PENDING",
+   "reviews": [
+     {
+       "result": "CORE_TEN_FIXTURES_CLEAR",
+@@ -419,13 +570,30 @@
+       "reviewedSource": "3cd020a97a9105cf50f789dde4d00b5d7f9c1ded",
+       "reviewer": "/root",
+       "text": "Explicit read; original owner and source/question before-after read; cancellable detached resolver; full generation/payload revalidation without suspension before original QuestionReview/openQuestion. New modal guards comparison/study; edition provenance and partial coverage explicit. Section header delta separately read/CLEAR; App runtime remains NOT_RUN."
++    },
++    {
++      "proof": {
++        "bytes": 1915,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-engine-api-correction-review.json",
++        "sha256": "4399470c0d8fb426cdf7e537ddf870a0d361964b92c111b35072f3d753074624"
++      },
++      "result": "EXACT_TWO_FIELD_API_FIX_CLEAR",
++      "reviewedSource": "c9fea61d2b88456051c58fc858280208ba6ccd18",
++      "reviewer": "/root/engine_editor",
++      "text": "Independently fetched both entire fixture revisions and original model/formatter. Two exact replacements restore failed fixture byte-for-byte; all ten names/assertions/product preserved."
++    },
++    {
++      "result": "EXACT_TWO_FIELD_API_FIX_CLEAR",
++      "reviewedSource": "c9fea61d2b88456051c58fc858280208ba6ccd18",
++      "reviewer": "/root",
++      "text": "Independently fetched old/fixed entire fixture and original model/formatter; exact two-line inverse and all ten names/assertions verified. Authorized only bounded source stage, not native retry."
+     }
+   ],
+   "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+   "runner": {
+-    "bytes": 45344,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/run-topic-questions10-mac1-r2-peer-source-budget.py",
+-    "sha256": "d083472668148fd35632f4317fffaa58b8e4e5eee61d3ba0b295444a41728bf6"
++    "bytes": 50428,
++    "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/run-topic-questions10-mac1-r3-fixture-api.py",
++    "sha256": "ccf839783a5a2cca911497bf5d70c3f0b9c701a817e6261d08b25a6f35ba48ae"
+   },
+   "schema": "pinkha-topic-questions-native-spec/1",
+   "sharedAccountingHelper": {
+@@ -433,7 +601,7 @@
+     "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+   },
+   "simulator": false,
+-  "source": "556a6b62391dca6fa5cc4c485f0e75bb09abec07",
++  "source": "c9fea61d2b88456051c58fc858280208ba6ccd18",
+   "sourceClass": "PinkhaResearchTopicQuestionsTests",
+   "sourceCount": 293,
+   "workspace": "/Users/m1/builds/pinkha-next-255b921a/topic-questions"

@@ -1,0 +1,30 @@
+{
+  "allFunctionBodiesIdentical": true,
+  "childSHA256": "6a5ad595a09ec78726db5163efb30ecbca2ef811f5002bd2ea4c8875a994e0a3",
+  "functionCount": 22,
+  "inverseRestoresAllParentBytes": true,
+  "orderedReplacements": [
+    {
+      "new": "evidence=nativeRoot/\"mac1-topic-questions-r4-third-refusal-preserved\"",
+      "old": "evidence=nativeRoot/\"mac1-topic-questions-r3-current-peers\""
+    },
+    {
+      "new": "\"attempt\":\"mac1-topic-questions-r4-third-refusal-preserved\"",
+      "old": "\"attempt\":\"mac1-topic-questions-r3-current-peers\""
+    },
+    {
+      "new": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R4\"",
+      "old": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R3\""
+    },
+    {
+      "new": "Engine native/custody closure73cff/fc694 remains bound. R3 was also actual admission-only NO_DISPATCHce67/4a9ad with zero native/grammar/no08ea lease; packetdb4fcd and sealer946cdc preserve that new foreign Notebook5GiB+iTorah2GiB disk refusal. Later custody-only capacity improved, justifying separately reviewed R4 preparation; fresh native admission remains mandatory, with no foreign owner release.",
+      "old": "Engine native and custody subsequently have exact completed proofs73cff/fc694, so only its stale future forecast changes for this separately reviewed R3 phase."
+    },
+    {
+      "new": "# Preserve actual R3 admission-only refusal and its completed custody; historical numeric IDs confer no signal authority.\nthirdRefusedPhase=nativeRoot/\"mac1-topic-questions-r3-current-peers\"\nthirdRefusedReceiptPath=thirdRefusedPhase/\"receipt.json\"\nassert hashlib.sha256(thirdRefusedReceiptPath.read_bytes()).hexdigest()==\"ce67db84323513a6c3e3165731dc6f37a162087bcf683473d2f4c7849e12e7fd\"\nthirdRefusedReceipt=json.loads(thirdRefusedReceiptPath.read_bytes())\nassert thirdRefusedReceipt[\"source\"]==source and thirdRefusedReceipt[\"noDispatch\"] and not thirdRefusedReceipt[\"nativeDispatched\"]\nassert not thirdRefusedReceipt.get(\"ownedLaunches\") and not thirdRefusedReceipt.get(\"appGrammar\")\nassert thirdRefusedReceipt[\"inputsUnchanged\"] and thirdRefusedReceipt[\"configurationUnchanged\"] and thirdRefusedReceipt[\"sourceCount\"]==293\nthirdRefusedProofPath=thirdRefusedPhase/\"independent-no-dispatch-r3/receipt.json\"\nassert hashlib.sha256(thirdRefusedProofPath.read_bytes()).hexdigest()==\"4a9ad39fdda1a3d741770cc48254e1acfa4037eab14a502d6657f40a9c374569\"\nthirdRefusedProof=json.loads(thirdRefusedProofPath.read_bytes())\nassert thirdRefusedProof[\"nativeChildren\"]==0 and thirdRefusedProof[\"grammarChildren\"]==0\nassert thirdRefusedProof[\"controllerNumericClosure\"][\"pidState\"]==thirdRefusedProof[\"controllerNumericClosure\"][\"groupState\"]==\"ESRCH\"\nassert not thirdRefusedProof[\"controllerNumericClosure\"][\"groupMembers\"] and len(thirdRefusedProof[\"locks\"])==3 and all(x[\"free\"] for x in thirdRefusedProof[\"locks\"])\nthirdRefusedLeasePath=pathlib.Path(thirdRefusedProof[\"noOwnLease\"])\nassert thirdRefusedLeasePath==pathlib.Path(\"/Users/m1/.local/state/mac-storage/leases/08ea5384acb6eb4c281adb12.direct-swiftpm.json\") and not thirdRefusedLeasePath.exists()\nthirdRefusedPacket=nativeRoot/\"topic-questions-c9fea-no-dispatch-r3.tar.gz\"\nassert thirdRefusedPacket.stat().st_size==2166487 and hashlib.sha256(thirdRefusedPacket.read_bytes()).hexdigest()==\"db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10\"\nthirdRefusedSealPath=root.parent/\"topic-questions-preclaim/native-r3-no-dispatch-seal-r1.json\"\nassert hashlib.sha256(thirdRefusedSealPath.read_bytes()).hexdigest()==\"946cdc93cceb73d9f1fdf51beda6239429c863437086f38c84ffadcd5bf25a90\"\nthirdRefusedSeal=json.loads(thirdRefusedSealPath.read_bytes())\nassert thirdRefusedSeal[\"status\"]==\"SEALED\" and thirdRefusedSeal[\"allOwnedChildrenClosed\"] and not thirdRefusedSeal[\"nativeDispatched\"]\nassert thirdRefusedSeal[\"packet\"][\"sha256\"]==\"db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10\" and thirdRefusedSeal[\"packet\"][\"regularMembers\"]==372\n(evidence/\"prior-topic-r3-no-dispatch-receipt.json\").write_bytes(thirdRefusedReceiptPath.read_bytes())\n(evidence/\"prior-topic-r3-no-dispatch-closure.json\").write_bytes(thirdRefusedProofPath.read_bytes())\n(evidence/\"prior-topic-r3-no-dispatch-sealer.json\").write_bytes(thirdRefusedSealPath.read_bytes())\n(evidence/\"prior-topic-r3-no-dispatch-packet.json\").write_text(json.dumps({\"path\":str(thirdRefusedPacket),\"bytes\":2166487,\"sha256\":\"db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10\",\"nativeChildren\":0,\"grammarChildren\":0,\"methods\":0,\"noOwnLease\":str(thirdRefusedLeasePath),\"historicalClosureOnly\":True},indent=2,sort_keys=True))\n\nrefusedPhase=nativeRoot/\"mac1-topic-questions-r2-fixture-api-corrected\"",
+      "old": "refusedPhase=nativeRoot/\"mac1-topic-questions-r2-fixture-api-corrected\""
+    }
+  ],
+  "parentSHA256": "1f0ae6cfc2bd3fd19f00c1937ddca6a8015745ab82d20878ca18649dbec08eac",
+  "schema": "pinkha-controller-literal-inverse/1"
+}
