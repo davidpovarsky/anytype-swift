@@ -1,0 +1,152 @@
+{
+  "absentPaths": [
+    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference",
+    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.py",
+    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1-spec.json",
+    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1-inputs.json",
+    "/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r1.json"
+  ],
+  "actualAdmission": {
+    "at": "2026-12-07T00:14:12.238258+00:00",
+    "availableMemory": 9105330667,
+    "freeDisk": 5278699520,
+    "held": [
+      {
+        "classification": {
+          "businessStatus": null,
+          "ownerAndUIObligationsReleased": false,
+          "rawState": "running",
+          "reason": "MISSING_UNKNOWN_OR_NONTERMINAL_STATE",
+          "terminal": false
+        },
+        "diskBytes": 2147483648,
+        "memoryBytes": "UNKNOWN",
+        "ownerAndUIObligationsReleased": false,
+        "path": "/Users/m1/.local/state/mac-storage/leases/2085ac0ed0527a02e0eb4736.json",
+        "record": {
+          "agent_id": null,
+          "child_pid": 81267,
+          "conversation_id": null,
+          "pid": 81265,
+          "schema": null,
+          "state": "running",
+          "status": null,
+          "workspace": "/Users/m1/builds/itorah-actions-bdec0fe-20261202"
+        },
+        "sha256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0"
+      },
+      {
+        "classification": {
+          "businessStatus": null,
+          "ownerAndUIObligationsReleased": false,
+          "rawState": "RESERVED",
+          "reason": "MISSING_UNKNOWN_OR_NONTERMINAL_STATE",
+          "terminal": false
+        },
+        "diskBytes": "UNKNOWN_PROTECTED_DEVICE",
+        "memoryBytes": "UNKNOWN",
+        "ownerAndUIObligationsReleased": false,
+        "path": "/Users/m1/.local/state/mac-storage/leases/cherri-app-four-ui-eb5f-9762df32c2604fd6a969a7d8377bab64.json",
+        "record": {
+          "agent_id": null,
+          "child_pid": null,
+          "conversation_id": null,
+          "pid": null,
+          "schema": "cherri-app109-owned-device-reservation/1",
+          "state": "RESERVED",
+          "status": null,
+          "workspace": "/Users/m1/builds/cherri-complete202-final-20261202-01/source"
+        },
+        "sha256": "3a79fb1e4ddc4e6123c999bb8c4c8ec29ddf6c7d7049e6b8c55c1c3bbad15643"
+      }
+    ],
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 53%\n",
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "diskBytes": 268435456,
+        "matchedLeasePaths": [],
+        "memoryBytes": 268435456,
+        "pendingDisk": 268435456,
+        "pendingMemory": 268435456,
+        "scope": "Root source and read-only proof"
+      },
+      {
+        "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+        "diskBytes": 67108864,
+        "matchedLeasePaths": [],
+        "memoryBytes": 268435456,
+        "pendingDisk": 67108864,
+        "pendingMemory": 268435456,
+        "scope": "Engine source only"
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "diskBytes": 67108864,
+        "matchedLeasePaths": [],
+        "memoryBytes": 268435456,
+        "pendingDisk": 67108864,
+        "pendingMemory": 268435456,
+        "scope": "Research source only"
+      }
+    ],
+    "processCountsAreAdmissionGates": false,
+    "requiredDisk": 7012876288,
+    "requiredMemory": 2952790016,
+    "unknownOwnerAndDeviceHoldsRetained": true
+  },
+  "allOtherOwnerAndUIObligationsUnchanged": true,
+  "at": "2026-12-07T00:17:28.759005+00:00",
+  "controllerClosureBasis": "Direct strict SSH returned the actual terminal controller outcome; controller PID was not recorded because no lease was created. No numeric controller PID is invented.",
+  "error": "AssertionError('source admission refused before Git mutation')",
+  "freshOwnedChildren": [
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "groupMembers": [],
+      "groupProbe": "ESRCH",
+      "numericPGID": 96457,
+      "numericPID": 96457,
+      "pidProbe": "ESRCH"
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "groupMembers": [],
+      "groupProbe": "ESRCH",
+      "numericPGID": 96458,
+      "numericPID": 96458,
+      "pidProbe": "ESRCH"
+    }
+  ],
+  "gitInvocations": 0,
+  "nativeInvocations": 0,
+  "newRepositoryNeverCreated": true,
+  "originalRepositoriesAndCacheWereNotAccessedByMutations": true,
+  "peakMemoryBytes": 17055744,
+  "resolverInvocations": 0,
+  "returnToSource": {
+    "diskBytes": 167772160,
+    "memoryBytes": 268435456
+  },
+  "schema": "pinkha-original-reference-source-refusal-closure/1",
+  "sourceControllerPIDNotRecordedBeforeAdmission": true,
+  "sourceLeaseNeverCreated": true,
+  "sourceLock": {
+    "exists": false,
+    "neverCreated": true,
+    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-reference-source-mutation.lock"
+  },
+  "sourceOutcome": "SOURCE_NO_DISPATCH",
+  "sourceReceipt": {
+    "bytes": 978251,
+    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.json",
+    "sha256": "6543653c199e8bba6120bcac65b5085edc79509681cfb6baf6fbac10ceb1fb7c"
+  },
+  "status": "NO_DISPATCH_OWNED_CLOSURE_VERIFIED"
+}
