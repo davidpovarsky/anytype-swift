@@ -28,7 +28,7 @@ final class FilePreviewMediaHandler: PreviewMediaHandlingProtocol, @unchecked Se
     }
 
     func updatePreviewItemURL(with data: Data) throws {
-        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
+        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)
 
         try FileManager.default.createDirectory(
             at: path.deletingLastPathComponent(),

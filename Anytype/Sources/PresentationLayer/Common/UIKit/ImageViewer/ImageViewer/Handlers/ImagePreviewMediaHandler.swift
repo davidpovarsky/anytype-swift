@@ -47,8 +47,8 @@ final class ImagePreviewMediaHandler: PreviewMediaHandlingProtocol, @unchecked S
             guard let self else { return }
             do {
                 let path = isPreview ?
-                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileName) :
-                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
+                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName) :
+                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)
 
                 try FileManager.default.createDirectory(
                     at: path.deletingLastPathComponent(),
