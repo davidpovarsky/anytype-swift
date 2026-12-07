@@ -1,0 +1,11 @@
+--- reviewed-template/controller.diff
++++ granted-bound/controller.diff
+@@ -478,7 +478,7 @@
+  peers=spec['peers'];assert len(peers)==3
+  expectedPeers={'agent-47d24eb4e77347f6a89ad79ed46edd17':(256*1024**2,256*1024**2),
+  'agent-3f0aa566e5f5467cb3a39b8f30884658':(64*1024**2,256*1024**2),
+- 'agent-30674a23edc04dc3b3771c6d255c64dd':(576*1024**2,1792*1024**2)}
++ 'agent-30674a23edc04dc3b3771c6d255c64dd':(64*1024**2,256*1024**2)}
+  assert {p['agent_id']:(p['diskBytes'],p['memoryBytes']) for p in peers}==expectedPeers
+  pendingDisk=pendingMemory=0
+  for peer in peers:

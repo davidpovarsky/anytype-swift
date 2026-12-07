@@ -1,0 +1,119 @@
+--- reviewed-template/spec.diff
++++ granted-bound/spec.diff
+@@ -201,21 +201,29 @@
+   "branch": "codex/chatgpt-wave15-next-export-document-filename-core12-source-20261207",
+   "candidateCommit": "0852e47bc5894c28f8281c649c5c26557c207762",
+   "candidateNativeAllocationGranted": false,
+-  "controllerSHA256": "5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44",
++  "controllerSHA256": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c",
+   "currentNative38Scope": "PUNCTUATION_RED2FAIL20_MANIFEST_ONLY_DURING_SOURCE_STAGE; all38 actual live/sealed members remain mandatory before separately allocated native cache use",
+   "currentNativeManifestSHA256": "33ffdaa18d009b2d57c8e3e8460a7176c579e7fb09376c90e2fd9a3c544eb722",
+   "currentNativeSource": "546644d4984b371a4fe528d1060e59468e67bf81",
+   "currentNativeSourceCount": 297,
+   "dependencyCacheAccess": false,
+   "executionBinding": {
+-    "actualQueueBoundaryAndDisposition": null,
++    "actualQueueBoundaryAndDisposition": {
++      "bytes": 1453,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
++      "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
++    },
+     "currentQualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+-    "exactRootStageGrant": null,
+-    "note": "Root has allocated Heading55a01f at preparation; no PDF source stage/native may run before the explicit later queue/grant. Larger current Research forecast is retained, not inferred released.",
++    "exactRootStageGrant": {
++      "bytes": 5246,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-one-source-stage-grant-r1.json",
++      "sha256": "bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6"
++    },
++    "note": "Root granted exactly one512MiB/512MiB source stage after actual Heading704bc1 disposition. Research64/256,Engine64/256,Root256/256 are current source forecasts. No native allocation, physical cache retirement or owner release is inferred. Original fresh canonical admission and complete source/ref/Root guards remain mandatory.",
+     "separateExactRootStageAllocationRequired": true,
+     "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+     "sourceOutcome": null,
+-    "status": "UNBOUND"
++    "status": "BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY"
+   },
+   "expectedPackageCount": 300,
+   "expectedPackageTreeSHA256": "26fd65b1c064b3a283f2e8486340400b1c19bc2c0e235ab0979da7c910ee1c9d",
+@@ -254,9 +262,9 @@
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 603979776,
+-      "memoryBytes": 1879048192,
+-      "scope": "CURRENT total held for Heading55a01f native512MiB/1536MiB plus source64MiB/256MiB; retain through actual complete closure/disposition. This PDF source-stage proposal remains UNBOUND and unallocated."
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
++      "scope": "Current Research source64MiB/256MiB only after Root actual ended Heading disposition704bc1; original physical caches/source/ownership remain protected."
+     }
+   ],
+   "perGitSeconds": 45,
+@@ -330,6 +338,11 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
+       "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
+     },
++    "headingEndedResourcePhase": {
++      "bytes": 1453,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
++      "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
++    },
+     "punctuationEndedForecast": {
+       "bytes": 2020,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-ended-native-resource-disposition-r1.json",
+@@ -356,7 +369,7 @@
+   "retainedRedBaselineSourceCount": 289,
+   "retainedReferenceSourceCount": 292,
+   "schema": "pinkha-document-filename-core12-source-stage-spec/1",
+-  "sourceAllocated": false,
++  "sourceAllocated": true,
+   "sourceBytes": 536870912,
+   "sourceMemoryBytes": 536870912,
+   "sourceMode": "NEW_PRIVATE_STORE_EXACT_PUBLISHED_COMMIT",
+@@ -371,11 +384,26 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/full-public-readback-r1.json",
+       "sha256": "7f04fe28e5cb9bd75e3faded51d8df7a53920c4eff6431c4ad1026bacf571fb7"
+     },
++    "independentStageHelperReview": {
++      "bytes": 13427,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-filename-core12-source-stage-peer-review-r1.json",
++      "sha256": "1865bf7da5fe76efad6069fb5085666b930c312ec07c2721a4ef67c655ca47b5"
++    },
+     "nativeTemplatePublicReadback": {
+       "bytes": 21229,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/full-public-readback-r1.json",
+       "sha256": "b3e05b2c00ec4b0fa1d0d200049c14f668b6374773969af5ad8fa8557150da46"
+     },
++    "rootCurrentOwnerSourceQueue": {
++      "bytes": 12949,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-current-owner-source-and-queue-r1.json",
++      "sha256": "add56607946730d5998fcb6c42e911b5443171f1bd5020c5ef9ee1f5df3ca70b"
++    },
++    "rootOneSourceStageGrant": {
++      "bytes": 5246,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-one-source-stage-grant-r1.json",
++      "sha256": "bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6"
++    },
+     "rootProduct": {
+       "bytes": 5269,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/root-whole-product-source-review-r1.json",
+@@ -390,6 +418,11 @@
+       "bytes": 3829,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+       "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
++    },
++    "rootWholeStageSourceReview": {
++      "bytes": 7664,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-template-r1/root-whole-source-stage-review-r1.json",
++      "sha256": "20849be1866d128c86cfb196345acd94d33b984727df776dfa2820cc23b05e33"
+     },
+     "sourceAllocation": {
+       "bytes": 7740,
+@@ -408,7 +441,7 @@
+     "native": 0,
+     "proposedMacStageDiskMiB": 512,
+     "proposedMacStageMemoryMiB": 512,
+-    "queue": "AFTER_HEADING_ACTUAL_DISPOSITION_AND_SEPARATE_ROOT_GRANT",
++    "queue": "ONE_ROOT_GRANTED_SOURCE_STAGE_AFTER_ACTUAL_HEADING704BC1_DISPOSITION; DICTIONARY_NATIVE_WAITS_FOR_ACTUAL_SOURCE_CLOSURE",
+     "temporaryStageReplacesMacSourceForecast": true
+   },
+   "testedBaselineCommit": "27759903b7abe28c75f732c30aea1fcfbc585099",

@@ -1,0 +1,29 @@
+--- reviewed-template/ssh.diff
++++ granted-bound/ssh.diff
+@@ -3,12 +3,12 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'export-document-filename-core12-source-stage-template-r1'
++DIRECTORY=BASE/'export-document-filename-core12-source-stage-bound-r1'
+ REFERENCE=DIRECTORY/'document-filename-core12-source-stage-r1.py'
+ SPEC=DIRECTORY/'document-filename-core12-source-stage-r1-spec.json'
+ PAYLOAD=DIRECTORY/'document-filename-core12-source-stage-r1-inputs.json'
+-STAGE_SHA='5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44'
+-SPEC_SHA='0ad3df146ca381914105ee5a2d1f4687233b9b4160bbc79696ca502e6930d768'
++STAGE_SHA='942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c'
++SPEC_SHA='816d48693f6dc30f2403d10ca5544e800c640e3df0febdd4d9e3f8c8dc913b76'
+ PAYLOAD_SHA='b73349e6cea6a36b306953a271792d1cc2645fa0620b8efd5a2aaf0f0bef274b'
+ REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1.py'
+ OUT=DIRECTORY/'document-filename-core12-source-stage-r1-transport.stdout'
+@@ -79,8 +79,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==42363 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==26453 and sha(SPEC)==SPEC_SHA
++assert REFERENCE.stat().st_size==42361 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==28747 and sha(SPEC)==SPEC_SHA
+ assert PAYLOAD.stat().st_size==473305 and sha(PAYLOAD)==PAYLOAD_SHA
+ assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'UNBOUND source-only proposal; no SSH dispatch'
+ for binding in list(json.loads(SPEC.read_text())['sourceReviews'].values())+list(json.loads(SPEC.read_text())['retainedActualDispositions'].values()):

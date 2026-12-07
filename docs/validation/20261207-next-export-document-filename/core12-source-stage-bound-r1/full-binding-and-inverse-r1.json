@@ -1,0 +1,380 @@
+{
+  "UTC": "2026-12-07T16:59:58.372519+00:00",
+  "actualSourceOutcome": null,
+  "allControllerDefinitionsExact": true,
+  "allNineSSHDefinitionsExact": true,
+  "boundDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1",
+  "controller": {
+    "candidateSHA256": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c",
+    "onlyLiteralChange": {
+      "new": "'agent-30674a23edc04dc3b3771c6d255c64dd':(64*1024**2,256*1024**2)",
+      "old": "'agent-30674a23edc04dc3b3771c6d255c64dd':(576*1024**2,1792*1024**2)"
+    },
+    "parentSHA256": "5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44",
+    "wholeInverseExact": true
+  },
+  "controllerAllASTDefinitionCount": 28,
+  "grant": {
+    "bytes": 5246,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-one-source-stage-grant-r1.json",
+    "sha256": "bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6"
+  },
+  "nativeInvocations": 0,
+  "parentDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-template-r1",
+  "payloadExact": {
+    "bytes": 473305,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-template-r1/document-filename-core12-source-stage-r1-inputs.json",
+    "sha256": "b73349e6cea6a36b306953a271792d1cc2645fa0620b8efd5a2aaf0f0bef274b"
+  },
+  "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+  "schema": "pinkha-filename-one-authorized-stage-binding/1",
+  "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+  "sourceStageInvocations": 0,
+  "spec": {
+    "candidateSHA256": "816d48693f6dc30f2403d10ca5544e800c640e3df0febdd4d9e3f8c8dc913b76",
+    "changedFields": [
+      {
+        "after": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c",
+        "before": "5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44",
+        "key": "controllerSHA256"
+      },
+      {
+        "after": {
+          "actualQueueBoundaryAndDisposition": {
+            "bytes": 1453,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
+            "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
+          },
+          "currentQualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+          "exactRootStageGrant": {
+            "bytes": 5246,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-one-source-stage-grant-r1.json",
+            "sha256": "bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6"
+          },
+          "note": "Root granted exactly one512MiB/512MiB source stage after actual Heading704bc1 disposition. Research64/256,Engine64/256,Root256/256 are current source forecasts. No native allocation, physical cache retirement or owner release is inferred. Original fresh canonical admission and complete source/ref/Root guards remain mandatory.",
+          "separateExactRootStageAllocationRequired": true,
+          "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+          "sourceOutcome": null,
+          "status": "BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY"
+        },
+        "before": {
+          "actualQueueBoundaryAndDisposition": null,
+          "currentQualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+          "exactRootStageGrant": null,
+          "note": "Root has allocated Heading55a01f at preparation; no PDF source stage/native may run before the explicit later queue/grant. Larger current Research forecast is retained, not inferred released.",
+          "separateExactRootStageAllocationRequired": true,
+          "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+          "sourceOutcome": null,
+          "status": "UNBOUND"
+        },
+        "key": "executionBinding"
+      },
+      {
+        "after": [
+          {
+            "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 268435456,
+            "memoryBytes": 268435456,
+            "scope": "Retained source-only observation; must freshly bind at allocation: CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution"
+          },
+          {
+            "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 67108864,
+            "memoryBytes": 268435456,
+            "scope": "Retained source-only observation; must freshly bind at allocation: CURRENT source-only64MiB/256MiB after actual O6 resolve0/test0 complete custody disposition21159. Original failed workspace, raw pending record and all foreign holds remain protected."
+          },
+          {
+            "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 67108864,
+            "memoryBytes": 268435456,
+            "scope": "Current Research source64MiB/256MiB only after Root actual ended Heading disposition704bc1; original physical caches/source/ownership remain protected."
+          }
+        ],
+        "before": [
+          {
+            "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 268435456,
+            "memoryBytes": 268435456,
+            "scope": "Retained source-only observation; must freshly bind at allocation: CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution"
+          },
+          {
+            "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 67108864,
+            "memoryBytes": 268435456,
+            "scope": "Retained source-only observation; must freshly bind at allocation: CURRENT source-only64MiB/256MiB after actual O6 resolve0/test0 complete custody disposition21159. Original failed workspace, raw pending record and all foreign holds remain protected."
+          },
+          {
+            "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "diskBytes": 603979776,
+            "memoryBytes": 1879048192,
+            "scope": "CURRENT total held for Heading55a01f native512MiB/1536MiB plus source64MiB/256MiB; retain through actual complete closure/disposition. This PDF source-stage proposal remains UNBOUND and unallocated."
+          }
+        ],
+        "key": "peers"
+      },
+      {
+        "after": {
+          "candidateCustody": {
+            "bytes": 7543,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+            "sha256": "98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95"
+          },
+          "engineO5": {
+            "bytes": 8296,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+            "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
+          },
+          "engineO6": {
+            "bytes": 4311,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
+            "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
+          },
+          "headingEndedResourcePhase": {
+            "bytes": 1453,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
+            "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
+          },
+          "punctuationEndedForecast": {
+            "bytes": 2020,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-ended-native-resource-disposition-r1.json",
+            "sha256": "d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f"
+          },
+          "punctuationFullPhysical": {
+            "bytes": 3829,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+            "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
+          },
+          "researchExcerptFind": {
+            "bytes": 4469,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
+            "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
+          },
+          "rootIntake": {
+            "bytes": 4605,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",
+            "sha256": "08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50"
+          }
+        },
+        "before": {
+          "candidateCustody": {
+            "bytes": 7543,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+            "sha256": "98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95"
+          },
+          "engineO5": {
+            "bytes": 8296,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+            "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
+          },
+          "engineO6": {
+            "bytes": 4311,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
+            "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
+          },
+          "punctuationEndedForecast": {
+            "bytes": 2020,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-ended-native-resource-disposition-r1.json",
+            "sha256": "d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f"
+          },
+          "punctuationFullPhysical": {
+            "bytes": 3829,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+            "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
+          },
+          "researchExcerptFind": {
+            "bytes": 4469,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
+            "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
+          },
+          "rootIntake": {
+            "bytes": 4605,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",
+            "sha256": "08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50"
+          }
+        },
+        "key": "retainedActualDispositions"
+      },
+      {
+        "after": true,
+        "before": false,
+        "key": "sourceAllocated"
+      },
+      {
+        "after": {
+          "engineProduct": {
+            "bytes": 17410,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-export-filename-whole-product-source-review-r1.json",
+            "sha256": "efaba02f8a634a37f5f8629347a69f3f99cab9c9fc8f83b770a6baff697bb293"
+          },
+          "fullPublicReadback": {
+            "bytes": 20102,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/full-public-readback-r1.json",
+            "sha256": "7f04fe28e5cb9bd75e3faded51d8df7a53920c4eff6431c4ad1026bacf571fb7"
+          },
+          "independentStageHelperReview": {
+            "bytes": 13427,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-filename-core12-source-stage-peer-review-r1.json",
+            "sha256": "1865bf7da5fe76efad6069fb5085666b930c312ec07c2721a4ef67c655ca47b5"
+          },
+          "nativeTemplatePublicReadback": {
+            "bytes": 21229,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/full-public-readback-r1.json",
+            "sha256": "b3e05b2c00ec4b0fa1d0d200049c14f668b6374773969af5ad8fa8557150da46"
+          },
+          "rootCurrentOwnerSourceQueue": {
+            "bytes": 12949,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-current-owner-source-and-queue-r1.json",
+            "sha256": "add56607946730d5998fcb6c42e911b5443171f1bd5020c5ef9ee1f5df3ca70b"
+          },
+          "rootOneSourceStageGrant": {
+            "bytes": 5246,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-grant-r1/root-one-source-stage-grant-r1.json",
+            "sha256": "bcc08345f0b00ccf409ebab14f31f9f3ff16ef21803eb932aac339ed5aadeac6"
+          },
+          "rootProduct": {
+            "bytes": 5269,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/root-whole-product-source-review-r1.json",
+            "sha256": "6c30d35b14ddc685d73af77912521f9f01d02af476a050fb0d3afe4de9b645b5"
+          },
+          "rootPunctuationEndedForecast": {
+            "bytes": 2020,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-ended-native-resource-disposition-r1.json",
+            "sha256": "d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f"
+          },
+          "rootPunctuationPhysical": {
+            "bytes": 3829,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+            "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
+          },
+          "rootWholeStageSourceReview": {
+            "bytes": 7664,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-template-r1/root-whole-source-stage-review-r1.json",
+            "sha256": "20849be1866d128c86cfb196345acd94d33b984727df776dfa2820cc23b05e33"
+          },
+          "sourceAllocation": {
+            "bytes": 7740,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-preclaim-r1/root-source-allocation-r1.json",
+            "sha256": "53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8"
+          }
+        },
+        "before": {
+          "engineProduct": {
+            "bytes": 17410,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-export-filename-whole-product-source-review-r1.json",
+            "sha256": "efaba02f8a634a37f5f8629347a69f3f99cab9c9fc8f83b770a6baff697bb293"
+          },
+          "fullPublicReadback": {
+            "bytes": 20102,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/full-public-readback-r1.json",
+            "sha256": "7f04fe28e5cb9bd75e3faded51d8df7a53920c4eff6431c4ad1026bacf571fb7"
+          },
+          "nativeTemplatePublicReadback": {
+            "bytes": 21229,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/full-public-readback-r1.json",
+            "sha256": "b3e05b2c00ec4b0fa1d0d200049c14f668b6374773969af5ad8fa8557150da46"
+          },
+          "rootProduct": {
+            "bytes": 5269,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/root-whole-product-source-review-r1.json",
+            "sha256": "6c30d35b14ddc685d73af77912521f9f01d02af476a050fb0d3afe4de9b645b5"
+          },
+          "rootPunctuationEndedForecast": {
+            "bytes": 2020,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-ended-native-resource-disposition-r1.json",
+            "sha256": "d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f"
+          },
+          "rootPunctuationPhysical": {
+            "bytes": 3829,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+            "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
+          },
+          "sourceAllocation": {
+            "bytes": 7740,
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-preclaim-r1/root-source-allocation-r1.json",
+            "sha256": "53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8"
+          }
+        },
+        "key": "sourceReviews"
+      },
+      {
+        "after": {
+          "App": 0,
+          "App2": "MATERIALIZED_ORIGINAL_SOURCE_ONLY_NOT_COMPILED",
+          "GCPSourceOnlyCurrentDiskMiB": 160,
+          "GCPSourceOnlyCurrentMemoryMiB": 256,
+          "fixedSource": "0852e47bc5894c28f8281c649c5c26557c207762",
+          "frozenSourceBranch": "codex/chatgpt-wave15-next-export-document-filename-core12-source-20261207",
+          "native": 0,
+          "proposedMacStageDiskMiB": 512,
+          "proposedMacStageMemoryMiB": 512,
+          "queue": "ONE_ROOT_GRANTED_SOURCE_STAGE_AFTER_ACTUAL_HEADING704BC1_DISPOSITION; DICTIONARY_NATIVE_WAITS_FOR_ACTUAL_SOURCE_CLOSURE",
+          "temporaryStageReplacesMacSourceForecast": true
+        },
+        "before": {
+          "App": 0,
+          "App2": "MATERIALIZED_ORIGINAL_SOURCE_ONLY_NOT_COMPILED",
+          "GCPSourceOnlyCurrentDiskMiB": 160,
+          "GCPSourceOnlyCurrentMemoryMiB": 256,
+          "fixedSource": "0852e47bc5894c28f8281c649c5c26557c207762",
+          "frozenSourceBranch": "codex/chatgpt-wave15-next-export-document-filename-core12-source-20261207",
+          "native": 0,
+          "proposedMacStageDiskMiB": 512,
+          "proposedMacStageMemoryMiB": 512,
+          "queue": "AFTER_HEADING_ACTUAL_DISPOSITION_AND_SEPARATE_ROOT_GRANT",
+          "temporaryStageReplacesMacSourceForecast": true
+        },
+        "key": "sourceStageScope"
+      }
+    ],
+    "parentSHA256": "0ad3df146ca381914105ee5a2d1f4687233b9b4160bbc79696ca502e6930d768",
+    "wholeInverseExact": true
+  },
+  "ssh": {
+    "candidateSHA256": "c9e3790f615f6f42d9d2c1f773abe6c7a10058d535576317e563f71239160e82",
+    "indexedEdits": [
+      {
+        "afterSHA256": "a68c18dbeb614a4adac8242a4479b50a117fc757f6b25e032eb63767a7fc80c0",
+        "at": 334,
+        "beforeSHA256": "52e20ae8886c9dc39391a8b504f441b43ff79d212b9e9fcdf2e8f8133c753002",
+        "new": "export-document-filename-core12-source-stage-bound-r1",
+        "old": "export-document-filename-core12-source-stage-template-r1"
+      },
+      {
+        "afterSHA256": "819a2a55b383c641fe7cdaf0f7311fc11060bc1303a593546bf9598c7305455e",
+        "at": 607,
+        "beforeSHA256": "a68c18dbeb614a4adac8242a4479b50a117fc757f6b25e032eb63767a7fc80c0",
+        "new": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c",
+        "old": "5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44"
+      },
+      {
+        "afterSHA256": "d8b99265f336d02fd23a5562f3af319a4da54706a5a1b97ad1e29e07b5cef911",
+        "at": 683,
+        "beforeSHA256": "819a2a55b383c641fe7cdaf0f7311fc11060bc1303a593546bf9598c7305455e",
+        "new": "816d48693f6dc30f2403d10ca5544e800c640e3df0febdd4d9e3f8c8dc913b76",
+        "old": "0ad3df146ca381914105ee5a2d1f4687233b9b4160bbc79696ca502e6930d768"
+      },
+      {
+        "afterSHA256": "ef9632e087b402508e0ee32a319ae5710eb50cae23495ecbcb58edd9c38088b7",
+        "at": 4247,
+        "beforeSHA256": "d8b99265f336d02fd23a5562f3af319a4da54706a5a1b97ad1e29e07b5cef911",
+        "new": "REFERENCE.stat().st_size==42361",
+        "old": "REFERENCE.stat().st_size==42363"
+      },
+      {
+        "afterSHA256": "c9e3790f615f6f42d9d2c1f773abe6c7a10058d535576317e563f71239160e82",
+        "at": 4316,
+        "beforeSHA256": "ef9632e087b402508e0ee32a319ae5710eb50cae23495ecbcb58edd9c38088b7",
+        "new": "SPEC.stat().st_size==28747",
+        "old": "SPEC.stat().st_size==26453"
+      }
+    ],
+    "parentSHA256": "52e20ae8886c9dc39391a8b504f441b43ff79d212b9e9fcdf2e8f8133c753002",
+    "wholeInverseExact": true
+  }
+}
