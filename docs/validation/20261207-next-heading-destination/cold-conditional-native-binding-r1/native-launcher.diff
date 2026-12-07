@@ -1,0 +1,14 @@
+--- reviewed-native-launcher
++++ conditional-bound-native-launcher
+@@ -1,9 +1,9 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT"
++ROOT_COLD_GRANT_SHA256="cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
+ assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final")
+ SCRIPT=BASE/"native-cold-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3'
+ RECEIPT=BASE/"native-cold-r1-transport.json"
+ OUT=BASE/"native-cold-r1-stdout.bin"
+ ERR=BASE/"native-cold-r1-stderr.bin"

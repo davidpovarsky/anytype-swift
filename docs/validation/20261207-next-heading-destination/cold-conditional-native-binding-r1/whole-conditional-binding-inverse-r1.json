@@ -1,0 +1,312 @@
+{
+  "MacInvocation": false,
+  "all35Plus8Plus4Plus4FunctionsExact": true,
+  "grant": {
+    "bytes": 10944,
+    "gitBlob": "9728ce4c2f22976b0086d50104eb192171316097",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-grant-r1/root-one-cold-native-allocation-r1.json",
+    "sha256": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
+  },
+  "nativeActivated": false,
+  "nativeRemote": {
+    "child": {
+      "bytes": 1330,
+      "gitBlob": "00348103b3c4a053f23d38975ed93e9dffbd14bc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final/native-cold-r1-remote-dispatch.py",
+      "sha256": "79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3"
+    },
+    "operations": [
+      {
+        "expectedCount": 1,
+        "label": "conditional Root native grant",
+        "new": "ROOT_REVIEW_SHA256=\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"",
+        "old": "ROOT_REVIEW_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\""
+      },
+      {
+        "expectedCount": 2,
+        "label": "dependent runner SHA",
+        "new": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7",
+        "old": "123e5318fbd6c9bbbe62e09ccfe7f1beb002bf5232bd0d3ef16f99638e1e8aef"
+      },
+      {
+        "expectedCount": 2,
+        "label": "dependent spec SHA",
+        "new": "a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c",
+        "old": "9141fdbd5ef33c1b667865046ddf6843d37d4cbeafaa4dacb2560d8eb998d280"
+      }
+    ],
+    "parent": {
+      "bytes": 1303,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/native-cold-r1-remote-dispatch.template.py",
+      "sha256": "dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159"
+    },
+    "wholeForwardReverseExact": true
+  },
+  "nativeSSH": {
+    "child": {
+      "bytes": 4975,
+      "gitBlob": "6026e36b7ec232a7e9f24ba94e2a7feb0e57d614",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final/launch-native-cold-r1.py",
+      "sha256": "9b20f6d7c882b6289a349bdf539fb9d463643499a7fc8743e35aaecf61ceeb27"
+    },
+    "operations": [
+      {
+        "expectedCount": 1,
+        "label": "conditional Root native grant",
+        "new": "ROOT_COLD_GRANT_SHA256=\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"",
+        "old": "ROOT_COLD_GRANT_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\""
+      },
+      {
+        "expectedCount": 1,
+        "label": "dependent remote SHA only",
+        "new": "79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3",
+        "old": "dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159"
+      }
+    ],
+    "parent": {
+      "bytes": 4948,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/launch-native-cold-r1.template.py",
+      "sha256": "e50a6cfc34e03748b74171fb6953c3b616ae77e394553ed35d1a66ea8c11f45e"
+    },
+    "wholeForwardReverseExact": true
+  },
+  "runner": {
+    "child": {
+      "bytes": 130818,
+      "gitBlob": "c9efa277b55bd6d350ee0f1b769fc49064945139",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/run-heading-destination10-mac1-cold-r3-conditional.py",
+      "sha256": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7"
+    },
+    "operations": [
+      {
+        "expectedCount": 1,
+        "label": "only permitted cold grant literal",
+        "new": "COLD_GRANT_SHA256=\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"",
+        "old": "COLD_GRANT_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\""
+      }
+    ],
+    "parent": {
+      "bytes": 130791,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-route-proposal-r2-current-pdf/run-heading-destination10-mac1-cold-r2.template.py",
+      "sha256": "123e5318fbd6c9bbbe62e09ccfe7f1beb002bf5232bd0d3ef16f99638e1e8aef"
+    },
+    "wholeForwardReverseExact": true
+  },
+  "schema": "pinkha-heading-cold-conditional-binding-whole-inverse/1",
+  "sourceAndScopesUnchanged": true,
+  "spec": {
+    "child": {
+      "bytes": 86446,
+      "gitBlob": "7fb605bcea4344fb9b17b249e7eef6aa918da7bb",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/native-spec-cold-r3-conditional.json",
+      "sha256": "a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c"
+    },
+    "ensure_ascii": true,
+    "indent": 2,
+    "leafOperations": [
+      {
+        "new": 130818,
+        "old": 130791,
+        "oldExists": true,
+        "path": [
+          "runner",
+          "bytes"
+        ]
+      },
+      {
+        "new": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7",
+        "old": "123e5318fbd6c9bbbe62e09ccfe7f1beb002bf5232bd0d3ef16f99638e1e8aef",
+        "oldExists": true,
+        "path": [
+          "runner",
+          "sha256"
+        ]
+      },
+      {
+        "new": "c9efa277b55bd6d350ee0f1b769fc49064945139",
+        "old": "543be7551bcdaea6da0a9d693d9fb7e33844bd1d",
+        "oldExists": true,
+        "path": [
+          "runner",
+          "gitBlob"
+        ]
+      },
+      {
+        "new": "CONDITIONAL_BOUND_PENDING_SOURCE_STAGE_CLOSURE_AND_ROOT_ACTIVATION",
+        "old": "UNBOUND",
+        "oldExists": true,
+        "path": [
+          "coldGrant",
+          "state"
+        ]
+      },
+      {
+        "new": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b",
+        "old": "UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT",
+        "oldExists": true,
+        "path": [
+          "coldGrant",
+          "literal"
+        ]
+      },
+      {
+        "new": false,
+        "old": true,
+        "oldExists": true,
+        "path": [
+          "coldGrant",
+          "beforeAnyMutation"
+        ]
+      },
+      {
+        "new": true,
+        "old": null,
+        "oldExists": false,
+        "path": [
+          "coldGrant",
+          "unboundLiteralBeforeAnyMutation"
+        ]
+      },
+      {
+        "new": true,
+        "old": null,
+        "oldExists": false,
+        "path": [
+          "coldGrant",
+          "boundActualGrantAfterEmptyOwnPhaseMkdir"
+        ]
+      },
+      {
+        "new": "Root conditional grant cbb6ae5f is bound for source preparation only. Mac stage and native remain unallocated/not activated; separate source-stage grant, actual closure and Root scheduling/activation are mandatory.",
+        "old": "SOURCE_ONLY_COLD_R2_CURRENT_PDF_HELD_ROOT_GRANT_AND_CONTROL_STAGING_UNBOUND",
+        "oldExists": true,
+        "path": [
+          "reviewStateAtFreeze"
+        ]
+      }
+    ],
+    "parent": {
+      "bytes": 86122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-route-proposal-r2-current-pdf/native-spec-cold-r2.template.json",
+      "sha256": "9141fdbd5ef33c1b667865046ddf6843d37d4cbeafaa4dacb2560d8eb998d280"
+    },
+    "terminalNewline": true,
+    "wholeSemanticAndRawForwardReverseExact": true
+  },
+  "stage": {
+    "changedPayloads": [
+      {
+        "after": {
+          "bytes": 130818,
+          "gitBlob": "c9efa277b55bd6d350ee0f1b769fc49064945139",
+          "mode": 420,
+          "name": "run-heading-destination10-mac1-cold-r1.py",
+          "sha256": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7"
+        },
+        "before": {
+          "bytes": 130791,
+          "gitBlob": "543be7551bcdaea6da0a9d693d9fb7e33844bd1d",
+          "mode": 420,
+          "name": "run-heading-destination10-mac1-cold-r1.py",
+          "sha256": "123e5318fbd6c9bbbe62e09ccfe7f1beb002bf5232bd0d3ef16f99638e1e8aef"
+        },
+        "name": "run-heading-destination10-mac1-cold-r1.py"
+      },
+      {
+        "after": {
+          "bytes": 86446,
+          "gitBlob": "7fb605bcea4344fb9b17b249e7eef6aa918da7bb",
+          "mode": 420,
+          "name": "native-spec-cold-r1.json",
+          "sha256": "a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c"
+        },
+        "before": {
+          "bytes": 86122,
+          "gitBlob": "420a700382812593e0c3442436a31bff2b0218dd",
+          "mode": 420,
+          "name": "native-spec-cold-r1.json",
+          "sha256": "9141fdbd5ef33c1b667865046ddf6843d37d4cbeafaa4dacb2560d8eb998d280"
+        },
+        "name": "native-spec-cold-r1.json"
+      },
+      {
+        "after": {
+          "bytes": 10944,
+          "gitBlob": "9728ce4c2f22976b0086d50104eb192171316097",
+          "mode": 420,
+          "name": "cold-r1-control-inputs/root-one-cold-native-allocation-r1.json",
+          "sha256": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
+        },
+        "before": {
+          "bytes": 203,
+          "gitBlob": "66171e46b769e65c129e847ee83a49d8d6e2a5a8",
+          "mode": 420,
+          "name": "cold-r1-control-inputs/root-one-cold-native-allocation-r1.json",
+          "sha256": "9aabffecef3f33dca3b6a3c58fcba9794c73b4b276c4ce43e511a5d5362d864e"
+        },
+        "name": "cold-r1-control-inputs/root-one-cold-native-allocation-r1.json"
+      }
+    ],
+    "child": {
+      "bytes": 818335,
+      "gitBlob": "e417ff15e1fab2175b9e28729a34ff1ade80736e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/cold-controller-stage-r2.template.py",
+      "sha256": "212a554f4a391afe645293240aa8a9332f0b34bb59a53f79fe5b7b4a799d2de5"
+    },
+    "exactSegmentArtifactsRequired": true,
+    "operations": [
+      {
+        "expectedCount": 1,
+        "label": "only permitted native grant literal in source stage",
+        "new": "COLD_NATIVE_GRANT_SHA256=\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"",
+        "old": "COLD_NATIVE_GRANT_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\""
+      },
+      {
+        "expectedCount": 1,
+        "label": "only three of21 embedded payloads",
+        "newFile": {
+          "bytes": 730209,
+          "gitBlob": "a56ee163824d0502a53e804b0f102fbd3fe4ee95",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/stage-bound-control-payload-line.txt",
+          "sha256": "8e89da509223a164ba0c513cb31b99b9d27b440796202dc9df1523dcba3b6afe"
+        },
+        "oldFile": {
+          "bytes": 724289,
+          "gitBlob": "daf5f78887abbcf579115bc26357fe5bc4a73348",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/stage-original-control-payload-line.txt",
+          "sha256": "2af1ad00582447cbfdbed37bdc1f7445500bf51b34ad82d266ec7f8f6c4d96ea"
+        }
+      }
+    ],
+    "other18CompleteRowsUnchanged": true,
+    "parent": {
+      "bytes": 812388,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/cold-controller-stage-r1.template.py",
+      "sha256": "9e2b09da84449957b734f6120da5fc315e305f23dd69746f2691bf0d2bfaf533"
+    },
+    "wholeForwardReverseExact": true
+  },
+  "stageSSH": {
+    "child": {
+      "bytes": 5832,
+      "gitBlob": "974b4bcbe1c7db0e3825baa65596c2b14ea2d68d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-conditional-native-binding-r1/launch-cold-controller-stage-r2.template.py",
+      "sha256": "12ac971a5f334738c85098ed96e9dcf218cecf7dff36802296f35800221a044b"
+    },
+    "operations": [
+      {
+        "expectedCount": 1,
+        "label": "dependent remote stage SHA only",
+        "new": "212a554f4a391afe645293240aa8a9332f0b34bb59a53f79fe5b7b4a799d2de5",
+        "old": "9e2b09da84449957b734f6120da5fc315e305f23dd69746f2691bf0d2bfaf533"
+      }
+    ],
+    "parent": {
+      "bytes": 5832,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/launch-cold-controller-stage-r1.template.py",
+      "sha256": "54668283ce48d7ef1acdd989ad65f1ed338fb56381a9cb8db3b39983282e946e"
+    },
+    "wholeForwardReverseExact": true
+  },
+  "whyStageOperandsAreSeparate": "Complete exact old/new compressed payload-line bytes are supplied as two immutable UTF-8 files. The index names exact size/SHA/Git blob. Forward/reverse substitution of those full operands reconstructs complete old/new stage source bytes without relying on JSON equivalence or recompression."
+}

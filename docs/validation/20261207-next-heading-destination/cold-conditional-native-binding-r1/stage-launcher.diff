@@ -1,0 +1,11 @@
+--- reviewed-stage-launcher
++++ conditional-bound-stage-launcher
+@@ -3,7 +3,7 @@
+ assert len(ROOT_STAGE_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_STAGE_GRANT_SHA256),"Source-only cold stage launcher requires a separately bound Root grant"
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final")
+ SCRIPT=BASE/"cold-controller-stage-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='9e2b09da84449957b734f6120da5fc315e305f23dd69746f2691bf0d2bfaf533'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='212a554f4a391afe645293240aa8a9332f0b34bb59a53f79fe5b7b4a799d2de5'
+ RECEIPT=BASE/"cold-controller-stage-r1-transport.json"
+ OUT=BASE/"cold-controller-stage-r1-stdout.bin"
+ ERR=BASE/"cold-controller-stage-r1-stderr.bin"
