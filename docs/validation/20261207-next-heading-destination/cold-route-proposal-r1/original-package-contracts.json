@@ -1,0 +1,33 @@
+{
+  "dependencyPackage": {
+    "content": "// swift-tools-version: 6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"TorahInspectorKit\",\n    defaultLocalization: \"en\",\n    platforms: [.iOS(\"17.0\"), .macOS(\"14.0\")],\n    products: [\n        .library(name: \"TorahInspectorCore\", targets: [\"TorahInspectorCore\"]),\n        .library(name: \"TorahInspectorUI\", targets: [\"TorahInspectorUI\"])\n    ],\n    targets: [\n        .target(name: \"TorahInspectorCore\"),\n        .target(\n            name: \"TorahInspectorUI\",\n            dependencies: [\"TorahInspectorCore\"],\n            resources: [.process(\"Resources\")]\n        ),\n        .testTarget(\n            name: \"TorahInspectorCoreTests\",\n            dependencies: [\"TorahInspectorCore\"]\n        ),\n        .testTarget(\n            name: \"TorahInspectorUITests\",\n            dependencies: [\"TorahInspectorUI\"]\n        )\n    ]\n)\n",
+    "display_title": "Package.swift",
+    "display_url": "https://github.com/davidpovarsky/TorahInspectorKit/blob/fc4b0aca347e6ad9f9172231b3f06d0fba184fea/Package.swift",
+    "encoding": "utf-8",
+    "sha": "5ec0de7727f3e99768c8f49d95734c74d90c1571"
+  },
+  "lock": {
+    "content": "{\n  \"originHash\" : \"01e6c644312899b424102ec26cc6f8efb0eeb24a51f102928dc105c179641b6d\",\n  \"pins\" : [\n    {\n      \"identity\" : \"torahinspectorkit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n      \"state\" : {\n        \"revision\" : \"fc4b0aca347e6ad9f9172231b3f06d0fba184fea\"\n      }\n    }\n  ],\n  \"version\" : 3\n}\n",
+    "display_title": "Package.resolved",
+    "display_url": "https://github.com/davidpovarsky/anytype-swift/blob/d4712b7042d0928f902e1b06a5cf114c685291bd/Modules/PinkhaKit/Package.resolved",
+    "encoding": "utf-8",
+    "sha": "2af49c1bc998201a451e057efa908d499ed561e7"
+  },
+  "package": {
+    "content": "// swift-tools-version: 6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"PinkhaKit\",\n    defaultLocalization: \"en\",\n    platforms: [\n        .iOS(.v17),\n        .macOS(.v14)\n    ],\n    products: [\n        .library(\n            name: \"PinkhaKit\",\n            targets: [\"PinkhaKit\"]\n        ),\n    ],\n    dependencies: [\n        .package(\n            url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n            revision: \"fc4b0aca347e6ad9f9172231b3f06d0fba184fea\"\n        )\n    ],\n    targets: [\n        .target(\n            name: \"PinkhaKit\",\n            dependencies: [\n                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")\n            ],\n            path: \"Sources/PinkhaKit\",\n            resources: [.process(\"Editor/Resources\")],\n            swiftSettings: [\n                .swiftLanguageMode(.v6)\n            ]\n        ),\n        .testTarget(\n            name: \"PinkhaKitTests\",\n            dependencies: [\n                \"PinkhaKit\",\n                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")\n            ],\n            path: \"Tests/PinkhaKitTests\",\n            resources: [\n                .process(\"Torah/Fixtures\"),\n                .process(\"Authoring/Fixtures\")\n            ],\n            swiftSettings: [\n                .swiftLanguageMode(.v6)\n            ]\n        ),\n    ]\n)\n",
+    "display_title": "Package.swift",
+    "display_url": "https://github.com/davidpovarsky/anytype-swift/blob/d4712b7042d0928f902e1b06a5cf114c685291bd/Modules/PinkhaKit/Package.swift",
+    "encoding": "utf-8",
+    "sha": "17e64253dcb65f8f231f565511424edc6c2785ae"
+  },
+  "primaryDarwinABI": {
+    "display_url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/resource.h",
+    "expectedSize": 96,
+    "gitBlob": "dc1871bc8d8380c76581642f0de7997d8b9e3487",
+    "installedHeaderMatchRequiredBeforeUse": true,
+    "struct": "struct rusage_info_v0 {\n\tuint8_t  ri_uuid[16];\n\tuint64_t ri_user_time;\n\tuint64_t ri_system_time;\n\tuint64_t ri_pkg_idle_wkups;\n\tuint64_t ri_interrupt_wkups;\n\tuint64_t ri_pageins;\n\tuint64_t ri_wired_size;\n\tuint64_t ri_resident_size;\n\tuint64_t ri_phys_footprint;\n\tuint64_t ri_proc_start_abstime;\n\tuint64_t ri_proc_exit_abstime;\n};",
+    "version": 0
+  },
+  "schema": "pinkha-heading-cold-original-contracts/1",
+  "scope": "Immutable original GitHub contents; no current Mac/SDK/compiler observation."
+}
