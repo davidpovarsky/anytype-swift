@@ -1,0 +1,46 @@
+{
+  "allFunctionBodiesExact": true,
+  "combinedInputSHA256": "39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463",
+  "exactFailedCFGAndReaderRetained": true,
+  "fullInverseVerified": true,
+  "newSHA256": "c3ce33cebffa1b8480441792eb00c21305171cccf0aed4aab6d3bfedb23ba2dd",
+  "noNativeReplay": true,
+  "oldSHA256": "aa34936a0de475e08bc1a81deae437bf09ac6d7735ef91fd556825bc8e281770",
+  "originalRemoteReaderSHA256": "e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809",
+  "replacements": [
+    {
+      "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure",
+      "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/independent-closure"
+    },
+    {
+      "new": "source_path=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/file-backed-observer-input.py')\ncode=source_path.read_text()\nassert hashlib.sha256(code.encode()).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463'\nentry=\"import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==808289 and hashlib.sha256(b).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))\"",
+      "old": "code=\"import os,json,stat,hashlib,signal,socket,datetime,fcntl\\nfrom pathlib import Path\\nsignal.alarm(12)\\nassert socket.gethostname()==\\\"109bcd84-6a7a-475f-9c53-0cf427912d04\\\" and os.getuid()==os.geteuid()==501\\ndef stable(s):\\n return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns,getattr(s,\\\"st_birthtime\\\",None),getattr(s,\\\"st_flags\\\",None))\\ndef read(p,expected):\\n p=Path(p);a=p.lstat()\\n assert stat.S_ISREG(a.st_mode) and a.st_uid==501 and not p.is_symlink() and p.resolve()==p and a.st_size<=2*1024**2\\n b=p.read_bytes();assert stable(a)==stable(p.lstat()) and hashlib.sha256(b).hexdigest()==expected\\n return {\\\"path\\\":str(p),\\\"bytes\\\":len(b),\\\"sha256\\\":expected,\\\"mode\\\":stat.S_IMODE(a.st_mode)}\\ndef absent(pid,group=False):\\n try:(os.killpg if group else os.kill)(pid,0);return False\\n except ProcessLookupError:return True\\n except PermissionError:return False\\nrow={\\\"pid\\\":3865,\\\"pgid\\\":3865,\\\"pidAbsent\\\":absent(3865),\\\"groupAbsent\\\":absent(3865,True),\\\"signalsSent\\\":False}\\nassert row[\\\"pidAbsent\\\"] and row[\\\"groupAbsent\\\"]\\npaths=[\\n \\\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3\\\",\\n \\\"/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a\\\",\\n \\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0620.json\\\",\\n \\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0620-supervisor.json\\\"\\n]\\nobserved=[]\\nfor path in paths:\\n p=Path(path)\\n try:p.lstat()\\n except FileNotFoundError:observed.append({\\\"path\\\":path,\\\"lstatAbsent\\\":True})\\n else:raise AssertionError(\\\"Expected true absence \\\"+path)\\nexpected=[\\n (\\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json\\\",\\\"164b43fcdc9eff15afbebc870e8c2d945a57446bf5198607bd6599219c7c4c47\\\"),\\n (\\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json\\\",\\\"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002\\\"),\\n (\\\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/evidence/baseline-r2-20261207-0540/receipt.json\\\",\\\"3fe51ada59f33a7a71814979f0a8b78d42e158571382f1f117cbd5159f16646e\\\"),\\n (\\\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r2-20261207-0540-supervisor.json\\\",\\\"250d5675e7f709546b1ddda6d5074c77f30ba05cab892b2efa7ae44651a1673e\\\")\\n]\\nbefore=[read(p,h) for p,h in expected]\\nlocks=[]\\nfor name in [\\\"pinkha-task-stream-255b921a-workspace.lock\\\",\\\"pinkha-task-stream-255b921a-private-cache.lock\\\",\\\"pinkha-task-stream-255b921a-native.lock\\\"]:\\n p=Path(\\\"/Users/m1/.local/state/mac-storage/locks\\\")/name;fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\\n try:\\n  s=os.fstat(fd);assert stat.S_ISREG(s.st_mode) and s.st_uid==501\\n  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append({\\\"path\\\":str(p),\\\"free\\\":True})\\n finally:os.close(fd)\\nassert [read(p,h) for p,h in expected]==before\\nprint(json.dumps({\\\"schema\\\":\\\"pinkha.task-stream-bootstrap-refusal-independent-closure/1\\\",\\\"atUTC\\\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\\\"readerPID\\\":os.getpid(),\\\"readerPGID\\\":os.getpgrp(),\\\"bootstrap\\\":row,\\\"trueAbsentPaths\\\":observed,\\\"oldRawEvidenceStable\\\":before,\\\"locks\\\":locks,\\\"controllerAndSupervisorNotCreated\\\":True,\\\"noMacWrites\\\":True,\\\"noNative\\\":True,\\\"signalsSent\\\":False},sort_keys=True))\\n\""
+    },
+    {
+      "new": "shlex.join([\"/usr/bin/python3\",\"-c\",entry])",
+      "old": "shlex.join([\"/usr/bin/python3\",\"-c\",code])"
+    },
+    {
+      "new": "out=(p/\"stdout.json\").open(\"xb\");err=(p/\"stderr.txt\").open(\"xb\")\ninput_fd=os.open(source_path,os.O_RDONLY|os.O_NOFOLLOW);input_stream=os.fdopen(input_fd,\"rb\")\nst=os.fstat(input_fd);assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==808289\nassert hashlib.sha256(input_stream.read()).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463';input_stream.seek(0)\nr.update(fileBackedInput={\"path\":str(source_path),\"bytes\":808289,\"sha256\":'39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463'},remoteArgumentBytes=len(argv[-1].encode()),exactOriginalReaderSHA256=\"e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809\")",
+      "old": "out=(p/\"stdout.json\").open(\"xb\");err=(p/\"stderr.txt\").open(\"xb\")"
+    },
+    {
+      "new": "stdin=input_stream,stdout=out",
+      "old": "stdin=subprocess.DEVNULL,stdout=out"
+    },
+    {
+      "new": "finally:\n try:input_stream.close()\n finally:signal.pthread_sigmask(signal.SIG_SETMASK,old)\nend=time.monotonic()+48",
+      "old": "finally:signal.pthread_sigmask(signal.SIG_SETMASK,old)\nend=time.monotonic()+48"
+    },
+    {
+      "new": "import subprocess,signal,os,time,json,hashlib,shlex,sys,datetime,stat",
+      "old": "import subprocess,signal,os,time,json,hashlib,shlex,sys,datetime"
+    },
+    {
+      "new": "if r.get(\"exit\")==0:summary[\"actual\"]=[json.loads(line) for line in raw.decode().splitlines() if line.strip()]",
+      "old": "if r.get(\"exit\")==0:summary[\"actual\"]=json.loads(raw)"
+    }
+  ],
+  "sameOriginalMaskRegistrationWait4Retirement": true,
+  "sourceOnly": true
+}

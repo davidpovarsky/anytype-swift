@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796628366.2194393,
+    "duration_s": 3.26,
+    "error": null,
+    "exit_code": 125,
+    "finished_at": "2026-12-07T07:26:09.505922+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_5bbed69f7146",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"CLOSURE_PENDING_NO_RETRY\", \"exitCode\": 125, \"receipt\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r3-20261207-0655/receipt.json\", \"allLocalProcessesClosed\": false, \"allRemoteProcessesClosed\": false, \"nativeResult\": null, \"error\": null, \"remoteClosureReadError\": {\"type\": \"OSError\", \"message\": \"[Errno 7] Argument list too long: '/usr/bin/python3'\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix/gcp_launcher.py\\\", line 366, in <module>\\n    remote_snapshot=read_snapshot()\\n                    ^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix/gcp_launcher.py\\\", line 214, in read_snapshot\\n    v=run_small(\\\"actual-remote-closure\\\",remote(SNAPSHOT_CODE))\\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix/gcp_launcher.py\\\", line 191, in run_small\\n    child=start(label,ssh_argv(code_string))\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix/gcp_launcher.py\\\", line 105, in start\\n    p=subprocess.Popen([sys.executable,\\\"-c\\\",envelope,*argv],stdin=input_stream if input_stream is not None else subprocess.DEVNULL,\\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/subprocess.py\\\", line 1026, in __init__\\n    self._execute_child(args, executable, preexec_fn, close_fds,\\n  File \\\"/usr/lib/python3.12/subprocess.py\\\", line 1955, in _execute_child\\n    raise child_exception_type(errno_num, err_msg, err_filename)\\nOSError: [Errno 7] Argument list too long: '/usr/bin/python3'\\n\"}}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-07T07:26:06.241632+00:00",
+    "status": "failed",
+    "timeout_s": 1400,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}

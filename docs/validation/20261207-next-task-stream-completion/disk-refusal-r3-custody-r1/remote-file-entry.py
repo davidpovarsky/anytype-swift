@@ -1,0 +1,1 @@
+import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==808289 and hashlib.sha256(b).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))

@@ -1,0 +1,349 @@
+{
+  "bytes": 88725,
+  "executable": "/usr/bin/python3",
+  "lines": [
+    {
+      "line": 1876,
+      "text": "                    if os.path.dirname(executable):"
+    },
+    {
+      "line": 1877,
+      "text": "                        executable_list = (executable,)"
+    },
+    {
+      "line": 1878,
+      "text": "                    else:"
+    },
+    {
+      "line": 1879,
+      "text": "                        # This matches the behavior of os._execvpe()."
+    },
+    {
+      "line": 1880,
+      "text": "                        executable_list = tuple("
+    },
+    {
+      "line": 1881,
+      "text": "                            os.path.join(os.fsencode(dir), executable)"
+    },
+    {
+      "line": 1882,
+      "text": "                            for dir in os.get_exec_path(env))"
+    },
+    {
+      "line": 1883,
+      "text": "                    fds_to_keep = set(pass_fds)"
+    },
+    {
+      "line": 1884,
+      "text": "                    fds_to_keep.add(errpipe_write)"
+    },
+    {
+      "line": 1885,
+      "text": "                    self.pid = _fork_exec("
+    },
+    {
+      "line": 1886,
+      "text": "                            args, executable_list,"
+    },
+    {
+      "line": 1887,
+      "text": "                            close_fds, tuple(sorted(map(int, fds_to_keep))),"
+    },
+    {
+      "line": 1888,
+      "text": "                            cwd, env_list,"
+    },
+    {
+      "line": 1889,
+      "text": "                            p2cread, p2cwrite, c2pread, c2pwrite,"
+    },
+    {
+      "line": 1890,
+      "text": "                            errread, errwrite,"
+    },
+    {
+      "line": 1891,
+      "text": "                            errpipe_read, errpipe_write,"
+    },
+    {
+      "line": 1892,
+      "text": "                            restore_signals, start_new_session,"
+    },
+    {
+      "line": 1893,
+      "text": "                            process_group, gid, gids, uid, umask,"
+    },
+    {
+      "line": 1894,
+      "text": "                            preexec_fn, _USE_VFORK)"
+    },
+    {
+      "line": 1895,
+      "text": "                    self._child_created = True"
+    },
+    {
+      "line": 1896,
+      "text": "                finally:"
+    },
+    {
+      "line": 1897,
+      "text": "                    # be sure the FD is closed no matter what"
+    },
+    {
+      "line": 1898,
+      "text": "                    os.close(errpipe_write)"
+    },
+    {
+      "line": 1899,
+      "text": ""
+    },
+    {
+      "line": 1900,
+      "text": "                self._close_pipe_fds(p2cread, p2cwrite,"
+    },
+    {
+      "line": 1901,
+      "text": "                                     c2pread, c2pwrite,"
+    },
+    {
+      "line": 1902,
+      "text": "                                     errread, errwrite)"
+    },
+    {
+      "line": 1903,
+      "text": ""
+    },
+    {
+      "line": 1904,
+      "text": "                # Wait for exec to fail or succeed; possibly raising an"
+    },
+    {
+      "line": 1905,
+      "text": "                # exception (limited in size)"
+    },
+    {
+      "line": 1906,
+      "text": "                errpipe_data = bytearray()"
+    },
+    {
+      "line": 1907,
+      "text": "                while True:"
+    },
+    {
+      "line": 1908,
+      "text": "                    part = os.read(errpipe_read, 50000)"
+    },
+    {
+      "line": 1909,
+      "text": "                    errpipe_data += part"
+    },
+    {
+      "line": 1910,
+      "text": "                    if not part or len(errpipe_data) > 50000:"
+    },
+    {
+      "line": 1911,
+      "text": "                        break"
+    },
+    {
+      "line": 1912,
+      "text": "            finally:"
+    },
+    {
+      "line": 1913,
+      "text": "                # be sure the FD is closed no matter what"
+    },
+    {
+      "line": 1914,
+      "text": "                os.close(errpipe_read)"
+    },
+    {
+      "line": 1915,
+      "text": ""
+    },
+    {
+      "line": 1916,
+      "text": "            if errpipe_data:"
+    },
+    {
+      "line": 1917,
+      "text": "                try:"
+    },
+    {
+      "line": 1918,
+      "text": "                    pid, sts = os.waitpid(self.pid, 0)"
+    },
+    {
+      "line": 1919,
+      "text": "                    if pid == self.pid:"
+    },
+    {
+      "line": 1920,
+      "text": "                        self._handle_exitstatus(sts)"
+    },
+    {
+      "line": 1921,
+      "text": "                    else:"
+    },
+    {
+      "line": 1922,
+      "text": "                        self.returncode = sys.maxsize"
+    },
+    {
+      "line": 1923,
+      "text": "                except ChildProcessError:"
+    },
+    {
+      "line": 1924,
+      "text": "                    pass"
+    },
+    {
+      "line": 1925,
+      "text": ""
+    },
+    {
+      "line": 1926,
+      "text": "                try:"
+    },
+    {
+      "line": 1927,
+      "text": "                    exception_name, hex_errno, err_msg = ("
+    },
+    {
+      "line": 1928,
+      "text": "                            errpipe_data.split(b':', 2))"
+    },
+    {
+      "line": 1929,
+      "text": "                    # The encoding here should match the encoding"
+    },
+    {
+      "line": 1930,
+      "text": "                    # written in by the subprocess implementations"
+    },
+    {
+      "line": 1931,
+      "text": "                    # like _posixsubprocess"
+    },
+    {
+      "line": 1932,
+      "text": "                    err_msg = err_msg.decode()"
+    },
+    {
+      "line": 1933,
+      "text": "                except ValueError:"
+    },
+    {
+      "line": 1934,
+      "text": "                    exception_name = b'SubprocessError'"
+    },
+    {
+      "line": 1935,
+      "text": "                    hex_errno = b'0'"
+    },
+    {
+      "line": 1936,
+      "text": "                    err_msg = 'Bad exception data from child: {!r}'.format("
+    },
+    {
+      "line": 1937,
+      "text": "                                  bytes(errpipe_data))"
+    },
+    {
+      "line": 1938,
+      "text": "                child_exception_type = getattr("
+    },
+    {
+      "line": 1939,
+      "text": "                        builtins, exception_name.decode('ascii'),"
+    },
+    {
+      "line": 1940,
+      "text": "                        SubprocessError)"
+    },
+    {
+      "line": 1941,
+      "text": "                if issubclass(child_exception_type, OSError) and hex_errno:"
+    },
+    {
+      "line": 1942,
+      "text": "                    errno_num = int(hex_errno, 16)"
+    },
+    {
+      "line": 1943,
+      "text": "                    if err_msg == \"noexec:chdir\":"
+    },
+    {
+      "line": 1944,
+      "text": "                        err_msg = \"\""
+    },
+    {
+      "line": 1945,
+      "text": "                        # The error must be from chdir(cwd)."
+    },
+    {
+      "line": 1946,
+      "text": "                        err_filename = cwd"
+    },
+    {
+      "line": 1947,
+      "text": "                    elif err_msg == \"noexec\":"
+    },
+    {
+      "line": 1948,
+      "text": "                        err_msg = \"\""
+    },
+    {
+      "line": 1949,
+      "text": "                        err_filename = None"
+    },
+    {
+      "line": 1950,
+      "text": "                    else:"
+    },
+    {
+      "line": 1951,
+      "text": "                        err_filename = orig_executable"
+    },
+    {
+      "line": 1952,
+      "text": "                    if errno_num != 0:"
+    },
+    {
+      "line": 1953,
+      "text": "                        err_msg = os.strerror(errno_num)"
+    },
+    {
+      "line": 1954,
+      "text": "                    if err_filename is not None:"
+    },
+    {
+      "line": 1955,
+      "text": "                        raise child_exception_type(errno_num, err_msg, err_filename)"
+    },
+    {
+      "line": 1956,
+      "text": "                    else:"
+    },
+    {
+      "line": 1957,
+      "text": "                        raise child_exception_type(errno_num, err_msg)"
+    },
+    {
+      "line": 1958,
+      "text": "                raise child_exception_type(err_msg)"
+    },
+    {
+      "line": 1959,
+      "text": ""
+    },
+    {
+      "line": 1960,
+      "text": ""
+    }
+  ],
+  "path": "/usr/lib/python3.12/subprocess.py",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "sha256": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9"
+}
