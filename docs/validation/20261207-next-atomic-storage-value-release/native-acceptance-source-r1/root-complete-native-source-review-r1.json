@@ -1,0 +1,614 @@
+{
+  "MacActions": 0,
+  "atUTC": "2026-12-07T21:47:27.814135+00:00",
+  "cohorts": {
+    "baseline": {
+      "allCurrentInputs": [
+        {
+          "bytes": 6408,
+          "path": "canonical-phase-accounting-r2.py",
+          "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+        },
+        {
+          "bytes": 7494,
+          "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+          "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+        },
+        {
+          "bytes": 29808,
+          "path": "canonical-phase-proof-inputs/legacy-primary.json",
+          "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+        },
+        {
+          "bytes": 11508,
+          "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+          "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+        },
+        {
+          "bytes": 21317,
+          "path": "original-App-Package.resolved",
+          "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+        },
+        {
+          "bytes": 216553,
+          "path": "original-dependency-git-map.json",
+          "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+        },
+        {
+          "bytes": 204187,
+          "path": "original-package-inputs.json",
+          "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+        },
+        {
+          "bytes": 6522,
+          "path": "original-target-membership.json",
+          "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+        },
+        {
+          "bytes": 1965,
+          "path": "root-native-preparation-source-allocation.json",
+          "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+        },
+        {
+          "bytes": 1649,
+          "path": "root-product-source-allocation.json",
+          "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+        }
+      ],
+      "baselinePrerequisite": null,
+      "cohort": "baseline",
+      "executionBinding": null,
+      "expectedCases": [
+        "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+      ],
+      "methods": 10,
+      "nativeAllocation": false,
+      "nativeSpecSHA256": "64ce56c7f9b843bae4ab69914c3fab2a2eeeedf98ff920a073cd5e6d51a7e19a",
+      "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+    },
+    "candidate": {
+      "allCurrentInputs": [
+        {
+          "bytes": 6408,
+          "path": "canonical-phase-accounting-r2.py",
+          "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+        },
+        {
+          "bytes": 7494,
+          "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+          "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+        },
+        {
+          "bytes": 29808,
+          "path": "canonical-phase-proof-inputs/legacy-primary.json",
+          "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+        },
+        {
+          "bytes": 11508,
+          "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+          "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+        },
+        {
+          "bytes": 21317,
+          "path": "original-App-Package.resolved",
+          "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+        },
+        {
+          "bytes": 216553,
+          "path": "original-dependency-git-map.json",
+          "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+        },
+        {
+          "bytes": 204187,
+          "path": "original-package-inputs.json",
+          "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+        },
+        {
+          "bytes": 6522,
+          "path": "original-target-membership.json",
+          "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+        },
+        {
+          "bytes": 1965,
+          "path": "root-native-preparation-source-allocation.json",
+          "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+        },
+        {
+          "bytes": 1649,
+          "path": "root-product-source-allocation.json",
+          "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+        }
+      ],
+      "baselinePrerequisite": null,
+      "cohort": "candidate",
+      "executionBinding": null,
+      "expectedCases": [
+        "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+      ],
+      "methods": 10,
+      "nativeAllocation": false,
+      "nativeSpecSHA256": "304500734f54e121c9874b1824615860bf72f4124a66e14de03a1ba1945378eb",
+      "source": "e1d56f2a1474cb486e1acd475670470fe6b7be5a"
+    }
+  },
+  "fullEmbeddedOriginalPackages": [
+    {
+      "bytes": 150664,
+      "cohort": "baseline",
+      "everyEmbeddedBodyGitBlobAndSHA256Exact": true,
+      "files": 69
+    },
+    {
+      "bytes": 150745,
+      "cohort": "candidate",
+      "everyEmbeddedBodyGitBlobAndSHA256Exact": true,
+      "files": 69
+    }
+  ],
+  "independentPeer": {
+    "bytes": 24343,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic10-native-source-peer-r1.json",
+    "scope": "Independent full77public/138source/18inverse/original69+1028, original14lifecycle and10case parser; no runtime acceptance",
+    "sha256": "77f236a25e63c93d43e61b483c9f60337761c16eaa81c92581e4ac44dacdb8af"
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "nativeInvocations": 0,
+  "nextBinding": "Root may later authorize a distinct source successor with exact current3peer evidence hashes, productfixturepeer826d or separateRootproductreview, thiscompletecontroller/outerreview and genuineone-usebaselinegrant. Preserve alltemplates, current sourceproofs and originalphysicalstates.",
+  "onlyProductDifference": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+  "physicalBytesFreed": 0,
+  "publicReadback": {
+    "bytes": 546381,
+    "fullBodies": 18,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/root-full-public-runtime-and-inverse-readback-r1.json",
+    "sha256": "8abdaf65e02d9f6ce732b93d1e1346880d286379352241535f6c82b159e2b85d"
+  },
+  "reviewedBehavior": [
+    "Root read current whole runtime/public bodies and reviewed actual parent deltas; exact18 byte inverses were replayed including every intermediate SHA and whole JSON serialization.",
+    "Original AnytypeCore/Logger/AppTarget manifests and68originalfiles plus identical631line/10methodfixture; onlyAtomic setter differs by81bytes.",
+    "Whole original Dependency map f63e with3pins/1028entries is identical to alreadyreviewed original Core40/Dictionary route. No substitute package,target,SDK or copied AtomicStorage.",
+    "Original14 process lifecycle and sole reaping unchanged. Fresh canonical owners/leases, source policies, OS4GiBdisk/2GiBRAM, Native2560/2048 and finite900s native command unchanged.",
+    "Baseline outcome is not assumed. Original XCResult method parser requires exact unique10 methods, actual counts/failed/skipped semantics; PASS also requires raw nativeexit0 and full stable source/dependency/artifact/custody/process closure.",
+    "Candidate actual baseline prerequisite is checked before phase mkdir. It binds complete nonempty Rootdisposition bytes<=64KiB to exactbaseline523cfc and separatelyRootqualified tenmethod execution. It does not itself infer result from receipt fields; Root must supply actualobserved completebaseline outcome, including failureifobserved, and noCompile-only/partial result can claimtenmethods.",
+    "Current null execution/currentpeer/review/grant fields remain deliberately inert; phase bindings must be refreshed after Core40/Heading queue boundary. Candidate needs separategrantafterbaseline closure, no automaticchaining.",
+    "Independent fullproduct/fixture review826d remains source-only. withExtendedLifetime supplies lower lifetime bound through actualunlock; deinit-before-setterreturn is a fixture observation, not a Swift universal upperbound."
+  ],
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha.root-atomic10-complete-native-source-review/1",
+  "status": "SOURCE_CLEAR_UNBOUND_NO_NATIVE_ALLOCATION",
+  "wholeParentInverse": [
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 2756,
+      "currentSHA256": "f53142a4f3d48b20f26e057b5fc9a8cd8d1f258436d8763af638fe7a4190ac35",
+      "file": "cancel_native.py",
+      "indexedIntermediateForwardReverseOperations": 5,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/cancel_native.py",
+      "parentSHA256": "85bb051c9b6cb5deb9e813972891660116854c844671a95135e5eb65bd1f3264",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [],
+      "unchangedFunctions": [],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 12813,
+      "currentSHA256": "f31c7256d5af4d4eb954e12125c3f08bf3c5d83775b12c87bd220111985970e1",
+      "file": "control_bootstrap.py",
+      "indexedIntermediateForwardReverseOperations": 14,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/control_bootstrap.py",
+      "parentSHA256": "ce047626bfe94160d0dd3decd72261149351ded68dd05a7dfdd5b0587b875a8a",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "disk_admission"
+      ],
+      "unchangedFunctions": [
+        "directory",
+        "interrupted",
+        "record",
+        "regular"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 25769,
+      "currentSHA256": "006707f1620505100e0b88d83d7b58601719224071e3d392f8f48dd5b6738c17",
+      "file": "gcp_launcher.py",
+      "indexedIntermediateForwardReverseOperations": 40,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/gcp_launcher.py",
+      "parentSHA256": "325463095f4f63107e099182aef11eeb511b3d752d62c92ac3c02143b3868fec",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "read_snapshot",
+        "run_small"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "digest",
+        "finish_local",
+        "now",
+        "observe",
+        "on_signal",
+        "plain",
+        "put",
+        "reap",
+        "remote",
+        "request_cancel",
+        "save",
+        "ssh_argv",
+        "start",
+        "stop_local",
+        "wait_until"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "baseline",
+      "currentBytes": 5649,
+      "currentSHA256": "f524542e2372a9282d79dfb081b60463a8512066a4e5739e0e7e977a0b65e53f",
+      "file": "launch-spec.template.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/launch-spec.review-bound.template.json",
+      "parentSHA256": "c302127a6be2156ba34ae4f8f5a155ba7909179da7bede80e9d4d2bb7b8184f1",
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "baseline",
+      "currentBytes": 8221,
+      "currentSHA256": "64ce56c7f9b843bae4ab69914c3fab2a2eeeedf98ff920a073cd5e6d51a7e19a",
+      "file": "native-spec.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/native-spec.json",
+      "parentSHA256": "c36cd41211f0f2c99e7b146a83ee693f6e8e7a9d663f1cac13bc7550bda13203",
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 10500,
+      "currentSHA256": "69217262acc93072925e32bb36855dc93089fddd867ed5e31762be58813c043c",
+      "file": "read_native_closure.py",
+      "indexedIntermediateForwardReverseOperations": 13,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/read_native_closure.py",
+      "parentSHA256": "c3c448d232494055ef3f72ab7b1a780434170d121c0bb8c9f3c56151c7099e7e",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [],
+      "unchangedFunctions": [
+        "absent",
+        "control_hash",
+        "identity",
+        "probe",
+        "take"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 19707,
+      "currentSHA256": "de49974982fad5ec83a460bc2a00a58ae7fe6d7b2eaae6044983b949ac531cdb",
+      "file": "remote_supervisor.py",
+      "indexedIntermediateForwardReverseOperations": 21,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/remote_supervisor.py",
+      "parentSHA256": "d133a5b02a45eaaa451d59cc141be10c7a53c57e6741ccb260ead5341a4f0a80",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "forward_cancel",
+        "now",
+        "observe",
+        "on_signal",
+        "put",
+        "reap",
+        "regular",
+        "save",
+        "sha"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "baseline",
+      "currentBytes": 954,
+      "currentSHA256": "2d55409ac0c6745bf74b119b8c030bdfdc7515fc194b5d72a6258107d484c838",
+      "file": "root-allocation.template.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-allocation.review-bound.template.json",
+      "parentSHA256": "fbc2f12b0939b98367e0bb934c6a5d92c28c343114e61d8a00ee0376f2b7db37",
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "baseline",
+      "currentBytes": 76495,
+      "currentSHA256": "8a0f9d415cdc8be8c60714d203c253b37ff9781baa1b9940737c4ef72418c50a",
+      "file": "run_original_anytypecore_baseline.py",
+      "indexedIntermediateForwardReverseOperations": 45,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/run_original_anytypecore_baseline.py",
+      "parentSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "actual_cases",
+        "allocated_owned_bytes",
+        "checkout_provenance",
+        "close_phase",
+        "execute_baseline",
+        "materialize_package",
+        "original_xcode_command",
+        "package_rows",
+        "seal_complete_phase",
+        "source_snapshot",
+        "validate_controls",
+        "xcode_arguments"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "acquire",
+        "amount",
+        "capacity",
+        "command",
+        "current_child_closure",
+        "dependency_snapshot",
+        "exact_input",
+        "interrupted",
+        "lease_save",
+        "load_accounting",
+        "main",
+        "now",
+        "observe_budget",
+        "original_dependency_map",
+        "owned_directory",
+        "policy_and_toolchain",
+        "policy_inputs",
+        "put",
+        "readonly_git",
+        "reap_owned",
+        "regular",
+        "remaining",
+        "resolved_pin",
+        "resolver_outputs",
+        "run",
+        "save",
+        "sha",
+        "stable_identity",
+        "stop_owned",
+        "tree"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "candidate",
+      "currentBytes": 2757,
+      "currentSHA256": "96ac114322c868da655cdce9a32ae0506a07700aa124bde3ebd6ba90c7ee956a",
+      "file": "cancel_native.py",
+      "indexedIntermediateForwardReverseOperations": 6,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/cancel_native.py",
+      "parentSHA256": "85bb051c9b6cb5deb9e813972891660116854c844671a95135e5eb65bd1f3264",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [],
+      "unchangedFunctions": [],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "candidate",
+      "currentBytes": 12816,
+      "currentSHA256": "231c9db66c4c8a98cb551459b4d9435d0a046d2700f451516fa931182e23110d",
+      "file": "control_bootstrap.py",
+      "indexedIntermediateForwardReverseOperations": 17,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/control_bootstrap.py",
+      "parentSHA256": "ce047626bfe94160d0dd3decd72261149351ded68dd05a7dfdd5b0587b875a8a",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "disk_admission"
+      ],
+      "unchangedFunctions": [
+        "directory",
+        "interrupted",
+        "record",
+        "regular"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "candidate",
+      "currentBytes": 25841,
+      "currentSHA256": "63df27754f7e6b7204d21fd3aaa8002f8d1ed6e0fa1cb1078f6acfdda02b1695",
+      "file": "gcp_launcher.py",
+      "indexedIntermediateForwardReverseOperations": 48,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/gcp_launcher.py",
+      "parentSHA256": "325463095f4f63107e099182aef11eeb511b3d752d62c92ac3c02143b3868fec",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "read_snapshot",
+        "run_small"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "digest",
+        "finish_local",
+        "now",
+        "observe",
+        "on_signal",
+        "plain",
+        "put",
+        "reap",
+        "remote",
+        "request_cancel",
+        "save",
+        "ssh_argv",
+        "start",
+        "stop_local",
+        "wait_until"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "candidate",
+      "currentBytes": 5773,
+      "currentSHA256": "8009f5ae8a0ad04b28a9041b2e392ca4bc52667baa151b6911f012dd9673f99d",
+      "file": "launch-spec.template.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/launch-spec.review-bound.template.json",
+      "parentSHA256": "c302127a6be2156ba34ae4f8f5a155ba7909179da7bede80e9d4d2bb7b8184f1",
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "candidate",
+      "currentBytes": 8375,
+      "currentSHA256": "304500734f54e121c9874b1824615860bf72f4124a66e14de03a1ba1945378eb",
+      "file": "native-spec.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/native-spec.json",
+      "parentSHA256": "c36cd41211f0f2c99e7b146a83ee693f6e8e7a9d663f1cac13bc7550bda13203",
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "candidate",
+      "currentBytes": 10504,
+      "currentSHA256": "f99c1fc7754829ea873a8ba7b01ca41f430d9edbe100ea3dd956971d242b8f91",
+      "file": "read_native_closure.py",
+      "indexedIntermediateForwardReverseOperations": 14,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/read_native_closure.py",
+      "parentSHA256": "c3c448d232494055ef3f72ab7b1a780434170d121c0bb8c9f3c56151c7099e7e",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [],
+      "unchangedFunctions": [
+        "absent",
+        "control_hash",
+        "identity",
+        "probe",
+        "take"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [],
+      "cohort": "candidate",
+      "currentBytes": 19713,
+      "currentSHA256": "97ffe51aea80302f30848d37fb6bbdc1a7cd179effcefad8b67ab3cd9c802b29",
+      "file": "remote_supervisor.py",
+      "indexedIntermediateForwardReverseOperations": 26,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/remote_supervisor.py",
+      "parentSHA256": "d133a5b02a45eaaa451d59cc141be10c7a53c57e6741ccb260ead5341a4f0a80",
+      "removedFunctions": [],
+      "reviewedChangedFunctions": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "forward_cancel",
+        "now",
+        "observe",
+        "on_signal",
+        "put",
+        "reap",
+        "regular",
+        "save",
+        "sha"
+      ],
+      "wholeRawInverse": true
+    },
+    {
+      "cohort": "candidate",
+      "currentBytes": 1089,
+      "currentSHA256": "4b322b11576b6d4040aa8a4f599a1754bd4fb01292669459797a0a5ea8cb1525",
+      "file": "root-allocation.template.json",
+      "indexedIntermediateForwardReverseOperations": 1,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-allocation.review-bound.template.json",
+      "parentSHA256": "fbc2f12b0939b98367e0bb934c6a5d92c28c343114e61d8a00ee0376f2b7db37",
+      "wholeRawInverse": true
+    },
+    {
+      "addedFunctions": [
+        "accepted_baseline_prerequisite",
+        "execute_candidate"
+      ],
+      "cohort": "candidate",
+      "currentBytes": 77949,
+      "currentSHA256": "693ea90c0f1bb36f455e6af6aa3fc10142a598d6f1db9bfdd7c4099fc5bb77b5",
+      "file": "run_original_anytypecore_baseline.py",
+      "indexedIntermediateForwardReverseOperations": 60,
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/run_original_anytypecore_baseline.py",
+      "parentSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+      "removedFunctions": [
+        "execute_baseline"
+      ],
+      "reviewedChangedFunctions": [
+        "actual_cases",
+        "allocated_owned_bytes",
+        "checkout_provenance",
+        "close_phase",
+        "main",
+        "materialize_package",
+        "original_xcode_command",
+        "package_rows",
+        "seal_complete_phase",
+        "source_snapshot",
+        "validate_controls",
+        "xcode_arguments"
+      ],
+      "unchangedFunctions": [
+        "absent",
+        "acquire",
+        "amount",
+        "capacity",
+        "command",
+        "current_child_closure",
+        "dependency_snapshot",
+        "exact_input",
+        "interrupted",
+        "lease_save",
+        "load_accounting",
+        "now",
+        "observe_budget",
+        "original_dependency_map",
+        "owned_directory",
+        "policy_and_toolchain",
+        "policy_inputs",
+        "put",
+        "readonly_git",
+        "reap_owned",
+        "regular",
+        "remaining",
+        "resolved_pin",
+        "resolver_outputs",
+        "run",
+        "save",
+        "sha",
+        "stable_identity",
+        "stop_owned",
+        "tree"
+      ],
+      "wholeRawInverse": true
+    }
+  ]
+}
