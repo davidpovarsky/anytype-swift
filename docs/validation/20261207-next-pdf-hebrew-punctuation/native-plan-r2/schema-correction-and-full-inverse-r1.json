@@ -1,0 +1,168 @@
+{
+  "actualAcceptedReader": {
+    "bytes": 37808,
+    "exactContractLine": "expected=[(x['class'],x['method']) for x in spec['methodPairs']]",
+    "function": "observed_methods",
+    "functionBytes": 2339,
+    "functionSHA256": "3ec63327470e91cb2ce0c4e55a78a2e0185baeca14a2df99a0126cbdc3801a9f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-native-postflight-r1/candidate-native-independent-observer-r1.py",
+    "sha256": "792044ed56d4f34c93c72ceec7fc6a0a8f0e54f3bfab2c9b7b80a3869270ce75"
+  },
+  "actualSourceFreezeAndQueueDispositions": "UNBOUND",
+  "allOldDefinitionBytesUnchanged": {
+    "hebrew-punctuation-baseline-controller-r1.py": 19,
+    "hebrew-punctuation-baseline-r1-remote.py": 13,
+    "hebrew-punctuation-baseline-r1-strict-ssh.py": 9,
+    "run-hebrew-punctuation-baseline-r1.py": 4
+  },
+  "at": "2026-12-07T09:05:29.299026+00:00",
+  "boundsAndResourceRowsUnchanged": true,
+  "children": [
+    {
+      "bytes": 44844,
+      "gitBlob": "c9d305fce6218241cb4a630dbda8bd61b4b280aa",
+      "name": "hebrew-punctuation-baseline-controller-r1.py",
+      "sha256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da"
+    },
+    {
+      "bytes": 54053,
+      "gitBlob": "c4435a2f2a207db4b8960786267dbe4aec956977",
+      "name": "hebrew-punctuation-baseline-r1-spec.json",
+      "sha256": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63"
+    },
+    {
+      "bytes": 8458,
+      "gitBlob": "affbde122cebd30e8aabf4e5b9c6bd28a19f0931",
+      "name": "run-hebrew-punctuation-baseline-r1.py",
+      "sha256": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434"
+    },
+    {
+      "bytes": 12678,
+      "gitBlob": "89e5caefb82f163e7aa61dd7528346b6804b0093",
+      "name": "hebrew-punctuation-baseline-r1-remote.py",
+      "sha256": "f9c210f3425e094a790a648fa7da185c344b6fcec80f953c6954dea4fd68693a"
+    },
+    {
+      "bytes": 8301,
+      "gitBlob": "d0c59cc0510d2079e9ce90d3d166515094149865",
+      "name": "hebrew-punctuation-baseline-r1-strict-ssh.py",
+      "sha256": "de1ee594bc1c7acfcdbc923bc4a99bf3c504e96a5aab009646eb5aa0eb690363"
+    }
+  ],
+  "dependentHashAndGCPDirectoryOperations": {
+    "hebrew-punctuation-baseline-r1-remote.py": [
+      {
+        "count": 1,
+        "new": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63",
+        "old": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a"
+      },
+      {
+        "count": 1,
+        "new": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434",
+        "old": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2"
+      }
+    ],
+    "hebrew-punctuation-baseline-r1-strict-ssh.py": [
+      {
+        "count": 1,
+        "new": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63",
+        "old": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a"
+      },
+      {
+        "count": 1,
+        "new": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434",
+        "old": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2"
+      },
+      {
+        "count": 1,
+        "new": "f9c210f3425e094a790a648fa7da185c344b6fcec80f953c6954dea4fd68693a",
+        "old": "9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39"
+      },
+      {
+        "count": 1,
+        "new": "DIRECTORY=BASE/'pdf-hebrew-punctuation-native-plan-r2'",
+        "old": "DIRECTORY=BASE/'pdf-hebrew-punctuation-native-plan-r1'"
+      }
+    ],
+    "run-hebrew-punctuation-baseline-r1.py": [
+      {
+        "count": 1,
+        "new": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63",
+        "old": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a"
+      }
+    ]
+  },
+  "finding": "R1 methodPairs used arrays; the actual accepted original outcome reader indexes class/method object keys. The native controller uses unchanged classes/methods/filter, so no native command had run or failed. Restore the original spec object schema before deriving or binding a reader.",
+  "macInvocations": 0,
+  "methodsAndFilterUnchanged": true,
+  "nativeInvocations": 0,
+  "newPairs": [
+    {
+      "class": "PinkhaPDFHebrewPunctuationTests",
+      "method": "testOriginalLongHebrewPunctuationBodyDocuments"
+    },
+    {
+      "class": "PinkhaPDFHebrewPunctuationTests",
+      "method": "testOriginalLongHebrewPunctuationCanonicalTableCells"
+    }
+  ],
+  "oldPairs": [
+    [
+      "PinkhaPDFHebrewPunctuationTests",
+      "testOriginalLongHebrewPunctuationBodyDocuments"
+    ],
+    [
+      "PinkhaPDFHebrewPunctuationTests",
+      "testOriginalLongHebrewPunctuationCanonicalTableCells"
+    ]
+  ],
+  "originalAcceptedSpec": {
+    "bytes": 52135,
+    "methodPairsShape": "list of class/method objects",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-native-plan-r1/candidate-numbered-root-r1-spec.json",
+    "sha256": "68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282"
+  },
+  "parents": [
+    {
+      "bytes": 44844,
+      "gitBlob": "c9d305fce6218241cb4a630dbda8bd61b4b280aa",
+      "name": "hebrew-punctuation-baseline-controller-r1.py",
+      "sha256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da"
+    },
+    {
+      "bytes": 54015,
+      "gitBlob": "e8501ea3a2c6019c018267f3c439a439075058d0",
+      "name": "hebrew-punctuation-baseline-r1-spec.json",
+      "sha256": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a"
+    },
+    {
+      "bytes": 8458,
+      "gitBlob": "6ba2b79bfa1add62df1c3736ddbb087581f26d57",
+      "name": "run-hebrew-punctuation-baseline-r1.py",
+      "sha256": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2"
+    },
+    {
+      "bytes": 12678,
+      "gitBlob": "8d20fbf99d8c656d9b47912a3a7f76378f02abaa",
+      "name": "hebrew-punctuation-baseline-r1-remote.py",
+      "sha256": "9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39"
+    },
+    {
+      "bytes": 8301,
+      "gitBlob": "d63a3885f64404220b8ed508b6e6b36fcec46072",
+      "name": "hebrew-punctuation-baseline-r1-strict-ssh.py",
+      "sha256": "cd044775e43da97a4c20d370a08232dca836246c70b2a9bb750335b1919ce10d"
+    }
+  ],
+  "productionAnd76ControlsAnd71References": "UNCHANGED",
+  "r1Directory": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1",
+  "r1PublicCommit": "be2e409ba2f5ba229abda47c239c6df98d2929c4",
+  "r2Directory": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2",
+  "schema": "pinkha-punctuation-native-method-pair-schema-correction/1",
+  "source": "546644d4984b371a4fe528d1060e59468e67bf81",
+  "sourceFixtureOrControllerChange": false,
+  "specFullInverseVerified": true,
+  "specOnlyChangedKey": "methodPairs",
+  "status": "SOURCE_ONLY_UNBOUND_R1_UNEXECUTED",
+  "wholeInverseForEveryChangedFile": true
+}

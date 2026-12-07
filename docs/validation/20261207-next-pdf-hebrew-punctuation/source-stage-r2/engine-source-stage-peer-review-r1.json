@@ -1,0 +1,451 @@
+{
+  "atUTC": "2026-12-07T08:57:04.081441+00:00",
+  "derivation": {
+    "TaskInfoIsClass": true,
+    "all12FrozenReadSourcesStable": true,
+    "definitions": {
+      "controller": {
+        "R1Added": [
+          "accepted_candidate_snapshot",
+          "verify_tracked_references"
+        ],
+        "R2ExactR1": [
+          "TaskInfo",
+          "accepted_candidate_snapshot",
+          "blob",
+          "budget",
+          "cancel",
+          "fs",
+          "git",
+          "group",
+          "h",
+          "now",
+          "owned",
+          "package_map",
+          "raw_sha",
+          "read_json_bytes",
+          "reference_inputs",
+          "reference_source_snapshot",
+          "retire",
+          "safe_rel",
+          "sample_group",
+          "signal_owned",
+          "snapshot",
+          "source_growth",
+          "stage_git",
+          "tree_map",
+          "verify_tracked_references",
+          "write_new"
+        ],
+        "acceptedChanged": [
+          "reference_inputs"
+        ],
+        "acceptedExactR1": [
+          "TaskInfo",
+          "blob",
+          "budget",
+          "cancel",
+          "fs",
+          "git",
+          "group",
+          "h",
+          "now",
+          "owned",
+          "package_map",
+          "raw_sha",
+          "read_json_bytes",
+          "reference_source_snapshot",
+          "retire",
+          "safe_rel",
+          "sample_group",
+          "signal_owned",
+          "snapshot",
+          "source_growth",
+          "stage_git",
+          "tree_map",
+          "write_new"
+        ],
+        "acceptedRemoved": [
+          "copy_and_commit_original_references"
+        ]
+      },
+      "ssh": {
+        "R1Added": [],
+        "R2ExactR1": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "observation",
+          "retire",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ],
+        "acceptedChanged": [],
+        "acceptedExactR1": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "observation",
+          "retire",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ],
+        "acceptedRemoved": []
+      }
+    },
+    "description": "23 unchanged accepted top-level definitions includes TaskInfo, which is a class. All 26 R2 definitions equal R1; all 9 SSH functions equal both earlier versions.",
+    "inputsR1R2BytesExact": true,
+    "specFullDocumentInverse": {
+      "matchingSerializers": [
+        {
+          "ensure_ascii": false,
+          "indent": 2,
+          "newline": true,
+          "sort_keys": false
+        },
+        {
+          "ensure_ascii": true,
+          "indent": 2,
+          "newline": true,
+          "sort_keys": false
+        },
+        {
+          "ensure_ascii": false,
+          "indent": 2,
+          "newline": true,
+          "sort_keys": true
+        },
+        {
+          "ensure_ascii": true,
+          "indent": 2,
+          "newline": true,
+          "sort_keys": true
+        }
+      ],
+      "parentSHA256": "ad9c87cf5417f920ee46e58543860327613be1ebad00c38daf342b634c827f73"
+    },
+    "wholeForwardAndReverse": [
+      {
+        "childSHA256": "45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326",
+        "forwardBytesExact": true,
+        "kind": "controller",
+        "operations": 31,
+        "parentSHA256": "bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda",
+        "reverseBytesExact": true,
+        "transition": "accepted-to-R1"
+      },
+      {
+        "childSHA256": "afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075",
+        "forwardBytesExact": true,
+        "kind": "controller",
+        "operations": 8,
+        "parentSHA256": "45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326",
+        "reverseBytesExact": true,
+        "transition": "R1-to-R2"
+      },
+      {
+        "childSHA256": "c364395b1f219879722a2433c0b70074a1291bfd82451e3a2e433cc131475f1d",
+        "forwardBytesExact": true,
+        "kind": "ssh",
+        "operations": 21,
+        "parentSHA256": "6c5bfebcabd4456621a7e3fcaaed9c71ac7fee0de0fabf02d3ddab0e9f7397bd",
+        "reverseBytesExact": true,
+        "transition": "accepted-to-R1"
+      },
+      {
+        "childSHA256": "95d04455233edac44a45583532633b9e3804096a18dff9a804c245dba2f09c01",
+        "forwardBytesExact": true,
+        "kind": "ssh",
+        "operations": 14,
+        "parentSHA256": "c364395b1f219879722a2433c0b70074a1291bfd82451e3a2e433cc131475f1d",
+        "reverseBytesExact": true,
+        "transition": "R1-to-R2"
+      }
+    ]
+  },
+  "diagnostic": {
+    "explanation": "My first read-only verification assumed referenceMapSHA256 hashes bare referenceInputs serialized as compact JSON. The field names the complete original candidate-reference-materialization-map.json document. That original document contains the same 71 rows plus capture source/packet and earlier Root proof. The corrected check binds its exact public and retained original bytes; no controller/source change or execution occurred.",
+    "firstProbeReturncode": 1,
+    "firstProbeTraceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_933f18af1d8240039f632d1fddfea046/script.py\", line 30, in <module>\n    assert hashlib.sha256(json.dumps(inputs['referenceInputs'],sort_keys=True,separators=(',',':')).encode()).hexdigest()==spec['referenceMapSHA256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "status": "REVIEWER_METADATA_PREMISE_CORRECTED_NO_SOURCE_CHANGE"
+  },
+  "executionBinding": {
+    "currentQualifiedRoot": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+    "finalCurrentPeerDispositionBindings": null,
+    "futureQueuedEngineO6OutcomeAndCustodyDisposition": null,
+    "note": "No automatic run. Final spec/SSH binding requires actual queued phase result and full closure/disposition, current Root/source/peer facts, public readback and a separate one-attempt grant.",
+    "separateExactRootStageAllocationRequired": true,
+    "source": "546644d4984b371a4fe528d1060e59468e67bf81",
+    "status": "UNBOUND"
+  },
+  "findings": [],
+  "inputs": {
+    "changedPathsExactly13PayloadPaths": true,
+    "directParentExactCDD": true,
+    "originalReferenceMapExactBinding": {
+      "bytes": 42862,
+      "capturePacketSHA256": "14173ef544b95aaa55973169009b056dd591be369ed18f440fe38a98d3bccf92",
+      "captureSource": "0434644ea14d526e5e4583237deaa2022a9332f9",
+      "filesExactlyEqualBothPayloads": true,
+      "fullPublicBytesEqual": true,
+      "gitBlob": "7adb68055c856a103a86706d4c024276e21fac82",
+      "path": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/candidate-real-oracle-r1/candidate-reference-materialization-map.json",
+      "previousReferenceProofSHA256": "024094c15c2ab4db42abae4c722dfa116f5b63cbe664db8acb573fe6a1bc2bce",
+      "retainedAcceptedPayloadSHA256": "7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046",
+      "schema": "pinkha-numbered-root-candidate-original-reference-materialization/1",
+      "sha256": "7677ffc511cf6053be42e7e20092fd0374c7be1a52c776b57ef15cc2693df1b6"
+    },
+    "originalReferenceMapPublicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/candidate-real-oracle-r1/candidate-reference-materialization-map.json",
+    "packageAllMode100644": true,
+    "publicTreeTruncated": false,
+    "references": {
+      "acceptedOriginalInputPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-source-preparation-r1/numbered-root-candidate-source-stage-r1-inputs.json",
+      "acceptedOriginalInputSHA256": "7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046",
+      "all71RowsExactAcceptedInput": true,
+      "bytes": 239563156,
+      "count": 71,
+      "mapSHA256": "7677ffc511cf6053be42e7e20092fd0374c7be1a52c776b57ef15cc2693df1b6",
+      "origins": {
+        "ACTUAL_ORIGINAL_REFERENCE_043_70a618": 37,
+        "PREVIOUS_QUALIFIED_STYLED_FOOTNOTE_ORACLE": 34
+      },
+      "publicTrackedSizeBlobTypeExact": true
+    },
+    "retainedExternalBindings": [
+      {
+        "bytes": 7543,
+        "category": "retainedActualDispositions",
+        "label": "candidateCustody",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+        "sha256": "98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95"
+      },
+      {
+        "bytes": 8296,
+        "category": "retainedActualDispositions",
+        "label": "engineO5",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+        "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
+      },
+      {
+        "bytes": 4605,
+        "category": "retainedActualDispositions",
+        "label": "rootIntake",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",
+        "sha256": "08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50"
+      },
+      {
+        "bytes": 20912,
+        "category": "sourceReviews",
+        "label": "publicReadback",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-source-r1/public-full-readback-r1.json",
+        "sha256": "cef09be45b69db4a84db4891c9b43596437a432780ea062a2b7747b579c276c1"
+      },
+      {
+        "bytes": 5959,
+        "category": "sourceReviews",
+        "label": "source",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-source-r1/root-punctuation-source-review-r1.json",
+        "sha256": "87f8bada31a842b85180825b49505d76f2d67014a8c6ed71fa6c34aecda26c31"
+      }
+    ],
+    "sourceFileCount": 13,
+    "wholePackageCount": 297,
+    "wholePackageMapSHA256": "598e78fea1a9d14879db3487032fe5a92c759818b0a450a25ee0d86ad67a6f79",
+    "wholePackagePublicTreeExact": true
+  },
+  "limitations": {
+    "MacAction": false,
+    "SSHInvoked": false,
+    "allocationGrantedByReview": false,
+    "cacheAccess": false,
+    "compilerOrNativeInvoked": false,
+    "controllerExecuted": false,
+    "currentPhysicalFreezeProven": false,
+    "futureGrantRequires": "Actual queued TaskStream outcome and full closure/disposition, current peer/owner/capacity facts, exact final spec/SSH hashes and a separate Root source-stage grant.",
+    "liveBundleReuseQualified": false,
+    "originalBytesModified": false,
+    "sourceStageExecuted": false
+  },
+  "public": {
+    "packageTreeGitSHA": "5591a139b1c00ee7045788223d1cbb5da3c92be0",
+    "prefix": "docs/validation/20261207-next-pdf-hebrew-punctuation/source-stage-r2/",
+    "publicCriticalBodies": [
+      {
+        "bytes": 38580,
+        "fullPublicBytesExact": true,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r2/hebrew-punctuation-source-stage-r2.py",
+        "sha256": "afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075"
+      },
+      {
+        "bytes": 20028,
+        "fullPublicBytesExact": true,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r2/hebrew-punctuation-source-stage-r2-spec.json",
+        "sha256": "b41103e7c06422f65032e881124f77cc3e382514f7e69ef6a6c22b36a1148f54"
+      },
+      {
+        "bytes": 470276,
+        "fullPublicBytesExact": true,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r2/hebrew-punctuation-source-stage-r2-inputs.json",
+        "sha256": "42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e"
+      },
+      {
+        "bytes": 9580,
+        "fullPublicBytesExact": true,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r2/hebrew-punctuation-source-stage-r2-ssh.py",
+        "sha256": "95d04455233edac44a45583532633b9e3804096a18dff9a804c245dba2f09c01"
+      },
+      {
+        "bytes": 49889,
+        "fullPublicBytesExact": true,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r2/derivation-r1.json",
+        "sha256": "b70b8497bd83226ef1ff070e6c976487c5e3c5ca5213ebc6c5f2109e28b7393f"
+      }
+    ],
+    "repository": "davidpovarsky/anytype-swift",
+    "reviewedControlsCommit": "bd6d86161c5c7fe17aed906fe43bd575e7de8398",
+    "sourceCommit": "546644d4984b371a4fe528d1060e59468e67bf81",
+    "sourceFileBytes": 349576,
+    "sourceFilePublicByteComparisons": [
+      {
+        "bytes": 50196,
+        "gitBlob": "c3940220106f4a4fc15d0c631b9a2dfd99bf58dc",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift",
+        "sha256": "d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21"
+      },
+      {
+        "bytes": 6348,
+        "gitBlob": "f0b95ae1f01c4c72faf7658e7ceb5573a29d7365",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/PLAN.md",
+        "sha256": "33f310fd27269f04e6f8b63d067d1915c010581451990f63565230f35d22f384"
+      },
+      {
+        "bytes": 29193,
+        "gitBlob": "236206d6f440182ad56ddaa79fffd211265514e2",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/document-inputs-r1.json",
+        "sha256": "72192b41ac40cb96cbb95865de1beba71f9d098ffca466476cf372a369fda812"
+      },
+      {
+        "bytes": 12920,
+        "gitBlob": "38eae73ce1b097e660ffd77205fb9505b35c9283",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/fidelity-helper.diff",
+        "sha256": "87727684742ed3aa95b0bfbaefa00182dabbad67d01395b112ff6903cb0c5d0e"
+      },
+      {
+        "bytes": 159302,
+        "gitBlob": "9e7c1475acaf2743c127a60bd99d1ff0527114b0",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/input-matrix.json",
+        "sha256": "88ccf6b27443967b6759995a2c514a85f795e3880b9eb478f7b894f04c768345"
+      },
+      {
+        "bytes": 3415,
+        "gitBlob": "04423165694c56ceb705f2fea897f1d2bbdfb1da",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/native-baseline-plan-r1.json",
+        "sha256": "e70f51bf5e5ffb8444a46994d06d15254e79ead6619b4a4c8f0df5cde3df0980"
+      },
+      {
+        "bytes": 3518,
+        "gitBlob": "587970cf0f38630764486fc3851ff5a3120cfb45",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/original-helper-provenance-r1.json",
+        "sha256": "4c7b6f38a94695a4ddc558c7829d8a884a082a479de4dc71d817c440af5fb53f"
+      },
+      {
+        "bytes": 40712,
+        "gitBlob": "1c7765c06f8214c00cde056c9c9c607500ec32a1",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/ownership-and-scope-proposal-r1.json",
+        "sha256": "bbf148e582ec05a712db8273276bb778f2633acfbe5e7136f17fd94b12f95995"
+      },
+      {
+        "bytes": 29937,
+        "gitBlob": "5f3e4f9692658cde7f26ef7e62100157bb3f7853",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/preserved-control-mapping-r1.json",
+        "sha256": "df86ec9725585e168815973ac06ba444f224811369d3b37830d28d1a7f3793db"
+      },
+      {
+        "bytes": 7644,
+        "gitBlob": "3fff4220f89aac81fb44435b774479b421bcdbb5",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/root-source-allocation-r1.json",
+        "sha256": "915289f10ace4565a282b78f1357857d4902a8491795d639af9f7c89651642c8"
+      },
+      {
+        "bytes": 4126,
+        "gitBlob": "c8c41465976a67667d832a5eee20d605c3c1ac7f",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/source-freeze-r1.json",
+        "sha256": "fc1570f5328cea741153ababd7e7720366c73432ebc26270190c8ba55b19e662"
+      },
+      {
+        "bytes": 1144,
+        "gitBlob": "70014286d0c3b30d4688036c253626105caccff4",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/static-source-check-r1-diagnostic.json",
+        "sha256": "26d433f5a58035f77aace42c602fd364a935159f878e2b6cbf968da27032e7f2"
+      },
+      {
+        "bytes": 1121,
+        "gitBlob": "266c533bcd2ea0ad315c4ede7be773d58b5ec5ef",
+        "path": "docs/validation/20261207-next-pdf-hebrew-punctuation/static-source-check-r2.json",
+        "sha256": "d2057752656493e824af867d06a2b1a34c54d82c3e567113855deb16ae3e0ff1"
+      }
+    ],
+    "sourceParent": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"
+  },
+  "resourceForecast": {
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 268435456,
+        "memoryBytes": 268435456,
+        "scope": "CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution"
+      },
+      {
+        "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "memoryBytes": 268435456,
+        "scope": "CURRENT source-only64MiB/256MiB; Root d950 released manual O5 hold. Future O6 is not allocated and is not represented as current native."
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 603979776,
+        "memoryBytes": 1879048192,
+        "scope": "Actual ExcerptFind native closed but total576MiB/1792MiB held through full result custody and Root disposition"
+      }
+    ],
+    "sourceBytes": 536870912,
+    "sourceMemoryBytes": 536870912
+  },
+  "reviewer": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "scope": "GCP read-only source and public Git evidence; own durable review outputs only",
+    "task": "/root/engine_editor"
+  },
+  "schema": "engine-pdf-punctuation-source-stage-peer-review/1",
+  "sourceAssessment": [
+    "Both source entry and GCP SSH entry require BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY before any Mac admission, source materialization or SSH launch; the frozen spec is UNBOUND with both future outcome/peer binding fields null.",
+    "Source checkout is a new private repository at the fixed destination. The branch must resolve to exactly 546644; its sole parent is CDD, and the only diff is the 13 added payload paths. No merge, public push, Writer edit, helper edit, resolver, compiler or native invocation is performed by this stage.",
+    "All 297 package rows equal the public source Git tree. The original package, pins, protected Writer/helper/regressions and the new punctuation fixture remain independently bound.",
+    "All 71 reference rows are byte-for-byte equal to accepted original payload 7886, with 34 qualified styled-footnote references and 37 actual original-capture references. Their public tracked size/blob identities match and total 239563156 bytes. The original capture result, exact artifact membership, canonical oracle, full SHA256/Git SHA1 and original provenance remain enforced.",
+    "reference_inputs retains original 34/37 provenance while requiring every reference already tracked in CDD; the new destination is verified against those same rows. It does not recreate or replace an oracle.",
+    "accepted_candidate_snapshot preserves dd372 HEAD, clean status, all 294 package rows, the original 71-row manifest, physical reference hashes/modes, protected files, refs, index and config. It reads native bundle manifests as retained metadata only; it grants no live cache reuse.",
+    "ROOT, red baseline277, original source043 and accepted source dd372 snapshots are checked before and after the new private source stage. The exact 24 absent baseline skip-worktree pins remain a baseline-only exception; the actual Kit pin and full Root rules remain mandatory.",
+    "Original repository Git reads retain no-lazy-fetch and protocol denial. Only the new private repository's explicit fetch has network authority; its object store uses existing original stores as read-only alternates.",
+    "Complete resource admission retains the canonical helper, OS floor, actual foreign/unknown leases and exact agent/conversation peer dedup. Own proposed source allowance remains 512 MiB disk/512 MiB RAM; current Engine64/256, Root256/256 and Research576/1792 are preserved.",
+    "All retained process lifecycle functions are unchanged: masked actual-handle registration and wait4 retirement; closed identities cannot regain signal authority from later numeric reuse. Source acceptance additionally requires successful result, no active owned children and complete group closure.",
+    "The SSH payload is file-backed, with the unchanged strict Ubuntu route and finite original source/Git/transport deadlines. Source success and transport closure remain distinct."
+  ],
+  "status": "SOURCE_CLEAR_NOT_EXECUTED_UNBOUND",
+  "unboundGuards": {
+    "controller": {
+      "line": 8,
+      "source": "assert spec['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'Source-only proposal remains UNBOUND; no Mac admission or mutation'"
+    },
+    "ssh": {
+      "line": 85,
+      "source": "assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'UNBOUND source-only proposal; no SSH dispatch'"
+    }
+  }
+}
