@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha-synchronized-dictionary-route-pbx-premise-diagnostic/1",
+  "status": "PREWRITE_SOURCE_AUTHORING_PREMISE_FAILURE",
+  "actualFailure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98dc8933b0fb4040a6aca24c0c2b7f53/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98dc8933b0fb4040a6aca24c0c2b7f53/script.py\", line 72, in <module>\n    assert D['pbxActual']==D['pbxOriginal'] and 'Modules/AnytypeCore' in D['pbxActual']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 1.03,
+    "returncode": 1,
+    "hub_request_id": "hreq_62af3fb925134a23"
+  },
+  "firstDiagnosticToolError": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "subsequentReadOnlyAbsence": {
+    "exists": false,
+    "routeExists": false
+  },
+  "explanation": "Full original/candidate PBX bodies are byte-identical. The checker expected literal Modules/AnytypeCore inside PBX, but the real original project uses a Modules synchronized group and AnytypeCore productName declarations. The unchanged original xctestplan is the precise package target path binding. Correct only the extra PBX substring check to its actual product declaration; retain full PBX equality, manifest and xctestplan guards.",
+  "oldPredicate": "assert D['pbxActual']==D['pbxOriginal'] and 'Modules/AnytypeCore' in D['pbxActual']",
+  "newPredicate": "assert D['pbxActual']==D['pbxOriginal'] and 'productName = AnytypeCore;' in D['pbxActual']",
+  "native": 0,
+  "actualOutputDirectoryAbsent": true,
+  "createdAt": "2026-12-07T15:08:53.969764+00:00"
+}
