@@ -1,0 +1,7 @@
+# Bound PDF numbered-root intake closure source
+
+Root actual intake job_bcdfff6133f2 completed with qualified head cdd66b, merge edd766, controller9994 and379 owned children reported closed. The exact transport a2f279 and its returned full-receipt hash c54c314 bind this source; the complete raw receipt will be copied back by the separately authorized observer, not inferred from the summary.
+
+The only changes from the inert observer are one EXPECTED literal, and the transport bound flag plus exact observer hash. All three observer and all four transport functions remain byte-exact to actual Study parents bbf513/d7e6. Chained inverses recover both complete parents. Original60/80/110-second bounds and256MiB observer ceiling remain unchanged. It probes numeric identities without acquiring signal authority, binds the finished exact lease/379 rows, probes the Root lock, retains both original untracked pins and existing root proof, and rereads the exact bootstrap e7cb review. Git outcomes stay explicitly historical; no Git/compiler/cache action is started. One new proof is created only after every guard passes.
+
+This publication grants no execution. Root must review and authorize the one independent observation. Old local pre-SSH adapter failure remains unchanged. The accepted f9b6 leaf/176-path scope and all original native/red/oracle evidence remain fixed; copy804/color69/fullApp and broader parent gates remain open.

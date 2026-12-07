@@ -1,0 +1,14 @@
+--- inert-templateb576
++++ actual-bound-transport
+@@ -1,9 +1,9 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BOUND=False
++BOUND=True
+ assert BOUND, "Inert source-only transport: actual observer SHA and Root execution grant required."
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1")
+ SCRIPT=BASE/"root-intake-independent-read-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='UNBOUND_ACTUAL_OBSERVER_SHA256'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='d9f006362f8f37ebdfb6eebdb53d69d57ac35c1f3ae86c542c0bb5fcbc8ace71'
+ RECEIPT=BASE/"root-intake-independent-read-r1-transport.json"
+ OUT=BASE/"root-intake-independent-read-r1-stdout.bin"
+ ERR=BASE/"root-intake-independent-read-r1-stderr.bin"

@@ -1,0 +1,20 @@
+--- actual-Study-d7e6
++++ unbound-PDF-transport
+@@ -1,12 +1,14 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/independent-closure-r1")
++BOUND=False
++assert BOUND, "Inert source-only transport: actual observer SHA and Root execution grant required."
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1")
+ SCRIPT=BASE/"root-intake-independent-read-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='bbf513321bd7162595cd83f1ad6db10f2098a882055dd1ebd95a707321ba02d6'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='UNBOUND_ACTUAL_OBSERVER_SHA256'
+ RECEIPT=BASE/"root-intake-independent-read-r1-transport.json"
+ OUT=BASE/"root-intake-independent-read-r1-stdout.bin"
+ ERR=BASE/"root-intake-independent-read-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-source-study-root-intake-observer-transport/1","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeReplay":False,"scope":"ROOT_READ_ONLY_INDEPENDENT_CLOSURE","fileBackedStdin":True,"readOnlyDeadlineSeconds":60,"outerWaitSeconds":80,"state":"preparing"}
++r={"schema":"pinkha-pdf-numbered-root-intake-observer-transport/1","source":"dd3724011258f5a8a748fee179ef511d71ecee02","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeReplay":False,"scope":"ROOT_READ_ONLY_INDEPENDENT_CLOSURE","fileBackedStdin":True,"readOnlyDeadlineSeconds":60,"outerWaitSeconds":80,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")

@@ -1,0 +1,10 @@
+--- inert-template3a45
++++ actual-bound-observer
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,ctypes,os,signal,socket,sys,stat,fcntl,datetime,resource,time,zlib,base64
+ P=pathlib.Path
+-EXPECTED=json.loads('{"bound":false,"controllerPID":null,"intakeReceiptSHA256":"UNBOUND_ACTUAL_INTAKE_RECEIPT_SHA256","merge":"UNBOUND_ACTUAL_MERGE","ownedChildCount":null,"publicationReceiptSHA256":"UNBOUND_ACTUAL_PUBLICATION_RECEIPT_SHA256","qualifiedHead":"UNBOUND_ACTUAL_QUALIFIED_HEAD"}')
++EXPECTED=json.loads('{"bound":true,"controllerPID":9994,"intakeReceiptSHA256":"c54c314f4905bd94540bde5a8932a70513fb74270bc83d6676042f1ea99f848c","merge":"edd76648da27a5414245ee45510a666a796de00e","ownedChildCount":379,"publicationReceiptSHA256":"b2ccb4f8f3d224a76c1abb94b71353330cc8e24766b6393832e364dc02958d5d","qualifiedHead":"cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"}')
+ assert EXPECTED["bound"] is True, "Inert source-only observer: actual completed intake bindings and Root grant required."
+ assert all(isinstance(EXPECTED[k],str) and len(EXPECTED[k])==n and set(EXPECTED[k])<=set("0123456789abcdef") for k,n in [("intakeReceiptSHA256",64),("qualifiedHead",40),("merge",40),("publicationReceiptSHA256",64)])
+ assert type(EXPECTED["controllerPID"]) is int and EXPECTED["controllerPID"]>0 and type(EXPECTED["ownedChildCount"]) is int and EXPECTED["ownedChildCount"]>0

@@ -1,0 +1,111 @@
+{
+  "actions": {
+    "Git": 0,
+    "Mac": 0,
+    "native": 0,
+    "observer": 0
+  },
+  "actualIntake": {
+    "controllerAndChildren": "Reported closed by actual intake; fresh numeric observations still pending this separately granted observer.",
+    "publication": {
+      "head": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+      "publications": [
+        {
+          "at": "2026-12-07T07:03:43.893655+00:00",
+          "head": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+          "label": "pdf-long-numbered-root-footnote",
+          "leaf": "f9b6af47f05618b27f53a2c34629f8e6bf3f1eb9",
+          "merge": "edd76648da27a5414245ee45510a666a796de00e",
+          "nativeReplay": false,
+          "normalPush": true,
+          "preexistingStatusUnchanged": true,
+          "previousHead": "ccd2948038b16edef7224e112a94383348968c9c",
+          "proofSHA256": "e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465",
+          "receiptSHA256": "b2ccb4f8f3d224a76c1abb94b71353330cc8e24766b6393832e364dc02958d5d",
+          "source": "dd3724011258f5a8a748fee179ef511d71ecee02"
+        }
+      ],
+      "statusRecords": 19
+    },
+    "rawReceipt": {
+      "fullGCPReadback": "PENDING_INDEPENDENT_OBSERVER_COMPRESSED_FULL_BYTES",
+      "path": "/Users/m1/builds/pinkha-next-255b921a/evidence/intake-pdf-long-numbered-root-footnote-controller-20261207/receipt.json",
+      "sha256": "c54c314f4905bd94540bde5a8932a70513fb74270bc83d6676042f1ea99f848c"
+    },
+    "sshExit": 0,
+    "sshGroupAbsent": true,
+    "sshPID": 1828595,
+    "sshPIDAbsent": true,
+    "transport": {
+      "bytes": 2229,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/pdf-numbered-root-root-intake-execution-r1.json",
+      "sha256": "a2f27907004f2dbe8f0fe4e1b5c55ac305521bb7006d1ad9a34af0d8389041b0"
+    }
+  },
+  "atUTC": "2026-12-07T07:08:14.927867+00:00",
+  "boundSourceOnly": true,
+  "executionAllowed": false,
+  "expected": {
+    "bound": true,
+    "controllerPID": 9994,
+    "intakeReceiptSHA256": "c54c314f4905bd94540bde5a8932a70513fb74270bc83d6676042f1ea99f848c",
+    "merge": "edd76648da27a5414245ee45510a666a796de00e",
+    "ownedChildCount": 379,
+    "publicationReceiptSHA256": "b2ccb4f8f3d224a76c1abb94b71353330cc8e24766b6393832e364dc02958d5d",
+    "qualifiedHead": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"
+  },
+  "limits": {
+    "observerRAMBytes": 268435456,
+    "observerSeconds": 60,
+    "transportAlarmSeconds": 110,
+    "transportWaitSeconds": 80
+  },
+  "observer": {
+    "allThreeFunctionsByteExact": [
+      "timeout",
+      "group",
+      "numeric_observation"
+    ],
+    "bytes": 8759,
+    "sha256": "d9f006362f8f37ebdfb6eebdb53d69d57ac35c1f3ae86c542c0bb5fcbc8ace71",
+    "substitutions": [
+      {
+        "count": 1,
+        "new": "EXPECTED=json.loads('{\"bound\":true,\"controllerPID\":9994,\"intakeReceiptSHA256\":\"c54c314f4905bd94540bde5a8932a70513fb74270bc83d6676042f1ea99f848c\",\"merge\":\"edd76648da27a5414245ee45510a666a796de00e\",\"ownedChildCount\":379,\"publicationReceiptSHA256\":\"b2ccb4f8f3d224a76c1abb94b71353330cc8e24766b6393832e364dc02958d5d\",\"qualifiedHead\":\"cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011\"}')\n",
+        "old": "EXPECTED=json.loads('{\"bound\":false,\"controllerPID\":null,\"intakeReceiptSHA256\":\"UNBOUND_ACTUAL_INTAKE_RECEIPT_SHA256\",\"merge\":\"UNBOUND_ACTUAL_MERGE\",\"ownedChildCount\":null,\"publicationReceiptSHA256\":\"UNBOUND_ACTUAL_PUBLICATION_RECEIPT_SHA256\",\"qualifiedHead\":\"UNBOUND_ACTUAL_QUALIFIED_HEAD\"}')\n"
+      }
+    ]
+  },
+  "schema": "pinkha-pdf-numbered-root-intake-actual-observer-binding/1",
+  "templateInverse": {
+    "bytes": 9643,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-template-r1/source-inverse.json",
+    "sha256": "081d713ccbdf45be632efb2cb7be73bb01e565143cf3126459119e3ede55cc01"
+  },
+  "transport": {
+    "allFourFunctionsByteExact": [
+      "save",
+      "observe",
+      "stop",
+      "interrupted"
+    ],
+    "bytes": 4896,
+    "sha256": "81e6e9e230aa03df432c096a7443f7a674cbdf9527eb73ed2f4912fd8594cd13",
+    "substitutions": [
+      {
+        "count": 1,
+        "new": "BOUND=True\n",
+        "old": "BOUND=False\n"
+      },
+      {
+        "count": 1,
+        "new": "'d9f006362f8f37ebdfb6eebdb53d69d57ac35c1f3ae86c542c0bb5fcbc8ace71'",
+        "old": "'UNBOUND_ACTUAL_OBSERVER_SHA256'"
+      }
+    ]
+  },
+  "wholeParentInversesExact": [
+    "bbf513321bd7162595cd83f1ad6db10f2098a882055dd1ebd95a707321ba02d6",
+    "d7e6bdafbff6c9ae6abb46fab36e08987412b9164588a30ada260eb56666b12d"
+  ]
+}

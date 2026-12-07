@@ -1,0 +1,184 @@
+{
+  "actions": {
+    "git": 0,
+    "mac": 0,
+    "native": 0,
+    "oldEvidenceChanged": false
+  },
+  "atUTC": "2026-12-07T07:03:15.298768+00:00",
+  "bounds": {
+    "observerRAMBytes": 268435456,
+    "observerSeconds": 60,
+    "transportAlarmSeconds": 110,
+    "transportWaitSeconds": 80
+  },
+  "changes": {
+    "git": "No fresh Git invocation; previous/current refs and status come from the complete hash-bound historical intake receipt.",
+    "numeric": "Actual result/PID/count/hash are UNBOUND, with early inert guards before any Darwin access or SSH. Old actual Study IDs never become PDF expected IDs.",
+    "proofInputs": "Original Study observer's two Study verification files are replaced by the exact current PDF complete Root review physically carried by the reviewed intake bootstrap. The accepted native/full-custody chain remains bound by this immutable complete Root review."
+  },
+  "executionAllowed": false,
+  "expected": {
+    "bound": false,
+    "controllerPID": null,
+    "intakeReceiptSHA256": "UNBOUND_ACTUAL_INTAKE_RECEIPT_SHA256",
+    "merge": "UNBOUND_ACTUAL_MERGE",
+    "ownedChildCount": null,
+    "publicationReceiptSHA256": "UNBOUND_ACTUAL_PUBLICATION_RECEIPT_SHA256",
+    "qualifiedHead": "UNBOUND_ACTUAL_QUALIFIED_HEAD"
+  },
+  "observer": {
+    "allFunctionsByteExact": [
+      "timeout",
+      "group",
+      "numeric_observation"
+    ],
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/independent-closure-r1/root-intake-independent-read-r1.py",
+    "parentSHA256": "bbf513321bd7162595cd83f1ad6db10f2098a882055dd1ebd95a707321ba02d6",
+    "substitutions": [
+      {
+        "count": 1,
+        "new": "P=pathlib.Path\nEXPECTED=json.loads('{\"bound\":false,\"controllerPID\":null,\"intakeReceiptSHA256\":\"UNBOUND_ACTUAL_INTAKE_RECEIPT_SHA256\",\"merge\":\"UNBOUND_ACTUAL_MERGE\",\"ownedChildCount\":null,\"publicationReceiptSHA256\":\"UNBOUND_ACTUAL_PUBLICATION_RECEIPT_SHA256\",\"qualifiedHead\":\"UNBOUND_ACTUAL_QUALIFIED_HEAD\"}')\nassert EXPECTED[\"bound\"] is True, \"Inert source-only observer: actual completed intake bindings and Root grant required.\"\nassert all(isinstance(EXPECTED[k],str) and len(EXPECTED[k])==n and set(EXPECTED[k])<=set(\"0123456789abcdef\") for k,n in [(\"intakeReceiptSHA256\",64),(\"qualifiedHead\",40),(\"merge\",40),(\"publicationReceiptSHA256\",64)])\nassert type(EXPECTED[\"controllerPID\"]) is int and EXPECTED[\"controllerPID\"]>0 and type(EXPECTED[\"ownedChildCount\"]) is int and EXPECTED[\"ownedChildCount\"]>0\n",
+        "old": "P=pathlib.Path\n"
+      },
+      {
+        "count": 1,
+        "new": "receipt=ROOT/\"evidence/intake-pdf-long-numbered-root-footnote-controller-20261207/receipt.json\"",
+        "old": "receipt=ROOT/\"evidence/intake-collected-source-study-controller-20261207/receipt.json\""
+      },
+      {
+        "count": 1,
+        "new": "assert digest==EXPECTED[\"intakeReceiptSHA256\"]",
+        "old": "assert digest==\"93869e7353b623cc6b8c20c8bf67b3fe4c234bada12874ee6ec5d3aa3c8af317\""
+      },
+      {
+        "count": 1,
+        "new": "assert v[\"publication\"][\"head\"]==EXPECTED[\"qualifiedHead\"]",
+        "old": "assert v[\"publication\"][\"head\"]==\"ccd2948038b16edef7224e112a94383348968c9c\""
+      },
+      {
+        "count": 1,
+        "new": "assert len(v[\"steps\"])==EXPECTED[\"ownedChildCount\"]",
+        "old": "assert len(v[\"steps\"])==231"
+      },
+      {
+        "count": 1,
+        "new": "assert v[\"sourceSHA256\"]==\"0e489044da97c5c84f3706e9777cf03e35b6be90a2df948c374fc16d598aaf3f\"",
+        "old": "assert v[\"sourceSHA256\"]==\"ac01461a5a1e52ac5f41551fa6556da49f3e96a530e624eb0bc16a8b398e7e1d\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"head\"]==EXPECTED[\"qualifiedHead\"]",
+        "old": "assert publication[\"head\"]==\"ccd2948038b16edef7224e112a94383348968c9c\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"previousHead\"]==\"ccd2948038b16edef7224e112a94383348968c9c\"",
+        "old": "assert publication[\"previousHead\"]==\"ea0e5a6933b84704b931cc100fdf966cc6fe8d07\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"merge\"]==EXPECTED[\"merge\"]",
+        "old": "assert publication[\"merge\"]==\"0a5efb2e8633c69cf4aa8d452ef6833d9ed663da\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"source\"]==\"dd3724011258f5a8a748fee179ef511d71ecee02\"",
+        "old": "assert publication[\"source\"]==\"22302a3bc44717d13f1d65f14658fd886d0a40a8\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"leaf\"]==\"f9b6af47f05618b27f53a2c34629f8e6bf3f1eb9\"",
+        "old": "assert publication[\"leaf\"]==\"d0d6ccbd6e7241f1d77798cea1d9ec956fc37ebc\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"proofSHA256\"]==\"e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465\"",
+        "old": "assert publication[\"proofSHA256\"]==\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\""
+      },
+      {
+        "count": 1,
+        "new": "assert publication[\"receiptSHA256\"]==EXPECTED[\"publicationReceiptSHA256\"]",
+        "old": "assert publication[\"receiptSHA256\"]==\"cb831a521f47909eb1ca829857d05a457e86548476da62b70009f4e304668ce9\""
+      },
+      {
+        "count": 1,
+        "new": "assert all(refs[\"before\"][k]==\"ccd2948038b16edef7224e112a94383348968c9c\" and refs[\"after\"][k]==EXPECTED[\"qualifiedHead\"] for k in authorized)",
+        "old": "assert all(refs[\"before\"][k]==\"ea0e5a6933b84704b931cc100fdf966cc6fe8d07\" and refs[\"after\"][k]==\"ccd2948038b16edef7224e112a94383348968c9c\" for k in authorized)"
+      },
+      {
+        "count": 1,
+        "new": "for row in [{\"pid\":EXPECTED[\"controllerPID\"],\"pgid\":EXPECTED[\"controllerPID\"]}]+v[\"steps\"]:",
+        "old": "for row in [{\"pid\":85384,\"pgid\":85384}]+v[\"steps\"]:"
+      },
+      {
+        "count": 1,
+        "new": "pinkha-next-root-pdf-long-numbered-root-footnote-intake-255b921a-r1.json",
+        "old": "pinkha-next-root-collected-source-study-intake-255b921a-r1.json"
+      },
+      {
+        "count": 1,
+        "new": "assert lv[\"pid\"]==EXPECTED[\"controllerPID\"] and lv[\"state\"]==\"finished\" and lv[\"closure_state\"]==\"verified\" and lv[\"exit_code\"]==0 and len(lv[\"children\"])==EXPECTED[\"ownedChildCount\"]",
+        "old": "assert lv[\"pid\"]==85384 and lv[\"state\"]==\"finished\" and lv[\"closure_state\"]==\"verified\" and lv[\"exit_code\"]==0 and len(lv[\"children\"])==231"
+      },
+      {
+        "count": 1,
+        "new": "for name,expected in [(\"evidence/pdf-numbered-root-intake-bootstrap-r1-20261207/root-complete-delivery-and-product-review-r1.json\",\"e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465\")]:",
+        "old": "for name,expected in [(\"source-study-native/root-complete-verification-r1.json\",\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\"),(\"source-study-native/root-complete-verification-r1-independent-closure.json\",\"37dbd29ac9a5ea481683ee560c8b88b536fb0e2b3e521caef580e12f7a289a0e\")]:"
+      },
+      {
+        "count": 1,
+        "new": "\"schema\":\"pinkha-root-pdf-numbered-intake-independent-closure/1\"",
+        "old": "\"schema\":\"pinkha-root-study-intake-independent-closure/1\""
+      },
+      {
+        "count": 1,
+        "new": "\"controller\":EXPECTED[\"controllerPID\"],\"ownedChildrenClosed\":EXPECTED[\"ownedChildCount\"]",
+        "old": "\"controller\":85384,\"ownedChildrenClosed\":231"
+      },
+      {
+        "count": 1,
+        "new": "out=ROOT/\"evidence/pdf-numbered-root-intake-independent-closure-r1.json\"",
+        "old": "out=ROOT/\"evidence/source-study-root-intake-independent-closure-r1.json\""
+      }
+    ],
+    "templateSHA256": "3a45f5c4a4383ff28213413d2ba93a4db15ad3bf7028ee465dd1ef4921f4c8d0",
+    "wholeInverseExact": true
+  },
+  "schema": "pinkha-pdf-numbered-intake-observer-template-inverse/1",
+  "sourceOnly": true,
+  "transport": {
+    "allFunctionsByteExact": [
+      "save",
+      "observe",
+      "stop",
+      "interrupted"
+    ],
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/independent-closure-r1/launch-root-intake-independent-read-r1.py",
+    "parentSHA256": "d7e6bdafbff6c9ae6abb46fab36e08987412b9164588a30ada260eb56666b12d",
+    "substitutions": [
+      {
+        "count": 1,
+        "new": "BOUND=False\nassert BOUND, \"Inert source-only transport: actual observer SHA and Root execution grant required.\"\nBASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1\")",
+        "old": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/independent-closure-r1\")"
+      },
+      {
+        "count": 1,
+        "new": "'UNBOUND_ACTUAL_OBSERVER_SHA256'",
+        "old": "'bbf513321bd7162595cd83f1ad6db10f2098a882055dd1ebd95a707321ba02d6'"
+      },
+      {
+        "count": 1,
+        "new": "\"schema\":\"pinkha-pdf-numbered-root-intake-observer-transport/1\"",
+        "old": "\"schema\":\"pinkha-source-study-root-intake-observer-transport/1\""
+      },
+      {
+        "count": 1,
+        "new": "\"source\":\"dd3724011258f5a8a748fee179ef511d71ecee02\"",
+        "old": "\"source\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\""
+      }
+    ],
+    "templateSHA256": "b5763b10078fc7dca6d188251b07559842379d8999044a0df24c4945ab6e3fc7",
+    "wholeInverseExact": true
+  }
+}
