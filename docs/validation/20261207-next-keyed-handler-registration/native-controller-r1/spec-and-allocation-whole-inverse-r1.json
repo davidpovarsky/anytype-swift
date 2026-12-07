@@ -1,0 +1,363 @@
+{
+  "authorizationRemainsFalse": true,
+  "derivations": [
+    {
+      "child": {
+        "bytes": 7987,
+        "gitBlob": "36be346ede2b361b68f3ebee13a82280e793d206",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/native-spec.json",
+        "sha256": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1"
+      },
+      "name": "native-spec.json",
+      "operations": [
+        {
+          "after": "daddfeee71849ec7511f344c71b672ae57595056",
+          "before": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+          "kind": "replace",
+          "path": [
+            "candidateSourceNotAuthorized"
+          ]
+        },
+        {
+          "after": "/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a/native-r1",
+          "before": "/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a/native-r1",
+          "kind": "replace",
+          "path": [
+            "control"
+          ]
+        },
+        {
+          "after": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "before": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+          "kind": "replace",
+          "path": [
+            "controllerSHA256"
+          ]
+        },
+        {
+          "after": [
+            "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+            "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+            "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+            "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+            "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+            "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+            "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+            "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+            "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+            "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()"
+          ],
+          "before": [
+            "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+            "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+            "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+            "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+            "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+            "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+            "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+            "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+            "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+            "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()"
+          ],
+          "kind": "replace",
+          "path": [
+            "expectedCases"
+          ]
+        },
+        {
+          "after": [
+            {
+              "bytes": 6408,
+              "mode": "100644",
+              "path": "canonical-phase-accounting-r2.py",
+              "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+            },
+            {
+              "bytes": 7494,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+              "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+            },
+            {
+              "bytes": 29808,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/legacy-primary.json",
+              "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+            },
+            {
+              "bytes": 11508,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+              "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+            },
+            {
+              "bytes": 21317,
+              "mode": "100644",
+              "path": "original-App-Package.resolved",
+              "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+            },
+            {
+              "bytes": 216553,
+              "mode": "100644",
+              "path": "original-dependency-git-map.json",
+              "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+            },
+            {
+              "bytes": 193493,
+              "mode": "100644",
+              "path": "original-package-inputs.json",
+              "sha256": "2cb023e96aa87cb60554c6946ad696b9efe8c8ad0942ad2cd0600a587798aba8"
+            },
+            {
+              "bytes": 6429,
+              "mode": "100644",
+              "path": "original-target-membership.json",
+              "sha256": "8a30f4379b7b76b3ce5ffb32f4464b6aad539b885084dc2ecf3cef0e7cbd6015"
+            },
+            {
+              "bytes": 5550,
+              "mode": "100644",
+              "path": "research-fixture-source-review.json",
+              "sha256": "15afd74e865cf22141a97df5aacf9cad27590ae698a64bf38508649ec433ac75"
+            },
+            {
+              "bytes": 4780,
+              "mode": "100644",
+              "path": "root-product-fixture-source-review.json",
+              "sha256": "963502f42dd61696650b11dc0632260436e1bb01f351a668428b5079e38c2c45"
+            }
+          ],
+          "before": [
+            {
+              "bytes": 6408,
+              "mode": "100644",
+              "path": "canonical-phase-accounting-r2.py",
+              "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+            },
+            {
+              "bytes": 7494,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+              "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+            },
+            {
+              "bytes": 29808,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/legacy-primary.json",
+              "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+            },
+            {
+              "bytes": 11508,
+              "mode": "100644",
+              "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+              "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+            },
+            {
+              "bytes": 21317,
+              "mode": "100644",
+              "path": "original-App-Package.resolved",
+              "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+            },
+            {
+              "bytes": 216553,
+              "mode": "100644",
+              "path": "original-dependency-git-map.json",
+              "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+            },
+            {
+              "bytes": 189045,
+              "mode": "100644",
+              "path": "original-package-inputs.json",
+              "sha256": "3afa6d42a18b8aa22106278ab5f769c6c682753c27410846d29ff31cb709e679"
+            },
+            {
+              "bytes": 6415,
+              "mode": "100644",
+              "path": "original-target-membership.json",
+              "sha256": "d80235fb8e4664476dcbc954f01bd8fc58ee9cd81bc5a207fbbfe269fb5a53f4"
+            },
+            {
+              "bytes": 6321,
+              "mode": "100644",
+              "path": "research-fixture-source-review.json",
+              "sha256": "7dec895c4a229298db4637ca92b1f3f1ca242bee3a26f0b7fcc401cf6c701ae5"
+            },
+            {
+              "bytes": 4065,
+              "mode": "100644",
+              "path": "root-product-fixture-source-review.json",
+              "sha256": "e15fcfdc2f82aa4f76d3ef18787bb2a13410b34691911dcf5f94b482bec725c6"
+            }
+          ],
+          "kind": "replace",
+          "path": [
+            "inputs"
+          ]
+        },
+        {
+          "after": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+          "kind": "add",
+          "path": [
+            "lifecycle",
+            "directSourceParentControllerSHA256"
+          ]
+        },
+        {
+          "after": 139753,
+          "before": 136794,
+          "kind": "replace",
+          "path": [
+            "originalPackage",
+            "baselineBytes"
+          ]
+        },
+        {
+          "after": false,
+          "kind": "add",
+          "path": [
+            "resultPolicy",
+            "currentApplicationCaller"
+          ]
+        },
+        {
+          "before": false,
+          "kind": "remove",
+          "path": [
+            "resultPolicy",
+            "currentApplicationThrowingCaller"
+          ]
+        },
+        {
+          "after": "212cc41877b2da219db7a974014793b6b64d9055",
+          "before": "d4b4ad860811bf635108822152f256044ea70a7f",
+          "kind": "replace",
+          "path": [
+            "routeSource",
+            "finalDocs"
+          ]
+        },
+        {
+          "after": "e4191a16f329a0f312749b6d56bba027052a19cc",
+          "before": "29a44ce63c6b1a7e96d505d0ee29176588bdc0c2",
+          "kind": "replace",
+          "path": [
+            "routeSource",
+            "public"
+          ]
+        },
+        {
+          "after": "1094d52d6b29cdf7ddd8c1a28ff346d2f12d82773238cef60a123cf608bddef2",
+          "before": "aaef433cc122b6bf4add44eb693fd2ca4886b02a29dfcdaee22fdfeb189f6478",
+          "kind": "replace",
+          "path": [
+            "routeSource",
+            "readback"
+          ]
+        },
+        {
+          "after": "pinkha.keyed-handler-baseline-native-spec/1",
+          "before": "pinkha.synchronized-array-baseline-native-spec/1",
+          "kind": "replace",
+          "path": [
+            "schema"
+          ]
+        },
+        {
+          "after": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "before": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+          "kind": "replace",
+          "path": [
+            "source"
+          ]
+        },
+        {
+          "after": "15afd74e865cf22141a97df5aacf9cad27590ae698a64bf38508649ec433ac75",
+          "before": "7dec895c4a229298db4637ca92b1f3f1ca242bee3a26f0b7fcc401cf6c701ae5",
+          "kind": "replace",
+          "path": [
+            "sourceReview",
+            "research"
+          ]
+        },
+        {
+          "after": "963502f42dd61696650b11dc0632260436e1bb01f351a668428b5079e38c2c45",
+          "before": "e15fcfdc2f82aa4f76d3ef18787bb2a13410b34691911dcf5f94b482bec725c6",
+          "kind": "replace",
+          "path": [
+            "sourceReview",
+            "root"
+          ]
+        },
+        {
+          "after": "/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a",
+          "before": "/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a",
+          "kind": "replace",
+          "path": [
+            "work"
+          ]
+        }
+      ],
+      "parent": {
+        "bytes": 7921,
+        "gitBlob": "cc2bdfdaf388434eb1540878e76c1afd45ba711d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/native-spec.json",
+        "sha256": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607"
+      },
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "child": {
+        "bytes": 814,
+        "gitBlob": "62c06837e0a12c8b1a6d76bbe89a1ade601a7ff6",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/root-allocation.template.json",
+        "sha256": "96eb0fa82433f635abb9dd1b47ac27da94524aade031ee5f92e00893ced685ae"
+      },
+      "name": "root-allocation.template.json",
+      "operations": [
+        {
+          "after": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "before": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+          "kind": "replace",
+          "path": [
+            "controllerSHA256"
+          ]
+        },
+        {
+          "after": "pinkha.keyed-handler-root-native-allocation/1",
+          "before": "pinkha.synchronized-array-root-native-allocation/1",
+          "kind": "replace",
+          "path": [
+            "schema"
+          ]
+        },
+        {
+          "after": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "before": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+          "kind": "replace",
+          "path": [
+            "source"
+          ]
+        },
+        {
+          "after": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1",
+          "before": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607",
+          "kind": "replace",
+          "path": [
+            "specSHA256"
+          ]
+        }
+      ],
+      "parent": {
+        "bytes": 819,
+        "gitBlob": "7f629875d8cea6d19a5dde5d7a9ea9e3c2eeb2c4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-allocation.template.json",
+        "sha256": "02fe82c3d9a5b87fcb99e3817c888d3ac4408029408e3e955bfdba6f81c06ac0"
+      },
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "native": 0,
+  "schema": "pinkha-keyed-handler-native-spec-allocation-whole-inverse/1"
+}
