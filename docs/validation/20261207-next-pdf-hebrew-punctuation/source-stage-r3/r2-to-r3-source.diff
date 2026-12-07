@@ -1,0 +1,37 @@
+--- R2
++++ R3
+@@ -26,11 +26,11 @@
+ CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'
+ PUNCTUATION='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'
+ PUNCTUATION_DOCS='docs/validation/20261207-next-pdf-hebrew-punctuation/'
+-OUT=BASE/'coordination/hebrew-punctuation-source-stage-r2.json'
+-STAGE=BASE/'coordination/hebrew-punctuation-source-stage-r2.py'
+-SPEC_PATH=BASE/'coordination/hebrew-punctuation-source-stage-r2-spec.json'
+-INPUT_PATH=BASE/'coordination/hebrew-punctuation-source-stage-r2-inputs.json'
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-source-r2.json')
++OUT=BASE/'coordination/hebrew-punctuation-source-stage-r3.json'
++STAGE=BASE/'coordination/hebrew-punctuation-source-stage-r3.py'
++SPEC_PATH=BASE/'coordination/hebrew-punctuation-source-stage-r3-spec.json'
++INPUT_PATH=BASE/'coordination/hebrew-punctuation-source-stage-r3-inputs.json'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-source-r3.json')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ for path in (REPO,OUT,STAGE,SPEC_PATH,INPUT_PATH,LEASE):assert not os.path.lexists(path),str(path)
+ SOURCE_DISK=512*1024**2
+@@ -409,7 +409,7 @@
+  assert spec['candidateCommit']==OLD and spec['qualifiedRoot']==NEW and spec['testedBaselineCommit']==BASELINE_HEAD
+  assert spec['repository']==str(REPO) and spec['sourceBytes']==SOURCE_DISK and spec['sourceMemoryBytes']==LIMIT
+  assert spec['nativeInvocations']==0 and spec['totalSeconds']==300 and spec['perGitSeconds']==45
+- assert spec['branch']==BRANCH and spec['phase']=='hebrew-punctuation-source-stage-r2'
++ assert spec['branch']==BRANCH and spec['phase']=='hebrew-punctuation-source-stage-r3'
+  actualSource=globals().get('EXECUTED_STAGE_SOURCE')
+  assert isinstance(actualSource,bytes) and h(actualSource)==spec['controllerSHA256']
+  assert h(sys.argv[2].encode())==spec['inputsSHA256']
+@@ -445,7 +445,7 @@
+  peers=spec['peers'];assert len(peers)==3
+  expectedPeers={'agent-47d24eb4e77347f6a89ad79ed46edd17':(256*1024**2,256*1024**2),
+  'agent-3f0aa566e5f5467cb3a39b8f30884658':(64*1024**2,256*1024**2),
+- 'agent-30674a23edc04dc3b3771c6d255c64dd':(576*1024**2,1792*1024**2)}
++ 'agent-30674a23edc04dc3b3771c6d255c64dd':(64*1024**2,256*1024**2)}
+  assert {p['agent_id']:(p['diskBytes'],p['memoryBytes']) for p in peers}==expectedPeers
+  pendingDisk=pendingMemory=0
+  for peer in peers:

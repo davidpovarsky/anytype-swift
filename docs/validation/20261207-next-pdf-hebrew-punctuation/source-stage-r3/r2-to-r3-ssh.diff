@@ -1,0 +1,43 @@
+--- R2
++++ R3
+@@ -3,18 +3,18 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-source-stage-r2'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-source-stage-r2.py'
+-SPEC=DIRECTORY/'hebrew-punctuation-source-stage-r2-spec.json'
+-PAYLOAD=DIRECTORY/'hebrew-punctuation-source-stage-r2-inputs.json'
+-STAGE_SHA='afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075'
+-SPEC_SHA='b41103e7c06422f65032e881124f77cc3e382514f7e69ef6a6c22b36a1148f54'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-source-stage-r3'
++REFERENCE=DIRECTORY/'hebrew-punctuation-source-stage-r3.py'
++SPEC=DIRECTORY/'hebrew-punctuation-source-stage-r3-spec.json'
++PAYLOAD=DIRECTORY/'hebrew-punctuation-source-stage-r3-inputs.json'
++STAGE_SHA='384c2b715d529f9c3dbfd321eabd36601126219e91aa8e82f70f54f476f7439e'
++SPEC_SHA='e0eee8b0df1c3fad2d893e0c421c005d7234ee2d632198cc33b345e1508931b6'
+ PAYLOAD_SHA='42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r2.py'
+-OUT=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stdout'
+-ERR=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stderr'
+-RECEIPT=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.json'
+-STDIN=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stdin'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3.py'
++OUT=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stdout'
++ERR=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stderr'
++RECEIPT=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.json'
++STDIN=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+@@ -79,8 +79,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==38580 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==20028 and sha(SPEC)==SPEC_SHA
++assert REFERENCE.stat().st_size==38578 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==22646 and sha(SPEC)==SPEC_SHA
+ assert PAYLOAD.stat().st_size==470276 and sha(PAYLOAD)==PAYLOAD_SHA
+ assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'UNBOUND source-only proposal; no SSH dispatch'
+ for binding in list(json.loads(SPEC.read_text())['sourceReviews'].values())+list(json.loads(SPEC.read_text())['retainedActualDispositions'].values()):
