@@ -78,8 +78,8 @@ public final class SynchronizedArray<T>: @unchecked Sendable {
 
     public func forEach(_ body: (T) throws -> Void) rethrows {
         lock.lock()
+        defer { lock.unlock() }
         try storage.forEach(body)
-        lock.unlock()
     }
 
     public func removeAll() {
