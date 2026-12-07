@@ -1,0 +1,342 @@
+--- Executed-R2-controller
++++ Proposed-R3-controller
+@@ -16,11 +16,11 @@
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+ CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'
+-OUT=BASE/'coordination/original-context-reference-source-stage-r2.json'
+-STAGE=BASE/'coordination/original-context-reference-source-stage-r2.py'
+-SPEC_PATH=BASE/'coordination/original-context-reference-source-stage-r2-spec.json'
+-INPUT_PATH=BASE/'coordination/original-context-reference-source-stage-r2-inputs.json'
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r2.json')
++OUT=BASE/'coordination/original-context-reference-source-stage-r3.json'
++STAGE=BASE/'coordination/original-context-reference-source-stage-r3.py'
++SPEC_PATH=BASE/'coordination/original-context-reference-source-stage-r3-spec.json'
++INPUT_PATH=BASE/'coordination/original-context-reference-source-stage-r3-inputs.json'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r3.json')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ for path in (REPO,OUT,STAGE,SPEC_PATH,INPUT_PATH,LEASE):assert not os.path.lexists(path),str(path)
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=512*1024**2
+@@ -213,9 +213,42 @@
+ def snapshot(path,root=False):
+  names=[x for x in git('ls-files','-z','--','**/Package.resolved','Package.resolved',where=path).decode().split('\0') if x]
+  extras=['Modules/AnytypeCore/Package.resolved','Tools/OriginalQuickCaptureStorageValidation/Package.resolved'] if root else []
++ sparsePins={}
++ if path==BASELINE:
++  assert not root
++  sparsePins=spec['baselineSparsePins']
++  assert len(sparsePins)==24 and h(json.dumps(sparsePins,sort_keys=True,separators=(',',':')).encode())=='2486b1510f8dc71672d1ae84e3a046a79b08d9af2e0dfd07b926c644d059ae7d'
++  assert set(names)==set(sparsePins)|{'Modules/PinkhaKit/Package.resolved'}
++  pinFlags={}
++  for row in git('ls-files','-v','-z','--','**/Package.resolved','Package.resolved',where=path).split(b'\0'):
++   if not row:continue
++   assert row[1:2]==b' '
++   name=row[2:].decode();safe_rel(name);assert name not in pinFlags
++   pinFlags[name]=row[:1].decode()
++  pinIndex={}
++  for row in git('ls-files','--stage','-z','--','**/Package.resolved','Package.resolved',where=path).split(b'\0'):
++   if not row:continue
++   header,name=row.split(b'\t',1);mode,oid,stage=header.decode().split();name=name.decode();safe_rel(name)
++   assert stage=='0' and mode in ('100644','100755') and re.fullmatch('[0-9a-f]{40}',oid) and name not in pinIndex
++   pinIndex[name]={'gitMode':mode,'gitBlob':oid}
++  assert set(pinFlags)==set(pinIndex)==set(names)
++  assert pinFlags['Modules/PinkhaKit/Package.resolved']=='H'
++  assert pinIndex['Modules/PinkhaKit/Package.resolved']=={'gitMode':'100644','gitBlob':'2af49c1bc998201a451e057efa908d499ed561e7'}
+  pins={}
+  for name in sorted(set(names+extras)):
+-  p=path/safe_rel(name);assert p.is_file() and not p.is_symlink() and p.stat().st_size<=1024*1024
++  p=path/safe_rel(name)
++  if name in sparsePins:
++   expected=sparsePins[name]
++   assert path==BASELINE and not root and name in names and not os.path.lexists(p),(name,'exact baseline sparse pin must remain absent')
++   assert expected['physicalState']=='ABSENT' and expected['indexFlag']==pinFlags[name]=='S'
++   assert pinIndex[name]=={k:expected[k] for k in ('gitMode','gitBlob')},name
++   original=git('cat-file','blob',BASELINE_HEAD+':'+name,where=path)
++   assert len(original)==expected['bytes'] and h(original)==expected['sha256'] and blob(original)==expected['gitBlob'],name
++   pins[name]={'bytes':len(original),'sha256':h(original),'tracked':True,'physicalState':'ABSENT','indexFlag':'S',**pinIndex[name]}
++   continue
++  assert p.is_file() and not p.is_symlink() and p.stat().st_size<=1024*1024
++  if path==BASELINE:
++   assert name=='Modules/PinkhaKit/Package.resolved' and p.stat().st_size==380 and fs(p)=='d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e'
+   pins[name]={'bytes':p.stat().st_size,'sha256':fs(p),'tracked':name in names}
+  for name in extras:assert pins[name]['sha256']=='2f954cde7171de1a6db214e26feda761e986ac0e07b39f9ec2809a99dc30cbfd'
+  index=P(git('rev-parse','--path-format=absolute','--git-path','index',where=path).decode().strip())
+@@ -276,7 +309,7 @@
+  assert spec['referenceCommit']==OLD and spec['qualifiedRoot']==NEW and spec['testedBaselineCommit']==BASELINE_HEAD
+  assert spec['repository']==str(REPO) and spec['sourceBytes']==160*1024**2 and spec['sourceMemoryBytes']==LIMIT
+  assert spec['nativeInvocations']==0 and spec['totalSeconds']==300 and spec['perGitSeconds']==45
+- assert spec['branch']==BRANCH and spec['phase']=='original-context-reference-source-stage-r2'
++ assert spec['branch']==BRANCH and spec['phase']=='original-context-reference-source-stage-r3'
+  actualSource=globals().get('EXECUTED_STAGE_SOURCE')
+  assert isinstance(actualSource,bytes) and h(actualSource)==spec['controllerSHA256']
+  assert h(sys.argv[2].encode())==spec['inputsSHA256']
+--- Executed-R2-spec
++++ Proposed-R3-spec
+@@ -1,6 +1,205 @@
+ {
++  "baselineSparsePinProof": {
++    "bytes": 27596,
++    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r2-independent-pin-modes.json",
++    "sha256": "48c195e3891b9a9bb2b0fd77dbc80fe695bff67f01166a3421aeeffd34ba1386"
++  },
++  "baselineSparsePins": {
++    "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
++      "bytes": 21317,
++      "gitBlob": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
++    },
++    "Modules/PinkhaAnyEngine/Package.resolved": {
++      "bytes": 657,
++      "gitBlob": "d7606b28447109508fa013279d9e298aa457afb3",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "81f0075b54f92f92367f09dcd47f021f3651d106733cda6eb551c5d45078f84e"
++    },
++    "Modules/PinkhaAnyHanlin/Package.resolved": {
++      "bytes": 2509,
++      "gitBlob": "b5938a8ec5eab12135532dfb2d2e7d427bf350de",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "35720ef6d7a4e2da8d380d3967ac3d710232cebf744cf4859a3a9d61a994e8bf"
++    },
++    "Modules/PinkhaAnyHost/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "37896b66257574ab721873c97267858b8557f4b4",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "a17a6e7e0788759f9b2e3702cd1e9f0aecfc51d60e0827189758fa4303856550"
++    },
++    "Modules/PinkhaAnyIntegration/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "c58b99b756b9ce0fa2b14f57e44f23dcaaeb026e",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "17a60b70d063d3465f58848bfea30b8cac3b037bbaca86a16bb1849d848546dd"
++    },
++    "Modules/PinkhaAnyUI/Package.resolved": {
++      "bytes": 13374,
++      "gitBlob": "14625528ab031c7244723573df952d102e7d8690",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e"
++    },
++    "Modules/PinkhaTorahPresentation/Package.resolved": {
++      "bytes": 379,
++      "gitBlob": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
++    },
++    "Modules/SharedContentManager/Package.resolved": {
++      "bytes": 870,
++      "gitBlob": "4e3435206b3e19383e54d349c06e585d6cf954c7",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "b98b7d902e9638dbbc187ece5e08357ad15bfdc10ce5fbe9d146de4f32f9c693"
++    },
++    "Modules/UnifiedDocumentsProvenance/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "35060321e7c5568f59649e696850dfd54a73d7d5",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "06d6335111c74413288a6d1dad04e7cb836c1ee3b2ca87a6942442cf2da55fd2"
++    },
++    "Modules/UnifiedDocumentsSDK/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "9a1305e9f313b911f1dc9a65562753fcb31879e6",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841"
++    },
++    "Tools/AnyEngineValidation/evidence/guarded-hierarchy-native-v7-watchdog-v1/provenance/CanonicalSources/Modules/PinkhaAnyEngine/Package.resolved": {
++      "bytes": 656,
++      "gitBlob": "1d916453b7ed167a10b7f520d5467f1f40adfecc",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af"
++    },
++    "Tools/AnyEngineValidation/evidence/guarded-hierarchy-native-v7-watchdog-v1/provenance/CanonicalSources/Modules/PinkhaAnyIntegration/Package.resolved": {
++      "bytes": 914,
++      "gitBlob": "c090f33e2dcade793327e50848392e842f76f572",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "b8540dae4b82c93169772bdd1944d1fdc1d3447757b0ff4319ccc6fef1267228"
++    },
++    "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/inputs/swift-originals/Tools/anytype-swift-filesplit/Package.resolved": {
++      "bytes": 678,
++      "gitBlob": "537f4d3c42a5a86114eb052d363f5c7bad12bb9a",
++      "gitMode": "100755",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "0f0738b20254fa37d53e97eac643e9b371fedd2787e2ec04d10e09a6b4f78fea"
++    },
++    "Tools/anytype-swift-filesplit/Package.resolved": {
++      "bytes": 678,
++      "gitBlob": "537f4d3c42a5a86114eb052d363f5c7bad12bb9a",
++      "gitMode": "100755",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "0f0738b20254fa37d53e97eac643e9b371fedd2787e2ec04d10e09a6b4f78fea"
++    },
++    "docs/pinkha-final01/20261203-native-runtime/runtime3-acceptance/Package.resolved": {
++      "bytes": 905,
++      "gitBlob": "8fc1a6561d9579558957e6d34dfc1d14fc87cbbb",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230"
++    },
++    "docs/pinkha-wave3/20261130-original-application-graph-source/authored78/Package.resolved": {
++      "bytes": 20820,
++      "gitBlob": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b"
++    },
++    "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/failed-original30/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
++      "bytes": 12595,
++      "gitBlob": "9a6aace0adc6e6794afb93696854af37b7565377",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
++    },
++    "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/original-name-collision/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
++      "bytes": 12595,
++      "gitBlob": "9a6aace0adc6e6794afb93696854af37b7565377",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
++    },
++    "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/synthetic-ui-prerequisites/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
++      "bytes": 12595,
++      "gitBlob": "9a6aace0adc6e6794afb93696854af37b7565377",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
++    },
++    "docs/validation/20261123-semantic-any-host/originals/Package.resolved": {
++      "bytes": 914,
++      "gitBlob": "961e4d05dec31d5d4c1235b9dccf83ec8a29f80d",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "b18871991c6ce371f9a7101533692fc748be23c4bd9b11df75f8d49b762fc48d"
++    },
++    "docs/validation/20261127-wave2-component-cache-custody/originals/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
++    },
++    "docs/validation/20261127-wave2-native-block-creation/component-attempt1/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
++    },
++    "docs/validation/20261127-wave2-native-block-creation/component-attempt1/compiled-source/Package.resolved": {
++      "bytes": 915,
++      "gitBlob": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
++    },
++    "docs/validation/20261206-next-server-configuration-preservation/component/Package.resolved": {
++      "bytes": 1128,
++      "gitBlob": "2d900dd3d52559ae61c7854ffa5600875093b927",
++      "gitMode": "100644",
++      "indexFlag": "S",
++      "physicalState": "ABSENT",
++      "sha256": "20ff63ea1ea9bbb2e9c4389c1a993de8c1b125a1f575e5f28e4253fd8b7865ca"
++    }
++  },
+   "branch": "codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206",
+-  "controllerSHA256": "63f924085caeb35919ff34e862e54f3900594c98541a760051dec453371e3339",
++  "controllerSHA256": "4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48",
+   "inputsSHA256": "15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49",
+   "knownNativeCopy804AndColor69": "OPEN",
+   "nativeInvocations": 0,
+@@ -27,13 +226,16 @@
+     }
+   ],
+   "perGitSeconds": 45,
+-  "phase": "original-context-reference-source-stage-r2",
++  "phase": "original-context-reference-source-stage-r3",
+   "previousEvidence": {
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/binary-manifest.json": "fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/result-controller.json": "a9cd9c3007e34956d897aa9a4be4a540ab4625ca8435975e193de07e8f41c042",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-independent-custody-closure.json": "c874a10e81d3c6ede2326f50c8af81d616bbf2536a5529b1bbaad6df6c8ef044",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r1-independent-closure.json": "ec01317816cd95005735707b29647cbc55361f94317bcee30f64dc5e190f2a63",
++    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r2-independent-diagnosis-r2.json": "93363906c261299cb336e3ca11bf520c65e823879e06a054027d82436a438e92",
++    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r2-independent-pin-modes.json": "48c195e3891b9a9bb2b0fd77dbc80fe695bff67f01166a3421aeeffd34ba1386",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.json": "6543653c199e8bba6120bcac65b5085edc79509681cfb6baf6fbac10ceb1fb7c",
++    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r2.json": "2e40708692b0e2fefc16ec7fc932a6d9f877d85a4c418f6a5f4be9d3745277b6",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-20261206.tar.gz": "0a791d6d3cf0357ae7a30cbfd291a6682f2f43064c8989c83ac106870cee2120",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-manifest.json": "c7381255b64106e029926eafc493cbe35d9321849de03ebca403c0883aeccce6"
+   },
+--- Executed-R2-SSH
++++ Proposed-R3-SSH
+@@ -3,18 +3,18 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r2'
+-REFERENCE=DIRECTORY/'original-context-reference-source-stage-r2.py'
+-SPEC=DIRECTORY/'original-context-reference-source-stage-r2-spec.json'
+-PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r2-inputs.json'
+-STAGE_SHA='63f924085caeb35919ff34e862e54f3900594c98541a760051dec453371e3339'
+-SPEC_SHA='13f6139d0b5bc39142c6a7658db2241687c29ec908e989f7cd162818fb0a4180'
++DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r3'
++REFERENCE=DIRECTORY/'original-context-reference-source-stage-r3.py'
++SPEC=DIRECTORY/'original-context-reference-source-stage-r3-spec.json'
++PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r3-inputs.json'
++STAGE_SHA='4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48'
++SPEC_SHA='a8d4eb859afef150de1341262704f347f86c928e68302d2c0742494cf16df6be'
+ PAYLOAD_SHA='15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r2.py'
+-OUT=DIRECTORY/'source-stage-r2-transport.stdout'
+-ERR=DIRECTORY/'source-stage-r2-transport.stderr'
+-RECEIPT=DIRECTORY/'source-stage-r2-transport.json'
+-STDIN=DIRECTORY/'source-stage-r2-transport.stdin'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3.py'
++OUT=DIRECTORY/'source-stage-r3-transport.stdout'
++ERR=DIRECTORY/'source-stage-r3-transport.stderr'
++RECEIPT=DIRECTORY/'source-stage-r3-transport.json'
++STDIN=DIRECTORY/'source-stage-r3-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+@@ -79,8 +79,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==27964 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==4173 and sha(SPEC)==SPEC_SHA
++assert REFERENCE.stat().st_size==30124 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==13664 and sha(SPEC)==SPEC_SHA
+ assert PAYLOAD.stat().st_size==148190 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)

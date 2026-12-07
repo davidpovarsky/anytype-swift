@@ -1,0 +1,67 @@
+{
+  "actualSourceJob": "job_e113dc3ded09",
+  "all25OldProofFieldsUnchanged": true,
+  "allOwnedSourceAndReadbackGroupsClosed": true,
+  "candidate": "NOT_RUN",
+  "color69": "OPEN",
+  "copy804": "OPEN",
+  "diagnosticFailuresPreserved": [
+    {
+      "cause": "1MiB pin-file size cap incorrectly applied to actual6028340B Git index;0diagnosticGitchildren",
+      "job": "job_6c0852b73a23",
+      "scope": "read-only observer",
+      "transportSHA256": "a1cd36f2e86435ddd28e2a4c8ea8ce2410192358db4c04d8ebc10c8fdb9adab9"
+    },
+    {
+      "cause": "new transport receipt basename still pointed at preserved old receipt; create-only guard refused",
+      "job": "job_62d022ca4f9f",
+      "scope": "GCP only;0SSHchildren"
+    }
+  ],
+  "independentClosure": {
+    "file": "source-stage-r2-independent-diagnosis-r2.json",
+    "sha256": "93363906c261299cb336e3ca11bf520c65e823879e06a054027d82436a438e92"
+  },
+  "missingPinModes": {
+    "100644": 22,
+    "100755": 2
+  },
+  "nativeInvocations": 0,
+  "newRepositoryCreated": false,
+  "oldNativeCacheNotAccessed": true,
+  "originalBaselineAndReferenceUnchanged": true,
+  "originalChildCounts": {
+    "closed": 9,
+    "readOnlyGit": 7,
+    "resource": 2
+  },
+  "pinModeProof": {
+    "bytes": 27596,
+    "file": "source-stage-r2-independent-pin-modes.json",
+    "sha256": "48c195e3891b9a9bb2b0fd77dbc80fe695bff67f01166a3421aeeffd34ba1386"
+  },
+  "rawReceipt": {
+    "bytes": 1015427,
+    "file": "source-stage-r2-raw-receipt.json",
+    "sha256": "2e40708692b0e2fefc16ec7fc932a6d9f877d85a4c418f6a5f4be9d3745277b6"
+  },
+  "referenceCapture": "NOT_RUN",
+  "resolverInvocations": 0,
+  "resourceAdmission": "PASS",
+  "returnToSource": {
+    "diskBytes": 167772160,
+    "memoryBytes": 268435456
+  },
+  "schema": "pinkha-numbered-reference-source-r2-reconciliation/1",
+  "sourceAssertion": {
+    "actual": "24 exact S skip-worktree pins absent; actual PinkhaKit pin present and exact",
+    "file": "original-context-reference-source-stage-r2.py",
+    "line": 218,
+    "required": "every tracked baseline pin physically materialized"
+  },
+  "sourceLeaseCreated": false,
+  "sourceOutcome": "SOURCE_NO_DISPATCH",
+  "successfulDiagnosisJob": "job_4676fe734ba0",
+  "successfulModeJob": "job_57165a347fd3",
+  "utc": "2026-12-07T01:24:13.278217+00:00"
+}
