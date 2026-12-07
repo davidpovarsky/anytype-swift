@@ -1,0 +1,36 @@
+--- accepted-c3ce33
++++ o6-read-only-outcome
+@@ -1,19 +1,19 @@
+ from pathlib import Path
+ import subprocess,signal,os,time,json,hashlib,shlex,sys,datetime,stat
+-p=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure")
++p=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r1/independent-closure")
+ p.mkdir(mode=0o700)
+-source_path=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/file-backed-observer-input.py')
++source_path=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r1/file-backed-observer-input.py')
+ code=source_path.read_text()
+-assert hashlib.sha256(code.encode()).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463'
+-entry="import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==808289 and hashlib.sha256(b).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))"
++assert hashlib.sha256(code.encode()).hexdigest()=='584346ca7c90272f6422df2f5cda503965f4555ea8bb9d230165d143a0d42504'
++entry="import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==26906 and hashlib.sha256(b).hexdigest()=='584346ca7c90272f6422df2f5cda503965f4555ea8bb9d230165d143a0d42504';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))"
+ (p/"read-current-originals.py").write_text(code)
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",entry])]
+ r={"schema":"pinkha.task-stream-read-only-diagnosis-transport/1","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"sourceSHA256":hashlib.sha256(code.encode()).hexdigest(),"signalsSent":False,"closure_pending":True}
+ out=(p/"stdout.json").open("xb");err=(p/"stderr.txt").open("xb")
+ input_fd=os.open(source_path,os.O_RDONLY|os.O_NOFOLLOW);input_stream=os.fdopen(input_fd,"rb")
+-st=os.fstat(input_fd);assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==808289
+-assert hashlib.sha256(input_stream.read()).hexdigest()=='39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463';input_stream.seek(0)
+-r.update(fileBackedInput={"path":str(source_path),"bytes":808289,"sha256":'39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463'},remoteArgumentBytes=len(argv[-1].encode()),exactOriginalReaderSHA256="e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809")
++st=os.fstat(input_fd);assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==26906
++assert hashlib.sha256(input_stream.read()).hexdigest()=='584346ca7c90272f6422df2f5cda503965f4555ea8bb9d230165d143a0d42504';input_stream.seek(0)
++r.update(fileBackedInput={"path":str(source_path),"bytes":26906,"sha256":'584346ca7c90272f6422df2f5cda503965f4555ea8bb9d230165d143a0d42504'},remoteArgumentBytes=len(argv[-1].encode()),exactOriginalReaderSHA256="e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809")
+ handled={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM};old=signal.pthread_sigmask(signal.SIG_BLOCK,handled)
+ proc=None
+ try:
+@@ -44,5 +44,5 @@
+ r.update(stdoutBytes=len(raw),stdoutSHA256=hashlib.sha256(raw).hexdigest(),stderrBytes=len(errors),stderrSHA256=hashlib.sha256(errors).hexdigest(),finished=datetime.datetime.now(datetime.timezone.utc).isoformat())
+ b=(json.dumps(r,indent=2,sort_keys=True)+"\n").encode();(p/"transport.json").write_bytes(b)
+ summary={"transportPath":str(p/"transport.json"),"transportSHA256":hashlib.sha256(b).hexdigest(),"transport":{k:v for k,v in r.items() if k!="argv"},"stderr":errors.decode(errors="replace")}
+-if r.get("exit")==0:summary["actual"]=[json.loads(line) for line in raw.decode().splitlines() if line.strip()]
++if r.get("exit")==0:summary["actual"]=[{k:v for k,v in json.loads(line).items() if k!="rawFiles"} for line in raw.decode().splitlines() if line.strip()]
+ print(json.dumps(summary))

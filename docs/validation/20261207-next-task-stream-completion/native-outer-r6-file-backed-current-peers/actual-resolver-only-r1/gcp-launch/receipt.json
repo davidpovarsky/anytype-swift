@@ -1,0 +1,572 @@
+{
+  "GCPBudget": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "actualOwnedAllocatedBytes": 802816,
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "allLocalProcessesClosed": true,
+  "allRemoteProcessesClosed": true,
+  "attempt": "baseline-r3-20261207-0810",
+  "automaticRetry": false,
+  "closure_pending": false,
+  "commands": [
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=6",
+        "scaleway-mac",
+        "/usr/bin/python3 -c 'import json\nCFG=json.loads('\"'\"'{\"agent\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"allocationGCPPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/root-allocation.json\", \"allocationRaw\": \"{\\\\n  \\\\\"agent_id\\\\\": \\\\\"agent-3f0aa566e5f5467cb3a39b8f30884658\\\\\",\\\\n  \\\\\"attempt\\\\\": \\\\\"baseline-r3-20261207-0810\\\\\",\\\\n  \\\\\"attempts\\\\\": 1,\\\\n  \\\\\"authorized\\\\\": true,\\\\n  \\\\\"candidateAuthorized\\\\\": false,\\\\n  \\\\\"cohort\\\\\": \\\\\"baseline\\\\\",\\\\n  \\\\\"controllerSHA256\\\\\": \\\\\"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40\\\\\",\\\\n  \\\\\"conversation_id\\\\\": \\\\\"conv-255b921ab603498188a57fe1ea49dfdb\\\\\",\\\\n  \\\\\"host\\\\\": \\\\\"109bcd84-6a7a-475f-9c53-0cf427912d04\\\\\",\\\\n  \\\\\"methods\\\\\": 13,\\\\n  \\\\\"nativeDiskBytes\\\\\": 2147483648,\\\\n  \\\\\"nativeMemoryBytes\\\\\": 1610612736,\\\\n  \\\\\"rootAuthorizationReference\\\\\": \\\\\"3ee097cfedf18c8d748f32e2a5023f991ccf46210323828588a07375749f2e19\\\\\",\\\\n  \\\\\"root_agent_id\\\\\": \\\\\"agent-47d24eb4e77347f6a89ad79ed46edd17\\\\\",\\\\n  \\\\\"run\\\\\": \\\\\"chat-f5a7a372d31b4181a25a185af4a8ccc8\\\\\",\\\\n  \\\\\"schema\\\\\": \\\\\"pinkha.task-stream-root-native-allocation/1\\\\\",\\\\n  \\\\\"source\\\\\": \\\\\"808c5075ab260a57844ba2c5127c7e1299ec9ffe\\\\\",\\\\n  \\\\\"specSHA256\\\\\": \\\\\"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867\\\\\",\\\\n  \\\\\"supervisorSHA256\\\\\": \\\\\"e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2\\\\\"\\\\n}\\\\n\", \"allocationRecord\": {\"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"attempt\": \"baseline-r3-20261207-0810\", \"attempts\": 1, \"authorized\": true, \"candidateAuthorized\": false, \"cohort\": \"baseline\", \"controllerSHA256\": \"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"methods\": 13, \"nativeDiskBytes\": 2147483648, \"nativeMemoryBytes\": 1610612736, \"rootAuthorizationReference\": \"3ee097cfedf18c8d748f32e2a5023f991ccf46210323828588a07375749f2e19\", \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"schema\": \"pinkha.task-stream-root-native-allocation/1\", \"source\": \"808c5075ab260a57844ba2c5127c7e1299ec9ffe\", \"specSHA256\": \"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867\", \"supervisorSHA256\": \"e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2\"}, \"allocationSHA256\": \"41a2993d80553e422c506834aeaeb2a0970b4ee3734bfee9498391559afa0fa2\", \"attempt\": \"baseline-r3-20261207-0810\", \"bootstrapSHA256\": \"e65657cda5d7d61dabad42940525d4ea526e8bfc4069b7f75620610a198f53c7\", \"cancelReaderSHA256\": \"5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c\", \"candidateAuthorized\": false, \"closureReaderSHA256\": \"e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809\", \"control\": \"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3\", \"controllerSHA256\": \"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40\", \"conversation\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"fileIdentities\": {\"inputs/canonical-phase-accounting-r2.py\": {\"bytes\": 6408, \"sha256\": \"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\"}, \"inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json\": {\"bytes\": 7494, \"sha256\": \"736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02\"}, \"inputs/canonical-phase-proof-inputs/legacy-primary.json\": {\"bytes\": 29808, \"sha256\": \"e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448\"}, \"inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json\": {\"bytes\": 11508, \"sha256\": \"5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415\"}, \"inputs/original-Package.resolved\": {\"bytes\": 685, \"sha256\": \"8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba\"}, \"inputs/original-blobs/1066477df6395743ac8e101785a02a0bd3037a81\": {\"bytes\": 631, \"sha256\": \"4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b\"}, \"inputs/original-blobs/273c5bab6d45c91a3cd8eec1551cb7e9917e6ae9\": {\"bytes\": 199, \"sha256\": \"3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6\"}, \"inputs/original-blobs/3167c53fef26408ecc55991fd2e78777ed418840\": {\"bytes\": 994, \"sha256\": \"d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd\"}, \"inputs/original-blobs/38ce35bd0af1c400d8adeb7e399f6c3f27853c38\": {\"bytes\": 648, \"sha256\": \"99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3\"}, \"inputs/original-blobs/5ac4082cf85dfeeb7343ad4847e1d580dd5be413\": {\"bytes\": 173, \"sha256\": \"53e7f449b2dde0778b683ac5aaac30a523900d60b1335d4a8d7ce2227d582618\"}, \"inputs/original-blobs/6f798ba674ff9a1e2c1899a20fd40056bffe428b\": {\"bytes\": 3992, \"sha256\": \"39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876\"}, \"inputs/original-blobs/7d1b66203b1d35e12533651f243fbcd942f6f135\": {\"bytes\": 4107, \"sha256\": \"3dcaffe452ec0127d792c1ca038a11d3dadd51cda97c4ac56baa232a7ed7737c\"}, \"inputs/original-blobs/7d1de13ee796ccb727e08e473df02223da3387a9\": {\"bytes\": 583, \"sha256\": \"33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41\"}, \"inputs/original-blobs/9877b9f625fceeb3eaebd74f5b17e3af37daba3c\": {\"bytes\": 3482, \"sha256\": \"18c29ecb4190bf09e8c2ff75d46928610fd08e6fd594908fb2d7026ca6e3ef83\"}, \"inputs/original-blobs/bd8829126c51ebed4f9ad88c3daf2373a4c270c7\": {\"bytes\": 5035, \"sha256\": \"72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f\"}, \"inputs/original-blobs/cba64fc41e3009888c55021abc251dede890bd84\": {\"bytes\": 1251, \"sha256\": \"3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5\"}, \"inputs/original-blobs/d0795f9a938054f643db83d7fdc065bde28a0088\": {\"bytes\": 19642, \"sha256\": \"60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb\"}, \"inputs/original-blobs/d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0\": {\"bytes\": 2638, \"sha256\": \"d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32\"}, \"inputs/original-blobs/e7b4c60556b7ebbb78890771cabd24d174008e71\": {\"bytes\": 11041, \"sha256\": \"ad32d49880a9f0c7161484986dee26a52b5797f0ab727087344f17095eb28fb1\"}, \"inputs/original-blobs/eaaf440b0d88403efc714bada433a02a39a35989\": {\"bytes\": 423, \"sha256\": \"e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd\"}, \"inputs/original-blobs/f5d71d98b79174c6067f7913de5f3f14bac123c9\": {\"bytes\": 461, \"sha256\": \"ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448\"}, \"inputs/original-dependency-manifest.json\": {\"bytes\": 146493, \"sha256\": \"a923380033cf801c9b66fecab0c4f13e1ee34e22f432d0430c01bf7c8736da40\"}, \"inputs/prior-failure/complete-manifest.json\": {\"bytes\": 133570, \"sha256\": \"9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc\"}, \"inputs/prior-failure/independent-proof.json\": {\"bytes\": 10575, \"sha256\": \"b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b\"}, \"inputs/prior-failure/root-disposition.json\": {\"bytes\": 5923, \"sha256\": \"33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886\"}, \"inputs/prior-native-proposal.json\": {\"bytes\": 6216, \"sha256\": \"76ae56aecfa351181770f14b323b8c2e42442dd9354a12e0733cfec8198c074e\"}, \"inputs/prior-whole-package-command.py\": {\"bytes\": 3943, \"sha256\": \"8d3552abc385747c32a8568fc6e04e6d3196d42e9d8f506f8520c55a10430ff9\"}, \"inputs/prior-whole-package-receipt.json\": {\"bytes\": 1607, \"sha256\": \"906f0482c45e2758fccbcd06c4e62384f21114ee45d76f76c006313c9c48b6a2\"}, \"inputs/research-fixture-review.json\": {\"bytes\": 4547, \"sha256\": \"8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498\"}, \"inputs/root-source-review.json\": {\"bytes\": 942, \"sha256\": \"b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7\"}, \"inputs/whole-original-package.json\": {\"bytes\": 8910, \"sha256\": \"40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255\"}, \"native-spec.json\": {\"bytes\": 12190, \"sha256\": \"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867\"}, \"remote_supervisor.py\": {\"bytes\": 19258, \"sha256\": \"e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2\"}, \"root-allocation.json\": {\"bytes\": 983, \"sha256\": \"41a2993d80553e422c506834aeaeb2a0970b4ee3734bfee9498391559afa0fa2\"}, \"run_original_task_stream_baseline.py\": {\"bytes\": 64890, \"sha256\": \"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40\"}}, \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"launcherSHA256\": \"14413c3d1a798140fdf68c3d0c72b92ccf15d6c8881e1888c1443b98afeb281e\", \"nativeDiskBytes\": 2147483648, \"nativeMemoryBytes\": 1610612736, \"nativeSpecSHA256\": \"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867\", \"outerTotalSeconds\": 1350, \"payloadSHA256\": \"8a81dcc5882db9c5e85b8ab4c93cb2ae7999cc2dccd6ed0ef1e1586488de612f\", \"reviewInputs\": {\"bootstrap-refusal\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json\", \"sha256\": \"0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9\"}, \"bootstrap-refusal-root-disposition\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json\", \"sha256\": \"39af6c4432b87fe1cad6d7787b2cb1e3266ebb024983465425837e65812f0ba2\"}, \"control-refusal\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json\", \"sha256\": \"8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236\"}, \"control-refusal-root-disposition\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json\", \"sha256\": \"16753195176c7d0407ae700a10a3043747dab96810cf54b0a0f9203849a45a46\"}, \"controller\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/root-controller-source-review-r6.json\", \"sha256\": \"2ff0db1d1fb5dc7c2b33ac49a64f014c41514f9e9c1d8ae6874f3ad02e0f4d90\"}, \"disk-refusal\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json\", \"sha256\": \"7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153\"}, \"disk-refusal-observer\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json\", \"sha256\": \"0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a\"}, \"disk-refusal-root-disposition\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json\", \"sha256\": \"d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc\"}, \"original-fixture\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-fixture-review-r1.json\", \"sha256\": \"8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498\"}, \"original-source\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-root-source-review-r1.json\", \"sha256\": \"b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7\"}, \"package\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-package-review-r2.json\", \"sha256\": \"bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1\"}, \"pdf-current-source-release\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json\", \"sha256\": \"08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50\"}}, \"rootAuthorizationReference\": \"3ee097cfedf18c8d748f32e2a5023f991ccf46210323828588a07375749f2e19\", \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"routeBindingSHA256\": \"5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4\", \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"schema\": \"pinkha.task-stream-native-launch-spec/1\", \"source\": \"808c5075ab260a57844ba2c5127c7e1299ec9ffe\", \"sourceDiskBytes\": 67108864, \"sourceMemoryBytes\": 268435456, \"status\": \"ROOT_ALLOCATED_ONE_ORIGINAL_BASELINE\", \"supervisorSHA256\": \"e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2\", \"workspace\": \"/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a\"}'\"'\"')\nimport base64,datetime,hashlib,json,os,re,resource,shutil,signal,socket,stat,sys,time,traceback\nfrom pathlib import Path\nMIB=1024**2\nHANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}\nROOT=Path(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a\")\nWORK=Path(\"/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a\")\nAGENT=\"agent-3f0aa566e5f5467cb3a39b8f30884658\"\nCONVERSATION=\"conv-255b921ab603498188a57fe1ea49dfdb\"\nRUN=\"chat-f5a7a372d31b4181a25a185af4a8ccc8\"\nHOST=\"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nSOURCE=\"808c5075ab260a57844ba2c5127c7e1299ec9ffe\"\nCONTROL_SHA=\"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40\"\nstarted=time.monotonic()\ncancelled=None\ncontrol=None\nr={\"schema\":\"pinkha.task-stream-native-bootstrap/1\",\"agent_id\":AGENT,\n   \"conversation_id\":CONVERSATION,\"run\":RUN,\"host\":socket.gethostname(),\n   \"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"files\":{},\"status\":\"PREFLIGHT\",\n   \"source\":SOURCE,\"nativeTestsByBootstrap\":0,\"generatorInvocations\":0,\"compilerCommands\":0,\n   \"deviceActions\":0,\"childrenSpawned\":0,\"handoffStarted\":False,\"allOwnedChildrenClosed\":True}\ndef interrupted(number,frame):\n global cancelled\n cancelled=int(number)\n if number==signal.SIGALRM:raise TimeoutError(\"Finite source-control payload deadline\")\ndef record():\n if control is not None:\n  dest=control/\"bootstrap-receipt.json\"\n  temp=control/(\"bootstrap-receipt.json.next-\"+str(os.getpid()))\n  with temp.open(\"x\") as f:\n   json.dump(r,f,sort_keys=True,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\n  os.replace(temp,dest)\ndef directory(path,create=False):\n if create and not os.path.lexists(path):\n  try:path.mkdir(mode=0o700)\n  except FileExistsError:pass\n st=path.lstat()\n assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501\ndef regular(path,maximum):\n st=path.lstat()\n assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501 and st.st_size<=maximum\n data=path.read_bytes();after=path.lstat()\n assert (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n return data\n\ndef disk_admission(files,spec):\n    canonical=files[\"inputs/canonical-phase-accounting-r2.py\"]\n    assert hashlib.sha256(canonical).hexdigest()==\"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\"\n    ns={};exec(compile(canonical,\"exact-canonical-77ffe\",\"exec\"),ns)\n    proofdir=Path(\"/Users/m1/builds/pinkha-next-255b921a/heading-move-native/canonical-phase-proof-inputs\")\n    directory(proofdir)\n    for name,expected in ns[\"PROOF_FILES\"].items():\n        actual=regular(proofdir/name,MIB)\n        assert hashlib.sha256(actual).hexdigest()==expected\n        assert actual==files[\"inputs/canonical-phase-proof-inputs/\"+name]\n    r[\"canonicalProofs\"]=ns[\"validate_proofs\"](proofdir)\n    live=[];closed=[]\n    keys=[\"estimate_incremental_bytes\",\"diskBudgetBytes\",\"incremental_bytes\",\"estimatedIncrementalBytes\",\"estimated_incremental_bytes\"]\n    for path in sorted(Path(\"/Users/m1/.local/state/mac-storage/leases\").glob(\"*.json\")):\n        st=path.lstat();assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and st.st_size<=16*MIB\n        raw=path.read_bytes();value=json.loads(raw);assert isinstance(value,dict)\n        digest=hashlib.sha256(raw).hexdigest()\n        classification=ns[\"classify_resource_phase\"](value,path,digest)\n        row={\"path\":str(path),\"sha256\":digest,\"classification\":classification,\"record\":value}\n        if classification[\"terminal\"]:closed.append(row);continue\n        values=[value[k] for k in keys if k in value and value[k] is not None]\n        assert all(type(x) is int and x>=0 for x in values)\n        disk=max(values) if values else None\n        device=(value.get(\"schema\")==\"cherri-app109-owned-device-reservation/1\" and value.get(\"exclusiveDeviceScope\") is True\n            and value.get(\"uuid\")==\"FA7778D8-CC73-45AA-9385-C31E2073E312\"\n            and value.get(\"runtime\")==\"com.apple.CoreSimulator.SimRuntime.iOS-27-2\"\n            and value.get(\"workspace\")==\"/Users/m1/builds/cherri-complete202-final-20261202-01/source\")\n        row.update(disk=disk,deviceOnly=device,ownerAndUIObligationsReleased=False)\n        live.append(row)\n        assert disk is not None or device, \"Unknown original live disk allocation\"\n    total=sum(x[\"disk\"] or 0 for x in live)\n    peer_rows=[]\n    for peer in spec[\"peers\"]:\n        matched=sum(x[\"disk\"] or 0 for x in live if x[\"record\"].get(\"agent_id\")==peer[\"agent_id\"]\n                    and x[\"record\"].get(\"conversation_id\")==peer[\"conversation_id\"])\n        additional=max(0,peer[\"diskBytes\"]-matched);total+=additional\n        peer_rows.append({**peer,\"additionalDisk\":additional})\n    own_matched=sum(x[\"disk\"] or 0 for x in live if x[\"record\"].get(\"agent_id\")==AGENT\n                    and x[\"record\"].get(\"conversation_id\")==CONVERSATION)\n    own_source=max(0,64*MIB-own_matched)\n    required=2*1024**3+4*1024**3+own_source+total\n    free=shutil.disk_usage(\"/System/Volumes/Data\").free\n    r[\"bootstrapDiskAdmission\"]={\"free\":free,\"required\":required,\"live\":live,\"terminalFinitePhases\":closed,\n        \"peers\":peer_rows,\"ownSourceAdditional\":own_source,\"nativeFutureDisk\":2*1024**3,\n        \"OSFloor\":4*1024**3,\"memoryBoundary\":\"This bounded controls-only copy uses existing source memory; full current RAM/native/owner gate runs inside controller before package/cache mutation.\"}\n    assert free>required, \"NO_DISPATCH: actual original package plus source/disk holds do not fit\"\n\nfor number in HANDLED:signal.signal(number,interrupted)\nsignal.setitimer(signal.ITIMER_REAL,30)\ncode=125\ntry:\n    assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501\n    if os.getpgrp()!=os.getpid():os.setsid()\n    r[\"pgid\"]=os.getpgrp();assert r[\"pgid\"]==r[\"pid\"]\n    for path in (Path(\"/Users/m1\"),Path(\"/Users/m1/builds\")):directory(path)\n    policy=regular(Path(\"/Users/m1/AGENTS.md\"),MIB)\n    assert hashlib.sha256(policy).hexdigest()==\"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc\"\n    assert not os.path.lexists(WORK), \"No native workspace replay\"\n    payload=sys.stdin.buffer.read(2*MIB+1)\n    assert len(payload)<=2*MIB and hashlib.sha256(payload).hexdigest()==CFG[\"payloadSHA256\"]\n    obj=json.loads(payload)\n    assert obj[\"schema\"]==\"pinkha.task-stream-native-control-payload/1\"\n    assert obj[\"agent_id\"]==AGENT and obj[\"conversation_id\"]==CONVERSATION and obj[\"run\"]==RUN\n    assert obj[\"source\"]==SOURCE and obj[\"attempt\"]==CFG[\"attempt\"]\n    assert re.fullmatch(\"baseline-r3-[0-9]{8}-[0-9]{4}\",obj[\"attempt\"])\n    expected=set(CFG[\"fileIdentities\"])\n    assert len(expected)==35 and set(obj[\"files\"])==expected\n    files={}\n    for name,item in obj[\"files\"].items():\n        rel=Path(name)\n        assert not rel.is_absolute() and \"..\" not in rel.parts\n        assert all(re.fullmatch(\"[a-zA-Z0-9._-]+\",p) for p in rel.parts) and len(rel.parts)<=3\n        data=base64.b64decode(item[\"base64\"],validate=True)\n        identity={\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\n        assert identity==CFG[\"fileIdentities\"][name]\n        assert item[\"bytes\"]==identity[\"bytes\"] and item[\"sha256\"]==identity[\"sha256\"]\n        files[name]=data\n    assert sum(map(len,files.values()))<=MIB\n    allocation=json.loads(files[\"root-allocation.json\"])\n    assert hashlib.sha256(files[\"root-allocation.json\"]).hexdigest()==CFG[\"allocationSHA256\"]\n    assert allocation[\"schema\"]==\"pinkha.task-stream-root-native-allocation/1\"\n    assert allocation[\"authorized\"] is True and allocation[\"attempts\"]==1\n    assert allocation[\"root_agent_id\"]==\"agent-47d24eb4e77347f6a89ad79ed46edd17\"\n    for key,expected_value in {\"agent_id\":AGENT,\"conversation_id\":CONVERSATION,\"run\":RUN,\"source\":SOURCE,\n            \"host\":HOST,\"attempt\":obj[\"attempt\"],\"controllerSHA256\":CONTROL_SHA,\"specSHA256\":CFG[\"nativeSpecSHA256\"],\n            \"supervisorSHA256\":CFG[\"supervisorSHA256\"],\"rootAuthorizationReference\":CFG[\"rootAuthorizationReference\"],\n            \"nativeDiskBytes\":2*1024**3,\"nativeMemoryBytes\":1536*MIB,\"cohort\":\"baseline\",\"methods\":13}.items():\n        assert allocation[key]==expected_value\n    assert allocation[\"candidateAuthorized\"] is False\n    assert hashlib.sha256(files[\"run_original_task_stream_baseline.py\"]).hexdigest()==CONTROL_SHA\n    assert hashlib.sha256(files[\"native-spec.json\"]).hexdigest()==CFG[\"nativeSpecSHA256\"]\n    assert hashlib.sha256(files[\"remote_supervisor.py\"]).hexdigest()==CFG[\"supervisorSHA256\"]\n    native_spec=json.loads(files[\"native-spec.json\"])\n    assert native_spec[\"attempt\"]==obj[\"attempt\"] and native_spec[\"controllerSHA256\"]==CONTROL_SHA\n    assert native_spec[\"source\"]==SOURCE and native_spec[\"methods\"]==13\n    assert set(files)=={\"run_original_task_stream_baseline.py\",\"native-spec.json\",\"root-allocation.json\",\"remote_supervisor.py\"}|{\"inputs/\"+x[\"path\"] for x in native_spec[\"inputs\"]}\n    for row in native_spec[\"inputs\"]:\n        assert hashlib.sha256(files[\"inputs/\"+row[\"path\"]]).hexdigest()==row[\"sha256\"]\n        assert len(files[\"inputs/\"+row[\"path\"]])==row[\"bytes\"]\n    r.update(attempt=obj[\"attempt\"],payloadSHA256=CFG[\"payloadSHA256\"],controllerSHA256=CONTROL_SHA,\n        nativeSpecSHA256=CFG[\"nativeSpecSHA256\"],supervisorSHA256=CFG[\"supervisorSHA256\"],\n        allocationSHA256=CFG[\"allocationSHA256\"],rootAuthorizationReference=CFG[\"rootAuthorizationReference\"])\n    disk_admission(files,native_spec)\n    assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB\n    directory(ROOT,True)\n    target=ROOT/\"native-r3\";assert not os.path.lexists(target),\"No repeated or ambiguous controls\"\n    target.mkdir(mode=0o700);control=target;directory(control)\n    r.update(control=str(control),status=\"OWN_CONTROLS_STAGING\");record()\n    for name,data in files.items():\n        path=control/name\n        ancestor=control\n        for part in Path(name).parent.parts:\n            if part!=\".\":ancestor=ancestor/part;directory(ancestor,True)\n        with path.open(\"xb\") as handle:handle.write(data);handle.flush();os.fsync(handle.fileno())\n        path.chmod(0o644)\n        assert regular(path,MIB)==data\n        r[\"files\"][name]={\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\n    assert {str(p.relative_to(control)) for p in control.rglob(\"*\") if p.is_file()}==set(files)|{\"bootstrap-receipt.json\"}\n    assert all(not p.is_symlink() for p in control.rglob(\"*\"))\n    r.update(status=\"EXACT_CONTROLS_READY_FOR_NATIVE_ADMISSION\",metadataOnly=True,\n        sourceWorkspaceCreated=False,kernelSelfMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))\n    assert r[\"kernelSelfMaxRSSBytes\"]<=24*MIB\n    record()\n    cancel=ROOT/(obj[\"attempt\"]+\".cancel.json\")\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        if cancelled is not None or os.path.lexists(cancel):\n            r.update(status=\"CANCELLED_BEFORE_NATIVE_CONTROLLER\",cancelled=cancelled,exitCode=2);record();code=2\n        else:\n            assert time.monotonic()-started<30\n            r[\"handoffStarted\"]=True;r[\"status\"]=\"SAME_PID_SUPERVISOR_EXEC_INTENT\";record()\n            signal.setitimer(signal.ITIMER_REAL,0)\n            env=dict(os.environ);env[\"TASK_STREAM_PARENT_SIGNAL_MASK\"]=json.dumps(sorted(int(x) for x in previous))\n            argv=[\"/usr/bin/python3\",str(control/\"remote_supervisor.py\"),\"--source\",SOURCE,\n                  \"--attempt\",obj[\"attempt\"],\"--allocation-plan\",str(control/\"root-allocation.json\"),\n                  \"--allocation-plan-sha256\",CFG[\"allocationSHA256\"],\"--spec-sha256\",CFG[\"nativeSpecSHA256\"],\n                  \"--expected-supervisor-sha256\",CFG[\"supervisorSHA256\"]]\n            try:os.execve(\"/usr/bin/python3\",argv,env)\n            except BaseException as error:r[\"handoffExecError\"]=repr(error);raise\n    finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\nexcept BaseException as error:\n    code=2\n    r.update(status=\"CONTROL_STAGING_FAILED_RETAINED\",error={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()},exitCode=code)\n    record()\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\nr.update(exitCode=code,finished=datetime.datetime.now(datetime.timezone.utc).isoformat(),\n         kernelSelfMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))\nrecord()\nprint(json.dumps({\"bootstrap\":r},sort_keys=True),flush=True)\nsys.exit(code)\n'"
+      ],
+      "childMaxRSSBytes": 22388736,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 1,
+      "finished": "2026-12-07T09:54:02.306841+00:00",
+      "groupAbsent": true,
+      "inheritedMask": [],
+      "label": "one-native-launch",
+      "launchStarted": true,
+      "outputCloseErrors": [],
+      "outputHandlesClosed": true,
+      "parentReaped": true,
+      "pgid": 1891333,
+      "pid": 1891333,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-07T09:54:02.306700+00:00",
+      "samePIDExecEnvelope": true,
+      "signalAuthorityRetired": true,
+      "started": "2026-12-07T09:53:50.645435+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 734,
+      "stdoutSHA256": "1bc06ecfcb460885083d67a3ef379c2550eb5a67d3518dba292b4ad02e0ff424",
+      "waitStatus": 256
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=6",
+        "scaleway-mac",
+        "/usr/bin/python3 -c 'import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==22571 and hashlib.sha256(b).hexdigest()=='\"'\"'8aababd3ea037f183f2b3d22905f894a71b0c2d30dd3298870e2be38b1dcabe5'\"'\"';exec(compile(b,'\"'\"'<task-stream-file-backed-actual-remote-closure>'\"'\"','\"'\"'exec'\"'\"'))'"
+      ],
+      "childMaxRSSBytes": 22388736,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 0,
+      "finished": "2026-12-07T09:54:04.042747+00:00",
+      "groupAbsent": true,
+      "inheritedMask": [],
+      "label": "actual-remote-closure",
+      "launchStarted": true,
+      "outputCloseErrors": [],
+      "outputHandlesClosed": true,
+      "parentReaped": true,
+      "pgid": 1891367,
+      "pid": 1891367,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-07T09:54:04.042591+00:00",
+      "samePIDExecEnvelope": true,
+      "signalAuthorityRetired": true,
+      "started": "2026-12-07T09:54:02.324337+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 4884,
+      "stdoutSHA256": "29a39c97926a7778b6e7c45a034ab84964b6ac4060d71dd9479f8cc527e9c9af",
+      "waitStatus": 0
+    }
+  ],
+  "compilerCommands": 0,
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "deviceActions": 0,
+  "exitCode": 1,
+  "fileBackedInputs": {
+    "actual-remote-closure": {
+      "bytes": 22571,
+      "deadlineSeconds": 20,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r3-20261207-0810/actual-remote-closure-input.py",
+      "remoteArgumentBytes": 318,
+      "sha256": "8aababd3ea037f183f2b3d22905f894a71b0c2d30dd3298870e2be38b1dcabe5"
+    }
+  },
+  "finalReceiptAllowanceBytes": 1048576,
+  "finished": "2026-12-07T09:54:04.053012+00:00",
+  "generatorInvocations": 0,
+  "inputIdentities": {
+    "inputs/canonical-phase-accounting-r2.py": {
+      "bytes": 6408,
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    "inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json": {
+      "bytes": 7494,
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    "inputs/canonical-phase-proof-inputs/legacy-primary.json": {
+      "bytes": 29808,
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    "inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json": {
+      "bytes": 11508,
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    "inputs/original-Package.resolved": {
+      "bytes": 685,
+      "sha256": "8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba"
+    },
+    "inputs/original-blobs/1066477df6395743ac8e101785a02a0bd3037a81": {
+      "bytes": 631,
+      "sha256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b"
+    },
+    "inputs/original-blobs/273c5bab6d45c91a3cd8eec1551cb7e9917e6ae9": {
+      "bytes": 199,
+      "sha256": "3b2407db8541e3bf837ef3a3898ea26d8bf0378e3a415d02a19723d9344d24c6"
+    },
+    "inputs/original-blobs/3167c53fef26408ecc55991fd2e78777ed418840": {
+      "bytes": 994,
+      "sha256": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd"
+    },
+    "inputs/original-blobs/38ce35bd0af1c400d8adeb7e399f6c3f27853c38": {
+      "bytes": 648,
+      "sha256": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3"
+    },
+    "inputs/original-blobs/5ac4082cf85dfeeb7343ad4847e1d580dd5be413": {
+      "bytes": 173,
+      "sha256": "53e7f449b2dde0778b683ac5aaac30a523900d60b1335d4a8d7ce2227d582618"
+    },
+    "inputs/original-blobs/6f798ba674ff9a1e2c1899a20fd40056bffe428b": {
+      "bytes": 3992,
+      "sha256": "39ffed877e98f3d86d5ff97758e7196cb51c5d0c9523665026e45c0ec129f876"
+    },
+    "inputs/original-blobs/7d1b66203b1d35e12533651f243fbcd942f6f135": {
+      "bytes": 4107,
+      "sha256": "3dcaffe452ec0127d792c1ca038a11d3dadd51cda97c4ac56baa232a7ed7737c"
+    },
+    "inputs/original-blobs/7d1de13ee796ccb727e08e473df02223da3387a9": {
+      "bytes": 583,
+      "sha256": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+    },
+    "inputs/original-blobs/9877b9f625fceeb3eaebd74f5b17e3af37daba3c": {
+      "bytes": 3482,
+      "sha256": "18c29ecb4190bf09e8c2ff75d46928610fd08e6fd594908fb2d7026ca6e3ef83"
+    },
+    "inputs/original-blobs/bd8829126c51ebed4f9ad88c3daf2373a4c270c7": {
+      "bytes": 5035,
+      "sha256": "72e4c95551f7468abbd16e3728e8492ed520c0b2d634142885a0d386a7c4889f"
+    },
+    "inputs/original-blobs/cba64fc41e3009888c55021abc251dede890bd84": {
+      "bytes": 1251,
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5"
+    },
+    "inputs/original-blobs/d0795f9a938054f643db83d7fdc065bde28a0088": {
+      "bytes": 19642,
+      "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb"
+    },
+    "inputs/original-blobs/d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0": {
+      "bytes": 2638,
+      "sha256": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32"
+    },
+    "inputs/original-blobs/e7b4c60556b7ebbb78890771cabd24d174008e71": {
+      "bytes": 11041,
+      "sha256": "ad32d49880a9f0c7161484986dee26a52b5797f0ab727087344f17095eb28fb1"
+    },
+    "inputs/original-blobs/eaaf440b0d88403efc714bada433a02a39a35989": {
+      "bytes": 423,
+      "sha256": "e53691ca4b7af6d2f96fcb63e9cfe993cacaacd131c1754f4c8940a7adf813bd"
+    },
+    "inputs/original-blobs/f5d71d98b79174c6067f7913de5f3f14bac123c9": {
+      "bytes": 461,
+      "sha256": "ee682c29c4541c30111aad1c4c84fa6e74ccd7e418d357006fc5bc7865201448"
+    },
+    "inputs/original-dependency-manifest.json": {
+      "bytes": 146493,
+      "sha256": "a923380033cf801c9b66fecab0c4f13e1ee34e22f432d0430c01bf7c8736da40"
+    },
+    "inputs/prior-failure/complete-manifest.json": {
+      "bytes": 133570,
+      "sha256": "9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc"
+    },
+    "inputs/prior-failure/independent-proof.json": {
+      "bytes": 10575,
+      "sha256": "b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b"
+    },
+    "inputs/prior-failure/root-disposition.json": {
+      "bytes": 5923,
+      "sha256": "33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886"
+    },
+    "inputs/prior-native-proposal.json": {
+      "bytes": 6216,
+      "sha256": "76ae56aecfa351181770f14b323b8c2e42442dd9354a12e0733cfec8198c074e"
+    },
+    "inputs/prior-whole-package-command.py": {
+      "bytes": 3943,
+      "sha256": "8d3552abc385747c32a8568fc6e04e6d3196d42e9d8f506f8520c55a10430ff9"
+    },
+    "inputs/prior-whole-package-receipt.json": {
+      "bytes": 1607,
+      "sha256": "906f0482c45e2758fccbcd06c4e62384f21114ee45d76f76c006313c9c48b6a2"
+    },
+    "inputs/research-fixture-review.json": {
+      "bytes": 4547,
+      "sha256": "8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498"
+    },
+    "inputs/root-source-review.json": {
+      "bytes": 942,
+      "sha256": "b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7"
+    },
+    "inputs/whole-original-package.json": {
+      "bytes": 8910,
+      "sha256": "40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255"
+    },
+    "native-spec.json": {
+      "bytes": 12190,
+      "sha256": "b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
+    },
+    "remote_supervisor.py": {
+      "bytes": 19258,
+      "sha256": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+    },
+    "root-allocation.json": {
+      "bytes": 983,
+      "sha256": "41a2993d80553e422c506834aeaeb2a0970b4ee3734bfee9498391559afa0fa2"
+    },
+    "run_original_task_stream_baseline.py": {
+      "bytes": 64890,
+      "sha256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+    }
+  },
+  "kernelLargestReapedChildMaxRSSBytes": 22388736,
+  "kernelSelfMaxRSSBytes": 22388736,
+  "launcherSHA256": "14413c3d1a798140fdf68c3d0c72b92ccf15d6c8881e1888c1443b98afeb281e",
+  "localClosure": [
+    {
+      "childMaxRSSBytes": 22388736,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 1,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 1891333,
+      "pid": 1891333,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-07T09:54:02.306700+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 256
+    },
+    {
+      "childMaxRSSBytes": 22388736,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 0,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 1891367,
+      "pid": 1891367,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-07T09:54:04.042591+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 0
+    }
+  ],
+  "nativeResult": {
+    "actualCases": null,
+    "cacheReuseSafe": false,
+    "custodyComplete": true,
+    "dependenciesStable": null,
+    "error": {
+      "message": "",
+      "type": "AssertionError"
+    },
+    "exit": 1,
+    "nativeAcceptance": false,
+    "nativeExit": null,
+    "priorFailureStable": true,
+    "sourceStable": true,
+    "status": "ACTUAL_PHASE_FAILURE_RETAINED",
+    "tests_run": 0
+  },
+  "nativeTestsByGCP": 0,
+  "payload": {
+    "bytes": 714380,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r3-20261207-0810/control-payload.json",
+    "sha256": "8a81dcc5882db9c5e85b8ab4c93cb2ae7999cc2dccd6ed0ef1e1586488de612f"
+  },
+  "phase": "original-baseline13",
+  "rawSSHExit": 1,
+  "remoteSignalsFromReceiptIDs": false,
+  "remoteSnapshot": {
+    "allOriginalProcessesClosed": true,
+    "files": {
+      "control-native-spec.json": {
+        "bytes": 12190,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/native-spec.json",
+        "sha256": "b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
+      },
+      "control-remote_supervisor.py": {
+        "bytes": 19258,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/remote_supervisor.py",
+        "sha256": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+      },
+      "control-root-allocation.json": {
+        "bytes": 983,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/root-allocation.json",
+        "sha256": "41a2993d80553e422c506834aeaeb2a0970b4ee3734bfee9498391559afa0fa2"
+      },
+      "control-run_original_task_stream_baseline.py": {
+        "bytes": 64890,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/run_original_task_stream_baseline.py",
+        "sha256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+      },
+      "nativeLease": {
+        "bytes": 6925,
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810.json",
+        "sha256": "7390a50fce285a583d27cbff75e7e2370ca9c87eccba1578f767ccc5239ccf9d"
+      },
+      "nativeReceipt": {
+        "bytes": 1191288,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/evidence/baseline-r3-20261207-0810/receipt.json",
+        "sha256": "b751e092e448996fe8a0e9c276a54f80c502c726c9d17e899c18c26b9b0bafa5"
+      },
+      "supervisorLease": {
+        "bytes": 1306,
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810-supervisor.json",
+        "sha256": "cc2aad0ad491367466daf0ac54905e106d4d6580d2a9f3682227a3ab9d347f60"
+      },
+      "supervisorReceipt": {
+        "bytes": 3693,
+        "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/baseline-r3-20261207-0810-supervisor.json",
+        "sha256": "a9efea09bc62006732d32b9b36b24606e0f99bdc7853206318d67a41f231f14d"
+      }
+    },
+    "nativeQualified": false,
+    "nativeResult": {
+      "actualCases": null,
+      "cacheReuseSafe": false,
+      "custodyComplete": true,
+      "dependenciesStable": null,
+      "error": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "exit": 1,
+      "nativeAcceptance": false,
+      "nativeExit": null,
+      "priorFailureStable": true,
+      "sourceStable": true,
+      "status": "ACTUAL_PHASE_FAILURE_RETAINED",
+      "tests_run": 0
+    },
+    "processes": [
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": false,
+        "label": "actual-supervisor",
+        "pgid": 48282,
+        "pid": 48282,
+        "pidAbsent": true,
+        "requiredCurrentClosure": true,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": false,
+        "label": "actual-native-controller",
+        "pgid": 48289,
+        "pid": 48289,
+        "pidAbsent": true,
+        "requiredCurrentClosure": true,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-1",
+        "pgid": 48290,
+        "pid": 48290,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-2",
+        "pgid": 48291,
+        "pid": 48291,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-3",
+        "pgid": 48292,
+        "pid": 48292,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-4",
+        "pgid": 48293,
+        "pid": 48293,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-5",
+        "pgid": 48294,
+        "pid": 48294,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-6",
+        "pgid": 48295,
+        "pid": 48295,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-7",
+        "pgid": 48296,
+        "pid": 48296,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-8",
+        "pgid": 48297,
+        "pid": 48297,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-resolve",
+        "pgid": 48298,
+        "pid": 48298,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      }
+    ],
+    "schema": "pinkha.task-stream-native-remote-closure-snapshot/1",
+    "signalsSent": false,
+    "supervisorExit": 1
+  },
+  "reviewInputs": {
+    "bootstrap-refusal": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json",
+      "sha256": "0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9"
+    },
+    "bootstrap-refusal-root-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json",
+      "sha256": "39af6c4432b87fe1cad6d7787b2cb1e3266ebb024983465425837e65812f0ba2"
+    },
+    "control-refusal": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json",
+      "sha256": "8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236"
+    },
+    "control-refusal-root-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json",
+      "sha256": "16753195176c7d0407ae700a10a3043747dab96810cf54b0a0f9203849a45a46"
+    },
+    "controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/root-controller-source-review-r6.json",
+      "sha256": "2ff0db1d1fb5dc7c2b33ac49a64f014c41514f9e9c1d8ae6874f3ad02e0f4d90"
+    },
+    "disk-refusal": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json",
+      "sha256": "7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153"
+    },
+    "disk-refusal-observer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json",
+      "sha256": "0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a"
+    },
+    "disk-refusal-root-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+      "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
+    },
+    "original-fixture": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-fixture-review-r1.json",
+      "sha256": "8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498"
+    },
+    "original-source": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-root-source-review-r1.json",
+      "sha256": "b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7"
+    },
+    "package": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-package-review-r2.json",
+      "sha256": "bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1"
+    },
+    "pdf-current-source-release": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",
+      "sha256": "08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50"
+    }
+  },
+  "routeBindingSHA256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4",
+  "rssBoundary": "Linux kernel high-water observations; conservative sum is not a sampled simultaneous physical peak",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "schema": "pinkha.task-stream-native-gcp-launch/1",
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "specSHA256": "e673257b53c8382739184f53fb78d5a00bb7764ce8b8a5bc013e87e39c6cc90b",
+  "started": "2026-12-07T09:53:50.635493+00:00",
+  "state": "finished",
+  "status": "ACTUAL_BASELINE_RESULT_AND_BOTH_HOST_CLOSURES_RETAINED",
+  "supervisorExit": 1
+}

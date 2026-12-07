@@ -1,0 +1,16 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d006a58252ca44a78e7dab38da0203ce/script.py"
+  ],
+  "cwd": null,
+  "duration": 1.52,
+  "hub_request_id": "hreq_ca43766b1caf460f",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d006a58252ca44a78e7dab38da0203ce/script.py\", line 62, in <module>\n    assert receipt[\"sourceBefore\"]==receipt[\"sourceAfter\"] and receipt[\"sourceInputCount\"]==15 and len(receipt[\"fixtureMethods\"])==13\n                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: object of type 'int' has no len()",
+  "returncode": 1,
+  "sudo": true
+}

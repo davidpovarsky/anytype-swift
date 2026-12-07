@@ -1,0 +1,11 @@
+--- unexecuted-r1
++++ explicit-import-r2
+@@ -138,7 +138,7 @@
+ 
+ 
+ # Additional exact outcome/diagnostic read; the preceding e31b reader is unchanged.
+-import base64,fcntl
++import base64,fcntl,signal,datetime
+ signal.alarm(12)
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==os.geteuid()==501
+ diag_phase=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3/evidence/baseline-r3-20261207-0810")

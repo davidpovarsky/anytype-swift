@@ -1,0 +1,35 @@
+{
+  "appendedReadOnlySupplementSHA256": "63c82d3a616d665bc0b2be48bd69786bc4cacba3d0b6422ed2f73038b5d8d183",
+  "atUTC": "2026-12-07T10:00:07.428816+00:00",
+  "childSHA256": "1489511f5988fde5992c9a41c1a5f5e90fdedc0123d5dc2ac2844d42ce6dc4f1",
+  "fullInverseExact": true,
+  "originalActualReaderSHA256": "8aababd3ea037f183f2b3d22905f894a71b0c2d30dd3298870e2be38b1dcabe5",
+  "parentSHA256": "c3ce33cebffa1b8480441792eb00c21305171cccf0aed4aab6d3bfedb23ba2dd",
+  "schema": "pinkha.task-stream-o6-read-only-transport-derivation/1",
+  "sourceInvocations": 0,
+  "substitutions": [
+    {
+      "count": 2,
+      "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r1",
+      "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1"
+    },
+    {
+      "count": 4,
+      "new": "584346ca7c90272f6422df2f5cda503965f4555ea8bb9d230165d143a0d42504",
+      "old": "39157d3a88bb0a315320e24b2534c70beb1c7a42f6ceb847f8f7707c12442463"
+    },
+    {
+      "count": 3,
+      "new": "26906",
+      "old": "808289"
+    },
+    {
+      "count": 1,
+      "new": "summary[\"actual\"]=[{k:v for k,v in json.loads(line).items() if k!=\"rawFiles\"} for line in raw.decode().splitlines() if line.strip()]",
+      "old": "summary[\"actual\"]=[json.loads(line) for line in raw.decode().splitlines() if line.strip()]"
+    }
+  ],
+  "unchangedFunctions": [
+    "absent"
+  ]
+}
