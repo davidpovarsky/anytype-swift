@@ -1,0 +1,29 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/run_original_anytypecore_baseline.unbound.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/run_original_anytypecore_baseline.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
+@@ -1038,7 +1038,7 @@
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert os.getpgrp()==os.getpid(), "Explicit own controller session required"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r2")
+     for p in (P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",
+               LEDGER,LEDGER/"leases",LEDGER/"locks"):
+         st=p.lstat()
+@@ -1059,7 +1059,7 @@
+     assert spec["destination"]==DESTINATION and spec["jobs"]==1 and spec["simulator"] is False
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert spec["attempt"]=="baseline-r1-20261207"
++    assert spec["attempt"]=="baseline-r2-20261207"
+     assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootAuthorizationReference"])

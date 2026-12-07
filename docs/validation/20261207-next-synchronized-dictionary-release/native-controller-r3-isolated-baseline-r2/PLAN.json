@@ -1,0 +1,97 @@
+{
+  "MacQueries": 0,
+  "MacWrites": 0,
+  "atUTC": "2026-12-07T19:03:24.319755+00:00",
+  "attempt": "baseline-r2-20261207",
+  "baselineMethods": 10,
+  "candidateNotAuthorized": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+  "compilerOrNativeInvocations": 0,
+  "dependencyEntries": 1028,
+  "fixtureSHA256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+  "namespaceWholeSourceAudit": {
+    "allOuterLayersPendingDistinctSourceDerivation": true,
+    "oldActiveWorkOrControlOrAttemptLiterals": 0,
+    "oldSourceAndFixtureRefsRemainHistorical": true
+  },
+  "nativeTestsRunInThisProposal": 0,
+  "newControl": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r2",
+  "newGCPOuterDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2",
+  "newWork": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a",
+  "oldActualFailure": {
+    "actualCases": null,
+    "actualNativeExit": -15,
+    "archiveSHA256": "3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9",
+    "attempt": "baseline-r1-20261207",
+    "control": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1",
+    "finalObserverClosureSHA256": "8bc9b678b459dfadd44a107019ad3c947725c8a33b12932b814ccb4290d785f0",
+    "independentRawSHA256": "fb32a93d5d7fb2966662a7dcd3bd51007b461771a15c497f259645fc73e1930c",
+    "physicalOriginalDataUntouched": true,
+    "rootEndedNativeDisposition": "UNBOUND_PENDING_ROOT_ACTUAL_DISPOSITION",
+    "sourceOrCacheReuse": false,
+    "work": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a"
+  },
+  "onlyBehaviorChangeFromActualR1": "Already reviewed c9aeb allocated_owned_bytes narrow live generated ENOENT sampler, with six GCP-only boundary probes; otherwise literal distinct namespace only.",
+  "originalDependencyPins": 3,
+  "originalSourceOrAPIChanges": 0,
+  "resources": {
+    "currentEndedNativeHoldNotReleased": true,
+    "existingSourceMiB": [
+      64,
+      256
+    ],
+    "futureGrantRequired": true,
+    "futureNativeMiB": [
+      2560,
+      2048
+    ],
+    "old67fePendingRawStillCounted": true,
+    "originalOSAndForeignOwnerFloorsUnchanged": true,
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 268435456,
+        "label": "root",
+        "memoryBytes": 268435456,
+        "note": "Current Root source/read forecast; original owners remain held."
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "label": "research",
+        "memoryBytes": 268435456,
+        "note": "Current Research source only. Any future allocation must be rebound before this separate native grant."
+      },
+      {
+        "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 1241513984,
+        "label": "pdf",
+        "memoryBytes": 1879048192,
+        "note": "Conservative actual PDF native1024/1536 plus source160/256 remains held under Root10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9; actual12PASS does not release it. Any newer separate Root allocation/disposition must be bound before future dispatch."
+      }
+    ]
+  },
+  "reviews": {
+    "newWholeControllerAndOuter": "UNBOUND",
+    "samplerRoot": "7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4",
+    "sixProbeResearch": "4bfd1c07130d6c6b78bec6b4627b6ad889c3f243a1ca3f1611db6798fe81c2db",
+    "sixProbeRoot": "d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82"
+  },
+  "schema": "pinkha-dictionary-isolated-second-baseline-source-proposal/1",
+  "sharedSerializationLocks": {
+    "acquireFunctionUnchanged": true,
+    "existingFileOpenedNoTruncateOrWrite": true,
+    "names": [
+      "pinkha-synchronized-dictionary-255b921a-workspace.lock",
+      "pinkha-synchronized-dictionary-255b921a-private-cache.lock",
+      "pinkha-synchronized-dictionary-255b921a-native.lock"
+    ],
+    "noOriginalLockBytesWritten": true
+  },
+  "source": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+  "sourceBytes": 139949,
+  "sourceFiles": 69,
+  "status": "SOURCE_ONLY_SEPARATE_ROOT_REVIEW_DISPOSITION_AND_GRANT_REQUIRED"
+}
