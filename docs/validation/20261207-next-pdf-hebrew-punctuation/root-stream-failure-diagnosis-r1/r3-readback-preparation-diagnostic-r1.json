@@ -1,0 +1,20 @@
+{
+  "actualResult": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cc03c755f1f644fcab830841d131979d/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.35,
+    "hub_request_id": "hreq_54e84f5e042946b1",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cc03c755f1f644fcab830841d131979d/script.py\", line 21, in <module>\n    assert trailing and all(x['codepoints']==[10] for x in trailing),trailing\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: []",
+    "returncode": 1,
+    "sudo": true
+  },
+  "diagnosis": "All 36 public body equality checks passed. A metadata-only AST selector incorrectly expected write_text/write_bytes instead of the actual data=(json.dumps(...)+LF).encode(); it found zero nodes and stopped before writing the readback proof. No stream/SSH/Mac/native invocation and no runtime source change.",
+  "schema": "pinkha-gcp-only-public-readback-preparation-diagnostic/1"
+}
