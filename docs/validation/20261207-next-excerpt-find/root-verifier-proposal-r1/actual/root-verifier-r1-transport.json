@@ -1,0 +1,71 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T09:31:08.639655+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeReplay": false,
+  "outerWaitSeconds": 360,
+  "pgid": 1881639,
+  "pid": 1881639,
+  "readOnlyDeadlineSeconds": 300,
+  "registeredBeforeUnmask": true,
+  "remoteJSONLines": [
+    {
+      "pgid": 43249,
+      "phase": "ROOT_READ_ONLY_EXCERPT_FIND_VERIFIER_STARTED",
+      "pid": 43249
+    },
+    {
+      "actualMethods": 10,
+      "archiveMembers": 5878,
+      "bytes": 2182927,
+      "grammarOnly": 2,
+      "nativeReplay": false,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json",
+      "retiredGitChildren": 24,
+      "sha256": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe",
+      "status": "PASS_READ_ONLY_COMPONENT_CUSTODY"
+    }
+  ],
+  "remotePhaseClosure": "PENDING_INDEPENDENT_READBACK",
+  "remoteSourceSHA256": "d577c7fc2d4b3d68aae3d279a7f1533e83d89e89b1e9c4706173c65cf875b551",
+  "schema": "pinkha-excerpt-find-root-verifier-transport/1",
+  "scope": "ROOT_READ_ONLY_COMPLETE_PACKET_VERIFICATION",
+  "source": "307b962d3c1e3dcd0543b8fdbd61b6147735f366",
+  "started": "2026-12-07T09:31:02.296292+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-verifier-r1-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 446,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-verifier-r1-stdout.bin",
+    "sha256": "1468190ea5ff9c5443ccc23fe97ba683fb4cf4360354b2fb9a8101ef092cfd88"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 1881639,
+    "pid": 1881639,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

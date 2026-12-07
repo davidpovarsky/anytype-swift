@@ -1,0 +1,129 @@
+{
+  "atUTC": "2026-12-07T09:38:57.953669+00:00",
+  "findings": [],
+  "independentInverseAndActualTransportProof": {
+    "actualController": {
+      "pgid": 43249,
+      "phase": "ROOT_READ_ONLY_EXCERPT_FIND_VERIFIER_STARTED",
+      "pid": 43249
+    },
+    "actualProofSummary": {
+      "actualMethods": 10,
+      "archiveMembers": 5878,
+      "bytes": 2182927,
+      "grammarOnly": 2,
+      "nativeReplay": false,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json",
+      "retiredGitChildren": 24,
+      "sha256": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe",
+      "status": "PASS_READ_ONLY_COMPONENT_CUSTODY"
+    },
+    "actualSSH": {
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 1881639,
+      "pid": 1881639,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    "actualStdoutAndStderrExact": true,
+    "actualTransport": {
+      "bytes": 2152,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-verifier-r1-transport.json",
+      "sha256": "09465a50454b256e0b38a438dc7e27ebe091926109a2de83d97de6b4de8481ce"
+    },
+    "currentNumericChecksRemainUnexecuted": true,
+    "inverses": [
+      {
+        "allFunctionBodiesExact": [
+          "timeout",
+          "group",
+          "numeric_observation"
+        ],
+        "child": {
+          "bytes": 5559,
+          "sha256": "31b3e1b55f039d59aa277d6e8c9e44d6553cee60aeee6724db67e1582537dc1e"
+        },
+        "inversePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/independent-r1-final/reader-inverse.json",
+        "inverseSHA256": "a141c04807ef518b6f222ce05f3587f7bff1b09af0ca5af1ba367b4bd38d38bd",
+        "parent": {
+          "bytes": 5196,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-verifier-proposal-r1/root-verifier-r1-independent-read-r1.py",
+          "sha256": "83abcb4eeb583784387817e93e017bd09360c66e233d32bf64f63800b94209cc"
+        },
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/independent-r1-final/root-verifier-r1-independent-read-r1.py",
+        "replacementCount": 19,
+        "wholeForwardReverseExact": true
+      },
+      {
+        "allFunctionBodiesExact": [
+          "save",
+          "observe",
+          "stop",
+          "interrupted"
+        ],
+        "child": {
+          "bytes": 4802,
+          "sha256": "99476a7f21c0be3d0f7fe72abb5f00001ac552e604fd669152877217778cd753"
+        },
+        "inversePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/independent-r1-final/launcher-inverse.json",
+        "inverseSHA256": "989603fc375198d18c357c91d20c63f41ae820d03f9e1c5d35852d6e98280cd4",
+        "parent": {
+          "bytes": 4781,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-verifier-proposal-r1/launch-root-verifier-r1-independent-read-r1.py",
+          "sha256": "dd8b7cbc6f5d41c10cb3b6f19a7bd6713c941e94f197f3b7aed49ead8434b579"
+        },
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/independent-r1-final/launch-root-verifier-r1-independent-read-r1.py",
+        "replacementCount": 8,
+        "wholeForwardReverseExact": true
+      }
+    ],
+    "noMacAction": true
+  },
+  "publicFullBodyReadback": {
+    "launcherBytes": 4802,
+    "launcherExact": true,
+    "launcherSHA256": "99476a7f21c0be3d0f7fe72abb5f00001ac552e604fd669152877217778cd753",
+    "readerBytes": 5559,
+    "readerExact": true,
+    "readerSHA256": "31b3e1b55f039d59aa277d6e8c9e44d6553cee60aeee6724db67e1582537dc1e",
+    "ref": "ff987127f82df876d900f1ab595d223e74d7c2d2"
+  },
+  "relatesTo": {
+    "wholeVerifierSourcePeer": "dfa33167bd8ebd96524178c3b48c80cb6f152a8573de9fedfff07273c98564e5"
+  },
+  "review": [
+    "Read complete5,559-byte reader and4,802-byte launcher. Independent19+8 full forward/reverse substitutions restore actual83ab/dd8b; all3 reader and4 launcher function bodies remain exact.",
+    "Read original actual09465 transport bytes and both raw stdout JSON rows,446B/stdout and empty stderr. They bind actual readerPID/PGID43249 and SSH1881639, exactd577 source, exactd164 proof2,182,927B,24 retired Git children,5878 entries,10 methods and2 grammar entries. No PID is guessed from source intent.",
+    "The source will read the exact regular owned canonical proof, check byte length and SHA before parsing, and require complete5878/5866regular/12links plus298/417/6 contracts,10PASS/0FAIL,38 bundle and actual two App grammar-only entries. Whole App runtime remains NOT_RUN.",
+    "All24 child identities are read from that exact proof ownGitRetired, plus actual reader43249. The source requires recorded retirement/wait4/exit0/empty historical groups, then current PID/PGID ESRCH and empty groups for all25. Numeric observations only use signal0 and never confer termination authority.",
+    "All3 exact proof locks are checked as owned regular canonical paths and probed read-only. The proof's unchanged Root/source/cache snapshots and empty owned-active set remain required. Original proof identity and hash are checked again after the observations.",
+    "The new closure is create-only; it records exact executed source/transport, actual controller,24 closed children,25 observations, locks and original proof identity. No source/native/cache mutation or replay occurs.",
+    "The original60s/256MiB reader,80s wait/110s alarm outer bounds and strict file-backed Ubuntu SSH remain. Full raw proof is returned only after compression is below1MiB; the outer2MiB stdout bound remains.",
+    "No concrete source or actual-binding defect found. Fresh current identity/lock closure and complete proof readback are still execution assertions; this peer review does not claim they already ran or release Research resources."
+  ],
+  "reviewer": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "task": "/root/engine_editor"
+  },
+  "runtime": {
+    "engineSourceMiB": {
+      "disk": 64,
+      "memory": 256
+    },
+    "newMacInvocations": 0,
+    "newNativeInvocations": 0,
+    "newObserverInvocations": 0,
+    "researchHoldMiB": {
+      "disk": 576,
+      "memory": 1792
+    },
+    "resourceDisposition": false,
+    "taskStreamO6NativeAllocation": false
+  },
+  "schema": "pinkha-engine-excerpt-root-actual-observer-peer-source-review/1",
+  "scope": "Full short actual-bound reader and launcher source; complete inverses and literal bindings to already closed original verifier transport. No Mac or observer invocation.",
+  "status": "SOURCE_CLEAR_ACTUAL_BOUND_NOT_EXECUTED"
+}
