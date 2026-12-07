@@ -1,0 +1,404 @@
+--- original-pending-share-9e86.py
++++ media-original-host-r1.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Prepare a genuine original-editor host for original PendingShare XCTest.
++"""Prepare a genuine original-editor host for original MediaCacheHeating XCTest.
+ 
+ SOURCE ONLY until called by an admitted owned controller. This script does not
+ build, boot a simulator, load an SDK image or modify the original distribution.
+@@ -15,6 +15,7 @@
+ from pathlib import Path
+ import plistlib
+ import re
++import selectors
+ import signal
+ import socket
+ import stat
+@@ -25,23 +26,22 @@
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+-WORKSPACE = Path("/Users/m1/builds/pinkha-next-pending-share-255b921a")
++WORKSPACE = Path("/Users/m1/builds/pinkha-next-media-cache-heating-255b921a")
+ DIST = Path("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution")
+ ORIGINAL = DIST.parent / "external-consumer"
+ DEV = Path("/Applications/Xcode_27.2.app/Contents/Developer")
+ POLICY_SHA = "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
+-DOCS = Path("docs/validation/20261206-next-pending-share-ownership")
+-COMPONENT = "OriginalPendingShareValidation"
+-HOST = "OriginalPendingShareHost"
+-TESTS = "OriginalPendingShareTests"
+-PROJECT = "OriginalPendingShareValidation.xcodeproj"
+-ALIASES = ["PendingShareState", "PendingIdentity", "PendingShareStorage",
+-           "PendingShareStorageProtocol", "PendingShareService", "PendingShareServiceProtocol"]
++DOCS = Path("docs/validation/20261206-next-media-cache-heating/runtime-source-r1")
++COMPONENT = "OriginalMediaCacheHeatingComponent"
++HOST = "OriginalMediaCacheHeatingHost"
++TESTS = "OriginalMediaCacheHeatingTests"
++PROJECT = "OriginalMediaCacheHeating.xcodeproj"
+ PRODUCT_PATHS = {
+-    "Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift",
+-    "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift",
+-    "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift",
++    "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift",
+ }
++FIXTURE_PATH = "AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift"
++RECIPE_SHA = "cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649"
++ORIGINAL_SOURCE = "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+ NO_COMPILE_STATUS = "ORIGINAL_HOST_PROJECT_PREPARED_ZERO_COMPILERS_ZERO_TESTS"
+ 
+ def now():
+@@ -100,54 +100,146 @@
+         return False
+ 
+ def bounded_read_command(argv, evidence, progress, timeout=30):
+-    """One genuine small read command; never infer descendants closed from wait."""
++    """Finite original read; retain the leader until the owned wait4 retirement."""
+     started = time.monotonic()
++    handled = {signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}
+     p = None
+-    row = {"argv": argv, "started": now(), "timeoutSeconds": timeout}
+-    out = err = b""
++    selector = None
++    retired = False
++    out, err = bytearray(), bytearray()
++    row = {"argv": argv, "started": now(), "timeoutSeconds": timeout,
++           "parentReaped": False, "signalAuthorityRetired": False}
++    masks = []
++
++    def block():
++        previous = signal.pthread_sigmask(signal.SIG_BLOCK, handled)
++        masks.append(previous)
++        return previous
++
++    def unblock(previous):
++        assert masks and masks[-1] == previous
++        masks.pop()
++        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
++
++    def reap():
++        nonlocal retired
++        if p is None or retired:
++            return retired
++        previous = block()
++        try:
++            pid, status, usage = os.wait4(p.pid, os.WNOHANG)
++            if pid == p.pid:
++                # No poll(), wait() or communicate() may reap this identity.
++                # Permanent retirement precedes delivery of any pending signal.
++                p.returncode = os.waitstatus_to_exitcode(status)
++                retired = True
++                row.update({"parentReaped": True, "signalAuthorityRetired": True,
++                            "waitStatus": status, "exitCode": p.returncode,
++                            "childMaxRSSBytes": int(usage.ru_maxrss)})
++                return True
++            assert pid == 0
++            return False
++        finally:
++            unblock(previous)
++
++    def stop_unreaped():
++        if p is None or retired:
++            return
++        for sig, grace in [(signal.SIGTERM, 3), (signal.SIGKILL, 3)]:
++            if retired:
++                break
++            # The exact retained leader has not been reaped by this process,
++            # so its numeric PID/PGID cannot have been reused by another owner.
++            try:
++                os.killpg(p.pid, sig)
++            except ProcessLookupError:
++                pass
++            row.setdefault("cleanupSignals", []).append(int(sig))
++            end = time.monotonic() + grace
++            while time.monotonic() < end:
++                if reap():
++                    break
++                time.sleep(0.025)
++            if retired:
++                break
++
+     try:
+-        old_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})
++        previous = block()
+         try:
+-            p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++            inherited = sorted(int(x) for x in previous)
++            bootstrap = ("import os,signal,sys; "
++                         "signal.pthread_sigmask(signal.SIG_SETMASK," + repr(inherited) + "); "
++                         "os.execvpe(sys.argv[1],sys.argv[1:],os.environ)")
++            command = ["/usr/bin/python3", "-c", bootstrap, *argv]
++            p = subprocess.Popen(command, stdin=subprocess.DEVNULL,
++                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                  start_new_session=True,
+                                  env={**os.environ, "DEVELOPER_DIR": str(DEV)})
+-            row.update({"pid": p.pid, "pgid": p.pid})
++            row.update({"pid": p.pid, "pgid": p.pid,
++                        "samePIDExecEnvelope": True, "inheritedSignalMask": inherited})
+             evidence.append(row)
+-            progress()  # Parent can recover the actual child even after an uncatchable exit.
++            progress()
+         finally:
+-            signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)
+-        out, err = p.communicate(timeout=timeout)
+-    except BaseException:
++            unblock(previous)
++        selector = selectors.DefaultSelector()
++        for pipe, target, maximum in [(p.stdout, out, 4 * 1024 * 1024),
++                                       (p.stderr, err, 256 * 1024)]:
++            os.set_blocking(pipe.fileno(), False)
++            selector.register(pipe, selectors.EVENT_READ, (target, maximum))
++        deadline = started + timeout
++        while True:
++            if time.monotonic() >= deadline:
++                raise TimeoutError("Original read exceeded its finite deadline")
++            for key, events in selector.select(0.025):
++                chunk = os.read(key.fileobj.fileno(), 65536)
++                if not chunk:
++                    selector.unregister(key.fileobj)
++                else:
++                    target, maximum = key.data
++                    target.extend(chunk)
++                    if len(target) > maximum:
++                        raise RuntimeError("Original read exceeded its retained output bound")
++            if not selector.get_map() and reap():
++                break
++    except BaseException as error:
+         row["interrupted"] = True
+-        if p is not None:
+-            # This group was created by this invocation, including a reaped leader.
+-            for sig, grace in [(signal.SIGTERM, 3), (signal.SIGKILL, 3)]:
+-                if process_absent(p.pid, True):
+-                    break
+-                try:
+-                    os.killpg(p.pid, sig)
+-                except ProcessLookupError:
+-                    break
+-                end = time.monotonic() + grace
+-                while time.monotonic() < end and not process_absent(p.pid, True):
+-                    time.sleep(0.05)
+-            if p.poll() is None:
+-                try:
+-                    p.wait(timeout=3)
+-                except subprocess.TimeoutExpired:
+-                    pass
++        row["error"] = {"type": type(error).__name__, "message": str(error)}
+         raise
+     finally:
+-        if p is not None:
+-            row.update({"finished": now(), "elapsedSeconds": time.monotonic() - started,
+-                        "exitCode": p.poll(), "pidAbsent": process_absent(p.pid),
+-                        "groupAbsent": process_absent(p.pid, True),
+-                        "stdoutBytes": len(out), "stderrBytes": len(err),
+-                        "stdoutSHA256": digest(out), "stderrSHA256": digest(err)})
+-            progress()
+-    assert len(out) <= 4 * 1024 * 1024 and len(err) <= 256 * 1024
+-    assert p.returncode == 0 and not err and row["pidAbsent"] and row["groupAbsent"], row
+-    return out
++        previous = block()
++        try:
++            # The cleanup scope also covers Popen registration and every pipe
++            # setup failure. Receipt-derived numeric identities are never used.
++            try:
++                stop_unreaped()
++            finally:
++                close_errors = []
++                if selector is not None:
++                    try:
++                        selector.close()
++                    except BaseException as error:
++                        close_errors.append(type(error).__name__)
++                if p is not None:
++                    for pipe in [p.stdout, p.stderr]:
++                        if pipe is not None:
++                            try:
++                                pipe.close()
++                            except BaseException as error:
++                                close_errors.append(type(error).__name__)
++                    row.update({"finished": now(), "elapsedSeconds": time.monotonic() - started,
++                                "exitCode": p.returncode, "parentReaped": retired,
++                                "signalAuthorityRetired": retired,
++                                "pidAbsent": process_absent(p.pid),
++                                "groupAbsent": process_absent(p.pid, True),
++                                "stdoutBytes": len(out), "stderrBytes": len(err),
++                                "stdoutSHA256": digest(out), "stderrSHA256": digest(err),
++                                "pipeCloseErrors": close_errors})
++                    progress()
++        finally:
++            unblock(previous)
++    assert p is not None and retired and p.returncode == 0 and not err
++    assert row["pidAbsent"] and row["groupAbsent"] and not row["pipeCloseErrors"], row
++    return bytes(out)
+ 
+ def phase_signature(objects, target, isa):
+     result = []
+@@ -213,7 +305,7 @@
+     assert "OTHER_LDFLAGS" not in original_settings
+     assert original_settings["LD_RUNPATH_SEARCH_PATHS"] == ["$(inherited)", "@executable_path/Frameworks"]
+ 
+-    uid = lambda name: hashlib.sha256(("pinkha-pending-share-original-host/" + name).encode()).hexdigest()[:24].upper()
++    uid = lambda name: hashlib.sha256(("pinkha-media-cache-heating-original-host/" + name).encode()).hexdigest()[:24].upper()
+     def add(name, isa, **values):
+         key = uid(name)
+         assert key not in objects
+@@ -270,7 +362,7 @@
+         before = copy.deepcopy(settings)
+         settings.update({
+             "PRODUCT_NAME": HOST, "PRODUCT_MODULE_NAME": HOST,
+-            "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalpendingshare.host",
++            "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalmediacacheheating.host",
+             "INFOPLIST_FILE": str(host_info), "ARCHS": "arm64", "ONLY_ACTIVE_ARCH": "YES",
+         })
+         changes[cfg_id] = {k: {"before": before.get(k), "after": v}
+@@ -327,11 +419,13 @@
+         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@loader_path/Frameworks", "@executable_path/Frameworks"],
+     })
+     model_settings = {**base, "PRODUCT_NAME": COMPONENT, "PRODUCT_MODULE_NAME": COMPONENT,
+-                      "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalpendingshare.model",
++                      "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalmediacacheheating.model",
+                       "DEFINES_MODULE": "YES", "MACH_O_TYPE": "mh_dylib",
+                       "INSTALL_PATH": "$(LOCAL_LIBRARY_DIR)/Frameworks"}
++    assert "SWIFT_ACTIVE_COMPILATION_CONDITIONS" not in original_settings
+     test_settings = {**base, "PRODUCT_NAME": TESTS, "PRODUCT_MODULE_NAME": TESTS,
+-                     "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalpendingshare.tests",
++                     "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT",
++                     "PRODUCT_BUNDLE_IDENTIFIER": "org.pinkha.acceptance.originalmediacacheheating.tests",
+                      "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/" + HOST + ".app/" + HOST,
+                      "BUNDLE_LOADER": "$(TEST_HOST)", "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES": "NO"}
+     objects[model_id] = {"isa": "PBXNativeTarget", "buildConfigurationList": config("model", model_settings),
+@@ -418,6 +512,11 @@
+     ap.add_argument("--recipe-sha256", required=True)
+     ap.add_argument("--expected-generator-sha256", required=True)
+     args = ap.parse_args()
++    def interrupted(signum, frame):
++        raise RuntimeError("Owned project preparation interrupted by signal " + str(signum))
++    for sig in [signal.SIGALRM, signal.SIGHUP, signal.SIGTERM, signal.SIGINT]:
++        signal.signal(sig, interrupted)
++    signal.setitimer(signal.ITIMER_REAL, 90)
+     assert socket.gethostname() == "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+     assert os.getuid() == os.geteuid() == 501
+     assert sha("/Users/m1/AGENTS.md") == POLICY_SHA
+@@ -427,7 +526,7 @@
+     assert output.parent.is_dir() and not os.path.lexists(output)
+     admission_path = within(Path(args.admission), WORKSPACE)
+     admission = json.loads(plain_file(admission_path))
+-    assert admission["schema"] == "pinkha.original-pending-share-native-admission/1"
++    assert admission["schema"] == "pinkha.original-media-cache-heating-native-admission/1"
+     assert admission["agent_id"] == AGENT and admission["conversation_id"] == CONVERSATION
+     assert admission["run"] == RUN and admission["source_sha"] == args.source_sha
+     assert admission["cohort"] == args.cohort and admission["stage"] == "PREPARING_PROJECT"
+@@ -445,12 +544,16 @@
+     assert lease["phase"] == admission["phase"]
+     recipe_path = repo / DOCS / "original-runtime-host-recipe.json"
+     recipe_raw = plain_file(recipe_path)
+-    assert digest(recipe_raw) == args.recipe_sha256
++    assert digest(recipe_raw) == args.recipe_sha256 == RECIPE_SHA
+     recipe = json.loads(recipe_raw)
+     binding_path = repo / DOCS / "genuine-sdk-source-binding.json"
+     binding = json.loads(plain_file(binding_path))
+-    assert digest(plain_file(binding_path)) == recipe["binding_sha256"]
+-    assert binding["named_component"]["explicit_local_aliases"] == ALIASES
++    assert digest(plain_file(binding_path)) == admission["source_binding_sha256"]
++    assert binding["schema"] == "pinkha.original-media-cache-heating-source-binding/1"
++    assert binding["original_host_recipe_sha256"] == RECIPE_SHA
++    assert binding["original_sdk"]["source"] == ORIGINAL_SOURCE == recipe["source_model"]
++    assert binding["named_component"]["product"] == COMPONENT
++    assert binding["named_component"]["source_adaptations"] == []
+     assert binding["original_sdk"]["distribution"] == str(DIST)
+     assert sha(DIST / "QUALIFICATION.json") == binding["original_sdk"]["qualification_sha256"]
+     before = {}
+@@ -467,7 +570,11 @@
+             assert len(re.findall(rb"    func test\w+\(", raw)) == expected["methods"]
+             fixtures[path] = raw
+             before[str(repo / path)] = expected["sha256"]
+-    assert len(fixtures) == (1 if args.cohort == "baseline" else 2)
++    assert set(fixtures) == {FIXTURE_PATH}
++    assert binding["fixture_inputs"][FIXTURE_PATH]["methods"] == 14
++    for path, expected in binding["metadata_inputs"].items():
++        raw = exact_file(repo / path, expected)
++        before[str(repo / path)] = digest(raw)
+     original_pbx = ORIGINAL / "OriginalEditorConsumer.xcodeproj/project.pbxproj"
+     pbx_bytes = exact_file(original_pbx, recipe["original_project"])
+     host_bytes = exact_file(ORIGINAL / "ConsumerApp.swift", recipe["original_host"])
+@@ -477,10 +584,11 @@
+                       (binding_path, plain_file(binding_path))]:
+         before[str(path)] = digest(raw)
+     output.mkdir(mode=0o700)
+-    receipt = {"schema": "pinkha.original-pending-share-project-preparation/1",
++    receipt = {"schema": "pinkha.original-media-cache-heating-project-preparation/1",
+                "started": now(), "agent_id": AGENT, "conversation_id": CONVERSATION,
+                "run": RUN, "cohort": args.cohort, "sourceSHA": args.source_sha,
+                "generatorSHA256": args.expected_generator_sha256, "recipeSHA256": args.recipe_sha256,
++               "sourceBindingSHA256": sha(binding_path), "originalF34Source": ORIGINAL_SOURCE,
+                "admissionPath": str(admission_path), "admissionSHA256": sha(admission_path),
+                "status": "PREPARING", "commands": [], "compilers": 0, "tests": 0,
+                "sourceInputs": before, "adaptations": {"products": {}, "fixtures": {}}}
+@@ -489,10 +597,6 @@
+         temporary = output / ("project-preparation-receipt.next-" + str(os.getpid()))
+         write_new(temporary, json_bytes(receipt))
+         os.replace(temporary, receipt_path)
+-    def interrupted(signum, frame):
+-        raise RuntimeError("Owned project preparation interrupted by signal " + str(signum))
+-    signal.signal(signal.SIGTERM, interrupted)
+-    signal.signal(signal.SIGINT, interrupted)
+     save_progress()
+     success = False
+     try:
+@@ -510,30 +614,23 @@
+         adapter_dir = output / "OriginalSourceImports"
+         adapter_dir.mkdir()
+         product_refs, fixture_refs = {}, {}
+-        prefix = b"@testable import AnytypeOriginalEditor\n"
+         for path, raw in sources.items():
+-            adapted = prefix + raw
+-            assert adapted[len(prefix):] == raw
+             dest = adapter_dir / Path(path).name
+-            write_new(dest, adapted)
++            write_new(dest, raw)
+             product_refs[path] = dest
+             receipt["adaptations"]["products"][path] = {
+-                "originalSHA256": digest(raw), "adaptedSHA256": digest(adapted),
+-                "prefix": prefix.decode(), "inverseBytesExact": True}
+-        marker = b"@testable import OriginalPendingShareValidation\n"
+-        extra = ("@testable import AnytypeOriginalEditor\n" +
+-                 "".join("private typealias " + n + " = OriginalPendingShareValidation." + n + "\n"
+-                         for n in ALIASES)).encode()
++                "originalSHA256": digest(raw), "compiledSHA256": digest(raw),
++                "prefix": "", "inverseBytesExact": True, "bytesChanged": 0}
++        marker = b"#if ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT\n@testable import OriginalMediaCacheHeatingComponent\n#else\n@testable import Anytype\n#endif\n"
+         for path, raw in fixtures.items():
+             assert raw.count(marker) == 1
+-            adapted = raw.replace(marker, marker + extra)
+-            assert adapted.replace(marker + extra, marker) == raw
+             dest = adapter_dir / Path(path).name
+-            write_new(dest, adapted)
++            write_new(dest, raw)
+             fixture_refs[path] = dest
+             receipt["adaptations"]["fixtures"][path] = {
+-                "originalSHA256": digest(raw), "adaptedSHA256": digest(adapted),
+-                "addedImportsAndAliases": extra.decode(), "inverseBytesExact": True}
++                "originalSHA256": digest(raw), "compiledSHA256": digest(raw),
++                "compileCondition": "ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT",
++                "addedImportsAndAliases": "", "inverseBytesExact": True, "bytesChanged": 0}
+         graph, ids, mapping = build_project(original_graph, recipe, product_refs, fixture_refs,
+                                             output, host_source, host_info)
+         project = output / PROJECT
+@@ -562,10 +659,15 @@
+     finally:
+         receipt["finished"] = now()
+         receipt["allOwnReadChildrenClosed"] = all(
+-            x.get("pidAbsent") is True and x.get("groupAbsent") is True for x in receipt["commands"])
++            x.get("parentReaped") is True and x.get("signalAuthorityRetired") is True
++            and x.get("pidAbsent") is True and x.get("groupAbsent") is True
++            for x in receipt["commands"])
++        if not receipt["allOwnReadChildrenClosed"]:
++            receipt["status"] = "PREPARATION_CLOSURE_PENDING"
+         receipt["cacheReuseOrNativeAcceptance"] = False
+-        receipt["successfulProjectPreparation"] = success
++        receipt["successfulProjectPreparation"] = success and receipt["allOwnReadChildrenClosed"]
+         save_progress()
++        signal.setitimer(signal.ITIMER_REAL, 0)
+         # The parent controller retains its RUNNING lease if any observed child
+         # or group is unresolved. A prepared project never releases a cache lease.
+         if not receipt["allOwnReadChildrenClosed"]:

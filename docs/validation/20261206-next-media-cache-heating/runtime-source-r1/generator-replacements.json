@@ -1,0 +1,107 @@
+[
+  {
+    "expectedOccurrences": 1,
+    "new": "original MediaCacheHeating XCTest",
+    "old": "original PendingShare XCTest"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "WORKSPACE = Path(\"/Users/m1/builds/pinkha-next-media-cache-heating-255b921a\")",
+    "old": "WORKSPACE = Path(\"/Users/m1/builds/pinkha-next-pending-share-255b921a\")"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "DOCS = Path(\"docs/validation/20261206-next-media-cache-heating/runtime-source-r1\")",
+    "old": "DOCS = Path(\"docs/validation/20261206-next-pending-share-ownership\")"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "COMPONENT = \"OriginalMediaCacheHeatingComponent\"\nHOST = \"OriginalMediaCacheHeatingHost\"\nTESTS = \"OriginalMediaCacheHeatingTests\"\nPROJECT = \"OriginalMediaCacheHeating.xcodeproj\"\nPRODUCT_PATHS = {\n    \"Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift\",\n}\nFIXTURE_PATH = \"AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift\"\nRECIPE_SHA = \"cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649\"\nORIGINAL_SOURCE = \"f34d0ffecf613c1219ac5bab00ae2bde2ca03507\"",
+    "old": "COMPONENT = \"OriginalPendingShareValidation\"\nHOST = \"OriginalPendingShareHost\"\nTESTS = \"OriginalPendingShareTests\"\nPROJECT = \"OriginalPendingShareValidation.xcodeproj\"\nALIASES = [\"PendingShareState\", \"PendingIdentity\", \"PendingShareStorage\",\n           \"PendingShareStorageProtocol\", \"PendingShareService\", \"PendingShareServiceProtocol\"]\nPRODUCT_PATHS = {\n    \"Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift\",\n    \"Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift\",\n    \"Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift\",\n}"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "import re\nimport selectors\n",
+    "old": "import re\n"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "def bounded_read_command(argv, evidence, progress, timeout=30):\n    \"\"\"Finite original read; retain the leader until the owned wait4 retirement.\"\"\"\n    started = time.monotonic()\n    handled = {signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}\n    p = None\n    selector = None\n    retired = False\n    out, err = bytearray(), bytearray()\n    row = {\"argv\": argv, \"started\": now(), \"timeoutSeconds\": timeout,\n           \"parentReaped\": False, \"signalAuthorityRetired\": False}\n    masks = []\n\n    def block():\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, handled)\n        masks.append(previous)\n        return previous\n\n    def unblock(previous):\n        assert masks and masks[-1] == previous\n        masks.pop()\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def reap():\n        nonlocal retired\n        if p is None or retired:\n            return retired\n        previous = block()\n        try:\n            pid, status, usage = os.wait4(p.pid, os.WNOHANG)\n            if pid == p.pid:\n                # No poll(), wait() or communicate() may reap this identity.\n                # Permanent retirement precedes delivery of any pending signal.\n                p.returncode = os.waitstatus_to_exitcode(status)\n                retired = True\n                row.update({\"parentReaped\": True, \"signalAuthorityRetired\": True,\n                            \"waitStatus\": status, \"exitCode\": p.returncode,\n                            \"childMaxRSSBytes\": int(usage.ru_maxrss)})\n                return True\n            assert pid == 0\n            return False\n        finally:\n            unblock(previous)\n\n    def stop_unreaped():\n        if p is None or retired:\n            return\n        for sig, grace in [(signal.SIGTERM, 3), (signal.SIGKILL, 3)]:\n            if retired:\n                break\n            # The exact retained leader has not been reaped by this process,\n            # so its numeric PID/PGID cannot have been reused by another owner.\n            try:\n                os.killpg(p.pid, sig)\n            except ProcessLookupError:\n                pass\n            row.setdefault(\"cleanupSignals\", []).append(int(sig))\n            end = time.monotonic() + grace\n            while time.monotonic() < end:\n                if reap():\n                    break\n                time.sleep(0.025)\n            if retired:\n                break\n\n    try:\n        previous = block()\n        try:\n            inherited = sorted(int(x) for x in previous)\n            bootstrap = (\"import os,signal,sys; \"\n                         \"signal.pthread_sigmask(signal.SIG_SETMASK,\" + repr(inherited) + \"); \"\n                         \"os.execvpe(sys.argv[1],sys.argv[1:],os.environ)\")\n            command = [\"/usr/bin/python3\", \"-c\", bootstrap, *argv]\n            p = subprocess.Popen(command, stdin=subprocess.DEVNULL,\n                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                 start_new_session=True,\n                                 env={**os.environ, \"DEVELOPER_DIR\": str(DEV)})\n            row.update({\"pid\": p.pid, \"pgid\": p.pid,\n                        \"samePIDExecEnvelope\": True, \"inheritedSignalMask\": inherited})\n            evidence.append(row)\n            progress()\n        finally:\n            unblock(previous)\n        selector = selectors.DefaultSelector()\n        for pipe, target, maximum in [(p.stdout, out, 4 * 1024 * 1024),\n                                       (p.stderr, err, 256 * 1024)]:\n            os.set_blocking(pipe.fileno(), False)\n            selector.register(pipe, selectors.EVENT_READ, (target, maximum))\n        deadline = started + timeout\n        while True:\n            if time.monotonic() >= deadline:\n                raise TimeoutError(\"Original read exceeded its finite deadline\")\n            for key, events in selector.select(0.025):\n                chunk = os.read(key.fileobj.fileno(), 65536)\n                if not chunk:\n                    selector.unregister(key.fileobj)\n                else:\n                    target, maximum = key.data\n                    target.extend(chunk)\n                    if len(target) > maximum:\n                        raise RuntimeError(\"Original read exceeded its retained output bound\")\n            if not selector.get_map() and reap():\n                break\n    except BaseException as error:\n        row[\"interrupted\"] = True\n        row[\"error\"] = {\"type\": type(error).__name__, \"message\": str(error)}\n        raise\n    finally:\n        previous = block()\n        try:\n            # The cleanup scope also covers Popen registration and every pipe\n            # setup failure. Receipt-derived numeric identities are never used.\n            try:\n                stop_unreaped()\n            finally:\n                close_errors = []\n                if selector is not None:\n                    try:\n                        selector.close()\n                    except BaseException as error:\n                        close_errors.append(type(error).__name__)\n                if p is not None:\n                    for pipe in [p.stdout, p.stderr]:\n                        if pipe is not None:\n                            try:\n                                pipe.close()\n                            except BaseException as error:\n                                close_errors.append(type(error).__name__)\n                    row.update({\"finished\": now(), \"elapsedSeconds\": time.monotonic() - started,\n                                \"exitCode\": p.returncode, \"parentReaped\": retired,\n                                \"signalAuthorityRetired\": retired,\n                                \"pidAbsent\": process_absent(p.pid),\n                                \"groupAbsent\": process_absent(p.pid, True),\n                                \"stdoutBytes\": len(out), \"stderrBytes\": len(err),\n                                \"stdoutSHA256\": digest(out), \"stderrSHA256\": digest(err),\n                                \"pipeCloseErrors\": close_errors})\n                    progress()\n        finally:\n            unblock(previous)\n    assert p is not None and retired and p.returncode == 0 and not err\n    assert row[\"pidAbsent\"] and row[\"groupAbsent\"] and not row[\"pipeCloseErrors\"], row\n    return bytes(out)\n",
+    "old": "def bounded_read_command(argv, evidence, progress, timeout=30):\n    \"\"\"One genuine small read command; never infer descendants closed from wait.\"\"\"\n    started = time.monotonic()\n    p = None\n    row = {\"argv\": argv, \"started\": now(), \"timeoutSeconds\": timeout}\n    out = err = b\"\"\n    try:\n        old_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})\n        try:\n            p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                 start_new_session=True,\n                                 env={**os.environ, \"DEVELOPER_DIR\": str(DEV)})\n            row.update({\"pid\": p.pid, \"pgid\": p.pid})\n            evidence.append(row)\n            progress()  # Parent can recover the actual child even after an uncatchable exit.\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)\n        out, err = p.communicate(timeout=timeout)\n    except BaseException:\n        row[\"interrupted\"] = True\n        if p is not None:\n            # This group was created by this invocation, including a reaped leader.\n            for sig, grace in [(signal.SIGTERM, 3), (signal.SIGKILL, 3)]:\n                if process_absent(p.pid, True):\n                    break\n                try:\n                    os.killpg(p.pid, sig)\n                except ProcessLookupError:\n                    break\n                end = time.monotonic() + grace\n                while time.monotonic() < end and not process_absent(p.pid, True):\n                    time.sleep(0.05)\n            if p.poll() is None:\n                try:\n                    p.wait(timeout=3)\n                except subprocess.TimeoutExpired:\n                    pass\n        raise\n    finally:\n        if p is not None:\n            row.update({\"finished\": now(), \"elapsedSeconds\": time.monotonic() - started,\n                        \"exitCode\": p.poll(), \"pidAbsent\": process_absent(p.pid),\n                        \"groupAbsent\": process_absent(p.pid, True),\n                        \"stdoutBytes\": len(out), \"stderrBytes\": len(err),\n                        \"stdoutSHA256\": digest(out), \"stderrSHA256\": digest(err)})\n            progress()\n    assert len(out) <= 4 * 1024 * 1024 and len(err) <= 256 * 1024\n    assert p.returncode == 0 and not err and row[\"pidAbsent\"] and row[\"groupAbsent\"], row\n    return out\n"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "\"pinkha-media-cache-heating-original-host/\"",
+    "old": "\"pinkha-pending-share-original-host/\""
+  },
+  {
+    "expectedOccurrences": 3,
+    "new": "originalmediacacheheating",
+    "old": "originalpendingshare"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "    assert \"SWIFT_ACTIVE_COMPILATION_CONDITIONS\" not in original_settings\n    test_settings = {**base, \"PRODUCT_NAME\": TESTS, \"PRODUCT_MODULE_NAME\": TESTS,\n                     \"SWIFT_ACTIVE_COMPILATION_CONDITIONS\": \"$(inherited) ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT\",",
+    "old": "    test_settings = {**base, \"PRODUCT_NAME\": TESTS, \"PRODUCT_MODULE_NAME\": TESTS,"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "    args = ap.parse_args()\n    def interrupted(signum, frame):\n        raise RuntimeError(\"Owned project preparation interrupted by signal \" + str(signum))\n    for sig in [signal.SIGALRM, signal.SIGHUP, signal.SIGTERM, signal.SIGINT]:\n        signal.signal(sig, interrupted)\n    signal.setitimer(signal.ITIMER_REAL, 90)\n",
+    "old": "    args = ap.parse_args()\n"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "\"pinkha.original-media-cache-heating-native-admission/1\"",
+    "old": "\"pinkha.original-pending-share-native-admission/1\""
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "    assert digest(recipe_raw) == args.recipe_sha256 == RECIPE_SHA",
+    "old": "    assert digest(recipe_raw) == args.recipe_sha256"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "    assert digest(plain_file(binding_path)) == admission[\"source_binding_sha256\"]\n    assert binding[\"schema\"] == \"pinkha.original-media-cache-heating-source-binding/1\"\n    assert binding[\"original_host_recipe_sha256\"] == RECIPE_SHA\n    assert binding[\"original_sdk\"][\"source\"] == ORIGINAL_SOURCE == recipe[\"source_model\"]\n    assert binding[\"named_component\"][\"product\"] == COMPONENT\n    assert binding[\"named_component\"][\"source_adaptations\"] == []",
+    "old": "    assert digest(plain_file(binding_path)) == recipe[\"binding_sha256\"]\n    assert binding[\"named_component\"][\"explicit_local_aliases\"] == ALIASES"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "    assert set(fixtures) == {FIXTURE_PATH}\n    assert binding[\"fixture_inputs\"][FIXTURE_PATH][\"methods\"] == 14\n    for path, expected in binding[\"metadata_inputs\"].items():\n        raw = exact_file(repo / path, expected)\n        before[str(repo / path)] = digest(raw)",
+    "old": "    assert len(fixtures) == (1 if args.cohort == \"baseline\" else 2)"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "\"pinkha.original-media-cache-heating-project-preparation/1\"",
+    "old": "\"pinkha.original-pending-share-project-preparation/1\""
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "\"generatorSHA256\": args.expected_generator_sha256, \"recipeSHA256\": args.recipe_sha256,\n               \"sourceBindingSHA256\": sha(binding_path), \"originalF34Source\": ORIGINAL_SOURCE,",
+    "old": "\"generatorSHA256\": args.expected_generator_sha256, \"recipeSHA256\": args.recipe_sha256,"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "",
+    "old": "    def interrupted(signum, frame):\n        raise RuntimeError(\"Owned project preparation interrupted by signal \" + str(signum))\n    signal.signal(signal.SIGTERM, interrupted)\n    signal.signal(signal.SIGINT, interrupted)\n"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "        for path, raw in sources.items():\n            dest = adapter_dir / Path(path).name\n            write_new(dest, raw)\n            product_refs[path] = dest\n            receipt[\"adaptations\"][\"products\"][path] = {\n                \"originalSHA256\": digest(raw), \"compiledSHA256\": digest(raw),\n                \"prefix\": \"\", \"inverseBytesExact\": True, \"bytesChanged\": 0}\n        marker = b\"#if ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT\\n@testable import OriginalMediaCacheHeatingComponent\\n#else\\n@testable import Anytype\\n#endif\\n\"\n        for path, raw in fixtures.items():\n            assert raw.count(marker) == 1\n            dest = adapter_dir / Path(path).name\n            write_new(dest, raw)\n            fixture_refs[path] = dest\n            receipt[\"adaptations\"][\"fixtures\"][path] = {\n                \"originalSHA256\": digest(raw), \"compiledSHA256\": digest(raw),\n                \"compileCondition\": \"ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT\",\n                \"addedImportsAndAliases\": \"\", \"inverseBytesExact\": True, \"bytesChanged\": 0}\n",
+    "old": "        prefix = b\"@testable import AnytypeOriginalEditor\\n\"\n        for path, raw in sources.items():\n            adapted = prefix + raw\n            assert adapted[len(prefix):] == raw\n            dest = adapter_dir / Path(path).name\n            write_new(dest, adapted)\n            product_refs[path] = dest\n            receipt[\"adaptations\"][\"products\"][path] = {\n                \"originalSHA256\": digest(raw), \"adaptedSHA256\": digest(adapted),\n                \"prefix\": prefix.decode(), \"inverseBytesExact\": True}\n        marker = b\"@testable import OriginalPendingShareValidation\\n\"\n        extra = (\"@testable import AnytypeOriginalEditor\\n\" +\n                 \"\".join(\"private typealias \" + n + \" = OriginalPendingShareValidation.\" + n + \"\\n\"\n                         for n in ALIASES)).encode()\n        for path, raw in fixtures.items():\n            assert raw.count(marker) == 1\n            adapted = raw.replace(marker, marker + extra)\n            assert adapted.replace(marker + extra, marker) == raw\n            dest = adapter_dir / Path(path).name\n            write_new(dest, adapted)\n            fixture_refs[path] = dest\n            receipt[\"adaptations\"][\"fixtures\"][path] = {\n                \"originalSHA256\": digest(raw), \"adaptedSHA256\": digest(adapted),\n                \"addedImportsAndAliases\": extra.decode(), \"inverseBytesExact\": True}\n"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "        receipt[\"allOwnReadChildrenClosed\"] = all(\n            x.get(\"parentReaped\") is True and x.get(\"signalAuthorityRetired\") is True\n            and x.get(\"pidAbsent\") is True and x.get(\"groupAbsent\") is True\n            for x in receipt[\"commands\"])",
+    "old": "        receipt[\"allOwnReadChildrenClosed\"] = all(\n            x.get(\"pidAbsent\") is True and x.get(\"groupAbsent\") is True for x in receipt[\"commands\"])"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "        receipt[\"successfulProjectPreparation\"] = success and receipt[\"allOwnReadChildrenClosed\"]\n        save_progress()\n        signal.setitimer(signal.ITIMER_REAL, 0)",
+    "old": "        receipt[\"successfulProjectPreparation\"] = success\n        save_progress()"
+  },
+  {
+    "expectedOccurrences": 1,
+    "new": "        if not receipt[\"allOwnReadChildrenClosed\"]:\n            receipt[\"status\"] = \"PREPARATION_CLOSURE_PENDING\"\n        receipt[\"cacheReuseOrNativeAcceptance\"] = False",
+    "old": "        receipt[\"cacheReuseOrNativeAcceptance\"] = False"
+  }
+]
