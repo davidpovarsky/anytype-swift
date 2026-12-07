@@ -1,0 +1,27 @@
+--- actual-r2/control_bootstrap.py
++++ source-only-r3/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROL_SHA="92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
++CONTROL_SHA="17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -147,7 +147,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-r2";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-r3";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():

@@ -1,0 +1,24 @@
+--- actual-r2/remote_supervisor.py
++++ source-only-r3/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+ SOURCE = "808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA = "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
++CONTROLLER_SHA = "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -55,7 +55,7 @@
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r2"
++CONTROL = CONTROL_ROOT/"native-r3"
+ CONTROLLER = CONTROL/"run_original_task_stream_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
