@@ -1,0 +1,40 @@
+{
+  "boundary": "Two public read-only connector operations assumed the blob API would retain binary bytes. Both failed UTF-8 decoding; no content/source/branch or Mac change. Correct immutable fetch_file encoding=base64 returned all original bytes.",
+  "correctRead": {
+    "bytes": 141908,
+    "commit": "c491366d3cbfc59873ea758aa33ff16ce98ed15f",
+    "encoding": "base64",
+    "repositoryPath": "docs/validation/20261207-next-synchronized-dictionary-release/baseline10-current-ownership-proposal-r1/ownership-mac1-r1.json.gz",
+    "sha": "4df819ca47cd00abff6dc517c9145c3e36034497"
+  },
+  "failedReads": [
+    {
+      "content": [
+        {
+          "text": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+          "type": "text"
+        }
+      ],
+      "isError": true,
+      "structuredContent": {
+        "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "content": [
+        {
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+          "type": "text"
+        }
+      ],
+      "isError": true,
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      }
+    }
+  ],
+  "nativeInvocations": 0,
+  "schema": "pinkha-synchronized-dictionary-public-binary-reader-premise-diagnostic/1"
+}
