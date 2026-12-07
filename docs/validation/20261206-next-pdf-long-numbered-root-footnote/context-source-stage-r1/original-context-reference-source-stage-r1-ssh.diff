@@ -1,0 +1,91 @@
+--- reviewed-cooperative-source-stage-ssh-r1
++++ original-context-reference-source-stage-r1-ssh.py
+@@ -1,24 +1,27 @@
+ #!/usr/bin/env python3
+-"""One finite create-only Mac source staging operation; no native or Git mutation."""
++"""One finite isolated original-reference Git source stage; no native or cache mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-cooperative-final-r2'
+-REFERENCE=DIRECTORY/'cooperative-launch-source-stage-r1.py'
+-PAYLOAD=DIRECTORY/'cooperative-stage-payload-r1.json'
+-STAGE_SHA='11033201e025a93f189bc82634f2323906abb9de3e6ceae27043a3981fb7c3c3'
+-PAYLOAD_SHA='bec6f8aeb674e8120ac1105ef32e15495835e1661ecb86f7fa891f86145c8a09'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/cooperative-launch-source-stage-r1.py'
+-OUT=BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.stdout'
+-ERR=BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.stderr'
+-RECEIPT=BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.json'
++DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r1'
++REFERENCE=DIRECTORY/'original-context-reference-source-stage-r1.py'
++SPEC=DIRECTORY/'original-context-reference-source-stage-r1-spec.json'
++PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r1-inputs.json'
++STAGE_SHA='959e3ced5f55d28356acccf7c4aaae406941263cba57c5009e2e6e19dfffc3b6'
++SPEC_SHA='7230e43f9c3fd0c8c7378c2326637fe6bf1b54d3bac5cf528a849888f551f3a8'
++PAYLOAD_SHA='15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.py'
++OUT=DIRECTORY/'source-stage-r1-transport.stdout'
++ERR=DIRECTORY/'source-stage-r1-transport.stderr'
++RECEIPT=DIRECTORY/'source-stage-r1-transport.json'
++STDIN=DIRECTORY/'source-stage-r1-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-numbered-root-cooperative-source-ssh/1','nativeSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'publicLeaf':'187b066cb7366bafd634bca46c693ce39c9af576','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+- 'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+- 'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
++r={'schema':'pinkha-numbered-root-original-reference-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'referenceSource':'ac53601c045a6397fe72853d0942fa7a7c8c024d','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA,
++ 'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':'OWN_NEW_SOURCE_ONLY','cacheMutation':False,
++ 'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':512*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):
+  h=hashlib.sha256()
+@@ -76,22 +79,25 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==23239 and sha(REFERENCE)==STAGE_SHA
+-assert PAYLOAD.stat().st_size==69741 and sha(PAYLOAD)==PAYLOAD_SHA
+-for path in [OUT,ERR,RECEIPT]:assert not os.path.lexists(path),str(path)
++assert REFERENCE.stat().st_size==27964 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==3775 and sha(SPEC)==SPEC_SHA
++assert PAYLOAD.stat().st_size==148190 and sha(PAYLOAD)==PAYLOAD_SHA
++for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
+-packet=base64.b64encode(zlib.compress(json.dumps({'source':REFERENCE.read_text(),'payload':PAYLOAD.read_text()}).encode(),9)).decode()
+-bootstrap="import base64,hashlib,json,os,pathlib,socket,sys,zlib; assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501; q=json.loads(zlib.decompress(base64.b64decode(sys.argv[1],validate=True))); b=q['source'].encode(); assert len(b)==23239 and hashlib.sha256(b).hexdigest()=="+repr(STAGE_SHA)+"; assert hashlib.sha256(q['payload'].encode()).hexdigest()=="+repr(PAYLOAD_SHA)+"; sys.argv=["+repr(REMOTE)+",q['payload']]; exec(compile(b,"+repr(REMOTE)+",'exec'),{'__name__':'__main__','__file__':"+repr(REMOTE)+",'EXECUTED_STAGE_SOURCE':b,'EXECUTED_STAGE_SHA256':"+repr(STAGE_SHA)+"})"
+-remoteCommand='/usr/bin/python3 -c '+shlex.quote(bootstrap)+' '+shlex.quote(packet)
+-argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac',remoteCommand]
++packet=base64.b64encode(zlib.compress(json.dumps({'source':REFERENCE.read_text(),'spec':SPEC.read_text(),'payload':PAYLOAD.read_text()}).encode(),9)).decode()
++# A finite FILE-backed stdin avoids the prior per-argument E2BIG and partial PIPE-resume hazards.
++bootstrap="import base64,hashlib,json,os,pathlib,socket,sys,zlib; assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501; q=json.loads(zlib.decompress(base64.b64decode("+repr(packet)+",validate=True))); b=q['source'].encode(); assert len(b)=="+str(REFERENCE.stat().st_size)+" and hashlib.sha256(b).hexdigest()=="+repr(STAGE_SHA)+"; assert hashlib.sha256(q['spec'].encode()).hexdigest()=="+repr(SPEC_SHA)+"; assert hashlib.sha256(q['payload'].encode()).hexdigest()=="+repr(PAYLOAD_SHA)+"; sys.argv=["+repr(REMOTE)+",q['spec'],q['payload']]; exec(compile(b,"+repr(REMOTE)+",'exec'),{'__name__':'__main__','__file__':"+repr(REMOTE)+",'EXECUTED_STAGE_SOURCE':b})\n"
++assert len(bootstrap.encode())<=256*MIB
++with STDIN.open('x') as f:f.write(bootstrap)
++argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac','/usr/bin/python3 -']
+ r.update(started=now(),transportSHA256=sha(__file__),payloadBytes=PAYLOAD.stat().st_size,strictSSH=True)
+ try:
+- with OUT.open('xb') as out,ERR.open('xb') as err:
++ with OUT.open('xb') as out,ERR.open('xb') as err,STDIN.open('rb') as inputFile:
+   previous=signal.pthread_sigmask(signal.SIG_BLOCK,MASK)
+   try:
+    envelope="import json,os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1])));a=json.loads(sys.argv[2]);os.execvpe(a[0],a,os.environ)"
+-   child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in previous)),json.dumps(argv)],stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)
++   child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in previous)),json.dumps(argv)],stdin=inputFile,stdout=out,stderr=err,start_new_session=True)
+    row={'handle':child,'serial':1,'pid':child.pid,'pgid':child.pid,'retired':False,'signals':[],'started':now()};ACTIVE[child.pid]=row
+    r.update(status='SOURCE_SSH_RUNNING',sshPID=child.pid,sshPGID=child.pid)
+   finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)
+@@ -103,8 +109,9 @@
+    if child.pid in ACTIVE:time.sleep(.05)
+   result=json.loads(OUT.read_bytes());r['remoteSourceResult']=result
+   assert result['nativeExecuted'] is False and result['allOwnChildGroupsClosed'] is True and result['active']==0
+-  assert result['status'] in ['SOURCE_ONLY_STAGED_VERIFIED','SOURCE_NO_DISPATCH','SOURCE_STAGE_FAILED']
+-  assert (child.returncode==0)==(result['status']=='SOURCE_ONLY_STAGED_VERIFIED')
++  assert result['status'] in ['SOURCE_NORMAL_MERGE_PUBLISHED','SOURCE_NO_DISPATCH','SOURCE_STAGE_FAILED']
++  assert (child.returncode==0)==(result['status']=='SOURCE_NORMAL_MERGE_PUBLISHED')
++  assert result['controllerExit']==child.returncode
+   code=child.returncode;r['status']='SOURCE_RESULT_RETAINED'
+ except BaseException as error:r.update(status='SOURCE_TRANSPORT_UNRESOLVED',error=repr(error),traceback=traceback.format_exc())
+ finally:

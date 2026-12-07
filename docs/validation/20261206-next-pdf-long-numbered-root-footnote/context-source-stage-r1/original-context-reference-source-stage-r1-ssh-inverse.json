@@ -1,0 +1,113 @@
+{
+  "allOriginalFunctionsByteExact": {
+    "cancel": "0cab85abe8740f24dc1ee154daddff21243279805de325494fb4d2aa78460b1a",
+    "cleanup": "fd0e7039fdaad98befef732debfb60ca7d3dc707ded7afb17acd23405030ed3f",
+    "group": "3f2314b4cd8f6773dccfe4b1b319893f2d979dbfa84cb30c38e5f020cfb5a875",
+    "now": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+    "observation": "1056cebac0947d52fb2151f202be85ea5ed78bf1de926c20d5f575839b59171b",
+    "retire": "0f89c537c8536942424741e58b00c35a8c924e1c5652e9b62bc24c946b71e3ce",
+    "sha": "6fa10788852231245d0fa17c638646468a73c76bb982699fbdceb0b3106c00da",
+    "signal_owned": "6d137f91d83fdccfb9fcd2bd44a99018591c0d4d8f250cde7977e8dbc52ab4ff",
+    "wait_once": "88a79b853d20b7f632aa72ab4dc906ac23c97d88aaff315ff05454b6a5eea349"
+  },
+  "deadlineSeconds": 340,
+  "executed": false,
+  "gcpTransportMemoryBytes": 268435456,
+  "nativeExecuted": false,
+  "newSHA256": "00c483f515cd708500725c132aa68dea54af7c7cce4ce798060404ce06a42589",
+  "oldSHA256": "b85fbe85689c5892ad25857890128b7fa612a57ffe5429012cb7eb388e7d3fb2",
+  "remoteSeconds": 300,
+  "schema": "pinkha-numbered-root-reference-source-ssh-inverse/1",
+  "sourceMemoryBytes": 536870912,
+  "substitutions": [
+    {
+      "from": "One finite create-only Mac source staging operation; no native or Git mutation.",
+      "to": "One finite isolated original-reference Git source stage; no native or cache mutation."
+    },
+    {
+      "from": "DIRECTORY=BASE/'pdf-numbered-root-cooperative-final-r2'",
+      "to": "DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r1'"
+    },
+    {
+      "from": "REFERENCE=DIRECTORY/'cooperative-launch-source-stage-r1.py'",
+      "to": "REFERENCE=DIRECTORY/'original-context-reference-source-stage-r1.py'"
+    },
+    {
+      "from": "PAYLOAD=DIRECTORY/'cooperative-stage-payload-r1.json'",
+      "to": "SPEC=DIRECTORY/'original-context-reference-source-stage-r1-spec.json'\nPAYLOAD=DIRECTORY/'original-context-reference-source-stage-r1-inputs.json'"
+    },
+    {
+      "from": "STAGE_SHA='11033201e025a93f189bc82634f2323906abb9de3e6ceae27043a3981fb7c3c3'",
+      "to": "STAGE_SHA='959e3ced5f55d28356acccf7c4aaae406941263cba57c5009e2e6e19dfffc3b6'\nSPEC_SHA='7230e43f9c3fd0c8c7378c2326637fe6bf1b54d3bac5cf528a849888f551f3a8'"
+    },
+    {
+      "from": "PAYLOAD_SHA='bec6f8aeb674e8120ac1105ef32e15495835e1661ecb86f7fa891f86145c8a09'",
+      "to": "PAYLOAD_SHA='15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49'"
+    },
+    {
+      "from": "REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/cooperative-launch-source-stage-r1.py'",
+      "to": "REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.py'"
+    },
+    {
+      "from": "BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.stdout'",
+      "to": "DIRECTORY/'source-stage-r1-transport.stdout'"
+    },
+    {
+      "from": "BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.stderr'",
+      "to": "DIRECTORY/'source-stage-r1-transport.stderr'"
+    },
+    {
+      "from": "RECEIPT=BASE/'pdf-numbered-root-cooperative-source-stage-r1-transport.json'",
+      "to": "RECEIPT=DIRECTORY/'source-stage-r1-transport.json'\nSTDIN=DIRECTORY/'source-stage-r1-transport.stdin'"
+    },
+    {
+      "from": "'schema':'pinkha-numbered-root-cooperative-source-ssh/1','nativeSource':'27759903b7abe28c75f732c30aea1fcfbc585099'",
+      "to": "'schema':'pinkha-numbered-root-original-reference-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099'"
+    },
+    {
+      "from": "'publicLeaf':'187b066cb7366bafd634bca46c693ce39c9af576','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA",
+      "to": "'referenceSource':'ac53601c045a6397fe72853d0942fa7a7c8c024d','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA"
+    },
+    {
+      "from": "'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,",
+      "to": "'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':'OWN_NEW_SOURCE_ONLY','cacheMutation':False,"
+    },
+    {
+      "from": "'remoteSourceMemoryBytes':256*MIB",
+      "to": "'remoteSourceMemoryBytes':512*MIB"
+    },
+    {
+      "from": "assert REFERENCE.stat().st_size==23239 and sha(REFERENCE)==STAGE_SHA",
+      "to": "assert REFERENCE.stat().st_size==27964 and sha(REFERENCE)==STAGE_SHA\nassert SPEC.stat().st_size==3775 and sha(SPEC)==SPEC_SHA"
+    },
+    {
+      "from": "assert PAYLOAD.stat().st_size==69741 and sha(PAYLOAD)==PAYLOAD_SHA",
+      "to": "assert PAYLOAD.stat().st_size==148190 and sha(PAYLOAD)==PAYLOAD_SHA"
+    },
+    {
+      "from": "for path in [OUT,ERR,RECEIPT]:",
+      "to": "for path in [OUT,ERR,RECEIPT,STDIN]:"
+    },
+    {
+      "from": "with OUT.open('xb') as out,ERR.open('xb') as err:",
+      "to": "with OUT.open('xb') as out,ERR.open('xb') as err,STDIN.open('rb') as inputFile:"
+    },
+    {
+      "from": "stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True",
+      "to": "stdin=inputFile,stdout=out,stderr=err,start_new_session=True"
+    },
+    {
+      "from": "assert result['status'] in ['SOURCE_ONLY_STAGED_VERIFIED','SOURCE_NO_DISPATCH','SOURCE_STAGE_FAILED']",
+      "to": "assert result['status'] in ['SOURCE_NORMAL_MERGE_PUBLISHED','SOURCE_NO_DISPATCH','SOURCE_STAGE_FAILED']"
+    },
+    {
+      "from": "assert (child.returncode==0)==(result['status']=='SOURCE_ONLY_STAGED_VERIFIED')",
+      "to": "assert (child.returncode==0)==(result['status']=='SOURCE_NORMAL_MERGE_PUBLISHED')\n  assert result['controllerExit']==child.returncode"
+    },
+    {
+      "from": "packet=base64.b64encode(zlib.compress(json.dumps({'source':REFERENCE.read_text(),'payload':PAYLOAD.read_text()}).encode(),9)).decode()\nbootstrap=\"import base64,hashlib,json,os,pathlib,socket,sys,zlib; assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501; q=json.loads(zlib.decompress(base64.b64decode(sys.argv[1],validate=True))); b=q['source'].encode(); assert len(b)==23239 and hashlib.sha256(b).hexdigest()==\"+repr(STAGE_SHA)+\"; assert hashlib.sha256(q['payload'].encode()).hexdigest()==\"+repr(PAYLOAD_SHA)+\"; sys.argv=[\"+repr(REMOTE)+\",q['payload']]; exec(compile(b,\"+repr(REMOTE)+\",'exec'),{'__name__':'__main__','__file__':\"+repr(REMOTE)+\",'EXECUTED_STAGE_SOURCE':b,'EXECUTED_STAGE_SHA256':\"+repr(STAGE_SHA)+\"})\"\nremoteCommand='/usr/bin/python3 -c '+shlex.quote(bootstrap)+' '+shlex.quote(packet)\nargv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac',remoteCommand]\n",
+      "to": "packet=base64.b64encode(zlib.compress(json.dumps({'source':REFERENCE.read_text(),'spec':SPEC.read_text(),'payload':PAYLOAD.read_text()}).encode(),9)).decode()\n# A finite FILE-backed stdin avoids the prior per-argument E2BIG and partial PIPE-resume hazards.\nbootstrap=\"import base64,hashlib,json,os,pathlib,socket,sys,zlib; assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501; q=json.loads(zlib.decompress(base64.b64decode(\"+repr(packet)+\",validate=True))); b=q['source'].encode(); assert len(b)==\"+str(REFERENCE.stat().st_size)+\" and hashlib.sha256(b).hexdigest()==\"+repr(STAGE_SHA)+\"; assert hashlib.sha256(q['spec'].encode()).hexdigest()==\"+repr(SPEC_SHA)+\"; assert hashlib.sha256(q['payload'].encode()).hexdigest()==\"+repr(PAYLOAD_SHA)+\"; sys.argv=[\"+repr(REMOTE)+\",q['spec'],q['payload']]; exec(compile(b,\"+repr(REMOTE)+\",'exec'),{'__name__':'__main__','__file__':\"+repr(REMOTE)+\",'EXECUTED_STAGE_SOURCE':b})\\n\"\nassert len(bootstrap.encode())<=256*MIB\nwith STDIN.open('x') as f:f.write(bootstrap)\nargv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac','/usr/bin/python3 -']\n"
+    }
+  ],
+  "wholeInverseExact": true
+}
