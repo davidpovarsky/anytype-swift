@@ -1,0 +1,17 @@
+# Original filename Core12 isolated source-stage proposal
+
+SOURCE ONLY / UNBOUND. No Mac invocation or allocation follows from these files.
+
+Target source is exact0852e47bc5894c28f8281c649c5c26557c207762 on a dedicated fixed own branch, codex/chatgpt-wave15-next-export-document-filename-core12-source-20261207. The controls/evidence branch may advance independently; the fixed source branch must remain exactly0852. Its immediate parent is c4e644ee, whose immediate parent is qualified Root83eac610. The complete Root-to-source delta is exactly4 product/test files plus17 own docs; only the original adapter is modified, and it has the reviewed two-expression inverse.
+
+The payload contains all21 complete published files343176B and a canonical300-path Git mode/blob/size package map. It normalizes the original source-inputs rows' blob field and the two newly added rows' gitBlob field to one gitBlob/gitMode schema. No byte/Git identity changes occur. All71 original references239563156B remain byte-identical, with original34/37 provenance, and all are already tracked by Root.
+
+One new own Git directory only is proposed. It uses existing original object stores strictly as read-only alternates, performs explicit immutable fetch into the new store only, materializes only published own bytes/unchanged references, checks out the exact fixed source, and never merges, commits, pushes or mutates Root refs/index/config. It materializes genuine App2 source without compiling it. No resolver, native command, cache walk or device action is present.
+
+All inherited26 functions plus TaskInfo and all9 SSH functions remain byte-exact. The new punctuation_source_snapshot checks actual297 original source bytes, refs/index/config, preserved red2FAIL20 receipt and its38-member manifest before/after. It does not read native cache members or claim physical artifact equality from that source snapshot. Existing original277 sparse24-pin whitelist,043 reference292,dd372 candidate294, fullRoot19/pins and34+37 reference checks remain unchanged. Current red packet92f8/full manifest6967 and original leases/receipts are retained as exact previousEvidence; no record is rewritten.
+
+Mac source512MiB disk/512MiB aggregate RAM is PROPOSED, not allocated, bounded300s and strict SSH340s. Current GCP source remains160MiB/256MiB. Canonical77ffe, original4GiB disk floor/1.5GiB memory margin, foreign owner/device holds, masked spawn/reap and permanent retirement remain unchanged. Root256/256 and Engine64/256 source are retained; Research's actual Heading55a01f total576/1792 is retained through disposition. This proposal rejects UNBOUND before any Mac mutation or SSH child. Root must bind actual queue completion/current peers/head and grant one stage separately.
+
+NativeCore12 remains the separate e412/eb0e/1d5b/b5b1/4004 UNBOUND template. Its current warm-cache prerequisite is actual punctuation546644 red2FAIL20/82/current38, with all38 real live+sealed identities checked at native preflight. A Heading phase in a different cache cannot qualify this cache. Actual source-stage output and independently verified closure must bind the native template later; no run or automatic retry is authorized.
+
+Original AnytypeTests App2 baseline/candidate stays UNBOUND and requires its genuine original host/owner. No copied model/writer or alternate test target is introduced. All broad PDF/copy/color/App/save/ACK/device gates remain open.

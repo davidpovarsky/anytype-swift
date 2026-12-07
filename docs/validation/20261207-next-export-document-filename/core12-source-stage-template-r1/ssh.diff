@@ -1,0 +1,56 @@
+--- actual-punctuation-source-r3/ssh
++++ filename-core12-source-template/ssh
+@@ -1,25 +1,25 @@
+ #!/usr/bin/env python3
+-"""One finite isolated punctuation baseline Git source stage; no native or cache mutation."""
++"""One finite isolated original filename Core12 Git source stage; no native or cache mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-source-stage-r3'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-source-stage-r3.py'
+-SPEC=DIRECTORY/'hebrew-punctuation-source-stage-r3-spec.json'
+-PAYLOAD=DIRECTORY/'hebrew-punctuation-source-stage-r3-inputs.json'
+-STAGE_SHA='384c2b715d529f9c3dbfd321eabd36601126219e91aa8e82f70f54f476f7439e'
+-SPEC_SHA='e0eee8b0df1c3fad2d893e0c421c005d7234ee2d632198cc33b345e1508931b6'
+-PAYLOAD_SHA='42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3.py'
+-OUT=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stdout'
+-ERR=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stderr'
+-RECEIPT=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.json'
+-STDIN=DIRECTORY/'hebrew-punctuation-source-stage-r3-transport.stdin'
++DIRECTORY=BASE/'export-document-filename-core12-source-stage-template-r1'
++REFERENCE=DIRECTORY/'document-filename-core12-source-stage-r1.py'
++SPEC=DIRECTORY/'document-filename-core12-source-stage-r1-spec.json'
++PAYLOAD=DIRECTORY/'document-filename-core12-source-stage-r1-inputs.json'
++STAGE_SHA='5e53c1fe2db0c443825522d9efe14b1fb0cf102d8f98970494983e2a041eec44'
++SPEC_SHA='0ad3df146ca381914105ee5a2d1f4687233b9b4160bbc79696ca502e6930d768'
++PAYLOAD_SHA='b73349e6cea6a36b306953a271792d1cc2645fa0620b8efd5a2aaf0f0bef274b'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1.py'
++OUT=DIRECTORY/'document-filename-core12-source-stage-r1-transport.stdout'
++ERR=DIRECTORY/'document-filename-core12-source-stage-r1-transport.stderr'
++RECEIPT=DIRECTORY/'document-filename-core12-source-stage-r1-transport.json'
++STDIN=DIRECTORY/'document-filename-core12-source-stage-r1-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-hebrew-punctuation-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'referenceSource':'546644d4984b371a4fe528d1060e59468e67bf81','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA,
++r={'schema':'pinkha-document-filename-core12-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'referenceSource':'0852e47bc5894c28f8281c649c5c26557c207762','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':'OWN_NEW_SOURCE_ONLY','cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':512*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -79,9 +79,9 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==38578 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==22646 and sha(SPEC)==SPEC_SHA
+-assert PAYLOAD.stat().st_size==470276 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==42363 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==26453 and sha(SPEC)==SPEC_SHA
++assert PAYLOAD.stat().st_size==473305 and sha(PAYLOAD)==PAYLOAD_SHA
+ assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'UNBOUND source-only proposal; no SSH dispatch'
+ for binding in list(json.loads(SPEC.read_text())['sourceReviews'].values())+list(json.loads(SPEC.read_text())['retainedActualDispositions'].values()):
+  p=P(binding['path']);assert p.is_file() and not p.is_symlink() and p.stat().st_size==binding['bytes'] and sha(p)==binding['sha256']
