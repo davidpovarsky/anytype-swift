@@ -1,0 +1,213 @@
+{
+  "schema": "pinkha-root-keyed-handler-whole-outer-source-review/1",
+  "atUTC": "2026-12-07T15:31:53.210093+00:00",
+  "status": "SOURCE_CLEAR_CURRENT_SEVEN_BODY_TUPLE_NO_NATIVE_ALLOCATION",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "publicSource": "6b14560698d14238256535727d5a6f63956fc23d",
+  "independentlyFetchedWholePublicRuntimeBodies": 5,
+  "independentlyFetchedWholePublicJSONTemplates": 2,
+  "independentlyFetchedWholePublicBytes": 77524,
+  "currentFiles": [
+    {
+      "name": "gcp_launcher.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/gcp_launcher.py",
+      "bytes": 25504,
+      "sha256": "8a4a9c388ff56dac4103b9707c56f6ea7926d99e44029d956957bebeb06cb362",
+      "gitBlob": "ea1e0350f22a7c5051eed7d0636099ca554c7797"
+    },
+    {
+      "name": "remote_supervisor.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/remote_supervisor.py",
+      "bytes": 19690,
+      "sha256": "324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e",
+      "gitBlob": "3eeeafb63e100816638c607f7f78d908a89c3c6a"
+    },
+    {
+      "name": "control_bootstrap.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/control_bootstrap.py",
+      "bytes": 12700,
+      "sha256": "1b867282edb42dd220946effcf0ba985cbb5be349edf9941c3195a465bc8da20",
+      "gitBlob": "05cf37a5ab67fe19b0d91ac54961282b1193381d"
+    },
+    {
+      "name": "read_native_closure.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/read_native_closure.py",
+      "bytes": 10482,
+      "sha256": "3fe8d945f072156edfaaaa36ebfe39e7a95b18bb90bf826876192a924185e32e",
+      "gitBlob": "d2054655b95e771d5f2fcb7eff6965460d2a2077"
+    },
+    {
+      "name": "cancel_native.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/cancel_native.py",
+      "bytes": 2744,
+      "sha256": "a012fadec401d280744fada1621821167081e52e7bf87172a759e9cbbbccb324",
+      "gitBlob": "be360324d8ed9ea28fca89db01d76a99c1d09248"
+    },
+    {
+      "name": "root-allocation.source-reviewed.template.json",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-allocation.source-reviewed.template.json",
+      "bytes": 1040,
+      "sha256": "c46778a3eb0c1594f0693c3f6c92cd3ddd19ff0f0787810da922c6758e617159",
+      "gitBlob": "e0fdc807a55e93c5e9f92f3f555de4b64e77af83"
+    },
+    {
+      "name": "launch-spec.source-reviewed.template.json",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/launch-spec.source-reviewed.template.json",
+      "bytes": 5364,
+      "sha256": "02ca1f988e2cb6baade9b9472a3c990c0e7a4e4bd8e2f991e8a64e946376a46e",
+      "gitBlob": "bed7bec73f0128722705dc5086cd989a77f0226c"
+    }
+  ],
+  "allFiveWholeBodyInversesExact": true,
+  "literalSubstitutionOperations": 22,
+  "literalSites": 67,
+  "functionDefinitions": {
+    "total": 40,
+    "unchanged": 36,
+    "changedOnlyLiteral": {
+      "remote_supervisor.py": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "gcp_launcher.template.py": [
+        "run_small",
+        "read_snapshot"
+      ]
+    }
+  },
+  "fullObservedDifferencesReviewed": [
+    {
+      "file": "remote_supervisor.py",
+      "wholeInverse": true,
+      "operations": 5,
+      "literalSites": 14,
+      "definitions": 12,
+      "same": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe",
+        "forward_cancel"
+      ],
+      "changedLiteral": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "diffs": {
+        "observe_cancel": "--- \n\n+++ \n\n@@ -3,5 +3,5 @@\n\n     if not os.path.lexists(CANCEL):return\n     raw=regular(CANCEL,16*1024);v=json.loads(raw)\n-    assert v=={\"schema\":\"pinkha.synchronized-array-native-cancel/1\",\"agent_id\":AGENT,\n+    assert v=={\"schema\":\"pinkha.keyed-handler-native-cancel/1\",\"agent_id\":AGENT,\n                \"conversation_id\":CONVERSATION,\"run\":RUN,\"attempt\":args.attempt,\n                \"source_sha\":args.source,\"supervisor_sha256\":args.expected_supervisor_sha256,",
+        "reconcile": "--- \n\n+++ \n\n@@ -1,5 +1,5 @@\n\n def reconcile():\n     raw=regular(PHASE/\"receipt.json\",16*MIB);v=json.loads(raw)\n-    assert v[\"schema\"]==\"pinkha.original-synchronized-array-native-controller/1\"\n+    assert v[\"schema\"]==\"pinkha.original-keyed-handler-native-controller/1\"\n     assert v[\"agent_id\"]==AGENT and v[\"conversation_id\"]==CONVERSATION and v[\"run\"]==RUN\n     assert v[\"source\"]==args.source and v[\"attempt\"]==args.attempt and v[\"cohort\"]==\"baseline\"\n@@ -20,5 +20,5 @@\n\n     if os.path.lexists(INNER_LEASE):\n         lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)\n-        assert lv[\"schema\"]==\"pinkha.synchronized-array-native-lease/1\"\n+        assert lv[\"schema\"]==\"pinkha.keyed-handler-native-lease/1\"\n         assert lv[\"agent_id\"]==AGENT and lv[\"conversation_id\"]==CONVERSATION and lv[\"run\"]==RUN\n         assert lv[\"workspace\"]==str(WORK) and lv[\"source\"]==args.source\n@@ -46,5 +46,5 @@\n\n         assert all(v[k] is True for k in (\"sourceStable\",\"dependenciesStable\",\"resolverOutputsStable\",\"originalPinStable\",\n             \"sourceAndDependencyProofComplete\",\"custodyComplete\",\"cacheReuseSafe\",\"nativeAcceptance\"))\n-        assert v[\"sourceInputCount\"]==69 and v[\"sourceInputBytes\"]==136794 and v[\"tests_run\"]==10\n+        assert v[\"sourceInputCount\"]==69 and v[\"sourceInputBytes\"]==139753 and v[\"tests_run\"]==10\n         assert v[\"actualCases\"][\"counts\"]=={\"totalTestCount\":10,\"passedTests\":10,\"failedTests\":0,\"skippedTests\":0}\n         assert v[\"actualCases\"][\"complete10\"] is True and v[\"actualCases\"][\"nativeAcceptance\"] is True"
+      }
+    },
+    {
+      "file": "read_native_closure.py",
+      "wholeInverse": true,
+      "operations": 2,
+      "literalSites": 10,
+      "definitions": 5,
+      "same": [
+        "take",
+        "identity",
+        "absent",
+        "probe",
+        "control_hash"
+      ],
+      "changedLiteral": [],
+      "diffs": {}
+    },
+    {
+      "file": "control_bootstrap.py",
+      "wholeInverse": true,
+      "operations": 3,
+      "literalSites": 7,
+      "definitions": 5,
+      "same": [
+        "interrupted",
+        "record",
+        "directory",
+        "regular",
+        "disk_admission"
+      ],
+      "changedLiteral": [],
+      "diffs": {}
+    },
+    {
+      "file": "cancel_native.py",
+      "wholeInverse": true,
+      "operations": 1,
+      "literalSites": 3,
+      "definitions": 0,
+      "same": [],
+      "changedLiteral": [],
+      "diffs": {}
+    },
+    {
+      "file": "gcp_launcher.template.py",
+      "wholeInverse": true,
+      "operations": 11,
+      "literalSites": 33,
+      "definitions": 18,
+      "same": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "ssh_argv",
+        "start",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "remote",
+        "request_cancel"
+      ],
+      "changedLiteral": [
+        "run_small",
+        "read_snapshot"
+      ],
+      "diffs": {
+        "run_small": "--- \n\n+++ \n\n@@ -7,5 +7,5 @@\n\n     entry=(\"import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==\"\n            +str(len(raw))+\" and hashlib.sha256(b).hexdigest()==\"+repr(digest(raw))\n-           +\";exec(compile(b,\"+repr(\"<synchronized-array-file-backed-\"+label+\">\")+\",'exec'))\")\n+           +\";exec(compile(b,\"+repr(\"<keyed-handler-file-backed-\"+label+\">\")+\",'exec'))\")\n     argv=ssh_argv(entry);assert len(argv[-1].encode())<4096\n     r.setdefault(\"fileBackedInputs\",{})[label]={\"path\":str(input_path),\"bytes\":len(raw),",
+        "read_snapshot": "--- \n\n+++ \n\n@@ -1,5 +1,5 @@\n\n def read_snapshot():\n     v=run_small(\"actual-remote-closure\",remote(SNAPSHOT_CODE))\n-    assert v[\"schema\"]==\"pinkha.synchronized-array-native-remote-closure-snapshot/1\" and v[\"signalsSent\"] is False\n+    assert v[\"schema\"]==\"pinkha.keyed-handler-native-remote-closure-snapshot/1\" and v[\"signalsSent\"] is False\n     r[\"remoteSnapshot\"]=v;save()\n     return v"
+      }
+    },
+    {
+      "file": "root-allocation.template.json",
+      "indexedJSONInverse": 5,
+      "wholeDataExact": true
+    },
+    {
+      "file": "launch-spec.template.json",
+      "indexedJSONInverse": 26,
+      "wholeDataExact": true
+    }
+  ],
+  "rootInnerBinding": {
+    "reviewSHA256": "242818ec26262a5f7c8d9a6ee8940151c252e002debfc9a6e0cdf7745d999295",
+    "launcherWholeInverse": true,
+    "launcherLiteralBindings": 2,
+    "all18LauncherDefinitionsUnchanged": true,
+    "JSONIndexedBindings": 5,
+    "wholeJSONInversesToPreservedTemplatesExact": true
+  },
+  "sevenReferencedReviewsRehashed": 7,
+  "strictOriginalRoute": "def ssh_argv(code_string):\n    return [\"sudo\",\"-n\",\"-u\",\"ubuntu\",\"-H\",\"ssh\",\"-T\",\"-o\",\"BatchMode=yes\",\n            \"-o\",\"StrictHostKeyChecking=yes\",\"-o\",\"ConnectTimeout=6\",\"scaleway-mac\",\n            shlex.join([\"/usr/bin/python3\",\"-c\",code_string])]",
+  "parentReview": "097df118513eae248f9601968935da0defd194170c843dc93fb02d737a8c58ea",
+  "bounds": "Original outer2640/inner2100 cleanup180/resolve240/native900 and original owned-PID,signal-mask,wait,reap,retire,full-source/dependency/custody/lock checks unchanged by whole inversion. Baseline10 only; candidate not authorized.",
+  "templateInputBoundary": "Current binding declares14 inputs603852B. Original ten controller inputs covered by existing full Root inner review242818; this outer review does not claim an actual serialized payload or remote delivery. Actual grant-bound payload must be checked before execution.",
+  "resourceBoundary": "Frozen PDF1184/1792 is historical conservative; currentPDF160/256 afterd3f35. ResearchHeading source window currentlyactive; fresh peers/ownership/capacity and actualRoot native allocation remain unbound.",
+  "sourceNativeInvocations": 0,
+  "notAcceptance": [
+    "No baseline10 execution or failure reproduced",
+    "No candidate acceptance",
+    "No App or upstream owner release",
+    "No Mac cache/stage/Rootref mutation authorized"
+  ]
+}
