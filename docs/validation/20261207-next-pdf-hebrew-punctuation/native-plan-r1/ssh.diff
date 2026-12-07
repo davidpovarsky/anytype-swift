@@ -1,0 +1,46 @@
+--- accepted-ssh
++++ unbound-hebrew-punctuation-ssh
+@@ -1,21 +1,23 @@
+ #!/usr/bin/env python3
+-"""Single strict-SSH launch of the reviewed numbered-root remote supervisor."""
++"""Single strict-SSH launch of the reviewed Hebrew-punctuation original baseline; UNBOUND until actual source and peer binding."""
+ import datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-remote.py'
+-REMOTE_SHA='2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf'; REMOTE_BYTES=12491
+-SOURCE='dd3724011258f5a8a748fee179ef511d71ecee02'
+-SPEC_SHA='68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282'
+-WRAPPER_SHA='fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83'
+-REFERENCE=BASE/'pdf-numbered-root-candidate-numbered-root-r1-remote.py'
+-OUT=BASE/'pdf-numbered-root-candidate-numbered-root-r1-transport.stdout'
+-ERR=BASE/'pdf-numbered-root-candidate-numbered-root-r1-transport.stderr'
+-RECEIPT=BASE/'pdf-numbered-root-candidate-numbered-root-r1-transport.json'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-remote.py'
++REMOTE_SHA='9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39'; REMOTE_BYTES=12678
++SOURCE='546644d4984b371a4fe528d1060e59468e67bf81'
++SPEC_SHA='a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a'
++WRAPPER_SHA='f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-native-plan-r1'
++REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-r1-remote.py'
++SPEC_LOCAL=DIRECTORY/'hebrew-punctuation-baseline-r1-spec.json'
++OUT=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.stdout'
++ERR=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.stderr'
++RECEIPT=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.json'
+ START=time.monotonic(); DEADLINE=START+930; STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None; ACTIVE={}; RETIRED={}; child=None; code=125
+-r={'schema':'pinkha-numbered-root-strict-ssh-launch/1','source':SOURCE,'phase':'candidate-numbered-root-r1',
++r={'schema':'pinkha-hebrew-punctuation-strict-ssh-launch/1','source':SOURCE,'phase':'hebrew-punctuation-baseline-r1',
+  'remoteSupervisorSHA256':REMOTE_SHA,'specSHA256':SPEC_SHA,'wrapperSHA256':WRAPPER_SHA,
+  'bounds':{'totalSeconds':930,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,
+  'remoteNormalSeconds':840,'remoteHardSeconds':900,'innerResolveSeconds':180,'innerTestSeconds':480},
+@@ -77,6 +79,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
++assert sha(SPEC_LOCAL)==SPEC_SHA
++assert json.loads(SPEC_LOCAL.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline; no SSH dispatch'
+ assert REFERENCE.stat().st_size==REMOTE_BYTES and sha(REFERENCE)==REMOTE_SHA
+ for p in [OUT,ERR,RECEIPT]:assert not os.path.lexists(p),str(p)
+ for sig in MASK:signal.signal(sig,cancel)
