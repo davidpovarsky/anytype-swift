@@ -1,0 +1,13 @@
+--- gcp_launcher.template.py
++++ gcp_launcher.py
+@@ -249,8 +249,8 @@
+ expected_reviews={
+     "bootstrap-refusal":{"path":str(BASE/"task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json"),
+                          "sha256":"0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9"},
+-    "bootstrap-refusal-root-disposition":{"path":"UNBOUND_ROOT_BOOTSTRAP_DISPOSITION_PATH",
+-                         "sha256":"UNBOUND_ROOT_BOOTSTRAP_DISPOSITION_SHA256"},
++    "bootstrap-refusal-root-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json",
++                         "sha256":"39af6c4432b87fe1cad6d7787b2cb1e3266ebb024983465425837e65812f0ba2"},
+     "control-refusal":{"path":str(BASE/"task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json"),
+                        "sha256":"8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236"},
+     "control-refusal-root-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json",

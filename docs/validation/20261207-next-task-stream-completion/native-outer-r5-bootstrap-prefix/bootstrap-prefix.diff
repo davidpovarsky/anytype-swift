@@ -1,0 +1,11 @@
+--- actual-r3/bootstrap-prefix.diff
++++ source-only-successor/bootstrap-prefix.diff
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.task-stream-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r2-[0-9]{8}-[0-9]{4}",obj["attempt"])
++    assert re.fullmatch("baseline-r3-[0-9]{8}-[0-9]{4}",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==35 and set(obj["files"])==expected
+     files={}
