@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha.root-one-original-punctuation-packet-transfer-grant/1",
+  "issuedUTC": "2026-12-07T13:13:32.236950+00:00",
+  "grantId": "conv-255b921a-pdf-punctuation-exact-packet-transfer-r1-once",
+  "status": "GRANTED_ONE_EXACT_BOUND_TRANSFER",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "agent": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+  "task": "1221241402258076",
+  "maximumAttempts": 1,
+  "remote": {
+    "name": "hebrew-punctuation-packet-transfer-r1.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/hebrew-punctuation-packet-transfer-r1.py",
+    "bytes": 22859,
+    "sha256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce",
+    "gitBlob": "eb5a73c822c8859ec5cbeada6c1924ab7cfda655"
+  },
+  "ssh": {
+    "name": "hebrew-punctuation-packet-transfer-r1-ssh.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/hebrew-punctuation-packet-transfer-r1-ssh.py",
+    "bytes": 39068,
+    "sha256": "28187288b22a61f7e2ba0157e2d34a331ee6d9c6e4825da9f0d452ecdd5f3d71",
+    "gitBlob": "77a5d6ed119f5064318ee068434b8a3b77eef8b3"
+  },
+  "rootSourceAndActualBindingReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/root-actual-transfer-binding-review-r1.json",
+    "bytes": 5677,
+    "sha256": "46e00a5a539ee2a775a51de650c02225c66a80500458672de776622480f31a1f"
+  },
+  "rootActualObserverAndRawReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/root-actual-observer-and-raw-review-r2.json",
+    "bytes": 12882,
+    "sha256": "74695c7403f62c047777e2dc462f7cb7d2bbb6e50ca39df2e2d44ac0cad073f4"
+  },
+  "publicCommit": "24586f05541be45dfd090c4db8aeb383d1391eea",
+  "publicFullReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/public-full-readback-r1.json",
+    "bytes": 7038,
+    "sha256": "8df0d6f01e08a75cab1c041614ec2607a83c917052800d590bc173c4a390d496"
+  },
+  "actualCustodyBinding": {
+    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure-r2.json",
+    "bytes": 335548,
+    "sha256": "46c5bc8739ccf40b4d709e8c9a1327ad9839899222443d36a5e2a18fa84a7985",
+    "observerPID": 95946,
+    "observerPGID": 95946,
+    "childCount": 14
+  },
+  "packet": {
+    "bytes": 32969833,
+    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz",
+    "sha256": "92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763"
+  },
+  "manifest": {
+    "bytes": 338371,
+    "nodeCount": 1179,
+    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-manifest.json",
+    "regularBytes": 308518670,
+    "regularFiles": 1024,
+    "sha256": "6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947"
+  },
+  "singleFinalDestination": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-final-r1",
+  "capacity": {
+    "observedAvailableBytes": 1743699968,
+    "requiredBeforeTransferBytes": 1652309548,
+    "osFreeMarginBytes": 1073741824,
+    "boundedConcurrentGrowthAllowanceBytes": 536870912,
+    "packetBytes": 32969833,
+    "manifestBytes": 338371,
+    "maximumAuxiliaryBytes": 8388608,
+    "mustRecheckImmediatelyBeforeDirectoryCreation": true
+  },
+  "bounds": {
+    "remoteSeconds": 120,
+    "sshSeconds": 155,
+    "memoryMiB": 256,
+    "streamChunkBytes": 65536
+  },
+  "resourceAccounting": {
+    "manualNativeHoldMiB": [
+      1024,
+      1536
+    ],
+    "finiteCustodyMiB": [
+      768,
+      256
+    ],
+    "custodyInsideExistingHold": true,
+    "separateSourceMiB": [
+      160,
+      256
+    ],
+    "manualHoldReleased": false,
+    "additionalNativeAllocation": false
+  },
+  "conditions": [
+    "Bind exact grant, exact remoteed9c/SSH2818 and Root74695/627940/source-binding review into one create-only invoker; publish/read back before one execution.",
+    "Immediately before any final-directory creation, require original directory true absence with lexists, current GCPavailable>=1GiB OS margin+512MiB bounded concurrent growth+32969833+338371+8MiB; retain failed admission without deleting anything.",
+    "Only single owned final directory and one original-name33MB archive, original-name manifest, bounded auxiliary proofs. No duplicate archive or extraction.",
+    "Authorized strict authenticated Ubuntu-to-Mac1 UID501 route. Fresh95946 plus14 prior reader children absence is mandatory before any stream; original proof46c5/hash/bytes/identity exact.",
+    "Full stream bytes/SHA before,during,after; GCPfull1179nodes1024files308518670logicalbytes modes/uid/gid/literal links and hashes. All processes observed/reaped by original bounded lifecycle.",
+    "No native/compiler/resolver/cache/product/RootGit mutation; preserve every failure; no secondattempt under this grant.",
+    "After transfer, Root reads the SAME physical GCParchive independently and issues a separate actual disposition before manual release or Rootintake. Product acceptance remains false."
+  ],
+  "rootQualifiedHeadRemainsFrozen": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "nativeProductAcceptance": false
+}

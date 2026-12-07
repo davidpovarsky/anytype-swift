@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha.root-transfer-public-schema-preparation-diagnostic/1",
+  "atUTC": "2026-12-07T13:06:49.226209+00:00",
+  "failure": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_878524e332074685a792e820e92f380c/script.py\", line 50, in <module>\n    assert row['fullPublicBytesEqual'] and len(rb)==row['bytes'] and h(rb)==row['sha256']\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'fullPublicBytesEqual'",
+    "hub_request_id": "hreq_fec68ccbbcd544a9"
+  },
+  "sources": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/root-transfer-source-checker-r1.py",
+      "bytes": 73148,
+      "sha256": "248b0fb517b659ac0c95b10362477da3814e7b899ecf98b550de400c7003deab"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/root-transfer-source-checker-r2.py",
+      "bytes": 73285,
+      "sha256": "b6c2e4511476ba804f0d084f103daa75c51d0c60a3569714b2555a0720638f56"
+    }
+  ],
+  "actualFinding": "Bound transfer public-readback8df0 uses global allWholeBytesAndGitBlobsEqual and exact12 files; it does not have per-row fullPublicBytesEqual. Runtime whole2+3/fullpublicbody checks passed before this metadata-key read failed.",
+  "correction": "Require actual global allWholeBytesAndGitBlobsEqual=true,fileCount12 and independently hash/size/Gitblob every whole local row; keep both whole public runtime equality checks. No source or acceptance weakening.",
+  "reviewOrGrantWrittenBeforeCorrection": false,
+  "newMacInvocations": 0,
+  "newNativeInvocations": 0
+}
