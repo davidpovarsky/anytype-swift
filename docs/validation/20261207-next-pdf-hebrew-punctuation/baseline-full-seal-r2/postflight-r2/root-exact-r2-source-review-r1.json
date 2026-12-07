@@ -1,0 +1,113 @@
+{
+  "schema": "pinkha.root-custody-observer-r2-exact-source-review/1",
+  "atUTC": "2026-12-07T12:47:58.282414+00:00",
+  "status": "SOURCE_CLEAR_COUNT_CORRECTION_AND_PRIOR_FAILURE_CLOSURE_NO_NEW_EXECUTION",
+  "checks": [
+    {
+      "role": "observer",
+      "parent": {
+        "bytes": 52860,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-independent-r1.py",
+        "sha256": "889617c53888c54bba52ddc80a12e51852701958de61250dadc0ad39d5c41851"
+      },
+      "successor": {
+        "bytes": 54183,
+        "gitBlob": "7953ddd1d90ca4499e1e8d874269642e35b5ef7d",
+        "name": "hebrew-punctuation-full-custody-independent-r2.py",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2.py",
+        "repositoryPath": "docs/validation/20261207-next-pdf-hebrew-punctuation/baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2.py",
+        "sha256": "d8f8cd170f1888646b9dc265d52bd9154dd9cbdcb6813bf61669e137689949a2"
+      },
+      "operations": 3,
+      "allDefinitionsByteExact": 31,
+      "wholeForwardInverseExact": true,
+      "rootReadWholePublicBytesExact": true,
+      "gitBlob": "7953ddd1d90ca4499e1e8d874269642e35b5ef7d"
+    },
+    {
+      "role": "ssh",
+      "parent": {
+        "bytes": 78284,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-independent-r1-ssh.py",
+        "sha256": "a4f2d2bc074388ef708a4d14bf92370d235b7413f3097e175de2d02b9eaa31ff"
+      },
+      "successor": {
+        "bytes": 80048,
+        "gitBlob": "561fcc422333ff4ecd23af174361b8b060d33b33",
+        "name": "hebrew-punctuation-full-custody-independent-r2-ssh.py",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2-ssh.py",
+        "repositoryPath": "docs/validation/20261207-next-pdf-hebrew-punctuation/baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2-ssh.py",
+        "sha256": "f9174ca1bada3bdba8e9131d41586d0118cf4fe02cc00ec5cb3ecec15cc58a5f"
+      },
+      "operations": 5,
+      "allDefinitionsByteExact": 9,
+      "wholeForwardInverseExact": true,
+      "rootReadWholePublicBytesExact": true,
+      "gitBlob": "561fcc422333ff4ecd23af174361b8b060d33b33"
+    }
+  ],
+  "wholeInverse": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/whole-r2-to-actual-r1-inverse.json",
+    "bytes": 150113,
+    "sha256": "f7381058113c4ea876e599a6f60e1509da744607a9a916ee8b047c34569bf79c"
+  },
+  "actualFailure": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/preserved-r1-failed-observer.json",
+    "bytes": 273366,
+    "sha256": "214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea"
+  },
+  "fullPartition": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/actual-r1-diagnostic-partition-r1.json",
+    "bytes": 38316,
+    "sha256": "ee90292b57eedd04ffe1bc0c293e4a462cbb27b47792186b8bb099664fc9e54e"
+  },
+  "independentRootDiagnosis": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/root-actual-observer-failure-diagnosis-r2.json",
+    "bytes": 3060,
+    "sha256": "3d942a88850d770b6a1bd0ca5429b0abdede7f238e1b5aee3b3a21eb212979cf"
+  },
+  "immutableLog": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/diagnostic-readback-r1/native-test.log",
+    "bytes": 27763,
+    "sha256": "d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5"
+  },
+  "counts": {
+    "combinedDiagnostics": 40,
+    "XCTestAssertions": 20,
+    "longCaseDiagnostics": 20,
+    "startedTests": 2,
+    "failedTests": 2,
+    "passedTests": 0,
+    "unexpectedFailures": 0
+  },
+  "unchanged": {
+    "all31RemoteDefinitions": true,
+    "all9SSHDefinitions": true,
+    "actualSealAndNativeControlBindings": true,
+    "punctuationCaseRecordsExact20Assertions40Cases20Fidelity": true,
+    "allOriginalArchiveAndCurrentDataAssertions": true
+  },
+  "newGuards": "Retain actual failed214bb and freshly observe87675 plus all7 retired children before full custody; own new R2 namespace. No old proof overwrite.",
+  "all12LocalBytesAndGitBlobsExact": true,
+  "workerFullPublicReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/public-full-readback-r2.json",
+    "bytes": 5426,
+    "sha256": "3d2ff2f4348fa2d1f86808875af978d894f215b38b41a2d12a691ba38b61dca2"
+  },
+  "rootFullRuntimePublicBytes": 134231,
+  "oldGCPTransport": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-r1-independent.transport.json",
+    "bytes": 4334,
+    "sha256": "738109914cc7993a6101d7123773ed08d7e18c1d6cca274525aec434d1ad335d"
+  },
+  "freshOldGCPTransport": {
+    "pid": 1947206,
+    "pgid": 1947206,
+    "pidState": "ESRCH",
+    "groupState": "ESRCH"
+  },
+  "priorRoot5ddAnd5e784Qualification": "Historical source reviews missed wrong combined-line count; actual failure and exact correction preserved.",
+  "nativeReplays": 0,
+  "manualHoldReleased": false,
+  "remaining": "One new Root-bound R2 observer execution; only after actual full custody, one packet transfer and full independent GCP physical verification may Root disposition release the original hold."
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "pinkha.root-pdf-custody-observer-actual-failure-diagnosis/1",
+  "atUTC": "2026-12-07T12:37:32.969521+00:00",
+  "failedJob": "job_e3fc675ccdea",
+  "actualProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/diagnostic-readback-r1/independent-closure.json",
+    "bytes": 273366,
+    "sha256": "214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea"
+  },
+  "completeTwelveFileReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/failed-observer-full-readback-r1.json",
+    "bytes": 5124,
+    "sha256": "4f85be660d4ad025a2489626ec95b24b4e47936fabcc51d2e4d6d7848096d5c5"
+  },
+  "allTwelveFullFileHashesExact": true,
+  "sourceSHA256": "889617c53888c54bba52ddc80a12e51852701958de61250dadc0ad39d5c41851",
+  "failedLine575": " assert len(proof['methods']['failureLines'])==20",
+  "actualCombinedFailureLines": 40,
+  "exactXCTestAssertionLines": 20,
+  "exactLongCaseDiagnosticLines": 20,
+  "exactOrderedAllCaseLines": 40,
+  "shortFidelityLines": 20,
+  "combinedLinesEqualOrderedUnionOfOnlyTheseTwoCategories": true,
+  "actualSuiteSummaries": [
+    [
+      "2",
+      "20",
+      "0"
+    ],
+    [
+      "2",
+      "20",
+      "0"
+    ],
+    [
+      "2",
+      "20",
+      "0"
+    ]
+  ],
+  "actualMethods": {
+    "failed": 2,
+    "passed": 0,
+    "started": 2
+  },
+  "allSevenOwnChildGroupsClosedAtReturn": true,
+  "fourLocksReleased": true,
+  "GCPTransportFreshAbsent": [
+    {
+      "pid": 1947206,
+      "pgid": 1947206,
+      "signalAuthority": false,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "remoteObserverPID": 87675,
+  "remoteObserverPGID": 87675,
+  "remoteObserverFreshProbe": "PENDING_IN_DISTINCT_SUCCESSOR_BEFORE_FULL_CUSTODY_READ",
+  "historicalRootReviewsQualifiedByThisConcreteFinding": [
+    "5dd1498f8727ad3a0cc7d33d4e97772fa1163fbeac3829f2ea2f7225d1949432",
+    "5e78483c49279eecfea12a52789649de5a84cf800df3b4bc3e57b28ed90e5f59"
+  ],
+  "correctionBoundary": "Expect exact40 combined diagnostic lines while retaining exact20 XCTest assertion checks and exact40 ordered case records/20 fidelity. Do not change native fixture or acceptance; preserve failed observer/full readback/transport and require fresh87675+7 closure in distinct reviewed successor.",
+  "nativeReplay": 0,
+  "manualHoldReleased": false,
+  "productAcceptance": false,
+  "priorRootDiagnosis": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/root-actual-observer-failure-diagnosis-r1.json",
+    "bytes": 2436,
+    "sha256": "2e314f70b909a4a38d1a969346d5e35ae9bf49e53a73744ba2124eceb8cfffde"
+  },
+  "rootCheckerCorrection": "Replaced a dormant placeholder expression with the independently reread full5124-byte readback SHA and retained numeric PID/PGID beside status labels. All twelve file checks, exact40/20/20 counts, actual log/proof hashes and failure scope are unchanged."
+}

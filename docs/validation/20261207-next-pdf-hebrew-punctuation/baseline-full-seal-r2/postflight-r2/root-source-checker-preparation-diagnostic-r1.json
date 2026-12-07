@@ -1,0 +1,27 @@
+{
+  "schema": "pinkha.root-source-checker-log-format-diagnostic/1",
+  "atUTC": "2026-12-07T12:47:58.022827+00:00",
+  "failure": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5ae801eb711a468a8e1a3afcf2c4bb19/script.py\", line 45, in <module>\n    assert len(xct)==len(long)==20 and xct==diag['exactXCTestAssertionLines'] and long==diag['exactLongCaseDiagnosticLines']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "hub_request_id": "hreq_b7abd4404eb44780"
+  },
+  "source": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/root-source-checker-r1.py",
+      "bytes": 145399,
+      "sha256": "32ca879665cd09918476b6bbc798d60d00c281191bd6a4b27307e0ab77d2224b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/root-source-checker-r2.py",
+      "bytes": 145580,
+      "sha256": "97a82779c51c067221709f6145bc470012b3418261ee38b65be2c0d0f9ac5cb5"
+    }
+  ],
+  "actualFinding": "Actual XCTest XCTFail lines have exact original Swift file:140,method and failed prefix; literal XCTAssert is absent. Root preparation predicate incorrectly required XCTAssert. Both source inverse/definition/public-byte checks passed before diagnostic predicate stopped.",
+  "correction": "Require the full exact original XCTest file/line/class/method and failed-message prefix, compare all20 full lines byte-for-byte to immutable ee9029 partition and d5cfc log. Keep exact40/20/20 counts and all other predicates.",
+  "grantWritten": false,
+  "reviewWritten": false,
+  "macInvocations": 0,
+  "nativeInvocations": 0
+}
