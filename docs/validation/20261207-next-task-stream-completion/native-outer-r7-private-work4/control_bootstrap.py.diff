@@ -1,0 +1,39 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROL_SHA="17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
++CONTROL_SHA="fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,9 +106,9 @@
+     assert obj["schema"]=="pinkha.task-stream-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r3-[0-9]{8}-[0-9]{4}",obj["attempt"])
++    assert re.fullmatch("baseline-r4-20261207-1100",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+-    assert len(expected)==35 and set(obj["files"])==expected
++    assert len(expected)==36 and set(obj["files"])==expected
+     files={}
+     for name,item in obj["files"].items():
+         rel=Path(name)
+@@ -147,7 +147,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-r3";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-r4";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():

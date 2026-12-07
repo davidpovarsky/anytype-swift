@@ -1,0 +1,14 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/read_native_closure.py
+@@ -2,8 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3")
++assert work==Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r4")
++assert CFG["attempt"]=="baseline-r4-20261207-1100"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-task-stream-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.task-stream-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],

@@ -1,0 +1,82 @@
+{
+  "argv": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-G",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "scaleway-mac"
+  ],
+  "at": "2026-12-07T03:50:50.417859+00:00",
+  "configurationFiles": [
+    {
+      "bytes": 1096,
+      "mode": "0o600",
+      "path": "/home/ubuntu/.ssh/config",
+      "sha256": "1a9bdcb589b99e703427fd788d9d878edeb0e6c6cd67177e756c092bd568222e",
+      "uid": 1000
+    },
+    {
+      "bytes": 1075,
+      "mode": "0o600",
+      "path": "/home/ubuntu/.ssh/known_hosts",
+      "sha256": "3b6c752d505efee5a241a3c1be36ef6979594d5f7e279fe3f0ae7a50ae0cec0b",
+      "uid": 1000
+    }
+  ],
+  "exit": 0,
+  "priorActualTransports": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/launch-native-r1.py",
+      "sha256": "b05db1f0715e31d9409c585519b0485e3a91eeaf742f503ef74d6c8aa9564b16"
+    },
+    {
+      "matchingClosedRows": 1,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/ownership-audit-transport-r1.json",
+      "sha256": "1781b50d3c146855a7263c18de3d7398811cba79e336e29bd615b68f216fcd3e"
+    }
+  ],
+  "privateKeyBytesRead": false,
+  "rawConfigExpansionSHA256": "e5ba367f60cfa229e15b61bdaf66d8e701936fa6744f4b08cbe2675ed8edb386",
+  "remoteConnectionMade": false,
+  "sshConfigurationChanged": false,
+  "status": "ACTUAL_PRIOR_AUTHORIZED_UBUNTU_MAC1_ROUTE_BOUND",
+  "stderrSHA256": "d0e14941dee288cc8de19e48436cdf3c2e7939d4b98136c44d954b5f8be73d8a",
+  "supersededDiagnostic": {
+    "file": "existing-ubuntu-mac1-route.json",
+    "limitation": "Generic ssh -G expansion of unconfigured scaleway-mac-1 is not route authority. No SSH connection or configuration change occurred. Actual original transports use scaleway-mac.",
+    "sha256": "8ac4b51b0d2cd4995b2e2c02b8e4bd18abfecd9c22e0dd363d17a75c9fd39ec6"
+  },
+  "values": {
+    "batchmode": [
+      "yes"
+    ],
+    "globalknownhostsfile": [
+      "/etc/ssh/ssh_known_hosts /etc/ssh/ssh_known_hosts2"
+    ],
+    "hostname": [
+      "100.76.237.57"
+    ],
+    "identityfile": [
+      "/home/ubuntu/.ssh/id_ed25519_gcp_to_mac"
+    ],
+    "port": [
+      "22"
+    ],
+    "stricthostkeychecking": [
+      "true"
+    ],
+    "user": [
+      "m1"
+    ],
+    "userknownhostsfile": [
+      "/home/ubuntu/.ssh/known_hosts /home/ubuntu/.ssh/known_hosts2"
+    ]
+  }
+}

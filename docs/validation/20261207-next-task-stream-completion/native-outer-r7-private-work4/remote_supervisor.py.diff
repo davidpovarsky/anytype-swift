@@ -1,0 +1,30 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+ SOURCE = "808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA = "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
++CONTROLLER_SHA = "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("TASK_STREAM_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("[a-z0-9][a-z0-9-]{1,55}",args.attempt)
++assert re.fullmatch("baseline-r4-20261207-1100",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r3"
++CONTROL = CONTROL_ROOT/"native-r4"
+ CONTROLLER = CONTROL/"run_original_task_stream_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt

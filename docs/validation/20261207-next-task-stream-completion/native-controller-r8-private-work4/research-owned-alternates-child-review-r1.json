@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha.research-task-stream-owned-alternates-child-source-review/1",
+  "status": "SOURCE_CLEAR",
+  "reviewer": {
+    "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "scope": "Only dependency_snapshot and its unchanged bounded regular-file/stable-identity helpers; no invocation or native acceptance.",
+  "publicCommit": "cac052be50574ff0c8535a2af428026e51998115",
+  "parentSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+  "childSHA256": "12fb655265c56ba5a09f9a71d50ce459f9cfd9286346db69be419b6948cff277",
+  "functionSHA256": "33dfef18818c14446121d32bd764d575503b609fd80f96130729330d799485ac",
+  "inverseSHA256": "b048d4b0889594b872256becaeccd4dc58dfb2ce24272af8c00bbceb6c6c4448",
+  "mechanical": {
+    "wholeInverseExact": true,
+    "topLevelDefinitions": 39,
+    "unchangedDefinitions": 38,
+    "changedDefinitions": [
+      "dependency_snapshot"
+    ]
+  },
+  "checks": [
+    "The original lock, exact two original dependency identities, revisions and HTTPS pin locations remain mandatory. The owner marker binds this exact agent, conversation, attempt and source, with cacheReuseSafe false.",
+    "An actual alternate must be a bounded regular file owned by UID 501. Its entire bytes equal one exact own WORK/cache/scratch/repositories/<known dependency>/objects target followed by LF. Canonical paths, directory ownership, readable/searchable modes and absence of symlinks are checked along the relevant own path chain.",
+    "The checkout origin must equal the exact private scratch repository; both scratch and private repository-cache mirrors must be bare, with the original HTTPS origin and exact pinned tree. The checkout itself must be non-bare.",
+    "The checkout commondir and both mirrors' objects/info/alternates must be truly absent. This is the explicit local-alternate predicate; the review does not claim a generic ban on all possible Git configuration mechanisms.",
+    "The alternate and three configuration files are read through unchanged regular(), which checks lstat type, non-symlink, UID 501, bounded size and stable dev/inode/mode/nlink/uid/gid/size/mtime/ctime/birthtime/flags identity before and after the read.",
+    "All Git provenance commands retain GIT_ALLOW_PROTOCOL empty, GIT_NO_LAZY_FETCH=1, protocol.allow=never, fsmonitor false and gc.auto=0. No fetch, checkout normalization, chmod or original cache change is introduced.",
+    "Original checkout HEAD/tree/clean status, complete Git membership and original 1,067 dependency content hashes remain required. Git executable bits and actual observed POSIX modes remain separate; original read-only SwiftPM files are preserved.",
+    "The returned dependency witness now includes exact private-object path/config/origin/tree provenance alongside every existing file witness, so the unchanged before/after comparison also covers these added bindings."
+  ],
+  "observedEvidence": {
+    "capturedManifestSHA256": "4ca788cc39197b6a0b6bb75f84015b76a0800dc3f23529731ae8ea054f58194e",
+    "capturedFullReadbackSHA256": "97206448712f9aa4e6562078d0352e2bb0f2cfd2bdf136fbf5a98d05855513b2",
+    "capturedProvenanceSHA256": "65bf6c0f45ac8a9a1744a93d114ed1a15a87e69ecbbed1eac060a652cf6cb7e6",
+    "currentObservationReferencedByAlignment": "3a555d6b6d2b544755bd5da48a9a66fb2c8d2a952ce32ca724d8945633e10411",
+    "alignment": "Read the source-only alignment's 22 captured rows: safe original directory modes/UID 501 and bounded regular config/alternate modes match the proposed predicates. Current Mac observation is cited through that retained alignment and Engine report, not represented as a new Mac read by this reviewer.",
+    "priorIndependentPolicyReviewSHA256": "fcd21b40f581b54027153b8395037444fbab5f79932f17a25eba53e3a8632a56"
+  },
+  "limits": [
+    "The proposed controller retains a deliberately historical, unbound execution namespace. It must not be executed as this source-only proposal.",
+    "No Mac access, live cache probe, compiler, resolver, native test, process control or resource release was performed by this review.",
+    "Fresh future source/resource/ownership and full native preconditions remain execution gates; source review cannot guarantee future admission.",
+    "A local inspection-print JavaScript syntax typo stopped before any tool action and was corrected; it changed no source or evidence."
+  ],
+  "findings": [],
+  "savedAtUTC": "2026-12-07T10:51:54.635519+00:00"
+}

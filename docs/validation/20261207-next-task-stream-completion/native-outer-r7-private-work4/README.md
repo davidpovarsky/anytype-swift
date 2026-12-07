@@ -1,0 +1,11 @@
+# Original TaskStream baseline: distinct WORK4 proposal
+
+Status: source only, no native allocation or invocation. All 13 original regression methods remain NOT_RUN. The original product is baseline 808c; candidate 9814 is not authorized.
+
+The source-cleared own SwiftPM alternate gate (12fb, Root 5f370 and Research ae1c) is retained exactly. The next controller adds only a distinct WORK4/native-r4/exact-attempt binding and immutable protection for the accepted O6 resolver-only failure. All original 31 input bytes/order, 15 package files, genuine lock, 1,067 dependency entries, 13 fixture methods and 14 original lifecycle functions remain unchanged. The sole added input is the exact Root 21159 O6 disposition.
+
+The failed WORK3/cache is never reused. The protection reads every accepted 1,572-node archive tree, all complete failed workspace members, exact owner and original control/raw/lease bindings, and the full archive hash before and after the new phase. The existing first-failure 277-node protection remains intact and includes the new result in its established before/after equality. No original evidence, pending67fe lease, source or global Git configuration is modified.
+
+The proposed exact identifier is baseline-r4-20261207-1100. Four executable regular-expression gates and two direct-equality reader gates accept only that identifier. Top-level and function literals across controller, bootstrap, supervisor, cancellation reader, closure reader and launcher were scanned. Historical R1/R2/R3 literals occur only in protected original evidence reads; all new output paths use WORK4/native-r4. The 36 prospective payloads decode to 550,388 B and equal their physical inputs; the encoded payload is 740,060 B. Existing one-MiB decoded/two-MiB encoded bounds are unchanged.
+
+The launcher is an unbound template and the allocation template explicitly has authorized=false. Root's new controller source-review hash, exact one-use native grant, actual allocation and launch spec must be bound and fully read back before a future invocation. PDF owns the next native window; current source forecasts are preserved as preparation facts and must be reconciled with actual peers at grant/admission. No simulator, generator, native or cache action has been taken by this proposal.

@@ -1,0 +1,246 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/run_original_task_stream_baseline.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/run_original_task_stream_baseline.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2*GIB, 1536*MIB
+@@ -572,6 +572,18 @@
+ 
+ def dependency_snapshot(label):
+     previous=json.loads(exact_input("original-dependency-manifest.json","a923380033cf801c9b66fecab0c4f13e1ee34e22f432d0430c01bf7c8736da40"))
++    original_lock=json.loads(exact_input("original-Package.resolved","8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba"))
++    pins={pin["identity"]:pin for pin in original_lock["pins"]}
++    assert len(pins)==len(original_lock["pins"]) and set(pins)==set(previous)
++    cache_names={"swift-async-algorithms":"swift-async-algorithms-c3a8d752",
++                 "swift-collections":"swift-collections-9a58d5cf"}
++    assert set(cache_names)==set(previous)
++    for name,pin in pins.items():
++        assert pin["kind"]=="remoteSourceControl" and pin["state"]["revision"]==previous[name]["head"]
++    owner=json.loads(regular(WORK/".task-stream-owner.json"))
++    assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
++    assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
++    assert owner["cacheReuseSafe"] is False
+     checkout_root=WORK/"cache/scratch/checkouts"
+     assert checkout_root.is_dir() and not checkout_root.is_symlink()
+     assert {p.name for p in checkout_root.iterdir()}==set(previous)
+@@ -580,8 +592,61 @@
+         root=checkout_root/name
+         assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+         assert (root/".git").is_dir() and not (root/".git").is_symlink()
+-        assert not os.path.lexists(root/".git/objects/info/alternates")
+         git=["/usr/bin/env","GIT_ALLOW_PROTOCOL=","GIT_NO_LAZY_FETCH=1","/usr/bin/git","-c","protocol.allow=never","-c","core.fsmonitor=false","-c","gc.auto=0","-C",str(root)]
++        alternate=root/".git/objects/info/alternates"
++        private_objects=None
++        if os.path.lexists(alternate):
++            # SwiftPM's original local clone borrows this dependency's objects
++            # from its own scratch mirror. No foreign or recursive alternate.
++            repository=WORK/"cache/scratch/repositories"/cache_names[name]
++            cached_repository=WORK/"cache/repositories/repositories"/cache_names[name]
++            objects=repository/"objects"
++            directories={}
++            for path in [WORK,WORK/"cache",WORK/"cache/scratch",checkout_root,root,
++                         root/".git",root/".git/objects",root/".git/objects/info",
++                         WORK/"cache/scratch/repositories",repository,objects,
++                         objects/"info",objects/"pack",WORK/"cache/repositories",
++                         WORK/"cache/repositories/repositories",cached_repository,
++                         cached_repository/"objects",cached_repository/"objects/info",
++                         cached_repository/"objects/pack"]:
++                st=path.lstat()
++                assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path
++                assert st.st_uid==501 and stat.S_IMODE(st.st_mode)&0o500==0o500
++                assert not stat.S_IMODE(st.st_mode)&0o7022
++                directories[str(path)]={"type":"directory","mode":stat.S_IMODE(st.st_mode),
++                    "uid":st.st_uid,"gid":st.st_gid,"canonical":str(path.resolve())}
++                assert stable_identity(path.lstat())==stable_identity(st)
++            assert not os.path.lexists(root/".git/commondir")
++            assert not os.path.lexists(objects/"info/alternates")
++            assert not os.path.lexists(cached_repository/"objects/info/alternates")
++            bindings={}
++            for role,path in [("alternate",alternate),("checkoutConfig",root/".git/config"),
++                              ("bareConfig",repository/"config"),("cacheConfig",cached_repository/"config")]:
++                st=path.lstat(); raw=regular(path,64*1024)
++                assert path.resolve()==path and stable_identity(path.lstat())==stable_identity(st)
++                assert stat.S_IMODE(st.st_mode)&0o400 and not stat.S_IMODE(st.st_mode)&0o7022
++                if role=="alternate":
++                    assert raw==(str(objects)+"\n").encode("utf-8"), "Only the exact own single objects target"
++                bindings[role]={"path":str(path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
++                    "mode":stat.S_IMODE(st.st_mode),"uid":st.st_uid,"gid":st.st_gid,
++                    "mtime_ns":st.st_mtime_ns}
++            checkout_origin=run(git+["config","--local","--get-all","remote.origin.url"])
++            assert checkout_origin==str(repository)
++            assert run(git+["rev-parse","--is-bare-repository"])=="false"
++            repositories={}
++            for role,path in [("scratch",repository),("cache",cached_repository)]:
++                bare_git=git[:-1]+[str(path)]
++                assert run(bare_git+["rev-parse","--is-bare-repository"])=="true"
++                origin=run(bare_git+["config","--local","--get-all","remote.origin.url"])
++                assert origin==pins[name]["location"]
++                pinned_tree=run(bare_git+["rev-parse",original["head"]+"^{tree}"])
++                assert pinned_tree==original["tree"]
++                repositories[role]={"path":str(path),"origin":origin,"bare":True,
++                                    "pinnedRevision":original["head"],"pinnedTree":pinned_tree}
++            private_objects={"alternateLiteral":str(objects)+"\n","canonicalObjects":str(objects.resolve()),
++                "checkoutOrigin":checkout_origin,"directories":directories,"bindings":bindings,
++                "repositories":repositories,"nestedAlternatesAbsent":True,
++                "workspaceOwnerBound":True,"gitReadNetworkDenied":True}
+         head=run(git+["rev-parse","HEAD"]); tree_id=run(git+["rev-parse","HEAD^{tree}"])
+         status=run(git+["status","--porcelain=v1","--untracked-files=all"])
+         assert head==original["head"] and tree_id==original["tree"] and status==""
+@@ -624,7 +689,8 @@
+             assert historical_sha==original["files"][relative]
+             rows[relative]={**binding,**current,"historicalResolvedContentSHA256":historical_sha}
+         result[name]={"head":head,"tree":tree_id,"status":status,"files":rows,
+-                      "fileCount":len(rows),"gitReadNetworkDenied":True}
++                      "fileCount":len(rows),"gitReadNetworkDenied":True,
++                      "privateObjectsProvenance":private_objects}
+     assert sum(x["fileCount"] for x in result.values())==1067
+     put(phase/(label+"-dependencies.json"),result)
+     return result
+@@ -755,6 +821,116 @@
+     return result
+ 
+ 
++
++def protected_resolve_failure_snapshot():
++    """Preserve the accepted O6 failed workspace/cache and complete custody."""
++    disposition=json.loads(exact_input("prior-resolved-failure/root-disposition.json",
++        "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"))
++    assert disposition["status"]=="FAILED_BEFORE_TESTS_COMPLETE_CUSTODY_CLOSED_MANUAL_NATIVE_ALLOCATION_RELEASED"
++    assert disposition["attempt"]=="baseline-r3-20261207-0810"
++    assert disposition["source"]=="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
++    assert disposition["actual"]["resolveExit"]==0 and disposition["actual"]["testsRun"]==0
++    assert disposition["actual"]["methodsNotRun"]==13 and disposition["actual"]["cacheReuseSafe"] is False
++    assert disposition["scope"]["failedWorkspaceImmutable"] is True
++    assert disposition["scope"]["nextNativeInvocationAuthorized"] is False
++    old_work=P("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
++    old_control=P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3")
++    old_phase=old_control/"evidence/baseline-r3-20261207-0810"
++    assert old_work!=WORK and old_control!=control and old_phase!=phase
++    manifest_raw=regular(old_phase/"complete-manifest.json")
++    assert hashlib.sha256(manifest_raw).hexdigest()=="4ca788cc39197b6a0b6bb75f84015b76a0800dc3f23529731ae8ea054f58194e"
++    manifest=json.loads(manifest_raw)
++    assert manifest["schema"]=="pinkha.task-stream-complete-native-custody/1"
++    assert manifest["attempt"]==disposition["attempt"] and manifest["source"]==disposition["source"]
++    assert manifest["controllerSHA256"]=="17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
++    assert manifest["specSHA256"]=="b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
++    assert manifest["members"]==1572 and sum(len(x) for x in manifest["trees"].values())==1572
++    assert manifest["actualCases"] is None and manifest["nativeExit"] is None
++    payloads={"original-package":old_work/"source/Modules/AsyncTools",
++              "original-scratch":old_work/"cache/scratch",
++              "original-repository-cache":old_work/"cache/repositories",
++              "original-config":old_work/"cache/configuration",
++              "original-security":old_work/"cache/security",
++              "original-clang-modules":old_work/"cache/clang-modules",
++              "original-swift-modules":old_work/"cache/swift-modules",
++              "original-temp":old_work/"cache/tmp",
++              "frozen-controls":old_control/"inputs","raw-evidence":old_phase}
++    assert set(payloads)==set(manifest["trees"])
++    observed={}
++    exclusions={"receipt.json","complete-manifest.json","complete-phase.tar.gz","seal-readback.json"}
++    expected_work={".",".task-stream-owner.json"}
++    archived_work_members=set()
++    for prefix,root in payloads.items():
++        actual=tree(root)
++        if prefix=="raw-evidence":
++            assert exclusions<=set(actual)
++            actual={name:row for name,row in actual.items() if name not in exclusions}
++        expected=manifest["trees"][prefix]
++        assert set(actual)==set(expected), "Accepted O6 member set changed: "+prefix
++        for name,row in expected.items():
++            if prefix=="raw-evidence" and name==".":
++                # The completed sealer changed only its root mtime after taking
++                # this original manifest. The observed value joins pre/post equality.
++                assert {k:v for k,v in actual[name].items() if k!="mtime_ns"}=={
++                       k:v for k,v in row.items() if k!="mtime_ns"}
++            else:
++                assert actual[name]==row, "Accepted O6 member changed: "+prefix+"/"+name
++        observed[prefix]=actual
++        if root.is_relative_to(old_work):
++            for name in actual:
++                relative=(root if name=="." else root/name).relative_to(old_work)
++                expected_work.add(relative.as_posix());archived_work_members.add(relative.as_posix())
++                while relative!=P("."):
++                    relative=relative.parent;expected_work.add(relative.as_posix())
++    whole_work=tree(old_work)
++    assert set(whole_work)==expected_work, "No extra/missing node in the accepted failed WORK3"
++    for name,row in whole_work.items():
++        if name!=".task-stream-owner.json" and name not in archived_work_members:
++            assert row["type"]=="directory", "Only original parent directories between archived roots"
++    owner_raw=regular(old_work/".task-stream-owner.json")
++    assert hashlib.sha256(owner_raw).hexdigest()=="11417a18a9c1686b71cc09ff10491040a1107ae1b1aafa9a7fc2c916afd1feaf"
++    owner=json.loads(owner_raw)
++    assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
++    assert owner["attempt"]==disposition["attempt"] and owner["source"]==disposition["source"]
++    assert owner["phaseFinished"] is True and owner["cacheReuseSafe"] is False
++    bindings={
++        old_phase/"receipt.json":(1191288,"b751e092e448996fe8a0e9c276a54f80c502c726c9d17e899c18c26b9b0bafa5"),
++        old_phase/"seal-readback.json":(618,"cecd90c34a35a268a4a7adb9530c0385da08cc87b97e30cadef72f91ead30fce"),
++        old_control/"baseline-r3-20261207-0810-supervisor.json":(3693,"a9efea09bc62006732d32b9b36b24606e0f99bdc7853206318d67a41f231f14d"),
++        old_control/"run_original_task_stream_baseline.py":(64890,"17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"),
++        old_control/"native-spec.json":(12190,"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"),
++        old_control/"remote_supervisor.py":(19258,"e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"),
++        old_control/"root-allocation.json":(983,"41a2993d80553e422c506834aeaeb2a0970b4ee3734bfee9498391559afa0fa2"),
++        LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810.json":(6925,"7390a50fce285a583d27cbff75e7e2370ca9c87eccba1578f767ccc5239ccf9d"),
++        LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810-supervisor.json":(1306,"cc2aad0ad491367466daf0ac54905e106d4d6580d2a9f3682227a3ab9d347f60"),
++        LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json":(1294,"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002")}
++    checked={}
++    for path,(size,digest) in bindings.items():
++        before=path.lstat();raw=regular(path)
++        assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
++        assert path.resolve()==path and stable_identity(path.lstat())==stable_identity(before)
++        checked[str(path)]={"bytes":size,"sha256":digest,"mode":stat.S_IMODE(before.st_mode),
++                            "uid":before.st_uid,"gid":before.st_gid,"mtime_ns":before.st_mtime_ns}
++    receipt=json.loads(regular(old_phase/"receipt.json"))
++    assert receipt["resolveExit"]==0 and receipt["tests_run"]==0 and receipt["nativeDispatched"] is False
++    assert receipt["custodyComplete"] is True and receipt["cacheReuseSafe"] is False
++    for path in [LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810.json",
++                 LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0810-supervisor.json"]:
++        assert json.loads(regular(path))["state"]=="finished"
++    archive=old_phase/"complete-phase.tar.gz";before=archive.lstat()
++    assert stat.S_ISREG(before.st_mode) and before.st_uid==501 and not archive.is_symlink()
++    assert archive.resolve()==archive and before.st_size==57218805
++    assert sha(archive)=="d272e3579af6956d736ca4594f043dfa77a7e9a6701c19cac43324f1535e0cc7"
++    assert stable_identity(archive.lstat())==stable_identity(before)
++    return {"rootDispositionSHA256":"21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4",
++            "manifestSHA256":hashlib.sha256(manifest_raw).hexdigest(),"archiveMembers":1572,
++            "archiveSHA256":"d272e3579af6956d736ca4594f043dfa77a7e9a6701c19cac43324f1535e0cc7",
++            "archiveMode":stat.S_IMODE(before.st_mode),"archiveUID":before.st_uid,"archiveGID":before.st_gid,
++            "archiveMtimeNS":before.st_mtime_ns,"wholeFailedWorkspaceNodes":len(whole_work),
++            "wholeFailedWorkspaceSHA256":hashlib.sha256(json.dumps(whole_work,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
++            "archivedTreesCurrentSHA256":hashlib.sha256(json.dumps(observed,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
++            "additionalExactBindings":checked,"ownerSHA256":hashlib.sha256(owner_raw).hexdigest(),
++            "cacheReuseAuthorized":False,"oldProcessSignals":False,"metadataRestorationClaim":False}
+ 
+ def protected_failure_snapshot():
+     """Read the accepted failed attempt without changing or reusing its paths."""
+@@ -848,13 +1024,14 @@
+                 hashlib.sha256(json.dumps(checked,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
+             "archiveSHA256":archive["sha256"],"originalRawPendingRecordUnmodified":True,
+             "originalPhaseReused":False,"originalProcessSignals":False,
+-            "newNativeXattrOrRestoreQualification":False}
++            "newNativeXattrOrRestoreQualification":False,
++            "resolvedFailure":protected_resolve_failure_snapshot()}
+ 
+ def validate_controls(args):
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3")
++    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r4")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -874,7 +1051,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("baseline-r3-[0-9]{8}-[0-9]{4}",spec["attempt"])
++    assert re.fullmatch("baseline-r4-20261207-1100",spec["attempt"])
+     assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":"baseline","methods":13,"attempt":spec["attempt"],

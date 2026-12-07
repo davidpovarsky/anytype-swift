@@ -1,0 +1,90 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/gcp_launcher.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/gcp_launcher.template.py
+@@ -3,22 +3,22 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers"
+-SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r6-final-r3-bindings"
++TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r7-private-work4"
++SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r8-private-work4"
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-task-stream-controls-255b921a"
+-WORK="/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a"
++WORK="/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a"
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA="17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+-NATIVE_SPEC_SHA="b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
+-SUPERVISOR_SHA="e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+-BOOTSTRAP_SHA="e65657cda5d7d61dabad42940525d4ea526e8bfc4069b7f75620610a198f53c7"
+-CANCEL_SHA="5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c"
+-SNAPSHOT_SHA="e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809"
++CONTROLLER_SHA="fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
++NATIVE_SPEC_SHA="2ae7466442fdf73aaf8e4d06b60f2cb6918f15f1ea6dd3d3ba35571ca0121a01"
++SUPERVISOR_SHA="dad6150fbad53f08974a3e80a9cbc7d5df7243df0a5c92d6b07b975a8582dfde"
++BOOTSTRAP_SHA="01119d360f86d3d7344bb75a43bd8bae67c17cb04613c50e712ddf28211f9627"
++CANCEL_SHA="9412795291a9bb8a6f73ea2e348a4282d750cd0358fc58d4df37ff1f247385a4"
++SNAPSHOT_SHA="5d5c4c35cda8d189270d5916c88e38274874f9caef2ede8147a9c8a10722bdb4"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()
+@@ -257,8 +257,8 @@
+        "cancelReaderSHA256":CANCEL_SHA,"closureReaderSHA256":SNAPSHOT_SHA,
+        "launcherSHA256":args.expected_launcher_sha256}.items():assert spec[key]==value,key
+ assert spec["rootAuthorizationReference"]
+-assert re.fullmatch("baseline-r3-[0-9]{8}-[0-9]{4}",spec["attempt"])
+-control=CONTROL_ROOT+"/native-r3";assert spec["control"]==control
++assert re.fullmatch("baseline-r4-20261207-1100",spec["attempt"])
++control=CONTROL_ROOT+"/native-r4";assert spec["control"]==control
+ assert spec["nativeDiskBytes"]==2*1024**3 and spec["nativeMemoryBytes"]==1536*MIB
+ assert spec["sourceDiskBytes"]==64*MIB and spec["sourceMemoryBytes"]==256*MIB
+ assert spec["outerTotalSeconds"]==1350 and spec["candidateAuthorized"] is False
+@@ -274,27 +274,7 @@
+         "nativeDiskBytes":2*1024**3,"nativeMemoryBytes":1536*MIB,"cohort":"baseline","methods":13}.items():
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+-expected_reviews={
+-    'disk-refusal':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json', 'sha256': '7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153'},
+-    'disk-refusal-observer':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json', 'sha256': '0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a'},
+-    'disk-refusal-root-disposition':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json', 'sha256': 'd950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc'},
+-    'pdf-current-source-release':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json', 'sha256': '08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50'},
+-    "bootstrap-refusal":{"path":str(BASE/"task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json"),
+-                         "sha256":"0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9"},
+-    "bootstrap-refusal-root-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json",
+-                         "sha256":"39af6c4432b87fe1cad6d7787b2cb1e3266ebb024983465425837e65812f0ba2"},
+-    "control-refusal":{"path":str(BASE/"task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json"),
+-                       "sha256":"8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236"},
+-    "control-refusal-root-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json",
+-                       "sha256":"16753195176c7d0407ae700a10a3043747dab96810cf54b0a0f9203849a45a46"},
+-    "controller":{"path":str(SOURCE_ROOT/"root-controller-source-review-r6.json"),
+-                  "sha256":"2ff0db1d1fb5dc7c2b33ac49a64f014c41514f9e9c1d8ae6874f3ad02e0f4d90"},
+-    "package":{"path":str(BASE/"task-stream-research-package-review-r2.json"),
+-               "sha256":"bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1"},
+-    "original-source":{"path":str(BASE/"task-stream-root-source-review-r1.json"),
+-               "sha256":"b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7"},
+-    "original-fixture":{"path":str(BASE/"task-stream-research-fixture-review-r1.json"),
+-               "sha256":"8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498"}}
++expected_reviews={'bootstrap-refusal': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json', 'sha256': '0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9'}, 'bootstrap-refusal-root-disposition': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json', 'sha256': '39af6c4432b87fe1cad6d7787b2cb1e3266ebb024983465425837e65812f0ba2'}, 'control-refusal': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json', 'sha256': '8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236'}, 'control-refusal-root-disposition': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json', 'sha256': '16753195176c7d0407ae700a10a3043747dab96810cf54b0a0f9203849a45a46'}, 'controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/root-controller-source-review-r8.json', 'sha256': 'UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256'}, 'disk-refusal': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json', 'sha256': '7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153'}, 'disk-refusal-observer': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json', 'sha256': '0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a'}, 'disk-refusal-root-disposition': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json', 'sha256': 'd950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc'}, 'original-fixture': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-fixture-review-r1.json', 'sha256': '8da6992d259654237960011fbc263d47392a7718321e3be3770e58c20c99b498'}, 'original-source': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-root-source-review-r1.json', 'sha256': 'b15b92af8197fa210f440e72187c5c6d028c449f5604204ee05b72d38a0f2ee7'}, 'package': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-package-review-r2.json', 'sha256': 'bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1'}, 'pdf-current-source-release': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json', 'sha256': '08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50'}, 'executed-controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/root-controller-source-review-r6.json', 'sha256': '2ff0db1d1fb5dc7c2b33ac49a64f014c41514f9e9c1d8ae6874f3ad02e0f4d90'}, 'owned-alternates-root-function': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r7-owned-swiftpm-alternates-proposal/root-function-source-review-r1.json', 'sha256': '5f370c6e169bae39871a5dd3028d9256fe2b6b9ab73f6db63e86980e130d8cba'}, 'owned-alternates-peer': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/research-task-stream-owned-alternates-child-review-r1.json', 'sha256': 'ae1c9c036d907e9b19e759779bf878d834d2a3f6837288a2c766d455483b543a'}, 'resolved-failure-root-disposition': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json', 'sha256': '21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4'}, 'resolved-failure-root-verification': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-independent-archive-verification-r2.json', 'sha256': '01fa0d0b6ecf656430a4037bed6e3eed3d6d410c6c9cb5519da83a6d3c899659'}, 'resolved-failure-current-provenance': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/current-private-alternates-r1/independent-closure/stdout.json', 'sha256': '3a555d6b6d2b544755bd5da48a9a66fb2c8d2a952ce32ca724d8945633e10411'}, 'resolved-failure-current-transport': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/current-private-alternates-r1/independent-closure/transport.json', 'sha256': '154023c7dd291b1bad97430ab6b84fe9c3f50d158ad5cff3e68bfc48a1be0d87'}, 'resolved-failure-public-readback': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/publication/public-full-readback-r1.json', 'sha256': '648cb07a0bf13d935a1dd3c9183f7ab92d11a023d963d9a913ff033888fc992e'}, 'research-current-source-release': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json', 'sha256': '59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766'}}
+ assert spec["reviewInputs"]==expected_reviews
+ for name,item in expected_reviews.items():assert digest(plain(item["path"],MIB))==item["sha256"],name
+ route_path=TRANSPORT_ROOT/"existing-ubuntu-mac1-route-r3.json"
+@@ -327,13 +307,13 @@
+ for row in native_spec["inputs"]:
+     name=row["path"];assert not Path(name).is_absolute() and ".." not in Path(name).parts
+     fixed_inputs["inputs/"+name]=(SOURCE_ROOT/"inputs"/name,row["sha256"])
+-assert len(fixed_inputs)==34
++assert len(fixed_inputs)==35
+ payload_files={}
+ for name,(path,expected) in fixed_inputs.items():
+     data=plain(path,MIB);assert digest(data)==expected,name
+     payload_files[name]={"bytes":len(data),"sha256":expected,"base64":base64.b64encode(data).decode()}
+ payload_files["root-allocation.json"]={"bytes":len(allocation_raw),"sha256":spec["allocationSHA256"],"base64":base64.b64encode(allocation_raw).decode()}
+-assert len(payload_files)==35 and sum(x["bytes"] for x in payload_files.values())<=MIB
++assert len(payload_files)==36 and sum(x["bytes"] for x in payload_files.values())<=MIB
+ payload={"schema":"pinkha.task-stream-native-control-payload/1","agent_id":AGENT,"conversation_id":CONVERSATION,
+          "run":RUN,"source":SOURCE,"attempt":spec["attempt"],"files":payload_files}
+ payload_raw=(json.dumps(payload,sort_keys=True)+"\n").encode();assert len(payload_raw)<=2*MIB

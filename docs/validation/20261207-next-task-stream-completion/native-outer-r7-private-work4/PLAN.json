@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha.task-stream-work4-source-plan/1",
+  "status": "SOURCE_ONLY_UNALLOCATED",
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "candidateSourceNotAuthorized": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+  "futureExactAttempt": "baseline-r4-20261207-1100",
+  "futureWorkspace": "/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a",
+  "futureControl": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r4",
+  "sourceFootprint": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "proposedNativeFootprint": {
+    "diskBytes": 2147483648,
+    "memoryBytes": 1610612736,
+    "allocated": false
+  },
+  "peersAtSourceFreeze": [
+    {
+      "label": "root",
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "memoryBytes": 268435456,
+      "note": "Current Root source/read forecast. Root reported Study intake CCD294; no original owner release."
+    },
+    {
+      "label": "research",
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 67108864,
+      "memoryBytes": 268435456,
+      "note": "Actual Research native and custody closed; current source64MiB/256MiB, per explicit owner report."
+    },
+    {
+      "label": "pdf",
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 167772160,
+      "memoryBytes": 268435456,
+      "note": "Actual PDF native/custody and Root intake closed; Root disposition08b474 plus current owner report bind source160MiB/256MiB only. Exact retained disposition is mandatory in the separate launch reviewInputs. This is a new proposal; frozen O5 remains unchanged."
+    }
+  ],
+  "futureAdmission": "PDF native is ahead in the queue. This current-source proposal requires actual current peer/resource binding and separate Root grant after the queued boundary; existing frozen guards are not lowered or bypassed.",
+  "oldWORK3Reusable": false,
+  "nativeInvocations": 0,
+  "originalSource15Dependency1067Fixture13Unchanged": true,
+  "original31InputOrderingUnchanged": true,
+  "addedInputOnly": "21159 Root original O6 disposition",
+  "lifecycleDeadlinesUnchanged": {
+    "resolve": 180,
+    "native": 420,
+    "work": 900,
+    "cleanup": 120,
+    "outer": 1350
+  },
+  "allOtherEvidenceImmutable": true,
+  "guards": {
+    "OS4GiBUnchanged": true,
+    "canonical77Unchanged": true,
+    "original67feStillCounted": true,
+    "noHostOrGlobalGitConfigChange": true,
+    "originalSwiftPMHttpsFileScopeUnchanged": true,
+    "newNamespaceOnlyExactAttempt": true
+  },
+  "requiredBeforeAnyInvocation": [
+    "Full new source/controller/outer review",
+    "Publish/read back complete exact controls",
+    "Bind actual Root controller-review SHA",
+    "Separate exact one-use Root allocation and launch spec",
+    "Double-read every actual allocation/control payload file",
+    "Fresh host owner/resource and create-only admission"
+  ],
+  "createdAt": "2026-12-07T11:00:09.184077+00:00"
+}
