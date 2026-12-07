@@ -1,0 +1,12 @@
+--- a/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift
++++ b/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift
+@@ -78,8 +78,8 @@
+ 
+     public func forEach(_ body: (T) throws -> Void) rethrows {
+         lock.lock()
++        defer { lock.unlock() }
+         try storage.forEach(body)
+-        lock.unlock()
+     }
+ 
+     public func removeAll() {

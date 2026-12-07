@@ -1,0 +1,66 @@
+{
+  "schema": "pinkha.root-synchronized-array-source-allocation/1",
+  "status": "AUTHORIZED_SOURCE_IMPLEMENTATION_ONLY",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "worker": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "workerRun": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "preclaim": {
+    "path": "preclaim-r1.json",
+    "bytes": 10978,
+    "sha256": "0420d2cceb80bfbe49a804cbdedcab57696f122ccb9182956424bbeeced4618a"
+  },
+  "original": {
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "bytes": 2066,
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+    "blob": "75843993db5779252edeeaabfc8860a5071c256a"
+  },
+  "paths": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "docs/validation/20261207-next-synchronized-array-throwing-iteration/"
+  ],
+  "purpose": "Fix the original public rethrows forEach lock leak by deferring the existing unlock after the existing lock acquisition; preserve callback-under-lock semantics, original APIs, private storage and original nonrecursive NSLock. Add bounded behavioral regression fixtures for original type.",
+  "ownership": {
+    "asana": "Fresh parent/quality/mapping/acceptance and full open-task snapshot217f4b2c; ordinary APIs used, premium/default-branch search gaps not treated as absence.",
+    "heartbeat": "97ca6aff01f83a389284ea1e0203b956309ffad5e96a48c8f982b954170e3752",
+    "github": "QualifiedCDD and upstream7f4faf exact original0cd8/758439; current full caller76ca7de6 reviewed.",
+    "actualServers": [
+      "0177df3366f7907ecece7e6f58cd43715dbe149354723391384dcb0864d8ee49",
+      "535c95b79e8081924394d4cff56805055cf4a6206187643a7e11e9b1dec3f6c0",
+      "8e23b75a4414ff3db0788cfdddaead495ce160b0a8f579646331488bd918efce"
+    ],
+    "actualAuditClosure": "d0d4ac83d5a7b6378250bee04afe7b8bfb7407bcce6ed78019d31dbe3c721414",
+    "scopeDirtyObserved": 0,
+    "matchingPhysicalCopies": 41,
+    "allUnknownOrOtherOwnerRootsStillHeld": true,
+    "peerNoOverlap": true
+  },
+  "implementationRules": [
+    "Post a new unique child execution task under1220709693515208 and canonical Heartbeat exact-path claim before source writes; link original quality requirement1221095415514909.",
+    "Create a new isolated branch from exactCDD, publish normal GitHub commits without force; never alter shared worktrees or another owner's module/package controls.",
+    "Only forEach unlock placement changes in the product. No replacement class or caller workaround; no new public/test-only production seam; no other original methods modified.",
+    "Fixture failure must be recorded before any same-thread cleanup. Array exclusively owned and reflection exact/unambiguous; no suspension/contender before witness. Ambiguous ownership may never unlock. No detached blocked baseline thread.",
+    "Behavioral fixtures must also exercise original public state/read/mutation semantics. Tests/native compile remain NOT_RUN until separately admitted on authorized Mac against complete original module/dependencies."
+  ],
+  "resources": {
+    "sourceDiskMiB": 64,
+    "sourceMemoryMiB": 256,
+    "withinExistingWorkerSourceForecast": true,
+    "additionalNativeDiskMiB": 0,
+    "additionalNativeMemoryMiB": 0,
+    "nativeInvocationsAuthorized": 0
+  },
+  "limits": {
+    "currentApplicationCrashClaim": false,
+    "currentThrowingApplicationCallerObserved": false,
+    "anyHeartOriginalOwnersReleased": false,
+    "sourceIntegrationAuthorized": false,
+    "rootCDDMutationAuthorized": false,
+    "pdfManualHoldUnaffected": true,
+    "taskStreamNativeStillUnallocated": true
+  },
+  "atUTC": "2026-12-07T11:35:46.147906Z"
+}

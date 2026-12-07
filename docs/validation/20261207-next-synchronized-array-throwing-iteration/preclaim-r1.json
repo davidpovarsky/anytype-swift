@@ -1,0 +1,224 @@
+{
+  "schema": "pinkha-synchronized-array-exact-preclaim/1",
+  "status": "PRECLAIM_SOURCE_ONLY_AWAITING_ROOT_SCOPE_ALLOCATION",
+  "atUTC": "2026-12-07T11:32:31.172074+00:00",
+  "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "upstreamBase": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "owner": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "sourceDiskMiB": 64,
+    "sourceRAMMiB": 256,
+    "nativeAllocated": false
+  },
+  "scope": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "docs/validation/20261207-next-synchronized-array-throwing-iteration/"
+  ],
+  "original": {
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "bytes": 2066,
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+    "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+    "qualifiedURL": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized%20colections/SynchronizedArray.swift",
+    "upstreamURL": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized%20colections/SynchronizedArray.swift",
+    "exactCurrentUpstreamBytes": true
+  },
+  "defect": {
+    "method": "public func forEach(_ body: (T) throws -> Void) rethrows",
+    "cause": "The original synchronous throwing callback exits through try storage.forEach(body), bypassing lock.unlock(). The original private nonrecursive NSLock remains held on that instance.",
+    "proposedOnlyProductChange": "Move existing forEach unlock into defer immediately after the same lock.lock(). Keep original callback under that same lock.",
+    "currentApplicationCrashObserved": false,
+    "currentThrowingApplicationCallerFound": false,
+    "actualQualifiedCaller": "PasteboardBlockService uses tasks.append(task); no forEach call in that full captured caller. Public rethrows contract is the defect boundary.",
+    "otherMethodsAPIStorageTypeLockTypeCallerDIChangesProposed": false
+  },
+  "requirements": {
+    "parentTask": "1220709693515208",
+    "qualityTask": "1221095415514909",
+    "mappingTask": "1221095795621592",
+    "acceptanceTask": "1221095795004895",
+    "source": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/asana-requirements-and-open-tasks-r1.json",
+      "bytes": 346778,
+      "sha256": "217f4b2c8bc414e0eb377fe18dd4ee01a70408d74ca64a28b68b890864123448"
+    },
+    "fullTasksRead": [
+      "1220709693515208",
+      "1220709693925028",
+      "1220709844622733",
+      "1220709844846577",
+      "1220709922704118",
+      "1220916954587639",
+      "1221095415514909",
+      "1221095795004895",
+      "1221095795621592"
+    ],
+    "openProjectRows": 114,
+    "premiumSearchBoundary": "Advanced text search returned payment_required; no absence claim from that API. Ordinary project/task/subtask reads retained.",
+    "githubCodeSearchBoundary": "Default-branch search was incomplete and returned zero; not used as absence proof. Exact qualified Git grep and full caller bodies are captured."
+  },
+  "heartbeat": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/canonical-heartbeat-raw-r1.json",
+    "bytes": 1054951,
+    "sha256": "97ca6aff01f83a389284ea1e0203b956309ffad5e96a48c8f982b954170e3752",
+    "exactScopeOrAnytypeCoreTextMatches": 0,
+    "noReleaseFromAge": true
+  },
+  "serverOwnership": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/ownership/ownership-mac1-r1.json",
+      "bytes": 930982,
+      "sha256": "0177df3366f7907ecece7e6f58cd43715dbe149354723391384dcb0864d8ee49",
+      "host": "mac1",
+      "startedUTC": "2026-12-07T11:24:01.681121+00:00",
+      "endedUTC": "2026-12-07T11:24:37.448520+00:00",
+      "registrations": 349,
+      "visitedRows": 340,
+      "gitChildren": 1131,
+      "allOwnedCommandGroupsClosed": true,
+      "physicalOriginalCopies": 26,
+      "allPhysicalOriginalBytesExact": true,
+      "newTestOrDocsPresent": false,
+      "dirtyExactScopeRows": 0,
+      "errors": 41,
+      "absent": 9,
+      "bare": 47,
+      "outsideOriginalRegisteredCoverage": "UNKNOWN",
+      "ownerReleaseInferred": false
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/ownership/ownership-mac2-r1.json",
+      "bytes": 854236,
+      "sha256": "535c95b79e8081924394d4cff56805055cf4a6206187643a7e11e9b1dec3f6c0",
+      "host": "mac2",
+      "startedUTC": "2026-12-07T11:24:01.670660+00:00",
+      "endedUTC": "2026-12-07T11:24:36.708542+00:00",
+      "registrations": 342,
+      "visitedRows": 342,
+      "gitChildren": 1054,
+      "allOwnedCommandGroupsClosed": true,
+      "physicalOriginalCopies": 9,
+      "allPhysicalOriginalBytesExact": true,
+      "newTestOrDocsPresent": false,
+      "dirtyExactScopeRows": 0,
+      "errors": 15,
+      "absent": 0,
+      "bare": 15,
+      "outsideOriginalRegisteredCoverage": "UNKNOWN",
+      "ownerReleaseInferred": false
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/ownership/ownership-gcp-r1.json",
+      "bytes": 1086070,
+      "sha256": "8e23b75a4414ff3db0788cfdddaead495ce160b0a8f579646331488bd918efce",
+      "host": "gcp",
+      "startedUTC": "2026-12-07T11:23:59.915969+00:00",
+      "endedUTC": "2026-12-07T11:24:59.223500+00:00",
+      "registrations": 913,
+      "visitedRows": 523,
+      "gitChildren": 1063,
+      "allOwnedCommandGroupsClosed": true,
+      "physicalOriginalCopies": 6,
+      "allPhysicalOriginalBytesExact": true,
+      "newTestOrDocsPresent": false,
+      "dirtyExactScopeRows": 0,
+      "errors": 162,
+      "absent": 390,
+      "bare": 41,
+      "outsideOriginalRegisteredCoverage": "UNKNOWN",
+      "ownerReleaseInferred": false
+    }
+  ],
+  "unknownPhysicalOriginalCopies": [
+    {
+      "host": "mac1",
+      "root": "/Users/m1/builds/otzaria-fresh-current-abi-20261128/source",
+      "classification": "UNKNOWN_TREE",
+      "physicalOriginalBytesExact": true,
+      "releaseInferred": false
+    },
+    {
+      "host": "mac1",
+      "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-9bc6420f/source",
+      "classification": "UNKNOWN_REVISION",
+      "physicalOriginalBytesExact": true,
+      "releaseInferred": false
+    },
+    {
+      "host": "gcp",
+      "root": "/mnt/development/projects/worktrees/anytype-wave1-sdk-admission-20261127",
+      "classification": "UNKNOWN_REVISION",
+      "physicalOriginalBytesExact": true,
+      "releaseInferred": false
+    }
+  ],
+  "ownershipBoundary": "Known observed exact scope is unchanged; all missing/bare/unreadable roots and outside prior discovery coverage stay UNKNOWN. Original Any/Anytwo/Heart/SDK and unrelated producer ownership is not released or adopted. Proposed edits would use a new isolated branch/work area only.",
+  "peerNoOverlap": [
+    {
+      "agent": "research_workspace",
+      "scopeOnly": true,
+      "statement": "No held/current/planned Research writes in the original SynchronizedArray, proposed fixture or own docs. No original owner release."
+    },
+    {
+      "agent": "pdf_export",
+      "scopeOnly": true,
+      "statement": "No held/current/planned PDF writes in the three proposed paths. No original owner release."
+    }
+  ],
+  "actualAuditClosure": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r1/ownership/ownership-audit-transport-r1.json",
+    "bytes": 5744,
+    "sha256": "d0d4ac83d5a7b6378250bee04afe7b8bfb7407bcce6ed78019d31dbe3c721414"
+  },
+  "qualifiedCallerRead": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/qualified-original-caller-read.json",
+    "bytes": 7273,
+    "sha256": "76ca7de6faf6730af47a6bb43f20531e70611bcb39b0d04bc94e29c2b41f0666"
+  },
+  "capturedOriginalSources": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardBlockService.swift",
+      "bytes": 3842,
+      "sha256": "400ff2580fdf064906ed6542892b69139239f58772c639aea5f259f39e6e2639",
+      "gitBlob": "07dc6eee4e5873e4b7dcc2dd47e74cd176aefaa4"
+    },
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "bytes": 2066,
+      "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+      "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a"
+    }
+  ],
+  "fixtureDesign": {
+    "state": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_EXECUTED",
+    "originalTypeOnly": true,
+    "witness": "Strict test-only Mirror of the exclusively owned original SynchronizedArray: exactly the known storage and sole lock fields, exact NSLock dynamic type. No production seam.",
+    "cleanup": "Throw, reflection validation, nonblocking try witness, failure assertion and any cleanup stay in one synchronous helper with no suspension or escaped closure and no other contender. If try succeeds, unlock only that acquired lock; if it fails after known original synchronous throw, cleanup may release only the same-thread original held lock. Record release failure before cleanup. Mirror ambiguity fails closed without unproved unlock.",
+    "meaningfulCases": [
+      "empty and ordered nonthrowing traversal",
+      "exact error identity and visited prefix on first/middle/last throw",
+      "repeat throwing operations on the same original instance",
+      "real subsequent original reads and mutations after release witness",
+      "preserved callback-under-lock semantics observed without reentrant API calls",
+      "bounded real second-thread operation only after the same-thread release/cleanup boundary, with all introduced work joined"
+    ],
+    "noDeadlockedWorkerBaselineStrategy": true,
+    "noMirrorOnlyProductAcceptance": true,
+    "nativeAcceptance": "NOT_RUN; actual frozen original-package route and resource grant are separate. Keep whole AnytypeCore original dependency graph, no copied replacement class."
+  },
+  "primaryLockContracts": [
+    {
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "claim": "unlock must be sent on the same thread that acquired the lock"
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Multithreading/ThreadSafety/ThreadSafety.html",
+      "claim": "NSLock try does not block and reports failure when unavailable; original nonrecursive locking remains"
+    }
+  ],
+  "nativeInvocations": 0,
+  "productWrites": 0,
+  "scopeClaimPosted": false
+}

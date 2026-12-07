@@ -1,0 +1,84 @@
+{
+  "schema": "pinkha-synchronized-array-original-source-derivation/1",
+  "status": "SOURCE_PREPARED_NATIVE_NOT_RUN",
+  "atUTC": "2026-12-07T11:45:04.244030+00:00",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "branch": "codex/chatgpt-wave15-next-synchronized-array-20261207",
+  "task": "1221231305918077",
+  "rootAllocationSHA256": "45818d5972edfe16e0fa9d92e214a8a6f43efc8f5d5198bceb9992587ab518f7",
+  "claimHeartbeat": {
+    "project": "Anytype / Pinkha",
+    "project_id": "7853a1da0910baa288f733d9bac9188b",
+    "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+    "state": "working",
+    "stage": "Claim: Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift; Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "evidence": "docs/validation/20261207-next-synchronized-array-throwing-iteration/; task1221231305918077 Root45818d/preclaim0420; CDD758439. Source64MiB/256MiB/native0. O7 815bd/94d328 review-bound, no grant; original Any/Heart/SDK owners held.",
+    "at": 1796643490,
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "agent_kind": "chatgpt",
+    "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+    "first_at": 1796504404
+  },
+  "scope": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "docs/validation/20261207-next-synchronized-array-throwing-iteration/"
+  ],
+  "original": {
+    "bytes": 2066,
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+    "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+    "upstreamRef": "7f4faf14b1d14274564a182c223d408527ce028f"
+  },
+  "candidate": {
+    "bytes": 2076,
+    "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8",
+    "gitBlob": "0e672df577e4924cf520369990210d1351990a20"
+  },
+  "exactOneBlockInverse": {
+    "before": "    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        try storage.forEach(body)\n        lock.unlock()\n    }\n",
+    "after": "    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        defer { lock.unlock() }\n        try storage.forEach(body)\n    }\n",
+    "count": 1,
+    "wholeOriginalRestored": true
+  },
+  "allBytesOutsideForEachExact": true,
+  "publicSignatureAndNonrecursiveLockAndStorageUnchanged": true,
+  "callbackStillUnderOriginalLock": true,
+  "fixture": {
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "bytes": 13464,
+    "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+    "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+    "methods": [
+      "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+      "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+      "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+      "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+      "testThrowAtLastElementStillReleasesLock",
+      "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+      "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+      "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+      "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+      "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+    ],
+    "sameBaselineCandidateBytes": true,
+    "executionStatus": "NOT_RUN"
+  },
+  "wholeOriginalPackage": {
+    "path": "Modules/AnytypeCore/Package.swift",
+    "bytes": 982,
+    "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+    "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+    "changed": false,
+    "route": "Original AnytypeCore target and all original Logger/AppTarget/SwiftProtobuf dependencies must remain in later native route; no extracted replacement class."
+  },
+  "acceptanceLimit": "Public rethrows contract defect only; exact captured application caller uses append. No current application crash, throwing application caller, native PASS, hidden-thread join or full product qualification claimed.",
+  "sourceFootprint": {
+    "diskMiB": 64,
+    "memoryMiB": 256,
+    "additionalNative": 0
+  },
+  "nativeInvocations": 0,
+  "rootIntegrationAuthorized": false
+}
