@@ -1,0 +1,131 @@
+{
+  "schema": "excerpt-find-native-independent-template-inverse/1",
+  "preparedUTC": "2026-12-07T07:46:43.672958+00:00",
+  "parents": {
+    "reader": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-r1-final/native-r1-independent-read.py",
+      "bytes": 7703,
+      "sha256": "a0a892ec17f11f2db123aad8b6d35661b95396d4fd4d659125bdd77a580b3221"
+    },
+    "launcher": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-r1-final/launch-native-r1-independent-read.py",
+      "bytes": 3873,
+      "sha256": "3bac20a620c3c44aeb2d7d472747511c6f720a0e99d0bc3773b95f04ef82cd0c"
+    }
+  },
+  "substitutions": {
+    "reader": [
+      {
+        "old": "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a\")",
+        "new": "EXPECTED_RECEIPT_SHA256=\"UNBOUND_EXCERPT_FIND_NATIVE_RECEIPT_SHA256\"\nassert \"UNBOUND\" not in EXPECTED_RECEIPT_SHA256 and len(EXPECTED_RECEIPT_SHA256)==64,\"Actual native result is not bound; this source template must not run\"\nroot=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a\")",
+        "count": 1
+      },
+      {
+        "old": "source-study-native",
+        "new": "excerpt-find-native",
+        "count": 5
+      },
+      {
+        "old": "mac1-source-study-r1-warm",
+        "new": "mac1-excerpt-find-r1-warm",
+        "count": 1
+      },
+      {
+        "old": "r=load(phase/\"receipt.json\");c=load(phase/\"managed-lease-closure.json\");d=load(root/\"excerpt-find-native/controller-r1-dispatch.json\")",
+        "new": "assert binding(phase/\"receipt.json\")[\"sha256\"]==EXPECTED_RECEIPT_SHA256\nr=load(phase/\"receipt.json\");c=load(phase/\"managed-lease-closure.json\");d=load(root/\"excerpt-find-native/controller-r1-dispatch.json\")",
+        "count": 1
+      },
+      {
+        "old": "native-spec-r2-pointer-types.json",
+        "new": "native-spec-r2-compact-admission.json",
+        "count": 1
+      },
+      {
+        "old": "ead7ede942581ebca473e388a2861c4f7dc748213048f8d525db6c86bb060608",
+        "new": "6b7fcfe9d967654130bddf7722a13914581e81a17519932e41fdf2832faf290b",
+        "count": 1
+      },
+      {
+        "old": "assert len(r[\"appGrammar\"])==3 and all(x[\"exitCode\"]==0 and x[\"closureVerified\"] for x in r[\"appGrammar\"])",
+        "new": "assert len(r[\"appGrammar\"])==2 and all(x[\"exitCode\"]==0 and x[\"closureVerified\"] for x in r[\"appGrammar\"])\nassert [x[\"path\"] for x in r[\"appGrammar\"]]==spec[\"grammar\"][\"paths\"]",
+        "count": 1
+      },
+      {
+        "old": "assert r[\"sourceCount\"]==spec[\"sourceCount\"] and r[\"dependencyCount\"]==417",
+        "new": "assert r[\"sourceCount\"]==spec[\"sourceCount\"]==298 and r[\"dependencyCount\"]==417",
+        "count": 1
+      },
+      {
+        "old": "assert c[\"verified\"] and len(c[\"children\"])==4 and all(x[\"verified\"] for x in c[\"children\"])",
+        "new": "assert c[\"verified\"] and len(c[\"children\"])==3 and all(x[\"verified\"] for x in c[\"children\"])",
+        "count": 1
+      },
+      {
+        "old": "assert len(launches)==4 and len(c[\"children\"])==4",
+        "new": "assert len(launches)==3 and len(c[\"children\"])==3",
+        "count": 1
+      },
+      {
+        "old": "for expected in [preparation[\"originalMetadata\"],preparation[\"acceptedHeadingMetadata\"]]:",
+        "new": "assert len(preparation[\"acceptedStudyMetadata\"])==4 and preparation[\"acceptedStudyMetadata\"]==r[\"priorStudyPointersAfter\"] and r[\"priorStudyPointersUnchanged\"]\nfor expected in [preparation[\"originalMetadata\"],preparation[\"acceptedHeadingMetadata\"],preparation[\"acceptedStudyMetadata\"]]:",
+        "count": 1
+      },
+      {
+        "old": "priorPhases=[]",
+        "new": "sourceContractsBefore=load(phase/\"source-contracts-before.json\")\nsourceContractsAfter=load(phase/\"source-contracts-after.json\")\nassert r[\"originalContractsUnchanged\"] is True and sourceContractsBefore==sourceContractsAfter\nassert len(sourceContractsAfter)==spec[\"originalSupplementalContracts\"][\"count\"]==6\nassert set(sourceContractsAfter)==set(spec[\"originalSupplementalContracts\"][\"bindings\"])\ncontractsVerified=[]\nfor name,row in sourceContractsAfter.items():\n p=pathlib.Path(row[\"path\"]);st=p.lstat()\n assert stat.S_ISREG(st.st_mode) and not p.is_symlink() and stat.S_IMODE(st.st_mode)==row[\"mode\"],name\n raw=p.read_bytes()\n assert len(raw)==row[\"bytes\"]==st.st_size and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],name\n frozen=spec[\"originalSupplementalContracts\"][\"bindings\"][name]\n assert row[\"path\"]==frozen[\"path\"] and row[\"bytes\"]==frozen[\"bytes\"] and row[\"sha256\"]==frozen[\"sha256\"],name\n assert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==frozen[\"gitBlob\"],name\n contractsVerified.append({\"name\":name,**row,\"gitBlob\":frozen[\"gitBlob\"],\"currentRegularTypeBytesAndModeVerified\":True})\npriorPhases=[]",
+        "count": 1
+      },
+      {
+        "old": "\"schema\":\"pinkha-source-study-independent-readback/1\"",
+        "new": "\"schema\":\"pinkha-excerpt-find-independent-readback/1\"",
+        "count": 1
+      },
+      {
+        "old": "\"historicalAllFourChildrenVerified\":c",
+        "new": "\"historicalAllThreeChildrenVerified\":c",
+        "count": 1
+      },
+      {
+        "old": "\"oldPointerGuardCount\":8",
+        "new": "\"oldPointerGuardCount\":12,\"originalContracts\":contractsVerified,\"originalContractCount\":len(contractsVerified)",
+        "count": 1
+      },
+      {
+        "old": "Core10 PASS and App3 syntax parse PASS only; full App typecheck/mounted study/modal/original-reader/window/device remain NOT_RUN",
+        "new": "Core10 PASS and App2 syntax parse PASS only; full App typecheck/mounted excerpt-find/modal/original-reader/window/device and instantaneous external locale delivery remain NOT_RUN",
+        "count": 1
+      },
+      {
+        "old": "run-source-study10-mac1-r2-pointer-types.py",
+        "new": "run-excerpt-find10-mac1-r1.py",
+        "count": 1
+      },
+      {
+        "old": "8cf9eb12ef11348c9ec57a39cb67d3be4803d8c5778e6f6a5ab19d50d8bdd262",
+        "new": "ca7b322f851b7f1f819907d19a7509c0ee1e8265bca9b34c7dea5e304776a5b5",
+        "count": 1
+      }
+    ],
+    "launcher": [
+      {
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-r1-final",
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-independent-r1-final",
+        "count": 1
+      }
+    ]
+  },
+  "verified": {
+    "reader": {
+      "wholeInverse": true,
+      "replacementCount": 18,
+      "allFunctionsByteExact": true,
+      "functionCount": 2
+    },
+    "launcher": {
+      "wholeInverse": true,
+      "replacementCount": 1,
+      "allFunctionsByteExact": true,
+      "functionCount": 3
+    }
+  }
+}

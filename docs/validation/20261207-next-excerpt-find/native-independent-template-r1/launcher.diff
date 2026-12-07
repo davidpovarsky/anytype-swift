@@ -1,0 +1,9 @@
+--- actual-Study-3bac20
++++ unbound-ExcerptFind-launcher
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,signal,sys,subprocess,datetime,traceback
+-base=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-r1-final')
++base=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-independent-r1-final')
+ remote=sys.argv[1].encode(); script=base/'native-r1-independent-read.py';out=base/'native-r1-independent-read.stdout';err=base/'native-r1-independent-read.stderr';receipt=base/'native-r1-independent-read-transport.json'
+ assert not any(p.exists() for p in [script,out,err,receipt])
+ script.write_bytes(remote)
