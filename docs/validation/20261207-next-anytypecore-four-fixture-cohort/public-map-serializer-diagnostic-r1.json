@@ -1,0 +1,38 @@
+{
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ed04cced46ce4afab94d8b1be3052aa9/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.42,
+    "hub_request_id": "hreq_6dbf131dcd4c4bba",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ed04cced46ce4afab94d8b1be3052aa9/script.py\", line 13, in <module>\n    assert json.dumps(undo,indent=2,ensure_ascii=False).encode()+b'\\n'==b\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "cause": "The old template serializes Unicode with ensure_ascii=true. The first doc binding used ensure_ascii=false, retained the same JSON fields but failed byte-exact inverse verification after writing its separate unexecuted file. No product, fixture or public source commit changed.",
+  "currentBoundMap": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-bindings-r2/original-package-inputs.json",
+  "preservedRejectedBoundMap": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/original-package-inputs.json",
+  "readOnlyDiagnosis": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cc737b7642cf40c5aca7a2648b0033f2/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.12,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"templateHead\": \"{\\n  \\\"allOriginal68EqualQualified83e\\\": true,\\n  \\\"baseline\\\": \\\"UNBOUND_FIXTURE_ONLY_COMMIT\\\",\\n  \\\"baselineFiles\\\": {\\n    \\\"Modules/AnytypeCore/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata\\\": {\\n \", \"templateTail\": \"ginal-package-inputs/1\\\",\\n  \\\"status\\\": \\\"SOURCE_ONLY_UNBOUND_PUBLIC_COMMIT_REFS\\\"\\n}\\n\", \"changedFields\": {\"status\": {\"old\": \"SOURCE_ONLY_UNBOUND_PUBLIC_COMMIT_REFS\", \"new\": \"SOURCE_PUBLISHED_NATIVE_NOT_RUN\"}, \"candidate\": {\"old\": \"UNBOUND_EXACT_THREE_PRODUCT_COMMIT\", \"new\": \"0af837576d9632f208adab56ce87892be64113cc\"}, \"baseline\": {\"old\": \"UNBOUND_FIXTURE_ONLY_COMMIT\", \"new\": \"b766e38a3f84b359d59e992eb513fbce54ee0e54\"}}, \"templateCanonical\": {\"(None, False, False)\": false, \"(None, False, True)\": false, \"(None, True, False)\": false, \"(None, True, True)\": false, \"(2, False, False)\": false, \"(2, False, True)\": true, \"(2, True, False)\": false, \"(2, True, True)\": true}, \"bindingFileExists\": false, \"oldBoundBytes\": 265223, \"oldBoundSHA256\": \"94d98a9efa1ba08427f33481a44343f43fd127aec7a72599b122d0c63505892e\"}",
+    "returncode": 0,
+    "sudo": true
+  },
+  "runtimeExecuted": false,
+  "schema": "pinkha-core40-map-serializer-diagnostic/1"
+}
