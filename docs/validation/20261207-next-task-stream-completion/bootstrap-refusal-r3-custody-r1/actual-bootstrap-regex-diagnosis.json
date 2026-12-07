@@ -1,0 +1,33 @@
+{
+  "actualInjectedFailureLine": 111,
+  "actualLine": "    assert re.fullmatch(\"baseline-r2-[0-9]{8}-[0-9]{4}\",obj[\"attempt\"])",
+  "actualPayloadAttempt": "baseline-r3-20261207-0620",
+  "actualUninjectedBootstrapSHA256": "e2d2ab24aa2816b86a3aad5814c1622672033f063e0cd451510555c88895ddfd",
+  "bootstrapOnlyRefusal": true,
+  "files": [
+    {
+      "bytes": 857,
+      "content": "{\"bootstrap\": {\"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"allOwnedChildrenClosed\": true, \"childrenSpawned\": 0, \"compilerCommands\": 0, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"deviceActions\": 0, \"error\": {\"message\": \"\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 111, in <module>\\nAssertionError\\n\", \"type\": \"AssertionError\"}, \"exitCode\": 2, \"files\": {}, \"finished\": \"2026-12-07T06:34:37.344738+00:00\", \"generatorInvocations\": 0, \"handoffStarted\": false, \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"kernelSelfMaxRSSBytes\": 17563648, \"nativeTestsByBootstrap\": 0, \"pgid\": 3865, \"pid\": 3865, \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"schema\": \"pinkha.task-stream-native-bootstrap/1\", \"source\": \"808c5075ab260a57844ba2c5127c7e1299ec9ffe\", \"status\": \"CONTROL_STAGING_FAILED_RETAINED\"}}\n",
+      "name": "one-native-launch.stdout",
+      "sha256": "2f00b07813fc856ddb46a5a8a2a9d7e12f52ab649ce2c7831c7ff149cda84759"
+    },
+    {
+      "bytes": 0,
+      "content": "",
+      "name": "one-native-launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 712,
+      "content": "{\"allOriginalProcessesClosed\": true, \"bootstrapOnlyRefusal\": true, \"files\": {}, \"nativeQualified\": false, \"nativeResult\": {\"error\": {\"message\": \"\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 111, in <module>\\nAssertionError\\n\", \"type\": \"AssertionError\"}, \"nativeDispatched\": false, \"status\": \"CONTROL_STAGING_FAILED_RETAINED\", \"tests_run\": 0}, \"processes\": [{\"groupAbsent\": true, \"historicalClosedIdentityDoesNotReacquireOwnership\": false, \"label\": \"actual-bootstrap\", \"pgid\": 3865, \"pid\": 3865, \"pidAbsent\": true, \"requiredCurrentClosure\": true, \"signalsSent\": false}], \"schema\": \"pinkha.task-stream-native-remote-closure-snapshot/1\", \"signalsSent\": false, \"supervisorExit\": 2}\n",
+      "name": "actual-remote-closure.stdout",
+      "sha256": "4ec74ec487e9c0235528a1e477ea024017b4d781bf6fd36c74d9bd9c9bc6d5a7"
+    },
+    {
+      "bytes": 0,
+      "content": "",
+      "name": "actual-remote-closure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
