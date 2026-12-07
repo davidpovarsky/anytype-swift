@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-heading-cold-publication-read-boundary-diagnostic/1",
+  "at": "2026-12-07T19:28:00Z",
+  "scope": "GCP file-to-publication read only; no Mac or native action",
+  "failure": "Four 112000-byte original raw JSON chunks exceeded the connector response envelope after JSON escaping; all source reads returned0 but connector truncated output and parsing failed. No source/observer rerun occurred.",
+  "sourceRawSHA256": "d48ed749ff4a5d8f98df0be1c8d80b779939fedff878e4735dff04ff6fa88206",
+  "chunks": [
+    {
+      "offset": 0,
+      "returncode": 0,
+      "truncation": {
+        "response_truncated": true,
+        "original_bytes": 137191,
+        "delivered_bytes": 124306,
+        "continuation_available": false,
+        "execution_status": "completed"
+      },
+      "deliveredOutputCharacters": 109510
+    },
+    {
+      "offset": 112000,
+      "returncode": 0,
+      "truncation": {
+        "response_truncated": true,
+        "original_bytes": 137296,
+        "delivered_bytes": 124264,
+        "continuation_available": false,
+        "execution_status": "completed"
+      },
+      "deliveredOutputCharacters": 109469
+    },
+    {
+      "offset": 224000,
+      "returncode": 0,
+      "truncation": {
+        "response_truncated": true,
+        "original_bytes": 136977,
+        "delivered_bytes": 124218,
+        "continuation_available": false,
+        "execution_status": "completed"
+      },
+      "deliveredOutputCharacters": 109615
+    },
+    {
+      "offset": 336000,
+      "returncode": 0,
+      "truncation": {
+        "response_truncated": true,
+        "original_bytes": 136084,
+        "delivered_bytes": 124215,
+        "continuation_available": false,
+        "execution_status": "completed"
+      },
+      "deliveredOutputCharacters": 110042
+    }
+  ],
+  "nextReadChunkBytes": 60000
+}
