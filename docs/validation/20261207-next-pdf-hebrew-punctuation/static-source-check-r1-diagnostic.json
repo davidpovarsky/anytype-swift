@@ -1,0 +1,7 @@
+{
+  "explanation": "The first lexical name check incorrectly combined two legitimate nested functions named children in different enclosing methods. The source was not changed; the successor restricts duplicate checks to class/file scope.",
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9d85f000199f48e7b8b254204fc91f6a/script.py\", line 5, in <module>\n    assert len(names)==len(set(names)),names\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['sourceText', 'testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells', 'runOriginalCases', 'failureRecord', 'sourceRecord', 'inputWitness', 'image', 'snapshot', 'verify', 'canonicalTable', 'children', 'taggedSnapshot', 'children', 'walk', 'raster', 'nativeRasterRowDirection', 'marker', 'finite', 'originalTargetLines', 'save', 'saveJSON', 'hpSHA', 'hpHex', 'hpRect', 'hpJSON', 'hpOriginalFont', 'hpOriginalParagraph', 'hpParagraphStyle']",
+  "returncode": 1,
+  "schema": "pinkha-punctuation-source-checker-diagnostic/1",
+  "state": "CHECKER_SCOPE_ERROR_NO_COMPILER"
+}

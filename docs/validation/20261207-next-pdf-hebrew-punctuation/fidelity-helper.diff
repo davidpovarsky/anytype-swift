@@ -1,0 +1,184 @@
+--- qualified-original-body-verify
++++ new-punctuation-verify
+@@ -1,9 +1,9 @@
+-    private func verify(_ data: Data, repetitions: Int, table: Bool, artifact: String) throws {
++    private func verify(_ data: Data, punctuation: PunctuationCase, repetitions: Int, table: Bool, artifact: String) throws {
+         try save(data, name: artifact + ".pdf")
+         try PinkhaPDFExport.validateGeneratedStructure(data)
+         let pdf = try XCTUnwrap(PDFDocument(data: data))
+         XCTAssertGreaterThan(pdf.pageCount, 0)
+-        XCTAssertLessThan(pdf.pageCount, 24)
++        XCTAssertLessThan(pdf.pageCount, 32)
+         if repetitions == 200 { XCTAssertGreaterThan(pdf.pageCount, 1) }
+         let tags = try taggedSnapshot(data)
+         let roles = try XCTUnwrap(tags["roles"] as? [String])
+@@ -17,14 +17,14 @@
+         XCTAssertEqual(parentIndices[documentIndex], -1)
+         let beforeFigure = nodeTexts[..<figureIndex].compactMap { $0 as? String }.joined()
+         let afterFigure = nodeTexts[(figureIndex + 1)...].compactMap { $0 as? String }.joined()
+-        let bodyBeforeImage = sourceText(repetitions: repetitions) + "\n" +
++        let bodyBeforeImage = sourceText(punctuation, repetitions: repetitions) + "\n" +
+             (table ? "\n" + tableTail + "\n" : "")
+         let bodyAfterImage = referenced + "\n" + tail + "\n1. " + note + "\n"
+         XCTAssertEqual(Data(beforeFigure.utf8), Data(bodyBeforeImage.utf8),
+                        "The original Figure follows the complete body/table")
+         XCTAssertEqual(Data(afterFigure.utf8), Data(bodyAfterImage.utf8),
+                        "The original Figure precedes the original reference and following content")
+-        let expected = sourceText(repetitions: repetitions) + "\n" +
++        let expected = sourceText(punctuation, repetitions: repetitions) + "\n" +
+             (table ? "\n" + tableTail + "\n" : "") +
+             referenced + "\n" + tail + "\n1. " + note + "\n"
+         XCTAssertEqual(Data(actual.utf8), Data(expected.utf8),
+@@ -33,16 +33,16 @@
+         XCTAssertEqual(try XCTUnwrap(tags["figureAlternatives"] as? [String]).map { Data($0.utf8) },
+                        [Data(imageName.utf8)])
+         if table {
+-            XCTAssertTrue(canonicalTable(tags, repetitions: repetitions))
++            XCTAssertTrue(canonicalTable(tags, punctuation: punctuation, repetitions: repetitions))
+             var changed = tags
+             var texts = try XCTUnwrap(tags["nodeActualText"] as? [Any])
+             let sourceIndex = try XCTUnwrap(texts.indices.first { index in
+                 guard let text = texts[index] as? String else { return false }
+-                return Data(text.utf8).starts(with: Data("תחילתהערהמקוננת".utf8))
++                return Data(text.utf8).starts(with: Data("תחילתפיסוקמקורי".utf8))
+             })
+             texts[sourceIndex] = "מקורשונה"
+             changed["nodeActualText"] = texts
+-            XCTAssertFalse(canonicalTable(changed, repetitions: repetitions),
++            XCTAssertFalse(canonicalTable(changed, punctuation: punctuation, repetitions: repetitions),
+                            "Per-cell exact source is required, not only role totals")
+         } else {
+             XCTAssertFalse(roles.contains("Table"))
+@@ -59,13 +59,13 @@
+             XCTAssertTrue(page.bounds(for: .mediaBox).insetBy(dx: -0.01, dy: -0.01).contains(box))
+             XCTAssertGreaterThanOrEqual(box.minX, 54 - 0.75)
+             XCTAssertLessThanOrEqual(box.maxX, 54 + (table ? 487.28 / 2 : 487.28) + 0.75)
+-            wordObservations.append(["page": pdf.index(for: page), "bounds": lbRect(box),
+-                "selectedUTF8": word.string.map { lbHex(Data($0.utf8)) } as Any? ?? NSNull(),
++            wordObservations.append(["page": pdf.index(for: page), "bounds": hpRect(box),
++                "selectedUTF8": word.string.map { hpHex(Data($0.utf8)) } as Any? ?? NSNull(),
+                 "exactSourceUTF8": word.string.map { Data($0.utf8) == Data(pointed.utf8) } as Any? ?? NSNull()])
+         }
+         // This route's source/geometry acceptance does not relabel the separate,
+         // immutable strict PDFKit copy method, which still has804 actual failures.
+-        for token in ["תחילתהערהמקוננת", "סיוםהערהמקוננת", "מראהמקוםמקורי", tail, "נוסחהערהמקורית"] {
++        for token in ["תחילתפיסוקמקורי", "סיוםפיסוקמקורי", "מראהמקוםמקורי", tail, "נוסחהערהמקורית"] {
+             XCTAssertEqual(pdf.findString(token, withOptions: []).count, 1, token)
+         }
+ 
+@@ -88,12 +88,12 @@
+                 imageLocations.append((index, try XCTUnwrap(rendered.redBox)))
+             }
+             pages.append(["index": index, "pixelsSHA256": rendered.sha,
+-                          "redPixels": rendered.red, "imagePixelBounds": rendered.redBox.map { lbRect($0) } as Any? ?? NSNull(),
+-                          "textUTF8": page.string.map { lbHex(Data($0.utf8)) } as Any? ?? NSNull(),
+-                          "bounds": lbRect(page.bounds(for: .mediaBox))])
++                          "redPixels": rendered.red, "imagePixelBounds": rendered.redBox.map { hpRect($0) } as Any? ?? NSNull(),
++                          "textUTF8": page.string.map { hpHex(Data($0.utf8)) } as Any? ?? NSNull(),
++                          "bounds": hpRect(page.bounds(for: .mediaBox))])
+             for annotation in page.annotations {
+                 XCTAssertTrue(page.bounds(for: .mediaBox).insetBy(dx: -0.01, dy: -0.01).contains(annotation.bounds))
+-                var record: [String: Any] = ["page": index, "bounds": lbRect(annotation.bounds)]
++                var record: [String: Any] = ["page": index, "bounds": hpRect(annotation.bounds)]
+                 if let destination = annotation.destination {
+                     links.append((page, annotation, destination))
+                     record["destinationPage"] = destination.page.map { pdf.index(for: $0) } ?? -1
+@@ -101,7 +101,7 @@
+                     XCTAssertEqual((page.selection(for: annotation.bounds)?.string ?? "").filter(\.isNumber), "1")
+                 }
+                 if let url = annotation.url {
+-                    externalURLs.append(url.absoluteString); record["urlUTF8"] = lbHex(Data(url.absoluteString.utf8))
++                    externalURLs.append(url.absoluteString); record["urlUTF8"] = hpHex(Data(url.absoluteString.utf8))
+                 }
+                 annotations.append(record)
+             }
+@@ -118,7 +118,7 @@
+         XCTAssertLessThanOrEqual(imageLocation.box.height, 18)
+         let imagePage = try XCTUnwrap(pdf.page(at: imageLocation.page))
+         XCTAssertTrue(imagePage.bounds(for: .mediaBox).contains(imageLocation.box))
+-        let precedingMatches = pdf.findString(table ? tableTail : "סיוםהערהמקוננת", withOptions: [])
++        let precedingMatches = pdf.findString(table ? tableTail : "סיוםפיסוקמקורי", withOptions: [])
+         XCTAssertEqual(precedingMatches.count, 1)
+         let preceding = try XCTUnwrap(precedingMatches.first)
+         let following = try XCTUnwrap(pdf.findString("מראהמקוםמקורי", withOptions: []).first)
+@@ -142,28 +142,71 @@
+                                      imageLocation.box.minY + 1)
+         }
+         let imagePlacement: [String: Any] = [
+-            "page": imageLocation.page, "pixelBounds": lbRect(imageLocation.box),
+-            "previousMarkerPage": precedingPageIndex, "previousMarkerBounds": lbRect(preceding.bounds(for: precedingPage)),
+-            "followingReferencePage": followingPageIndex, "followingReferenceBounds": lbRect(following.bounds(for: followingPage)),
++            "page": imageLocation.page, "pixelBounds": hpRect(imageLocation.box),
++            "previousMarkerPage": precedingPageIndex, "previousMarkerBounds": hpRect(preceding.bounds(for: precedingPage)),
++            "followingReferencePage": followingPageIndex, "followingReferenceBounds": hpRect(following.bounds(for: followingPage)),
+             "nativeRasterRowsIncreaseWithUserY": rowsIncreaseWithUserY
+         ]
+ 
+         XCTAssertEqual(externalURLs.map { Data($0.utf8) }, [Data(external.absoluteString.utf8)])
+         XCTAssertEqual(links.count, 2)
++        let endpointMarkers = [try marker("מראהמקוםמקורי", document: pdf),
++                               try marker("נוסחהערהמקורית", document: pdf)]
++        var endpointIndices: [Int] = []
+         for (page, annotation, destination) in links {
+-            let targets = links.filter {
+-                $0.0 === destination.page && $0.1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
++            XCTAssertTrue(destination.point.x.isFinite && destination.point.y.isFinite)
++            let identities = endpointMarkers.indices.filter {
++                endpointMarkers[$0].page === page &&
++                    endpointMarkers[$0].lineBounds.intersects(annotation.bounds)
++            }
++            XCTAssertEqual(identities.count, 1)
++            let identity = try XCTUnwrap(identities.first)
++            endpointIndices.append(identity)
++            let digits = try XCTUnwrap(page.selection(for: annotation.bounds)?.string).filter(\.isNumber)
++            XCTAssertEqual(Data(digits.utf8), Data("1".utf8))
++        }
++        XCTAssertEqual(endpointIndices.sorted(), [0, 1])
++        var reciprocalEdges: [[Int]] = []
++        for (index, link) in links.enumerated() {
++            let (page, annotation, destination) = link
++            let targets = links.indices.filter {
++                $0 != index && links[$0].1 !== annotation &&
++                    links[$0].0 === destination.page &&
++                    links[$0].1.bounds.insetBy(dx: -0.5, dy: -0.5).contains(destination.point)
+             }
+             XCTAssertEqual(targets.count, 1)
+-            let target = try XCTUnwrap(targets.first)
++            let targetIndex = try XCTUnwrap(targets.first)
++            let target = links[targetIndex]
+             XCTAssertTrue(target.2.page === page)
+             XCTAssertTrue(annotation.bounds.insetBy(dx: -0.5, dy: -0.5).contains(target.2.point))
++            XCTAssertNotEqual(endpointIndices[index], endpointIndices[targetIndex])
++            reciprocalEdges.append([endpointIndices[index], endpointIndices[targetIndex]])
++        }
++        XCTAssertEqual(reciprocalEdges.sorted { $0[0] < $1[0] }, [[0, 1], [1, 0]])
++
++        let first = try marker(firstWord, document: pdf)
++        let last = try marker(lastWord, document: pdf)
++        let followingTail = try marker(tail, document: pdf)
++        let targetLines = try originalTargetLines(first: first, last: last, document: pdf)
++        let noteLine = endpointMarkers[1]
++        for line in targetLines where line.page == noteLine.pageIndex {
++            XCTAssertFalse(line.bounds.intersects(noteLine.lineBounds),
++                           "The complete original target and note must not overlap")
++        }
++        for body in [endpointMarkers[0], followingTail] where body.pageIndex == noteLine.pageIndex {
++            XCTAssertFalse(body.lineBounds.intersects(noteLine.lineBounds),
++                           "The true reference and following body stay separate from the note")
+         }
+         let signature: [String: Any] = ["tags": tags, "pages": pages, "annotations": annotations,
+             "imagePlacement": imagePlacement,
+-            "pointedWords": wordObservations, "expectedSourceUTF8": lbHex(Data(expected.utf8)),
++            "pointedWords": wordObservations, "expectedSourceUTF8": hpHex(Data(expected.utf8)),
++            "punctuationCase": punctuation.id, "punctuationScalar": String(format: "U+%04X", punctuation.scalar),
++            "targetNativeLines": targetLines.map { ["page": $0.page, "bounds": hpRect($0.bounds),
++                "nativeTextUTF8": hpHex(Data($0.text.utf8))] as [String: Any] },
++            "reciprocalEdges": reciprocalEdges,
++            "fullGlyphAndRGBAOracle": "NOT_CAPTURED; requires a separately reviewed original reference",
+             "copyGate": "Separate original strict804 failure remains open; this route does not normalize"]
+-        let signatureData = try lbJSON(signature)
++        let signatureData = try hpJSON(signature)
+         try save(signatureData, name: artifact + "-fidelity.json")
+-        print("PDF_LONG_BODY route=\(table ? "table" : "body") repetitions=\(repetitions) pages=\(pdf.pageCount) words=\(words.count) imageRedPixels=\(redTotal) reciprocalLinks=\(links.count) signature=\(lbSHA(signatureData))")
++        print("PDF_HEBREW_PUNCTUATION_FIDELITY case=\(punctuation.id) route=\(table ? "table" : "body") repetitions=\(repetitions) pages=\(pdf.pageCount) words=\(words.count) imageRedPixels=\(redTotal) reciprocalLinks=\(links.count) signature=\(hpSHA(signatureData))")
+     }
