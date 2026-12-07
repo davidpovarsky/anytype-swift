@@ -1,0 +1,57 @@
+--- accepted-1452
++++ punctuation-baseline-full-seal-r1-ssh
+@@ -1,14 +1,14 @@
+ #!/usr/bin/env python3
+-"""One finite immutable candidate10 custody seal; no native, cache or Git mutation."""
++"""One finite immutable original punctuation baseline failure custody seal; no native, cache or Git mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-candidate-full-seal-r1'
+-REFERENCE=DIRECTORY/'candidate-full-seal-r2.py'
+-PAYLOAD=DIRECTORY/'candidate-full-seal-r2-payload.json'
+-STAGE_SHA='b192fa80375edd56119101588e56cecc3d1dc88a4a5517d23dd86cec5576fb3e'
+-PAYLOAD_SHA='e6a64b780f9f2d8cadbe055e23e3beb97b64823610109ff13a103dafd91396dc'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-full-seal-r2.py'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r1'
++REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r1.py'
++PAYLOAD=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r1-payload.json'
++STAGE_SHA='715ddb4ca5c41eed9cace02c32d4554e4bbcd52515bd51de963be86a92854e65'
++PAYLOAD_SHA='0f32e906779a585dfe1a961cd3fe60eecdb360c18bed5835564fc9a25d8f73aa'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-full-seal-r1.py'
+ OUT=DIRECTORY/'full-seal-r1-transport.stdout'
+ ERR=DIRECTORY/'full-seal-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'full-seal-r1-transport.json'
+@@ -16,8 +16,8 @@
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-numbered-root-candidate-full-seal-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'candidateSource':'dd3724011258f5a8a748fee179ef511d71ecee02','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
++r={'schema':'pinkha-hebrew-punctuation-baseline-full-seal-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'baselineSource':'546644d4984b371a4fe528d1060e59468e67bf81','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -77,8 +77,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==39794 and sha(REFERENCE)==STAGE_SHA
+-assert PAYLOAD.stat().st_size==6631463 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==50593 and sha(REFERENCE)==STAGE_SHA
++assert PAYLOAD.stat().st_size==4863232 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
+@@ -106,8 +106,8 @@
+    if child.pid in ACTIVE:time.sleep(.05)
+   result=json.loads(OUT.read_bytes());r['remoteSourceResult']=result
+   assert result['nativeExecuted'] is False and result['allOwnChildGroupsClosed'] is True and result['active']==0
+-  assert result['status'] in ['CANDIDATE_FULL_PACKET_SEALED','CUSTODY_FAILED_RETAINED']
+-  assert (child.returncode==0)==(result['status']=='CANDIDATE_FULL_PACKET_SEALED')
++  assert result['status'] in ['BASELINE_FULL_PACKET_SEALED','CUSTODY_FAILED_RETAINED']
++  assert (child.returncode==0)==(result['status']=='BASELINE_FULL_PACKET_SEALED')
+   code=child.returncode;r['status']='SOURCE_RESULT_RETAINED'
+ except BaseException as error:r.update(status='SOURCE_TRANSPORT_UNRESOLVED',error=repr(error),traceback=traceback.format_exc())
+ finally:
