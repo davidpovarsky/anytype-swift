@@ -1,0 +1,282 @@
+{
+  "addedFunctions": [
+    "reference_source_snapshot",
+    "reference_inputs",
+    "copy_and_commit_original_references"
+  ],
+  "baseline24SparseRulesUnchanged": true,
+  "changedExistingFunctions": [
+    "source_growth"
+  ],
+  "files": [
+    {
+      "bytes": 36105,
+      "file": "numbered-root-candidate-source-stage-r1.py",
+      "sha256": "bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda"
+    },
+    {
+      "bytes": 15383,
+      "file": "numbered-root-candidate-source-stage-r1-spec.json",
+      "sha256": "74538cb61bc8340089839cee409e50a749f03ad9645dd4d5e258760df7e01186"
+    },
+    {
+      "bytes": 331192,
+      "file": "numbered-root-candidate-source-stage-r1-inputs.json",
+      "sha256": "7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046"
+    },
+    {
+      "bytes": 9124,
+      "file": "numbered-root-candidate-source-stage-r1-ssh.py",
+      "sha256": "6c5bfebcabd4456621a7e3fcaaed9c71ac7fee0de0fabf02d3ddab0e9f7397bd"
+    }
+  ],
+  "fullInverseRestoresOriginal": true,
+  "nativeCacheAccess": false,
+  "nativeInvocations": 0,
+  "newSourceDiskBoundBytes": 536870912,
+  "newSourceMemoryBoundBytes": 536870912,
+  "originalStageSHA256": "4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48",
+  "referenceBytes": 239563156,
+  "referenceCount": 71,
+  "replacementOperations": [
+    {
+      "count": 1,
+      "from": "One isolated ORIGINAL reference source stage; no native, resolver or cache mutation.",
+      "to": "One isolated original-reference-bound CANDIDATE source stage; no native, resolver or cache mutation."
+    },
+    {
+      "count": 2,
+      "from": "pinkha-numbered-root-original-reference-source-stage",
+      "to": "pinkha-numbered-root-candidate-source-stage"
+    },
+    {
+      "count": 1,
+      "from": "REPO=BASE/'original-context-reference'",
+      "to": "REPO=BASE/'candidate-with-original-references'\nORIGINAL_REFERENCE=BASE/'original-context-reference'\nORIGINAL_REFERENCE_HEAD='0434644ea14d526e5e4583237deaa2022a9332f9'\nORIGINAL_PHASE=BASE/'original-context-reference-r1'\nWRITER='Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift'"
+    },
+    {
+      "count": 1,
+      "from": "codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206",
+      "to": "codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207"
+    },
+    {
+      "count": 1,
+      "from": "ac53601c045a6397fe72853d0942fa7a7c8c024d",
+      "to": "e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84"
+    },
+    {
+      "count": 1,
+      "from": "065c3e893bdcf9765ab3890e5bb2236a33393aff",
+      "to": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07"
+    },
+    {
+      "count": 5,
+      "from": "original-context-reference-source-stage-r3",
+      "to": "numbered-root-candidate-source-stage-r1"
+    },
+    {
+      "count": 1,
+      "from": "original-reference-source-r3.json",
+      "to": "candidate-reference-source-r1.json"
+    },
+    {
+      "count": 1,
+      "from": "original-reference-source-mutation.lock",
+      "to": "candidate-reference-source-mutation.lock"
+    },
+    {
+      "count": 5,
+      "from": "160*1024**2",
+      "to": "SOURCE_DISK"
+    },
+    {
+      "count": 1,
+      "from": "START=time.monotonic(); DEADLINE=START+300;",
+      "to": "SOURCE_DISK=512*1024**2\nSTART=time.monotonic(); DEADLINE=START+300;"
+    },
+    {
+      "count": 1,
+      "from": "new isolated source exceeds allocated160MiB",
+      "to": "new isolated source exceeds allocated512MiB"
+    },
+    {
+      "count": 1,
+      "from": "spec['referenceCommit']",
+      "to": "spec['candidateCommit']"
+    },
+    {
+      "count": 1,
+      "from": "pinkha-numbered-root-original-reference-source-inputs/1",
+      "to": "pinkha-numbered-root-candidate-source-inputs/1"
+    },
+    {
+      "count": 1,
+      "from": "assert len(inputs['files'])==8",
+      "to": "assert len(inputs['files'])==12 and len(inputs['referenceInputs'])==71\n assert sum(v['bytes'] for v in inputs['referenceInputs'].values())==239563156"
+    },
+    {
+      "count": 1,
+      "from": "'agent-30674a23edc04dc3b3771c6d255c64dd':(64*1024**2,256*1024**2)",
+      "to": "'agent-30674a23edc04dc3b3771c6d255c64dd':(576*1024**2,1792*1024**2)"
+    },
+    {
+      "count": 1,
+      "from": "assert v.get('workspace') not in (str(BASE),str(BASELINE),str(REPO))",
+      "to": "assert v.get('workspace') not in (str(BASE),str(BASELINE),str(REPO),str(ORIGINAL_REFERENCE))"
+    },
+    {
+      "count": 1,
+      "from": "result={'schema':'pinkha-numbered-root-candidate-source-stage/1'",
+      "to": "def reference_source_snapshot():\n assert git('rev-parse','HEAD',where=ORIGINAL_REFERENCE).decode().strip()==ORIGINAL_REFERENCE_HEAD\n status=git('status','--porcelain=v1','-z','--untracked-files=all',where=ORIGINAL_REFERENCE);assert status==b''\n package=package_map(ORIGINAL_REFERENCE);assert len(package)==292\n original=json.loads((ORIGINAL_PHASE/'inputs-after.json').read_bytes())\n assert {n:{k:v[k] for k in ('bytes','sha256')} for n,v in package.items()}==original\n assert package[WRITER]['sha256']=='fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79'\n assert package[CONTEXT]['sha256']=='3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab'\n index=P(git('rev-parse','--path-format=absolute','--git-path','index',where=ORIGINAL_REFERENCE).decode().strip())\n config=P(git('rev-parse','--path-format=absolute','--git-common-dir',where=ORIGINAL_REFERENCE).decode().strip())/'config'\n return {'source':ORIGINAL_REFERENCE_HEAD,'status':base64.b64encode(status).decode(),'package':package,\n  'refs':git('for-each-ref','--format=%(refname) %(objectname)',where=ORIGINAL_REFERENCE).decode(),'indexSHA256':fs(index),'configSHA256':fs(config)}\n\ndef reference_inputs():\n rows=inputs['referenceInputs'];oldCount=newCount=0\n nativePath=ORIGINAL_PHASE/'result-controller.json'\n assert fs(nativePath)=='cbfc5dc56516ddeab3a8fd8712d556d6c37b310dc129360f027bde69a8c4addc'\n native=json.loads(nativePath.read_bytes());assert native['originalReferenceCaptureOnly'] and native['nativeAcceptance'] and native['passedMethods']==['testCaptureImmutableOriginalNumberedRootOracle']\n newNames=set()\n for name,row in sorted(rows.items()):\n  safe_rel(name);path=P(row['sourcePath']);s=path.lstat()\n  assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and s.st_uid==501 and path.resolve()==path\n  assert s.st_size==row['bytes'] and stat.S_IMODE(s.st_mode)==row['mode']==420\n  if row['alreadyTracked']:\n   assert row['origin']=='PREVIOUS_QUALIFIED_STYLED_FOOTNOTE_ORACLE' and path==ROOT/name\n   assert name.startswith('docs/validation/20261206-next-pdf-long-styled-footnote/')\n   assert git('rev-parse',NEW+':'+name,where=ROOT).decode().strip()==row['gitBlob'];oldCount+=1\n  else:\n   assert row['origin']=='ACTUAL_ORIGINAL_REFERENCE_043_70a618'\n   assert name==DOCS+path.name and path==ORIGINAL_PHASE/'artifacts'/path.name\n   assert native['artifactFiles'][path.name]=={k:row[k] for k in ('bytes','mode','sha256')};newNames.add(path.name);newCount+=1\n  hh=hashlib.sha256();gg=hashlib.sha1(('blob '+str(s.st_size)+'\\0').encode());count=0\n  with path.open('rb') as f:\n   for chunk in iter(lambda:f.read(65536),b''):budget();hh.update(chunk);gg.update(chunk);count+=len(chunk)\n  assert count==row['bytes'] and hh.hexdigest()==row['sha256'] and gg.hexdigest()==row['gitBlob']\n assert oldCount==34 and newCount==37 and newNames==set(native['artifactFiles'])\n assert rows[DOCS+'numbered-root-original-oracle.json']['sha256']=='70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402'\n return rows\n\ndef copy_and_commit_original_references(rows):\n added=[]\n for name,row in sorted(rows.items()):\n  p=REPO/safe_rel(name)\n  if not row['alreadyTracked']:\n   assert not os.path.lexists(p);sourcePath=P(row['sourcePath'])\n   assert fs(sourcePath)==row['sha256']\n   with sourcePath.open('rb') as src,p.open('xb') as dst:\n    for chunk in iter(lambda:src.read(65536),b''):budget();dst.write(chunk)\n   p.chmod(row['mode']);assert fs(sourcePath)==row['sha256'];added.append(name)\n  s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501\n  assert s.st_size==row['bytes'] and stat.S_IMODE(s.st_mode)==row['mode'] and fs(p)==row['sha256']\n  assert stage_git('hash-object','-w','--',str(p)).decode().strip()==row['gitBlob']\n assert len(added)==37\n stage_git('add','--',*added)\n actual=stage_git('diff','--cached','--name-status','-z').decode().split('\\0');assert actual[-1]=='';actual=actual[:-1]\n assert len(actual)==74 and {actual[i+1] for i in range(0,len(actual),2)}==set(added) and all(actual[i]=='A' for i in range(0,len(actual),2))\n stage_git('commit','-m','test(pdf): retain exact original numbered-root reference inputs')\n return added\n\nresult={'schema':'pinkha-numbered-root-candidate-source-stage/1'"
+    },
+    {
+      "count": 1,
+      "from": "rootBefore=snapshot(ROOT,root=True);baselineBefore=snapshot(BASELINE)",
+      "to": "rootBefore=snapshot(ROOT,root=True);baselineBefore=snapshot(BASELINE)\n referenceBefore=reference_source_snapshot();references=reference_inputs()"
+    },
+    {
+      "count": 1,
+      "from": "for original in (BASELINE,ROOT):",
+      "to": "for original in (BASELINE,ROOT,ORIGINAL_REFERENCE):"
+    },
+    {
+      "count": 1,
+      "from": "result.update(status='SOURCE_STAGE_RUNNING',rootBefore=rootBefore,baselineBefore=baselineBefore,baselinePackageBefore=baselinePackageBefore)",
+      "to": "result.update(status='SOURCE_STAGE_RUNNING',rootBefore=rootBefore,baselineBefore=baselineBefore,baselinePackageBefore=baselinePackageBefore,originalReferenceBefore=referenceBefore,referenceInputs=references)"
+    },
+    {
+      "count": 1,
+      "from": " assert CONTEXT in inputs['files']",
+      "to": " assert CONTEXT in inputs['files'] and WRITER in inputs['files']\n # Seed only this new object store from exact previously-qualified reference bytes.\n for name,row in sorted(references.items()):\n  if row['alreadyTracked']:\n   assert stage_git('hash-object','-w','--',row['sourcePath']).decode().strip()==row['gitBlob']"
+    },
+    {
+      "count": 1,
+      "from": "sparse='/Modules/PinkhaKit/\\n/'+DOCS+'context-source-r1/\\n/'+DOCS+'canonical-phase-accounting-r2.py\\n/'+DOCS+'canonical-phase-proof-inputs/\\n'",
+      "to": "sparse='/Modules/PinkhaKit/\\n/'+DOCS+'context-source-r1/\\n/'+DOCS+'candidate-source-r1/\\n/'+DOCS+'candidate-real-oracle-r1/\\n/'+DOCS+'canonical-phase-accounting-r2.py\\n/'+DOCS+'canonical-phase-proof-inputs/\\n'+''.join('/'+name+'\\n' for name in sorted(references))"
+    },
+    {
+      "count": 1,
+      "from": "all(n in (FIXTURE,CONTEXT) or n.startswith(DOCS) for n in changed)",
+      "to": "all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in changed)"
+    },
+    {
+      "count": 1,
+      "from": "if n not in (FIXTURE,CONTEXT):",
+      "to": "if n not in (WRITER,FIXTURE,CONTEXT):"
+    },
+    {
+      "count": 1,
+      "from": " assert fs(REPO/DOCS/'context-source-r1/original-numbered-root-reference-controller-r1.py')=='a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc'",
+      "to": " mergeHead=newHead;mergeParents=parents\n addedReferences=copy_and_commit_original_references(references)\n newHead=stage_git('rev-parse','HEAD').decode().strip();assert newHead!=mergeHead\n parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[mergeHead]\n assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''\n assert package_map(REPO)==package\n finalChanged=stage_git('diff','--name-only',NEW,newHead).decode().splitlines()\n assert finalChanged and all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in finalChanged)\n for n,row in references.items():assert stage_git('rev-parse','HEAD:'+n).decode().strip()==row['gitBlob']"
+    },
+    {
+      "count": 1,
+      "from": "rootAfter=snapshot(ROOT,root=True);baselineAfter=snapshot(BASELINE);baselinePackageAfter=package_map(BASELINE)",
+      "to": "rootAfter=snapshot(ROOT,root=True);baselineAfter=snapshot(BASELINE);baselinePackageAfter=package_map(BASELINE)\n referenceAfter=reference_source_snapshot();assert referenceAfter==referenceBefore and reference_inputs()==references"
+    },
+    {
+      "count": 1,
+      "from": "newSource=newHead,parents=parents,changedFromQualifiedRoot=changed,",
+      "to": "newSource=newHead,parents=parents,mergeHead=mergeHead,mergeParents=mergeParents,changedFromQualifiedRoot=finalChanged,addedOriginalReferences=addedReferences,referenceCount=71,referenceBytes=239563156,originalReferenceAfter=referenceAfter,"
+    }
+  ],
+  "rootQualified": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+  "rootSnapshotRulesUnchanged": true,
+  "schema": "pinkha-numbered-root-candidate-source-stage-derivation/1",
+  "sshFunctionsUnchanged": [
+    "now",
+    "sha",
+    "cancel",
+    "group",
+    "observation",
+    "signal_owned",
+    "retire",
+    "wait_once",
+    "cleanup"
+  ],
+  "sshReplacementOperations": [
+    {
+      "count": 1,
+      "from": "One finite isolated original-reference Git source stage",
+      "to": "One finite isolated candidate Git source stage"
+    },
+    {
+      "count": 1,
+      "from": "pdf-numbered-root-original-reference-source-stage-r3",
+      "to": "pdf-numbered-root-candidate-source-preparation-r1"
+    },
+    {
+      "count": 4,
+      "from": "original-context-reference-source-stage-r3",
+      "to": "numbered-root-candidate-source-stage-r1"
+    },
+    {
+      "count": 4,
+      "from": "source-stage-r3-transport",
+      "to": "candidate-source-stage-r1-transport"
+    },
+    {
+      "count": 1,
+      "from": "pinkha-numbered-root-original-reference-source-ssh/1",
+      "to": "pinkha-numbered-root-candidate-source-ssh/1"
+    },
+    {
+      "count": 1,
+      "from": "ac53601c045a6397fe72853d0942fa7a7c8c024d",
+      "to": "e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84"
+    },
+    {
+      "count": 1,
+      "from": "4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48",
+      "to": "bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda"
+    },
+    {
+      "count": 1,
+      "from": "a8d4eb859afef150de1341262704f347f86c928e68302d2c0742494cf16df6be",
+      "to": "74538cb61bc8340089839cee409e50a749f03ad9645dd4d5e258760df7e01186"
+    },
+    {
+      "count": 1,
+      "from": "15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49",
+      "to": "7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046"
+    },
+    {
+      "count": 1,
+      "from": "REFERENCE.stat().st_size==30124",
+      "to": "REFERENCE.stat().st_size==36105"
+    },
+    {
+      "count": 1,
+      "from": "SPEC.stat().st_size==13664",
+      "to": "SPEC.stat().st_size==15383"
+    },
+    {
+      "count": 1,
+      "from": "PAYLOAD.stat().st_size==148190",
+      "to": "PAYLOAD.stat().st_size==331192"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "unchangedFunctions": [
+    "cancel",
+    "h",
+    "fs",
+    "budget",
+    "safe_rel",
+    "read_json_bytes",
+    "blob",
+    "group",
+    "sample_group",
+    "signal_owned",
+    "retire",
+    "owned",
+    "git",
+    "now",
+    "raw_sha",
+    "write_new",
+    "snapshot",
+    "tree_map",
+    "package_map",
+    "stage_git"
+  ]
+}
