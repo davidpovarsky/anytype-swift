@@ -1,0 +1,131 @@
+{
+  "actualExecution": {
+    "bytes": 2030,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-proposal-r2-current-peers/excerpt-find-root-intake-execution-r1.json",
+    "result": {
+      "atUTC": "2026-12-07T14:55:12.619099+00:00",
+      "carrierBytes": 38867,
+      "carrierSHA256": "37b1016bfe3935901346cf234dff25c7290ef13a8cde83703478e569ff0f85a0",
+      "error": null,
+      "fileBackedStdin": true,
+      "nativeReplay": false,
+      "schema": "pinkha-root-excerpt-find-intake-execution/1",
+      "seconds": 44.31746933993418,
+      "signals": [],
+      "sourceIndependentCustodyProofSHA256": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe",
+      "sourceSHA256": "237be9deba945764670cdc2ea4523d981204b9c4b6c517b62d0a7047db50c43e",
+      "sshExit": 0,
+      "sshGroupAbsent": true,
+      "sshPID": 2031805,
+      "sshPIDAbsent": true,
+      "stderr": "",
+      "stdout": "{\"intakePID\": 58254, \"sourceSHA256\": \"237be9deba945764670cdc2ea4523d981204b9c4b6c517b62d0a7047db50c43e\", \"inputs\": {\"excerpt-find-root-intake-r1.py\": {\"bytes\": 28186, \"sha256\": \"237be9deba945764670cdc2ea4523d981204b9c4b6c517b62d0a7047db50c43e\"}}}\n{\"status\": \"QUALIFIED_SOURCE_NORMAL_PUSHED\", \"receipt\": \"/Users/m1/builds/pinkha-next-255b921a/evidence/intake-excerpt-find-controller-20261207/receipt.json\", \"receiptSHA256\": \"fee11062da53d5aac3a87e44644ec3739078141e1db94d69ee0d1a7acb9d5bd0\", \"publication\": {\"publications\": [{\"at\": \"2026-12-07T14:55:12.409167+00:00\", \"label\": \"excerpt-find\", \"head\": \"83eac610282470663ef9ae493070ee4576f07d49\", \"previousHead\": \"cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011\", \"merge\": \"f030e5a2ca56e90ab3198d0e2b7a781f18a5f2ea\", \"source\": \"307b962d3c1e3dcd0543b8fdbd61b6147735f366\", \"leaf\": \"58cc6aadcce0e2d7e10d0a923844b0520564a006\", \"normalPush\": true, \"proofSHA256\": \"d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe\", \"receiptSHA256\": \"9543f970e67af5059ed8decaf75c58addfec6eca6b6f3702866c5f6335b447a8\", \"preexistingStatusUnchanged\": true, \"nativeReplay\": false}], \"head\": \"83eac610282470663ef9ae493070ee4576f07d49\", \"statusRecords\": 19}, \"children\": 299, \"allClosed\": true, \"error\": null, \"finished\": \"2026-12-07T14:55:12.504402+00:00\"}\n"
+    },
+    "sha256": "47c68224fe941cc9e1c1540a5381f1de43d71b679014a7de0229932a4de3f28f"
+  },
+  "all3Plus4FunctionsByteExact": true,
+  "atUTC": "2026-12-07T15:00:22.147441+00:00",
+  "expectedActual": {
+    "bound": true,
+    "controllerPID": 58254,
+    "intakeReceiptSHA256": "fee11062da53d5aac3a87e44644ec3739078141e1db94d69ee0d1a7acb9d5bd0",
+    "merge": "f030e5a2ca56e90ab3198d0e2b7a781f18a5f2ea",
+    "ownedChildCount": 299,
+    "publicationReceiptSHA256": "9543f970e67af5059ed8decaf75c58addfec6eca6b6f3702866c5f6335b447a8",
+    "qualifiedHead": "83eac610282470663ef9ae493070ee4576f07d49"
+  },
+  "observer": {
+    "bytes": 8671,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-independent-closure-r1/root-intake-independent-read-r1.py",
+    "sha256": "c19b753a74ff0d879d7f986ec953cc9e60e547b6e2beee00ca89e7b7a125426c"
+  },
+  "observerChanges": [
+    {
+      "count": 1,
+      "new": "EXPECTED=json.loads('{\"bound\":true,\"controllerPID\":58254,\"intakeReceiptSHA256\":\"fee11062da53d5aac3a87e44644ec3739078141e1db94d69ee0d1a7acb9d5bd0\",\"merge\":\"f030e5a2ca56e90ab3198d0e2b7a781f18a5f2ea\",\"ownedChildCount\":299,\"publicationReceiptSHA256\":\"9543f970e67af5059ed8decaf75c58addfec6eca6b6f3702866c5f6335b447a8\",\"qualifiedHead\":\"83eac610282470663ef9ae493070ee4576f07d49\"}')\n",
+      "old": "EXPECTED=json.loads('{\"bound\":true,\"controllerPID\":9994,\"intakeReceiptSHA256\":\"c54c314f4905bd94540bde5a8932a70513fb74270bc83d6676042f1ea99f848c\",\"merge\":\"edd76648da27a5414245ee45510a666a796de00e\",\"ownedChildCount\":379,\"publicationReceiptSHA256\":\"b2ccb4f8f3d224a76c1abb94b71353330cc8e24766b6393832e364dc02958d5d\",\"qualifiedHead\":\"cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011\"}')\n"
+    },
+    {
+      "count": 1,
+      "new": "evidence/intake-excerpt-find-controller-20261207/receipt.json",
+      "old": "evidence/intake-pdf-long-numbered-root-footnote-controller-20261207/receipt.json"
+    },
+    {
+      "count": 1,
+      "new": "237be9deba945764670cdc2ea4523d981204b9c4b6c517b62d0a7047db50c43e",
+      "old": "0e489044da97c5c84f3706e9777cf03e35b6be90a2df948c374fc16d598aaf3f"
+    },
+    {
+      "count": 2,
+      "new": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+      "old": "ccd2948038b16edef7224e112a94383348968c9c"
+    },
+    {
+      "count": 1,
+      "new": "307b962d3c1e3dcd0543b8fdbd61b6147735f366",
+      "old": "dd3724011258f5a8a748fee179ef511d71ecee02"
+    },
+    {
+      "count": 1,
+      "new": "58cc6aadcce0e2d7e10d0a923844b0520564a006",
+      "old": "f9b6af47f05618b27f53a2c34629f8e6bf3f1eb9"
+    },
+    {
+      "count": 2,
+      "new": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe",
+      "old": "e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465"
+    },
+    {
+      "count": 1,
+      "new": "pinkha-next-root-excerpt-find-intake-255b921a-r1.json",
+      "old": "pinkha-next-root-pdf-long-numbered-root-footnote-intake-255b921a-r1.json"
+    },
+    {
+      "count": 1,
+      "new": "excerpt-find-native/root-complete-verification-r1.json",
+      "old": "evidence/pdf-numbered-root-intake-bootstrap-r1-20261207/root-complete-delivery-and-product-review-r1.json"
+    },
+    {
+      "count": 1,
+      "new": "pinkha-root-excerpt-find-intake-independent-closure/1",
+      "old": "pinkha-root-pdf-numbered-intake-independent-closure/1"
+    },
+    {
+      "count": 1,
+      "new": "evidence/excerpt-find-root-intake-independent-closure-r1.json",
+      "old": "evidence/pdf-numbered-root-intake-independent-closure-r1.json"
+    }
+  ],
+  "parentObserverSHA256": "d9f006362f8f37ebdfb6eebdb53d69d57ac35c1f3ae86c542c0bb5fcbc8ace71",
+  "parentTransportSHA256": "81e6e9e230aa03df432c096a7443f7a674cbdf9527eb73ed2f4912fd8594cd13",
+  "schema": "pinkha-root-excerpt-actual-intake-observer-source/1",
+  "semanticReview": "Only actual receipt/controller299child identities, exact previousCDD/current83e/source307b/leaf58cc/proofd164 and private output namespace change. Original native-zero/process-free observer, fresh300numeric probes/libproc groups, originalrootlock/pins/proof, frozen full receipt/stat, canonical lease and output bounds unchanged. Original19-status/refs outcomes labeled historical; publicRoot83e independently checked.",
+  "transport": {
+    "bytes": 4888,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-independent-closure-r1/launch-root-intake-independent-read-r1.py",
+    "sha256": "c317c18260efb252a1455f0c900213519b85f79fba4cc83af411458e154ba650"
+  },
+  "transportChanges": [
+    {
+      "count": 1,
+      "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-intake-independent-closure-r1",
+      "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1"
+    },
+    {
+      "count": 1,
+      "new": "c19b753a74ff0d879d7f986ec953cc9e60e547b6e2beee00ca89e7b7a125426c",
+      "old": "d9f006362f8f37ebdfb6eebdb53d69d57ac35c1f3ae86c542c0bb5fcbc8ace71"
+    },
+    {
+      "count": 1,
+      "new": "pinkha-excerpt-find-root-intake-observer-transport/1",
+      "old": "pinkha-pdf-numbered-root-intake-observer-transport/1"
+    },
+    {
+      "count": 1,
+      "new": "307b962d3c1e3dcd0543b8fdbd61b6147735f366",
+      "old": "dd3724011258f5a8a748fee179ef511d71ecee02"
+    }
+  ],
+  "wholeForwardReverseExact": true
+}
