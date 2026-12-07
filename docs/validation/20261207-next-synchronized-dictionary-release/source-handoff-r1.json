@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-synchronized-dictionary-source-handoff/1",
+  "status": "SOURCE_PUBLISHED_NATIVE_NOT_RUN",
+  "task": "1221239471170744",
+  "parentTask": "1220709693515208",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-next-synchronized-dictionary-20261207",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "baseline": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+  "candidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+  "sourceAllocation": {
+    "path": "root-source-allocation-r1.json",
+    "bytes": 5620,
+    "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+  },
+  "original": {
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "bytes": 1470,
+    "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+    "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee"
+  },
+  "candidateProduct": {
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "bytes": 1784,
+    "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+    "gitBlob": "03a06176990133518cac114e9a910b99d22497e8"
+  },
+  "identicalFixture": {
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "bytes": 16619,
+    "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+    "gitBlob": "97d725adb804174d400320e334188681a23e961e"
+  },
+  "methods": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+  ],
+  "fullReadback": {
+    "path": "public-full-readback-r1.json",
+    "bytes": 7361,
+    "sha256": "71d55357bd2a85ff8719481cf15687742c36c418c472e9c71fd3eb721f869036",
+    "sourceBodies": 10,
+    "sourceBytes": 50448
+  },
+  "sourceFreeze": {
+    "path": "source-freeze-r1.json",
+    "bytes": 13283,
+    "sha256": "52aefaea257cf6d13ea2fdf9a305cda1b94a993f0021f38f2e257db6b8091316"
+  },
+  "productionScope": "Only retain outgoing actual stored (key,value) entries or the original whole dictionary through the existing unlock. Preserve original NSLock, API, stored-key identity and all other operations.",
+  "fixtureScope": "Actual deinit callbacks dispatch real reads through the original storage. Separate finite entry/return witnesses, real group+queue barrier drain, keepAlways evidence and unresolved-object retention. Same-key overwrite compares original Dictionary identity. Returned snapshot lifetime and actual 4x64 writers plus64 reader snapshots are covered.",
+  "qualification": {
+    "sourceReview": "PENDING independent complete fixture review",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "nativeAllocated": false,
+    "stageAllocated": false,
+    "applicationFailureClaim": false,
+    "copiedProductClass": false
+  },
+  "resources": {
+    "combinedEngineSourceDiskMiB": 64,
+    "combinedEngineSourceRAMMiB": 256,
+    "engineNativeDiskMiB": 0,
+    "engineNativeRAMMiB": 0,
+    "currentPDFSourceDiskMiB": 160,
+    "currentPDFSourceRAMMiB": 256,
+    "pdfNativeReleasedBy": "d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f"
+  },
+  "nextGate": "Complete original AnytypeCore package/test membership and dependency route preparation follows the full fixture source review. Separate exact source/native allocation remains required.",
+  "createdAt": "2026-12-07T15:00:25.455304+00:00"
+}

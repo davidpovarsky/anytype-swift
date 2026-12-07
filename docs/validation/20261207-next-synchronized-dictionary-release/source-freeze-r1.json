@@ -1,0 +1,212 @@
+{
+  "allocation": {
+    "bytes": 5620,
+    "content": {
+      "allowedChange": {
+        "cost": "Expected O(1) extra entry lookup for setter/removal. No whole-dictionary copy per entry. removeAll retains the original copy-on-write buffer until unlock.",
+        "removeAll": "Retain the original native Dictionary value, perform original removeAll unchanged, unlock, then withExtendedLifetime the retained value.",
+        "semantics": "Keep public API, same NSLock, same mutations, atomic visible change, original stored-key identity on overwrite and snapshot semantics. Preserve explicit dictionary(using:) callback and Hashable hash/equality under the original lock. No remove/reinsert rewrite, recursive lock, producer seam, class copy or alternative backend.",
+        "setterAndRemoveValue": "Retain the exact original stored (key,value) pair while locked via index(forKey:). Perform the original mutation unchanged. After unlock, withExtendedLifetime keeps the actual stored key/value alive through the unlock. Retaining the caller's possibly different equal key or only the value is insufficient."
+      },
+      "authorizedWorker": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+      "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "fixtureRequirements": "Use exclusively owned original instances. Outgoing reference deinit schedules an actual original getter on an owned queue and waits a finite deadline, recording real results. Assertions preserve failure before cleanup; after original mutation returns, join every created reader/mutator. Timeout retains unresolved actual objects. No private lock Mirror/unlock seam, scheduler-yield inference or presumed baseline-red. Identical ten fixtures in fixture-only original baseline and candidate.",
+      "freshPublicRootRef": {
+        "node_id": "REF_kwDOTOG_cdoAPnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1xdWFsaWZpZWQtY29ob3J0LTIwMjYxMjA1",
+        "object": {
+          "sha": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+          "type": "commit",
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"
+        },
+        "ref": "refs/heads/codex/chatgpt-wave15-next-qualified-cohort-20261205",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-qualified-cohort-20261205"
+      },
+      "heartbeatProjection": {
+        "bytes": 31656,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r3/canonical-heartbeat-scope-projection-r1.json",
+        "sha256": "1a59d5430acef7c18ef88166a962014afc7c254c62114c4a1693b6d643929770"
+      },
+      "issuedBy": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "issuedUTC": "2026-12-07T14:44:43.499104+00:00",
+      "macStageInvocations": 0,
+      "nativeInvocations": 0,
+      "newNativeAllocation": false,
+      "next": "Create exact Asana child and update Heartbeat with true IDs, implement only3path scope, obtain independent whole source/fixture review. Original whole-package Catalyst route separately admitted after existing PDF/intake window.",
+      "original": {
+        "bytes": 1470,
+        "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+        "qualifiedAndUpstreamFullBytesEqual": true,
+        "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+      },
+      "ownershipAudit": {
+        "bytes": 5742,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r3/ownership/ownership-audit-transport-r1.json",
+        "sha256": "5ab56eec34a8fddd7f98542490d6e0121ac0075a3317e0b7130bf88d8d3c17b4"
+      },
+      "plannedTests": [
+        "replacement value deinit reentry observes new value",
+        "nil-setter value deinit observes missing key",
+        "removeValue value deinit observes missing key",
+        "removeAll multiple value deinit reentries observe empty dictionary",
+        "nil setter stored reference-key release with distinct equal lookup key",
+        "removeValue stored reference-key release with distinct equal lookup key",
+        "removeAll stored key/value release without deinit-order assertion",
+        "equal-key overwrite preserves native stored-key identity, with original Dictionary control",
+        "snapshot retains removed value until external release",
+        "real bounded parallel distinct-key original operations and full Dispatch drain"
+      ],
+      "preclaim": {
+        "bytes": 22082,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/preclaim-r1.json",
+        "sha256": "b5ad57883ae03a1c3ad9a1c40444bdc5f030518aa3cbd5f39e136bc8a5a7bbb3"
+      },
+      "preserve": "Original HandlerStorage/AsyncToMany/getter/Any/Anytwo/Heart/SDK/consumer producers, manifests, and previous frozen TaskStream/SynchronizedArray/Handler source/evidence remain untouched.",
+      "publication": "New isolated branch from currentCDD, fixture-only original baseline then one candidate product commit, normal pushes only; retain full original source/manifests/dependencies/identities. Source-only result does not complete task.",
+      "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+      "schema": "pinkha-root-source-scope-allocation/1",
+      "scope": [
+        "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "docs/validation/20261207-next-synchronized-dictionary-release/"
+      ],
+      "sourceBudgetMiB": {
+        "disk": 64,
+        "ram": 256,
+        "sharedAcrossAllEngineSourceWork": true
+      },
+      "status": "AUTHORIZED_EXACT_SOURCE_SCOPE_ONLY",
+      "unreadableAndUncertainOwners": "UNKNOWN_HELD; no original owner released",
+      "workerRun": "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+    "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+  },
+  "atUTC": "2026-12-07T14:54:03.244342+00:00",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "branch": "codex/chatgpt-wave15-next-synchronized-dictionary-20261207",
+  "candidate": {
+    "bytes": 1784,
+    "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531"
+  },
+  "claimBeforeSource": {
+    "data": [
+      {
+        "gid": "1221239471170744",
+        "name": "[NEXT][AnytypeCore] שחרור key/value של SynchronizedDictionary אחרי הנעילה המקורית",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221239471170744"
+      }
+    ],
+    "failed": [],
+    "summary": "Created 1 of 1 tasks."
+  },
+  "compileRun": false,
+  "files": [
+    {
+      "bytes": 1470,
+      "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/baseline/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+    },
+    {
+      "bytes": 16619,
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/baseline/Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+    },
+    {
+      "bytes": 1784,
+      "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/candidate/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531"
+    },
+    {
+      "bytes": 16619,
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/candidate/Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+    },
+    {
+      "bytes": 1392,
+      "gitBlob": "90e4d968d4486262c4b12d834f3aab1dbe39327b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/product-inverse.json",
+      "sha256": "b30d3ea62a2ab6aa627fba37696430ef6c52b705f14b6d34341e94abb576e4ec"
+    },
+    {
+      "bytes": 1115,
+      "gitBlob": "69753c163cf11b8290084260e6c0ed805cae067b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/PRODUCT.diff",
+      "sha256": "630ddb50ecd982b97f46bf2df166e72d31ed32a08c536cab0a1be6166805e013"
+    },
+    {
+      "bytes": 1555,
+      "gitBlob": "1c22c6391333e5249e4a4ef3c0939f79f454c0c3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/original-contracts.json",
+      "sha256": "d06284e8a7f5c92faf795dfab7fa68ec26ed44cb5db40eeaf5b4b57e3fa64c04"
+    },
+    {
+      "bytes": 2570,
+      "gitBlob": "b98b44015b4cd174c932eb1257b62ec9ebddb225",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/acceptance-plan.json",
+      "sha256": "46bd29a9c0d05723df5e88aa01bea95b760c569e86bccee2e1cb5ef9f947d9d7"
+    },
+    {
+      "bytes": 5620,
+      "gitBlob": "1bef029feb84ca592eb4c8d788bb370a0d9eba90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/root-source-allocation-r1.json",
+      "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+    },
+    {
+      "bytes": 1704,
+      "gitBlob": "9337c203d73ef018259b6626b54e21033e8c902f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/docs/README.md",
+      "sha256": "498925f04022f718023b013e4c7170e7cb654a485e90db25e68b14555f2f27ba"
+    }
+  ],
+  "fixture": {
+    "bytes": 16619,
+    "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+  },
+  "heartbeatBeforeSource": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3817cedfa6ad47f99d6372d8dd913d4e/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.22,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"state\": \"working\", \"stage\": \"SynchronizedDictionary original lifetime fix claimed task1221239471170744 baseCDD grantdede7; exact3paths implementation\", \"evidence\": \"Original1470B20b8; outgoing stored key/value lifetime through unlock, same API/NSLock.10 real deinit/getter/drain fixtures. Handler7013/295c public; Sync980d/O7 frozen. Engine combined64MiB/256MiB Native0; PDF1184/1792 held.\", \"at\": 1796654786, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO\", \"first_at\": 1796504404}",
+    "returncode": 0,
+    "sudo": true
+  },
+  "methods": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+  ],
+  "nativeRun": false,
+  "original": {
+    "bytes": 1470,
+    "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+  },
+  "originalInverseExact": true,
+  "sameFixtureBytes": true,
+  "schema": "pinkha-synchronized-dictionary-source-freeze/1",
+  "sourceOnly": true,
+  "task": "1221239471170744"
+}
