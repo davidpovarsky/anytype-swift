@@ -1,0 +1,28 @@
+{
+  "error": {
+    "content": [
+      {
+        "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py\\\", line 42, in <module>\\n    assert b''.join((O[x['name']]).read_bytes() for x in parts)==stdout\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py\\\", line 42, in <genexpr>\\n    assert b''.join((O[x['name']]).read_bytes() for x in parts)==stdout\\n                     ~^^^^^^^^^^^\\nTypeError: 'PosixPath' object is not subscriptable\",\"duration\":0.27,\"returncode\":1,\"hub_request_id\":\"hreq_22c345b61619480c\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py"
+      ],
+      "cwd": null,
+      "duration": 0.27,
+      "hub_request_id": "hreq_22c345b61619480c",
+      "interpreter": "python3",
+      "ok": false,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py\", line 42, in <module>\n    assert b''.join((O[x['name']]).read_bytes() for x in parts)==stdout\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_076f90879b1940218a68f59051e8d385/script.py\", line 42, in <genexpr>\n    assert b''.join((O[x['name']]).read_bytes() for x in parts)==stdout\n                     ~^^^^^^^^^^^\nTypeError: 'PosixPath' object is not subscriptable",
+      "returncode": 1,
+      "sudo": true
+    }
+  },
+  "scope": "GCP-only publication assembly; no Mac/native/stage/observer action. Original successful source/closure proofs unchanged."
+}

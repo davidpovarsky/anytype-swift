@@ -1,0 +1,249 @@
+{
+  "atUTC": "2026-12-07T17:10:15.238184+00:00",
+  "findings": [],
+  "limitations": {
+    "MacActions": 0,
+    "actualCore12ControlBinding": null,
+    "actualCore12Outcome": "NOT_RUN",
+    "actualPhysicalSourceFreeze": "NOT_QUALIFIED_BY_THIS_REVIEW",
+    "futureOutcomeFieldsMustBindActualClosedReceipts": true,
+    "nativeInvocations": 0,
+    "resourceAuthority": false,
+    "sourceFootprintMiB": {
+      "disk": 64,
+      "memory": 256
+    },
+    "sourceOrCacheEdits": 0
+  },
+  "mechanicalVerification": {
+    "capturedActualPunctuation": {
+      "artifactBytes": 3141784,
+      "artifactCount": 82,
+      "assertionFailures": 20,
+      "dependencyCount": 417,
+      "failed": 2,
+      "inputCount": 297,
+      "inputsSHA256": "1efebb138a4491baf147d6c49bce7b74d95b3c4cf5d01859e70f0002d5c2e0b4",
+      "manifestSHA256": "33ffdaa18d009b2d57c8e3e8460a7176c579e7fb09376c90e2fd9a3c544eb722",
+      "passed": 0,
+      "receiptSHA256": "f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000",
+      "sealedMembers": 38,
+      "source": "546644d4984b371a4fe528d1060e59468e67bf81"
+    },
+    "exactOrderedCurrentMethodPairs": [
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testTrimsOnlyEdgesAndKeepsInternalWhitespace"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testReplacesSeparatorsAndControlScalarsWithoutDecoding"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testKeepsLiteralPercentSequencesAndActualFormatExtension"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testBoundsASCIIByCompleteComponentBytesIncludingExtension"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testBoundsMultibyteHebrewWithoutSplittingAScalar"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testFallsBackWhenTheFirstCompleteGraphemeCannotFit"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testTruncationCannotProduceAnUnusableDotOnlyPrefix"
+      },
+      {
+        "class": "PinkhaDocumentExportFileNameTests",
+        "method": "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle"
+      }
+    ],
+    "noMacOrCacheAction": true,
+    "noObserverOrControllerExecution": true,
+    "publicExact": {
+      "bytes": 47502,
+      "files": 2,
+      "ref": "55572b8143a709a3602749195853de7d2548fe08"
+    },
+    "wholeInverses": {
+      "observer": {
+        "added": [
+          "retained_punctuation_binding"
+        ],
+        "candidateDefinitions": 31,
+        "candidatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/document-filename-core12-native-independent-template-r1.py",
+        "candidateSHA256": "55e491c87f6507a7d246e0bbd1e5af6eaa8d860603613a6e958c542e0eb6c407",
+        "changed": [
+          "observed_methods",
+          "snapshots",
+          "source_binding"
+        ],
+        "operations": 48,
+        "parentDefinitions": 30,
+        "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r3-bound/postflight-r1/hebrew-punctuation-native-independent-r1.py",
+        "parentSHA256": "b3946f80b002749900bc1a3c02921d6ef68605f8517d4dc646aea9811f4d3bd9",
+        "removed": [],
+        "unchanged": [
+          "TaskInfo",
+          "blob",
+          "budget",
+          "bytes_checked",
+          "cancel",
+          "closed",
+          "dependency_binding",
+          "fs",
+          "git",
+          "group",
+          "h",
+          "j",
+          "now",
+          "observe",
+          "owned",
+          "read_json_bytes",
+          "record",
+          "reference_binding",
+          "regular_bytes",
+          "regular_map",
+          "retain",
+          "retire",
+          "safe_rel",
+          "sample_group",
+          "signal_owned",
+          "streamed_reference",
+          "unmask_child"
+        ],
+        "wholeForwardAndReverseExact": true
+      },
+      "ssh": {
+        "added": [],
+        "candidateDefinitions": 9,
+        "candidatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/document-filename-core12-native-independent-template-r1-ssh.py",
+        "candidateSHA256": "564c60eb302437b38bd4a53b9213b5b18beb95492f76b2e9755541782e94c9af",
+        "changed": [],
+        "operations": 9,
+        "parentDefinitions": 9,
+        "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r3-bound/postflight-r1/hebrew-punctuation-native-independent-r1-ssh.py",
+        "parentSHA256": "c7974e44012a9f4e6822762e25eaf0ae65aa4c8792c384c8ad2f98681fb222c1",
+        "removed": [],
+        "unchanged": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "observation",
+          "retire",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ],
+        "wholeForwardAndReverseExact": true
+      }
+    }
+  },
+  "outOfScope": [
+    "No execution, fresh Mac/cache observation, resource grant, or source stage acceptance",
+    "No independent rereview of every inherited lifecycle/runtime function",
+    "No App2, adapter export payload, full PDF/DOCX, copy804/color69 or whole-product acceptance"
+  ],
+  "reasonedChecks": [
+    {
+      "conclusion": "The helper's source546644/phase/repository/cache, resolve0/test1, owned closure/source/dependency stability, exact two failed methods and three raw2/20/0 summary rows match the hash-bound f3b5 producer receipt. GCP actual input1efebb is297 and binary33ff is38; the exact82 artifacts sum3,141,784 B. These facts are historical retained results, never Core12 evidence.",
+      "subject": "Retained actual punctuation source and result"
+    },
+    {
+      "conclusion": "Current snapshots/source_binding require exact whole300 inputs at0852 and explicitly exclude PUNCTUATION. The old297 physical source is separately read through its original repository and exact input manifest, including the original punctuation fixture SHA d7d13b. Its written previous-punctuation-source-after.json must equal the old manifest, and previous-punctuation-cache-custody.json must equal the bound previous dictionary. The current target does not absorb or substitute the unmerged failed punctuation fixture.",
+      "subject": "Separate target cohort"
+    },
+    {
+      "conclusion": "The actual e412 producer writes previous-punctuation-cache-custody.json before resolution and previous-punctuation-source-after.json after the attempt. Its punctuationStable compares the complete old source, sealed bundle and artifacts. The observer uses those exact names and requires retainedPunctuationStable true; both raw outcome and native acceptance domains match the producer's terminal receipt construction.",
+      "subject": "Original producer schema"
+    },
+    {
+      "conclusion": "observed_methods uses twelve distinct {class,method} objects in exact original order, one PinkhaDocumentExportFileNameTests class, and checks its complete hardcoded list against the frozen spec. Every parsed event must belong to that set. Started/passed/failed method arrays must exactly match the producer, have no duplicates, failed and passed are disjoint, and terminal events require a start. Raw per-class/overall summary rows are preserved and compared, without treating summary rows as separate methods.",
+      "subject": "Twelve actual method events"
+    },
+    {
+      "conclusion": "The independent derived result requires cancellationSignal absent, native test exit0, every exact method started and passed, no failed method, current source and71-reference stability, dependency stability and owned closure, plus retained punctuation stability. This agrees with e412: sameInputs includes before/after source, references, empty Git status and punctuationStable; sameDependency requires exact417 inputs. nativeAcceptance must be the identical boolean result. Closure status alone cannot become component acceptance.",
+      "subject": "Acceptance conjunction"
+    },
+    {
+      "conclusion": "Cancellation, resolve-only with no methods, compile/discovery-only with no methods, explicit method failures and partial method execution retain distinct outcome labels and raw log/failure lines. The terminal reader requires an actual result-controller hash and a NATIVE_TERMINAL admission receipt. Admission-only/no-result paths explicitly refuse this template and require their own actual evidence; no result is manufactured from an absent file.",
+      "subject": "Real negative outcomes"
+    },
+    {
+      "conclusion": "If actual current methods started, the new complete manifest count comes from the actual result and its manifest hash; no prospective38-member count is invented. Live/sealed maps, regular/executable members and exact result paths are required. Without current started methods binary must remain null and no executed Core12 bundle is asserted. All four prior bundles remain exactly38 and sealed-only after this attempt, including punctuation. The old live38 is not compared against the new current build.",
+      "subject": "Current and historical binary separation"
+    },
+    {
+      "conclusion": "The four actual filename product/fixture paths are read only for frozen source identity. App2 remains NOT_RUN, adapterAndPayloadAcceptance and productAcceptance remain NOT_ASSERTED, and validationScope is CORE_FILENAME_HELPER12_ONLY. No actual export payload or full document rendering credit is inferred from Core12.",
+      "subject": "Source-only App fields"
+    },
+    {
+      "conclusion": "All48 observer and9 SSH indexed substitutions were independently replayed and reversed with every intermediate hash checked, restoring actual b394/c797. Observer27 definitions and all9 SSH definitions are exact; only observed_methods/snapshots/source_binding change, with retained_punctuation_binding added. EXPECTED and CONTROL_BINDING remain null with pre-Mac assertions. Only the observer and producer-contract public bodies were freshly fetched for exact byte equality in this bounded review; SSH proof is a GCP full inverse, not a new runtime qualification.",
+      "subject": "Exact derivation and inert state"
+    }
+  ],
+  "reviewedPublicRef": "55572b8143a709a3602749195853de7d2548fe08",
+  "schema": "pinkha-engine-filename-core12-terminal-schema-peer-review/1",
+  "scope": [
+    "Complete retained_punctuation_binding helper",
+    "Complete observed_methods parser and current acceptance conjunction",
+    "Original producer fields, terminal-result and red/resolve/compile/cancellation domains",
+    "Mechanical whole observer/SSH inverses and exact changed current source-cohort bindings"
+  ],
+  "sourceInputs": {
+    "contract": {
+      "bytes": 4957,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/producer-contract-r1.json",
+      "sha256": "90ef713cd1fc7c44f5b166bde565333a626dbdfad24f8156692cbbf4c902bb92"
+    },
+    "observer": {
+      "bytes": 42545,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/document-filename-core12-native-independent-template-r1.py",
+      "sha256": "55e491c87f6507a7d246e0bbd1e5af6eaa8d860603613a6e958c542e0eb6c407"
+    },
+    "producer": {
+      "bytes": 50939,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/document-filename-core12-controller-r1.py",
+      "sha256": "e412e3fb156246cb4ce6aa555476d7b8432fd5ce9003ee4298a766d3ba28b4fc"
+    },
+    "spec": {
+      "bytes": 66067,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/document-filename-core12-r1-spec.json",
+      "sha256": "eb0e70e7458d40a263582b25ca00c9ee90e0f6095f5d5b22a14ac7ca5e0c728f"
+    },
+    "ssh": {
+      "bytes": 64503,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/document-filename-core12-native-independent-template-r1-ssh.py",
+      "sha256": "564c60eb302437b38bd4a53b9213b5b18beb95492f76b2e9755541782e94c9af"
+    },
+    "wholeInverse": {
+      "bytes": 137712,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/full-inverse-and-source-proof-r1.json",
+      "sha256": "8630c43944b6aee0fd3c7174b634f80b8c9ec54d759a272d9cff36fa0c883b95"
+    }
+  },
+  "status": "SOURCE_CLEAR_BOUNDED_PRODUCER_SCHEMA_NO_EXECUTION"
+}
