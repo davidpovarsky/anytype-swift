@@ -1,0 +1,29 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/launch-independent-closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/current-private-alternates-r1/launch-current-private-alternates-r1.py
+@@ -1,19 +1,19 @@
+ from pathlib import Path
+ import subprocess,signal,os,time,json,hashlib,shlex,sys,datetime,stat
+-p=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/independent-closure")
++p=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/current-private-alternates-r1/independent-closure")
+ p.mkdir(mode=0o700)
+-source_path=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/file-backed-observer-input.py')
++source_path=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/current-private-alternates-r1/read-current-private-alternates-r1.py')
+ code=source_path.read_text()
+-assert hashlib.sha256(code.encode()).hexdigest()=='0b33bb938717ec10414a66f2e6419f2d1a0fad0f4712275520520d0b9f4f4958'
+-entry="import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==26922 and hashlib.sha256(b).hexdigest()=='0b33bb938717ec10414a66f2e6419f2d1a0fad0f4712275520520d0b9f4f4958';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))"
++assert hashlib.sha256(code.encode()).hexdigest()=='8e21f7d18a27e6ab12a38052d3da02765127e7d053ea4aa62f236e41811d7c81'
++entry="import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==10880 and hashlib.sha256(b).hexdigest()=='8e21f7d18a27e6ab12a38052d3da02765127e7d053ea4aa62f236e41811d7c81';exec(compile(b,'<task-stream-file-backed-independent-closure>','exec'))"
+ (p/"read-current-originals.py").write_text(code)
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",entry])]
+ r={"schema":"pinkha.task-stream-read-only-diagnosis-transport/1","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"sourceSHA256":hashlib.sha256(code.encode()).hexdigest(),"signalsSent":False,"closure_pending":True}
+ out=(p/"stdout.json").open("xb");err=(p/"stderr.txt").open("xb")
+ input_fd=os.open(source_path,os.O_RDONLY|os.O_NOFOLLOW);input_stream=os.fdopen(input_fd,"rb")
+-st=os.fstat(input_fd);assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==26922
+-assert hashlib.sha256(input_stream.read()).hexdigest()=='0b33bb938717ec10414a66f2e6419f2d1a0fad0f4712275520520d0b9f4f4958';input_stream.seek(0)
+-r.update(fileBackedInput={"path":str(source_path),"bytes":26922,"sha256":'0b33bb938717ec10414a66f2e6419f2d1a0fad0f4712275520520d0b9f4f4958'},remoteArgumentBytes=len(argv[-1].encode()),exactOriginalReaderSHA256="e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809")
++st=os.fstat(input_fd);assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==10880
++assert hashlib.sha256(input_stream.read()).hexdigest()=='8e21f7d18a27e6ab12a38052d3da02765127e7d053ea4aa62f236e41811d7c81';input_stream.seek(0)
++r.update(fileBackedInput={"path":str(source_path),"bytes":10880,"sha256":'8e21f7d18a27e6ab12a38052d3da02765127e7d053ea4aa62f236e41811d7c81'},remoteArgumentBytes=len(argv[-1].encode()),sourceDerivationParentSHA256="c16213fc8bee5ee3dcebaea385b8519cd776352751e44f83625cbf7def56ade0")
+ handled={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM};old=signal.pthread_sigmask(signal.SIG_BLOCK,handled)
+ proc=None
+ try:

@@ -1,0 +1,94 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/run_original_task_stream_baseline.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r7-owned-swiftpm-alternates-proposal/run_original_task_stream_baseline.py
+@@ -572,6 +572,18 @@
+ 
+ def dependency_snapshot(label):
+     previous=json.loads(exact_input("original-dependency-manifest.json","a923380033cf801c9b66fecab0c4f13e1ee34e22f432d0430c01bf7c8736da40"))
++    original_lock=json.loads(exact_input("original-Package.resolved","8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba"))
++    pins={pin["identity"]:pin for pin in original_lock["pins"]}
++    assert len(pins)==len(original_lock["pins"]) and set(pins)==set(previous)
++    cache_names={"swift-async-algorithms":"swift-async-algorithms-c3a8d752",
++                 "swift-collections":"swift-collections-9a58d5cf"}
++    assert set(cache_names)==set(previous)
++    for name,pin in pins.items():
++        assert pin["kind"]=="remoteSourceControl" and pin["state"]["revision"]==previous[name]["head"]
++    owner=json.loads(regular(WORK/".task-stream-owner.json"))
++    assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
++    assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
++    assert owner["cacheReuseSafe"] is False
+     checkout_root=WORK/"cache/scratch/checkouts"
+     assert checkout_root.is_dir() and not checkout_root.is_symlink()
+     assert {p.name for p in checkout_root.iterdir()}==set(previous)
+@@ -580,8 +592,61 @@
+         root=checkout_root/name
+         assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+         assert (root/".git").is_dir() and not (root/".git").is_symlink()
+-        assert not os.path.lexists(root/".git/objects/info/alternates")
+         git=["/usr/bin/env","GIT_ALLOW_PROTOCOL=","GIT_NO_LAZY_FETCH=1","/usr/bin/git","-c","protocol.allow=never","-c","core.fsmonitor=false","-c","gc.auto=0","-C",str(root)]
++        alternate=root/".git/objects/info/alternates"
++        private_objects=None
++        if os.path.lexists(alternate):
++            # SwiftPM's original local clone borrows this dependency's objects
++            # from its own scratch mirror. No foreign or recursive alternate.
++            repository=WORK/"cache/scratch/repositories"/cache_names[name]
++            cached_repository=WORK/"cache/repositories/repositories"/cache_names[name]
++            objects=repository/"objects"
++            directories={}
++            for path in [WORK,WORK/"cache",WORK/"cache/scratch",checkout_root,root,
++                         root/".git",root/".git/objects",root/".git/objects/info",
++                         WORK/"cache/scratch/repositories",repository,objects,
++                         objects/"info",objects/"pack",WORK/"cache/repositories",
++                         WORK/"cache/repositories/repositories",cached_repository,
++                         cached_repository/"objects",cached_repository/"objects/info",
++                         cached_repository/"objects/pack"]:
++                st=path.lstat()
++                assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path
++                assert st.st_uid==501 and stat.S_IMODE(st.st_mode)&0o500==0o500
++                assert not stat.S_IMODE(st.st_mode)&0o7022
++                directories[str(path)]={"type":"directory","mode":stat.S_IMODE(st.st_mode),
++                    "uid":st.st_uid,"gid":st.st_gid,"canonical":str(path.resolve())}
++                assert stable_identity(path.lstat())==stable_identity(st)
++            assert not os.path.lexists(root/".git/commondir")
++            assert not os.path.lexists(objects/"info/alternates")
++            assert not os.path.lexists(cached_repository/"objects/info/alternates")
++            bindings={}
++            for role,path in [("alternate",alternate),("checkoutConfig",root/".git/config"),
++                              ("bareConfig",repository/"config"),("cacheConfig",cached_repository/"config")]:
++                st=path.lstat(); raw=regular(path,64*1024)
++                assert path.resolve()==path and stable_identity(path.lstat())==stable_identity(st)
++                assert stat.S_IMODE(st.st_mode)&0o400 and not stat.S_IMODE(st.st_mode)&0o7022
++                if role=="alternate":
++                    assert raw==(str(objects)+"\n").encode("utf-8"), "Only the exact own single objects target"
++                bindings[role]={"path":str(path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
++                    "mode":stat.S_IMODE(st.st_mode),"uid":st.st_uid,"gid":st.st_gid,
++                    "mtime_ns":st.st_mtime_ns}
++            checkout_origin=run(git+["config","--local","--get-all","remote.origin.url"])
++            assert checkout_origin==str(repository)
++            assert run(git+["rev-parse","--is-bare-repository"])=="false"
++            repositories={}
++            for role,path in [("scratch",repository),("cache",cached_repository)]:
++                bare_git=git[:-1]+[str(path)]
++                assert run(bare_git+["rev-parse","--is-bare-repository"])=="true"
++                origin=run(bare_git+["config","--local","--get-all","remote.origin.url"])
++                assert origin==pins[name]["location"]
++                pinned_tree=run(bare_git+["rev-parse",original["head"]+"^{tree}"])
++                assert pinned_tree==original["tree"]
++                repositories[role]={"path":str(path),"origin":origin,"bare":True,
++                                    "pinnedRevision":original["head"],"pinnedTree":pinned_tree}
++            private_objects={"alternateLiteral":str(objects)+"\n","canonicalObjects":str(objects.resolve()),
++                "checkoutOrigin":checkout_origin,"directories":directories,"bindings":bindings,
++                "repositories":repositories,"nestedAlternatesAbsent":True,
++                "workspaceOwnerBound":True,"gitReadNetworkDenied":True}
+         head=run(git+["rev-parse","HEAD"]); tree_id=run(git+["rev-parse","HEAD^{tree}"])
+         status=run(git+["status","--porcelain=v1","--untracked-files=all"])
+         assert head==original["head"] and tree_id==original["tree"] and status==""
+@@ -624,7 +689,8 @@
+             assert historical_sha==original["files"][relative]
+             rows[relative]={**binding,**current,"historicalResolvedContentSHA256":historical_sha}
+         result[name]={"head":head,"tree":tree_id,"status":status,"files":rows,
+-                      "fileCount":len(rows),"gitReadNetworkDenied":True}
++                      "fileCount":len(rows),"gitReadNetworkDenied":True,
++                      "privateObjectsProvenance":private_objects}
+     assert sum(x["fileCount"] for x in result.values())==1067
+     put(phase/(label+"-dependencies.json"),result)
+     return result

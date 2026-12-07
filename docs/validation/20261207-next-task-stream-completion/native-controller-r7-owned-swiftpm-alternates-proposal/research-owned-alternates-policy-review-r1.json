@@ -1,0 +1,215 @@
+{
+  "atUTC": "2026-12-07T10:22:43.543828+00:00",
+  "basis": [
+    {
+      "bytes": 79203,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/captured-alternates-provenance-r1.json",
+      "sha256": "65bf6c0f45ac8a9a1744a93d114ed1a15a87e69ecbbed1eac060a652cf6cb7e6"
+    },
+    {
+      "bytes": 14882,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/full-archive-readback-r1.json",
+      "sha256": "97206448712f9aa4e6562078d0352e2bb0f2cfd2bdf136fbf5a98d05855513b2"
+    }
+  ],
+  "comparison": {
+    "actualReceipt": {
+      "custodyComplete": true,
+      "dependenciesStable": null,
+      "error": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "nativeDispatched": false,
+      "nativeExit": null,
+      "resolveDispatched": true,
+      "resolveExit": 0,
+      "sourceAndDependencyProofComplete": null,
+      "sourceStable": true,
+      "status": "ACTUAL_PHASE_FAILURE_RETAINED"
+    },
+    "archivePreviouslyFullyVerifiedBy": "FULL1572_ORIGINAL_NODES_MATCH_ACTUAL_MANIFEST",
+    "dependencies": {
+      "swift-async-algorithms": {
+        "allExpectedPathsAndResolvedContentHashesMatch": true,
+        "capturedHEADMatches": true,
+        "checkoutConfig": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = false\n\tlogallrefupdates = true\n\tignorecase = true\n\tprecomposeunicode = true\n\tsymlinks = true\n\tfsmonitor = false\n\tlongpaths = true\n[remote \"origin\"]\n\turl = /Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a/cache/scratch/repositories/swift-async-algorithms-c3a8d752\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[branch \"main\"]\n\tremote = origin\n\tmerge = refs/heads/main\n",
+        "count": 154,
+        "expectedTree": "28647f725aae7c2aba60e6c88111deb0530173a0",
+        "head": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+        "observedModes": {
+          "292": 152,
+          "493": 2
+        },
+        "symlinks": [
+          {
+            "path": "Sources/AsyncSequenceValidation/Locking.swift",
+            "row": {
+              "gid": 20,
+              "mode": 493,
+              "mtime_ns": 1796637238621666800,
+              "size": 43,
+              "target": "../../Sources/AsyncAlgorithms/Locking.swift",
+              "type": "symlink",
+              "uid": 501
+            }
+          },
+          {
+            "path": "Tests/AsyncAlgorithmsTests/Support/Locking.swift",
+            "row": {
+              "gid": 20,
+              "mode": 493,
+              "mtime_ns": 1796637238625951000,
+              "size": 46,
+              "target": "../../../Sources/AsyncAlgorithms/Locking.swift",
+              "type": "symlink",
+              "uid": 501
+            }
+          }
+        ]
+      },
+      "swift-collections": {
+        "allExpectedPathsAndResolvedContentHashesMatch": true,
+        "capturedHEADMatches": true,
+        "checkoutConfig": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = false\n\tlogallrefupdates = true\n\tignorecase = true\n\tprecomposeunicode = true\n\tsymlinks = true\n\tfsmonitor = false\n\tlongpaths = true\n[remote \"origin\"]\n\turl = /Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a/cache/scratch/repositories/swift-collections-9a58d5cf\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[branch \"main\"]\n\tremote = origin\n\tmerge = refs/heads/main\n",
+        "count": 913,
+        "expectedTree": "7d312d358f96e3a9b0c5b4a22c81ad1c94c2a83b",
+        "head": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "observedModes": {
+          "292": 904,
+          "365": 9
+        },
+        "symlinks": []
+      }
+    },
+    "manifestSHA256": "4ca788cc39197b6a0b6bb75f84015b76a0800dc3f23529731ae8ea054f58194e",
+    "nativeReceiptKeys": [
+      "actualChildClosure",
+      "admission",
+      "agent_id",
+      "allActualChildrenClosed",
+      "allocationSHA256",
+      "attempt",
+      "budgetObservations",
+      "cacheReuseSafe",
+      "canonicalAccountingProofs",
+      "closure_pending",
+      "cohort",
+      "commands",
+      "completeCustody",
+      "controllerSHA256",
+      "controller_pgid",
+      "controller_pid",
+      "controlsInputCount",
+      "conversation_id",
+      "createdAt",
+      "custodyComplete",
+      "deviceActions",
+      "error",
+      "exit",
+      "finalResourceObservations",
+      "finishedAt",
+      "fixtureMethods",
+      "futureCandidateAuthorized",
+      "generatorInvocations",
+      "innerChildrenClosed",
+      "installedHelpSHA256",
+      "nativeAcceptance",
+      "nativeDispatched",
+      "originalOwnersReleased",
+      "originalPackageManifestUnchanged",
+      "osVersion",
+      "packageSupportBefore",
+      "pendingCandidateAuthorized",
+      "phase",
+      "policyInputs",
+      "priorFailureAfter",
+      "priorFailureBefore",
+      "priorFailureStable",
+      "resolveDispatched",
+      "resolveExit",
+      "run",
+      "schema",
+      "scopedSwiftPMProtocol",
+      "sdkPath",
+      "simulatorActions",
+      "source",
+      "sourceAfter",
+      "sourceBefore",
+      "sourceInputBytes",
+      "sourceInputCount",
+      "sourceStable",
+      "specSHA256",
+      "status",
+      "swiftVersion",
+      "tests_run",
+      "traceback",
+      "workspace",
+      "xcodeVersion"
+    ],
+    "packageSourceFileCount": 15,
+    "packageSupportNodes": [],
+    "scope": "GCP retained manifest/input comparison only; no Git subprocess, Mac query, cache mutation or native invocation",
+    "sourceBefore": {
+      "adaptations": [],
+      "fileCount": 15,
+      "resolvedSHA256": "8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba",
+      "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+      "sourceBytes": 54669
+    },
+    "sourceBeforeType": "dict",
+    "unexpectedPackageRoots": []
+  },
+  "disposition": "SOURCE_POLICY_COHERENT; no frozen executable successor has been reviewed or executed",
+  "findings": [
+    "The blanket alternates-absence premise rejects the two actual resolver-created checkout object links in the private owned scratch repository. The captured alternate files are regular 0444 uid501 files with one exact absolute objects target and LF.",
+    "Both original checkouts legitimately have their exact private scratch bare repository as remote.origin.url. HTTPS provenance belongs to the original bare repository, where captured core.bare=true and the original Apple URL are recorded. Requiring HTTPS directly in each checkout would introduce another false premise.",
+    "The retained dependency_manifest matches all 154 swift-async-algorithms and 913 swift-collections paths/resolved content hashes, with the exact captured detached HEAD pins. Expected tree IDs remain enforced by the original runtime Git checks; this GCP comparison does not claim a fresh Git tree or status observation.",
+    "The existing source accepts original Git executable-bit fidelity with regular 0444/0555 checkouts and retains actual observed modes. Actual two original symlinks resolve within the algorithms checkout. No chmod or mode normalization is appropriate.",
+    "The original source_snapshot criteria match the retained 15 source/package files and genuine 685-byte resolved lock; the actual failure receipt reports sourceStable=true. No unexpected original-package root or .swiftpm support entry appears in the captured manifest.",
+    "execute_baseline retains resolution success and exact genuine lock checks before dependency validation, then fresh source equality and capacity admission before dispatch. Current capacity and runtime Git equality remain future gates, not inferred from the captured successful resolver."
+  ],
+  "necessarySuccessorBoundaries": [
+    "Permit only the exact expected own scratch/repositories/<dependency-specific-repository>/objects target for each current phase, with its single literal line; no generic under-WORK or basename-only allowance.",
+    "Require lstat regular non-symlink alternate file; require each relevant Git/object target component to be a real owned directory, with the original applicable owner/type/no-privileged-mode checks. Record the observed literal, metadata and SHA before and after without mutating them.",
+    "Require exact local checkout origin -> exact own scratch bare repository, then original HTTPS origin and bare repository identity, together with unchanged pinned HEAD/tree and all 1,067 original content/membership/Git-blob assertions.",
+    "Reject nested objects/info/alternates or objects/info/http-alternates and preserve existing environment/protocol/network-deny guards. Do not allow an arbitrary external object store or remote substitution.",
+    "Keep the full existing dependency before/after comparison and original source/lock/pre-test capacity gates. Actual next-layout facts must pass fresh runtime checks; captured currentMacCanonicalRead remains NOT_YET_RUN.",
+    "Preserve 17fc, original failure/archive/disposition and source assertions. Review the exact narrow child diff and whole inverse separately before any grant."
+  ],
+  "preparationHistory": {
+    "firstArtifactWrite": "Tool Internal error; execution outcome unknown",
+    "nativeAttempts": 0,
+    "readOnlyReconciliation": "Exact artifact path observed absent before this create-only write"
+  },
+  "reviewedController": {
+    "additionalReads": [
+      "exact_input",
+      "source_snapshot",
+      "swiftpm_arguments"
+    ],
+    "bytes": 64890,
+    "functions": [
+      "dependency_snapshot",
+      "execute_baseline"
+    ],
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/run_original_task_stream_baseline.py",
+    "sha256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+  },
+  "schema": "pinkha.task-stream-owned-swiftpm-alternates-research-policy-review/1",
+  "scope": {
+    "cacheWrites": 0,
+    "currentEngineSource": {
+      "diskMiB": 64,
+      "memoryMiB": 256
+    },
+    "engineManualNativeReleasedBy": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4",
+    "gcpReadOnlyInputs": true,
+    "gitSubprocesses": 0,
+    "macQueries": 0,
+    "nativeInvocations": 0,
+    "ownReviewArtifactOnly": true,
+    "resourceReleaseAuthority": "Root only",
+    "sourceEdits": 0
+  }
+}
