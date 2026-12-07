@@ -1,0 +1,28 @@
+{
+  "actualToolResult": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6e3f077c5e7840beb2157df667a13546/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.42,
+    "hub_request_id": "hreq_6f79c83c11c34e54",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6e3f077c5e7840beb2157df667a13546/script.py\", line 69, in <module>\n    assert reversedText.count(op['after'])==op['count']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "cause": "Count-only inverse assertion found the same new SHA both in CHECKS and in the marker. The forward-only in-memory source was not executed or written.",
+  "correction": "Exact occurrence offsets/intermediate hashes preserve the complete forward/reverse text without treating a repeated new literal as globally unique. No runtime change.",
+  "invokerOrStartedOrTransportOutputAbsent": true,
+  "retainedIntent": {
+    "bytes": 2722,
+    "gitBlob": "fff5eb0f0893feba3bafeeb076555c1772e3cc05",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/exclusive-native-intent-r2.json",
+    "sha256": "0f4c0d6349eccf00e15c95bc12151f0b0ad5c2112976a2ef1bce04abe12c57f5"
+  },
+  "schema": "pinkha-heading-r2-invoker-authoring-premise/1"
+}
