@@ -1,0 +1,95 @@
+--- actual-excerpt-stage-body
++++ heading301-stage-body
+@@ -1,12 +1,12 @@
+  if r['status']=='ADMITTED':
+   nativeLock=(root/'.research-native.lock').open('a+');fcntl.flock(nativeLock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  lock=(root/'.excerpt-find-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  parent=root/'source-study';destination=root/'excerpt-find-native'
++  lock=(root/'.heading-destination-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++  parent=root/'excerpt-find';destination=root/'heading-destination-native'
+   assert not os.path.lexists(destination),'Refuse existing native control directory, including dangling link'
+   phaseBindings={
+-   'sourcePhase':{'path':str(pre/'source-full-package-freeze-r1.json'),'bytes':1341415,'sha256':'8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b'},
+-   'sourceClosure':{'path':str(pre/'source-full-package-freeze-r1-independent-closure.json'),'bytes':13354,'sha256':'2b039f347c1b011c82c890b27c827c0a62cc82407999bf81f3779d3ec90dd8fd'},
+-   'sourceFreeze':{'path':str(pre/'native-source-freeze-r1.json'),'bytes':185128,'sha256':'d2df91339613536217189190ea16f051c4baa1701091fdef885bbd5613bff35e'}}
++   'sourcePhase':{'path':str(pre/'source-full-package-freeze-r2.json'),'bytes':1736604,'sha256':'cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a'},
++   'sourceClosure':{'path':str(pre/'source-full-package-freeze-r2-independent-closure.json'),'bytes':16876,'sha256':'6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173'},
++   'sourceFreeze':{'path':str(pre/'native-source-freeze-r2.json'),'bytes':190731,'sha256':'3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb'}}
+   phaseValues={}
+   for label,item in phaseBindings.items():
+    p=pathlib.Path(item['path']);st=p.lstat();raw=p.read_bytes()
+@@ -14,25 +14,25 @@
+    phaseValues[label]=json.loads(raw)
+   priorPhase=phaseValues['sourcePhase'];priorClosure=phaseValues['sourceClosure'];frozen=phaseValues['sourceFreeze']
+   assert priorPhase['status']=='SOURCE_PREPARED' and priorPhase['sourcePrepared'] is True and priorPhase['allOwnedChildrenClosed'] is True
+-  assert priorPhase['source']==CFG['source'] and len(priorPhase['steps'])==23 and priorPhase['sourceCount']==298
+-  assert priorClosure['schema']=='pinkha-excerpt-find-full-package-independent-closure/1' and priorClosure['source']==CFG['source']
+-  assert priorClosure['allCurrentNumericObservationsAbsent'] is True and priorClosure['historicalAll23ChildrenClosed'] is True and priorClosure['allSourceAndContractBytesReverified'] is True
+-  assert priorClosure['sourceInputs']==298 and priorClosure['originalContracts']==6 and priorClosure['oldPointersUnchanged'] is True
++  assert priorPhase['source']==CFG['source'] and len(priorPhase['steps'])==30 and priorPhase['sourceCount']==301
++  assert priorClosure['schema']=='pinkha-heading-destination-full-package-independent-closure/1' and priorClosure['source']==CFG['source']
++  assert priorClosure['allCurrentNumericObservationsAbsent'] is True and priorClosure['historicalAll30ChildrenClosed'] is True and priorClosure['allSourceAndContractBytesReverified'] is True
++  assert priorClosure['sourceInputs']==301 and priorClosure['originalContracts']==13 and priorClosure['oldPointersUnchanged'] is True
+   assert priorClosure['receipt']==phaseBindings['sourcePhase'] and priorClosure['sourceFreeze']==phaseBindings['sourceFreeze']
+-  assert frozen['schema']=='pinkha-excerpt-find-native-source-freeze/1' and frozen['source']==CFG['source'] and frozen['sourceCount']==298
+-  assert len(frozen['sourceManifest'])==len(frozen['sourceGitBindings'])==298 and frozen['sourceBytes']==3484852
+-  assert frozen['originalContractsCount']==len(frozen['originalContracts'])==6 and frozen['grammarPaths']==CFG['apps']
+-  assert frozen['priorSourceStudyPointersBefore']==frozen['priorSourceStudyPointersAfter'] and len(frozen['priorSourceStudyPointersAfter'])==4
++  assert frozen['schema']=='pinkha-heading-destination-native-source-freeze/1' and frozen['source']==CFG['source'] and frozen['sourceCount']==301
++  assert len(frozen['sourceManifest'])==len(frozen['sourceGitBindings'])==301 and frozen['sourceBytes']==3628921
++  assert frozen['originalContractsCount']==len(frozen['originalContracts'])==13 and frozen['grammarPaths']==CFG['apps']
++  assert frozen['priorExcerptFindPointersBefore']==frozen['priorExcerptFindPointersAfter'] and len(frozen['priorExcerptFindPointersAfter'])==4
+   assert set(frozen['sourceManifest'])=={item['path'] for item in CFG['trackedInputs']} and set(frozen['originalContracts'])==set(CFG['contracts'])
+   r['priorSourceBindings']=phaseBindings;r['sourceFreeze']=phaseBindings['sourceFreeze'];r['stagedControls']={}
+   pins={
+-   'parent':{'path':str(parent/'.storage-pin'),'bytes':426,'sha256':'f5077d635dbe0f53b0039f992f41530f006044587b87dbb80a261b1e5fafb65e'},
+-   'workspace':{'path':str(work/'.storage-pin'),'bytes':433,'sha256':'43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189'}}
++   'parent':{'path':str(parent/'.storage-pin'),'bytes':433,'sha256':'43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189'},
++   'workspace':{'path':str(work/'.storage-pin'),'bytes':449,'sha256':'bd94bd161729cec4b6b8bab3e35ce56e279f12930742bd2bd741d6d7c82ac671'}}
+   for boundary in ['before','after']:
+    observedGit={
+     'parent':{'head':command(['git','-C',str(parent),'rev-parse','HEAD']).strip(),'status':command(['git','-C',str(parent),'status','--porcelain'])},
+     'workspace':{'head':command(['git','-C',str(work),'rev-parse','HEAD']).strip(),'status':command(['git','-C',str(work),'status','--porcelain'])}}
+-   assert observedGit=={'parent':{'head':'22302a3bc44717d13f1d65f14658fd886d0a40a8','status':'?? .storage-pin\n'},'workspace':{'head':CFG['source'],'status':'?? .storage-pin\n'}}
++   assert observedGit=={'parent':{'head':'307b962d3c1e3dcd0543b8fdbd61b6147735f366','status':'?? .storage-pin\n'},'workspace':{'head':CFG['source'],'status':'?? .storage-pin\n'}}
+    r['git'+boundary.title()]=observedGit
+    observedPins={}
+    for label,item in pins.items():
+@@ -61,7 +61,7 @@
+     contractModes[name]=stat.S_IMODE(st.st_mode)
+    r['contractModes'+boundary.title()]=contractModes
+    observedPointers={}
+-   for name,value in frozen['priorSourceStudyPointersAfter'].items():
++   for name,value in frozen['priorExcerptFindPointersAfter'].items():
+     p=pathlib.Path(name)
+     try:st=p.lstat()
+     except FileNotFoundError:st=None
+@@ -72,15 +72,15 @@
+      assert st is not None and stat.S_ISREG(st.st_mode) and not p.is_symlink(),{'unexpectedPointerType':name}
+      raw=p.read_bytes();assert len(raw)==st.st_size==value['bytes'] and hashlib.sha256(raw).hexdigest()==value['sha256'],name
+      observedPointers[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+-   assert observedPointers==frozen['priorSourceStudyPointersAfter'] and len(observedPointers)==4
+-   r['priorSourceStudyPointers'+boundary.title()]=observedPointers
++   assert observedPointers==frozen['priorExcerptFindPointersAfter'] and len(observedPointers)==4
++   r['priorExcerptFindPointers'+boundary.title()]=observedPointers
+    for label,item in phaseBindings.items():
+     p=pathlib.Path(item['path']);st=p.lstat();raw=p.read_bytes()
+     assert stat.S_ISREG(st.st_mode) and not p.is_symlink() and len(raw)==st.st_size==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256'],label
+-   r['sourceChecks'+boundary.title()]={'sourceCount':298,'originalContractsCount':6,'priorSourceStudyPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
++   r['sourceChecks'+boundary.title()]={'sourceCount':301,'originalContractsCount':13,'priorExcerptFindPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
+    if boundary=='before':
+     destination.mkdir(exist_ok=False)
+-    assert len(CONTROL_FILES)==2 and {item['name'] for item in CONTROL_FILES}=={'run-excerpt-find10-mac1-r1.py','native-spec-r2-compact-admission.json'}
++    assert len(CONTROL_FILES)==2 and {item['name'] for item in CONTROL_FILES}=={'run-heading-destination10-mac1-r1.py','native-spec-r1.json'}
+     for item in CONTROL_FILES:
+      name=item['name'];assert pathlib.PurePosixPath(name).name==name
+      raw=item['content'].encode('utf-8');assert len(raw)==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256'],name
+@@ -108,6 +108,6 @@
+     assert len(raw)==st.st_size==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256'],name
+    save()
+   assert r['gitBefore']==r['gitAfter'] and r['pinsBefore']==r['pinsAfter'] and r['contractModesBefore']==r['contractModesAfter']
+-  r.update(sourcePrepared=True,status='SOURCE_PREPARED',sourceCount=298,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
+-   originalContractsCount=6,oldPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False,
++  r.update(sourcePrepared=True,status='SOURCE_PREPARED',sourceCount=301,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
++   originalContractsCount=13,oldPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False,
+    stagedFileCount=6,stagedNodeCount=8,stagedControlBytes=sum(x['bytes'] for x in r['stagedControls'].values()))

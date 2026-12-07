@@ -1,0 +1,40 @@
+--- actual-excerpt-preflight
++++ actual-heading-preflight-with-copy-label
+@@ -1,5 +1,5 @@
+ try:
+- # Create-only ExcerptFind controls; accepted source freeze and Study/Heading/Topic evidence stay immutable.
++ # Create-only HeadingDestination controls; accepted Excerpt/Study/Heading/Topic evidence stays immutable.
+  helper=root/'document-comparison-native/canonical-phase-accounting-r2.py'
+  assert hashlib.sha256(helper.read_bytes()).hexdigest()=='77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6'
+  spec=importlib.util.spec_from_file_location('readonly_accounting',str(helper))
+@@ -9,15 +9,15 @@
+  '/Users/m1/builds/AGENTS.md':'a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76'}
+  for name,sha in policies.items():assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==sha
+  r['policies']=policies
+- proof=root/'source-study-native/root-complete-verification-r1.json'
++ proof=root/'excerpt-find-native/root-complete-verification-r1.json'
+  proofraw=proof.read_bytes();assert hashlib.sha256(proofraw).hexdigest()==CFG['rootProofSHA']
+  r['priorRootProof']={'path':str(proof),'sha256':CFG['rootProofSHA'],'bytes':len(proofraw)}
+- proofClosure=root/'source-study-native/root-complete-verification-r1-independent-closure.json'
++ proofClosure=root/'excerpt-find-native/root-complete-verification-r1-independent-closure.json'
+  proofClosureRaw=proofClosure.read_bytes()
+- assert len(proofClosureRaw)==6559 and hashlib.sha256(proofClosureRaw).hexdigest()==CFG['rootProofClosureSHA']
++ assert len(proofClosureRaw)==6771 and hashlib.sha256(proofClosureRaw).hexdigest()==CFG['rootProofClosureSHA']
+  priorClosure=json.loads(proofClosureRaw)
+  assert priorClosure['status']=='ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT' and priorClosure['rootProofUnchanged'] is True
+- assert priorClosure['rootProof']==r['priorRootProof'] and priorClosure['closedGitChildren']==23 and priorClosure['allCurrentNumericIdentitiesAbsent'] is True
++ assert priorClosure['rootProof']==r['priorRootProof'] and priorClosure['closedGitChildren']==24 and priorClosure['allCurrentNumericIdentitiesAbsent'] is True
+  r['priorRootProofClosure']={'path':str(proofClosure),'bytes':len(proofClosureRaw),'sha256':CFG['rootProofClosureSHA']}
+  rows=[];live=[]
+  for path in sorted(pathlib.Path('/Users/m1/.local/state/mac-storage/leases').glob('*.json')):
+@@ -39,8 +39,8 @@
+   assert any(k in value for k in diskKeys),{'unknownManagedBuildDisk':value}
+   return amount(value,diskKeys)
+  peers=[{'agent_id':'agent-47d24eb4e77347f6a89ad79ed46edd17','owner':'Root source/intake; no cold/native phase','disk':256*1024**2,'memory':256*1024**2},
+- {'agent_id':'agent-3f0aa566e5f5467cb3a39b8f30884658','owner':'Engine TaskStream pre-resolve failed attempt; full original native reservation plus source retained pending independent disposition','disk':2112*1024**2,'memory':1792*1024**2},
+- {'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d','owner':'PDF current source; native and custody released','disk':160*1024**2,'memory':256*1024**2}]
++ {'agent_id':'agent-3f0aa566e5f5467cb3a39b8f30884658','owner':'Engine source plus conservative possible next TaskStream native bound; current source only, no new native allocation inferred','disk':2112*1024**2,'memory':1792*1024**2},
++ {'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d','owner':'PDF source plus conservatively reserved queued original baseline; no release of foreign owners','disk':1184*1024**2,'memory':1792*1024**2}]
+  for peer in peers:
+   matched=[x for x in live if x['lease'].get('agent_id')==peer['agent_id'] and x['lease'].get('conversation_id')==r['conversation_id']]
+   peer['matched']=[x['path'] for x in matched]

@@ -1,0 +1,18 @@
+--- actual4c02
++++ heading301-launcher-template
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-transport-r1-final")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-template-r1")
+ SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='3d26594a5c83a84b5c33dde399d7329a61803ab6ec55c56acf0f363ee9cc8036'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='611ed76f0c84f51c4be8d13a6a4e430050d38042c221bbcf7eefe3e8ce1d77a1'
+ RECEIPT=BASE/"native-r1-transport.json"
+ OUT=BASE/"native-r1-stdout.bin"
+ ERR=BASE/"native-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-excerpt-find-native-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":420,"outerWaitSeconds":720,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":420,"outerWaitSeconds":720,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
