@@ -1,0 +1,54 @@
+{
+  "acceptedWitnessSource": {
+    "bytes": 16619,
+    "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "ref": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+    "reuse": "Original bounded deinit reader, immutable timeout records, DispatchGroup plus queue barrier, and explicit unresolved retention; class label and diagnostic wording adapted. New array-specific scenarios/AtomicLog are separately reviewed.",
+    "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+  },
+  "applicationImpact": "No current application hang claimed",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "fixture": {
+    "bytes": 18993,
+    "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+    "methods": [
+      "testReplacementValueCanReadTheReplacementDuringDeinit",
+      "testReplacementRetainsReferenceInsideOriginalValueType",
+      "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+      "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+      "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+      "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+      "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+      "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+      "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+      "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation"
+    ],
+    "native": "NOT_RUN",
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+    "sameBytesBaselineCandidate": true,
+    "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72"
+  },
+  "native": "NOT_RUN",
+  "package": {
+    "bytes": 982,
+    "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+    "languageMode": 6,
+    "path": "Modules/AnytypeCore/Package.swift",
+    "platform": "iOS17",
+    "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+    "testDirectory": "Modules/AnytypeCore/Tests/AnytypeCoreTests",
+    "testTarget": "AnytypeCoreTests",
+    "unchanged": true,
+    "wholeModuleRequired": true
+  },
+  "preservedFrozenThrowingFix": "8685b9 branch and fixtures unchanged; not incorporated in this three-method candidate",
+  "product": {
+    "bytes": 2066,
+    "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+  },
+  "repository": "davidpovarsky/anytype-swift",
+  "schema": "pinkha-array-value-release-original-contracts/1"
+}

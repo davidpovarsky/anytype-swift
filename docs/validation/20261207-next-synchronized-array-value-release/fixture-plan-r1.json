@@ -1,0 +1,70 @@
+{
+  "acceptance": {
+    "applicationImpact": "NOT_OBSERVED",
+    "compile": "NOT_RUN",
+    "nativeCases": "NOT_RUN",
+    "sourceOnlyChecks": [
+      "exact original and candidate hashes",
+      "whole three-block inverse",
+      "identical baseline/candidate test bytes",
+      "ten distinct methods",
+      "unchanged original package and other production methods"
+    ]
+  },
+  "baseline": "FIXTURE_ONLY_COMMIT_PENDING",
+  "bounds": {
+    "heldPredicateGateSeconds": 10,
+    "heldReaderNonreturnObservationMilliseconds": 100,
+    "perDeinitReaderEntrySeconds": 3,
+    "perDeinitReturnSeconds": 3,
+    "queueBarrierSeconds": 5,
+    "readerAndParallelGroupSeconds": 10
+  },
+  "candidate": "NORMAL_PRODUCT_CHILD_PENDING",
+  "native": "NOT_RUN",
+  "schema": "pinkha-original-array-value-release-fixture-plan/1",
+  "sourceOnly": true,
+  "task": "1221257475746888",
+  "tests": [
+    [
+      "testReplacementValueCanReadTheReplacementDuringDeinit",
+      "Last-owned replaced reference reads the actual new subscript value before its deinitializer ends."
+    ],
+    [
+      "testReplacementRetainsReferenceInsideOriginalValueType",
+      "A struct element's last-owned reference reads the replacement wrapper through the original API."
+    ],
+    [
+      "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+      "Three actual released elements independently read the fully cleared original array."
+    ],
+    [
+      "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+      "Selected values read the final ordered survivors; every original predicate visit and output order is checked."
+    ],
+    [
+      "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+      "Empty predicates are not called; every element of a nonempty all-match cohort is visited once and released after final empty state."
+    ],
+    [
+      "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+      "No-match visits preserve all original values and produce no early release, followed by actual clear and lifetime witnesses."
+    ],
+    [
+      "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+      "Original identity survives self-assignment without a false release, followed by a real clear."
+    ],
+    [
+      "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+      "The real array snapshot retains removed values until explicit external release."
+    ],
+    [
+      "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+      "A real held predicate and reader use actual entry gates; full original visits/final snapshot and group+barrier drain are checked."
+    ],
+    [
+      "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation",
+      "Four writer blocks each append64 distinct values and remove their own evens; a real reader takes64 snapshots; exact128 odd survivors plus all real block drain are checked."
+    ]
+  ]
+}

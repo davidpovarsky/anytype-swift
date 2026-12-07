@@ -1,0 +1,78 @@
+{
+  "files": [
+    {
+      "bytes": 2066,
+      "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/original/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+    },
+    {
+      "bytes": 2419,
+      "gitBlob": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/candidate/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+    },
+    {
+      "bytes": 18993,
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/baseline/Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72"
+    },
+    {
+      "bytes": 18993,
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/candidate/Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72"
+    },
+    {
+      "bytes": 982,
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/original/Modules/AnytypeCore/Package.swift",
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+    },
+    {
+      "bytes": 16619,
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/original/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+    },
+    {
+      "bytes": 1145,
+      "gitBlob": "76585e83e88638dd0dae6b84ab96134d49d41f05",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/product.diff",
+      "sha256": "2a3f74dadf950f090c9b9d98539057ae0bccbf57239ce21736d50ac1d60ebf56"
+    },
+    {
+      "bytes": 1860,
+      "gitBlob": "f808ff588ede21e83fdd0936fa8aa62815bfe384",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/product-whole-inverse-r1.json",
+      "sha256": "34c9f26b6e0765a8a7bad82c1cd922de5c35f9909b9e04d3f3b5128aa848cb7a"
+    },
+    {
+      "bytes": 9259,
+      "gitBlob": "093b4d3414ee589a90bd761cb72cac9567fbace0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/claim-and-resume-r1.json",
+      "sha256": "7e96bcb375963d609f4842a3087dcd9aa2d74caa87f14898b88709b104f50770"
+    },
+    {
+      "bytes": 2745,
+      "gitBlob": "346485ffc0c4b60c7466e600c89b876cc493731f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/original-contracts-r1.json",
+      "sha256": "ea4f2f0963cc9f9e6479622351f31a05f01ee64f62384ec1cf83c9fdb779454b"
+    }
+  ],
+  "methods": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testReplacementRetainsReferenceInsideOriginalValueType",
+    "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+    "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+    "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+    "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+    "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+    "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+    "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+    "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation"
+  ],
+  "schema": "pinkha-array-value-release-source-frozen-inputs/1",
+  "sourceOnly": true
+}

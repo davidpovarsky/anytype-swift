@@ -1,0 +1,41 @@
+{
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "candidate": {
+    "bytes": 2419,
+    "gitBlob": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+    "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+  },
+  "native": "NOT_RUN",
+  "original": {
+    "bytes": 2066,
+    "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+  },
+  "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+  "replacements": [
+    {
+      "new": "            let removed = storage[index]\n            storage[index] = newValue\n            lock.unlock()\n            withExtendedLifetime(removed) {}",
+      "old": "            storage[index] = newValue\n            lock.unlock()"
+    },
+    {
+      "new": "        let removed = storage\n        storage.removeAll()\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+      "old": "        storage.removeAll()\n        lock.unlock()"
+    },
+    {
+      "new": "        var removed: [T] = []\n        storage.removeAll { element in\n            let remove = shouldBeRemoved(element)\n            if remove { removed.append(element) }\n            return remove\n        }\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+      "old": "        storage.removeAll(where: shouldBeRemoved)\n        lock.unlock()"
+    }
+  ],
+  "schema": "pinkha-original-array-value-release-inverse/1",
+  "sourceOnly": true,
+  "unchangedContracts": [
+    "public signatures",
+    "NSLock/storage fields",
+    "getter/append/append(contentsOf:)/removeFirst/first/count",
+    "forEach original throwing behavior",
+    "mutate original callback-under-lock contract"
+  ],
+  "unchangedOutsideThreeBlocks": true,
+  "wholeForwardExact": true,
+  "wholeReverseExact": true
+}
