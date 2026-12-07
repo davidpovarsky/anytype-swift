@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-07T21:34:54.896526+00:00",
+  "candidate": {
+    "bytes": 781,
+    "fullPublicBody": "import Foundation\nimport Combine\nimport os\n\npublic final class AtomicStorage<T>: @unchecked Sendable {\n    \n    private let lock = OSAllocatedUnfairLock()\n    private var storage: T\n    \n    public init(_ value: T) {\n        storage = value\n    }\n    \n    public var value: T {\n        get {\n            lock.lock()\n            defer { lock.unlock() }\n            return storage\n        }\n        set {\n            lock.lock()\n            let previousValue = storage\n            storage = newValue\n            lock.unlock()\n            withExtendedLifetime(previousValue) {}\n        }\n    }\n    \n    @discardableResult\n    public func access<R>(_ closure: (_ value: inout T) -> R) -> R {\n        lock.lock()\n        defer { lock.unlock() }\n        return closure(&storage)\n    }\n}\n",
+    "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+    "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+  },
+  "candidateRef": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "changedProductBlocks": 1,
+  "inverse": {
+    "bytes": 1013,
+    "fullPublicBody": {
+      "candidate": {
+        "bytes": 781,
+        "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+        "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+      },
+      "nativeExecuted": false,
+      "operations": [
+        {
+          "count": 1,
+          "new": "        set {\n            lock.lock()\n            let previousValue = storage\n            storage = newValue\n            lock.unlock()\n            withExtendedLifetime(previousValue) {}\n        }",
+          "old": "        set {\n            lock.lock()\n            defer { lock.unlock() }\n            storage = newValue\n        }"
+        }
+      ],
+      "original": {
+        "bytes": 700,
+        "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+        "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+      },
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "schema": "pinkha-atomic-storage-product-whole-inverse/1",
+      "unchangedPrefixGetterAndSuffixAccess": true,
+      "wholeForwardAndReverseExact": true
+    },
+    "gitBlob": "e12f10442de9a4c2fdbcbf37782070a766f4b67f",
+    "sha256": "a99ce04ae7852183ae508f92107cd7a74cdca31c3bfb69ff4bdf75f9b4da69fb"
+  },
+  "lifetimeReasoning": [
+    "The old generic T is copied into previousValue while the same original lock protects storage. The new storage assignment still occurs under that lock.",
+    "The explicit lock.unlock() precedes withExtendedLifetime(previousValue). The old value is therefore kept alive at least through the empty closure after unlock, preventing this replacement from dropping its last retained old value during this setter critical section.",
+    "For a class, Optional, or copyable aggregate containing strong references, retaining the old T retains its contained ownership until that lower bound. Existing external copies can extend it further.",
+    "The utility establishes a minimum lifetime, not a promised upper bound. This source review does not claim deinit must complete before the setter caller records return. ARC lifetime extension, other strong owners, and bridging can affect observed destruction timing.",
+    "Any fixture assertion about deinit versus operation-return event order is an observation/qualification of its exact fixture and toolchain, not a generic Swift upper-bound guarantee. The ten-fixture lifecycle was not reviewed in this product-only slice.",
+    "No guarantee is made that unrelated threads cannot hold the same lock when eventual deinitialization runs, or that the original access callback is reentrant. The change addresses release caused by this setter while it itself holds the lock."
+  ],
+  "original": {
+    "bytes": 700,
+    "fullPublicBody": "import Foundation\nimport Combine\nimport os\n\npublic final class AtomicStorage<T>: @unchecked Sendable {\n    \n    private let lock = OSAllocatedUnfairLock()\n    private var storage: T\n    \n    public init(_ value: T) {\n        storage = value\n    }\n    \n    public var value: T {\n        get {\n            lock.lock()\n            defer { lock.unlock() }\n            return storage\n        }\n        set {\n            lock.lock()\n            defer { lock.unlock() }\n            storage = newValue\n        }\n    }\n    \n    @discardableResult\n    public func access<R>(_ closure: (_ value: inout T) -> R) -> R {\n        lock.lock()\n        defer { lock.unlock() }\n        return closure(&storage)\n    }\n}\n",
+    "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+    "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+  },
+  "originalQualifiedRef": "83eac610282470663ef9ae493070ee4576f07d49",
+  "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+  "primaryLanguageSources": [
+    {
+      "retrievedVia": "web search primary Apple documentation",
+      "supports": "The supplied instance is preserved through the closure return; no upper destruction bound is specified.",
+      "url": "https://developer.apple.com/documentation/swift/withextendedlifetime%28_%3A_%3A%29-4mmpv"
+    },
+    {
+      "retrievedVia": "web search primary Apple WWDC21 transcript",
+      "supports": "Observed ARC lifetimes can exceed guaranteed minimums and change with optimizer behavior.",
+      "url": "https://developer.apple.com/videos/play/wwdc2021/10216/"
+    },
+    {
+      "retrievedVia": "web search primary Swift standard-library source",
+      "supports": "Current implementation uses deferred lifetime fixing; cited only for the lower-bound contract, not proof of the project compiler version.",
+      "url": "https://github.com/swiftlang/swift/blob/main/stdlib/public/core/LifetimeManager.swift"
+    }
+  ],
+  "qualification": {
+    "AppOrDeviceAcceptance": false,
+    "MacActions": 0,
+    "allocationOrOwnershipChanged": false,
+    "candidateNativeHelperReviewed": false,
+    "compilerExecutions": 0,
+    "nativeExecutions": 0,
+    "tenFixturesReviewed": false
+  },
+  "result": "SOURCE_CLEAR_PRODUCT_ONLY_WITH_EXPLICIT_LIFETIME_BOUNDARY",
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "schema": "pinkha-research-atomic-storage-product-only-source-peer-review/1",
+  "synchronizationAndAPI": {
+    "getterPrefixAndAccessSuffixByteExact": true,
+    "noAwaitThrowOrUserClosureAddedToSetter": true,
+    "nonreentrantAccessContractUnchanged": true,
+    "sameOriginalOSAllocatedUnfairLock": true,
+    "samePublicGenericValueGetterSetterAndAccessSignatures": true,
+    "sameUnconditionalLockedStorageAssignment": true
+  },
+  "wholeForwardReverseByteExact": true
+}
