@@ -1,0 +1,75 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T07:35:56.272960+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 180,
+  "pgid": 1841981,
+  "pid": 1841981,
+  "registeredBeforeUnmask": true,
+  "remoteDeadlineSeconds": 150,
+  "remoteSourceSHA256": "4511911ea137692217f431f2d86ea54b5943f2c9db11d644deb94ee7da0722ca",
+  "remoteSummary": {
+    "allCurrentNumericObservationsAbsent": true,
+    "allOwnedChildrenClosed": true,
+    "cacheReadOrMutation": false,
+    "gcpProofCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/control-independent-closure-r1.json",
+    "gcpSourceReceiptCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/final-controller-stage-r1.json",
+    "locks": [
+      {
+        "free": true,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/.research-native.lock"
+      },
+      {
+        "free": true,
+        "path": "/Users/m1/builds/pinkha-next-255b921a/.excerpt-find-source-stage.lock"
+      }
+    ],
+    "nativeDispatched": false,
+    "originalContracts": 6,
+    "proofBytes": 10152,
+    "proofPath": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-preclaim/final-controller-stage-r1-independent-closure.json",
+    "proofSHA256": "52f3620e603882757b02015c1d38c3415764e6c2cba0e3d4a3ddf1c522fb0109",
+    "sourceBytes": 3484852,
+    "sourceInputs": 298
+  },
+  "schema": "pinkha-excerpt-find-control-stage-independent-transport/1",
+  "source": "307b962d3c1e3dcd0543b8fdbd61b6147735f366",
+  "started": "2026-12-07T07:35:53.140744+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/control-independent-read-r1-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1565692,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final/control-independent-read-r1-stdout.bin",
+    "sha256": "2b1a50745abc471ac1feb53188924301a718fc6114d9484cca4cdbe52c096fe0"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 1841981,
+    "pid": 1841981,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

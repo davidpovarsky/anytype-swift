@@ -1,0 +1,11 @@
+--- unbound-fa0c
++++ actual-c32f-reader
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal
+-EXPECTED_STAGE_SHA256="UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256"
+-EXPECTED_CONTROLLER_PID="UNBOUND_ACTUAL_CONTROL_STAGE_CONTROLLER_PID"
++EXPECTED_STAGE_SHA256="c32f840479ae63cc601b2ae9599e41bef21fc16b3883cd8af318ee5598b3a642"
++EXPECTED_CONTROLLER_PID=16570
+ assert "UNBOUND" not in EXPECTED_STAGE_SHA256 and type(EXPECTED_CONTROLLER_PID) is int and EXPECTED_CONTROLLER_PID>0
+ signal.alarm(150)
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a");pre=root/"excerpt-find-preclaim";work=root/"excerpt-find"

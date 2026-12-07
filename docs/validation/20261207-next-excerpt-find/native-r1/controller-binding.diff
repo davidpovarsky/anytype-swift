@@ -1,0 +1,410 @@
+--- actual-Study8cf9
++++ ExcerptFind-native-r1
+@@ -1,11 +1,12 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert "UNBOUND" not in "6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c", "Source-only template: actual full package freeze required."
++assert "UNBOUND" not in "d2df91339613536217189190ea16f051c4baa1701091fdef885bbd5613bff35e", "Source-only template: actual full package freeze required."
+ HEADING_ROOT_PROOF={"bytes":1325339,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json","sha256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a"}
+ assert all("UNBOUND" not in HEADING_ROOT_PROOF[k] for k in ("path","sha256")) and HEADING_ROOT_PROOF["bytes"]>0, "Source-only template: actual independent Heading Root proof and separate native grant required."
+-root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/source-study")
+-nativeRoot=root.parent/"source-study-native"
+-evidence=nativeRoot/"mac1-source-study-r1-warm"
++STUDY_ROOT_PROOF={"bytes":1759484,"path":"/Users/m1/builds/pinkha-next-255b921a/source-study-native/root-complete-verification-r1.json","sha256":"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb"}
++root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/excerpt-find")
++nativeRoot=root.parent/"excerpt-find-native"
++evidence=nativeRoot/"mac1-excerpt-find-r1-warm"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ cache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -14,9 +15,9 @@
+ assert downloads.exists(), "original owned downloads cache is required"
+ lease=(root.parent/".research-native.lock").open("a+")
+ fcntl.flock(lease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-source="22302a3bc44717d13f1d65f14658fd886d0a40a8"
++source="307b962d3c1e3dcd0543b8fdbd61b6147735f366"
+ expectedKit="fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+-apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift"]]
++apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"]]
+ def save_progress(stage, data=None):
+  entry={"stage":stage,"time":datetime.datetime.now(datetime.timezone.utc).isoformat(),"data":data}
+  with (evidence/"progress.jsonl").open("a") as f:f.write(json.dumps(entry,sort_keys=True)+"\n")
+@@ -86,7 +87,18 @@
+  return {str(p.relative_to(root)):{"size":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in files}
+ configsPaths=[root/".swiftpm/configuration/mirrors.json",base/".swiftpm/configuration/mirrors.json"]
+ def configs():
+- return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in configsPaths}
++ result={}
++ for p in configsPaths:
++  try:pointerStat=p.lstat()
++  except FileNotFoundError:pointerStat=None
++  if pointerStat is None:
++   result[str(p.relative_to(root))]=None
++  else:
++   assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{"unexpectedPointerType":str(p),"mode":pointerStat.st_mode}
++   pointerRaw=p.read_bytes()
++   assert len(pointerRaw)==pointerStat.st_size,{"pointerSizeChanged":str(p)}
++   result[str(p.relative_to(root))]=hashlib.sha256(pointerRaw).hexdigest()
++ return result
+ assert output(["git","-C",str(root),"rev-parse","HEAD"]).strip()==source
+ assert output(["git","-C",str(root),"status","--porcelain"]) in ("", "?? .storage-pin\n")
+ ownedPin=root/".storage-pin"
+@@ -141,13 +153,13 @@
+ comparisonPacket=historicalRoot/"document-comparison-2d6cd6c-evidence.tar.gz"
+ assert comparisonPacket.stat().st_size==34775471 and hashlib.sha256(comparisonPacket.read_bytes()).hexdigest()=="a0fb39d2ec445091973cd0537da091b3a04094f5670130061f0610a2e2b73295"
+ # Historical failed/successful comparison packets remain immutable. Only the
+-# most recent executed HeadingHierarchy 38 is the current live cache witness.
++# most recent executed SourceStudy 38 is the current live cache witness.
+ 
+ rootProofPath=previousRoot/"root-complete-verification-r1.json"
+ assert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()=="1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a"
+ (evidence/"prior-topic10-root-proof.json").write_bytes(rootProofPath.read_bytes())
+ 
+-# The newest accepted HeadingHierarchy phase is the ONLY current live-cache witness.
++# The accepted HeadingHierarchy phase remains sealed historical custody; SourceStudy below is the current live-cache witness.
+ acceptedHeadingRoot=root.parent/"heading-hierarchy-native"
+ acceptedHeadingPhase=acceptedHeadingRoot/"mac1-heading-hierarchy-r1-warm"
+ acceptedHeadingReceiptPath=acceptedHeadingPhase/"receipt.json"
+@@ -162,7 +174,7 @@
+ assert acceptedHeadingReceipt["managedLeaseClosure"]["verified"] and len(acceptedHeadingReceipt["managedLeaseClosure"]["children"])==4
+ assert all(row["verified"] for row in acceptedHeadingReceipt["managedLeaseClosure"]["children"])
+ assert len(acceptedHeadingReceipt["appGrammar"])==3 and all(row["exitCode"]==0 and row["closureVerified"] for row in acceptedHeadingReceipt["appGrammar"])
+-acceptedHeadingInputPath=nativeRoot/"prior-heading-hierarchy-root-verification-inputs.json"
++acceptedHeadingInputPath=root.parent/"source-study-native/prior-heading-hierarchy-root-verification-inputs.json"
+ acceptedHeadingInputRaw=acceptedHeadingInputPath.read_bytes()
+ assert hashlib.sha256(acceptedHeadingInputRaw).hexdigest()=="19c49b8526a8b05d6dcb02aa7f737250d03f04bf414aebb0e0df4eb7cf572c60"
+ acceptedHeadingInput=json.loads(acceptedHeadingInputRaw)
+@@ -199,7 +211,7 @@
+ acceptedHeadingManifestRaw=acceptedHeadingManifestPath.read_bytes()
+ assert hashlib.sha256(acceptedHeadingManifestRaw).hexdigest()=="a3a27f1c66c676ea10cf2b04ff2991e0303bc8ac950a202cb48fb55add37a29f"
+ acceptedHeadingManifest=json.loads(acceptedHeadingManifestRaw);assert len(acceptedHeadingManifest)==38
+-for acceptedBundle in [acceptedHeadingPhase/"PinkhaKitTests.xctest",cache/"out/Products/Debug/PinkhaKitTests.xctest"]:
++for acceptedBundle in [acceptedHeadingPhase/"PinkhaKitTests.xctest"]:
+  assert {str(p.relative_to(acceptedBundle)) for p in acceptedBundle.rglob("*") if p.is_file() or p.is_symlink()}==set(acceptedHeadingManifest)
+  for name,value in acceptedHeadingManifest.items():
+   p=acceptedBundle/name
+@@ -251,6 +263,109 @@
+  str(acceptedHeadingPointerPaths[2]):None,str(acceptedHeadingPointerPaths[3]):None}
+ (evidence/"prior-heading-hierarchy10-pointers-before.json").write_text(json.dumps(acceptedHeadingPointersBefore,indent=2,sort_keys=True))
+ 
++# The newest accepted SourceStudy phase is the ONLY current live-cache witness.
++acceptedStudyRoot=root.parent/"source-study-native"
++acceptedStudyPhase=acceptedStudyRoot/"mac1-source-study-r1-warm"
++acceptedStudyReceiptPath=acceptedStudyPhase/"receipt.json"
++acceptedStudyReceiptRaw=acceptedStudyReceiptPath.read_bytes()
++assert hashlib.sha256(acceptedStudyReceiptRaw).hexdigest()=="a832ba040e4c660bfe6dff55a1feee09c61c5363367eb2ce83faa65d0605a438"
++acceptedStudyReceipt=json.loads(acceptedStudyReceiptRaw)
++assert acceptedStudyReceipt["source"]=="22302a3bc44717d13f1d65f14658fd886d0a40a8"
++assert acceptedStudyReceipt["nativeAcceptance"] and acceptedStudyReceipt["exitCode"]==0
++assert acceptedStudyReceipt["sourceCount"]==295 and acceptedStudyReceipt["dependencyCount"]==417
++assert acceptedStudyReceipt["inputsUnchanged"] and acceptedStudyReceipt["dependencyUnchanged"] and acceptedStudyReceipt["configurationUnchanged"]
++assert acceptedStudyReceipt["nativeProcessClosureVerified"] and not acceptedStudyReceipt["ownNativeAfter"]
++assert acceptedStudyReceipt["managedLeaseClosure"]["verified"] and len(acceptedStudyReceipt["managedLeaseClosure"]["children"])==4
++assert all(row["verified"] for row in acceptedStudyReceipt["managedLeaseClosure"]["children"])
++assert len(acceptedStudyReceipt["appGrammar"])==3 and all(row["exitCode"]==0 and row["closureVerified"] for row in acceptedStudyReceipt["appGrammar"])
++acceptedStudyInputPath=acceptedStudyRoot/"source-study-22302a3-evidence-r1-metadata/verification-inputs.json"
++acceptedStudyInputRaw=acceptedStudyInputPath.read_bytes()
++assert hashlib.sha256(acceptedStudyInputRaw).hexdigest()=="e41e3fd1d2950b80217e5212f22b795af9b171e6a5923a446b9e305e8fc3fbfe"
++acceptedStudyInput=json.loads(acceptedStudyInputRaw)
++assert acceptedStudyInput["schema"]=="pinkha-source-study-root-verification-inputs/1"
++assert acceptedStudyInput["nativeSource"]==acceptedStudyReceipt["source"]
++assert len(acceptedStudyInput["native"]["expectedMethods"])==10
++assert collections.Counter(acceptedStudyReceipt["startedMethods"])==collections.Counter(acceptedStudyReceipt["passedMethods"])==collections.Counter(acceptedStudyInput["native"]["expectedMethods"])
++assert [row["path"] for row in acceptedStudyReceipt["appGrammar"]]==[row["path"] for row in acceptedStudyInput["native"]["AppGrammar"]]
++acceptedStudyPacket=acceptedStudyRoot/"source-study-22302a3-evidence-r1.tar.gz"
++assert acceptedStudyPacket.stat().st_size==79987169 and hashlib.sha256(acceptedStudyPacket.read_bytes()).hexdigest()=="6b9e9403e437713f2112ef44455bcd09fed4e642a0a48d8274353a5c43a02253"
++acceptedStudyRootProofPath=pathlib.Path(STUDY_ROOT_PROOF["path"])
++acceptedStudyRootProofRaw=acceptedStudyRootProofPath.read_bytes()
++assert len(acceptedStudyRootProofRaw)==STUDY_ROOT_PROOF["bytes"] and hashlib.sha256(acceptedStudyRootProofRaw).hexdigest()==STUDY_ROOT_PROOF["sha256"]
++acceptedStudyRootProof=json.loads(acceptedStudyRootProofRaw)
++assert acceptedStudyRootProof["schema"]=="pinkha-root-source-study-complete-verification/1" and acceptedStudyRootProof["status"]=="PASS_READ_ONLY_COMPONENT_CUSTODY"
++assert acceptedStudyRootProof["source"]==acceptedStudyReceipt["source"] and acceptedStudyRootProof["actualNativePassed"]==10 and acceptedStudyRootProof["actualNativeFailed"]==0
++assert acceptedStudyRootProof["sourceGitBindings"]==295 and acceptedStudyRootProof["originalKitGitBindings"]==417 and acceptedStudyRootProof["originalContractGitBindings"]==6 and acceptedStudyRootProof["binaryFiles"]==38
++assert acceptedStudyRootProof["allEntriesIncludingNested"]==4778 and acceptedStudyRootProof["allRegularEntriesIncludingNested"]==4770 and acceptedStudyRootProof["literalSymlinkEntries"]==8 and acceptedStudyRootProof["frozenGCPRegularFiles"]==283 and not acceptedStudyRootProof["nativeReplay"] and not acceptedStudyRootProof["cacheMutation"]
++assert len(acceptedStudyRootProof["actualAppGrammarOnly"])==3 and acceptedStudyRootProof["fullAppTypecheckRuntimeDevice"]=="NOT_RUN"
++acceptedStudyRootClosurePath=acceptedStudyRoot/"root-complete-verification-r1-independent-closure.json"
++acceptedStudyRootClosureRaw=acceptedStudyRootClosurePath.read_bytes()
++assert len(acceptedStudyRootClosureRaw)==6559 and hashlib.sha256(acceptedStudyRootClosureRaw).hexdigest()=="37dbd29ac9a5ea481683ee560c8b88b536fb0e2b3e521caef580e12f7a289a0e"
++acceptedStudyRootClosure=json.loads(acceptedStudyRootClosureRaw)
++assert acceptedStudyRootClosure["schema"]=="pinkha-root-source-study-complete-independent-closure/1" and acceptedStudyRootClosure["status"]=="ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT"
++assert acceptedStudyRootClosure["rootProof"]==STUDY_ROOT_PROOF and acceptedStudyRootClosure["rootProofUnchanged"]
++assert acceptedStudyRootClosure["closedGitChildren"]==23 and len(acceptedStudyRootProof["ownGitRetired"])==23 and not acceptedStudyRootProof["ownGitActive"]
++assert acceptedStudyRootClosure["allCurrentNumericIdentitiesAbsent"] and len(acceptedStudyRootClosure["currentNumericObservations"])==24
++assert all(row["pidProbe"]==row["groupProbe"]=="ESRCH" and not row["numericGroup"] and row["observationOnly"] and row["signalAuthority"] is False for row in acceptedStudyRootClosure["currentNumericObservations"])
++assert len(acceptedStudyRootClosure["locks"])==3 and all(row["exclusiveProbe"]=="FREE" for row in acceptedStudyRootClosure["locks"])
++assert not acceptedStudyRootClosure["nativeReplay"] and not acceptedStudyRootClosure["cacheMutation"] and not acceptedStudyRootClosure["sourceMutation"]
++(evidence/"prior-source-study10-root-independent-closure.json").write_bytes(acceptedStudyRootClosureRaw)
++
++acceptedStudyManifestPath=acceptedStudyPhase/"binary-manifest.json"
++acceptedStudyManifestRaw=acceptedStudyManifestPath.read_bytes()
++assert hashlib.sha256(acceptedStudyManifestRaw).hexdigest()=="fe2692ce72bc165e1f8c3cd3a17de13103ce48b60f6624ba380aa241344bbcd4"
++acceptedStudyManifest=json.loads(acceptedStudyManifestRaw);assert len(acceptedStudyManifest)==38
++for acceptedBundle in [acceptedStudyPhase/"PinkhaKitTests.xctest",cache/"out/Products/Debug/PinkhaKitTests.xctest"]:
++ assert {str(p.relative_to(acceptedBundle)) for p in acceptedBundle.rglob("*") if p.is_file() or p.is_symlink()}==set(acceptedStudyManifest)
++ for name,value in acceptedStudyManifest.items():
++  p=acceptedBundle/name
++  if "sha256" in value:
++   assert stat.S_ISREG(p.lstat().st_mode) and not p.is_symlink(),("accepted Study regular member type",str(p))
++   assert p.stat().st_size==value["size"] and hashlib.sha256(p.read_bytes()).hexdigest()==value["sha256"]
++   assert p.stat().st_mode & 0o777 == value["mode"]
++  elif "symlink" in value:assert p.is_symlink() and os.readlink(p)==value["symlink"]
++acceptedStudyClosurePath=acceptedStudyPhase/"independent-readback-r1/receipt.json"
++assert hashlib.sha256(acceptedStudyClosurePath.read_bytes()).hexdigest()=="0f9d6be68313d11250ddc0959678ea8ade79a0e03fd38efe25eeb2738e05ce82"
++acceptedStudyClosure=json.loads(acceptedStudyClosurePath.read_bytes())
++assert acceptedStudyClosure["finitePhaseClosed"] and acceptedStudyClosure["allCurrentNumericObservationsAbsent"] and acceptedStudyClosure["sealedAndLiveBinaryFiles"]==38
++assert len(acceptedStudyClosure["locks"])==3 and all(row["free"] for row in acceptedStudyClosure["locks"])
++acceptedStudySealClosurePath=acceptedStudyRoot/"success-seal-r1-independent-closure.json"
++assert hashlib.sha256(acceptedStudySealClosurePath.read_bytes()).hexdigest()=="00d6eb03fa3e38f2cbac1330bab5a23a8d2de8c8ad4f2cff6c2f8ded3c9cb8cf"
++acceptedStudySealClosure=json.loads(acceptedStudySealClosurePath.read_bytes())
++assert acceptedStudySealClosure["sealerFinitePhaseClosed"] and acceptedStudySealClosure["allCurrentNumericObservationsAbsent"]
++assert acceptedStudySealClosure["custodyLeaseState"]=="finished" and acceptedStudySealClosure["custodyLeaseClosureState"]=="verified"
++assert acceptedStudySealClosure["packet"]["sha256"]=="6b9e9403e437713f2112ef44455bcd09fed4e642a0a48d8274353a5c43a02253"
++assert acceptedStudySealClosure["packet"]["members"]==1156 and acceptedStudySealClosure["packet"]["indexedFiles"]==1155
++for name,binding in [
++ ("managed-finished-lease",acceptedStudyClosure["managedLease"]),
++ ("custody-finished-lease",acceptedStudySealClosure["custodyLease"]),
++ ("log",acceptedStudyClosure["log"]),
++ ("sealer-receipt",acceptedStudySealClosure["sealerReceipt"])]:
++ p=pathlib.Path(binding["path"]);raw=p.read_bytes()
++ assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
++ if name.endswith("finished-lease"):
++  value=json.loads(raw);assert value["state"]=="finished" and value["closure_state"]=="verified"
++ (evidence/("prior-source-study10-"+name+".json")).write_bytes(raw)
++for name,p in [("receipt",acceptedStudyReceiptPath),("binary-manifest",acceptedStudyManifestPath),("independent-closure",acceptedStudyClosurePath),("sealer-independent-closure",acceptedStudySealClosurePath),("root-proof",acceptedStudyRootProofPath),("input-map",acceptedStudyInputPath)]:
++ (evidence/("prior-source-study10-"+name+".json")).write_bytes(p.read_bytes())
++acceptedStudySource=root.parent/"source-study"
++acceptedStudyPointerPaths=[acceptedStudySource/"Modules/PinkhaKit/Package.swift",acceptedStudySource/"Modules/PinkhaKit/Package.resolved",acceptedStudySource/".swiftpm/configuration/mirrors.json",acceptedStudySource/"Modules/PinkhaKit/.swiftpm/configuration/mirrors.json"]
++acceptedStudyPointersBefore={}
++for p in acceptedStudyPointerPaths:
++ try:pointerStat=p.lstat()
++ except FileNotFoundError:pointerStat=None
++ if pointerStat is None:
++  acceptedStudyPointersBefore[str(p)]=None
++ else:
++  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{"unexpectedPointerType":str(p),"mode":pointerStat.st_mode}
++  pointerRaw=p.read_bytes()
++  assert len(pointerRaw)==pointerStat.st_size,{"pointerSizeChanged":str(p)}
++  acceptedStudyPointersBefore[str(p)]={"sha256":hashlib.sha256(pointerRaw).hexdigest(),"bytes":len(pointerRaw)}
++assert acceptedStudyPointersBefore=={
++ str(acceptedStudyPointerPaths[0]):{"bytes":1374,"sha256":"66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"},
++ str(acceptedStudyPointerPaths[1]):{"bytes":380,"sha256":"d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e"},
++ str(acceptedStudyPointerPaths[2]):None,str(acceptedStudyPointerPaths[3]):None}
++(evidence/"prior-source-study10-pointers-before.json").write_text(json.dumps(acceptedStudyPointersBefore,indent=2,sort_keys=True))
+ 
+ # Preserve the genuine first compilation failure before any second cache use.
+ # Preserve the admission-only R2 refusal and the actual completed peer phase.
+@@ -314,7 +429,7 @@
+  assert hashlib.sha256(raw).hexdigest()==item["sha256"]
+  item["bytes"]=len(raw)
+  (evidence/("closed-engine-phase-proof-%d.json"%index)).write_bytes(raw)
+-(evidence/"peer-budget-closure-bindings.json").write_text(json.dumps({"proofs":peerClosureProofs,"scope":"Completed Space baseline and custody only. Current Engine source64MiB/256MiB; future allocations and all current live foreign leases remain separately accounted. No owner/UI/workspace release."},indent=2,sort_keys=True))
++(evidence/"peer-budget-closure-bindings.json").write_text(json.dumps({"proofs":peerClosureProofs,"scope":"Historical completed Space baseline and custody only. Current Engine TaskStream native2GiB/1.5GiB plus source64MiB/256MiB is separately forecast below; all current live foreign leases remain accounted. No owner/UI/workspace release."},indent=2,sort_keys=True))
+ 
+ failedPhase=previousRoot/"mac1-topic-questions-r1-warm"
+ failedReceiptPath=failedPhase/"receipt.json"
+@@ -358,7 +473,7 @@
+ (evidence/"prior-topic-r1-packet-binding.json").write_text(json.dumps({"path":str(failedPacket),"bytes":25990856,"sha256":"91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e","originalSource":failedReceipt["source"],"nativeMethods":0,"fullSourceInputs":293,"originalKitInputs":417,"failedProductNodes":121,"failedProductFiles":88,"originalAssertionsPreserved":True},indent=2,sort_keys=True))
+ 
+ 
+-priorInputsPath=nativeRoot/"prior-topic-root-verification-inputs.json"
++priorInputsPath=root.parent/"source-study-native/prior-topic-root-verification-inputs.json"
+ priorInputsRaw=priorInputsPath.read_bytes()
+ assert hashlib.sha256(priorInputsRaw).hexdigest()=="9ada0c44e82e50834ae01e5522dfd8594fbbeacd0def8f5654385a54aed2f886"
+ priorInputs=json.loads(priorInputsRaw)
+@@ -392,8 +507,10 @@
+   pointerRaw=p.read_bytes()
+   assert len(pointerRaw)==pointerStat.st_size,{"pointerSizeChanged":str(p)}
+   oldPointersBefore[str(p)]={"sha256":hashlib.sha256(pointerRaw).hexdigest(),"bytes":len(pointerRaw)}
+-preparation={"source":source,"cache":str(cache.resolve()),"previousSource":acceptedHeadingReceipt["source"],
+- "previousPacket":str(acceptedHeadingPacket),"previousPacketSHA256":"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a",
++preparation={"source":source,"cache":str(cache.resolve()),"previousSource":acceptedStudyReceipt["source"],
++ "previousPacket":str(acceptedStudyPacket),"previousPacketSHA256":"6b9e9403e437713f2112ef44455bcd09fed4e642a0a48d8274353a5c43a02253",
++ "historicalHeadingSource":acceptedHeadingReceipt["source"],"historicalHeadingPacket":str(acceptedHeadingPacket),"historicalHeadingPacketSHA256":"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a",
++ "acceptedStudyMetadata":acceptedStudyPointersBefore,
+  "historicalTopicSource":previousReceipt["source"],"historicalTopicPacket":str(previousPacket),"historicalTopicPacketSHA256":previousSHA,
+  "acceptedHeadingMetadata":acceptedHeadingPointersBefore,
+  "originalMetadata":oldPointersBefore}
+@@ -402,41 +519,71 @@
+  p=cache/name
+  if p.is_file():(evidence/("prior-cache-"+name)).write_bytes(p.read_bytes())
+ before=manifest();configBefore=configs()
+-sourceFreezePath=root.parent/"source-study-preclaim/native-source-freeze-r1.json"
+-assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c"
++sourceFreezePath=root.parent/"excerpt-find-preclaim/native-source-freeze-r1.json"
++assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="d2df91339613536217189190ea16f051c4baa1701091fdef885bbd5613bff35e"
+ sourceFreeze=json.loads(sourceFreezePath.read_bytes())
+-assert sourceFreeze["schema"]=="pinkha-source-study-native-source-freeze/1" and sourceFreeze["source"]==source and sourceFreeze["sourceOnly"] is True and sourceFreeze["native"]==0
++assert sourceFreeze["schema"]=="pinkha-excerpt-find-native-source-freeze/1" and sourceFreeze["source"]==source and sourceFreeze["sourceOnly"] is True and sourceFreeze["native"]==0
+ assert before==sourceFreeze["sourceManifest"],"all frozen current source/App inputs must match the exact preflight original source"
+ (evidence/"prior-source-freeze.json").write_bytes(sourceFreezePath.read_bytes())
+-assert len(before)==int("295")
+-assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift"]["sha256"]=="2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8"
+-assert before["Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift"]["sha256"]=="2a33c57e2e805b2c32a3fb49493909ec48e21f9a89d5eac9d809397e9a1936d0"
++sourceStagePath=root.parent/"excerpt-find-preclaim/source-full-package-freeze-r1.json"
++sourceStageRaw=sourceStagePath.read_bytes()
++assert len(sourceStageRaw)==1341415 and hashlib.sha256(sourceStageRaw).hexdigest()=="8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b"
++sourceStage=json.loads(sourceStageRaw)
++assert sourceStage["status"]=="SOURCE_PREPARED" and sourceStage["sourcePrepared"] and sourceStage["allOwnedChildrenClosed"] and sourceStage["sourceOnly"] and not sourceStage["nativeDispatched"] and not sourceStage["cacheReadOrMutation"]
++assert sourceStage["source"]==source and sourceStage["sourceCount"]==298 and sourceStage["sourceBytes"]==3484852 and sourceStage["originalContractsCount"]==6
++assert len(sourceStage["steps"])==23 and all(row["closure"]["verified"] and row["closure"]["reaped"] and row["closure"]["pidState"]==row["closure"]["groupState"]=="ESRCH" for row in sourceStage["steps"])
++sourceStageClosurePath=root.parent/"excerpt-find-preclaim/source-full-package-freeze-r1-independent-closure.json"
++sourceStageClosureRaw=sourceStageClosurePath.read_bytes()
++assert len(sourceStageClosureRaw)==13354 and hashlib.sha256(sourceStageClosureRaw).hexdigest()=="2b039f347c1b011c82c890b27c827c0a62cc82407999bf81f3779d3ec90dd8fd"
++sourceStageClosure=json.loads(sourceStageClosureRaw)
++assert sourceStageClosure["schema"]=="pinkha-excerpt-find-full-package-independent-closure/1" and sourceStageClosure["source"]==source
++assert sourceStageClosure["allSourceAndContractBytesReverified"] and sourceStageClosure["oldPointersUnchanged"] and sourceStageClosure["historicalAll23ChildrenClosed"]
++assert sourceStageClosure["allCurrentNumericObservationsAbsent"] and len(sourceStageClosure["currentNumericObservations"])==24
++assert len(sourceStageClosure["locks"])==2 and all(row["free"] for row in sourceStageClosure["locks"])
++assert sourceStageClosure["nativeDispatched"] is False and sourceStageClosure["cacheReadOrMutation"] is False and sourceStageClosure["grammarDispatched"] is False
++assert sourceStageClosure["sourceFreeze"]=={"path":str(sourceFreezePath),"bytes":185128,"sha256":"d2df91339613536217189190ea16f051c4baa1701091fdef885bbd5613bff35e"}
++assert sourceFreeze["sourceCount"]==len(sourceFreeze["sourceGitBindings"])==298 and sourceFreeze["sourceBytes"]==3484852 and sourceFreeze["originalContractsCount"]==len(sourceFreeze["originalContracts"])==6
++assert sourceFreeze["priorSourceStudyPointersBefore"]==sourceFreeze["priorSourceStudyPointersAfter"]==acceptedStudyPointersBefore
++sourceContractsBefore={}
++for name,item in sourceFreeze["originalContracts"].items():
++ p=pathlib.Path(item["path"]);contractStat=p.lstat();raw=p.read_bytes()
++ assert stat.S_ISREG(contractStat.st_mode) and not p.is_symlink()
++ assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
++ assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["gitBlob"]
++ sourceContractsBefore[name]={"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(contractStat.st_mode)}
++(evidence/"source-contracts-before.json").write_text(json.dumps(sourceContractsBefore,indent=2,sort_keys=True))
++(evidence/"prior-source-stage-receipt.json").write_bytes(sourceStageRaw)
++(evidence/"prior-source-stage-independent-closure.json").write_bytes(sourceStageClosureRaw)
++
++assert len(before)==int("298")
++assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift"]["sha256"]=="9b2d654ab7ad201e7ad78d15c47109e2794ee12ae007a67ac95be493906b5ee7"
++assert before["Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift"]["sha256"]=="b39744ae9d36d4a88f2aa68677e055aff613b006708a24b71a1dfd46ace30a63"
+ (evidence/"source-before.json").write_text(json.dumps(before,indent=2,sort_keys=True))
+-priorDependencyPath=acceptedHeadingPhase/"dependency-before.json"
++priorDependencyPath=acceptedStudyPhase/"dependency-before.json"
+ priorDependencyBytes=priorDependencyPath.read_bytes()
+-with tarfile.open(acceptedHeadingPacket,"r:gz") as archive:
++with tarfile.open(acceptedStudyPacket,"r:gz") as archive:
+  matches=[m for m in archive.getmembers() if m.isfile() and m.name.endswith("dependency-before.json")]
+  assert any(archive.extractfile(m).read()==priorDependencyBytes for m in matches)
+ expectedDependency=json.loads(priorDependencyBytes)
+ assert len(expectedDependency)==417
+ (evidence/"prior-fc4-dependency-manifest.json").write_bytes(priorDependencyBytes)
+-cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchSourceStudyTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-source-study-r1-warm",
++cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchExcerptFindTests"]
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-excerpt-find-r1-warm",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"EXISTING_ORIGINAL_FC4_WARM_CACHE","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+  "toolchain":run(["/usr/bin/xcrun","swift","--version"]),"xcode":run(["/usr/bin/xcodebuild","-version"]),
+  "sdk":run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"]),
+-   "cacheReuse":"Own original research warm cache. Actual Heading13f receipt9c2, packeta954, independentf7f/seala287 and the exact independent Root proof are required with all38 executed sealed/live members before reuse. Original417fc4 plus four Heading and four historical Topic pointer paths remain exact. TopicR4 sealed38/Root1673, original compile/refusal/sealer history, Heading and Comparison packets remain immutable.",
+-   "dispatchNote":"Ordered saved-excerpt study through original captured-source review. Genuine full original PinkhaKit Core10; exact Study view, existing Workspace view and existing CollectedSourceReview view syntax parse ONLY. Full App typecheck/mounted original reader/modal/clipboard/device acceptance remains NOT_RUN.",
+-   "priorAttempt":"First proposed SourceStudy native phase. HeadingHierarchy actually passed10 with App3 grammar and complete immutable custody. TopicR4 historical10/38 and original compile/refusal/sealer failures remain preserved. The newest executed Heading38 alone witnesses the current live cache. No source review or grammar result implies App runtime acceptance."}
+-plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-source-study10-warm-Mac1-R1"],30))
++   "cacheReuse":"Own original research warm cache. Actual SourceStudy223 receipta832, packet6b9e, independent0f9d/seal00d6 and Root9fda/37db are required with all38 executed sealed/live members before reuse. Original417fc4 plus four Study, four Heading and four Topic pointer paths remain exact. Heading13f and TopicR4 sealed38, their Root proofs, all original compile/refusal/sealer history and Comparison packets remain immutable.",
++   "dispatchNote":"Saved-excerpt occurrence search and navigation through unchanged original captured-source review hooks. Genuine full original PinkhaKit Core10; exact new ExcerptFind view and existing Workspace view syntax parse ONLY. Full App typecheck/mounted original reader/modal/locale delivery/device acceptance remains NOT_RUN.",
++   "priorAttempt":"First proposed ExcerptFind native phase. SourceStudy actually passed10 with App3 grammar and complete Root-verified immutable custody. HeadingHierarchy and TopicR4 historical10/38 plus original compile/refusal/sealer failures remain preserved. The newest executed Study38 alone witnesses the current live cache. No source review or grammar result implies App runtime acceptance."}
++plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-excerpt-find10-warm-Mac1-R1"],30))
+ assert plan["workspace"]==str(root)
+ storageState=pathlib.Path("/Users/m1/.local/state/mac-storage")
+ workspaceLease=(storageState/"locks"/plan["workspace_lock_key"]).open("a+")
+ fcntl.flock(workspaceLease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+ receipt["storagePlan"]=plan
+-priorWorkspaceLease=(storageState/"locks"/acceptedHeadingReceipt["storagePlan"]["workspace_lock_key"]).open("a+")
++priorWorkspaceLease=(storageState/"locks"/acceptedStudyReceipt["storagePlan"]["workspace_lock_key"]).open("a+")
+ fcntl.flock(priorWorkspaceLease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+ assert "Xcode 27.0" in receipt["xcode"]["stdout"],receipt["xcode"]
+ storageLeasePath=storageState/"leases"/(plan["job_key"]+".direct-swiftpm.json")
+@@ -526,7 +673,7 @@
+  finally:
+   signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
+ def interrupt_owned(signum,frame):
+- raise InterruptedError("Owned SourceStudy phase interrupted by signal "+str(signum))
++ raise InterruptedError("Owned ExcerptFind phase interrupted by signal "+str(signum))
+ for caughtSignal in [signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM]:
+  signal.signal(caughtSignal,interrupt_owned)
+ atexit.register(close_storage_lease)
+@@ -632,8 +779,8 @@
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+  {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+- {"owner":"Engine Space candidate9 and full custody closed; current source64MiB/256MiB only","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+- {"owner":"PDF conservative prior native+source ceiling1GiB+160MiB/1.5GiB+256MiB retained; actual current custody only, no queued native","disk":1024**3+160*1024**2,"memory":3*1024**3//2+256*1024**2,"processes":4,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
++ {"owner":"Engine TaskStream baseline-r3 allocated native2GiB/1.5GiB plus source64MiB/256MiB; retain until explicit actual disposition","disk":2*1024**3+64*1024**2,"memory":3*1024**3//2+256*1024**2,"processes":4,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++ {"owner":"PDF candidate native/full custody closed; current source160MiB/256MiB and separate Root intake, no PDF native allocation","disk":160*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
+ ]
+ pendingDisk=0;pendingMemory=0
+ for item in announced:
+@@ -653,7 +800,7 @@
+  "requiredMemory":requiredMemory,"diagnosticProcessForecast":diagnosticProcessForecast,"processAdmissionGate":False,
+  "memoryForecast":{"ownWarmNative":3*1024**3//2,"OSAndDynamicMargin":3*1024**3//2},
+  "zeroQuantifiedIncrementReservations":[x["path"] for x in liveLeases if not known_exclusive_device_only(x["lease"]) and lease_growth(x["lease"])==0],
+-    "authority":"Exact5 SourceStudy paths task1221205778055067 under IDEA01/06; source allocation4429b845. Original saved source review and authorized full-group/selected-source rereads, canonical capture/provenance/edition identity, one-use current handoff and existing Model/provider/Coordinator unchanged. Separate native grant required after actual Heading Root proof. Prior Heading10/live38/a954/f7/a287 and all Topic history retained. Own512MiB/1.5GiB, current conservative peer totals, canonical77ffe, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins; no process-count gate."}
++    "authority":"Exact4 ExcerptFind paths task1221210479402423 under IDEA01; source allocationbc68a7c1. Original saved-excerpt occurrence ranges, complete canonical group/selected-source rereads, observed-session query/locale/owner generation and once-only original reader handoff. Existing Model/provider/Review/Coordinator unchanged. Separate native grant required after actual source298/6/4 closure. Prior Study10/live38/6b9e/0f9d/00d6/Root9fda37db and all Heading/Topic history retained. Own512MiB/1.5GiB plus current source64MiB/256MiB, current peer totals, canonical77ffe, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins; no process-count gate."}
+ receipt["conflictingOriginalCompiler"]=[x for x in liveLeases if originalSDK in str(x["lease"].get("workspace",""))]
+ receipt["originalSDKHostBoundary"]="Original SDK/App producer remains on Mac2 under root coordination; no SDK cache, source, lock or pin is changed. Fresh managed leases on this host are protected independently; named process inventory is not claimed complete."
+ receipt["originalSDKPins"]={}
+@@ -725,7 +872,7 @@
+  (evidence/"app-grammar.json").write_text(json.dumps(receipt["appGrammar"],indent=2,sort_keys=True))
+  assert grammarResult["closureVerified"],grammarResult
+  assert grammarCode==0,grammarResult
+-receipt["appGrammarNote"]="Three exact App consumer files syntax parse only: new saved-excerpt Study view, existing Workspace view, and existing CollectedSourceReview view. No full App typecheck, mounted modal/currentness/original reader/window/device acceptance. Core10 executes in the full original PinkhaKit package separately."
++receipt["appGrammarNote"]="Two exact App consumer files syntax parse only: new ExcerptFind view and existing Workspace view. No full App typecheck, mounted modal/currentness/original reader/window/device acceptance or instantaneous global locale delivery. Core10 executes in the full original PinkhaKit package separately."
+ nativeEnvironment=dict(os.environ)
+ with (evidence/"swift-test.log").open("w") as log:
+  nativeProcess=launch_owned(cmd,"Original full PinkhaKit Core10",log,nativeEnvironment)
+@@ -776,6 +923,31 @@
+ assert receipt["priorHeadingPointersAfter"]==acceptedHeadingPointersBefore
+ receipt["priorHeadingPointersUnchanged"]=True
+ 
++receipt["priorStudyPointersAfter"]={}
++assert len(acceptedStudyPointerPaths)==4 and set(acceptedStudyPointersBefore)=={str(p) for p in acceptedStudyPointerPaths}
++for p in acceptedStudyPointerPaths:
++ try:pointerStat=p.lstat()
++ except FileNotFoundError:pointerStat=None
++ if pointerStat is None:
++  afterPointer=None
++ else:
++  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{"unexpectedPointerType":str(p),"mode":pointerStat.st_mode}
++  pointerRaw=p.read_bytes()
++  assert len(pointerRaw)==pointerStat.st_size,{"pointerSizeChanged":str(p)}
++  afterPointer={"sha256":hashlib.sha256(pointerRaw).hexdigest(),"bytes":len(pointerRaw)}
++ receipt["priorStudyPointersAfter"][str(p)]=afterPointer
++ assert afterPointer==acceptedStudyPointersBefore[str(p)],{"acceptedStudyPointerChanged":str(p)}
++assert receipt["priorStudyPointersAfter"]==acceptedStudyPointersBefore
++receipt["priorStudyPointersUnchanged"]=True
++sourceContractsAfter={}
++for name,item in sourceFreeze["originalContracts"].items():
++ p=pathlib.Path(item["path"]);contractStat=p.lstat();raw=p.read_bytes()
++ assert stat.S_ISREG(contractStat.st_mode) and not p.is_symlink()
++ sourceContractsAfter[name]={"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(contractStat.st_mode)}
++assert sourceContractsAfter==sourceContractsBefore
++receipt["originalContractsUnchanged"]=True
++(evidence/"source-contracts-after.json").write_text(json.dumps(sourceContractsAfter,indent=2,sort_keys=True))
++
+ assert ownedPin.read_bytes()==ownedPinBefore,"own retention pin changed"
+ receipt["ownedRetentionPinUnchanged"]=True
+ after=manifest();depAfter=dep_manifest()
+@@ -793,14 +965,14 @@
+ receipt["logSHA256"]=hashlib.sha256((evidence/"swift-test.log").read_bytes()).hexdigest()
+ receipt["runnerSHA256"]=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+ logText=(evidence/"swift-test.log").read_text()
+-testSource=(base/"Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift").read_text()
++testSource=(base/"Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift").read_text()
+ allMethodNames=sorted(re.findall(r"\bfunc (test\w+)\(",testSource))
+ assert len(allMethodNames)==10 and len(set(allMethodNames))==10
+ expectedNames=allMethodNames
+ assert all(name in allMethodNames for name in expectedNames)
+ receipt["unchangedAcceptanceMethodsNotSelected"]=[name for name in allMethodNames if name not in expectedNames]
+-startedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchSourceStudyTests (test\w+)\]' started",logText)
+-passedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchSourceStudyTests (test\w+)\]' passed",logText)
++startedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchExcerptFindTests (test\w+)\]' started",logText)
++passedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchExcerptFindTests (test\w+)\]' passed",logText)
+ receipt["expectedMethods"]=expectedNames
+ receipt["startedMethods"]=startedNames
+ receipt["passedMethods"]=passedNames
+@@ -808,7 +980,7 @@
+ receipt["nativeAcceptance"]=(receipt["exitCode"]==0 and collections.Counter(startedNames)==collections.Counter(expectedNames)
+  and collections.Counter(passedNames)==collections.Counter(expectedNames) and "Executed 10 tests, with 0 failures" in logText)
+ receipt["measurementOnly"]=False
+-receipt["qualificationBoundary"]="Ten actual original-package Core methods qualify complete ordered capture/group/link-only/edition identity, saved-only navigation, full-input rereads, synchronous presentation retirement, once-only reader handoff and held Task retirement/cancellation. Original source DTOs/codec/formatter/reader-selection types are reused. App3 grammar only; full App typecheck/mounted modal and original reader behavior, UI and device acceptance remain NOT_RUN."
++receipt["qualificationBoundary"]="Ten actual original-package Core methods qualify ordered original UTF16 nonoverlapping occurrences, unchanged saved text/full-group/link-only/edition identity, exact query and observed locale authority, genuine extra-hit truncation, same-capture navigation retirement, once-only reader handoff and held Task retirement/cancellation. Original source DTOs/codec/formatter/reader-selection types are reused. App2 grammar only; full App typecheck/mounted modal/reader/UI/device and instantaneous external locale delivery remain NOT_RUN."
+ 
+ if startedNames:
+  bundle=cache/"out/Products/Debug/PinkhaKitTests.xctest"

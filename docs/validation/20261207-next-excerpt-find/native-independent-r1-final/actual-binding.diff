@@ -1,0 +1,9 @@
+--- Root-reviewed-f30ea8-UNBOUND
++++ actual-e51c685e-bound-observer
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,ctypes,fcntl,datetime,shutil,stat
+-EXPECTED_RECEIPT_SHA256="UNBOUND_EXCERPT_FIND_NATIVE_RECEIPT_SHA256"
++EXPECTED_RECEIPT_SHA256="e51c685e8537e96ceafa71de6189e42aeee296c44aa9bc3fb4f7632d6a1561a2"
+ assert "UNBOUND" not in EXPECTED_RECEIPT_SHA256 and len(EXPECTED_RECEIPT_SHA256)==64,"Actual native result is not bound; this source template must not run"
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a")
+ phase=root/"excerpt-find-native/mac1-excerpt-find-r1-warm"

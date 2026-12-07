@@ -1,0 +1,17 @@
+--- unbound-f59f
++++ actual-c32f-launcher
+@@ -1,10 +1,10 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-template-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final")
+ SCRIPT=BASE/"control-independent-read-r1.py"
+-EXPECTED_STAGE_RECEIPT_SHA256="UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256"
+-EXPECTED_STAGE_RECEIPT_BYTES="UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_BYTES"
++EXPECTED_STAGE_RECEIPT_SHA256="c32f840479ae63cc601b2ae9599e41bef21fc16b3883cd8af318ee5598b3a642"
++EXPECTED_STAGE_RECEIPT_BYTES=1167977
+ assert "UNBOUND" not in EXPECTED_STAGE_RECEIPT_SHA256 and type(EXPECTED_STAGE_RECEIPT_BYTES) is int and EXPECTED_STAGE_RECEIPT_BYTES>0
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='fa0cafe48260a90f69a29cfa2db3019662061d0fc71eb6b1720b687fd785175d'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='4511911ea137692217f431f2d86ea54b5943f2c9db11d644deb94ee7da0722ca'
+ RECEIPT=BASE/"control-independent-read-r1-transport.json"
+ OUT=BASE/"control-independent-read-r1-stdout.bin"
+ ERR=BASE/"control-independent-read-r1-stderr.bin"

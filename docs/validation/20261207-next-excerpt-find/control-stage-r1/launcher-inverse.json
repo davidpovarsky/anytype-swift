@@ -1,0 +1,64 @@
+{
+  "child": {
+    "bytes": 5515,
+    "gitBlob": "2f6c50cb1cca0af5c9ac1d2d289355a1798db206",
+    "name": "launch-final-controller-stage-r1.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/launch-final-controller-stage-r1.py",
+    "sha256": "88134317a76e876a7a5386da5f5dd3ef8724d1f1764672ca4b677ad43e4f0d83"
+  },
+  "executed": false,
+  "functionsExact": [
+    "save",
+    "observe",
+    "stop",
+    "interrupted"
+  ],
+  "parent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/launch-source-full-package-freeze-r1.py",
+    "sha256": "32519e0a53d195baa0eaab07135913953575ca046ee0716a6528dd2fdd174def"
+  },
+  "replacements": [
+    {
+      "count": 1,
+      "new": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1\")",
+      "old": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1\")"
+    },
+    {
+      "count": 1,
+      "new": "SCRIPT=BASE/\"final-controller-stage-r1.py\"",
+      "old": "SCRIPT=BASE/\"source-full-package-freeze-r1.py\""
+    },
+    {
+      "count": 1,
+      "new": "5a43d80fbe4d045c52d1abfd990699c9f2e559719a87841a716c5be27346a3ee",
+      "old": "2819c69b8d954daadaaa6194503ad6b38d7e75a1744c8f020b922d397abf6fe1"
+    },
+    {
+      "count": 1,
+      "new": "RECEIPT=BASE/\"final-controller-stage-r1-transport.json\"",
+      "old": "RECEIPT=BASE/\"source-full-package-freeze-r1-transport.json\""
+    },
+    {
+      "count": 1,
+      "new": "OUT=BASE/\"final-controller-stage-r1-stdout.bin\"",
+      "old": "OUT=BASE/\"source-full-package-freeze-r1-stdout.bin\""
+    },
+    {
+      "count": 1,
+      "new": "ERR=BASE/\"final-controller-stage-r1-stderr.bin\"",
+      "old": "ERR=BASE/\"source-full-package-freeze-r1-stderr.bin\""
+    },
+    {
+      "count": 1,
+      "new": "\"schema\":\"pinkha-excerpt-find-control-stage-transport/1\"",
+      "old": "\"schema\":\"pinkha-excerpt-find-source-freeze-transport/1\""
+    },
+    {
+      "count": 1,
+      "new": " frozen=[x for x in rows if \"frozenSourceBase64\" in x]\n assert not frozen,\"Control-only stage must not emit or replace the accepted source freeze\"\n if summary[\"sourcePrepared\"]:\n  assert summary[\"sourceCount\"]==298 and summary[\"sourceBytes\"]==3484852 and summary[\"stagedControlFiles\"]==6\n  assert summary[\"nativeControlDirectory\"]==\"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native\"\n  r[\"stagedControlFiles\"]=summary[\"stagedControlFiles\"];r[\"stagedControlBytes\"]=summary[\"stagedControlBytes\"]\n",
+      "old": " frozen=[x for x in rows if \"frozenSourceBase64\" in x]\n if summary[\"sourcePrepared\"]:\n  assert len(frozen)==1\n  raw=base64.b64decode(frozen[0][\"frozenSourceBase64\"],validate=True);binding=frozen[0][\"frozenSource\"]\n  assert len(raw)==binding[\"bytes\"] and hashlib.sha256(raw).hexdigest()==binding[\"sha256\"]\n  value=json.loads(raw);assert value[\"source\"]==r[\"source\"] and value[\"native\"]==0\n  target=BASE/\"native-source-freeze-r1.json\"\n  with target.open(\"xb\") as f:f.write(raw)\n  r[\"frozenSource\"]={**binding,\"gcpCopy\":str(target),\"sourceCount\":value[\"sourceCount\"],\"sourceBytes\":value[\"sourceBytes\"],\"originalContractsCount\":value[\"originalContractsCount\"]}\n else:assert not frozen\n"
+    }
+  ],
+  "schema": "pinkha-excerpt-find-control-stage-launcher-inverse/1",
+  "wholeInverseExact": true
+}

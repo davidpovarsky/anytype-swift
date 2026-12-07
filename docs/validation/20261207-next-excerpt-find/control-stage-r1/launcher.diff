@@ -1,0 +1,42 @@
+--- actual-32519
++++ control-stage-r1-launcher
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1")
+-SCRIPT=BASE/"source-full-package-freeze-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='2819c69b8d954daadaaa6194503ad6b38d7e75a1744c8f020b922d397abf6fe1'
+-RECEIPT=BASE/"source-full-package-freeze-r1-transport.json"
+-OUT=BASE/"source-full-package-freeze-r1-stdout.bin"
+-ERR=BASE/"source-full-package-freeze-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1")
++SCRIPT=BASE/"final-controller-stage-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='5a43d80fbe4d045c52d1abfd990699c9f2e559719a87841a716c5be27346a3ee'
++RECEIPT=BASE/"final-controller-stage-r1-transport.json"
++OUT=BASE/"final-controller-stage-r1-stdout.bin"
++ERR=BASE/"final-controller-stage-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-excerpt-find-source-freeze-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-excerpt-find-control-stage-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -64,15 +64,11 @@
+  assert summary["nativeDispatched"] is False and summary["cacheReadOrMutation"] is False
+  r["remoteSummary"]=summary
+  frozen=[x for x in rows if "frozenSourceBase64" in x]
++ assert not frozen,"Control-only stage must not emit or replace the accepted source freeze"
+  if summary["sourcePrepared"]:
+-  assert len(frozen)==1
+-  raw=base64.b64decode(frozen[0]["frozenSourceBase64"],validate=True);binding=frozen[0]["frozenSource"]
+-  assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
+-  value=json.loads(raw);assert value["source"]==r["source"] and value["native"]==0
+-  target=BASE/"native-source-freeze-r1.json"
+-  with target.open("xb") as f:f.write(raw)
+-  r["frozenSource"]={**binding,"gcpCopy":str(target),"sourceCount":value["sourceCount"],"sourceBytes":value["sourceBytes"],"originalContractsCount":value["originalContractsCount"]}
+- else:assert not frozen
++  assert summary["sourceCount"]==298 and summary["sourceBytes"]==3484852 and summary["stagedControlFiles"]==6
++  assert summary["nativeControlDirectory"]=="/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native"
++  r["stagedControlFiles"]=summary["stagedControlFiles"];r["stagedControlBytes"]=summary["stagedControlBytes"]
+  r["state"]="closed" if r["transportClosure"]["verified"] and summary["allOwnedChildrenClosed"] else "closure_pending"
+ except BaseException as error:
+  r["error"]={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}

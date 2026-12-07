@@ -1,0 +1,12 @@
+--- reviewed-template590
++++ granted-final-launcher
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-transport-template-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/native-transport-r1-final")
+ SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='48c70c250e0c7753d7cc346d955b49e3cfbfe56f2561aad38d917c2fbe7bd779'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='3d26594a5c83a84b5c33dde399d7329a61803ab6ec55c56acf0f363ee9cc8036'
+ RECEIPT=BASE/"native-r1-transport.json"
+ OUT=BASE/"native-r1-stdout.bin"
+ ERR=BASE/"native-r1-stderr.bin"

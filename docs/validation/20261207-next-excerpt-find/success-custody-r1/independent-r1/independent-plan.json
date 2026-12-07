@@ -1,0 +1,127 @@
+{
+  "actualSealer": {
+    "admission": {
+      "availableMemory": 8418135900,
+      "freeDisk": 10519826432,
+      "requiredDisk": 7222591488,
+      "requiredMemory": 2952790016
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheMutated": false,
+    "children": 7,
+    "controllerPGID": 33976,
+    "controllerPID": 33976,
+    "custodyAllocatedBytes": 132390912,
+    "custodyCompleted": true,
+    "custodyLease": {
+      "bytes": 2686,
+      "closure_state": "verified",
+      "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-excerpt-find-success-custody-r1.json",
+      "sha256": "2e2a2eb611a2f590d818783c41e8fb18aa78a56c1a791412037d5e93bae18407",
+      "state": "finished"
+    },
+    "dependencyCount": 417,
+    "error": null,
+    "nativeDispatched": false,
+    "packet": {
+      "bytes": 101232813,
+      "indexedFiles": 1099,
+      "manifestPath": "excerpt-find-307b962-evidence-r1/manifest.json",
+      "manifestSHA256": "7a9effe787edfac8fb2d1b388cc1035b819280df5747e7102fae5022f956af71",
+      "members": 1100,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/excerpt-find-307b962-evidence-r1.tar.gz",
+      "sha256": "6ff777a1fa450ab977264a4399c1b68bdbf9bedffea6e9243188f5d87730f10c"
+    },
+    "receiptBytes": 1227079,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/success-seal-r1-controller.json",
+    "receiptSHA256": "cf57405d13ce255a2ea5f98a3f9d7bcd4539573e6447b08c21bfbf92e5eee49a",
+    "sourceCount": 298,
+    "status": "SEALED",
+    "supplementalInputs": 6
+  },
+  "actualSealerJob": "job_a9121cb9dd81",
+  "actualSealerTransport": {
+    "bytes": 2999,
+    "closure": {
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 1867629,
+      "pid": 1867629,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/success-seal-r1-transport.json",
+    "sha256": "8a716fa4091615fd787300ab56cbffab1e00027e16f37938b0f59579c594b93f",
+    "state": "closed"
+  },
+  "at": "2026-12-07T08:51:07.127598+00:00",
+  "currentManualHoldMiB": {
+    "disk": 576,
+    "memory": 1792
+  },
+  "custodyBudgetBytes": 209715200,
+  "deadlinesSeconds": {
+    "transportAlarm": 55,
+    "transportWait": 45
+  },
+  "files": [
+    {
+      "bytes": 6962,
+      "gitBlob": "ffa20d23777ffabdd15304dfd475b0772e10af19",
+      "name": "success-seal-r1-independent-observer.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/independent-r1/success-seal-r1-independent-observer.py",
+      "sha256": "ae196706c74c67587b476af7afe1815a07a0d1d1855f7c2a04d21ae5336b43e4"
+    },
+    {
+      "bytes": 3911,
+      "gitBlob": "2c50109702105ccfa26f149aacbc625b0a5dd162",
+      "name": "launch-success-seal-r1-independent-read.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/independent-r1/launch-success-seal-r1-independent-read.py",
+      "sha256": "167dbc44672133c33dc9e337f9655ebd204a5f882f7616a55258838120cdbf4c"
+    },
+    {
+      "bytes": 8905,
+      "gitBlob": "26afe5783d6061546b93f6268e89407ecc8d7bdd",
+      "name": "reader.diff",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/independent-r1/reader.diff",
+      "sha256": "0d7c13941d118e72b46476a813dbf9dd01d5f772d36def8bb8895bc9049db7d0"
+    },
+    {
+      "bytes": 739,
+      "gitBlob": "41bb39ec7f8114007367cc565cfee9ef916bad1d",
+      "name": "launcher.diff",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/independent-r1/launcher.diff",
+      "sha256": "7ad2e6213825c71f2049fe811629b111ebdaae9b2fe9d8b4027cde9c5908af83"
+    },
+    {
+      "bytes": 6145,
+      "gitBlob": "b0f63790680433c6a370b0482950b2fd6b411ad5",
+      "name": "source-inverse.json",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1/independent-r1/source-inverse.json",
+      "sha256": "9815b83cc88e0c5ab9807152f898354027f9bed422373d204975afe4decd3e31"
+    }
+  ],
+  "fullArchiveBoundary": "Independent reader hashes the entire actual packet, verifies its complete manifest identity and five metadata maps plus all four literal symlinks. Full member readback and unchanged original inputs are required from the exactly pinned actual sealer receipt; independent Root full recursive verification remains a separate later phase.",
+  "inputScope": {
+    "archiveMembers": 1100,
+    "binaryFiles": 38,
+    "contracts": 6,
+    "dependency": 417,
+    "manifestFiles": 1099,
+    "metadataSymlinks": 4,
+    "pointers": 12,
+    "source": 298
+  },
+  "nativeAcceptanceBoundary": "Existing actual10 PASS/App2 grammar only; no new compiler/runtime/device qualification.",
+  "newTopLevelAcceptanceGuard": "Require allCurrentNumericObservationsAbsent before proof creation; every predecessor2+3 function remains byte-exact.",
+  "observations": "Use seven actual receipt-declared owned child PID/PGID values plus actual controller33976; require all8 absent and empty groups before writing proof. Numbers authorize no signal.",
+  "originalLiteralModes": 511,
+  "requiresRootReviewAndSeparateObserverGrant": true,
+  "schema": "pinkha-excerpt-find-custody-independent-source-plan/1",
+  "sourceBudgetMiB": {
+    "disk": 64,
+    "memory": 256
+  },
+  "status": "SOURCE_ONLY_NOT_INVOKED"
+}
