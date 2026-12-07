@@ -1,0 +1,18 @@
+--- 
++++ 
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-template-r1")
+ SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='866a469e29204e3fffbfbb3f524c799c862ad348fc1174fc9ea0eccf1b00511f'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='3be007dafff1ac4da640ef167875096b8e481c1d59c838daf22dc4206754b408'
+ RECEIPT=BASE/"native-r1-transport.json"
+ OUT=BASE/"native-r1-stdout.bin"
+ ERR=BASE/"native-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-heading-hierarchy-native-transport/1","source":"13f560c0b66480eb959834557b87274ee84281a5","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":420,"outerWaitSeconds":720,"state":"preparing"}
++r={"schema":"pinkha-source-study-native-transport/1","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":420,"outerWaitSeconds":720,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
