@@ -46,8 +46,10 @@ public final class SynchronizedArray<T>: @unchecked Sendable {
         }
         set {
             lock.lock()
+            let removed = storage[index]
             storage[index] = newValue
             lock.unlock()
+            withExtendedLifetime(removed) {}
         }
     }
 
@@ -84,14 +86,22 @@ public final class SynchronizedArray<T>: @unchecked Sendable {
 
     public func removeAll() {
         lock.lock()
+        let removed = storage
         storage.removeAll()
         lock.unlock()
+        withExtendedLifetime(removed) {}
     }
 
     public func removeAll(where shouldBeRemoved: (T) -> Bool) {
         lock.lock()
-        storage.removeAll(where: shouldBeRemoved)
+        var removed: [T] = []
+        storage.removeAll { element in
+            let remove = shouldBeRemoved(element)
+            if remove { removed.append(element) }
+            return remove
+        }
         lock.unlock()
+        withExtendedLifetime(removed) {}
     }
     
     public func mutate(_ closure: (_ array: inout [T]) -> Void)  {
