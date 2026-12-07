@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-heading-hierarchy-source-freeze-peer-review/1",
+  "atUTC": "2026-12-07T01:14:47.281076+00:00",
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "sourceOnly": true,
+  "executionCount": 0,
+  "result": "CLEAR",
+  "mechanical": [
+    {
+      "before": "source-full-package-freeze-r1.py",
+      "beforeSHA256": "afda04448c72a921de2d1c0e0bd87c126342b8b32b84775272dd53df81fb6b30",
+      "after": "source-full-package-freeze-r2.py",
+      "afterSHA256": "6621dd402bceebfcdb5d8021db419c4c74be7333f06da511a0b03425a482ac6d",
+      "afterBytes": 21998,
+      "inverseRestoresWholeOriginal": true,
+      "functionCount": 8,
+      "changedFunctions": [
+        "closure",
+        "command",
+        "stop"
+      ],
+      "unchangedFunctions": [
+        "amount",
+        "device",
+        "growth",
+        "interrupted",
+        "save"
+      ]
+    },
+    {
+      "before": "launch-source-full-package-freeze-r1.py",
+      "beforeSHA256": "a228f9d366e46fe33f81d3da07a5bd2fbe5f391194f7ffe31851fcfde6a09838",
+      "after": "launch-source-full-package-freeze-r2.py",
+      "afterSHA256": "fef5cfded53e5ec8682162eeb6537863c12efb47421a5e6558acd01fdc00e839",
+      "afterBytes": 5703,
+      "inverseRestoresWholeOriginal": true,
+      "functionCount": 4,
+      "changedFunctions": [],
+      "unchangedFunctions": [
+        "interrupted",
+        "observe",
+        "save",
+        "stop"
+      ]
+    }
+  ],
+  "diffSHA256": "af1cacfd923854fadec9fad8ab9eedcfa6ea118a35f0d90dd90052442911a1af",
+  "findings": [
+    "Distinct R2 source/transport/freeze/contracts paths preserve R1 bytes. The exact actual R1 5ce3 refusal is mandatory, with sourcePrepared false and all original children closed.",
+    "Full five product bindings, ten original contracts, source13f, Topic source/pointers, original scope and source64MiB/256MiB budgets are unchanged.",
+    "Remote poll/reap, communicate and waits run under the declared catchable signal mask. Every returned Popen handle is registered before unmask; the same-PID envelope restores the inherited mask.",
+    "Once the retained Popen has returncode, stop cannot signal that PID or PGID again even if its numeric group remains observable. Unresolved group observations do not become verified closure or owner release.",
+    "communicate is capped by both its existing per-command timeout and the original total150s deadline. Sequential commands leave at most the last unresolved original child for bounded cleanup; the original outer180s wait is retained.",
+    "The launcher preserves file-backed strict SSH, fixed source hash, unique outputs, source-summary/freezebytes validation and owned process closure. All four launcher functions remain byte-identical; its principal wait gains masking.",
+    "No controller function, SSH, source checkout, cache or native invocation was executed by this review."
+  ]
+}
