@@ -1,0 +1,23 @@
+{
+  "schema": "pinkha-core40-r2-source-preparation-diagnostics/1",
+  "sourceAuthorFirstAttempt": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_850c907587fc404686cf94fad410c6da/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_850c907587fc404686cf94fad410c6da/script.py\", line 70, in <module>\n    native=derive(oldprof/\"run_original_anytypecore_cohort.py\",newprof/\"run_original_anytypecore_cohort.py\",common,True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_850c907587fc404686cf94fad410c6da/script.py\", line 40, in derive\n    assert inverse.count(row[\"new\"])==row[\"count\"],(str(newp),row[\"old\"],row[\"count\"],inverse.count(row[\"new\"]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r2-module-lock/baseline/run_original_anytypecore_cohort.py', 'baseline-r1', 1, 3)",
+    "duration": 0.57,
+    "returncode": 1,
+    "hub_request_id": "hreq_a0f2383abcf54ffc"
+  },
+  "readOnlyHeaderMinFunctionDiagnostic": "Original cancel helper has zero top-level functions; initial readonly AST metadata min() stopped without writes. Corrected with explicit empty default.",
+  "nativeCommands": 0,
+  "MacCommands": 0,
+  "sourceFilesWrittenByFailedAttempt": 0
+}

@@ -1,0 +1,13 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r2-control-path/candidate/cancel_native.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r3-module-lock-baseline-r2/candidate/cancel_native.py
+@@ -2,8 +2,8 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ root=Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a")
+-assert CFG["control"]==str(root/"candidate-r1")
+-assert CFG["attempt"]=="core40-candidate-r1-20261207"
++assert CFG["control"]==str(root/"candidate-r2")
++assert CFG["attempt"]=="core40-candidate-r2-20261207"
+ allocation=CFG["allocationRecord"];raw=CFG["allocationRaw"].encode()
+ assert hashlib.sha256(raw).hexdigest()==CFG["allocationSHA256"] and json.loads(raw)==allocation
+ assert allocation["schema"]=="pinkha.anytypecore-cohort40-root-native-allocation/1"

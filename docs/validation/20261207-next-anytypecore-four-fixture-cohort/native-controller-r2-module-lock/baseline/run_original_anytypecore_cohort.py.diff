@@ -1,0 +1,118 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/run_original_anytypecore_cohort.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r2-module-lock/baseline/run_original_anytypecore_cohort.py
+@@ -10,15 +10,15 @@
+ import re, resource, shutil, signal, socket, stat, subprocess, sys, tarfile, time, traceback
+ 
+ MIB, GIB = 1024**2, 1024**3
+-AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
++AGENT = "agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+-RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
++RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ COHORT = "baseline"
+-ATTEMPT = "core40-baseline-r1-20261207"
+-WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a")
+-CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r1")
++ATTEMPT = "core40-baseline-r2-20261207"
++WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r2-255b921a")
++CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r2")
+ BASELINE_SOURCE = "b766e38a3f84b359d59e992eb513fbce54ee0e54"
+ CANDIDATE_SOURCE = "0af837576d9632f208adab56ce87892be64113cc"
+ PACKAGE_BYTES = {"baseline":188829,"candidate":189552}
+@@ -345,22 +345,28 @@
+     return rows
+ 
+ def allocated_owned_bytes():
+-    # Only the live original build may retire generated intermediates between
+-    # directory enumeration and lstat. Immutable and closed trees stay strict.
++    # Only one retained live original Xcode child may retire known generated
++    # nodes. Source, input, foreign and closed trees keep strict lstat behavior.
+     import errno
+     volatile = WORK/"cache/derived-data/Build/Intermediates.noindex"
++    module_cache = WORK/"cache/swift-modules"
+     active = [(label,p) for label,p in children
+               if id(p) not in retired_popen_identities and p.returncode is None]
+     native = active[0][1] if (not finalizing and r.get("nativeDispatched") is True
+                              and len(active)==1 and active[0][0]=="original-native40") else None
++    resolver = active[0][1] if (not finalizing and r.get("resolveDispatched") is True
++                               and r.get("resolveExit") is None and len(active)==1
++                               and active[0][0]=="original-resolve") else None
++    live = native if native is not None else resolver
++    live_label = active[0][0] if live is not None else None
+     inspected = 0
+     samples = []
+     races = r.setdefault("generatedCacheBudgetRaces",[])
+-    for sweep in range(2 if native is not None else 1):
++    for sweep in range(2 if live is not None else 1):
+         total = 0; seen = set(); raced = 0
+         for root in [control,WORK]:
+             if not os.path.lexists(root):
+-                assert native is None, "A live original build root disappeared"
++                assert live is None, "A live original build root disappeared"
+                 continue
+             assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+             for directory,ds,fs in os.walk(root,followlinks=False):
+@@ -372,18 +378,25 @@
+                     try:
+                         st = p.lstat()
+                     except FileNotFoundError as missing:
+-                        # The retained process object, never a read-back numeric PID,
+-                        # bounds this exception to the current original build.
+-                        if (missing.errno!=errno.ENOENT or native is None or finalizing
+-                                or id(native) in retired_popen_identities
+-                                or native.returncode is not None
++                        # Permission follows the retained process object, never a
++                        # read-back PID. Both validated Xcode phases may retire this
++                        # exact two-level module-cache lock, never cache content.
++                        module_lock = (live is not None
++                            and p.is_relative_to(module_cache)
++                            and len(p.relative_to(module_cache).parts)==2
++                            and re.fullmatch(r"[A-Z0-9]{1,64}",p.parent.name) is not None
++                            and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\.pcm\.lock",p.name) is not None)
++                        native_intermediate = native is not None and p.is_relative_to(volatile)
++                        if (missing.errno!=errno.ENOENT or live is None or finalizing
++                                or id(live) in retired_popen_identities
++                                or live.returncode is not None
+                                 or p.parent!=P(directory) or p.name not in fs
+-                                or not p.is_relative_to(volatile)):
++                                or not (native_intermediate or module_lock)):
+                             raise
+                         owner=json.loads(regular(WORK/".anytypecore-cohort40-owner.json"))
+                         assert (owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+                                 and owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"])
+-                        # Every ancestor is still the exact owned, ordinary directory.
++                        # Every ancestor remains an owned ordinary directory.
+                         ancestor=p.parent
+                         while True:
+                             parent_stat=ancestor.lstat()
+@@ -394,8 +407,9 @@
+                             ancestor=ancestor.parent
+                         assert len(races)<256, "Finite generated-cache race evidence bound"
+                         event={"path":str(p),"at":now(),"sweep":sweep,
+-                               "childLabel":"original-native40","observedErrno":missing.errno,
+-                               "originalInputsExcluded":True,"missingOnImmediateReread":None}
++                               "childLabel":live_label,"observedErrno":missing.errno,
++                               "originalInputsExcluded":True,"missingOnImmediateReread":None,
++                               "generatedScope":"swift-module-lock" if module_lock else "build-intermediate"}
+                         races.append(event); raced += 1
+                         try:
+                             st=p.lstat()
+@@ -410,12 +424,13 @@
+                         total+=st.st_blocks*512; seen.add(key)
+         samples.append({"sweep":sweep,"allocatedBytes":total,"racedEntries":raced})
+         if not raced: break
+-    # A second bounded enumeration observes replacements; retain the larger
+-    # sample and never describe an in-flight directory walk as an exact snapshot.
++    # Re-enumerate once after a race and retain the larger sample. This remains
++    # a bounded live usage observation, never an exact in-flight snapshot.
+     result=max(row["allocatedBytes"] for row in samples)
+     r["allocatedOwnedSampling"]={"samples":samples,"inspectedNodes":inspected,
+         "largestObservedAllocatedBytes":result,"atomicSnapshot":False,
+-        "strictWhenNoLiveOriginalBuild":native is None,"recordedRaces":len(races)}
++        "strictWhenNoLiveOriginalBuild":live is None,"recordedRaces":len(races),
++        "liveOriginalCommand":live_label}
+     return result
+ 
+ def observe_budget(label, force=False):

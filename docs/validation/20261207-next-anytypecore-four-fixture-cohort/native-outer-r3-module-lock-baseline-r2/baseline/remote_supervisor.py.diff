@@ -1,0 +1,36 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r2-control-path/baseline/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r3-module-lock-baseline-r2/baseline/remote_supervisor.py
+@@ -17,14 +17,14 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r2-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a")
+ SOURCE = "b766e38a3f84b359d59e992eb513fbce54ee0e54"
+-CONTROLLER_SHA = "d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
++CONTROLLER_SHA = "77547cab6bcac38b0cfa14ba72d43d90899e4f5612633670720cfebc8f1a241e"
+ SOURCE_SPEC_SHA = None
+-AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
++AGENT = "agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+-RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
++RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ HANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("ANYTYPECORE_COHORT40_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("core40-baseline-r1-20261207",args.attempt)
++assert re.fullmatch("core40-baseline-r2-20261207",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"baseline-r1"
++CONTROL = CONTROL_ROOT/"baseline-r2"
+ CONTROLLER = CONTROL/"run_original_anytypecore_cohort.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt

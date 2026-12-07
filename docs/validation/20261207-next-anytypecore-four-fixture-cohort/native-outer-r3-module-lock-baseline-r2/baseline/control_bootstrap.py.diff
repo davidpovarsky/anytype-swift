@@ -1,0 +1,38 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r2-control-path/baseline/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r3-module-lock-baseline-r2/baseline/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a")
+-AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
++WORK=Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r2-255b921a")
++AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+-RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
++RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="b766e38a3f84b359d59e992eb513fbce54ee0e54"
+-CONTROL_SHA="d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
++CONTROL_SHA="77547cab6bcac38b0cfa14ba72d43d90899e4f5612633670720cfebc8f1a241e"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.anytypecore-cohort40-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("core40-baseline-r1-20261207",obj["attempt"])
++    assert re.fullmatch("core40-baseline-r2-20261207",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==19 and set(obj["files"])==expected
+     files={}
+@@ -150,7 +150,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"baseline-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"baseline-r2";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():

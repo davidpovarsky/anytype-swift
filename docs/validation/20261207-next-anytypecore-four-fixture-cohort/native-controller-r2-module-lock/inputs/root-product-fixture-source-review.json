@@ -1,0 +1,67 @@
+{
+  "atUTC": "2026-12-07T15:08:51.029962+00:00",
+  "baseline": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+  "baselineFailureAssumed": false,
+  "candidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+  "candidateSource": {
+    "bytes": 1784,
+    "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+    "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531"
+  },
+  "compilerOrGrammarRun": false,
+  "currentApplicationDeadlockObserved": false,
+  "delivery": "cbf3edb5c863d79ca13730dc29268c764ff084b9",
+  "grant": {
+    "bytes": 5620,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+    "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+  },
+  "nativeInvocations": 0,
+  "newNativeAllocation": false,
+  "next": "Bind this fullsource review and peer to wholeoriginal AnytypeCore/Logger/AppTarget69-file/dependency route, then separate fresh native allocation with identicalfixture baseline/candidate.",
+  "original": {
+    "bytes": 1470,
+    "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+    "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+  },
+  "originalOwnersReleased": false,
+  "peer": {
+    "bytes": 6079,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json",
+    "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+  },
+  "publicCompareOnePathSixAddedLines": true,
+  "review": [
+    "Full original1470/candidate1784 and all16619fixture bytes independently fetched fromGitHub; same test Gitblob baseline/candidate, one direct candidate commit and one changed product path verified.",
+    "Setter/removeValue retain actual original stored(key,value) through withExtendedLifetime afterunlock. This protects stored reference key even when the caller supplies a distinct equal key. Original Dictionary update/removal stays unchanged; no remove/reinsert identity change.",
+    "removeAll retains the original copy-on-write dictionary buffer throughunlock. Per-entry operations add expectedconstanttime lookup, notwhole-dictionary copy. SameNSLock,API,atomic visible mutation,caller callback/hash/equality under original lock and snapshot behavior remain.",
+    "Each deinit witness starts real original dictionary read on its owned queue, separately records actual reader entry and return beforedeinit finishes, with finite3s waits. Recorded failures remain assertions after eventual drainage; no private lock reflection or forcedunlock.",
+    "Membership/read value checks and all introduced readers group plusqueuebarrier must complete; incompletework retained. finish may continue safe assertions after a recorded deinit timeout, but never turns that timeout intoPASS.",
+    "Distinct equalreference-key nil/removal cases, multi-value/multi-key removeAll, nativeDictionary stored-key identity control, and externally retained original snapshot are covered without requiring a particular destructor order.",
+    "Concurrency test executes four real writerblocks each64distinctkeys plus one64-snapshotreader; waits group andbarrier and checks all256finalentries. No claim of256Tasks or scheduleradmission byyield.",
+    "Immutable Sendable probe/key captures and lock-protected witness/log/retention are source-observed; actual Swift6/Catalyst compilation and ten method outcomes still require original wholepackage Native execution."
+  ],
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "sameWholeBaselineCandidateFixture": {
+    "bytes": 16619,
+    "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+    "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+  },
+  "schema": "pinkha-root-original-synchronized-dictionary-source-review/1",
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "task": "1221239471170744",
+  "tenMethodNames": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+  ],
+  "wholeAppAcceptance": false,
+  "wholeSourceInverseExact": true
+}

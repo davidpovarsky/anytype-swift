@@ -1,0 +1,276 @@
+{
+  "attempt": "core40-baseline-r2-20261207",
+  "baselineOutcomeDispositionSHA256": "NOT_REQUIRED_FOR_FIRST_BASELINE",
+  "candidateBindingRequirement": "Candidate remains non-executable until a separate real Root baseline disposition is appended as qualified-baseline-disposition.json, the exact spec/allocation digest matches, and a separate one-attempt candidate grant is supplied.",
+  "cohort": "baseline",
+  "control": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r2",
+  "controllerSHA256": "77547cab6bcac38b0cfa14ba72d43d90899e4f5612633670720cfebc8f1a241e",
+  "dependencies": {
+    "actualArtifactCount": "NOT_RUN; preserve complete actual tree",
+    "defaultProtocPreserved": true,
+    "originalLiteralSymlinks": 2,
+    "pins": 3,
+    "privateGitReads": "No network/lazy fetch; actual own clone origin and exact same-phase object provenance only",
+    "regularFiles": 1026,
+    "trackedEntries": 1028
+  },
+  "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+  "expectedCases": [
+    "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+    "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+    "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+    "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+    "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+    "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+    "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+    "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+    "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+    "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+    "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+    "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+    "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+    "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+    "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+    "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+    "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+    "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+    "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+    "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+    "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+    "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+    "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+    "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+    "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+    "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()"
+  ],
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "hostSelection": "Inherited exact Mac1 Catalyst route is source-only. A different host requires separate exact source/provenance binding; no host/resource allocation exists.",
+  "inputs": [
+    {
+      "bytes": 6408,
+      "mode": "100644",
+      "path": "canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 25826,
+      "mode": "100644",
+      "path": "cohort-compatibility-r1.json",
+      "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+    },
+    {
+      "bytes": 25383,
+      "mode": "100644",
+      "path": "cohort-pdf-array-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+    },
+    {
+      "bytes": 61078,
+      "mode": "100644",
+      "path": "cohort-public-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    {
+      "bytes": 19411,
+      "mode": "100644",
+      "path": "cohort-source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    {
+      "bytes": 6459,
+      "mode": "100644",
+      "path": "historical-dictionary-target-membership.json",
+      "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+    },
+    {
+      "bytes": 21317,
+      "mode": "100644",
+      "path": "original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "mode": "100644",
+      "path": "original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 265863,
+      "mode": "100644",
+      "path": "original-package-inputs.json",
+      "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+    },
+    {
+      "bytes": 14861,
+      "mode": "100644",
+      "path": "original-target-membership.json",
+      "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+    },
+    {
+      "bytes": 6079,
+      "mode": "100644",
+      "path": "research-fixture-source-review.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    {
+      "bytes": 4718,
+      "mode": "100644",
+      "path": "root-product-fixture-source-review.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    }
+  ],
+  "jobs": 1,
+  "lifecycle": {
+    "actualExecution": "NOT_RUN",
+    "all14OriginalFunctionsByteExact": true,
+    "directSourceParentControllerSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+    "noSignalAfterRetirement": true,
+    "original14FunctionsExact": true,
+    "parentControllerSHA256": "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f",
+    "parentRootSourceReviewSHA256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f",
+    "retainedProcessObject": true,
+    "soleWait4Reaper": true
+  },
+  "methods": 40,
+  "nativeDiskBytes": 2684354560,
+  "nativeMemoryBytes": 2147483648,
+  "originalPackage": {
+    "baselineBytes": 188829,
+    "candidateBytes": 189552,
+    "existingTestFiles": 6,
+    "generatedPackageLock": "Must be created by the original resolver; never synthesized",
+    "newFixtureFiles": 4,
+    "newTestFiles": 4,
+    "originalFiles": 68,
+    "originalManifestsUnchanged": true,
+    "packages": [
+      "AnytypeCore",
+      "Logger",
+      "AppTarget"
+    ],
+    "phaseFiles": 72,
+    "selectedBytes": 188829,
+    "sourceMaterialization": "Complete original package closure; no copied class or substitute test target",
+    "testTarget": "AnytypeCoreTests"
+  },
+  "otherSourceNotAuthorized": "0af837576d9632f208adab56ce87892be64113cc",
+  "ownership": {
+    "noCacheReuse": true,
+    "noConsumedStandaloneWorkspaceReuse": true,
+    "noOldTaskStreamWorkspaceReadOrMutation": true,
+    "oldRawPending67feConservativelyCountedByCanonicalPolicy": true,
+    "originalOwnersReleased": false,
+    "otherCohortWorkspaceNeverReadOrWritten": true,
+    "protectedDictionaryR1DispositionSHA256": "357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1",
+    "sharedRootRefsReadOrWritten": false
+  },
+  "peers": [
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "label": "root",
+      "memoryBytes": 268435456,
+      "note": "Current Root source/read forecast; original owners remain held."
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 67108864,
+      "label": "research",
+      "memoryBytes": 268435456,
+      "note": "Research Mac source64/256 after ended-only release264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db. Separate GCPtemporary256/512 is not a Mac allocation. Any newer Mac allocation requires an explicit current binding."
+    },
+    {
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 1241513984,
+      "label": "pdf",
+      "memoryBytes": 1879048192,
+      "note": "Inherited conservative PDF1184/1792 floor retained. Actual ended-only release bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf leaves current Mac source160/256; this higher proposed floor grants no native authority."
+    }
+  ],
+  "resultPolicy": {
+    "actualAssertionsDistinctFromFailedMethodCount": true,
+    "actualCountsMustMatchAllNativeCaseResults": true,
+    "attachmentExportIsSeparateActualObservation": true,
+    "automaticOtherCohortLaunch": false,
+    "baselineFailureAssumed": false,
+    "candidateAuthorized": false,
+    "compileAndResolveFailuresPreserved": true,
+    "complete40RequiresOriginalXCResultCaseMembership": true,
+    "currentApplicationCaller": false,
+    "fullExistingPrivateTreesAndRawEvidenceRetained": true,
+    "metadataRestoreQualification": false,
+    "originalKeepAlwaysAttachmentsKeptInCompleteXCResult": true,
+    "perFixtureExact10Required": true,
+    "selectedProfile": "baseline",
+    "unreadNativeMethodCountIsNull": true,
+    "wholeApp": false
+  },
+  "routeSource": {
+    "baseline": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+    "candidate": "0af837576d9632f208adab56ce87892be64113cc",
+    "fullEvidenceReadbackSHA256": "93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25",
+    "fullSourceReadbackSHA256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893",
+    "publicEvidence": "5b9048f4e53fe68ce63e5dab5788d7906658dd2b",
+    "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49"
+  },
+  "schema": "pinkha.anytypecore-cohort40-native-spec/1",
+  "simulator": false,
+  "source": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+  "sourceDiskBytes": 67108864,
+  "sourceMemoryBytes": 268435456,
+  "sourceReview": {
+    "arrayCompositionAndValueReleasePDF": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5",
+    "historicalDictionaryProductResearch": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9",
+    "historicalDictionaryProductRoot": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac",
+    "newControllerReview": "UNBOUND_SEPARATE_ROOT_REVIEW_REQUIRED",
+    "parentControllerRoot": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+  },
+  "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+  "timeoutsSeconds": {
+    "cleanup": 180,
+    "destination": 90,
+    "native": 900,
+    "overall": 2100,
+    "perMethod": 60,
+    "resolve": 240,
+    "scheme": 90,
+    "xcresultReaderEach": 60
+  },
+  "transport": "UNBOUND; finite explicit-session/file-backed outer and separate Root allocation required. No Mac stage or native invocation authorized.",
+  "work": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r2-255b921a"
+}
