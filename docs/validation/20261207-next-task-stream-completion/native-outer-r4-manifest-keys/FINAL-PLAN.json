@@ -1,0 +1,101 @@
+{
+  "attempt": "baseline-r3-20261207-0620",
+  "automaticRetry": false,
+  "candidateNotAuthorized": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+  "currentActualRefusal": {
+    "actualHeldForecastReleased": true,
+    "attempt": "baseline-r2-20261207-0540",
+    "controlProofSHA256": "8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236",
+    "exit": 75,
+    "fullArchiveSHA256": "00f0a14b59fbdf8fab0d701147a0daf97212ab4be23a193165693bdfb814b47a",
+    "nativeLeaseAbsent": true,
+    "nativeTests": 0,
+    "resolverInvocations": 0,
+    "rootDispositionNotInferred": false,
+    "rootDispositionPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json",
+    "rootDispositionSHA256": "16753195176c7d0407ae700a10a3043747dab96810cf54b0a0f9203849a45a46",
+    "workspaceAbsent": true
+  },
+  "currentControllerRootReviewSHA256": "2ff0db1d1fb5dc7c2b33ac49a64f014c41514f9e9c1d8ae6874f3ad02e0f4d90",
+  "deadlinesSeconds": {
+    "controllerCleanup": 120,
+    "controllerWork": 900,
+    "native": 420,
+    "outerHard": 1350,
+    "resolve": 180,
+    "supervisorHard": 1115,
+    "supervisorWork": 1025
+  },
+  "finalLauncherSHA256": "38d679be95b4bb6053a43dd5412e995e505a1f17d36f94d5b1693ab2a031928e",
+  "hashes": {
+    "bootstrap": "e2d2ab24aa2816b86a3aad5814c1622672033f063e0cd451510555c88895ddfd",
+    "cancel": "5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c",
+    "controller": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+    "observer": "e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809",
+    "spec": "2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9",
+    "supervisor": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+  },
+  "launcherTemplateSHA256": "58617d72439df35a9ab4661ab66744bc7cb5ad865853e26877d5fe8a2eba00ff",
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "newCreateOnlyBindings": {
+    "attempt": "baseline-r3-20261207-0620",
+    "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3",
+    "priorActualWorkAndControlsUntouched": true,
+    "work": "/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a"
+  },
+  "remainingBindings": [
+    "Distinct Root allocation and launch spec"
+  ],
+  "resources": {
+    "nativeDiskBytes": 2147483648,
+    "nativeMemoryBytes": 1610612736,
+    "peers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 268435456,
+        "label": "root",
+        "memoryBytes": 268435456,
+        "note": "Current Root source/read forecast. Root reported Study intake CCD294; no original owner release."
+      },
+      {
+        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 67108864,
+        "label": "research",
+        "memoryBytes": 268435456,
+        "note": "Actual Research native and custody closed; current source64MiB/256MiB, per explicit owner report."
+      },
+      {
+        "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "diskBytes": 1778384896,
+        "label": "pdf",
+        "memoryBytes": 536870912,
+        "note": "Root explicit conservative next PDF custody1536MiB/256MiB plus source160MiB/256MiB. Actual PDF candidate10 native closed; this is a future custody forecast, not a native allocation."
+      }
+    ],
+    "sourceDiskBytes": 67108864,
+    "sourceMemoryBytes": 268435456
+  },
+  "schema": "pinkha.task-stream-final-r3-outer-source-plan/1",
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "sourceControllerFunctionalChanges": [
+    "Two canonical manifest keys; physical paths unchanged.",
+    "Postflight iterates only actually archived manifest roots."
+  ],
+  "sourcePublic": "6df6f1d96be064f3764ad7a227cfd2bc7cbd29a6",
+  "status": "SOURCE_CLEAR_NOT_ALLOCATED",
+  "unchanged": {
+    "all14NativeLifecycleFunctions": true,
+    "all18LauncherFunctions": true,
+    "allOtherOuterFunctionBodies": true,
+    "inputs31And433929Bytes": true,
+    "originalOSFloors": true,
+    "originalRawPending67feStillCounted": true,
+    "ownAndPeerBudgets": true,
+    "source15AndFixture13AndDependency1067": true,
+    "unknownForeignHolds": true
+  }
+}
