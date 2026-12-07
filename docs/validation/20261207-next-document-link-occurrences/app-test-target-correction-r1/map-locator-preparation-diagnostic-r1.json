@@ -1,0 +1,19 @@
+{
+  "correction": "Prior saved map is source-r1/docs/public-full-package-input-map-r1.json, found by bounded exact-name lookup in own source-r1. Full644d original was read and retained; no product/native mutation from failed lookup.",
+  "failedRead": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dd8cd5f6a62431fabdcb4af176f2930/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.28,
+    "hub_request_id": "hreq_800514e877304767",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dd8cd5f6a62431fabdcb4af176f2930/script.py\", line 3, in <module>\n    j=json.loads(P.read_bytes());print(json.dumps({'keys':list(j),'nonLarge':{k:v for k,v in j.items() if k not in ['entries','treeReconstruction']},'entries0':j['entries'][0]}))\n                 ^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r1/public-full-package-input-map-r1.json'",
+    "returncode": 1,
+    "sudo": true
+  }
+}
