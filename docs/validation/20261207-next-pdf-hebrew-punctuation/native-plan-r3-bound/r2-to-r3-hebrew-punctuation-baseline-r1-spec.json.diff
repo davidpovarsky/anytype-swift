@@ -1,0 +1,258 @@
+--- R2/hebrew-punctuation-baseline-r1-spec.json
++++ R3/hebrew-punctuation-baseline-r1-spec.json
+@@ -407,19 +407,54 @@
+   "contextFixtureSHA256": "743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c",
+   "diskBytes": 1073741824,
+   "executionBinding": {
+-    "actualIndependentSourceClosure": null,
+-    "actualQueueBoundaryAndDisposition": null,
+-    "actualSourceStageReceipt": null,
++    "actualIndependentSourceClosure": {
++      "bytes": 226921,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/punctuation-source-stage-r3-independent-closure.json",
++      "sha256": "653e855cc1b46062049c22e8a457e8a067404bfa33adf81a0ac6d6609c321058"
++    },
++    "actualQueueBoundaryAndDisposition": {
++      "engineO6": {
++        "bytes": 4311,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
++        "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
++      },
++      "researchExcerptFind": {
++        "bytes": 4469,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
++        "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
++      }
++    },
++    "actualSourceStageReceipt": {
++      "bytes": 2269705,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/punctuation-source-stage-r3-raw-receipt.json",
++      "sha256": "8c1275b6e11fe879b4f1110ff2d201a73a753d74f3cdff83b605df58c389e027"
++    },
+     "allMacLaunchControlsRequireSeparateSourceCopy": true,
+-    "currentPeerDispositionBindings": null,
++    "currentPeerDispositionBindings": {
++      "engineO6": {
++        "bytes": 4311,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
++        "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
++      },
++      "researchExcerptFind": {
++        "bytes": 4469,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
++        "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
++      },
++      "rootPriorIntake": {
++        "bytes": 4605,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",
++        "sha256": "08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50"
++      }
++    },
+     "nativeOutcome": "NOT_RUN",
+     "separateRootNativeAllocationRequired": true,
+-    "status": "UNBOUND"
+-  },
+-  "executionStatus": "UNBOUND_SOURCE_ONLY_NO_NATIVE_ALLOCATION",
++    "status": "BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS"
++  },
++  "executionStatus": "BOUND_ACTUAL_SOURCE_AND_PEERS_NATIVE_NOT_ALLOCATED",
+   "filter": "PinkhaPDFHebrewPunctuationTests/testOriginalLongHebrewPunctuationBodyDocuments|PinkhaPDFHebrewPunctuationTests/testOriginalLongHebrewPunctuationCanonicalTableCells",
+   "fixtureSHA256": "68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc",
+-  "frozenSourceReceiptSHA256": null,
++  "frozenSourceReceiptSHA256": "8c1275b6e11fe879b4f1110ff2d201a73a753d74f3cdff83b605df58c389e027",
+   "knownActiveFinitePhaseLeasePaths": [],
+   "memoryBytes": 1610612736,
+   "methodPairs": [
+@@ -464,17 +499,17 @@
+       "diskBytes": 67108864,
+       "memoryBytes": 268435456,
+       "processes": 100,
+-      "reason": "CURRENT source-only64MiB/256MiB; Root d950 released manual O5 hold. Future O6 is not allocated and is not represented as current native.; retained processes field diagnostic only, never an admission gate.",
+-      "scope": "CURRENT source-only64MiB/256MiB; Root d950 released manual O5 hold. Future O6 is not allocated and is not represented as current native."
++      "reason": "CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted. Retained processes field is diagnostic only, never an admission gate.",
++      "scope": "CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 603979776,
+-      "memoryBytes": 1879048192,
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
+       "processes": 85,
+-      "reason": "Actual ExcerptFind native closed but total576MiB/1792MiB held through full result custody and Root disposition; retained processes field diagnostic only, never an admission gate.",
+-      "scope": "Actual ExcerptFind native closed but total576MiB/1792MiB held through full result custody and Root disposition"
++      "reason": "CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0. Retained processes field is diagnostic only, never an admission gate.",
++      "scope": "CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0."
+     }
+   ],
+   "phase": "hebrew-punctuation-baseline-r1",
+@@ -573,13 +608,29 @@
+   "productAcceptance": "NOT_ASSERTED",
+   "punctuationFixtureSHA256": "d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21",
+   "qualifiedSourceDisposition": {
+-    "bytes": null,
+-    "path": null,
+-    "sha256": null,
+-    "status": "UNBOUND_ACTUAL_SOURCE_STAGE_AND_INDEPENDENT_CLOSURE_REQUIRED"
++    "bytes": 226921,
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/punctuation-source-stage-r3-independent-closure.json",
++    "scope": "Worker independent source closure, not a substitute for Root's separate source review/native grant.",
++    "sha256": "653e855cc1b46062049c22e8a457e8a067404bfa33adf81a0ac6d6609c321058",
++    "status": "ACTUAL_SOURCE_STAGE_AND_INDEPENDENT_CLOSURE_VERIFIED"
+   },
+   "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline",
+   "retainedActualDispositionBindings": {
++    "actualSourceClosure": {
++      "bytes": 226921,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/punctuation-source-stage-r3-independent-closure.json",
++      "sha256": "653e855cc1b46062049c22e8a457e8a067404bfa33adf81a0ac6d6609c321058"
++    },
++    "actualSourceStage": {
++      "bytes": 2269705,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/punctuation-source-stage-r3-raw-receipt.json",
++      "sha256": "8c1275b6e11fe879b4f1110ff2d201a73a753d74f3cdff83b605df58c389e027"
++    },
++    "actualSourceStageGrant": {
++      "bytes": 7282,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/root-one-source-stage-grant-r1.json",
++      "sha256": "6b7d15b72f94f56720c5c5b229b85a46a1fcbe108c516cd0ea921289df6141b1"
++    },
+     "candidateCustody": {
+       "bytes": 7543,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+@@ -589,6 +640,16 @@
+       "bytes": 8296,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+       "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
++    },
++    "engineO6": {
++      "bytes": 4311,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
++      "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
++    },
++    "researchExcerptFind": {
++      "bytes": 4469,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
++      "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
+     },
+     "rootIntake": {
+       "bytes": 4605,
+@@ -739,34 +800,83 @@
+   },
+   "source": "546644d4984b371a4fe528d1060e59468e67bf81",
+   "sourceFreeze": {
+-    "executionStatus": "UNBOUND",
+-    "files": null,
+-    "independentClosureVerified": false,
++    "files": [
++      {
++        "bytes": 2269705,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3.json",
++        "sha256": "8c1275b6e11fe879b4f1110ff2d201a73a753d74f3cdff83b605df58c389e027"
++      },
++      {
++        "bytes": 38578,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3.py",
++        "sha256": "384c2b715d529f9c3dbfd321eabd36601126219e91aa8e82f70f54f476f7439e"
++      },
++      {
++        "bytes": 22646,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3-spec.json",
++        "sha256": "e0eee8b0df1c3fad2d893e0c421c005d7234ee2d632198cc33b345e1508931b6"
++      },
++      {
++        "bytes": 470276,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3-inputs.json",
++        "sha256": "42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e"
++      },
++      {
++        "bytes": 677,
++        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-source-r3.json",
++        "sha256": "cf79394538eb63b8157cf6ba052fbd01f606fc8445cb3f124bd4f81aff80ee5a"
++      },
++      {
++        "bytes": 226921,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-r3-independent-closure.json",
++        "sha256": "653e855cc1b46062049c22e8a457e8a067404bfa33adf81a0ac6d6609c321058"
++      }
++    ],
++    "independentClosureVerified": true,
+     "nativeAcceptanceNotInferred": true,
+     "packageTrackedInputCount": 297,
+     "parents": [
+       "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"
+     ],
+     "qualifiedRoot": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+-    "receipt": null,
++    "receipt": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r3.json",
+     "referenceBytes": 239563156,
+     "referenceCount": 71,
+     "referenceInputsSHA256": "9fd84b31123f12652fa2da75a976448ec5a2c7fbef4127e9b18bb030e93cfb65",
+     "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline",
+-    "schema": "pinkha-hebrew-punctuation-original-baseline-source-freeze/1",
++    "schema": "pinkha-hebrew-punctuation-source-freeze/1",
+     "source": "546644d4984b371a4fe528d1060e59468e67bf81"
+   },
+   "sourceFreezeFile": {
+-    "bytes": null,
+-    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-source-freeze-r1.json",
+-    "sha256": null,
+-    "status": "UNBOUND_ACTUAL_SOURCE_STAGE_REQUIRED"
++    "bytes": 2235,
++    "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-freeze-r3.json",
++    "sha256": "93a50428d102962c6326d516d1d65e2b6397bd1bdd7444b9b0c7bc03afdb5234"
+   },
+   "sourceReviewBindings": {
++    "engineActualStageSource": {
++      "bytes": 5448,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-punctuation-source-stage-r3-peer-review-r2.json",
++      "sha256": "7a5da66615f3b4ad5b0423dd1cc405fa9932e29cd7d48ae7b012fafc32c933fe"
++    },
++    "engineNativeTemplate": {
++      "bytes": 33581,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-punctuation-native-plan-r2-peer-review-r1.json",
++      "sha256": "343fc143ce0010a8274c74887622085fcf03958b8f15d27f33c10b951aa660c3"
++    },
+     "publicReadback": {
+       "bytes": 20912,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-source-r1/public-full-readback-r1.json",
+       "sha256": "cef09be45b69db4a84db4891c9b43596437a432780ea062a2b7747b579c276c1"
++    },
++    "rootActualStageSource": {
++      "bytes": 5235,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/root-source-stage-review-r1.json",
++      "sha256": "5504ff064d603771759c16ad436f43104290299bfeff6819c2889991d0ed217f"
++    },
++    "rootNativeTemplate": {
++      "bytes": 8709,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/root-native-template-review-r1.json",
++      "sha256": "bc1380a8e31b1d0671314ba3f753763142f324662dbb77f660ccadc66035de74"
+     },
+     "source": {
+       "bytes": 5959,
+@@ -775,13 +885,19 @@
+     }
+   },
+   "sourceStageProposal": {
+-    "controller": "afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075",
+-    "futureStageGrantAndSourceOutcomeRequired": true,
+-    "publicCommit": "bd6d86161c5c7fe17aed906fe43bd575e7de8398",
++    "actualPublicCommit": "4c32d02d71472ee6f2623a8e4e998c88313c1394",
++    "actualPublicReadback": {
++      "bytes": 2960,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r3/postflight-r1/actual-public-r1/public-full-readback-r1.json",
++      "sha256": "6c09883470206bcc7542cbc48dbfd7c9a95725122bc6b27c9df0f6fa305e9fd0"
++    },
++    "controller": "384c2b715d529f9c3dbfd321eabd36601126219e91aa8e82f70f54f476f7439e",
++    "futureStageGrantAndSourceOutcomeRequired": false,
++    "publicCommit": "f8318dfb5b8e311f94518d06f2d9a6de35c1a2f3",
+     "publicSource": "546644d4984b371a4fe528d1060e59468e67bf81",
+     "sourceCommit": "546644d4984b371a4fe528d1060e59468e67bf81",
+-    "specSHA256": "b41103e7c06422f65032e881124f77cc3e382514f7e69ef6a6c22b36a1148f54",
+-    "status": "UNBOUND"
++    "specSHA256": "e0eee8b0df1c3fad2d893e0c421c005d7234ee2d632198cc33b345e1508931b6",
++    "status": "ACTUAL_SOURCE_FROZEN_AND_INDEPENDENTLY_CLOSED"
+   },
+   "writerSHA256": "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1"
+ }

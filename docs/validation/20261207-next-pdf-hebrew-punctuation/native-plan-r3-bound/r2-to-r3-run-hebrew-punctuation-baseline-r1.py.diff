@@ -1,0 +1,11 @@
+--- R2/run-hebrew-punctuation-baseline-r1.py
++++ R3/run-hebrew-punctuation-baseline-r1.py
+@@ -70,7 +70,7 @@
+             assert captured, 'Controller communication/closure pending after cooperative cleanup; remote reservation remains held'
+ base=pathlib.Path('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+ specPath=base/'hebrew-punctuation-baseline-r1-spec.json'
+-assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63'
++assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517'
+ spec=json.loads(specPath.read_text())
+ assert spec['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline wrapper; no controller dispatch'
+ freezeFile=spec['sourceFreezeFile']
