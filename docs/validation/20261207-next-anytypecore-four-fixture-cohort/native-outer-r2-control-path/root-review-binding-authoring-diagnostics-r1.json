@@ -1,0 +1,307 @@
+{
+  "MacActions": 0,
+  "findings": [
+    {
+      "actual": "Fifteen declared files across thirteen top-level entries; three are in canonical-phase-proof-inputs.",
+      "kind": "FLAT_DIRECTORY_COUNT_PREMISE",
+      "raw": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d3da127db5534799ab3fa65c0ba08792/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.23,
+        "hub_request_id": "hreq_bad4d0a437fd41a9",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d3da127db5534799ab3fa65c0ba08792/script.py\", line 64, in <module>\n    assert len(inputs)==15,len(inputs)\n           ^^^^^^^^^^^^^^^\nAssertionError: 13",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "actual": "Read-only probe tried read_bytes on the declared subdirectory; no source execution or write.",
+      "kind": "FLAT_FILE_READ_PREMISE",
+      "raw": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a8806fede91e4f19a55556e07dc01b93/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.23,
+        "hub_request_id": "hreq_5619bd7698674f38",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a8806fede91e4f19a55556e07dc01b93/script.py\", line 5, in <module>\n    rows=[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted((N/'inputs').iterdir())]\n                                                                          ^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/inputs/canonical-phase-proof-inputs'",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "actual": "Root public inner proof actual 2981...cba3aa... matched its retained known digest. A local authoring expected literal cba5aa was rejected before writes; corrected to the actual supplied Root digest. No runtime source defect.",
+      "kind": "EXTRA_EVIDENCE_HASH_TRANSCRIPTION",
+      "raw": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b4c831cd35b5443e9a4415fa60a6665e/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.53,
+        "hub_request_id": "hreq_a20a2b1c65474f8a",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b4c831cd35b5443e9a4415fa60a6665e/script.py\", line 157, in <module>\n    b=read(p);assert sha(b)==h,(str(p),sha(b),h)\n                     ^^^^^^^^^\nAssertionError: ('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/root-full-public-inner-readback-r1.json', '2981f907fcb577f82ab8ac9c49005039cba3aa9430cf05e316cd0e89b63fed32', '2981f907fcb577f82ab8ac9c49005039cba5aa9430cf05e316cd0e89b63fed32')",
+        "returncode": 1,
+        "sudo": true
+      }
+    }
+  ],
+  "nativeInvocations": 0,
+  "resolvedInventory": {
+    "count": 15,
+    "inputDeclarations": {
+      "inputs": [
+        {
+          "bytes": 6408,
+          "mode": "100644",
+          "path": "canonical-phase-accounting-r2.py",
+          "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+        },
+        {
+          "bytes": 7494,
+          "mode": "100644",
+          "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+          "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+        },
+        {
+          "bytes": 29808,
+          "mode": "100644",
+          "path": "canonical-phase-proof-inputs/legacy-primary.json",
+          "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+        },
+        {
+          "bytes": 11508,
+          "mode": "100644",
+          "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+          "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+        },
+        {
+          "bytes": 25826,
+          "mode": "100644",
+          "path": "cohort-compatibility-r1.json",
+          "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+        },
+        {
+          "bytes": 25383,
+          "mode": "100644",
+          "path": "cohort-pdf-array-source-review-r1.json",
+          "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+        },
+        {
+          "bytes": 61078,
+          "mode": "100644",
+          "path": "cohort-public-source-readback-r1.json",
+          "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+        },
+        {
+          "bytes": 19411,
+          "mode": "100644",
+          "path": "cohort-source-materialization-r1.json",
+          "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+        },
+        {
+          "bytes": 6459,
+          "mode": "100644",
+          "path": "historical-dictionary-target-membership.json",
+          "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+        },
+        {
+          "bytes": 21317,
+          "mode": "100644",
+          "path": "original-App-Package.resolved",
+          "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+        },
+        {
+          "bytes": 216553,
+          "mode": "100644",
+          "path": "original-dependency-git-map.json",
+          "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+        },
+        {
+          "bytes": 265863,
+          "mode": "100644",
+          "path": "original-package-inputs.json",
+          "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+        },
+        {
+          "bytes": 14861,
+          "mode": "100644",
+          "path": "original-target-membership.json",
+          "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+        },
+        {
+          "bytes": 6079,
+          "mode": "100644",
+          "path": "research-fixture-source-review.json",
+          "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+        },
+        {
+          "bytes": 4718,
+          "mode": "100644",
+          "path": "root-product-fixture-source-review.json",
+          "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+        }
+      ],
+      "otherSourceNotAuthorized": "0af837576d9632f208adab56ce87892be64113cc",
+      "routeSource": {
+        "baseline": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "candidate": "0af837576d9632f208adab56ce87892be64113cc",
+        "fullEvidenceReadbackSHA256": "93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25",
+        "fullSourceReadbackSHA256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893",
+        "publicEvidence": "5b9048f4e53fe68ce63e5dab5788d7906658dd2b",
+        "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49"
+      },
+      "source": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+      "sourceDiskBytes": 67108864,
+      "sourceMemoryBytes": 268435456,
+      "sourceReview": {
+        "arrayCompositionAndValueReleasePDF": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5",
+        "historicalDictionaryProductResearch": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9",
+        "historicalDictionaryProductRoot": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac",
+        "newControllerReview": "UNBOUND_SEPARATE_ROOT_REVIEW_REQUIRED",
+        "parentControllerRoot": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+      }
+    },
+    "inputs": [
+      {
+        "bytes": 6408,
+        "path": "canonical-phase-accounting-r2.py",
+        "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+      },
+      {
+        "bytes": 7494,
+        "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+        "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+      },
+      {
+        "bytes": 29808,
+        "path": "canonical-phase-proof-inputs/legacy-primary.json",
+        "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+      },
+      {
+        "bytes": 11508,
+        "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+        "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+      },
+      {
+        "bytes": 25826,
+        "path": "cohort-compatibility-r1.json",
+        "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+      },
+      {
+        "bytes": 25383,
+        "path": "cohort-pdf-array-source-review-r1.json",
+        "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+      },
+      {
+        "bytes": 61078,
+        "path": "cohort-public-source-readback-r1.json",
+        "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+      },
+      {
+        "bytes": 19411,
+        "path": "cohort-source-materialization-r1.json",
+        "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+      },
+      {
+        "bytes": 6459,
+        "path": "historical-dictionary-target-membership.json",
+        "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+      },
+      {
+        "bytes": 21317,
+        "path": "original-App-Package.resolved",
+        "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+      },
+      {
+        "bytes": 216553,
+        "path": "original-dependency-git-map.json",
+        "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+      },
+      {
+        "bytes": 265863,
+        "path": "original-package-inputs.json",
+        "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+      },
+      {
+        "bytes": 14861,
+        "path": "original-target-membership.json",
+        "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+      },
+      {
+        "bytes": 6079,
+        "path": "research-fixture-source-review.json",
+        "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+      },
+      {
+        "bytes": 4718,
+        "path": "root-product-fixture-source-review.json",
+        "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+      }
+    ],
+    "newOutputsAbsent": {
+      "baseline": true,
+      "candidate": true
+    },
+    "specKeys": [
+      "attempt",
+      "baselineOutcomeDispositionSHA256",
+      "candidateBindingRequirement",
+      "cohort",
+      "control",
+      "controllerSHA256",
+      "dependencies",
+      "destination",
+      "expectedCases",
+      "host",
+      "hostSelection",
+      "inputs",
+      "jobs",
+      "lifecycle",
+      "methods",
+      "nativeDiskBytes",
+      "nativeMemoryBytes",
+      "originalPackage",
+      "otherSourceNotAuthorized",
+      "ownership",
+      "peers",
+      "resultPolicy",
+      "routeSource",
+      "schema",
+      "simulator",
+      "source",
+      "sourceDiskBytes",
+      "sourceMemoryBytes",
+      "sourceReview",
+      "status",
+      "timeoutsSeconds",
+      "transport",
+      "work"
+    ],
+    "sum": 722766,
+    "topAssignments": [
+      "BASELINE_SOURCE = \"b766e38a3f84b359d59e992eb513fbce54ee0e54\"",
+      "CANDIDATE_SOURCE = \"0af837576d9632f208adab56ce87892be64113cc\"",
+      "inputs = accounting = None"
+    ]
+  },
+  "schema": "pinkha.core40-review-binding-gcp-authoring-diagnostics/1",
+  "sourceOnly": true,
+  "writesBeforeFailures": 0
+}
