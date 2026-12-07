@@ -1,0 +1,24 @@
+{
+  "id": "job_5a4d80f02e60",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 75,
+  "created_at": 1796649378.2448955,
+  "started_at": "2026-12-07T13:16:18.264597+00:00",
+  "finished_at": "2026-12-07T13:16:18.377600+00:00",
+  "duration_s": 0.11,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 180,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"schema\": \"pinkha-punctuation-single-transfer-fresh-capacity/1\", \"atUTC\": \"2026-12-07T13:16:18.360503+00:00\", \"requiredBytes\": 1652309548, \"finalDirectory\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-final-r1\", \"grantSHA256\": \"a269cfd796f399a820b1ced129b857bf8ffeae07433dade76684a640dd5a09c6\", \"nativeInvocations\": 0, \"manualHoldReleased\": false, \"availableBytes\": 1617539072, \"trueDestinationAbsent\": true, \"status\": \"TRANSFER_NO_DISPATCH\", \"error\": \"AssertionError(('GCP phase capacity', 1617539072, 1652309548))\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/invoke-single-transfer-r1.py\\\", line 48, in <module>\\n    assert admission[\\\"availableBytes\\\"]>=admission[\\\"requiredBytes\\\"],(\\\"GCP phase capacity\\\",admission[\\\"availableBytes\\\"],admission[\\\"requiredBytes\\\"])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: ('GCP phase capacity', 1617539072, 1652309548)\\n\"}"
+}
