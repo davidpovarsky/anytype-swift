@@ -1,0 +1,106 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/gcp_launcher.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/gcp_launcher.template.py
+@@ -1,24 +1,24 @@
+ #!/usr/bin/env python3
+-"""One strict-SSH original HandlerKeyStorage baseline, only after an explicit exact Root grant."""
++"""One strict-SSH original SynchronizedDictionary baseline, only after an explicit exact Root grant."""
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/"keyed-handler-registration-preclaim/native-outer-r1"
+-SOURCE_ROOT=BASE/"keyed-handler-registration-preclaim/native-controller-r1"
+-CONTROL_ROOT="/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a"
+-WORK="/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a"
++TRANSPORT_ROOT=BASE/"synchronized-dictionary-release-preclaim/native-outer-r1"
++SOURCE_ROOT=BASE/"synchronized-dictionary-release-preclaim/native-controller-r1"
++CONTROL_ROOT="/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a"
++WORK="/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a"
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-SOURCE="0aa56a45ff22c29f0d46b93d88aec23df071aad1"
+-CONTROLLER_SHA="7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4"
+-NATIVE_SPEC_SHA="295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1"
+-SUPERVISOR_SHA="324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e"
+-BOOTSTRAP_SHA="1b867282edb42dd220946effcf0ba985cbb5be349edf9941c3195a465bc8da20"
+-CANCEL_SHA="a012fadec401d280744fada1621821167081e52e7bf87172a759e9cbbbccb324"
+-SNAPSHOT_SHA="3fe8d945f072156edfaaaa36ebfe39e7a95b18bb90bf826876192a924185e32e"
++SOURCE="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++CONTROLLER_SHA="90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
++NATIVE_SPEC_SHA="90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6"
++SUPERVISOR_SHA="78edefb681def4dd49722fd53038ec098fe8ee0a9e21bdea369725ceb628ec47"
++BOOTSTRAP_SHA="122058b975c135edbee96e52d8653f5af376766aaaf1140474d9c19b5bd3e63b"
++CANCEL_SHA="c3fc77c71be7bfc3ea6376b5b87e0d356898912b09e7c68c0c80f291fd21fcef"
++SNAPSHOT_SHA="86b99b44df37f07c16424916585a8cf2b5b55bbe8bf483411f64378047028ffb"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()
+@@ -211,7 +211,7 @@
+     assert plain(input_path,2*MIB)==raw
+     entry=("import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)=="
+            +str(len(raw))+" and hashlib.sha256(b).hexdigest()=="+repr(digest(raw))
+-           +";exec(compile(b,"+repr("<keyed-handler-file-backed-"+label+">")+",'exec'))")
++           +";exec(compile(b,"+repr("<synchronized-dictionary-file-backed-"+label+">")+",'exec'))")
+     argv=ssh_argv(entry);assert len(argv[-1].encode())<4096
+     r.setdefault("fileBackedInputs",{})[label]={"path":str(input_path),"bytes":len(raw),
+         "sha256":digest(raw),"remoteArgumentBytes":len(argv[-1].encode()),"deadlineSeconds":20}
+@@ -240,7 +240,7 @@
+ 
+ def read_snapshot():
+     v=run_small("actual-remote-closure",remote(SNAPSHOT_CODE))
+-    assert v["schema"]=="pinkha.keyed-handler-native-remote-closure-snapshot/1" and v["signalsSent"] is False
++    assert v["schema"]=="pinkha.synchronized-dictionary-native-remote-closure-snapshot/1" and v["signalsSent"] is False
+     r["remoteSnapshot"]=v;save()
+     return v
+ 
+@@ -249,7 +249,7 @@
+ specpath=Path(args.launch_spec);assert specpath.parent==TRANSPORT_ROOT
+ raw=plain(specpath,MIB);assert digest(raw)==args.launch_spec_sha256
+ spec=json.loads(raw)
+-assert spec["schema"]=="pinkha.keyed-handler-native-launch-spec/1"
++assert spec["schema"]=="pinkha.synchronized-dictionary-native-launch-spec/1"
+ assert spec["status"]=="ROOT_ALLOCATED_ONE_ORIGINAL_BASELINE"
+ for key,value in {"root_agent_id":ROOT_AGENT,"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+        "host":HOST,"workspace":WORK,"source":SOURCE,"controllerSHA256":CONTROLLER_SHA,
+@@ -266,7 +266,7 @@
+ allocation_path=Path(spec["allocationGCPPath"]);assert allocation_path.parent==TRANSPORT_ROOT
+ allocation_raw=plain(allocation_path,MIB);assert digest(allocation_raw)==spec["allocationSHA256"]
+ allocation=json.loads(allocation_raw)
+-assert allocation["schema"]=="pinkha.keyed-handler-root-native-allocation/1"
++assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
+ assert allocation["authorized"] is True and allocation["attempts"]==1
+ for key,value in {"root_agent_id":ROOT_AGENT,"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+         "host":HOST,"source":SOURCE,"attempt":spec["attempt"],"controllerSHA256":CONTROLLER_SHA,
+@@ -276,7 +276,7 @@
+          "rootSourceReviewSHA256":spec["rootSourceReviewSHA256"]}.items():
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+-expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/root-controller-source-review-r2.json","sha256":"242818ec26262a5f7c8d9a6ee8940151c252e002debfc9a6e0cdf7745d999295"},"whole-original-package-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/whole-original-route-r1/public-full-readback-r1.json","sha256":"1094d52d6b29cdf7ddd8c1a28ff346d2f12d82773238cef60a123cf608bddef2"},"native-controller-public-readback":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/public-full-readback-r1.json","sha256":"e9873cd45515e9c8ed87c3c7a86910549e2a8bda4a9070efd5f22c3802c567f5"},"original-product-fixture":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/source-r1/root-whole-source-review-r1.json","sha256":"963502f42dd61696650b11dc0632260436e1bb01f351a668428b5079e38c2c45"},"original-fixture-peer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/research-keyed-handler-registration-ten-fixture-source-review-r1.json","sha256":"15afd74e865cf22141a97df5aacf9cad27590ae698a64bf38508649ec433ac75"},"source-scope-allocation":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-source-allocation-r1.json","sha256":"33ba5c9b5be772ece689cdc637edd23666fd9f4d2aaf72ad9b97af7ac94c63c0"},"parent-outer-lifecycle":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/root-outer-source-review-r2.json","sha256":"097df118513eae248f9601968935da0defd194170c843dc93fb02d737a8c58ea"}}
++expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json","sha256":"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_REQUIRED"},"whole-original-package-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json","sha256":"aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb"},"native-controller-public-readback":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json","sha256":"f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19"},"original-product-fixture":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json","sha256":"c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"},"original-fixture-peer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json","sha256":"b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"},"source-scope-allocation":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json","sha256":"dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"},"parent-outer-lifecycle":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json","sha256":"48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f"}}
+ assert spec["reviewInputs"]==expected_reviews
+ assert spec["rootSourceReviewSHA256"]==expected_reviews["controller"]["sha256"]
+ for name,item in expected_reviews.items():
+@@ -319,10 +319,10 @@
+     payload_files[name]={"bytes":len(data),"sha256":expected,"base64":base64.b64encode(data).decode()}
+ payload_files["root-allocation.json"]={"bytes":len(allocation_raw),"sha256":spec["allocationSHA256"],"base64":base64.b64encode(allocation_raw).decode()}
+ assert len(payload_files)==14 and sum(x["bytes"] for x in payload_files.values())<=MIB
+-payload={"schema":"pinkha.keyed-handler-native-control-payload/1","agent_id":AGENT,"conversation_id":CONVERSATION,
++payload={"schema":"pinkha.synchronized-dictionary-native-control-payload/1","agent_id":AGENT,"conversation_id":CONVERSATION,
+          "run":RUN,"source":SOURCE,"attempt":spec["attempt"],"files":payload_files}
+ payload_raw=(json.dumps(payload,sort_keys=True)+"\n").encode();assert len(payload_raw)<=2*MIB
+-parent=BASE/"keyed-handler-native-execution"
++parent=BASE/"synchronized-dictionary-native-execution"
+ assert BASE.is_dir() and BASE.resolve()==BASE and BASE.stat().st_uid==0
+ if not os.path.lexists(parent):parent.mkdir(mode=0o700)
+ assert parent.is_dir() and not parent.is_symlink() and parent.resolve()==parent and parent.stat().st_uid==0
+@@ -331,7 +331,7 @@
+ attempt_root.mkdir(mode=0o700)
+ payload_path=attempt_root/"control-payload.json"
+ with payload_path.open("xb") as handle:handle.write(payload_raw);handle.flush();os.fsync(handle.fileno())
+-r={"schema":"pinkha.keyed-handler-native-gcp-launch/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
++r={"schema":"pinkha.synchronized-dictionary-native-gcp-launch/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+    "specSHA256":args.launch_spec_sha256,"launcherSHA256":args.expected_launcher_sha256,
+    "source":SOURCE,"attempt":spec["attempt"],"phase":"original-baseline10","started":now(),
+    "status":"PREPARING_ONE_EXACT_NATIVE_LAUNCH","commands":[],"automaticRetry":False,

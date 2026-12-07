@@ -1,0 +1,91 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/remote_supervisor.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One finite cooperative original HandlerKeyStorage baseline supervisor; separate Root native grant required."""
++"""One finite cooperative original SynchronizedDictionary baseline supervisor; separate Root native grant required."""
+ import argparse
+ import datetime
+ import hashlib
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a")
+-CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a")
+-SOURCE = "0aa56a45ff22c29f0d46b93d88aec23df071aad1"
+-CONTROLLER_SHA = "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4"
++WORK = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
++CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a")
++SOURCE = "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++CONTROLLER_SHA = "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -63,9 +63,9 @@
+ RECEIPT = Path(str(PREFIX)+".json")
+ CANCEL = CONTROL_ROOT/(args.attempt+".cancel.json")
+ LEASE_DIR = Path("/Users/m1/.local/state/mac-storage/leases")
+-LEASE_PATH = LEASE_DIR/("pinkha-next-keyed-handler-255b921a-"+args.attempt+"-supervisor.json")
+-INNER_LEASE = LEASE_DIR/("pinkha-next-keyed-handler-255b921a-"+args.attempt+".json")
+-r = {"schema":"pinkha.keyed-handler-native-supervisor/1","agent_id":AGENT,
++LEASE_PATH = LEASE_DIR/("pinkha-next-synchronized-dictionary-255b921a-"+args.attempt+"-supervisor.json")
++INNER_LEASE = LEASE_DIR/("pinkha-next-synchronized-dictionary-255b921a-"+args.attempt+".json")
++r = {"schema":"pinkha.synchronized-dictionary-native-supervisor/1","agent_id":AGENT,
+      "conversation_id":CONVERSATION,"run":RUN,"source_sha":args.source,
+      "phase":"original-baseline10","attempt":args.attempt,"status":"PREFLIGHT",
+      "supervisor_sha256":args.expected_supervisor_sha256,
+@@ -156,7 +156,7 @@
+     global cancelled
+     if not os.path.lexists(CANCEL):return
+     raw=regular(CANCEL,16*1024);v=json.loads(raw)
+-    assert v=={"schema":"pinkha.keyed-handler-native-cancel/1","agent_id":AGENT,
++    assert v=={"schema":"pinkha.synchronized-dictionary-native-cancel/1","agent_id":AGENT,
+                "conversation_id":CONVERSATION,"run":RUN,"attempt":args.attempt,
+                "source_sha":args.source,"supervisor_sha256":args.expected_supervisor_sha256,
+                "allocation_plan_sha256":args.allocation_plan_sha256,
+@@ -180,7 +180,7 @@
+ 
+ def reconcile():
+     raw=regular(PHASE/"receipt.json",16*MIB);v=json.loads(raw)
+-    assert v["schema"]=="pinkha.original-keyed-handler-native-controller/1"
++    assert v["schema"]=="pinkha.original-synchronized-dictionary-native-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+     assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="baseline"
+     assert v["controllerSHA256"]==CONTROLLER_SHA and v["specSHA256"]==SOURCE_SPEC_SHA
+@@ -199,7 +199,7 @@
+     r["innerReceipt"]={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+     if os.path.lexists(INNER_LEASE):
+         lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
+-        assert lv["schema"]=="pinkha.keyed-handler-native-lease/1"
++        assert lv["schema"]=="pinkha.synchronized-dictionary-native-lease/1"
+         assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+         assert lv["workspace"]==str(WORK) and lv["source"]==args.source
+         # The original producer updates phase to each actual owned child label.
+@@ -225,7 +225,7 @@
+         assert v["status"]=="ACTUAL_BASELINE10_PASS_ALL_CUSTODY_CLOSED"
+         assert all(v[k] is True for k in ("sourceStable","dependenciesStable","resolverOutputsStable","originalPinStable",
+             "sourceAndDependencyProofComplete","custodyComplete","cacheReuseSafe","nativeAcceptance"))
+-        assert v["sourceInputCount"]==69 and v["sourceInputBytes"]==139753 and v["tests_run"]==10
++        assert v["sourceInputCount"]==69 and v["sourceInputBytes"]==139949 and v["tests_run"]==10
+         assert v["actualCases"]["counts"]=={"totalTestCount":10,"passedTests":10,"failedTests":0,"skippedTests":0}
+         assert v["actualCases"]["complete10"] is True and v["actualCases"]["nativeAcceptance"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+@@ -245,7 +245,7 @@
+ allocation_raw=regular(allocation_path,MIB)
+ assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256
+ allocation=json.loads(allocation_raw)
+-assert allocation["schema"]=="pinkha.keyed-handler-root-native-allocation/1"
++assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
+ assert allocation["authorized"] is True and allocation["attempts"]==1
+ assert allocation["root_agent_id"]==ROOT_AGENT
+ assert allocation["agent_id"]==AGENT and allocation["conversation_id"]==CONVERSATION and allocation["run"]==RUN
+@@ -267,7 +267,7 @@
+ signal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))
+ stdout=stderr=None
+ try:
+-    lease={"schema":"pinkha.keyed-handler-native-supervisor-lease/1","project":"Anytype / Pinkha",
++    lease={"schema":"pinkha.synchronized-dictionary-native-supervisor-lease/1","project":"Anytype / Pinkha",
+            "workspace":str(CONTROL),"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+            "pid":os.getpid(),"pgid":os.getpgrp(),"source_head":args.source,"attempt":args.attempt,
+            "state":"running","closure_state":"pending","closure_pending":True,
