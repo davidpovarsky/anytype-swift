@@ -1,0 +1,74 @@
+{
+  "AppGrammar": 3,
+  "after": {
+    "bytes": 27095,
+    "gitBlob": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6",
+    "sha256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a"
+  },
+  "allAssertionsUnchanged": true,
+  "allOtherFixtureBytesUnchanged": true,
+  "at": "2026-12-06T21:38:43.269364+00:00",
+  "before": {
+    "bytes": 26987,
+    "gitBlob": "6111c3b9098113898ad221783d79324743bed30c",
+    "sha256": "db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69"
+  },
+  "exactInverse": true,
+  "explanation": "TorahAssociationItem has optional customMetadata, not a customLabel property. Existing formatter reads customMetadata[customLabelKey], whose original key is pinkha.referenceLabel. Both fixture originals have nil metadata; assigning a dictionary performs the intended actual label change without an optional-chaining no-op. No scenario or assertion removed.",
+  "failedLogSHA256": "507f9d86849e92b65905d5fc0889ac54ec5c9e87ded8f2083c7e7b49b71f4f3f",
+  "failedMethods": 0,
+  "failedNativeReceiptSHA256": "7ee5ce04f085e54d773332ba02709514f1d2649d42ce1ef8843e400dbeedce92",
+  "failedPacket": {
+    "allOwnedChildrenClosed": true,
+    "children": 2,
+    "error": null,
+    "packet": {
+      "bytes": 25990856,
+      "indexedFiles": 962,
+      "manifestPath": "topic-questions-556a6b-compile-failure-r1/manifest.json",
+      "manifestSHA256": "c49664dee403e27ad536871d58bdef0088789f818762711512a294f779dc9ada",
+      "manifestSchema": "pinkha-evidence-files/1",
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-556a6b-compile-failure-r1.tar.gz",
+      "regularMembers": 963,
+      "sha256": "91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e"
+    },
+    "priorHeadingLiveBundleDifferences": [],
+    "result": {
+      "bytes": 733109,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/compile-failure-seal-r2-controller.json",
+      "sha256": "7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830"
+    },
+    "stage": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-556a6b-compile-failure-r1",
+    "stageBytes": 104478294,
+    "status": "SEALED"
+  },
+  "nativeFailureSource": "556a6b62391dca6fa5cc4c485f0e75bb09abec07",
+  "newNative": "NOT_RUN",
+  "originalAPI": [
+    {
+      "bytes": 15128,
+      "gitBlob": "e9bcec8e147ccd196d6d585bc5d1198b7d023078",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
+      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1"
+    },
+    {
+      "bytes": 8386,
+      "gitBlob": "3cc33287817400a7e8983ac6eaf0ab4279876756",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift",
+      "sha256": "3ed0139f08f1318861b19dcee44fe00c82087ed93862213f467390f1ab9606dd"
+    }
+  ],
+  "productChanges": false,
+  "schema": "pinkha-topic-questions-fixture-api-correction/1",
+  "substitutions": [
+    {
+      "after": "var label = first.association; label.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: \"changed\"]",
+      "before": "var label = first.association; label.customLabel = \"changed\""
+    },
+    {
+      "after": "var custom = original; custom.item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: \"changed\"]",
+      "before": "var custom = original; custom.item.customLabel = \"changed\""
+    }
+  ],
+  "tenMethodNamesUnchanged": true
+}

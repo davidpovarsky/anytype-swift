@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-original-space-recency-dependencies/1",
+  "profile": "original-space-recency-catalyst27",
+  "originalAppSource": "e9589a25de03f50b291684803e0c942db5e68878",
+  "originalAppLock": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+  "localPackages": [
+    {
+      "name": "AnytypeCore",
+      "path": "Modules/AnytypeCore",
+      "gitTree": "3fb9f596c5eaaff7482b7c6f1c88283e4f346ffe"
+    },
+    {
+      "name": "AppTarget",
+      "path": "Modules/AppTarget",
+      "gitTree": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691"
+    },
+    {
+      "name": "Logger",
+      "path": "Modules/Logger",
+      "gitTree": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1"
+    }
+  ],
+  "remotePackages": [
+    {
+      "identity": "pulse",
+      "repository": "kean/Pulse",
+      "revision": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "location": "https://github.com/kean/Pulse",
+      "packageBlob": "15977adbc17a2e5e99b1b13aeacebf23ac322871",
+      "packageBytes": 647
+    },
+    {
+      "identity": "swift-log",
+      "repository": "apple/swift-log",
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "location": "https://github.com/apple/swift-log",
+      "packageBlob": "c3c24a81936903f2dc7676cf42b5c0ec34845e2f",
+      "packageBytes": 917
+    },
+    {
+      "identity": "swift-protobuf",
+      "repository": "apple/swift-protobuf",
+      "revision": "c6fe6442e6a64250495669325044052e113e990c",
+      "location": "https://github.com/apple/swift-protobuf",
+      "packageBlob": "22a614512e02f2d88fe56347e17d6394eaeef77d",
+      "packageBytes": 4104
+    }
+  ],
+  "unchangedProducts": [
+    "AnytypeCore",
+    "Logger",
+    "AppTarget",
+    "SwiftProtobuf",
+    "Pulse",
+    "PulseProxy",
+    "PulseUI",
+    "Logging"
+  ],
+  "genuineResolverRequired": true,
+  "manufacturedResolvedFile": false,
+  "protobufNoProtocOverride": false,
+  "originalProtocArtifact": {
+    "url": "https://github.com/apple/swift-protobuf/releases/download/protoc-artifactbundle-v32.1/protoc-32.1.artifactbundle.zip",
+    "checksum": "3cfb7e13baac742c7f7ba2ff835d22356af18af2b8b7c4d630aacea5eb893fb3",
+    "note": "Keep the original default manifest behavior. If the resolver creates binary artifacts, inventory and seal that entire actual artifact tree before cache reuse; no replacement or opt-out."
+  }
+}

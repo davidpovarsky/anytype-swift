@@ -1,0 +1,68 @@
+{
+  "schema": "pinkha-topic-questions-source-claim/1",
+  "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "base": "e8b7064b0aae93d424066bf3faa4a3189f60a906",
+  "branch": "codex/chatgpt-wave15-next-topic-questions-20261206",
+  "idea": "IDEA06",
+  "parentTask": "1219881052322677",
+  "claimStory": "1221202793844308",
+  "paths": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+  ],
+  "documentationPrefix": "docs/validation/20261206-next-topic-questions/",
+  "allocation": "Source only after fresh five-path ownership audit; no native allocation",
+  "resourceForecast": {
+    "diskBytes": 67108864,
+    "memoryBytes": 134217728,
+    "native": 0
+  },
+  "evidence": {
+    "external": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/external-current-r1.json",
+      "bytes": 628806,
+      "sha256": "984497c4b7b76f9ca79ddd4926b42ef7f25e0c3a5c7c812a255e74474ed767f6"
+    },
+    "ownership": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/ownership-receipt.json",
+      "bytes": 3566,
+      "sha256": "302f4dfbaa2e565a88f2a0ee22acddba174880b15a8db28fd933a3e281a088ef"
+    },
+    "counts": {
+      "parents": 9,
+      "children": 28,
+      "refs": 109,
+      "PRs": 2
+    },
+    "newWrites": "evidence only, no product source"
+  },
+  "inventories": [
+    {
+      "host": "Mac1",
+      "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-preclaim/ownership-mac1-r1.json",
+      "sha256": "00c8bb406e3799b310b9921ca53a3614550aa89483378811f3c124f76a99eed0",
+      "scopedRows": 91,
+      "scopedDirty": 0
+    },
+    {
+      "host": "Mac2",
+      "path": "/Users/m1/builds/pinkha-next-research-255b921a/topic-questions-preclaim/ownership-mac2-r1.json",
+      "sha256": "6afc6062941632d13cd5d1348ce7fbbeb7f7c8c05bae20589e961b66084e8f1a",
+      "scopedRows": 40,
+      "scopedDirty": 0
+    },
+    {
+      "host": "GCP",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-questions-preclaim/ownership-gcp-r1.json",
+      "sha256": "3112d677d1503d90efdfce08ed83cf556bf34cfdcfcc103af975d16b77364e5b",
+      "scopedRows": 4,
+      "scopedDirty": 0
+    }
+  ],
+  "unknownsPreserved": "Missing/bare/permission errors and discovery limits remain UNKNOWN; no owner or resource release inferred.",
+  "heldOriginalOwners": "Original GroupEditor, QuestionReview/Study/editor/store, SDK/provider and G5 reader-menu context are unchanged."
+}

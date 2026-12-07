@@ -1,0 +1,82 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T01:27:04.032652+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "frozenSource": {
+    "bytes": 185311,
+    "gcpCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/native-source-freeze-r2.json",
+    "originalContractsCount": 10,
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-preclaim/native-source-freeze-r2.json",
+    "sha256": "a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047",
+    "sourceBytes": 3451523,
+    "sourceCount": 295
+  },
+  "nativeDispatched": false,
+  "outerWaitSeconds": 180,
+  "pgid": 1677917,
+  "pid": 1677917,
+  "registeredBeforeUnmask": true,
+  "remoteDeadlineSeconds": 150,
+  "remoteSourceSHA256": "6621dd402bceebfcdb5d8021db419c4c74be7333f06da511a0b03425a482ac6d",
+  "remoteSummary": {
+    "admission": {
+      "availableMemory": 9105330667,
+      "freeDisk": 30543826944,
+      "requiredDisk": 7012876288,
+      "requiredMemory": 2684354560
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheReadOrMutation": false,
+    "children": 23,
+    "controllerPGID": 19907,
+    "controllerPID": 19907,
+    "error": null,
+    "nativeDispatched": false,
+    "receiptBytes": 1423507,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-preclaim/source-full-package-freeze-r2.json",
+    "receiptSHA256": "3658d59696cca2327b60ec29c64d4fce9bc34bc41c5364a41c0309b27aaa3afb",
+    "sourceBytes": 3451523,
+    "sourceCount": 295,
+    "sourcePrepared": true,
+    "status": "SOURCE_PREPARED"
+  },
+  "schema": "pinkha-heading-hierarchy-source-freeze-transport/1",
+  "source": "13f560c0b66480eb959834557b87274ee84281a5",
+  "started": "2026-12-07T01:26:59.932946+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-full-package-freeze-r2-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 247953,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/source-full-package-freeze-r2-stdout.bin",
+    "sha256": "d8b70e7d3f34b28e43e6075ebf75306bb3afad8a5b106b7d2d0ef77fc053b731"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 1677917,
+    "pid": 1677917,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

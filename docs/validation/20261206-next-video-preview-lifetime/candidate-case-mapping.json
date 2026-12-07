@@ -1,0 +1,67 @@
+{
+  "schema": "original-video-case-mapping/1",
+  "baseline": "3138037bc37331f5bae3962482778884150ef269",
+  "candidate": "abac1221258435fa0fb4656cf1e4130a691b306a",
+  "cases": [
+    {
+      "method": "testCancelledCallerDoesNotChangeOtherCallersOriginalPreview()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheDoesNotHideDeletedSource()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheDoesNotRetainCompletedTaskImage()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testClearedOriginalCacheRegeneratesReplacedMovie()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testConcurrentSameKeyRequestsUseOneOriginalCachedPreview()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testDistinctURLsAndSizesReleaseTheirCompletedResultsAfterEviction()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testMissingMovieFailureCanRetryWhenRealFileAppears()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testNilOriginalCacheDoesNotHideReplacedMovie()",
+      "baselineR2": "FAIL",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testOriginalCacheHitStillWorksAfterSourceRemoval()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    },
+    {
+      "method": "testRealCacheRemovalPositiveControlReleasesNativeImage()",
+      "baselineR2": "PASS",
+      "candidateR1": "PASS",
+      "bodyAndAssertionsUnchanged": true
+    }
+  ]
+}

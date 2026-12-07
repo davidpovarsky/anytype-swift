@@ -1,0 +1,124 @@
+{
+  "newSHA256": "36710c64df60eb7ce242e9b495132f41e222a0faf8e6e5039cf768bfddee5f6b",
+  "originalSHA256": "c768ae988c8d4d683b968c84d1dd1a48cdd9319eff26dc47b7634600276be818",
+  "reverseRestoresEveryByte": true,
+  "schema": "pinkha-exact-controller-inverse/1",
+  "substitutions": [
+    {
+      "fresh": "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a/topic-questions\")",
+      "old": "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a/heading-paragraph\")"
+    },
+    {
+      "fresh": "nativeRoot=root.parent/\"topic-questions-native\"",
+      "old": "nativeRoot=root.parent/\"heading-paragraph-native\""
+    },
+    {
+      "fresh": "evidence=nativeRoot/\"mac1-topic-questions-r1-warm\"",
+      "old": "evidence=nativeRoot/\"mac1-heading-paragraph-r2-lifecycle-reviewed\""
+    },
+    {
+      "fresh": "source=\"556a6b62391dca6fa5cc4c485f0e75bb09abec07\"",
+      "old": "source=\"2ebbf65d740d487bfe6abd263fbbd35aa48321eb\""
+    },
+    {
+      "fresh": "apps=[root/name for name in [\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift\"]]",
+      "old": "apps=[root/name for name in [\"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingParagraphInsertion.swift\",\"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift\",\"AnyTypeTests/Pinkha/PinkhaNativeHeadingParagraphInsertionTests.swift\"]]"
+    },
+    {
+      "fresh": "previousRoot=root.parent/\"heading-paragraph-native\"\npreviousPhase=previousRoot/\"mac1-heading-paragraph-r2-lifecycle-reviewed\"\npreviousReceiptPath=previousPhase/\"receipt.json\"\nassert hashlib.sha256(previousReceiptPath.read_bytes()).hexdigest()==\"64f3bcc7cfdbb2f357f05baee545ce02fb2f6cc8c28b1cea70d58e4b5f296dec\"\npreviousReceipt=json.loads(previousReceiptPath.read_bytes())\nassert previousReceipt[\"source\"]==\"2ebbf65d740d487bfe6abd263fbbd35aa48321eb\"\nassert previousReceipt[\"nativeAcceptance\"] and previousReceipt[\"exitCode\"]==0\nassert len(previousReceipt[\"startedMethods\"])==10 and collections.Counter(previousReceipt[\"passedMethods\"])==collections.Counter(previousReceipt[\"startedMethods\"]) and len(set(previousReceipt[\"passedMethods\"]))==10\nassert previousReceipt[\"nativeProcessClosureVerified\"] and not previousReceipt[\"ownNativeAfter\"]\nassert previousReceipt[\"inputsUnchanged\"] and previousReceipt[\"dependencyUnchanged\"] and previousReceipt[\"configurationUnchanged\"]\nassert previousReceipt[\"managedLeaseClosure\"][\"verified\"] and len(previousReceipt[\"managedLeaseClosure\"][\"children\"])==4\nassert all(row[\"verified\"] for row in previousReceipt[\"managedLeaseClosure\"][\"children\"])\nassert len(previousReceipt[\"appGrammar\"])==3 and all(row[\"exitCode\"]==0 for row in previousReceipt[\"appGrammar\"])\n(evidence/\"prior-heading10-receipt.json\").write_bytes(previousReceiptPath.read_bytes())\npreviousPacket=previousRoot/\"heading-paragraph-2ebbf65-evidence.tar.gz\"\npreviousSHA=hashlib.sha256(previousPacket.read_bytes()).hexdigest()\nassert previousPacket.stat().st_size==14359307 and previousSHA==\"3d47630217ec672fe3b9f9cc1cd38cfd5afb31441f57abdbf9159f3edb2be7e5\"\npriorManifestPath=previousPhase/\"binary-manifest.json\"\npriorManifest=json.loads(priorManifestPath.read_text())\nassert hashlib.sha256(priorManifestPath.read_bytes()).hexdigest()==\"b7e72fb56dd09d0fe78a3aea3efd8796565546fc9467e9248b404396aea3c9df\"\nassert len(priorManifest)==38\nfor name,value in priorManifest.items():\n for bundle in [previousPhase/\"PinkhaKitTests.xctest\",cache/\"out/Products/Debug/PinkhaKitTests.xctest\"]:\n  p=bundle/name\n  if \"sha256\" in value:\n   assert p.stat().st_size==value[\"size\"] and hashlib.sha256(p.read_bytes()).hexdigest()==value[\"sha256\"]\n   assert p.stat().st_mode & 0o777 == value[\"mode\"]\n  elif \"symlink\" in value:assert os.readlink(p)==value[\"symlink\"]\n(evidence/\"prior-heading10-binary-manifest.json\").write_bytes(priorManifestPath.read_bytes())\npreviousClosurePath=previousPhase/\"independent-readback-r2-schema/receipt.json\"\nassert hashlib.sha256(previousClosurePath.read_bytes()).hexdigest()==\"237cc76e5d09b6c6679177128fd9bf15aed7022cd378d1b2fc9ae697fcd5d902\"\n(evidence/\"prior-heading10-independent-closure.json\").write_bytes(previousClosurePath.read_bytes())\nnumericClosurePath=previousPhase/\"independent-readback-r2-schema/numeric-identity-supplement.json\"\nassert hashlib.sha256(numericClosurePath.read_bytes()).hexdigest()==\"348c0ffabcc69f525a2ae8b919cb5eb415569683ff2cf1921be07a32bb0e718d\"\n(evidence/\"prior-heading10-numeric-closure.json\").write_bytes(numericClosurePath.read_bytes())\nfinishedLeasePath=previousRoot/\"managed-lease-finished-snapshot.json\"\nassert hashlib.sha256(finishedLeasePath.read_bytes()).hexdigest()==\"2ffd9b32532537f9d5d47572c57b500879924e405dc9ec85691e2f00f5a5d52d\"\nfinishedLease=json.loads(finishedLeasePath.read_bytes())\nassert finishedLease[\"state\"]==\"finished\"\n(evidence/\"prior-heading10-managed-finished-lease.json\").write_bytes(finishedLeasePath.read_bytes())\nhistoricalRoot=root.parent/\"document-comparison-native\"\nfailedPacket=historicalRoot/\"document-comparison-d959aa2-compile-failure-r1.tar.gz\"\nassert failedPacket.stat().st_size==22226030 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()==\"fc689b903ae2164bf9edf181a164477a2d66bb0fe1d448a3393e5335d8c79f5e\"\ncomparisonPacket=historicalRoot/\"document-comparison-2d6cd6c-evidence.tar.gz\"\nassert comparisonPacket.stat().st_size==34775471 and hashlib.sha256(comparisonPacket.read_bytes()).hexdigest()==\"a0fb39d2ec445091973cd0537da091b3a04094f5670130061f0610a2e2b73295\"\n# Historical failed/successful comparison packets remain immutable. Only the\n# most recent executed Heading38 is the current live cache witness.\n\nrootProofPath=root.parent/\"evidence/intake-heading-paragraph-20261206/root-verification-r2.json\"\nassert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()==\"b271fc1de1d672081e2b9c0776b78714ca91dab9452b53b9ce9cbbe3b9c8b367\"\n(evidence/\"prior-heading10-root-proof.json\").write_bytes(rootProofPath.read_bytes())\n\n",
+      "old": "previousRoot=root.parent/\"document-comparison-native\"\npreviousPhase=previousRoot/\"mac1-document-comparison-r2-compile-corrected\"\npreviousReceiptPath=previousPhase/\"receipt.json\"\nassert hashlib.sha256(previousReceiptPath.read_bytes()).hexdigest()==\"48693519dd10352e80fbf4e7a9a1e5c365984c4aa232893f999fe00887684af2\"\npreviousReceipt=json.loads(previousReceiptPath.read_bytes())\nassert previousReceipt[\"source\"]==\"2d6cd6c96f83068169b2a40d751c4aef912a7f7a\"\nassert previousReceipt[\"nativeAcceptance\"] and previousReceipt[\"exitCode\"]==0\nassert len(previousReceipt[\"startedMethods\"])==11 and collections.Counter(previousReceipt[\"passedMethods\"])==collections.Counter(previousReceipt[\"startedMethods\"]) and len(set(previousReceipt[\"passedMethods\"]))==11\nassert previousReceipt[\"nativeProcessClosureVerified\"] and not previousReceipt[\"ownNativeAfter\"]\nassert previousReceipt[\"inputsUnchanged\"] and previousReceipt[\"dependencyUnchanged\"] and previousReceipt[\"configurationUnchanged\"]\nassert previousReceipt[\"managedLeaseClosure\"][\"verified\"] and len(previousReceipt[\"managedLeaseClosure\"][\"children\"])==4\nassert all(row[\"verified\"] for row in previousReceipt[\"managedLeaseClosure\"][\"children\"])\nassert len(previousReceipt[\"appGrammar\"])==3 and all(row[\"exitCode\"]==0 for row in previousReceipt[\"appGrammar\"])\n(evidence/\"prior-document-comparison11-receipt.json\").write_bytes(previousReceiptPath.read_bytes())\npreviousPacket=previousRoot/\"document-comparison-2d6cd6c-evidence.tar.gz\"\npreviousSHA=hashlib.sha256(previousPacket.read_bytes()).hexdigest()\nassert previousPacket.stat().st_size==34775471 and previousSHA==\"a0fb39d2ec445091973cd0537da091b3a04094f5670130061f0610a2e2b73295\"\npriorManifestPath=previousPhase/\"binary-manifest.json\"\npriorManifest=json.loads(priorManifestPath.read_text())\nassert hashlib.sha256(priorManifestPath.read_bytes()).hexdigest()==\"365baaaacd6c338ca4810f4880da868f981da67209c0acee7a8b6dca9b3177a9\"\nassert len(priorManifest)==38\nfor name,value in priorManifest.items():\n for bundle in [previousPhase/\"PinkhaKitTests.xctest\",cache/\"out/Products/Debug/PinkhaKitTests.xctest\"]:\n  p=bundle/name\n  if \"sha256\" in value:\n   assert p.stat().st_size==value[\"size\"] and hashlib.sha256(p.read_bytes()).hexdigest()==value[\"sha256\"]\n   assert p.stat().st_mode & 0o777 == value[\"mode\"]\n  elif \"symlink\" in value:assert os.readlink(p)==value[\"symlink\"]\n(evidence/\"prior-document-comparison11-binary-manifest.json\").write_bytes(priorManifestPath.read_bytes())\npreviousClosurePath=previousPhase/\"independent-readback-r1/receipt.json\"\nassert hashlib.sha256(previousClosurePath.read_bytes()).hexdigest()==\"b0dbd12bc5781065d4f0efff2f17bd6c335a7b6561977ea36c0883fdcc62c730\"\n(evidence/\"prior-document-comparison11-independent-closure.json\").write_bytes(previousClosurePath.read_bytes())\nfailedPacket=previousRoot/\"document-comparison-d959aa2-compile-failure-r1.tar.gz\"\nassert failedPacket.stat().st_size==22226030 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()==\"fc689b903ae2164bf9edf181a164477a2d66bb0fe1d448a3393e5335d8c79f5e\"\n# Failed R1's 88 compile products remain in its immutable packet. Successful R2's\n# 38 executed members, not obsolete R1 live products, are the current cache witness.\n\nrootProofPath=root.parent/\"evidence/intake-document-comparison-20261206/root-verification-r2.json\"\nassert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()==\"726adf29884ef545b8b4803b2827d6c13967e425ceab8d527df456376d48586c\"\n(evidence/\"prior-document-comparison11-root-proof.json\").write_bytes(rootProofPath.read_bytes())\n\n"
+    },
+    {
+      "fresh": "oldSource=root.parent/\"heading-paragraph\"",
+      "old": "oldSource=root.parent/\"document-comparison\""
+    },
+    {
+      "fresh": "sourceFreezePath=root.parent/\"topic-questions-preclaim/native-source-freeze-r1.json\"",
+      "old": "sourceFreezePath=root.parent/\"heading-paragraph-preclaim/native-source-freeze-r1.json\""
+    },
+    {
+      "fresh": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"ce3f8904dd189245c3746784c4fb7da2ee616411ede0c50d890e5bc6e8c94570\"",
+      "old": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"9f76154ca5f851131f5509324efde35b7bb751187536d2b3ab9d8d7383cd4fda\""
+    },
+    {
+      "fresh": "assert before[\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift\"][\"sha256\"]==\"db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69\"",
+      "old": "assert before[\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingParagraphInsertionTests.swift\"][\"sha256\"]==\"dfcf397d29b640f891b873baf7f174f1f050fd72f8580b7ad649c9608f6c0d3d\""
+    },
+    {
+      "fresh": "assert before[\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift\"][\"sha256\"]==\"b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03\"",
+      "old": "assert before[\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingParagraphInsertion.swift\"][\"sha256\"]==\"a412c6231ef06e1c1f6555d5150d5d34098603b940b40696e8d076503886a499\""
+    },
+    {
+      "fresh": "\"--filter\",\"PinkhaResearchTopicQuestionsTests\"",
+      "old": "\"--filter\",\"PinkhaHeadingParagraphInsertionTests\""
+    },
+    {
+      "fresh": "\"attempt\":\"mac1-topic-questions-r1-warm\"",
+      "old": "\"attempt\":\"mac1-heading-paragraph-r2-lifecycle-reviewed\""
+    },
+    {
+      "fresh": "  \"cacheReuse\":\"Own original research warm cache. Previous Heading2ebb receipt64f3, packet3d4763, root verificationb271 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Historical comparison d959/fc689 and2d6/a0fb packets remain sealed. No borrowed cache.\",",
+      "old": "  \"cacheReuse\":\"Own original research warm cache. Previous2d6 comparison11 receipt48693519, packet a0fb39d2, root verification726adf29 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Original d959 failure remains sealed as fc689; its superseded live88 are not a current cache witness. No borrowed cache.\","
+    },
+    {
+      "fresh": "  \"dispatchNote\":\"Original collected-group question review through unchanged canonical source resolvers and authorized full-record supplier. Genuine full original PinkhaKit Core10; three App files syntax parse ONLY. App typecheck/mounted/native question route/device remain NOT_RUN.\",",
+      "old": "  \"dispatchNote\":\"Parent-allocated original Sidebar heading-to-paragraph consumer. Exact selected native path/payload/configuration and publication generation; one-use request retirement and no invented generated ID. Genuine full original PinkhaKit Core10, three App files syntax parse ONLY. Actual original Context permission/capture/Task tracking/ACK/Undo/mounted UI/device remain NOT_RUN.\","
+    },
+    {
+      "fresh": "  \"priorAttempt\":\"First TopicQuestions native proposal. Previous Heading10 actual PASS and all earlier failures/no-dispatch/reader corrections remain immutable; no replay is requested. Source reviews and a separate finite allocation must precede actual dispatch.\"}",
+      "old": "  \"priorAttempt\":\"This R2 corrects the unexecuted R1 controller only: four exact old pointers, masked child registration and permanent owned-identity retirement. No HeadingParagraph method or grammar child has run before this allocated phase. Prior document-comparison R1 compile failure and actual R2 eleven passes remain separate and immutable.\"}"
+    },
+    {
+      "fresh": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R1\"",
+      "old": "\"PinkhaKit-macOS27.0-heading-paragraph10-warm-Mac1-R2\""
+    },
+    {
+      "fresh": "raise InterruptedError(\"Owned TopicQuestions phase interrupted by signal \"+str(signum))",
+      "old": "raise InterruptedError(\"Owned HeadingParagraph phase interrupted by signal \"+str(signum))"
+    },
+    {
+      "fresh": "receipt[\"sourceReviews\"]=[{\"reviewer\":\"/root\",\"reviewedSource\":\"ddc68f56d99a9ff7e149edd2f2f22123378fd4e2\",\"result\":\"CORE_TEN_FIXTURES_CLEAR\",\"text\":\"Independent full Core296/all437line ten fixtures review: original resolver/group reuse, full payload/unknown/Date witness, scope/order/edition semantics, retired late read/action suppression, real Task cancellation and64captures8192matches. Source only.\"},{\"reviewer\":\"/root/engine_editor\",\"reviewedSource\":\"ddc68f56d99a9ff7e149edd2f2f22123378fd4e2\",\"result\":\"CORE_TEN_FIXTURES_CLEAR\",\"text\":\"Original SourceQuestions be0f, TopicDocuments 5c49 and CitationReview 70bcc independently matched. Full capture/order/edition and question witnesses, shadow fields/Date bits, both generations and complete ordered canonical result bind row actions. Original codec roundtrip, per-capture unavailable counts, held Task retirement/cancellation and8192matches are substantive. Source only; no native/App claim.\"},{\"reviewer\":\"/root\",\"reviewedSource\":\"3cd020a97a9105cf50f789dde4d00b5d7f9c1ded\",\"result\":\"APP_SOURCE_CLEAR\",\"text\":\"Explicit read; original owner and source/question before-after read; cancellable detached resolver; full generation/payload revalidation without suspension before original QuestionReview/openQuestion. New modal guards comparison/study; edition provenance and partial coverage explicit. Section header delta separately read/CLEAR; App runtime remains NOT_RUN.\"}]",
+      "old": "receipt[\"sourceReviews\"]=[{\"reviewer\":\"/root/engine_editor\",\"reviewedSource\":\"21a64d2fda154fbb2022703c5d69da776f771ee9\",\"result\":\"CORE_TEN_FIXTURES_CLEAR\",\"binding\":\"Original HeadingMoveIntent.Node e7115f22 independently read; Core14c4d3/test439287 remain exact.\",\"text\":\"Full selected path binds exact UTF8 IDs, ordered children, native Data and all optional configuration fields. Missing links, cycles and ambiguous keys are rejected. Retained request retires before refusal and never rearms. Ten tests cover all heading levels and 4096 original-shaped path; no native insertion/ACK claim.\"},{\"reviewer\":\"/root\",\"reviewedSource\":\"21a64d2fda154fbb2022703c5d69da776f771ee9\",\"result\":\"APP_SOURCE_CLEAR\",\"text\":\"Explicit event retains original Context/handler identity; full current path/wire/configuration/generation and one-use synchronous capture precede original tracked Task/ACK. Stale feedback epochs and lifecycle cancellation preserved. No generated block/focus promise; App typecheck/mounted/provider/Undo remain NOT_RUN.\"}]"
+    },
+    {
+      "fresh": "receipt[\"cacheExclusivity\"]=\"Own research-native/current workspace locks plus prior Heading10 workspace lock. Exact original own warm cache, all prior executed sealed/live38 and original fc4 clean verified. Every live overlapping managed lease rejected.\"",
+      "old": "receipt[\"cacheExclusivity\"]=\"Own research-native/current workspace locks plus prior document-comparison11 workspace lock. Exact original own warm cache, all prior executed sealed/live38 and original fc4 clean verified. Every live overlapping managed lease rejected.\""
+    },
+    {
+      "fresh": "\"Root source/intake256MiB/256MiB; all cold phases closed\"",
+      "old": "\"Root cold phase actually closed19:13; source/intake256MiB/256MiB only\""
+    },
+    {
+      "fresh": " {\"owner\":\"Engine actual Video10 and custody closed; source64MiB/128MiB only\",\"disk\":64*1024**2,\"memory\":128*1024**2,\"processes\":2,\"matches\":peer_matches(\"agent-3f0aa566e5f5467cb3a39b8f30884658\")},",
+      "old": " {\"owner\":\"Engine prospective original Video baseline10, conservatively retained before allocation\",\"disk\":2*1024**3,\"memory\":3*1024**3//2,\"processes\":2,\"matches\":peer_matches(\"agent-3f0aa566e5f5467cb3a39b8f30884658\")},"
+    },
+    {
+      "fresh": " {\"owner\":\"PDF numbered-root source160MiB/128MiB; native forecasts suspended until new allocation\",\"disk\":160*1024**2,\"memory\":128*1024**2,\"processes\":2,\"matches\":peer_matches(\"agent-ebb7b5e133444fe2b05edab1e3730b6d\")}",
+      "old": " {\"owner\":\"PDF corrected reservation9 R2 allocated/pending, own warm cache\",\"disk\":1024**3,\"memory\":3*1024**3//2,\"processes\":2,\"matches\":peer_matches(\"agent-ebb7b5e133444fe2b05edab1e3730b6d\")}"
+    },
+    {
+      "fresh": "   \"authority\":\"Exact5 TopicQuestions paths claim1221202793844308 on IDEA06 task1219881052322677. Original group and canonical SourceQuestions resolver, authorized full-record read and original QuestionReview/openQuestion. Separate finite allocation required. Prior Heading10/38 and both historical comparison packets preserved. Own512MiB/1.5GiB; current peers bound. Original canonical77ffe exact path/hash proof accounting, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins and no process-count gate.\"}",
+      "old": "   \"authority\":\"Exact5 heading-paragraph paths claim1221202198796844 on Sidebar1220172423938123; original captured insertParagraph only. Frozen source reviews and one finite allocation are recorded separately. Prior2d6 Core11/38 custody and exact failed R1 packet preserved. Own512MiB/1.5GiB. Exact known Cherri device UNKNOWN retained; generic missing disk budget fails closed. Five disk/seven RAM aliases use max; canonical normalized state=finished completes finite phase; exact six accepted R4 path/hash/primary-proof bindings plus fresh declared numeric identity checks only. Pending/unverified closure and owner/UI/device/future obligations retained; no generic status fallback or process-count gate.\"}"
+    },
+    {
+      "fresh": "testSource=(base/\"Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift\").read_text()",
+      "old": "testSource=(base/\"Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingParagraphInsertionTests.swift\").read_text()"
+    },
+    {
+      "fresh": "startedNames=re.findall(r\"Test Case '-\\[(?:\\w+\\.)?PinkhaResearchTopicQuestionsTests (test\\w+)\\]' started\",logText)",
+      "old": "startedNames=re.findall(r\"Test Case '-\\[(?:\\w+\\.)?PinkhaHeadingParagraphInsertionTests (test\\w+)\\]' started\",logText)"
+    },
+    {
+      "fresh": "passedNames=re.findall(r\"Test Case '-\\[(?:\\w+\\.)?PinkhaResearchTopicQuestionsTests (test\\w+)\\]' passed\",logText)",
+      "old": "passedNames=re.findall(r\"Test Case '-\\[(?:\\w+\\.)?PinkhaHeadingParagraphInsertionTests (test\\w+)\\]' passed\",logText)"
+    },
+    {
+      "fresh": "receipt[\"qualificationBoundary\"]=\"Ten actual full original-package Core methods qualify group/canonical membership and complete working-set/record identity, request retirement, original resolver reuse, held read and real Task cancellation. Three App files grammar only. App typecheck/mounted/native question route/device remain NOT_RUN. The64capture8192match fixture is Core coverage, not mounted UI or corpus completeness.\"",
+      "old": "receipt[\"qualificationBoundary\"]=\"Ten actual full original-package Core methods qualify immutable exact native-path witnesses and one-use paragraph-intent retirement; they do not execute original native insertion. Three App files grammar only, including six original-type fixture bodies. Actual Context permissions/capture/ACK/Undo, App typecheck/mounted/window/device remain NOT_RUN. The 4096-path case is Core witness coverage, not mounted UI performance.\""
+    },
+    {
+      "fresh": "assert len(before)==293",
+      "old": "assert len(before)==290"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "allFunctionsByteIdentical": true,
+  "baseSHA256": "d083472668148fd35632f4317fffaa58b8e4e5eee61d3ba0b295444a41728bf6",
+  "candidateSHA256": "ccf839783a5a2cca911497bf5d70c3f0b9c701a817e6261d08b25a6f35ba48ae",
+  "fullInverseVerified": true,
+  "functionCount": 22,
+  "orderedSubstitutions": [
+    {
+      "new": "evidence=nativeRoot/\"mac1-topic-questions-r2-fixture-api-corrected\"",
+      "old": "evidence=nativeRoot/\"mac1-topic-questions-r1-warm\"",
+      "reason": "Distinct second actual native phase; R1 compile-only evidence retained."
+    },
+    {
+      "new": "source=\"c9fea61d2b88456051c58fc858280208ba6ccd18\"",
+      "old": "source=\"556a6b62391dca6fa5cc4c485f0e75bb09abec07\"",
+      "reason": "Only two original-API fixture accesses corrected after full R1 failure custody."
+    },
+    {
+      "new": "sourceFreezePath=root.parent/\"topic-questions-preclaim/native-source-freeze-r2.json\"",
+      "old": "sourceFreezePath=root.parent/\"topic-questions-preclaim/native-source-freeze-r1.json\"",
+      "reason": "Fresh actual corrected-source freeze."
+    },
+    {
+      "new": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"7fa97d10f71f16a5128d7ce83740e3a54e50edc6fe08ce461c7504034c27230f\"",
+      "old": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"ce3f8904dd189245c3746784c4fb7da2ee616411ede0c50d890e5bc6e8c94570\"",
+      "reason": "Bind actual source stage, not synthetic expected manifest."
+    },
+    {
+      "new": "assert before[\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift\"][\"sha256\"]==\"8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a\"",
+      "old": "assert before[\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift\"][\"sha256\"]==\"db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69\"",
+      "reason": "Exact corrected fixture, ten methods/assertions unchanged."
+    },
+    {
+      "new": "\"attempt\":\"mac1-topic-questions-r2-fixture-api-corrected\"",
+      "old": "\"attempt\":\"mac1-topic-questions-r1-warm\"",
+      "reason": "Distinct actual attempt label."
+    },
+    {
+      "new": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R2\"",
+      "old": "\"PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R1\"",
+      "reason": "Distinct managed phase key; no old lease reuse."
+    },
+    {
+      "new": "\"priorAttempt\":\"TopicQuestions R1 source556a actually compiled and failed before all methods because two fixture accesses used a nonexistent customLabel property. Raw receipt7ee5/log507f, all293/417 inputs and121nodes/88failedProducts are sealed in91f50; packaging error0068 and independent closureb6c are preserved. c9fea changes only the two original customMetadata assignments, with exact inverse to failed fixture. Separate source/controller review and finite allocation precede this R2 attempt.\"",
+      "old": "\"priorAttempt\":\"First TopicQuestions native proposal. Previous Heading10 actual PASS and all earlier failures/no-dispatch/reader corrections remain immutable; no replay is requested. Source reviews and a separate finite allocation must precede actual dispatch.\"",
+      "reason": "Truthful prior failure retained; no acceptance weakening."
+    },
+    {
+      "new": "(evidence/\"prior-heading10-root-proof.json\").write_bytes(rootProofPath.read_bytes())\n\n# Preserve the genuine first compilation failure before any second cache use.\nfailedPhase=nativeRoot/\"mac1-topic-questions-r1-warm\"\nfailedReceiptPath=failedPhase/\"receipt.json\"\nassert hashlib.sha256(failedReceiptPath.read_bytes()).hexdigest()==\"7ee5ce04f085e54d773332ba02709514f1d2649d42ce1ef8843e400dbeedce92\"\nfailedReceipt=json.loads(failedReceiptPath.read_bytes())\nassert failedReceipt[\"source\"]==\"556a6b62391dca6fa5cc4c485f0e75bb09abec07\"\nassert failedReceipt[\"nativeDispatched\"] and failedReceipt[\"exitCode\"]==1 and not failedReceipt[\"nativeAcceptance\"]\nassert failedReceipt[\"startedMethods\"]==[] and failedReceipt[\"passedMethods\"]==[]\nassert failedReceipt[\"sourceCount\"]==293 and failedReceipt[\"dependencyCount\"]==417\nassert failedReceipt[\"inputsUnchanged\"] and failedReceipt[\"dependencyUnchanged\"] and failedReceipt[\"configurationUnchanged\"]\nassert failedReceipt[\"managedLeaseClosure\"][\"verified\"] and len(failedReceipt[\"managedLeaseClosure\"][\"children\"])==4\nassert all(x[\"verified\"] for x in failedReceipt[\"managedLeaseClosure\"][\"children\"])\nfailedProofPath=failedPhase/\"independent-failure-readback-r1/receipt.json\"\nassert hashlib.sha256(failedProofPath.read_bytes()).hexdigest()==\"c1656fccbc0aa35c6fc52c69c8bdf6e4acbdd3dea042d8d8ce0c0dd97b41e45a\"\nfailedProof=json.loads(failedProofPath.read_bytes())\nfailedLeasePath=pathlib.Path(failedProof[\"managedLease\"][\"path\"])\nassert hashlib.sha256(failedLeasePath.read_bytes()).hexdigest()==\"d022eebce062d6e1b5f6b69a986a9a532c45d4749d1b2a459b62fa84911cb9ff\"\nassert json.loads(failedLeasePath.read_bytes())[\"state\"]==\"finished\"\nfailedPacket=nativeRoot/\"topic-questions-556a6b-compile-failure-r1.tar.gz\"\nassert failedPacket.stat().st_size==25990856 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()==\"91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e\"\nassert hashlib.sha256((nativeRoot/\"compile-failure-seal-r2-controller.json\").read_bytes()).hexdigest()==\"7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830\"\nassert hashlib.sha256((nativeRoot/\"compile-failure-seal-r1-controller.json\").read_bytes()).hexdigest()==\"0068da131730cf2d949a3ca4139c9480b15d16774ff3432461dc03345efa55b6\"\nassert hashlib.sha256((nativeRoot/\"compile-failure-seal-r1-independent-closure.json\").read_bytes()).hexdigest()==\"b6c67820f595387907aa849a790f9dd0d4c15a2be7ac44149a6d67b732bed903\"\nfailedProducts=pathlib.Path(failedProof[\"productsRoot\"])\nfailedProductManifest=failedProof[\"productsManifest\"]\nassert failedProducts==cache/\"out/Products\" and len(failedProductManifest)==121\nassert {p.relative_to(failedProducts).as_posix() for p in failedProducts.rglob(\"*\")}==set(failedProductManifest)\nimport stat\nfailedFileCount=0\nfor name,value in failedProductManifest.items():\n p=failedProducts/name;attrs=p.lstat()\n assert stat.S_IMODE(attrs.st_mode)==value[\"mode\"],name\n if value[\"type\"]==\"directory\":assert stat.S_ISDIR(attrs.st_mode)\n elif value[\"type\"]==\"symlink\":assert p.is_symlink() and os.readlink(p)==value[\"target\"]\n else:\n  assert value[\"type\"]==\"file\" and stat.S_ISREG(attrs.st_mode)\n  assert p.stat().st_size==value[\"bytes\"] and hashlib.sha256(p.read_bytes()).hexdigest()==value[\"sha256\"],name\n  failedFileCount+=1\nassert failedFileCount==88\ncorrectedFixturePath=root/\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift\"\nrestoredFixture=correctedFixturePath.read_text()\nfor corrected,failed in [\n ('var label = first.association; label.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: \"changed\"]','var label = first.association; label.customLabel = \"changed\"'),\n ('var custom = original; custom.item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: \"changed\"]','var custom = original; custom.item.customLabel = \"changed\"')]:\n assert restoredFixture.count(corrected)==1\n restoredFixture=restoredFixture.replace(corrected,failed)\nassert hashlib.sha256(restoredFixture.encode()).hexdigest()==\"db6d840e70ea3a6bbe94b07033993af395fc78cab2a26298553ec6831e9f4c69\"\n(evidence/\"prior-topic-r1-receipt.json\").write_bytes(failedReceiptPath.read_bytes())\n(evidence/\"prior-topic-r1-independent-closure.json\").write_bytes(failedProofPath.read_bytes())\n(evidence/\"prior-topic-r1-managed-finished-lease.json\").write_bytes(failedLeasePath.read_bytes())\n(evidence/\"prior-topic-r1-products-manifest.json\").write_text(json.dumps(failedProductManifest,indent=2,sort_keys=True))\n(evidence/\"prior-topic-r1-packet-binding.json\").write_text(json.dumps({\"path\":str(failedPacket),\"bytes\":25990856,\"sha256\":\"91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e\",\"originalSource\":failedReceipt[\"source\"],\"nativeMethods\":0,\"fullSourceInputs\":293,\"originalKitInputs\":417,\"failedProductNodes\":121,\"failedProductFiles\":88,\"originalAssertionsPreserved\":True},indent=2,sort_keys=True))\n",
+      "old": "(evidence/\"prior-heading10-root-proof.json\").write_bytes(rootProofPath.read_bytes())",
+      "reason": "Bind full failed first phase/Products/closed lease and exact two-field inverse before second native cache use."
+    }
+  ],
+  "schema": "pinkha-mechanical-controller-inverse/1"
+}

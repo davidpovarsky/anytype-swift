@@ -9,7 +9,7 @@ protocol VideoPreviewStorageProtocol: Sendable {
 
 actor VideoPreviewStorage: VideoPreviewStorageProtocol {
     
-    private struct StorageKey: Hashable {
+    struct StorageKey: Hashable {
         let url: URL
         let size: CGSize
     }
@@ -27,6 +27,10 @@ actor VideoPreviewStorage: VideoPreviewStorageProtocol {
           fileManager: FileManager.default,
           transformer: TransformerFactory.forImage()
         )
+    }
+    
+    init(storage: Storage<StorageKey, UIImage>?) {
+        self.storage = storage
     }
     
     func preview(url: URL, size: CGSize) async throws -> UIImage {
@@ -49,6 +53,7 @@ actor VideoPreviewStorage: VideoPreviewStorageProtocol {
 
         do {
             let image = try await task.value
+            taskCache[key] = nil
             try? storage?.setObject(image, forKey: key)
             return image
         } catch {

@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha-space-recency-final-controller-equivalence/1",
+  "nativeControllerPreparedProof": {
+    "schema": "pinkha-space-recency-warm-controller-inverse/1",
+    "status": "SOURCE_ONLY_NOT_RUN",
+    "originalSHA256": "67673fec883a4da2630ca7d02e381581bc49f84c9a3b5d34cc62e33715e8cbba",
+    "candidateSHA256": "ce2837808fe07ebdabc791433149a16b9fc3b1b675aa7e6f23b1cb2de16b214a",
+    "replacements": [
+      {
+        "before": "OWN_DISK, OWN_MEMORY = 2560*MIB, 2*GIB",
+        "after": "OWN_DISK, OWN_MEMORY = 1024*MIB, 2*GIB",
+        "count": 1
+      }
+    ],
+    "inverseRestoresOriginalBytes": true,
+    "allFunctionsByteIdentical": true,
+    "functionCount": 28,
+    "originalBytes": 37708,
+    "candidateBytes": 37708,
+    "nativeTests": 0,
+    "generatorChanged": false,
+    "fixtureChanged": false,
+    "productChangedByThisDelta": false
+  },
+  "actualCandidateControllerSHA256": "ce2837808fe07ebdabc791433149a16b9fc3b1b675aa7e6f23b1cb2de16b214a",
+  "actualNativeResult": "9_PASS_0_FAIL",
+  "sameWholeFixtureBlob": "d684d6f7c3326057c81dacdd4e7a73321f4c1502",
+  "originalModuleFiles": 68,
+  "baselineCandidateDependencyInputSHA256": "930520c3f950b8a4c0a2cc37e77b333b8b42a33922b1dc6912e430271fe7699b",
+  "baselineCandidateArtifactInputSHA256": "11357fbef4bfa228879f0c226ad26d44b59a77b80bbed19fe15b1f40b713311e",
+  "generatorUnchanged": "4af391dc14762a44ae40d792e52f3dc8e443093bdf8bede12f0c643dd7ed3223",
+  "candidateWrapperAll9LifecycleFunctionsByteIdenticalToExecutedBaseline": true,
+  "candidateWrapperBindingProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/space-recency-candidate-source-r2/native-wrapper-final-binding.json",
+    "sha256": "4ac2cf3bf4831e6033496838c48fdcec1e78cc8e215d47a170289f40d1e996c4"
+  },
+  "sourceR2All24FunctionsByteIdenticalToPreservedR1": true,
+  "refusalNeverReplayed": true
+}

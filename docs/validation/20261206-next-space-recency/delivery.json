@@ -1,0 +1,492 @@
+{
+  "schema": "pinkha-space-recency-native9-delivery/1",
+  "status": "ACTUAL_BASELINE_5_PASS_4_FAIL_TO_CANDIDATE_9_PASS_FULL_PACKETS_SEALED",
+  "nativeSource": "0abb333723cb644c4a2903c156803700488eb616",
+  "baselineSource": "2715695077e13322462990f688c1874d26f6a092",
+  "qualifiedRootAncestor": "e57f1c8a285f48cc01b2230bca735d9894173aea",
+  "owner": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+    "asanaTask": "1221202794823909"
+  },
+  "scope": {
+    "product": "Anytype/Sources/ServiceLayer/SpaceRecency/SpaceRecencyStorage.swift",
+    "fixture": "AnyTypeTests/Services/SpaceRecencyStorageTests.swift",
+    "docs": "docs/validation/20261206-next-space-recency/"
+  },
+  "product": {
+    "baselineBlob": "767f5ea8a3c55d56d3a9cfde09540b5a53631e58",
+    "baselineSHA256": "c1d89697cfac0478fd91e538a1c883826da02f65e0c88657bb4916b8a81744af",
+    "candidateBlob": "89dabea641dca102a47b65be2d8cd15de37a925f",
+    "candidateSHA256": "bf6aa1d56c7b2495716728367c2ce8925c1402d3844d2b325596931782efa90e",
+    "change": "Per-instance synchronous NSLock around the original read-modify-write with defer unlock; original Date.now, default constructor/key/schema/API/callers and generic storage remain."
+  },
+  "fixture": {
+    "blob": "d684d6f7c3326057c81dacdd4e7a73321f4c1502",
+    "sha256": "d7f0098aecde1726c0f40b4ed4e112db64a8070fdf46d711aa18d4f1183b7574",
+    "bytes": 13045,
+    "methods": 9,
+    "baselineCandidateWholeFileByteIdentical": true,
+    "ownedDefaultsOnly": true,
+    "actualDispatchDrainBeforeCleanup": true,
+    "keepAlwaysWitnessesBeforeCleanup": true
+  },
+  "originalStorage": {
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultStorage.swift",
+    "blob": "3f387ada24c7ba17b44486ce769d5ee02bc7b7e1",
+    "unchanged": true
+  },
+  "route": {
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "hardware": "Mac Catalyst arm64",
+    "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+    "xcode": "27.0",
+    "build": "27A266a",
+    "swift": "6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "jobs": 1,
+    "simulator": false,
+    "wholeOriginalLocalPackages": [
+      "AnytypeCore",
+      "Logger",
+      "AppTarget"
+    ],
+    "originalLocalFiles": 68,
+    "dependencyEntries": 1028,
+    "dependencyRegularFiles": 1026,
+    "dependencySymlinks": 2,
+    "actualProtocArtifactFiles": 87,
+    "originalManifestChanged": false,
+    "defaultProtocPreserved": true,
+    "generatorSHA256": "4af391dc14762a44ae40d792e52f3dc8e443093bdf8bede12f0c643dd7ed3223",
+    "componentManifestSHA256": "bc7dac65aecb769c791c6d754812b03c6f464608bedd9fe686017efc6fcadfb7"
+  },
+  "pins": {
+    "pulse": "c102aaa266ac69a26d08ee6861da710283988e3b",
+    "swift-log": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+    "swift-protobuf": "c6fe6442e6a64250495669325044052e113e990c"
+  },
+  "phases": [
+    {
+      "name": "baseline-r1",
+      "source": "2715695077e13322462990f688c1874d26f6a092",
+      "actualCounts": {
+        "failedTests": 4,
+        "passedTests": 5,
+        "skippedTests": 0,
+        "totalTestCount": 9
+      },
+      "nativeExit": 65,
+      "archive": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/space-recency-baseline-r1-complete.tar.gz",
+        "bytes": 154194451,
+        "sha256": "2fc6882baca6c9f4fb464fea599157a2989f66e0a052aa59982c59a2f5eee617",
+        "members": 3795,
+        "phaseMembers": 3728
+      },
+      "archiveManifest": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1-complete/archive-manifest.json",
+        "sha256": "ef51abfafeceaa4fb8fd2603bbc356ed273c682992a765e110cd53fb90a42310"
+      },
+      "seal": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1-complete/receipt.json",
+        "sha256": "fc69412e131573b1147cb56e472aaf2dce0733c4f6fa8311dee134732ff53b68",
+        "finished": "2026-12-06T22:03:31.158485+00:00"
+      },
+      "phaseRoot": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1",
+      "files": {
+        "receipt.json": {
+          "bytes": 2368626,
+          "sha256": "1ba01c96c87d6050b110bffbc25800021ee3145da0bc574aa9272214527e620f",
+          "type": "dict",
+          "count": 50
+        },
+        "actual-cases.json": {
+          "bytes": 39039,
+          "sha256": "ef75411352c9514cc2be4364ed02ba06b5ba2c52e1cc44bed94586e29da9c9bf",
+          "type": "list",
+          "count": 9
+        },
+        "source-inputs-before.json": {
+          "bytes": 26284,
+          "sha256": "655cad6d7a46b39bdbe1707c978f42672151b2723259cb554476fb6bbc190b88",
+          "type": "dict",
+          "count": 93
+        },
+        "source-inputs-after.json": {
+          "bytes": 26284,
+          "sha256": "655cad6d7a46b39bdbe1707c978f42672151b2723259cb554476fb6bbc190b88",
+          "type": "dict",
+          "count": 93
+        },
+        "dependency-inputs-before.json": {
+          "bytes": 309923,
+          "sha256": "930520c3f950b8a4c0a2cc37e77b333b8b42a33922b1dc6912e430271fe7699b",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-inputs-after.json": {
+          "bytes": 309923,
+          "sha256": "930520c3f950b8a4c0a2cc37e77b333b8b42a33922b1dc6912e430271fe7699b",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-artifacts-before.json": {
+          "bytes": 28533,
+          "sha256": "11357fbef4bfa228879f0c226ad26d44b59a77b80bbed19fe15b1f40b713311e",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-artifacts-after.json": {
+          "bytes": 28533,
+          "sha256": "11357fbef4bfa228879f0c226ad26d44b59a77b80bbed19fe15b1f40b713311e",
+          "type": "dict",
+          "count": 3
+        },
+        "component-inputs-before.json": {
+          "bytes": 666,
+          "sha256": "dc9738b7fa3d18ae97a727999770da62ad3c8bc2b82636a844d84ed69dbc9790",
+          "type": "dict",
+          "count": 3
+        },
+        "original-source-copy-manifest.json": {
+          "bytes": 24354,
+          "sha256": "02d8eb1b7ec3428307a58fbfd21d2a40c017674f23f704e93d0c0e12370b3ab1",
+          "type": "dict",
+          "count": 142
+        },
+        "component-source-manifest.json": {
+          "bytes": 1125,
+          "sha256": "c329bd0b7ccba8619d6fda23977c50381f489d1cf0d4f8afe4ff05ca2aee0f40",
+          "type": "dict",
+          "count": 9
+        },
+        "native-products-manifest.json": {
+          "bytes": 22350,
+          "sha256": "ec28a4af3cbedf4720c544c922576918ef33600dce5212af889230a9e974510d",
+          "type": "dict",
+          "count": 125
+        },
+        "xcresult-manifest.json": {
+          "bytes": 484581,
+          "sha256": "eb44ba421dd6ee361e09aa1690a18e683c51f7a2321ef23d53187853ef733e6d",
+          "type": "dict",
+          "count": 1952
+        },
+        "resolved-pin.json": {
+          "bytes": 1208,
+          "sha256": "ae31557239921e80aa2d4606b79d6d336354d10da04d6b1329b758e379925f19",
+          "type": "dict",
+          "count": 6
+        }
+      },
+      "sourceInputs": 93,
+      "originalLocalModuleInputs": 68,
+      "dependencyInputs": 1028,
+      "products": {
+        "manifestSHA256": "ec28a4af3cbedf4720c544c922576918ef33600dce5212af889230a9e974510d",
+        "members": 125,
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1/native-products"
+      },
+      "xcresult": {
+        "manifestSHA256": "eb44ba421dd6ee361e09aa1690a18e683c51f7a2321ef23d53187853ef733e6d",
+        "members": 1952,
+        "outsideReusedCache": true,
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1/SpaceRecencyStorage.xcresult"
+      },
+      "fixtureInstances": 10,
+      "textWitnesses": 20,
+      "encodedDefaults": 14,
+      "nativeIssueDescriptions": 4,
+      "controllerSHA256": "67673fec883a4da2630ca7d02e381581bc49f84c9a3b5d34cc62e33715e8cbba",
+      "wrapperSHA256": "f0c141ffee1d9a322adf034d675ca26ca74ebdca9615cd8b329095bcb8919df7",
+      "nativeLease": {
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-space-recency-255b921a-baseline-r1.json",
+        "sha256": "e10fb2da73e70bfc79f6bdcaef19e6331670e2fe553dc2e8a1764f02fedf6b1a",
+        "state": "finished",
+        "closure": "verified"
+      },
+      "wrapperLease": {
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-space-recency-255b921a-baseline-r1-launch.json",
+        "sha256": "b5fbfe84f6bc28d3c32ea448454de4bbbb6dc1dbbb0d5227c7a95f710e605b3f",
+        "state": "finished",
+        "closure": "verified"
+      },
+      "independentClosure": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/baseline-r1-independent-closure-r1.json",
+        "sha256": "73cffdeb3db35c03edb0fea01395f0887857b4cd867d97565994fdfd2ccb7f7d"
+      },
+      "caseManifest": "phase/actual-cases.json",
+      "nativeWitnessMap": "metadata/actual-defaults-witnesses.json",
+      "rawAssertionFailures": 5,
+      "nativeStarted": "2026-12-06T21:55:21.522466+00:00",
+      "nativeFinished": "2026-12-06T21:56:42.957625+00:00"
+    },
+    {
+      "name": "candidate-r1",
+      "source": "0abb333723cb644c4a2903c156803700488eb616",
+      "actualCounts": {
+        "failedTests": 0,
+        "passedTests": 9,
+        "skippedTests": 0,
+        "totalTestCount": 9
+      },
+      "nativeExit": 0,
+      "archive": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/space-recency-candidate-r1-complete.tar.gz",
+        "bytes": 38944380,
+        "sha256": "04c303db4a5293302320dffa9cceee8631513417c07a8aa36f2d30760b43e8b7",
+        "members": 1981,
+        "phaseMembers": 1902
+      },
+      "archiveManifest": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1-complete/archive-manifest.json",
+        "sha256": "786683bbe428c1cafb4331cc465eda9ec00b75cb0a0b6fdd1a9dfc76a83783b2"
+      },
+      "seal": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1-complete/receipt.json",
+        "sha256": "78d4eef4764f8c84ac2d28f0162d480f43a55b7ef389bb84f476e51b9147237f",
+        "finished": "2026-12-06T23:16:43.018438+00:00"
+      },
+      "phaseRoot": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1",
+      "files": {
+        "receipt.json": {
+          "bytes": 2737017,
+          "sha256": "699db39ca2d33ae1233ecea8328ff10523a657cad1f964ee29a1f8cdf4ffb389",
+          "type": "dict",
+          "count": 50
+        },
+        "actual-cases.json": {
+          "bytes": 7215,
+          "sha256": "5b9073dbaa6984dc39cca35c02d787e32651dd04f4eb8437aa9037ac60db954a",
+          "type": "list",
+          "count": 9
+        },
+        "source-inputs-before.json": {
+          "bytes": 27418,
+          "sha256": "9bd2f991f079eead2fe179925145502586f09a9a63e95557487df7937744d92a",
+          "type": "dict",
+          "count": 97
+        },
+        "source-inputs-after.json": {
+          "bytes": 27418,
+          "sha256": "9bd2f991f079eead2fe179925145502586f09a9a63e95557487df7937744d92a",
+          "type": "dict",
+          "count": 97
+        },
+        "dependency-inputs-before.json": {
+          "bytes": 309923,
+          "sha256": "930520c3f950b8a4c0a2cc37e77b333b8b42a33922b1dc6912e430271fe7699b",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-inputs-after.json": {
+          "bytes": 309923,
+          "sha256": "930520c3f950b8a4c0a2cc37e77b333b8b42a33922b1dc6912e430271fe7699b",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-artifacts-before.json": {
+          "bytes": 28533,
+          "sha256": "11357fbef4bfa228879f0c226ad26d44b59a77b80bbed19fe15b1f40b713311e",
+          "type": "dict",
+          "count": 3
+        },
+        "dependency-artifacts-after.json": {
+          "bytes": 28533,
+          "sha256": "11357fbef4bfa228879f0c226ad26d44b59a77b80bbed19fe15b1f40b713311e",
+          "type": "dict",
+          "count": 3
+        },
+        "component-inputs-before.json": {
+          "bytes": 667,
+          "sha256": "4c06fc9d68196e4d899694bbb216d88e2c0d9d1fb3b1c7de8a3a27e0470fa9e4",
+          "type": "dict",
+          "count": 3
+        },
+        "original-source-copy-manifest.json": {
+          "bytes": 25220,
+          "sha256": "63091a4c09929f01ab3001b92ea7cfebd53fbb5c60c3c1f77221a171aab0b828",
+          "type": "dict",
+          "count": 146
+        },
+        "component-source-manifest.json": {
+          "bytes": 1126,
+          "sha256": "4ac98eb1dcc4d10fa3b859ba2dff3f1743f90d00c0eb838cf24da230e1c14476",
+          "type": "dict",
+          "count": 9
+        },
+        "native-products-manifest.json": {
+          "bytes": 22350,
+          "sha256": "4011c0a0043fb7c3f6f27e3b04a58ad6b306e3e065b5676f0b7de050b6da8f34",
+          "type": "dict",
+          "count": 125
+        },
+        "xcresult-manifest.json": {
+          "bytes": 29748,
+          "sha256": "49a2fc6503645a838da622172c0835ac3f10cd312b0e5d2b90299fd7d9b94fa3",
+          "type": "dict",
+          "count": 122
+        },
+        "resolved-pin.json": {
+          "bytes": 1208,
+          "sha256": "ae31557239921e80aa2d4606b79d6d336354d10da04d6b1329b758e379925f19",
+          "type": "dict",
+          "count": 6
+        }
+      },
+      "sourceInputs": 97,
+      "originalLocalModuleInputs": 68,
+      "dependencyInputs": 1028,
+      "products": {
+        "manifestSHA256": "4011c0a0043fb7c3f6f27e3b04a58ad6b306e3e065b5676f0b7de050b6da8f34",
+        "members": 125,
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1/native-products"
+      },
+      "xcresult": {
+        "manifestSHA256": "49a2fc6503645a838da622172c0835ac3f10cd312b0e5d2b90299fd7d9b94fa3",
+        "members": 122,
+        "outsideReusedCache": true,
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1/SpaceRecencyStorage.xcresult"
+      },
+      "fixtureInstances": 10,
+      "textWitnesses": 20,
+      "encodedDefaults": 14,
+      "nativeIssueDescriptions": 0,
+      "controllerSHA256": "ce2837808fe07ebdabc791433149a16b9fc3b1b675aa7e6f23b1cb2de16b214a",
+      "wrapperSHA256": "9ea43b5a2835998037d97928a5802519c4200404da83637089b5107a19188d8f",
+      "nativeLease": {
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-space-recency-255b921a-candidate-r1.json",
+        "sha256": "0da25db1dc156610a30e4c30b793999cc04b7e4f2877c83bc93938e6e8bd0a86",
+        "state": "finished",
+        "closure": "verified"
+      },
+      "wrapperLease": {
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-space-recency-255b921a-candidate-r1-launch.json",
+        "sha256": "455205ee0314a979a79abfffe586f813846be47bcb24655af41681dff92da1c6",
+        "state": "finished",
+        "closure": "verified"
+      },
+      "independentClosure": {
+        "path": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/candidate-r1-independent-closure-r1.json",
+        "sha256": "67eff216346ecd8c4e4052b22efaf999d6d61558cfeb1c6a8c8b3f240df3898e"
+      },
+      "caseManifest": "phase/actual-cases.json",
+      "nativeWitnessMap": "metadata/actual-defaults-witnesses.json",
+      "rawAssertionFailures": 0,
+      "nativeStarted": "2026-12-06T23:03:51.850766+00:00",
+      "nativeFinished": "2026-12-06T23:03:58.826477+00:00",
+      "nativeJob": "job_1abf175936b7",
+      "planSHA256": "960367b80fd6f1f8e3f7b4469ccbd0ea20f664271b48d7f02fe9afb1f5b5db33",
+      "transportSHA256": "5e011ff21a423c68174d276e9e62c2f000ddcec53f281f66823486df1f5ac329",
+      "sealTransport": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/space-recency-candidate-source-r2/candidate-r1-sealer-transport.json",
+        "bytes": 13963,
+        "sha256": "3ea4ffe8d9c376eda0e7d92e3d296b113098566918103f9e22ade3d28395a49a",
+        "exit": 0,
+        "job": "job_3e5a572a79dd",
+        "finished_at": "2026-12-06T23:16:43.157684+00:00"
+      }
+    }
+  ],
+  "caseMapping": [
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentDistinctSpaceWritesPreserveEveryOriginalStorageEntry()",
+      "baselineResult": "Failed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 2,
+      "assertions": 2,
+      "baselineEntries": 179,
+      "candidateEntries": 513,
+      "expectedEntries": 513,
+      "completedWorkers": 32,
+      "checks": "Complete keys and original per-entry Date bounds"
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentReadersObserveWholeOriginalDictionarySnapshots()",
+      "baselineResult": "Failed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 1,
+      "assertions": 1,
+      "baselineEntries": 107,
+      "candidateEntries": 257,
+      "expectedEntries": 257,
+      "completedWorkers": 17,
+      "checks": "Final complete keys; all original reader-snapshot checks passed even in baseline"
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentRepeatedAndDistinctWritesPreserveSeedAndNewSpaces()",
+      "baselineResult": "Failed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 1,
+      "assertions": 1,
+      "baselineEntries": 32,
+      "candidateEntries": 258,
+      "expectedEntries": 258,
+      "completedWorkers": 16,
+      "checks": "Seed, shared ID and all distinct writes"
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testEmptyIdentityDoesNotChangeOriginalStoredBytes()",
+      "baselineResult": "Passed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 0
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testNewOriginalStorageReadsCompletePersistedConcurrentState()",
+      "baselineResult": "Failed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 1,
+      "assertions": 1,
+      "baselineEntries": 40,
+      "candidateEntries": 256,
+      "expectedEntries": 256,
+      "completedWorkers": 16,
+      "checks": "New original UserDefaultStorage reads all completed writes"
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testOneInteractionUsesCurrentDateAndPreservesOtherSpaces()",
+      "baselineResult": "Passed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 0
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testOriginalDefaultsEmptySnapshotDoesNotCreatePersistedValue()",
+      "baselineResult": "Passed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 0
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testReturnedSnapshotStaysIndependentAfterLaterInteraction()",
+      "baselineResult": "Passed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 0
+    },
+    {
+      "nativeIdentifier": "SpaceRecencyStorageTests/testSeparateOriginalStorageKeysRemainIsolated()",
+      "baselineResult": "Passed",
+      "candidateResult": "Passed",
+      "baselineAssertionFailures": 0
+    }
+  ],
+  "sourceHistoryDocument": "source-history.json",
+  "closure": {
+    "nativeAndCustodyReleased": true,
+    "currentSourceBudget": {
+      "diskBytes": 67108864,
+      "memoryBytes": 268435456
+    },
+    "retainedSourcesCachesAndRawPacketsNotDeleted": true,
+    "currentPhysicalSourceHEAD": "0abb333723cb644c4a2903c156803700488eb616",
+    "docLeafFetchOrCheckoutNotPerformed": true,
+    "sourceNativeReplays": 0
+  },
+  "limits": [
+    "Per-instance read-modify-write and original singleton integration scope only.",
+    "No cross-instance or cross-process atomicity claim.",
+    "No power-loss persistence or durability guarantee.",
+    "No TSan acceptance or performance improvement measurement.",
+    "No SDK/RPC/full App/mounted UI acceptance.",
+    "Root independent packet verification and normal intake remain separate."
+  ]
+}

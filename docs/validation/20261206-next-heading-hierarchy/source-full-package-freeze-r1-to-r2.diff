@@ -1,0 +1,162 @@
+--- source-r1.py
++++ source-full-package-freeze-r2.py
+@@ -5,35 +5,46 @@
+ root=pathlib.Path('/Users/m1/builds/pinkha-next-255b921a')
+ work=root/'heading-hierarchy';pre=root/'heading-hierarchy-preclaim'
+ pre.mkdir(exist_ok=True)
+-receiptPath=pre/'source-full-package-freeze-r1.json'
++receiptPath=pre/'source-full-package-freeze-r2.json'
+ assert not receiptPath.exists() and work.is_dir()
+ r={'schema':'pinkha-heading-hierarchy-full-package-freeze/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':CFG['source'],
+  'agent_id':'agent-30674a23edc04dc3b3771c6d255c64dd','conversation_id':'conv-255b921ab603498188a57fe1ea49dfdb',
+- 'nativeDispatched':False,'cacheReadOrMutation':False,'sourcePrepared':False,'steps':[],'status':'PREFLIGHT'}
+-handles=[];retired=set()
++ 'nativeDispatched':False,'cacheReadOrMutation':False,'sourcePrepared':False,'steps':[],'status':'PREFLIGHT',
++ 'controllerPID':os.getpid(),'controllerPGID':os.getpgid(0)}
++handles=[];retired=set();SOURCE_DEADLINE=time.monotonic()+150
+ def save():
+  receiptPath.write_text(json.dumps(r,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+ def closure(p):
+- if id(p) in retired:return {'historicalVerified':True}
+- out={'pid':p.pid,'pgid':p.pid,'reaped':p.poll() is not None}
+- for label,probe in [('pidState',os.kill),('groupState',os.killpg)]:
+-  try:probe(p.pid,0);out[label]='PRESENT'
+-  except ProcessLookupError:out[label]='ESRCH'
+-  except PermissionError:out[label]='EPERM'
+- out['verified']=out['reaped'] and out['pidState']==out['groupState']=='ESRCH'
+- if out['verified']:retired.add(id(p))
+- return out
++ oldmask=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)
++ try:
++  if id(p) in retired:return {'historicalVerified':True,'signalAuthorityRetired':True}
++  out={'pid':p.pid,'pgid':p.pid,'reaped':p.poll() is not None}
++  out['signalAuthorityRetired']=p.returncode is not None
++  for label,probe in [('pidState',os.kill),('groupState',os.killpg)]:
++   try:probe(p.pid,0);out[label]='PRESENT'
++   except ProcessLookupError:out[label]='ESRCH'
++   except PermissionError:out[label]='EPERM'
++  out['verified']=out['reaped'] and out['pidState']==out['groupState']=='ESRCH'
++  if out['verified']:retired.add(id(p))
++  return out
++ finally:signal.pthread_sigmask(signal.SIG_SETMASK,oldmask)
+ def stop(p):
+- if id(p) in retired:return
+- first=closure(p)
+- if first.get('verified'):return
+- try:os.killpg(p.pid,signal.SIGTERM)
+- except ProcessLookupError:pass
+- try:p.wait(timeout=3)
+- except subprocess.TimeoutExpired:
+-  try:os.killpg(p.pid,signal.SIGKILL)
++ oldmask=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)
++ try:
++  if id(p) in retired:return
++  first=closure(p)
++  # A reaped leader permanently retires signal authority even when its old group
++  # remains observable. Such a phase stays unresolved; never signal that number.
++  if first.get('verified') or p.returncode is not None:return
++  try:os.killpg(p.pid,signal.SIGTERM)
+   except ProcessLookupError:pass
+-  p.wait(timeout=5)
++  try:p.wait(timeout=3)
++  except subprocess.TimeoutExpired:
++   if p.returncode is None:
++    try:os.killpg(p.pid,signal.SIGKILL)
++    except ProcessLookupError:pass
++   p.wait(timeout=5)
++ finally:signal.pthread_sigmask(signal.SIG_SETMASK,oldmask)
+ ENVELOPE='import os,signal,sys,json; signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1]))); os.execvpe(sys.argv[2],sys.argv[2:],os.environ)'
+ SIGNALS={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ def command(argv,timeout=20,input=None,accept=(0,)):
+@@ -44,7 +55,12 @@
+    stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+   handles.append((p,entry));entry.update(pid=p.pid,pgid=p.pid);r['steps'].append(entry);save()
+  finally:signal.pthread_sigmask(signal.SIG_SETMASK,oldmask)
+- try:out,err=p.communicate(input=input,timeout=timeout)
++ try:
++  remaining=SOURCE_DEADLINE-time.monotonic()
++  assert remaining>0,'Finite source deadline before communicate'
++  waitmask=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)
++  try:out,err=p.communicate(input=input,timeout=min(timeout,remaining))
++  finally:signal.pthread_sigmask(signal.SIG_SETMASK,waitmask)
+  except BaseException:
+   stop(p);entry['closure']=closure(p);save();raise
+  entry.update(exitCode=p.returncode,stdout=out,stderr=err,ended=datetime.datetime.now(datetime.timezone.utc).isoformat())
+@@ -56,6 +72,12 @@
+ for sig in SIGNALS:signal.signal(sig,interrupted)
+ save();signal.alarm(150)
+ try:
++ priorPath=pre/'source-full-package-freeze-r1.json'
++ priorRaw=priorPath.read_bytes()
++ assert hashlib.sha256(priorRaw).hexdigest()=='5ce3dbfc230a8c329fd8dda0cb6038aee049dcfcc8e847261298d21e2ac02b47'
++ prior=json.loads(priorRaw)
++ assert prior['status']=='NO_DISPATCH' and prior['sourcePrepared'] is False and prior['allOwnedChildrenClosed'] is True
++ r['priorSourceRefusal']={'path':str(priorPath),'sha256':hashlib.sha256(priorRaw).hexdigest(),'status':prior['status'],'children':len(prior['steps']),'preserved':True}
+  helper=root/'document-comparison-native/canonical-phase-accounting-r2.py'
+  assert hashlib.sha256(helper.read_bytes()).hexdigest()=='77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6'
+  spec=importlib.util.spec_from_file_location('readonly_accounting',str(helper))
+@@ -156,7 +178,7 @@
+   assert set(bindings)==set(manifest),{'missing':sorted(set(bindings)-set(manifest)),'extra':sorted(set(manifest)-set(bindings))}
+   assert sum(x['size'] for x in manifest.values())<CFG['sourceBudget']
+   supplementary={}
+-  supplementRoot=pre/'original-contracts-r1';supplementRoot.mkdir(exist_ok=False)
++  supplementRoot=pre/'original-contracts-r2';supplementRoot.mkdir(exist_ok=False)
+   for name,expected in CFG['contracts'].items():
+    raw=command(['git','-C',str(work),'show',expected['ref']+':'+name],timeout=20).encode()
+    assert len(raw)==expected['bytes'] and hashlib.sha256(raw).hexdigest()==expected['sha256'],name
+@@ -168,7 +190,7 @@
+   r['parentAfter']={'head':command(['git','-C',str(parent),'rev-parse','HEAD']).strip(),'status':command(['git','-C',str(parent),'status','--porcelain'])}
+   assert r['parentAfter']==r['parentBefore']
+   frozen={'schema':'pinkha-heading-hierarchy-native-source-freeze/1','source':CFG['source'],'head':r['headBefore'],'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCount':len(manifest),'sourceBytes':sum(x['size'] for x in manifest.values()),'sourceManifest':manifest,'sourceGitBindings':bindings,'scope':actual,'grammarPaths':apps,'originalContracts':supplementary,'originalContractsCount':len(supplementary),'priorTopicPointersBefore':pointerBefore,'priorTopicPointersAfter':pointerAfter,'existingPhysicalSourceUnchanged':True,'sourceOnly':True,'native':0}
+-  freezePath=pre/'native-source-freeze-r1.json';assert not freezePath.exists()
++  freezePath=pre/'native-source-freeze-r2.json';assert not freezePath.exists()
+   freezePath.write_text(json.dumps(frozen,sort_keys=True,indent=2)+'\n')
+   r.update(sourcePrepared=True,status='SOURCE_PREPARED',scope=actual,sourceCount=len(manifest),sourceManifest=manifest,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
+    frozenSource={'path':str(freezePath),'bytes':freezePath.stat().st_size,'sha256':hashlib.sha256(freezePath.read_bytes()).hexdigest()},originalContractsCount=len(supplementary),oldPointersUnchanged=True,existingPhysicalSourceUnchanged=True)
+@@ -184,7 +206,7 @@
+  r['allOwnedChildrenClosed']=all(id(p) in retired for p,_ in handles)
+  r['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+  print(json.dumps({'receiptPath':str(receiptPath),'receiptSHA256':hashlib.sha256(receiptPath.read_bytes()).hexdigest(),
+-  'receiptBytes':receiptPath.stat().st_size,'status':r['status'],'sourcePrepared':r['sourcePrepared'],'sourceCount':r.get('sourceCount'),
++  'receiptBytes':receiptPath.stat().st_size,'controllerPID':os.getpid(),'controllerPGID':os.getpgid(0),'status':r['status'],'sourcePrepared':r['sourcePrepared'],'sourceCount':r.get('sourceCount'),
+   'sourceBytes':r.get('sourceBytes'),'children':len(handles),'allOwnedChildrenClosed':r['allOwnedChildrenClosed'],
+   'admission':{k:v for k,v in r.get('admission',{}).items() if k in ['freeDisk','requiredDisk','availableMemory','requiredMemory']},
+   'error':r.get('error'),'nativeDispatched':False,'cacheReadOrMutation':False}),flush=True)
+--- launch-r1.py
++++ launch-source-full-package-freeze-r2.py
+@@ -1,10 +1,10 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim")
+-SCRIPT=BASE/"source-full-package-freeze-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=="afda04448c72a921de2d1c0e0bd87c126342b8b32b84775272dd53df81fb6b30"
+-RECEIPT=BASE/"source-full-package-freeze-r1-transport.json"
+-OUT=BASE/"source-full-package-freeze-r1-stdout.bin"
+-ERR=BASE/"source-full-package-freeze-r1-stderr.bin"
++SCRIPT=BASE/"source-full-package-freeze-r2.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=="6621dd402bceebfcdb5d8021db419c4c74be7333f06da511a0b03425a482ac6d"
++RECEIPT=BASE/"source-full-package-freeze-r2-transport.json"
++OUT=BASE/"source-full-package-freeze-r2-stdout.bin"
++ERR=BASE/"source-full-package-freeze-r2-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-hierarchy-source-freeze-transport/1","source":"13f560c0b66480eb959834557b87274ee84281a5","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+@@ -46,7 +46,9 @@
+    p=subprocess.Popen([sys.executable,"-c",envelope,json.dumps([int(x) for x in mask]),*command],stdin=inputFile,stdout=outFile,stderr=errFile,start_new_session=True)
+    r.update(state="running",pid=p.pid,pgid=p.pid,command=command,registeredBeforeUnmask=True);save()
+   finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)
+-  r["exitCode"]=p.wait(timeout=180)
++  waitmask=signal.pthread_sigmask(signal.SIG_BLOCK,signals)
++  try:r["exitCode"]=p.wait(timeout=180)
++  finally:signal.pthread_sigmask(signal.SIG_SETMASK,waitmask)
+  r["transportClosure"]=observe()
+  r["stdout"]={"path":str(OUT),"bytes":OUT.stat().st_size,"sha256":hashlib.sha256(OUT.read_bytes()).hexdigest()}
+  r["stderr"]={"path":str(ERR),"bytes":ERR.stat().st_size,"sha256":hashlib.sha256(ERR.read_bytes()).hexdigest()}
+@@ -67,7 +69,7 @@
+   raw=base64.b64decode(frozen[0]["frozenSourceBase64"],validate=True);binding=frozen[0]["frozenSource"]
+   assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
+   value=json.loads(raw);assert value["source"]==r["source"] and value["native"]==0
+-  target=BASE/"native-source-freeze-r1.json"
++  target=BASE/"native-source-freeze-r2.json"
+   with target.open("xb") as f:f.write(raw)
+   r["frozenSource"]={**binding,"gcpCopy":str(target),"sourceCount":value["sourceCount"],"sourceBytes":value["sourceBytes"],"originalContractsCount":value["originalContractsCount"]}
+  else:assert not frozen

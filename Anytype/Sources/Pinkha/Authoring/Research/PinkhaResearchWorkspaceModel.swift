@@ -509,6 +509,70 @@ final class PinkhaResearchWorkspaceModel {
         return .init(input: input, records: records)
     }
 
+    func topicQuestionsInput() throws -> PinkhaResearchTopicQuestions.Input {
+        guard let sourceSnapshotID, let questionSnapshotID = questionTopicInput?.questionSnapshotID else {
+            throw PinkhaResearchError.missingItem
+        }
+        let input = try PinkhaResearchTopicQuestions.Input(sources: sources, questions: questions,
+            group: groupFilter, spaceID: repository.spaceID, objectID: repository.objectID,
+            sourceSnapshotID: sourceSnapshotID, questionSnapshotID: questionSnapshotID)
+        try validateTopicQuestionsInput(input)
+        return input
+    }
+
+    /// The original private source/question arrays and their accepted generations
+    /// govern presentation. No body evaluation reads the repository or an index.
+    func validateTopicQuestionsSnapshot(_ input: PinkhaResearchTopicQuestions.Input) throws {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try nativeOwner.validateOwnership()
+        guard !isLoading, !isSaving else { throw PinkhaResearchError.missingItem }
+        try input.validatePresentationSnapshot(spaceID: repository.spaceID, objectID: repository.objectID,
+            group: groupFilter, sourceSnapshotID: sourceSnapshotID,
+            questionSnapshotID: questionTopicInput?.questionSnapshotID)
+    }
+
+    func validateTopicQuestionsInput(_ input: PinkhaResearchTopicQuestions.Input) throws {
+        try validateTopicQuestionsSnapshot(input)
+        try input.validate(sources: sources, questions: questions, spaceID: repository.spaceID,
+                           objectID: repository.objectID, group: groupFilter)
+    }
+
+    /// One authorized canonical read for the captured group. Original native
+    /// source/question reads bracket the unchanged full-record supplier. The
+    /// bounded sequential resolver runs off the main actor and is cancellable.
+    func topicQuestions(for input: PinkhaResearchTopicQuestions.Input) async throws
+        -> PinkhaResearchTopicQuestions {
+        try Task.checkCancellation()
+        try validateTopicQuestionsInput(input)
+        guard let readQuestionTopics else { throw Failure.missingTopicReader }
+        let records = try await readNative { [repository] in
+            let sourcesBefore = try await repository.sources()
+            let questionsBefore = try await repository.questions()
+            try input.validate(sources: sourcesBefore, questions: questionsBefore,
+                spaceID: repository.spaceID, objectID: repository.objectID, group: input.group)
+            let records = try await readQuestionTopics()
+            try Task.checkCancellation()
+            let sourcesAfter = try await repository.sources()
+            let questionsAfter = try await repository.questions()
+            try input.validate(sources: sourcesAfter, questions: questionsAfter,
+                spaceID: repository.spaceID, objectID: repository.objectID, group: input.group)
+            return records
+        }
+        try Task.checkCancellation()
+        try validateTopicQuestionsInput(input)
+        let scan = Task.detached(priority: .userInitiated) {
+            try PinkhaResearchTopicQuestions(input: input, records: records)
+        }
+        let projection = try await withTaskCancellationHandler {
+            try await scan.value
+        } onCancel: {
+            scan.cancel()
+        }
+        try Task.checkCancellation()
+        try validateTopicQuestionsInput(input)
+        return projection
+    }
+
     func sourceQuestionsInput(for source: PinkhaCollectedSource) throws -> PinkhaResearchSourceQuestions.Input {
         guard let snapshotID = questionTopicInput?.questionSnapshotID else {
             throw PinkhaResearchError.missingItem

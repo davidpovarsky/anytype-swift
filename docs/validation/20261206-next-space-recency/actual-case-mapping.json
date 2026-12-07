@@ -1,0 +1,80 @@
+[
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentDistinctSpaceWritesPreserveEveryOriginalStorageEntry()",
+    "baselineResult": "Failed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 2,
+    "assertions": 2,
+    "baselineEntries": 179,
+    "candidateEntries": 513,
+    "expectedEntries": 513,
+    "completedWorkers": 32,
+    "checks": "Complete keys and original per-entry Date bounds"
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentReadersObserveWholeOriginalDictionarySnapshots()",
+    "baselineResult": "Failed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 1,
+    "assertions": 1,
+    "baselineEntries": 107,
+    "candidateEntries": 257,
+    "expectedEntries": 257,
+    "completedWorkers": 17,
+    "checks": "Final complete keys; all original reader-snapshot checks passed even in baseline"
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testConcurrentRepeatedAndDistinctWritesPreserveSeedAndNewSpaces()",
+    "baselineResult": "Failed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 1,
+    "assertions": 1,
+    "baselineEntries": 32,
+    "candidateEntries": 258,
+    "expectedEntries": 258,
+    "completedWorkers": 16,
+    "checks": "Seed, shared ID and all distinct writes"
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testEmptyIdentityDoesNotChangeOriginalStoredBytes()",
+    "baselineResult": "Passed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 0
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testNewOriginalStorageReadsCompletePersistedConcurrentState()",
+    "baselineResult": "Failed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 1,
+    "assertions": 1,
+    "baselineEntries": 40,
+    "candidateEntries": 256,
+    "expectedEntries": 256,
+    "completedWorkers": 16,
+    "checks": "New original UserDefaultStorage reads all completed writes"
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testOneInteractionUsesCurrentDateAndPreservesOtherSpaces()",
+    "baselineResult": "Passed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 0
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testOriginalDefaultsEmptySnapshotDoesNotCreatePersistedValue()",
+    "baselineResult": "Passed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 0
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testReturnedSnapshotStaysIndependentAfterLaterInteraction()",
+    "baselineResult": "Passed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 0
+  },
+  {
+    "nativeIdentifier": "SpaceRecencyStorageTests/testSeparateOriginalStorageKeysRemainIsolated()",
+    "baselineResult": "Passed",
+    "candidateResult": "Passed",
+    "baselineAssertionFailures": 0
+  }
+]
