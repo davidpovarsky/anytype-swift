@@ -1,0 +1,5 @@
+{
+  "error": "JavaScript character-count assertion was incorrectly used for UTF-8 byte length after successful frozen-file reads",
+  "scope": "Source-only GCP read; no product, Git, Mac, native or allocation mutation",
+  "correction": "Retain every read piece, then compare explicit Unicode-code-point UTF-8 length to the frozen byte count"
+}
