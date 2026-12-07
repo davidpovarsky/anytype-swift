@@ -1,0 +1,75 @@
+--- actual-parent/launch-current-originals-r1.py
++++ current/launch-current-originals-r1.py
+@@ -2,11 +2,11 @@
+ """One independent read-only custody/archive observation; no native replay."""
+ import base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+-BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1")
++BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r1-independent-custody-r1")
+ SOURCE=BASE/"read-current-originals-r1.py"
+-EXPECTED="36cb0ae26834f9cfb5f4b7a4f0bdccbc6874db7d80d8a0ffc25c993e28a02306"
+-ROOT_GRANT_SHA256="de70ffd6c340afb92916e07ad1e51f3aad85236423780576034c238d3c5536ec"
+-ROOT_GRANT_PATH=BASE/"root-one-independent-custody-read-grant-r1.json"
++EXPECTED="98fe171c892416db603dc74ba46dc55795ccf9e88afd299ff5f08f537a9911ed"
++ROOT_GRANT_SHA256="22051edfb3df11ca3ff988f7b3693239f193f0e6fd96681fca7ae2d14ac9b5bf"
++ROOT_GRANT_PATH=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r2-control-path/baseline/root-one-original-baseline-native-grant-r1.json")
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
+ st=SOURCE.lstat();assert stat.S_ISREG(st.st_mode) and not SOURCE.is_symlink() and st.st_uid==0
+@@ -19,10 +19,10 @@
+ assert gcp_free>4*1024**3+64*1024**2,"Current GCP OS floor plus source output budget"
+ assert not os.path.lexists(OUTPUT)
+ OUTPUT.mkdir(mode=0o700)
+-remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-dictionary-custody-independent-read36cb0ae2>','exec'))")
++remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-core40-ended-resolve-custody-read>','exec'))")
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",remote])]
+ assert len(argv[-1].encode())<=96*1024,"Bounded exact remote command argument"
+-r={"schema":"pinkha.synchronized-dictionary-complete-custody-readonly-transport/1","sourceSHA256":EXPECTED,
++r={"schema":"pinkha.anytypecore-cohort40-complete-custody-readonly-transport/1","sourceSHA256":EXPECTED,
+    "rootAuthorizationReference":ROOT_GRANT_SHA256,"rootGrantSHA256":hashlib.sha256(grant_raw).hexdigest(),
+    "started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"nativeInvocations":0,
+    "originalSourceOrLeaseWrites":False,"nonzeroSignalsSent":False,"automaticRetry":False,
+@@ -91,24 +91,27 @@
+     if closed and r.get("exit")==0 and not r.get("error"):
+         try:
+             v=json.loads((OUTPUT/"stdout.txt").read_bytes())
+-            assert v["schema"]=="pinkha.synchronized-dictionary-complete-failure-independent-closure/1"
+-            assert v["custodyPass"] is True and v["actualCustodyControllerAndChildrenClosed"] is True
+-            assert v["all8219MembersIndependentlyReadAndMatched"] is True
+-            assert v["all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact"] is True
+-            assert v["archive"]["sha256"]=="3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9"
+-            assert v["archive"]["bytes"]==522521190 and v["archive"]["members"]==8219
+-            assert v["archive"]["fileBytes"]==v["logicalFileBytes"]==40348995666
+-            assert len(v["observations"])==54 and all(x["pidAbsent"] and x["groupAbsent"] for x in v["observations"])
++            assert v["schema"]=="pinkha.anytypecore-cohort40-complete-failure-independent-closure/1"
++            assert v["custodyPass"] is True and v["allCurrentOriginalIdentitiesAbsent"] is True
++            assert v["all365MembersIndependentlyReadAndMatched"] is True and v["all365ManifestNodesCurrentlyExact"] is True
++            assert v["archive"]["sha256"]=="385e43580355b29fe7bb41f10cb509b00a51db322edb0dd9c750d28606c98b02"
++            assert v["archive"]["bytes"]==199590132 and v["archive"]["members"]==365
++            assert v["archive"]["fileBytes"]==v["logicalFileBytes"]==250726354
++            assert len(v["observations"])==11 and all(x["pidAbsent"] and x["groupAbsent"] for x in v["observations"])
+             assert len(v["locks"])==3 and all(x["free"] is True for x in v["locks"])
+-            assert len(v["original69Files"])==69 and sum(x["bytes"] for x in v["original69Files"])==139949
+-            assert len(v["originalBindings"])==19 and v["originalRawResultAndLeasesUnchanged"] is True
+-            assert v["actualResolveExit"]==0 and v["actualNativeExit"]==-15 and v["actualTests"] is None and v["actualCases"] is None
++            assert len(v["original72Files"])==72 and sum(x["bytes"] for x in v["original72Files"])==188829
++            assert len(v["declared15Inputs"])==15 and sum(x["bytes"] for x in v["declared15Inputs"])==722766
++            assert len(v["originalBindings"])==34 and v["originalRawResultAndLeasesUnchanged"] is True
++            assert v["actualResolveExit"]==-15 and v["actualNativeExit"] is None and v["actualTests"]==0 and v["actualCases"] is None
++            assert v["actualNativeDispatched"] is False and v["nativeAcceptance"] is False and v["cacheReuseAuthorized"] is False
+             assert v["noSourceOrLeaseWrites"] is True and v["resourceReleaseRequiresRootDisposition"] is True
+-            assert v["sparseExtentRestoreOrDeletionQualified"] is False
+-            assert v["files"]["source"]["sha256"]=="7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2"
+-            r["actualCustodyResult"]={k:v[k] for k in ("schema","atUTC","readerPID","readerPGID","custodyPass","archive","logicalFileBytes","nonemptyXattrNodes","actualCustodyControllerAndChildrenClosed","noSourceOrLeaseWrites","resourceReleaseRequiresRootDisposition")}
+-            r["actualCustodyResult"].update(observationCount=54,originalSourceCount=69,originalBindingsCount=19,
+-                all8219MembersIndependentlyReadAndMatched=True,all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact=True,
++            assert v["metadataRestorationQualified"] is False and v["archiveCopiedToGCP"] is False
++            assert v["nativeInvocations"]==0 and v["nonzeroSignalsSent"] is False
++            assert v["originalControllerSHA256"]=="d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
++            assert v["originalSpecSHA256"]=="4e0faec469c9e3b19f2fa70d8119a7dcde9faf57819b0a316cb576d4763544eb"
++            r["actualCustodyResult"]={k:v[k] for k in ("schema","atUTC","readerPID","readerPGID","custodyPass","archive","logicalFileBytes","rawCapturedBytes","noSourceOrLeaseWrites","resourceReleaseRequiresRootDisposition")}
++            r["actualCustodyResult"].update(observationCount=11,originalSourceCount=72,originalBindingsCount=34,
++                all365MembersIndependentlyReadAndMatched=True,all365ManifestNodesCurrentlyExact=True,
+                 fullRawPath=str(OUTPUT/"stdout.txt"),fullRawSHA256=r["stdout.txt"]["sha256"],fullRawBytes=r["stdout.txt"]["bytes"])
+             r["independentMacClosureStillRequired"]=True
+         except BaseException as error:r["readbackError"]={"type":type(error).__name__,"message":str(error)}

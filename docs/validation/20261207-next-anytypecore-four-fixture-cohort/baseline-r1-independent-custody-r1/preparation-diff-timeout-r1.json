@@ -1,0 +1,47 @@
+{
+  "MacInvocations": 0,
+  "actualToolFailure": {
+    "content": [
+      {
+        "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a0acf696b2f241eda6edadcc8a550184/script.py\"],\"output\":\"\u23f1\ufe0f Timeout\",\"duration\":25.1,\"returncode\":-1,\"timed_out\":true,\"guidance\":\"This operation timed out and the process was killed. For long-running work, retry with background=true: the call returns immediately with a job_id, the work runs asynchronously (ceiling 3600s), and the result lands in the notifications pool -- read it with notifications_check. Add notify_telegram=true (or notify_resend=true) to be pushed a message when it finishes. Do not simply retry with a longer timeout.\",\"hub_request_id\":\"hreq_4871c22c314141e3\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a0acf696b2f241eda6edadcc8a550184/script.py"
+      ],
+      "cwd": null,
+      "duration": 25.1,
+      "guidance": "This operation timed out and the process was killed. For long-running work, retry with background=true: the call returns immediately with a job_id, the work runs asynchronously (ceiling 3600s), and the result lands in the notifications pool -- read it with notifications_check. Add notify_telegram=true (or notify_resend=true) to be pushed a message when it finishes. Do not simply retry with a longer timeout.",
+      "hub_request_id": "hreq_4871c22c314141e3",
+      "interpreter": "python3",
+      "ok": false,
+      "output": "\u23f1\ufe0f Timeout",
+      "returncode": -1,
+      "sudo": true,
+      "timed_out": true
+    }
+  },
+  "correction": "Linear maximal common-prefix/suffix exact whole-span inverse, then line-based human-readable diff; no source changes/replays.",
+  "failedPreparationSourceSHA256": "d3913dbb9c67fb9073a5b2b4b12d90f9df2244b8b1ad75d1959f1b4ea75f0476",
+  "nativeInvocations": 0,
+  "partialCurrentSourceFilesRemainUnchanged": [
+    {
+      "bytes": 25907,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r1-independent-custody-r1/read-current-originals-r1.py",
+      "sha256": "98fe171c892416db603dc74ba46dc55795ccf9e88afd299ff5f08f537a9911ed"
+    },
+    {
+      "bytes": 8983,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r1-independent-custody-r1/launch-current-originals-r1.py",
+      "sha256": "49a6decd31c9d8772182b6ba61e1582027298a9cf039c8fc8679bc96663dadce"
+    }
+  ],
+  "schema": "pinkha.core40.custody-reader-preparation-diagnostic/1",
+  "stage": "difflib.SequenceMatcher character-level proof generation after two create-only source writes"
+}
