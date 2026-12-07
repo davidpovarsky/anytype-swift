@@ -1,0 +1,165 @@
+{
+  "all2ReaderAnd4LauncherDefinitionsExact": true,
+  "allWholeForwardAndReverseExact": true,
+  "operations": {
+    "launcher": [
+      {
+        "afterSHA256": "9dae59e2dce930ac1f320ab4e143dc490bbf42bdda1c637b7a9e7de2854da98d",
+        "beforeSHA256": "50e52b53b7c9523094d3c86a42b61cbfeb9b886fcc28b6573627b659545c7474",
+        "new": "/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1",
+        "old": "/heading-destination-preclaim/control-stage-r1/independent-r1",
+        "position": 153
+      },
+      {
+        "afterSHA256": "5a6861e3b3d4c20714c49657d5a96e20923b2d9fa127882da49e7d78976f2d6c",
+        "beforeSHA256": "9dae59e2dce930ac1f320ab4e143dc490bbf42bdda1c637b7a9e7de2854da98d",
+        "new": "SCRIPT=BASE/\"cold-control-independent-read-r1.py\"",
+        "old": "SCRIPT=BASE/\"control-independent-read-r1.py\"",
+        "position": 238
+      },
+      {
+        "afterSHA256": "db3153cdab19dcac360b1e2dba803698610ec7c4e3ac1266b67b382a9d90648b",
+        "beforeSHA256": "5a6861e3b3d4c20714c49657d5a96e20923b2d9fa127882da49e7d78976f2d6c",
+        "new": "EXPECTED_STAGE_RECEIPT_SHA256=\"d48ed749ff4a5d8f98df0be1c8d80b779939fedff878e4735dff04ff6fa88206\"",
+        "old": "EXPECTED_STAGE_RECEIPT_SHA256=\"0f38569ebe1d5d77329f0369105fb1cf5cfe8fbed8d1292abddcc47aa45a8a2b\"",
+        "position": 288
+      },
+      {
+        "afterSHA256": "4a2e2949ba1dd4567f779e2580fa68b8b3b2441e8861241e9d111451ad89f2b8",
+        "beforeSHA256": "db3153cdab19dcac360b1e2dba803698610ec7c4e3ac1266b67b382a9d90648b",
+        "new": "EXPECTED_STAGE_RECEIPT_BYTES=1412918",
+        "old": "EXPECTED_STAGE_RECEIPT_BYTES=1326491",
+        "position": 385
+      },
+      {
+        "afterSHA256": "f140d60d3db758f9030c62d6e49e9f1254e974c09cc5b924bb14017f95df0a1e",
+        "beforeSHA256": "4a2e2949ba1dd4567f779e2580fa68b8b3b2441e8861241e9d111451ad89f2b8",
+        "new": "ad47df02f97227ef41ae1e26ab5b853abd6865271942e850105d2b3241970369",
+        "old": "8929c3dd1ca78ef372cc701d1837fdb36f876ade8f74717aba165ad0b6fc22e6",
+        "position": 614
+      },
+      {
+        "afterSHA256": "292d2ac5323180a20ffafa8874cd490562322038205aa25e868767c531a25fdc",
+        "beforeSHA256": "f140d60d3db758f9030c62d6e49e9f1254e974c09cc5b924bb14017f95df0a1e",
+        "new": "RECEIPT=BASE/\"cold-control-independent-read-r1-transport.json\"",
+        "old": "RECEIPT=BASE/\"control-independent-read-r1-transport.json\"",
+        "position": 680
+      },
+      {
+        "afterSHA256": "d2c305ca727d28fa2f36f26f45f90a0051efcfb03a3b1f25101e850e98cd3101",
+        "beforeSHA256": "292d2ac5323180a20ffafa8874cd490562322038205aa25e868767c531a25fdc",
+        "new": "OUT=BASE/\"cold-control-independent-read-r1-stdout.bin\"",
+        "old": "OUT=BASE/\"control-independent-read-r1-stdout.bin\"",
+        "position": 743
+      },
+      {
+        "afterSHA256": "51400925f8347432857ce5ac92b536c667cff188075bdff905c90546b476c352",
+        "beforeSHA256": "d2c305ca727d28fa2f36f26f45f90a0051efcfb03a3b1f25101e850e98cd3101",
+        "new": "ERR=BASE/\"cold-control-independent-read-r1-stderr.bin\"",
+        "old": "ERR=BASE/\"control-independent-read-r1-stderr.bin\"",
+        "position": 798
+      },
+      {
+        "afterSHA256": "759cedeb005cbc31e5eae1d8e2fe02a56f5829d29ccb7a33931a9f8a34e0fc61",
+        "beforeSHA256": "51400925f8347432857ce5ac92b536c667cff188075bdff905c90546b476c352",
+        "new": "\"schema\":\"pinkha-heading-destination-cold-control-stage-independent-transport/1\"",
+        "old": "\"schema\":\"pinkha-heading-destination-control-stage-independent-transport/1\"",
+        "position": 910
+      },
+      {
+        "afterSHA256": "5e0fd62d812ec98e3d0d4d249984539f09209e4783fec2d38b78046ac258df61",
+        "beforeSHA256": "759cedeb005cbc31e5eae1d8e2fe02a56f5829d29ccb7a33931a9f8a34e0fc61",
+        "new": "proof[\"schema\"]==\"pinkha-heading-destination-cold-control-stage-independent-closure/1\"",
+        "old": "proof[\"schema\"]==\"pinkha-heading-destination-control-stage-independent-closure/1\"",
+        "position": 3977
+      },
+      {
+        "afterSHA256": "f2cafaebf68fe60f9778eadf27036632ab09196818d77ed1e2f56c0a04f8b039",
+        "beforeSHA256": "5e0fd62d812ec98e3d0d4d249984539f09209e4783fec2d38b78046ac258df61",
+        "new": "assert proof[\"stagedFileCount\"]==21 and proof[\"stagedNodeCount\"]==22 and len(proof[\"stagedControls\"])==21 and proof[\"controlCopyOnly\"] is True\n assert proof[\"stagedControlBytes\"]==924780 and proof[\"allExistingNativeControlNodesUnchanged\"] and proof[\"oldWarmRefusalPhaseUnchanged\"]\n assert proof[\"coldRuntimePhaseCreated\"] is False and proof[\"rootStageGrantSHA256\"]==\"bea8b319d8d1cee21c6a9bb08afbe69f4bd9dd5f6c3e1656203d44e756a4f0da\" and proof[\"coldNativeGrantSHA256\"]==\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"",
+        "old": "assert proof[\"stagedFileCount\"]==6 and proof[\"stagedNodeCount\"]==8 and len(proof[\"stagedControls\"])==6 and proof[\"controlCopyOnly\"] is True",
+        "position": 4674
+      },
+      {
+        "afterSHA256": "9ea6b3ba5c79b04329a03bbc782f7e2a22e0ba16e1f20c9ef29d59c2c26528fb",
+        "beforeSHA256": "f2cafaebf68fe60f9778eadf27036632ab09196818d77ed1e2f56c0a04f8b039",
+        "new": "target=BASE/\"cold-control-independent-closure-r1.json\"",
+        "old": "target=BASE/\"control-independent-closure-r1.json\"",
+        "position": 5211
+      },
+      {
+        "afterSHA256": "ba329808543cb255cac5cf87aa12601c8fc0b28ac624ad07237b2b5b9c00685a",
+        "beforeSHA256": "9ea6b3ba5c79b04329a03bbc782f7e2a22e0ba16e1f20c9ef29d59c2c26528fb",
+        "new": "receiptTarget=BASE/\"cold-controller-stage-r1.json\"",
+        "old": "receiptTarget=BASE/\"final-controller-stage-r1.json\"",
+        "position": 5593
+      }
+    ],
+    "reader": [
+      {
+        "afterSHA256": "238f6301e487e328e35ea64921547fb6646a061dc8aec4c8de04cd4cc67cffa7",
+        "beforeSHA256": "8929c3dd1ca78ef372cc701d1837fdb36f876ade8f74717aba165ad0b6fc22e6",
+        "new": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal,time",
+        "old": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal",
+        "position": 0
+      },
+      {
+        "afterSHA256": "aebcc94fba4061e13378b73fe6170178fec6b8c510bfeea87ef53806570114ac",
+        "beforeSHA256": "238f6301e487e328e35ea64921547fb6646a061dc8aec4c8de04cd4cc67cffa7",
+        "new": "EXPECTED_STAGE_SHA256=\"d48ed749ff4a5d8f98df0be1c8d80b779939fedff878e4735dff04ff6fa88206\"\nEXPECTED_STAGE_BYTES=1412918",
+        "old": "EXPECTED_STAGE_SHA256=\"0f38569ebe1d5d77329f0369105fb1cf5cfe8fbed8d1292abddcc47aa45a8a2b\"",
+        "position": 77
+      },
+      {
+        "afterSHA256": "944bc2b2e4b5ce402b06fab4f31f6c81312bcdd0f5bff22370f18597af871487",
+        "beforeSHA256": "aebcc94fba4061e13378b73fe6170178fec6b8c510bfeea87ef53806570114ac",
+        "new": "EXPECTED_CONTROLLER_PID=78878",
+        "old": "EXPECTED_CONTROLLER_PID=92761",
+        "position": 195
+      },
+      {
+        "afterSHA256": "e2b4d377a24a1e49e7753d783a7e06663303600d2152ca3da355b9f94f2f49cc",
+        "beforeSHA256": "944bc2b2e4b5ce402b06fab4f31f6c81312bcdd0f5bff22370f18597af871487",
+        "new": "signal.alarm(150);OBSERVER_DEADLINE=time.monotonic()+150",
+        "old": "signal.alarm(150)",
+        "position": 342
+      },
+      {
+        "afterSHA256": "bb74e86c9be63184a298206586c105803d0ccb760746a21a25f33d3f1c6dd5d8",
+        "beforeSHA256": "e2b4d377a24a1e49e7753d783a7e06663303600d2152ca3da355b9f94f2f49cc",
+        "new": "rp=pre/\"cold-controller-stage-r1.json\";rpStat=rp.lstat();assert stat.S_ISREG(rpStat.st_mode) and not rp.is_symlink() and rpStat.st_size==EXPECTED_STAGE_BYTES and h(rp)==EXPECTED_STAGE_SHA256",
+        "old": "rp=pre/\"final-controller-stage-r1.json\";rpStat=rp.lstat();assert stat.S_ISREG(rpStat.st_mode) and not rp.is_symlink() and h(rp)==EXPECTED_STAGE_SHA256",
+        "position": 663
+      },
+      {
+        "afterSHA256": "b76e3c44748cbeb3cc93384f09ad4744b5f47fd1d68be52d4c6b8f8eef20202b",
+        "beforeSHA256": "bb74e86c9be63184a298206586c105803d0ccb760746a21a25f33d3f1c6dd5d8",
+        "new": "nativeRoot=root/\"heading-destination-native\";destination=nativeRoot/\"cold-r1-control-inputs\"\nassert r[\"nativeControlDirectory\"]==str(destination) and r[\"stagedFileCount\"]==21 and r[\"stagedNodeCount\"]==22 and len(r[\"stagedControls\"])==21 and r[\"controllerExecuted\"] is False\nassert r[\"rootStageGrantSHA256\"]==\"bea8b319d8d1cee21c6a9bb08afbe69f4bd9dd5f6c3e1656203d44e756a4f0da\"\nassert r[\"coldNativeGrantSHA256\"]==\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"\nassert r[\"allExistingNativeControlNodesUnchanged\"] is True and r[\"oldWarmRefusalPhaseUnchanged\"] is True and r[\"coldRuntimePhaseCreated\"] is False\nassert r[\"futureNativeRequiresIndependentStageClosure\"] is True\nexpectedControls={\"run-heading-destination10-mac1-cold-r1.py\":{\"bytes\":130818,\"gitBlob\":\"c9efa277b55bd6d350ee0f1b769fc49064945139\",\"mode\":420,\"sha256\":\"9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7\"},\"native-spec-cold-r1.json\":{\"bytes\":86446,\"gitBlob\":\"7fb605bcea4344fb9b17b249e7eef6aa918da7bb\",\"mode\":420,\"sha256\":\"a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c\"},\"cold-r1-control-inputs/original-fc4-git-inputs.json\":{\"bytes\":74523,\"gitBlob\":\"d1e4288b836631587aa193965edbd0daa498a762\",\"mode\":420,\"sha256\":\"45f25ddb5f09171a5bc17751ad4d6761655a24dab76bdec3e58790c92861403a\"},\"cold-r1-control-inputs/input-00-run-heading-destination10-mac1-r1.py\":{\"bytes\":102465,\"gitBlob\":\"bda4a384220a069d53db678271a2b2df478ca065\",\"mode\":420,\"sha256\":\"18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52\"},\"cold-r1-control-inputs/input-01-native-spec-r1.json\":{\"bytes\":69748,\"gitBlob\":\"5c0b3a3c25ef85eb29e2ae954f06956ca6277c9c\",\"mode\":420,\"sha256\":\"5bf7963771392dff321b958805c02475d33beb483ed567e386838040bbd9cacb\"},\"cold-r1-control-inputs/input-02-native-r1-transport.json\":{\"bytes\":2191,\"gitBlob\":\"82e2ae38a58614dbdc1703d259a2690b98f35f97\",\"mode\":420,\"sha256\":\"3df34dedee96c2d64cce39a50b69ab0bd483f377c37bf1cb477408df115577da\"},\"cold-r1-control-inputs/input-03-native-r1-stdout.bin\":{\"bytes\":545,\"gitBlob\":\"e64afad41a0e1a07c4987bf393ce9ea9e12a56d0\",\"mode\":420,\"sha256\":\"921d3b4c282e582801e793d04a9f16f86675e6d25aeb2401a2ffc4b2936c72bb\"},\"cold-r1-control-inputs/input-04-native-r1-stderr.bin\":{\"bytes\":317,\"gitBlob\":\"0f8f04f5c0b6e896c08c313544549d8eff24037f\",\"mode\":420,\"sha256\":\"8dfa76f221033f1fc7f76554e0e99dddc665256f54284c06dd56fa3de290dec3\"},\"cold-r1-control-inputs/input-05-actual-early-refusal-r1.json\":{\"bytes\":6658,\"gitBlob\":\"8f8d25973ff4936dfcd2ecc6b8adcd692934a872\",\"mode\":420,\"sha256\":\"aaf3241a4dae2f3a6aa937db4f67acd38bff23f683de846a63ced5da7980b0eb\"},\"cold-r1-control-inputs/input-06-native-r1-independent-closure.json\":{\"bytes\":13197,\"gitBlob\":\"57b47c6bb2001f15403acff2f7c23e8ef4752f8f\",\"mode\":420,\"sha256\":\"ddbf7e227dd3e8f1fbd3f3647f367fdd1050fa299ebce42c1f8fc6503ba62cb2\"},\"cold-r1-control-inputs/input-07-native-r1-independent-read-transport.json\":{\"bytes\":902,\"gitBlob\":\"790c3042718da3c32f3894c239b22e482abb3395\",\"mode\":420,\"sha256\":\"01a15d2dbc3fc099068f9098fc92d304c8595c8febb134ad6e9907b4204f5590\"},\"cold-r1-control-inputs/input-08-heading-destination-native-r1-refusal.tar.gz\":{\"bytes\":317630,\"gitBlob\":\"348a08ae4f13f3f644c554129913b45b4eb2f85d\",\"mode\":420,\"sha256\":\"30ab87a65c86a9c6272b66b51a81c0ee8e70df6be374d0f62b6e7ce04a3f3f29\"},\"cold-r1-control-inputs/input-09-manifest.json\":{\"bytes\":56859,\"gitBlob\":\"5f8ef0b48f4cfce637419324dfe0df7da03d0fdd\",\"mode\":420,\"sha256\":\"861c435a0b0d5c33875b7e8835ea7858d50d3d733ce56a6cad060b944623ba76\"},\"cold-r1-control-inputs/input-10-complete-readback-r1.json\":{\"bytes\":23220,\"gitBlob\":\"526fc89e4bdfb74b76706f624dc340bf7dde1931\",\"mode\":420,\"sha256\":\"cf1b60296d35a5e38a7b4896693298bf9f00765470500214e404294651e47569\"},\"cold-r1-control-inputs/input-11-root-actual-refusal-and-custody-review-r1.json\":{\"bytes\":4770,\"gitBlob\":\"f82c17c17bb8a3129b5f8af7173c79f52d625dec\",\"mode\":420,\"sha256\":\"e7da5c53a853797fb558539f412a4249ac8483764ead5266a6edad9eee03bb8f\"},\"cold-r1-control-inputs/input-12-root-ended-native-resource-disposition-r1.json\":{\"bytes\":1453,\"gitBlob\":\"113bf9a9b23a9c0aabc522c7c2b35da2bd97d97a\",\"mode\":420,\"sha256\":\"704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd\"},\"cold-r1-control-inputs/input-13-root-actual-source-and-closure-review-r1.json\":{\"bytes\":3504,\"gitBlob\":\"4e3a2b2516b3727c095b906a398476917099f748\",\"mode\":420,\"sha256\":\"68eb3620734b43e8dadc561edf622de8a6ac469c364d3c72647ec0af1eebab3c\"},\"cold-r1-control-inputs/input-14-root-ended-source-stage-disposition-r1.json\":{\"bytes\":1270,\"gitBlob\":\"74b04fadfccf9dbc7f0696238d6d91f94eee63f2\",\"mode\":420,\"sha256\":\"4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7\"},\"cold-r1-control-inputs/input-15-root-actual-source-stage-review-r1.json\":{\"bytes\":6508,\"gitBlob\":\"4e3f1144295567651121bc5c8563e76143eee739\",\"mode\":420,\"sha256\":\"58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b\"},\"cold-r1-control-inputs/input-16-current-pdf-core12-native-grant.json\":{\"bytes\":10812,\"gitBlob\":\"e0aa6cea4490842974ebb5d465ee694e24d1ed96\",\"mode\":420,\"sha256\":\"10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9\"},\"cold-r1-control-inputs/root-one-cold-native-allocation-r1.json\":{\"bytes\":10944,\"gitBlob\":\"9728ce4c2f22976b0086d50104eb192171316097\",\"mode\":420,\"sha256\":\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"}}\nnewSiblingNames={\"run-heading-destination10-mac1-cold-r1.py\",\"native-spec-cold-r1.json\"};newTopNames=newSiblingNames|{destination.name}\nexpectedNames=set(expectedControls)\nassert set(r[\"stagedControls\"])==expectedNames and len(expectedNames)==21\nassert stat.S_ISDIR(nativeRoot.lstat().st_mode) and not nativeRoot.is_symlink() and nativeRoot.resolve()==nativeRoot\nassert stat.S_ISDIR(destination.lstat().st_mode) and not destination.is_symlink() and stat.S_IMODE(destination.lstat().st_mode)==0o700\nassert {str(p.relative_to(nativeRoot)) for p in destination.iterdir()}|newSiblingNames==expectedNames\nfor name,item in r[\"stagedControls\"].items():\n p=nativeRoot/name;st=p.lstat();raw=p.read_bytes();expected=expectedControls[name]\n assert item[\"path\"]==str(p) and stat.S_ISREG(st.st_mode) and not p.is_symlink() and stat.S_IMODE(st.st_mode)==item[\"mode\"]==expected[\"mode\"]==0o644\n assert (st.st_dev,st.st_ino,st.st_mtime_ns)==(item[\"device\"],item[\"inode\"],item[\"mtimeNs\"])\n assert st.st_size==len(raw)==item[\"bytes\"]==expected[\"bytes\"] and hashlib.sha256(raw).hexdigest()==item[\"sha256\"]==expected[\"sha256\"]\n assert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==item[\"gitBlob\"]==expected[\"gitBlob\"]\nassert r[\"stagedControlBytes\"]==sum(x[\"bytes\"] for x in r[\"stagedControls\"].values())==924780\nassert r[\"existingNativeControlNodesBefore\"]==r[\"existingNativeControlNodesAfter\"]\nassert r[\"existingNativeControlBytesBefore\"]==r[\"existingNativeControlBytesAfter\"]\noldNodes={};oldLogical=0;stack=[nativeRoot]\nwhile stack:\n target=stack.pop();relative=str(target.relative_to(nativeRoot))\n if relative!=\".\" and pathlib.PurePosixPath(relative).parts[0] in newTopNames:continue\n assert len(oldNodes)<4096 and time.monotonic()<OBSERVER_DEADLINE\n st=target.lstat();item={\"device\":st.st_dev,\"inode\":st.st_ino,\"mode\":stat.S_IMODE(st.st_mode),\"uid\":st.st_uid,\"gid\":st.st_gid}\n if relative!=\".\":item[\"mtimeNs\"]=st.st_mtime_ns\n if stat.S_ISLNK(st.st_mode):\n  item.update(type=\"symlink\",linkTarget=os.readlink(target))\n elif stat.S_ISDIR(st.st_mode):\n  item[\"type\"]=\"directory\"\n  with os.scandir(target) as entries:children=[pathlib.Path(entry.path) for entry in entries]\n  stack.extend(sorted(children,reverse=True))\n elif stat.S_ISREG(st.st_mode):\n  assert st.st_size<=8*1024**2\n  raw=target.read_bytes();after=target.lstat()\n  assert (after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_size,after.st_mtime_ns)==(st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_size,st.st_mtime_ns)\n  assert len(raw)==st.st_size\n  oldLogical+=len(raw);assert oldLogical<=32*1024**2\n  item.update(type=\"file\",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())\n else:raise AssertionError(\"Unsupported old control node: \"+relative)\n oldNodes[relative]=item\nassert oldNodes==r[\"existingNativeControlNodesAfter\"] and oldLogical==r[\"existingNativeControlBytesAfter\"]\nwarm=nativeRoot/\"mac1-heading-destination-r1-warm\";ws=warm.lstat()\nassert stat.S_ISDIR(ws.st_mode) and not warm.is_symlink() and list(warm.iterdir())==[]\nassert (ws.st_dev,ws.st_ino,stat.S_IMODE(ws.st_mode),ws.st_uid,ws.st_gid)==(16777232,126284849,0o755,501,20)\nassert not os.path.lexists(nativeRoot/\"mac1-heading-destination-cold-r1\")\npriorStagePath=pre/\"final-controller-stage-r1.json\";priorStageStat=priorStagePath.lstat()\nassert stat.S_ISREG(priorStageStat.st_mode) and not priorStagePath.is_symlink() and priorStageStat.st_size==1326491\nassert h(priorStagePath)==\"0f38569ebe1d5d77329f0369105fb1cf5cfe8fbed8d1292abddcc47aa45a8a2b\" and bind(priorStagePath)==r[\"priorControlStage\"]\n",
+        "old": "destination=root/\"heading-destination-native\"\nassert r[\"nativeControlDirectory\"]==str(destination) and r[\"stagedFileCount\"]==6 and r[\"stagedNodeCount\"]==8 and len(r[\"stagedControls\"])==6 and r[\"controllerExecuted\"] is False\nexpectedNames={\"run-heading-destination10-mac1-r1.py\",\"native-spec-r1.json\",\"canonical-phase-accounting-r2.py\",\"canonical-phase-proof-inputs/legacy-native03-current-closure.json\",\"canonical-phase-proof-inputs/legacy-primary.json\",\"canonical-phase-proof-inputs/root-cold-r4-receipt.json\"}\nassert set(r[\"stagedControls\"])==expectedNames\nassert {str(p.relative_to(destination)) for p in destination.rglob(\"*\")}==expectedNames|{\"canonical-phase-proof-inputs\"}\nfor directory in [destination,destination/\"canonical-phase-proof-inputs\"]:assert stat.S_ISDIR(directory.lstat().st_mode) and not directory.is_symlink()\nfor name,item in r[\"stagedControls\"].items():\n p=destination/name;st=p.lstat()\n assert item[\"path\"]==str(p) and stat.S_ISREG(st.st_mode) and not p.is_symlink() and stat.S_IMODE(st.st_mode)==item[\"mode\"]\n assert st.st_size==item[\"bytes\"] and h(p)==item[\"sha256\"]\nassert r[\"stagedControls\"][\"run-heading-destination10-mac1-r1.py\"][\"sha256\"]==\"18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52\"\nassert r[\"stagedControls\"][\"native-spec-r1.json\"][\"sha256\"]==\"5bf7963771392dff321b958805c02475d33beb483ed567e386838040bbd9cacb\"\nassert r[\"stagedControlBytes\"]==sum(x[\"bytes\"] for x in r[\"stagedControls\"].values())\n",
+        "position": 5095
+      },
+      {
+        "afterSHA256": "04e8c99d236e5358f96f4a8db06790284740dda78dd27049f9f86c7aed80a9ee",
+        "beforeSHA256": "b76e3c44748cbeb3cc93384f09ad4744b5f47fd1d68be52d4c6b8f8eef20202b",
+        "new": "\"schema\":\"pinkha-heading-destination-cold-control-stage-independent-closure/1\"",
+        "old": "\"schema\":\"pinkha-heading-destination-control-stage-independent-closure/1\"",
+        "position": 15729
+      },
+      {
+        "afterSHA256": "3b1d8213498e36b2d606195f7c296f89e56eaef97a14992590ea1248490c5994",
+        "beforeSHA256": "04e8c99d236e5358f96f4a8db06790284740dda78dd27049f9f86c7aed80a9ee",
+        "new": "\"stagedFileCount\":21,\"stagedNodeCount\":22,\"controlCopyOnly\":True,\"allExistingNativeControlNodesUnchanged\":True,\"existingNativeControlNodeCount\":len(oldNodes),\"existingNativeControlLogicalBytes\":oldLogical,\"existingNativeControlSnapshotSHA256\":hashlib.sha256(json.dumps(oldNodes,sort_keys=True,separators=(\",\",\":\")).encode()).hexdigest(),\"oldWarmRefusalPhaseUnchanged\":True,\"coldRuntimePhaseCreated\":False,\"priorControlStage\":r[\"priorControlStage\"],\"rootStageGrantSHA256\":r[\"rootStageGrantSHA256\"],\"coldNativeGrantSHA256\":r[\"coldNativeGrantSHA256\"],\"futureNativeRequiresIndependentStageClosure\":True}",
+        "old": "\"stagedFileCount\":6,\"stagedNodeCount\":8,\"controlCopyOnly\":True}",
+        "position": 17152
+      },
+      {
+        "afterSHA256": "ad47df02f97227ef41ae1e26ab5b853abd6865271942e850105d2b3241970369",
+        "beforeSHA256": "3b1d8213498e36b2d606195f7c296f89e56eaef97a14992590ea1248490c5994",
+        "new": "p=pre/\"cold-controller-stage-r1-independent-closure.json\";raw=(json.dumps(out,sort_keys=True,indent=2)+\"\\n\").encode()\nassert len(raw)<=65536,\"Finite complete proof output bound\"",
+        "old": "p=pre/\"final-controller-stage-r1-independent-closure.json\";raw=(json.dumps(out,sort_keys=True,indent=2)+\"\\n\").encode()",
+        "position": 17752
+      }
+    ]
+  },
+  "schema": "pinkha-heading-cold-control-observer-whole-inverse/1"
+}
