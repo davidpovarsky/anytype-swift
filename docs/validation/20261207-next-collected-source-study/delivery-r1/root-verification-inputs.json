@@ -1,0 +1,578 @@
+{
+  "controllerPublicCommit": "274b1ab32af507cf737527c26b28c9318d1931a5",
+  "dependency": {
+    "count": 417,
+    "gitBindings": "dependency-git-bindings.json",
+    "modeRule": "Archive POSIX mode equals original observed filesystem mode; Git logical100644 binds executable bit, not writability.",
+    "prefix": "dependency/",
+    "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "finitePhases": {
+    "controlStageR1": "mac-preclaim/final-controller-stage-r1.json",
+    "controlStageR1IndependentClosure": "mac-preclaim/final-controller-stage-r1-independent-closure.json",
+    "controlSupplementR2": "mac-preclaim/final-controller-stage-r2-pointer-types.json",
+    "controlSupplementR2IndependentClosure": "mac-preclaim/final-controller-stage-r2-pointer-types-independent-closure.json",
+    "controllerDispatch": "controllers/controller-r1-dispatch.json",
+    "historicalChildrenClosure": "native-r1/managed-lease-closure.json",
+    "independentCurrentObservation": "native-r1/independent-readback-r1/receipt.json",
+    "nativeAndGrammarChildren": 4,
+    "sourceR1": "mac-preclaim/source-full-package-freeze-r1.json",
+    "sourceR1IndependentClosure": "mac-preclaim/source-full-package-freeze-r1-independent-closure.json",
+    "transportBindings": [
+      {
+        "actualRemoteSummary": {
+          "admission": {
+            "availableMemory": 8761733283,
+            "freeDisk": 28546117632,
+            "requiredDisk": 7012876288,
+            "requiredMemory": 2684354560
+          },
+          "allOwnedChildrenClosed": true,
+          "cacheReadOrMutation": false,
+          "children": 23,
+          "controllerPGID": 36081,
+          "controllerPID": 36081,
+          "error": null,
+          "nativeDispatched": false,
+          "receiptBytes": 1305314,
+          "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/source-study-preclaim/source-full-package-freeze-r1.json",
+          "receiptSHA256": "76dd2fdaee27e0246e6c91f1393e83d6f2dd1b5a0dd6eae45647b7749294088f",
+          "sourceBytes": 3423966,
+          "sourceCount": 295,
+          "sourcePrepared": true,
+          "status": "SOURCE_PREPARED"
+        },
+        "actualState": "closed",
+        "actualTransportClosure": {
+          "exitCode": 0,
+          "groupState": "ESRCH",
+          "pgid": 1698802,
+          "pid": 1698802,
+          "pidState": "ESRCH",
+          "reaped": true,
+          "verified": true
+        },
+        "bytes": 2624,
+        "member": "gcp-provenance/source-full-package-freeze-r1-transport.json",
+        "schema": "pinkha-source-study-source-freeze-transport/1",
+        "sha256": "7d8bb2dc26dc81cda89ed04a7e0bd4e243ac6e7be7953eaa748d713f5275e310",
+        "topLevelKeys": [
+          "command",
+          "ended",
+          "exitCode",
+          "fileBackedStdin",
+          "frozenSource",
+          "nativeDispatched",
+          "outerWaitSeconds",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteDeadlineSeconds",
+          "remoteSourceSHA256",
+          "remoteSummary",
+          "schema",
+          "source",
+          "started",
+          "state",
+          "stderr",
+          "stdout",
+          "transportClosure"
+        ]
+      },
+      {
+        "actualRemoteSummary": null,
+        "actualState": null,
+        "actualTransportClosure": null,
+        "bytes": 988,
+        "member": "gcp-provenance/source-full-package-freeze-r1-independent-read-transport.json",
+        "schema": "pinkha-source-independent-read-transport/1",
+        "sha256": "d9c419f419794a4743e0b60ea764e1d29439b1f6c1cf4ae6ba7d24f49987b618",
+        "topLevelKeys": [
+          "allOwnedTransportClosed",
+          "closure",
+          "ended",
+          "exitCode",
+          "gcpProofCopy",
+          "native",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteResult",
+          "remoteScriptSHA256",
+          "schema",
+          "started"
+        ]
+      },
+      {
+        "actualRemoteSummary": {
+          "admission": {
+            "availableMemory": 8589934592,
+            "freeDisk": 28846493696,
+            "requiredDisk": 8086618112,
+            "requiredMemory": 4294967296
+          },
+          "allOwnedChildrenClosed": true,
+          "cacheReadOrMutation": false,
+          "children": 14,
+          "controllerPGID": 48231,
+          "controllerPID": 48231,
+          "error": null,
+          "nativeDispatched": false,
+          "receiptBytes": 1059886,
+          "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/source-study-preclaim/final-controller-stage-r1.json",
+          "receiptSHA256": "d6a0f7a978e7d2f5fd938ca78692bd886cf771a50c4f7c01af480d7e3ffe039c",
+          "sourceBytes": 3423966,
+          "sourceCount": 295,
+          "sourcePrepared": true,
+          "status": "SOURCE_PREPARED"
+        },
+        "actualState": "closed",
+        "actualTransportClosure": {
+          "exitCode": 0,
+          "groupState": "ESRCH",
+          "pgid": 1721993,
+          "pid": 1721993,
+          "pidState": "ESRCH",
+          "reaped": true,
+          "verified": true
+        },
+        "bytes": 2202,
+        "member": "gcp-provenance/control-stage-r1/final-controller-stage-r1-transport.json",
+        "schema": "pinkha-source-study-control-stage-transport/1",
+        "sha256": "7c3854b4faf7b686548d67f9376fd6e0877d42745f1e0b2cd3ccf7411d26acb2",
+        "topLevelKeys": [
+          "command",
+          "ended",
+          "exitCode",
+          "fileBackedStdin",
+          "nativeDispatched",
+          "outerWaitSeconds",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteDeadlineSeconds",
+          "remoteSourceSHA256",
+          "remoteSummary",
+          "schema",
+          "source",
+          "started",
+          "state",
+          "stderr",
+          "stdout",
+          "transportClosure"
+        ]
+      },
+      {
+        "actualRemoteSummary": null,
+        "actualState": null,
+        "actualTransportClosure": null,
+        "bytes": 996,
+        "member": "gcp-provenance/control-stage-r1/final-controller-stage-r1-independent-read-transport.json",
+        "schema": "pinkha-source-independent-read-transport/1",
+        "sha256": "56b77b063d1a809f41bbde482cdf68ad22a63464ae78f69f082fdfafcefd4ba9",
+        "topLevelKeys": [
+          "allOwnedTransportClosed",
+          "closure",
+          "ended",
+          "exitCode",
+          "gcpProofCopy",
+          "native",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteResult",
+          "remoteScriptSHA256",
+          "schema",
+          "started"
+        ]
+      },
+      {
+        "actualRemoteSummary": {
+          "admission": {
+            "availableMemory": 8761733283,
+            "freeDisk": 28811948032,
+            "requiredDisk": 8086618112,
+            "requiredMemory": 4294967296
+          },
+          "allOwnedChildrenClosed": true,
+          "cacheReadOrMutation": false,
+          "children": 14,
+          "controllerPGID": 53862,
+          "controllerPID": 53862,
+          "error": null,
+          "nativeDispatched": false,
+          "receiptBytes": 1063508,
+          "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/source-study-preclaim/final-controller-stage-r2-pointer-types.json",
+          "receiptSHA256": "783976a676d91910fba8d26f30f8e267724bdf46af5197f246ff302bfb01a6c0",
+          "sourceBytes": 3423966,
+          "sourceCount": 295,
+          "sourcePrepared": true,
+          "status": "SOURCE_PREPARED"
+        },
+        "actualState": "closed",
+        "actualTransportClosure": {
+          "exitCode": 0,
+          "groupState": "ESRCH",
+          "pgid": 1735340,
+          "pid": 1735340,
+          "pidState": "ESRCH",
+          "reaped": true,
+          "verified": true
+        },
+        "bytes": 2272,
+        "member": "gcp-provenance/control-stage-r2-pointer-types/final-controller-stage-r2-pointer-types-transport.json",
+        "schema": "pinkha-source-study-control-stage-transport/2",
+        "sha256": "01ae14d28db4c5483124623dccc864a6dca5ed2ecef661d03382d9c5ede39c8c",
+        "topLevelKeys": [
+          "command",
+          "ended",
+          "exitCode",
+          "fileBackedStdin",
+          "nativeDispatched",
+          "outerWaitSeconds",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteDeadlineSeconds",
+          "remoteSourceSHA256",
+          "remoteSummary",
+          "schema",
+          "source",
+          "started",
+          "state",
+          "stderr",
+          "stdout",
+          "transportClosure"
+        ]
+      },
+      {
+        "actualRemoteSummary": null,
+        "actualState": null,
+        "actualTransportClosure": null,
+        "bytes": 1038,
+        "member": "gcp-provenance/control-stage-r2-pointer-types/final-controller-stage-r2-pointer-types-independent-read-transport.json",
+        "schema": "pinkha-source-independent-read-transport/1",
+        "sha256": "c7b5ac85d9b6bead4098df371181e8f4c70399c05a7ceb3bf908189aa1078f8e",
+        "topLevelKeys": [
+          "allOwnedTransportClosed",
+          "closure",
+          "ended",
+          "exitCode",
+          "gcpProofCopy",
+          "native",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteResult",
+          "remoteScriptSHA256",
+          "schema",
+          "started"
+        ]
+      },
+      {
+        "actualRemoteSummary": null,
+        "actualState": "closed",
+        "actualTransportClosure": {
+          "exitCode": 0,
+          "groupState": "ESRCH",
+          "pgid": 1738179,
+          "pid": 1738179,
+          "pidState": "ESRCH",
+          "reaped": true,
+          "verified": true
+        },
+        "bytes": 10988,
+        "member": "gcp-provenance/native-transport-r1-final/native-r1-transport.json",
+        "schema": "pinkha-source-study-native-transport/1",
+        "sha256": "335db166a94047f558a3f90cb2205cb99d17fd26237f6801a8d659f220bde427",
+        "topLevelKeys": [
+          "command",
+          "ended",
+          "exitCode",
+          "fileBackedStdin",
+          "nativeAdmission",
+          "nativeDeadlineSeconds",
+          "outerWaitSeconds",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteJSONLines",
+          "remotePhaseClosure",
+          "remoteSourceSHA256",
+          "schema",
+          "source",
+          "started",
+          "state",
+          "stderr",
+          "stdout",
+          "transportClosure"
+        ]
+      },
+      {
+        "actualRemoteSummary": null,
+        "actualState": null,
+        "actualTransportClosure": null,
+        "bytes": 1000,
+        "member": "gcp-provenance/native-transport-r1-final/native-r1-independent-read-transport.json",
+        "schema": "pinkha-source-independent-read-transport/1",
+        "sha256": "1d2724491b87c202261079d110671482a9f6ba3654eb33fc13302272adf3b7bc",
+        "topLevelKeys": [
+          "allOwnedTransportClosed",
+          "closure",
+          "ended",
+          "exitCode",
+          "gcpProofCopy",
+          "native",
+          "pgid",
+          "pid",
+          "registeredBeforeUnmask",
+          "remoteResult",
+          "remoteScriptSHA256",
+          "schema",
+          "started"
+        ]
+      }
+    ],
+    "transportFiles": [
+      "gcp-provenance/source-full-package-freeze-r1-transport.json",
+      "gcp-provenance/source-full-package-freeze-r1-independent-read-transport.json",
+      "gcp-provenance/control-stage-r1/final-controller-stage-r1-transport.json",
+      "gcp-provenance/control-stage-r1/final-controller-stage-r1-independent-read-transport.json",
+      "gcp-provenance/control-stage-r2-pointer-types/final-controller-stage-r2-pointer-types-transport.json",
+      "gcp-provenance/control-stage-r2-pointer-types/final-controller-stage-r2-pointer-types-independent-read-transport.json",
+      "gcp-provenance/native-transport-r1-final/native-r1-transport.json",
+      "gcp-provenance/native-transport-r1-final/native-r1-independent-read-transport.json"
+    ]
+  },
+  "manifest": {
+    "fileTableKey": "files",
+    "member": "source-study-22302a3-evidence-r1/manifest.json",
+    "regularFields": [
+      "size",
+      "sha256",
+      "mode"
+    ],
+    "schema": "pinkha-evidence-files/1",
+    "symlinkField": "symlink"
+  },
+  "native": {
+    "AppBoundary": "App3 syntax only; full App runtime/typecheck/mounted study/modal/original reader/device NOT_RUN",
+    "AppGrammar": [
+      {
+        "checks": [
+          {
+            "closed": true,
+            "kind": "pid",
+            "result": "ESRCH"
+          },
+          {
+            "closed": true,
+            "kind": "processGroup",
+            "result": "ESRCH"
+          }
+        ],
+        "closureVerified": true,
+        "command": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "/Users/m1/builds/pinkha-next-255b921a/source-study/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift"
+        ],
+        "exitCode": 0,
+        "group": {
+          "bufferBytes": 20096,
+          "errno": 0,
+          "kind": 2,
+          "pids": [],
+          "returnedBytes": 0,
+          "typeinfo": 55966
+        },
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+        "pid": 55966,
+        "sha256": "728519eba6b81f65624c00d61e2f84c5e9a9167a3482a5bbefbd72b7b3616449"
+      },
+      {
+        "checks": [
+          {
+            "closed": true,
+            "kind": "pid",
+            "result": "ESRCH"
+          },
+          {
+            "closed": true,
+            "kind": "processGroup",
+            "result": "ESRCH"
+          }
+        ],
+        "closureVerified": true,
+        "command": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "/Users/m1/builds/pinkha-next-255b921a/source-study/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+        ],
+        "exitCode": 0,
+        "group": {
+          "bufferBytes": 20096,
+          "errno": 0,
+          "kind": 2,
+          "pids": [],
+          "returnedBytes": 0,
+          "typeinfo": 55967
+        },
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+        "pid": 55967,
+        "sha256": "29ea9436e57f192cbee835f367fd274f37e21a30abf1389abb3919367abd8717"
+      },
+      {
+        "checks": [
+          {
+            "closed": true,
+            "kind": "pid",
+            "result": "ESRCH"
+          },
+          {
+            "closed": true,
+            "kind": "processGroup",
+            "result": "ESRCH"
+          }
+        ],
+        "closureVerified": true,
+        "command": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "/Users/m1/builds/pinkha-next-255b921a/source-study/Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift"
+        ],
+        "exitCode": 0,
+        "group": {
+          "bufferBytes": 20096,
+          "errno": 0,
+          "kind": 2,
+          "pids": [],
+          "returnedBytes": 0,
+          "typeinfo": 55968
+        },
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+        "pid": 55968,
+        "sha256": "a99a18608efffefcb90c0c43e1e6327eac214f006821579ff5c74c51943b2149"
+      }
+    ],
+    "binaryFiles": 38,
+    "binaryManifest": "native-r1/binary-manifest.json",
+    "bundlePrefix": "native-r1/PinkhaKitTests.xctest/",
+    "controllerDispatch": "controllers/controller-r1-dispatch.json",
+    "expectedMethods": [
+      "testCompletePayloadAndLinkOnlyMembershipAreRequiredForEveryGroupRead",
+      "testExactUTF8ScopeGroupAndGenerationCannotAuthorizeRetainedPresentation",
+      "testFailureRetryCancellationAndAccessRetirementDoNotResurrectOldCards",
+      "testHeldOriginalInputReadCannotPublishAfterReplacementOrTaskCancellation",
+      "testHeldReaderReadCannotOpenAfterNextOrCloseEvenWithIdenticalReturnedInput",
+      "testLargeOriginalGroupPreservesEveryOccurrenceWithoutChangingSavedText",
+      "testNoSavedTextIsInventedAndOriginalLegacyReaderRefusalRemainsIntact",
+      "testOriginalOrderRepeatedReferencesEditionsAndLinkOnlyCoverageSurviveReopening",
+      "testPreviousNextRefreshAndRequestTokensRetireAuthorityBeforeAwaitedWork",
+      "testReaderHandoffConsumesOnceAndRequiresBothFullGroupAndSelectedInput"
+    ],
+    "finishedLease": "native-r1/managed-lease-finished.json",
+    "independentClosure": "native-r1/independent-readback-r1/receipt.json",
+    "log": "native-r1/swift-test.log",
+    "managedClosure": "native-r1/managed-lease-closure.json",
+    "prefix": "native-r1/",
+    "rawFields": [
+      "source",
+      "exitCode",
+      "nativeAcceptance",
+      "startedMethods",
+      "passedMethods",
+      "sourceCount",
+      "dependencyCount",
+      "inputsUnchanged",
+      "dependencyUnchanged",
+      "configurationUnchanged",
+      "appGrammar",
+      "ownedLaunches",
+      "managedLeaseClosure",
+      "oldSourcePointersAfter",
+      "oldSourcePointersUnchanged",
+      "priorHeadingPointersAfter",
+      "priorHeadingPointersUnchanged"
+    ],
+    "rawReceipt": "native-r1/receipt.json"
+  },
+  "nativeSource": "22302a3bc44717d13f1d65f14658fd886d0a40a8",
+  "oldPointers": {
+    "cacheReuse": "native-r1/cache-reuse.json",
+    "count": 8,
+    "groups": [
+      {
+        "afterReceiptField": "oldSourcePointersAfter",
+        "beforeField": "originalMetadata",
+        "count": 4,
+        "unchangedReceiptField": "oldSourcePointersUnchanged"
+      },
+      {
+        "afterReceiptField": "priorHeadingPointersAfter",
+        "beforeField": "acceptedHeadingMetadata",
+        "count": 4,
+        "unchangedReceiptField": "priorHeadingPointersUnchanged"
+      }
+    ],
+    "typeRule": "True lstat FileNotFoundError for expected absence; otherwise regular non-symlink file with exact bytes/hash."
+  },
+  "originalContracts": {
+    "count": 6,
+    "gitBindings": "supplemental-git-bindings.json",
+    "prefix": "original-contracts/"
+  },
+  "payloadPrefix": "source-study-22302a3-evidence-r1",
+  "priorHeading": {
+    "historicalTopicInputMap": "controllers/prior-topic-root-verification-inputs.json",
+    "historyBindings": "prior-heading/history-bindings.json",
+    "originalInputMap": "controllers/prior-heading-hierarchy-root-verification-inputs.json",
+    "packet": {
+      "bytes": 62247698,
+      "indexedFiles": 959,
+      "manifestPath": "heading-hierarchy-13f560-evidence-r1/manifest.json",
+      "manifestSHA256": "0f03a23b4e8f3dc6c3e3cccd74b102e01995909162444e2f6fda5f2cbcd4a7cd",
+      "members": 960,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/heading-hierarchy-13f560-evidence-r1.tar.gz",
+      "sha256": "a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a"
+    },
+    "packetMember": "prior-heading/heading-hierarchy-13f560-evidence-r1.tar.gz",
+    "rootProof": {
+      "bytes": 1325339,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json",
+      "sha256": "a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a"
+    },
+    "rootProofIndependentClosure": {
+      "bytes": 6559,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1-independent-closure.json",
+      "sha256": "7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c"
+    },
+    "rootProofIndependentClosureMember": "prior-heading/root-complete-verification-r1-independent-closure.json",
+    "rootProofMember": "prior-heading/root-complete-verification-r1.json"
+  },
+  "schema": "pinkha-source-study-root-verification-inputs/1",
+  "source": {
+    "allowedDocsPrefix": "docs/validation/20261207-next-collected-source-study/",
+    "count": 295,
+    "freezeSHA256": "6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c",
+    "frozenManifest": "mac-preclaim/native-source-freeze-r1.json",
+    "gitBindings": "source-git-bindings.json",
+    "prefix": "source/",
+    "scopedPaths": [
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift"
+    ]
+  }
+}
