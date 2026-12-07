@@ -1,0 +1,256 @@
+{
+  "schema": "heading-cold-r2-original-materialization-plan/1",
+  "atUTC": "2026-12-07T20:52:48.003563+00:00",
+  "state": "SOURCE_ONLY_GENUINE_R2_GRANT_AND_STAGE_GRANT_UNBOUND",
+  "parentStage": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/cold-controller-stage-r1.py",
+    "bytes": 818355,
+    "sha256": "c9ad20dc9da68eb23b525d81ab4c6500435be699173b80c67a284e43da718a8d"
+  },
+  "parentLauncher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/launch-cold-controller-stage-r1.py",
+    "bytes": 5852,
+    "sha256": "0b087aa8c2b9872fe4e7e7dcd382d76188c9210ffc4c82aadb5d2ae3c4714d9d"
+  },
+  "currentUnboundRunner": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/run-heading-destination10-mac1-cold-r2.template.py",
+    "bytes": 130789,
+    "sha256": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98"
+  },
+  "currentUnboundSpec": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/native-spec-cold-r2.template.json",
+    "bytes": 86488,
+    "sha256": "fe05a2068b7496a384569709c58aa9e28c529f9ac256032264778e64f4fb8385"
+  },
+  "actualStage": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1/cold-controller-stage-r1.json",
+    "bytes": 1412918,
+    "sha256": "d48ed749ff4a5d8f98df0be1c8d80b779939fedff878e4735dff04ff6fa88206"
+  },
+  "actualCompleteRefusalReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/complete-phase-and-closure-readback-r2.json",
+    "bytes": 64743,
+    "sha256": "a6f803a71964c7d182a4ff95a0853f0712434fee694bd5a59838cf22601c784b"
+  },
+  "knownRetainedInventory": {
+    "nodes": 111,
+    "regularBytes": 25315806,
+    "largestMemberBytes": 2182927,
+    "originalNodeParts": {
+      "beforeColdStage": 10,
+      "originalColdControlFiles": 21,
+      "originalColdControlDirectory": 1,
+      "closedColdR1Phase": 79
+    },
+    "unchangedRuntimeLimits": {
+      "nodes": 4096,
+      "regularBytes": 33554432,
+      "singleMemberBytes": 8388608
+    },
+    "freshness": "Computed solely from accepted retained actual receipts; not a fresh Mac inventory. The existing fresh bounded walk must still succeed before and after any separately authorized source stage."
+  },
+  "payloadMappings": [
+    {
+      "originalName": "cold-r1-control-inputs/input-00-run-heading-destination10-mac1-r1.py",
+      "newName": "cold-r2-control-inputs/input-00-run-heading-destination10-mac1-r1.py",
+      "originalBytes": 102465,
+      "originalSHA256": "18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-01-native-spec-r1.json",
+      "newName": "cold-r2-control-inputs/input-01-native-spec-r1.json",
+      "originalBytes": 69748,
+      "originalSHA256": "5bf7963771392dff321b958805c02475d33beb483ed567e386838040bbd9cacb",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-02-native-r1-transport.json",
+      "newName": "cold-r2-control-inputs/input-02-native-r1-transport.json",
+      "originalBytes": 2191,
+      "originalSHA256": "3df34dedee96c2d64cce39a50b69ab0bd483f377c37bf1cb477408df115577da",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-03-native-r1-stdout.bin",
+      "newName": "cold-r2-control-inputs/input-03-native-r1-stdout.bin",
+      "originalBytes": 545,
+      "originalSHA256": "921d3b4c282e582801e793d04a9f16f86675e6d25aeb2401a2ffc4b2936c72bb",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-04-native-r1-stderr.bin",
+      "newName": "cold-r2-control-inputs/input-04-native-r1-stderr.bin",
+      "originalBytes": 317,
+      "originalSHA256": "8dfa76f221033f1fc7f76554e0e99dddc665256f54284c06dd56fa3de290dec3",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-05-actual-early-refusal-r1.json",
+      "newName": "cold-r2-control-inputs/input-05-actual-early-refusal-r1.json",
+      "originalBytes": 6658,
+      "originalSHA256": "aaf3241a4dae2f3a6aa937db4f67acd38bff23f683de846a63ced5da7980b0eb",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-06-native-r1-independent-closure.json",
+      "newName": "cold-r2-control-inputs/input-06-native-r1-independent-closure.json",
+      "originalBytes": 13197,
+      "originalSHA256": "ddbf7e227dd3e8f1fbd3f3647f367fdd1050fa299ebce42c1f8fc6503ba62cb2",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-07-native-r1-independent-read-transport.json",
+      "newName": "cold-r2-control-inputs/input-07-native-r1-independent-read-transport.json",
+      "originalBytes": 902,
+      "originalSHA256": "01a15d2dbc3fc099068f9098fc92d304c8595c8febb134ad6e9907b4204f5590",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-08-heading-destination-native-r1-refusal.tar.gz",
+      "newName": "cold-r2-control-inputs/input-08-heading-destination-native-r1-refusal.tar.gz",
+      "originalBytes": 317630,
+      "originalSHA256": "30ab87a65c86a9c6272b66b51a81c0ee8e70df6be374d0f62b6e7ce04a3f3f29",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-09-manifest.json",
+      "newName": "cold-r2-control-inputs/input-09-manifest.json",
+      "originalBytes": 56859,
+      "originalSHA256": "861c435a0b0d5c33875b7e8835ea7858d50d3d733ce56a6cad060b944623ba76",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-10-complete-readback-r1.json",
+      "newName": "cold-r2-control-inputs/input-10-complete-readback-r1.json",
+      "originalBytes": 23220,
+      "originalSHA256": "cf1b60296d35a5e38a7b4896693298bf9f00765470500214e404294651e47569",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-11-root-actual-refusal-and-custody-review-r1.json",
+      "newName": "cold-r2-control-inputs/input-11-root-actual-refusal-and-custody-review-r1.json",
+      "originalBytes": 4770,
+      "originalSHA256": "e7da5c53a853797fb558539f412a4249ac8483764ead5266a6edad9eee03bb8f",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-12-root-ended-native-resource-disposition-r1.json",
+      "newName": "cold-r2-control-inputs/input-12-root-ended-native-resource-disposition-r1.json",
+      "originalBytes": 1453,
+      "originalSHA256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-13-root-actual-source-and-closure-review-r1.json",
+      "newName": "cold-r2-control-inputs/input-13-root-actual-source-and-closure-review-r1.json",
+      "originalBytes": 3504,
+      "originalSHA256": "68eb3620734b43e8dadc561edf622de8a6ac469c364d3c72647ec0af1eebab3c",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-14-root-ended-source-stage-disposition-r1.json",
+      "newName": "cold-r2-control-inputs/input-14-root-ended-source-stage-disposition-r1.json",
+      "originalBytes": 1270,
+      "originalSHA256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-15-root-actual-source-stage-review-r1.json",
+      "newName": "cold-r2-control-inputs/input-15-root-actual-source-stage-review-r1.json",
+      "originalBytes": 6508,
+      "originalSHA256": "58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/input-16-current-pdf-core12-native-grant.json",
+      "newName": "cold-r2-control-inputs/input-16-current-pdf-core12-native-grant.json",
+      "originalBytes": 10812,
+      "originalSHA256": "10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/original-fc4-git-inputs.json",
+      "newName": "cold-r2-control-inputs/original-fc4-git-inputs.json",
+      "originalBytes": 74523,
+      "originalSHA256": "45f25ddb5f09171a5bc17751ad4d6761655a24dab76bdec3e58790c92861403a",
+      "mode": 420,
+      "role": "RETAIN_FULL_ORIGINAL_BYTES"
+    },
+    {
+      "originalName": "cold-r1-control-inputs/root-one-cold-native-allocation-r1.json",
+      "newName": "cold-r2-control-inputs/root-one-cold-native-allocation-r2.json",
+      "originalBytes": 10944,
+      "originalSHA256": "cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b",
+      "mode": 420,
+      "role": "REQUIRE_GENUINE_DISTINCT_R2_GRANT_NO_SUBSTITUTE"
+    },
+    {
+      "originalName": "native-spec-cold-r1.json",
+      "newName": "native-spec-cold-r2.json",
+      "originalBytes": 86446,
+      "originalSHA256": "a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c",
+      "mode": 420,
+      "role": "BIND_EXACT_R2_SPEC_ONLY_AFTER_GENUINE_R2_GRANT"
+    },
+    {
+      "originalName": "run-heading-destination10-mac1-cold-r1.py",
+      "newName": "run-heading-destination10-mac1-cold-r2.py",
+      "originalBytes": 130818,
+      "originalSHA256": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7",
+      "mode": 420,
+      "role": "BIND_EXACT_R2_RUNNER_ONLY_AFTER_GENUINE_R2_GRANT"
+    }
+  ],
+  "plannedRuntimeLiteralDeltas": [
+    "Replace stage and native grant literals only with their distinct genuine Root grants when issued; no R1 grant reuse.",
+    "Use new cold-r2-control-inputs and two new R2 sibling control files; all old top-level names remain included in the unchanged preserved-node walk.",
+    "Change only the new-runtime absence guard from cold-r1 to cold-r2; the actual old cold-r1 phase is preserved by that walk.",
+    "Use a new cold-controller-stage-r2 receipt plus a new absent GCP stage directory and dependent transport hashes."
+  ],
+  "unchangedMechanics": [
+    "All eight source-stage and four launcher functions and complete CFG.",
+    "Original source301/13 contracts and all recorded source/pin/pointer guards.",
+    "Strict SSH, file-backed input, real process handles, masking, wait/retirement,150/180/210 seconds.",
+    "All original resource thresholds, unknown-owner refusals and conservative peer forecasts.",
+    "21 control files,18 byte-exact retained inputs and no cache/compiler/Root-ref writes."
+  ],
+  "notYetCreated": [
+    "Executable R2 source-stage controller",
+    "Executable R2 source-stage launcher",
+    "Genuine R2 native allocation or source-stage grant",
+    "Mac control directory or runtime phase"
+  ],
+  "resources": {
+    "currentMacSourceMiB": [
+      64,
+      256
+    ],
+    "currentMacNativeMiB": [
+      0,
+      0
+    ],
+    "separateTemporaryGCPSourceMiB": [
+      256,
+      512
+    ]
+  },
+  "authority": "This source-only plan does not authorize any Mac invocation or resource allocation."
+}
