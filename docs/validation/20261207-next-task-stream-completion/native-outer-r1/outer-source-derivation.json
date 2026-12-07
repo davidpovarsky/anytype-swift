@@ -1,0 +1,132 @@
+{
+  "files": [
+    {
+      "bytes": 21929,
+      "changedOrReplacedFunctions": [
+        "ssh_argv",
+        "start",
+        "read_snapshot"
+      ],
+      "diff": "gcp_launcher.py.diff",
+      "diffBytes": 30711,
+      "diffSHA256": "2b9f48db937487ec8c245a90ba9e24e9502fa061ab41f61abc0d3b7b5ed6fc08",
+      "forwardExact": true,
+      "name": "gcp_launcher.py",
+      "newFunctions": [],
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-source-transport-r1/launch_source_stage.py",
+      "originalSHA256": "b559c0ca7108d75ac89b97abe09c8684d485680bc51615562acebf8edb6e3423",
+      "sha256": "e562db60bca364e775e85cc185d534adcc5f7ab41c9a664399af52ae07602e9d",
+      "unchangedFunctions": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "run_small",
+        "remote",
+        "request_cancel"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 18642,
+      "changedOrReplacedFunctions": [
+        "observe_cancel",
+        "forward_cancel",
+        "reconcile"
+      ],
+      "diff": "remote_supervisor.py.diff",
+      "diffBytes": 16346,
+      "diffSHA256": "1bdad23fedadf6c1d5d92388e87dff227cf75ef0f44a3ff324be616192fc1235",
+      "forwardExact": true,
+      "name": "remote_supervisor.py",
+      "newFunctions": [],
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-source-transport-r1/source_supervisor.py",
+      "originalSHA256": "a7f05b2f088a84854c4581a162dc27b7b9c84d5fcf946b3ce7f41284c591a57c",
+      "sha256": "903fecb03554e97c97a43bba12f5513935ec3dc2bbbd0a8c302c917d1f0e1544",
+      "unchangedFunctions": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 12453,
+      "changedOrReplacedFunctions": [],
+      "diff": "control_bootstrap.py.diff",
+      "diffBytes": 18509,
+      "diffSHA256": "1e8099fed400b2b03e3bb36fd642f64fb710aa25e18c30007caf36d89b6b5d9e",
+      "forwardExact": true,
+      "name": "control_bootstrap.py",
+      "newFunctions": [
+        "disk_admission"
+      ],
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-source-transport-r1/control_bootstrap.py",
+      "originalSHA256": "4831621f4b3e643b3cf34c111d11163b87362c54e766463f296ff8818041fac2",
+      "sha256": "a473ac6478e2afc022bedf0139b9802ff133ffee5e2c0c43849cd176e874449b",
+      "unchangedFunctions": [
+        "interrupted",
+        "record",
+        "directory",
+        "regular"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 2624,
+      "changedOrReplacedFunctions": [],
+      "diff": "cancel_native.py.diff",
+      "diffBytes": 4640,
+      "diffSHA256": "64c8bd0a17307849a8a53605f13592a1cc30d2ab301a07be5ee2e39fc9166c12",
+      "forwardExact": true,
+      "name": "cancel_native.py",
+      "newFunctions": [],
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-source-transport-r1/cancel_source.py",
+      "originalSHA256": "e550ab75654c7c73db368ec7eb0e59f1626c87d51fecdf71a8ffe343842fb6a4",
+      "sha256": "641372588935a5d35fd8ef56ea7666c7acf6acc9a520b7a265764aca5aa90fd5",
+      "unchangedFunctions": [],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 9348,
+      "changedOrReplacedFunctions": [
+        "take",
+        "identity",
+        "absent",
+        "probe"
+      ],
+      "diff": "read_native_closure.py.diff",
+      "diffBytes": 20352,
+      "diffSHA256": "f0755cfdb9265436c1a06daf5d1a615ded464aca1d87843d00cf5090349cceaf",
+      "forwardExact": true,
+      "name": "read_native_closure.py",
+      "newFunctions": [
+        "control_hash"
+      ],
+      "originalPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-source-transport-r1/read_source_closure.py",
+      "originalSHA256": "005f2d052b30a13f567f394f8631de77f2dd99b8b054a370e12b6275802b04c8",
+      "sha256": "12b1b76ba843d10e6bf221bf06b33a68df96d495c1ce625bbc28d648229bd6d1",
+      "unchangedFunctions": [],
+      "wholeInverseExact": true
+    }
+  ],
+  "noMacOrNativeInvocations": true,
+  "reviewBoundary": "All altered schema bindings and bootstrap admission/main paths require complete Root review; lifecycle reuse is only source evidence.",
+  "route": "Existing authorized sudo ubuntu SSH scaleway-mac, strict known-host checking. No config or credential changes.",
+  "schema": "pinkha.task-stream-native-outer-source-derivation/1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}

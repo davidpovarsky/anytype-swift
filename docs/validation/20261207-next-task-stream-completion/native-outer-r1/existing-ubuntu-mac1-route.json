@@ -1,0 +1,73 @@
+{
+  "argv": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-G",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "scaleway-mac-1"
+  ],
+  "at": "2026-12-07T03:50:13.785282+00:00",
+  "configurationFiles": [
+    {
+      "bytes": 1096,
+      "mode": "0o600",
+      "path": "/home/ubuntu/.ssh/config",
+      "sha256": "1a9bdcb589b99e703427fd788d9d878edeb0e6c6cd67177e756c092bd568222e",
+      "uid": 1000
+    },
+    {
+      "bytes": 1075,
+      "mode": "0o600",
+      "path": "/home/ubuntu/.ssh/known_hosts",
+      "sha256": "3b6c752d505efee5a241a3c1be36ef6979594d5f7e279fe3f0ae7a50ae0cec0b",
+      "uid": 1000
+    }
+  ],
+  "exit": 0,
+  "priorReadDiagnostic": "Prior source-only assertion expected one boolean string spelling and failed; no config/native/remote changes. Both canonical ssh -G true/yes spellings accepted for explicitly forced strict flags.",
+  "privateKeyBytesRead": false,
+  "rawConfigExpansionSHA256": "cff97ce376382a12dbc6bc8730fe98c1ac021680426b700c83ba53b1aeb7e99d",
+  "remoteConnectionMade": false,
+  "sshConfigurationChanged": false,
+  "status": "EXISTING_UBUNTU_MAC1_ROUTE_READ_ONLY",
+  "stderrSHA256": "d0e14941dee288cc8de19e48436cdf3c2e7939d4b98136c44d954b5f8be73d8a",
+  "values": {
+    "batchmode": [
+      "yes"
+    ],
+    "globalknownhostsfile": [
+      "/etc/ssh/ssh_known_hosts /etc/ssh/ssh_known_hosts2"
+    ],
+    "hostname": [
+      "scaleway-mac-1"
+    ],
+    "identityfile": [
+      "~/.ssh/id_rsa",
+      "~/.ssh/id_ecdsa",
+      "~/.ssh/id_ecdsa_sk",
+      "~/.ssh/id_ed25519",
+      "~/.ssh/id_ed25519_sk",
+      "~/.ssh/id_xmss",
+      "~/.ssh/id_dsa"
+    ],
+    "port": [
+      "22"
+    ],
+    "stricthostkeychecking": [
+      "true"
+    ],
+    "user": [
+      "ubuntu"
+    ],
+    "userknownhostsfile": [
+      "/home/ubuntu/.ssh/known_hosts /home/ubuntu/.ssh/known_hosts2"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+--- unexecuted-bf2c
++++ current-route-owned-by-ubuntu
+@@ -264,7 +264,11 @@
+ assert route["values"]["user"]==["m1"] and route["values"]["hostname"]==["100.76.237.57"]
+ assert spec["routeBindingSHA256"]=="5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+ for item in route["configurationFiles"]:
+-    assert digest(plain(item["path"],MIB))==item["sha256"], "Existing authorized SSH configuration changed"
++    path=Path(item["path"]); st=path.lstat()
++    assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and path.resolve()==path
++    assert st.st_uid==item["uid"] and st.st_size==item["bytes"] and st.st_size<=MIB
++    configuration_raw=path.read_bytes()
++    assert path.lstat()==st and digest(configuration_raw)==item["sha256"], "Existing authorized SSH configuration changed"
+ bootstrap_code=plain(TRANSPORT_ROOT/"control_bootstrap.py",64*1024).decode()
+ CANCEL_CODE=plain(TRANSPORT_ROOT/"cancel_native.py",64*1024).decode()
+ SNAPSHOT_CODE=plain(TRANSPORT_ROOT/"read_native_closure.py",64*1024).decode()
