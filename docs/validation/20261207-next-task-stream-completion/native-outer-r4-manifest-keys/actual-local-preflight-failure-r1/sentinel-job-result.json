@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796624847.1326802,
+    "duration_s": 0.26,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-07T06:27:27.419070+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_82ae4fe45454",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/gcp_launcher.py\", line 284, in <module>\n    native_spec_raw=plain(TRANSPORT_ROOT/\"native-spec.json\",MIB)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/gcp_launcher.py\", line 47, in plain\n    path=Path(path);before=path.lstat()\n                           ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 849, in lstat\n    return self.stat(follow_symlinks=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/native-spec.json'",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-07T06:27:27.157983+00:00",
+    "status": "failed",
+    "timeout_s": 1400,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}

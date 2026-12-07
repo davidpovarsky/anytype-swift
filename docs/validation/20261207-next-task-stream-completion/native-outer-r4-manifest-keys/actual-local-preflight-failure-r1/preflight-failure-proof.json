@@ -1,0 +1,57 @@
+{
+  "actualException": "FileNotFoundError at line284 reading TRANSPORT_ROOT/native-spec.json",
+  "actualExit": 1,
+  "allocationReleaseClaimed": false,
+  "approvedSpecExists": {
+    "bytes": 12113,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/native-spec.json",
+    "sha256": "2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9"
+  },
+  "attempt": "baseline-r3-20261207-0620",
+  "automaticRetry": false,
+  "failedInvocationRetained": true,
+  "failureLine": 284,
+  "firstSSHLaunchLine": 333,
+  "job": {
+    "bytes": 1744,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/actual-local-preflight-failure-r1/sentinel-job-result.json",
+    "sha256": "5043a9d263eaf22e09cb7f5cfcb53677b7ebb66a8752dbfdf5db2348bae42fa9"
+  },
+  "launcher": {
+    "bytes": 22806,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/gcp_launcher.py",
+    "sha256": "38d679be95b4bb6053a43dd5412e995e505a1f17d36f94d5b1693ab2a031928e"
+  },
+  "macConnectionFromThisAttempt": false,
+  "nativeResult": "NOT_RUN",
+  "noMacProcessOrNativeClaim": true,
+  "observedTrueAbsentPaths": [
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/native-spec.json",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r3-20261207-0620"
+  ],
+  "observedUTC": "2026-12-07T06:30:16.367026+00:00",
+  "remoteAbsenceIndependentlyRead": false,
+  "resolveInvocations": 0,
+  "schema": "pinkha.task-stream-local-launch-preflight-failure/1",
+  "sourceOrderingProvesNoOwnedSubprocessWasReached": true,
+  "sourceStageMissingFileOnly": true,
+  "testInvocations": 0,
+  "topLevelProcessLaunchOrRemoteReaderCalls": [
+    {
+      "line": 333,
+      "name": "start"
+    },
+    {
+      "line": 337,
+      "name": "request_cancel"
+    },
+    {
+      "line": 345,
+      "name": "request_cancel"
+    },
+    {
+      "line": 362,
+      "name": "read_snapshot"
+    }
+  ]
+}
