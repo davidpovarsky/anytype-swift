@@ -1,0 +1,104 @@
+--- actual-d8f8-archive-block.py
++++ core12-archive-block.py
+@@ -1,32 +1,32 @@
+  # The completed native snapshot remains immutable. This custody observer
+  # does not access Root Git; it binds the actual accepted native snapshot.
+- priorNative=retain('prior-native-independent-closure.json',BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json','44796e4b21e35be9a97a2ce65e076026016b6296e31b9a40bce7c9d8c87bd1a4')
+- assert priorNative['status']=='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' and priorNative['allOwnObserverGroupsClosed']
+- proof['historicalNativeRootSnapshotPreserved']=record(BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json')
++ priorNative=retain('prior-native-independent-closure.json',BASE/'coordination/document-filename-core12-r1-independent-closure.json','b26b786daf3b59ef32370e0dc1c3572689a5a46bf2f19e0c6be56d772d0af614')
++ assert priorNative['status']=='ACTUAL_CORE12_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' and priorNative['allOwnObserverGroupsClosed']
++ proof['historicalNativeRootSnapshotPreserved']=record(BASE/'coordination/document-filename-core12-r1-independent-closure.json')
+  proof['rootRepositoryAccessed']=False
+- assert derived is False and proof['methods']['counts']=={'started':2,'passed':0,'failed':2}
+- assert proof['methods']['rawCaseSummaries']==[['2','20','0']]*3
+- assert len(proof['methods']['failureLines'])==40
+- assert proof['methods']['log']['bytes']==27763 and proof['methods']['log']['sha256']=='d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5'
+- assert len(artifacts)==82 and sum(v['bytes'] for v in artifacts.values())==3141784
+- assert [sum(n.endswith(ext) for n in artifacts) for ext in ['.rgba.deflate','.json','.pdf']]==[0,62,20]
+- cases=punctuation_case_records();proof['caseRecords']=cases
++ assert derived is True and proof['methods']['counts']=={'started':12,'passed':12,'failed':0}
++ assert proof['methods']['rawCaseSummaries']==[['12','0','0']]*3 and proof['methods']['failureLines']==[]
++ assert proof['methods']['log']['bytes']==10833 and proof['methods']['log']['sha256']=='2a148d01fb1c7a6f662e323ff24bc89f6e7ac69c35a20189d9b9c264fd7d72cc'
++ assert artifacts=={} and proof['artifactCount']==proof['artifactLogicalBytes']==0
++ cases=punctuation_case_records(P(spec['previous']['receipt']).parent);proof['retainedPunctuationCases']=cases
+  seal=retain('full-seal-result.json',P(SEAL_EXPECTED['receipt']),SEAL_EXPECTED['sha256'])
+  assert len(documents['full-seal-result.json'])==SEAL_EXPECTED['bytes']
+- assert seal['status']=='BASELINE_FULL_PACKET_SEALED' and seal['nativeInvocations']==0 and seal['nativeExecuted'] is False
++ assert seal['status']=='CORE12_FULL_PACKET_SEALED' and seal['nativeInvocations']==0 and seal['nativeExecuted'] is False
+  assert seal['allOwnChildGroupsClosed'] and seal['ownActiveCount']==0 and seal['locksReleased']
+- assert seal['sourceInputs']==297 and seal['dependencyInputs']==417 and seal['executedBundleMembers']==38
++ assert seal['sourceInputs']==300 and seal['dependencyInputs']==417 and seal['executedBundleMembers']==38
+  assert seal['originalReferenceInputs']==71 and seal['originalReferenceBytes']==239563156
+- assert seal['actualMethods']==seal['failedMethods']==2 and seal['passedMethods']==0 and seal['assertionFailures']==20 and seal['unexpectedFailures']==0
++ assert seal['actualMethods']==seal['passedMethods']==12 and seal['failedMethods']==seal['assertionFailures']==seal['unexpectedFailures']==0
+  assert seal['retainedOriginalNumberedCases']==4 and seal['retainedOriginalNumberedBitmapInputs']==32 and seal['retainedOriginalStyledBitmapInputs']==23
+- assert seal['artifactFiles']==82 and seal['artifactBytes']==3141784 and seal['caseRecords']==cases
+- assert seal['shortDocumentsReturned']==seal['longDocumentsRefused']==20
+- assert seal['fullMemberReadback'] and seal['productAcceptance']=='NOT_ASSERTED' and seal['componentNativeAcceptance'] is False and seal['baselineObservationOnly'] is True
+- assert seal['sealSourceSHA256']=='69783d4f4838344a11a108cf819b3b44ebb168a120c5bee1794adb217d1efe06'
++ assert seal['artifactFiles']==seal['artifactBytes']==0
++ assert seal['retainedPunctuation']==proof['retainedPunctuation'] and seal['retainedPunctuationCases']==cases
++ assert seal['productSourceBindings']==productSources
++ assert seal['fullMemberReadback'] and seal['productAcceptance']=='NOT_ASSERTED' and seal['componentNativeAcceptance'] is True and seal['baselineObservationOnly'] is False
++ assert seal['validationScope']=='CORE_FILENAME_HELPER12_ONLY' and seal['app2Status']=='NOT_RUN' and seal['adapterAndPayloadAcceptance']=='NOT_ASSERTED'
++ assert seal['sealSourceSHA256']=='a407374fa89f26e492f17a6b49122cab9fd7fa79189aaf03bc3d1cb8357cbe3c'
+  assert seal['diskBudgetBytes']==768*MIB and seal['memoryBudgetBytes']==256*MIB and seal['nativeManualHoldReleased'] is False
+  assert seal['admission']['ownSourceForecast']=={'diskBytes':160*MIB,'memoryBytes':256*MIB,'separateFromCustody':True}
+  assert seal['admission']['ownCustodyForecast']=={'diskBytes':768*MIB,'memoryBytes':256*MIB,'insideExistingHeldAllocation':True}
+- assert seal['admission']['stillHeldNativeAllocation']=={'diskBytes':1024*MIB,'memoryBytes':1536*MIB,'grantSHA256':'0d1244798f883df4ffde0dc83073e9fdd7c3bec74eba8315fe265bb2d281acb0','released':False,'admissionUsesMaximumNotSum':True}
++ assert seal['admission']['stillHeldNativeAllocation']=={'diskBytes':1024*MIB,'memoryBytes':1536*MIB,'grantSHA256':'10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9','released':False,'admissionUsesMaximumNotSum':True}
+  proof['nativeManualHoldReleased']=False;proof['resourceAccounting']=seal['admission']['stillHeldNativeAllocation']
+  assert seal['controllerPID']==SEAL_EXPECTED['sourceControllerPID'] and seal['controllerPGID']==SEAL_EXPECTED['sourceControllerPGID']
+  assert len(seal['ownRetired'])==SEAL_EXPECTED['retired']
+@@ -38,29 +38,35 @@
+  assert all(closed(x) for x in proof['sealerProcessObservations']+proof['priorNativeAndObserverObservations'])
+  lease=retain('custody-lease.json',P(seal['custodyLease']['path']),seal['custodyLease']['sha256'])
+  assert lease['state']=='finished' and lease['closure_state']=='verified' and lease['closure_pending'] is False
+- assert lease['outcome']=='BASELINE_FULL_PACKET_SEALED' and lease['nativeInvocations']==0
++ assert lease['outcome']=='CORE12_FULL_PACKET_SEALED' and lease['nativeInvocations']==0
+  assert lease['pid']==seal['controllerPID'] and lease['pgid']==seal['controllerPGID']
+  assert lease['agent_id']=='agent-ebb7b5e133444fe2b05edab1e3730b6d' and lease['conversation_id']=='conv-255b921ab603498188a57fe1ea49dfdb'
+  assert lease['insideExistingHeldNativeAllocation'] is True and lease['parentNativeManualHoldReleased'] is False
+  assert lease['parentNativeDiskBytes']==1024*MIB and lease['parentNativeMemoryBytes']==1536*MIB
+  proof['custodyLease']=record(seal['custodyLease']['path']);proof['custodyLeaseValue']=lease
+- meta=BASE/'hebrew-punctuation-baseline-r1-custody'
++ meta=BASE/'document-filename-core12-r1-custody'
+  assert retain('source-git-bindings.json',meta/'source-git-bindings.json')==source
+  assert retain('dependency-git-bindings.json',meta/'dependency-git-bindings.json')==dependency
+  assert retain('original-reference-git-bindings.json',meta/'original-reference-git-bindings.json')==references
+  reconciliation=retain('native-reconciliation.json',meta/'native-reconciliation.json')
+- assert reconciliation['source']==OLD and reconciliation['componentNativeAcceptance'] is False and reconciliation['productAcceptance']=='NOT_ASSERTED' and reconciliation['baselineObservationOnly'] is True
+- assert reconciliation['executedMethods']==reconciliation['failedMethods']==2 and reconciliation['passedMethods']==0 and reconciliation['assertionFailures']==20 and reconciliation['unexpectedFailures']==0
++ assert reconciliation['source']==OLD and reconciliation['componentNativeAcceptance'] is True and reconciliation['productAcceptance']=='NOT_ASSERTED' and reconciliation['baselineObservationOnly'] is False
++ assert reconciliation['validationScope']=='CORE_FILENAME_HELPER12_ONLY' and reconciliation['app2Status']=='NOT_RUN' and reconciliation['adapterAndPayloadAcceptance']=='NOT_ASSERTED'
++ assert reconciliation['executedMethods']==reconciliation['passedMethods']==12 and reconciliation['failedMethods']==reconciliation['assertionFailures']==reconciliation['unexpectedFailures']==0
+  assert reconciliation['artifactFiles']==artifacts and reconciliation['retainedOriginalNumberedBitmapInputs']==32 and reconciliation['retainedOriginalStyledBitmapInputs']==23
+- assert reconciliation['cases']==cases and reconciliation['nativeManualHoldReleased'] is False
++ assert reconciliation['retainedPunctuation']==proof['retainedPunctuation'] and reconciliation['retainedPunctuationCases']==cases and reconciliation['nativeManualHoldReleased'] is False
++ assert reconciliation['productSourceBindings']==productSources
+  assert reconciliation['copy804']==reconciliation['color69']=='OPEN' and reconciliation['dynamicFirstNoteAndFullPDFAndApp']=='NOT_ASSERTED'
+- assert [x['key'] for x in reconciliation['historicalPhases']]==['previous','retainedOriginalReference','retainedOriginalNumberedBaseline']
++ assert [x['key'] for x in reconciliation['historicalPhases']]==['previous','retainedNumberedCandidate','retainedOriginalReference','retainedOriginalNumberedBaseline']
+  for history in reconciliation['historicalPhases']:
+   key=history['key'];prior=history['bindings'];assert prior==spec[key] and history['bundleComparisonScope']=='SEALED_ONLY'
+   assert fs(P(prior['closedPacket']))==prior['closedPacketSHA256']
+   oldNative=retain(key+'-native-result.json',P(prior['receipt']),prior['receiptSHA256'])
+   assert oldNative['source']==prior['source']
+   if key=='previous':
++   assert oldNative['source']=='546644d4984b371a4fe528d1060e59468e67bf81' and oldNative['nativeAcceptance'] is False
++   assert oldNative['passedMethods']==[] and len(oldNative['failedMethods'])==2 and oldNative['nativeCaseSummaries']==[['2','20','0']]*3
++   assert regular_map(P(prior['artifacts']))==oldNative['artifactFiles']==proof['retainedPunctuation']['artifactFiles'] and len(oldNative['artifactFiles'])==82
++  elif key=='retainedNumberedCandidate':
+    assert oldNative['source']=='dd3724011258f5a8a748fee179ef511d71ecee02' and oldNative['nativeAcceptance'] is True and oldNative['originalReferenceCaptureOnly'] is False
+    assert len(oldNative['passedMethods'])==10 and oldNative['failedMethods']==[] and len(oldNative['artifactFiles'])==136
+    assert oldNative['nativeCaseSummaries']==[['1','0','0'],['1','0','0'],['2','0','0'],['3','0','0'],['1','0','0'],['2','0','0'],['10','0','0'],['10','0','0']]
+@@ -77,7 +83,7 @@
+   assert proof[key]['bytes']==seal[key]['bytes'] and proof[key]['sha256']==seal[key]['sha256']
+  manifest=retain('archive-manifest.json',P(seal['manifest']['path']),seal['manifest']['sha256'])
+  assert manifest['schema']=='pinkha-complete-tar-member-manifest/1' and manifest['nativeSource']==OLD
+- assert manifest['rawResultSHA256']==EXPECTED['nativeResult']['sha256'] and manifest['nativeOutcome']=='ORIGINAL_BASELINE_2_FAIL_20_ASSERTIONS_0_UNEXPECTED'
++ assert manifest['rawResultSHA256']==EXPECTED['nativeResult']['sha256'] and manifest['nativeOutcome']=='ORIGINAL_CORE12_12_PASS_0_ASSERTIONS_0_UNEXPECTED'
+  assert manifest['noNativeReplay'] is True and manifest['productAcceptance']=='NOT_ASSERTED'
+  members=manifest['members'];assert len(members)==manifest['nodeCount']==seal['manifest']['nodeCount']
+  assert sum(v['type']=='file' for v in members.values())==manifest['regularFiles']==seal['manifest']['regularFiles']
