@@ -1,0 +1,65 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T22:59:54.633815+00:00",
+  "exitCode": 1,
+  "fileBackedStdin": true,
+  "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+  "nativeDeadlineSeconds": 1200,
+  "outerWaitSeconds": 1500,
+  "pgid": 2343114,
+  "pid": 2343114,
+  "registeredBeforeUnmask": true,
+  "remoteJSONLines": [
+    {
+      "at": "2026-12-07T22:59:40.993735+00:00",
+      "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+      "pgid": 60101,
+      "pid": 60101,
+      "rootReviewSHA256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+      "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py",
+      "runnerSHA256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+      "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+      "specSHA256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc"
+    }
+  ],
+  "remotePhaseClosure": "PENDING_INDEPENDENT_READBACK",
+  "remoteSourceSHA256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d",
+  "schema": "pinkha-heading-destination-cold-native-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-07T22:59:39.490483+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 773,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin",
+    "sha256": "0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f"
+  },
+  "stdout": {
+    "bytes": 550,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin",
+    "sha256": "da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db"
+  },
+  "transportClosure": {
+    "exitCode": 1,
+    "groupState": "ESRCH",
+    "pgid": 2343114,
+    "pid": 2343114,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

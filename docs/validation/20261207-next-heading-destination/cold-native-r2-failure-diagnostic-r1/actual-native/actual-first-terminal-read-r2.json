@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-07T23:03:11.834534+00:00",
+  "freshGCPObservations": [
+    {
+      "groupState": "ESRCH",
+      "label": "GCPcontroller",
+      "noSignalAuthority": true,
+      "pgid": 2343106,
+      "pid": 2343113,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupState": "ESRCH",
+      "label": "SSH",
+      "noSignalAuthority": true,
+      "pgid": 2343114,
+      "pid": 2343114,
+      "pidState": "ESRCH"
+    }
+  ],
+  "rows": [
+    {
+      "bytes": 2229,
+      "content": "{\n  \"command\": [\n    \"sudo\",\n    \"-n\",\n    \"-u\",\n    \"ubuntu\",\n    \"-H\",\n    \"ssh\",\n    \"-o\",\n    \"BatchMode=yes\",\n    \"-o\",\n    \"StrictHostKeyChecking=yes\",\n    \"-o\",\n    \"ConnectTimeout=5\",\n    \"scaleway-mac\",\n    \"python3 -\"\n  ],\n  \"ended\": \"2026-12-07T22:59:54.633815+00:00\",\n  \"exitCode\": 1,\n  \"fileBackedStdin\": true,\n  \"nativeAdmission\": \"PENDING_RUNNER_FRESH_GUARDS\",\n  \"nativeDeadlineSeconds\": 1200,\n  \"outerWaitSeconds\": 1500,\n  \"pgid\": 2343114,\n  \"pid\": 2343114,\n  \"registeredBeforeUnmask\": true,\n  \"remoteJSONLines\": [\n    {\n      \"at\": \"2026-12-07T22:59:40.993735+00:00\",\n      \"nativeAdmission\": \"PENDING_RUNNER_FRESH_GUARDS\",\n      \"pgid\": 60101,\n      \"pid\": 60101,\n      \"rootReviewSHA256\": \"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\",\n      \"runner\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\",\n      \"runnerSHA256\": \"0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161\",\n      \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\",\n      \"specSHA256\": \"6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc\"\n    }\n  ],\n  \"remotePhaseClosure\": \"PENDING_INDEPENDENT_READBACK\",\n  \"remoteSourceSHA256\": \"85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d\",\n  \"schema\": \"pinkha-heading-destination-cold-native-transport/1\",\n  \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\",\n  \"started\": \"2026-12-07T22:59:39.490483+00:00\",\n  \"state\": \"closed\",\n  \"stderr\": {\n    \"bytes\": 773,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin\",\n    \"sha256\": \"0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f\"\n  },\n  \"stdout\": {\n    \"bytes\": 550,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin\",\n    \"sha256\": \"da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db\"\n  },\n  \"transportClosure\": {\n    \"exitCode\": 1,\n    \"groupState\": \"ESRCH\",\n    \"pgid\": 2343114,\n    \"pid\": 2343114,\n    \"pidState\": \"ESRCH\",\n    \"reaped\": true,\n    \"verified\": true\n  }\n}\n",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-transport.json",
+      "sha256": "78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637"
+    },
+    {
+      "bytes": 550,
+      "content": "{\"at\": \"2026-12-07T22:59:40.993735+00:00\", \"pid\": 60101, \"pgid\": 60101, \"runner\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", \"runnerSHA256\": \"0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161\", \"specSHA256\": \"6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc\", \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\", \"rootReviewSHA256\": \"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\", \"nativeAdmission\": \"PENDING_RUNNER_FRESH_GUARDS\"}\n",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin",
+      "sha256": "da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db"
+    },
+    {
+      "bytes": 773,
+      "content": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1399, in <module>\n    try:receipt[\"exitCode\"]=cold_wait_owned(nativeProcess,\"original-cold-native10\",COLD_TEST_SECONDS)\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1185, in cold_wait_owned\n    cold_budget(label,child)\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1163, in cold_budget\n    assert coldLastDisk[\"allocatedBytes\"]<=disk_limit and coldLastDisk[\"logicalBytes\"]<=disk_limit,\"cold disk observation ceiling\"\nAssertionError: cold disk observation ceiling\n",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin",
+      "sha256": "0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f"
+    },
+    {
+      "bytes": 519,
+      "content": "{\n  \"activationSHA256\": \"20f597d10663b0767f126d173ba7958040ec285f8fab8140db95b3c07c9ed2a5\",\n  \"at\": \"2026-12-07T22:59:39.428395+00:00\",\n  \"conditionalGrantSHA256\": \"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\",\n  \"count\": 1,\n  \"intentSHA256\": \"0f4c0d6349eccf00e15c95bc12151f0b0ad5c2112976a2ef1bce04abe12c57f5\",\n  \"pgid\": 2343106,\n  \"pid\": 2343113,\n  \"researchTotalMiB\": [\n    2624,\n    2304\n  ],\n  \"schema\": \"pinkha-heading-one-cold-native-started/1\",\n  \"state\": \"ONE_ORIGINAL_LAUNCHER_EXEC_NOW\"\n}\n",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-invocation-started-r2.json",
+      "sha256": "f59abd6ecb37e58f4b7a9712613ddcaa67e4604c6f3d013ae42bb5e24e04a319"
+    }
+  ]
+}

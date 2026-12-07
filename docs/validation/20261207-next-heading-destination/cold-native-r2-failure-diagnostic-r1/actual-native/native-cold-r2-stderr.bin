@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py", line 1399, in <module>
+    try:receipt["exitCode"]=cold_wait_owned(nativeProcess,"original-cold-native10",COLD_TEST_SECONDS)
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py", line 1185, in cold_wait_owned
+    cold_budget(label,child)
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py", line 1163, in cold_budget
+    assert coldLastDisk["allocatedBytes"]<=disk_limit and coldLastDisk["logicalBytes"]<=disk_limit,"cold disk observation ceiling"
+AssertionError: cold disk observation ceiling
