@@ -1,0 +1,12 @@
+--- reviewed-unbound-57add
++++ grant-bound-first-attempt
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-template-r2-pointer-types")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-transport-r1-final")
+ SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='97178cc952fdd550fa1d38cd3955da7b7f2b283d90052617095bd66aca444f45'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='a0f9ba79daf1165d59b52322434a73c4c72e49f473dd465ba9ca50f9053ad167'
+ RECEIPT=BASE/"native-r1-transport.json"
+ OUT=BASE/"native-r1-stdout.bin"
+ ERR=BASE/"native-r1-stderr.bin"
