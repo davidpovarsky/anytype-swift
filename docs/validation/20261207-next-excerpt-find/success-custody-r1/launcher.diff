@@ -1,0 +1,19 @@
+--- actual-Study-11b2
++++ ExcerptFind-success-custody-r1
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/success-custody-r2-symlink-mode")
+-SCRIPT=BASE/"success-sealer-r2-symlink-mode.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='9d8b999c68dc35e8dd8cfae0dd2cb6992fe703f212c2196fb597b77af2d56279'
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/success-custody-r1")
++SCRIPT=BASE/"success-sealer-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='1ad568543c516b0bb01d06ef5f5a1aed00ed881c23da41fc02d8c145ca53acc7'
+ RECEIPT=BASE/"success-seal-r1-transport.json"
+ OUT=BASE/"success-seal-r1-stdout.bin"
+ ERR=BASE/"success-seal-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-source-study-success-seal-transport/1","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-excerpt-find-success-seal-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
