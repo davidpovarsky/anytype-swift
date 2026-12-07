@@ -1,0 +1,82 @@
+{
+  "actualDispatchPGID": 99410,
+  "actualDispatchPID": 99410,
+  "actualTransportExit": 1,
+  "appGrammarChildrenExecuted": 0,
+  "atUTC": "2026-12-07T16:31:58.603772+00:00",
+  "evidenceBoundary": "The retained actual traceback and exact frozen source order establish failure before lock open, exception-hook installation, command execution or mac-storage plan/lease creation. The phase directory was created at line12; its current emptiness/cache state and PID absence still require independent observation.",
+  "exactPrefixThroughExceptionHook": [
+    "import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat",
+    "assert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\"",
+    "SOURCE_STAGE_BINDINGS={\"freeze\":{\"path\":\"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json\",\"bytes\":190731,\"sha256\":\"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb\"},\"receipt\":{\"path\":\"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json\",\"bytes\":1736604,\"sha256\":\"cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a\"},\"closure\":{\"path\":\"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json\",\"bytes\":16876,\"sha256\":\"6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173\"},\"children\":30,\"observations\":31,\"closureChildrenField\":\"historicalAll30ChildrenClosed\"}",
+    "assert \"UNBOUND\" not in json.dumps(SOURCE_STAGE_BINDINGS,sort_keys=True), \"Source-only template: actual full package source phase and independent closure required.\"",
+    "HEADING_ROOT_PROOF={\"bytes\":1325339,\"path\":\"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json\",\"sha256\":\"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a\"}",
+    "assert all(\"UNBOUND\" not in HEADING_ROOT_PROOF[k] for k in (\"path\",\"sha256\")) and HEADING_ROOT_PROOF[\"bytes\"]>0, \"Source-only template: actual independent Heading Root proof and separate native grant required.\"",
+    "STUDY_ROOT_PROOF={\"bytes\":1759484,\"path\":\"/Users/m1/builds/pinkha-next-255b921a/source-study-native/root-complete-verification-r1.json\",\"sha256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\"}",
+    "EXCERPT_ROOT_PROOF={\"bytes\":2182927,\"path\":\"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json\",\"sha256\":\"d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe\"}",
+    "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a/heading-destination\")",
+    "nativeRoot=root.parent/\"heading-destination-native\"",
+    "evidence=nativeRoot/\"mac1-heading-destination-r1-warm\"",
+    "evidence.mkdir(parents=True,exist_ok=False)",
+    "base=root/\"Modules/PinkhaKit\"",
+    "cache=pathlib.Path(\"/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review\")",
+    "downloads=pathlib.Path(\"/Users/m1/caches/pinkha-next-255b921a-outline-filter\")",
+    "assert cache.is_dir(), \"the measured original owned warm scratch must exist\"",
+    "assert downloads.exists(), \"original owned downloads cache is required\"",
+    "lease=(root.parent/\".research-native.lock\").open(\"a+\")",
+    "fcntl.flock(lease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)",
+    "source=\"d4712b7042d0928f902e1b06a5cf114c685291bd\"",
+    "expectedKit=\"fc4b0aca347e6ad9f9172231b3f06d0fba184fea\"",
+    "apps=[root/name for name in [\"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift\",\"AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift\",\"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift\"]]",
+    "def save_progress(stage, data=None):",
+    " entry={\"stage\":stage,\"time\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"data\":data}",
+    " with (evidence/\"progress.jsonl\").open(\"a\") as f:f.write(json.dumps(entry,sort_keys=True)+\"\\n\")",
+    "def exception_hook(kind,value,tb):",
+    " current=globals().get(\"receipt\",{\"source\":source})",
+    " current[\"controllerError\"]={\"type\":kind.__name__,\"message\":str(value),\"traceback\":\"\".join(traceback.format_exception(kind,value,tb))}",
+    " current[\"nativeDispatched\"]=bool(current.get(\"nativeDispatched\")) or any(label==\"Original full PinkhaKit Core10\" for label,child in globals().get(\"ownedChildren\",[]))",
+    " current[\"controllerErrorAt\"]=datetime.datetime.now(datetime.timezone.utc).isoformat()",
+    " (evidence/\"controller-error.json\").write_text(json.dumps(current,indent=2,sort_keys=True))",
+    " sys.__excepthook__(kind,value,tb)",
+    "sys.excepthook=exception_hook"
+  ],
+  "failureLine": 16,
+  "job": "job_7621ec6c0d27",
+  "manualHoldRetained": {
+    "diskMiB": 576,
+    "memoryMiB": 1792
+  },
+  "nativeMethodsExecuted": 0,
+  "rawOutcome": "WARM_CACHE_PRECONDITION_FAILED_BEFORE_ANY_CHILD",
+  "records": [
+    {
+      "bytes": 2191,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/native-r1-transport.json",
+      "sha256": "3df34dedee96c2d64cce39a50b69ab0bd483f377c37bf1cb477408df115577da"
+    },
+    {
+      "bytes": 545,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/native-r1-stdout.bin",
+      "sha256": "921d3b4c282e582801e793d04a9f16f86675e6d25aeb2401a2ffc4b2936c72bb"
+    },
+    {
+      "bytes": 317,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/native-r1-stderr.bin",
+      "sha256": "8dfa76f221033f1fc7f76554e0e99dddc665256f54284c06dd56fa3de290dec3"
+    },
+    {
+      "bytes": 932,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/native-invocation-r1.json",
+      "sha256": "705aeed635eec43e114632a27c144a46e4c368b9a5853f7b7171f13a4990a36b"
+    }
+  ],
+  "remoteCurrentClosure": "PENDING_INDEPENDENT_OBSERVATION",
+  "retryAuthorized": false,
+  "runner": {
+    "bytes": 102465,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-actual-source/run-heading-destination10-mac1-r1.py",
+    "sha256": "18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52"
+  },
+  "schema": "heading-destination-native-r1-early-refusal/1",
+  "successObserver": "UNBOUND_SUCCESS_ONLY_NOT_INVOKED"
+}
