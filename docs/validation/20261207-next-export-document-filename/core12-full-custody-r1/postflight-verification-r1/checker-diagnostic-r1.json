@@ -1,0 +1,25 @@
+{
+  "effect": "GCP_CHECKER_ONLY_BEFORE_REPORT_WRITES",
+  "error": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d218ef2ab45a4293b756b5b15bf7cc50/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.58,
+    "hub_request_id": "hreq_877ff1f10bc0474d",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d218ef2ab45a4293b756b5b15bf7cc50/script.py\", line 90, in <module>\n    q=parsed[name];assert q['state']=='finished' and q['closure_state']=='verified' and q['closure_pending'] is False and q['exit']==0\n                                                                                        ~^^^^^^^^^^^^^^^^^^^\nKeyError: 'closure_pending'",
+    "returncode": 1,
+    "sudo": true
+  },
+  "macInvocation": false,
+  "nativeReplay": false,
+  "observedActualNativeLeaseOptionalFieldAbsent": true,
+  "repair": "Only use the original reader's optional closure_pending contract for native/launch leases; record native field absence explicitly, keep exact bytes/state/verified/exit and all process observations.",
+  "schema": "pinkha-core12-gcp-read-only-verifier-diagnostic/1",
+  "sourceOrRawMutation": false
+}
