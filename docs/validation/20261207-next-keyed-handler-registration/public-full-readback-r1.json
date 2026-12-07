@@ -1,0 +1,259 @@
+{
+  "schema": "pinkha-keyed-handler-public-full-readback/1",
+  "status": "SOURCE_PUBLISHED_FULL_BYTES_VERIFIED_NATIVE_NOT_RUN",
+  "at": "2026-12-07T13:57:44.144743+00:00",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "branch": "codex/chatgpt-wave15-next-keyed-handler-20261207",
+  "baseline": {
+    "commit": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+    "tree": "c64ab0913ccc3fba0dd26bab3ff4ad5b86a484d3",
+    "parent": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+    "originalProductBytes": 584,
+    "originalProductSHA256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+    "fixtureSHA256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+    "addedPaths": [
+      {
+        "filename": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+        "sha": "0988f64226e91944f688755b2c6763347616136d",
+        "status": "added",
+        "additions": 365,
+        "deletions": 0,
+        "changes": 365
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/PLAN.md",
+        "sha": "9af6da40d814a52d2ebabd70db92d10146637450",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/PRODUCT.diff",
+        "sha": "bb505a52b9fdb0d49fc96bf2c537bd1694cd0c7e",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0,
+        "changes": 10
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/README.md",
+        "sha": "7ad55f2f7f5ad00fcd222673d12a8058de0ca2c7",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/original-contracts.json",
+        "sha": "2af96e10423ac91e4e0eca740a2f106683e5d76e",
+        "status": "added",
+        "additions": 53,
+        "deletions": 0,
+        "changes": 53
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/preclaim-r1.json",
+        "sha": "2601ea47aafd036aad9c5d67c0ed36e71a7de894",
+        "status": "added",
+        "additions": 220,
+        "deletions": 0,
+        "changes": 220
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/product-inverse.json",
+        "sha": "bc909fe6e459f9cb36017576adb49a64547130d8",
+        "status": "added",
+        "additions": 43,
+        "deletions": 0,
+        "changes": 43
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/root-source-allocation-r1.json",
+        "sha": "c37ef80cc7df818e7b5ec027fcfd0280402935e8",
+        "status": "added",
+        "additions": 74,
+        "deletions": 0,
+        "changes": 74
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/source-boundary-r1.json",
+        "sha": "092a7bb38184cb53932275538b826af9a6f58a42",
+        "status": "added",
+        "additions": 67,
+        "deletions": 0,
+        "changes": 67
+      },
+      {
+        "filename": "docs/validation/20261207-next-keyed-handler-registration/ten-method-map.json",
+        "sha": "7ce3f3f07b63849deb764ae40be7eec734e64f1c",
+        "status": "added",
+        "additions": 79,
+        "deletions": 0,
+        "changes": 79
+      }
+    ]
+  },
+  "candidate": {
+    "commit": "daddfeee71849ec7511f344c71b672ae57595056",
+    "tree": "d2b39619d60e4db760f5901b130195970c54478c",
+    "parent": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+    "changedPaths": [
+      {
+        "filename": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+        "sha": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1
+      }
+    ]
+  },
+  "fullCandidateFiles": [
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "bytes": 630,
+      "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+      "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+    },
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "bytes": 16423,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/README.md",
+      "bytes": 1364,
+      "sha256": "bca2158930940668ae5c96317d58e0da957bf880f2d96941b185d5bbf8f35c35",
+      "gitBlob": "7ad55f2f7f5ad00fcd222673d12a8058de0ca2c7",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/README.md"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/PLAN.md",
+      "bytes": 1099,
+      "sha256": "27cdd85b4fcdbeed27cdf762563fc28ce15315a84d26ddf52dec6444d19ecfdf",
+      "gitBlob": "9af6da40d814a52d2ebabd70db92d10146637450",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/PLAN.md"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/original-contracts.json",
+      "bytes": 7821,
+      "sha256": "17a96891c716cff02984aa0f40a7891f464292e7ca886001fc280436daa4ebf2",
+      "gitBlob": "2af96e10423ac91e4e0eca740a2f106683e5d76e",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/original-contracts.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/preclaim-r1.json",
+      "bytes": 10617,
+      "sha256": "00c302487a9fb827826005f65a7303e289c6cb00bfe6eb7217778fd1b2b179f2",
+      "gitBlob": "2601ea47aafd036aad9c5d67c0ed36e71a7de894",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/preclaim-r1.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/root-source-allocation-r1.json",
+      "bytes": 4723,
+      "sha256": "33ba5c9b5be772ece689cdc637edd23666fd9f4d2aaf72ad9b97af7ac94c63c0",
+      "gitBlob": "c37ef80cc7df818e7b5ec027fcfd0280402935e8",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/root-source-allocation-r1.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/source-boundary-r1.json",
+      "bytes": 3006,
+      "sha256": "16033b0cf3ab6cf52d9e7dd535ece27c8dbeacab07bc65b9d150368d614249d6",
+      "gitBlob": "092a7bb38184cb53932275538b826af9a6f58a42",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/source-boundary-r1.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/product-inverse.json",
+      "bytes": 1590,
+      "sha256": "f406ce77426e748a954ed0653eee49f43a595a63f769bd63fdd409f2b7553b1d",
+      "gitBlob": "bc909fe6e459f9cb36017576adb49a64547130d8",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/product-inverse.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/ten-method-map.json",
+      "bytes": 3161,
+      "sha256": "f8ced549f9b62176e87518eb409875ff38a877ecbbcad6a689401ba6299a0508",
+      "gitBlob": "7ce3f3f07b63849deb764ae40be7eec734e64f1c",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/ten-method-map.json"
+    },
+    {
+      "path": "docs/validation/20261207-next-keyed-handler-registration/PRODUCT.diff",
+      "bytes": 457,
+      "sha256": "49c925b6bfef29cffd3c8bd83150876ab581dc01af31c6996ce717b7194c54dd",
+      "gitBlob": "bb505a52b9fdb0d49fc96bf2c537bd1694cd0c7e",
+      "mode": "100644",
+      "fullBodyReadback": true,
+      "fullBytesMatched": true,
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/daddfeee71849ec7511f344c71b672ae57595056/docs/validation/20261207-next-keyed-handler-registration/PRODUCT.diff"
+    }
+  ],
+  "fileCount": 11,
+  "fullCandidateBytes": 50891,
+  "baselineFixtureExactCandidate": true,
+  "entireProductInverseExact": true,
+  "originalUnderlyingFullBody": {
+    "bytes": 1190,
+    "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+    "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+    "fullReadback": true
+  },
+  "originalPackageFullBody": {
+    "bytes": 982,
+    "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+    "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+    "fullReadback": true
+  },
+  "sourceFreeze": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/source-r1/source-freeze-r1.json",
+    "bytes": 9617,
+    "sha256": "458c027c0efd83cf14b1343dc257f54f1a9f81f70ec287b81c80bd89ff6e5fa4",
+    "gitBlob": "47f94651d8379bfa88d69bad015f608299007722",
+    "mode": "100644"
+  },
+  "authoringDiagnostic": {
+    "stage": "GCP source authoring JavaScript preparation",
+    "error": "Unexpected identifier 'HandlerKeyStorage' from unescaped Markdown backtick inside JavaScript template",
+    "remoteToolInvoked": false,
+    "productWritten": false,
+    "correctedBy": "Plain text Markdown labels in the authoring template; source and fixture unchanged"
+  },
+  "nativeRun": false,
+  "nativeAllocation": false,
+  "actualBaselineCounts": null,
+  "actualCandidateCounts": null,
+  "scopeLimit": "Public original API defect only; no current application caller/failure or runtime acceptance claim."
+}
