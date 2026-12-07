@@ -1,0 +1,31 @@
+{
+  "actualSubmission": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"job_id\":\"job_b62240074f84\",\"status\":\"running\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"message\":\"Task started in background as job_b62240074f84. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\\\"job_b62240074f84\\\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.\",\"poll_hint\":\"notifications_check\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "host": "host_d9371d7904a92eba",
+      "job_id": "job_b62240074f84",
+      "message": "Task started in background as job_b62240074f84. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_b62240074f84\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+      "ok": true,
+      "poll_hint": "notifications_check",
+      "status": "running",
+      "tool": "script_run"
+    }
+  },
+  "atUTC": "2026-12-07T20:10:42.549461+00:00",
+  "fullPublicReadbackSHA256": "d36e1990d270af3b49c052f364e110d514279b4cf5826b6944f090c44107759e",
+  "grantSHA256": "e91bf1432d18b04258662551c385e2d882fba4d8bf84b0741e0596c06e2e0e3e",
+  "heldResearchMiB": {
+    "disk": 2624,
+    "memory": 2304
+  },
+  "nativeReplay": false,
+  "publicCommit": "3fc89de5ed16ebc48c06e3d9838adf90b15ba3b1",
+  "resourceRelease": false,
+  "schema": "pinkha-one-refusal-read-actual-submission/1"
+}

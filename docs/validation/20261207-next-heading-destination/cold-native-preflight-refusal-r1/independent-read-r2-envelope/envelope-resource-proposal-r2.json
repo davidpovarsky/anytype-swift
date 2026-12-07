@@ -1,0 +1,234 @@
+{
+  "actualR1Failure": {
+    "failedHistoryBindings": [
+      [
+        "read-cold-preflight-refusal-r1.py",
+        8244,
+        "192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9"
+      ],
+      [
+        "launch-cold-preflight-refusal-r1.py",
+        8192,
+        "fd4fa265d1ee256499274f1a7f693bc7d03307161f5397450afeacf51e923f43"
+      ],
+      [
+        "cold-preflight-refusal-read-r1-transport.json",
+        2645,
+        "dc2258e293fc2a01c205a3e8b1d3a14c277591d7ee3fc7010b7889ec2213ec13"
+      ],
+      [
+        "cold-preflight-refusal-read-r1-stdout.bin",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "cold-preflight-refusal-read-r1-stderr.bin",
+        89,
+        "bb1baff8d04e3f237081b05e7d66f8345e56784211fed513f2c5371f28565f34"
+      ],
+      [
+        "refusal-read-invocation-intent-r1.json",
+        336,
+        "a9ad63e33601148f408a6b88eb6564a1aa0d5004a3a2c985c7985f51b399b1b8"
+      ],
+      [
+        "actual-envelope-failure-r1.json",
+        17431,
+        "7edab6d3346d7a54b058e80715bb6771ec5e223ace2c003695b0bf47c53a632e"
+      ],
+      [
+        "actual-refusal-read-submission-r1.json",
+        2243,
+        "85ddd965a2a56d88d1a717b2e55044192058a08ea3bfe1546526e451ce41f399"
+      ],
+      [
+        "full-bound-public-readback-r1.json",
+        4565,
+        "d36e1990d270af3b49c052f364e110d514279b4cf5826b6944f090c44107759e"
+      ]
+    ],
+    "freshKnownGCPLocalIDsRequired": [
+      2236874,
+      2236875,
+      2236876
+    ],
+    "job": "job_b62240074f84",
+    "noReturnedProof": true,
+    "priorAssertionsAreSourceOrderInferenceOnly": true,
+    "remoteReaderPID": "UNKNOWN_NOT_EMITTED",
+    "sourceLine79": "gzip.compress(raw,mtime=0); assert len(compressed)<=4*1024**2",
+    "stderrBytes": 89,
+    "stdoutBytes": 0
+  },
+  "atUTC": "2026-12-07T20:19:31.789530+00:00",
+  "executionGrant": "UNBOUND",
+  "gcpResourceProposal": {
+    "freshGCPReadOnlyCapacity": {
+      "atUTC": "2026-12-07T20:14:33.243129+00:00",
+      "compressBound": 50347022,
+      "disk": {
+        "free": 52171567104,
+        "total": 258906374144,
+        "used": 206718029824
+      },
+      "gzipDefaultWrapperConservativeBytes": 50347086,
+      "gzipSource": "def compress(data, compresslevel=_COMPRESS_LEVEL_BEST, *, mtime=None):\n    \"\"\"Compress data in one shot and return the compressed string.\n\n    compresslevel sets the compression level in range of 0-9.\n    mtime can be used to set the modification time. The modification time is\n    set to the current time by default.\n    \"\"\"\n    if mtime == 0:\n        # Use zlib as it creates the header with 0 mtime by default.\n        # This is faster and with less overhead.\n        return zlib.compress(data, level=compresslevel, wbits=31)\n    header = _create_simple_gzip_header(compresslevel, mtime)\n    trailer = struct.pack(\"<LL\", zlib.crc32(data), (len(data) & 0xffffffff))\n    # Wbits=-15 creates a raw deflate block.\n    return (header + zlib.compress(data, level=compresslevel, wbits=-15) +\n            trailer)\n",
+      "maximumBase64": 68506968,
+      "memAvailable": 9312100352,
+      "memTotal": 16762093568,
+      "onlyReadCapacity": true,
+      "proposedGzipLimit": 51380224,
+      "proposedStdoutLimit": 69206016,
+      "raw48MiB": 50331648,
+      "zlibRuntime": "1.3"
+    },
+    "hardPayloadLivenessBasis": "Stage bounds follow exact expression lifetimes in the unchanged file-backed launcher. Large input bytes/text from completed json.loads/hash expressions are not stored. The loop includes both prior data and new data while assignment evaluates.",
+    "incrementOverExistingSourceDiskMiB": 192,
+    "incrementOverExistingSourceMemoryMiB": 256,
+    "largestMemoryStageMiB": 437,
+    "memoryStages": [
+      {
+        "componentsMiB": {
+          "metadataAndContainers": 16,
+          "runtimeAllocatorAndNativeReserve": 64,
+          "stdoutTemporary": 66
+        },
+        "stage": "stdout hash",
+        "totalMiB": 146
+      },
+      {
+        "componentsMiB": {
+          "inputBytes": 66,
+          "inputText": 66,
+          "metadataAndContainers": 16,
+          "parsedEnvelopeBase64": 66,
+          "runtimeAllocatorAndNativeReserve": 64
+        },
+        "stage": "stdout JSON decode",
+        "totalMiB": 278
+      },
+      {
+        "componentsMiB": {
+          "gzipResult": 49,
+          "metadataAndContainers": 16,
+          "parsedEnvelopeBase64": 66,
+          "runtimeAllocatorAndNativeReserve": 64,
+          "temporaryASCII": 66
+        },
+        "stage": "gzip Base64 decode",
+        "totalMiB": 261
+      },
+      {
+        "componentsMiB": {
+          "metadataAndContainers": 16,
+          "originalGzip": 49,
+          "parsedEnvelopeBase64": 66,
+          "runtimeAllocatorAndNativeReserve": 64,
+          "threeRawWorkingOrResultBuffers": 144,
+          "twoCompressedInputCopies": 98
+        },
+        "stage": "gzip inflate conservative overlapping copies",
+        "totalMiB": 437
+      },
+      {
+        "componentsMiB": {
+          "allPhaseBase64Strings": 43,
+          "metadataAndContainers": 16,
+          "originalGzip": 49,
+          "parsedEnvelopeBase64": 66,
+          "rawBytes": 48,
+          "rawText": 48,
+          "runtimeAllocatorAndNativeReserve": 64
+        },
+        "stage": "raw JSON decode",
+        "totalMiB": 334
+      },
+      {
+        "componentsMiB": {
+          "allPhaseBase64Strings": 43,
+          "currentASCIICopy": 43,
+          "currentDecodedFile": 32,
+          "metadataAndContainers": 16,
+          "originalGzip": 49,
+          "parsedEnvelopeBase64": 66,
+          "previousDecodedFile": 32,
+          "rawBytes": 48,
+          "runtimeAllocatorAndNativeReserve": 64
+        },
+        "stage": "per-file Base64 copy with previous iteration retained",
+        "totalMiB": 393
+      }
+    ],
+    "metadataBasis": "At most256 nodes. All regular contents are ASCII Base64 and total<=43MiB. Filesystem path/name metadata and container/JSON copies are conservatively covered by16MiB; no arbitrary regular content is duplicated as non-Base64 JSON metadata.",
+    "noBorrowFromMacAllocation": true,
+    "noOtherSourceGenerationDuringRead": true,
+    "replacementDiskMiB": 256,
+    "replacementMemoryMiB": 512,
+    "runtimeAllowance": "A new pre-SSH assertion requires Linux startup peakRSS<=48MiB. The64MiB runtime/allocator/native allowance includes16MiB additional headroom; the largest payload stage still leaves75MiB below512.",
+    "storageComponentsMiB": {
+      "allocationAndSmallFileMarginMiB": 8,
+      "compressedCompleteOriginalsMiB": 49,
+      "copiedOriginalsMiB": 32,
+      "existingSourceReservationMiB": 64,
+      "proofManifestAndControlMetadataMiB": 8,
+      "stderrMiB": 1,
+      "stdoutMiB": 66
+    },
+    "totalStorageUpperMiB": 228
+  },
+  "macReadMemoryWithinExistingHold": {
+    "componentsMiB": {
+      "gzipResult": 49,
+      "lastOriginalFile": 32,
+      "metadataAndContainers": 16,
+      "phaseBase64Strings": 43,
+      "rawBytes": 48,
+      "runtimeAllocatorAndLibprocReserve": 64,
+      "threeOuterBase64JSONPrintBuffers": 198
+    },
+    "doesNotFundGCP": true,
+    "existingManualMemoryMiB": 2304,
+    "macNativeReplay": false,
+    "plannedReadMemoryCeilingMiB": 512,
+    "readerConservativePeakMiB": 450
+  },
+  "newFiniteEnvelope": {
+    "exactOuterJSONFramingMaximumBytes": 486,
+    "framingSlackBytes": 698562,
+    "gzipBoundDerivation": {
+      "argument": "The default deflate window/memLevel used by gzip.compress remains unchanged; a 64-byte wrapper margin exceeds its fixed gzip-header/trailer overhead.",
+      "compressBound": 50347022,
+      "conservativeGzipMaximumBytes": 50347086,
+      "defaultZlibCompressBoundFormula": "N+(N>>12)+(N>>14)+(N>>25)+13",
+      "gzipWrapperConservativeAdditionalBytes": 64,
+      "limitBytes": 51380224,
+      "localZlibRuntimeCrosscheck": "1.3",
+      "noMacZlibVersionProbeOrCompatibilityClaim": true,
+      "primarySourceSHA256": "6d0f0d0784744acca2678ce325c8d7c4c030e86f057adb78adcee111d2248c0d",
+      "primarySourceURL": "https://github.com/madler/zlib/blob/v1.2.13/compress.c",
+      "rawN": 50331648
+    },
+    "gzipMaximumBytes": 51380224,
+    "maximumBase64Bytes": 68506968,
+    "stdoutMaximumBytes": 69206016,
+    "wholeStdoutMaximumBytes": 68507454
+  },
+  "qualificationBoundary": "Actual R1 reader did not return a proof. This source correction neither accepts it nor releases allocations. Full actual phase/source/lock result is required from a separately granted ONE R2 read. No native replay, cache/source mutation, foreign owner mutation, xattr/full-archive acceptance or numeric identity invention.",
+  "requiredNext": "Full source/inverse/public review then separate exact one-read grant; keep consumed original56dc/R1 evidence unchanged.",
+  "schema": "pinkha-cold-refusal-envelope-resource-source-proposal/2",
+  "status": "SOURCE_ONLY_UNBOUND_NOT_RUN",
+  "unchanged": {
+    "all3ReaderFunctionsAnd4SupervisionFunctions": true,
+    "allFullBytesSourceProcessAndClosedTreeAssertions": true,
+    "launcherAlarmSeconds": 150,
+    "locks": 3,
+    "nativeSourceAndAllOriginals": true,
+    "phaseMaximumBytes": 33554432,
+    "phaseMaximumNodes": 256,
+    "proposedSentinelSeconds": 180,
+    "rawMaximumBytes": 50331648,
+    "readerSeconds": 90,
+    "sourceInputs": 301,
+    "sshWaitSeconds": 120
+  }
+}

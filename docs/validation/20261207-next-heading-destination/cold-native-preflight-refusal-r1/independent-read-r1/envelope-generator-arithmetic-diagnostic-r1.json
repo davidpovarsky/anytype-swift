@@ -1,0 +1,34 @@
+{
+  "actualR2DirectoryAbsent": true,
+  "actualToolResult": {
+    "content": [
+      {
+        "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ba8085ecb5954b09b4deb261b8d0ba49/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ba8085ecb5954b09b4deb261b8d0ba49/script.py\\\", line 90, in <module>\\n    assert max(x[\\\"totalMiB\\\"] for x in memory)==493 and max(x[\\\"totalMiB\\\"] for x in memory)<512\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":0.31,\"returncode\":1,\"hub_request_id\":\"hreq_5d4dc6d3d2524b69\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ba8085ecb5954b09b4deb261b8d0ba49/script.py"
+      ],
+      "cwd": null,
+      "duration": 0.31,
+      "hub_request_id": "hreq_5d4dc6d3d2524b69",
+      "interpreter": "python3",
+      "ok": false,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ba8085ecb5954b09b4deb261b8d0ba49/script.py\", line 90, in <module>\n    assert max(x[\"totalMiB\"] for x in memory)==493 and max(x[\"totalMiB\"] for x in memory)<512\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "returncode": 1,
+      "sudo": true
+    }
+  },
+  "atUTC": "2026-12-07T20:19:23.884Z",
+  "correction": "The per-file stage sum is393MiB, not493; the maximum of all exact stage components is437MiB (inflate). Both remain below512. Only generator proof labels/assertion change; no runtime files or Mac invocation existed.",
+  "failedAssertion": "max(memoryStages)==493",
+  "noRuntimeExecution": true,
+  "schema": "pinkha-r2-envelope-generator-arithmetic-premise-diagnostic/1",
+  "stoppedBeforeNewDirectoryMkdir": true
+}

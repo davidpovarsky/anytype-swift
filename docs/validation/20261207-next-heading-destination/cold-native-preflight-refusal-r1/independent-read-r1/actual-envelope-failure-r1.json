@@ -1,0 +1,122 @@
+{
+  "actualJob": {
+    "created_at": 1796674218.5947032,
+    "duration_s": 2.64,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-07T20:10:21.259156+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_b62240074f84",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/cold-preflight-refusal-read-r1-transport.json\", \"receiptSHA256\": \"dc2258e293fc2a01c205a3e8b1d3a14c277591d7ee3fc7010b7889ec2213ec13\", \"receiptBytes\": 2645, \"state\": \"running\", \"exitCode\": 1, \"remoteSummary\": null, \"frozenSource\": null, \"transportClosure\": {\"pid\": 2236876, \"pgid\": 2236876, \"reaped\": true, \"exitCode\": 1, \"pidState\": \"ESRCH\", \"groupState\": \"ESRCH\", \"verified\": true}, \"error\": {\"type\": \"JSONDecodeError\", \"message\": \"Expecting value: line 1 column 1 (char 0)\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/launch-cold-preflight-refusal-r1.py\\\", line 58, in <module>\\n    value=json.loads(OUT.read_bytes())\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/__init__.py\\\", line 346, in loads\\n    return _default_decoder.decode(s)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/decoder.py\\\", line 337, in decode\\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/decoder.py\\\", line 355, in raw_decode\\n    raise JSONDecodeError(\\\"Expecting value\\\", s, err.value) from None\\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\\n\"}}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-07T20:10:18.622045+00:00",
+    "status": "failed",
+    "timeout_s": 180,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "atUTC": "2026-12-07T20:12:57.071Z",
+  "freshGCPAtUTC": "2026-12-07T20:12:59.403860+00:00",
+  "freshGCPNumericObservations": [
+    {
+      "identity": 2236874,
+      "notSignalAuthority": true,
+      "pgidState": "ESRCH",
+      "pidState": "ESRCH"
+    },
+    {
+      "identity": 2236875,
+      "notSignalAuthority": true,
+      "pgidState": "ESRCH",
+      "pidState": "ESRCH"
+    },
+    {
+      "identity": 2236876,
+      "notSignalAuthority": true,
+      "pgidState": "ESRCH",
+      "pidState": "ESRCH"
+    }
+  ],
+  "identityLimit": {
+    "actualSSH": 2236876,
+    "noChildrenInReaderSource": true,
+    "noRemoteFreshNumericClosureClaim": true,
+    "remoteReaderPID": "UNKNOWN_NOT_EMITTED_BEFORE_ASSERTION",
+    "remoteReaderProcessGroup": "UNKNOWN_NOT_EMITTED",
+    "strictSSHExited": 1
+  },
+  "immutableRaw": {
+    "atUTC": "2026-12-07T20:11:00.160388+00:00",
+    "files": [
+      {
+        "bytes": 2645,
+        "content": "{\n  \"command\": [\n    \"sudo\",\n    \"-n\",\n    \"-u\",\n    \"ubuntu\",\n    \"-H\",\n    \"ssh\",\n    \"-o\",\n    \"BatchMode=yes\",\n    \"-o\",\n    \"StrictHostKeyChecking=yes\",\n    \"-o\",\n    \"ConnectTimeout=5\",\n    \"scaleway-mac\",\n    \"python3 -\"\n  ],\n  \"ended\": \"2026-12-07T20:10:21.236945+00:00\",\n  \"error\": {\n    \"message\": \"Expecting value: line 1 column 1 (char 0)\",\n    \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/launch-cold-preflight-refusal-r1.py\\\", line 58, in <module>\\n    value=json.loads(OUT.read_bytes())\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/__init__.py\\\", line 346, in loads\\n    return _default_decoder.decode(s)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/decoder.py\\\", line 337, in decode\\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/json/decoder.py\\\", line 355, in raw_decode\\n    raise JSONDecodeError(\\\"Expecting value\\\", s, err.value) from None\\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\\n\",\n    \"type\": \"JSONDecodeError\"\n  },\n  \"exitCode\": 1,\n  \"fileBackedStdin\": true,\n  \"nativeDispatched\": false,\n  \"outerWaitSeconds\": 120,\n  \"pgid\": 2236876,\n  \"pid\": 2236876,\n  \"readScope\": \"Complete actual cold preflight refusal phase\",\n  \"registeredBeforeUnmask\": true,\n  \"remoteReadDeadlineSeconds\": 90,\n  \"remoteSourceSHA256\": \"192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9\",\n  \"schema\": \"pinkha-heading-cold-preflight-independent-read-transport/1\",\n  \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\",\n  \"started\": \"2026-12-07T20:10:18.797079+00:00\",\n  \"state\": \"running\",\n  \"stderr\": {\n    \"bytes\": 89,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/cold-preflight-refusal-read-r1-stderr.bin\",\n    \"sha256\": \"bb1baff8d04e3f237081b05e7d66f8345e56784211fed513f2c5371f28565f34\"\n  },\n  \"stdout\": {\n    \"bytes\": 0,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/cold-preflight-refusal-read-r1-stdout.bin\",\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"transportClosure\": {\n    \"exitCode\": 1,\n    \"groupState\": \"ESRCH\",\n    \"pgid\": 2236876,\n    \"pid\": 2236876,\n    \"pidState\": \"ESRCH\",\n    \"reaped\": true,\n    \"verified\": true\n  }\n}\n",
+        "name": "cold-preflight-refusal-read-r1-transport.json",
+        "sha256": "dc2258e293fc2a01c205a3e8b1d3a14c277591d7ee3fc7010b7889ec2213ec13"
+      },
+      {
+        "bytes": 0,
+        "content": "",
+        "name": "cold-preflight-refusal-read-r1-stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 89,
+        "content": "Traceback (most recent call last):\n  File \"<stdin>\", line 79, in <module>\nAssertionError\n",
+        "name": "cold-preflight-refusal-read-r1-stderr.bin",
+        "sha256": "bb1baff8d04e3f237081b05e7d66f8345e56784211fed513f2c5371f28565f34"
+      },
+      {
+        "bytes": 336,
+        "content": "{\n  \"at\": \"2026-12-07T20:10:18.737703+00:00\",\n  \"count\": 1,\n  \"grantSHA256\": \"e91bf1432d18b04258662551c385e2d882fba4d8bf84b0741e0596c06e2e0e3e\",\n  \"nativeReplay\": false,\n  \"pgid\": 2236874,\n  \"pid\": 2236875,\n  \"releaseAuthorized\": false,\n  \"schema\": \"pinkha-heading-refusal-one-read-intent/1\",\n  \"state\": \"ONE_EXACT_READER_LAUNCH_NOW\"\n}\n",
+        "name": "refusal-read-invocation-intent-r1.json",
+        "sha256": "a9ad63e33601148f408a6b88eb6564a1aa0d5004a3a2c985c7985f51b399b1b8"
+      },
+      {
+        "bytes": 8244,
+        "content": "import pathlib,json,hashlib,stat,os,datetime,signal,time,socket,ctypes,fcntl,base64,gzip\nassert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nSTART=time.monotonic()\ndef interrupted(sig,frame):raise TimeoutError(\"Bounded cold preflight refusal read\")\nsignal.signal(signal.SIGALRM,interrupted);signal.alarm(90)\nROOT=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a\")\nN=ROOT/\"heading-destination-native\";P=N/\"mac1-heading-destination-cold-r1\"\ndef regular(p,limit=32*1024**2):\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=limit,str(p)\n b=p.read_bytes();a=p.lstat()\n assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns)==(a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns)\n assert len(b)==s.st_size\n return b,s\ndef bind(p):\n b,s=regular(p);return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\nfor name,sha in [(\"run-heading-destination10-mac1-cold-r1.py\",\"9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7\"),(\"native-spec-cold-r1.json\",\"a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c\")]:\n assert bind(N/name)[\"sha256\"]==sha\ndispatchBytes,_=regular(N/\"controller-cold-r1-dispatch.json\",16384);dispatch=json.loads(dispatchBytes)\nassert dispatch[\"pid\"]==dispatch[\"pgid\"]==14387 and dispatch[\"source\"]==\"d4712b7042d0928f902e1b06a5cf114c685291bd\"\nassert dispatch[\"runnerSHA256\"]==\"9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7\" and dispatch[\"specSHA256\"]==\"a2413a72c5f3326a095a1f0b8b6845e7ff071dc3451b80d9f6719297ed20f87c\"\nlib=ctypes.CDLL(\"/usr/lib/libproc.dylib\",use_errno=True);lib.proc_listpids.argtypes=[ctypes.c_uint32,ctypes.c_uint32,ctypes.c_void_p,ctypes.c_int];lib.proc_listpids.restype=ctypes.c_int\nobservation={\"pid\":14387,\"pgid\":14387,\"notSignalAuthority\":True}\nfor label,fn in ((\"pidState\",os.kill),(\"groupState\",os.killpg)):\n try:fn(14387,0);observation[label]=\"PRESENT\"\n except ProcessLookupError:observation[label]=\"ESRCH\"\n except PermissionError:observation[label]=\"EPERM\"\nbuf=(ctypes.c_int*1000000)();n=lib.proc_listpids(2,14387,buf,ctypes.sizeof(buf));assert 0<=n<ctypes.sizeof(buf) and n%4==0\nobservation[\"groupMembers\"]=[x for x in list(buf)[:n//4] if x>0]\nassert observation[\"pidState\"]==observation[\"groupState\"]==\"ESRCH\" and not observation[\"groupMembers\"]\nps=P.lstat();assert stat.S_ISDIR(ps.st_mode) and not P.is_symlink() and ps.st_uid==os.geteuid()\nnodes=[];total=0;stack=[P]\nwhile stack:\n assert time.monotonic()-START<85 and len(nodes)<256\n p=stack.pop();s=p.lstat();rel=str(p.relative_to(P))\n row={\"relative\":rel,\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\n if stat.S_ISDIR(s.st_mode) and not p.is_symlink():\n  row[\"type\"]=\"directory\";children=sorted(p.iterdir());row[\"children\"]=[x.name for x in children];stack.extend(reversed(children))\n elif stat.S_ISREG(s.st_mode) and not p.is_symlink():\n  b,s=regular(p);total+=len(b);assert total<=32*1024**2\n  row.update(type=\"file\",bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),contentBase64=base64.b64encode(b).decode())\n else:raise AssertionError(\"Unexpected pre-admission node type: \"+str(p))\n nodes.append(row)\nbyName={x[\"relative\"]:x for x in nodes};assert len(byName)==len(nodes)\nerror=json.loads(base64.b64decode(byName[\"controller-error.json\"][\"contentBase64\"],validate=True))\nassert error[\"source\"]==dispatch[\"source\"] and error[\"attempt\"]==\"mac1-heading-destination-cold-r1\"\nassert error[\"nativeDispatched\"] is False and error[\"controllerError\"][\"type\"]==\"AssertionError\"\nassert \"unquantifiedManagedBuildReservation\" in error[\"controllerError\"][\"message\"] and \"vreader-native-resource-ownership/1\" in error[\"controllerError\"][\"message\"]\nassert 'line 922' in error[\"controllerError\"][\"traceback\"] and 'line 909' in error[\"controllerError\"][\"traceback\"]\nassert \"admissionPassed\" not in error and error[\"dependencyCount\"]==0\nabsent=[\"private-cache\",\"original-package\",\".heading-cold-owner.json\",\"receipt-started.json\",\"receipt.json\",\"swift-test.log\"]\nassert all(not os.path.lexists(P/name) for name in absent)\nplan=error[\"storagePlan\"];key=plan[\"job_key\"];wk=plan[\"workspace_lock_key\"]\nassert pathlib.PurePosixPath(key).name==key and pathlib.PurePosixPath(wk).name==wk and plan[\"workspace\"]==str(ROOT/\"heading-destination\")\nmanaged=pathlib.Path(\"/Users/m1/.local/state/mac-storage/leases\")/(key+\".direct-swiftpm.json\")\nassert not os.path.lexists(managed)\nprior=ROOT/\"excerpt-find-native/mac1-excerpt-find-r1-warm/receipt.json\";priorRaw,_=regular(prior)\nassert hashlib.sha256(priorRaw).hexdigest()==\"e51c685e8537e96ceafa71de6189e42aeee296c44aa9bc3fb4f7632d6a1561a2\"\npriorKey=json.loads(priorRaw)[\"storagePlan\"][\"workspace_lock_key\"];assert pathlib.PurePosixPath(priorKey).name==priorKey\nlocks=[]\nfor p in [ROOT/\".research-native.lock\",pathlib.Path(\"/Users/m1/.local/state/mac-storage/locks\")/wk,pathlib.Path(\"/Users/m1/.local/state/mac-storage/locks\")/priorKey]:\n st=p.lstat();assert stat.S_ISREG(st.st_mode) and not p.is_symlink()\n with p.open(\"rb\") as f:fcntl.flock(f.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);fcntl.flock(f.fileno(),fcntl.LOCK_UN)\n locks.append({\"path\":str(p),\"free\":True})\nsource=json.loads(base64.b64decode(byName[\"source-before.json\"][\"contentBase64\"],validate=True))\nassert len(source)==301\nfor rel,row in source.items():\n parts=pathlib.PurePosixPath(rel);assert not parts.is_absolute() and \"..\" not in parts.parts\n b,_=regular(ROOT/\"heading-destination\"/parts,8*1024**2);assert len(b)==row[\"size\"] and hashlib.sha256(b).hexdigest()==row[\"sha256\"]\nassert not os.path.lexists(pathlib.Path(\"/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review\"))\n# Closed-tree recheck includes every direct entry, original file identity and metadata.\nfor row in nodes:\n p=P/pathlib.PurePosixPath(row[\"relative\"]);s=p.lstat()\n assert (s.st_dev,s.st_ino,stat.S_IMODE(s.st_mode),s.st_uid,s.st_gid,s.st_mtime_ns)==(row[\"device\"],row[\"inode\"],row[\"mode\"],row[\"uid\"],row[\"gid\"],row[\"mtimeNs\"])\n if row[\"type\"]==\"directory\":assert sorted(x.name for x in p.iterdir())==row[\"children\"]\n else:\n  b,_=regular(p);assert len(b)==row[\"bytes\"] and hashlib.sha256(b).hexdigest()==row[\"sha256\"]\ndocument={\"schema\":\"pinkha-heading-cold-preflight-full-phase-read/1\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"phase\":str(P),\"source\":dispatch[\"source\"],\"dispatch\":dispatch,\"dispatchBinding\":bind(N/\"controller-cold-r1-dispatch.json\"),\"dispatchRawBase64\":base64.b64encode(dispatchBytes).decode(),\"currentControllerNumericObservation\":observation,\"allCurrentControllerGroupAbsent\":True,\"locks\":locks,\"managedLeasePath\":str(managed),\"managedLeaseAbsent\":True,\"phaseNodes\":nodes,\"phaseNodeCount\":len(nodes),\"phaseFileCount\":sum(x[\"type\"]==\"file\" for x in nodes),\"phaseLogicalBytes\":total,\"sourceInputsRehashed\":301,\"nativeDispatched\":False,\"grammarDispatched\":False,\"actualTestCounts\":None,\"reason\":\"Original unchanged resource admission refused an unquantified foreign managed reservation before managed lease/private source/resolve/test dispatch.\",\"foreignOwnersAndReservationsUnchanged\":True,\"phaseAndOriginalsReadOnly\":True,\"absentPhaseMembers\":absent,\"processObservationNotSignalAuthority\":True,\"preflightQueryBoundary\":\"Original synchronous query progress is preserved completely; no invented individual PID identities. The exact original controller process group is freshly empty.\"}\nraw=(json.dumps(document,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode();assert len(raw)<=48*1024**2\ncompressed=gzip.compress(raw,mtime=0);assert len(compressed)<=4*1024**2\nsignal.alarm(0)\nprint(json.dumps({\"schema\":\"pinkha-heading-cold-preflight-full-phase-read-transport/1\",\"rawBytes\":len(raw),\"rawSHA256\":hashlib.sha256(raw).hexdigest(),\"gzipBytes\":len(compressed),\"gzipSHA256\":hashlib.sha256(compressed).hexdigest(),\"gzipBase64\":base64.b64encode(compressed).decode(),\"phaseNodes\":len(nodes),\"phaseFiles\":document[\"phaseFileCount\"],\"phaseLogicalBytes\":total,\"controllerPID\":14387,\"allCurrentControllerGroupAbsent\":True,\"allThreeLocksFree\":True,\"nativeDispatched\":False},sort_keys=True))\n",
+        "name": "read-cold-preflight-refusal-r1.py",
+        "sha256": "192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9"
+      }
+    ],
+    "freshGCPNumericObservations": [
+      {
+        "pgid": "ESRCH",
+        "pid": "ESRCH"
+      }
+    ]
+  },
+  "nativeReplay": false,
+  "publicationReceiptPrinterDiagnostic": {
+    "correctActualGitBlob": "254b63919b9cf24ae18398e1e0b82f979e72ae01",
+    "fileBytesUnchanged": true,
+    "incorrectAdvisoryGitBlob": "068bd453905b7ce52a9aa49baa3d0dd84dd67a08",
+    "noRuntimeOrPublicFileIdentityChanged": true,
+    "operation": "The GCP save helper returned an incorrect advisory Git-blob value computed with literal slash-zero separator.",
+    "proofSHA256": "d36e1990d270af3b49c052f364e110d514279b4cf5826b6944f090c44107759e"
+  },
+  "researchHeldMiB": {
+    "disk": 2624,
+    "memory": 2304
+  },
+  "resourceRelease": false,
+  "schema": "pinkha-heading-independent-read-r1-actual-envelope-failure/1",
+  "sourceOrderBoundary": {
+    "compressedCapBytes": 4194304,
+    "earliestFailure": "Actual gzip output exceeded the frozen 4 MiB cap after the unchanged full phase/source/lock/recheck assertions.",
+    "exactLine": "compressed=gzip.compress(raw,mtime=0);assert len(compressed)<=4*1024**2",
+    "failedLine": 79,
+    "notAcceptedFullProof": true,
+    "phaseMaximumBytes": 33554432,
+    "priorAssertionsOnlySourceOrderInference": true,
+    "rawMaximumBytes": 50331648
+  }
+}

@@ -1,0 +1,10 @@
+--- read-r1-192f
++++ read-r2-envelope
+@@ -76,6 +76,6 @@
+   b,_=regular(p);assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+ document={"schema":"pinkha-heading-cold-preflight-full-phase-read/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"phase":str(P),"source":dispatch["source"],"dispatch":dispatch,"dispatchBinding":bind(N/"controller-cold-r1-dispatch.json"),"dispatchRawBase64":base64.b64encode(dispatchBytes).decode(),"currentControllerNumericObservation":observation,"allCurrentControllerGroupAbsent":True,"locks":locks,"managedLeasePath":str(managed),"managedLeaseAbsent":True,"phaseNodes":nodes,"phaseNodeCount":len(nodes),"phaseFileCount":sum(x["type"]=="file" for x in nodes),"phaseLogicalBytes":total,"sourceInputsRehashed":301,"nativeDispatched":False,"grammarDispatched":False,"actualTestCounts":None,"reason":"Original unchanged resource admission refused an unquantified foreign managed reservation before managed lease/private source/resolve/test dispatch.","foreignOwnersAndReservationsUnchanged":True,"phaseAndOriginalsReadOnly":True,"absentPhaseMembers":absent,"processObservationNotSignalAuthority":True,"preflightQueryBoundary":"Original synchronous query progress is preserved completely; no invented individual PID identities. The exact original controller process group is freshly empty."}
+ raw=(json.dumps(document,sort_keys=True,separators=(",",":"))+"\n").encode();assert len(raw)<=48*1024**2
+-compressed=gzip.compress(raw,mtime=0);assert len(compressed)<=4*1024**2
++compressed=gzip.compress(raw,mtime=0);assert len(compressed)<=49*1024**2
+ signal.alarm(0)
+ print(json.dumps({"schema":"pinkha-heading-cold-preflight-full-phase-read-transport/1","rawBytes":len(raw),"rawSHA256":hashlib.sha256(raw).hexdigest(),"gzipBytes":len(compressed),"gzipSHA256":hashlib.sha256(compressed).hexdigest(),"gzipBase64":base64.b64encode(compressed).decode(),"phaseNodes":len(nodes),"phaseFiles":document["phaseFileCount"],"phaseLogicalBytes":total,"controllerPID":14387,"allCurrentControllerGroupAbsent":True,"allThreeLocksFree":True,"nativeDispatched":False},sort_keys=True))

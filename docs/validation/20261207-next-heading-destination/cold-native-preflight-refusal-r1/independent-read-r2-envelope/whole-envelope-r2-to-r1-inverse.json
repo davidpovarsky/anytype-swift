@@ -1,0 +1,82 @@
+{
+  "atUTC": "2026-12-07T20:19:31.789265+00:00",
+  "executed": false,
+  "launcher": {
+    "all4SupervisionFunctionsExact": true,
+    "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/launch-cold-preflight-refusal-r2.template.py",
+    "childSHA256": "976cad26315f51c2d97c967dd144d714c910b068be00a5909d63ff1eb84f5bef",
+    "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/launch-cold-preflight-refusal-r1.py",
+    "parentSHA256": "fd4fa265d1ee256499274f1a7f693bc7d03307161f5397450afeacf51e923f43",
+    "steps": [
+      {
+        "after": "ROOT_READ_GRANT_SHA256=\"UNBOUND_ROOT_COLD_PREFLIGHT_READ_R2\"",
+        "before": "ROOT_READ_GRANT_SHA256=\"e91bf1432d18b04258662551c385e2d882fba4d8bf84b0741e0596c06e2e0e3e\""
+      },
+      {
+        "after": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope\")",
+        "before": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1\")"
+      },
+      {
+        "after": "SCRIPT=BASE/\"read-cold-preflight-refusal-r2.py\"",
+        "before": "SCRIPT=BASE/\"read-cold-preflight-refusal-r1.py\""
+      },
+      {
+        "after": "'5ee3fc720b00b933a1a3e76d90c7d81d482fe1a3610382a11c306775fd98753d'",
+        "before": "'192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9'"
+      },
+      {
+        "after": "RECEIPT=BASE/\"cold-preflight-refusal-read-r2-transport.json\"",
+        "before": "RECEIPT=BASE/\"cold-preflight-refusal-read-r1-transport.json\""
+      },
+      {
+        "after": "OUT=BASE/\"cold-preflight-refusal-read-r2-stdout.bin\"",
+        "before": "OUT=BASE/\"cold-preflight-refusal-read-r1-stdout.bin\""
+      },
+      {
+        "after": "ERR=BASE/\"cold-preflight-refusal-read-r2-stderr.bin\"",
+        "before": "ERR=BASE/\"cold-preflight-refusal-read-r1-stderr.bin\""
+      },
+      {
+        "after": "OUT.stat().st_size<=66*1024**2",
+        "before": "OUT.stat().st_size<=8*1024**2"
+      },
+      {
+        "after": "value[\"gzipBytes\"]<=49*1024**2",
+        "before": "value[\"gzipBytes\"]<=4*1024**2"
+      },
+      {
+        "after": "archive=BASE/\"complete-phase-read-r2.json.gz\"",
+        "before": "archive=BASE/\"complete-phase-read-r1.json.gz\""
+      },
+      {
+        "after": "proof=BASE/\"actual-preflight-refusal-independent-read-r2.json\"",
+        "before": "proof=BASE/\"actual-preflight-refusal-independent-read-r1.json\""
+      },
+      {
+        "after": "import stat,resource\nassert sys.platform==\"linux\"\nassert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=48*1024**2,\"GCP startup RSS exceeds the modeled 48MiB base; no SSH launch\"\nPRIOR_BASE=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1')\nPRIOR_BINDINGS=[('read-cold-preflight-refusal-r1.py', 8244, '192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9'), ('launch-cold-preflight-refusal-r1.py', 8192, 'fd4fa265d1ee256499274f1a7f693bc7d03307161f5397450afeacf51e923f43'), ('cold-preflight-refusal-read-r1-transport.json', 2645, 'dc2258e293fc2a01c205a3e8b1d3a14c277591d7ee3fc7010b7889ec2213ec13'), ('cold-preflight-refusal-read-r1-stdout.bin', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'), ('cold-preflight-refusal-read-r1-stderr.bin', 89, 'bb1baff8d04e3f237081b05e7d66f8345e56784211fed513f2c5371f28565f34'), ('refusal-read-invocation-intent-r1.json', 336, 'a9ad63e33601148f408a6b88eb6564a1aa0d5004a3a2c985c7985f51b399b1b8'), ('actual-envelope-failure-r1.json', 17431, '7edab6d3346d7a54b058e80715bb6771ec5e223ace2c003695b0bf47c53a632e'), ('actual-refusal-read-submission-r1.json', 2243, '85ddd965a2a56d88d1a717b2e55044192058a08ea3bfe1546526e451ce41f399'), ('full-bound-public-readback-r1.json', 4565, 'd36e1990d270af3b49c052f364e110d514279b4cf5826b6944f090c44107759e')]\nfor priorName,priorSize,priorSHA in PRIOR_BINDINGS:\n priorPath=PRIOR_BASE/priorName;priorStat=priorPath.lstat()\n assert stat.S_ISREG(priorStat.st_mode) and not priorPath.is_symlink()\n priorBytes=priorPath.read_bytes();assert len(priorBytes)==priorSize and hashlib.sha256(priorBytes).hexdigest()==priorSHA\npriorReadClosureObservations=[]\nfor priorIdentity in [2236874,2236875,2236876]:\n priorObservation={\"identity\":priorIdentity,\"notSignalAuthority\":True}\n for priorLabel,priorFn in [(\"pidState\",os.kill),(\"groupState\",os.killpg)]:\n  try:priorFn(priorIdentity,0);priorObservation[priorLabel]=\"PRESENT\"\n  except ProcessLookupError:priorObservation[priorLabel]=\"ESRCH\"\n  except PermissionError:priorObservation[priorLabel]=\"EPERM\"\n assert priorObservation[\"pidState\"]==priorObservation[\"groupState\"]==\"ESRCH\",priorObservation\n priorReadClosureObservations.append(priorObservation)\nr={\"schema\":\"pinkha-heading-cold-preflight-independent-read-transport/1\"",
+        "before": "r={\"schema\":\"pinkha-heading-cold-preflight-independent-read-transport/1\""
+      },
+      {
+        "after": "r[\"priorReadFailure\"]={\"job\":\"job_b62240074f84\",\"proofSHA256\":\"7edab6d3346d7a54b058e80715bb6771ec5e223ace2c003695b0bf47c53a632e\",\"freshGCPNumericObservations\":priorReadClosureObservations,\"remoteReaderPID\":\"UNKNOWN_NOT_EMITTED\",\"noPriorRemoteNumericClosureClaim\":True}\np=None;retired=False",
+        "before": "p=None;retired=False"
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  },
+  "nativeReplayAuthorized": false,
+  "reader": {
+    "all3FunctionsExact": true,
+    "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/read-cold-preflight-refusal-r2.py",
+    "childSHA256": "5ee3fc720b00b933a1a3e76d90c7d81d482fe1a3610382a11c306775fd98753d",
+    "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/read-cold-preflight-refusal-r1.py",
+    "parentSHA256": "192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9",
+    "steps": [
+      {
+        "after": "assert len(compressed)<=49*1024**2",
+        "before": "assert len(compressed)<=4*1024**2"
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  },
+  "schema": "pinkha-cold-refusal-reader-envelope-whole-inverse/2"
+}

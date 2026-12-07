@@ -1,0 +1,57 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T20:10:21.236945+00:00",
+  "error": {
+    "message": "Expecting value: line 1 column 1 (char 0)",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/launch-cold-preflight-refusal-r1.py\", line 58, in <module>\n    value=json.loads(OUT.read_bytes())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+    "type": "JSONDecodeError"
+  },
+  "exitCode": 1,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2236876,
+  "pid": 2236876,
+  "readScope": "Complete actual cold preflight refusal phase",
+  "registeredBeforeUnmask": true,
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9",
+  "schema": "pinkha-heading-cold-preflight-independent-read-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-07T20:10:18.797079+00:00",
+  "state": "running",
+  "stderr": {
+    "bytes": 89,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/cold-preflight-refusal-read-r1-stderr.bin",
+    "sha256": "bb1baff8d04e3f237081b05e7d66f8345e56784211fed513f2c5371f28565f34"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/cold-preflight-refusal-read-r1-stdout.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "transportClosure": {
+    "exitCode": 1,
+    "groupState": "ESRCH",
+    "pgid": 2236876,
+    "pid": 2236876,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
