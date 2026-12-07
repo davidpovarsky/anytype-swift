@@ -1,0 +1,133 @@
+{
+  "activePIDs": [],
+  "allOwnedTransportProcessesClosed": true,
+  "argv": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=6",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "scaleway-mac",
+    "/usr/bin/python3 -c 'import pathlib,hashlib,os,socket; p=pathlib.Path('\"'\"'/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-r1-remote.py'\"'\"'); b=p.read_bytes(); assert socket.gethostname()=='\"'\"'109bcd84-6a7a-475f-9c53-0cf427912d04'\"'\"' and os.getuid()==os.geteuid()==501; assert len(b)==12656 and hashlib.sha256(b).hexdigest()=='\"'\"'cc0f7a643e1cd2e14bfd753838804a89810569dcbe4d0950cad364c3bfdbd205'\"'\"'; os.execv('\"'\"'/usr/bin/python3'\"'\"',['\"'\"'/usr/bin/python3'\"'\"',str(p)])'"
+  ],
+  "bounds": {
+    "cleanupReserveSeconds": 10,
+    "gcpMemoryBytes": 268435456,
+    "innerResolveSeconds": 180,
+    "innerTestSeconds": 480,
+    "outputBytesPerStream": 4194304,
+    "remoteHardSeconds": 900,
+    "remoteNormalSeconds": 840,
+    "totalSeconds": 930
+  },
+  "exitCode": 0,
+  "finished": "2026-12-07T18:09:59.260666+00:00",
+  "launcherSHA256": "c46f5c01191ca8b64bc31d67cc3f6e53dacf10c6bc69b96a676bcbd31964eb5a",
+  "nativeAcceptanceNotInferredFromTransport": true,
+  "nativeRunsRequested": 1,
+  "ownKernelMaximumRSSBytes": 17670144,
+  "phase": "document-filename-core12-r1",
+  "remoteSupervisorResult": {
+    "allOriginalProcessesClosed": true,
+    "closureError": null,
+    "error": null,
+    "exitCode": 0,
+    "lease": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-document-filename-core12-r1-launch.json",
+    "leaseSHA256": "57c154d924c4606f576ebac27c64fee8d4841a0b24a6903288cda1c17ff160a5",
+    "nativeResult": {
+      "dependencyCount": 417,
+      "failedMethods": [],
+      "inputCount": 300,
+      "nativeAcceptance": true,
+      "ownedClosureVerified": true,
+      "passedMethods": [
+        "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+        "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+        "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+        "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+        "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+        "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle",
+        "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+        "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+        "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+        "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+        "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+        "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems"
+      ],
+      "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/document-filename-core12-r1/result-controller.json",
+      "resolveExit": 0,
+      "sha256": "8d73537154610b4441a85af26391d91dde9f6e04b020c36963a7086a5736c586",
+      "startedMethods": [
+        "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+        "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+        "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+        "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+        "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+        "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle",
+        "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+        "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+        "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+        "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+        "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+        "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems"
+      ],
+      "testExit": 0
+    },
+    "receipt": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-r1-outer.json",
+    "receiptSHA256": "a0630749f55ed292d8d657888f31d807c75954aba23e5e07192045453080ff46",
+    "status": "ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED"
+  },
+  "remoteSupervisorSHA256": "cc0f7a643e1cd2e14bfd753838804a89810569dcbe4d0950cad364c3bfdbd205",
+  "retired": [
+    {
+      "exit": 0,
+      "freshObservation": {
+        "groupMembers": [],
+        "groupProbe": "ESRCH",
+        "numericPGID": 2173186,
+        "numericPID": 2173186,
+        "pidProbe": "ESRCH"
+      },
+      "futureSignalAuthority": false,
+      "kernelMaximumRSSBytes": 17670144,
+      "pgid": 2173186,
+      "pid": 2173186,
+      "retired": true,
+      "retiredAt": "2026-12-07T18:09:59.250197+00:00",
+      "serial": 1,
+      "signals": [],
+      "started": "2026-12-07T18:08:30.397647+00:00",
+      "wait4ReapedExactOwnPID": true
+    }
+  ],
+  "schema": "pinkha-document-filename-core12-strict-ssh-launch/1",
+  "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+  "specSHA256": "006fc8a81e93e8673701a17720173683c6c6bda73f5be437c81c1de0ce64b380",
+  "sshPGID": 2173186,
+  "sshPID": 2173186,
+  "started": "2026-12-07T18:08:30.396650+00:00",
+  "status": "REMOTE_RESULT_RETAINED",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/document-filename-core12-r1-transport.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2363,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/document-filename-core12-r1-transport.stdout",
+    "sha256": "2cbd245628fdf45de638db7bcb1ff66d047ccc7c7d95c85e4d1dd88ce0d44f96"
+  },
+  "wrapperSHA256": "912ddd1fa37b41730cf3b4f92bc588b91bf16a5de6f13f50e7727cb4a37ca4ce"
+}
