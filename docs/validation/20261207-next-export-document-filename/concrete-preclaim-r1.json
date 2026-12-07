@@ -1,0 +1,100 @@
+{
+  "schema": "pinkha-export-document-filename-preclaim/1",
+  "status": "PROPOSED_SCOPE_ONLY_NO_PRODUCT_WRITE",
+  "baseQualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+  "rootIntakeClosure": "f84631; parent reports299 children+controller fresh300absent and original19status/pins retained",
+  "classification": "IMPLEMENT_GAP",
+  "taskParent": "1219882515725832",
+  "observedGap": {
+    "fact": "PinkhaNativeDocumentExporter.export receives the immutable authorized snapshot containing the original document title, but always creates Pinkha.docx or Pinkha.pdf. Its actual Coordinator caller exposes that returned URL directly through ShareLink.",
+    "sourceOnly": true,
+    "nativeReproduction": "NOT_RUN",
+    "userVisibleImprovement": "Use the original document title as the safe default output basename when the user saves or shares the generated PDF/DOCX.",
+    "requirementsBasis": "Original Stage3 whole-document DOCX/Hebrew PDF workflow and actual Save or share consumer. The proposed filename improvement is an inference from that workflow, not a claim that an existing Asana task explicitly specifies this exact filename algorithm."
+  },
+  "proposedWritePaths": [
+    "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+    "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+    "docs/validation/20261207-next-export-document-filename/"
+  ],
+  "protectedReadOnlyPaths": [
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+    "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportPresentation.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift"
+  ],
+  "originalSourceChain": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "gitBlob": "6f6f9e913444a24cc1a891b023c0c2c04c2f97a2",
+      "contract": "capture constructs snapshot.title from after.details.name inside existing read validation; no invented field/title and no capture change"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "gitBlob": "c2a3cebe261098b479dfb3bd3b512f47bad58019",
+      "contract": "public immutable title:String in original genuine Snapshot"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "gitBlob": "3586121c511d4e6b772190dcb901cf555d89a69e",
+      "contract": "original snapshot→detached exporter→Task cancellation check→authorizeRead→presentation.complete→ShareLink(URL); rejected/cancelled result removes output.deletingLastPathComponent"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "gitBlob": "15df34dcd8e7d5fd2a8a499502fd365a9e7bb525",
+      "sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+      "bytes": 1997,
+      "contract": "UUID-scoped temp directory; original DOCX parts and ZIPFoundation; atomic PDF write; catch removes only its own directory"
+    }
+  ],
+  "proposedBehavior": {
+    "titleInput": "snapshot.title only; never objectID, a synthetic document title, remote/provider lookup, persistence write or UI state",
+    "trim": "Trim only leading/trailing Foundation whitespacesAndNewlines, matching the original String.trimmed convention.",
+    "unsafe": "Replace path separators slash/backslash and colon, Unicode control-category scalars and line/paragraph separators with a deterministic visible separator in the filename only. Keep ordinary Hebrew niqqud, combining sequences, variation selectors and emoji joiners intact.",
+    "fallback": "Retain the original neutral basename Pinkha for an empty unusable stem or reserved dot/dot-dot component. No fabricated content title.",
+    "boundedComponent": "Preserve a complete extended-grapheme prefix within a declared UTF8 byte budget that leaves room for the original .docx/.pdf extension; do not split UTF8 or normalize source Unicode.",
+    "urlScope": "Change only output URL lastPathComponent within the already-created unique directory. Keep actual format extension controlled by the original switch.",
+    "collisions": "Keep one original UUID directory per invocation, including same-title exports; no overwrite, reuse, deduplication or deletion of any prior result.",
+    "payload": "Original PDF/DOCX writer calls, immutable snapshot, all input title/body/footnote/image bytes, ZIP part names/data and atomic write behavior remain unchanged. Byte/content comparisons must keep generation metadata explicit rather than normalize it away.",
+    "cleanup": "Keep original catch cleanup and caller cancellation/rejected-result cleanup unchanged; no new artifact-retirement policy and no ShareLink/UI change."
+  },
+  "plannedVerification": {
+    "core": "Focused original PinkhaKit tests for ordinary Hebrew/niqqud/English/mixed title preservation, decomposed Unicode and emoji clusters, trim, separators/control scalars, empty/dot fallback, literal percent sequences, long UTF8-boundary cases, deterministic output and format extension separation.",
+    "native": "Two genuine original adapter fixture methods (DOCX and PDF) under the real AnytypeTests synchronized root; exercise distinct and duplicate titles, exact resulting component/parent, all original payload bytes/parts and ownership/cleanup behavior. Capture original generic-name failure before candidate when native allocation is granted.",
+    "appMembership": {
+      "pbxBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "root": "AnytypeTests",
+      "group": "3D0DC0E12DFC9BC000E555FD",
+      "target": "03C5C53F22DFD90C00DD91DE",
+      "change": "NONE"
+    },
+    "nativeStatus": "NOT_RUN",
+    "unchangedGates": "Punctuation2FAIL/20assertions, copy804/color69, full document/PDF/App/Word/device acceptance remain OPEN and retain all existing evidence; filename success cannot close them."
+  },
+  "ownership": {
+    "threeHostSummary": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-preclaim-r1/three-host-exact-ownership-summary-r1.json",
+      "bytes": 23734,
+      "sha256": "794dd05328055f901953f88d7020e07a33e09f40b98dc80f93a0a314cdcbdea7"
+    },
+    "observed": "GCP792/Mac1 362/Mac2 361 current registered rows; proposed new files/docs absent and proposed existing adapter not dirty; all observed adapter bytes match.2434 actual read children closed; both strict SSHs closed; no observed index/config mutations.",
+    "limits": "Missing/bare/error/excluded build/cache registrations remain UNKNOWN/held. No owner is released from stale HB, completed task, absence or this read.",
+    "currentSiblingStatements": "Research and Engine each explicitly report no held/current/planned write in the adapter or proposed export scope. Their statements do not release original owners.",
+    "originalUI": "Asana1221173583807954 explicitly owns Coordinator ExportView suffix + Presentation + old tests; untouched.",
+    "originalWriters": "PDF/DOCX/helper/image/capture providers and their original owners remain protected; this proposal adds only filename policy and the native adapter's output component selection."
+  },
+  "proposedBranch": "codex/chatgpt-wave15-next-export-document-filename-20261207",
+  "resources": {
+    "sourceDiskMiB": 160,
+    "sourceRAMMiB": 256,
+    "native": 0,
+    "custody": 0,
+    "macWriteOrBuildAllocation": false
+  },
+  "execution": "No source/product mutation until exact Root allocation. No Native, source stage, test replay, cache mutation, shared ref change or deployment is authorized by this preclaim."
+}

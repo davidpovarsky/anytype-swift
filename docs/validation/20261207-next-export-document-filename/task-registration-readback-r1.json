@@ -1,0 +1,19 @@
+{
+  "data": {
+    "gid": "1221241530544072",
+    "completed": false,
+    "modified_at": "2026-12-07T15:26:23.147Z",
+    "name": "Export — preserve safe original document titles in PDF/DOCX filenames",
+    "notes": "Source-only implementation allocated by Root on qualified 83eac610282470663ef9ae493070ee4576f07d49.\n\nOwner: PDF/export lane, agent-ebb7b5e133444fe2b05edab1e3730b6d; conversation conv-255b921ab603498188a57fe1ea49dfdb; run chat-63658821a11f4f64b8e22df46a7427eb.\n\nGrant: /mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-preclaim-r1/root-source-allocation-r1.json — 7740 bytes, SHA256 53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8.\n\nExact scope:\n- Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift\n- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift\n- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift\n- AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift\n- docs/validation/20261207-next-export-document-filename/\n\nProduct gap: the original adapter exports every document as Pinkha.pdf/Pinkha.docx even though the authorized immutable snapshot already contains its genuine title and the original ShareLink uses that file URL.\n\nImplementation: a safe, deterministic title-derived lastPathComponent; trim original whitespace/newline convention, replace separators/controls in filename only, preserve Hebrew/Unicode graphemes and bounded UTF8, original Pinkha fallback and controlled actual-format extension. Keep original per-export UUID, writers, immutable snapshot, ZIP/atomic writes and all cleanup behavior unchanged.\n\nPreclaim: 8981f35424d12f8865ebeb2b663d287037c95b9ef5432df776f33ff87d82c441; fresh three-host ownership summary 794dd05328055f901953f88d7020e07a33e09f40b98dc80f93a0a314cdcbdea7, all 2434 read children closed. New paths absent; no exact dirty collision. Unknown/original UI, Writer, DOCX/image/provider owners remain held.\n\nBranch: codex/chatgpt-wave15-next-export-document-filename-20261207 (isolated normal child of 83eac).\n\nResources: source 160 MiB disk / 256 MiB RAM. Native 0; custody 0. No Mac source-stage/build/test allocation.\n\nValidation to prepare: original PinkhaKit filename contract tests plus two genuine original-adapter PDF/DOCX methods under AnytypeTests, with original generic-name baseline before candidate when separately allocated. All runtime results currently NOT_RUN.\n\nBroader gates remain OPEN: punctuation 2 FAIL / 20 assertions; copy804, color69, full document/PDF/App/Word/device. This source task cannot close them.",
+    "parent": {
+      "gid": "1219882515725832",
+      "resource_type": "task"
+    },
+    "projects": [
+      {
+        "gid": "1219604672449660",
+        "resource_type": "project"
+      }
+    ]
+  }
+}

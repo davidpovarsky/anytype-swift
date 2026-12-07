@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha-original-export-filename-plan/1",
+  "task": "1221241530544072",
+  "parentTask": "1219882515725832",
+  "status": "SOURCE_IMPLEMENTED_RUNTIME_NOT_RUN",
+  "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+  "branch": "codex/chatgpt-wave15-next-export-document-filename-20261207",
+  "sourceGrantSHA256": "53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8",
+  "writePaths": [
+    "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+    "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+    "docs/validation/20261207-next-export-document-filename/"
+  ],
+  "classification": "All four code paths and own docs are downstream Pinkha paths; no upstream file, project registration, dependency or generated source is edited.",
+  "contract": {
+    "title": "Only immutable snapshot.title",
+    "trim": "Foundation whitespacesAndNewlines at edges, also after bounded prefix",
+    "replacement": "Each slash, backslash, colon, Cc control, line separator or paragraph separator becomes one ASCII hyphen",
+    "preserved": "All other Unicode scalars; no NFC/NFD normalization, percent decoding or case conversion. Extended graphemes remain whole.",
+    "budget": "Complete output component <=240 UTF8 bytes including actual .pdf/.docx",
+    "fallback": "Original Pinkha for empty/whitespace/dot-only bounded stem or an oversized first grapheme",
+    "existingTitleExtension": "Preserved literally as stem text. Report.PDF -> Report.PDF.docx when format is DOCX; only the final controlled suffix declares the actual file format.",
+    "collisions": "Original separate UUID directories remain; no filename-level overwrite/deduplication"
+  },
+  "sourceDelta": "Exactly two original output filename expressions; whole inverse returns original1997B1fccff. Entire writer/ZIP/package/atomic/cancellation/catch/caller implementation is inherited unchanged.",
+  "fixtures": {
+    "coreClass": "PinkhaDocumentExportFileNameTests",
+    "coreMethods": [
+      "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+      "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+      "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+      "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+      "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems",
+      "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+      "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+      "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+      "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+      "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+      "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+      "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle"
+    ],
+    "nativeClass": "PinkhaNativeDocumentExportFileNameTests",
+    "nativeMethods": [
+      "testDOCXTitleNamesPreserveAllPartsAndSeparateExportOwnership",
+      "testPDFTitleNamesPreserveOriginalPagesAndSeparateExportOwnership"
+    ],
+    "nativeCasesPerMethod": 8,
+    "retention": "Complete actual PDF/DOCX bytes and JSON evidence kept as XCTest keepAlways attachments before fixture-owned temporary directories are removed. Only successfully returned, validated original UUID directories are owned by the fixture.",
+    "docx": "All original part names, CRC and full part bytes equal PinkhaDOCXExport.parts(for: same original snapshot); full ZIP retained without timestamp rewriting.",
+    "pdf": "Complete actual and independent original-writer PDFs retained. All pages, native text, bounds, rotation and full-page RGBA are compared. Original PDF title equals unmodified snapshot.title. Raw byte equality and native metadata differences are recorded rather than normalized.",
+    "scopeLimit": "Adapter equivalence for these short documents; no claim to new general copy/color/whole-PDF acceptance."
+  },
+  "baseline": {
+    "status": "UNBOUND_NOT_RUN",
+    "route": "The real AnytypeTests target, or another separately owner-reviewed exact-original adapter route; no substitute writer or copied model.",
+    "source": "Exact original adapter1fccff and current83e writers, plus the unchanged new App2 fixture only. It contains no new helper reference.",
+    "expected": "Source inference: generic Pinkha basenames disagree with the six nonfallback names per format; original source, complete returned files and all assertion counts must be retained.",
+    "gate": "A separately granted original native route, resource/owner admission, exact compile membership, toolchain and full custody are required. Original App/SDK ownership may block this route; no App success is inferred from Core12."
+  },
+  "candidate": {
+    "status": "UNBOUND_NOT_RUN",
+    "core": "Original full PinkhaKit package with exactly the two new helper/test inputs, 300 package inputs; focused Core12 filtering subject to separately reviewed runner.",
+    "native": "Same unchanged App2 fixture and original writers on the candidate; preserve original red baseline. Requires separate actual runtime allocation.",
+    "sourceStageBinding": null,
+    "nativeBinding": null
+  },
+  "resources": {
+    "currentSourceDiskMiB": 160,
+    "currentSourceRAMMiB": 256,
+    "nativeMiB": 0,
+    "custodyMiB": 0,
+    "macStage": false,
+    "proposedNativeAllocation": null
+  },
+  "openGates": [
+    "punctuation 2 FAIL / 20 assertions",
+    "copy804",
+    "color69",
+    "full document/PDF",
+    "full App",
+    "Word",
+    "physical device",
+    "native baseline and candidate for this task"
+  ]
+}
