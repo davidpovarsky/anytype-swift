@@ -1,0 +1,13 @@
+--- Media-hosted-baseline-source-r1.py
++++ Media-hosted-baseline-source-r2.py
+@@ -1281,7 +1281,9 @@
+     r["owned_process_closure"] = closure
+     r["all_owned_processes_and_device_closed"] = all_closed
+     r["actual_test_result_reconciled"] = test_result_reconciled
+-    r["runtime_result_qualified"] = bool(test_result_reconciled and
++    r["runtime_result_qualified"] = bool(test_result_reconciled and all_closed and
++        r.get("source_sdk_stable") is True and r.get("native_binary_custody_complete") is True and
++        r.get("generated_inputs_after",{}).get("fullSourceExact") is True and
+         r.get("actual_fixture_witnesses",{}).get("allActualSourceMethodsCovered") is True)
+     r["cache_reuse_safe"] = bool(all_closed and r.get("source_sdk_stable") is True and
+         r.get("native_binary_custody_complete") is True and

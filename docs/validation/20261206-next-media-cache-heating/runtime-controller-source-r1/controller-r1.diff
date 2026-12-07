@@ -1,0 +1,1108 @@
+--- original-pending-share-cb049.py
++++ original-media-hosted-baseline-80c599.py
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python3
+-"""Finite original PendingShare hosted XCTest controller, SOURCE ONLY until allocated.
+-
+-Real f34 external host + the actual whole State/Storage/Retry sources, with
+-the reviewed reversible import adapters. No copied SDK types or producer build.
+-Build-only is zero tests. Test mode requires a separately recorded, explicit
+-handoff of the exact original owned simulator and returns it Shutdown.
++"""Finite genuine original MediaCacheHeating hosted baseline controller.
++
++SOURCE ONLY. An exact new Root allocation is mandatory before this controller
++can create a phase. The complete original f34 host and one whole original
++service/identical 14-method fixture are consumed without source adaptations.
++The first controller admits baseline only. Candidate is a later reviewed child
++after actual baseline results, complete custody and independent closure.
+ """
+ import argparse
+ import datetime
+@@ -32,49 +33,87 @@
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+ HOME_POLICY_SHA = "0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
+-WORK = P("/Users/m1/builds/pinkha-next-pending-share-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-media-cache-heating-255b921a")
+ DIST = P("/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution")
+ DEV = "/Applications/Xcode_27.2.app/Contents/Developer"
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+-DOC_PATH = "docs/validation/20261206-next-pending-share-ownership"
++DOC_PATH = "docs/validation/20261206-next-media-cache-heating/runtime-source-r1"
++CONTROLLER_DOC_PATH = "docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1"
+ QUALIFICATION_SHA = "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c"
+ ORIGINAL_MODULE_SHA = "542104afa15a87fce72c5ef7632a31b4f4648d1097db46f889cfdc03ef778612"
+-GENERATOR_SHA = "9e86ac70bed17130e9a142d80989fdacfa6bbb566b4ba49e9c38f2d73edc1e66"
++GENERATOR_SHA = "14b483e2b952a36879daee4bb3186343f05dba28c964e5be8d82bbe58fb5599b"
+ RECIPE_SHA = "cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649"
+-COMPILER_CONTROLLER_SHA = "9fcab2076f5315900d2b4b98850a8e7973727f60be9556c58d32d90f08e8401a"
++BINDING_SHA = "a2fac01466430bfaeb9c5f69de372fb4ed49ec6506e7ad8a0b92a25eaf745677"
++BASELINE_PRODUCT_SOURCE = "e4b4448086ca331d4dee3dfc6393cb068a64ca4d"
++CANDIDATE_PRODUCT_SOURCE = "b09079e1893b13dedc2bf8f4dcea1b347dab2601"
++# Historical identity is only an allowlist; it is not a new device allocation.
+ PRIOR_DEVICE = "7784B887-894C-4A96-A9E1-583059B6585C"
+ PRIOR_OWNER_RECORD = P("/Users/m1/builds/pinkha-next-root-255b921a/quick-move-sdk-consumer/owned-simulator.json")
+ PRIOR_OWNER_RECORD_SHA = "e66b7036c063e3ce80d6afc065835845790605b9d21cec866279a5c5a8a20aee"
+ PRIOR_DEVICE_LOCK = PRIOR_OWNER_RECORD.parent / "native-cache.lock"
++HANDLED = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT, signal.SIGHUP}
+ a = argparse.ArgumentParser()
+ a.add_argument("--source", required=True)
+ a.add_argument("--attempt", required=True)
+-a.add_argument("--cohort", choices=["baseline", "candidate"], required=True)
++a.add_argument("--cohort", choices=["baseline"], required=True)
+ a.add_argument("--phase", choices=["build", "test"], required=True)
+ a.add_argument("--expected-controller-sha256", required=True)
+-a.add_argument("--compiler-receipt", required=True)
+-a.add_argument("--compiler-receipt-sha256", required=True)
++a.add_argument("--allocation-plan", required=True)
++a.add_argument("--allocation-plan-sha256", required=True)
+ a.add_argument("--device-authorization")
+ a.add_argument("--device-authorization-sha256")
+ args = a.parse_args()
+ assert re.fullmatch("[a-f0-9]{40}", args.source)
+ assert re.fullmatch("[a-z0-9][a-z0-9-]{1,55}", args.attempt)
+ assert re.fullmatch("[a-f0-9]{64}", args.expected_controller_sha256)
+-assert re.fullmatch("[a-f0-9]{64}", args.compiler_receipt_sha256)
++assert re.fullmatch("[a-f0-9]{64}", args.allocation_plan_sha256)
+ assert sys.platform == "darwin" and socket.gethostname() == EXPECTED_HOST
+ assert os.getuid() == os.geteuid() == 501
+ assert hashlib.sha256(P("/Users/m1/AGENTS.md").read_bytes()).hexdigest() == HOME_POLICY_SHA
+-repo = P(__file__).resolve().parents[3]
++repo = P(__file__).resolve().parents[4]
+ assert repo == WORK / "source" and repo.resolve() == repo
+ assert hashlib.sha256(P(__file__).read_bytes()).hexdigest() == args.expected_controller_sha256
+ assert bool(args.device_authorization) == bool(args.device_authorization_sha256)
+ assert bool(args.device_authorization) == (args.phase == "test")
+ OWN_DISK = (6 if args.phase == "build" else 8) * GIB
+ OWN_MEMORY = 3 * GIB
++SOURCE_DISK, SOURCE_MEMORY = 64*MIB, 256*MIB
++ROOT_DISK, ROOT_MEMORY = 256*MIB, 256*MIB
+ START = time.monotonic()
+ DEADLINE = START + 2400
+ HARD_DEADLINE = START + 2700
+ finalizing = False
++cancel_requested = None
++# Pin a real future allocation before creating any phase. The published template
++# has status SOURCE_ONLY_UNALLOCATED and cannot satisfy this gate.
++allocation_path = P(args.allocation_plan)
++assert allocation_path.is_relative_to(WORK/"inputs") and allocation_path.resolve() == allocation_path
++allocation_stat = allocation_path.lstat()
++assert stat.S_ISREG(allocation_stat.st_mode) and not allocation_path.is_symlink()
++assert allocation_stat.st_uid == 501 and allocation_stat.st_size <= MIB
++allocation_raw = allocation_path.read_bytes()
++assert hashlib.sha256(allocation_raw).hexdigest() == args.allocation_plan_sha256
++allocation_after = allocation_path.lstat()
++assert (allocation_stat.st_dev,allocation_stat.st_ino,allocation_stat.st_size,
++        allocation_stat.st_mtime_ns,allocation_stat.st_ctime_ns) == (
++        allocation_after.st_dev,allocation_after.st_ino,allocation_after.st_size,
++        allocation_after.st_mtime_ns,allocation_after.st_ctime_ns)
++allocation = json.loads(allocation_raw)
++assert allocation["schema"] == "pinkha.original-media-cache-heating-hosted-allocation/1"
++assert allocation["status"] == "EXPLICIT_ROOT_ALLOCATION"
++assert allocation["root_agent_id"] == ROOT_AGENT and allocation["agent_id"] == AGENT
++assert allocation["conversation_id"] == CONVERSATION and allocation["run"] == RUN
++assert allocation["host"] == EXPECTED_HOST and allocation["attempt"] == args.attempt
++assert allocation["source_sha"] == args.source and allocation["cohort"] == args.cohort
++assert allocation["phase"] == args.phase and allocation["controller_sha256"] == args.expected_controller_sha256
++assert allocation["generator_sha256"] == GENERATOR_SHA and allocation["binding_sha256"] == BINDING_SHA
++assert allocation["recipe_sha256"] == RECIPE_SHA and allocation["root_authorization_reference"]
++assert allocation["own_native_disk_bytes"] == OWN_DISK and allocation["own_native_memory_bytes"] == OWN_MEMORY
++assert allocation["own_source_disk_bytes"] == SOURCE_DISK and allocation["own_source_memory_bytes"] == SOURCE_MEMORY
++assert allocation["root_source_disk_bytes"] == ROOT_DISK and allocation["root_source_memory_bytes"] == ROOT_MEMORY
++assert allocation["original_app_future_disk_bytes"] == 10*GIB and allocation["os_disk_bytes"] == 4*GIB
++assert allocation["dynamic_os_memory_bytes"] == 2*GIB
++assert allocation["device_authorization_sha256"] == args.device_authorization_sha256
+ phase = WORK / "evidence" / args.attempt
+ assert phase.parent.is_dir() and phase.parent.resolve() == phase.parent
+ assert not os.path.lexists(phase)
+@@ -82,6 +121,7 @@
+ env = dict(os.environ, DEVELOPER_DIR=DEV)
+ children, locks = [], []
+ retired_popen_identities = {}
++child_rows = {}
+ generator_read_closure_history = None
+ lease = leasepath = cache = cache_owner = sdk_before = None
+ source_inputs = {}
+@@ -89,23 +129,28 @@
+ simulator_touched = False
+ test_result_reconciled = False
+ exit_code = 125
+-r = {"schema": "pinkha.original-pending-share-hosted-native/1",
++r = {"schema": "pinkha.original-media-cache-heating-hosted-native/1",
+      "agent_id": AGENT, "conversation_id": CONVERSATION, "run": RUN,
+      "source_sha": args.source, "attempt": args.attempt, "cohort": args.cohort,
+      "phase": args.phase, "status": "PREFLIGHT", "tests_run": 0,
++     "controller_pid": os.getpid(), "controller_pgid": os.getpgid(0),
+      "controller_sha256": args.expected_controller_sha256,
++     "allocation_plan": {"path":str(allocation_path),"sha256":args.allocation_plan_sha256,"value":allocation},
+      "budget": {"diskBytes": OWN_DISK, "memoryBytes": OWN_MEMORY,
+-                "originalAppFutureDiskBytes": 10*GIB, "sharedOSDiskBytes": 4*GIB},
+-     "scope": "Actual original source and original f34 hosted XCTest only; no current App/DI/SpaceShareViewModel/RPC/invite delivery/cross-process CAS/unstructured savePendingAndRunChain lifetime acceptance",
++                "sourceDiskBytes":SOURCE_DISK,"sourceMemoryBytes":SOURCE_MEMORY,
++                "originalAppFutureDiskBytes":10*GIB,"sharedOSDiskBytes":4*GIB},
++     "scope": "Actual original MediaCacheHeating service and f34 hosted XCTest only; no current full App/DI/Chat/Discussion/managed-T2/Heart/Journal/middleware RPC or opaque-ID ownership acceptance",
+      "commands": [], "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+ 
+ def now():
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ def remaining(cap=2400):
++    if not finalizing and cancel_requested is not None:
++        raise InterruptedError("Owned finite controller cancellation requested")
+     seconds = DEADLINE - time.monotonic()
+     assert seconds > 0, "Finite overall native phase deadline"
+-    return max(0.01, min(float(cap), seconds))
++    return max(0.01,min(float(cap),seconds))
+ 
+ def sha(path):
+     h = hashlib.sha256()
+@@ -141,107 +186,159 @@
+     except PermissionError:
+         return False
+ 
+-def retire_closed_identity(label, p, observation):
+-    # Key by the actual Popen object, never by a reusable PID/PGID number.
+-    if (observation.get("parentReaped") is True and observation.get("pidAbsent") is True
+-            and observation.get("groupAbsent") is True):
+-        retired_popen_identities.setdefault(id(p), {
+-            "label":label,"pid":p.pid,"pgid":p.pid,"exit":p.poll(),
+-            "parentReaped":True,"pidAbsent":True,"groupAbsent":True,
+-            "identityRetiredAt":now(),"futureSignalAuthority":False})
++def reap_owned(p):
++    """The only reaper. Retirement precedes unmasking and is permanent."""
++    if id(p) in retired_popen_identities:
++        return True
++    row = child_rows[id(p)]
++    old = signal.pthread_sigmask(signal.SIG_BLOCK, HANDLED)
++    try:
++        pid, status, usage = os.wait4(p.pid, os.WNOHANG)
++        assert pid in (0,p.pid)
++        if not pid:
++            return False
++        p.returncode = os.waitstatus_to_exitcode(status)
++        history = {"label":row["label"],"pid":p.pid,"pgid":p.pid,
++                   "exit":p.returncode,"waitStatus":status,"parentReaped":True,
++                   "childMaxRSSBytes":int(usage.ru_maxrss),"signalAuthorityRetired":True,
++                   "identityRetiredAt":now(),"futureSignalAuthority":False,
++                   "pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True)}
++        history["closureVerified"] = history["pidAbsent"] and history["groupAbsent"]
++        # Strong Popen references remain in children; object identities cannot recycle.
++        retired_popen_identities[id(p)] = history
++        row.update(history)
++        return True
++    finally:
++        signal.pthread_sigmask(signal.SIG_SETMASK, old)
+ 
+ def current_child_closure(label, p):
+-    historical = retired_popen_identities.get(id(p))
+-    if historical is not None:
+-        return {**historical,"historicallyClosed":True,
+-                "currentNumericObservation":{"pidAbsent":absent(p.pid),
+-                    "groupAbsent":absent(p.pid,True),"reacquiresOwnership":False}}
+-    observation = {"label":label,"pid":p.pid,"pgid":p.pid,"exit":p.poll(),
+-                   "parentReaped":p.poll() is not None,"pidAbsent":absent(p.pid),
+-                   "groupAbsent":absent(p.pid,True)}
+-    retire_closed_identity(label,p,observation)
+-    return observation
++    history = retired_popen_identities.get(id(p))
++    if history is None:
++        return {"label":label,"pid":p.pid,"pgid":p.pid,"exit":p.returncode,
++                "parentReaped":False,"signalAuthorityRetired":False,
++                "pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True)}
++    numeric = {"pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True),
++               "reacquiresOwnership":False}
++    if not history["closureVerified"] and numeric["pidAbsent"] and numeric["groupAbsent"]:
++        history.update(pidAbsent=True,groupAbsent=True,closureVerified=True,closureVerifiedAt=now())
++    return {**history,"historicallyClosed":history["closureVerified"],
++            "currentNumericObservation":numeric}
+ 
+ def stop_owned(p):
+-    if id(p) in retired_popen_identities:
+-        return {"signals":[],"identityAlreadyRetired":True,
+-                "historicalClosure":retired_popen_identities[id(p)],
+-                "currentNumericObservation":{"pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True),
+-                                             "reacquiresOwnership":False}}
++    """Only the exact still-unreaped leader authorizes an owned group signal."""
++    row = child_rows[id(p)]
+     actions = []
+-    # Owned current Popen group, including surviving descendants of a reaped leader.
+-    for sig, grace in [(signal.SIGTERM, 10), (signal.SIGKILL, 10)]:
+-        if absent(p.pid, True):
++    for sig, grace in [(signal.SIGTERM,10),(signal.SIGKILL,10)]:
++        if id(p) in retired_popen_identities or time.monotonic() >= HARD_DEADLINE:
+             break
++        assert p.returncode is None
+         try:
+-            os.killpg(p.pid, sig)
++            os.killpg(p.pid,sig)
+             actions.append(int(sig))
+         except ProcessLookupError:
+-            break
+-        until = min(time.monotonic() + grace,HARD_DEADLINE)
++            pass
++        until = min(time.monotonic()+grace,HARD_DEADLINE)
+         while time.monotonic() < until:
+-            p.poll()
+-            if absent(p.pid, True):
++            if reap_owned(p):
++                break
++            time.sleep(0.05)
++    # After wait4 no numeric PID/PGID observation revives signal authority.
++    until = min(time.monotonic()+2,HARD_DEADLINE)
++    observation = current_child_closure(row["label"],p)
++    while observation["parentReaped"] and not observation["groupAbsent"] and time.monotonic() < until:
++        time.sleep(0.05)
++        observation = current_child_closure(row["label"],p)
++    return {**observation,"signals":actions}
++
++def command(label, argv, limit=30, cleanup=False):
++    assert re.fullmatch("[a-z0-9-]+",label)
++    timeout = min(float(limit),HARD_DEADLINE-time.monotonic()) if cleanup else remaining(limit)
++    assert timeout > 0, "Finite cleanup deadline"
++    outpath, errpath = phase/(label+".stdout"), phase/(label+".stderr")
++    row = {"label":label,"argv":argv,"started":now(),"timeoutSeconds":timeout,
++           "parentReaped":False,"signalAuthorityRetired":False,"launchStarted":False}
++    p = None
++    stdout = stderr = None
++    error = None
++    r["commands"].append(row)
++    save()
++    try:
++        # Cleanup covers output creation, spawning, registration and receipt writes.
++        stdout = outpath.open("xb")
++        stderr = errpath.open("xb")
++        old = signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)
++        try:
++            if not cleanup and not finalizing and cancel_requested is not None:
++                raise InterruptedError("Cancellation was already observed before child launch")
++            inherited = sorted(int(x) for x in old)
++            bootstrap = ("import os,signal,sys; signal.pthread_sigmask(signal.SIG_SETMASK,"
++                         + repr(inherited) + "); os.execvpe(sys.argv[1],sys.argv[1:],os.environ)")
++            row["launchStarted"] = True
++            p = subprocess.Popen([sys.executable,"-c",bootstrap,*argv],cwd=phase,env=env,
++                                 stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
++                                 start_new_session=True)
++            children.append((label,p))
++            child_rows[id(p)] = row
++            row.update(pid=p.pid,pgid=p.pid,samePIDExecEnvelope=True,inheritedSignalMask=inherited)
++            if lease is not None:
++                lease.setdefault("owned_children",[]).append({"phase":label,"pid":p.pid,"pgid":p.pid})
++                lease["child_pid"] = p.pid
++                lease["phase"] = label
++                lease_save()
++            save()
++        finally:
++            signal.pthread_sigmask(signal.SIG_SETMASK,old)
++        end = min(time.monotonic()+timeout,HARD_DEADLINE if cleanup else DEADLINE)
++        while True:
++            if not cleanup and not finalizing and cancel_requested is not None:
++                raise InterruptedError("Owned controller received cooperative cancellation")
++            if time.monotonic() >= end:
++                raise TimeoutError("Actual owned command exceeded finite deadline")
++            if outpath.stat().st_size + errpath.stat().st_size > 128*MIB:
++                raise RuntimeError("Actual owned command exceeded retained log budget")
++            if reap_owned(p):
+                 break
+             time.sleep(0.1)
+-    if p.poll() is None:
++    except BaseException as caught:
++        error = caught
++        row["interruption"] = {"type":type(caught).__name__,"message":str(caught)}
++        if row["launchStarted"] and p is None:
++            row["launchIdentityUnknown"] = True
++    finally:
++        close_errors = []
+         try:
+-            p.wait(timeout=max(0.01,min(3,HARD_DEADLINE-time.monotonic())))
+-        except subprocess.TimeoutExpired:
+-            pass
+-    return {"exit": p.poll(), "pidAbsent": absent(p.pid),
+-            "groupAbsent": absent(p.pid, True), "signals": actions}
+-
+-def command(label, argv, limit=30, cleanup=False):
+-    assert re.fullmatch("[a-z0-9-]+", label)
+-    timeout = min(float(limit), HARD_DEADLINE-time.monotonic()) if cleanup else remaining(limit)
+-    assert timeout > 0, "Finite cleanup deadline"
+-    outpath, errpath = phase/(label+".stdout"), phase/(label+".stderr")
+-    row = {"label": label, "argv": argv, "started": now(), "timeoutSeconds": timeout}
+-    p = None
+-    r["commands"].append(row)
++            if p is not None and id(p) not in retired_popen_identities:
++                row["cleanup"] = stop_owned(p)
++        except BaseException as caught:
++            row["cleanupError"] = repr(caught)
++        finally:
++            for handle in (stdout,stderr):
++                if handle is not None:
++                    try:
++                        handle.close()
++                    except BaseException as caught:
++                        close_errors.append(repr(caught))
++            row["outputCloseErrors"] = close_errors
++            if p is not None:
++                row.update(current_child_closure(label,p))
++            row["finished"] = now()
++            for key,path in (("stdout",outpath),("stderr",errpath)):
++                if path.exists():
++                    row[key+"Bytes"] = path.stat().st_size
++            save()
++    if error is not None:
++        raise error
++    assert p is not None
++    assert row["parentReaped"] and row["pidAbsent"] and row["groupAbsent"], "CLOSURE_PENDING"
++    assert row["signalAuthorityRetired"] and not row["outputCloseErrors"]
++    # Hashing occurs after actual closure and still respects the bounded phase.
++    if not cleanup:
++        row.update(stdoutSHA256=sha(outpath),stderrSHA256=sha(errpath))
+     save()
+-    with outpath.open("xb") as stdout, errpath.open("xb") as stderr:
+-        try:
+-            old = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT, signal.SIGHUP})
+-            try:
+-                p = subprocess.Popen(argv, cwd=phase, env=env, stdout=stdout, stderr=stderr,
+-                                     start_new_session=True)
+-                children.append((label, p))
+-                row.update(pid=p.pid, pgid=p.pid)
+-                if lease is not None:
+-                    lease.setdefault("owned_children", []).append(
+-                        {"phase": label, "pid": p.pid, "pgid": p.pid})
+-                    lease["child_pid"] = p.pid
+-                    lease["phase"] = label
+-                    lease_save()
+-                save()
+-            finally:
+-                signal.pthread_sigmask(signal.SIG_SETMASK, old)
+-            p.wait(timeout=timeout)
+-        except BaseException as error:
+-            row["interruption"] = repr(error)
+-            if p is not None:
+-                row["cleanup"] = stop_owned(p)
+-            raise
+-        finally:
+-            if p is not None:
+-                if not absent(p.pid, True):
+-                    row["remainingGroupCleanup"] = stop_owned(p)
+-                row.update(exit=p.poll(), finished=now(), parentReaped=p.poll() is not None,
+-                           pidAbsent=absent(p.pid), groupAbsent=absent(p.pid, True))
+-                retire_closed_identity(label,p,row)
+-                save()
+-    # These metadata hashes also run after a timeout, within the cleanup reserve.
+-    row.update(stdoutBytes=outpath.stat().st_size, stderrBytes=errpath.stat().st_size)
+-    if not cleanup:
+-        row.update(stdoutSHA256=sha(outpath), stderrSHA256=sha(errpath))
+-    save()
+-    assert row["parentReaped"] and row["pidAbsent"] and row["groupAbsent"], "CLOSURE_PENDING"
+     if lease is not None:
+-        lease.pop("child_pid", None)
++        lease.pop("child_pid",None)
+         lease_save()
+-    return row, outpath, errpath
++    return row,outpath,errpath
+ 
+ small_number = 0
+ def run(argv, timeout=30):
+@@ -318,8 +415,8 @@
+                          "/Users/m1/builds/otz-integration-sdk-82e3b3e5/"))})
+     matched_root_disk = sum(x["disk"] or 0 for x in live if x["matches_root_peer"])
+     matched_root_memory = sum(x["memory"] or 0 for x in live if x["matches_root_peer"])
+-    root_disk_addition = max(0, 32*MIB-matched_root_disk)
+-    root_memory_addition = max(0, 128*MIB-matched_root_memory)
++    root_disk_addition = max(0, ROOT_DISK-matched_root_disk)
++    root_memory_addition = max(0, ROOT_MEMORY-matched_root_memory)
+     pressure = run(["memory_pressure", "-Q"])
+     match = re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%", pressure)
+     assert match
+@@ -327,14 +424,15 @@
+     available = int(total * float(match.group(1)) / 100)
+     # Mac2 original App's announced ten-GiB future reservation stays protected.
+     # Its closed phases do not release ownership or invent an unreported RAM value.
+-    disk_required = OWN_DISK + (10 + 4) * GIB + root_disk_addition + sum(x["disk"] or 0 for x in live)
+-    memory_required = OWN_MEMORY + 2 * GIB + root_memory_addition + sum(x["memory"] or 0 for x in live)
++    disk_required = OWN_DISK + SOURCE_DISK + (10 + 4) * GIB + root_disk_addition + sum(x["disk"] or 0 for x in live)
++    memory_required = OWN_MEMORY + SOURCE_MEMORY + 2 * GIB + root_memory_addition + sum(x["memory"] or 0 for x in live)
+     observation = {
+         "at": now(), "free_disk": shutil.disk_usage("/System/Volumes/Data").free,
+         "memory_pressure": pressure, "available_memory_estimate": available,
+         "own_disk": OWN_DISK, "own_memory": OWN_MEMORY,
+         "original_app_future_disk": 10 * GIB, "os_disk": 4 * GIB,
+-        "dynamic_os_memory": 2 * GIB, "root_source_disk": 32 * MIB, "root_source_memory": 128 * MIB,
++        "dynamic_os_memory": 2 * GIB, "root_source_disk": ROOT_DISK, "root_source_memory": ROOT_MEMORY,
++        "own_source_disk":SOURCE_DISK,"own_source_memory":SOURCE_MEMORY,
+         "live_allocations": live, "terminal_lease_classification": terminal,
+         "root_peer_deduplication": {"agent_id": ROOT_AGENT, "conversation_id": CONVERSATION,
+                                    "matched_disk": matched_root_disk, "matched_memory": matched_root_memory,
+@@ -408,6 +506,14 @@
+     roots.extend(original_paths.values())
+     result = {"QUALIFICATION.json": {"bytes":(DIST/"QUALIFICATION.json").stat().st_size,
+                                      "sha256":sha(DIST/"QUALIFICATION.json")}}
++    for key,name in [("original_project","OriginalEditorConsumer.xcodeproj/project.pbxproj"),
++                     ("original_host","ConsumerApp.swift"),("original_info","Info.plist")]:
++        path = DIST.parent/"external-consumer"/name
++        before = path.lstat()
++        assert stat.S_ISREG(before.st_mode) and not path.is_symlink() and path.resolve() == path
++        assert before.st_size == recipe[key]["bytes"] and sha(path) == recipe[key]["sha256"]
++        result["original-host/"+name] = {"bytes":before.st_size,"sha256":sha(path),
++                                        "mode":stat.S_IMODE(before.st_mode)}
+     for root in sorted(set(roots)):
+         prefix = str(root.relative_to(DIST))
+         result[prefix] = tree_manifest(root, DIST)
+@@ -445,29 +551,6 @@
+         after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
+     return value
+ 
+-def verify_compiler_prerequisite():
+-    receipt_path = P(args.compiler_receipt)
+-    assert receipt_path.is_relative_to(WORK/"evidence")
+-    prior = load_json_exact(receipt_path,args.compiler_receipt_sha256)
+-    assert prior["schema"] == "pinkha-original-pending-share-sdk-import-v1"
+-    assert prior["agent_id"] == AGENT and prior["conversation_id"] == CONVERSATION
+-    assert prior["run"] == RUN and prior["cohort"] == args.cohort
+-    assert prior["controller_sha256"] == COMPILER_CONTROLLER_SHA
+-    assert prior["status"] == "ORIGINAL_PENDING_SHARE_SDK_AND_FIXTURES_COMPILE_PASS_ZERO_TESTS"
+-    assert prior["component_module_exit"] == prior["fixture_typecheck_exit"] == prior["controller_exit_code"] == 0
+-    assert prior["tests_run"] == 0 and prior["source_sdk_stable"] is True
+-    assert prior["all_owned_processes_closed"] is True and prior["lease_finished"] is True
+-    for path, digest in source_inputs.items():
+-        if path in prior["source_inputs_before"]:
+-            assert prior["source_inputs_before"][path] == digest
+-    assert all(prior["source_inputs_before"].get(path) == digest
+-               for path,digest in source_inputs.items()
+-               if path.startswith("Anytype/") or path.startswith("AnyTypeTests/"))
+-    r["compiler_prerequisite"] = {"path":str(receipt_path),"sha256":args.compiler_receipt_sha256,
+-                                  "actualPriorSource":prior["source_sha"],
+-                                  "sameOriginalProductAndFixtureInputs":True,"tests":0}
+-    return prior
+-
+ def device_snapshot(label):
+     data = json.loads(run(["/usr/bin/xcrun","simctl","list","devices","available","--json"],45))
+     values = [{**device,"runtime":runtime} for runtime,devices in data["devices"].items()
+@@ -482,10 +565,10 @@
+     auth_path = P(args.device_authorization)
+     assert auth_path.is_relative_to(WORK/"inputs")
+     auth = load_json_exact(auth_path,args.device_authorization_sha256)
+-    assert auth["schema"] == "pinkha.original-pending-share-device-handoff/1"
++    assert auth["schema"] == "pinkha.original-media-cache-heating-device-handoff/1"
+     assert auth["agent_id"] == AGENT and auth["conversation_id"] == CONVERSATION
+     assert auth["root_agent_id"] == ROOT_AGENT and auth["udid"] == PRIOR_DEVICE
+-    assert auth["authorized_for_pending_share"] is True
++    assert auth["authorized_for_media_cache_heating"] is True
+     assert auth["phase"] == args.attempt and auth["source_sha"] == args.source
+     assert auth["no_erase_or_reset"] is True
+     assert auth["root_authorization_reference"], "Actual new root handoff required, not a historical blanket permission"
+@@ -544,7 +627,7 @@
+         assert len(classes) == 1
+         methods = re.findall(r"    func (test\w+)\(",text)
+         names.extend(classes[0]+"/"+method+"()" for method in methods)
+-    assert len(names) == (14 if args.cohort == "baseline" else 19)
++    assert len(names) == 14
+     assert len(set(names)) == len(names)
+     return sorted(names)
+ 
+@@ -558,7 +641,7 @@
+         elif isinstance(value,list):
+             for item in value: visit(item)
+     visit(tree)
+-    assert len(nodes) == len(expected), "Actual XCTest case count differs; preserve raw tree, do not assume success"
++    r["actual_xctest_nodes_observed"] = len(nodes)
+     actual = []
+     for node in nodes:
+         identifier = node.get("nodeIdentifier")
+@@ -568,7 +651,8 @@
+         assert node.get("result") in ["Passed","Failed","Skipped"], node
+         actual.append({"sourceCase":matches[0],"nativeIdentifier":identifier,
+                        "result":node["result"],"nativeNode":node})
+-    assert sorted(x["sourceCase"] for x in actual) == expected
++    assert len({x["sourceCase"] for x in actual}) == len(actual), "Duplicated actual XCTest identity"
++    assert set(x["sourceCase"] for x in actual).issubset(expected)
+     return actual
+ 
+ def copy_owned_file(source, destination):
+@@ -592,7 +676,7 @@
+     # Seal both independently. A failed build can still emit an important xcresult.
+     outcomes = {}
+     source = cache/"Build/Products"
+-    result = phase/"OriginalPendingShare.xcresult"
++    result = phase/"OriginalMediaCacheHeating.xcresult"
+     for kind in ["products", "xcresult"]:
+         try:
+             if kind == "products":
+@@ -662,10 +746,11 @@
+             after = path.lstat()
+             assert (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns) == (
+                 after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
+-            assert v["schema"] == "pinkha.original-pending-share-project-preparation/1"
++            assert v["schema"] == "pinkha.original-media-cache-heating-project-preparation/1"
+             assert v["agent_id"] == AGENT and v["conversation_id"] == CONVERSATION and v["run"] == RUN
+             assert v["sourceSHA"] == args.source and v["cohort"] == args.cohort
+             assert v["generatorSHA256"] == GENERATOR_SHA and v["recipeSHA256"] == RECIPE_SHA
++            assert v["sourceBindingSHA256"] == BINDING_SHA
+             admission = phase/"project-admission.json"
+             assert v["admissionPath"] == str(admission) and v["admissionSHA256"] == sha(admission)
+             assert v["compilers"] == v["tests"] == 0
+@@ -690,6 +775,7 @@
+                            "pidAbsent":absent(pid),"groupAbsent":absent(pgid,True)}
+                 proof["currentReadChildren"].append(current)
+                 assert observed.get("finished") and isinstance(observed.get("exitCode"),int)
++                assert observed.get("parentReaped") is True and observed.get("signalAuthorityRetired") is True
+                 assert observed["pidAbsent"] is True and observed["groupAbsent"] is True
+                 assert current["pidAbsent"] and current["groupAbsent"], "Generator child closure unresolved"
+             proof.update(allClosed=True,receiptSHA256=hashlib.sha256(raw).hexdigest(),
+@@ -702,6 +788,35 @@
+     save()
+     return proof["allClosed"]
+ 
++def verify_generated_inputs(prepared,label):
++    root = phase/"project"
++    expected = {}
++    for path,raw in {**sources,**fixtures}.items():
++        expected["OriginalSourceImports/"+P(path).name] = hashlib.sha256(raw).hexdigest()
++    expected.update({
++        "OriginalHost/ConsumerApp.swift":recipe["original_host"]["sha256"],
++        "OriginalHost/Info.plist":recipe["original_info"]["sha256"],
++        "OriginalMediaCacheHeating.xcodeproj/project.pbxproj":prepared["projectSHA256"],
++        "OriginalMediaCacheHeating.xcodeproj/xcshareddata/xcschemes/OriginalMediaCacheHeatingComponent.xcscheme":prepared["schemeSHA256"],
++    })
++    for relative,digest in expected.items():
++        path = root/relative
++        st = path.lstat()
++        assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and path.resolve() == path
++        assert st.st_uid == 501 and sha(path) == digest
++    for directory,names in [
++        ("OriginalSourceImports",{P(path).name for path in sources}|{P(path).name for path in fixtures}),
++        ("OriginalHost",{"ConsumerApp.swift","Info.plist"})]:
++        assert {p.name for p in (root/directory).iterdir()} == names
++    mapping = prepared["projectMapping"]
++    assert mapping["originalPhaseInverseExact"] is True
++    assert mapping["originalHostBodyChanged"] is False and mapping["originalInfoPlistBytesChanged"] is False
++    assert mapping["originalFrameworkCopyAttributesChanged"] is False
++    assert mapping["frameworkLinks"] == mapping["frameworkCopies"] == 41
++    assert mapping["mainBundleResourceCopies"] == 60 and mapping["additionalSwiftPackageProducers"] == 0
++    r[label] = {"fullSourceExact":True,"inputs":expected,"originalMapping":mapping,"at":now()}
++    save()
++
+ def postflight_custody():
+     # This still runs after a compile/test/assertion/parser failure, but only once
+     # all real parent, nested reader and device closures have been established.
+@@ -710,7 +825,20 @@
+             after = {path:sha(repo/path) for path in source_inputs}
+             r["source_inputs_after"] = after
+             assert after == source_inputs and not git("status","--porcelain")
++            assert git("rev-parse","HEAD") == args.source
++            assert sha(allocation_path) == args.allocation_plan_sha256
++            captured = phase/"original-source-inputs"
++            assert not os.path.lexists(captured)
++            captured.mkdir(mode=0o700)
++            for path,digest in source_inputs.items():
++                target = captured/path
++                target.parent.mkdir(parents=True,exist_ok=True)
++                copy_owned_file(repo/path,target)
++                assert sha(target) == digest
++            put(phase/"original-source-inputs-full-manifest.json",tree_manifest(captured))
+             r["source_stable"] = True
++            r["complete_source_copy"] = {"path":str(captured),
++                "manifestSHA256":sha(phase/"original-source-inputs-full-manifest.json"),"files":len(source_inputs)}
+         except BaseException as error:
+             r["source_stable"] = False
+             r["source_postflight_error"] = repr(error)
+@@ -724,6 +852,8 @@
+             r["sdk_stable"] = False
+             r["sdk_postflight_error"] = repr(error)
+     r["source_sdk_stable"] = r.get("source_stable") is True and r.get("sdk_stable") is True
++    if r.get("project_preparation_receipt"):
++        verify_generated_inputs(prepared,"generated_inputs_after")
+     project_root = phase/"project"
+     if project_root.is_dir():
+         try:
+@@ -738,14 +868,115 @@
+         seal_products()
+     save()
+ 
++def collect_fixture_witnesses():
++    """Bind original keepAlways traces to the actual XCTest attachment manifest."""
++    result = phase/"OriginalMediaCacheHeating.xcresult"
++    output = phase/"native-attachments"
++    assert not os.path.lexists(output)
++    row,out,err = command("xcresult-export-attachments",
++        ["/usr/bin/xcrun","xcresulttool","export","attachments",
++         "--path",str(result),"--output-path",str(output)],120)
++    r["fixture_attachment_export"] = {"exit":row["exit"],"stdoutSHA256":sha(out),
++                                     "stderrSHA256":sha(err),"path":str(output)}
++    save()
++    assert row["exit"] == 0
++    manifest_path = output/"manifest.json"
++    st = manifest_path.lstat()
++    assert stat.S_ISREG(st.st_mode) and not manifest_path.is_symlink()
++    assert st.st_size <= 16*MIB
++    manifest = json.loads(manifest_path.read_bytes())
++    assert isinstance(manifest,list) and len(manifest) == 14
++    expected = r["expected_case_names"]
++    normalized = {}
++    exported = {}
++    witnesses = []
++    owners = set()
++    for item in manifest:
++        identifier = item["testIdentifier"]
++        matches = [name for name in expected if identifier == name or identifier.endswith("/"+name)]
++        assert len(matches) == 1 and matches[0] not in normalized
++        case = matches[0]
++        normalized[case] = identifier
++        assert isinstance(item["attachments"],list)
++        found = []
++        for attachment in item["attachments"]:
++            name = attachment["exportedFileName"]
++            assert isinstance(name,str) and name and "/" not in name and name not in (".","..")
++            assert name not in exported
++            path = output/name
++            before = path.lstat()
++            assert stat.S_ISREG(before.st_mode) and not path.is_symlink()
++            assert path.resolve() == path and before.st_uid == 501
++            digest = sha(path)
++            exported[name] = {"case":case,"bytes":before.st_size,"sha256":digest,
++                              "originalAttachment":attachment}
++            human = attachment["suggestedHumanReadableName"]
++            assert isinstance(human,str)
++            if not human.startswith("original-media-cache-heating-"):
++                # Keep all genuine assertion/diagnostic attachments unchanged.
++                continue
++            assert before.st_size <= 4*MIB
++            value = json.loads(path.read_bytes())
++            owner = value["owner"]
++            assert isinstance(owner,str) and re.fullmatch(
++                r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}",owner)
++            assert owner not in owners
++            assert re.fullmatch(re.escape("original-media-cache-heating-"+owner+"-events")+
++                                r"(?:_[0-9]+_[0-9A-F-]{36})?\.json",human)
++            assert set(value) == {"owner","scope","allActualTasksAndObserversReturned",
++                "allActualOperationsDrained","callerCount","admissionObservations","protocolObservations"}
++            assert value["scope"] == "actual original service/protocol unit boundary; not middleware RPC or App acceptance"
++            assert isinstance(value["allActualTasksAndObserversReturned"],bool)
++            assert isinstance(value["allActualOperationsDrained"],bool)
++            assert isinstance(value["callerCount"],int) and not isinstance(value["callerCount"],bool)
++            assert isinstance(value["admissionObservations"],list)
++            snapshot = value["protocolObservations"]
++            assert isinstance(snapshot,dict) and set(snapshot) == {
++                "events","activeIDs","inFlight","waitingOperations","maximumInFlight","unexpectedCalls"}
++            assert isinstance(snapshot["events"],list) and isinstance(snapshot["activeIDs"],list)
++            assert isinstance(snapshot["unexpectedCalls"],list)
++            for key in ("inFlight","waitingOperations","maximumInFlight"):
++                assert isinstance(snapshot[key],int) and not isinstance(snapshot[key],bool) and snapshot[key] >= 0
++            after = path.lstat()
++            assert (before.st_dev,before.st_ino,before.st_mode,before.st_size,
++                    before.st_mtime_ns,before.st_ctime_ns) == (
++                    after.st_dev,after.st_ino,after.st_mode,after.st_size,
++                    after.st_mtime_ns,after.st_ctime_ns)
++            assert sha(path) == digest
++            owners.add(owner)
++            found.append({"case":case,"file":name,"bytes":before.st_size,"sha256":digest,"value":value})
++        assert len(found) == 1, "One real fixture trace per actual source method"
++        witnesses.extend(found)
++    assert set(normalized) == set(expected) and len(owners) == len(witnesses) == 14
++    physical = {str(p.relative_to(output)) for p in output.rglob("*") if p.is_file() or p.is_symlink()}
++    assert physical == set(exported)|{"manifest.json"}, "Unknown exported attachment membership"
++    tree = tree_manifest(output)
++    assert all(name == "." or row["type"] == "file" for name,row in tree.items())
++    put(phase/"native-attachments-full-manifest.json",tree)
++    put(phase/"actual-protocol-witnesses.json",{"manifestSHA256":sha(manifest_path),
++        "sourceFixtureSHA256":"a5564ff85cc5d79902644cac197e8c31fe4157643145b9e5a68e0ed46fc1d288",
++        "cases":normalized,"exportedFiles":exported,"witnesses":witnesses,
++        "witnessAssertionsNotReinterpreted":True,
++        "boundary":"Actual original protocol fixture traces, not RPC ACK, full App or opaque-ID authority."})
++    assert tree_manifest(output) == tree
++    r["actual_fixture_witnesses"] = {"path":str(phase/"actual-protocol-witnesses.json"),
++        "sha256":sha(phase/"actual-protocol-witnesses.json"),"methods":14,"owners":14,
++        "allActualSourceMethodsCovered":True,"fullExportTreeStable":True,
++        "exportTreeManifestSHA256":sha(phase/"native-attachments-full-manifest.json")}
++    save()
++
+ def interrupted(signum,frame):
+-    if finalizing:
+-        r.setdefault("signalsDuringBoundedCleanup",[]).append({"signal":signum,"at":now()})
+-        return
+-    raise RuntimeError("Owned finite hosted phase interrupted by signal " + str(signum))
+-
+-for sig in [signal.SIGTERM,signal.SIGINT,signal.SIGHUP]:
++    global cancel_requested
++    if cancel_requested is None:
++        cancel_requested = int(signum)
++    r.setdefault("cooperativeCancellationSignals",[]).append({"signal":int(signum),"at":now(),
++                                                            "duringCleanup":finalizing})
++    # Flag only: the current owned command cooperatively closes its own group;
++    # no asynchronous exception can strand a separately grouped child.
++
++for sig in HANDLED:
+     signal.signal(sig,interrupted)
++signal.setitimer(signal.ITIMER_REAL,max(0.01,DEADLINE-time.monotonic()))
+ save()
+ 
+ 
+@@ -773,49 +1004,72 @@
+     generator = repo/DOC_PATH/"prepare_original_runtime_project.py"
+     assert sha(generator) == GENERATOR_SHA
+     binding_path = repo/DOC_PATH/"genuine-sdk-source-binding.json"
+-    binding = load_json_exact(binding_path,recipe["binding_sha256"])
+-    assert binding["baseline"] == "a51b955c56954577a117e433afeec41f0e442a92"
+-    assert binding["candidate"] == "8ed945a5dc8c316e9624e779430498b62721f7da"
++    binding = load_json_exact(binding_path,BINDING_SHA)
++    assert binding["schema"] == "pinkha.original-media-cache-heating-source-binding/1"
++    assert binding["source_cohorts"] == {"baseline":BASELINE_PRODUCT_SOURCE,"candidate":CANDIDATE_PRODUCT_SOURCE}
+     assert binding["original_sdk"]["qualification_sha256"] == QUALIFICATION_SHA
+-    original = binding["original_sdk"]["consumer_flags"]
+-    assert sha(P(original["pbx_path"])) == recipe["original_project"]["sha256"]
+-    assert sha(P(original["clang_context_path"])) == original["clang_context_sha256"]
++    assert binding["original_sdk"]["source"] == recipe["source_model"] == "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
++    assert binding["original_host_recipe_sha256"] == RECIPE_SHA
++    assert binding["named_component"]["product"] == "OriginalMediaCacheHeatingComponent"
++    assert binding["named_component"]["source_adaptations"] == []
++    assert len(binding["metadata_inputs"]) == 10
++    git("merge-base","--is-ancestor",BASELINE_PRODUCT_SOURCE,args.source)
++    native_plan_path = repo/CONTROLLER_DOC_PATH/"hosted-native-source-plan.json"
++    native_plan = load_json_exact(native_plan_path,allocation["native_source_plan_sha256"])
++    assert native_plan["controller"]["sha256"] == args.expected_controller_sha256
++    assert native_plan["generator"]["sha256"] == GENERATOR_SHA
++    assert native_plan["bindingSHA256"] == BINDING_SHA and native_plan["recipeSHA256"] == RECIPE_SHA
++    assert native_plan["firstControllerCohort"] == "baseline" and native_plan["methods"] == 14
+     sources,fixtures = {},{}
++    r["source_git_blobs_before"] = {}
+     for path,expected in binding["product_inputs"][args.cohort].items():
+         full = repo/path
++        st = full.lstat()
++        assert stat.S_ISREG(st.st_mode) and not full.is_symlink() and full.resolve() == full and st.st_uid == 501
+         raw = full.read_bytes()
+         assert len(raw) == expected["bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"]
++        assert git("rev-parse",args.source+":"+path) == expected["gitBlob"]
+         sources[path] = raw
+         source_inputs[path] = expected["sha256"]
+-    assert len(sources) == 3
++        r["source_git_blobs_before"][path] = expected["gitBlob"]
++    assert set(sources) == {"Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift"}
+     for path,expected in binding["fixture_inputs"].items():
+-        if args.cohort not in expected["cohorts"]: continue
+-        raw = (repo/path).read_bytes()
++        assert expected["cohorts"] == ["baseline","candidate"] and expected["methods"] == 14
++        full = repo/path
++        st = full.lstat()
++        assert stat.S_ISREG(st.st_mode) and not full.is_symlink() and full.resolve() == full and st.st_uid == 501
++        raw = full.read_bytes()
+         assert len(raw) == expected["bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"]
++        assert git("rev-parse",args.source+":"+path) == expected["gitBlob"]
+         fixtures[path] = raw
+         source_inputs[path] = expected["sha256"]
+-    for declaration in binding["declarations"]:
+-        path = repo/declaration["path"]
+-        blob = declaration.get("blob",declaration.get("current_blob"))
+-        assert git("rev-parse",args.source+":"+declaration["path"]) == blob
+-        if declaration.get("sha256"): assert sha(path) == declaration["sha256"]
+-        for fragment in declaration.get("fragments",[]):
+-            raw = source_block(path.read_text(),fragment["symbol"])
+-            assert len(raw) == fragment["utf8_bytes"]
+-            assert hashlib.sha256(raw).hexdigest() == fragment["sha256"]
+-        source_inputs[declaration["path"]] = sha(path)
+-    for name in ["genuine-sdk-source-binding.json","original-driver-flag-mapping.json",
+-                 "original-runtime-host-recipe.json","prepare_original_runtime_project.py",
+-                 P(__file__).name]:
++        r["source_git_blobs_before"][path] = expected["gitBlob"]
++    assert set(fixtures) == {"AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift"}
++    for path,expected in binding["metadata_inputs"].items():
++        full = repo/path
++        st = full.lstat()
++        assert stat.S_ISREG(st.st_mode) and not full.is_symlink() and full.resolve() == full and st.st_uid == 501
++        raw = full.read_bytes()
++        assert len(raw) == expected["bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"]
++        assert git("rev-parse",args.source+":"+path) == expected["gitBlob"]
++        source_inputs[path] = expected["sha256"]
++        r["source_git_blobs_before"][path] = expected["gitBlob"]
++    for name in ["genuine-sdk-source-binding.json","original-runtime-host-recipe.json",
++                 "prepare_original_runtime_project.py","runtime-source-plan.json",
++                 "original-source-binding-receipt.json"]:
+         source_inputs[DOC_PATH+"/"+name] = sha(repo/DOC_PATH/name)
++    for name in [P(__file__).name,"hosted-native-source-plan.json"]:
++        source_inputs[CONTROLLER_DOC_PATH+"/"+name] = sha(repo/CONTROLLER_DOC_PATH/name)
+     r["source_inputs_before"] = dict(source_inputs)
+     r["expected_case_names"] = expected_case_names(fixtures)
+-    r["original_nominal_type_binding"] = binding["declarations"]
+-    verify_compiler_prerequisite()
++    r["original_nominal_type_binding"] = binding["metadata_inputs"]
++    r["original_manifest_boundary"] = binding["manifest_boundary"]
++    r["native_source_plan"] = {"path":str(native_plan_path),
++        "sha256":allocation["native_source_plan_sha256"],"value":native_plan}
+     capacity("capacity_before_allocation")
+     original_process_observation("original_execution_before_allocation")
+     plan_cmd = ["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(WORK),
+-                "--project","Anytype / Pinkha","--profile","OriginalPendingShareHosted-ios272-f34-Swift642",
++                "--project","Anytype / Pinkha","--profile","OriginalMediaCacheHeatingHosted-ios272-f34-Swift642",
+                 "--dependency-file",str(binding_path),"--dependency-file",str(recipe_path)]
+     plan = json.loads(run(plan_cmd))
+     assert P(plan["derived"]).parent == P("/Users/m1/caches/managed/derived")
+@@ -825,20 +1079,22 @@
+     r["lock_paths"] = [
+         acquire(LEDGER/"locks"/plan["workspace_lock_key"]),
+         acquire(WORK/"native-import.lock"),
+-        acquire(LEDGER/"locks"/(plan["job_key"]+".pending-share-hosted.lock")),
++        acquire(LEDGER/"locks"/(plan["job_key"]+".media-cache-heating-hosted.lock")),
+     ]
+     # Every phase owns a never-before-created child of its own canonical key.
+     # No previous upload, Chat, compiler, SDK, root or foreign cache is reused.
+     cache = P(plan["derived"])/args.attempt
+     assert not os.path.lexists(cache)
+-    leasepath = LEDGER/"leases"/("pinkha-next-pending-share-hosted-255b921a-"+args.attempt+".json")
++    leasepath = LEDGER/"leases"/("pinkha-next-media-cache-heating-hosted-255b921a-"+args.attempt+".json")
+     assert not os.path.lexists(leasepath)
+     lease = {**plan,"workspace":str(WORK),"state":"running","phase":"ALLOCATED",
+              "pid":os.getpid(),"pgid":os.getpgid(0),"started":now(),
+              "agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+-             "source_head":args.source,"estimate_incremental_bytes":OWN_DISK,
+-             "estimate_memory_bytes":OWN_MEMORY,"simulator":False,
+-             "execution":"Original f34 host and actual whole PendingShare source; no SDK producer",
++             "source_head":args.source,"estimate_incremental_bytes":OWN_DISK+SOURCE_DISK,
++             "estimate_memory_bytes":OWN_MEMORY+SOURCE_MEMORY,"simulator":False,
++             "native_disk_bytes":OWN_DISK,"native_memory_bytes":OWN_MEMORY,
++             "source_disk_bytes":SOURCE_DISK,"source_memory_bytes":SOURCE_MEMORY,
++             "execution":"Original f34 host and actual whole MediaCacheHeating source; no SDK producer",
+              "cache_reuse_safe":False}
+     lease_save()
+     r["lease_path"] = str(leasepath)
+@@ -852,12 +1108,13 @@
+     r["sdk_runtime_before_sha256"] = sha(phase/"sdk-runtime-inputs-before.json")
+     r["sdk_roots"] = len(sdk_before)
+     r["status"] = "PREPARING_ORIGINAL_HOST_PROJECT"
+-    admission = {"schema":"pinkha.original-pending-share-native-admission/1",
++    admission = {"schema":"pinkha.original-media-cache-heating-native-admission/1",
+                  "agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+                  "source_sha":args.source,"cohort":args.cohort,"stage":"PREPARING_PROJECT",
+                  "phase":"prepare-original-project","controller_pid":os.getpid(),
+                  "controller_pgid":os.getpgid(0),"original_producer_overlap":False,
+-                 "fresh_resource_guards_passed":True,"lease_path":str(leasepath)}
++                 "fresh_resource_guards_passed":True,"lease_path":str(leasepath),
++                 "source_binding_sha256":BINDING_SHA}
+     admission_path = phase/"project-admission.json"
+     capacity("capacity_before_project")
+     original_process_observation("original_execution_before_project")
+@@ -875,19 +1132,20 @@
+     assert prepared["allOwnReadChildrenClosed"] is True and prepared["sourceStable"] is True
+     assert prepared["sourceSHA"] == args.source and prepared["generatorSHA256"] == GENERATOR_SHA
+     assert prepared["recipeSHA256"] == RECIPE_SHA and prepared["cohort"] == args.cohort
++    assert prepared["sourceBindingSHA256"] == BINDING_SHA and prepared["successfulProjectPreparation"] is True
+     assert prepared["hostNonceArgumentSupplied"] is False
+     for observed in prepared["commands"]:
+         assert observed["pidAbsent"] is True and observed["groupAbsent"] is True
+     r["project_preparation_receipt"] = {"path":str(prepared_path),"sha256":sha(prepared_path),
+                                        "readChildProofs":prepared["commands"]}
+-    project = phase/"project/OriginalPendingShareValidation.xcodeproj"
++    project = phase/"project/OriginalMediaCacheHeating.xcodeproj"
+     assert sha(project/"project.pbxproj") == prepared["projectSHA256"]
+     # Actual list-only check of this generated project. No package graph exists.
+     listing = json.loads(run([DEV+"/usr/bin/xcodebuild","-list","-json","-project",str(project),
+                               "-disableAutomaticPackageResolution"],60))
+     assert set(listing["project"]["targets"]) == {
+-        "OriginalPendingShareValidation","OriginalPendingShareHost","OriginalPendingShareTests"}
+-    assert "OriginalPendingShareValidation" in listing["project"]["schemes"]
++        "OriginalMediaCacheHeatingComponent","OriginalMediaCacheHeatingHost","OriginalMediaCacheHeatingTests"}
++    assert "OriginalMediaCacheHeatingComponent" in listing["project"]["schemes"]
+     r["actual_project_list"] = listing
+     if args.phase == "test":
+         admit_device()
+@@ -906,22 +1164,28 @@
+                               ["/usr/bin/xcrun","simctl","bootstatus",PRIOR_DEVICE,"-b"],120)
+         assert row["exit"] == 0 and device_snapshot("simulator_booted")["state"] == "Booted"
+     destination = "generic/platform=iOS Simulator" if args.phase=="build" else "platform=iOS Simulator,id="+PRIOR_DEVICE
+-    result = phase/"OriginalPendingShare.xcresult"
++    result = phase/"OriginalMediaCacheHeating.xcresult"
+     cmd = [DEV+"/usr/bin/xcodebuild","build-for-testing" if args.phase=="build" else "test",
+-           "-project",str(project),"-scheme","OriginalPendingShareValidation",
++           "-project",str(project),"-scheme","OriginalMediaCacheHeatingComponent",
+            "-configuration","Debug","-destination",destination,"-derivedDataPath",str(cache),
+            "-resultBundlePath",str(result),"-jobs","1","-parallel-testing-enabled","NO",
+            "-disableAutomaticPackageResolution","-skipPackageUpdates",
+            "CLANG_MODULE_CACHE_PATH="+str(cache/"ModuleCache.noindex"),
+            "SWIFT_MODULE_CACHE_PATH="+str(cache/"ModuleCache.noindex")]
+     for name in sorted({x.split("/")[0] for x in r["expected_case_names"]}):
+-        cmd.append("-only-testing:OriginalPendingShareTests/"+name)
++        cmd.append("-only-testing:OriginalMediaCacheHeatingTests/"+name)
++    capacity("capacity_at_native_dispatch")
++    original_process_observation("original_execution_at_native_dispatch")
++    verify_generated_inputs(prepared,"generated_inputs_before_native")
+     r["status"] = "ORIGINAL_NATIVE_BUILD" if args.phase=="build" else "ORIGINAL_NATIVE_TESTS"
+     r["native_dispatched_at"] = now()
+     save()
+     row,out,err = command("original-native-xcode",cmd,900)
+     r["native_exit_code"] = row["exit"]
+-    exit_code = int(row["exit"]) if row["exit"] is not None else 125
++    # Preserve raw negative/large native results; keep the OS controller domain bounded.
++    native_exit = row["exit"]
++    assert isinstance(native_exit,int) and not isinstance(native_exit,bool)
++    exit_code = native_exit if 0 <= native_exit < 125 else 1
+     if args.phase == "test" and result.is_dir():
+         for sub in ["summary","tests"]:
+             row2,path2,err2 = command("xcresult-"+sub,
+@@ -934,52 +1198,73 @@
+         r["tests_run"] = len(cases)
+         r["actual_case_counts"] = {value:sum(x["result"]==value for x in cases)
+                                    for value in ["Passed","Failed","Skipped"]}
+-        test_result_reconciled = True
+-        r["actual_cases_exact_source_membership"] = True
+-        if args.cohort == "candidate":
+-            assert r["native_exit_code"] == 0 and r["actual_case_counts"] == {
+-                "Passed":19,"Failed":0,"Skipped":0},"Actual candidate did not pass all unchanged19"
++        put(phase/"actual-cases.json",{"expected":r["expected_case_names"],"actual":cases,
++                                      "counts":r["actual_case_counts"]})
++        save()
++        if not cases:
++            assert native_exit != 0, "Native exit zero with zero actual methods is not test success"
++            r["zero_method_native_failure"] = True
++            r["status"] = "ORIGINAL_HOST_COMPILE_OR_LAUNCH_FAILURE_ZERO_METHODS_RETAINED"
+         else:
+-            assert r["actual_case_counts"]["Skipped"] == 0,"Baseline skipped an actual source fixture"
++            assert len(cases) == 14, "Partial original baseline execution retained without full qualification"
++            assert sorted(x["sourceCase"] for x in cases) == r["expected_case_names"]
++            assert r["actual_case_counts"]["Skipped"] == 0, "Original baseline skipped source fixtures"
++            test_result_reconciled = True
++            r["actual_cases_exact_source_membership"] = True
+             r["baseline_reproduced_failures"] = r["actual_case_counts"]["Failed"]
++            if r["actual_case_counts"]["Failed"] == 0:
++                assert native_exit == 0, "Native infrastructure error despite passed cases remains a failure"
++            else:
++                assert native_exit != 0, "Native exit conflicts with failed source cases"
++            collect_fixture_witnesses()
++            r["status"] = "ORIGINAL_MEDIA_CACHE_HEATING_BASELINE14_ACTUAL_RESULTS_RETAINED"
+     elif args.phase == "test":
+-        raise AssertionError("No actual native xcresult; zero tests remain unqualified")
++        raise AssertionError("No actual native xcresult; test execution remains unqualified")
+     else:
+         r["tests_run"] = 0
+-    if args.phase == "build":
+-        r["status"] = "ORIGINAL_HOST_BUILD_FOR_TESTING_PASS_ZERO_TESTS" if exit_code==0 else "ORIGINAL_HOST_BUILD_FAILURE_RETAINED"
+-    elif args.cohort == "candidate":
+-        r["status"] = "ORIGINAL_PENDING_SHARE_CANDIDATE19_PASS"
+-    else:
+-        r["status"] = "ORIGINAL_PENDING_SHARE_BASELINE14_ACTUAL_RESULTS_RETAINED"
++        r["status"] = "ORIGINAL_HOST_BUILD_FOR_TESTING_PASS_ZERO_TESTS" if exit_code == 0 else "ORIGINAL_HOST_BUILD_FAILURE_RETAINED"
+ except BaseException as error:
+     r["error"] = {"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
+-    r["status"] = "NATIVE_OR_CONTROLLER_FAILURE_RETAINED"
+-    if exit_code == 0: exit_code = 1
+-    if exit_code is None: exit_code = 125
++    if not r.get("native_dispatched_at"):
++        r["status"] = "NO_NATIVE_DISPATCH_FAILURE_RETAINED"
++        exit_code = 2 if lease is None else 1
++    else:
++        r["status"] = "NATIVE_OR_CONTROLLER_FAILURE_RETAINED"
++        if exit_code in (0,125,None):
++            exit_code = 1
+ finally:
+     finalizing = True
++    signal.setitimer(signal.ITIMER_REAL,0)
+     DEADLINE = min(HARD_DEADLINE,time.monotonic()+300)
+     r["bounded_postflight"] = {"maximumSeconds":300,"maximumTotalSeconds":2700,"started":now()}
+-    # Clean every actual current Popen group; leader exit is not descendant closure.
++    # Only actual still-unreaped handles may authorize cleanup. No stored numeric
++    # identity, including a reaped leader with surviving group members, is signalled.
+     for label,p in children:
+-        if id(p) not in retired_popen_identities and (p.poll() is None or not absent(p.pid,True)):
++        if id(p) not in retired_popen_identities:
+             try:
+                 r.setdefault("exception_owned_cleanup",[]).append({"label":label,**stop_owned(p)})
+             except BaseException as error:
+                 r.setdefault("exception_owned_cleanup",[]).append({"label":label,"error":repr(error)})
+-    if simulator_admitted:
+-        try:
+-            return_device()
+-        except BaseException as error:
+-            r["simulator_return_error"] = repr(error)
+-            r["owned_simulator_returned_shutdown"] = False
+     nested_closed = reconcile_generator("generator_read_closure_final")
+     preliminary = [current_child_closure(label,p) for label,p in children]
+-    prelim_closed = all(x["parentReaped"] and x["pidAbsent"] and x["groupAbsent"] for x in preliminary)
++    launch_unknown = any(x.get("launchIdentityUnknown") is True for x in r["commands"])
++    process_closed = not launch_unknown and all(
++        x["parentReaped"] and x["signalAuthorityRetired"] and x["pidAbsent"] and x["groupAbsent"]
++        for x in preliminary)
++    if simulator_admitted:
++        if process_closed and nested_closed:
++            try:
++                return_device()
++            except BaseException as error:
++                r["simulator_return_error"] = repr(error)
++                r["owned_simulator_returned_shutdown"] = False
++        else:
++            r["simulator_return_deferred"] = "Unresolved owned child/reader identity; device and allocation remain held"
++            r["owned_simulator_returned_shutdown"] = False
++    prelim_closed = process_closed and nested_closed
+     if simulator_admitted:
+         prelim_closed = prelim_closed and r.get("owned_simulator_returned_shutdown") is True
+-    if prelim_closed and nested_closed:
++    if prelim_closed:
+         try:
+             postflight_custody()
+         except BaseException as error:
+@@ -987,23 +1272,37 @@
+     else:
+         r["postflight_custody_deferred"] = "Original live or unresolved owned processes/device; all inputs retained"
+     closure = [current_child_closure(label,p) for label,p in children]
+-    r["owned_process_closure"] = closure
+-    all_closed = nested_closed and all(x["parentReaped"] and x["pidAbsent"] and x["groupAbsent"] for x in closure)
++    launch_unknown = any(x.get("launchIdentityUnknown") is True for x in r["commands"])
++    all_closed = nested_closed and not launch_unknown and all(
++        x["parentReaped"] and x["signalAuthorityRetired"] and x["pidAbsent"] and x["groupAbsent"]
++        for x in closure)
+     if simulator_admitted:
+         all_closed = all_closed and r.get("owned_simulator_returned_shutdown") is True
++    r["owned_process_closure"] = closure
+     r["all_owned_processes_and_device_closed"] = all_closed
+     r["actual_test_result_reconciled"] = test_result_reconciled
++    r["runtime_result_qualified"] = bool(test_result_reconciled and all_closed and
++        r.get("source_sdk_stable") is True and r.get("native_binary_custody_complete") is True and
++        r.get("generated_inputs_after",{}).get("fullSourceExact") is True and
++        r.get("actual_fixture_witnesses",{}).get("allActualSourceMethodsCovered") is True)
+     r["cache_reuse_safe"] = bool(all_closed and r.get("source_sdk_stable") is True and
+-                                  r.get("native_binary_custody_complete") is True and
+-                                  r.get("prepared_project_custody",{}).get("fullTreeStable") is True)
++        r.get("native_binary_custody_complete") is True and
++        r.get("generated_inputs_after",{}).get("fullSourceExact") is True and
++        r.get("prepared_project_custody",{}).get("fullTreeStable") is True and
++        r.get("complete_source_copy",{}).get("files") == len(source_inputs))
+     if exit_code == 0 and not r["cache_reuse_safe"]:
+         exit_code = 1
+         r["native_result_before_custody_failure"] = r["status"]
+         r["status"] = "POSTFLIGHT_OR_CUSTODY_FAILURE_RETAINED"
++    if not all_closed:
++        exit_code = 125
++        r["status"] = "CLOSURE_PENDING"
+     r["finished_at"] = now()
+-    r["readerPeakRSSBytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+-    r["largestReapedChildRSSBytes"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
++    r["readerPeakRSSBytes"] = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
++    r["largestReapedChildRSSBytes"] = int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
++    r["rssMeasurementBoundary"] = "Kernel high-water observations, not a sampled simultaneous physical peak of all descendant processes"
+     r["free_after"] = shutil.disk_usage("/System/Volumes/Data").free
++    r["lease_finished"] = False
+     if lease is not None:
+         lease.update(owned_process_closure=closure,nested_read_closure=r.get("generator_read_closure_final"),
+                      cache_reuse_safe=r["cache_reuse_safe"],
+@@ -1011,12 +1310,13 @@
+         if all_closed:
+             lease.update(state="finished",finished=now(),closure_state="verified")
+             lease.pop("child_pid",None)
++            r["lease_finished"] = True
+         else:
+             lease.update(state="running",phase="CLOSURE_PENDING",closure_pending=True,
+-                         controller_returned_at=now())
+-            r["status"] = "CLOSURE_PENDING"
+-            exit_code = 125
++                         closure_state="pending",controller_returned_at=now())
+         lease_save()
++    else:
++        r["own_native_lease_never_created"] = True
+     if cache_owner is not None:
+         put(cache_owner,{"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+                          "workspace":str(WORK),"cache":str(cache),"source_sha":args.source,
+@@ -1029,7 +1329,8 @@
+         f.close()
+     print(json.dumps({k:r.get(k) for k in [
+         "status","source_sha","cohort","phase","native_exit_code","actual_case_counts",
+-        "tests_run","source_sdk_stable","native_binary_custody_complete",
+-        "all_owned_processes_and_device_closed","cache_reuse_safe","controller_exit_code","error"
++        "tests_run","actual_xctest_nodes_observed","source_sdk_stable","native_binary_custody_complete",
++        "runtime_result_qualified","all_owned_processes_and_device_closed","cache_reuse_safe",
++        "lease_finished","controller_exit_code","error"
+     ]}),flush=True)
+ sys.exit(exit_code)

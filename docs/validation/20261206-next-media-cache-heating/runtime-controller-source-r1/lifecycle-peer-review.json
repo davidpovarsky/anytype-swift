@@ -1,0 +1,35 @@
+{
+  "atUTC": "2026-12-07T00:48:41.708Z",
+  "boundary": "Read-only source/AST review. No controller/generator/native/simulator/cache/ref action; no entire hosted route or actual runtime acceptance claimed.",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "findings": [
+    "Complete-source AST has one Popen site, one os.wait4 site and one nonzero killpg site; there are no Popen.poll/wait/communicate or separate waitpid reapers.",
+    "Catchable signals are blocked across spawn, retained Popen/row and lease registration. The same-PID exec envelope restores the inherited signal mask.",
+    "The sole wait4 is masked through permanent retirement. Strong child handles remain retained so object identity cannot recycle; p.returncode and historical closure are recorded before unmask.",
+    "stop_owned signals only an actual retained unreaped Popen identity, and stops permanently after retirement. Later numeric PID/PGID observations never regain signal authority.",
+    "The signal handler records a cooperative cancellation flag. Already pending cancellation refuses a new normal child before launch, and observed cancellation reaches bounded original-handle cleanup.",
+    "A reaped leader whose group remains unresolved is held without signalling that retired numeric identity; current absent observations can later prove its closure. No age/business-status release is introduced.",
+    "Spawn failures with unknown launch identity, unverified child groups, generator read closure or admitted device remain held. Final lease reaches finished only when the complete actual closure predicate holds.",
+    "Nested generator identities are never signalled from receipt numbers; exact source/owner/admission/command records and primary closure are bound, then historical closure stays retired.",
+    "Final qualification separately requires reconciled actual cases, all closed identities and stable original sources/SDK/generated inputs and complete binary/witness custody."
+  ],
+  "read": [
+    "reap_owned",
+    "current_child_closure",
+    "stop_owned",
+    "command",
+    "remaining",
+    "absent",
+    "interrupted",
+    "reconcile_generator",
+    "entire final cleanup and qualification/lease closure"
+  ],
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "schema": "pinkha-media-cache-heating-lifecycle-peer-review/1",
+  "source": {
+    "bytes": 75043,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/media-cache-heating-runtime-controller-source-r2/run_original_hosted_baseline.py",
+    "sha256": "80c599261a4110e8f11c637e0207ce647b8ff2707833b934a436a974b434b92d"
+  },
+  "verdict": "SOURCE_CLEAR_WITHIN_REQUESTED_SLICE"
+}
