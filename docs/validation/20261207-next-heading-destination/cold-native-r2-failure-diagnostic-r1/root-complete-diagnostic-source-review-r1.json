@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-root-heading-cold-r2-failure-diagnostic-source-review/1",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "state": "SOURCE_CLEAR_DIAGNOSTIC_ONLY",
+  "originalNativeJob": "job_3d05db7758c2",
+  "actualNativeResult": "FAILED_COLD_DISK_OBSERVATION_CEILING_ACTUAL_VALUES_AND_CASE_COUNTS_NOT_YET_READ",
+  "publicCommit": "73ebd1272f3aaa5fcb4c74a2d4bd14ab8a3cac7c",
+  "fullSourceReadByRoot": true,
+  "mechanicalRows": [
+    {
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/read-cold-preflight-refusal-r2.py",
+      "parentSHA256": "5ee3fc720b00b933a1a3e76d90c7d81d482fe1a3610382a11c306775fd98753d",
+      "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py",
+      "childBytes": 17840,
+      "childSHA256": "6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7",
+      "wholeForward": true,
+      "wholeReverse": true,
+      "allFunctionsExact": true,
+      "functionHashes": {
+        "interrupted": "28167b928983de2c416939ab0f606dd1d1f7b8730489a6c5f388899e88df6caf",
+        "regular": "f07e808dd38ead2df591504c5c7e6f19ce5e885ee404eedcc3e2b38ea10263a4",
+        "bind": "915e639f5a5288953ea4a2c193b364ede140d3e04e4a120fb6bbe4a8e000e820"
+      }
+    },
+    {
+      "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/launch-cold-preflight-refusal-r2.py",
+      "parentSHA256": "e6ec9bb0d435ebf78dd17b79ffb0253fde4276718fe2b14a4c97a9b5ca005c0d",
+      "child": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.template.py",
+      "childBytes": 11156,
+      "childSHA256": "c261fff4a94c253cb3448c3988ea6439b5f88b5464b8c3279a05506ec258034e",
+      "wholeForward": true,
+      "wholeReverse": true,
+      "allFunctionsExact": true,
+      "functionHashes": {
+        "save": "3b7b5939772978fbe96972c8104a2d74bc758e083132812dde299e4d5b8affd9",
+        "observe": "74832756096c499bce0bf05db428e1807c7417486d03cd4093b2d65ab1f36b85",
+        "stop": "07260ce054f4451bba7a3a93f7f8daa69f86765569dcb7eff861a8cf6a9e72c1",
+        "interrupted": "2863ecb04cecd470072217443f993eeddd1f6bb7b9a56e56eedce5e3844c82c8"
+      }
+    }
+  ],
+  "peer": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-cold-r2-custody-source-peer-r1/independent-source-review-r1.json",
+    "bytes": 8419,
+    "sha256": "b4b52dc77642ac83922501188113594a0f66383790e23626daea18ceca09a906",
+    "mechanicalSha256": "5653b78e574db06984b18cd79de971fbf187f8944c4f22b00f94fd612c143eb0"
+  },
+  "findings": [
+    "Root read complete 17840B reader and11156B launcher, including every top-level selection/source/process/capacity/output assertion.",
+    "Whole parent-to-child and reverse reconstruction exact; all three reader and four retained-child launcher helper bodies unchanged.",
+    "Read only selected21complete original direct files and original dispatch/lease; per-file16MiB, selected32MiB, raw48MiB/gzip49MiB/stdout66MiB finite bounds.",
+    "Actual receipt owns all derived childIDs; numeric PID/PGID plus libproc observations use signal0 only; three lock probes are nonblocking and immediately released.",
+    "Actual original nativeDispatched/ownedLaunches/managed closure/grammar logs and budget journal are read; no zero-tests or successful Native inference precedes actual output.",
+    "Original301source/13contracts/298copiedfiles/417dependencyfiles and16pointers are independently rehashed against original producer data.",
+    "Source control hashes and actual failed job GCP files/SSH identities are bound before invocation.",
+    "Existing GCP source256MiB/512MiB envelope covers stated236MiB storage and453MiB conservative memory; Mac diagnostic768MiB is within still-held2048MiB Native memory.",
+    "No private-cache recursion, archive-custody completion, xattr/sparse qualification, native replay, product acceptance, source/cache mutation or resource release.",
+    "Reader does not emit its own observer PID; do not claim a fresh observer-PID absence from this diagnostic."
+  ],
+  "finiteBounds": {
+    "dependencyWalkNodes": 4096,
+    "gzipBytes": 51380224,
+    "launcherAlarmSeconds": 150,
+    "maximumOwnedChildren": 256,
+    "metadataBytes": 4194304,
+    "perSelectedFileBytes": 16777216,
+    "proposedSentinelSeconds": 180,
+    "rawBytes": 50331648,
+    "remoteSeconds": 90,
+    "selectedBytes": 33554432,
+    "sshWaitSeconds": 120,
+    "stderrBytes": 1048576,
+    "stdoutBytes": 69206016
+  },
+  "sourceProposalSha256": "e6be5594b5beaacf77a52eb3300b8bc81e0966101a6acd4a6c1d91627fcdd3c9",
+  "compactInverseSha256": "e05e998c6040a0b09e7689eed5105f76a05643bbed0e47af4351b9e399265c6f",
+  "freshAuthority": {
+    "asanaTask": "1221229866970859",
+    "asanaModified": "2026-12-07T23:10:13.985Z",
+    "gitHead": "73ebd1272f3aaa5fcb4c74a2d4bd14ab8a3cac7c",
+    "researchAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "researchRun": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "gcpRead": "2026-12-07T23:25:16.587716+00:00",
+    "gcpCapacity": {
+      "diskFree": 72339206144,
+      "memoryAvailable": 9515773952
+    }
+  },
+  "nativeAllocationRelease": false,
+  "fullPrivateCacheCustodyComplete": false,
+  "nativeAcceptance": false,
+  "at": "2026-12-07T23:26:16.519850+00:00"
+}
