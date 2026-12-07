@@ -1,0 +1,27 @@
+{
+  "actualLaunch": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_b415ef699dec",
+    "message": "Task started in background as job_b415ef699dec. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_b415ef699dec\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  },
+  "automaticRetry": false,
+  "manualHoldReleased": false,
+  "nativeInvocations": 0,
+  "oneAttempt": true,
+  "publicCommit": "40339736d2647cb9b1158edcebebb5b93edcb8c9",
+  "publicationWholeReadback": true,
+  "recordedUTC": "2026-12-07T14:45:24.816915+00:00",
+  "request": {
+    "background": true,
+    "grantSHA256": "07cc876ff5ec83361deb937355ed58043ab3522c7f5b76d03e8cfc65748aa1d3",
+    "invokerSHA256": "a92f5d64b1832d1106e89fc49f519062b79691aa5e2fc9bbb166fe2613e8d7bc",
+    "manualHoldReleased": false,
+    "sentinelInvocationSHA256": "da9614418e03f98caf6e1d019aa4b7d77be52cf5d4ff382caf9186cbafbc38bf",
+    "timeoutSeconds": 200
+  },
+  "schema": "pinkha-one-root-r3-stream-submission/1"
+}
