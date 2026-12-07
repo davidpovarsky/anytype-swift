@@ -1,0 +1,82 @@
+{
+  "assignment": "Owner: agent-ebb7b5e133444fe2b05edab1e3730b6d / run chat-63658821a11f4f64b8e22df46a7427eb / conversation conv-255b921ab603498188a57fe1ea49dfdb. Root agent-47d24eb4e77347f6a89ad79ed46edd17 explicitly assigns actual original code development under the current owner's project-wide implementation request.\n\nConcrete defect at qualified83eac610282470663ef9ae493070ee4576f07d49: PreviewRemoteItem reopens originalPath(id,fileDirectoryName), but original FilePreviewMediaHandler and ImagePreviewMediaHandler persist with fileName. Empty names therefore write .pdf/.png or an empty final component instead of the canonical id-based filename. Named/Hebrew/extension formatting must remain unchanged.\n\nExact source claim, isolated new branch codex/chatgpt-wave15-next-preview-media-cache-20261207 from83e:\n1. Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift\n2. Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift\n3. NEW AnytypeTests/PreviewMediaCachePathTests.swift\n4. Own docs/validation/20261207-next-preview-media-cache/\n\nImplement the three producer filename-expression corrections using original FileDetails.fileDirectoryName. Permit only a small synchronous internal throwing method in the SAME FilePreviewMediaHandler, moving its real existing createDirectory, atomic Data.write and output callback statements from the original Task without changing order/error/callback behavior. Freeze an explicitly behavior-preserving extraction baseline (not called pristine), then identical real original-App fixtures on baseline and filename-only candidate. Image already exposes its original persistence method.\n\nTests must exercise actual ObjectDetails/FileDetails, original handlers, actual filesystem bytes and original PreviewRemoteItem cached reopen. Require canonical-file presence before constructing PreviewRemoteItem so a failing baseline does not accidentally start a new network download. Named and existing-suffix controls, empty names with/without extensions, Hebrew/Unicode, distinct object IDs, original data and PNG fallback, preview-versus-original separation, callback completion and safe asynchronous lifetime all matter. No replacement cache/model/network/provider/target. App runtime and device acceptance remain NOT_RUN until actual authorized original suite execution.\n\nOriginal PreviewRemoteItem, BlockFile+Paths, FileDetails, ObjectDetailsExtensions, PreviewController, ContentUrlBuilder, FileDownloader, Pinkha native host, producer/SDK/source capture/export formatting remain read-only. Existing original_ui task1221173583807954, image producer1221188924664201 and Writer/PRO02 ownership remain held.\n\nFresh preclaim5f0f3328 (36178B), full15original bodies80608B/f7151f; actual GCP/Mac1/Mac2 inventory351/367/350 roots with583/908/949 owned commands closed, zero exact dirty rows and no variant among observed physical copies. Full59KB summary597900 and independent closure6e297. Discovery limits and unknown metadata roots remain protected, not released. Graph243tasks/823HBrecords, exactbranch404, originalAppfixture absence and original upstream unchanged verified. Root independently read full4contract bodies and freshAsana parent/held scope.\n\nCombined PDF source160MiB disk/256MiB RAM only; Native0, no Mac/compiler/cache/device/shared-ref authority. Engine Core40 single baseline is currently allocated and must not be disturbed. Publish normal isolated commits, full readback and precise source-only evidence. Parent and product acceptance OPEN.",
+  "atUTC": "2026-12-07T22:02:16.544863+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "branch": "codex/chatgpt-wave15-next-preview-media-cache-20261207",
+  "conversationId": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "exactPaths": [
+    {
+      "change": "Use the unchanged original FileDetails.fileDirectoryName for original persistence, matching the existing PreviewRemoteItem lookup. For genuine regression coverage, extract only the existing persistence statements into an internal throwing method in this same class, called immediately from the original Task after the existing download guards. Preserve directory creation, atomic Data.write, output callback and outer error handling/order.",
+      "kind": "existing product",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift"
+    },
+    {
+      "change": "Use the same original fileDirectoryName in the existing original and preview path calculations; keep image source, optional preview, original data/png fallback, weak-self asynchronous write and callback sequence.",
+      "kind": "existing product",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift"
+    },
+    {
+      "change": "Exercise actual original FileDetails, original file/image persistence, temporary filesystem bytes, output callback and original PreviewRemoteItem cached reopen. No standalone target or copied cache/model.",
+      "kind": "new original App fixture",
+      "path": "AnytypeTests/PreviewMediaCachePathTests.swift"
+    },
+    {
+      "change": "Original source bindings, behavior-preserving baseline extraction proof, same-fixture baseline/candidate source records and honest unexecuted App/native gates.",
+      "kind": "new own evidence",
+      "path": "docs/validation/20261207-next-preview-media-cache/"
+    }
+  ],
+  "nativeInvocationsAuthorized": 0,
+  "originalAndUnknownOwnersReleased": false,
+  "ownerAgent": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "ownerRun": "chat-63658821a11f4f64b8e22df46a7427eb",
+  "physicalDeletionAuthorized": false,
+  "preclaim": {
+    "bytes": 36178,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/preview-media-cache-source-preclaim-r1.json",
+    "sha256": "5f0f3328e1f15032fbaafb1d10a11f4154f8b28e8b6ff02596ecf451ac2f50a5"
+  },
+  "readOnlyProtected": [
+    "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/PreviewRemoteItem.swift",
+    "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/BlockFile+Paths.swift",
+    "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/PreviewMediaHandlingProtocol.swift",
+    "Modules/Services/Sources/Models/Details/FileDetails.swift",
+    "Anytype/Sources/Models/Extensions/ObjectDetailsExtensions.swift",
+    "Anytype/Sources/PresentationLayer/TextEditor/Assembly/MediaFileScreenData.swift",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeAttachmentPreview.swift",
+    "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/AnytypePreviewController.swift",
+    "Anytype/Sources/PresentationLayer/FileDownloading flow/FileLoader/FileDownloader.swift",
+    "Anytype/Sources/CoreLayer/NetwrokLayer/DownloadableContent/ContentUrlBuilder.swift"
+  ],
+  "resourceMiB": {
+    "native": [
+      0,
+      0
+    ],
+    "source": [
+      160,
+      256
+    ]
+  },
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "rootOriginalContractAndOwners": {
+    "bytes": 56131,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/root-original-contract-and-owner-read-r1.json",
+    "sha256": "1971160a25ab5897e97b852bae665c66f787d46248d9e0459abe79c5e4dd8761"
+  },
+  "schema": "pinkha.root-original-preview-cache-source-allocation/1",
+  "sharedRefMutationAuthorized": false,
+  "status": "SOURCE_IMPLEMENTATION_AUTHORIZED_NATIVE0",
+  "task": "1221261451578634",
+  "taskReceipt": {
+    "data": [
+      {
+        "gid": "1221261451578634",
+        "name": "[IN PROGRESS][Original preview] Canonical cache filenames for unnamed files and images",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221261451578634"
+      }
+    ],
+    "failed": [],
+    "summary": "Created 1 of 1 tasks."
+  }
+}

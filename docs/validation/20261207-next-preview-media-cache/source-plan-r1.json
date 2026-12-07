@@ -1,0 +1,100 @@
+{
+  "appTests": "NOT_RUN",
+  "asyncCompletion": "The original handler callback is after its final filesystem operation; the sink finishes its own Data read before publishing the record. No global-worker join is claimed. Timeout or cancellation retains scope/handler/output and paths rather than cleaning a possibly active write.",
+  "atUTC": "2026-12-07T22:13:47.772397+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseline": "Explicit same-class persistence extraction with original filename expression, plus identical real original-App fixture. Not pristine source.",
+  "branch": "codex/chatgpt-wave15-next-preview-media-cache-20261207",
+  "candidate": "Direct child changes exactly three filename expressions in two original handlers.",
+  "candidateDiff": {
+    "bytes": 1527,
+    "gitBlob": "4451d1fc85c1b1a441742486bef9f2fe9c911fe2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/baseline-to-candidate.diff",
+    "sha256": "9974a8e24dfc1e84dad20649cb0818de5be3995171793ad1429567701cff2075"
+  },
+  "extractionDiff": {
+    "bytes": 1577,
+    "gitBlob": "a01bddc270f4180257209cbfdfc945ccf14d25d9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/original-to-extraction-baseline.diff",
+    "sha256": "1598af97db99ea633a0a99ef0ab7e3670b09e00b4a1ab52ce5a1e8a21ca1f154"
+  },
+  "files": {
+    "fileBaseline": {
+      "bytes": 1358,
+      "gitBlob": "058cb9fe295c027f9afb640385859b7b41d65153",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/baseline/FilePreviewMediaHandler.swift",
+      "sha256": "8f1af7fda641ba6843ae28a5e29a8ed9cbf05679bdba6f84884af21e23210c92"
+    },
+    "fileCandidate": {
+      "bytes": 1367,
+      "gitBlob": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/candidate/FilePreviewMediaHandler.swift",
+      "sha256": "423224acd1f0718e47c06975b90423c7b8f79611474d12d8ffda03a8a3a5b15b"
+    },
+    "fixture": {
+      "bytes": 18943,
+      "gitBlob": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/PreviewMediaCachePathTests.swift",
+      "sha256": "28614334b74055c03e1078a057a35b95934de2a755206dbddbd7eb2e953fb865"
+    },
+    "imageCandidate": {
+      "bytes": 2210,
+      "gitBlob": "53de80311bb3a99aceae5582279e98251d8d8727",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/candidate/ImagePreviewMediaHandler.swift",
+      "sha256": "9211cc7dd5f75107316701cccfb7bbd6f8e278981a9f9cf396c0340067b14efa"
+    }
+  },
+  "fullDiff": {
+    "bytes": 2479,
+    "gitBlob": "927d65a36901c2aaf49cb68f3ce3dd53c3f17df7",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/original-to-candidate.diff",
+    "sha256": "54c7f1c413b1e124ee6395faddd59504fe927bebf234e4c90200642ae2be1cad"
+  },
+  "grant": {
+    "bytes": 8040,
+    "gitBlob": "87ea84a7f66a45c102b00a8edca22c0d3a57e5a9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/root-source-allocation-r1.json",
+    "sha256": "e7ec6eea7215ccd79c0ffce7d4d01aa565017118500701ee41fa18a536f465af"
+  },
+  "methods": [
+    "testUnnamedFileWithExtensionPersistsAtCanonicalPathAndReopens",
+    "testUnnamedFileWithoutExtensionUsesObjectIDAndReopens",
+    "testNamedFileSuffixAndUnicodeControlsPreserveOriginalNames",
+    "testDistinctUnnamedObjectsAndSameObjectRewriteKeepPayloadsSeparate",
+    "testFileWriteFailureThrowsWithoutPublishingAnUnwrittenURL",
+    "testUnnamedImagePreservesProvidedOriginalDataAndReopens",
+    "testUnnamedImageWithoutExtensionUsesCanonicalOriginalComponent",
+    "testNamedImageSuffixAndUnicodeControlsPreserveOriginalNames",
+    "testImageWithoutProvidedDataKeepsOriginalPNGFallback",
+    "testPreviewRemainsSeparateUntilOriginalImageIsActuallyWritten"
+  ],
+  "native": "NOT_RUN",
+  "networkGuard": "Mandatory regular canonical file presence and throwing failure before sole details.previewRemoteItem construction. Preview-only miss never constructs it.",
+  "originalErrors": "Synchronous original file errors remain thrown to the existing Task catch. Image catch/assertion path is unchanged. A genuine baseline error or assertion remains failure; no predicted exact baseline test outcome is substituted.",
+  "protected": "Original model/paths/lookup/protocol/router/network/provider/SDK/export/Atomic/Core40 unchanged.",
+  "resourcesMiB": {
+    "native": [
+      0,
+      0
+    ],
+    "source": [
+      160,
+      256
+    ]
+  },
+  "schema": "original-preview-cache-source-plan/1",
+  "sourceInputs": {
+    "bytes": 9325,
+    "gitBlob": "0e6b0760b2271c350516c707eef8eace3cc8e6ce",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/original-inputs-r1.json",
+    "sha256": "b1c673ef142cddc637d45c77796fbeffd795431dca36c74b81e0260f8244fe34"
+  },
+  "sourceOnly": true,
+  "task": "1221261451578634",
+  "wholeInverse": {
+    "bytes": 3391,
+    "gitBlob": "78a623b09449ae9e415ecdec59326dbe02c738ae",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/source-r1/product-whole-inverse-r1.json",
+    "sha256": "0c51a5ada7d532dcba687976b38578cad19862951ea1c7b8218be30312b9e328"
+  }
+}

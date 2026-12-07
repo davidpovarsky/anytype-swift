@@ -1,0 +1,24 @@
+--- a/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift
++++ b/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift
+@@ -28,7 +28,7 @@
+     }
+ 
+     func updatePreviewItemURL(with data: Data) throws {
+-        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
++        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)
+ 
+         try FileManager.default.createDirectory(
+             at: path.deletingLastPathComponent(),
+--- a/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift
++++ b/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift
+@@ -47,8 +47,8 @@
+             guard let self else { return }
+             do {
+                 let path = isPreview ?
+-                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileName) :
+-                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
++                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName) :
++                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)
+ 
+                 try FileManager.default.createDirectory(
+                     at: path.deletingLastPathComponent(),
