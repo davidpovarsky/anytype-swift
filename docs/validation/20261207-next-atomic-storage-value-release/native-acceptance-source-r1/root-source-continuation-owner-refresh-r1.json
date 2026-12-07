@@ -1,0 +1,129 @@
+{
+  "atUTC": "2026-12-07 21:06:27 UTC",
+  "results": [
+    {
+      "label": "atomicTask",
+      "response": {
+        "data": {
+          "gid": "1221258535194862",
+          "actual_time_minutes": null,
+          "assignee": null,
+          "assignee_status": "upcoming",
+          "completed": false,
+          "completed_at": null,
+          "created_at": "2026-12-07T20:44:39.076Z",
+          "due_at": null,
+          "due_on": null,
+          "followers": [
+            {
+              "gid": "1219597879016933",
+              "name": "דוד פוברסקי",
+              "resource_type": "user"
+            }
+          ],
+          "hearted": false,
+          "hearts": [],
+          "liked": false,
+          "likes": [],
+          "memberships": [
+            {
+              "project": {
+                "gid": "1219604672449660",
+                "resource_subtype": "default_project",
+                "name": "Pinkha × Anytype — Torah Integration (T0–T7)",
+                "resource_type": "project"
+              },
+              "section": {
+                "gid": "1219604672449676",
+                "name": "Untitled section",
+                "resource_type": "section"
+              }
+            }
+          ],
+          "modified_at": "2026-12-07T21:04:14.223Z",
+          "name": "[NEXT][AnytypeCore] AtomicStorage — שחרור הערך המוחלף לאחר הנעילה המקורית",
+          "notes": "SOURCE-ONLY original AtomicStorage setter follow-on; Native0.\nRoot conversation conv-255b921ab603498188a57fe1ea49dfdb / agent-47d24eb4e77347f6a89ad79ed46edd17.\nWriter: agent-ebb7b5e133444fe2b05edab1e3730b6d, run chat-63658821a11f4f64b8e22df46a7427eb.\nBase83eac610282470663ef9ae493070ee4576f07d49; new isolated branch codex/chatgpt-wave15-next-atomic-storage-value-release-20261207. No shared branch or existing worktree changes.\n\nExact claim:\nModules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift — only original value setter\nNEW Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift\ndocs/validation/20261207-next-atomic-storage-value-release/\n\nOriginal700B Gitblob6941aa33ef89055fe7089d0250632881513425c4 / SHA5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add. Assignment storage=newValue can release the last-held original value while OSAllocatedUnfairLock is still locked. Narrowly retain that original value through the actual unlock. Preserve original lock/public API/getter/access closure contract; do not change Atomic<Value>, AtomicPublishedStorage, SDK/producer, global engine, generic access, Core40 or its immutable input map. Do not introduce alternate storage or recursive-lock substitution.\n\nMeaningful original-type bounded XCTest regressions must establish actual deinit/reentry and completion/drain, retained timeouts and state/order/snapshot preservation. Original unfair-lock recursive same-thread acquisition can trap; retain any actual failure honestly and do not fake a passing baseline or introduce production testing seams. Avoid race-based pass claims. No compiler/native/performance/application-hang claim before actual separate acceptance.\n\nCurrent preclaim: all project metadata/Asana ownership and exact current source read; no AtomicStorage assignment in current HB or full task graph. Three-host read-only job1ab1f5e6f9e7 completed20:40:07exit0:351GCP/365Mac1/350Mac2 observed registrations, all observed command groups closed, zero dirty scope. Every observed physical AtomicStorage has the same original700B/hash. Three damaged metadata worktrees with identical physical original and discovery20000 limit remain UNKNOWN/protected; this is not an ownership release or permission to touch them. New isolated source only, no SDK workspace/test/cache reuse.\n\nScope summary B/atomic-storage-release-preclaim/three-host-scope-summary-r1.json5641B969882b7f6dbfa6ea8ce7dea1ffdc2224f83c65baf2a2d896df05c0dd4786fff.\nWriter source allocation stays160MiB disk/256MiB RAM; Native0. Fixture-only baseline then direct minimal candidate, full raw source/readback and independent review required. Parent/product and device acceptance remain OPEN.\n\nWriter source milestone: read the complete Root allocation 65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc and exact original 700-byte AtomicStorage 51978939. Implementation is active only in the three claimed paths on base83e, source160 MiB/256 MiB, Native0. Plan: preserve the actual original unfair lock and all getter/access/API bytes; retain replaced T through unlock. New original-type fixtures will use bounded cross-worker deinit reentry/drain, not recursive same-thread lock acquisition. Fixture-only baseline and direct candidate will be published with the same fixture bytes; all compiler/native/App/performance outcomes remain NOT_RUN.\n\nActual source delivery: fixture-only baseline 523cfc1622fa9b7ea749fb4b95b0f8f6d614e771 (normal child of83e) and direct candidate e1d56f2a1474cb486e1acd475670470fe6b7be5a are public. Candidate changes only AtomicStorage.swift, three additions/one deletion:781B SHA9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee. All10 original-type tests are identical on both revisions:27,334B SHAa95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946. Package.swift, getter/access, Atomic wrapper, AtomicPublishedStorage and Core40 remain unchanged. Whole one-block inverse a99ce04a restores all700 original bytes.\nComplete18-public-body/89,071B readback: source-r1/public-full-readback-r1.json18,573B SHA f3b5986559bfa3a924fdf120227c14efcea524ad159948ce9fb1387be325350f, now fully public/read back at docs-only leaf1fc057bb277abf2407b67381cb6fd8366366444d. Branch codex/chatgpt-wave15-next-atomic-storage-value-release-20261207. Frozen code e1d56 remains distinct from evidence-only leaf.\nTests record immutable deinit-time outcomes, separate real Thread identities, exact membership/order, Thread.isFinished drain, original snapshot/access/concurrent semantics and retained incomplete contexts. No compiler/grammar/native baseline/candidate, App, application-hang or performance result is claimed: all NOT_RUN. Independent source peer is pending. Current160MiB/256MiB source, native0/custody0; unknown original owners protected and physical bytes freed0.",
+          "num_hearts": 0,
+          "num_likes": 0,
+          "parent": {
+            "gid": "1220709693515208",
+            "name": "[IN PROGRESS] Any/Anytwo — העברה מלאה של Pinkha, TorahInspectorKit ו־Hanlin למנוע החדש",
+            "resource_type": "task",
+            "resource_subtype": "default_task"
+          },
+          "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221258535194862",
+          "projects": [
+            {
+              "gid": "1219604672449660",
+              "resource_subtype": "default_project",
+              "name": "Pinkha × Anytype — Torah Integration (T0–T7)",
+              "resource_type": "project"
+            }
+          ],
+          "resource_type": "task",
+          "start_at": null,
+          "start_on": null,
+          "tags": [],
+          "resource_subtype": "default_task",
+          "workspace": {
+            "gid": "1219597879016953",
+            "name": "My Company",
+            "resource_type": "workspace"
+          },
+          "subtasks": [],
+          "comments": []
+        }
+      }
+    },
+    {
+      "label": "atomicRef",
+      "response": {
+        "content": "{\"ref\":\"refs/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207\",\"node_id\":\"REF_kwDOTOG_cdoASnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1hdG9taWMtc3RvcmFnZS12YWx1ZS1yZWxlYXNlLTIwMjYxMjA3\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207\",\"object\":{\"sha\":\"1fc057bb277abf2407b67381cb6fd8366366444d\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/1fc057bb277abf2407b67381cb6fd8366366444d\"}}",
+        "title": "chatgpt-wave15-next-atomic-storage-value-release-20261207",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207",
+        "display_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207",
+        "display_title": "chatgpt-wave15-next-atomic-storage-value-release-20261207",
+        "structuredContent": {
+          "title": "chatgpt-wave15-next-atomic-storage-value-release-20261207",
+          "content": "{\"ref\":\"refs/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207\",\"node_id\":\"REF_kwDOTOG_cdoASnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1hdG9taWMtc3RvcmFnZS12YWx1ZS1yZWxlYXNlLTIwMjYxMjA3\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207\",\"object\":{\"sha\":\"1fc057bb277abf2407b67381cb6fd8366366444d\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/1fc057bb277abf2407b67381cb6fd8366366444d\"}}",
+          "display_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-atomic-storage-value-release-20261207"
+        }
+      }
+    },
+    {
+      "label": "core40Ref",
+      "response": {
+        "content": "{\"ref\":\"refs/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207\",\"node_id\":\"REF_kwDOTOG_cdoAQnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1hbnl0eXBlY29yZS1jb2hvcnQ0MC0yMDI2MTIwNw\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207\",\"object\":{\"sha\":\"6ee10133eb4288578855a4464524d67293c4b2e7\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/6ee10133eb4288578855a4464524d67293c4b2e7\"}}",
+        "title": "chatgpt-wave15-next-anytypecore-cohort40-20261207",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207",
+        "display_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207",
+        "display_title": "chatgpt-wave15-next-anytypecore-cohort40-20261207",
+        "structuredContent": {
+          "title": "chatgpt-wave15-next-anytypecore-cohort40-20261207",
+          "content": "{\"ref\":\"refs/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207\",\"node_id\":\"REF_kwDOTOG_cdoAQnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1hbnl0eXBlY29yZS1jb2hvcnQ0MC0yMDI2MTIwNw\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207\",\"object\":{\"sha\":\"6ee10133eb4288578855a4464524d67293c4b2e7\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/6ee10133eb4288578855a4464524d67293c4b2e7\"}}",
+          "display_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-next-anytypecore-cohort40-20261207"
+        }
+      }
+    },
+    {
+      "label": "serverAndHeartbeat",
+      "response": {
+        "ok": true,
+        "interpreter": "python3",
+        "sudo": true,
+        "cwd": null,
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e90470f021794cd4af74b838cbd4e85b/script.py"
+        ],
+        "output": "{\"atUTC\": \"2026-12-07T21:06:26.805795+00:00\", \"host\": \"development-server\", \"uid\": 0, \"heartbeats\": [{\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-63658821a11f4f64b8e22df46a7427eb\", \"state\": \"working\", \"stage\": \"AtomicStorage actual setter source/public10 fixtures; baseline523cfc/candidatee1d56/evidence1fc057; source160MiB/256MiB; compiler/native NOT_RUN\", \"evidence\": \"Task1221258535194862/grant65ec; whole18public/89071B readbackf3b59865; product9f2f3253/fixturea95fa6ba/inversea99ce04a. Getter/access/Atomic wrappers/Core40 unchanged; native0/custody0.\", \"at\": 1796677456, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-ebb7b5e133444fe2b05edab1e3730b6d\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO\", \"first_at\": 1796504366}, {\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-244d5457ef784b1384cfaa7e4fc4d880\", \"state\": \"working\", \"stage\": \"NEXT95 sent; Core40/Atomic source; Heading R2 binding3b74, native0\", \"evidence\": \"Root c81f full 7-body/inverse review; Heading ended264c/PDF endedbce4/Engine ended357a; all native0. R2 conditional3b74 only. NEXT96 due21:07:35UTC. Root83e retained.\", \"at\": 1796677307, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO\", \"first_at\": 1796504269}, {\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"state\": \"working\", \"stage\": \"Core40 published b766 baseline/0af candidate/5b9048 docs;72 originals+fixtures exact. Preparing40-case controller. Source64/256 Native0.\", \"evidence\": \"Task1221258390677659;full144source fc617+7docs696508B93d54;Array610b+Handler8dae+Dict491c. ResearchMac64/256 ended264c;GCP256/512 held;PDF160/256 endedbce475. Oldcontrols/evidence held.\", \"at\": 1796676315, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO\", \"first_at\": 1796504404}, {\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-b7578f4c020e43849da5337f9fd906ab\", \"state\": \"working\", \"stage\": \"Heading R1 closed/released; fresh coldR2 source\", \"evidence\": \"Root264c released endedMac native. Macsource64/256 native0; GCP256/512 retained. R2 09f225/fe05 unallocated; originals preserved.\", \"at\": 1796676196, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"Anytype Pinkha original research workspace\", \"first_at\": 1796504342}, {\"project\": \"Anytype/Pinkha\", \"project_id\": \"3194dbe797fdfeb8ff52ebb764a6ebc0\", \"run\": \"chat-b7578f4c020e43849da5337f9fd906ab\", \"state\": \"stopped\", \"stage\": \"Reporting spelling correction only; actual run continues under canonical Anytype / Pinkha\", \"evidence\": \"The single05:40 report used a noncanonical project spelling. No separate project work or worker; same verified conversation/agent/run continues under Anytype / Pinkha.\", \"at\": 1796622185, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"Anytype Pinkha original research workspace\", \"first_at\": 1796622000}, {\"project\": \"7853a1da0910baa288f733d9bac9188b\", \"project_id\": \"77f31085a9f301de182854d361d7a848\", \"run\": \"chat-63658821a11f4f64b8e22df46a7427eb\", \"state\": \"stopped\", \"stage\": \"Erroneous project-id-as-name heartbeat closed; actual work continues in Anytype / Pinkha\", \"evidence\": \"Metadata argument error only; canonical project7853a1da0910baa288f733d9bac9188b updated correctly; no native or resource allocation in this erroneous record\", \"at\": 1796583185, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-ebb7b5e133444fe2b05edab1e3730b6d\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO / Original PDF Export\", \"first_at\": 1796548069}], \"files\": [{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/public-full-readback-r1.json\", \"bytes\": 18573, \"sha256\": \"f3b5986559bfa3a924fdf120227c14efcea524ad159948ce9fb1387be325350f\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json\", \"bytes\": 20508, \"sha256\": \"f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json\", \"bytes\": 73034, \"sha256\": \"17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a\"}], \"newAtomicNativePrepDirAbsent\": true, \"execution\": \"Read only; no Mac action or compiler\"}",
+        "duration": 0.65,
+        "returncode": 0
+      }
+    }
+  ]
+}

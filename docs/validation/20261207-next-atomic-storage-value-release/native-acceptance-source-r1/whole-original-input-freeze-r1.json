@@ -1,0 +1,160 @@
+{
+  "actualBaseline": "NOT_RUN",
+  "actualCandidate": "NOT_RUN",
+  "actualResolver": "NOT_RUN",
+  "atUTC": "2026-12-07T21:14:39.590446+00:00",
+  "baseline": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "baselineBytes": 150664,
+  "candidate": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "candidateBytes": 150745,
+  "candidateRequiresActualBaselineDisposition": true,
+  "copiedStorage": false,
+  "dependencyPublicRevalidation": {
+    "pulse": {
+      "fullPublicRowsEqualRetainedMap": true,
+      "literalSymlinks": 2,
+      "regularFiles": 244,
+      "revision": "c102aaa266ac69a26d08ee6861da710283988e3b",
+      "trackedBytes": 3667534,
+      "trackedEntries": 246
+    },
+    "swift-log": {
+      "fullPublicRowsEqualRetainedMap": true,
+      "literalSymlinks": 0,
+      "regularFiles": 37,
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "trackedBytes": 242785,
+      "trackedEntries": 37
+    },
+    "swift-protobuf": {
+      "fullPublicRowsEqualRetainedMap": true,
+      "literalSymlinks": 0,
+      "regularFiles": 745,
+      "revision": "c6fe6442e6a64250495669325044052e113e990c",
+      "trackedBytes": 30794350,
+      "trackedEntries": 745
+    }
+  },
+  "fixtureMethods": [
+    "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+    "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+    "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+    "testReferenceInsideAValueIsReleasedAfterUnlock",
+    "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+    "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+    "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+    "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+    "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+    "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+  ],
+  "grantSHA256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3",
+  "inputBytes": 507411,
+  "inputFiles": [
+    {
+      "bytes": 6408,
+      "mode": "100644",
+      "path": "canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 21317,
+      "mode": "100644",
+      "path": "original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "mode": "100644",
+      "path": "original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 204187,
+      "mode": "100644",
+      "path": "original-package-inputs.json",
+      "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+    },
+    {
+      "bytes": 6522,
+      "mode": "100644",
+      "path": "original-target-membership.json",
+      "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+    },
+    {
+      "bytes": 1965,
+      "mode": "100644",
+      "path": "root-native-preparation-source-allocation.json",
+      "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+    },
+    {
+      "bytes": 1649,
+      "mode": "100644",
+      "path": "root-product-source-allocation.json",
+      "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+    }
+  ],
+  "macWrites": false,
+  "nativeAllocation": 0,
+  "newTestTarget": false,
+  "onlyChangedProductPath": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+  "originalAppPin": {
+    "all80EntriesPreserved": true,
+    "bytes": 21317,
+    "gitBlob": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+    "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+  },
+  "originalFiles": 68,
+  "originalManifestChanged": false,
+  "packageFileCount": 69,
+  "peakRSSBytes": 24150016,
+  "publicPackageTrees": {
+    "baseline": {
+      "AnytypeCore": "807825b2e63ff16722f3163a2f8ca72ad8d61f90",
+      "AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "Logger": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1"
+    },
+    "candidate": {
+      "AnytypeCore": "5337ba5437b16a97b374058ad975a3e034377934",
+      "AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "Logger": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1"
+    }
+  },
+  "publicTreeInputEvidence": {
+    "bytes": 539746,
+    "gitBlob": "b9124329867e7f923ae191c03e5b6303b1fbe694",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/complete-public-tree-inputs-r1.json",
+    "sha256": "c6e76e694b6a345c1bc8096402cc10b482b934085bcf613a70422cbf93a8db2f"
+  },
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "retainedParentPackageManifest": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/inputs/original-package-inputs.json",
+    "sha256": "fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"
+  },
+  "rootNativeReview": "UNBOUND",
+  "rootProductReview": "UNBOUND; source allocation is not acceptance",
+  "schema": "pinkha-atomic10-original-input-freeze/1",
+  "sourceAllowanceMiB": [
+    160,
+    256
+  ],
+  "status": "SOURCE_ONLY_ALL_PUBLIC_GIT_ROWS_AND_RETAINED_FULL_BYTES_EXACT"
+}

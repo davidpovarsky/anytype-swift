@@ -1,0 +1,188 @@
+{
+  "attempt": "baseline-r1-20261207",
+  "candidateBaselineDisposition": null,
+  "cohort": "baseline",
+  "control": "/Users/m1/builds/pinkha-next-atomic-storage-controls-255b921a/native-baseline-r1",
+  "executionBinding": null,
+  "existingSourceMiB": [
+    160,
+    256
+  ],
+  "fixedPayloadBytesWithoutRootAllocationOrFutureBaselineDisposition": 611834,
+  "fixedPayloadFilesBeforeRootAllocation": 13,
+  "functionProof": {
+    "cancel_native.py": {
+      "added": [],
+      "changed": [],
+      "definitions": 0,
+      "indexedOperations": 5,
+      "parentDefinitions": 0,
+      "parentSHA256": "85bb051c9b6cb5deb9e813972891660116854c844671a95135e5eb65bd1f3264",
+      "removed": [],
+      "sha256": "f53142a4f3d48b20f26e057b5fc9a8cd8d1f258436d8763af638fe7a4190ac35",
+      "unchanged": []
+    },
+    "control_bootstrap.py": {
+      "added": [],
+      "changed": [
+        "disk_admission"
+      ],
+      "definitions": 5,
+      "indexedOperations": 14,
+      "parentDefinitions": 5,
+      "parentSHA256": "ce047626bfe94160d0dd3decd72261149351ded68dd05a7dfdd5b0587b875a8a",
+      "removed": [],
+      "sha256": "f31c7256d5af4d4eb954e12125c3f08bf3c5d83775b12c87bd220111985970e1",
+      "unchanged": [
+        "interrupted",
+        "record",
+        "directory",
+        "regular"
+      ]
+    },
+    "gcp_launcher.py": {
+      "added": [],
+      "changed": [
+        "run_small",
+        "read_snapshot"
+      ],
+      "definitions": 18,
+      "indexedOperations": 40,
+      "parentDefinitions": 18,
+      "parentSHA256": "325463095f4f63107e099182aef11eeb511b3d752d62c92ac3c02143b3868fec",
+      "removed": [],
+      "sha256": "006707f1620505100e0b88d83d7b58601719224071e3d392f8f48dd5b6738c17",
+      "unchanged": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "ssh_argv",
+        "start",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "remote",
+        "request_cancel"
+      ]
+    },
+    "read_native_closure.py": {
+      "added": [],
+      "changed": [],
+      "definitions": 5,
+      "indexedOperations": 13,
+      "parentDefinitions": 5,
+      "parentSHA256": "c3c448d232494055ef3f72ab7b1a780434170d121c0bb8c9f3c56151c7099e7e",
+      "removed": [],
+      "sha256": "69217262acc93072925e32bb36855dc93089fddd867ed5e31762be58813c043c",
+      "unchanged": [
+        "take",
+        "identity",
+        "absent",
+        "probe",
+        "control_hash"
+      ]
+    },
+    "remote_supervisor.py": {
+      "added": [],
+      "changed": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "definitions": 12,
+      "indexedOperations": 21,
+      "parentDefinitions": 12,
+      "parentSHA256": "d133a5b02a45eaaa451d59cc141be10c7a53c57e6741ccb260ead5341a4f0a80",
+      "removed": [],
+      "sha256": "de49974982fad5ec83a460bc2a00a58ae7fe6d7b2eaae6044983b949ac531cdb",
+      "unchanged": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe",
+        "forward_cancel"
+      ]
+    },
+    "run_original_anytypecore_baseline.py": {
+      "added": [],
+      "changed": [
+        "allocated_owned_bytes",
+        "package_rows",
+        "source_snapshot",
+        "materialize_package",
+        "xcode_arguments",
+        "checkout_provenance",
+        "actual_cases",
+        "seal_complete_phase",
+        "validate_controls",
+        "original_xcode_command",
+        "execute_baseline",
+        "close_phase"
+      ],
+      "definitions": 43,
+      "indexedOperations": 45,
+      "parentDefinitions": 43,
+      "parentSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+      "removed": [],
+      "sha256": "8a0f9d415cdc8be8c60714d203c253b37ff9781baa1b9940737c4ef72418c50a",
+      "unchanged": [
+        "now",
+        "remaining",
+        "sha",
+        "put",
+        "save",
+        "lease_save",
+        "absent",
+        "stop_owned",
+        "command",
+        "run",
+        "acquire",
+        "interrupted",
+        "reap_owned",
+        "current_child_closure",
+        "stable_identity",
+        "regular",
+        "exact_input",
+        "amount",
+        "tree",
+        "observe_budget",
+        "load_accounting",
+        "capacity",
+        "policy_inputs",
+        "policy_and_toolchain",
+        "original_dependency_map",
+        "resolved_pin",
+        "owned_directory",
+        "readonly_git",
+        "dependency_snapshot",
+        "resolver_outputs",
+        "main"
+      ]
+    }
+  },
+  "futureCandidateDispositionMaximumBytes": 0,
+  "launchStatus": "SOURCE_ONLY_UNBOUND_NO_NATIVE_AUTHORIZATION",
+  "methods": 10,
+  "nativeAllocation": false,
+  "packageBytes": 150664,
+  "packageFiles": 69,
+  "parentLifecycle14ByteExact": true,
+  "proposedNativeMiB": [
+    2560,
+    2048
+  ],
+  "rootAllocationAuthorized": false,
+  "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "sourceOnly": true,
+  "workspace": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r1-255b921a"
+}

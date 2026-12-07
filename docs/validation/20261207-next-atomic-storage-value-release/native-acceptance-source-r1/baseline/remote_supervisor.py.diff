@@ -1,0 +1,127 @@
+--- dictionary/remote_supervisor.py
++++ atomic/baseline/remote_supervisor.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One finite cooperative original SynchronizedDictionary baseline supervisor; separate Root native grant required."""
++"""One finite cooperative original AtomicStorage baseline supervisor; separate Root native grant required."""
+ import argparse
+ import datetime
+ import hashlib
+@@ -17,14 +17,14 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
+-CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a")
+-SOURCE = "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-CONTROLLER_SHA = "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f"
++WORK = Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r1-255b921a")
++CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-255b921a")
++SOURCE = "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
++CONTROLLER_SHA = "8a0f9d415cdc8be8c60714d203c253b37ff9781baa1b9940737c4ef72418c50a"
+ SOURCE_SPEC_SHA = None
+-AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
++AGENT = "agent-ebb7b5e133444fe2b05edab1e3730b6d"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+-RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
++RUN = "chat-63658821a11f4f64b8e22df46a7427eb"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ HANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("baseline-r2-20261207",args.attempt)
++assert re.fullmatch("baseline-r1-20261207",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r2"
++CONTROL = CONTROL_ROOT/"native-baseline-r1"
+ CONTROLLER = CONTROL/"run_original_anytypecore_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
+@@ -63,9 +63,9 @@
+ RECEIPT = Path(str(PREFIX)+".json")
+ CANCEL = CONTROL_ROOT/(args.attempt+".cancel.json")
+ LEASE_DIR = Path("/Users/m1/.local/state/mac-storage/leases")
+-LEASE_PATH = LEASE_DIR/("pinkha-next-synchronized-dictionary-255b921a-"+args.attempt+"-supervisor.json")
+-INNER_LEASE = LEASE_DIR/("pinkha-next-synchronized-dictionary-255b921a-"+args.attempt+".json")
+-r = {"schema":"pinkha.synchronized-dictionary-native-supervisor/1","agent_id":AGENT,
++LEASE_PATH = LEASE_DIR/("pinkha-next-atomic-storage-255b921a-"+args.attempt+"-supervisor.json")
++INNER_LEASE = LEASE_DIR/("pinkha-next-atomic-storage-255b921a-"+args.attempt+".json")
++r = {"schema":"pinkha.atomic-storage-native-supervisor/1","agent_id":AGENT,
+      "conversation_id":CONVERSATION,"run":RUN,"source_sha":args.source,
+      "phase":"original-baseline10","attempt":args.attempt,"status":"PREFLIGHT",
+      "supervisor_sha256":args.expected_supervisor_sha256,
+@@ -73,7 +73,7 @@
+      "allocation_plan_sha256":args.allocation_plan_sha256,
+      "wrapperPID":os.getpid(),"wrapperPGID":os.getpgrp(),
+      "resourceBudget":{"diskBytes":4*MIB,"memoryBytes":24*MIB},
+-     "withinExistingSourceBudget":{"diskBytes":64*MIB,"memoryBytes":256*MIB},
++     "withinExistingSourceBudget":{"diskBytes":160*MIB,"memoryBytes":256*MIB},
+      "signals":[],"nonzeroGroupSignals":False,"controllerForceKilled":False,
+      "nativeTestsBySupervisor":0,"generatorInvocations":0,"compilerCommands":0,"deviceActions":0}
+ 
+@@ -156,7 +156,7 @@
+     global cancelled
+     if not os.path.lexists(CANCEL):return
+     raw=regular(CANCEL,16*1024);v=json.loads(raw)
+-    assert v=={"schema":"pinkha.synchronized-dictionary-native-cancel/1","agent_id":AGENT,
++    assert v=={"schema":"pinkha.atomic-storage-native-cancel/1","agent_id":AGENT,
+                "conversation_id":CONVERSATION,"run":RUN,"attempt":args.attempt,
+                "source_sha":args.source,"supervisor_sha256":args.expected_supervisor_sha256,
+                "allocation_plan_sha256":args.allocation_plan_sha256,
+@@ -180,7 +180,7 @@
+ 
+ def reconcile():
+     raw=regular(PHASE/"receipt.json",16*MIB);v=json.loads(raw)
+-    assert v["schema"]=="pinkha.original-synchronized-dictionary-native-controller/1"
++    assert v["schema"]=="pinkha.original-atomic-storage-native-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+     assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="baseline"
+     assert v["controllerSHA256"]==CONTROLLER_SHA and v["specSHA256"]==SOURCE_SPEC_SHA
+@@ -199,7 +199,7 @@
+     r["innerReceipt"]={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+     if os.path.lexists(INNER_LEASE):
+         lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
+-        assert lv["schema"]=="pinkha.synchronized-dictionary-native-lease/1"
++        assert lv["schema"]=="pinkha.atomic-storage-native-lease/1"
+         assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+         assert lv["workspace"]==str(WORK) and lv["source"]==args.source
+         # The original producer updates phase to each actual owned child label.
+@@ -225,7 +225,7 @@
+         assert v["status"]=="ACTUAL_BASELINE10_PASS_ALL_CUSTODY_CLOSED"
+         assert all(v[k] is True for k in ("sourceStable","dependenciesStable","resolverOutputsStable","originalPinStable",
+             "sourceAndDependencyProofComplete","custodyComplete","cacheReuseSafe","nativeAcceptance"))
+-        assert v["sourceInputCount"]==69 and v["sourceInputBytes"]==139949 and v["tests_run"]==10
++        assert v["sourceInputCount"]==69 and v["sourceInputBytes"]==150664 and v["tests_run"]==10
+         assert v["actualCases"]["counts"]=={"totalTestCount":10,"passedTests":10,"failedTests":0,"skippedTests":0}
+         assert v["actualCases"]["complete10"] is True and v["actualCases"]["nativeAcceptance"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+@@ -245,7 +245,7 @@
+ allocation_raw=regular(allocation_path,MIB)
+ assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256
+ allocation=json.loads(allocation_raw)
+-assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
++assert allocation["schema"]=="pinkha.atomic-storage-root-native-allocation/1"
+ assert allocation["authorized"] is True and allocation["attempts"]==1
+ assert allocation["root_agent_id"]==ROOT_AGENT
+ assert allocation["agent_id"]==AGENT and allocation["conversation_id"]==CONVERSATION and allocation["run"]==RUN
+@@ -267,12 +267,12 @@
+ signal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))
+ stdout=stderr=None
+ try:
+-    lease={"schema":"pinkha.synchronized-dictionary-native-supervisor-lease/1","project":"Anytype / Pinkha",
++    lease={"schema":"pinkha.atomic-storage-native-supervisor-lease/1","project":"Anytype / Pinkha",
+            "workspace":str(CONTROL),"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+            "pid":os.getpid(),"pgid":os.getpgrp(),"source_head":args.source,"attempt":args.attempt,
+            "state":"running","closure_state":"pending","closure_pending":True,
+            "estimate_incremental_bytes":4*MIB,"estimate_memory_bytes":24*MIB,
+-           "budgetWithinExistingSource":True,"sourceBudgetDiskBytes":64*MIB,"sourceBudgetMemoryBytes":256*MIB,
++           "budgetWithinExistingSource":True,"sourceBudgetDiskBytes":160*MIB,"sourceBudgetMemoryBytes":256*MIB,
+            "controller_sha256":CONTROLLER_SHA,"supervisor_sha256":args.expected_supervisor_sha256,
+            "allocation_plan_sha256":args.allocation_plan_sha256,"source_spec_sha256":SOURCE_SPEC_SHA,"started":now()}
+     r.update(started=now(),status="SOURCE_SUPERVISOR_STARTING")

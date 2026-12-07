@@ -1,0 +1,85 @@
+{
+  "PythonASTOnly": true,
+  "SwiftAcceptance": "NOT_RUN",
+  "actualRuntimeInvocation": false,
+  "cohorts": {
+    "baseline": {
+      "actualExpectedCases": [
+        "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+      ],
+      "allActualProgramHashesMatched": true,
+      "attempt": "baseline-r1-20261207",
+      "bytes": 150664,
+      "candidateGateBeforeAnyPhaseWrite": false,
+      "currentPeerExecutionBinding": null,
+      "files": 69,
+      "inverseSHA256": "1f7ace5f516c0a6a281c0a1673a60764e6113f4606748a68cf704d277414b602",
+      "noActualRootAllocation": true,
+      "originalPackageManifestPreserved": true,
+      "pendingInputs": [],
+      "runtimeSHA256": {
+        "cancel_native.py": "f53142a4f3d48b20f26e057b5fc9a8cd8d1f258436d8763af638fe7a4190ac35",
+        "control_bootstrap.py": "f31c7256d5af4d4eb954e12125c3f08bf3c5d83775b12c87bd220111985970e1",
+        "gcp_launcher.py": "006707f1620505100e0b88d83d7b58601719224071e3d392f8f48dd5b6738c17",
+        "native-spec.json": "64ce56c7f9b843bae4ab69914c3fab2a2eeeedf98ff920a073cd5e6d51a7e19a",
+        "read_native_closure.py": "69217262acc93072925e32bb36855dc93089fddd867ed5e31762be58813c043c",
+        "remote_supervisor.py": "de49974982fad5ec83a460bc2a00a58ae7fe6d7b2eaae6044983b949ac531cdb",
+        "run_original_anytypecore_baseline.py": "8a0f9d415cdc8be8c60714d203c253b37ff9781baa1b9940737c4ef72418c50a"
+      },
+      "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+    },
+    "candidate": {
+      "actualExpectedCases": [
+        "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+      ],
+      "allActualProgramHashesMatched": true,
+      "attempt": "candidate-r1-20261207",
+      "bytes": 150745,
+      "candidateGateBeforeAnyPhaseWrite": true,
+      "currentPeerExecutionBinding": null,
+      "files": 69,
+      "inverseSHA256": "c59b45ecc6df1fd73b19fc65fd4719a4eb9bd7504535e0626c0f24412ba69b95",
+      "noActualRootAllocation": true,
+      "originalPackageManifestPreserved": true,
+      "pendingInputs": [
+        "accepted-baseline-disposition.json"
+      ],
+      "runtimeSHA256": {
+        "cancel_native.py": "96ac114322c868da655cdce9a32ae0506a07700aa124bde3ebd6ba90c7ee956a",
+        "control_bootstrap.py": "231c9db66c4c8a98cb551459b4d9435d0a046d2700f451516fa931182e23110d",
+        "gcp_launcher.py": "63df27754f7e6b7204d21fd3aaa8002f8d1ed6e0fa1cb1078f6acfdda02b1695",
+        "native-spec.json": "304500734f54e121c9874b1824615860bf72f4124a66e14de03a1ba1945378eb",
+        "read_native_closure.py": "f99c1fc7754829ea873a8ba7b01ca41f430d9edbe100ea3dd956971d242b8f91",
+        "remote_supervisor.py": "97ffe51aea80302f30848d37fb6bbdc1a7cd179effcefad8b67ab3cd9c802b29",
+        "run_original_anytypecore_baseline.py": "693ea90c0f1bb36f455e6af6aa3fc10142a598d6f1db9bfdd7c4099fc5bb77b5"
+      },
+      "source": "e1d56f2a1474cb486e1acd475670470fe6b7be5a"
+    }
+  },
+  "nativeAllocation": 0,
+  "peakRSSBytes": 27234304,
+  "schema": "pinkha-atomic10-whole-executable-source-contract/1",
+  "sourceMiB": [
+    160,
+    256
+  ],
+  "status": "SOURCE_ONLY_UNBOUND"
+}
