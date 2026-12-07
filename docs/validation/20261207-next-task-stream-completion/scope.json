@@ -1,0 +1,54 @@
+{
+  "schema": "pinkha-original-task-stream-completion-source-v1",
+  "taskId": "1221207814312314",
+  "parentTaskId": "1221095415514909",
+  "base": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+  "upstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "owner": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+  },
+  "paths": [
+    {
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "classification": "UPSTREAM_OWNED",
+      "originalBlob": "7d1de13ee796ccb727e08e473df02223da3387a9",
+      "originalSHA256": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41",
+      "candidateBlob": "1066477df6395743ac8e101785a02a0bd3037a81",
+      "candidateSHA256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b",
+      "change": "Finish the original continuation after the supplied operation returns; exact one-line defer."
+    },
+    {
+      "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+      "classification": "NEW_TASK_SCOPED_REGRESSION",
+      "bytes": 19642,
+      "blob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+      "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb",
+      "methodCount": 13
+    },
+    {
+      "path": "docs/validation/20261207-next-task-stream-completion/",
+      "classification": "NEW_TASK_SCOPED_EVIDENCE"
+    }
+  ],
+  "approval": "Root explicitly allocated original-source implementation at ea0 after ownership audit. Standing owner authorization is recorded in exact current CLAUDE.md.",
+  "allocation": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456,
+    "nativeAllocated": false
+  },
+  "fixtureSameForBothCohorts": true,
+  "native": "NOT_RUN",
+  "producerInternalTaskValueJoinClaimed": false,
+  "preserve": [
+    "AsyncToManyStream",
+    "AsyncToManyStream.value",
+    "AsyncToPublisher",
+    "ConvertDataStream",
+    "AnyAsyncSequence",
+    "Package.swift",
+    "all dependencies",
+    "original Heart/SDK/generated source"
+  ]
+}

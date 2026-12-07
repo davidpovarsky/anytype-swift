@@ -1,0 +1,10 @@
+--- a/Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift
++++ b/Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift
+@@ -6,6 +6,7 @@
+         
+         return AsyncStream { continuation in
+             let task = Task {
++                defer { continuation.finish() }
+                 await operation { element in
+                     continuation.yield(element)
+                 }
