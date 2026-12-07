@@ -1,0 +1,170 @@
+--- actual-baseline-spec
++++ original-reference-spec
+@@ -16,16 +16,15 @@
+   "captureOriginalFootnoteOracle": false,
+   "captureOriginalStyledOracle": false,
+   "classes": [
+-    "PinkhaPDFLongNumberedRootFootnoteTests"
++    "PinkhaPDFNumberedRootContextTests"
+   ],
+   "diskBytes": 1073741824,
+-  "filter": "PinkhaPDFLongNumberedRootFootnoteTests/(testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks|testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks)",
++  "filter": "PinkhaPDFNumberedRootContextTests/testCaptureImmutableOriginalNumberedRootOracle",
+   "fixtureSHA256": "68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc",
+   "knownActiveFinitePhaseLeasePaths": [],
+   "memoryBytes": 1610612736,
+   "methods": [
+-    "testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+-    "testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks"
++    "testCaptureImmutableOriginalNumberedRootOracle"
+   ],
+   "peers": [
+     {
+@@ -34,7 +33,7 @@
+       "diskBytes": 268435456,
+       "memoryBytes": 268435456,
+       "processes": 12,
+-      "reason": "Current Root source/read-only proof and normal intake:256MiB disk/256MiB RAM. Cold archive phases closed; no native/compiler/cache allocation. Historical diagnostic process forecast retained, not an admission gate."
++      "reason": "Current Root source, read-only proof and normal intake: 256 MiB disk / 256 MiB RAM. No allocated native, archive or restoration phase; all current foreign records remain accounted independently. Historical process field is diagnostic only."
+     },
+     {
+       "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+@@ -42,40 +41,50 @@
+       "diskBytes": 67108864,
+       "memoryBytes": 268435456,
+       "processes": 100,
+-      "reason": "Current Engine source64MiB/256MiB only. Space baseline9 native and full packet custody are actually closed; warm candidate is not allocated. Historical process forecast remains diagnostic only."
++      "reason": "Engine reports source only 64 MiB disk / 256 MiB RAM. Space native and custody are closed; Media source remains separate and no new native allocation was announced. Historical process field is diagnostic only."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 603979776,
+-      "memoryBytes": 1879048192,
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
+       "processes": 85,
+-      "reason": "Root announced the forthcoming single TopicQuestions Core10 plus App3grammar phase: native512MiB disk/1.5GiB RAM plus source64MiB disk/256MiB RAM. Conservatively retain total576MiB/1.75GiB until actual closure or exact agent+conversation registered overlap. Historical process forecast remains diagnostic only."
++      "reason": "Research reports source only 64 MiB disk / 256 MiB RAM. Topic native and custody are closed; Heading source stage R2 independently closed and no native allocation was announced. Historical process field is diagnostic only."
+     }
+   ],
+-  "phase": "baseline-r1",
++  "phase": "original-context-reference-r1",
+   "previous": {
+-    "source": "2970b83ad9b8359d13eeb7a0c44b9fecfca8af95",
+-    "receipt": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/candidate-r3/result-controller.json",
+-    "receiptSHA256": "550bda07a62633c958362b6b07e550ab13149438a16ebc1e41472068b4367301",
+-    "closedPacket": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/delivery/pinkha-pdf-note-reservation-candidate-r3-20261206.tar.gz",
+-    "closedPacketSHA256": "62184a70b909c264edc5928155904ea88a9872f5e58027037669efd482e35db7",
+-    "reconciliation": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/coordination/candidate-r3-native-reconciliation.json",
+-    "reconciliationSHA256": "857a51328d2c8e01d5d102872cf28492169424727ca3a10d79eab9253f15c303",
+-    "completePacket": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/delivery/pinkha-pdf-note-reservation-complete-20261206.tar.gz",
+-    "completePacketSHA256": "d5eb455d3e6b7a38b4175f0e004330f68f3f1d00ad3faccfda61dbcba205be0c",
+-    "independentRootProof": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/coordination/root-complete-verification-r1.json",
+-    "independentRootProofSHA256": "024094c15c2ab4db42abae4c722dfa116f5b63cbe664db8acb573fe6a1bc2bce",
+-    "bundle": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/candidate-r3/sealed-native-products/PinkhaKitTests.xctest",
+-    "manifest": "/Users/m1/builds/pinkha-next-pdf-footnote-reservation-255b921a/candidate-r3/binary-manifest.json",
+-    "manifestSHA256": "e1383e054d38af9f26b048b943d17f7a43c00364ca5c352d4d2a5bc7da6c3d25",
++    "source": "27759903b7abe28c75f732c30aea1fcfbc585099",
++    "receipt": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/result-controller.json",
++    "receiptSHA256": "a9cd9c3007e34956d897aa9a4be4a540ab4625ca8435975e193de07e8f41c042",
++    "closedPacket": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-20261206.tar.gz",
++    "closedPacketSHA256": "0a791d6d3cf0357ae7a30cbfd291a6682f2f43064c8989c83ac106870cee2120",
++    "completePacket": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-20261206.tar.gz",
++    "completePacketSHA256": "0a791d6d3cf0357ae7a30cbfd291a6682f2f43064c8989c83ac106870cee2120",
++    "reconciliation": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-outer.json",
++    "reconciliationSHA256": "11f94fd7552a2917fe1f5a37a842e711a3bd3003ea2f409230e57b8253c3c79a",
++    "independentClosure": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-independent-custody-closure.json",
++    "independentClosureSHA256": "c874a10e81d3c6ede2326f50c8af81d616bbf2536a5529b1bbaad6df6c8ef044",
++    "archiveManifest": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-manifest.json",
++    "archiveManifestSHA256": "c7381255b64106e029926eafc493cbe35d9321849de03ebca403c0883aeccce6",
++    "sealResult": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-full-seal-result-r3.json",
++    "sealResultSHA256": "6fabf9c41e38e568cd1040ddf3c4c3bac6b83f9c1db44642efa5571d9f7e767d",
++    "bundle": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/sealed-native-products/PinkhaKitTests.xctest",
++    "manifest": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/binary-manifest.json",
++    "manifestSHA256": "fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160",
+     "liveBinary": "/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/out/Products/Debug/PinkhaKitTests.xctest",
+     "members": 38,
+-    "methods": 9,
+-    "assertionFailures": 0
+-  },
+-  "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline",
+-  "source": "27759903b7abe28c75f732c30aea1fcfbc585099",
++    "actualMethods": 2,
++    "passedMethods": 0,
++    "failedMethods": 2,
++    "assertionFailures": 8,
++    "unexpectedFailures": 0,
++    "shortControlPDFs": 8,
++    "shortControlFidelityJSONs": 8,
++    "longRefusalJSONs": 8
++  },
++  "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference",
++  "source": "0434644ea14d526e5e4583237deaa2022a9332f9",
+   "writerSHA256": "fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79",
+   "retainedReservationQualification": {
+     "nativeSource": "2970b83ad9b8359d13eeb7a0c44b9fecfca8af95",
+@@ -150,6 +159,54 @@
+     "source": "2970b83ad9b8359d13eeb7a0c44b9fecfca8af95"
+   },
+   "sourceFreeze": {
++    "files": [
++      {
++        "bytes": 1460143,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3.json",
++        "sha256": "23f648ada891b258c81f414bd3ec26415d2a0828a1dc401f36b8bb0b168ff3b2"
++      },
++      {
++        "bytes": 30124,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3.py",
++        "sha256": "4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48"
++      },
++      {
++        "bytes": 13664,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3-spec.json",
++        "sha256": "a8d4eb859afef150de1341262704f347f86c928e68302d2c0742494cf16df6be"
++      },
++      {
++        "bytes": 148190,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3-inputs.json",
++        "sha256": "15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49"
++      },
++      {
++        "bytes": 689,
++        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r3.json",
++        "sha256": "92373572d5fd5737522031b711845817b39bb2c77da73fed86265f6d755bb89f"
++      },
++      {
++        "bytes": 26454,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r3-independent-closure.json",
++        "sha256": "2beaed49355e52a9fcad572b15c4fd554680692a7fca03dac0d36d981c66f456"
++      }
++    ],
++    "independentClosureVerified": true,
++    "nativeAcceptanceNotInferred": true,
++    "packageTrackedInputCount": 292,
++    "parents": [
++      "ac53601c045a6397fe72853d0942fa7a7c8c024d",
++      "065c3e893bdcf9765ab3890e5bb2236a33393aff"
++    ],
++    "qualifiedRoot": "065c3e893bdcf9765ab3890e5bb2236a33393aff",
++    "receipt": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3.json",
++    "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference",
++    "schema": "pinkha-numbered-root-original-reference-source-freeze/1",
++    "source": "0434644ea14d526e5e4583237deaa2022a9332f9"
++  },
++  "contextFixtureSHA256": "3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab",
++  "captureOriginalNumberedRootOracle": true,
++  "retainedTestedBaselineSourceFreeze": {
+     "source": "27759903b7abe28c75f732c30aea1fcfbc585099",
+     "qualifiedRoot": "144d1816a51dbe0bf69dda606e175b1fd51f2b11",
+     "parents": [
+@@ -207,5 +264,7 @@
+       "R5 original normal merge published277599;40Git identities permanently retired/active0; zero native"
+     ],
+     "nativeAcceptanceNotInferred": true
+-  }
++  },
++  "productAcceptance": "NOT_ASSERTED",
++  "originalReferenceCaptureOnly": true
+ }

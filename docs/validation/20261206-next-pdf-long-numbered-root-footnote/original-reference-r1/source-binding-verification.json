@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha-original-reference-source-binding-verification/1",
+  "at": "2026-12-07T01:43:01.238763+00:00",
+  "status": "SOURCE_BINDINGS_VERIFIED_ONLY",
+  "nativeInvocations": 0,
+  "originalBaselineOutcome": "0 PASS / 2 FAIL / 8 failed assertions / 0 unexpected",
+  "currentSourceAllocation": {
+    "diskBytes": 167772160,
+    "memoryBytes": 268435456
+  },
+  "nativeAllocationGranted": false,
+  "currentHeadingAllocationRequiresClosureBeforePDFGrant": true,
+  "wholeFileInverses": {
+    "spec": {
+      "oldSHA256": "1fd6b139eeb6a56f96cf355c5d9028ce9ed740367b19ec148ba934332a4d3008",
+      "newSHA256": "7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844",
+      "inverseSHA256": "1fd6b139eeb6a56f96cf355c5d9028ce9ed740367b19ec148ba934332a4d3008",
+      "exact": true
+    },
+    "wrapper": {
+      "oldSHA256": "400e9f980846a08673a3b86934f43d9391ce148b22d01df559a7242b5a717fe2",
+      "newSHA256": "b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a",
+      "inverseSHA256": "400e9f980846a08673a3b86934f43d9391ce148b22d01df559a7242b5a717fe2",
+      "exact": true
+    },
+    "remote": {
+      "oldSHA256": "31f6cf26ef172eb13e1bc67a75969edb2cc6b428835edbaf713ea7c6164f6013",
+      "newSHA256": "87de0a0d1f0d30e2e449194ef07e0d019ef36aad1318d5c4a8771d52edc8af33",
+      "inverseSHA256": "31f6cf26ef172eb13e1bc67a75969edb2cc6b428835edbaf713ea7c6164f6013",
+      "exact": true
+    },
+    "ssh": {
+      "oldSHA256": "d71c70421182f846cb606cdefe21a284de1d4241cad3e22bfe15419d1b1d0f3f",
+      "newSHA256": "2d71a4a1cdcab6816ccd8ddf7d4bef1e3f679732b25550ebac881d072da876db",
+      "inverseSHA256": "d71c70421182f846cb606cdefe21a284de1d4241cad3e22bfe15419d1b1d0f3f",
+      "exact": true
+    }
+  },
+  "functionEquality": {
+    "wrapper": {
+      "functions": 4,
+      "changed": []
+    },
+    "remote": {
+      "functions": 13,
+      "changed": [
+        "reconcile"
+      ]
+    },
+    "ssh": {
+      "functions": 9,
+      "changed": []
+    },
+    "controller": {
+      "functions": 18,
+      "changed": []
+    }
+  },
+  "nativeBudgetProposal": {
+    "diskBytes": 1073741824,
+    "memoryBytes": 1610612736,
+    "sourceSeparate": true,
+    "grantRequired": true
+  },
+  "bindings": {
+    "spec": {
+      "file": "original-context-reference-r1-spec.json",
+      "bytes": 14397,
+      "sha256": "7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844",
+      "gitBlob": "8f2eafe60c354cca7ce91417d77d61babbaf1c7e",
+      "macPath": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference-r1-spec.json",
+      "publicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/original-reference-r1/original-context-reference-r1-spec.json"
+    },
+    "controller": {
+      "file": "original-numbered-root-reference-controller-r1.py",
+      "bytes": 37071,
+      "sha256": "a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc",
+      "gitBlob": "500f17bbc0fbf70ab302f48286fded312021ed21",
+      "macPath": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-numbered-root-reference-controller-r1.py",
+      "publicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/original-reference-r1/original-numbered-root-reference-controller-r1.py"
+    },
+    "wrapper": {
+      "file": "run-original-context-reference-r1.py",
+      "bytes": 7615,
+      "sha256": "b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a",
+      "gitBlob": "95e47fc2e7f1fc5c6fc6e1daf316e36995ccd82f",
+      "macPath": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/run-original-context-reference-r1.py",
+      "publicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/original-reference-r1/run-original-context-reference-r1.py"
+    },
+    "remote": {
+      "file": "original-context-reference-r1-remote.py",
+      "bytes": 12505,
+      "sha256": "87de0a0d1f0d30e2e449194ef07e0d019ef36aad1318d5c4a8771d52edc8af33",
+      "gitBlob": "081cac4d475e12978b300e5b773e9f7d5a6e629c",
+      "macPath": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-r1-remote.py",
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-context-reference-r1-remote.py",
+      "publicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/original-reference-r1/original-context-reference-r1-remote.py"
+    },
+    "ssh": {
+      "file": "original-context-reference-r1-strict-ssh.py",
+      "bytes": 7980,
+      "sha256": "2d71a4a1cdcab6816ccd8ddf7d4bef1e3f679732b25550ebac881d072da876db",
+      "gitBlob": "a3930e0e0e82837287464eddca32e8669eeecad6",
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-context-reference-r1-strict-ssh.py",
+      "publicPath": "docs/validation/20261206-next-pdf-long-numbered-root-footnote/original-reference-r1/original-context-reference-r1-strict-ssh.py"
+    }
+  },
+  "sourceReceipt": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-reference-source-stage-r3/source-stage-r3-raw-receipt.json",
+    "bytes": 1460143,
+    "sha256": "23f648ada891b258c81f414bd3ec26415d2a0828a1dc401f36b8bb0b168ff3b2",
+    "gitBlob": "2cf0fc085f220d0b2e50110be41a4b365a34fdf3"
+  },
+  "sourceFreeze": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-reference-native-plan-r1/source-freeze-r3.json",
+    "bytes": 2203,
+    "sha256": "4984f9e774a9f6957649c8ecc36cf8e7934b23ec21b04bc98dff31eb9abbb7d5",
+    "gitBlob": "9905c53bf240703f3cea1ab389ffdec61e98ea9a"
+  },
+  "independentSourceClosure": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-reference-native-plan-r1/source-stage-r3-independent-closure.json",
+    "bytes": 26454,
+    "sha256": "2beaed49355e52a9fcad572b15c4fd554680692a7fca03dac0d36d981c66f456",
+    "gitBlob": "826bdfba24b1882e1f7703b6a845a1b9d7aa8254"
+  },
+  "generator": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-reference-native-binding-inputs-r1/prepare-native-bindings-after-source-stage.py",
+    "bytes": 13884,
+    "sha256": "81642ef3bb6659dc5f7e10bf86410f0bfb6ee0874da1ceb3e34f2421b53b084b",
+    "gitBlob": "9dd727fb64b1c67de8cd1113e7536e21f78711e5"
+  },
+  "currentPeerInputs": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-original-reference-native-plan-r1/current-peers.json",
+    "bytes": 1353,
+    "sha256": "2858c2a84d2f62530751c4bf1dfc2c2f1273bcffde12c0c790ab8fb5d0863776",
+    "gitBlob": "936bef4b5db68d4fb11c58c28d9c235682d29052"
+  },
+  "limitations": [
+    "Source verification only; no reference capture executed",
+    "No candidate execution or product acceptance",
+    "Historical baseline two failures/eight assertions preserved",
+    "Copy804, color69, dynamic first-note, full-PDF painting and App gates remain open"
+  ]
+}

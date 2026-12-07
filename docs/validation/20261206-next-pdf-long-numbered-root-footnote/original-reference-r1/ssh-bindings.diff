@@ -1,0 +1,32 @@
+--- actual-baseline-ssh
++++ original-reference-ssh
+@@ -3,19 +3,19 @@
+ import datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-remote-cooperative-final-r2.py'
+-REMOTE_SHA='31f6cf26ef172eb13e1bc67a75969edb2cc6b428835edbaf713ea7c6164f6013'; REMOTE_BYTES=12373
+-SOURCE='27759903b7abe28c75f732c30aea1fcfbc585099'
+-SPEC_SHA='1fd6b139eeb6a56f96cf355c5d9028ce9ed740367b19ec148ba934332a4d3008'
+-WRAPPER_SHA='400e9f980846a08673a3b86934f43d9391ce148b22d01df559a7242b5a717fe2'
+-REFERENCE=BASE/'pdf-numbered-root-baseline-r1-remote-cooperative-final-r2.py'
+-OUT=BASE/'pdf-numbered-root-baseline-r1-transport.stdout'
+-ERR=BASE/'pdf-numbered-root-baseline-r1-transport.stderr'
+-RECEIPT=BASE/'pdf-numbered-root-baseline-r1-transport.json'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-r1-remote.py'
++REMOTE_SHA='87de0a0d1f0d30e2e449194ef07e0d019ef36aad1318d5c4a8771d52edc8af33'; REMOTE_BYTES=12505
++SOURCE='0434644ea14d526e5e4583237deaa2022a9332f9'
++SPEC_SHA='7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844'
++WRAPPER_SHA='b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a'
++REFERENCE=BASE/'pdf-numbered-root-original-context-reference-r1-remote.py'
++OUT=BASE/'pdf-numbered-root-original-context-reference-r1-transport.stdout'
++ERR=BASE/'pdf-numbered-root-original-context-reference-r1-transport.stderr'
++RECEIPT=BASE/'pdf-numbered-root-original-context-reference-r1-transport.json'
+ START=time.monotonic(); DEADLINE=START+930; STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None; ACTIVE={}; RETIRED={}; child=None; code=125
+-r={'schema':'pinkha-numbered-root-strict-ssh-launch/1','source':SOURCE,'phase':'baseline-r1',
++r={'schema':'pinkha-numbered-root-strict-ssh-launch/1','source':SOURCE,'phase':'original-context-reference-r1',
+  'remoteSupervisorSHA256':REMOTE_SHA,'specSHA256':SPEC_SHA,'wrapperSHA256':WRAPPER_SHA,
+  'bounds':{'totalSeconds':930,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,
+  'remoteNormalSeconds':840,'remoteHardSeconds':900,'innerResolveSeconds':180,'innerTestSeconds':480},
