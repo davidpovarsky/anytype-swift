@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha.root-synchronized-array-product-source-review/1",
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "task": "1221231305918077",
+  "sourceAllocation": "45818d5972edfe16e0fa9d92e214a8a6f43efc8f5d5198bceb9992587ab518f7",
+  "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "baseline": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+  "candidate": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+  "readbackLeaf": "c7e823d6d8c4a9d1e4bfb7d9574367171b9ebbf7",
+  "sourceDelta": "The full candidate source is exactly the original except for moving the same forEach lock.unlock into defer immediately after lock.lock. No other product bytes differ.",
+  "fixtureReview": [
+    "Read all ten original-type methods and complete synchronous witness/recovery/retention helpers from exact GitHub blob3f4af8a2. Baseline and candidate fixture contents are byte-identical.",
+    "All callbacks execute on the calling synchronous thread; helper records the lock-release assertion before any cleanup and has no suspension or external contender at that boundary. A failing baseline cannot become accepted because it later drains.",
+    "Reflection checks exact original storage/soleNSLock fields and dynamic lock type before invoking the product; ambiguity fails closed with no unlock. Existing public class, storage, lock and methods are exercised directly; no substitute producer or production test seam.",
+    "After the already-recorded release witness, public reads, mutations, order, duplicates, original error identity and repeated use are exercised. The callback-under-lock invariant is observed through a nonblocking private-lock probe, without reentrant public API calls.",
+    "Parallel append work starts only after the same-thread release/recovery boundary; timeout records XCTest failure and retains objects without claiming a drain. Queue fence distinguishes work completion from closure deallocation. Native controller must still retain/close all actual process identities; this source review does not claim runtime task/thread closure."
+  ],
+  "native": {
+    "testMethods": 10,
+    "compile": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "fullApp": "NOT_RUN",
+    "device": "NOT_RUN",
+    "requirement": "Use complete original AnytypeCore module/test target and dependency graph on the authorized Apple route; no copied class/mock module/arbitrary source subset."
+  },
+  "callerBoundary": {
+    "capturedQualifiedCaller": "PasteboardBlockService append only",
+    "throwingApplicationCallerObserved": false,
+    "currentApplicationCrashClaim": false
+  },
+  "manualNativeAllocated": false,
+  "rootIntegrationAuthorized": false,
+  "originalOwnersReleased": false,
+  "atUTC": "2026-12-07T11:52:50.219930Z",
+  "original": {
+    "bytes": 2066,
+    "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+    "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a"
+  },
+  "candidateProduct": {
+    "bytes": 2076,
+    "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8",
+    "gitBlob": "0e672df577e4924cf520369990210d1351990a20"
+  },
+  "fixture": {
+    "bytes": 13464,
+    "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+    "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c"
+  },
+  "fixtureMethods": [
+    "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+    "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+    "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+    "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+    "testThrowAtLastElementStillReleasesLock",
+    "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+    "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+    "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+    "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+    "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+  ]
+}

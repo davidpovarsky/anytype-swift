@@ -1,0 +1,18 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf79884416dc4c99a4e85a9a33a3e193/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.27,
+  "hub_request_id": "hreq_c08c9b3d81fc4f65",
+  "interpreter": "python3",
+  "meaning": "Reviewer metadata-only method-name regex was overescaped. No product, fixture or native/controller function executed, and final review proof was not created.",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf79884416dc4c99a4e85a9a33a3e193/script.py\", line 16, in <module>\n    names=re.findall(r'^    func (test\\\\w+)\\\\(',D['candidateFixture']['content'],re.M)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/__init__.py\", line 217, in findall\n    return _compile(pattern, flags).findall(string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/__init__.py\", line 307, in _compile\n    p = _compiler.compile(pattern, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_compiler.py\", line 745, in compile\n    p = _parser.parse(p, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 979, in parse\n    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 460, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 864, in _parse\n    raise source.error(\"missing ), unterminated subpattern\",\nre.error: missing ), unterminated subpattern at position 22",
+  "returncode": 1,
+  "scriptSHA256": "3d1bfa8ef37349d8dfa0321abc41782ff7667d1043b172ccc18a8cdf670fa2ae",
+  "sudo": true
+}
