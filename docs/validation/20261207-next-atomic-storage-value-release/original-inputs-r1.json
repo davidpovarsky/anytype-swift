@@ -1,0 +1,69 @@
+{
+  "Core40Untouched": true,
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseTree": "7e6783187f03439b6b8f051845bf7778a6ca79f7",
+  "candidateProduct": {
+    "bytes": 781,
+    "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+    "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+  },
+  "nativeStatus": "NOT_RUN",
+  "newFixture": {
+    "bytes": 27334,
+    "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+    "methods": [
+      "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+      "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+      "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+      "testReferenceInsideAValueIsReleasedAfterUnlock",
+      "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+      "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+      "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+      "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+      "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+      "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+    ],
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+    "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+  },
+  "originalProduct": {
+    "bytes": 700,
+    "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+    "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+  },
+  "packageOrTargetChanges": false,
+  "preservedInputs": [
+    {
+      "bytes": 982,
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "path": "Modules/AnytypeCore/Package.swift",
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+    },
+    {
+      "bytes": 559,
+      "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+      "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063"
+    },
+    {
+      "bytes": 944,
+      "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+      "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+    }
+  ],
+  "rootGrant": {
+    "bytes": 1649,
+    "gitBlob": "fa463bbeb8bf88ffbb3f2f436d406dc302a6d389",
+    "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+  },
+  "rootThreeHostScope": {
+    "bytes": 5641,
+    "gitBlob": "bc6de295ee323e19485d0751e95136e6599a0e45",
+    "sha256": "969882b7f6dbfa6ea8ce7dea1ffdc2224f83c65baf2a2d896df05c0dd4786fff"
+  },
+  "schema": "pinkha-atomic-storage-original-input-bindings/1",
+  "unknownOriginalOwnersProtected": true
+}

@@ -1,0 +1,14 @@
+--- a/Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift
++++ b/Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift
+@@ -19,8 +19,10 @@
+         }
+         set {
+             lock.lock()
+-            defer { lock.unlock() }
++            let previousValue = storage
+             storage = newValue
++            lock.unlock()
++            withExtendedLifetime(previousValue) {}
+         }
+     }
+     

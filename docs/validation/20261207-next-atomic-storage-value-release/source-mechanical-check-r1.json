@@ -1,0 +1,50 @@
+{
+  "AtomicPublishedStorageUnchanged": true,
+  "AtomicWrapperUnchanged": true,
+  "atUTC": "2026-12-07T21:01:11.312139+00:00",
+  "baselineStatus": "NOT_RUN",
+  "candidateProduct": {
+    "bytes": 781,
+    "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+    "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+  },
+  "candidateStatus": "NOT_RUN",
+  "fixture": {
+    "bytes": 27334,
+    "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+    "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+  },
+  "methodCount": 10,
+  "methods": [
+    "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+    "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+    "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+    "testReferenceInsideAValueIsReleasedAfterUnlock",
+    "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+    "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+    "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+    "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+    "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+    "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+  ],
+  "noCompilerOrNativeInvoked": true,
+  "noCopiedProductOrProductionTestSeam": true,
+  "originalProduct": {
+    "bytes": 700,
+    "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+    "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+  },
+  "packageUnchanged": true,
+  "prefixGetterAndSuffixAccessExact": true,
+  "schema": "pinkha-atomic-storage-source-mechanical-check/1",
+  "sourceReadDiagnostics": {
+    "fullUtilsListingOutputWasTruncatedInChat": true,
+    "fullUtilsListingRetainedAndAtomicPathsRead": true,
+    "testDirectoryRead": {
+      "error": "ReadTimeout: ",
+      "error_code": "UNKNOWN"
+    }
+  },
+  "wholeOneBlockInverse": true,
+  "wholeSourceVerificationOnly": true
+}

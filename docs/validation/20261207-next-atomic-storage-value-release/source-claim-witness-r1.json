@@ -1,0 +1,55 @@
+{
+  "heartbeatBeforeWrites": {
+    "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+    "agent_kind": "chatgpt",
+    "at": 1796676390,
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+    "evidence": "Root65ec2f54 source grant/base83e; original700B/51978939. Preserve lock/getter/access/Atomic wrappers/Core40. Independent branch only; baseline/candidate fixture planning active; no Mac/native.",
+    "first_at": 1796504366,
+    "project": "Anytype / Pinkha",
+    "project_id": "7853a1da0910baa288f733d9bac9188b",
+    "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+    "stage": "SOURCE CLAIM AtomicStorage value setter + original-type new ReleaseTests/docs; task1221258535194862; source160MiB/256MiB; Native0",
+    "state": "working"
+  },
+  "native": false,
+  "ownerGrant": {
+    "bytes": 1649,
+    "gitBlob": "fa463bbeb8bf88ffbb3f2f436d406dc302a6d389",
+    "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+  },
+  "physicalBytesFreed": 0,
+  "schema": "pinkha-atomic-storage-source-claim-witness/1",
+  "scopeSummary": {
+    "bytes": 5641,
+    "gitBlob": "bc6de295ee323e19485d0751e95136e6599a0e45",
+    "sha256": "969882b7f6dbfa6ea8ce7dea1ffdc2224f83c65baf2a2d896df05c0dd4786fff"
+  },
+  "sourceDiskMiB": 160,
+  "sourceRAMMiB": 256,
+  "taskBeforeWrites": {
+    "assignee": null,
+    "comments": [],
+    "completed": false,
+    "gid": "1221258535194862",
+    "memberships": [
+      {}
+    ],
+    "modified_at": "2026-12-07T20:44:39.289Z",
+    "name": "[NEXT][AnytypeCore] AtomicStorage \u2014 \u05e9\u05d7\u05e8\u05d5\u05e8 \u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05d5\u05d7\u05dc\u05e3 \u05dc\u05d0\u05d7\u05e8 \u05d4\u05e0\u05e2\u05d9\u05dc\u05d4 \u05d4\u05de\u05e7\u05d5\u05e8\u05d9\u05ea",
+    "notes": "SOURCE-ONLY original AtomicStorage setter follow-on; Native0.\nRoot conversation conv-255b921ab603498188a57fe1ea49dfdb / agent-47d24eb4e77347f6a89ad79ed46edd17.\nWriter: agent-ebb7b5e133444fe2b05edab1e3730b6d, run chat-63658821a11f4f64b8e22df46a7427eb.\nBase83eac610282470663ef9ae493070ee4576f07d49; new isolated branch codex/chatgpt-wave15-next-atomic-storage-value-release-20261207. No shared branch or existing worktree changes.\n\nExact claim:\nModules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift \u2014 only original value setter\nNEW Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift\ndocs/validation/20261207-next-atomic-storage-value-release/\n\nOriginal700B Gitblob6941aa33ef89055fe7089d0250632881513425c4 / SHA5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add. Assignment storage=newValue can release the last-held original value while OSAllocatedUnfairLock is still locked. Narrowly retain that original value through the actual unlock. Preserve original lock/public API/getter/access closure contract; do not change Atomic<Value>, AtomicPublishedStorage, SDK/producer, global engine, generic access, Core40 or its immutable input map. Do not introduce alternate storage or recursive-lock substitution.\n\nMeaningful original-type bounded XCTest regressions must establish actual deinit/reentry and completion/drain, retained timeouts and state/order/snapshot preservation. Original unfair-lock recursive same-thread acquisition can trap; retain any actual failure honestly and do not fake a passing baseline or introduce production testing seams. Avoid race-based pass claims. No compiler/native/performance/application-hang claim before actual separate acceptance.\n\nCurrent preclaim: all project metadata/Asana ownership and exact current source read; no AtomicStorage assignment in current HB or full task graph. Three-host read-only job1ab1f5e6f9e7 completed20:40:07exit0:351GCP/365Mac1/350Mac2 observed registrations, all observed command groups closed, zero dirty scope. Every observed physical AtomicStorage has the same original700B/hash. Three damaged metadata worktrees with identical physical original and discovery20000 limit remain UNKNOWN/protected; this is not an ownership release or permission to touch them. New isolated source only, no SDK workspace/test/cache reuse.\n\nScope summary B/atomic-storage-release-preclaim/three-host-scope-summary-r1.json5641B969882b7f6dbfa6ea8ce7dea1ffdc2224f83c65baf2a2d896df05c0dd4786fff.\nWriter source allocation stays160MiB disk/256MiB RAM; Native0. Fixture-only baseline then direct minimal candidate, full raw source/readback and independent review required. Parent/product and device acceptance remain OPEN.",
+    "parent": {
+      "gid": "1220709693515208",
+      "resource_type": "task"
+    },
+    "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221258535194862",
+    "projects": [
+      {
+        "gid": "1219604672449660",
+        "resource_type": "project"
+      }
+    ],
+    "subtasks": []
+  }
+}
