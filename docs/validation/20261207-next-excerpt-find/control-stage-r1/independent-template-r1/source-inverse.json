@@ -1,0 +1,183 @@
+{
+  "actualParentObserverJob": "job_63b9ba66243a",
+  "actualParentProofSHA256": "2b039f347c1b011c82c890b27c827c0a62cc82407999bf81f3779d3ec90dd8fd",
+  "executed": false,
+  "launcher": {
+    "child": {
+      "bytes": 6868,
+      "gitBlob": "b8bbc655ec9251594896abe3261d007cabde61ae",
+      "name": "launch-control-independent-read-r1.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-template-r1/launch-control-independent-read-r1.py",
+      "sha256": "f59fba208bc5432c9a61e98c84e1ebe4ed7db378cfed52541fe888d0cd0252c5"
+    },
+    "functionsByteExact": [
+      "save",
+      "observe",
+      "stop",
+      "interrupted"
+    ],
+    "parent": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/independent-r1/launch-source-independent-read-r1.py",
+      "sha256": "f65e7e35ea19313d0f3e320becaf686abc73c2b4d8a09fef8df30de36e9217f0"
+    },
+    "replacements": [
+      {
+        "count": 1,
+        "new": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-template-r1\")",
+        "old": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/independent-r1\")"
+      },
+      {
+        "count": 1,
+        "new": "SCRIPT=BASE/\"control-independent-read-r1.py\"\nEXPECTED_STAGE_RECEIPT_SHA256=\"UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256\"\nEXPECTED_STAGE_RECEIPT_BYTES=\"UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_BYTES\"\nassert \"UNBOUND\" not in EXPECTED_STAGE_RECEIPT_SHA256 and type(EXPECTED_STAGE_RECEIPT_BYTES) is int and EXPECTED_STAGE_RECEIPT_BYTES>0",
+        "old": "SCRIPT=BASE/\"source-independent-read-r1.py\""
+      },
+      {
+        "count": 1,
+        "new": "fa0cafe48260a90f69a29cfa2db3019662061d0fc71eb6b1720b687fd785175d",
+        "old": "57a1c2a7ad8c541582f390c76a89c04e8081b2220ce23c4f2006db129a58887b"
+      },
+      {
+        "count": 1,
+        "new": "RECEIPT=BASE/\"control-independent-read-r1-transport.json\"",
+        "old": "RECEIPT=BASE/\"source-independent-read-r1-transport.json\""
+      },
+      {
+        "count": 1,
+        "new": "OUT=BASE/\"control-independent-read-r1-stdout.bin\"",
+        "old": "OUT=BASE/\"source-independent-read-r1-stdout.bin\""
+      },
+      {
+        "count": 1,
+        "new": "ERR=BASE/\"control-independent-read-r1-stderr.bin\"",
+        "old": "ERR=BASE/\"source-independent-read-r1-stderr.bin\""
+      },
+      {
+        "count": 1,
+        "new": "pinkha-excerpt-find-control-stage-independent-transport/1",
+        "old": "pinkha-excerpt-find-source-independent-transport/1"
+      },
+      {
+        "count": 1,
+        "new": "pinkha-excerpt-find-control-stage-independent-closure/1",
+        "old": "pinkha-excerpt-find-full-package-independent-closure/1"
+      },
+      {
+        "count": 2,
+        "new": "historicalAll10ChildrenClosed",
+        "old": "historicalAll23ChildrenClosed"
+      },
+      {
+        "count": 1,
+        "new": "len(proof[\"currentNumericObservations\"])==11",
+        "old": "len(proof[\"currentNumericObservations\"])==24"
+      },
+      {
+        "count": 1,
+        "new": " assert proof[\"stagedFileCount\"]==6 and proof[\"stagedNodeCount\"]==8 and len(proof[\"stagedControls\"])==6 and proof[\"controlCopyOnly\"] is True\n target=BASE/\"control-independent-closure-r1.json\"",
+        "old": " target=BASE/\"source-independent-closure-r1.json\""
+      },
+      {
+        "count": 1,
+        "new": "assert len(receiptRaw)==receiptBinding[\"bytes\"]==EXPECTED_STAGE_RECEIPT_BYTES and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]==EXPECTED_STAGE_RECEIPT_SHA256",
+        "old": "assert len(receiptRaw)==receiptBinding[\"bytes\"]==1341415 and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]==\"8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b\""
+      },
+      {
+        "count": 1,
+        "new": "receiptTarget=BASE/\"final-controller-stage-r1.json\"",
+        "old": "receiptTarget=BASE/\"source-full-package-freeze-r1.json\""
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "observer": {
+    "child": {
+      "bytes": 10012,
+      "gitBlob": "61a257edb74ef1889869d3235bf9ff17b4dd4676",
+      "name": "control-independent-read-r1.py",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-template-r1/control-independent-read-r1.py",
+      "sha256": "fa0cafe48260a90f69a29cfa2db3019662061d0fc71eb6b1720b687fd785175d"
+    },
+    "functionsByteExact": [
+      "h",
+      "bind"
+    ],
+    "parent": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/independent-r1/source-independent-read-r1.py",
+      "sha256": "57a1c2a7ad8c541582f390c76a89c04e8081b2220ce23c4f2006db129a58887b"
+    },
+    "replacements": [
+      {
+        "count": 1,
+        "new": "EXPECTED_STAGE_SHA256=\"UNBOUND_ACTUAL_CONTROL_STAGE_RECEIPT_SHA256\"\nEXPECTED_CONTROLLER_PID=\"UNBOUND_ACTUAL_CONTROL_STAGE_CONTROLLER_PID\"\nassert \"UNBOUND\" not in EXPECTED_STAGE_SHA256 and type(EXPECTED_CONTROLLER_PID) is int and EXPECTED_CONTROLLER_PID>0\nsignal.alarm(150)\n",
+        "old": "signal.alarm(150)\n"
+      },
+      {
+        "count": 1,
+        "new": "rp=pre/\"final-controller-stage-r1.json\";rpStat=rp.lstat();assert stat.S_ISREG(rpStat.st_mode) and not rp.is_symlink() and h(rp)==EXPECTED_STAGE_SHA256",
+        "old": "rp=pre/\"source-full-package-freeze-r1.json\";assert h(rp)==\"8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b\""
+      },
+      {
+        "count": 1,
+        "new": "r[\"controllerPID\"]==r[\"controllerPGID\"]==EXPECTED_CONTROLLER_PID",
+        "old": "r[\"controllerPID\"]==r[\"controllerPGID\"]==1968"
+      },
+      {
+        "count": 1,
+        "new": "assert len(r[\"steps\"])==10",
+        "old": "assert len(r[\"steps\"])==23"
+      },
+      {
+        "count": 1,
+        "new": "assert r[\"gitBefore\"]==r[\"gitAfter\"]=={\"parent\":{\"head\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"status\":\"?? .storage-pin\\n\"},\"workspace\":{\"head\":r[\"source\"],\"status\":\"?? .storage-pin\\n\"}}\nassert r[\"pinsBefore\"]==r[\"pinsAfter\"] and r[\"contractModesBefore\"]==r[\"contractModesAfter\"]",
+        "old": "assert r[\"parentBefore\"]==r[\"parentAfter\"]=={\"head\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"status\":\"?? .storage-pin\\n\"}"
+      },
+      {
+        "count": 1,
+        "new": "assert len(f[\"sourceManifest\"])==len(f[\"sourceGitBindings\"])==298 and r[\"sourceCount\"]==298 and r[\"originalContractsCount\"]==6\nassert r[\"sourceChecksBefore\"]==r[\"sourceChecksAfter\"]=={\"sourceCount\":298,\"originalContractsCount\":6,\"priorSourceStudyPointers\":4,\"allBytesTypesModesAndGitBlobsExact\":True}\npackage=work/\"Modules/PinkhaKit\"\nobserved={str(p.relative_to(work)) for p in package.rglob(\"*\") if (p.is_file() or p.is_symlink()) and \".build\" not in p.parts and \".swiftpm\" not in p.parts}\nobserved.update(f[\"grammarPaths\"]);assert observed==set(f[\"sourceManifest\"])",
+        "old": "assert f[\"sourceManifest\"]==r[\"sourceManifest\"] and len(f[\"sourceGitBindings\"])==298"
+      },
+      {
+        "count": 1,
+        "new": " p=pathlib.Path(value[\"path\"]);st=p.lstat();raw=p.read_bytes()\n assert stat.S_ISREG(st.st_mode) and not p.is_symlink() and stat.S_IMODE(st.st_mode)==r[\"contractModesAfter\"][name]\n assert len(raw)==st.st_size==value[\"bytes\"] and hashlib.sha256(raw).hexdigest()==value[\"sha256\"]",
+        "old": " p=pathlib.Path(value[\"path\"]);raw=p.read_bytes();assert len(raw)==value[\"bytes\"] and hashlib.sha256(raw).hexdigest()==value[\"sha256\"]"
+      },
+      {
+        "count": 1,
+        "new": "pin=work/\".storage-pin\";pinStat=pin.lstat();pinValue=json.loads(pin.read_bytes())\nassert stat.S_ISREG(pinStat.st_mode) and not pin.is_symlink() and pinStat.st_size==433 and h(pin)==\"43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189\"\nassert bind(pin)=={k:v for k,v in r[\"pinsAfter\"][\"workspace\"].items() if k!=\"mode\"} and stat.S_IMODE(pinStat.st_mode)==r[\"pinsAfter\"][\"workspace\"][\"mode\"]\nassert bind(parentPin)=={k:v for k,v in r[\"pinsAfter\"][\"parent\"].items() if k!=\"mode\"} and stat.S_IMODE(parentPinStat.st_mode)==r[\"pinsAfter\"][\"parent\"][\"mode\"]",
+        "old": "pin=work/\".storage-pin\";pinValue=json.loads(pin.read_bytes())"
+      },
+      {
+        "count": 1,
+        "new": "destination=root/\"excerpt-find-native\"\nassert r[\"nativeControlDirectory\"]==str(destination) and r[\"stagedFileCount\"]==6 and r[\"stagedNodeCount\"]==8 and len(r[\"stagedControls\"])==6 and r[\"controllerExecuted\"] is False\nexpectedNames={\"run-excerpt-find10-mac1-r1.py\",\"native-spec-r2-compact-admission.json\",\"canonical-phase-accounting-r2.py\",\"canonical-phase-proof-inputs/legacy-native03-current-closure.json\",\"canonical-phase-proof-inputs/legacy-primary.json\",\"canonical-phase-proof-inputs/root-cold-r4-receipt.json\"}\nassert set(r[\"stagedControls\"])==expectedNames\nassert {str(p.relative_to(destination)) for p in destination.rglob(\"*\")}==expectedNames|{\"canonical-phase-proof-inputs\"}\nfor directory in [destination,destination/\"canonical-phase-proof-inputs\"]:assert stat.S_ISDIR(directory.lstat().st_mode) and not directory.is_symlink()\nfor name,item in r[\"stagedControls\"].items():\n p=destination/name;st=p.lstat()\n assert item[\"path\"]==str(p) and stat.S_ISREG(st.st_mode) and not p.is_symlink() and stat.S_IMODE(st.st_mode)==item[\"mode\"]\n assert st.st_size==item[\"bytes\"] and h(p)==item[\"sha256\"]\nassert r[\"stagedControls\"][\"run-excerpt-find10-mac1-r1.py\"][\"sha256\"]==\"ca7b322f851b7f1f819907d19a7509c0ee1e8265bca9b34c7dea5e304776a5b5\"\nassert r[\"stagedControls\"][\"native-spec-r2-compact-admission.json\"][\"sha256\"]==\"6b7fcfe9d967654130bddf7722a13914581e81a17519932e41fdf2832faf290b\"\nassert r[\"stagedControlBytes\"]==sum(x[\"bytes\"] for x in r[\"stagedControls\"].values())\nfor item in r[\"priorSourceBindings\"].values():\n p=pathlib.Path(item[\"path\"]);st=p.lstat();assert stat.S_ISREG(st.st_mode) and not p.is_symlink() and bind(p)==item\nassert r[\"priorSourceBindings\"][\"sourcePhase\"][\"sha256\"]==\"8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b\"\nassert r[\"priorSourceBindings\"][\"sourceClosure\"][\"sha256\"]==\"2b039f347c1b011c82c890b27c827c0a62cc82407999bf81f3779d3ec90dd8fd\"\nassert r[\"priorSourceBindings\"][\"sourceFreeze\"]==bind(fp)\nassert r[\"priorSourceStudyPointersBefore\"]==r[\"priorSourceStudyPointersAfter\"]==f[\"priorSourceStudyPointersAfter\"]\nlib=ctypes.CDLL(",
+        "old": "lib=ctypes.CDLL("
+      },
+      {
+        "count": 1,
+        "new": "\"schema\":\"pinkha-excerpt-find-control-stage-independent-closure/1\"",
+        "old": "\"schema\":\"pinkha-excerpt-find-full-package-independent-closure/1\""
+      },
+      {
+        "count": 1,
+        "new": "\"parentBeforeAndAfter\":r[\"gitAfter\"][\"parent\"],\"workspaceBeforeAndAfter\":r[\"gitAfter\"][\"workspace\"]",
+        "old": "\"parentBeforeAndAfter\":r[\"parentAfter\"]"
+      },
+      {
+        "count": 1,
+        "new": "\"historicalAll10ChildrenClosed\":True",
+        "old": "\"historicalAll23ChildrenClosed\":True"
+      },
+      {
+        "count": 1,
+        "new": "\"acceptedSourceStudyLive38Protected\":True,\"priorSourceBindings\":r[\"priorSourceBindings\"],\"stagedControls\":r[\"stagedControls\"],\"stagedControlBytes\":r[\"stagedControlBytes\"],\"stagedFileCount\":6,\"stagedNodeCount\":8,\"controlCopyOnly\":True}",
+        "old": "\"acceptedSourceStudyLive38Protected\":True}"
+      },
+      {
+        "count": 1,
+        "new": "p=pre/\"final-controller-stage-r1-independent-closure.json\"",
+        "old": "p=pre/\"source-full-package-freeze-r1-independent-closure.json\""
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "schema": "pinkha-excerpt-find-control-independent-inverse/1"
+}
