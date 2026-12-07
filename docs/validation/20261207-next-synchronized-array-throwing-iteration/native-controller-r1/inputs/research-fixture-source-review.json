@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-07T11:57:32.274255+00:00",
+  "baseline": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+  "candidate": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+  "drainAndRetention": [
+    "The first DispatchGroup wait is bounded to five seconds and records/asserts actual operation drain. An unresolved wait retains the array, queue and group and returns without claiming a drain.",
+    "A queued barrier can start only after the prior append blocks complete. Its separate bounded group wait therefore witnesses completion of those preceding append blocks; it does not claim closure deallocation or observation of a hidden Swift Task.",
+    "The barrier timeout retains its additional fence as well. No test-created Swift Task exists; completion claims concern actual Dispatch work only."
+  ],
+  "findings": [],
+  "fixtureBothPublicAndGCPExact": true,
+  "limitations": [
+    "This is a source review. Neither candidate nor baseline was compiled, run or sampled on Mac by the reviewer.",
+    "The exact Mirror shape is an explicit fail-closed native premise, not a promise inferred from Swift source alone.",
+    "No current throwing application caller, crash reproduction, full App behavior or cross-process synchronization is claimed.",
+    "Timeout retention deliberately does not label unresolved workers closed. Whole native lifecycle and actual custody remain separate execution gates.",
+    "No Mac/cache/ref mutation, resource allocation or release occurred."
+  ],
+  "lockWitness": [
+    "originalLock checks exactly a class without superclass, the two ordered original fields storage:[T] and lock:NSLock, and exact NSLock dynamic type before the production call. Any ambiguity records and fails closed, retaining the array.",
+    "Every actual observeIteration callback is synchronous and does not publish its privately owned array or start a contender. The helper records pthread_self before the original call and verifies pthread_equal afterward before cleanup.",
+    "The actual nonblocking try witness is attached with keepAlways and asserted before cleanup; continueAfterFailure permits explicit failing-baseline cleanup without converting a failed release assertion into acceptance.",
+    "When try succeeds, cleanup unlocks only that try acquisition. When try fails after the known original throwing path, the exact privately owned original lock is still on the same OS thread and is released there. An unavailable lock without that throwing path is retained/refused.",
+    "The callback-lock test uses only nonblocking try during the original critical section; it never makes a reentrant public array call."
+  ],
+  "product": [
+    "The only product change moves unlock into defer immediately after the existing lock.lock(). The actual original array.forEach(body), rethrows API, callback order and existing nonrecursive critical section remain.",
+    "The same defer releases on ordinary return and a thrown callback; there is no new production seam or different collection/lock implementation."
+  ],
+  "reviewer": "/root/research_workspace",
+  "reviewerToolingHistory": {
+    "correction": "Replaced only the method-name extractor with literal line parsing; public source and product review unchanged.",
+    "failurePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-review-history-r1/review-materializer-r1-failure.json",
+    "failureSHA256": "823568ade1f268f87a619ff10f57733f3a87ea0c2331acf1086c50b55c10f23b",
+    "scriptSHA256": "3d1bfa8ef37349d8dfa0321abc41782ff7667d1043b172ccc18a8cdf670fa2ae"
+  },
+  "schema": "research-synchronized-array-original-type-fixture-review/1",
+  "scope": "Complete original/candidate SynchronizedArray plus identical complete ten-method fixture and every helper; source-only review requested by Engine after mandatory PDF custody source review.",
+  "task": "1221231305918077",
+  "tenFixtureCoverage": [
+    "Empty throwing body is never called and original reads/append remain usable.",
+    "Nonthrowing traversal preserves order, duplicate elements and stored values.",
+    "First, middle exact duplicate occurrence and last throws preserve exact Error object identity and stop at the intended visited prefix.",
+    "Repeated throws on the same instance preserve independent errors and storage, then an ordinary final traversal remains valid.",
+    "A callback-caught error does not escape or stop traversal.",
+    "Callback execution remains under the original nonrecursive lock.",
+    "Original count/first/subscript/append/remove/mutate/removeAll operations remain usable after the release witness.",
+    "Eight real Dispatch workers perform 128 original appends only after the synchronous throw/release witness. Final original contents/count are asserted."
+  ],
+  "testMethods": [
+    "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+    "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+    "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+    "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+    "testThrowAtLastElementStillReleasesLock",
+    "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+    "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+    "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+    "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+    "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+  ],
+  "verdict": "SOURCE_CLEAR",
+  "wholeProductForwardAndInverseExact": true,
+  "wholePublicSources": {
+    "baselineFixture": {
+      "bytes": 13464,
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e"
+    },
+    "baselineProduct": {
+      "bytes": 2066,
+      "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+      "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+    },
+    "candidateFixture": {
+      "bytes": 13464,
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e"
+    },
+    "candidateProduct": {
+      "bytes": 2076,
+      "gitBlob": "0e672df577e4924cf520369990210d1351990a20",
+      "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8"
+    }
+  }
+}
