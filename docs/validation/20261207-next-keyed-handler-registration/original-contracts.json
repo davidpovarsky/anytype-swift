@@ -1,0 +1,53 @@
+{
+  "fullSources": [
+    {
+      "bytes": 584,
+      "content": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f"
+    },
+    {
+      "bytes": 1190,
+      "content": "import Foundation\nimport Combine\n\npublic actor HandlerStorage<Handler> {\n    \n    private var cancellableHandlers = [CancellableHandler<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(handler: Handler) -> AnyCancellable {\n        let storedHandler = CancellableHandler(handler: handler)\n        cancellableHandlers.removeAll(where: \\.handler.isNil)\n        cancellableHandlers.append(storedHandler)\n        return AnyCancellable(storedHandler)\n    }\n    \n    public func handlers() -> [Handler] {\n        cancellableHandlers.compactMap { $0.handler }\n    }\n}\n\nprivate class CancellableHandler<Handler>: Cancellable {\n    \n    private let lock = NSLock()\n    private var storedHandler: Handler?\n    \n    var handler: Handler? {\n        lock.lock()\n        defer { lock.unlock() }\n        return storedHandler\n    }\n    \n    init(handler: Handler) {\n        self.storedHandler = handler\n    }\n    \n    func cancel() {\n        lock.lock()\n        let releasedHandler = storedHandler\n        storedHandler = nil\n        lock.unlock()\n        // Captured user state can re-enter the original storage on destruction.\n        withExtendedLifetime(releasedHandler) {}\n    }\n}\n",
+      "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+      "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e"
+    },
+    {
+      "bytes": 982,
+      "content": "// swift-tools-version:6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"AnytypeCore\",\n    platforms: [\n        .iOS(.v17),\n    ],\n    products: [\n        .library(\n            name: \"AnytypeCore\",\n            type: .dynamic,\n            targets: [\"AnytypeCore\"]),\n    ],\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-protobuf\", revision: \"1.32.0\"),\n        .package(path: \"../Logger\"),\n        .package(path: \"../AppTarget\")\n    ],\n    targets: [\n        .target(\n            name: \"AnytypeCore\",\n            dependencies: [\n                .product(name: \"SwiftProtobuf\", package: \"swift-protobuf\"),\n                \"Logger\",\n                \"AppTarget\"\n            ],\n            path: \"AnytypeCore\",\n            swiftSettings: [\n                .swiftLanguageMode(.v6)\n            ]\n        ),\n        .testTarget(\n            name: \"AnytypeCoreTests\",\n            dependencies: [\n                \"AnytypeCore\"\n            ]),\n    ]\n)\n",
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "path": "Modules/AnytypeCore/Package.swift",
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+    }
+  ],
+  "qualifiedPublic": {
+    "content": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+    "display_title": "HandlerKeyStorage.swift",
+    "display_url": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "modified_date": "2024-12-20T14:54:58Z",
+    "structuredContent": {
+      "content": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "display_url": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "title": "HandlerKeyStorage.swift"
+    },
+    "title": "HandlerKeyStorage.swift",
+    "url": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+  },
+  "qualifiedRef": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "schema": "pinkha-keyed-handler-original-contracts/1",
+  "upstream": {
+    "content": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+    "display_title": "HandlerKeyStorage.swift",
+    "display_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "modified_date": "2024-12-20T14:54:58Z",
+    "structuredContent": {
+      "content": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "display_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "title": "HandlerKeyStorage.swift"
+    },
+    "title": "HandlerKeyStorage.swift",
+    "url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+  }
+}

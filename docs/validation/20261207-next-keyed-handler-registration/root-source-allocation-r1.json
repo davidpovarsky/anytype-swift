@@ -1,0 +1,74 @@
+{
+  "schema": "pinkha-root-keyed-handler-registration-source-allocation/1",
+  "issuedUTC": "2026-12-07T13:42:46.162295+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "owner": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "task": "1221235757723802",
+  "parent": "1220709693515208",
+  "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "scope": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "docs/validation/20261207-next-keyed-handler-registration/"
+  ],
+  "preclaim": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/preclaim-r1.json",
+    "bytes": 10617,
+    "sha256": "00c302487a9fb827826005f65a7303e289c6cb00bfe6eb7217778fd1b2b179f2"
+  },
+  "allReferencedPreclaimBytesIndependentlyVerified": true,
+  "originalProduct": {
+    "bytes": 584,
+    "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "qualifiedURL": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+    "upstreamBytesExact": true,
+    "upstreamURL": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+  },
+  "minimalOriginalChange": "Assign cancellableHandlers[key] = keyStorage immediately before the original await keyStorage.addHandler(handler: handler). Preserve the existing per-key actor before any actor re-entry.",
+  "acceptedUnderlyingStorageUnchanged": {
+    "boundary": "Accepted original private-cell cancellation synchronization and seven native cases are preserved; they did not cover wrapper registration/retrieval. Do not reimplement or edit the original actor/private cell.",
+    "completed": true,
+    "exactSource": {
+      "bytes": 1190,
+      "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+      "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e"
+    },
+    "productScope": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+    "task": "1221198397045000"
+  },
+  "sameCombinedSourceBudgetMiB": [
+    64,
+    256
+  ],
+  "nativeAllocation": false,
+  "compilerExecutions": 0,
+  "sourceEditAndNormalIsolatedPublicationAuthorized": true,
+  "forcePush": false,
+  "sharedRootRefMutation": false,
+  "nativePlan": "Original whole AnytypeCore route only after separate current actual grant; no native result claimed.",
+  "fixtureDesign": {
+    "cases": [
+      "missing key is empty",
+      "retained registration is retrievable and callable",
+      "sequential same-key registrations preserve occurrence order",
+      "interleaved distinct keys remain independent",
+      "native cancellation removes only the matching registration",
+      "dropping a native token removes only its own registration",
+      "cancel-all-then-register remains retrievable",
+      "equal Hashable keys share a store while colliding unequal keys remain distinct",
+      "captured handler snapshot retains its original values after native cancellation",
+      "bounded real concurrent same-key and distinct-key registrations preserve every retained token/handler with all introduced Tasks joined"
+    ],
+    "concurrencyBoundary": "No deterministic concurrent insertion order is claimed; assert exact membership/counts and no duplicates. Actual created task handles must drain before claiming closure; deadline failure retained separately. No hidden producer seam, fake token, replacement engine, scheduler-yield assumption or runtime claim.",
+    "nativeRoute": "Future separate allocation only: original complete AnytypeCore target and original Logger/AppTarget/default-protoc dependency graph. Reuse source-route evidence where exact, without replay of accepted unrelated cohorts.",
+    "originalTypesAndCombineTokensOnly": true,
+    "productionSeamNeeded": false,
+    "state": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+  },
+  "unknownOwnerCoverageRetained": "Known observed exact scope is unchanged. Missing, bare, unreadable roots and roots outside retained registered coverage stay UNKNOWN. Original Any/Anytwo/Heart/SDK and unrelated writers remain held; any authorized edit will use a new isolated normal branch, never their physical repositories.",
+  "claimTaskAndHeartbeatBeforeProductWrite": true
+}

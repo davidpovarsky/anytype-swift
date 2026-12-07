@@ -1,0 +1,10 @@
+--- original/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift
++++ candidate/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift
+@@ -9,6 +9,7 @@
+     
+     public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {
+         let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()
++        cancellableHandlers[key] = keyStorage
+         return await keyStorage.addHandler(handler: handler)
+     }
+     

@@ -1,0 +1,220 @@
+{
+  "acceptedUnderlyingStorage": {
+    "boundary": "Accepted original private-cell cancellation synchronization and seven native cases are preserved; they did not cover wrapper registration/retrieval. Do not reimplement or edit the original actor/private cell.",
+    "completed": true,
+    "exactSource": {
+      "bytes": 1190,
+      "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+      "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e"
+    },
+    "productScope": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+    "task": "1221198397045000"
+  },
+  "actualAuditClosure": {
+    "allOwnedGroupsClosed": true,
+    "bytes": 5733,
+    "endedUTC": "2026-12-07T13:34:09.427809+00:00",
+    "gitChildren": 3263,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/ownership/ownership-audit-transport-r1.json",
+    "sha256": "d9971cfd836ff6d2703cb4311724beee5525e8358c70640b603f55774c323f2b",
+    "transportChildren": 3
+  },
+  "atUTC": "2026-12-07T13:36:58.765945+00:00",
+  "defect": {
+    "applicationFailureObserved": false,
+    "callerSearchBoundary": "Exact qualified Git grep across Anytype, Modules, AnytypeShareExtension and AnytypeNotificationServiceExtension found only this declaration; external dynamic consumers and other repositories are not claimed absent.",
+    "cause": "The original cancellableHandlers dictionary starts empty and is never assigned. addHandler creates a real HandlerStorage and returns its real token, but handlers(key:) can never retrieve that store.",
+    "currentApplicationCallerFound": false,
+    "method": "public func addHandler(key: Key, handler: Handler) async -> AnyCancellable",
+    "onlyProposedProductChange": "Assign cancellableHandlers[key] = keyStorage immediately before the original await keyStorage.addHandler(handler: handler). Preserve the existing per-key actor before any actor re-entry.",
+    "productionSeamReplacementStoreTokenOrAPIChange": false
+  },
+  "fixtureDesign": {
+    "cases": [
+      "missing key is empty",
+      "retained registration is retrievable and callable",
+      "sequential same-key registrations preserve occurrence order",
+      "interleaved distinct keys remain independent",
+      "native cancellation removes only the matching registration",
+      "dropping a native token removes only its own registration",
+      "cancel-all-then-register remains retrievable",
+      "equal Hashable keys share a store while colliding unequal keys remain distinct",
+      "captured handler snapshot retains its original values after native cancellation",
+      "bounded real concurrent same-key and distinct-key registrations preserve every retained token/handler with all introduced Tasks joined"
+    ],
+    "concurrencyBoundary": "No deterministic concurrent insertion order is claimed; assert exact membership/counts and no duplicates. Actual created task handles must drain before claiming closure; deadline failure retained separately. No hidden producer seam, fake token, replacement engine, scheduler-yield assumption or runtime claim.",
+    "nativeRoute": "Future separate allocation only: original complete AnytypeCore target and original Logger/AppTarget/default-protoc dependency graph. Reuse source-route evidence where exact, without replay of accepted unrelated cohorts.",
+    "originalTypesAndCombineTokensOnly": true,
+    "productionSeamNeeded": false,
+    "state": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+  },
+  "heartbeat": {
+    "bytes": 1083907,
+    "collected_at": 1796650169,
+    "exactScopeOrAnytypeCoreTextMatches": 0,
+    "noOwnerReleaseFromAge": true,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/canonical-heartbeat-raw-r1.json",
+    "sha256": "7ad7cd69cac1ea30634bc21ff310899532b9f99744482d78d34523599d8f84e7"
+  },
+  "nativeInvocations": 0,
+  "original": {
+    "bytes": 584,
+    "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "qualifiedURL": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+    "upstreamBytesExact": true,
+    "upstreamURL": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+  },
+  "originalContracts": {
+    "bytes": 7821,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/original-contracts.json",
+    "sha256": "17a96891c716cff02984aa0f40a7891f464292e7ca886001fc280436daa4ebf2"
+  },
+  "owner": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "nativeAllocated": false,
+    "sourceDiskMiB": 64,
+    "sourceRAMMiB": 256
+  },
+  "ownershipBoundary": "Known observed exact scope is unchanged. Missing, bare, unreadable roots and roots outside retained registered coverage stay UNKNOWN. Original Any/Anytwo/Heart/SDK and unrelated writers remain held; any authorized edit will use a new isolated normal branch, never their physical repositories.",
+  "ownershipProjection": {
+    "bytes": 54261,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/ownership-projection-r1.json",
+    "sha256": "3011b3b43bc8bcbac479a57bc78721bcc1b328f18361ade4fece56b4e93ca04d"
+  },
+  "peerNoOverlap": [
+    {
+      "agent": "research_workspace",
+      "noHeldCurrentPlannedOverlap": true,
+      "scopeOnly": true
+    },
+    {
+      "agent": "pdf_export",
+      "noHeldCurrentPlannedOverlap": true,
+      "scopeOnly": true
+    }
+  ],
+  "productWrites": 0,
+  "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "qualifiedCallerRead": {
+    "bytes": 4216,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/qualified-original-caller-read.json",
+    "sha256": "a49a80aad0b31492c9aec7dc299b7ad95d44eb845826a17af307ce4220d985ba"
+  },
+  "qualifiedPublicRef": {
+    "bytes": 1780,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/qualified-public-ref-read.json",
+    "sha256": "a12fa5559d4738ea0d97387e864ccb7b75523db9a7d323546e8180cbaff158e7"
+  },
+  "requirements": {
+    "fullTasksRead": [
+      "1220709693515208",
+      "1221095415514909",
+      "1221198397045000"
+    ],
+    "noAbsenceClaimFromTaskNamesAlone": true,
+    "pagesComplete": true,
+    "parentTask": "1220709693515208",
+    "projectMetadataRows": 178,
+    "qualityTask": "1221095415514909",
+    "source": {
+      "bytes": 308285,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/asana-requirements-and-open-tasks-r1.json",
+      "sha256": "1d927888f7a17d13a2037238d58c857f2e617bd33b9d1e755427742c2d47199b"
+    }
+  },
+  "rootAllocationRequiredBeforeProductEdit": true,
+  "schema": "pinkha-keyed-handler-exact-preclaim/1",
+  "scope": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "docs/validation/20261207-next-keyed-handler-registration/"
+  ],
+  "scopeClaimPosted": false,
+  "serverOwnership": [
+    {
+      "absent": 9,
+      "allOwnedCommandGroupsClosed": true,
+      "allPhysicalOriginalBytesExact": true,
+      "bare": 47,
+      "bytes": 905976,
+      "commandCount": 1140,
+      "endedUTC": "2026-12-07T13:33:42.788684+00:00",
+      "host": "mac1",
+      "newTestOrDocsPhysicallyPresent": false,
+      "observedExactScopeDirtyRows": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/ownership/ownership-mac1-r1.json",
+      "physicalOriginalCopies": 26,
+      "registrations": 352,
+      "sha256": "dec917eb6d5898e7845efc12877569a0a14bf09d1e68a8a0e6aaf03110962b63",
+      "startedUTC": "2026-12-07T13:33:06.723569+00:00",
+      "unknownErrors": 41,
+      "visited": 343
+    },
+    {
+      "absent": 0,
+      "allOwnedCommandGroupsClosed": true,
+      "allPhysicalOriginalBytesExact": true,
+      "bare": 15,
+      "bytes": 834257,
+      "commandCount": 1054,
+      "endedUTC": "2026-12-07T13:33:45.120438+00:00",
+      "host": "mac2",
+      "newTestOrDocsPhysicallyPresent": false,
+      "observedExactScopeDirtyRows": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/ownership/ownership-mac2-r1.json",
+      "physicalOriginalCopies": 9,
+      "registrations": 342,
+      "sha256": "d6752081452d1edae671d060a5c25cead9fd660d548cddf657e985412cf9ea17",
+      "startedUTC": "2026-12-07T13:33:06.659536+00:00",
+      "unknownErrors": 15,
+      "visited": 342
+    },
+    {
+      "absent": 390,
+      "allOwnedCommandGroupsClosed": true,
+      "allPhysicalOriginalBytesExact": true,
+      "bare": 41,
+      "bytes": 1073513,
+      "commandCount": 1069,
+      "endedUTC": "2026-12-07T13:34:09.292799+00:00",
+      "host": "gcp",
+      "newTestOrDocsPhysicallyPresent": false,
+      "observedExactScopeDirtyRows": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-storage-gap-audit-20261207-r2/ownership/ownership-gcp-r1.json",
+      "physicalOriginalCopies": 6,
+      "registrations": 916,
+      "sha256": "32a1c78444189404309a8dd98856d5995f8a31543947488166f49c6911677443",
+      "startedUTC": "2026-12-07T13:33:04.866849+00:00",
+      "unknownErrors": 162,
+      "visited": 526
+    }
+  ],
+  "status": "PRECLAIM_SOURCE_ONLY_AWAITING_ROOT_SCOPE_ALLOCATION",
+  "unknownPhysicalOriginalCopies": [
+    {
+      "classification": "UNKNOWN_TREE",
+      "host": "mac1",
+      "originalBytesExact": true,
+      "ownerReleaseInferred": false,
+      "root": "/Users/m1/builds/otzaria-fresh-current-abi-20261128/source"
+    },
+    {
+      "classification": "UNKNOWN_REVISION",
+      "host": "mac1",
+      "originalBytesExact": true,
+      "ownerReleaseInferred": false,
+      "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-9bc6420f/source"
+    },
+    {
+      "classification": "UNKNOWN_REVISION",
+      "host": "gcp",
+      "originalBytesExact": true,
+      "ownerReleaseInferred": false,
+      "root": "/mnt/development/projects/worktrees/anytype-wave1-sdk-admission-20261127"
+    }
+  ]
+}

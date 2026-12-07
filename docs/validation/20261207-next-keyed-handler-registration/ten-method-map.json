@@ -1,0 +1,79 @@
+{
+  "schema": "pinkha-keyed-handler-ten-method-map/1",
+  "fixture": {
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "bytes": 16423,
+    "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+    "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+    "mode": "100644"
+  },
+  "methodCount": 10,
+  "methods": [
+    {
+      "name": "testUnknownKeysHaveNoHandlers",
+      "contract": "Unknown keys return empty without registration.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+      "contract": "Original retained native token makes its keyed registration retrievable and callable.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+      "contract": "Sequential same-key registration preserves order and duplicate handler occurrences.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+      "contract": "Interleaved distinct keys preserve their own membership and order.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+      "contract": "Explicit native token cancellation removes only its own registration.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+      "contract": "Native token deinitialization removes only its own registration.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+      "contract": "Cancelled slots and renewed registrations preserve the original live order.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+      "contract": "Equal keys share membership; unequal keys with the same hash remain separate.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+      "contract": "A returned original closure snapshot keeps its capture alive after cancellation.",
+      "actualResult": "NOT_RUN"
+    },
+    {
+      "name": "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler",
+      "contract": "Four fresh actors each receive 64 real structured registration children: 128 native tokens, shared-key membership, eight distinct-key partitions, actual worker and child joins.",
+      "actualResult": "NOT_RUN"
+    }
+  ],
+  "concurrentBoundary": {
+    "rounds": 4,
+    "childrenPerRound": 64,
+    "registrationsPerChild": 2,
+    "keyCountPerRound": 9,
+    "operationTimeoutSeconds": 10,
+    "cleanupTimeoutSeconds": 5,
+    "actualWorkerTaskValueJoinedOnCompletion": true,
+    "structuredChildrenJoined": true,
+    "separateCleanupExpectation": true,
+    "unresolvedWorkRetained": true,
+    "gateOpeningIsNotAdmissionProof": true,
+    "noConcurrentOrderAssertion": true
+  },
+  "baselineActualCounts": null,
+  "candidateActualCounts": null
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-keyed-handler-source-boundary/1",
+  "status": "SOURCE_IMPLEMENTED_NATIVE_NOT_RUN",
+  "task": "1221235757723802",
+  "parentTask": "1220709693515208",
+  "base": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "baseTree": "66966f040206cfc12f55de8d0b49972af326e0e4",
+  "branch": "codex/chatgpt-wave15-next-keyed-handler-20261207",
+  "scope": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "docs/validation/20261207-next-keyed-handler-registration/"
+  ],
+  "source": {
+    "baseline": {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "bytes": 584,
+      "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+      "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+      "mode": "100644"
+    },
+    "candidate": {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "bytes": 630,
+      "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+      "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+      "mode": "100644"
+    },
+    "identicalFixture": {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "bytes": 16423,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "mode": "100644"
+    }
+  },
+  "sourceAuthorization": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-source-allocation-r1.json",
+    "sha256": "33ba5c9b5be772ece689cdc637edd23666fd9f4d2aaf72ad9b97af7ac94c63c0"
+  },
+  "originalContracts": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/original-contracts.json",
+    "sha256": "17a96891c716cff02984aa0f40a7891f464292e7ca886001fc280436daa4ebf2"
+  },
+  "claimBeforeProductWrite": true,
+  "sourceMiB": {
+    "disk": 64,
+    "ram": 256
+  },
+  "nativeAllocation": false,
+  "productionChanges": [
+    "Store the original per-key HandlerStorage in the original dictionary before the existing await."
+  ],
+  "preserved": [
+    "Public actor and method signatures",
+    "Key Hashable semantics",
+    "Handler Sendable constraint",
+    "Original HandlerStorage and native Combine AnyCancellable",
+    "Original module manifest, dependencies, callers and DI"
+  ],
+  "limits": [
+    "No current application caller found by the bounded qualified source search; no application failure is claimed.",
+    "No compiler, native run, runtime pass/failure counts, or forced actor interleaving is claimed.",
+    "Only fixture-created Tasks are joined. An unresolved timed-out worker is retained and fails the fixture.",
+    "Whole original AnytypeCore and original Logger/AppTarget dependency route requires a separate reviewed native plan and resource grant."
+  ]
+}
