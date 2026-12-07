@@ -1,0 +1,165 @@
+--- actual-native7920
++++ actual-full-custody
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """UNBOUND candidate terminal-result observer template; never execute before actual outcome binding."""
+-import base64,collections,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,time,traceback,zlib
++import base64,collections,tarfile,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+@@ -12,10 +12,12 @@
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-OUT=BASE/'coordination/candidate-numbered-root-r1-independent-closure.json'
++OUT=BASE/'coordination/candidate-numbered-root-r1-full-custody-independent-closure.json'
+ # This value must be populated from the actual, closed, hash-bound outer result.
+ # Template construction assigns no actual PID, exit code, native count or receipt hash.
+ EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 0, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json', 'leaseSHA256': '8a8dcaa90c925b5689a9c300eb9aef98bacbf02cf44db7fa302b4625aad12cef', 'nativeResult': {'dependencyCount': 417, 'failedMethods': [], 'inputCount': 294, 'nativeAcceptance': True, 'ownedClosureVerified': True, 'passedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-numbered-root-r1/result-controller.json', 'resolveExit': 0, 'sha256': '6739450a9f9961224da9fa8783de21ad80a7ee7b2f2ff14965d4fe60c95309aa', 'startedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'testExit': 0}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-outer.json', 'receiptSHA256': 'a747f95c874e050c4aa0aa1adf66d351744e5675ca456c30c2aff9bed3683e1c', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
++SEAL_EXPECTED={'active': 0, 'allOwnChildGroupsClosed': True, 'bytes': 1130188, 'error': None, 'manifest': {'bytes': 359603, 'nodeCount': 1254, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-manifest.json', 'regularBytes': 553617112, 'regularFiles': 1105, 'sha256': '4b0f5c34284e70070761d18952e83dce07ebdc583b0b03c1dfb536ca6bde1df2'}, 'nativeExecuted': False, 'packet': {'bytes': 49812194, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-20261207.tar.gz', 'sha256': '1533dbbb4de6ecff7b4231b20ba30ed1b52331412779783d843c6bf81196aa01'}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-full-seal-result.json', 'retired': 16, 'sha256': '28fa3ba886cf6243e4833d623e96a91aea509facc35f83b3a3c4552f0fe59286', 'sourceControllerPGID': 92127, 'sourceControllerPID': 92127, 'status': 'CANDIDATE_FULL_PACKET_SEALED'}
++assert isinstance(SEAL_EXPECTED,dict), 'UNBOUND actual seal result; source-only template'
+ assert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'
+ 
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+@@ -328,6 +330,18 @@
+  p=P(p);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501
+  return {'path':str(p),'bytes':s.st_size,'sha256':fs(p)}
+ 
++def node_rows(root,prefix):
++ rows={}
++ for p in [root]+sorted(root.rglob('*')):
++  n=prefix if p==root else prefix+'/'+str(p.relative_to(root));s=p.lstat();v={'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'gid':s.st_gid}
++  assert s.st_uid==501
++  if stat.S_ISDIR(s.st_mode):v['type']='directory'
++  elif stat.S_ISREG(s.st_mode):v.update(type='file',bytes=s.st_size,sha256=fs(p))
++  elif stat.S_ISLNK(s.st_mode):v.update(type='symlink',target=os.readlink(p))
++  else:raise AssertionError(('unexpected node',str(p),s.st_mode))
++  rows[n]=v
++ return rows
++
+ def streamed_reference(path):
+  p=P(path);s=p.lstat()
+  assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501 and p.resolve()==p
+@@ -392,7 +406,7 @@
+   'log':record(path) if path.exists() else {'path':str(path),'absent':True}}
+ 
+ documents={};held=[]
+-proof={'schema':'pinkha-candidate-numbered-root-independent-native-closure/1','status':'VERIFYING','at':now(),
++proof={'schema':'pinkha-numbered-root-candidate-independent-full-custody/1','status':'VERIFYING','at':now(),
+  'source':OLD,'phase':'candidate-numbered-root-r1','observerPID':os.getpid(),'observerPGID':os.getpgrp(),
+  'nativeReplays':0,'cacheMutation':False,'gitMutation':False,'sourceMutation':False,
+  'productAcceptance':'NOT_ASSERTED','bounds':{'seconds':120,'memoryBytes':LIMIT},
+@@ -499,13 +513,104 @@
+  proof['artifactFiles']=artifacts;proof['artifactCount']=len(artifacts);proof['artifactLogicalBytes']=sum(v.get('bytes',0) for v in artifacts.values())
+  proof['nativeCaseSummaries']=native['nativeCaseSummaries'];proof['phases']=native['phases']
+  proof['rawExitDomains']={k:native[k] for k in ['resolveExit','testExit','rawOutcomeExit','controllerOutcomeExit','cancellationSignal']}
+- proof['currentSourceAndRootSnapshot']=snapshots()
++ # The completed native snapshot remains immutable. This read-only custody
++ # observer never accesses the now independently advanced Root repository.
++ priorNative=retain('prior-native-independent-closure.json',BASE/'coordination/candidate-numbered-root-r1-independent-closure.json','93780918589f17dd6fa82547c0a621f67eca136a6321d66f94d8a72bfc6f7fa8')
++ assert priorNative['status']=='ACTUAL_CANDIDATE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' and priorNative['allOwnObserverGroupsClosed']
++ proof['historicalNativeRootSnapshotPreserved']=record(BASE/'coordination/candidate-numbered-root-r1-independent-closure.json')
++ proof['rootRepositoryAccessed']=False
++
++ assert derived is True and proof['methods']['counts']=={'started':10,'passed':10,'failed':0} and proof['methods']['failureLines']==[]
++ assert len(artifacts)==136 and sum(v['bytes'] for v in artifacts.values())==250253142
++ assert [sum(n.endswith(ext) for n in artifacts) for ext in ['.rgba.deflate','.json','.pdf']]==[55,49,32]
++ seal=retain('full-seal-result.json',P(SEAL_EXPECTED['receipt']),SEAL_EXPECTED['sha256'])
++ assert len(documents['full-seal-result.json'])==SEAL_EXPECTED['bytes']
++ assert seal['status']=='CANDIDATE_FULL_PACKET_SEALED' and seal['nativeInvocations']==0 and seal['nativeExecuted'] is False
++ assert seal['allOwnChildGroupsClosed'] and seal['ownActiveCount']==0 and seal['locksReleased']
++ assert seal['sourceInputs']==294 and seal['dependencyInputs']==417 and seal['executedBundleMembers']==38
++ assert seal['originalReferenceInputs']==71 and seal['originalReferenceBytes']==239563156
++ assert seal['actualMethods']==seal['passedMethods']==10 and seal['failedMethods']==seal['assertionFailures']==0
++ assert seal['originalNumberedCases']==4 and seal['originalNumberedBitmapFiles']==32 and seal['originalStyledBitmapFiles']==23
++ assert seal['artifactFiles']==136 and seal['artifactBytes']==250253142
++ assert seal['fullMemberReadback'] and seal['productAcceptance']=='NOT_ASSERTED' and seal['componentNativeAcceptance'] is True
++ assert seal['sealSourceSHA256']=='b192fa80375edd56119101588e56cecc3d1dc88a4a5517d23dd86cec5576fb3e'
++ assert seal['diskBudgetBytes']==1536*MIB and seal['memoryBudgetBytes']==256*MIB
++ assert seal['admission']['ownSourceForecast']=={'diskBytes':160*MIB,'memoryBytes':256*MIB,'separateFromCustody':True}
++ assert seal['controllerPID']==SEAL_EXPECTED['sourceControllerPID'] and seal['controllerPGID']==SEAL_EXPECTED['sourceControllerPGID']
++ assert len(seal['ownRetired'])==SEAL_EXPECTED['retired']
++ proof['sealerProcessObservations']=[observe(seal['controllerPID'],seal['controllerPGID'])]
++ for row in seal['ownRetired'].values():
++  assert row['retired'] and row['wait4ReapedExactOwnPID'] and row['groupObservationAfterRetirement']==[]
++  proof['sealerProcessObservations'].append(observe(row['pid'],row['pgid']))
++ proof['priorNativeAndObserverObservations']=[observe(row['numericPID'],row['numericPGID']) for row in seal['closureAfter']['observations']]
++ assert all(closed(x) for x in proof['sealerProcessObservations']+proof['priorNativeAndObserverObservations'])
++ lease=retain('custody-lease.json',P(seal['custodyLease']['path']),seal['custodyLease']['sha256'])
++ assert lease['state']=='finished' and lease['closure_state']=='verified' and lease['closure_pending'] is False
++ assert lease['outcome']=='CANDIDATE_FULL_PACKET_SEALED' and lease['nativeInvocations']==0
++ assert lease['pid']==seal['controllerPID'] and lease['pgid']==seal['controllerPGID']
++ assert lease['agent_id']=='agent-ebb7b5e133444fe2b05edab1e3730b6d' and lease['conversation_id']=='conv-255b921ab603498188a57fe1ea49dfdb'
++ proof['custodyLease']=record(seal['custodyLease']['path']);proof['custodyLeaseValue']=lease
++ meta=BASE/'candidate-numbered-root-r1-custody'
++ assert retain('source-git-bindings.json',meta/'source-git-bindings.json')==source
++ assert retain('dependency-git-bindings.json',meta/'dependency-git-bindings.json')==dependency
++ assert retain('original-reference-git-bindings.json',meta/'original-reference-git-bindings.json')==references
++ reconciliation=retain('native-reconciliation.json',meta/'native-reconciliation.json')
++ assert reconciliation['source']==OLD and reconciliation['componentNativeAcceptance'] is True and reconciliation['productAcceptance']=='NOT_ASSERTED'
++ assert reconciliation['executedMethods']==reconciliation['passedMethods']==10 and reconciliation['failedMethods']==reconciliation['assertionFailures']==0
++ assert reconciliation['artifactFiles']==artifacts and reconciliation['originalNumberedBitmapFiles']==32 and reconciliation['originalStyledBitmapFiles']==23
++ assert reconciliation['copy804']==reconciliation['color69']=='OPEN' and reconciliation['dynamicFirstNoteAndFullPDFAndApp']=='NOT_ASSERTED'
++ assert [x['key'] for x in reconciliation['historicalPhases']]==['previous','retainedOriginalNumberedBaseline']
++ for history in reconciliation['historicalPhases']:
++  key=history['key'];prior=history['bindings'];assert prior==spec[key] and history['bundleComparisonScope']=='SEALED_ONLY'
++  assert fs(P(prior['closedPacket']))==prior['closedPacketSHA256']
++  oldNative=retain(key+'-native-result.json',P(prior['receipt']),prior['receiptSHA256'])
++  assert oldNative['source']==prior['source']
++  if key=='previous':
++   assert oldNative['source']=='0434644ea14d526e5e4583237deaa2022a9332f9' and oldNative['nativeAcceptance'] is True and oldNative['originalReferenceCaptureOnly'] is True
++   assert oldNative['nativeCaseSummaries']==[['1','0','0']]*3 and len(oldNative['artifactFiles'])==37
++  else:
++   assert oldNative['source']=='27759903b7abe28c75f732c30aea1fcfbc585099' and oldNative['nativeAcceptance'] is False
++   assert oldNative['nativeCaseSummaries']==[['2','8','0']]*3 and len(oldNative['artifactFiles'])==24
++ proof['historicalPhases']=reconciliation['historicalPhases']
++ for key in ['packet','manifest']:
++  assert seal[key]==SEAL_EXPECTED[key]
++  proof[key]=record(seal[key]['path'])
++  assert proof[key]['bytes']==seal[key]['bytes'] and proof[key]['sha256']==seal[key]['sha256']
++ manifest=retain('archive-manifest.json',P(seal['manifest']['path']),seal['manifest']['sha256'])
++ assert manifest['schema']=='pinkha-complete-tar-member-manifest/1' and manifest['nativeSource']==OLD
++ assert manifest['rawResultSHA256']==EXPECTED['nativeResult']['sha256'] and manifest['nativeOutcome']=='CANDIDATE_10_PASS_0_FAILURES'
++ assert manifest['noNativeReplay'] is True and manifest['productAcceptance']=='NOT_ASSERTED'
++ members=manifest['members'];assert len(members)==manifest['nodeCount']==seal['manifest']['nodeCount']
++ assert sum(v['type']=='file' for v in members.values())==manifest['regularFiles']==seal['manifest']['regularFiles']
++ assert sum(v.get('bytes',0) for v in members.values())==manifest['regularBytes']==seal['manifest']['regularBytes']
++ current={**node_rows(WORK,'phase'),**node_rows(meta,'metadata')};assert current==members
++ seen=set()
++ with tarfile.open(P(seal['packet']['path']),mode='r|gz') as archive:
++  for item in archive:
++   budget();name=item.name;safe_rel(name);assert name in members and name not in seen
++   row=members[name];assert item.mode==row['mode'] and item.uid==row['uid'] and item.gid==row['gid']
++   if row['type']=='file':
++    assert item.isfile() and item.size==row['bytes'];digest=hashlib.sha256();count=0
++    with archive.extractfile(item) as stream:
++     for chunk in iter(lambda:stream.read(65536),b''):digest.update(chunk);count+=len(chunk);budget()
++    assert count==row['bytes'] and digest.hexdigest()==row['sha256']
++   elif row['type']=='directory':assert item.isdir()
++   else:assert row['type']=='symlink' and item.issym() and item.linkname==row['target']
++   seen.add(name)
++ assert seen==set(members)
++ assert bytes_checked(P(SEAL_EXPECTED['receipt']))==documents['full-seal-result.json']
++ assert fs(P(seal['packet']['path']))==seal['packet']['sha256']
++ assert {**node_rows(WORK,'phase'),**node_rows(meta,'metadata')}==members
++ assert source_binding()==source and dependency_binding()==dependency and reference_binding()==references
++ assert regular_map(P(native['binary']['original']))==regular_map(P(native['binary']['sealed']))==binary
++ proof['fullArchiveReadback']={'nodeCount':len(seen),'regularFiles':manifest['regularFiles'],'regularBytes':manifest['regularBytes'],'allBytesAndMetadataExact':True,'currentPhaseAndMetadataTreesExact':True}
++
+  for name in ['inputs-before.json','inputs-after.json','additional-inputs-before.json','additional-inputs-after.json']:
+   retain(name,WORK/name)
+  if native['resolveExit']==0:
+   for name in ['dependency-before.json','dependency-after.json']:retain(name,WORK/name)
+  assert bytes_checked(WORK/'result-controller.json')==documents['result-controller.json'] and bytes_checked(P(EXPECTED['receipt']))==documents['outer.json']
+- proof['status']='ACTUAL_CANDIDATE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED'
++ proof['status']='CANDIDATE_FULL_CUSTODY_AND_CLOSURE_VERIFIED'
+ except BaseException as error:
+  proof.update(status='CANDIDATE_CLOSURE_DIAGNOSTIC_ERROR',error=repr(error),traceback=traceback.format_exc())
+ finally:
+@@ -525,4 +630,4 @@
+  rows={name:{'bytes':len(b),'sha256':h(b),'base64':base64.b64encode(b).decode()} for name,b in documents.items()}
+  bundle=json.dumps(rows,sort_keys=True).encode();assert len(bundle)<=8*MIB
+  print(json.dumps({'status':proof['status'],'nativeReplays':0,'proofPath':str(OUT),'proofBytes':len(data),'proofSHA256':h(data),'bundleBytes':len(bundle),'bundleSHA256':h(bundle),'bundleZ':base64.b64encode(zlib.compress(bundle,9)).decode(),'artifactCount':proof.get('artifactCount'),'artifactLogicalBytes':proof.get('artifactLogicalBytes'),'observerPID':os.getpid(),'observerPGID':os.getpgrp()}),flush=True)
+-sys.exit(0 if proof['status']=='ACTUAL_CANDIDATE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' else 125)
++sys.exit(0 if proof['status']=='CANDIDATE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' else 125)
