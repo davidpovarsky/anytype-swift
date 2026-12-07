@@ -1,0 +1,111 @@
+{
+  "MacExecutions": 0,
+  "derivedFiles": [
+    {
+      "addedFunctions": [],
+      "bytes": 18380,
+      "changedFunctions": [
+        "observe_cancel",
+        "forward_cancel",
+        "reconcile"
+      ],
+      "deltaBytes": 19185,
+      "deltaSHA256": "fdfa28eccb7a8cfa14d9ad257068b56a6de171a168ceef627f908ece37b43515",
+      "exactFunctions": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe"
+      ],
+      "file": "source_supervisor.py",
+      "fullForwardAndReverseByteExact": true,
+      "parentBytes": 17854,
+      "parentSHA256": "0fdc9f5d0bd8600d8007697e1dd998290b545799adc3374a6f18cf428323726c",
+      "removedFunctions": [],
+      "sha256": "a7f05b2f088a84854c4581a162dc27b7b9c84d5fcf946b3ce7f41284c591a57c"
+    },
+    {
+      "addedFunctions": [],
+      "bytes": 24981,
+      "changedFunctions": [
+        "start",
+        "read_snapshot"
+      ],
+      "deltaBytes": 32820,
+      "deltaSHA256": "f637806552ca370c4fca5680b22290ad7546a6a90db368c6a965608fa55265c4",
+      "exactFunctions": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "ssh_argv",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "run_small",
+        "remote",
+        "request_cancel"
+      ],
+      "file": "launch_source_stage.py",
+      "fullForwardAndReverseByteExact": true,
+      "parentBytes": 26106,
+      "parentSHA256": "331b8249f04f08114371711a4ad30bf58730ae649f25b70ca1a29f934820a0b6",
+      "removedFunctions": [],
+      "sha256": "b559c0ca7108d75ac89b97abe09c8684d485680bc51615562acebf8edb6e3423"
+    },
+    {
+      "addedFunctions": [],
+      "bytes": 2695,
+      "changedFunctions": [],
+      "deltaBytes": 3496,
+      "deltaSHA256": "24ace2a1ae8ec42cb7cef7d7685ee9c119fd3529324fd9443622bb8048993c00",
+      "exactFunctions": [],
+      "file": "cancel_source.py",
+      "fullForwardAndReverseByteExact": true,
+      "parentBytes": 1545,
+      "parentSHA256": "477f9e1f00b38f2eb89a2edd2932229ee397b944ddad9b1c52b5e66fd3366298",
+      "removedFunctions": [],
+      "sha256": "e550ab75654c7c73db368ec7eb0e59f1626c87d51fecdf71a8ffe343842fb6a4"
+    },
+    {
+      "addedFunctions": [],
+      "bytes": 10961,
+      "changedFunctions": [],
+      "deltaBytes": 16133,
+      "deltaSHA256": "7729f8c08c7e6e0ad349779a6d99cd2cf06ddbc4e19763b072a8833fb9b9d9c1",
+      "exactFunctions": [
+        "take",
+        "identity",
+        "absent",
+        "probe"
+      ],
+      "file": "read_source_closure.py",
+      "fullForwardAndReverseByteExact": true,
+      "parentBytes": 6877,
+      "parentSHA256": "e96c7d050f5dc0186e807f7169102a6962e8f724450ab9e312368832f6a2c216",
+      "removedFunctions": [],
+      "sha256": "005f2d052b30a13f567f394f8631de77f2dd99b8b054a370e12b6275802b04c8"
+    }
+  ],
+  "generator": 0,
+  "innerControllerUnchanged": "c8ed5176a29fab51dae47d06d97b7da811010d37603f8de56d7efdd3679c0c63",
+  "native": 0,
+  "newBootstrap": "Bounded controls-only payload/identity/cancellation/exec bridge; no subprocess or product/native actions",
+  "noMacStageAllocation": true,
+  "originalNativeOuterParents": {
+    "launcher": "331b8249f04f08114371711a4ad30bf58730ae649f25b70ca1a29f934820a0b6",
+    "remote": "0fdc9f5d0bd8600d8007697e1dd998290b545799adc3374a6f18cf428323726c"
+  },
+  "schema": "pinkha.original-media-source-transport-derivation/1",
+  "status": "SOURCE_ONLY_AST_NOT_EXECUTED"
+}

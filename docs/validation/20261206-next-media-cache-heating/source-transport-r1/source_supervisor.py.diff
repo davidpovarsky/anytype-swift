@@ -1,0 +1,297 @@
+--- reviewed-media-outer/source_supervisor.py
++++ source-only/source_supervisor.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One finite cooperative Media hosted-baseline supervisor; SOURCE ONLY."""
++"""One finite cooperative Media source-freeze supervisor; SOURCE ONLY."""
+ import argparse
+ import datetime
+ import hashlib
+@@ -18,11 +18,10 @@
+ 
+ MIB = 1024**2
+ WORK = Path("/Users/m1/builds/pinkha-next-media-cache-heating-255b921a")
+-DOC = WORK/"source/docs/validation/20261206-next-media-cache-heating/runtime-controller-source-r1"
+-CONTROLLER = DOC/"run_original_hosted_baseline.py"
+-CONTROLLER_SHA = "80c599261a4110e8f11c637e0207ce647b8ff2707833b934a436a974b434b92d"
+-NATIVE_PLAN = DOC/"hosted-native-source-plan.json"
+-NATIVE_PLAN_SHA = "444c3c017bcf1be5d31273e8f8a22c3255bfc7f677e1025a68e562749df39b60"
++CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-media-source-controls-255b921a")
++SOURCE = "d2d747e40f3bf58d5a28ca019a1c1991831b10a1"
++CONTROLLER_SHA = "c8ed5176a29fab51dae47d06d97b7da811010d37603f8de56d7efdd3679c0c63"
++SOURCE_SPEC_SHA = "040bfb4c7785bac675abbbcd13545415edd59b2f4f4324b3e08f0224a3c097f2"
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+@@ -30,8 +29,8 @@
+ HOST = "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+ HANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START = time.monotonic()
+-WORK_DEADLINE = START+2710
+-HARD = START+3060
++WORK_DEADLINE = START+665
++HARD = START+755
+ p = None
+ retired = None
+ cancelled = None
+@@ -42,36 +41,39 @@
+ a = argparse.ArgumentParser()
+ a.add_argument("--source",required=True)
+ a.add_argument("--attempt",required=True)
+-a.add_argument("--phase",choices=["build","test"],required=True)
+ a.add_argument("--allocation-plan",required=True)
+ a.add_argument("--allocation-plan-sha256",required=True)
+ a.add_argument("--expected-supervisor-sha256",required=True)
+-a.add_argument("--device-authorization")
+-a.add_argument("--device-authorization-sha256")
+ args = a.parse_args()
+-assert re.fullmatch("[a-f0-9]{40}",args.source)
++bootstrap_mask = json.loads(os.environ.pop("MEDIA_SOURCE_PARENT_SIGNAL_MASK"))
++assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
++assert args.source==SOURCE
+ assert re.fullmatch("[a-z0-9][a-z0-9-]{1,55}",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-PHASE = WORK/"evidence"/args.attempt
+-PREFIX = WORK/"evidence"/(args.attempt+"-supervisor")
++CONTROL = CONTROL_ROOT/args.attempt
++CONTROLLER = CONTROL/"freeze_original_media_source.py"
++SOURCE_SPEC = CONTROL/"source-stage-spec.json"
++PHASE = CONTROL/"evidence"
++PREFIX = CONTROL/"source-supervisor"
+ RECEIPT = Path(str(PREFIX)+".json")
+-CANCEL = Path(str(PREFIX)+".cancel.json")
++CANCEL = CONTROL_ROOT/(args.attempt+".cancel.json")
+ LEASE_DIR = Path("/Users/m1/.local/state/mac-storage/leases")
+-LEASE_PATH = LEASE_DIR/("pinkha-next-media-cache-heating-hosted-255b921a-"+args.attempt+"-supervisor.json")
+-INNER_LEASE = LEASE_DIR/("pinkha-next-media-cache-heating-hosted-255b921a-"+args.attempt+".json")
+-r = {"schema":"pinkha.original-media-hosted-supervisor/1","agent_id":AGENT,
++LEASE_PATH = LEASE_DIR/("pinkha-next-media-source-255b921a-"+args.attempt+"-supervisor.json")
++INNER_LEASE = LEASE_DIR/("pinkha-next-media-source-255b921a-"+args.attempt+".json")
++r = {"schema":"pinkha.original-media-source-supervisor/1","agent_id":AGENT,
+      "conversation_id":CONVERSATION,"run":RUN,"source_sha":args.source,
+-     "cohort":"baseline","phase":args.phase,"attempt":args.attempt,"status":"PREFLIGHT",
++     "phase":"source","attempt":args.attempt,"status":"PREFLIGHT",
+      "supervisor_sha256":args.expected_supervisor_sha256,
+-     "controller_sha256":CONTROLLER_SHA,"native_plan_sha256":NATIVE_PLAN_SHA,
++     "controller_sha256":CONTROLLER_SHA,"source_spec_sha256":SOURCE_SPEC_SHA,
+      "allocation_plan_sha256":args.allocation_plan_sha256,
+      "wrapperPID":os.getpid(),"wrapperPGID":os.getpgrp(),
+-     "resourceBudget":{"diskBytes":16*MIB,"memoryBytes":64*MIB},
++     "resourceBudget":{"diskBytes":4*MIB,"memoryBytes":24*MIB},
+      "withinExistingSourceBudget":{"diskBytes":64*MIB,"memoryBytes":256*MIB},
+-     "signals":[],"nonzeroGroupSignals":False,"controllerForceKilled":False}
++     "signals":[],"nonzeroGroupSignals":False,"controllerForceKilled":False,
++     "nativeTests":0,"generatorInvocations":0,"compilerCommands":0,"deviceActions":0}
+ 
+ def now():
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -152,7 +154,7 @@
+     global cancelled
+     if not os.path.lexists(CANCEL):return
+     raw=regular(CANCEL,16*1024);v=json.loads(raw)
+-    assert v=={"schema":"pinkha.original-media-hosted-cancel/1","agent_id":AGENT,
++    assert v=={"schema":"pinkha.original-media-source-cancel/1","agent_id":AGENT,
+                "conversation_id":CONVERSATION,"run":RUN,"attempt":args.attempt,
+                "source_sha":args.source,"supervisor_sha256":args.expected_supervisor_sha256,
+                "allocation_plan_sha256":args.allocation_plan_sha256,
+@@ -165,7 +167,7 @@
+     if p is None or retired is not None or forwarded:return
+     assert p.returncode is None
+     # Send to the actual retained controller PID only. Its own cooperative
+-    # handler closes the generator/native groups it actually owns.
++    # handler closes the source Git/read groups it actually owns.
+     try:
+         os.kill(p.pid,signal.SIGTERM)
+         r["controllerCancellationForwardedAt"]=now()
+@@ -175,88 +177,94 @@
+     save()
+ 
+ def reconcile():
+-    raw=regular(PHASE/"receipt.json",32*MIB);v=json.loads(raw)
+-    assert v["schema"]=="pinkha.original-media-cache-heating-hosted-native/1"
++    raw=regular(PHASE/"receipt.json",16*MIB);v=json.loads(raw)
++    assert v["schema"]=="pinkha.original-media-source-stage-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+-    assert v["source_sha"]==args.source and v["attempt"]==args.attempt
+-    assert v["cohort"]=="baseline" and v["phase"]==args.phase
+-    assert v["controller_sha256"]==CONTROLLER_SHA
++    assert v["sourceSHA"]==args.source and v["attempt"]==args.attempt
++    assert v["sourceStageControllerSHA256"]==CONTROLLER_SHA
++    assert v["sourceStageSpecSHA256"]==SOURCE_SPEC_SHA
++    assert v["allocationSHA256"]==args.allocation_plan_sha256
+     assert v["controller_pid"]==p.pid and v["controller_pgid"]==p.pid
+-    assert v["allocation_plan"]["sha256"]==args.allocation_plan_sha256
+-    assert v["all_owned_processes_and_device_closed"] is True
+-    assert isinstance(v["owned_process_closure"],list)
+-    for item in v["owned_process_closure"]:
++    assert v["workspace"]==str(WORK) and v["control"]==str(CONTROL)
++    assert all(v[k]==0 for k in ("nativeTests","compilerCommands","generatorInvocations","deviceActions"))
++    assert v["innerChildrenClosed"] is True and v["allActualChildrenClosed"] is False
++    assert not v.get("lockReleaseErrors") and not v.get("closureErrors")
++    assert isinstance(v["commands"],list)
++    for item in v["commands"]:
++        assert not item.get("launchIdentityUnknown")
++        if not item.get("launchStarted"):continue
+         assert item["parentReaped"] is True and item["signalAuthorityRetired"] is True
+-        assert item["pidAbsent"] is True and item["groupAbsent"] is True
+-    assert v["generator_read_closure_final"]["allClosed"] is True
+-    if args.phase=="test" and v.get("device_handoff"):
+-        assert v["owned_simulator_returned_shutdown"] is True
+-    r["nativeReceipt"]={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++        assert item["closureVerified"] is True and not item.get("outputCloseErrors")
++    r["sourceReceipt"]={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+     if os.path.lexists(INNER_LEASE):
+-        lr=regular(INNER_LEASE,32*MIB);lv=json.loads(lr)
++        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
++        assert lv["schema"]=="pinkha.original-media-source-stage-lease/1"
+         assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+         assert lv["workspace"]==str(WORK) and lv["source_head"]==args.source
++        assert lv["sourceStageControllerSHA256"]==CONTROLLER_SHA
+         assert lv["pid"]==p.pid and lv["pgid"]==p.pid
+-        assert lv["state"]=="finished" and lv["closure_state"]=="verified" and not lv.get("closure_pending",False)
+-        assert not lv.get("child_pid") and lv["exit_code"]==v["controller_exit_code"]
+-        assert v["lease_path"]==str(INNER_LEASE) and v["lease_finished"] is True
+-        r["nativeLease"]={"path":str(INNER_LEASE),"bytes":len(lr),"sha256":hashlib.sha256(lr).hexdigest(),"state":"finished"}
++        assert lv["state"]=="finished" and lv["children_closed"] is True and lv["closure_pending"] is False
++        assert lv.get("closure_state") not in ("pending","unverified")
++        assert not lv.get("child_pid") and lv["exit"]==v["exit"]
++        assert v["lease_path"]==str(INNER_LEASE)
++        r["sourceLease"]={"path":str(INNER_LEASE),"bytes":len(lr),"sha256":hashlib.sha256(lr).hexdigest(),"state":"finished"}
+     else:
+-        assert v.get("own_native_lease_never_created") is True and not v.get("lease_path")
+-        assert not v.get("native_dispatched_at") and v["tests_run"]==0
+-        r["nativeLease"]={"path":str(INNER_LEASE),"absent":True,"nativeDispatched":False}
+-    assert v["controller_exit_code"]==p.returncode
+-    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(NATIVE_PLAN)==NATIVE_PLAN_SHA
++        assert not v.get("lease_path") and v["exit"]!=0 and v["sourceStable"] is False
++        r["sourceLease"]={"path":str(INNER_LEASE),"absent":True,"sourceQualified":False}
++    assert v["exit"]==p.returncode
++    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA
+     assert sha(args.allocation_plan)==args.allocation_plan_sha256
+-    r["nativeResult"]={k:v.get(k) for k in ["status","native_exit_code","actual_case_counts","tests_run",
+-        "actual_xctest_nodes_observed","source_sdk_stable","native_binary_custody_complete",
+-        "runtime_result_qualified","cache_reuse_safe","controller_exit_code","error","postflight_custody_error"]}
+-    r["originalChildClosureCount"]=len(v["owned_process_closure"])
++    if v["exit"]==0:
++        assert v["status"]=="SOURCE_FROZEN_NO_NATIVE_INNER_CHILDREN_CLOSED"
++        assert all(v[k] is True for k in ("sourceStable","originalSDKStable","originalProducerStateStable"))
++        assert v["sourceFileCount"]==61 and v["sourceRegularBytes"]==715826
++        assert len(v["fixtureMethods"])==len(set(v["fixtureMethods"]))==14
++        assert r["sourceLease"]["state"]=="finished"
++    r["sourceResult"]={k:v.get(k) for k in ("status","exit","sourceStable","originalSDKStable",
++        "originalProducerStateStable","sourceFileCount","sourceRegularBytes","fixtureMethods","error")}
++    r["originalChildClosureCount"]=sum(x.get("launchStarted") is True for x in v["commands"])
+     return v
+ 
+ assert hashlib.sha256(regular(Path(__file__),256*1024)).hexdigest()==args.expected_supervisor_sha256
+-assert sha(CONTROLLER)==CONTROLLER_SHA and sha(NATIVE_PLAN)==NATIVE_PLAN_SHA
++assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA
+ assert sha("/Users/m1/AGENTS.md")=="0638a5b2a5d5d52aa3c8f7ebe53e87af1fc16eea2e02d9c485c032f36814ef7b"
+ allocation_path=Path(args.allocation_plan)
+-assert allocation_path.is_relative_to(WORK/"inputs")
++assert allocation_path==CONTROL/"source-stage-allocation.json"
+ allocation_raw=regular(allocation_path,MIB)
+ assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256
+ allocation=json.loads(allocation_raw)
+-assert allocation["schema"]=="pinkha.original-media-cache-heating-hosted-allocation/1"
+-assert allocation["status"]=="EXPLICIT_ROOT_ALLOCATION" and allocation["root_agent_id"]==ROOT_AGENT
++assert allocation["schema"]=="pinkha.original-media-source-stage-allocation/1"
++assert allocation["status"]=="EXPLICIT_ROOT_SOURCE_STAGE_ALLOCATION" and allocation["root_agent_id"]==ROOT_AGENT
+ assert allocation["agent_id"]==AGENT and allocation["conversation_id"]==CONVERSATION and allocation["run"]==RUN
+-assert allocation["host"]==HOST and allocation["attempt"]==args.attempt and allocation["source_sha"]==args.source
+-assert allocation["cohort"]=="baseline" and allocation["phase"]==args.phase
+-assert allocation["controller_sha256"]==CONTROLLER_SHA and allocation["native_source_plan_sha256"]==NATIVE_PLAN_SHA
+-assert allocation["supervisor_sha256"]==args.expected_supervisor_sha256
+-assert allocation["root_authorization_reference"]
+-assert bool(args.device_authorization)==bool(args.device_authorization_sha256)==(args.phase=="test")
+-assert allocation["device_authorization_sha256"]==args.device_authorization_sha256
+-for path in (WORK,WORK/"source",WORK/"evidence",DOC,LEASE_DIR):
++assert allocation["host"]==HOST and allocation["attempt"]==args.attempt and allocation["sourceSHA"]==args.source
++assert allocation["sourceStageControllerSHA256"]==CONTROLLER_SHA and allocation["sourceStageSpecSHA256"]==SOURCE_SPEC_SHA
++assert allocation["sourceStageSupervisorSHA256"]==args.expected_supervisor_sha256
++assert allocation["rootAuthorizationReference"]
++assert allocation["ownDiskBytes"]==64*MIB and allocation["ownMemoryBytes"]==256*MIB
++assert allocation["nativeTests"]==0 and allocation["noGeneratorCompilerOrDevice"] is True
++for path in (CONTROL_ROOT,CONTROL,LEASE_DIR):
+     st=path.lstat()
+     assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and path.resolve()==path
+-for path in (PHASE,RECEIPT,CANCEL,LEASE_PATH,INNER_LEASE,Path(str(PREFIX)+".stdout"),Path(str(PREFIX)+".stderr")):
+-    assert not os.path.lexists(path), "No repeated or ambiguous phase"
++for path in (PHASE,RECEIPT,LEASE_PATH,INNER_LEASE,Path(str(PREFIX)+".stdout"),Path(str(PREFIX)+".stderr")):
++    assert not os.path.lexists(path), "No repeated or ambiguous source phase"
+ for number in HANDLED:signal.signal(number,on_signal)
++signal.pthread_sigmask(signal.SIG_SETMASK,set(bootstrap_mask))
+ signal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))
+ stdout=stderr=None
+ try:
+-    lease={"schema":"pinkha.original-media-hosted-supervisor-lease/1","project":"Anytype / Pinkha",
+-           "workspace":str(WORK/"evidence"),"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
++    lease={"schema":"pinkha.original-media-source-supervisor-lease/1","project":"Anytype / Pinkha",
++           "workspace":str(CONTROL),"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+            "pid":os.getpid(),"pgid":os.getpgrp(),"source_head":args.source,"attempt":args.attempt,
+            "state":"running","closure_state":"pending","closure_pending":True,
+-           "estimate_incremental_bytes":16*MIB,"estimate_memory_bytes":64*MIB,
++           "estimate_incremental_bytes":4*MIB,"estimate_memory_bytes":24*MIB,
+            "budgetWithinExistingSource":True,"sourceBudgetDiskBytes":64*MIB,"sourceBudgetMemoryBytes":256*MIB,
+            "controller_sha256":CONTROLLER_SHA,"supervisor_sha256":args.expected_supervisor_sha256,
+-           "allocation_plan_sha256":args.allocation_plan_sha256,"started":now()}
++           "allocation_plan_sha256":args.allocation_plan_sha256,"source_spec_sha256":SOURCE_SPEC_SHA,"started":now()}
+     r.update(started=now(),status="SOURCE_SUPERVISOR_STARTING")
+     save()
+-    argv=[sys.executable,str(CONTROLLER),"--source",args.source,"--attempt",args.attempt,
+-          "--cohort","baseline","--phase",args.phase,"--expected-controller-sha256",CONTROLLER_SHA,
+-          "--allocation-plan",str(allocation_path),"--allocation-plan-sha256",args.allocation_plan_sha256]
+-    if args.phase=="test":
+-        argv.extend(["--device-authorization",args.device_authorization,
+-                     "--device-authorization-sha256",args.device_authorization_sha256])
++    argv=[sys.executable,str(CONTROLLER),"--spec",str(SOURCE_SPEC),"--spec-sha256",SOURCE_SPEC_SHA,
++          "--allocation",str(allocation_path),"--allocation-sha256",args.allocation_plan_sha256,
++          "--controller-sha256",CONTROLLER_SHA]
+     r["exactControllerArgv"]=argv
+     stdout=Path(str(PREFIX)+".stdout").open("xb")
+     stderr=Path(str(PREFIX)+".stderr").open("xb")
+@@ -268,7 +276,7 @@
+         bootstrap=("import os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,"
+                    +repr(inherited)+");os.execvpe(sys.argv[1],sys.argv[1:],os.environ)")
+         launch_started=True
+-        p=subprocess.Popen([sys.executable,"-c",bootstrap,*argv],cwd=WORK/"source",
++        p=subprocess.Popen([sys.executable,"-c",bootstrap,*argv],cwd=CONTROL,
+             stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True,
+             env={**os.environ,"DEVELOPER_DIR":"/Applications/Xcode_27.2.app/Contents/Developer"})
+         r.update(status="CONTROLLER_RUNNING",controllerPID=p.pid,controllerPGID=p.pid)
+@@ -296,13 +304,13 @@
+     try:
+         if p is not None and retired is None:
+             forward_cancel()
+-            grace_end=min(HARD,time.monotonic()+330)
++            grace_end=min(HARD,time.monotonic()+80)
+             while time.monotonic()<grace_end and not reap():
+                 time.sleep(0.1)
+         r["controllerClosure"]=observe()
+         r["launchIdentityUnknown"]=bool(launch_started and p is None)
+         # No forced kill follows this grace. The original controller may still
+-        # own separately grouped native/read children and must retain authority.
++        # own separately grouped source/read children and must retain authority.
+         if p is not None and retired is not None and r["controllerClosure"]["closureVerified"]:
+             reconcile()
+             complete=True
+@@ -335,6 +343,9 @@
+     r.update(finished=now(),exitCode=code,cancellationRequested=cancelled,
+              wrapperKernelMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
+              rssBoundary="Kernel high-water observation; not simultaneous descendant physical peak")
++    if r["wrapperKernelMaxRSSBytes"]>24*MIB:
++        r["wrapperMemoryBudgetExceeded"]=True
++        if code==0:code=1;r["exitCode"]=1
+     if lease is not None:
+         lease.update(state="finished" if complete else "running",
+                      closure_state="verified" if complete else "pending",closure_pending=not complete,
+@@ -344,5 +355,5 @@
+         save()
+     print(json.dumps({"status":r["status"],"exitCode":code,"receipt":str(RECEIPT),
+           "lease":str(LEASE_PATH),"allOriginalProcessesClosed":complete,
+-          "nativeResult":r.get("nativeResult"),"error":r.get("error"),"closureError":r.get("closureError")}),flush=True)
++          "sourceResult":r.get("sourceResult"),"error":r.get("error"),"closureError":r.get("closureError")}),flush=True)
+ sys.exit(code)
