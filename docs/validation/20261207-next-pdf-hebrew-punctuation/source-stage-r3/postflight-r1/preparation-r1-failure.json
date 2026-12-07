@@ -1,0 +1,23 @@
+{
+  "schema": "source-observer-preparation-failure/1",
+  "executedRemote": false,
+  "macActions": 0,
+  "stageReplayed": false,
+  "failure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7968371aaa34c37aad764d5d11a8a70/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7968371aaa34c37aad764d5d11a8a70/script.py\", line 30, in <module>\n    change(old,new,c)\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7968371aaa34c37aad764d5d11a8a70/script.py\", line 19, in change\n    assert o.count(old)==count,(old[:100],o.count(old),count)\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: ('coordination/numbered-root-candidate-source-stage-r1', 5, 4)",
+    "duration": 0.48,
+    "returncode": 1,
+    "hub_request_id": "hreq_ce11bdb1a5fb474d"
+  },
+  "correctedOnly": "Count the five exact stage-name occurrences, and bind the full Root status SHA from the pinned original stage source rather than a draft placeholder; no observer had been written or executed."
+}
