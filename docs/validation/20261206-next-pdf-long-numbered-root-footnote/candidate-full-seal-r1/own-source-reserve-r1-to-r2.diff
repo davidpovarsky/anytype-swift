@@ -1,0 +1,22 @@
+--- unexecuted-afbc-r1
++++ candidate-custody-r2
+@@ -194,7 +194,7 @@
+ 
+ 
+ 
+-MIB=1024**2;OWN_DISK=1536*MIB
++MIB=1024**2;OWN_DISK=1536*MIB;SOURCE_DISK=160*MIB;SOURCE_MEMORY=256*MIB
+ WORK=BASE/'candidate-numbered-root-r1';META=BASE/'candidate-numbered-root-r1-custody';DELIVERY=BASE/'delivery'
+ PACKET=DELIVERY/'pinkha-pdf-numbered-root-candidate-r1-20261207.tar.gz'
+ MANIFEST=DELIVERY/'pinkha-pdf-numbered-root-candidate-r1-manifest.json'
+@@ -404,8 +404,8 @@
+   peer.update(matchedLeasePaths=[x['path'] for x in matches],pendingDisk=pd,pendingMemory=pm);pendingDisk+=pd;pendingMemory+=pm
+  free=shutil.disk_usage(BASE).free;mp=owned(['/usr/bin/memory_pressure','-Q']).decode();hw=int(owned(['/usr/sbin/sysctl','-n','hw.memsize']).decode())
+  available=hw*int(re.search(r'System-wide memory free percentage:\s*(\d+)%',mp).group(1))//100
+- requiredDisk=disk+pendingDisk+OWN_DISK+4*1024**3;requiredMemory=memory+pendingMemory+LIMIT+int(1.5*1024**3)
+- result['admission']={'at':now(),'freeDisk':free,'requiredDisk':requiredDisk,'availableMemory':available,'requiredMemory':requiredMemory,'memoryPressure':mp,'held':held,'closedFinitePhases':terminal,'peers':peers,'processCountsAreAdmissionGates':False}
++ requiredDisk=disk+pendingDisk+OWN_DISK+SOURCE_DISK+4*1024**3;requiredMemory=memory+pendingMemory+LIMIT+SOURCE_MEMORY+int(1.5*1024**3)
++ result['admission']={'at':now(),'freeDisk':free,'requiredDisk':requiredDisk,'availableMemory':available,'requiredMemory':requiredMemory,'memoryPressure':mp,'held':held,'closedFinitePhases':terminal,'peers':peers,'ownSourceForecast':{'diskBytes':SOURCE_DISK,'memoryBytes':SOURCE_MEMORY,'separateFromCustody':True},'ownCustodyForecast':{'diskBytes':OWN_DISK,'memoryBytes':LIMIT},'processCountsAreAdmissionGates':False}
+  assert free>=requiredDisk and available>=requiredMemory,'custody admission refused before copies/archive'
+  lease={'schema':'pinkha-numbered-root-custody-phase/1','state':'running','workspace':str(META),'pid':os.getpid(),'pgid':os.getpgrp(),'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d','conversation_id':'conv-255b921ab603498188a57fe1ea49dfdb','estimate_incremental_bytes':OWN_DISK,'estimate_memory_bytes':LIMIT,'started':now(),'closure_pending':True,'closure_state':'pending','nativeInvocations':0}
+  putj(LEASE,lease);leaseCreated=True
