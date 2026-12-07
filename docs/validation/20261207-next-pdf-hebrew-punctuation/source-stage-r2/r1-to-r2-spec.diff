@@ -1,0 +1,62 @@
+--- unexecuted-r1-ad9c
++++ unbound-r2-spec
+@@ -203,9 +203,18 @@
+   "branch": "codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207",
+   "candidateCommit": "546644d4984b371a4fe528d1060e59468e67bf81",
+   "candidateNativeAllocationGranted": false,
+-  "controllerSHA256": "45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326",
++  "controllerSHA256": "afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075",
+   "currentNative38Scope": "MANIFEST_ONLY_DURING_SOURCE_STAGE; full exact current live/sealed member check remains mandatory before separately allocated native cache use",
+   "dependencyCacheAccess": false,
++  "executionBinding": {
++    "currentQualifiedRoot": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
++    "finalCurrentPeerDispositionBindings": null,
++    "futureQueuedEngineO6OutcomeAndCustodyDisposition": null,
++    "note": "No automatic run. Final spec/SSH binding requires actual queued phase result and full closure/disposition, current Root/source/peer facts, public readback and a separate one-attempt grant.",
++    "separateExactRootStageAllocationRequired": true,
++    "source": "546644d4984b371a4fe528d1060e59468e67bf81",
++    "status": "UNBOUND"
++  },
+   "expectedPackageCount": 297,
+   "expectedPackageTreeSHA256": "598e78fea1a9d14879db3487032fe5a92c759818b0a450a25ee0d86ad67a6f79",
+   "fullOriginalDependencyCount": 417,
+@@ -222,14 +231,14 @@
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+       "diskBytes": 268435456,
+       "memoryBytes": 268435456,
+-      "scope": "Root source and read-only proof"
++      "scope": "CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution"
+     },
+     {
+       "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 2214592512,
+-      "memoryBytes": 1879048192,
+-      "scope": "Conservative held TaskStream2GiB/1.5GiB plus actual Engine source64/256 until Root disposition; not a claim of running native"
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
++      "scope": "CURRENT source-only64MiB/256MiB; Root d950 released manual O5 hold. Future O6 is not allocated and is not represented as current native."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+@@ -240,7 +249,7 @@
+     }
+   ],
+   "perGitSeconds": 45,
+-  "phase": "hebrew-punctuation-source-stage-r1",
++  "phase": "hebrew-punctuation-source-stage-r2",
+   "previousEvidence": {
+     "/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-r1-custody.json": "2babd9217972d132e952a63de58077dab097d067206cc157fbda31df19924548",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/binary-manifest.json": "fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160",
+@@ -290,6 +299,11 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+       "sha256": "98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95"
+     },
++    "engineO5": {
++      "bytes": 8296,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
++      "sha256": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc"
++    },
+     "rootIntake": {
+       "bytes": 4605,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json",

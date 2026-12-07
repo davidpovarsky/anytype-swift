@@ -1,0 +1,391 @@
+{
+  "allSSHDefinitionsExact": [
+    "now",
+    "sha",
+    "cancel",
+    "group",
+    "observation",
+    "signal_owned",
+    "retire",
+    "wait_once",
+    "cleanup"
+  ],
+  "atUTC": "2026-12-07T08:25:52.194131+00:00",
+  "changedTopLevelDefinitions": [
+    "reference_inputs"
+  ],
+  "controllerFullInverseExact": true,
+  "controllerOperations": [
+    {
+      "after": "\"\"\"Create one isolated frozen original punctuation baseline source; no native, resolver or cache mutation.\"\"\"",
+      "before": "\"\"\"One isolated original-reference-bound CANDIDATE source stage; no native, resolver or cache mutation.\"\"\"",
+      "index": 23,
+      "label": "scope"
+    },
+    {
+      "after": "pinkha-hebrew-punctuation-source",
+      "before": "pinkha-numbered-root-candidate-source",
+      "index": 413,
+      "label": "source schemas"
+    },
+    {
+      "after": "pinkha-hebrew-punctuation-source",
+      "before": "pinkha-numbered-root-candidate-source",
+      "index": 21284,
+      "label": "source schemas"
+    },
+    {
+      "after": "pinkha-hebrew-punctuation-source",
+      "before": "pinkha-numbered-root-candidate-source",
+      "index": 22349,
+      "label": "source schemas"
+    },
+    {
+      "after": "REPO=BASE/'hebrew-punctuation-baseline'\nACCEPTED_CANDIDATE=BASE/'candidate-with-original-references'\nACCEPTED_CANDIDATE_HEAD='dd3724011258f5a8a748fee179ef511d71ecee02'\nACCEPTED_PHASE=BASE/'candidate-numbered-root-r1'",
+      "before": "REPO=BASE/'candidate-with-original-references'",
+      "index": 612,
+      "label": "new own repository and protected current source"
+    },
+    {
+      "after": "BRANCH='codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207'",
+      "before": "BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'",
+      "index": 1085,
+      "label": "source branch"
+    },
+    {
+      "after": "OLD='546644d4984b371a4fe528d1060e59468e67bf81'",
+      "before": "OLD='e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84'",
+      "index": 1161,
+      "label": "fixed source"
+    },
+    {
+      "after": "NEW='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'",
+      "before": "NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'",
+      "index": 1208,
+      "label": "current qualified Root"
+    },
+    {
+      "after": "CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'\nPUNCTUATION='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'\nPUNCTUATION_DOCS='docs/validation/20261207-next-pdf-hebrew-punctuation/'",
+      "before": "CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'",
+      "index": 1476,
+      "label": "new scope constants"
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 1752,
+      "label": "unique phase paths"
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 1818,
+      "label": "unique phase paths"
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 1886,
+      "label": "unique phase paths"
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 1962,
+      "label": "unique phase paths"
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 22395,
+      "label": "unique phase paths"
+    },
+    {
+      "after": "pinkha-next-pdf-255b921a-hebrew-punctuation-source-r1.json",
+      "before": "pinkha-next-numbered-root-255b921a-candidate-reference-source-r1.json",
+      "index": 2061,
+      "label": "new lease path"
+    },
+    {
+      "after": "hebrew-punctuation-source-mutation.lock",
+      "before": "candidate-reference-source-mutation.lock",
+      "index": 28095,
+      "label": "own source lock"
+    },
+    {
+      "after": "assert oldCount==34 and newCount==37 and newNames==set(native['artifactFiles'])\n # All71 historical inputs are now tracked by the qualified Root. Their original\n # raw provenance remains split34/37; no new capture or reference substitution.\n tracked={}\n for raw in git('ls-tree','-r','-z',NEW,'--',*sorted(rows),where=ROOT).split(b'\\0'):\n  if not raw:continue\n  header,name=raw.split(b'\\t',1);mode,kind,oid=header.decode().split();name=name.decode()\n  assert kind=='blob' and mode=='100644' and name in rows and name not in tracked\n  tracked[name]=oid\n assert tracked=={name:row['gitBlob'] for name,row in rows.items()}",
+      "before": "assert oldCount==34 and newCount==37 and newNames==set(native['artifactFiles'])",
+      "index": 20171,
+      "label": "all reference Git binding"
+    },
+    {
+      "after": "def accepted_candidate_snapshot():\n assert git('rev-parse','HEAD',where=ACCEPTED_CANDIDATE).decode().strip()==ACCEPTED_CANDIDATE_HEAD\n status=git('status','--porcelain=v1','-z','--untracked-files=all',where=ACCEPTED_CANDIDATE);assert status==b''\n package=package_map(ACCEPTED_CANDIDATE);assert len(package)==294\n originalPath=ACCEPTED_PHASE/'inputs-after.json'\n assert fs(originalPath)=='9956e726d5935005ca8283b73a54371de61db8b85b9f1a01363fd36fb33ba80f'\n assert {n:{k:v[k] for k in ('bytes','sha256')} for n,v in package.items()}==json.loads(originalPath.read_bytes())\n manifestPath=ACCEPTED_PHASE/'additional-inputs-after.json'\n assert fs(manifestPath)=='13478aa9a460969dcb9a62f282428eb69e0cb83c9a7bf9b2c6beb2542aa609dd'\n manifest=json.loads(manifestPath.read_bytes());assert len(manifest)==71\n assert manifest=={n:{k:v[k] for k in ('bytes','sha256','gitBlob')} for n,v in inputs['referenceInputs'].items()}\n referenceRows={}\n for name,row in sorted(manifest.items()):\n  p=ACCEPTED_CANDIDATE/safe_rel(name);v=p.lstat()\n  assert stat.S_ISREG(v.st_mode) and not p.is_symlink() and v.st_uid==501\n  assert stat.S_IMODE(v.st_mode)==420 and v.st_size==row['bytes'] and fs(p)==row['sha256']\n  referenceRows[name]=row\n tracked={}\n for raw in git('ls-tree','-r','-z','HEAD','--',*sorted(manifest),where=ACCEPTED_CANDIDATE).split(b'\\0'):\n  if not raw:continue\n  header,name=raw.split(b'\\t',1);mode,kind,oid=header.decode().split();name=name.decode()\n  assert kind=='blob' and mode=='100644' and name in manifest and name not in tracked\n  tracked[name]=oid\n assert tracked=={n:v['gitBlob'] for n,v in manifest.items()}\n for n,digest in spec['protectedHashes'].items():\n  if n!=PUNCTUATION:assert package[n]['sha256']==digest,(n,'accepted candidate source preserved')\n index=P(git('rev-parse','--path-format=absolute','--git-path','index',where=ACCEPTED_CANDIDATE).decode().strip())\n config=P(git('rev-parse','--path-format=absolute','--git-common-dir',where=ACCEPTED_CANDIDATE).decode().strip())/'config'\n return {'source':ACCEPTED_CANDIDATE_HEAD,'status':base64.b64encode(status).decode(),'package':package,\n  'referenceInputs':referenceRows,'refs':git('for-each-ref','--format=%(refname) %(objectname)',where=ACCEPTED_CANDIDATE).decode(),\n  'indexSHA256':fs(index),'configSHA256':fs(config),'nativeCacheMembersRead':False}\n\ndef verify_tracked_references(rows):\n for name,row in sorted(rows.items()):\n  p=REPO/safe_rel(name);v=p.lstat()\n  assert stat.S_ISREG(v.st_mode) and not p.is_symlink() and v.st_uid==501\n  assert v.st_size==row['bytes'] and stat.S_IMODE(v.st_mode)==row['mode'] and fs(p)==row['sha256']\n  assert stage_git('rev-parse','HEAD:'+name).decode().strip()==row['gitBlob']\n assert len(rows)==71 and sum(v['bytes'] for v in rows.values())==239563156\n return sorted(rows)\n",
+      "before": "def copy_and_commit_original_references(rows):\n added=[]\n for name,row in sorted(rows.items()):\n  p=REPO/safe_rel(name)\n  if not row['alreadyTracked']:\n   assert not os.path.lexists(p);sourcePath=P(row['sourcePath'])\n   assert fs(sourcePath)==row['sha256']\n   with sourcePath.open('rb') as src,p.open('xb') as dst:\n    for chunk in iter(lambda:src.read(65536),b''):budget();dst.write(chunk)\n   p.chmod(row['mode']);assert fs(sourcePath)==row['sha256'];added.append(name)\n  s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501\n  assert s.st_size==row['bytes'] and stat.S_IMODE(s.st_mode)==row['mode'] and fs(p)==row['sha256']\n  assert stage_git('hash-object','-w','--',str(p)).decode().strip()==row['gitBlob']\n assert len(added)==37\n stage_git('add','--',*added)\n actual=stage_git('diff','--cached','--name-status','-z').decode().split('\\0');assert actual[-1]=='';actual=actual[:-1]\n assert len(actual)==74 and {actual[i+1] for i in range(0,len(actual),2)}==set(added) and all(actual[i]=='A' for i in range(0,len(actual),2))\n stage_git('commit','-m','test(pdf): retain exact original numbered-root reference inputs')\n return added\n",
+      "index": 20939,
+      "label": "preserve qualified candidate and verify tracked references without new commit"
+    },
+    {
+      "after": "assert len(inputs['files'])==13 and len(inputs['referenceInputs'])==71\n assert len(inputs['packageTree'])==spec['expectedPackageCount']==297\n assert h(json.dumps(inputs['packageTree'],sort_keys=True,separators=(',',':')).encode())==spec['expectedPackageTreeSHA256']\n assert set(inputs['files'])=={PUNCTUATION}|{n for n in inputs['files'] if n.startswith(PUNCTUATION_DOCS)}",
+      "before": "assert len(inputs['files'])==12 and len(inputs['referenceInputs'])==71",
+      "index": 24864,
+      "label": "source input membership"
+    },
+    {
+      "after": "str(REPO),str(ORIGINAL_REFERENCE),str(ACCEPTED_CANDIDATE)",
+      "before": "str(REPO),str(ORIGINAL_REFERENCE)",
+      "index": 27256,
+      "label": "accepted source owner hold"
+    },
+    {
+      "after": "'agent-3f0aa566e5f5467cb3a39b8f30884658':(2112*1024**2,1792*1024**2)",
+      "before": "'agent-3f0aa566e5f5467cb3a39b8f30884658':(64*1024**2,256*1024**2)",
+      "index": 27735,
+      "label": "held Engine total"
+    },
+    {
+      "after": "referenceBefore=reference_source_snapshot();references=reference_inputs();acceptedBefore=accepted_candidate_snapshot()",
+      "before": "referenceBefore=reference_source_snapshot();references=reference_inputs()",
+      "index": 29127,
+      "label": "current accepted source preflight"
+    },
+    {
+      "after": "for original in (BASELINE,ROOT,ORIGINAL_REFERENCE,ACCEPTED_CANDIDATE):",
+      "before": "for original in (BASELINE,ROOT,ORIGINAL_REFERENCE):",
+      "index": 30292,
+      "label": "read-only original Git alternates"
+    },
+    {
+      "after": "'schema':'pinkha-hebrew-punctuation-source-phase/1'",
+      "before": "'schema':'pinkha-numbered-root-original-reference-source-phase/1'",
+      "index": 30764,
+      "label": "own source lease schema"
+    },
+    {
+      "after": "originalReferenceBefore=referenceBefore,acceptedCandidateBefore=acceptedBefore,referenceInputs=references)",
+      "before": "originalReferenceBefore=referenceBefore,referenceInputs=references)",
+      "index": 31545,
+      "label": "source receipt preflight"
+    },
+    {
+      "after": "assert PUNCTUATION in inputs['files'] and WRITER not in inputs['files'] and CONTEXT not in inputs['files']",
+      "before": "assert CONTEXT in inputs['files'] and WRITER in inputs['files']",
+      "index": 33292,
+      "label": "only new product fixture"
+    },
+    {
+      "after": " # Seed only the NEW object store from all71 immutable original reference bytes.\n # Their original34/37 provenance stays unchanged; qualified Root already tracks all71.\n for name,row in sorted(references.items()):\n  assert stage_git('hash-object','-w','--',row['sourcePath']).decode().strip()==row['gitBlob']",
+      "before": " # Seed only this new object store from exact previously-qualified reference bytes.\n for name,row in sorted(references.items()):\n  if row['alreadyTracked']:\n   assert stage_git('hash-object','-w','--',row['sourcePath']).decode().strip()==row['gitBlob']",
+      "index": 33399,
+      "label": "seed existing all71 Git objects"
+    },
+    {
+      "after": " sparse='/Modules/PinkhaKit/\\n/'+PUNCTUATION_DOCS+'\\n/'+DOCS+'canonical-phase-accounting-r2.py\\n/'+DOCS+'canonical-phase-proof-inputs/\\n'+''.join('/'+name+'\\n' for name in sorted(references))",
+      "before": " sparse='/Modules/PinkhaKit/\\n/'+DOCS+'context-source-r1/\\n/'+DOCS+'candidate-source-r1/\\n/'+DOCS+'candidate-real-oracle-r1/\\n/'+DOCS+'canonical-phase-accounting-r2.py\\n/'+DOCS+'canonical-phase-proof-inputs/\\n'+''.join('/'+name+'\\n' for name in sorted(references))",
+      "index": 33813,
+      "label": "exact new source sparse materialization"
+    },
+    {
+      "after": " # Source546644 is already a published direct child of the qualifiedCDD.\n # Freeze that exact immutable commit; no redundant merge, commit or public push.\n newHead=stage_git('rev-parse','HEAD').decode().strip();assert newHead==OLD\n parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[NEW]\n changed=stage_git('diff','--name-status','-z',NEW,newHead).decode().split('\\0');assert changed[-1]=='';changed=changed[:-1]\n assert len(changed)==26 and all(changed[i]=='A' for i in range(0,len(changed),2))\n finalChanged=[changed[i+1] for i in range(0,len(changed),2)];assert set(finalChanged)==set(inputs['files'])\n package=package_map(REPO);rootPackageTree=tree_map(ROOT,NEW)\n assert len(package)==297 and set(package)==set(rootPackageTree)|{PUNCTUATION}\n assert {n:{'bytes':v['bytes'],'gitBlob':v['gitBlob']} for n,v in package.items()}=={n:{k:v[k] for k in ('bytes','gitBlob')} for n,v in inputs['packageTree'].items()}\n for n,row in package.items():\n  if n!=PUNCTUATION:assert rootPackageTree[n]==row['gitBlob'],(n,'qualified Root package parity')\n for n,d in spec['protectedHashes'].items():assert package[n]['sha256']==d,(n,'frozen source')\n verifiedReferences=verify_tracked_references(references)\n assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''\n result['sourceGrowthObservations'].append(source_growth())\n remoteAfter=stage_git('ls-remote','origin','refs/heads/'+BRANCH,network=True).decode();assert remoteAfter==remoteBefore\n",
+      "before": " bases=stage_git('merge-base','--all',OLD,NEW).decode().splitlines();assert bases\n result['mergeBases']=bases\n result['mergeStdout']=stage_git('merge','--no-ff','--no-edit',NEW).decode()\n newHead=stage_git('rev-parse','HEAD').decode().strip();assert newHead not in (OLD,NEW)\n parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[OLD,NEW]\n assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''\n changed=stage_git('diff','--name-only',NEW,newHead).decode().splitlines()\n assert changed and all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in changed),changed\n for n,d in spec['protectedHashes'].items():assert fs(REPO/safe_rel(n))==d,(n,'post-merge')\n package=package_map(REPO);rootPackageTree=tree_map(ROOT,NEW)\n for n,row in package.items():\n  if n not in (WRITER,FIXTURE,CONTEXT):\n   assert rootPackageTree[n]==row['gitBlob'],(n,'qualified Root package parity')\n assert set(package)==set(rootPackageTree)|{FIXTURE,CONTEXT}\n mergeHead=newHead;mergeParents=parents\n addedReferences=copy_and_commit_original_references(references)\n newHead=stage_git('rev-parse','HEAD').decode().strip();assert newHead!=mergeHead\n parents=stage_git('show','-s','--format=%P',newHead).decode().split();assert parents==[mergeHead]\n assert stage_git('status','--porcelain=v1','-z','--untracked-files=all')==b''\n assert package_map(REPO)==package\n finalChanged=stage_git('diff','--name-only',NEW,newHead).decode().splitlines()\n assert finalChanged and all(n in (WRITER,FIXTURE,CONTEXT) or n.startswith(DOCS) for n in finalChanged)\n for n,row in references.items():assert stage_git('rev-parse','HEAD:'+n).decode().strip()==row['gitBlob']\n result['sourceGrowthObservations'].append(source_growth())\n # Normal push only; a changed public branch causes refusal, never a force update.\n assert stage_git('ls-remote','origin','refs/heads/'+BRANCH,network=True).decode().split()[0]==OLD\n result['push']=stage_git('push','origin','HEAD:refs/heads/'+BRANCH,network=True).decode()\n remoteAfter=stage_git('ls-remote','origin','refs/heads/'+BRANCH,network=True).decode();assert remoteAfter.split()[0]==newHead\n",
+      "index": 34275,
+      "label": "freeze exact published source without merge or push"
+    },
+    {
+      "after": "referenceAfter=reference_source_snapshot();acceptedAfter=accepted_candidate_snapshot()\n assert referenceAfter==referenceBefore and reference_inputs()==references and acceptedAfter==acceptedBefore",
+      "before": "referenceAfter=reference_source_snapshot();assert referenceAfter==referenceBefore and reference_inputs()==references",
+      "index": 35879,
+      "label": "current accepted source postflight"
+    },
+    {
+      "after": "status='SOURCE_FROZEN_PUBLISHED_COMMIT',newSource=newHead,parents=parents,changedFromQualifiedRoot=finalChanged,verifiedTrackedReferences=verifiedReferences,referenceCount=71,referenceBytes=239563156,originalReferenceAfter=referenceAfter,acceptedCandidateAfter=acceptedAfter,publicRefMutation=False,",
+      "before": "status='SOURCE_NORMAL_MERGE_PUBLISHED',newSource=newHead,parents=parents,mergeHead=mergeHead,mergeParents=mergeParents,changedFromQualifiedRoot=finalChanged,addedOriginalReferences=addedReferences,referenceCount=71,referenceBytes=239563156,originalReferenceAfter=referenceAfter,",
+      "index": 36297,
+      "label": "frozen-source success schema"
+    }
+  ],
+  "currentAllocationRemains": {
+    "GCPSourceDiskBytes": 167772160,
+    "GCPSourceMemoryBytes": 268435456,
+    "MacStage": false,
+    "native": false
+  },
+  "inputs": {
+    "bytes": 470276,
+    "gitBlob": "1df739b52e341d0494e912facfc9e4f9a2944a84",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r1/hebrew-punctuation-source-stage-r1-inputs.json",
+    "sha256": "42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e"
+  },
+  "newController": {
+    "bytes": 38427,
+    "gitBlob": "98371bdd4b6dd057b151982a44b0ff0ca38ad01a",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r1/hebrew-punctuation-source-stage-r1.py",
+    "sha256": "45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326"
+  },
+  "newSSH": {
+    "bytes": 9421,
+    "gitBlob": "11c6590a387b4490da81988b0ec2aa7d061fd3a8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r1/hebrew-punctuation-source-stage-r1-ssh.py",
+    "sha256": "c364395b1f219879722a2433c0b70074a1291bfd82451e3a2e433cc131475f1d"
+  },
+  "newTopLevelDefinitions": [
+    "accepted_candidate_snapshot",
+    "verify_tracked_references"
+  ],
+  "noMacAction": true,
+  "noNative": true,
+  "parentController": {
+    "bytes": 36105,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-source-preparation-r1/numbered-root-candidate-source-stage-r1.py",
+    "sha256": "bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda"
+  },
+  "parentSSH": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-source-preparation-r1/numbered-root-candidate-source-stage-r1-ssh.py",
+    "sha256": "6c5bfebcabd4456621a7e3fcaaed9c71ac7fee0de0fabf02d3ddab0e9f7397bd"
+  },
+  "removedTopLevelDefinitions": [
+    "copy_and_commit_original_references"
+  ],
+  "schema": "pinkha-punctuation-source-stage-full-derivation/1",
+  "sourceDiskBytes": 536870912,
+  "sourceMemoryBytes": 536870912,
+  "spec": {
+    "bytes": 19025,
+    "gitBlob": "ed4c4fd17bc2a05ff6bc4b5ffc822400c743659d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-source-stage-r1/hebrew-punctuation-source-stage-r1-spec.json",
+    "sha256": "ad9c87cf5417f920ee46e58543860327613be1ebad00c38daf342b634c827f73"
+  },
+  "sshFullInverseExact": true,
+  "sshOperations": [
+    {
+      "after": "One finite isolated punctuation baseline Git source stage",
+      "before": "One finite isolated candidate Git source stage",
+      "index": 26
+    },
+    {
+      "after": "pdf-hebrew-punctuation-source-stage-r1",
+      "before": "pdf-numbered-root-candidate-source-preparation-r1",
+      "index": 330
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 391
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 446
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 511
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1",
+      "before": "numbered-root-candidate-source-stage-r1",
+      "index": 868
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1-transport",
+      "before": "candidate-source-stage-r1-transport",
+      "index": 922
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1-transport",
+      "before": "candidate-source-stage-r1-transport",
+      "index": 990
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1-transport",
+      "before": "candidate-source-stage-r1-transport",
+      "index": 1062
+    },
+    {
+      "after": "hebrew-punctuation-source-stage-r1-transport",
+      "before": "candidate-source-stage-r1-transport",
+      "index": 1130
+    },
+    {
+      "after": "pinkha-hebrew-punctuation-source-ssh/1",
+      "before": "pinkha-numbered-root-candidate-source-ssh/1",
+      "index": 1372
+    },
+    {
+      "after": "546644d4984b371a4fe528d1060e59468e67bf81",
+      "before": "e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84",
+      "index": 1500
+    },
+    {
+      "after": "45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326",
+      "before": "bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda",
+      "index": 570
+    },
+    {
+      "after": "ad9c87cf5417f920ee46e58543860327613be1ebad00c38daf342b634c827f73",
+      "before": "74538cb61bc8340089839cee409e50a749f03ad9645dd4d5e258760df7e01186",
+      "index": 646
+    },
+    {
+      "after": "42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e",
+      "before": "7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046",
+      "index": 725
+    },
+    {
+      "after": "REFERENCE.stat().st_size==38427",
+      "before": "REFERENCE.stat().st_size==36105",
+      "index": 4174
+    },
+    {
+      "after": "SPEC.stat().st_size==19025",
+      "before": "SPEC.stat().st_size==15383",
+      "index": 4243
+    },
+    {
+      "after": "PAYLOAD.stat().st_size==470276",
+      "before": "PAYLOAD.stat().st_size==331192",
+      "index": 4301
+    },
+    {
+      "after": "SOURCE_FROZEN_PUBLISHED_COMMIT",
+      "before": "SOURCE_NORMAL_MERGE_PUBLISHED",
+      "index": 7260
+    },
+    {
+      "after": "SOURCE_FROZEN_PUBLISHED_COMMIT",
+      "before": "SOURCE_NORMAL_MERGE_PUBLISHED",
+      "index": 7388
+    },
+    {
+      "after": "for binding in list(json.loads(SPEC.read_text())['sourceReviews'].values())+list(json.loads(SPEC.read_text())['retainedActualDispositions'].values()):\n p=P(binding['path']);assert p.is_file() and not p.is_symlink() and p.stat().st_size==binding['bytes'] and sha(p)==binding['sha256']\nfor path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)",
+      "before": "for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)",
+      "index": 4362
+    }
+  ],
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "unchangedTopLevelDefinitions": [
+    "cancel",
+    "h",
+    "fs",
+    "budget",
+    "safe_rel",
+    "read_json_bytes",
+    "blob",
+    "TaskInfo",
+    "group",
+    "sample_group",
+    "signal_owned",
+    "retire",
+    "owned",
+    "git",
+    "now",
+    "raw_sha",
+    "write_new",
+    "snapshot",
+    "tree_map",
+    "package_map",
+    "source_growth",
+    "stage_git",
+    "reference_source_snapshot"
+  ]
+}

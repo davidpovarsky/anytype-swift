@@ -1,0 +1,45 @@
+--- unexecuted-r1-c364
++++ unbound-r2-ssh
+@@ -3,18 +3,18 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-source-stage-r1'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-source-stage-r1.py'
+-SPEC=DIRECTORY/'hebrew-punctuation-source-stage-r1-spec.json'
+-PAYLOAD=DIRECTORY/'hebrew-punctuation-source-stage-r1-inputs.json'
+-STAGE_SHA='45edfea59bb96c48c3f9d86d224aad65f965af870fa75a4615ef8c6c03f09326'
+-SPEC_SHA='ad9c87cf5417f920ee46e58543860327613be1ebad00c38daf342b634c827f73'
++DIRECTORY=BASE/'pdf-hebrew-punctuation-source-stage-r2'
++REFERENCE=DIRECTORY/'hebrew-punctuation-source-stage-r2.py'
++SPEC=DIRECTORY/'hebrew-punctuation-source-stage-r2-spec.json'
++PAYLOAD=DIRECTORY/'hebrew-punctuation-source-stage-r2-inputs.json'
++STAGE_SHA='afe5473b12023993f157dfd58da3034ad3aa6f04c1a3a344e21f0ee9cf00b075'
++SPEC_SHA='b41103e7c06422f65032e881124f77cc3e382514f7e69ef6a6c22b36a1148f54'
+ PAYLOAD_SHA='42e2277392bd568a74912f083bdcb93a99ca21320889a0369e51588d647fcb6e'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r1.py'
+-OUT=DIRECTORY/'hebrew-punctuation-source-stage-r1-transport.stdout'
+-ERR=DIRECTORY/'hebrew-punctuation-source-stage-r1-transport.stderr'
+-RECEIPT=DIRECTORY/'hebrew-punctuation-source-stage-r1-transport.json'
+-STDIN=DIRECTORY/'hebrew-punctuation-source-stage-r1-transport.stdin'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-source-stage-r2.py'
++OUT=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stdout'
++ERR=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stderr'
++RECEIPT=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.json'
++STDIN=DIRECTORY/'hebrew-punctuation-source-stage-r2-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+@@ -79,9 +79,10 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==38427 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==19025 and sha(SPEC)==SPEC_SHA
++assert REFERENCE.stat().st_size==38580 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==20028 and sha(SPEC)==SPEC_SHA
+ assert PAYLOAD.stat().st_size==470276 and sha(PAYLOAD)==PAYLOAD_SHA
++assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_CURRENT_PEERS_AFTER_QUEUE_BOUNDARY', 'UNBOUND source-only proposal; no SSH dispatch'
+ for binding in list(json.loads(SPEC.read_text())['sourceReviews'].values())+list(json.loads(SPEC.read_text())['retainedActualDispositions'].values()):
+  p=P(binding['path']);assert p.is_file() and not p.is_symlink() and p.stat().st_size==binding['bytes'] and sha(p)==binding['sha256']
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
