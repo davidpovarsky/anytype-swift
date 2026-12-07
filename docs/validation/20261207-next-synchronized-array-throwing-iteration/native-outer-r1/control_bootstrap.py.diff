@@ -1,0 +1,104 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/control_bootstrap.py
+@@ -2,18 +2,18 @@
+ from pathlib import Path
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+-ROOT=Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
++ROOT=Path("/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROL_SHA="fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
++SOURCE="93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
++CONTROL_SHA="096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+-r={"schema":"pinkha.task-stream-native-bootstrap/1","agent_id":AGENT,
++r={"schema":"pinkha.synchronized-array-native-bootstrap/1","agent_id":AGENT,
+    "conversation_id":CONVERSATION,"run":RUN,"host":socket.gethostname(),
+    "pid":os.getpid(),"pgid":os.getpgrp(),"files":{},"status":"PREFLIGHT",
+    "source":SOURCE,"nativeTestsByBootstrap":0,"generatorInvocations":0,"compilerCommands":0,
+@@ -82,10 +82,10 @@
+     own_matched=sum(x["disk"] or 0 for x in live if x["record"].get("agent_id")==AGENT
+                     and x["record"].get("conversation_id")==CONVERSATION)
+     own_source=max(0,64*MIB-own_matched)
+-    required=2*1024**3+4*1024**3+own_source+total
++    required=(5*1024**3//2)+4*1024**3+own_source+total
+     free=shutil.disk_usage("/System/Volumes/Data").free
+     r["bootstrapDiskAdmission"]={"free":free,"required":required,"live":live,"terminalFinitePhases":closed,
+-        "peers":peer_rows,"ownSourceAdditional":own_source,"nativeFutureDisk":2*1024**3,
++        "peers":peer_rows,"ownSourceAdditional":own_source,"nativeFutureDisk":5*1024**3//2,
+         "OSFloor":4*1024**3,"memoryBoundary":"This bounded controls-only copy uses existing source memory; full current RAM/native/owner gate runs inside controller before package/cache mutation."}
+     assert free>required, "NO_DISPATCH: actual original package plus source/disk holds do not fit"
+ 
+@@ -103,12 +103,12 @@
+     payload=sys.stdin.buffer.read(2*MIB+1)
+     assert len(payload)<=2*MIB and hashlib.sha256(payload).hexdigest()==CFG["payloadSHA256"]
+     obj=json.loads(payload)
+-    assert obj["schema"]=="pinkha.task-stream-native-control-payload/1"
++    assert obj["schema"]=="pinkha.synchronized-array-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r4-20261207-1100",obj["attempt"])
++    assert re.fullmatch("baseline-r1-20261207",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+-    assert len(expected)==36 and set(obj["files"])==expected
++    assert len(expected)==14 and set(obj["files"])==expected
+     files={}
+     for name,item in obj["files"].items():
+         rel=Path(name)
+@@ -122,22 +122,25 @@
+     assert sum(map(len,files.values()))<=MIB
+     allocation=json.loads(files["root-allocation.json"])
+     assert hashlib.sha256(files["root-allocation.json"]).hexdigest()==CFG["allocationSHA256"]
+-    assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"
++    assert allocation["schema"]=="pinkha.synchronized-array-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert allocation["root_agent_id"]=="agent-47d24eb4e77347f6a89ad79ed46edd17"
+     for key,expected_value in {"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,"source":SOURCE,
+             "host":HOST,"attempt":obj["attempt"],"controllerSHA256":CONTROL_SHA,"specSHA256":CFG["nativeSpecSHA256"],
+             "supervisorSHA256":CFG["supervisorSHA256"],"rootAuthorizationReference":CFG["rootAuthorizationReference"],
+-            "nativeDiskBytes":2*1024**3,"nativeMemoryBytes":1536*MIB,"cohort":"baseline","methods":13}.items():
++            "nativeDiskBytes":5*1024**3//2,"nativeMemoryBytes":2*1024**3,"cohort":"baseline","methods":10,
++            "rootSourceReviewSHA256":CFG["rootSourceReviewSHA256"]}.items():
+         assert allocation[key]==expected_value
+     assert allocation["candidateAuthorized"] is False
+-    assert hashlib.sha256(files["run_original_task_stream_baseline.py"]).hexdigest()==CONTROL_SHA
++    assert re.fullmatch("[a-f0-9]{64}",allocation["rootAuthorizationReference"])
++    assert re.fullmatch("[a-f0-9]{64}",allocation["rootSourceReviewSHA256"])
++    assert hashlib.sha256(files["run_original_anytypecore_baseline.py"]).hexdigest()==CONTROL_SHA
+     assert hashlib.sha256(files["native-spec.json"]).hexdigest()==CFG["nativeSpecSHA256"]
+     assert hashlib.sha256(files["remote_supervisor.py"]).hexdigest()==CFG["supervisorSHA256"]
+     native_spec=json.loads(files["native-spec.json"])
+     assert native_spec["attempt"]==obj["attempt"] and native_spec["controllerSHA256"]==CONTROL_SHA
+-    assert native_spec["source"]==SOURCE and native_spec["methods"]==13
+-    assert set(files)=={"run_original_task_stream_baseline.py","native-spec.json","root-allocation.json","remote_supervisor.py"}|{"inputs/"+x["path"] for x in native_spec["inputs"]}
++    assert native_spec["source"]==SOURCE and native_spec["methods"]==10
++    assert set(files)=={"run_original_anytypecore_baseline.py","native-spec.json","root-allocation.json","remote_supervisor.py"}|{"inputs/"+x["path"] for x in native_spec["inputs"]}
+     for row in native_spec["inputs"]:
+         assert hashlib.sha256(files["inputs/"+row["path"]]).hexdigest()==row["sha256"]
+         assert len(files["inputs/"+row["path"]])==row["bytes"]
+@@ -147,7 +150,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-r4";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():
+@@ -174,7 +177,7 @@
+             assert time.monotonic()-started<30
+             r["handoffStarted"]=True;r["status"]="SAME_PID_SUPERVISOR_EXEC_INTENT";record()
+             signal.setitimer(signal.ITIMER_REAL,0)
+-            env=dict(os.environ);env["TASK_STREAM_PARENT_SIGNAL_MASK"]=json.dumps(sorted(int(x) for x in previous))
++            env=dict(os.environ);env["SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK"]=json.dumps(sorted(int(x) for x in previous))
+             argv=["/usr/bin/python3",str(control/"remote_supervisor.py"),"--source",SOURCE,
+                   "--attempt",obj["attempt"],"--allocation-plan",str(control/"root-allocation.json"),
+                   "--allocation-plan-sha256",CFG["allocationSHA256"],"--spec-sha256",CFG["nativeSpecSHA256"],

@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "file": "remote_supervisor.py",
+      "new": "assert v[\"actualCases\"][\"counts\"]=={\"totalTestCount\":10,\"passedTests\":10,\"failedTests\":0,\"skippedTests\":0}\n        assert v[\"actualCases\"][\"complete10\"] is True and v[\"actualCases\"][\"nativeAcceptance\"] is True",
+      "old": "assert v[\"actualCases\"][\"passed\"]==10 and v[\"actualCases\"][\"failed\"]==0 and v[\"actualCases\"][\"complete10\"] is True"
+    },
+    {
+      "file": "read_native_closure.py",
+      "new": "assert inner[\"actualCases\"][\"counts\"]=={\"totalTestCount\":10,\"passedTests\":10,\"failedTests\":0,\"skippedTests\":0}\n            assert inner[\"actualCases\"][\"complete10\"] is True and inner[\"actualCases\"][\"nativeAcceptance\"] is True",
+      "old": "assert inner[\"actualCases\"][\"passed\"]==10 and inner[\"actualCases\"][\"failed\"]==0 and inner[\"actualCases\"][\"complete10\"] is True"
+    }
+  ],
+  "filesFrozenBeforeCorrection": false,
+  "finding": "Initial in-memory inherited reader draft used old top-level passed/failed fields. Full actual producer read identified the mismatch before source materialization, publication or invocation.",
+  "macAccess": false,
+  "nativeExecuted": false,
+  "newProducer": "096e6a54 actual_cases() preserves original xcresult counts under actualCases.counts; complete10/nativeAcceptance are separate booleans",
+  "parentProducer": "TaskStream actualCases has top-level passed/failed fields",
+  "schema": "pinkha.synchronized-array-pre-freeze-reader-schema-diagnostic/1",
+  "status": "CORRECTED_BEFORE_SOURCE_FREEZE"
+}

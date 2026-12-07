@@ -1,0 +1,162 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/remote_supervisor.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One finite cooperative original TaskStream baseline supervisor; separate Root native grant required."""
++"""One finite cooperative original SynchronizedArray baseline supervisor; separate Root native grant required."""
+ import argparse
+ import datetime
+ import hashlib
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
+-CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a")
+-SOURCE = "808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+-CONTROLLER_SHA = "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
++WORK = Path("/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a")
++CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a")
++SOURCE = "93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
++CONTROLLER_SHA = "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -29,8 +29,8 @@
+ HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ HANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START = time.monotonic()
+-WORK_DEADLINE = START+1025
+-HARD = START+1115
++WORK_DEADLINE = START+2130
++HARD = START+2340
+ p = None
+ retired = None
+ cancelled = None
+@@ -47,27 +47,27 @@
+ a.add_argument("--spec-sha256",required=True)
+ args = a.parse_args()
+ SOURCE_SPEC_SHA=args.spec_sha256
+-bootstrap_mask = json.loads(os.environ.pop("TASK_STREAM_PARENT_SIGNAL_MASK"))
++bootstrap_mask = json.loads(os.environ.pop("SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("baseline-r4-20261207-1100",args.attempt)
++assert re.fullmatch("baseline-r1-20261207",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r4"
+-CONTROLLER = CONTROL/"run_original_task_stream_baseline.py"
++CONTROL = CONTROL_ROOT/"native-r1"
++CONTROLLER = CONTROL/"run_original_anytypecore_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
+ PREFIX = CONTROL/(args.attempt+"-supervisor")
+ RECEIPT = Path(str(PREFIX)+".json")
+ CANCEL = CONTROL_ROOT/(args.attempt+".cancel.json")
+ LEASE_DIR = Path("/Users/m1/.local/state/mac-storage/leases")
+-LEASE_PATH = LEASE_DIR/("pinkha-next-task-stream-255b921a-"+args.attempt+"-supervisor.json")
+-INNER_LEASE = LEASE_DIR/("pinkha-next-task-stream-255b921a-"+args.attempt+".json")
+-r = {"schema":"pinkha.task-stream-native-supervisor/1","agent_id":AGENT,
++LEASE_PATH = LEASE_DIR/("pinkha-next-synchronized-array-255b921a-"+args.attempt+"-supervisor.json")
++INNER_LEASE = LEASE_DIR/("pinkha-next-synchronized-array-255b921a-"+args.attempt+".json")
++r = {"schema":"pinkha.synchronized-array-native-supervisor/1","agent_id":AGENT,
+      "conversation_id":CONVERSATION,"run":RUN,"source_sha":args.source,
+-     "phase":"original-baseline13","attempt":args.attempt,"status":"PREFLIGHT",
++     "phase":"original-baseline10","attempt":args.attempt,"status":"PREFLIGHT",
+      "supervisor_sha256":args.expected_supervisor_sha256,
+      "controller_sha256":CONTROLLER_SHA,"source_spec_sha256":SOURCE_SPEC_SHA,
+      "allocation_plan_sha256":args.allocation_plan_sha256,
+@@ -156,7 +156,7 @@
+     global cancelled
+     if not os.path.lexists(CANCEL):return
+     raw=regular(CANCEL,16*1024);v=json.loads(raw)
+-    assert v=={"schema":"pinkha.task-stream-native-cancel/1","agent_id":AGENT,
++    assert v=={"schema":"pinkha.synchronized-array-native-cancel/1","agent_id":AGENT,
+                "conversation_id":CONVERSATION,"run":RUN,"attempt":args.attempt,
+                "source_sha":args.source,"supervisor_sha256":args.expected_supervisor_sha256,
+                "allocation_plan_sha256":args.allocation_plan_sha256,
+@@ -180,7 +180,7 @@
+ 
+ def reconcile():
+     raw=regular(PHASE/"receipt.json",16*MIB);v=json.loads(raw)
+-    assert v["schema"]=="pinkha.original-task-stream-native-controller/1"
++    assert v["schema"]=="pinkha.original-synchronized-array-native-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+     assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="baseline"
+     assert v["controllerSHA256"]==CONTROLLER_SHA and v["specSHA256"]==SOURCE_SPEC_SHA
+@@ -199,7 +199,7 @@
+     r["innerReceipt"]={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+     if os.path.lexists(INNER_LEASE):
+         lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
+-        assert lv["schema"]=="pinkha.task-stream-native-lease/1"
++        assert lv["schema"]=="pinkha.synchronized-array-native-lease/1"
+         assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+         assert lv["workspace"]==str(WORK) and lv["source"]==args.source
+         # The original producer updates phase to each actual owned child label.
+@@ -222,14 +222,18 @@
+     assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA
+     assert sha(args.allocation_plan)==args.allocation_plan_sha256
+     if v["exit"]==0:
+-        assert v["status"]=="ACTUAL_BASELINE13_PASS_ALL_CUSTODY_CLOSED"
+-        assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance","priorFailureStable"))
+-        assert v["sourceInputCount"]==15 and v["sourceInputBytes"]==54669 and v["tests_run"]==13
+-        assert v["actualCases"]["passed"]==13 and v["actualCases"]["failed"]==0 and v["actualCases"]["complete13"] is True
++        assert v["status"]=="ACTUAL_BASELINE10_PASS_ALL_CUSTODY_CLOSED"
++        assert all(v[k] is True for k in ("sourceStable","dependenciesStable","resolverOutputsStable","originalPinStable",
++            "sourceAndDependencyProofComplete","custodyComplete","cacheReuseSafe","nativeAcceptance"))
++        assert v["sourceInputCount"]==69 and v["sourceInputBytes"]==136794 and v["tests_run"]==10
++        assert v["actualCases"]["counts"]=={"totalTestCount":10,"passedTests":10,"failedTests":0,"skippedTests":0}
++        assert v["actualCases"]["complete10"] is True and v["actualCases"]["nativeAcceptance"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+         assert r["innerLease"]["state"]=="finished"
+     r["nativeResult"]={k:v.get(k) for k in ("status","exit","sourceStable","dependenciesStable",
+-        "tests_run","nativeExit","nativeAcceptance","custodyComplete","cacheReuseSafe","actualCases","priorFailureStable","error")}
++        "tests_run","nativeDispatched","resolveDispatched","resolveExit","nativeExit","nativeAcceptance",
++        "resolverOutputsStable","originalPinStable","sourceAndDependencyProofComplete",
++        "custodyComplete","cacheReuseSafe","actualCases","error")}
+     r["originalChildClosureCount"]=sum(x.get("launchStarted") is True for x in v["commands"])
+     return v
+ 
+@@ -241,16 +245,17 @@
+ allocation_raw=regular(allocation_path,MIB)
+ assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256
+ allocation=json.loads(allocation_raw)
+-assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"
++assert allocation["schema"]=="pinkha.synchronized-array-root-native-allocation/1"
+ assert allocation["authorized"] is True and allocation["attempts"]==1
+ assert allocation["root_agent_id"]==ROOT_AGENT
+ assert allocation["agent_id"]==AGENT and allocation["conversation_id"]==CONVERSATION and allocation["run"]==RUN
+ assert allocation["host"]==HOST and allocation["attempt"]==args.attempt and allocation["source"]==args.source
+ assert allocation["controllerSHA256"]==CONTROLLER_SHA and allocation["specSHA256"]==SOURCE_SPEC_SHA
+ assert allocation["supervisorSHA256"]==args.expected_supervisor_sha256
+-assert allocation["rootAuthorizationReference"]
+-assert allocation["nativeDiskBytes"]==2*1024**3 and allocation["nativeMemoryBytes"]==1536*MIB
+-assert allocation["candidateAuthorized"] is False and allocation["cohort"]=="baseline" and allocation["methods"]==13
++assert re.fullmatch("[a-f0-9]{64}",allocation["rootAuthorizationReference"])
++assert re.fullmatch("[a-f0-9]{64}",allocation["rootSourceReviewSHA256"])
++assert allocation["nativeDiskBytes"]==5*1024**3//2 and allocation["nativeMemoryBytes"]==2*1024**3
++assert allocation["candidateAuthorized"] is False and allocation["cohort"]=="baseline" and allocation["methods"]==10
+ for path in (CONTROL_ROOT,CONTROL,LEASE_DIR):
+     st=path.lstat()
+     assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and path.resolve()==path
+@@ -262,7 +267,7 @@
+ signal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))
+ stdout=stderr=None
+ try:
+-    lease={"schema":"pinkha.task-stream-native-supervisor-lease/1","project":"Anytype / Pinkha",
++    lease={"schema":"pinkha.synchronized-array-native-supervisor-lease/1","project":"Anytype / Pinkha",
+            "workspace":str(CONTROL),"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+            "pid":os.getpid(),"pgid":os.getpgrp(),"source_head":args.source,"attempt":args.attempt,
+            "state":"running","closure_state":"pending","closure_pending":True,
+@@ -313,7 +318,7 @@
+     try:
+         if p is not None and retired is None:
+             forward_cancel()
+-            grace_end=min(HARD,time.monotonic()+80)
++            grace_end=min(HARD,time.monotonic()+200)
+             while time.monotonic()<grace_end and not reap():
+                 time.sleep(0.1)
+         r["controllerClosure"]=observe()

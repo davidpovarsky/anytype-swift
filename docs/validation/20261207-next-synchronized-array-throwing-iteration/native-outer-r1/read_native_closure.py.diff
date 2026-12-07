@@ -1,0 +1,99 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/read_native_closure.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r4")
+-assert CFG["attempt"]=="baseline-r4-20261207-1100"
++assert work==Path("/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a/native-r1")
++assert CFG["attempt"]=="baseline-r1-20261207"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+-prefix="pinkha-next-task-stream-255b921a-"+CFG["attempt"]
+-r={"schema":"pinkha.task-stream-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
++prefix="pinkha-next-synchronized-array-255b921a-"+CFG["attempt"]
++r={"schema":"pinkha.synchronized-array-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
+    "allOriginalProcessesClosed":False,"nativeQualified":False}
+ def take(label,path,maximum=16*1024**2):
+     path=Path(path);s=path.lstat()
+@@ -46,7 +46,7 @@
+         boot=CFG.get("actualBootstrapOutput")
+         assert isinstance(boot,dict),"No actual bootstrap receipt/output; closure stays unknown"
+     identity(boot)
+-    assert boot["schema"]=="pinkha.task-stream-native-bootstrap/1" and boot["source"]==CFG["source"]
++    assert boot["schema"]=="pinkha.synchronized-array-native-bootstrap/1" and boot["source"]==CFG["source"]
+     assert boot["host"]==CFG["host"] and boot["childrenSpawned"]==0
+     assert boot["handoffStarted"] is False, "Supervisor handoff ambiguity is retained"
+     assert not os.path.lexists(inner_path) and not os.path.lexists(inner_lease) and not os.path.lexists(supervisor_lease)
+@@ -58,7 +58,7 @@
+              nativeQualified=False,bootstrapOnlyRefusal=True)
+ else:
+     outer=take("supervisorReceipt",supervisor_path);identity(outer)
+-    assert outer["schema"]=="pinkha.task-stream-native-supervisor/1"
++    assert outer["schema"]=="pinkha.synchronized-array-native-supervisor/1"
+     assert outer["source_sha"]==CFG["source"] and outer["attempt"]==CFG["attempt"]
+     assert outer["supervisor_sha256"]==CFG["supervisorSHA256"]
+     assert outer["controller_sha256"]==CFG["controllerSHA256"]
+@@ -67,7 +67,7 @@
+     assert outer["allOriginalProcessesClosed"] is True and outer["status"]=="ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED"
+     assert not outer.get("outputCloseErrors") and not outer.get("launchIdentityUnknown")
+     outer_lease=take("supervisorLease",supervisor_lease);identity(outer_lease)
+-    assert outer_lease["schema"]=="pinkha.task-stream-native-supervisor-lease/1"
++    assert outer_lease["schema"]=="pinkha.synchronized-array-native-supervisor-lease/1"
+     assert outer_lease["source_head"]==CFG["source"] and outer_lease["attempt"]==CFG["attempt"]
+     assert outer_lease["workspace"]==str(control)
+     assert outer_lease["controller_sha256"]==CFG["controllerSHA256"]
+@@ -79,7 +79,7 @@
+     assert not outer_lease.get("child_pid") and outer_lease["exit_code"]==outer["exitCode"]
+     assert probe("actual-supervisor",outer["wrapperPID"],outer["wrapperPGID"])
+     control_hash("remote_supervisor.py",CFG["supervisorSHA256"])
+-    control_hash("run_original_task_stream_baseline.py",CFG["controllerSHA256"])
++    control_hash("run_original_anytypecore_baseline.py",CFG["controllerSHA256"])
+     control_hash("native-spec.json",CFG["nativeSpecSHA256"])
+     control_hash("root-allocation.json",CFG["allocationSHA256"])
+     if outer.get("noControllerDispatched"):
+@@ -89,7 +89,7 @@
+                  nativeResult={"status":outer["status"],"tests_run":0,"nativeDispatched":False})
+     else:
+         inner=take("nativeReceipt",inner_path);identity(inner)
+-        assert inner["schema"]=="pinkha.original-task-stream-native-controller/1"
++        assert inner["schema"]=="pinkha.original-synchronized-array-native-controller/1"
+         assert inner["source"]==CFG["source"] and inner["attempt"]==CFG["attempt"] and inner["cohort"]=="baseline"
+         assert inner["controllerSHA256"]==CFG["controllerSHA256"] and inner["specSHA256"]==CFG["nativeSpecSHA256"]
+         assert inner["allocationSHA256"]==CFG["allocationSHA256"]
+@@ -107,7 +107,7 @@
+             probe("historically-closed-"+item["label"],item["pid"],item["pgid"],False)
+         if os.path.lexists(inner_lease):
+             lease=take("nativeLease",inner_lease);identity(lease)
+-            assert lease["schema"]=="pinkha.task-stream-native-lease/1"
++            assert lease["schema"]=="pinkha.synchronized-array-native-lease/1"
+             assert lease["source"]==CFG["source"] and lease["workspace"]==str(work)
+             # Preserve the original mutable child-label phase; attempt is bound above and in the lease path.
+             lease_children=lease["owned_children"]; assert isinstance(lease_children,list)
+@@ -122,15 +122,20 @@
+             assert all(item.get("historicallyClosed") is True for item in lease["actual_children"])
+         else:
+             assert inner["exit"]!=0 and inner["nativeDispatched"] is False and inner["cacheReuseSafe"] is False
+-        qualified=(inner["exit"]==0 and inner["nativeAcceptance"] is True and inner["tests_run"]==13
++        qualified=(inner["exit"]==0 and inner["nativeAcceptance"] is True and inner["tests_run"]==10
+             and inner.get("custodyComplete") is True and inner.get("sourceStable") is True
+             and inner.get("dependenciesStable") is True and inner["cacheReuseSafe"] is True
+-            and inner.get("priorFailureStable") is True)
++            and inner.get("resolverOutputsStable") is True and inner.get("originalPinStable") is True
++            and inner.get("sourceAndDependencyProofComplete") is True)
+         if inner["exit"]==0:
+             assert qualified
+-            assert inner["actualCases"]["passed"]==13 and inner["actualCases"]["failed"]==0 and inner["actualCases"]["complete13"] is True
++            assert inner["sourceInputCount"]==69 and inner["sourceInputBytes"]==136794
++            assert inner["actualCases"]["counts"]=={"totalTestCount":10,"passedTests":10,"failedTests":0,"skippedTests":0}
++            assert inner["actualCases"]["complete10"] is True and inner["actualCases"]["nativeAcceptance"] is True
+             assert inner["completeCustody"]["allMembersReadBack"] is True and inner["completeCustody"]["liveTreesStable"] is True
+         r.update(supervisorExit=outer["exitCode"],allOriginalProcessesClosed=True,nativeQualified=qualified,
+                  nativeResult={k:inner.get(k) for k in ("status","exit","tests_run","nativeExit","nativeAcceptance",
+-                   "sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","actualCases","priorFailureStable","error")})
++                   "nativeDispatched","resolveDispatched","resolveExit","sourceStable","dependenciesStable",
++                    "resolverOutputsStable","originalPinStable","sourceAndDependencyProofComplete",
++                    "custodyComplete","cacheReuseSafe","actualCases","error")})
+ print(json.dumps(r,sort_keys=True))
