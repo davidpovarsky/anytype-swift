@@ -1,0 +1,155 @@
+{
+  "status": "SOURCE_ONLY_OUTCOME_UNBOUND_NOT_ALLOCATED",
+  "preparedAtUTC": "2026-12-07T08:24:43.721365+00:00",
+  "nativeInvocations": 0,
+  "macActions": 0,
+  "baselineOutcomeAssumed": false,
+  "candidateOutcomeAssumed": false,
+  "schema": "pinkha.task-stream-candidate-source-plan/1",
+  "task": "1221207814312314",
+  "candidateOriginalSource": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+  "existingO6BaselineSpec": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/native-spec.json",
+    "bytes": 12190,
+    "sha256": "b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
+  },
+  "existingO6BaselineLauncher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers/gcp_launcher.py",
+    "bytes": 26399,
+    "sha256": "14413c3d1a798140fdf68c3d0c72b92ccf15d6c8881e1888c1443b98afeb281e"
+  },
+  "existingO6Changed": false,
+  "candidateExecutableControlsExist": false,
+  "candidateNamespaceProposal": {
+    "attempt": "candidate-r1-UNBOUND_ACTUAL_GRANT_TIMESTAMP",
+    "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/candidate-r1",
+    "work": "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a",
+    "gcpTransport": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-candidate-native-execution/UNBOUND_ACTUAL_GRANT_ATTEMPT",
+    "remoteExistenceObserved": false,
+    "nativeLeasePath": null,
+    "supervisorLeasePath": null
+  },
+  "executionBindingState": "UNBOUND: no actual baseline outcome, candidate controls, allocation, launch spec or dispatch",
+  "sourceAllocation": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "futureNativeProposal": {
+    "diskBytes": 2147483648,
+    "memoryBytes": 1610612736,
+    "allocated": false,
+    "basis": "Conservative original-package cold baseline bound; no unmeasured warm-cache reduction."
+  },
+  "workspacePolicy": {
+    "mode": "new isolated package/private cache",
+    "createOnly": true,
+    "reuseOldFailedOrBaselineWorkspace": false,
+    "remoteAbsenceNotYetObserved": true,
+    "baselineSourceCacheAndResultsProtected": true
+  },
+  "proposedOriginalCommands": {
+    "resolve": [
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/source/Modules/AsyncTools",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/scratch",
+      "--cache-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/repositories",
+      "--config-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/configuration",
+      "--security-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/security",
+      "resolve"
+    ],
+    "native13": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/source/Modules/AsyncTools",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/scratch",
+      "--cache-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/repositories",
+      "--config-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/configuration",
+      "--security-path",
+      "/Users/m1/builds/pinkha-next-task-stream-candidate-r1-255b921a/cache/security",
+      "--skip-update",
+      "--force-resolved-versions",
+      "--triple",
+      "arm64-apple-macosx27.0",
+      "--jobs",
+      "1",
+      "--filter",
+      "TaskStreamCompletionTests"
+    ],
+    "status": "PROPOSAL_ONLY_NOT_INVOKED"
+  },
+  "timeoutsSeconds": {
+    "resolve": 180,
+    "native": 420,
+    "work": 900,
+    "cleanup": 120
+  },
+  "oldTestsCompiledOnly": true,
+  "simulator": false,
+  "device": false,
+  "originalSDK": false,
+  "observedPeerQueue": {
+    "rootSource": {
+      "diskMiB": 256,
+      "memoryMiB": 256
+    },
+    "pdfSource": {
+      "diskMiB": 160,
+      "memoryMiB": 256
+    },
+    "researchHeldUntilRootCustodyDisposition": {
+      "diskMiB": 576,
+      "memoryMiB": 1792,
+      "reportedIndependentClosure": "2026-12-07 08:11:16 UTC / a9f881b1; complete custody/manual release pending at preparation"
+    },
+    "bindingStatus": "Context only, not final candidate capacity. Fresh actual peers and canonical admission required."
+  },
+  "sequence": [
+    "Research complete custody and Root disposition",
+    "Separately granted unchanged O6 original baseline13",
+    "Actual baseline results, complete custody/independent closure and Root disposition",
+    "Exact candidate source/namespace/input derivation and separate Root review/grant",
+    "One candidate13 attempt if fresh admission passes"
+  ],
+  "baselineOutcomePolicy": "Retain actual13-method red or green results without predicting counts. No-dispatch/resolve-only is not the requested baseline outcome.",
+  "candidateAcceptance": {
+    "nativeExit": 0,
+    "methodCount": 13,
+    "passCount": 13,
+    "failureCount": 0,
+    "allOriginalMethodsRequired": true,
+    "fullSourceAnd1067DependenciesStable": true,
+    "completeRecursiveCustodyRequired": true,
+    "allActualOwnedChildrenAndLeasesClosed": true,
+    "independentClosureAndRootDispositionRequired": true
+  },
+  "claimsExcluded": [
+    "hidden producer Task.value join",
+    "forced onTermination registration interleaving",
+    "App/SDK/device runtime qualification",
+    "cross-process cancellation or nonreturning producer closure"
+  ],
+  "historicalProtection": {
+    "allFailedWorkAndControlsImmutable": true,
+    "original277And31fdPreserved": true,
+    "r2Control165ArchivePreserved": true,
+    "C3Bootstrap108ArchivePreserved": true,
+    "C4Disk128ArchivePreserved": true,
+    "rawPending67feUntouchedAndCounted": true,
+    "genericLeaseException": false,
+    "deleteOrCleanupAuthorized": false
+  },
+  "noAutomaticRetry": true,
+  "candidateNativeAuthorized": false
+}
