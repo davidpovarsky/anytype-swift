@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "deliveredBytes": 124432,
+      "operation": "Bounded retained controller/spec/index read",
+      "originalBytes": 138701,
+      "resolution": "Each exact original file was reread separately and fully parsed; ff2d/b722/2d213 remain unchanged.",
+      "result": "READ_ONLY_RESPONSE_TRUNCATED",
+      "usedAsParsedEvidence": false
+    },
+    {
+      "deliveredBytes": 123167,
+      "operation": "Retained custody locator read",
+      "originalBytes": 1095638,
+      "resolution": "Retained exact directory identities and bounded scalar fields were read separately; no custody assertion or source mutation from truncated output.",
+      "result": "READ_ONLY_RESPONSE_TRUNCATED",
+      "usedAsParsedEvidence": false
+    },
+    {
+      "error": "GitHub Fetch URL contains an invalid repository path.",
+      "operation": "Public own branch read with escaped slash",
+      "resolution": "Read approved git/ref/heads path; observed exact own branch0852 before normal expected_sha update.",
+      "result": "INVALID_ARGUMENT_BEFORE_GIT_MUTATION"
+    }
+  ],
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "runtimeSourceChangedByDiagnostics": false,
+  "schema": "pinkha-filename-core12-source-preparation-read-diagnostics/1",
+  "sourceOnly": true
+}

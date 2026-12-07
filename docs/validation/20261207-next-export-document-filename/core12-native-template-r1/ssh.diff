@@ -1,0 +1,48 @@
+--- actual-parent/ssh
++++ source-template/ssh
+@@ -1,23 +1,23 @@
+ #!/usr/bin/env python3
+-"""Single strict-SSH launch of the reviewed Hebrew-punctuation original baseline; UNBOUND until actual source and peer binding."""
++"""Single strict-SSH launch of the reviewed whole-original PinkhaKit filename Core12; UNBOUND until actual source and peer binding."""
+ import datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-remote.py'
+-REMOTE_SHA='b7da52fa2f11716691c4ffd21f8875e12e825bc585d3e86b2ccf573d27739664'; REMOTE_BYTES=12678
+-SOURCE='546644d4984b371a4fe528d1060e59468e67bf81'
+-SPEC_SHA='b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517'
+-WRAPPER_SHA='4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426'
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-native-plan-r3-bound'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-r1-remote.py'
+-SPEC_LOCAL=DIRECTORY/'hebrew-punctuation-baseline-r1-spec.json'
+-OUT=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.stdout'
+-ERR=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.stderr'
+-RECEIPT=DIRECTORY/'hebrew-punctuation-baseline-r1-transport.json'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-r1-remote.py'
++REMOTE_SHA='b5b1866becce84ebb7f1ea355bedd8590f92542152ccbaff41cabe52f88bad25'; REMOTE_BYTES=12656
++SOURCE='0852e47bc5894c28f8281c649c5c26557c207762'
++SPEC_SHA='eb0e70e7458d40a263582b25ca00c9ee90e0f6095f5d5b22a14ac7ca5e0c728f'
++WRAPPER_SHA='1d5ba008657ecd850a12b50c0753e75f67200eb278fca07f09cb601789c5cf19'
++DIRECTORY=BASE/'export-document-filename-core12-native-template-r1'
++REFERENCE=DIRECTORY/'document-filename-core12-r1-remote.py'
++SPEC_LOCAL=DIRECTORY/'document-filename-core12-r1-spec.json'
++OUT=DIRECTORY/'document-filename-core12-r1-transport.stdout'
++ERR=DIRECTORY/'document-filename-core12-r1-transport.stderr'
++RECEIPT=DIRECTORY/'document-filename-core12-r1-transport.json'
+ START=time.monotonic(); DEADLINE=START+930; STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None; ACTIVE={}; RETIRED={}; child=None; code=125
+-r={'schema':'pinkha-hebrew-punctuation-strict-ssh-launch/1','source':SOURCE,'phase':'hebrew-punctuation-baseline-r1',
++r={'schema':'pinkha-document-filename-core12-strict-ssh-launch/1','source':SOURCE,'phase':'document-filename-core12-r1',
+  'remoteSupervisorSHA256':REMOTE_SHA,'specSHA256':SPEC_SHA,'wrapperSHA256':WRAPPER_SHA,
+  'bounds':{'totalSeconds':930,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,
+  'remoteNormalSeconds':840,'remoteHardSeconds':900,'innerResolveSeconds':180,'innerTestSeconds':480},
+@@ -80,7 +80,7 @@
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+ assert sha(SPEC_LOCAL)==SPEC_SHA
+-assert json.loads(SPEC_LOCAL.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline; no SSH dispatch'
++assert json.loads(SPEC_LOCAL.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND filename Core12; no SSH dispatch'
+ assert REFERENCE.stat().st_size==REMOTE_BYTES and sha(REFERENCE)==REMOTE_SHA
+ for p in [OUT,ERR,RECEIPT]:assert not os.path.lexists(p),str(p)
+ for sig in MASK:signal.signal(sig,cancel)

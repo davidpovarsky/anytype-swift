@@ -1,0 +1,66 @@
+--- actual-parent/remote
++++ source-template/remote
+@@ -1,23 +1,23 @@
+ #!/usr/bin/env python3
+-"""One finite launch of the frozen Hebrew-punctuation original baseline; UNBOUND until allocated."""
++"""One finite launch of the frozen whole-original PinkhaKit filename Core12; UNBOUND until allocated."""
+ import ctypes,datetime,hashlib,json,os,pathlib,resource,signal,socket,stat,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+-SOURCE='546644d4984b371a4fe528d1060e59468e67bf81'; PHASE='hebrew-punctuation-baseline-r1'
++SOURCE='0852e47bc5894c28f8281c649c5c26557c207762'; PHASE='document-filename-core12-r1'
+ AGENT='agent-ebb7b5e133444fe2b05edab1e3730b6d'; CONV='conv-255b921ab603498188a57fe1ea49dfdb'
+-WRAPPER=BASE/'coordination/run-hebrew-punctuation-baseline-r1.py'; WRAPPER_SHA='4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426'
+-SPEC=BASE/'hebrew-punctuation-baseline-r1-spec.json'; SPEC_SHA='b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517'
+-CONTROLLER=BASE/'coordination/hebrew-punctuation-baseline-controller-r1.py'
+-CONTROLLER_SHA='ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da'
++WRAPPER=BASE/'coordination/run-document-filename-core12-r1.py'; WRAPPER_SHA='1d5ba008657ecd850a12b50c0753e75f67200eb278fca07f09cb601789c5cf19'
++SPEC=BASE/'document-filename-core12-r1-spec.json'; SPEC_SHA='eb0e70e7458d40a263582b25ca00c9ee90e0f6095f5d5b22a14ac7ca5e0c728f'
++CONTROLLER=BASE/'coordination/document-filename-core12-controller-r1.py'
++CONTROLLER_SHA='e412e3fb156246cb4ce6aa555476d7b8432fd5ce9003ee4298a766d3ba28b4fc'
+ STATE=P('/Users/m1/.local/state/mac-storage/leases')
+-LEASE=STATE/'pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json'
+-INNER=STATE/'pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1.json'
+-PREFIX=BASE/'coordination/hebrew-punctuation-baseline-r1-outer'
++LEASE=STATE/'pinkha-next-pdf-255b921a-document-filename-core12-r1-launch.json'
++INNER=STATE/'pinkha-next-pdf-255b921a-document-filename-core12-r1.json'
++PREFIX=BASE/'coordination/document-filename-core12-r1-outer'
+ RECEIPT=P(str(PREFIX)+'.json'); OUT=P(str(PREFIX)+'.stdout'); ERR=P(str(PREFIX)+'.stderr')
+ START=time.monotonic(); NORMAL=START+840; HARD=START+900
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None; ACTIVE={}; RETIRED={}; child=None; lease=None; code=125
+-r={'schema':'pinkha-hebrew-punctuation-native-supervisor/1','source':SOURCE,'phase':PHASE,'agent_id':AGENT,'conversation_id':CONV,
++r={'schema':'pinkha-document-filename-core12-native-supervisor/1','source':SOURCE,'phase':PHASE,'agent_id':AGENT,'conversation_id':CONV,
+  'wrapperSHA256':WRAPPER_SHA,'specSHA256':SPEC_SHA,'controllerSHA256':CONTROLLER_SHA,
+  'status':'PREFLIGHT','bounds':{'normalSeconds':840,'hardSeconds':900,'cooperativeCancellationGraceSeconds':40,'stdoutBytes':MIB,'stderrBytes':MIB,'ownMemoryBytes':64*MIB},
+  'wrapperAllocationWithinExistingSource':{'diskBytes':16*MIB,'memoryBytes':128*MIB,'sourceDiskBytes':160*MIB,'sourceMemoryBytes':256*MIB},
+@@ -103,7 +103,7 @@
+ def reconcile():
+  admission=BASE/(PHASE+'-admission.json');a=json.loads(regular(admission,16*MIB))
+  assert a['source']==SOURCE and a['phase']==PHASE and a['host']=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+- launch=BASE/'coordination/hebrew-punctuation-baseline-r1-launch-result.json';w=json.loads(regular(launch,MIB))
++ launch=BASE/'coordination/document-filename-core12-r1-launch-result.json';w=json.loads(regular(launch,MIB))
+  assert w['specSHA256']==SPEC_SHA and w['controllerSHA256']==CONTROLLER_SHA and w['returncode']==child.returncode
+  assert a['controllerExit']==w['controllerReturncode']
+  assert 0<=w['returncode']<=255 and 0<=a['controllerExit']<=255
+@@ -127,7 +127,7 @@
+   if 'ownedClosureVerified' in a:assert a['ownedClosureVerified'] is True
+  if INNER.exists():
+   value=json.loads(regular(INNER,8*MIB))
+-  assert value['agent_id']==AGENT and value['conversation_id']==CONV and value['workspace']==str(BASE/'hebrew-punctuation-baseline')
++  assert value['agent_id']==AGENT and value['conversation_id']==CONV and value['workspace']==str(BASE/'document-filename-core12')
+   assert value['state']=='finished' and value['closure_state']=='verified' and not value.get('closure_pending',False) and value['exit']==a['controllerExit']
+   r['nativeLease']={'path':str(INNER),'sha256':sha(INNER),'state':value['state'],'numericControllerPID':value['pid']}
+   controllerObservation=numeric(value['pid'],child.pid)
+@@ -141,9 +141,9 @@
+  assert sha(WRAPPER)==WRAPPER_SHA and sha(SPEC)==SPEC_SHA and sha(CONTROLLER)==CONTROLLER_SHA
+  assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<=64*MIB
+  return True
+-assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline supervisor; no launch lease or child'
++assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND filename Core12 supervisor; no launch lease or child'
+ assert sys.platform=='darwin' and socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+-for p in [BASE,BASE/'coordination',BASE/'hebrew-punctuation-baseline',STATE]:
++for p in [BASE,BASE/'coordination',BASE/'document-filename-core12',STATE]:
+  s=p.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and p.resolve()==p
+ for p in [LEASE,INNER,RECEIPT,OUT,ERR,BASE/PHASE,BASE/(PHASE+'-admission.json')]:assert not os.path.lexists(p),str(p)
+ assert sha(WRAPPER)==WRAPPER_SHA and sha(SPEC)==SPEC_SHA and sha(CONTROLLER)==CONTROLLER_SHA

@@ -1,0 +1,79 @@
+{
+  "schema": "pinkha-root-export-filename-complete-product-source-review/1",
+  "atUTC": "2026-12-07T15:57:59.092107+00:00",
+  "status": "SOURCE_CLEAR_NO_RUNTIME_ACCEPTANCE",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "task": "1221241530544072",
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "publicSource": "0852e47bc5894c28f8281c649c5c26557c207762",
+  "completePublicBodiesRead": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "bytes": 2109,
+      "sha256": "5e0f7e03945ebc268579e2276a71dd939cfe83ac3083220c59ede7051a050d5c",
+      "gitBlob": "8b8172afc9ca799d9b2c5ba97b7f573756478d57"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+      "bytes": 1841,
+      "sha256": "25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef",
+      "gitBlob": "ba0043fc7d1dec08c19f3a0f8d1288735ef4616e"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+      "bytes": 6855,
+      "sha256": "9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8",
+      "gitBlob": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+      "bytes": 13801,
+      "sha256": "13850baaa1d2770bef52177c9221914ca6e55a540ab26a1195013e508ae9a29f",
+      "gitBlob": "415d5fb819259e4279ecd944a21f85994c9deb1a"
+    }
+  ],
+  "originalAdapter": {
+    "bytes": 1997,
+    "sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "gitBlob": "15df34dcd8e7d5fd2a8a499502fd365a9e7bb525"
+  },
+  "wholeOriginalAdapterInverseExact": true,
+  "changes": "Exactly two output component expressions use snapshot.title and a format-controlled suffix. No other existing product byte changes. Three new files supply the helper and Core/App fixtures;17 own docs are evidence only.",
+  "sourceFindings": [
+    "Original immutable title passed directly; only output filename changes. Complete native UUID/Task cancellation/ZIP/atomic writes/own-directory catch cleanup and caller ownership stay byte-identical.",
+    "Helper preserves ordinary Hebrew niqqud, combining sequences, emoji joiners and variation selectors without normalization/percent decoding. Whitespace edge trim and path/control replacements are explicit filename policy only.",
+    "Maximum240 UTF8 bytes includes controlled actual-format extension; complete extended-grapheme prefix only, overflow first cluster and dot-only/empty fallback to original Pinkha. Existing title suffix retained as literal stem. Same/colliding names remain isolated by original UUID directories.",
+    "All12 Core methods read, including exact byte tests, safe parent URL, complete cluster boundary, oversized first grapheme, dot-only truncation and deterministic/collision policy. No runtime or performance claim.",
+    "Both genuine App fixture methods and all helpers read:8 real exports eachformat, original snapshot signatures and original exporter, new unique own-directory admission, complete actualartifact keepAlways attachments, exact ZIP CRC/allpartbytes, original PDF reference plus whole text/bounds/rotation/fullRGBA equality, metadata retained separately, prior-output rereads and owned cleanup.",
+    "The App fixture deliberately targets short real documents. It cannot close Hebrew long-PDF failures/copy804/color69, mounted capture/save/ACK, full App or device acceptance."
+  ],
+  "coreMethods": [
+    "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+    "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+    "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+    "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+    "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems",
+    "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+    "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+    "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+    "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+    "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+    "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+    "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle"
+  ],
+  "AppMethods": [
+    "testDOCXTitleNamesPreserveAllPartsAndSeparateExportOwnership",
+    "testPDFTitleNamesPreserveOriginalPagesAndSeparateExportOwnership"
+  ],
+  "peerReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-export-filename-whole-product-source-review-r1.json",
+    "bytes": 17410,
+    "sha256": "efaba02f8a634a37f5f8629347a69f3f99cab9c9fc8f83b770a6baff697bb293"
+  },
+  "sourceGrant": "53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8",
+  "NativeCore12": "NOT_RUN",
+  "NativeAppBaseline2AndCandidate2": "NOT_RUN_UNBOUND",
+  "SwiftGrammarOrTypecheck": "NOT_RUN",
+  "resourceAllocation": "Existing PDF source160MiB/256MiB only; no native or cache/stage allocation.",
+  "next": "Prepare original whole-module Core12 route; preserve genuine App2 for the existing original App/testhost owner. No copied writer/model or alternate target may substitute for App acceptance."
+}
