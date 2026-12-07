@@ -1,0 +1,82 @@
+--- actual-O5-629766
++++ O6-unbound-file-backed
+@@ -3,7 +3,7 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix"
++TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers"
+ SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r6-final-r3-bindings"
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-task-stream-controls-255b921a"
+ WORK="/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a"
+@@ -14,7 +14,7 @@
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+ CONTROLLER_SHA="17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40"
+-NATIVE_SPEC_SHA="8d82a2543ad3d69f1c878666c3975dcd52245fe7ff5f9b7dc10e841790e7f764"
++NATIVE_SPEC_SHA="b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867"
+ SUPERVISOR_SHA="e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+ BOOTSTRAP_SHA="e65657cda5d7d61dabad42940525d4ea526e8bfc4069b7f75620610a198f53c7"
+ CANCEL_SHA="5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c"
+@@ -93,11 +93,27 @@
+         if label=="one-native-launch" and cancelled is not None:
+             raise InterruptedError("Cancellation recorded before source launch registration")
+         if stdin_path is not None:
+-            assert Path(stdin_path)==payload_path
++            if label=="one-native-launch":
++                assert Path(stdin_path)==payload_path
++                expected_input_bytes=len(payload_raw)
++            else:
++                assert label in ("cooperative-cancel","actual-remote-closure")
++                item=r["fileBackedInputs"][label]
++                assert Path(stdin_path)==attempt_root/(label+"-input.py")==Path(item["path"])
++                expected_input_raw=plain(stdin_path,2*MIB)
++                assert len(expected_input_raw)==item["bytes"] and digest(expected_input_raw)==item["sha256"]
++                expected_input_bytes=len(expected_input_raw)
+             fd=os.open(stdin_path,os.O_RDONLY|os.O_NOFOLLOW)
+             input_stream=os.fdopen(fd,"rb")
+             st=os.fstat(fd)
+-            assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==len(payload_raw)
++            assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==expected_input_bytes
++            if label!="one-native-launch":
++                assert input_stream.read(2*MIB+1)==expected_input_raw
++                after=os.fstat(fd);path_after=Path(stdin_path).lstat()
++                fields=lambda value:(value.st_dev,value.st_ino,value.st_mode,value.st_uid,value.st_gid,
++                    value.st_nlink,value.st_size,value.st_mtime_ns,value.st_ctime_ns)
++                assert fields(st)==fields(after)==fields(path_after)
++                input_stream.seek(0)
+         inherited=sorted(int(x) for x in previous)
+         envelope=("import os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,"
+                   +repr(inherited)+");os.execvpe(sys.argv[1],sys.argv[1:],os.environ)")
+@@ -188,7 +204,19 @@
+     return row
+ 
+ def run_small(label,code_string,seconds=45):
+-    child=start(label,ssh_argv(code_string))
++    assert label in ("cooperative-cancel","actual-remote-closure")
++    raw=code_string.encode();assert len(raw)<=2*MIB
++    input_path=attempt_root/(label+"-input.py")
++    with input_path.open("xb") as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
++    assert plain(input_path,2*MIB)==raw
++    entry=("import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)=="
++           +str(len(raw))+" and hashlib.sha256(b).hexdigest()=="+repr(digest(raw))
++           +";exec(compile(b,"+repr("<task-stream-file-backed-"+label+">")+",'exec'))")
++    argv=ssh_argv(entry);assert len(argv[-1].encode())<4096
++    r.setdefault("fileBackedInputs",{})[label]={"path":str(input_path),"bytes":len(raw),
++        "sha256":digest(raw),"remoteArgumentBytes":len(argv[-1].encode()),"deadlineSeconds":20}
++    save()
++    child=start(label,argv,input_path)
+     try:
+         if not wait_until(child,time.monotonic()+seconds):
+             raise TimeoutError("Finite owned "+label)
+@@ -247,6 +275,10 @@
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+ expected_reviews={
++    'disk-refusal':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json', 'sha256': '7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153'},
++    'disk-refusal-observer':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json', 'sha256': '0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a'},
++    'disk-refusal-root-disposition':{'path': 'UNBOUND_ROOT_C4_DISPOSITION_PATH', 'sha256': 'UNBOUND_ROOT_C4_DISPOSITION_SHA256'},
++    'pdf-current-source-release':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json', 'sha256': '08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50'},
+     "bootstrap-refusal":{"path":str(BASE/"task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/complete-custody-proof.json"),
+                          "sha256":"0b519b392b44b1a784360d8f1b3f966f5632f3c1d0df77923177bb7cfc8f54c9"},
+     "bootstrap-refusal-root-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-bootstrap-refusal-custody-r1/root-bootstrap-refusal-disposition-r1.json",

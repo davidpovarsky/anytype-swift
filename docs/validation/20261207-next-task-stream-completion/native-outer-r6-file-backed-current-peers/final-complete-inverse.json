@@ -1,0 +1,73 @@
+{
+  "changedFunctions": [
+    "start",
+    "run_small"
+  ],
+  "nativeSpecInverse": {
+    "attempt": "baseline-r3-20261207-0655",
+    "pdfPeer": {
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 1778384896,
+      "label": "pdf",
+      "memoryBytes": 536870912,
+      "note": "Root explicit conservative next PDF custody1536MiB/256MiB plus source160MiB/256MiB. Actual PDF candidate10 native closed; this is a future custody forecast, not a native allocation."
+    }
+  },
+  "nativeSpecNewSHA256": "b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867",
+  "nativeSpecOldSHA256": "8d82a2543ad3d69f1c878666c3975dcd52245fe7ff5f9b7dc10e841790e7f764",
+  "nativeSpecWholeInverseExact": true,
+  "newLauncherSHA256": "14413c3d1a798140fdf68c3d0c72b92ccf15d6c8881e1888c1443b98afeb281e",
+  "oldLauncherSHA256": "629766ba653502b366a99c4ebd06d848323f7c0b9f79fc6f256616f35607935d",
+  "replacements": [
+    {
+      "new": "        if stdin_path is not None:\n            if label==\"one-native-launch\":\n                assert Path(stdin_path)==payload_path\n                expected_input_bytes=len(payload_raw)\n            else:\n                assert label in (\"cooperative-cancel\",\"actual-remote-closure\")\n                item=r[\"fileBackedInputs\"][label]\n                assert Path(stdin_path)==attempt_root/(label+\"-input.py\")==Path(item[\"path\"])\n                expected_input_raw=plain(stdin_path,2*MIB)\n                assert len(expected_input_raw)==item[\"bytes\"] and digest(expected_input_raw)==item[\"sha256\"]\n                expected_input_bytes=len(expected_input_raw)\n            fd=os.open(stdin_path,os.O_RDONLY|os.O_NOFOLLOW)\n            input_stream=os.fdopen(fd,\"rb\")\n            st=os.fstat(fd)\n            assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==expected_input_bytes\n            if label!=\"one-native-launch\":\n                assert input_stream.read(2*MIB+1)==expected_input_raw\n                after=os.fstat(fd);path_after=Path(stdin_path).lstat()\n                fields=lambda value:(value.st_dev,value.st_ino,value.st_mode,value.st_uid,value.st_gid,\n                    value.st_nlink,value.st_size,value.st_mtime_ns,value.st_ctime_ns)\n                assert fields(st)==fields(after)==fields(path_after)\n                input_stream.seek(0)\n",
+      "old": "        if stdin_path is not None:\n            assert Path(stdin_path)==payload_path\n            fd=os.open(stdin_path,os.O_RDONLY|os.O_NOFOLLOW)\n            input_stream=os.fdopen(fd,\"rb\")\n            st=os.fstat(fd)\n            assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_size==len(payload_raw)\n"
+    },
+    {
+      "new": "def run_small(label,code_string,seconds=45):\n    assert label in (\"cooperative-cancel\",\"actual-remote-closure\")\n    raw=code_string.encode();assert len(raw)<=2*MIB\n    input_path=attempt_root/(label+\"-input.py\")\n    with input_path.open(\"xb\") as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())\n    assert plain(input_path,2*MIB)==raw\n    entry=(\"import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==\"\n           +str(len(raw))+\" and hashlib.sha256(b).hexdigest()==\"+repr(digest(raw))\n           +\";exec(compile(b,\"+repr(\"<task-stream-file-backed-\"+label+\">\")+\",'exec'))\")\n    argv=ssh_argv(entry);assert len(argv[-1].encode())<4096\n    r.setdefault(\"fileBackedInputs\",{})[label]={\"path\":str(input_path),\"bytes\":len(raw),\n        \"sha256\":digest(raw),\"remoteArgumentBytes\":len(argv[-1].encode()),\"deadlineSeconds\":20}\n    save()\n    child=start(label,argv,input_path)\n",
+      "old": "def run_small(label,code_string,seconds=45):\n    child=start(label,ssh_argv(code_string))\n"
+    },
+    {
+      "new": "TRANSPORT_ROOT=BASE/\"task-stream-completion-preclaim/native-outer-r6-file-backed-current-peers\"",
+      "old": "TRANSPORT_ROOT=BASE/\"task-stream-completion-preclaim/native-outer-r5-bootstrap-prefix\""
+    },
+    {
+      "new": "NATIVE_SPEC_SHA=\"b212961e0c51de56623af7d18c08f875be971d332d3679aac8c1406fb9075867\"",
+      "old": "NATIVE_SPEC_SHA=\"8d82a2543ad3d69f1c878666c3975dcd52245fe7ff5f9b7dc10e841790e7f764\""
+    },
+    {
+      "new": "expected_reviews={\n    'disk-refusal':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json', 'sha256': '7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153'},\n    'disk-refusal-observer':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/stdout.json', 'sha256': '0f1320570ac5bb98340a9b3ba20c353182ffaae879a44ac3f5677a4e1dd1915a'},\n    'disk-refusal-root-disposition':{'path': 'UNBOUND_ROOT_C4_DISPOSITION_PATH', 'sha256': 'UNBOUND_ROOT_C4_DISPOSITION_SHA256'},\n    'pdf-current-source-release':{'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1/independent-closure-r1/root-actual-intake-disposition-r1.json', 'sha256': '08b474e7eca33ea0d8a93e7057c9cb21fcc4bc5d42aa06f73c95e0eacd5f8e50'},\n",
+      "old": "expected_reviews={\n"
+    },
+    {
+      "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+      "old": "UNBOUND_ROOT_C4_DISPOSITION_PATH"
+    },
+    {
+      "new": "d950143a702fb221b1c2e3b6fb7df33a975c5b7bc44853feed3f56b02b1937fc",
+      "old": "UNBOUND_ROOT_C4_DISPOSITION_SHA256"
+    }
+  ],
+  "schema": "pinkha.task-stream-file-backed-current-peer-source-inverse/1",
+  "templateLauncherSHA256": "433ecd0cd716bcc2be3751ecece13ac0a54b89433961103475fc23249b004401",
+  "unchangedFunctions": [
+    "now",
+    "plain",
+    "digest",
+    "put",
+    "save",
+    "absent",
+    "on_signal",
+    "ssh_argv",
+    "reap",
+    "observe",
+    "wait_until",
+    "stop_local",
+    "finish_local",
+    "remote",
+    "request_cancel",
+    "read_snapshot"
+  ],
+  "wholeForwardAndReverseExact": true
+}
