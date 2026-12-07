@@ -1,0 +1,44 @@
+--- accepted-ssh
++++ candidate-copy-ssh
+@@ -1,14 +1,14 @@
+ #!/usr/bin/env python3
+-"""One finite create-only copy of frozen original-reference launch files; no native, cache or Git mutation."""
++"""One finite create-only copy of frozen candidate10 launch files; no native, cache or Git mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-reference-launch-copy-r1'
+-REFERENCE=DIRECTORY/'original-reference-launch-copy-r1.py'
+-PAYLOAD=DIRECTORY/'original-reference-launch-copy-r1-payload.json'
+-STAGE_SHA='62dd2f6c14f2a3e65d17b71a1216dab0449c8ebb306ac92677dd43d1ce8177ec'
+-PAYLOAD_SHA='e96d36516a6a214004b60846a6a52b444452f666d24a23a538b7f84aac6587a5'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-reference-launch-copy-r1.py'
++DIRECTORY=BASE/'pdf-numbered-root-candidate-launch-copy-r2'
++REFERENCE=DIRECTORY/'candidate-launch-copy-r2.py'
++PAYLOAD=DIRECTORY/'candidate-launch-copy-r2-payload.json'
++STAGE_SHA='fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc'
++PAYLOAD_SHA='78e1887ddead2e8b5c5fdae00e726725919a5b2e9d4fa231f2ae188fd63d27d2'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-launch-copy-r2.py'
+ OUT=DIRECTORY/'launch-copy-r1-transport.stdout'
+ ERR=DIRECTORY/'launch-copy-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'launch-copy-r1-transport.json'
+@@ -17,7 +17,7 @@
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+ r={'schema':'pinkha-numbered-root-original-reference-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'referenceSource':'0434644ea14d526e5e4583237deaa2022a9332f9','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
++ 'referenceSource':'dd3724011258f5a8a748fee179ef511d71ecee02','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -77,8 +77,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==24778 and sha(REFERENCE)==STAGE_SHA
+-assert PAYLOAD.stat().st_size==75175 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==26443 and sha(REFERENCE)==STAGE_SHA
++assert PAYLOAD.stat().st_size==119592 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
