@@ -1,0 +1,124 @@
+{
+  "current_package_manifests": [
+    {
+      "bytes": 1126,
+      "exactF34": true,
+      "f34SHA256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021",
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "path": "Modules/Services/Package.swift",
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021"
+    },
+    {
+      "bytes": 4586,
+      "exactF34": false,
+      "f34SHA256": "7725d0d7a3a2d25dbf3fd1427c9d80972021a9a77749d2311530020b00ab9062",
+      "gitBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734"
+    }
+  ],
+  "fixture_inputs": {
+    "AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift": {
+      "bytes": 32042,
+      "cohorts": [
+        "baseline",
+        "candidate"
+      ],
+      "gitBlob": "1b456e44fc110d1d66edf99f8ed631c950c3998b",
+      "methods": 14,
+      "sha256": "a5564ff85cc5d79902644cac197e8c31fe4157643145b9e5a68e0ed46fc1d288"
+    }
+  },
+  "host_project_generation": "NOT_RUN",
+  "manifest_boundary": "The current ProtobufMessages manifest has original managed/T2 feature switches absent from f34. This consumer links the complete sealed f34 products; it does not rebuild or qualify the current T2/managed graph, change any original manifest, set those environment switches, or replace Lib. Its seven consumed protocol/model/provider source definitions are exact at both revisions.",
+  "metadata_inputs": {
+    "Anytype/Sources/ServiceLayer/ServicesDI.swift": {
+      "bytes": 19236,
+      "gitBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "sha256": "e71081867e4b8adc7756283f44547dba24cb99d38f68c6ab98afc8fa729fd423"
+    },
+    "Modules/ProtobufMessages/Package.swift": {
+      "bytes": 4586,
+      "gitBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734"
+    },
+    "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ObjectType.Layout.swift": {
+      "bytes": 5124,
+      "gitBlob": "a7e58a624262978db22d7e738559a0dbfc7df278",
+      "sha256": "a9e5a2438d1cdc86c64e7db481d9e21708be3aff78c0f99a3d60ffc77fa92d3b"
+    },
+    "Modules/Services/Package.swift": {
+      "bytes": 1126,
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021"
+    },
+    "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift": {
+      "bytes": 38265,
+      "gitBlob": "0f0ef610389ea633f3b892764b6cd24077c2b165",
+      "sha256": "04d2434697110393810793139d534e0c80ec44f538142780e9b2f1536d983bcb"
+    },
+    "Modules/Services/Sources/Generated/BundledPropertyKey.swift": {
+      "bytes": 17613,
+      "gitBlob": "582d3789fe7390a09791a2694f5b61b70db43c46",
+      "sha256": "bd2a7746a4feece5cfff856239d77390f37d8ae18b76bf336db13f40bde110a1"
+    },
+    "Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift": {
+      "bytes": 4336,
+      "gitBlob": "d1f7a6f1e6fc4447f6a49f34141b9235561f2612",
+      "sha256": "da7aab9c2c068d163b6b2483a2d4df5e5b30a1693b85d4b8efec89bbeb05f449"
+    },
+    "Modules/Services/Sources/Models/Details/Entities/DetailsLayout.swift": {
+      "bytes": 140,
+      "gitBlob": "369f86cf96f07b19cd32c237da62505c964b58dd",
+      "sha256": "70b08657f65cef657c0c55531e16b5cd6a8840b42876e390e3d7e3f5898ac725"
+    },
+    "Modules/Services/Sources/Models/Details/ObjectDetails.swift": {
+      "bytes": 1823,
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778"
+    },
+    "Modules/Services/Sources/Services/FileService/FileService.swift": {
+      "bytes": 5696,
+      "gitBlob": "ca980931818d16ceaa6adfd2b3f3bd55d71e1b87",
+      "sha256": "c1565716c43a37add2ccfeb1f235ef3a17c673a742af7c2fc28fd1d0576987d6"
+    }
+  },
+  "named_component": {
+    "fixture_bytes_changed": 0,
+    "fixture_import_compile_condition": "ORIGINAL_MEDIA_CACHE_HEATING_COMPONENT",
+    "product": "OriginalMediaCacheHeatingComponent",
+    "source_adaptations": [],
+    "surrogate_models": 0
+  },
+  "native_tests": "NOT_RUN",
+  "original_host_recipe_sha256": "cf21bbdd85e82a2a12744c688a5f7fd47e0a3aab7668a408f6df2cea519a4649",
+  "original_sdk": {
+    "distribution": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution",
+    "live_fresh_read_or_native_qualification": false,
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "same_toolchain_only": true,
+    "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "toolchain": "Xcode 27.2 / 27B52 / Swift 6.4.2.1.9"
+  },
+  "product_inputs": {
+    "baseline": {
+      "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift": {
+        "bytes": 1429,
+        "gitBlob": "6dc4618149173c2068979b3d4df074dfe52c69d6",
+        "sha256": "2d94bbeb685798966e08bfbc7ab655d7845efb5a456649dd2d4c7739cbd5b39b"
+      }
+    },
+    "candidate": {
+      "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift": {
+        "bytes": 2971,
+        "gitBlob": "5eb221c9cf0d44c39294e042bc791846e66454bf",
+        "sha256": "f5b7d9a21682abbbffdc128634150bc1f6227ad3ea2f496dc4a86838401d4d4d"
+      }
+    }
+  },
+  "schema": "pinkha.original-media-cache-heating-source-binding/1",
+  "source_cohorts": {
+    "baseline": "e4b4448086ca331d4dee3dfc6393cb068a64ca4d",
+    "candidate": "b09079e1893b13dedc2bf8f4dcea1b347dab2601"
+  }
+}
