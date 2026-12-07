@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha.research-pdf-punctuation-observer-count-correction-source-review/2",
+  "atUTC": "2026-12-07T12:58:08.270157+00:00",
+  "verdict": "SOURCE_CLEAR_NARROW_COUNT_AND_RETAINED_FAILURE_SLICE",
+  "sourceInverses": [
+    {
+      "role": "observer",
+      "child": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2.py",
+        "bytes": 54183,
+        "sha256": "d8f8cd170f1888646b9dc265d52bd9154dd9cbdcb6813bf61669e137689949a2"
+      },
+      "parent": {
+        "bytes": 52860,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-independent-r1.py",
+        "sha256": "889617c53888c54bba52ddc80a12e51852701958de61250dadc0ad39d5c41851"
+      },
+      "wholeForwardInverseExact": true,
+      "substitutions": 3,
+      "allActualFunctionDefinitionsByteExact": true,
+      "functionCount": 31
+    },
+    {
+      "role": "ssh",
+      "child": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/hebrew-punctuation-full-custody-independent-r2-ssh.py",
+        "bytes": 80048,
+        "sha256": "f9174ca1bada3bdba8e9131d41586d0118cf4fe02cc00ec5cb3ecec15cc58a5f"
+      },
+      "parent": {
+        "bytes": 78284,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-independent-r1-ssh.py",
+        "sha256": "a4f2d2bc074388ef708a4d14bf92370d235b7413f3097e175de2d02b9eaa31ff"
+      },
+      "wholeForwardInverseExact": true,
+      "substitutions": 5,
+      "allActualFunctionDefinitionsByteExact": true,
+      "functionCount": 9
+    }
+  ],
+  "actualRetainedLog": {
+    "bytes": 27763,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/diagnostic-readback-r1/native-test.log",
+    "sha256": "d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5"
+  },
+  "actualFailedProof": {
+    "bytes": 273366,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/diagnostic-readback-r1/independent-closure.json",
+    "sha256": "214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea"
+  },
+  "independentActualCountDerivation": {
+    "combinedDiagnostics": 40,
+    "XCTestAssertionLines": 20,
+    "longExportDiagnosticLines": 20,
+    "combinedSameFullOrderAndBytesAsActualFailedReceipt": true,
+    "disjointCompletePartition": true
+  },
+  "semantics": [
+    "The inherited observed_methods.failureLines intentionally includes both XCTest assertion and export diagnostic lines;40 corrects only that combined count.",
+    "The unchanged punctuation_case_records independently keeps exactly20 assertions,40 ordered cases and20 short fidelity rows; two failed methods and full original log hash remain required.",
+    "The R1 failed observer214bb is mandatory immutable history, not acceptance; its actual observer87675+seven children must receive fresh absence observations when R2 runs.",
+    "New output namespace preserves the actual first failure. All31 observer and9 SSH function definitions are unchanged; no archive or native predicate is removed."
+  ],
+  "priorReviewQualification": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-pdf-punctuation-full-custody-observer-source-review-r1.json",
+    "sha256": "cff9a8da7f2608643ccac38fa3dcc59118a580b83adf22cf4289b4cad0d4b8aa",
+    "missedConcreteComparison": "Prior source review did not identify that failureLines combines20 assertions and20 case errors; actual R1 refusal is retained and supersedes any execution implication."
+  },
+  "scopeLimits": [
+    "Read-only GCP source and retained metadata only",
+    "No Mac/archive verifier/native invocation or fresh foreign/process probe",
+    "No custody acceptance, release or additional execution grant",
+    "Root owns actual R2 grant, complete source/transport and runtime disposition"
+  ]
+}
