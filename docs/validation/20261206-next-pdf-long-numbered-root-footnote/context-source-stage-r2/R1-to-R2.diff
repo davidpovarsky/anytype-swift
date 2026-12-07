@@ -1,0 +1,109 @@
+--- Actual-R1-source
++++ Proposed-R2-source
+@@ -11,16 +11,16 @@
+ REPO=BASE/'original-context-reference'
+ BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206'
+ OLD='ac53601c045a6397fe72853d0942fa7a7c8c024d'
+-NEW='1e640c7058d04649cd826a05cefc3258be79baf7'
++NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'
+ BASELINE_HEAD='27759903b7abe28c75f732c30aea1fcfbc585099'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+ CONTEXT='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'
+-OUT=BASE/'coordination/original-context-reference-source-stage-r1.json'
+-STAGE=BASE/'coordination/original-context-reference-source-stage-r1.py'
+-SPEC_PATH=BASE/'coordination/original-context-reference-source-stage-r1-spec.json'
+-INPUT_PATH=BASE/'coordination/original-context-reference-source-stage-r1-inputs.json'
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r1.json')
++OUT=BASE/'coordination/original-context-reference-source-stage-r2.json'
++STAGE=BASE/'coordination/original-context-reference-source-stage-r2.py'
++SPEC_PATH=BASE/'coordination/original-context-reference-source-stage-r2-spec.json'
++INPUT_PATH=BASE/'coordination/original-context-reference-source-stage-r2-inputs.json'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-reference-source-r2.json')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ for path in (REPO,OUT,STAGE,SPEC_PATH,INPUT_PATH,LEASE):assert not os.path.lexists(path),str(path)
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=512*1024**2
+@@ -276,7 +276,7 @@
+  assert spec['referenceCommit']==OLD and spec['qualifiedRoot']==NEW and spec['testedBaselineCommit']==BASELINE_HEAD
+  assert spec['repository']==str(REPO) and spec['sourceBytes']==160*1024**2 and spec['sourceMemoryBytes']==LIMIT
+  assert spec['nativeInvocations']==0 and spec['totalSeconds']==300 and spec['perGitSeconds']==45
+- assert spec['branch']==BRANCH and spec['phase']=='original-context-reference-source-stage-r1'
++ assert spec['branch']==BRANCH and spec['phase']=='original-context-reference-source-stage-r2'
+  actualSource=globals().get('EXECUTED_STAGE_SOURCE')
+  assert isinstance(actualSource,bytes) and h(actualSource)==spec['controllerSHA256']
+  assert h(sys.argv[2].encode())==spec['inputsSHA256']
+--- Actual-R1-spec
++++ Proposed-R2-spec
+@@ -1,6 +1,6 @@
+ {
+   "branch": "codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206",
+-  "controllerSHA256": "959e3ced5f55d28356acccf7c4aaae406941263cba57c5009e2e6e19dfffc3b6",
++  "controllerSHA256": "63f924085caeb35919ff34e862e54f3900594c98541a760051dec453371e3339",
+   "inputsSHA256": "15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49",
+   "knownNativeCopy804AndColor69": "OPEN",
+   "nativeInvocations": 0,
+@@ -27,11 +27,13 @@
+     }
+   ],
+   "perGitSeconds": 45,
+-  "phase": "original-context-reference-source-stage-r1",
++  "phase": "original-context-reference-source-stage-r2",
+   "previousEvidence": {
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/binary-manifest.json": "fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/baseline-r1/result-controller.json": "a9cd9c3007e34956d897aa9a4be4a540ab4625ca8435975e193de07e8f41c042",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-independent-custody-closure.json": "c874a10e81d3c6ede2326f50c8af81d616bbf2536a5529b1bbaad6df6c8ef044",
++    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-r1-independent-closure.json": "ec01317816cd95005735707b29647cbc55361f94317bcee30f64dc5e190f2a63",
++    "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.json": "6543653c199e8bba6120bcac65b5085edc79509681cfb6baf6fbac10ceb1fb7c",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-20261206.tar.gz": "0a791d6d3cf0357ae7a30cbfd291a6682f2f43064c8989c83ac106870cee2120",
+     "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-manifest.json": "c7381255b64106e029926eafc493cbe35d9321849de03ebca403c0883aeccce6"
+   },
+@@ -45,7 +47,7 @@
+     "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift": "2932137b38bcc05829c924295a51fd5c441caf6ad1cffb23c02af55b8bcbeaee",
+     "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift": "3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab"
+   },
+-  "qualifiedRoot": "1e640c7058d04649cd826a05cefc3258be79baf7",
++  "qualifiedRoot": "065c3e893bdcf9765ab3890e5bb2236a33393aff",
+   "referenceCommit": "ac53601c045a6397fe72853d0942fa7a7c8c024d",
+   "referenceNativeAllocationGranted": false,
+   "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference",
+--- Actual-R1-SSH
++++ Proposed-R2-SSH
+@@ -3,18 +3,18 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r1'
+-REFERENCE=DIRECTORY/'original-context-reference-source-stage-r1.py'
+-SPEC=DIRECTORY/'original-context-reference-source-stage-r1-spec.json'
+-PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r1-inputs.json'
+-STAGE_SHA='959e3ced5f55d28356acccf7c4aaae406941263cba57c5009e2e6e19dfffc3b6'
+-SPEC_SHA='7230e43f9c3fd0c8c7378c2326637fe6bf1b54d3bac5cf528a849888f551f3a8'
++DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r2'
++REFERENCE=DIRECTORY/'original-context-reference-source-stage-r2.py'
++SPEC=DIRECTORY/'original-context-reference-source-stage-r2-spec.json'
++PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r2-inputs.json'
++STAGE_SHA='63f924085caeb35919ff34e862e54f3900594c98541a760051dec453371e3339'
++SPEC_SHA='13f6139d0b5bc39142c6a7658db2241687c29ec908e989f7cd162818fb0a4180'
+ PAYLOAD_SHA='15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r1.py'
+-OUT=DIRECTORY/'source-stage-r1-transport.stdout'
+-ERR=DIRECTORY/'source-stage-r1-transport.stderr'
+-RECEIPT=DIRECTORY/'source-stage-r1-transport.json'
+-STDIN=DIRECTORY/'source-stage-r1-transport.stdin'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r2.py'
++OUT=DIRECTORY/'source-stage-r2-transport.stdout'
++ERR=DIRECTORY/'source-stage-r2-transport.stderr'
++RECEIPT=DIRECTORY/'source-stage-r2-transport.json'
++STDIN=DIRECTORY/'source-stage-r2-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+@@ -80,7 +80,7 @@
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+ assert REFERENCE.stat().st_size==27964 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==3775 and sha(SPEC)==SPEC_SHA
++assert SPEC.stat().st_size==4173 and sha(SPEC)==SPEC_SHA
+ assert PAYLOAD.stat().st_size==148190 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
