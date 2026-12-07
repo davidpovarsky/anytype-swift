@@ -1,0 +1,93 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T20:24:25.983159+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2247413,
+  "pid": 2247413,
+  "priorReadFailure": {
+    "freshGCPNumericObservations": [
+      {
+        "groupState": "ESRCH",
+        "identity": 2236874,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2236875,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2236876,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      }
+    ],
+    "job": "job_b62240074f84",
+    "noPriorRemoteNumericClosureClaim": true,
+    "proofSHA256": "7edab6d3346d7a54b058e80715bb6771ec5e223ace2c003695b0bf47c53a632e",
+    "remoteReaderPID": "UNKNOWN_NOT_EMITTED"
+  },
+  "readScope": "Complete actual cold preflight refusal phase",
+  "registeredBeforeUnmask": true,
+  "remotePhaseClosure": "ACTUAL_PREFLIGHT_REFUSAL_CONTROLLER_GROUP_AND_THREE_LOCKS_OBSERVED",
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "5ee3fc720b00b933a1a3e76d90c7d81d482fe1a3610382a11c306775fd98753d",
+  "remoteSummary": {
+    "actualTestCounts": null,
+    "allCurrentControllerGroupAbsent": true,
+    "allThreeLocksFree": true,
+    "completePhaseGzipSHA256": "69fcdc4c831416170568806db151307976730000cdb377272a086b72e844f376",
+    "nativeDispatched": false,
+    "phaseFileCount": 78,
+    "phaseLogicalBytes": 24163031,
+    "phaseNodeCount": 79,
+    "proofBytes": 34231,
+    "proofPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/actual-preflight-refusal-independent-read-r2.json",
+    "proofSHA256": "16c9e15b5a4b49ed4ccff99f427ba98d5a8052ec72a0f6e77a1e5a7c2ab16d67",
+    "sourceInputsRehashed": 301
+  },
+  "schema": "pinkha-heading-cold-preflight-independent-read-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-07T20:24:21.393031+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/cold-preflight-refusal-read-r2-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 8020419,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/cold-preflight-refusal-read-r2-stdout.bin",
+    "sha256": "4b4604fa8327c7dfb8f49998dda7bb2311ef69e734ddef0d31eca4df22ad0683"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2247413,
+    "pid": 2247413,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

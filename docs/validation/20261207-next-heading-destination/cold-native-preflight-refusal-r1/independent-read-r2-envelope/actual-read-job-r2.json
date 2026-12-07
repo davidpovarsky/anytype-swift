@@ -1,0 +1,60 @@
+{
+  "atUTC": "2026-12-07T20:25:59.415000+00:00",
+  "nativeReplay": false,
+  "resourceRelease": false,
+  "schema": "pinkha-corrected-refusal-read-actual-job/1",
+  "submission": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"job_id\":\"job_f9cec8581882\",\"status\":\"running\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"message\":\"Task started in background as job_f9cec8581882. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\\\"job_f9cec8581882\\\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.\",\"poll_hint\":\"notifications_check\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "host": "host_d9371d7904a92eba",
+      "job_id": "job_f9cec8581882",
+      "message": "Task started in background as job_f9cec8581882. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_f9cec8581882\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+      "ok": true,
+      "poll_hint": "notifications_check",
+      "status": "running",
+      "tool": "script_run"
+    }
+  },
+  "terminal": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"job\":{\"id\":\"job_f9cec8581882\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796675061.1488917,\"started_at\":\"2026-12-07T20:24:21.181109+00:00\",\"finished_at\":\"2026-12-07T20:24:26.009572+00:00\",\"duration_s\":4.83,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"receiptPath\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/cold-preflight-refusal-read-r2-transport.json\\\", \\\"receiptSHA256\\\": \\\"eab20727bde1c71a5674cc10abcab14694617266fcf56467cde89858323be007\\\", \\\"receiptBytes\\\": 3178, \\\"state\\\": \\\"closed\\\", \\\"exitCode\\\": 0, \\\"remoteSummary\\\": {\\\"proofPath\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/actual-preflight-refusal-independent-read-r2.json\\\", \\\"proofBytes\\\": 34231, \\\"proofSHA256\\\": \\\"16c9e15b5a4b49ed4ccff99f427ba98d5a8052ec72a0f6e77a1e5a7c2ab16d67\\\", \\\"completePhaseGzipSHA256\\\": \\\"69fcdc4c831416170568806db151307976730000cdb377272a086b72e844f376\\\", \\\"phaseNodeCount\\\": 79, \\\"phaseFileCount\\\": 78, \\\"phaseLogicalBytes\\\": 24163031, \\\"allCurrentControllerGroupAbsent\\\": true, \\\"allThreeLocksFree\\\": true, \\\"nativeDispatched\\\": false, \\\"actualTestCounts\\\": null, \\\"sourceInputsRehashed\\\": 301}, \\\"frozenSource\\\": null, \\\"transportClosure\\\": {\\\"pid\\\": 2247413, \\\"pgid\\\": 2247413, \\\"reaped\\\": true, \\\"exitCode\\\": 0, \\\"pidState\\\": \\\"ESRCH\\\", \\\"groupState\\\": \\\"ESRCH\\\", \\\"verified\\\": true}, \\\"error\\\": null}\"}}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "job": {
+        "created_at": 1796675061.1488917,
+        "duration_s": 4.83,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-07T20:24:26.009572+00:00",
+        "host": "host_d9371d7904a92eba",
+        "id": "job_f9cec8581882",
+        "notified": {
+          "resend": null,
+          "telegram": null
+        },
+        "notify_spec": {},
+        "output": "{\"receiptPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/cold-preflight-refusal-read-r2-transport.json\", \"receiptSHA256\": \"eab20727bde1c71a5674cc10abcab14694617266fcf56467cde89858323be007\", \"receiptBytes\": 3178, \"state\": \"closed\", \"exitCode\": 0, \"remoteSummary\": {\"proofPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/actual-preflight-refusal-independent-read-r2.json\", \"proofBytes\": 34231, \"proofSHA256\": \"16c9e15b5a4b49ed4ccff99f427ba98d5a8052ec72a0f6e77a1e5a7c2ab16d67\", \"completePhaseGzipSHA256\": \"69fcdc4c831416170568806db151307976730000cdb377272a086b72e844f376\", \"phaseNodeCount\": 79, \"phaseFileCount\": 78, \"phaseLogicalBytes\": 24163031, \"allCurrentControllerGroupAbsent\": true, \"allThreeLocksFree\": true, \"nativeDispatched\": false, \"actualTestCounts\": null, \"sourceInputsRehashed\": 301}, \"frozenSource\": null, \"transportClosure\": {\"pid\": 2247413, \"pgid\": 2247413, \"reaped\": true, \"exitCode\": 0, \"pidState\": \"ESRCH\", \"groupState\": \"ESRCH\", \"verified\": true}, \"error\": null}",
+        "output_truncated": false,
+        "read": false,
+        "severity": "info",
+        "source": "script_run@host_d9371d7904a92eba",
+        "started_at": "2026-12-07T20:24:21.181109+00:00",
+        "status": "succeeded",
+        "timeout_s": 180,
+        "tool": "script_run",
+        "type": "job_result"
+      },
+      "ok": true
+    }
+  }
+}
