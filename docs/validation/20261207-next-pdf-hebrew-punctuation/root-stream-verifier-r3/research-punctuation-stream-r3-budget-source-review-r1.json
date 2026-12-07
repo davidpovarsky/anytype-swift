@@ -1,0 +1,55 @@
+{
+  "atUTC": "2026-12-07T14:33:43.515527+00:00",
+  "boundaries": {
+    "MacCalls": 0,
+    "archiveActuallyRead": false,
+    "mainProductAcceptance": false,
+    "nativeInvocations": 0,
+    "remoteClosureClaim": false,
+    "resourceRelease": false,
+    "streamInvocation": 0
+  },
+  "observations": [
+    "Every existing per-chunk/member checkpoint still checks cooperative cancellation, the original STOP deadline, self kernel peak, exact mutable output node type and size, and the same aggregate256MiB limit.",
+    "Expensive actual owned-group enumeration and immutable-directory metadata refresh occur when50ms have elapsed or force=True. The next full check rejects an observed start-to-start gap above100ms; this is a measured checkpoint condition, not a promise of a preemptive100ms sampler.",
+    "Immutable own metadata identity is first frozen and then exactly compared for dev/inode/mode/uid/gid/size/mtime. ERR,STDIN,RECEIPT remain mutable, each lstat-checked as regular non-symlink. Source bytes are not repeatedly hashed in every packet chunk.",
+    "Forced full samples occur before launch, after actual spawn registration, after compressed EOF and after permanent wait4 retirement. Per-chunk parser/hash/count/type checks are byte-identical to reviewed b630.",
+    "Memory enforcement includes current self peak plus max(current owned-group sample, retired actual kernel child peak). Live-group values between full checks are explicitly sampled cached values; no continuous memory observation is claimed.",
+    "Original full final receipt cap4MiB and total metadata cap8MiB remain. Whole manifest1179/1024/155 and308518670 logical bytes, compressed32969833/hash/EOF plus original remote zero exit/unchanged-file proof are still required.",
+    "Failed original stream raw records and current38831 closure are mandatory inputs; the new namespace preserves the original failed packet/reader bytes. No source-only review reclassifies that actual failure."
+  ],
+  "parent": {
+    "bytes": 49057,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py",
+    "sha256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8"
+  },
+  "priorParserPeer": {
+    "bytes": 4750,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-punctuation-root-stream-parser-source-review-r1.json",
+    "sha256": "f0ed46e746e54cae26e0d5084b4f7ded1ecaca2171aa1098212917745760c5a0"
+  },
+  "reviewer": "/root/research_workspace",
+  "schema": "pinkha-research-punctuation-stream-budget-peer-review/1",
+  "scope": "Full changed budget function and all call sites in source main/stream loops. Exact13 other definitions compared, including original four stream-parser definitions. No full remote or whole-source-inverse claim beyond this slice.",
+  "source": {
+    "bytes": 56439,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r3/verify-original-punctuation-packet-stream-r3.py",
+    "sha256": "83be7f384ebdfefacc8ea8449a1d5ad5334734f12af9e7039c0949ea754909ef"
+  },
+  "status": "SOURCE_CLEAR_SCOPED_ACCOUNTING_CADENCE_AND_CALL_SITES",
+  "unchangedDefinitions": [
+    "now",
+    "sha",
+    "cancel",
+    "group",
+    "observation",
+    "signal_owned",
+    "retire",
+    "wait_once",
+    "cleanup",
+    "CompressedPipe",
+    "GzipStream",
+    "manifest_checked",
+    "verify_stream"
+  ]
+}

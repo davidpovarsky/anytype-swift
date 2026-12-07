@@ -1,0 +1,83 @@
+{
+  "activePIDs": [],
+  "allOwnedTransportProcessesClosed": true,
+  "argv": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=6",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "scaleway-mac",
+    "/usr/bin/python3 -"
+  ],
+  "exitCode": 0,
+  "finished": "2026-12-07T14:16:56.970512+00:00",
+  "gcpFreeAfter": 2038177792,
+  "gcpFreeBefore": 2038194176,
+  "kernelSelfPeakBytes": 17846272,
+  "nativeInvocations": 0,
+  "noPacketTransfer": true,
+  "readOnlyRemote": true,
+  "remoteExit": 0,
+  "remoteSHA256": "86f1fd21bfa32cb6c927b3eb871be481f84787b15a8e9ae8b814c521b628667a",
+  "remoteSummary": {
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "kernelChildPeakBytes": 0,
+    "kernelSelfPeakBytes": 19841024,
+    "pgid": 42597,
+    "pid": 42597,
+    "retired": [],
+    "status": "READ_ONLY_CONTRACT_OBSERVED",
+    "uid": 501
+  },
+  "retired": [
+    {
+      "exit": 0,
+      "freshObservation": {
+        "groupMembers": [],
+        "groupProbe": "ESRCH",
+        "numericPGID": 2002877,
+        "numericPID": 2002877,
+        "pidProbe": "ESRCH"
+      },
+      "futureSignalAuthority": false,
+      "kernelMaximumRSSBytes": 17715200,
+      "pgid": 2002877,
+      "pid": 2002877,
+      "retired": true,
+      "retiredAt": "2026-12-07T14:16:56.957119+00:00",
+      "serial": 1,
+      "signals": [],
+      "started": "2026-12-07T14:16:54.995005+00:00",
+      "wait4ReapedExactOwnPID": true
+    }
+  ],
+  "schema": "pinkha-original-stream-failure-closure-transport/1",
+  "sshPGID": 2002877,
+  "sshPID": 2002877,
+  "started": "2026-12-07T14:16:54.993675+00:00",
+  "status": "READ_ONLY_OBSERVATION_CLOSED",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-failure-diagnosis-r1/closure-r1/failed-stream-readonly.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 10968,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-failure-diagnosis-r1/closure-r1/failed-stream-readonly.stdout",
+    "sha256": "3d869bb438233c86edf4cfc9bbc41af72a0cc61e92924c2ae01dee6b9e9d7ea2"
+  },
+  "targetCreated": false
+}

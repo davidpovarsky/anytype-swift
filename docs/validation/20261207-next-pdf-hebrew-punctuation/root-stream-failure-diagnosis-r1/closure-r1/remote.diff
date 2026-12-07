@@ -1,0 +1,63 @@
+--- accepted-mac1-read
++++ failure-closure-read
+@@ -176,33 +176,45 @@
+  s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=cap
+  b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode,s.st_uid)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_mode,t.st_uid)
+  return b,{'path':str(p),'bytes':len(b),'sha256':h(b),'uid':s.st_uid,'mode':stat.S_IMODE(s.st_mode),'mtimeNS':s.st_mtime_ns}
+-r={'schema':'pinkha-alternate-storage-contract-read/1','host':socket.gethostname(),'uid':os.getuid(),'pid':os.getpid(),'pgid':os.getpgrp(),'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'readOnly':True,'noTargetWrite':True,'noPacketTransfer':True,'nativeInvocations':0,'ownerRelease':False}
++def observe(pid,pgid):
++ assert type(pid) is int and type(pgid) is int and pid>1 and pgid>1
++ q={'numericPID':pid,'numericPGID':pgid}
++ for key,fn,value in [('pidProbe',os.kill,pid),('groupProbe',os.killpg,pgid)]:
++  try:fn(value,0);q[key]='PRESENT'
++  except ProcessLookupError:q[key]='ESRCH'
++  except PermissionError:q[key]='EPERM'
++ q['groupMembers']=group(pgid);return q
++
++def closed(q):return q['pidProbe']==q['groupProbe']=='ESRCH' and q['groupMembers']==[]
++
++r={'schema':'pinkha-original-stream-failure-closure/1','host':socket.gethostname(),'uid':os.getuid(),'pid':os.getpid(),'pgid':os.getpgrp(),'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'readOnly':True,'noTargetWrite':True,'noPacketTransfer':True,'nativeInvocations':0,'ownerRelease':False}
+ code=1
+ try:
+-
+  base=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+- source=base/'hebrew-punctuation-baseline'
+- r['ownSourceHEAD']=owned(['git','--no-optional-locks','-c','core.fsmonitor=false','-c','protocol.allow=never','-C',str(source),'rev-parse','HEAD']).decode().strip()
+- assert r['ownSourceHEAD']=='546644d4984b371a4fe528d1060e59468e67bf81'
+- fileSpecs=[
+- (source/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift',123386,'b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1'),
+- (source/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift',89361,'ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68'),
+- (source/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift',50196,'d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21'),
++ failedPath=base/'coordination/hebrew-punctuation-baseline-r1-packet-transfer-r1.json'
++ raw,meta=read_small(failedPath)
++ assert len(raw)==3372 and h(raw)=='32bbdce4cf3e6785482751d81c4e3a1932726b00ff1d98b14360714e56d79242'
++ failed=json.loads(raw)
++ assert failed['status']=='PACKET_TRANSFER_FAILED' and failed['pid']==failed['pgid']==38831 and failed['spawnedChildren']==0 and failed['nativeInvocations']==0
++ r['failedOriginalReaderProof']={**meta,'rawBase64':base64.b64encode(raw).decode(),'value':failed}
++ q=observe(38831,38831);r['failedReaderCurrentObservation']=q;assert closed(q),q
++ previous=failed['independentObserverCurrentClosure'];assert len(previous)==15
++ current=[observe(q['numericPID'],q['numericPGID']) for q in previous]
++ r['historicalCustody15CurrentObservations']=current;assert all(closed(q) for q in current)
++ protected=[
+  (base/'delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-manifest.json',338371,'6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947'),
+  (base/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure-r2.json',335548,'46c5bc8739ccf40b4d709e8c9a1327ad9839899222443d36a5e2a18fa84a7985')]
+  r['protectedInputs']=[]
+- for path,size,digest in fileSpecs:
+-  b,m=read_small(path);assert len(b)==size and h(b)==digest,(str(path),len(b),h(b))
+-  r['protectedInputs'].append(m)
++ for path,size,digest in protected:
++  raw,meta=read_small(path);assert len(raw)==size and h(raw)==digest
++  r['protectedInputs'].append(meta)
+  packet=base/'delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz'
+  a=packet.lstat();assert stat.S_ISREG(a.st_mode) and not packet.is_symlink() and a.st_uid==501 and a.st_size==32969833
+  digest=fs(packet);z=packet.lstat()
+  assert digest=='92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'
+  assert (a.st_dev,a.st_ino,a.st_size,a.st_mode,a.st_mtime_ns)==(z.st_dev,z.st_ino,z.st_size,z.st_mode,z.st_mtime_ns)
+  r['protectedPacket']={'path':str(packet),'bytes':a.st_size,'sha256':digest,'uid':a.st_uid,'mode':stat.S_IMODE(a.st_mode),'inode':a.st_ino,'device':a.st_dev,'mtimeNS':a.st_mtime_ns,'stableBeforeAfter':True}
+- r['currentCapacityDF']=owned(['/bin/df','-k','/System/Volumes/Data']).decode()
+- r['nativeInvocations']=0;r['cacheOpened']=False
+-
++ r['cacheOpened']=False;r['gitInvocations']=0;r['noReaderReplay']=True;r['physicalArchiveVerification']='NOT_ASSERTED_BY_FAILURE_CLOSURE'
+  r['status']='READ_ONLY_CONTRACT_OBSERVED';code=0
+ except BaseException as e:r.update(status='READ_ONLY_CONTRACT_FAILED',error=repr(e),traceback=traceback.format_exc())
+ finally:

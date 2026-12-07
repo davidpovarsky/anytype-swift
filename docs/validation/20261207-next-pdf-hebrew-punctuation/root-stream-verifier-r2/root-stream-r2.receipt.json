@@ -1,0 +1,92 @@
+{
+  "activePIDs": [],
+  "actualAdmission": {
+    "availableBytes": 2086617088,
+    "mode": "no packet staging; bounded metadata only",
+    "requiredBytes": 1619001344
+  },
+  "allOwnedTransportProcessesClosed": true,
+  "bounds": {
+    "gcpSeconds": 155,
+    "memoryBytes": 268435456,
+    "metadataBytes": 8388608,
+    "pipeChunkBytes": 65536,
+    "remoteSeconds": 120
+  },
+  "cacheMutation": false,
+  "clientSHA256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8",
+  "error": "AssertionError('truncated gzip before verified EOF')",
+  "exitCode": 125,
+  "finished": "2026-12-07T14:11:13.851568+00:00",
+  "grant": {
+    "bytes": 2276,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r1/root-one-read-only-stream-grant-r1.json",
+    "sha256": "56a14ad7932a00d207d79b219f610377b61e9f24846b89973660c05bc7a30e60"
+  },
+  "manifest": {
+    "bytes": 338371,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/readback/archive-manifest.json",
+    "sha256": "6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947"
+  },
+  "manualHoldReleased": false,
+  "metadataAndMemoryBefore": {
+    "liveOwnedGroupRSSBytes": 0,
+    "metadataBytes": 180351,
+    "retiredChildKernelPeakBytes": 0,
+    "selfKernelPeakBytes": 23240704
+  },
+  "nativeInvocations": 0,
+  "noExtraction": true,
+  "ownKernelMaximumRSSBytes": 23502848,
+  "packetPathsAbsent": {
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-final-r1": true,
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz": true
+  },
+  "packetStoredOnGCP": false,
+  "packetStoredOnMac2": false,
+  "remoteReaderClosure": "NOT_INFERRED_FROM_SSH_ERROR; any actual launched remote must be separately reconciled before disposition",
+  "remoteSourceSHA256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce",
+  "retired": [
+    {
+      "exit": 125,
+      "freshObservation": {
+        "groupMembers": [],
+        "groupProbe": "ESRCH",
+        "numericPGID": 1998774,
+        "numericPID": 1998774,
+        "pidProbe": "ESRCH"
+      },
+      "futureSignalAuthority": false,
+      "kernelMaximumRSSBytes": 23240704,
+      "pgid": 1998774,
+      "pid": 1998774,
+      "retired": true,
+      "retiredAt": "2026-12-07T14:11:13.839283+00:00",
+      "serial": 1,
+      "signals": [
+        15,
+        9
+      ],
+      "started": "2026-12-07T14:08:48.824538+00:00",
+      "wait4ReapedExactOwnPID": true
+    }
+  ],
+  "rootGitMutation": false,
+  "schema": "pinkha-root-complete-physical-packet-stream/1",
+  "sourceMutation": false,
+  "sshPGID": 1998774,
+  "sshPID": 1998774,
+  "started": "2026-12-07T14:08:48.821865+00:00",
+  "status": "ROOT_STREAM_VERIFICATION_FAILED",
+  "stderr": {
+    "bytes": 2988,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/root-stream-r2.stderr",
+    "sha256": "45ad7bb256ec0fe9fca94a66b904dc2d7a4fd62027fdcb0e29180f2987077a75"
+  },
+  "stdin": {
+    "bytes": 22859,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/root-stream-r2.stdin",
+    "sha256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce"
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py\", line 280, in <module>\n    r['fullPhysicalStream']=verify_stream(compressed,manifest)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py\", line 213, in verify_stream\n    for chunk in iter(lambda:stream.read(65536),b''):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py\", line 213, in <lambda>\n    for chunk in iter(lambda:stream.read(65536),b''):\n                             ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 704, in readinto\n    buf = self.read(len(b))\n          ^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 693, in read\n    b = self.fileobj.read(length)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 530, in read\n    buf = self._read(size)\n          ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 538, in _read\n    return self.__read(size)\n           ^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/tarfile.py\", line 568, in __read\n    buf = self.fileobj.read(self.bufsize)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py\", line 171, in read\n    self.buffer=self.piece()\n                ^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2/verify-original-punctuation-packet-stream-r2.py\", line 156, in piece\n    assert chunk, 'truncated gzip before verified EOF'\n           ^^^^^\nAssertionError: truncated gzip before verified EOF\n"
+}

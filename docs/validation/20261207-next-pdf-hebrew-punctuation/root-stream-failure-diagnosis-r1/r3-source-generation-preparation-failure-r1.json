@@ -1,0 +1,19 @@
+{
+  "scope": "Source generator exact indentation matching; failed before R3 source directory/create/SSH. No client or native invocation",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7bf5fa6ceed6449cb822a77ec05766ff/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7bf5fa6ceed6449cb822a77ec05766ff/script.py\", line 135, in <module>\n    replace_source(\"  'clientSHA256':sha(__file__),'remoteSourceSHA256':REMOTE_SHA,'manifest':\",\"  'priorFailedStreamInputs':PRIOR_FAILURE_BINDINGS,'clientSHA256':sha(__file__),'remoteSourceSHA256':REMOTE_SHA,'manifest':\")\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7bf5fa6ceed6449cb822a77ec05766ff/script.py\", line 50, in replace_source\n    assert source.count(a)==1,(a[:150],source.count(a))\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (\"  'clientSHA256':sha(__file__),'remoteSourceSHA256':REMOTE_SHA,'manifest':\", 0)",
+    "duration": 0.33,
+    "returncode": 1,
+    "hub_request_id": "hreq_7159ecc1f2314602"
+  }
+}

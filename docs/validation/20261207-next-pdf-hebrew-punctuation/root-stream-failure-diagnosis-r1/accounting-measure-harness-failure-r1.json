@@ -1,0 +1,19 @@
+{
+  "scope": "GCP-only accounting measurement harness, missing stat namespace. No stream, parser, native or Mac invocation",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_db02735550cf4b2dabe9c891c8ae8f4b/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_db02735550cf4b2dabe9c891c8ae8f4b/script.py\", line 16, in <module>\n    t=time.perf_counter();last=environment['budget']();times.append(time.perf_counter()-t)\n                               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<only-two-accounting-functions>\", line 101, in budget\nNameError: name 'stat' is not defined. Did you forget to import 'stat'?",
+    "duration": 0.37,
+    "returncode": 1,
+    "hub_request_id": "hreq_e39c936edec4448b"
+  }
+}

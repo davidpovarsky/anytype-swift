@@ -1,0 +1,29 @@
+--- accepted-gcp-read
++++ failure-closure-read
+@@ -1,10 +1,10 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,signal,subprocess,sys,time,traceback
+ P=pathlib.Path;MIB=1024**2
+-BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-punctuation-alternate-storage-contract-read-r1/mac1')
++BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-failure-diagnosis-r1/closure-r1')
+ START=time.monotonic();DEADLINE=START+65;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-OUT=BASE/'mac2-readonly.stdout';ERR=BASE/'mac2-readonly.stderr';STDIN=BASE/'mac2-readonly.py';RECEIPT=BASE/'mac2-readonly-transport.json'
++OUT=BASE/'failed-stream-readonly.stdout';ERR=BASE/'failed-stream-readonly.stderr';STDIN=BASE/'read-failed-stream-closure-r1.py';RECEIPT=BASE/'failed-stream-closure-r1.transport.json'
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ def sha(p):
+@@ -72,11 +72,11 @@
+ 
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+ for p in [OUT,ERR,RECEIPT]:assert not os.path.lexists(p)
+-remote=STDIN.read_bytes();assert hashlib.sha256(remote).hexdigest()=='0d4035c4ce94a6ed4854ce6fe6d33df2264d3b49905b5653c4f8dc63adc85b74'
++remote=STDIN.read_bytes();assert hashlib.sha256(remote).hexdigest()=='86f1fd21bfa32cb6c927b3eb871be481f84787b15a8e9ae8b814c521b628667a'
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,55)
+ argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=10','-o','ServerAliveCountMax=2','scaleway-mac','/usr/bin/python3 -']
+-r={'schema':'pinkha-mac2-alternate-storage-readonly-transport/1','started':now(),'readOnlyRemote':True,'noPacketTransfer':True,'targetCreated':False,'nativeInvocations':0,'argv':argv,'remoteSHA256':hashlib.sha256(remote).hexdigest(),'gcpFreeBefore':os.statvfs(BASE).f_bavail*os.statvfs(BASE).f_frsize}
++r={'schema':'pinkha-original-stream-failure-closure-transport/1','started':now(),'readOnlyRemote':True,'noPacketTransfer':True,'targetCreated':False,'nativeInvocations':0,'argv':argv,'remoteSHA256':hashlib.sha256(remote).hexdigest(),'gcpFreeBefore':os.statvfs(BASE).f_bavail*os.statvfs(BASE).f_frsize}
+ try:
+  with OUT.open('xb') as out,ERR.open('xb') as err,STDIN.open('rb') as inputFile:
+   old=signal.pthread_sigmask(signal.SIG_BLOCK,MASK)

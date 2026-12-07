@@ -1,0 +1,30 @@
+{
+  "allDefinitionsByteExact": true,
+  "newSHA256": "1faf15df1da7c76c51dba52f1d5b84b46efb73a09083c9c1bd333246d0e3d7ef",
+  "operations": [
+    {
+      "afterSHA256": "0e7f0c54b98a614a4fc96412eb63313f8b9fd154abab1f8a3e0f11dede17ceea",
+      "beforeSHA256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce",
+      "new": "OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-packet-transfer-r2.json'",
+      "old": "OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-packet-transfer-r1.json'"
+    },
+    {
+      "afterSHA256": "1e87e6060d474198d0741a78af9965909af298c0daa317cb1ea39fb7a97577f4",
+      "beforeSHA256": "0e7f0c54b98a614a4fc96412eb63313f8b9fd154abab1f8a3e0f11dede17ceea",
+      "new": "PRIOR_STREAM_FAILURE={'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-packet-transfer-r1.json', 'bytes': 3372, 'sha256': '32bbdce4cf3e6785482751d81c4e3a1932726b00ff1d98b14360714e56d79242', 'pid': 38831, 'pgid': 38831}\nassert isinstance(CUSTODY_EXPECTED,dict), 'UNBOUND actual successful independent custody observer; transfer forbidden'",
+      "old": "assert isinstance(CUSTODY_EXPECTED,dict), 'UNBOUND actual successful independent custody observer; transfer forbidden'"
+    },
+    {
+      "afterSHA256": "1faf15df1da7c76c51dba52f1d5b84b46efb73a09083c9c1bd333246d0e3d7ef",
+      "beforeSHA256": "1e87e6060d474198d0741a78af9965909af298c0daa317cb1ea39fb7a97577f4",
+      "new": "try:\n prior=j(PRIOR_STREAM_FAILURE['path'],PRIOR_STREAM_FAILURE['sha256'])\n assert record(PRIOR_STREAM_FAILURE['path'])=={key:PRIOR_STREAM_FAILURE[key] for key in ['path','bytes','sha256']}\n assert prior['status']=='PACKET_TRANSFER_FAILED' and prior['pid']==PRIOR_STREAM_FAILURE['pid'] and prior['pgid']==PRIOR_STREAM_FAILURE['pgid']\n assert prior['spawnedChildren']==0 and prior['nativeInvocations']==0\n priorObservation=observe(PRIOR_STREAM_FAILURE['pid'],PRIOR_STREAM_FAILURE['pgid']);assert closed(priorObservation)\n proof['priorFailedStreamProof']=record(PRIOR_STREAM_FAILURE['path']);proof['priorFailedStreamCurrentObservation']=priorObservation\n previous=P(CUSTODY_EXPECTED['path'])",
+      "old": "try:\n previous=P(CUSTODY_EXPECTED['path'])"
+    }
+  ],
+  "parent": {
+    "bytes": 22859,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/hebrew-punctuation-packet-transfer-r1.py",
+    "sha256": "ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce"
+  },
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}
