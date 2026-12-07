@@ -1,0 +1,66 @@
+{
+  "rawToolResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1d1c1ae98d9b4c8688301c01a24a1951/script.py\"],\"output\":\"{\\\"project\\\": \\\"Anytype / Pinkha\\\", \\\"project_id\\\": \\\"7853a1da0910baa288f733d9bac9188b\\\", \\\"run\\\": \\\"chat-b7578f4c020e43849da5337f9fd906ab\\\", \\\"state\\\": \\\"working\\\", \\\"stage\\\": \\\"Heading cold Native allocated; invocation pending\\\", \\\"evidence\\\": \\\"Root feeb7907 active. Research total2624MiB/2304MiB held; source64/256 included. Cold stage ba8a accepted; original Core10/App3 launch pending.\\\", \\\"at\\\": 1796672765, \\\"conversation_id\\\": \\\"conv-255b921ab603498188a57fe1ea49dfdb\\\", \\\"agent_id\\\": \\\"agent-30674a23edc04dc3b3771c6d255c64dd\\\", \\\"agent_kind\\\": \\\"chatgpt\\\", \\\"conversation_title\\\": \\\"Anytype Pinkha original research workspace\\\", \\\"first_at\\\": 1796504342}\",\"duration\":0.17,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": true,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1d1c1ae98d9b4c8688301c01a24a1951/script.py"
+      ],
+      "output": "{\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-b7578f4c020e43849da5337f9fd906ab\", \"state\": \"working\", \"stage\": \"Heading cold Native allocated; invocation pending\", \"evidence\": \"Root feeb7907 active. Research total2624MiB/2304MiB held; source64/256 included. Cold stage ba8a accepted; original Core10/App3 launch pending.\", \"at\": 1796672765, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"Anytype Pinkha original research workspace\", \"first_at\": 1796504342}",
+      "duration": 0.17,
+      "returncode": 0
+    },
+    "isError": false
+  },
+  "start": {
+    "at": "2026-12-07T19:46:05.301417+00:00",
+    "pid": 2224692,
+    "pgid": 2224692,
+    "argv": [
+      "/usr/bin/python3",
+      "/opt/project-heartbeat/heartbeat.py",
+      "--project",
+      "Anytype / Pinkha",
+      "--run",
+      "chat-b7578f4c020e43849da5337f9fd906ab",
+      "--state",
+      "working",
+      "--stage",
+      "Heading cold Native allocated; invocation pending",
+      "--evidence",
+      "Root feeb7907 active. Research total2624MiB/2304MiB held; source64/256 included. Cold stage ba8a accepted; original Core10/App3 launch pending.",
+      "--conversation-id",
+      "conv-255b921ab603498188a57fe1ea49dfdb",
+      "--agent-id",
+      "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "--agent-kind",
+      "chatgpt",
+      "--conversation-title",
+      "Anytype Pinkha original research workspace"
+    ],
+    "nativeInvoked": false,
+    "allocationActive": true,
+    "researchTotalMiB": [
+      2624,
+      2304
+    ]
+  },
+  "currentNumericObservations": {
+    "pidState": "ESRCH",
+    "groupState": "ESRCH"
+  },
+  "notSignalAuthority": true,
+  "allocationActive": true,
+  "invocationPending": true
+}
