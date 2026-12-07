@@ -1,0 +1,75 @@
+{
+  "asana": {
+    "assignee": null,
+    "completed": false,
+    "gid": "1221207814312314",
+    "modified_at": "2026-12-07T03:59:34.076Z",
+    "name": "TaskStream — finish original finite producer and preserve cancellation",
+    "notes": "SOURCE CLAIM — original TaskStream finite completion, 2026-12-07.\nOwner: agent-3f0aa566e5f5467cb3a39b8f30884658; conversation conv-255b921ab603498188a57fe1ea49dfdb; run chat-f5a7a372d31b4181a25a185af4a8ccc8.\nRoot explicitly allocated clean original-source implementation at qualified ea0e5a6933b84704b931cc100fdf966cc6fe8d07, source-only 64 MiB disk /256 MiB RAM. No native/compiler/device/cache allocation.\n\nExact scope:\n1. Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift\n2. NEW Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift\n3. docs/validation/20261207-next-task-stream-completion/\nIsolated branch: codex/chatgpt-wave15-next-task-stream-completion-20261207.\n\nOriginal provenance: TaskStream is unchanged from upstream anyproto/anytype-swift develop observed at 7f4faf14b1d14274564a182c223d408527ce028f; blob 7d1de13ee796ccb727e08e473df02223da3387a9, SHA256 33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41. Original producer awaits the supplied operation but never finishes the continuation after it returns. Exact ea0 caller read identifies unchanged ConvertDataStream.swift: finite source iteration returns from its operation and the outer TaskStream can remain open. The fix will finish the original continuation on actual operation return and preserve cancellation, actor isolation, API and buffering.\n\nFresh ownership evidence: full project169 task read; open PR1/PR2 changed-path reads; 1091 heartbeat records (only earlier TaskStream cancellation/drain owner explicitly done); three-host current exact-path Git audit transport1781b50d3c146855a7263c18de3d7398811cba79e336e29bd615b68f216fcd3e, all owned groups closed. Mac1 337 registrations/328 rows, Mac2 342/342, GCP913/523; no observed dirty scoped files. Missing/bare/revision/tree errors remain UNKNOWN and are not owner releases or global absence proof. Both peer lanes confirmed no overlap. Actual ea0 source/caller search succeeded without lazy hydration.\n\nQL05's accepted 25,000 explicit cancellation/drain lifetimes and 75,000 values remain accepted in their original scope; they do not establish natural finite producer completion. Existing AsyncToManyStream/getter/AsyncSequencePublisher fixes remain untouched. Original Heart, SDK and all other author claims stay held.\n\nAcceptance proposal: same meaningful new fixtures against original baseline and candidate using the whole original AsyncTools package and its original manifest/dependencies on an independently admitted Mac route. Cases cover empty/ordered/buffered finite completion, real ConvertData finite completion, held producer and early consumer cancellation, independent stream isolation, inherited actor context and original captured-value release. All test-created tasks joined; controlled producer gates opened during cleanup; timeout is failure. Runtime NOT_RUN. No full App, native SDK, RPC or performance-soak claim. Keep child and QL05 OPEN until actual acceptance and root intake.\n\n2026-12-07 — actual source publication, native NOT_RUN.\nBaseline 808c5075ab260a57844ba2c5127c7e1299ec9ffe, candidate 9814137d01da38b46b20e7fe2f5425186a6a3105 (normal child). Whole four product/fixture readbacks and all six docs readbacks equal. Candidate adds only defer { continuation.finish() } to original TaskStream; production SHA4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b. Both share exact13 fixture60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb/19642 UTF-8 bytes, including original throwing-input erasure and32 rapid finite streams.\nSource: https://github.com/davidpovarsky/anytype-swift/commit/9814137d01da38b46b20e7fe2f5425186a6a3105\nDocs: docs/validation/20261207-next-task-stream-completion/.\nReadback receipt task-stream-completion-preclaim/public-source-readback-r1.json SHA f398e7fe3060d3bf54a593c7004d446d337eb86539616bc81d4266112e417a4c.\nRoot and peer source reviews requested. No native/compiler/generator/device run or resource grant. Preparing whole original AsyncTools Apple package route, reusing the actual original full-package command evidence from accepted75576 instead of a copied Foundation-only component. This is route preparation only, not prior-result reuse for the new cohort. Current source64MiB/256MiB.\n\n2026-12-07 native source preparation (no native allocation): Root's full controller source review d4805687 and Research's package/dependency review bc637ed2 are CLEAR. Baseline808c5075 / candidate9814137d and identical13 fixtures remain unchanged. Public controller62fd0db9, exact785cb6a5, and complete bounded outer2ed371b76862dce5d9eb723eae65e9d82a91f480 are frozen with all29 files independently read back (fff8ccf6). Final native spec f0911ed7 binds one proposed original baseline13 only, own cold2GiB disk/1.5GiB RAM plus source64MiB/256MiB. Root must separately review/grant the exact outer e562db60/903fecb0/a473ac64 before any Mac stage/native; candidate remains separately unallocated. All old tests compile within the whole original package and are not replayed. Native/runtime13 NOT_RUN, Mac dispatch0. Current actual allocation remains source64MiB/256MiB. Media earlier source refusal remains closed/retained; original owners are held."
+  },
+  "atUTC": "2026-12-07T04:07:04.828676+00:00",
+  "heartbeat": [
+    {
+      "agent_id": "agent-acd2f6bf78044cba94c3369d0c85b7a1",
+      "at": 1796603338,
+      "conversation_id": "conv-e4c21e0a8b8f441a9f5fa58bd29d4ce3",
+      "evidence": "2bf/7e9 unchanged; CAPACITY_PASS00:25:26,10Gi+4Gi unchanged; Pods/SPM/47SDK prepPASS; newStudy/G4 proofs62e/c5d/70ddd pendingintegration; no nativePASS/upload;11301 only",
+      "project": "Maktabah / Otzaria",
+      "run": "chat-b6d4002e71ab4ce7bd63b1ba9482a7db",
+      "stage": "HQ11 original capacity PASS; actual app xcodebuild59769/swift60811 running; Mac1 restored32.2GB, new source work resumes",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "at": 1796616362,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "evidence": "Root ea0; Study223 10PASS/0f9/de053; PDFdd372 source294/71refs closed452; TaskStream785c+d480 outer2ed/fff8 pending native; HQ11 actualFAILED missing ReaderTOCStructureSelection, owner msg-b4f7 held. Graph170/108,227/165; NEXT62 sent.",
+      "project": "Anytype / Pinkha",
+      "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+      "stage": "Study10 actual PASS/native released; TaskStream original13 outer reviewed; PDF candidate source closed; original HQ11 failure handed off",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+      "at": 1796615962,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "evidence": "TaskStream1221207814312314: baseline808c/candidate9814; controller785c Rootd480 CLEAR; outer2ed371/e562 awaiting review;13 runtime NOT_RUN. MediaNO_DISPATCH closed. Mac source64MiB/256MiB,native0.",
+      "project": "Anytype / Pinkha",
+      "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+      "stage": "TaskStream baseline native source frozen; outer review pending; native0",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "at": 1796615334,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "evidence": "Study223/295+417+6; actual10PASS0fail0.704s raw a832/log d4a0/manifest fe26; closure0f9d and transport1d27:5IDs absent/3locksfree/38 exact/8pointers. Native RELEASED; source64MiB/256MiB; success-sealer proposal200MiB/256MiB pending grant. App runtime NOT_RUN.",
+      "project": "Anytype / Pinkha",
+      "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+      "stage": "SourceStudy actual Core10 PASS and App3 grammar PASS; independent native closure complete; success custody preparing",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "at": 1796583185,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "evidence": "Metadata argument error only; canonical project7853a1da0910baa288f733d9bac9188b updated correctly; no native or resource allocation in this erroneous record",
+      "project": "7853a1da0910baa288f733d9bac9188b",
+      "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+      "stage": "Erroneous project-id-as-name heartbeat closed; actual work continues in Anytype / Pinkha",
+      "state": "stopped"
+    },
+    {
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "at": 1796615188,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "evidence": "Root452ba5 accepted dd372/294 and71refs239563156B. Actual source2057 +closuref304/freez eee78, 413+10 identities absent. Source160MiB/256MiB,native0/custody0. Candidate10 NOT_RUN; baseline2FAIL8 and original1PASS retained; copy804/color69 open.",
+      "project": "Anytype / Pinkha",
+      "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+      "stage": "Candidate10 native controls preparation; source phase closed",
+      "state": "working"
+    }
+  ],
+  "nextNativeOnly": "TaskStream original baseline13; PDF candidate remains blocked until actual closure; Study custody200MiB/256MiB included in peer forecast",
+  "originalOwnershipReleased": false
+}
