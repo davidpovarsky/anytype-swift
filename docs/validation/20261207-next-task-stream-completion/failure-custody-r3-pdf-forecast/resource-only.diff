@@ -1,0 +1,13 @@
+--- unexecuted31c90
++++ conservative-pdf-floor
+@@ -369,6 +369,10 @@
+                      "deviceOnly":device,"unknownMemory":m is None,"ownerReleased":False})
+     d=sum(x["disk"] or 0 for x in live);m=sum(x["memory"] or 0 for x in live);peers=[]
+     for peer in spec["peers"]:
++        peer=dict(peer)
++        if peer.get("agent_id")=="agent-ebb7b5e133444fe2b05edab1e3730b6d" and peer.get("conversation_id")==CONVERSATION:
++            peer["diskBytes"]=max(peer["diskBytes"],1184*MIB)
++            peer["memoryBytes"]=max(peer["memoryBytes"],1792*MIB)
+         matches=[x for x in live if x["record"].get("agent_id")==peer["agent_id"] and x["record"].get("conversation_id")==CONVERSATION]
+         pd=max(0,peer["diskBytes"]-sum(x["disk"] or 0 for x in matches));pm=max(0,peer["memoryBytes"]-sum(x["memory"] or 0 for x in matches))
+         d+=pd;m+=pm;peers.append({**peer,"additionalDisk":pd,"additionalMemory":pm})

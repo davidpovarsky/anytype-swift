@@ -1,0 +1,54 @@
+{
+  "allOtherPeersAndUnknownHoldsUnchanged": true,
+  "changedFunctions": [
+    "admission"
+  ],
+  "exactPDFIdentity": {
+    "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "floor": {
+    "diskBytes": 1241513984,
+    "memoryBytes": 1879048192
+  },
+  "maximumOfExistingAndFloor": true,
+  "newSHA256": "7bc70d1a80e5b378e8b8f58ad7b7d90c4706a09697c7b3dd235ef13b2e7e5d95",
+  "noExecution": true,
+  "oldSHA256": "31c90bd35f1cd193b8139cb141af5e9db6f850ccb1f4b2fd925ee3c74bb3313e",
+  "originalF091SpecBytesUnchanged": true,
+  "replacement": {
+    "after": "    for peer in spec[\"peers\"]:\n        peer=dict(peer)\n        if peer.get(\"agent_id\")==\"agent-ebb7b5e133444fe2b05edab1e3730b6d\" and peer.get(\"conversation_id\")==CONVERSATION:\n            peer[\"diskBytes\"]=max(peer[\"diskBytes\"],1184*MIB)\n            peer[\"memoryBytes\"]=max(peer[\"memoryBytes\"],1792*MIB)\n        matches=",
+    "before": "    for peer in spec[\"peers\"]:\n        matches="
+  },
+  "schema": "pinkha.task-stream-custody-pdf-floor-inverse/1",
+  "unchangedFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure",
+    "stable",
+    "read_exact",
+    "observe_budget",
+    "original_bindings",
+    "amount",
+    "hold_original_lock",
+    "original_package",
+    "native_xattrs",
+    "inventory",
+    "snapshot",
+    "native_path",
+    "seal",
+    "main"
+  ],
+  "wholeForwardAndInverseExact": true
+}
