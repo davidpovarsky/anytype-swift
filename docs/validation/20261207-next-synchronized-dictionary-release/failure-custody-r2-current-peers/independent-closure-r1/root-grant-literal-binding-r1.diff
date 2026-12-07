@@ -1,0 +1,11 @@
+--- launch-current-originals-r1.template.py
++++ launch-current-originals-r1.py
+@@ -5,7 +5,7 @@
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1")
+ SOURCE=BASE/"read-current-originals-r1.py"
+ EXPECTED="36cb0ae26834f9cfb5f4b7a4f0bdccbc6874db7d80d8a0ffc25c993e28a02306"
+-ROOT_GRANT_SHA256="UNBOUND_ROOT_INDEPENDENT_CUSTODY_READ_GRANT"
++ROOT_GRANT_SHA256="de70ffd6c340afb92916e07ad1e51f3aad85236423780576034c238d3c5536ec"
+ ROOT_GRANT_PATH=BASE/"root-one-independent-custody-read-grant-r1.json"
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
