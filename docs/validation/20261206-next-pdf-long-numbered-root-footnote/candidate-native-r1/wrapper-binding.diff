@@ -1,0 +1,63 @@
+--- accepted/run-original-context-reference-r1.py
++++ candidate/run-candidate-numbered-root-r1.py
+@@ -69,20 +69,26 @@
+                     break
+             assert captured, 'Controller communication/closure pending after cooperative cleanup; remote reservation remains held'
+ base=pathlib.Path('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+-specPath=base/'original-context-reference-r1-spec.json'
+-assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844'
++specPath=base/'candidate-numbered-root-r1-spec.json'
++assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282'
+ spec=json.loads(specPath.read_text())
++freezeFile=spec['sourceFreezeFile']
++freezePath=pathlib.Path(freezeFile['path'])
++assert freezePath.stat().st_size==freezeFile['bytes'] and hashlib.sha256(freezePath.read_bytes()).hexdigest()==freezeFile['sha256']
+ freeze=spec['sourceFreeze']
+-assert freeze['source']==spec['source']=='0434644ea14d526e5e4583237deaa2022a9332f9'
+-assert freeze['packageTrackedInputCount']==292
++assert json.loads(freezePath.read_text())==freeze
++assert freeze['source']==spec['source']=='dd3724011258f5a8a748fee179ef511d71ecee02'
++assert freeze['packageTrackedInputCount']==294
+ for item in freeze['files']:
+     p=pathlib.Path(item['path'])
+     assert p.stat().st_size==item['bytes']
+     assert hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256']
+ sourceStage=json.loads(pathlib.Path(freeze['receipt']).read_text())
+ assert sourceStage['status']=='SOURCE_NORMAL_MERGE_PUBLISHED'
+-assert sourceStage['newSource']==spec['source'] and sourceStage['sourceCount']==292
++assert sourceStage['newSource']==spec['source'] and sourceStage['sourceCount']==294
+ assert sourceStage['parents']==freeze['parents']
++assert sourceStage['mergeHead']==freeze['mergeHead'] and sourceStage['mergeParents']==freeze['mergeParents']
++assert sourceStage['referenceCount']==freeze['referenceCount']==71 and sourceStage['referenceBytes']==freeze['referenceBytes']==239563156
+ assert sourceStage['nativeExecuted'] is False and sourceStage['cacheMutation'] is False
+ assert sourceStage['ownActiveCount']==0
+ priorCompile=spec['previousCompileOnly']
+@@ -96,19 +102,21 @@
+ for item in priorNoDispatch['files']:
+     assert pathlib.Path(item['path']).stat().st_size==item['bytes']
+     assert hashlib.sha256(pathlib.Path(item['path']).read_bytes()).hexdigest()==item['sha256']
+-controller=base/'coordination/original-numbered-root-reference-controller-r1.py'
+-assert hashlib.sha256(controller.read_bytes()).hexdigest()=='a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc'
++controller=base/'coordination/numbered-root-candidate-controller-r1.py'
++assert hashlib.sha256(controller.read_bytes()).hexdigest()=='ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4'
+ for key,hashKey in [('closedPacket','closedPacketSHA256'),('reconciliation','reconciliationSHA256')]:
+     assert hashlib.sha256(pathlib.Path(spec['previous'][key]).read_bytes()).hexdigest()==spec['previous'][hashKey]
+ out=base/'coordination'
+-assert all(not (out/name).exists() for name in ['original-context-reference-r1-controller.stdout','original-context-reference-r1-controller.stderr','original-context-reference-r1-launch-result.json'])
++assert all(not (out/name).exists() for name in ['candidate-numbered-root-r1-controller.stdout','candidate-numbered-root-r1-controller.stderr','candidate-numbered-root-r1-launch-result.json'])
+ started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert CANCEL is None, 'Cancellation arrived before the original controller was spawned'
+-r,controllerOwnership=ownedController(['/usr/bin/python3',str(controller),json.dumps(spec)])
++specArgument=json.dumps(spec)
++assert len(specArgument.encode())<112*1024, 'Bounded original controller argv contract exceeded'
++r,controllerOwnership=ownedController(['/usr/bin/python3',str(controller),specArgument])
+ wrapperOutcomeExit=125 if CANCEL is not None or r.returncode<0 else r.returncode
+-(out/'original-context-reference-r1-controller.stdout').write_text(r.stdout)
+-(out/'original-context-reference-r1-controller.stderr').write_text(r.stderr)
++(out/'candidate-numbered-root-r1-controller.stdout').write_text(r.stdout)
++(out/'candidate-numbered-root-r1-controller.stderr').write_text(r.stderr)
+ receipt={'controllerOwnership':controllerOwnership,'started':started,'finished':datetime.datetime.now(datetime.timezone.utc).isoformat(),'returncode':wrapperOutcomeExit,'controllerReturncode':r.returncode,'cancellationSignal':CANCEL,'specSHA256':hashlib.sha256(specPath.read_bytes()).hexdigest(),'controllerSHA256':hashlib.sha256(controller.read_bytes()).hexdigest(),'stdoutSHA256':hashlib.sha256(r.stdout.encode()).hexdigest(),'stderrSHA256':hashlib.sha256(r.stderr.encode()).hexdigest()}
+-(out/'original-context-reference-r1-launch-result.json').write_text(json.dumps(receipt,indent=2)+'\n')
++(out/'candidate-numbered-root-r1-launch-result.json').write_text(json.dumps(receipt,indent=2)+'\n')
+ print(json.dumps(receipt),flush=True)
+ sys.exit(wrapperOutcomeExit)
