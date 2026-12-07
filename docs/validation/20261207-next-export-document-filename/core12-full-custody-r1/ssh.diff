@@ -1,0 +1,57 @@
+--- actual-5abe.py
++++ proposed-core12-full-seal-r1-ssh.py
+@@ -1,14 +1,14 @@
+ #!/usr/bin/env python3
+-"""One finite immutable original punctuation baseline failure custody seal; no native, cache or Git mutation."""
++"""One finite immutable original filename Core12 custody seal; no native, cache or Git mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r2'
+-REFERENCE=DIRECTORY/'hebrew-punctuation-baseline-full-seal-r2.py'
+-PAYLOAD=BASE/'pdf-hebrew-punctuation-baseline-full-seal-r1/hebrew-punctuation-baseline-full-seal-r1-payload.json'
+-STAGE_SHA='69783d4f4838344a11a108cf819b3b44ebb168a120c5bee1794adb217d1efe06'
+-PAYLOAD_SHA='0f32e906779a585dfe1a961cd3fe60eecdb360c18bed5835564fc9a25d8f73aa'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-full-seal-r2.py'
++DIRECTORY=BASE/'export-document-filename-core12-full-custody-r1'
++REFERENCE=DIRECTORY/'document-filename-core12-full-seal-r1.py'
++PAYLOAD=DIRECTORY/'document-filename-core12-full-seal-r1-payload.json'
++STAGE_SHA='a407374fa89f26e492f17a6b49122cab9fd7fa79189aaf03bc3d1cb8357cbe3c'
++PAYLOAD_SHA='c969a3c026e94ce6d17ec739df32ad95f585e586f68eaf167d2a1bffee766c70'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-full-seal-r1.py'
+ OUT=DIRECTORY/'full-seal-r1-transport.stdout'
+ ERR=DIRECTORY/'full-seal-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'full-seal-r1-transport.json'
+@@ -16,8 +16,8 @@
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-hebrew-punctuation-baseline-full-seal-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'baselineSource':'546644d4984b371a4fe528d1060e59468e67bf81','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
++r={'schema':'pinkha-document-filename-core12-full-seal-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'core12Source':'0852e47bc5894c28f8281c649c5c26557c207762','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -77,8 +77,8 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==50593 and sha(REFERENCE)==STAGE_SHA
+-assert PAYLOAD.stat().st_size==4863232 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==58660 and sha(REFERENCE)==STAGE_SHA
++assert PAYLOAD.stat().st_size==12707029 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
+@@ -106,8 +106,8 @@
+    if child.pid in ACTIVE:time.sleep(.05)
+   result=json.loads(OUT.read_bytes());r['remoteSourceResult']=result
+   assert result['nativeExecuted'] is False and result['allOwnChildGroupsClosed'] is True and result['active']==0
+-  assert result['status'] in ['BASELINE_FULL_PACKET_SEALED','CUSTODY_FAILED_RETAINED']
+-  assert (child.returncode==0)==(result['status']=='BASELINE_FULL_PACKET_SEALED')
++  assert result['status'] in ['CORE12_FULL_PACKET_SEALED','CUSTODY_FAILED_RETAINED']
++  assert (child.returncode==0)==(result['status']=='CORE12_FULL_PACKET_SEALED')
+   code=child.returncode;r['status']='SOURCE_RESULT_RETAINED'
+ except BaseException as error:r.update(status='SOURCE_TRANSPORT_UNRESOLVED',error=repr(error),traceback=traceback.format_exc())
+ finally:
