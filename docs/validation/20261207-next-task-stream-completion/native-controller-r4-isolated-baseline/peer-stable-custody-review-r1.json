@@ -1,0 +1,54 @@
+{
+  "schema": "pinkha.research-task-stream-stable-custody-source-review/1",
+  "reviewer": "/root/research_workspace",
+  "sourceOnly": true,
+  "nativeExecuted": false,
+  "macOrCacheAccess": false,
+  "source": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "cb4fa980e8a387df9afe18bf24e005a70f339384",
+    "path": "docs/validation/20261207-next-task-stream-completion/native-control-fixes-source-only/run_original_task_stream_control_fixes_r2.py",
+    "bytes": 57623,
+    "sha256": "72580d893c12e19689f246a9806eaca906925ce61699de4386de97b093f661f8",
+    "gitBlob": "b85a5089f7d8a634691e8c1c340d021064c51671"
+  },
+  "predecessor": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r2/run_original_task_stream_baseline.py",
+    "bytes": 54768,
+    "sha256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
+  },
+  "requestedScope": [
+    "stable_identity",
+    "regular",
+    "tree",
+    "seal_complete_phase recursive raw-evidence portion"
+  ],
+  "adjacentRead": [
+    "sha",
+    "put",
+    "save",
+    "observe_budget",
+    "close_phase"
+  ],
+  "disposition": "SOURCE_CLEAR_REQUESTED_SLICE",
+  "findings": [
+    "The bounded regular and per-node reads preserve type, device/inode, mode, link count, ownership, size, mtime, ctime, birthtime and flags; only access-time variation is permitted. This is a read-stability guard, not restoration of metadata.",
+    "Raw evidence now uses the recursive original tree inventory. It retains .build, unfinished .next files, directories and literal symlinks. Only the four exact top-level sealer output names are excluded; equally named descendants remain included.",
+    "All tar entries are read back with exact membership/no duplicates, node type, mode/uid/gid, nanosecond mtime string, literal symlink target and regular-file size/SHA256.",
+    "After archive readback all immutable payload rows and raw-evidence membership are checked again. Only the raw-evidence root directory mtime is exempted, because the sealer creates its four own outputs; every other root field and every descendant row remains exact.",
+    "Budget observations update the in-memory receipt while packing. No additional intermediate save is introduced into the recursive immutable raw-evidence set during archive assembly.",
+    "The new raw-evidence block preserves the existing complete package/cache/control payloads and original child-closure precondition."
+  ],
+  "limits": [
+    "This is a bounded source review, not a run of the sealer, resolver, original package or thirteen test methods.",
+    "Returned tree rows retain the existing type/mode/owner/size/mtime/content/target contract. Inode/ctime/birthtime/flags guard each read, but are not persisted in cross-archive row equality; this review makes no xattr or full-filesystem-restoration claim.",
+    "The successor's separately added protected_failure_snapshot and executable allocation are outside this requested slice."
+  ],
+  "reviewedFunctionHashes": {
+    "stable_identity": "ba6e7a379687c8f38dd468a1850222b168c3a0be9c5c117fd4ff175f86a4d15f",
+    "regular": "3a4651855d77d2564f5cb46f028894133a55620130cb7c0a13f26f20c9f3ca91",
+    "tree": "0ea83ed1f62e0109d2dcfbb40c9373157fa5b4ddd02191298093b31cd1b87115",
+    "seal_complete_phase": "84e59b95212120385fdb35aa662d7c6382945c07dddfcc65f0c5fe5fc5cce752"
+  },
+  "reviewedUTC": "2026-12-07T05:36:17.447367+00:00"
+}

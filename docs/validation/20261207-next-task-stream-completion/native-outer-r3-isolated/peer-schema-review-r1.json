@@ -1,0 +1,47 @@
+{
+  "createdUTC": "2026-12-07T05:35:49.887354+00:00",
+  "files": [
+    {
+      "bytes": 19258,
+      "label": "supervisor",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r3-isolated/remote_supervisor.py",
+      "sha256": "b46b0cf40308c1ec908bc66677621c03c1ad211dc7197dbb53f7467076231d17"
+    },
+    {
+      "bytes": 9965,
+      "label": "observer",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r3-isolated/read_native_closure.py",
+      "sha256": "78cac52c6d0ef9dea95c54a1da413b13c6ec9c3b75dc8fb40c21053323b41e6a"
+    },
+    {
+      "bytes": 65002,
+      "label": "producer",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r4-isolated-baseline/run_original_task_stream_baseline.py",
+      "sha256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493"
+    }
+  ],
+  "findings": [
+    "The corrected mutable lease phase remains bound to the exact launched command suffix, while attempt is separately bound in receipt and lease path.",
+    "Both readers require priorFailureStable=true for zero-exit qualification and retain the actual value in nativeResult. Nonzero/refused outcomes remain readable without claiming native qualification.",
+    "Producer captures the protected failure before admission, repeats it after execute_baseline, requires full equality, and sets priorFailureStable=true only after equality. A postflight failure sets false and becomes the phase error.",
+    "Protected snapshot binds the actual 277-node manifest, original inode/content/stable metadata, accepted archive and original evidence. It explicitly does not claim a fresh xattr replay; exact original xattrs remain in accepted manifest/archive.",
+    "Producer cacheReuseSafe requires priorFailureStable. A missing before snapshot means execute_baseline already failed before native and cannot qualify.",
+    "Actual source AST comparison confirms supervisor eleven other functions byte-exact to7df72edb and all five observer functions byte-exact to466ff5ba; isolated path and producer SHA changes are explicit."
+  ],
+  "limitations": [
+    "Source review only; no invocation, Mac observer, compiler, cache operation or native result.",
+    "This is not a review of the full new controller or a fresh independent verification of the original failure packet.",
+    "Root owns full source review, resource admission and execution allocation."
+  ],
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "reviewerAgent": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "schema": "pinkha-task-stream-isolated-reader-schema-peer-review/1",
+  "scope": [
+    "supervisor reconcile()",
+    "observer zero-exit qualification and nativeResult projection",
+    "producer priorFailureBefore/After/Stable assignment and cacheReuseSafe dependency"
+  ],
+  "sharedRefMutations": 0,
+  "status": "SOURCE_CLEAR_BOUNDED_SCHEMA_SLICE"
+}

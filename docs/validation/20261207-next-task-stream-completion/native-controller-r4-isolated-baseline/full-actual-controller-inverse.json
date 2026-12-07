@@ -1,0 +1,118 @@
+{
+  "addedFunctions": [
+    "original_swiftpm_command",
+    "protected_failure_snapshot",
+    "stable_identity"
+  ],
+  "all31FrozenInputsCurrentlyExact": true,
+  "changedOriginalFunctions": [
+    "regular",
+    "tree",
+    "seal_complete_phase",
+    "validate_controls",
+    "execute_baseline",
+    "close_phase",
+    "main"
+  ],
+  "inputBytes": 433929,
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "newSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+  "originalSHA256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+  "replacements": [
+    {
+      "after": "def stable_identity(st):\n    # A read may update access time; identity/content metadata remains mandatory.\n    return (st.st_dev,st.st_ino,st.st_mode,st.st_nlink,st.st_uid,st.st_gid,st.st_size,\n            st.st_mtime_ns,st.st_ctime_ns,getattr(st,\"st_birthtime\",None),getattr(st,\"st_flags\",None))\n\ndef regular(path, limit=16*MIB, owner=501):",
+      "before": "def regular(path, limit=16*MIB, owner=501):"
+    },
+    {
+      "after": "assert stable_identity(path.lstat())==stable_identity(st), \"Stable input identity changed during bounded read\"",
+      "before": "assert path.lstat()==st, \"Input changed during bounded read\""
+    },
+    {
+      "after": "assert stable_identity(p.lstat())==stable_identity(st), \"Stable tree identity changed while reading: \"+str(p)",
+      "before": "assert p.lstat()==st, \"Tree changed while reading: \"+str(p)"
+    },
+    {
+      "after": "    # SwiftPM help/resolve can create a real .build subtree beside the raw logs.\n    # Retain every actual node, including unfinished .next files; exclude only this\n    # sealer's four mutable top-level outputs from its immutable input manifest.\n    evidence={name:row for name,row in tree(phase).items()\n              if name not in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\")}\n",
+      "before": "    evidence={}\n    for p in sorted(phase.iterdir()):\n        if p.name in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\"): continue\n        st=p.lstat()\n        assert stat.S_ISREG(st.st_mode) and not p.is_symlink()\n        evidence[p.name]={\"type\":\"file\",\"mode\":stat.S_IMODE(st.st_mode),\"uid\":st.st_uid,\"gid\":st.st_gid,\n                          \"size\":st.st_size,\"mtime_ns\":st.st_mtime_ns,\"sha256\":sha(p)}\n"
+    },
+    {
+      "after": "def original_swiftpm_command(label, argv, limit):\n    expected={\n        \"original-resolve\":[\"/usr/bin/xcrun\",\"swift\",\"package\",*swiftpm_arguments(),\"resolve\"],\n        \"original-native13\":[\"/usr/bin/xcrun\",\"swift\",\"test\",*swiftpm_arguments(),\n            \"--skip-update\",\"--force-resolved-versions\",\"--triple\",\"arm64-apple-macosx27.0\",\n            \"--jobs\",\"1\",\"--filter\",\"TaskStreamCompletionTests\"]}\n    assert label in expected and argv==expected[label]\n    owner=json.loads(regular(WORK/\".task-stream-owner.json\"))\n    assert owner[\"agent_id\"]==AGENT and owner[\"conversation_id\"]==CONVERSATION\n    assert owner[\"attempt\"]==spec[\"attempt\"] and owner[\"source\"]==spec[\"source\"]\n    verified=[]\n    for path in [WORK,package,WORK/\"cache\",*[WORK/\"cache\"/name for name in\n                 (\"scratch\",\"repositories\",\"configuration\",\"security\")]]:\n        st=path.lstat()\n        assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501\n        verified.append(str(path))\n    # SwiftPM creates its working copies by cloning the exact private repository\n    # cache with Git's file transport after the original HTTPS fetch. Scope this\n    # environment to these two exact original commands; ordinary Git readers keep\n    # their existing protocol denial and the original complete pin/tree gates.\n    previous=env[\"GIT_ALLOW_PROTOCOL\"];assert previous==\"https\"\n    r.setdefault(\"scopedSwiftPMProtocol\",{})[label]={\"protocols\":[\"https\",\"file\"],\n        \"verifiedPrivatePaths\":verified,\"originalCommandExact\":True,\n        \"hostOrGlobalGitConfigurationChanged\":False,\"originalPinAndFullTreeGatesUnchanged\":True}\n    save()\n    try:\n        env[\"GIT_ALLOW_PROTOCOL\"]=\"https:file\"\n        return command(label,argv,limit)\n    finally:\n        env[\"GIT_ALLOW_PROTOCOL\"]=previous\n\ndef execute_baseline(args):",
+      "before": "def execute_baseline(args):"
+    },
+    {
+      "after": "row,out,err=original_swiftpm_command(\"original-resolve\",resolve_args,180)",
+      "before": "row,out,err=command(\"original-resolve\",resolve_args,180)"
+    },
+    {
+      "after": "row,out,err=original_swiftpm_command(\"original-native13\",native_args,420)",
+      "before": "row,out,err=command(\"original-native13\",native_args,420)"
+    },
+    {
+      "after": "        assert tree(path)==manifests[prefix], \"Complete native tree changed after archive readback\"\n    raw_after={name:row for name,row in tree(phase).items()\n               if name not in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\")}\n    assert set(raw_after)==set(evidence), \"Complete raw evidence membership changed\"\n    for name,row in evidence.items():\n        if name==\".\":\n            # Only this sealer's excluded own outputs change the root mtime.\n            assert {k:v for k,v in raw_after[name].items() if k!=\"mtime_ns\"}=={k:v for k,v in row.items() if k!=\"mtime_ns\"}\n        else:\n            assert raw_after[name]==row, \"Original raw evidence changed after archive readback\"\n    result={\"archive\":str(archive),\"bytes\":archive.stat().st_size,\"sha256\":sha(archive),\n",
+      "before": "        assert tree(path)==manifests[prefix], \"Complete native tree changed after archive readback\"\n    result={\"archive\":str(archive),\"bytes\":archive.stat().st_size,\"sha256\":sha(archive),\n"
+    },
+    {
+      "after": "WORK = P(\"/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a\")",
+      "before": "WORK = P(\"/Users/m1/builds/pinkha-next-task-stream-completion-255b921a\")"
+    },
+    {
+      "after": "assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2\")",
+      "before": "assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1\")"
+    },
+    {
+      "after": "assert re.fullmatch(\"baseline-r2-[0-9]{8}-[0-9]{4}\",spec[\"attempt\"])",
+      "before": "assert re.fullmatch(\"baseline-r1-[0-9]{8}-[0-9]{4}\",spec[\"attempt\"])"
+    },
+    {
+      "after": "\ndef protected_failure_snapshot():\n    \"\"\"Read the accepted failed attempt without changing or reusing its paths.\"\"\"\n    disposition=json.loads(exact_input(\"prior-failure/root-disposition.json\",\n        \"33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886\"))\n    proof=json.loads(exact_input(\"prior-failure/independent-proof.json\",\n        \"b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b\"))\n    manifest_raw=exact_input(\"prior-failure/complete-manifest.json\",\n        \"9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc\")\n    manifest=json.loads(manifest_raw)\n    assert disposition[\"status\"]==\"COMPLETE_ORIGINAL_FAILURE_CUSTODY_AND_INDEPENDENT_CLOSURE_VERIFIED\"\n    assert disposition[\"actualNativeResolverExit\"]==1 and disposition[\"actualNativeTests\"]==0\n    assert disposition[\"oldRawPendingSupervisorLeaseUnmodified\"] is True\n    assert disposition[\"oldPendingLedgerRecordMustStillBeCountedConservativelyByFutureAdmission\"] is True\n    assert disposition[\"genericLeaseExceptionAuthorized\"] is False\n    assert proof[\"custodyPass\"] is True and proof[\"nativeTests\"]==0\n    assert proof[\"originalRawPendingLeaseUnchanged\"] is True\n    assert disposition[\"completeReconciliationSHA256\"]==\"b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b\"\n    assert manifest[\"schema\"]==\"pinkha.task-stream-original-failure-full-manifest/1\"\n    assert manifest[\"attempt\"]==\"baseline-r1-20261207-0400\" and manifest[\"members\"]==277\n    assert manifest[\"noNativeReplay\"] is True and len(manifest[\"rows\"])==277\n    old_control=P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1\")\n    old_work=P(\"/Users/m1/builds/pinkha-next-task-stream-completion-255b921a\")\n    old_custody=P(\"/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure\")\n    assert old_work!=WORK and old_control!=control\n    roots={\"original-controls\":old_control,\"original-workspace\":old_work,\n           \"previous-failed-custody\":old_custody}\n    single={\n        \"original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json\":\n            LEDGER/\"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json\",\n        \"original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json\":\n            LEDGER/\"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json\",\n        \"original-locks/pinkha-task-stream-255b921a-workspace.lock\":\n            LEDGER/\"locks/pinkha-task-stream-255b921a-workspace.lock\",\n        \"original-locks/pinkha-task-stream-255b921a-private-cache.lock\":\n            LEDGER/\"locks/pinkha-task-stream-255b921a-private-cache.lock\",\n        \"original-locks/pinkha-task-stream-255b921a-native.lock\":\n            LEDGER/\"locks/pinkha-task-stream-255b921a-native.lock\",\n        \"previous-failed-custody-lease.json\":\n            LEDGER/\"leases/pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json\"}\n    paths=dict(single)\n    for prefix,root in roots.items():\n        assert root.is_dir() and not root.is_symlink() and root.resolve()==root\n        for directory,dirs,files in os.walk(root,followlinks=False):\n            remaining();dirs.sort();files.sort()\n            nodes=[P(directory),*[P(directory)/name for name in files],\n                   *[P(directory)/name for name in dirs if (P(directory)/name).is_symlink()]]\n            for path in nodes:\n                name=path.relative_to(root).as_posix()\n                key=prefix if name==\".\" else prefix+\"/\"+name\n                assert key not in paths and len(paths)<278\n                paths[key]=path\n    assert set(paths)==set(manifest[\"rows\"]), \"Original failure tree membership changed\"\n    checked={}\n    for name,path in sorted(paths.items()):\n        remaining();before=path.lstat();expected=manifest[\"rows\"][name]\n        assert path.resolve()==path and not path.is_symlink()\n        actual={\"dev\":before.st_dev,\"ino\":before.st_ino,\"mode\":stat.S_IMODE(before.st_mode),\n                \"uid\":before.st_uid,\"gid\":before.st_gid,\"nlink\":before.st_nlink,\n                \"mtime_ns\":before.st_mtime_ns,\"ctime_ns\":before.st_ctime_ns,\n                \"birthtime\":getattr(before,\"st_birthtime\",None),\"flags\":getattr(before,\"st_flags\",None)}\n        assert before.st_uid==501\n        if stat.S_ISREG(before.st_mode):\n            actual.update(type=\"file\",size=before.st_size,sha256=sha(path))\n        else:\n            assert stat.S_ISDIR(before.st_mode)\n            actual.update(type=\"directory\",size=0)\n        # Raw xattrs stay in the exact accepted manifest/archive. This read binds\n        # every original inode and ctime; it makes no new native-xattr replay claim.\n        assert actual=={k:v for k,v in expected.items() if k!=\"xattrsBase64\"}\n        assert stable_identity(path.lstat())==stable_identity(before)\n        checked[name]=actual\n    archive=proof[\"archive\"];assert disposition[\"archive\"]==archive\n    assert archive[\"path\"]==\"/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz\"\n    assert archive[\"bytes\"]==50799703 and archive[\"sha256\"]==\"31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1\"\n    p=P(archive[\"path\"]);before=p.lstat()\n    assert stat.S_ISREG(before.st_mode) and before.st_uid==501 and not p.is_symlink() and p.resolve()==p\n    assert before.st_size==archive[\"bytes\"] and sha(p)==archive[\"sha256\"]\n    assert stable_identity(p.lstat())==stable_identity(before)\n    for binding in list(proof[\"files\"].values())+proof[\"originalBindings\"]:\n        p=P(binding[\"path\"]);raw=regular(p)\n        assert len(raw)==binding[\"bytes\"] and hashlib.sha256(raw).hexdigest()==binding[\"sha256\"]\n    assert regular(P(proof[\"files\"][\"manifest\"][\"path\"]))==manifest_raw\n    prior_lease=json.loads(regular(P(proof[\"files\"][\"lease\"][\"path\"])))\n    assert prior_lease[\"state\"]==\"finished\" and prior_lease[\"exit\"]==0\n    assert prior_lease[\"closure_pending\"] is False and prior_lease[\"closure_state\"]==\"verified\"\n    return {\"rootDispositionSHA256\":\"33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886\",\n            \"independentProofSHA256\":\"b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b\",\n            \"manifestSHA256\":\"9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc\",\n            \"originalNodes\":len(checked),\"contentAndStableMetadataSHA256\":\n                hashlib.sha256(json.dumps(checked,sort_keys=True,separators=(\",\",\":\")).encode()).hexdigest(),\n            \"archiveSHA256\":archive[\"sha256\"],\"originalRawPendingRecordUnmodified\":True,\n            \"originalPhaseReused\":False,\"originalProcessSignals\":False,\n            \"newNativeXattrOrRestoreQualification\":False}\n\ndef validate_controls(args):",
+      "before": "\ndef validate_controls(args):"
+    },
+    {
+      "after": "    validate_controls(args)\n    r[\"priorFailureBefore\"]=protected_failure_snapshot()\n    save()\n    capacity(\"admission\")",
+      "before": "    validate_controls(args)\n    capacity(\"admission\")"
+    },
+    {
+      "after": "and r.get(\"dependenciesStable\") and r.get(\"sourceAndDependencyProofComplete\")\n                              and r.get(\"priorFailureStable\"))",
+      "before": "and r.get(\"dependenciesStable\") and r.get(\"sourceAndDependencyProofComplete\"))"
+    },
+    {
+      "after": "    if r.get(\"priorFailureBefore\") is not None:\n        try:\n            r[\"priorFailureAfter\"]=protected_failure_snapshot()\n            assert r[\"priorFailureAfter\"]==r[\"priorFailureBefore\"], \"Protected original failure changed\"\n            r[\"priorFailureStable\"]=True\n        except BaseException as prior_error:\n            r[\"priorFailureStable\"]=False\n            r[\"priorFailurePostflightError\"]=repr(prior_error)\n            if error is None: error=prior_error\n    exit_code=close_phase(error)\n",
+      "before": "    exit_code=close_phase(error)\n"
+    }
+  ],
+  "schema": "pinkha.task-stream-actual785-to-isolated92-complete-inverse/1",
+  "status": "SOURCE_ONLY_NOT_ALLOCATED",
+  "unchangedOriginalFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure",
+    "exact_input",
+    "amount",
+    "allocated_owned_bytes",
+    "observe_budget",
+    "load_accounting",
+    "capacity",
+    "policy_inputs",
+    "policy_and_toolchain",
+    "package_rows",
+    "source_snapshot",
+    "materialize_package",
+    "swiftpm_arguments",
+    "dependency_snapshot",
+    "actual_cases",
+    "normalized_content"
+  ],
+  "wholeForwardAndReverseExact": true
+}
