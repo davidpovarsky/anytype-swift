@@ -1,0 +1,21 @@
+{
+  "acceptedPatternSHA256": "a473ac6478e2afc022bedf0139b9802ff133ffee5e2c0c43849cd176e874449b",
+  "acceptedPatternSource": "native-outer-r2/control_bootstrap.py",
+  "macCustodyInvocations": 0,
+  "nativeInvocations": 0,
+  "newBytes": 5549,
+  "newSHA256": "1024c19da0f5d690cfc27e94e2fd4e6ef282c46f412f7dc6ab8742510dd4176e",
+  "oldBytes": 5467,
+  "oldPreservedUnexecutedSHA256": "62e2c9ea39b14bf186f082b2e0f7a706affb0102f50882060029bd8ca43bde88",
+  "onlyReplacement": {
+    "after": "remote=(\"import base64,os\\nif os.getpgrp()!=os.getpid():os.setsid()\\nassert os.getpgrp()==os.getpid()\\nEXECUTED_SOURCE=base64.b64decode(\"+repr(base64.b64encode(raw).decode())+\");exec(compile(EXECUTED_SOURCE,'<exact-failure-custody62bacc5f>','exec'))\")",
+    "before": "remote=\"import base64;EXECUTED_SOURCE=base64.b64decode(\"+repr(base64.b64encode(raw).decode())+\");exec(compile(EXECUTED_SOURCE,'<exact-failure-custody62bacc5f>','exec'))\""
+  },
+  "schema": "pinkha.task-stream-failure-custody-transport-derivation/1",
+  "unchangedFunctions": [
+    "write",
+    "absent",
+    "interrupted"
+  ],
+  "wholeInverseRestoresOriginal": true
+}

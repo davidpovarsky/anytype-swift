@@ -1,0 +1,50 @@
+{
+  "MacActions": 0,
+  "at": "2026-12-07T04:33:35.759198+00:00",
+  "execution": "NOT_RUN",
+  "findings": [
+    "Read_exact limits regular owner501 files, rejects symlinks/nonliteral resolution, hashes expected bytes and compares stable identity before/after; access time alone is excluded.",
+    "Inventory includes both exact OLD and WORK roots, all regular files and directories including .build/.next, symlink targets without following them, and fixed two old lease plus three lock nodes. No suffix filter or old-evidence deletion exists in this slice.",
+    "Native_path maps the four inventory prefixes back to their exact original roots and fixed lease/lock paths. Names originate only from actual recursive directory membership and the fixed leaf inputs.",
+    "Archive writes fresh OUT only; each regular member is streamed from its actual path, then every member is independently read in streaming mode and checked for unique name, type, bytes, SHA256, mode, UID/GID and exact nanosecond-mtime PAX text. Full member set must equal the manifest.",
+    "After complete readback a second whole snapshot must equal the original metadata/content map. Symlink targets, xattrs, flags, creation observations and inode/hardlink topology stay recorded in the separate manifest.",
+    "No restoration or deletion qualification is claimed. Tar member checks do not assert that recorded xattrs/creation/hardlink topology have been restored; the explicit noRestoreOrDeletionQualification boundary is correct."
+  ],
+  "functions": {
+    "inventory": {
+      "bytes": 1300,
+      "sha256": "e05fcda7889dfb674ebbc0d3cfea0cc004d477689df3dba777c6b4a243be64b9"
+    },
+    "native_path": {
+      "bytes": 657,
+      "sha256": "df482dbb5fe02141910160afb9fe20343732495e92e045f18f342c8224306028"
+    },
+    "read_exact": {
+      "bytes": 448,
+      "sha256": "c6753d0c83bd07c28a386fb4df1a3906f507795acdb2f2bf448d9cc30dc05e2a"
+    },
+    "seal": {
+      "bytes": 2299,
+      "sha256": "52beb0633c5a5263701e6fb49cc9ec0f76425acceecfc069139646b49fb532cb"
+    },
+    "snapshot": {
+      "bytes": 619,
+      "sha256": "94d7282a4e9aab0f94dff9d3b0a4f9eda14c6877754aad15ea69d27cb9d04d3b"
+    },
+    "stable": {
+      "bytes": 205,
+      "sha256": "b2f28489f67325748fb52a46bda1852b45bf937b9ec4b41792ce90e30ea4b8f7"
+    }
+  },
+  "nativeInvocations": 0,
+  "reviewBoundary": "Only requested stable/read_exact + inventory/snapshot/native_path/seal source integrity. Root owns whole controller, admission, aggregate-memory/deadline gate and actual phase disposition. No independent Mac evidence or archive inspection performed. Original0method resolver failure and raw running supervisor lease remain unmodified.",
+  "reviewer": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "schema": "pinkha-task-stream-failure-custody-pdf-peer-source-review/1",
+  "source": {
+    "bytes": 30681,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/failure-custody-r1/seal_original_failure_r2.py",
+    "sha256": "62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0"
+  },
+  "sourceOrLeaseMutations": 0,
+  "status": "SOURCE_CLEAR_BOUNDED_SLICE"
+}

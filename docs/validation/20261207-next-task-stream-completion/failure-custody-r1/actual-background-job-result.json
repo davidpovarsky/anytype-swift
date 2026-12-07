@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796617006.4621327,
+    "duration_s": 8.98,
+    "error": null,
+    "exit_code": 125,
+    "finished_at": "2026-12-07T04:16:55.464188+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_37e3c1cfd70c",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"CLOSURE_PENDING_NO_RETRY\", \"exitCode\": 125, \"receipt\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r1-20261207-0400/receipt.json\", \"allLocalProcessesClosed\": true, \"allRemoteProcessesClosed\": false, \"nativeResult\": null, \"error\": null, \"remoteClosureReadError\": {\"type\": \"AssertionError\", \"message\": \"\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r2/gcp_launcher.py\\\", line 355, in <module>\\n    remote_snapshot=read_snapshot()\\n                    ^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r2/gcp_launcher.py\\\", line 214, in read_snapshot\\n    v=run_small(\\\"actual-remote-closure\\\",remote(SNAPSHOT_CODE))\\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r2/gcp_launcher.py\\\", line 199, in run_small\\n    assert row[\\\"exit\\\"]==0\\n           ^^^^^^^^^^^^^^\\nAssertionError\\n\"}}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-07T04:16:46.484959+00:00",
+    "status": "failed",
+    "timeout_s": 1500,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}

@@ -1,0 +1,58 @@
+{
+  "attempt": "baseline-r1-20261207-0400",
+  "candidateAuthorized": false,
+  "cause": "HTTPS fetches succeeded; our GIT_ALLOW_PROTOCOL=https rejected SwiftPM local working-copy clones from the new private repository cache.",
+  "controllerProcessExit": 125,
+  "currentOriginalIdentitiesAbsent": true,
+  "currentThreeOriginalLocksFree": true,
+  "exactResolverStderrSHA256": "a10cb723bc1af4e2eef9f8d68f54d18cac3523c8e8284d011968d73d52d5a782",
+  "job": "job_37e3c1cfd70c",
+  "nativeTests": 0,
+  "originalLeaseOrReceiptModified": false,
+  "originalProcesses": [
+    65683,
+    65699,
+    65701,
+    65703,
+    65705,
+    65708,
+    65713,
+    65716,
+    65718,
+    65720,
+    65724
+  ],
+  "originalReceipts": {
+    "immutableExecutionBeforeSeal": "cda1bb655397afa3963f77cf6dc2d9e132e99c488cdfa906499f3321cbe4abee",
+    "innerFinishedLease": "164b43fcdc9eff15afbebc870e8c2d945a57446bf5198607bd6599219c7c4c47",
+    "staleController": "7332ebcfa3b4bc286786782841ee839f60b919352ac7345c9e350184743bc026",
+    "supervisorPendingLease": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002"
+  },
+  "originalSourceModified": false,
+  "outerExit": 125,
+  "phaseAllocationReleased": false,
+  "rawEvidenceDirectoryPremise": "Original SwiftPM created actual phase/.build/.buildSystem_debug (10B) and CACHEDIR.TAG (209B); the original sealer's root-regular-file assertion rejected that directory.",
+  "readOnlyDiagnostics": [
+    {
+      "dir": "baseline-r1-diagnosis",
+      "stdoutSHA256": "8021430ad02413387311b9ecf0c85280f29202b6c0142b5e86f88d49e384a297",
+      "transportSHA256": "cb9744b566c34d457b8aa735b3aa85122c00b3356f65ac0c2f997f213eb39c99"
+    },
+    {
+      "dir": "baseline-r1-diagnosis-details",
+      "stdoutSHA256": "02a7d53f28c93ae4eac304c3f8262099aef2ccb52b5ca6671ee1187c356b626d",
+      "transportSHA256": "2ef0aeb34e5163c78b4ae5fdffa96bfd7f7c4953236568ece95a58783359ac74"
+    },
+    {
+      "dir": "baseline-r1-stat-diagnosis",
+      "stdoutSHA256": "9106b9c00249db53f58c442a883475a1c3ef28410aa0784a1380428d8c940d07",
+      "transportSHA256": "8275960a632483969e6ddec3635f1e9910cd018e79118e8481999127fd098de3"
+    }
+  ],
+  "resolverExit": 1,
+  "retryAuthorized": false,
+  "schema": "pinkha.task-stream-actual-first-control-failure/1",
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "status": "ACTUAL_RESOLVER_FAILURE_NATIVE_ZERO_CUSTODY_PENDING",
+  "terminalCauseBoundary": "Exact original regular() later fails on two original evidence files when only atime_ns changes. The owner marker first-access timestamp matches terminal close and raw marker stayed unchanged after inner lease was saved, consistent with the same premise causing the missing terminal receipt. The original terminalWriteError itself was not persisted, so attribution of that exact throw remains inferential."
+}

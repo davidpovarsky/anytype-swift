@@ -1,0 +1,11 @@
+--- launch_failure_custody.py
++++ launch_failure_custody_r2.py
+@@ -11,7 +11,7 @@
+ raw=SOURCE.read_bytes();assert hashlib.sha256(raw).hexdigest()==EXPECTED
+ assert not os.path.lexists(OUTPUT)
+ OUTPUT.mkdir(mode=0o700)
+-remote="import base64;EXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-failure-custody62bacc5f>','exec'))"
++remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-failure-custody62bacc5f>','exec'))")
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",remote])]
+ r={"schema":"pinkha.task-stream-original-failure-custody-transport/1","sourceSHA256":EXPECTED,
+    "started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"nativeInvocations":0,
