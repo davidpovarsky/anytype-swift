@@ -1,0 +1,2120 @@
+{
+  "allocation": {
+    "bytes": 982,
+    "identityFields": {
+      "attempt": "baseline-r3-20261207-0620",
+      "cohort": "baseline",
+      "controllerSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+      "methods": 13,
+      "rootAuthorizationReference": "Root-255b921a-one-original-TaskStream-baseline-r3-20261207-0620",
+      "schema": "pinkha.task-stream-root-native-allocation/1",
+      "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+      "specSHA256": "2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9",
+      "supervisorSHA256": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/root-allocation.json",
+    "r2JSONValues": [],
+    "sha256": "380b8d04ba38b4e1ad0ade7d26acdd3a7527534d949db30c3da78631655e9481"
+  },
+  "bootstrap": {
+    "allR2Lines": [
+      {
+        "line": 46,
+        "text": "    canonical=files[\"inputs/canonical-phase-accounting-r2.py\"]"
+      },
+      {
+        "line": 109,
+        "text": "    assert re.fullmatch(\"baseline-r2-[0-9]{8}-[0-9]{4}\",obj[\"attempt\"])"
+      }
+    ],
+    "bytes": 12456,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/control_bootstrap.py",
+    "r2ExecutableStringConstants": [
+      {
+        "line": 46,
+        "scope": "disk_admission",
+        "value": "inputs/canonical-phase-accounting-r2.py"
+      },
+      {
+        "line": 109,
+        "scope": "<top-level>",
+        "value": "baseline-r2-[0-9]{8}-[0-9]{4}"
+      }
+    ],
+    "sha256": "e2d2ab24aa2816b86a3aad5814c1622672033f063e0cd451510555c88895ddfd",
+    "topLevelAssignments": [
+      {
+        "expression": "1024 ** 2",
+        "line": 3,
+        "targets": [
+          "MIB"
+        ]
+      },
+      {
+        "expression": "{signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}",
+        "line": 4,
+        "targets": [
+          "HANDLED"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/builds/pinkha-next-task-stream-controls-255b921a')",
+        "line": 5,
+        "targets": [
+          "ROOT"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a')",
+        "line": 6,
+        "targets": [
+          "WORK"
+        ]
+      },
+      {
+        "expression": "'agent-3f0aa566e5f5467cb3a39b8f30884658'",
+        "line": 7,
+        "targets": [
+          "AGENT"
+        ]
+      },
+      {
+        "expression": "'conv-255b921ab603498188a57fe1ea49dfdb'",
+        "line": 8,
+        "targets": [
+          "CONVERSATION"
+        ]
+      },
+      {
+        "expression": "'chat-f5a7a372d31b4181a25a185af4a8ccc8'",
+        "line": 9,
+        "targets": [
+          "RUN"
+        ]
+      },
+      {
+        "expression": "'109bcd84-6a7a-475f-9c53-0cf427912d04'",
+        "line": 10,
+        "targets": [
+          "HOST"
+        ]
+      },
+      {
+        "expression": "'808c5075ab260a57844ba2c5127c7e1299ec9ffe'",
+        "line": 11,
+        "targets": [
+          "SOURCE"
+        ]
+      },
+      {
+        "expression": "'17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40'",
+        "line": 12,
+        "targets": [
+          "CONTROL_SHA"
+        ]
+      },
+      {
+        "expression": "time.monotonic()",
+        "line": 13,
+        "targets": [
+          "started"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 14,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 15,
+        "targets": [
+          "control"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-bootstrap/1', 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'host': socket.gethostname(), 'pid': os.getpid(), 'pgid': os.getpgrp(), 'files': {}, 'status': 'PREFLIGHT', 'source': SOURCE, 'nativeTestsByBootstrap': 0, 'generatorInvocations': 0, 'compilerCommands': 0, 'deviceActions': 0, 'childrenSpawned': 0, 'handoffStarted': False, 'allOwnedChildrenClosed': True}",
+        "line": 16,
+        "targets": [
+          "r"
+        ]
+      },
+      {
+        "expression": "125",
+        "line": 94,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "os.getpgrp()",
+        "line": 98,
+        "targets": [
+          "r['pgid']"
+        ]
+      },
+      {
+        "expression": "regular(Path('/Users/m1/AGENTS.md'), MIB)",
+        "line": 100,
+        "targets": [
+          "policy"
+        ]
+      },
+      {
+        "expression": "sys.stdin.buffer.read(2 * MIB + 1)",
+        "line": 103,
+        "targets": [
+          "payload"
+        ]
+      },
+      {
+        "expression": "json.loads(payload)",
+        "line": 105,
+        "targets": [
+          "obj"
+        ]
+      },
+      {
+        "expression": "set(CFG['fileIdentities'])",
+        "line": 110,
+        "targets": [
+          "expected"
+        ]
+      },
+      {
+        "expression": "{}",
+        "line": 112,
+        "targets": [
+          "files"
+        ]
+      },
+      {
+        "expression": "Path(name)",
+        "line": 114,
+        "targets": [
+          "rel"
+        ]
+      },
+      {
+        "expression": "base64.b64decode(item['base64'], validate=True)",
+        "line": 117,
+        "targets": [
+          "data"
+        ]
+      },
+      {
+        "expression": "{'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}",
+        "line": 118,
+        "targets": [
+          "identity"
+        ]
+      },
+      {
+        "expression": "data",
+        "line": 121,
+        "targets": [
+          "files[name]"
+        ]
+      },
+      {
+        "expression": "json.loads(files['root-allocation.json'])",
+        "line": 123,
+        "targets": [
+          "allocation"
+        ]
+      },
+      {
+        "expression": "json.loads(files['native-spec.json'])",
+        "line": 137,
+        "targets": [
+          "native_spec"
+        ]
+      },
+      {
+        "expression": "ROOT / 'native-r3'",
+        "line": 150,
+        "targets": [
+          "target"
+        ]
+      },
+      {
+        "expression": "target",
+        "line": 151,
+        "targets": [
+          "control"
+        ]
+      },
+      {
+        "expression": "control / name",
+        "line": 154,
+        "targets": [
+          "path"
+        ]
+      },
+      {
+        "expression": "control",
+        "line": 155,
+        "targets": [
+          "ancestor"
+        ]
+      },
+      {
+        "expression": "ancestor / part",
+        "line": 157,
+        "targets": [
+          "ancestor"
+        ]
+      },
+      {
+        "expression": "{'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}",
+        "line": 161,
+        "targets": [
+          "r['files'][name]"
+        ]
+      },
+      {
+        "expression": "ROOT / (obj['attempt'] + '.cancel.json')",
+        "line": 168,
+        "targets": [
+          "cancel"
+        ]
+      },
+      {
+        "expression": "signal.pthread_sigmask(signal.SIG_BLOCK, HANDLED)",
+        "line": 169,
+        "targets": [
+          "previous"
+        ]
+      },
+      {
+        "expression": "2",
+        "line": 172,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 175,
+        "targets": [
+          "r['handoffStarted']"
+        ]
+      },
+      {
+        "expression": "'SAME_PID_SUPERVISOR_EXEC_INTENT'",
+        "line": 175,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "dict(os.environ)",
+        "line": 177,
+        "targets": [
+          "env"
+        ]
+      },
+      {
+        "expression": "json.dumps(sorted((int(x) for x in previous)))",
+        "line": 177,
+        "targets": [
+          "env['TASK_STREAM_PARENT_SIGNAL_MASK']"
+        ]
+      },
+      {
+        "expression": "['/usr/bin/python3', str(control / 'remote_supervisor.py'), '--source', SOURCE, '--attempt', obj['attempt'], '--allocation-plan', str(control / 'root-allocation.json'), '--allocation-plan-sha256', CFG['allocationSHA256'], '--spec-sha256', CFG['nativeSpecSHA256'], '--expected-supervisor-sha256', CFG['supervisorSHA256']]",
+        "line": 178,
+        "targets": [
+          "argv"
+        ]
+      },
+      {
+        "expression": "repr(error)",
+        "line": 183,
+        "targets": [
+          "r['handoffExecError']"
+        ]
+      },
+      {
+        "expression": "2",
+        "line": 186,
+        "targets": [
+          "code"
+        ]
+      }
+    ]
+  },
+  "cancel": {
+    "allR2Lines": [],
+    "bytes": 2624,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/cancel_native.py",
+    "r2ExecutableStringConstants": [],
+    "sha256": "5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c",
+    "topLevelAssignments": [
+      {
+        "expression": "Path('/Users/m1/builds/pinkha-next-task-stream-controls-255b921a')",
+        "line": 4,
+        "targets": [
+          "root"
+        ]
+      },
+      {
+        "expression": "CFG['allocationRecord']",
+        "line": 6,
+        "targets": [
+          "allocation"
+        ]
+      },
+      {
+        "expression": "CFG['allocationRaw'].encode()",
+        "line": 6,
+        "targets": [
+          "raw"
+        ]
+      },
+      {
+        "expression": "d.lstat()",
+        "line": 18,
+        "targets": [
+          "s"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/AGENTS.md')",
+        "line": 19,
+        "targets": [
+          "policy"
+        ]
+      },
+      {
+        "expression": "policy.lstat()",
+        "line": 19,
+        "targets": [
+          "s"
+        ]
+      },
+      {
+        "expression": "root.lstat()",
+        "line": 25,
+        "targets": [
+          "s"
+        ]
+      },
+      {
+        "expression": "root / (CFG['attempt'] + '.cancel.json')",
+        "line": 26,
+        "targets": [
+          "path"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-cancel/1', 'agent_id': CFG['agent'], 'conversation_id': CFG['conversation'], 'run': CFG['run'], 'attempt': CFG['attempt'], 'source_sha': CFG['source'], 'supervisor_sha256': CFG['supervisorSHA256'], 'allocation_plan_sha256': CFG['allocationSHA256'], 'request': 'COOPERATIVE_CANCEL_THIS_EXACT_PHASE'}",
+        "line": 27,
+        "targets": [
+          "value"
+        ]
+      },
+      {
+        "expression": "(json.dumps(value, sort_keys=True) + '\\n').encode()",
+        "line": 31,
+        "targets": [
+          "data"
+        ]
+      },
+      {
+        "expression": "path.lstat()",
+        "line": 33,
+        "targets": [
+          "s"
+        ]
+      }
+    ]
+  },
+  "closure": {
+    "allR2Lines": [],
+    "bytes": 9965,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/read_native_closure.py",
+    "r2ExecutableStringConstants": [],
+    "sha256": "e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809",
+    "topLevelAssignments": [
+      {
+        "expression": "Path(CFG['workspace'])",
+        "line": 4,
+        "targets": [
+          "work"
+        ]
+      },
+      {
+        "expression": "Path(CFG['control'])",
+        "line": 4,
+        "targets": [
+          "control"
+        ]
+      },
+      {
+        "expression": "control / 'evidence' / CFG['attempt']",
+        "line": 4,
+        "targets": [
+          "phase"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/.local/state/mac-storage/leases')",
+        "line": 7,
+        "targets": [
+          "state"
+        ]
+      },
+      {
+        "expression": "'pinkha-next-task-stream-255b921a-' + CFG['attempt']",
+        "line": 8,
+        "targets": [
+          "prefix"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-remote-closure-snapshot/1', 'signalsSent': False, 'files': {}, 'processes': [], 'allOriginalProcessesClosed': False, 'nativeQualified': False}",
+        "line": 9,
+        "targets": [
+          "r"
+        ]
+      },
+      {
+        "expression": "control / (CFG['attempt'] + '-supervisor.json')",
+        "line": 38,
+        "targets": [
+          "supervisor_path"
+        ]
+      },
+      {
+        "expression": "phase / 'receipt.json'",
+        "line": 39,
+        "targets": [
+          "inner_path"
+        ]
+      },
+      {
+        "expression": "state / (prefix + '.json')",
+        "line": 40,
+        "targets": [
+          "inner_lease"
+        ]
+      },
+      {
+        "expression": "state / (prefix + '-supervisor.json')",
+        "line": 40,
+        "targets": [
+          "supervisor_lease"
+        ]
+      },
+      {
+        "expression": "take('bootstrap', control / 'bootstrap-receipt.json')",
+        "line": 43,
+        "targets": [
+          "boot"
+        ]
+      },
+      {
+        "expression": "CFG.get('actualBootstrapOutput')",
+        "line": 45,
+        "targets": [
+          "boot"
+        ]
+      },
+      {
+        "expression": "take('supervisorReceipt', supervisor_path)",
+        "line": 59,
+        "targets": [
+          "outer"
+        ]
+      },
+      {
+        "expression": "take('supervisorLease', supervisor_lease)",
+        "line": 68,
+        "targets": [
+          "outer_lease"
+        ]
+      },
+      {
+        "expression": "take('nativeReceipt', inner_path)",
+        "line": 90,
+        "targets": [
+          "inner"
+        ]
+      },
+      {
+        "expression": "take('nativeLease', inner_lease)",
+        "line": 108,
+        "targets": [
+          "lease"
+        ]
+      },
+      {
+        "expression": "lease['owned_children']",
+        "line": 112,
+        "targets": [
+          "lease_children"
+        ]
+      },
+      {
+        "expression": "[{'phase': item['label'], 'pid': item['pid'], 'pgid': item['pgid']} for item in inner['commands'] if item.get('launchStarted') is True]",
+        "line": 113,
+        "targets": [
+          "launched"
+        ]
+      },
+      {
+        "expression": "inner['exit'] == 0 and inner['nativeAcceptance'] is True and (inner['tests_run'] == 13) and (inner.get('custodyComplete') is True) and (inner.get('sourceStable') is True) and (inner.get('dependenciesStable') is True) and (inner['cacheReuseSafe'] is True) and (inner.get('priorFailureStable') is True)",
+        "line": 124,
+        "targets": [
+          "qualified"
+        ]
+      }
+    ]
+  },
+  "controller": {
+    "allR2Lines": [
+      {
+        "line": 372,
+        "text": "    source=exact_input(\"canonical-phase-accounting-r2.py\",\"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\")"
+      },
+      {
+        "line": 373,
+        "text": "    namespace={\"__file__\":str(control/\"inputs/canonical-phase-accounting-r2.py\")}"
+      },
+      {
+        "line": 831,
+        "text": "    assert archive[\"path\"]==\"/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz\""
+      }
+    ],
+    "bytes": 64890,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r6-final-r3-bindings/run_original_task_stream_baseline.py",
+    "r2ExecutableStringConstants": [
+      {
+        "line": 372,
+        "scope": "load_accounting",
+        "value": "canonical-phase-accounting-r2.py"
+      },
+      {
+        "line": 373,
+        "scope": "load_accounting",
+        "value": "inputs/canonical-phase-accounting-r2.py"
+      },
+      {
+        "line": 831,
+        "scope": "protected_failure_snapshot",
+        "value": "/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz"
+      }
+    ],
+    "sha256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+    "topLevelAssignments": [
+      {
+        "expression": "(1024 ** 2, 1024 ** 3)",
+        "line": 12,
+        "targets": [
+          "(MIB, GIB)"
+        ]
+      },
+      {
+        "expression": "'agent-3f0aa566e5f5467cb3a39b8f30884658'",
+        "line": 13,
+        "targets": [
+          "AGENT"
+        ]
+      },
+      {
+        "expression": "'conv-255b921ab603498188a57fe1ea49dfdb'",
+        "line": 14,
+        "targets": [
+          "CONVERSATION"
+        ]
+      },
+      {
+        "expression": "'chat-f5a7a372d31b4181a25a185af4a8ccc8'",
+        "line": 15,
+        "targets": [
+          "RUN"
+        ]
+      },
+      {
+        "expression": "'agent-47d24eb4e77347f6a89ad79ed46edd17'",
+        "line": 16,
+        "targets": [
+          "ROOT_AGENT"
+        ]
+      },
+      {
+        "expression": "'109bcd84-6a7a-475f-9c53-0cf427912d04'",
+        "line": 17,
+        "targets": [
+          "EXPECTED_HOST"
+        ]
+      },
+      {
+        "expression": "P('/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a')",
+        "line": 18,
+        "targets": [
+          "WORK"
+        ]
+      },
+      {
+        "expression": "P('/Users/m1/.local/state/mac-storage')",
+        "line": 19,
+        "targets": [
+          "LEDGER"
+        ]
+      },
+      {
+        "expression": "P('/Applications/Xcode.app/Contents/Developer')",
+        "line": 20,
+        "targets": [
+          "DEV"
+        ]
+      },
+      {
+        "expression": "(2 * GIB, 1536 * MIB)",
+        "line": 21,
+        "targets": [
+          "(OWN_DISK, OWN_MEMORY)"
+        ]
+      },
+      {
+        "expression": "(64 * MIB, 256 * MIB)",
+        "line": 22,
+        "targets": [
+          "(SOURCE_DISK, SOURCE_MEMORY)"
+        ]
+      },
+      {
+        "expression": "{signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}",
+        "line": 23,
+        "targets": [
+          "HANDLED"
+        ]
+      },
+      {
+        "expression": "time.monotonic()",
+        "line": 24,
+        "targets": [
+          "START"
+        ]
+      },
+      {
+        "expression": "(START + 900, START + 1020)",
+        "line": 25,
+        "targets": [
+          "(DEADLINE, HARD_DEADLINE)"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 26,
+        "targets": [
+          "finalizing"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 27,
+        "targets": [
+          "cancel_requested"
+        ]
+      },
+      {
+        "expression": "([], [])",
+        "line": 28,
+        "targets": [
+          "(children, locks)"
+        ]
+      },
+      {
+        "expression": "({}, {})",
+        "line": 29,
+        "targets": [
+          "(retired_popen_identities, child_rows)"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 30,
+        "targets": [
+          "phase",
+          "lease",
+          "leasepath",
+          "spec",
+          "allocation",
+          "package"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 31,
+        "targets": [
+          "inputs",
+          "accounting"
+        ]
+      },
+      {
+        "expression": "P(__file__).resolve().parent",
+        "line": 32,
+        "targets": [
+          "control"
+        ]
+      },
+      {
+        "expression": "0",
+        "line": 33,
+        "targets": [
+          "small_number"
+        ]
+      },
+      {
+        "expression": "0.0",
+        "line": 34,
+        "targets": [
+          "budget_last"
+        ]
+      },
+      {
+        "expression": "{'allocatedGrowthBytes': 0, 'selfMaxRSSBytes': 0, 'childMaxRSSBytes': 0, 'conservativeHighWaterSumBytes': 0}",
+        "line": 35,
+        "targets": [
+          "budget_highwater"
+        ]
+      },
+      {
+        "expression": "0",
+        "line": 37,
+        "targets": [
+          "initial_allocated"
+        ]
+      },
+      {
+        "expression": "dict(os.environ, DEVELOPER_DIR=str(DEV), LC_ALL='C', GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0', GIT_ALLOW_PROTOCOL='https')",
+        "line": 38,
+        "targets": [
+          "env"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.original-task-stream-native-controller/1', 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'controller_pid': os.getpid(), 'controller_pgid': os.getpgid(0), 'status': 'PREFLIGHT', 'commands': [], 'tests_run': 0, 'nativeAcceptance': False, 'nativeDispatched': False, 'allActualChildrenClosed': False, 'innerChildrenClosed': False, 'sourceStable': False, 'cacheReuseSafe': False, 'originalOwnersReleased': False, 'generatorInvocations': 0, 'simulatorActions': 0, 'devi",
+        "line": 40,
+        "targets": [
+          "r"
+        ]
+      }
+    ]
+  },
+  "launchSpec": {
+    "bytes": 3548,
+    "identityFields": {
+      "allocationSHA256": "380b8d04ba38b4e1ad0ade7d26acdd3a7527534d949db30c3da78631655e9481",
+      "attempt": "baseline-r3-20261207-0620",
+      "bootstrapSHA256": "e2d2ab24aa2816b86a3aad5814c1622672033f063e0cd451510555c88895ddfd",
+      "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3",
+      "controllerSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+      "launcherSHA256": "38d679be95b4bb6053a43dd5412e995e505a1f17d36f94d5b1693ab2a031928e",
+      "nativeSpecSHA256": "2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9",
+      "rootAuthorizationReference": "Root-255b921a-one-original-TaskStream-baseline-r3-20261207-0620",
+      "schema": "pinkha.task-stream-native-launch-spec/1",
+      "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+      "supervisorSHA256": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2",
+      "workspace": "/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/root-launch-spec.json",
+    "r2JSONValues": [
+      {
+        "jsonPath": "$.reviewInputs.control-refusal.path",
+        "value": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json"
+      },
+      {
+        "jsonPath": "$.reviewInputs.control-refusal-root-disposition.path",
+        "value": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json"
+      },
+      {
+        "jsonPath": "$.reviewInputs.package.path",
+        "value": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-research-package-review-r2.json"
+      }
+    ],
+    "sha256": "af23832166d64009e028563dc81a4ecaca698636567116f8359f3fa48d68bfe1"
+  },
+  "launcher": {
+    "allR2Lines": [
+      {
+        "line": 250,
+        "text": "    \"control-refusal\":{\"path\":str(BASE/\"task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json\"),"
+      },
+      {
+        "line": 252,
+        "text": "    \"control-refusal-root-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json\","
+      },
+      {
+        "line": 256,
+        "text": "    \"package\":{\"path\":str(BASE/\"task-stream-research-package-review-r2.json\"),"
+      }
+    ],
+    "bytes": 22806,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/gcp_launcher.py",
+    "r2ExecutableStringConstants": [
+      {
+        "line": 250,
+        "scope": "<top-level>",
+        "value": "task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json"
+      },
+      {
+        "line": 252,
+        "scope": "<top-level>",
+        "value": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json"
+      },
+      {
+        "line": 256,
+        "scope": "<top-level>",
+        "value": "task-stream-research-package-review-r2.json"
+      }
+    ],
+    "sha256": "38d679be95b4bb6053a43dd5412e995e505a1f17d36f94d5b1693ab2a031928e",
+    "topLevelAssignments": [
+      {
+        "expression": "Path('/mnt/development/projects/evidence/pinkha-next-255b921a')",
+        "line": 5,
+        "targets": [
+          "BASE"
+        ]
+      },
+      {
+        "expression": "BASE / 'task-stream-completion-preclaim/native-outer-r4-manifest-keys'",
+        "line": 6,
+        "targets": [
+          "TRANSPORT_ROOT"
+        ]
+      },
+      {
+        "expression": "BASE / 'task-stream-completion-preclaim/native-controller-r6-final-r3-bindings'",
+        "line": 7,
+        "targets": [
+          "SOURCE_ROOT"
+        ]
+      },
+      {
+        "expression": "'/Users/m1/builds/pinkha-next-task-stream-controls-255b921a'",
+        "line": 8,
+        "targets": [
+          "CONTROL_ROOT"
+        ]
+      },
+      {
+        "expression": "'/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a'",
+        "line": 9,
+        "targets": [
+          "WORK"
+        ]
+      },
+      {
+        "expression": "'agent-3f0aa566e5f5467cb3a39b8f30884658'",
+        "line": 10,
+        "targets": [
+          "AGENT"
+        ]
+      },
+      {
+        "expression": "'conv-255b921ab603498188a57fe1ea49dfdb'",
+        "line": 11,
+        "targets": [
+          "CONVERSATION"
+        ]
+      },
+      {
+        "expression": "'chat-f5a7a372d31b4181a25a185af4a8ccc8'",
+        "line": 12,
+        "targets": [
+          "RUN"
+        ]
+      },
+      {
+        "expression": "'agent-47d24eb4e77347f6a89ad79ed46edd17'",
+        "line": 13,
+        "targets": [
+          "ROOT_AGENT"
+        ]
+      },
+      {
+        "expression": "'109bcd84-6a7a-475f-9c53-0cf427912d04'",
+        "line": 14,
+        "targets": [
+          "HOST"
+        ]
+      },
+      {
+        "expression": "'808c5075ab260a57844ba2c5127c7e1299ec9ffe'",
+        "line": 15,
+        "targets": [
+          "SOURCE"
+        ]
+      },
+      {
+        "expression": "'17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40'",
+        "line": 16,
+        "targets": [
+          "CONTROLLER_SHA"
+        ]
+      },
+      {
+        "expression": "'2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9'",
+        "line": 17,
+        "targets": [
+          "NATIVE_SPEC_SHA"
+        ]
+      },
+      {
+        "expression": "'e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2'",
+        "line": 18,
+        "targets": [
+          "SUPERVISOR_SHA"
+        ]
+      },
+      {
+        "expression": "'e2d2ab24aa2816b86a3aad5814c1622672033f063e0cd451510555c88895ddfd'",
+        "line": 19,
+        "targets": [
+          "BOOTSTRAP_SHA"
+        ]
+      },
+      {
+        "expression": "'5da2440428b5d52a5013fb6744b7ba1ccd521f349ebc022e6015b4c15380743c'",
+        "line": 20,
+        "targets": [
+          "CANCEL_SHA"
+        ]
+      },
+      {
+        "expression": "'e31bdbf6d9e07b65134fd6aef72abac798633d9dddea44c58ff643bce7b2c809'",
+        "line": 21,
+        "targets": [
+          "SNAPSHOT_SHA"
+        ]
+      },
+      {
+        "expression": "1024 ** 2",
+        "line": 22,
+        "targets": [
+          "MIB"
+        ]
+      },
+      {
+        "expression": "{signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}",
+        "line": 23,
+        "targets": [
+          "HANDLED"
+        ]
+      },
+      {
+        "expression": "time.monotonic()",
+        "line": 24,
+        "targets": [
+          "START"
+        ]
+      },
+      {
+        "expression": "START + 1350",
+        "line": 25,
+        "targets": [
+          "HARD"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 26,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "[]",
+        "line": 27,
+        "targets": [
+          "children"
+        ]
+      },
+      {
+        "expression": "{}",
+        "line": 28,
+        "targets": [
+          "retired"
+        ]
+      },
+      {
+        "expression": "{}",
+        "line": 29,
+        "targets": [
+          "handles"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 30,
+        "targets": [
+          "launch"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 31,
+        "targets": [
+          "cancel_attempted"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 32,
+        "targets": [
+          "remote_snapshot"
+        ]
+      },
+      {
+        "expression": "125",
+        "line": 33,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "argparse.ArgumentParser()",
+        "line": 34,
+        "targets": [
+          "a"
+        ]
+      },
+      {
+        "expression": "a.parse_args()",
+        "line": 38,
+        "targets": [
+          "args"
+        ]
+      },
+      {
+        "expression": "Path(args.launch_spec)",
+        "line": 221,
+        "targets": [
+          "specpath"
+        ]
+      },
+      {
+        "expression": "plain(specpath, MIB)",
+        "line": 222,
+        "targets": [
+          "raw"
+        ]
+      },
+      {
+        "expression": "json.loads(raw)",
+        "line": 223,
+        "targets": [
+          "spec"
+        ]
+      },
+      {
+        "expression": "CONTROL_ROOT + '/native-r3'",
+        "line": 233,
+        "targets": [
+          "control"
+        ]
+      },
+      {
+        "expression": "Path(spec['allocationGCPPath'])",
+        "line": 237,
+        "targets": [
+          "allocation_path"
+        ]
+      },
+      {
+        "expression": "plain(allocation_path, MIB)",
+        "line": 238,
+        "targets": [
+          "allocation_raw"
+        ]
+      },
+      {
+        "expression": "json.loads(allocation_raw)",
+        "line": 239,
+        "targets": [
+          "allocation"
+        ]
+      },
+      {
+        "expression": "{'control-refusal': {'path': str(BASE / 'task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/complete-control-only-custody-proof.json'), 'sha256': '8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236'}, 'control-refusal-root-disposition': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r2-control-refusal-custody-r1/root-control-only-refusal-disposition-r1.json', 'sha256': '16753195176c7d0407ae700a10a304374",
+        "line": 249,
+        "targets": [
+          "expected_reviews"
+        ]
+      },
+      {
+        "expression": "TRANSPORT_ROOT / 'existing-ubuntu-mac1-route-r3.json'",
+        "line": 264,
+        "targets": [
+          "route_path"
+        ]
+      },
+      {
+        "expression": "json.loads(plain(route_path, MIB))",
+        "line": 266,
+        "targets": [
+          "route"
+        ]
+      },
+      {
+        "expression": "Path(item['path'])",
+        "line": 271,
+        "targets": [
+          "path"
+        ]
+      },
+      {
+        "expression": "path.lstat()",
+        "line": 271,
+        "targets": [
+          "st"
+        ]
+      },
+      {
+        "expression": "path.read_bytes()",
+        "line": 274,
+        "targets": [
+          "configuration_raw"
+        ]
+      },
+      {
+        "expression": "path.lstat()",
+        "line": 275,
+        "targets": [
+          "after"
+        ]
+      },
+      {
+        "expression": "plain(TRANSPORT_ROOT / 'control_bootstrap.py', 64 * 1024).decode()",
+        "line": 279,
+        "targets": [
+          "bootstrap_code"
+        ]
+      },
+      {
+        "expression": "plain(TRANSPORT_ROOT / 'cancel_native.py', 64 * 1024).decode()",
+        "line": 280,
+        "targets": [
+          "CANCEL_CODE"
+        ]
+      },
+      {
+        "expression": "plain(TRANSPORT_ROOT / 'read_native_closure.py', 64 * 1024).decode()",
+        "line": 281,
+        "targets": [
+          "SNAPSHOT_CODE"
+        ]
+      },
+      {
+        "expression": "plain(TRANSPORT_ROOT / 'native-spec.json', MIB)",
+        "line": 284,
+        "targets": [
+          "native_spec_raw"
+        ]
+      },
+      {
+        "expression": "json.loads(native_spec_raw)",
+        "line": 286,
+        "targets": [
+          "native_spec"
+        ]
+      },
+      {
+        "expression": "{'run_original_task_stream_baseline.py': (SOURCE_ROOT / 'run_original_task_stream_baseline.py', CONTROLLER_SHA), 'native-spec.json': (TRANSPORT_ROOT / 'native-spec.json', NATIVE_SPEC_SHA), 'remote_supervisor.py': (TRANSPORT_ROOT / 'remote_supervisor.py', SUPERVISOR_SHA)}",
+        "line": 287,
+        "targets": [
+          "fixed_inputs"
+        ]
+      },
+      {
+        "expression": "row['path']",
+        "line": 292,
+        "targets": [
+          "name"
+        ]
+      },
+      {
+        "expression": "(SOURCE_ROOT / 'inputs' / name, row['sha256'])",
+        "line": 293,
+        "targets": [
+          "fixed_inputs['inputs/' + name]"
+        ]
+      },
+      {
+        "expression": "{}",
+        "line": 295,
+        "targets": [
+          "payload_files"
+        ]
+      },
+      {
+        "expression": "plain(path, MIB)",
+        "line": 297,
+        "targets": [
+          "data"
+        ]
+      },
+      {
+        "expression": "{'bytes': len(data), 'sha256': expected, 'base64': base64.b64encode(data).decode()}",
+        "line": 298,
+        "targets": [
+          "payload_files[name]"
+        ]
+      },
+      {
+        "expression": "{'bytes': len(allocation_raw), 'sha256': spec['allocationSHA256'], 'base64': base64.b64encode(allocation_raw).decode()}",
+        "line": 299,
+        "targets": [
+          "payload_files['root-allocation.json']"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-control-payload/1', 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'source': SOURCE, 'attempt': spec['attempt'], 'files': payload_files}",
+        "line": 301,
+        "targets": [
+          "payload"
+        ]
+      },
+      {
+        "expression": "(json.dumps(payload, sort_keys=True) + '\\n').encode()",
+        "line": 303,
+        "targets": [
+          "payload_raw"
+        ]
+      },
+      {
+        "expression": "BASE / 'task-stream-native-execution'",
+        "line": 304,
+        "targets": [
+          "parent"
+        ]
+      },
+      {
+        "expression": "parent / spec['attempt']",
+        "line": 308,
+        "targets": [
+          "attempt_root"
+        ]
+      },
+      {
+        "expression": "attempt_root / 'control-payload.json'",
+        "line": 311,
+        "targets": [
+          "payload_path"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-gcp-launch/1', 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'specSHA256': args.launch_spec_sha256, 'launcherSHA256': args.expected_launcher_sha256, 'source': SOURCE, 'attempt': spec['attempt'], 'phase': 'original-baseline13', 'started': now(), 'status': 'PREPARING_ONE_EXACT_NATIVE_LAUNCH', 'commands': [], 'automaticRetry': False, 'nativeTestsByGCP': 0, 'generatorInvocations': 0, 'compilerCommands': 0, 'deviceActions': 0, 'GCPBudget': {'dis",
+        "line": 313,
+        "targets": [
+          "r"
+        ]
+      },
+      {
+        "expression": "{**spec, 'agent': AGENT, 'conversation': CONVERSATION, 'run': RUN, 'allocationRecord': allocation, 'allocationRaw': allocation_raw.decode(), 'payloadSHA256': digest(payload_raw), 'fileIdentities': r['inputIdentities']}",
+        "line": 322,
+        "targets": [
+          "CFG"
+        ]
+      },
+      {
+        "expression": "start('one-native-launch', ssh_argv(remote(bootstrap_code)), payload_path)",
+        "line": 333,
+        "targets": [
+          "launch"
+        ]
+      },
+      {
+        "expression": "'ONE_ACTUAL_NATIVE_SSH_LAUNCH_IN_PROGRESS'",
+        "line": 334,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "'signal/output bound/deadline'",
+        "line": 336,
+        "targets": [
+          "r['cooperativeReason']"
+        ]
+      },
+      {
+        "expression": "{'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}",
+        "line": 340,
+        "targets": [
+          "r['error']"
+        ]
+      },
+      {
+        "expression": "repr(error)",
+        "line": 347,
+        "targets": [
+          "r['cancelRequestError']"
+        ]
+      },
+      {
+        "expression": "stop_local(launch)",
+        "line": 349,
+        "targets": [
+          "r['localSSHClosureAfterCooperativeGrace']"
+        ]
+      },
+      {
+        "expression": "{'type': type(error).__name__, 'message': str(error)}",
+        "line": 352,
+        "targets": [
+          "r['launchOutputRetentionError']"
+        ]
+      },
+      {
+        "expression": "[]",
+        "line": 355,
+        "targets": [
+          "boot"
+        ]
+      },
+      {
+        "expression": "json.loads(line)",
+        "line": 357,
+        "targets": [
+          "item"
+        ]
+      },
+      {
+        "expression": "boot[0]",
+        "line": 361,
+        "targets": [
+          "CFG['actualBootstrapOutput']"
+        ]
+      },
+      {
+        "expression": "read_snapshot()",
+        "line": 362,
+        "targets": [
+          "remote_snapshot"
+        ]
+      },
+      {
+        "expression": "{'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}",
+        "line": 364,
+        "targets": [
+          "r['remoteClosureReadError']"
+        ]
+      },
+      {
+        "expression": "[observe(p) for label, p in children]",
+        "line": 372,
+        "targets": [
+          "closed"
+        ]
+      },
+      {
+        "expression": "not any((x.get('launchIdentityUnknown') for x in r['commands'])) and all((x['parentReaped'] and x['signalAuthorityRetired'] and x['pidAbsent'] and x['groupAbsent'] for x in closed))",
+        "line": 373,
+        "targets": [
+          "all_local"
+        ]
+      },
+      {
+        "expression": "all_local and all((handles[id(p)][2].get('outputHandlesClosed') is True for label, p in children))",
+        "line": 375,
+        "targets": [
+          "all_local"
+        ]
+      },
+      {
+        "expression": "bool(launch is not None and remote_snapshot and (remote_snapshot.get('allOriginalProcessesClosed') is True))",
+        "line": 376,
+        "targets": [
+          "all_remote"
+        ]
+      },
+      {
+        "expression": "'No remote closure inferred without an actual launch handle'",
+        "line": 377,
+        "targets": [
+          "r['remoteNoLaunchUnproved']"
+        ]
+      },
+      {
+        "expression": "launch.returncode",
+        "line": 380,
+        "targets": [
+          "r['rawSSHExit']"
+        ]
+      },
+      {
+        "expression": "remote_snapshot['supervisorExit']",
+        "line": 380,
+        "targets": [
+          "r['supervisorExit']"
+        ]
+      },
+      {
+        "expression": "launch.returncode if 0 <= launch.returncode < 125 else 125 if launch.returncode == 125 else 1",
+        "line": 383,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 384,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 385,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "'ACTUAL_BASELINE_RESULT_AND_BOTH_HOST_CLOSURES_RETAINED'",
+        "line": 386,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "125",
+        "line": 387,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "'CLOSURE_PENDING_NO_RETRY'",
+        "line": 387,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024",
+        "line": 388,
+        "targets": [
+          "own_rss"
+        ]
+      },
+      {
+        "expression": "int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) * 1024",
+        "line": 389,
+        "targets": [
+          "child_rss"
+        ]
+      },
+      {
+        "expression": "sum((p.lstat().st_blocks * 512 for p in attempt_root.rglob('*')))",
+        "line": 390,
+        "targets": [
+          "allocated"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 395,
+        "targets": [
+          "r['actualSourceBudgetExceeded']"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 396,
+        "targets": [
+          "code"
+        ]
+      }
+    ]
+  },
+  "nativeSpec": {
+    "bytes": 12113,
+    "identityFields": {
+      "attempt": "baseline-r3-20261207-0620",
+      "cohort": "baseline",
+      "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3",
+      "controllerSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+      "methods": 13,
+      "schema": "pinkha.task-stream-baseline-native-spec/1",
+      "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/native-spec.json",
+    "r2JSONValues": [
+      {
+        "jsonPath": "$.inputs[0].path",
+        "value": "canonical-phase-accounting-r2.py"
+      },
+      {
+        "jsonPath": "$.currentPackagePeerReview.path",
+        "value": "task-stream-research-package-review-r2.json"
+      },
+      {
+        "jsonPath": "$.priorFailure.completeArchivePath",
+        "value": "/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz"
+      },
+      {
+        "jsonPath": "$.previousControlOnlyRefusal.attempt",
+        "value": "baseline-r2-20261207-0540"
+      }
+    ],
+    "sha256": "2e255c2c021b6c977d5d0a59691a390fa62ea83d0220f86aa20d884737b49ac9"
+  },
+  "supervisor": {
+    "allR2Lines": [],
+    "bytes": 19258,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r4-manifest-keys/remote_supervisor.py",
+    "r2ExecutableStringConstants": [],
+    "sha256": "e17c93bfdcc0dd9c02f009eea34e8bd58f4159cdb730aebbd850c5378d6b79e2",
+    "topLevelAssignments": [
+      {
+        "expression": "1024 ** 2",
+        "line": 19,
+        "targets": [
+          "MIB"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a')",
+        "line": 20,
+        "targets": [
+          "WORK"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/builds/pinkha-next-task-stream-controls-255b921a')",
+        "line": 21,
+        "targets": [
+          "CONTROL_ROOT"
+        ]
+      },
+      {
+        "expression": "'808c5075ab260a57844ba2c5127c7e1299ec9ffe'",
+        "line": 22,
+        "targets": [
+          "SOURCE"
+        ]
+      },
+      {
+        "expression": "'17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40'",
+        "line": 23,
+        "targets": [
+          "CONTROLLER_SHA"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 24,
+        "targets": [
+          "SOURCE_SPEC_SHA"
+        ]
+      },
+      {
+        "expression": "'agent-3f0aa566e5f5467cb3a39b8f30884658'",
+        "line": 25,
+        "targets": [
+          "AGENT"
+        ]
+      },
+      {
+        "expression": "'conv-255b921ab603498188a57fe1ea49dfdb'",
+        "line": 26,
+        "targets": [
+          "CONVERSATION"
+        ]
+      },
+      {
+        "expression": "'chat-f5a7a372d31b4181a25a185af4a8ccc8'",
+        "line": 27,
+        "targets": [
+          "RUN"
+        ]
+      },
+      {
+        "expression": "'agent-47d24eb4e77347f6a89ad79ed46edd17'",
+        "line": 28,
+        "targets": [
+          "ROOT_AGENT"
+        ]
+      },
+      {
+        "expression": "'109bcd84-6a7a-475f-9c53-0cf427912d04'",
+        "line": 29,
+        "targets": [
+          "HOST"
+        ]
+      },
+      {
+        "expression": "{signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}",
+        "line": 30,
+        "targets": [
+          "HANDLED"
+        ]
+      },
+      {
+        "expression": "time.monotonic()",
+        "line": 31,
+        "targets": [
+          "START"
+        ]
+      },
+      {
+        "expression": "START + 1025",
+        "line": 32,
+        "targets": [
+          "WORK_DEADLINE"
+        ]
+      },
+      {
+        "expression": "START + 1115",
+        "line": 33,
+        "targets": [
+          "HARD"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 34,
+        "targets": [
+          "p"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 35,
+        "targets": [
+          "retired"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 36,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 37,
+        "targets": [
+          "forwarded"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 38,
+        "targets": [
+          "launch_started"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 39,
+        "targets": [
+          "lease"
+        ]
+      },
+      {
+        "expression": "125",
+        "line": 40,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "argparse.ArgumentParser()",
+        "line": 41,
+        "targets": [
+          "a"
+        ]
+      },
+      {
+        "expression": "a.parse_args()",
+        "line": 48,
+        "targets": [
+          "args"
+        ]
+      },
+      {
+        "expression": "args.spec_sha256",
+        "line": 49,
+        "targets": [
+          "SOURCE_SPEC_SHA"
+        ]
+      },
+      {
+        "expression": "json.loads(os.environ.pop('TASK_STREAM_PARENT_SIGNAL_MASK'))",
+        "line": 50,
+        "targets": [
+          "bootstrap_mask"
+        ]
+      },
+      {
+        "expression": "CONTROL_ROOT / 'native-r3'",
+        "line": 58,
+        "targets": [
+          "CONTROL"
+        ]
+      },
+      {
+        "expression": "CONTROL / 'run_original_task_stream_baseline.py'",
+        "line": 59,
+        "targets": [
+          "CONTROLLER"
+        ]
+      },
+      {
+        "expression": "CONTROL / 'native-spec.json'",
+        "line": 60,
+        "targets": [
+          "SOURCE_SPEC"
+        ]
+      },
+      {
+        "expression": "CONTROL / 'evidence' / args.attempt",
+        "line": 61,
+        "targets": [
+          "PHASE"
+        ]
+      },
+      {
+        "expression": "CONTROL / (args.attempt + '-supervisor')",
+        "line": 62,
+        "targets": [
+          "PREFIX"
+        ]
+      },
+      {
+        "expression": "Path(str(PREFIX) + '.json')",
+        "line": 63,
+        "targets": [
+          "RECEIPT"
+        ]
+      },
+      {
+        "expression": "CONTROL_ROOT / (args.attempt + '.cancel.json')",
+        "line": 64,
+        "targets": [
+          "CANCEL"
+        ]
+      },
+      {
+        "expression": "Path('/Users/m1/.local/state/mac-storage/leases')",
+        "line": 65,
+        "targets": [
+          "LEASE_DIR"
+        ]
+      },
+      {
+        "expression": "LEASE_DIR / ('pinkha-next-task-stream-255b921a-' + args.attempt + '-supervisor.json')",
+        "line": 66,
+        "targets": [
+          "LEASE_PATH"
+        ]
+      },
+      {
+        "expression": "LEASE_DIR / ('pinkha-next-task-stream-255b921a-' + args.attempt + '.json')",
+        "line": 67,
+        "targets": [
+          "INNER_LEASE"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-supervisor/1', 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'source_sha': args.source, 'phase': 'original-baseline13', 'attempt': args.attempt, 'status': 'PREFLIGHT', 'supervisor_sha256': args.expected_supervisor_sha256, 'controller_sha256': CONTROLLER_SHA, 'source_spec_sha256': SOURCE_SPEC_SHA, 'allocation_plan_sha256': args.allocation_plan_sha256, 'wrapperPID': os.getpid(), 'wrapperPGID': os.getpgrp(), 'resourceBudget': {'diskBytes': 4 *",
+        "line": 68,
+        "targets": [
+          "r"
+        ]
+      },
+      {
+        "expression": "Path(args.allocation_plan)",
+        "line": 239,
+        "targets": [
+          "allocation_path"
+        ]
+      },
+      {
+        "expression": "regular(allocation_path, MIB)",
+        "line": 241,
+        "targets": [
+          "allocation_raw"
+        ]
+      },
+      {
+        "expression": "json.loads(allocation_raw)",
+        "line": 243,
+        "targets": [
+          "allocation"
+        ]
+      },
+      {
+        "expression": "path.lstat()",
+        "line": 255,
+        "targets": [
+          "st"
+        ]
+      },
+      {
+        "expression": "None",
+        "line": 263,
+        "targets": [
+          "stdout",
+          "stderr"
+        ]
+      },
+      {
+        "expression": "{'schema': 'pinkha.task-stream-native-supervisor-lease/1', 'project': 'Anytype / Pinkha', 'workspace': str(CONTROL), 'agent_id': AGENT, 'conversation_id': CONVERSATION, 'run': RUN, 'pid': os.getpid(), 'pgid': os.getpgrp(), 'source_head': args.source, 'attempt': args.attempt, 'state': 'running', 'closure_state': 'pending', 'closure_pending': True, 'estimate_incremental_bytes': 4 * MIB, 'estimate_memory_bytes': 24 * MIB, 'budgetWithinExistingSource': True, 'sourceBudgetDiskBytes': 64 * MIB, 'sourc",
+        "line": 265,
+        "targets": [
+          "lease"
+        ]
+      },
+      {
+        "expression": "[sys.executable, str(CONTROLLER), '--spec', str(SOURCE_SPEC), '--spec-sha256', SOURCE_SPEC_SHA, '--allocation', str(allocation_path), '--allocation-sha256', args.allocation_plan_sha256]",
+        "line": 275,
+        "targets": [
+          "argv"
+        ]
+      },
+      {
+        "expression": "argv",
+        "line": 277,
+        "targets": [
+          "r['exactControllerArgv']"
+        ]
+      },
+      {
+        "expression": "Path(str(PREFIX) + '.stdout').open('xb')",
+        "line": 278,
+        "targets": [
+          "stdout"
+        ]
+      },
+      {
+        "expression": "Path(str(PREFIX) + '.stderr').open('xb')",
+        "line": 279,
+        "targets": [
+          "stderr"
+        ]
+      },
+      {
+        "expression": "signal.pthread_sigmask(signal.SIG_BLOCK, HANDLED)",
+        "line": 280,
+        "targets": [
+          "previous"
+        ]
+      },
+      {
+        "expression": "sorted((int(x) for x in previous))",
+        "line": 284,
+        "targets": [
+          "inherited"
+        ]
+      },
+      {
+        "expression": "'import os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,' + repr(inherited) + ');os.execvpe(sys.argv[1],sys.argv[1:],os.environ)'",
+        "line": 285,
+        "targets": [
+          "bootstrap"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 287,
+        "targets": [
+          "launch_started"
+        ]
+      },
+      {
+        "expression": "subprocess.Popen([sys.executable, '-c', bootstrap, *argv], cwd=CONTROL, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr, start_new_session=True, env={**os.environ, 'DEVELOPER_DIR': '/Applications/Xcode.app/Contents/Developer'})",
+        "line": 288,
+        "targets": [
+          "p"
+        ]
+      },
+      {
+        "expression": "'finite-controller-deadline'",
+        "line": 299,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "'bounded-supervisor-log-limit'",
+        "line": 303,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "'supervisor-exception'",
+        "line": 310,
+        "targets": [
+          "cancelled"
+        ]
+      },
+      {
+        "expression": "min(HARD, time.monotonic() + 80)",
+        "line": 316,
+        "targets": [
+          "grace_end"
+        ]
+      },
+      {
+        "expression": "observe()",
+        "line": 319,
+        "targets": [
+          "r['controllerClosure']"
+        ]
+      },
+      {
+        "expression": "bool(launch_started and p is None)",
+        "line": 320,
+        "targets": [
+          "r['launchIdentityUnknown']"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 325,
+        "targets": [
+          "complete"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 328,
+        "targets": [
+          "r['noControllerDispatched']"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 329,
+        "targets": [
+          "complete"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 331,
+        "targets": [
+          "complete"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 333,
+        "targets": [
+          "complete"
+        ]
+      },
+      {
+        "expression": "{'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}",
+        "line": 334,
+        "targets": [
+          "r['closureError']"
+        ]
+      },
+      {
+        "expression": "[]",
+        "line": 336,
+        "targets": [
+          "errors"
+        ]
+      },
+      {
+        "expression": "errors",
+        "line": 341,
+        "targets": [
+          "r['outputCloseErrors']"
+        ]
+      },
+      {
+        "expression": "False",
+        "line": 342,
+        "targets": [
+          "complete"
+        ]
+      },
+      {
+        "expression": "complete",
+        "line": 343,
+        "targets": [
+          "r['allOriginalProcessesClosed']"
+        ]
+      },
+      {
+        "expression": "2",
+        "line": 345,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "p.returncode if 0 <= p.returncode < 125 else 125 if p.returncode == 125 else 1",
+        "line": 346,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 347,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'",
+        "line": 348,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "125",
+        "line": 350,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "'CLOSURE_PENDING'",
+        "line": 351,
+        "targets": [
+          "r['status']"
+        ]
+      },
+      {
+        "expression": "True",
+        "line": 356,
+        "targets": [
+          "r['wrapperMemoryBudgetExceeded']"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 357,
+        "targets": [
+          "code"
+        ]
+      },
+      {
+        "expression": "1",
+        "line": 357,
+        "targets": [
+          "r['exitCode']"
+        ]
+      }
+    ]
+  }
+}
