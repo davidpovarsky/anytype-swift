@@ -1,0 +1,76 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-root-intake-r1.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/source-study-root-intake-r1.py
+@@ -3,9 +3,9 @@
+ P=pathlib.Path;GIB=1024**3;MIB=1024**2
+ CONV="conv-255b921ab603498188a57fe1ea49dfdb";AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ ROOT=P("/Users/m1/builds/pinkha-next-root-cache-restore-255b921a")
+-base=P("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-heading-hierarchy-controller-20261207");assert not base.exists();base.mkdir()
++base=P("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-collected-source-study-controller-20261207");assert not base.exists();base.mkdir()
+ DISK=256*MIB;RAM=256*MIB
+-ledger=P("/Users/m1/.local/state/mac-storage/leases");leasePath=ledger/"pinkha-next-root-heading-hierarchy-intake-255b921a-r1.json";assert not leasePath.exists()
++ledger=P("/Users/m1/.local/state/mac-storage/leases");leasePath=ledger/"pinkha-next-root-collected-source-study-intake-255b921a-r1.json";assert not leasePath.exists()
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(path,deadline=None):
+  h=hashlib.sha256()
+@@ -42,9 +42,13 @@
+ assert sha("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-heading-paragraph-controller-20261206-r3/receipt.json")=="9c4133187091b2c0e55ff004867bc6b2bfaa0610b7ae980310d5cf2ba60ec26d"
+ assert sha("/Users/m1/builds/pinkha-next-255b921a/evidence/pdf-reservation-intake-ancestry-r1.json")=="010d9431c7781d81cf4f1df8d39fee9581db93faecc4b862f31c84c775f523a0"
+ assert sha("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-pdf-footnote-reservation-controller-20261206/receipt.json")=="944447653675612443575d38d5dad0c6e85ce3b5384f62976c3a734ad34ab1d3"
+-specs=json.loads('[{"label":"heading-hierarchy","leaf":"545832ab0ae3502e2570bf1fa46baeef22544787","source":"13f560c0b66480eb959834557b87274ee84281a5","proof":"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json","proofSHA256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a","allowedPaths":["AnyTypeTests/Pinkha/PinkhaNativeHeadingHierarchyTests.swift","Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift","Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift","Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift","Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift"],"allowedPrefixes":["docs/validation/20261206-next-heading-hierarchy/"],"expectedMergeBases":["1e640c7058d04649cd826a05cefc3258be79baf7"],"facts":{"actualNativeMethods":10,"actualNativePassed":10,"actualNativeFailed":0,"actualAppGrammarOnly":3,"fullAppTypecheckRuntimeDevice":"NOT_RUN","appFixtureRuntime":"NOT_RUN","mountedOriginalMoveSaveACKUndo":"NOT_RUN","sourceInputs":295,"originalKitInputs":417,"originalContractInputs":10,"executedBinaryMembers":38,"outerPacketMembers":960,"recursivePacketMembers":3622,"rootReadOnlyGitChildrenClosed":23,"rootVerifierSourceSHA256":"a0432c0c46f28a0560106ef5626349f057136535bdc3e43892bf820999722cc7","rootProofSHA256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a","independentRootClosureSHA256":"7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c","rootTransportSHA256":"f5acb57e1e5b3ef1799a9d461ae54e05d4b8946bf7fdc68434946f1ae22f6e59","rootClosureTransportSHA256":"58dbbe5988506a7c8f01795e9858e5c2b092d749180adaf2526bc0ef21c6c28f","originalTopicProofSHA256":"1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a","nativeReplay":false,"sourceRefusalAndPriorHistoryPreserved":true,"originalOwnerObligationsReleased":false},"description":"Adds original native heading subtree actions: nest below the immediately preceding eligible heading sibling, or move out after the actual heading parent. Capture remains synchronous before the original tracked Task, with exact owner/generation/path/subtree/target and once-only intent; original move/save/ACK/Undo stay authoritative. The full original PinkhaKit execution passed all ten methods; three App files passed syntax parsing only. Root independently streamed all3622 recursive evidence members and verified295 source/417 original Kit/10 original contracts,38 executed binary members, complete historical Topic custody and source refusal history. Actual Root controller plus23 Git children and both transports closed, three locks free, full proof immutable. Native App fixture execution, full App typecheck, mounted capture/save/ACK/Undo and device acceptance remain NOT_RUN; Sidebar and original broader obligations stay OPEN."}]')
+-spec=json.loads('{"peers":[{"agent_id":"agent-30674a23edc04dc3b3771c6d255c64dd","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":67108864,"memoryBytes":268435456},{"agent_id":"agent-3f0aa566e5f5467cb3a39b8f30884658","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":67108864,"memoryBytes":268435456},{"agent_id":"agent-ebb7b5e133444fe2b05edab1e3730b6d","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":704643072,"memoryBytes":536870912}]}')
++specs=json.loads('[{"label":"collected-source-study","leaf":"d0d6ccbd6e7241f1d77798cea1d9ec956fc37ebc","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","proof":"/Users/m1/builds/pinkha-next-255b921a/source-study-native/root-complete-verification-r1.json","proofSHA256":"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb","allowedPaths":["Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift","Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift","Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift"],"allowedPrefixes":["docs/validation/20261207-next-collected-source-study/"],"expectedMergeBases":["1e640c7058d04649cd826a05cefc3258be79baf7"],"facts":{"actualNativeMethods":10,"actualNativePassed":10,"actualNativeFailed":0,"actualAppGrammarOnly":3,"fullAppTypecheckRuntimeDevice":"NOT_RUN","mountedSourceStudyAndOriginalReaderHandoff":"NOT_RUN","sourceInputs":295,"originalKitInputs":417,"originalContractInputs":6,"executedBinaryMembers":38,"outerPacketMembers":1156,"recursivePacketMembers":4778,"recursiveRegularEntries":4770,"literalSymlinkEntries":8,"rootReadOnlyGitChildrenClosed":23,"rootVerifierSourceSHA256":"7c7f8528231e722eb03975f35cca0fc29cfe19940c69d8d37f1c55201b01b997","rootProofSHA256":"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb","independentRootClosureSHA256":"37dbd29ac9a5ea481683ee560c8b88b536fb0e2b3e521caef580e12f7a289a0e","rootTransportSHA256":"a5c383875c05d649e68bd45d179d0e4f1fb21bb8506571de848151458ab4bcd0","rootClosureTransportSHA256":"254066fd16965425e5d29d8d5b46de7bdc862eb97844cbbc262d4376f15b215c","originalHeadingProofSHA256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a","originalTopicProofSHA256":"1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a","previousQualifiedRootClosureSHA256":"6374803014d5d11fc8b0fc35b49221de857d3540054a4f5b41cf986074e56ca1","nativeReplay":false,"sourceRefusalsAndPriorHistoryPreserved":true,"originalOwnerObligationsReleased":false},"description":"Adds ordered study of the saved excerpts in an existing collected-source group through the original captured-source review. Exact ordered canonical records, including link-only entries and edition/source provenance, remain the membership witness. Next, Previous, Close, refresh and competing presentation retire the prior selection before reuse; original full-group and selected-source reads plus a synchronous currentness check authorize the once-only original reader handoff. Standalone review preserves its original final cancellation check. The original whole PinkhaKit execution passed ten methods; three App files passed grammar only. Root independently verified all4778 recursive entries,295 source/417 original Kit/6 original contracts,38 binaries, eight literal symlinks and the complete prior Heading/Topic success and failure custody. Root verifier controller and23 Git children closed, three locks free and complete proof unchanged. Full App typecheck, mounted source-study/reader navigation, offline/device/VoiceOver acceptance remain NOT_RUN; IDEA01/06 and original broader requirements remain OPEN."}]')
++spec=json.loads('{"peers":[{"agent_id":"agent-30674a23edc04dc3b3771c6d255c64dd","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":67108864,"memoryBytes":268435456},{"agent_id":"agent-3f0aa566e5f5467cb3a39b8f30884658","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":2214592512,"memoryBytes":1879048192},{"agent_id":"agent-ebb7b5e133444fe2b05edab1e3730b6d","conversation_id":"conv-255b921ab603498188a57fe1ea49dfdb","diskBytes":1241513984,"memoryBytes":1879048192}]}')
+ assert sha("/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1-independent-closure.json")=="7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c"
++assert sha("/Users/m1/builds/pinkha-next-255b921a/source-study-native/root-complete-verification-r1-independent-closure.json")=="37dbd29ac9a5ea481683ee560c8b88b536fb0e2b3e521caef580e12f7a289a0e"
++assert sha("/Users/m1/builds/pinkha-next-255b921a/evidence/heading-hierarchy-root-intake-independent-closure-r1.json")=="6374803014d5d11fc8b0fc35b49221de857d3540054a4f5b41cf986074e56ca1"
++assert sha("/Users/m1/builds/pinkha-next-255b921a/evidence/intake-heading-hierarchy-controller-20261207/receipt.json")=="c54da3869735e131d662ed6739eda3684e79327df52f8f7990b91d82cc56fcb7"
++assert sha(ledger/"pinkha-next-root-heading-hierarchy-intake-255b921a-r1.json")=="2e9772abc88c5230a2b57d1e586cd969315725a6930dff4b9a213e5c1c320829"
+ r={"schema":"pinkha-root-bounded-source-intake/1","at":utc(),"status":"PREFLIGHT","steps":[],"sourceSHA256":sha(__file__),"ownDiskBytes":DISK,"ownMemoryBytes":RAM,"nativeReplay":False}
+ handles=[];retired={};lease=None;env=dict(os.environ,LC_ALL="C")
+ def save():write(base/"receipt.json",r)
+@@ -180,8 +184,13 @@
+   return out.read_bytes()
+  with (root/".root-intake.lock").open("a+") as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  assert g("rev-parse","HEAD").decode().strip()=="065c3e893bdcf9765ab3890e5bb2236a33393aff"
++  assert g("rev-parse","HEAD").decode().strip()=="ea0e5a6933b84704b931cc100fdf966cc6fe8d07"
+   branch=g("branch","--show-current").decode().strip();assert branch=="codex/chatgpt-wave15-next-qualified-cohort-20261205"
++  refs_before_rows=g("show-ref","--head").decode().splitlines()
++  assert all(len(x.split())==2 for x in refs_before_rows)
++  refs_before={x.split()[1]:x.split()[0] for x in refs_before_rows};assert len(refs_before)==len(refs_before_rows)
++  mutable_refs={"HEAD","refs/heads/"+branch,"refs/remotes/origin/"+branch}
++  assert mutable_refs<=set(refs_before) and all(refs_before[k]=="ea0e5a6933b84704b931cc100fdf966cc6fe8d07" for k in mutable_refs)
+   before=g("status","--porcelain=v1","-z","--untracked-files=all");assert len([x for x in before.split(b"\0") if x])==19
+   assert len(before)==4296 and hashlib.sha256(before).hexdigest()=="3852ef91bbcba5f1bd20479010c7911185a6e10cac5f31082696dc3c819e79b3"
+   assert g("diff","--cached","--name-only")==b""
+@@ -205,7 +214,7 @@
+    assert g("status","--porcelain=v1","-z","--untracked-files=all")==before
+    actual=g("diff","--name-only",previous,merge).decode().splitlines();assert sorted(actual)==sorted(changes)
+    for p in changes:assert g("rev-parse","HEAD:"+p)==g("rev-parse",s["leaf"]+":"+p),(p,"merge changed source")
+-   d=repo/"docs/validation"/("20261206-next-"+s["label"]+"-intake");assert not d.exists();d.mkdir()
++   d=repo/"docs/validation"/("20261207-next-"+s["label"]+"-intake");assert not d.exists();d.mkdir()
+    shutil.copyfile(s["proof"],d/"root-verification.json")
+    receipt={"schema":"pinkha-root-scoped-intake-v1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"conversation":"conv-255b921ab603498188a57fe1ea49dfdb","agent":"agent-47d24eb4e77347f6a89ad79ed46edd17","previousHead":previous,"source":s["source"],"leaf":s["leaf"],"merge":merge,"proposedTree":proposed_tree,"allCommonBases":bases,"scope":actual,"rootProofSHA256":s["proofSHA256"],"qualification":s["facts"],"preexistingStatusPreserved":True,"nativeReplay":False}
+    (d/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+@@ -218,6 +227,12 @@
+    assert sha(rootoldproof)=="630407dd2075290f0aecb272c4c5493f85c65b40e90912feb71428bc8ec03a94"
+    g("push","origin","HEAD:refs/heads/"+branch)
+    assert g("ls-remote","origin","refs/heads/"+branch).decode().split()[0]==head
++   refs_after_rows=g("show-ref","--head").decode().splitlines()
++   assert all(len(x.split())==2 for x in refs_after_rows)
++   refs_after={x.split()[1]:x.split()[0] for x in refs_after_rows};assert len(refs_after)==len(refs_after_rows)
++   assert set(refs_after)==set(refs_before) and all(refs_after[k]==v for k,v in refs_before.items() if k not in mutable_refs),"Unrelated repository refs changed"
++   assert all(refs_after[k]==head for k in mutable_refs)
++   r["repositoryRefPreservation"]={"before":refs_before,"after":refs_after,"authorizedChangedRefs":sorted(mutable_refs),"allOtherRefsUnchanged":True};save()
+    out={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"label":s["label"],"head":head,"previousHead":previous,"merge":merge,"source":s["source"],"leaf":s["leaf"],"normalPush":True,"proofSHA256":s["proofSHA256"],"receiptSHA256":sha(d/"receipt.json"),"preexistingStatusUnchanged":True,"nativeReplay":False}
+    ev=base;ev.mkdir(exist_ok=True);dest=ev/"publication-r1.json";assert not dest.exists();dest.write_text(json.dumps(out,indent=2)+"\n");publications.append(out)
+   return {"publications":publications,"head":g("rev-parse","HEAD").decode().strip(),"statusRecords":19}
+@@ -229,7 +244,7 @@
+ try:
+  signal.alarm(480)
+  admission()
+- lease={"project":"Anytype / Pinkha","workspace":str(base),"state":"running","pid":os.getpid(),"started":utc(),"estimate_incremental_bytes":DISK,"estimate_memory_bytes":RAM,"agent_id":AGENT,"conversation_id":CONV,"purpose":"Qualified original HeadingHierarchy10 normal Git intake; no native tests","children":[{"pid":p.pid,"pgid":p.pid,"label":e["label"]} for p,e in handles]}
++ lease={"project":"Anytype / Pinkha","workspace":str(base),"state":"running","pid":os.getpid(),"started":utc(),"estimate_incremental_bytes":DISK,"estimate_memory_bytes":RAM,"agent_id":AGENT,"conversation_id":CONV,"purpose":"Qualified original SourceStudy10 normal Git intake; no native tests","children":[{"pid":p.pid,"pgid":p.pid,"label":e["label"]} for p,e in handles]}
+  write(leasePath,lease)
+  r["publication"]=perform_intake();r["status"]="QUALIFIED_SOURCE_NORMAL_PUSHED"
+ except BaseException as exc:
