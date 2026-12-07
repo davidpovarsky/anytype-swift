@@ -1,0 +1,207 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/run_original_anytypecore_baseline.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/run_original_anytypecore_baseline.py
+@@ -15,11 +15,11 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+-PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+-FIXTURE = "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift"
++PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
++FIXTURE = "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift"
+ LOCAL_PACKAGES = ("Modules/AnytypeCore","Modules/Logger","Modules/AppTarget")
+ COMPILED_ROOTS = ("Modules/AnytypeCore/AnytypeCore","Modules/AnytypeCore/Tests/AnytypeCoreTests",
+                   "Modules/Logger/Sources","Modules/AppTarget/Sources")
+@@ -43,7 +43,7 @@
+ initial_allocated = 0
+ env = dict(os.environ, DEVELOPER_DIR=str(DEV), LC_ALL="C", GIT_NO_LAZY_FETCH="1",
+            GIT_OPTIONAL_LOCKS="0", GIT_ALLOW_PROTOCOL="https")
+-r = {"schema":"pinkha.original-keyed-handler-native-controller/1",
++r = {"schema":"pinkha.original-synchronized-dictionary-native-controller/1",
+      "agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+      "controller_pid":os.getpid(),"controller_pgid":os.getpgid(0),
+      "status":"PREFLIGHT","commands":[],"tests_run":0,"nativeAcceptance":False,
+@@ -475,11 +475,11 @@
+ 
+ 
+ def package_rows():
+-    manifest=json.loads(exact_input("original-package-inputs.json","2cb023e96aa87cb60554c6946ad696b9efe8c8ad0942ad2cd0600a587798aba8"))
+-    assert manifest["baseline"]=="0aa56a45ff22c29f0d46b93d88aec23df071aad1"
+-    assert manifest["candidate"]=="daddfeee71849ec7511f344c71b672ae57595056"
++    manifest=json.loads(exact_input("original-package-inputs.json","fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"))
++    assert manifest["baseline"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++    assert manifest["candidate"]=="01eb9fe24b3da561ba208996b95c81d145c968a1"
+     assert manifest["originalFileCount"]==68 and manifest["phaseFileCount"]==69
+-    assert manifest["baselinePackageBytes"]==139753
++    assert manifest["baselinePackageBytes"]==139949
+     assert manifest["newOriginalManifest"] is False and manifest["copiedClassOrSubstituteModule"] is False
+     bodies={x["path"]:x["content"].encode("utf-8") for x in manifest["originalBodies"]}
+     assert len(bodies)==len(manifest["originalBodies"])==68
+@@ -499,9 +499,9 @@
+         assert hashlib.sha256(raw).hexdigest()==item["sha256"]
+         assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["gitBlob"]
+         result[name]={**item,"content":raw}
+-    assert sum(x["bytes"] for x in result.values())==139753
+-    assert result[PRODUCT]["gitBlob"]=="8875bbdcf50f9b8f2666a603513cbcb3ba364a0d"
+-    assert result[FIXTURE]["gitBlob"]=="0988f64226e91944f688755b2c6763347616136d"
++    assert sum(x["bytes"] for x in result.values())==139949
++    assert result[PRODUCT]["gitBlob"]=="20b8a645ba53f376300bf43ecab712dafb4000ee"
++    assert result[FIXTURE]["gitBlob"]=="97d725adb804174d400320e334188681a23e961e"
+     assert sum(name.startswith("Modules/AnytypeCore/Tests/AnytypeCoreTests/") for name in result)==7
+     return result
+ 
+@@ -546,14 +546,14 @@
+                     assert p.name!="mirrors.json", "No dependency redirection in package support"
+     assert {p.name for p in (root/"Modules").iterdir()}=={"AnytypeCore","Logger","AppTarget"}
+     assert {p.name for p in root.iterdir()}=={"Modules"}
+-    return {"source":spec["source"],"files":result,"fileCount":69,"sourceBytes":139753,
++    return {"source":spec["source"],"files":result,"fileCount":69,"sourceBytes":139949,
+             "wholeOriginalTestTarget":"AnytypeCoreTests","existingTestFiles":6,"newTestFiles":1,
+             "originalManifestChanged":False,"adaptations":[]}
+ 
+ def materialize_package():
+     assert not os.path.lexists(WORK), "New exclusive original-package workspace required"
+     WORK.mkdir(mode=0o700)
+-    put(WORK/".keyed-handler-owner.json",{"schema":"pinkha.keyed-handler-workspace/1",
++    put(WORK/".synchronized-dictionary-owner.json",{"schema":"pinkha.synchronized-dictionary-workspace/1",
+         "agent_id":AGENT,"conversation_id":CONVERSATION,"createdAt":now(),
+         "source":spec["source"],"attempt":spec["attempt"],"cacheReuseSafe":False})
+     for name,item in sorted(inputs.items()):
+@@ -592,8 +592,8 @@
+     return ["test",*locked,"-destination",DESTINATION,"-jobs","1",
+             "-parallel-testing-enabled","NO","-test-timeouts-enabled","YES",
+             "-default-test-execution-time-allowance","30","-maximum-test-execution-time-allowance","60",
+-            "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests",
+-            "-resultBundlePath",str(phase/"HandlerKeyStorageRegistration.xcresult"),
++            "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests",
++            "-resultBundlePath",str(phase/"SynchronizedDictionaryRelease.xcresult"),
+             "CODE_SIGNING_ALLOWED=NO"]
+ 
+ def original_dependency_map():
+@@ -657,7 +657,7 @@
+             "-c","protocol.allow=never","-c","core.fsmonitor=false","-c","gc.auto=0","-C",str(root)]
+ 
+ def checkout_provenance(root, original, expected_tree):
+-    owner=json.loads(regular(WORK/".keyed-handler-owner.json"))
++    owner=json.loads(regular(WORK/".synchronized-dictionary-owner.json"))
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+     assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
+     directories=owned_directory(root)
+@@ -806,10 +806,10 @@
+ 
+ def actual_cases():
+     fixture=regular(WORK/"source"/FIXTURE).decode("utf-8")
+-    expected=sorted("HandlerKeyStorageRegistrationTests/"+name+"()" for name in
++    expected=sorted("SynchronizedDictionaryReleaseTests/"+name+"()" for name in
+                     re.findall(r"^    func (test[A-Za-z0-9_]+)\(",fixture,re.M))
+     assert len(expected)==len(set(expected))==10 and expected==spec["expectedCases"]
+-    result_path=phase/"HandlerKeyStorageRegistration.xcresult"
++    result_path=phase/"SynchronizedDictionaryRelease.xcresult"
+     observation={"expected":expected,"rawNativeExit":r.get("nativeExit"),
+         "complete10":False,"nativeAcceptance":False,"cases":[],"counts":None,
+         "wholeAppAcceptance":False,"currentApplicationCallerClaim":False,
+@@ -877,9 +877,9 @@
+ def seal_complete_phase():
+     assert all(current_child_closure(label,p).get("historicallyClosed",False) for label,p in children)
+     if os.path.lexists(WORK):
+-        assert {p.name for p in WORK.iterdir()} <= {".keyed-handler-owner.json","source","cache"}
+-        if os.path.lexists(WORK/".keyed-handler-owner.json"):
+-            owner_raw=regular(WORK/".keyed-handler-owner.json")
++        assert {p.name for p in WORK.iterdir()} <= {".synchronized-dictionary-owner.json","source","cache"}
++        if os.path.lexists(WORK/".synchronized-dictionary-owner.json"):
++            owner_raw=regular(WORK/".synchronized-dictionary-owner.json")
+             with (phase/"workspace-owner-before-seal.json").open("xb") as handle: handle.write(owner_raw)
+     if leasepath is not None and os.path.lexists(leasepath):
+         lease_raw=regular(leasepath)
+@@ -897,7 +897,7 @@
+     manifests["raw-evidence"]=evidence; payloads["raw-evidence"]=phase
+     member_count=sum(len(x) for x in manifests.values())
+     assert member_count<=150000
+-    manifest={"schema":"pinkha.keyed-handler-complete-native-custody/1","attempt":spec["attempt"],
++    manifest={"schema":"pinkha.synchronized-dictionary-complete-native-custody/1","attempt":spec["attempt"],
+         "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+         "trees":manifests,"members":member_count,"actualCases":r.get("actualCases"),
+         "nativeExit":r.get("nativeExit"),"allExistingSelectedRootsRetained":True,
+@@ -979,7 +979,7 @@
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert os.getpgrp()==os.getpid(), "Explicit own controller session required"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a/native-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1")
+     for p in (P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",
+               LEDGER,LEDGER/"leases",LEDGER/"locks"):
+         st=p.lstat()
+@@ -991,17 +991,17 @@
+     assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_sha256
+     spec=json.loads(spec_raw); allocation=json.loads(allocation_raw)
+     controller_raw=regular(P(__file__)); controller_sha=hashlib.sha256(controller_raw).hexdigest()
+-    assert spec["schema"]=="pinkha.keyed-handler-baseline-native-spec/1"
++    assert spec["schema"]=="pinkha.synchronized-dictionary-baseline-native-spec/1"
+     assert spec["status"]=="SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT"
+-    assert spec["controllerSHA256"]==controller_sha and spec["source"]=="0aa56a45ff22c29f0d46b93d88aec23df071aad1"
+-    assert spec["candidateSourceNotAuthorized"]=="daddfeee71849ec7511f344c71b672ae57595056"
++    assert spec["controllerSHA256"]==controller_sha and spec["source"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++    assert spec["candidateSourceNotAuthorized"]=="01eb9fe24b3da561ba208996b95c81d145c968a1"
+     assert spec["cohort"]=="baseline" and spec["methods"]==10
+     assert spec["work"]==str(WORK) and spec["control"]==str(control) and spec["host"]==EXPECTED_HOST
+     assert spec["destination"]==DESTINATION and spec["jobs"]==1 and spec["simulator"] is False
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+     assert spec["attempt"]=="baseline-r1-20261207"
+-    assert allocation["schema"]=="pinkha.keyed-handler-root-native-allocation/1"
++    assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootAuthorizationReference"])
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootSourceReviewSHA256"])
+@@ -1036,12 +1036,12 @@
+     phase=evidence/spec["attempt"]
+     phase.mkdir(mode=0o700)
+     package=WORK/"source/Modules/AnytypeCore"
+-    leasepath=LEDGER/"leases"/("pinkha-next-keyed-handler-255b921a-"+spec["attempt"]+".json")
++    leasepath=LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+spec["attempt"]+".json")
+     assert not os.path.lexists(leasepath), "No lease replay"
+     r.update(attempt=spec["attempt"],source=spec["source"],cohort="baseline",
+         controllerSHA256=controller_sha,specSHA256=args.spec_sha256,
+         allocationSHA256=args.allocation_sha256,workspace=str(WORK),phase=str(phase),
+-        sourceInputCount=69,sourceInputBytes=139753,fixtureMethods=10,
++        sourceInputCount=69,sourceInputBytes=139949,fixtureMethods=10,
+         controlsInputCount=len(expected_inputs),originalPackageManifestUnchanged=True,
+         wholeOriginalTestTarget="AnytypeCoreTests",futureCandidateAuthorized=False)
+     for name,raw in (("executed-controller.py",controller_raw),("executed-spec.json",spec_raw),
+@@ -1054,7 +1054,7 @@
+ 
+ def original_xcode_command(label, limit):
+     assert label in ("original-resolve","original-schemes","original-destinations","original-native10")
+-    owner=json.loads(regular(WORK/".keyed-handler-owner.json"))
++    owner=json.loads(regular(WORK/".synchronized-dictionary-owner.json"))
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+     assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
+     verified=[]
+@@ -1084,11 +1084,11 @@
+     global lease
+     validate_controls(args)
+     capacity("admission")
+-    for name in ("pinkha-keyed-handler-255b921a-workspace.lock",
+-                 "pinkha-keyed-handler-255b921a-private-cache.lock",
+-                 "pinkha-keyed-handler-255b921a-native.lock"):
++    for name in ("pinkha-synchronized-dictionary-255b921a-workspace.lock",
++                 "pinkha-synchronized-dictionary-255b921a-private-cache.lock",
++                 "pinkha-synchronized-dictionary-255b921a-native.lock"):
+         acquire(LEDGER/"locks"/name)
+-    lease={"schema":"pinkha.keyed-handler-native-lease/1","agent_id":AGENT,
++    lease={"schema":"pinkha.synchronized-dictionary-native-lease/1","agent_id":AGENT,
+         "conversation_id":CONVERSATION,"run":RUN,"state":"running","status":"ADMITTED",
+         "workspace":str(WORK),"phase":spec["attempt"],"pid":os.getpid(),"pgid":os.getpgid(0),
+         "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+@@ -1222,7 +1222,7 @@
+             if all_closed: lease.pop("child_pid",None)
+             lease_save()
+             r["finishedLeaseSHA256"]=sha(leasepath)
+-        owner_path=WORK/".keyed-handler-owner.json"
++        owner_path=WORK/".synchronized-dictionary-owner.json"
+         if os.path.lexists(owner_path):
+             owner=json.loads(regular(owner_path))
+             assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
