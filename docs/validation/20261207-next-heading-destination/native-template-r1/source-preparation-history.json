@@ -1,0 +1,32 @@
+{
+  "schema": "pinkha-heading-destination-native-template-preparation-history/1",
+  "sourceOnly": true,
+  "nativeInvoked": false,
+  "MacInvoked": false,
+  "history": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-preparation-history-r1/source-materializer-r1-before-token-anchor.py",
+      "bytes": 292038,
+      "sha256": "f6038649e2a8ddbd3c649e27c94ccce83424117dab50df58037591239d531bbd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-preparation-history-r1/source-materializer-r1-failure.json",
+      "bytes": 923,
+      "sha256": "04c47de01cacdefb8916870d067d5012ea6da8acad8b29f5d5469f95b2f5a66a"
+    }
+  ],
+  "failure": {
+    "schema": "pinkha-heading-destination-source-template-preparation-history/1",
+    "scope": "GCP-only source materialization; no native/controller invocation",
+    "failure": {
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b372312f758d40c5a67738867874b719/script.py\", line 67, in <module>\n    assert newSpec.count(old)==1\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "request": "hreq_61b97afe0c8e40de"
+    },
+    "finding": "The spec-value literal guard omitted the preceding newline and counted an identical nested field. It stopped before creating the native template directory or writing controls.",
+    "correction": "Include the exact preceding newline in each top-level key/value replacement token. Actual controller/spec inputs and proposed product/native behavior are unchanged.",
+    "native": false,
+    "Mac": false
+  },
+  "correctionScope": "Only GCP spec replacement token anchoring; actual ca7b/6b7 inputs and proposed source behaviors were unchanged. Candidate controls were created only after exact forward/inverse and all23-function checks passed."
+}
