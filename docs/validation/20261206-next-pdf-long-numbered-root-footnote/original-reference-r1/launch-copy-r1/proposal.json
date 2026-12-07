@@ -1,0 +1,74 @@
+{
+  "schema": "pinkha-original-reference-launch-copy-source-proposal/1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "nativeInvocations": 0,
+  "publicNativeControls": "fd75a9e5ea7d9c1d8c95ec92ba99cac3790c6d2f",
+  "source": "0434644ea14d526e5e4583237deaa2022a9332f9",
+  "expectedRoot": "065c3e893bdcf9765ab3890e5bb2236a33393aff",
+  "packageInputs": 292,
+  "sourceAllocation": {
+    "diskBytes": 167772160,
+    "memoryBytes": 268435456
+  },
+  "bounds": {
+    "sourceSeconds": 300,
+    "transportSeconds": 340
+  },
+  "oldStageSHA256": "11033201e025a93f189bc82634f2323906abb9de3e6ceae27043a3981fb7c3c3",
+  "oldTransportSHA256": "4f8c274fecb471907b9f963c397a206f453cdab86834a6a49e860239563d04bd",
+  "sourceFunctions": 18,
+  "changedSourceFunctions": [
+    "snapshots"
+  ],
+  "unchangedSSHFunctions": 9,
+  "createOnlyCopies": {
+    "original-numbered-root-reference-controller-r1.py": [
+      "a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc",
+      37071
+    ],
+    "original-context-reference-r1-spec.json": [
+      "7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844",
+      14397
+    ],
+    "run-original-context-reference-r1.py": [
+      "b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a",
+      7615
+    ],
+    "original-context-reference-r1-remote.py": [
+      "87de0a0d1f0d30e2e449194ef07e0d019ef36aad1318d5c4a8771d52edc8af33",
+      12505
+    ]
+  },
+  "canonicalHelpers": "VERIFY_EXISTING_ONLY_NO_WRITES",
+  "peerBudget": "Conservatively includes separately allocated Heading native; native plan itself remains unchanged",
+  "files": [
+    {
+      "file": "original-reference-launch-copy-r1.py",
+      "bytes": 24778,
+      "sha256": "62dd2f6c14f2a3e65d17b71a1216dab0449c8ebb306ac92677dd43d1ce8177ec"
+    },
+    {
+      "file": "original-reference-launch-copy-r1-payload.json",
+      "bytes": 75175,
+      "sha256": "e96d36516a6a214004b60846a6a52b444452f666d24a23a538b7f84aac6587a5"
+    },
+    {
+      "file": "original-reference-launch-copy-r1-ssh.py",
+      "bytes": 8732,
+      "sha256": "118b4ec3869ec690e4706062f961e232cfd26ba0e82d9a81681bba9b09b39a8f"
+    },
+    {
+      "file": "stage.diff",
+      "bytes": 11664,
+      "sha256": "d3d76a5cbc538bfef253106701464cafde655fc2e21c1f78321e196073f12bc5"
+    },
+    {
+      "file": "ssh.diff",
+      "bytes": 6824,
+      "sha256": "bc98056d2901f98d0919d0fe163dc3c955a658da74fb4f3b744ec9a3c703852c"
+    }
+  ],
+  "nativeCacheAccess": false,
+  "GitMutation": false,
+  "qualification": "Source copy only; no native/source-test acceptance"
+}
