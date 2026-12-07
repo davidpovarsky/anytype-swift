@@ -1,0 +1,120 @@
+{
+  "activePIDs": [],
+  "allOwnedTransportProcessesClosed": true,
+  "bounds": {
+    "gcpSeconds": 155,
+    "memoryBytes": 268435456,
+    "remoteSeconds": 120
+  },
+  "error": "AssertionError()",
+  "exitCode": 125,
+  "files": [
+    {
+      "bytes": 1383304,
+      "file": "admission.json",
+      "sha256": "e9f6f3ef7497b5f7f82b7b9cda1a75f2b5630819646d0529028e96d7892c26ec"
+    },
+    {
+      "bytes": 8338,
+      "file": "binary-manifest.json",
+      "sha256": "33ffdaa18d009b2d57c8e3e8460a7176c579e7fb09376c90e2fd9a3c544eb722"
+    },
+    {
+      "bytes": 273366,
+      "file": "independent-closure.json",
+      "sha256": "214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea"
+    },
+    {
+      "bytes": 777,
+      "file": "launch-lease.json",
+      "sha256": "ba3d8f779a65bd5827139bf39857acd1e75c46c4f8e274914903d992417fffc4"
+    },
+    {
+      "bytes": 1203,
+      "file": "native-lease.json",
+      "sha256": "06dfb3aa88cfd8dc5618aa96c4a859c87522e947d1c3a1d5a140444fbb259095"
+    },
+    {
+      "bytes": 27763,
+      "file": "native-test.log",
+      "sha256": "d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5"
+    },
+    {
+      "bytes": 4159,
+      "file": "outer.json",
+      "sha256": "ea97bddfc83efbfcb996330e5a652bdd048c41b61c737a07adfc54931e7fdb24"
+    },
+    {
+      "bytes": 418550,
+      "file": "prior-native-independent-closure.json",
+      "sha256": "44796e4b21e35be9a97a2ce65e076026016b6296e31b9a40bce7c9d8c87bd1a4"
+    },
+    {
+      "bytes": 42309,
+      "file": "result-controller.json",
+      "sha256": "f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000"
+    },
+    {
+      "bytes": 61421,
+      "file": "spec.json",
+      "sha256": "b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517"
+    },
+    {
+      "bytes": 594,
+      "file": "storage-plan.json",
+      "sha256": "8da37dfa1302b1cb9133062b2585c0a5f607f4be3cb8ab620b4e448ebd338aa3"
+    },
+    {
+      "bytes": 798,
+      "file": "wrapper-launch-result.json",
+      "sha256": "bdb2fb86cb609b1a70e491be8520f8d413ebd8c4b2e1c8f40d02e99f0776d154"
+    }
+  ],
+  "finished": "2026-12-07T12:33:01.517421+00:00",
+  "launcherSHA256": "a4f2d2bc074388ef708a4d14bf92370d235b7413f3097e175de2d02b9eaa31ff",
+  "nativeInvocations": 0,
+  "ownKernelMaximumRSSBytes": 33804288,
+  "readOnlyRemote": true,
+  "remoteProof": {
+    "artifactCount": 82,
+    "artifactLogicalBytes": 3141784,
+    "bundleBytes": 2965047,
+    "bundleSHA256": "16e4ecaac6dbdf56c58b90d9cf88a14ee234ed8df6000e5c7d8eccdcf3bc77c4",
+    "nativeReplays": 0,
+    "observerPGID": 87675,
+    "observerPID": 87675,
+    "proofBytes": 273366,
+    "proofPath": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure.json",
+    "proofSHA256": "214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea",
+    "status": "BASELINE_CLOSURE_DIAGNOSTIC_ERROR"
+  },
+  "remoteSourceSHA256": "889617c53888c54bba52ddc80a12e51852701958de61250dadc0ad39d5c41851",
+  "retired": [
+    {
+      "exit": 125,
+      "freshObservation": {
+        "groupMembers": [],
+        "groupProbe": "ESRCH",
+        "numericPGID": 1947206,
+        "numericPID": 1947206,
+        "pidProbe": "ESRCH"
+      },
+      "futureSignalAuthority": false,
+      "kernelMaximumRSSBytes": 25624576,
+      "pgid": 1947206,
+      "pid": 1947206,
+      "retired": true,
+      "retiredAt": "2026-12-07T12:33:01.422881+00:00",
+      "serial": 1,
+      "signals": [],
+      "started": "2026-12-07T12:32:57.101023+00:00",
+      "wait4ReapedExactOwnPID": true
+    }
+  ],
+  "schema": "pinkha-hebrew-punctuation-full-custody-readback-transport/1",
+  "sshPGID": 1947206,
+  "sshPID": 1947206,
+  "started": "2026-12-07T12:32:57.098472+00:00",
+  "status": "READBACK_ERROR",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r1/hebrew-punctuation-full-custody-independent-r1-ssh.py\", line 109, in <module>\n    assert child.returncode==0 and value['status']=='BASELINE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' and q['allOwnObserverGroupsClosed'] is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

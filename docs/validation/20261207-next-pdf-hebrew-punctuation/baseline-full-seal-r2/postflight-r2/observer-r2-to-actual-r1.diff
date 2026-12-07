@@ -1,0 +1,38 @@
+--- actual889617-failed-R1
++++ corrected-diagnostic-partition-R2
+@@ -13,7 +13,7 @@
+ PUNCTUATION='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure.json'
++OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure-r2.json'
+ # This value must be populated from the actual, closed, hash-bound outer result.
+ # Template construction assigns no actual PID, exit code, native count or receipt hash.
+ EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 1, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json', 'leaseSHA256': 'ba3d8f779a65bd5827139bf39857acd1e75c46c4f8e274914903d992417fffc4', 'nativeResult': {'dependencyCount': 417, 'failedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'inputCount': 297, 'nativeAcceptance': False, 'ownedClosureVerified': True, 'passedMethods': [], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1/result-controller.json', 'resolveExit': 0, 'sha256': 'f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000', 'startedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'testExit': 1}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer.json', 'receiptSHA256': 'ea97bddfc83efbfcb996330e5a652bdd048c41b61c737a07adfc54931e7fdb24', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
+@@ -461,6 +461,17 @@
+ def retain(name,path,digest=None):
+  raw=bytes_checked(path,digest);documents[name]=raw;return json.loads(raw)
+ try:
++ # The failed first observer remains immutable and is not an acceptance proof.
++ priorFailed=retain('prior-full-custody-observer-failure-r1.json',BASE/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure.json','214bb1618ad0e89d0b7c55591c265e0a0ad1d21aa67486fe554f6320f747ffea')
++ assert priorFailed['status']=='BASELINE_CLOSURE_DIAGNOSTIC_ERROR' and priorFailed['nativeReplays']==0
++ assert priorFailed['observerPID']==priorFailed['observerPGID']==87675
++ assert priorFailed['allOwnObserverGroupsClosed'] is True and priorFailed['observerActivePIDs']==[]
++ assert [row['pid'] for row in priorFailed['observerChildren']]==[87682,87683,87688,87689,87702,87703,87704]
++ assert all(row['retired'] and row['wait4ReapedExactOwnPID'] and row['groupObservationAfterRetirement']==[] for row in priorFailed['observerChildren'])
++ proof['priorFailedCustodyObserver']=record(BASE/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure.json')
++ proof['priorFailedCustodyObserverCurrentObservations']=[observe(priorFailed['observerPID'],priorFailed['observerPGID'])]
++ proof['priorFailedCustodyObserverCurrentObservations'] += [observe(row['pid'],row['pgid']) for row in priorFailed['observerChildren']]
++ assert all(closed(row) for row in proof['priorFailedCustodyObserverCurrentObservations'])
+  # No-result/admission-only paths require their actual outcome-specific binding;
+  # this terminal-result template never manufactures a result from an absent file.
+  assert EXPECTED.get('nativeResult') is not None,'No terminal native result: preserve raw admission/outer evidence and review its actual closure path'
+@@ -572,7 +583,7 @@
+  proof['rootRepositoryAccessed']=False
+  assert derived is False and proof['methods']['counts']=={'started':2,'passed':0,'failed':2}
+  assert proof['methods']['rawCaseSummaries']==[['2','20','0']]*3
+- assert len(proof['methods']['failureLines'])==20
++ assert len(proof['methods']['failureLines'])==40
+  assert proof['methods']['log']['bytes']==27763 and proof['methods']['log']['sha256']=='d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5'
+  assert len(artifacts)==82 and sum(v['bytes'] for v in artifacts.values())==3141784
+  assert [sum(n.endswith(ext) for n in artifacts) for ext in ['.rgba.deflate','.json','.pdf']]==[0,62,20]
