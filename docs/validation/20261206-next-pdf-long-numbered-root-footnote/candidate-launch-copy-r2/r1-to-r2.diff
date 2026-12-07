@@ -1,0 +1,61 @@
+--- preserved-unexecuted-r1/stage.py
++++ candidate-r2/stage.py
+@@ -11,7 +11,7 @@
+ NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+-OUT=BASE/'coordination/candidate-launch-copy-r1.json'
++OUT=BASE/'coordination/candidate-launch-copy-r2.json'
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not OUT.exists() and not OUT.is_symlink()
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=256*1024**2
+@@ -193,8 +193,8 @@
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ MIB=1024**2
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-launch-copy-r1.json')
+-STAGE=BASE/'coordination/candidate-launch-copy-r1.py'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-launch-copy-r2.json')
++STAGE=BASE/'coordination/candidate-launch-copy-r2.py'
+ EXPECTED={'numbered-root-candidate-controller-r1.py': ('ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4', 41406), 'candidate-numbered-root-r1-spec.json': ('68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282', 52135), 'run-candidate-numbered-root-r1.py': ('fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83', 8217), 'candidate-numbered-root-r1-remote.py': ('2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf', 12491)}
+ HELPER={'canonical-phase-accounting-r2.py':('77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6',6408),
+  'canonical-phase-proof-inputs/root-cold-r4-receipt.json':('5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415',11508),
+@@ -248,7 +248,7 @@
+     freeze=spec['sourceFreezeFile'];regular_bytes(freeze['path'],freeze['sha256'],freeze['bytes'])
+     assert json.loads(P(freeze['path']).read_text())==spec['sourceFreeze']
+     tree={}
+-    for row in git('ls-tree','-rz',OLD,'--',DOCS).split(b'\0'):
++    for row in git('ls-tree','-rz',OLD,'--',DOCS,'docs/validation/20261206-next-pdf-long-styled-footnote/').split(b'\0'):
+         if not row:continue
+         meta,name=row.split(b'\t',1);mode,typ,oid=meta.split()
+         if name.decode() in spec['additionalInputFiles']:tree[name.decode()]=(mode,typ,oid.decode())
+
+--- preserved-unexecuted-r1/ssh.py
++++ candidate-r2/ssh.py
+@@ -3,12 +3,12 @@
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-candidate-launch-copy-r1'
+-REFERENCE=DIRECTORY/'candidate-launch-copy-r1.py'
+-PAYLOAD=DIRECTORY/'candidate-launch-copy-r1-payload.json'
+-STAGE_SHA='79a5ff42d0d6b8d0511cf8276c819b8f5b29b5aee40472de05f057e87ec88b33'
++DIRECTORY=BASE/'pdf-numbered-root-candidate-launch-copy-r2'
++REFERENCE=DIRECTORY/'candidate-launch-copy-r2.py'
++PAYLOAD=DIRECTORY/'candidate-launch-copy-r2-payload.json'
++STAGE_SHA='fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc'
+ PAYLOAD_SHA='78e1887ddead2e8b5c5fdae00e726725919a5b2e9d4fa231f2ae188fd63d27d2'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-launch-copy-r1.py'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-launch-copy-r2.py'
+ OUT=DIRECTORY/'launch-copy-r1-transport.stdout'
+ ERR=DIRECTORY/'launch-copy-r1-transport.stderr'
+ RECEIPT=DIRECTORY/'launch-copy-r1-transport.json'
+@@ -77,7 +77,7 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==26385 and sha(REFERENCE)==STAGE_SHA
++assert REFERENCE.stat().st_size==26443 and sha(REFERENCE)==STAGE_SHA
+ assert PAYLOAD.stat().st_size==119592 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
