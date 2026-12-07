@@ -1,6 +1,8 @@
 # Original TaskStream finite completion
 
-Status: SOURCE ONLY. The original baseline and all 13 new methods are NOT_RUN.
+Status: SOURCE ONLY. The original baseline `808c5075ab260a57844ba2c5127c7e1299ec9ffe` and the candidate each contain the identical 13 new methods. Both cohorts are NOT_RUN.
+
+This candidate changes only the original producer by adding its one-line deferred finish. Baseline parent and complete fixture bytes are retained.
 
 Task: [1221207814312314](https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221207814312314).
 Qualified starting commit: `ea0e5a6933b84704b931cc100fdf966cc6fe8d07`.

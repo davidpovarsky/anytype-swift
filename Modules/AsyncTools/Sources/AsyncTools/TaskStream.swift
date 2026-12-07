@@ -6,6 +6,7 @@ public extension AsyncStream {
         
         return AsyncStream { continuation in
             let task = Task {
+                defer { continuation.finish() }
                 await operation { element in
                     continuation.yield(element)
                 }
