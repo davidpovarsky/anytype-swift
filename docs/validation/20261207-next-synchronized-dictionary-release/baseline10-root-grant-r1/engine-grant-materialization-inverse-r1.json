@@ -1,0 +1,83 @@
+{
+  "actualAllocation": {
+    "bytes": 1086,
+    "gitBlobSHA1": "06c5f37f833e5612df7c205dcf407d74d250d630",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/root-allocation.json",
+    "sha256": "22e21e130a78ac5ec5c91b2c3286df9d5d0da64bb63db10db3e2d6e6ef5f1ed8"
+  },
+  "actualLaunch": {
+    "bytes": 5649,
+    "gitBlobSHA1": "48db281f3b433d742308af5b26312ce094a2126a",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/launch-spec.json",
+    "sha256": "e372afd1d5c1b0c3bcf04975a891f0d0cab0b6624758d7fde4be2a36b48b8141"
+  },
+  "allOtherJSONFieldsAndRawBytesUnchanged": true,
+  "allocationOperations": [
+    {
+      "count": 1,
+      "field": "authorized",
+      "new": "\"authorized\": true",
+      "old": "\"authorized\": false"
+    },
+    {
+      "count": 1,
+      "field": "rootAuthorizationReference",
+      "new": "\"rootAuthorizationReference\": \"a6aa4c0016165af05f2bb804594ba46bdd3e4ecb5aa348235ae0a76ec8eca3ff\"",
+      "old": "\"rootAuthorizationReference\": \"UNBOUND_ROOT_GRANT_REQUIRED\""
+    }
+  ],
+  "allocationTemplate": {
+    "bytes": 1050,
+    "gitBlobSHA1": "2863db0ddc5232994d1dd189b5a8413749d4e726",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/root-allocation.source-reviewed.template.json",
+    "sha256": "f36a5d540f6c006e965988dfb7bb89cfefe3b6ea7e770861632a525a2f230138"
+  },
+  "fullInverseToBothTemplatesExact": true,
+  "grant": {
+    "bytes": 8993,
+    "gitBlobSHA1": "2012938d361e62906dc0df51f876e34bebff28d4",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-root-grant-r1/root-one-original-baseline-grant-r1.json",
+    "sha256": "a6aa4c0016165af05f2bb804594ba46bdd3e4ecb5aa348235ae0a76ec8eca3ff"
+  },
+  "launchOperations": [
+    {
+      "count": 1,
+      "field": "status",
+      "new": "\"status\": \"ROOT_ALLOCATED_ONE_ORIGINAL_BASELINE\"",
+      "old": "\"status\": \"SOURCE_ONLY_UNBOUND_ROOT_NATIVE_GRANT\""
+    },
+    {
+      "count": 1,
+      "field": "rootAuthorizationReference",
+      "new": "\"rootAuthorizationReference\": \"a6aa4c0016165af05f2bb804594ba46bdd3e4ecb5aa348235ae0a76ec8eca3ff\"",
+      "old": "\"rootAuthorizationReference\": \"UNBOUND_ROOT_GRANT_REQUIRED\""
+    },
+    {
+      "count": 1,
+      "field": "allocationSHA256",
+      "new": "\"allocationSHA256\": \"22e21e130a78ac5ec5c91b2c3286df9d5d0da64bb63db10db3e2d6e6ef5f1ed8\"",
+      "old": "\"allocationSHA256\": \"UNBOUND_ACTUAL_ROOT_ALLOCATION_SHA256\""
+    },
+    {
+      "count": 1,
+      "field": "nativeAllocation",
+      "new": "\"nativeAllocation\": true",
+      "old": "\"nativeAllocation\": false"
+    },
+    {
+      "count": 1,
+      "field": "templateBoundary",
+      "new": "\"templateBoundary\": \"An exact separate Root grant authorizes one original baseline10 attempt only; complete actual input/public readback and fresh runtime admission remain mandatory before invocation.\"",
+      "old": "\"templateBoundary\": \"The allocation is unauthorized; this is not an actual launch spec or actual payload manifest.\""
+    }
+  ],
+  "launchTemplate": {
+    "bytes": 5501,
+    "gitBlobSHA1": "ac377abaef961f879e2aff5c97f637e851add2a6",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/launch-spec.source-reviewed.template.json",
+    "sha256": "616b467252775e270b13af8d8d098822f1d03afceb3848b9a194d6ae63569d1b"
+  },
+  "nativeInvocations": 0,
+  "runtimeSourceMutations": 0,
+  "schema": "pinkha-dictionary-actual-root-grant-only-materialization-inverse/1"
+}
