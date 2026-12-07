@@ -1,0 +1,738 @@
+{
+  "R1WholeSourceReview": {
+    "definitions": {
+      "controller": {
+        "TaskInfoKind": "ClassDef",
+        "allDefinitionsIncludeNested": true,
+        "changed": [],
+        "unchanged": [
+          "TaskInfo",
+          "additionalManifest",
+          "amount",
+          "bundleManifest",
+          "checkCancellation",
+          "checked",
+          "cmd",
+          "dependencyManifest",
+          "get",
+          "groupInfo",
+          "kernel",
+          "packageManifest",
+          "requestCancellation",
+          "runNative",
+          "save",
+          "sha",
+          "taskInfo",
+          "utc",
+          "write"
+        ]
+      },
+      "remote": {
+        "TaskInfoKind": null,
+        "allDefinitionsIncludeNested": true,
+        "changed": [
+          "reconcile"
+        ],
+        "unchanged": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "numeric",
+          "put",
+          "regular",
+          "retire",
+          "save",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ]
+      },
+      "ssh": {
+        "TaskInfoKind": null,
+        "allDefinitionsIncludeNested": true,
+        "changed": [],
+        "unchanged": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "observation",
+          "retire",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ]
+      },
+      "wrapper": {
+        "TaskInfoKind": null,
+        "allDefinitionsIncludeNested": true,
+        "changed": [],
+        "unchanged": [
+          "consume",
+          "forward",
+          "ownedController",
+          "requestCancellation"
+        ]
+      }
+    },
+    "finding": {
+      "detail": "R1 methodPairs used two arrays, while the actual accepted independent outcome reader indexes class/method object keys. The native controller selects through unchanged classes/methods/filter; no native execution occurred.",
+      "foundBy": "/root/pdf_export",
+      "originalSpecSHA256": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a",
+      "resolution": "R2 restores only methodPairs object schema plus dependent source hashes and its GCP proposal directory. R1 remains unexecuted history."
+    },
+    "scopeRead": "Full 44,844-byte controller, full wrapper, remote supervisor and strict-SSH launcher; whole derivations, spec, original raw history and current38 manifest.",
+    "specTopLevelChangeCount": 22,
+    "specWholeInverseExact": true,
+    "status": "REVIEWED_WITH_PREEXECUTION_METHODPAIR_SCHEMA_FINDING_RETAINED",
+    "wholeInverses": [
+      {
+        "childSHA256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da",
+        "forwardWholeBytesExact": true,
+        "kind": "controller",
+        "operations": 15,
+        "parentSHA256": "ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4",
+        "reverseWholeBytesExact": true
+      },
+      {
+        "childSHA256": "9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39",
+        "forwardWholeBytesExact": true,
+        "kind": "remote",
+        "operations": 14,
+        "parentSHA256": "2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf",
+        "reverseWholeBytesExact": true
+      },
+      {
+        "childSHA256": "cd044775e43da97a4c20d370a08232dca836246c70b2a9bb750335b1919ce10d",
+        "forwardWholeBytesExact": true,
+        "kind": "ssh",
+        "operations": 14,
+        "parentSHA256": "044e626ab6c071d06dc69656338e50028c134447e0f6b2e849489e2378c1367a",
+        "reverseWholeBytesExact": true
+      },
+      {
+        "childSHA256": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2",
+        "forwardWholeBytesExact": true,
+        "kind": "wrapper",
+        "operations": 12,
+        "parentSHA256": "fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83",
+        "reverseWholeBytesExact": true
+      }
+    ]
+  },
+  "R2ExactCorrection": {
+    "actualOriginalReaderContract": {
+      "functionSHA256": "3ec63327470e91cb2ce0c4e55a78a2e0185baeca14a2df99a0126cbdc3801a9f",
+      "futureObserverMustBindTwoMethods": true,
+      "objectPairsExact": true,
+      "originalTenMethodReaderExecuted": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-native-postflight-r1/candidate-native-independent-observer-r1.py",
+      "sha256": "792044ed56d4f34c93c72ceec7fc6a0a8f0e54f3bfab2c9b7b80a3869270ce75"
+    },
+    "allDefinitions": {
+      "hebrew-punctuation-baseline-controller-r1.py": {
+        "allExact": true,
+        "count": 19,
+        "names": [
+          "TaskInfo",
+          "additionalManifest",
+          "amount",
+          "bundleManifest",
+          "checkCancellation",
+          "checked",
+          "cmd",
+          "dependencyManifest",
+          "get",
+          "groupInfo",
+          "kernel",
+          "packageManifest",
+          "requestCancellation",
+          "runNative",
+          "save",
+          "sha",
+          "taskInfo",
+          "utc",
+          "write"
+        ]
+      },
+      "hebrew-punctuation-baseline-r1-remote.py": {
+        "allExact": true,
+        "count": 13,
+        "names": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "numeric",
+          "put",
+          "reconcile",
+          "regular",
+          "retire",
+          "save",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ]
+      },
+      "hebrew-punctuation-baseline-r1-strict-ssh.py": {
+        "allExact": true,
+        "count": 9,
+        "names": [
+          "cancel",
+          "cleanup",
+          "group",
+          "now",
+          "observation",
+          "retire",
+          "sha",
+          "signal_owned",
+          "wait_once"
+        ]
+      },
+      "run-hebrew-punctuation-baseline-r1.py": {
+        "allExact": true,
+        "count": 4,
+        "names": [
+          "consume",
+          "forward",
+          "ownedController",
+          "requestCancellation"
+        ]
+      }
+    },
+    "metadata": [
+      {
+        "bytes": 44844,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-controller-r1.py",
+        "sha256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da"
+      },
+      {
+        "bytes": 54053,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-spec.json",
+        "sha256": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63"
+      },
+      {
+        "bytes": 8458,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/run-hebrew-punctuation-baseline-r1.py",
+        "sha256": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434"
+      },
+      {
+        "bytes": 12678,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-remote.py",
+        "sha256": "f9c210f3425e094a790a648fa7da185c344b6fcec80f953c6954dea4fd68693a"
+      },
+      {
+        "bytes": 8301,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-strict-ssh.py",
+        "sha256": "de1ee594bc1c7acfcdbc923bc4a99bf3c504e96a5aab009646eb5aa0eb690363"
+      },
+      {
+        "bytes": 6910,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/schema-correction-and-full-inverse-r1.json",
+        "sha256": "3bf0fe76f5962103dfa2a9d0cbc927e39784284c74e3960b8187af2a88443dcc"
+      },
+      {
+        "bytes": 2339,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/actual-original-reader-contract-r1.py",
+        "sha256": "3ec63327470e91cb2ce0c4e55a78a2e0185baeca14a2df99a0126cbdc3801a9f"
+      }
+    ],
+    "methodPairs": [
+      {
+        "class": "PinkhaPDFHebrewPunctuationTests",
+        "method": "testOriginalLongHebrewPunctuationBodyDocuments"
+      },
+      {
+        "class": "PinkhaPDFHebrewPunctuationTests",
+        "method": "testOriginalLongHebrewPunctuationCanonicalTableCells"
+      }
+    ],
+    "specOnlyChangedKey": "methodPairs",
+    "specWholeInverseExact": true,
+    "wholeInverses": [
+      {
+        "childSHA256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da",
+        "file": "hebrew-punctuation-baseline-controller-r1.py",
+        "operations": 0,
+        "parentSHA256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "childSHA256": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434",
+        "file": "run-hebrew-punctuation-baseline-r1.py",
+        "operations": 1,
+        "parentSHA256": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "childSHA256": "f9c210f3425e094a790a648fa7da185c344b6fcec80f953c6954dea4fd68693a",
+        "file": "hebrew-punctuation-baseline-r1-remote.py",
+        "operations": 2,
+        "parentSHA256": "9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "childSHA256": "de1ee594bc1c7acfcdbc923bc4a99bf3c504e96a5aab009646eb5aa0eb690363",
+        "file": "hebrew-punctuation-baseline-r1-strict-ssh.py",
+        "operations": 4,
+        "parentSHA256": "cd044775e43da97a4c20d370a08232dca836246c70b2a9bb750335b1919ce10d",
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ]
+  },
+  "assessment": [
+    "All 15 controller substitutions from accepted ee1c invert exactly; all 18 controller functions plus TaskInfo class, including nested definitions, are unchanged. Only top-level source/history/method bindings and acceptance metadata change.",
+    "The current cache preflight requires exact dd372 source, actual ten passed methods, all literal case summaries,294/417 source/dependency counts,136 original artifact files/250253142 bytes/55 bitmaps and exact current38 binary manifest. All original values independently match the retained raw673945 receipt and45b393 manifest.",
+    "The separately retained original capture requires043/1PASS,292/417 and37 artifacts/131937072 bytes/32 bitmaps. Its old live path is not used as the current bundle witness. Original277 red2FAIL/8 retains289/417,24 artifacts and its sealed38; no old failure is converted into acceptance.",
+    "The new package remains the full original297-input PinkhaKit graph with the unchanged fc4 dependency and71 original reference files. Actual source receipt, complete source manifest, additional inputs, original pins and protected Writer/fixture hashes remain mandatory before resolution.",
+    "Exactly the two genuine punctuation methods are selected. Short controls precede their corresponding long exports inside the unchanged fixture; no forced default-typesetter failure, expected red/green result, oracle recapture, copy804/color69 or full-App qualification is asserted.",
+    "All four layers refuse UNBOUND before their respective work/child/lease/SSH dispatch. Actual source receipt, independent source closure, queue disposition, current peer bindings and a separate Root allocation remain null/ungranted.",
+    "The original owned lifecycle remains exact: wrapper forwards cancellation to the registered unreaped controller, native controller cooperatively closes its own groups, remote supervisor retains the40-second grace and never acquires signal authority from receipt-derived numeric observations. GCP and remote identity retirement remains permanent.",
+    "Remote reconcile changed only the actual launch-result and repository namespace relative to the accepted parent. Native receipt fields, raw negative exit handling, all phase closure checks and successful/refused/red outcome separation remain intact.",
+    "R2 changes only methodPairs schema, one wrapper hash, two remote hashes, and four SSH hash/directory substitutions. Controller bytes, selectors, fixture, historical evidence, native/resource deadlines and all19/4/13/9 definitions remain exact R1.",
+    "The original7920 observed_methods function is evidence for object keys only. Its fixed ten-method count and labels are historical; a separately reviewed two-method observer remains required before future use. This review did not run that original reader or qualify a future observer.",
+    "Native1GiB/1.5GiB is a proposal. The current frozen peer table and future queue fields do not authorize concurrent O6 execution; final source and current-resource binding remains mandatory."
+  ],
+  "atUTC": "2026-12-07T09:11:00.743089+00:00",
+  "diagnostics": [
+    {
+      "detail": "The first independent metadata-read script had an unterminated dictionary-key literal. Python rejected that reader before source access or execution; a corrected separate reader performed the hash-bound source read.",
+      "kind": "REVIEWER_PARSE_ERROR_BEFORE_SOURCE_READ",
+      "returncode": 1,
+      "traceback": "File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_31c3eccd50774fb8a3d21d3a61df7883/script.py\", line 17\n    defs[n]=[{'name:x.name,'type':type(x).__name__,'line':x.lineno,'end':x.end_lineno}for x in ast.parse(src).body if isinstance(x,(ast.FunctionDef,ast.ClassDef,ast.AsyncFunctionDef))]\n                                                                       ^\nSyntaxError: unterminated string literal (detected at line 17)"
+    },
+    {
+      "detail": "The first raw-history summary tried to index originalReferenceCaptureOnly for every original receipt. The older277 receipt legitimately lacks that key. The corrected reader records key presence/null while retaining strict actual current/reference assertions.",
+      "kind": "REVIEWER_OLD_SCHEMA_FIELD_PREMISE",
+      "returncode": 1,
+      "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f3a3e00a48924ef49b9b619e3385e218/script.py\", line 69, in <module>\n    facts.append({'scope':label,'path':str(H/name),'sha256':h,'source':q['source'],'resolveExit':q['resolveExit'],'testExit':q['testExit'],'startedMethods':q['startedMethods'],'passedMethods':q['passedMethods'],'failedMethods':q['failedMethods'],'nativeCaseSummaries':q['nativeCaseSummaries'],'nativeAcceptance':q['nativeAcceptance'],'originalReferenceCaptureOnly':q['originalReferenceCaptureOnly'],'inputCount':q['inputCount'],'dependencyCount':q['dependencyCount'],'bundleMembers':q['binary']['members'],'artifactCount':len(q['artifactFiles']),'artifactBytes':sum(r['bytes']for r in q['artifactFiles'].values()),'rgbaFiles':sum(n.endswith('.rgba.deflate')for n in q['artifactFiles'])})\n                                                                                                                                                                                                                                                                                                                                                                             ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'originalReferenceCaptureOnly'"
+    }
+  ],
+  "executableNamespace": {
+    "allSourceSpecWrapperControllerRemoteHashLinksExact": true,
+    "bindings": [
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1",
+        "binding": "controller.work",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-admission.json",
+        "binding": "controller.admit",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-admission.json"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-spec.json",
+        "binding": "wrapper.specPath",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-spec.json"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-controller-r1.py",
+        "binding": "wrapper.controller",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-controller-r1.py"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-spec.json",
+        "binding": "remote.SPEC",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1-spec.json"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/run-hebrew-punctuation-baseline-r1.py",
+        "binding": "remote.WRAPPER",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/run-hebrew-punctuation-baseline-r1.py"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-controller-r1.py",
+        "binding": "remote.CONTROLLER",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-controller-r1.py"
+      },
+      {
+        "actual": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1.json",
+        "binding": "remote.INNER",
+        "expected": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1.json"
+      },
+      {
+        "actual": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json",
+        "binding": "remote.LEASE",
+        "expected": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer",
+        "binding": "remote.PREFIX",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer"
+      },
+      {
+        "actual": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-remote.py",
+        "binding": "ssh.REMOTE",
+        "expected": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-remote.py"
+      },
+      {
+        "actual": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2",
+        "binding": "ssh.DIRECTORY",
+        "expected": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2"
+      },
+      {
+        "actual": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-spec.json",
+        "binding": "ssh.SPEC_LOCAL",
+        "expected": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-spec.json"
+      }
+    ],
+    "fullPhasePathsRead": true,
+    "liveHistoricalPathsDoNotAuthorizeSignals": true,
+    "unboundGuards": {
+      "controller": {
+        "line": 6,
+        "source": "assert spec['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline: no Mac work or native dispatch'"
+      },
+      "remote": {
+        "line": 144,
+        "source": "assert json.loads(SPEC.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline supervisor; no launch lease or child'"
+      },
+      "ssh": {
+        "line": 83,
+        "source": "assert json.loads(SPEC_LOCAL.read_text())['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline; no SSH dispatch'"
+      },
+      "wrapper": {
+        "line": 75,
+        "source": "assert spec['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND original baseline wrapper; no controller dispatch'"
+      }
+    }
+  },
+  "inputAndMethodScope": {
+    "actualNativeOutcome": "NOT_RUN",
+    "captureEnvironmentForbidden": true,
+    "captureMethodsSelected": 0,
+    "immutableReferenceBytes": 239563156,
+    "immutableReferenceCount": 71,
+    "knownDefectReproduction": "NOT_ASSERTED",
+    "longOutcomeCount": 20,
+    "originalDependencyCount": 417,
+    "priorControlReplay": false,
+    "shortControlCount": 20,
+    "twoSelectorsExactOriginalFixture": [
+      "testOriginalLongHebrewPunctuationBodyDocuments",
+      "testOriginalLongHebrewPunctuationCanonicalTableCells"
+    ],
+    "wholeOriginalPackageInputs": 297
+  },
+  "limits": {
+    "MacAction": false,
+    "SSHInvoked": false,
+    "allocationOrResourceRelease": false,
+    "cacheAccess": false,
+    "compilerInvoked": false,
+    "futureRuntimeOutcome": null,
+    "liveBundleComparedThisReview": false,
+    "nativeInvoked": false,
+    "originalBytesModified": false,
+    "sourceFreezeClaim": false,
+    "sourceOnly": true
+  },
+  "originalHistory": {
+    "actualRawReceipts": [
+      {
+        "artifactBytes": 250253142,
+        "artifactCount": 136,
+        "bundleMembers": 38,
+        "dependencyCount": 417,
+        "failedMethods": [],
+        "inputCount": 294,
+        "nativeAcceptance": true,
+        "nativeCaseSummaries": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "0",
+            "0"
+          ]
+        ],
+        "originalReferenceCaptureOnly": false,
+        "originalReferenceCaptureOnlyPresent": true,
+        "passedMethods": [
+          "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+          "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+          "testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+          "testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks",
+          "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+          "testUnprovedFontAndDecorationContextsRemainExcluded",
+          "testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting",
+          "testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded"
+        ],
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/readback/result-controller.json",
+        "resolveExit": 0,
+        "rgbaFiles": 55,
+        "scope": "current",
+        "sha256": "6739450a9f9961224da9fa8783de21ad80a7ee7b2f2ff14965d4fe60c95309aa",
+        "source": "dd3724011258f5a8a748fee179ef511d71ecee02",
+        "startedMethods": [
+          "testUnprovedContextsNeverSelectBoundedParagraphLayout",
+          "testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+          "testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+          "testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks",
+          "testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+          "testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+          "testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+          "testUnprovedFontAndDecorationContextsRemainExcluded",
+          "testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting",
+          "testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded"
+        ],
+        "testExit": 0
+      },
+      {
+        "artifactBytes": 131937072,
+        "artifactCount": 37,
+        "bundleMembers": 38,
+        "dependencyCount": 417,
+        "failedMethods": [],
+        "inputCount": 292,
+        "nativeAcceptance": true,
+        "nativeCaseSummaries": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ]
+        ],
+        "originalReferenceCaptureOnly": true,
+        "originalReferenceCaptureOnlyPresent": true,
+        "passedMethods": [
+          "testCaptureImmutableOriginalNumberedRootOracle"
+        ],
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/readback/previous-native-result.json",
+        "resolveExit": 0,
+        "rgbaFiles": 32,
+        "scope": "reference",
+        "sha256": "cbfc5dc56516ddeab3a8fd8712d556d6c37b310dc129360f027bde69a8c4addc",
+        "source": "0434644ea14d526e5e4583237deaa2022a9332f9",
+        "startedMethods": [
+          "testCaptureImmutableOriginalNumberedRootOracle"
+        ],
+        "testExit": 0
+      },
+      {
+        "artifactBytes": 626792,
+        "artifactCount": 24,
+        "bundleMembers": 38,
+        "dependencyCount": 417,
+        "failedMethods": [
+          "testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+          "testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks"
+        ],
+        "inputCount": 289,
+        "nativeAcceptance": false,
+        "nativeCaseSummaries": [
+          [
+            "2",
+            "8",
+            "0"
+          ],
+          [
+            "2",
+            "8",
+            "0"
+          ],
+          [
+            "2",
+            "8",
+            "0"
+          ]
+        ],
+        "originalReferenceCaptureOnly": null,
+        "originalReferenceCaptureOnlyPresent": false,
+        "passedMethods": [],
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/readback/retainedOriginalNumberedBaseline-native-result.json",
+        "resolveExit": 0,
+        "rgbaFiles": 0,
+        "scope": "red",
+        "sha256": "a9cd9c3007e34956d897aa9a4be4a540ab4625ca8435975e193de07e8f41c042",
+        "source": "27759903b7abe28c75f732c30aea1fcfbc585099",
+        "startedMethods": [
+          "testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+          "testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks"
+        ],
+        "testExit": 1
+      }
+    ],
+    "current38Manifest": {
+      "bytes": 8338,
+      "freshLiveMacComparisonPerformed": false,
+      "members": 38,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/readback/binary-manifest.json",
+      "sha256": "45b39395d0238442a9801a8de319f0a2af133e62a1ceb1046c89835589a3cbf9"
+    },
+    "semantics": "Current dd37210/0 live+sealed bundle requirement remains distinct from sealed-only043 reference1PASS and original277 red2FAIL/8 assertions. The absent originalReferenceCaptureOnly key on the older277 receipt is recorded as absent, never invented as false.",
+    "source": "Previously sealed and read back GCP evidence; no new Mac/lease/bundle read performed"
+  },
+  "publicCriticalReadback": [
+    {
+      "bytes": 44844,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/hebrew-punctuation-baseline-controller-r1.py",
+      "phase": "R1",
+      "sha256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da"
+    },
+    {
+      "bytes": 54015,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/hebrew-punctuation-baseline-r1-spec.json",
+      "phase": "R1",
+      "sha256": "a73352f6fce35ece4b989ed27d36113aaaf19541eeeb72cc544972d8c8110d9a"
+    },
+    {
+      "bytes": 8458,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/run-hebrew-punctuation-baseline-r1.py",
+      "phase": "R1",
+      "sha256": "f6270b3fe784c0ee8f7dcef020c1b6344aa2146c5b92c789e975cdfce44732a2"
+    },
+    {
+      "bytes": 12678,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/hebrew-punctuation-baseline-r1-remote.py",
+      "phase": "R1",
+      "sha256": "9441ddd93bba03dc00f186dc1d2219efabed6ddbf490ba04cd1b5541fc8fda39"
+    },
+    {
+      "bytes": 8301,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/hebrew-punctuation-baseline-r1-strict-ssh.py",
+      "phase": "R1",
+      "sha256": "cd044775e43da97a4c20d370a08232dca836246c70b2a9bb750335b1919ce10d"
+    },
+    {
+      "bytes": 58739,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/derivation-r1.json",
+      "phase": "R1",
+      "sha256": "3f8f2b26221ad8b14f31b88ac5067a37c976982969fd3738573c12ba0d3a03e8"
+    },
+    {
+      "bytes": 16179,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r1/namespace-input-audit-r1.json",
+      "phase": "R1",
+      "sha256": "edba6e1f18cbec5370daf440f35f5a1e7bcd0e6636fc219380e78e794cd2df56"
+    },
+    {
+      "bytes": 44844,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-controller-r1.py",
+      "phase": "R2",
+      "sha256": "ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da"
+    },
+    {
+      "bytes": 54053,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-spec.json",
+      "phase": "R2",
+      "sha256": "a425406ea32a3c5fa1b8743f402956cfe20bdd93d65dcaf074f47d1f8fcaed63"
+    },
+    {
+      "bytes": 8458,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/run-hebrew-punctuation-baseline-r1.py",
+      "phase": "R2",
+      "sha256": "138e8426d04922ae8b8db5bd52ba10e0e9e930bb17398d9710aa31ebdf0ab434"
+    },
+    {
+      "bytes": 12678,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-remote.py",
+      "phase": "R2",
+      "sha256": "f9c210f3425e094a790a648fa7da185c344b6fcec80f953c6954dea4fd68693a"
+    },
+    {
+      "bytes": 8301,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/hebrew-punctuation-baseline-r1-strict-ssh.py",
+      "phase": "R2",
+      "sha256": "de1ee594bc1c7acfcdbc923bc4a99bf3c504e96a5aab009646eb5aa0eb690363"
+    },
+    {
+      "bytes": 6910,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/schema-correction-and-full-inverse-r1.json",
+      "phase": "R2",
+      "sha256": "3bf0fe76f5962103dfa2a9d0cbc927e39784284c74e3960b8187af2a88443dcc"
+    },
+    {
+      "bytes": 2339,
+      "fullPublicBytesExact": true,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r2/actual-original-reader-contract-r1.py",
+      "phase": "R2",
+      "sha256": "3ec63327470e91cb2ce0c4e55a78a2e0185baeca14a2df99a0126cbdc3801a9f"
+    }
+  ],
+  "publicCriticalTotalBytes": 340797,
+  "reviewer": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "scope": "Bounded GCP source and retained original receipt/schema review; public exact source readback",
+    "task": "/root/engine_editor"
+  },
+  "schema": "engine-pdf-punctuation-native-plan-peer-review/1",
+  "source": {
+    "R1Public": "be2e409ba2f5ba229abda47c239c6df98d2929c4",
+    "R2Public": "ffe70928fd61904496917598c47b6321cc11ca73",
+    "qualifiedRoot": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+    "repository": "davidpovarsky/anytype-swift",
+    "sourceCommit": "546644d4984b371a4fe528d1060e59468e67bf81",
+    "stageReview": {
+      "bytes": 21622,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-punctuation-source-stage-r2-peer-review-r1.json",
+      "sha256": "3573b0d1d61c32caa30e6ff831d3d92bff59a439e5ea200e60a586f666c65510"
+    }
+  },
+  "status": "SOURCE_CLEAR_R2_UNBOUND_NOT_EXECUTED",
+  "unresolvedSourceDefects": []
+}
