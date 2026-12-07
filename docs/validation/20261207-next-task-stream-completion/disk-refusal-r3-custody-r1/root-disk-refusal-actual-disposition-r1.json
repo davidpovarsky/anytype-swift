@@ -1,0 +1,198 @@
+{
+  "actualObserverJob": "job_a55aa13a99e3",
+  "actualObserverTransport": {
+    "bytes": 1681,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/independent-closure/transport.json",
+    "sha256": "e0a7f551ebebdca6ed8d52a7c9040a22ff3193c1a7727b75003ed5f6eff091c6"
+  },
+  "atUTC": "2026-12-07T07:53:44.884062+00:00",
+  "baseline13": "NOT_RUN",
+  "bothCompleteActualJSONRecords": [
+    {
+      "allOriginalProcessesClosed": true,
+      "bootstrapOnlyRefusal": true,
+      "files": {},
+      "nativeQualified": false,
+      "nativeResult": {
+        "error": {
+          "message": "NO_DISPATCH: actual original package plus source/disk holds do not fit",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 149, in <module>\n  File \"<string>\", line 92, in disk_admission\nAssertionError: NO_DISPATCH: actual original package plus source/disk holds do not fit\n",
+          "type": "AssertionError"
+        },
+        "nativeDispatched": false,
+        "status": "CONTROL_STAGING_FAILED_RETAINED",
+        "tests_run": 0
+      },
+      "processes": [
+        {
+          "groupAbsent": true,
+          "historicalClosedIdentityDoesNotReacquireOwnership": false,
+          "label": "actual-bootstrap",
+          "pgid": 16040,
+          "pid": 16040,
+          "pidAbsent": true,
+          "requiredCurrentClosure": true,
+          "signalsSent": false
+        }
+      ],
+      "schema": "pinkha.task-stream-native-remote-closure-snapshot/1",
+      "signalsSent": false,
+      "supervisorExit": 2
+    },
+    {
+      "atUTC": "2026-12-07T07:41:08.904413+00:00",
+      "bootstrap": {
+        "groupAbsent": true,
+        "pgid": 16040,
+        "pid": 16040,
+        "pidAbsent": true,
+        "signalsSent": false
+      },
+      "controllerAndSupervisorNotCreated": true,
+      "locks": [
+        {
+          "free": true,
+          "path": "/Users/m1/.local/state/mac-storage/locks/pinkha-task-stream-255b921a-workspace.lock"
+        },
+        {
+          "free": true,
+          "path": "/Users/m1/.local/state/mac-storage/locks/pinkha-task-stream-255b921a-private-cache.lock"
+        },
+        {
+          "free": true,
+          "path": "/Users/m1/.local/state/mac-storage/locks/pinkha-task-stream-255b921a-native.lock"
+        }
+      ],
+      "noMacWrites": true,
+      "noNative": true,
+      "oldRawEvidenceStable": [
+        {
+          "bytes": 6925,
+          "mode": 420,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json",
+          "sha256": "164b43fcdc9eff15afbebc870e8c2d945a57446bf5198607bd6599219c7c4c47"
+        },
+        {
+          "bytes": 1294,
+          "mode": 420,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json",
+          "sha256": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002"
+        },
+        {
+          "bytes": 3884,
+          "mode": 420,
+          "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/evidence/baseline-r2-20261207-0540/receipt.json",
+          "sha256": "3fe51ada59f33a7a71814979f0a8b78d42e158571382f1f117cbd5159f16646e"
+        },
+        {
+          "bytes": 1307,
+          "mode": 420,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r2-20261207-0540-supervisor.json",
+          "sha256": "250d5675e7f709546b1ddda6d5074c77f30ba05cab892b2efa7ae44651a1673e"
+        }
+      ],
+      "readerPGID": 20038,
+      "readerPID": 20038,
+      "schema": "pinkha.task-stream-bootstrap-refusal-independent-closure/1",
+      "signalsSent": false,
+      "trueAbsentPaths": [
+        {
+          "lstatAbsent": true,
+          "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3"
+        },
+        {
+          "lstatAbsent": true,
+          "path": "/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a"
+        },
+        {
+          "lstatAbsent": true,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0655.json"
+        },
+        {
+          "lstatAbsent": true,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r3-20261207-0655-supervisor.json"
+        }
+      ]
+    }
+  ],
+  "candidate": "NOT_AUTHORIZED",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "freshGCPObservations": [
+    {
+      "groupAbsent": true,
+      "pgid": 1838101,
+      "pid": 1838101,
+      "pidAbsent": true,
+      "signalAuthority": false,
+      "signalsSent": false
+    },
+    {
+      "groupAbsent": true,
+      "pgid": 1843911,
+      "pid": 1843911,
+      "pidAbsent": true,
+      "signalAuthority": false,
+      "signalsSent": false
+    }
+  ],
+  "fullArchive": {
+    "bytes": 1449694,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-disk-refusal.tar.gz",
+    "sha256": "799d9a1ecf47a37d1d7568e5e4ea3fc5f42317ecf3991bc5a56439049aa030b8"
+  },
+  "fullCustodyProof": {
+    "bytes": 3478,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-custody-proof.json",
+    "sha256": "7def5293ecf059aff75fbec48dd32d50b9d14ffc24bb46ff45f57217db56e153"
+  },
+  "fullManifest": {
+    "bytes": 50038,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/complete-manifest.json",
+    "sha256": "d085b2081bcdaf89ab960966b09b3537d885087142baff3d9934c4b1e534b3a7"
+  },
+  "manualNativeAllocationReleased": {
+    "actualNoCreatedNativeNamespace": true,
+    "diskBytes": 2147483648,
+    "memoryBytes": 1610612736,
+    "priorGrantSHA256": "96ba6b93efa57a63704279875ac89d9a03e8763fbd345a34f8bbde90ffedb970"
+  },
+  "nativeInvocations": 0,
+  "originalRawLease67feAndOtherOwnersReleased": false,
+  "outcome": "NO_DISPATCH_DISK_REFUSAL_ACTUAL_CLOSED_FULL_CUSTODY",
+  "publicCommit": "cf35976bd9a982e6860fbbc6e7c14fad6dd904a7",
+  "publicReadback": {
+    "bytes": 5082,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/custody-full-public-readback.json",
+    "sha256": "bbf9554e40b4a2cb79037ca4474c56c5083160c13bf01d7e91059e58f9282f89"
+  },
+  "raw125AndUnknownPopenIntentUnmodified": true,
+  "rawReceipt": {
+    "bytes": 913878,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-native-execution/baseline-r3-20261207-0655/receipt.json",
+    "sha256": "fd8b01adb3d0b4e27618326162e639e69c8bf57d72b15de10162fd6abba0dca5"
+  },
+  "remainingWork": "Research may take the next separately allocated native slot. Engine may prepare a separately reviewed file-backed successor with current actual PDF source-only forecast; no retry, original raw evidence or frozen O5 rewrite, cache deletion or original-owner release.",
+  "remainingWorkerSourceBudget": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "rootStreamingReadback": {
+    "allContentModesUIDGIDNanosecondMtimeExact": true,
+    "bytes": 6754251,
+    "files": 120,
+    "members": 128,
+    "noExtractionOrMacInvocation": true
+  },
+  "runtimeProofBoundary": "Pinned installed CPython waitpid contract before E2BIG propagation; separate from actual numeric PID observation. Original launchStarted intent flag remains true. No hidden reader-task numeric join is claimed.",
+  "runtimeSourceEvidence": {
+    "bytes": 8363,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/installed-popen-e2big-closure-contract.json",
+    "sha256": "53589722ee12c61e765dde6cfd877e673bc16daa5baade8e36bf7f5c422843e0"
+  },
+  "schema": "pinkha-root-task-stream-disk-refusal-actual-disposition/1",
+  "task": "1221207814312314",
+  "testsRun": 0,
+  "unknownFailedPopenNumericPID": "NOT_RECORDED_AND_NOT_INVENTED",
+  "worker": "agent-3f0aa566e5f5467cb3a39b8f30884658"
+}
