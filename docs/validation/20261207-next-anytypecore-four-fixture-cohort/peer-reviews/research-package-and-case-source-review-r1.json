@@ -1,0 +1,1356 @@
+{
+  "schema": "research-core40-package-case-peer-review/1",
+  "atUTC": "2026-12-07T21:01:04.083722+00:00",
+  "verdict": "SOURCE_CLEAR_FOR_BOUNDED_PACKAGE_ROWS_AND_ACTUAL_CASES_SLICE",
+  "scope": [
+    "Complete package_rows and actual_cases source",
+    "Exact72-file original input map and four frozen ten-method fixture identities",
+    "All15 declared control inputs full-byte hashes",
+    "Whole31 source-span inversion and4 candidate literal substitutions as provenance, not semantic review of every other changed function"
+  ],
+  "baselineController": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/run_original_anytypecore_cohort.py",
+    "bytes": 80774,
+    "sha256": "d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
+  },
+  "candidateController": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/candidate/run_original_anytypecore_cohort.py",
+    "bytes": 80778,
+    "sha256": "310ad2b44c948380bdb2a80814e9ec94d4a25fa73f1bc0a65fce7cac8c8093db"
+  },
+  "parentController": {
+    "bytes": 75910,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/run_original_anytypecore_baseline.py",
+    "sha256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f"
+  },
+  "inverse": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/whole-controller-spec-allocation-inverse-r1.json",
+    "bytes": 100789,
+    "sha256": "7fd5b81bb5ef70132715010b3fa1514dbc40938eca2b3d23c919fcef5368a70c",
+    "forwardAndReverse31Exact": true,
+    "candidateForwardAndReverse4Exact": true
+  },
+  "functionIdentities": {
+    "definitionsIncludingNested": 45,
+    "allBaselineCandidateDefinitionsByteExact": true,
+    "original14LifecycleDefinitionsByteExact": true,
+    "reviewedFunctions": {
+      "package_rows": {
+        "bytes": 3664,
+        "sha256": "1a2b332cabc0f766c6aff8f5b3899de7372ca9f0908d9e7fc90dbed14a2f0802",
+        "completeSource": "def package_rows():\n    manifest=json.loads(exact_input(\"original-package-inputs.json\",\"2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397\"))\n    assert COHORT in (\"baseline\",\"candidate\")\n    assert manifest[\"baseline\"]==BASELINE_SOURCE and manifest[\"candidate\"]==CANDIDATE_SOURCE\n    assert manifest[\"qualifiedBase\"]==\"83eac610282470663ef9ae493070ee4576f07d49\"\n    assert manifest[\"originalFileCount\"]==68 and manifest[\"phaseFileCount\"]==72\n    assert manifest[\"baselinePackageBytes\"]==PACKAGE_BYTES[\"baseline\"]\n    assert manifest[\"candidatePackageBytes\"]==PACKAGE_BYTES[\"candidate\"]\n    assert manifest[\"originalManifestsUnchanged\"] is True\n    assert manifest[\"allOriginal68EqualQualified83e\"] is True\n    bodies={x[\"path\"]:x[\"content\"].encode(\"utf-8\") for x in manifest[\"originalBodies\"]}\n    assert len(bodies)==len(manifest[\"originalBodies\"])==68\n    fixture_rows=manifest[\"newIdenticalFixtures\"]\n    assert len(fixture_rows)==4 and len({x[\"path\"] for x in fixture_rows})==4\n    assert {(x[\"path\"],x[\"testClass\"],x[\"gitBlob\"]) for x in fixture_rows}==set(FIXTURES)\n    expected_cases=[]\n    for fixture in fixture_rows:\n        name=fixture[\"path\"]; assert name not in bodies\n        raw=fixture[\"content\"].encode(\"utf-8\")\n        methods=re.findall(r\"^    func (test[A-Za-z0-9_]+)\\(\",fixture[\"content\"],re.M)\n        assert len(methods)==len(set(methods))==10 and methods==fixture[\"methods\"]\n        assert len(raw)==fixture[\"bytes\"] and hashlib.sha256(raw).hexdigest()==fixture[\"sha256\"]\n        assert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==fixture[\"gitBlob\"]\n        bodies[name]=raw\n        expected_cases.extend(fixture[\"testClass\"]+\"/\"+method+\"()\" for method in methods)\n    assert len(expected_cases)==len(set(expected_cases))==40\n    assert sorted(expected_cases)==manifest[\"expectedCases\"]==spec[\"expectedCases\"]\n    variants={\"baseline\":bodies,\"candidate\":dict(bodies)}\n    changes=manifest[\"candidateReplacements\"]\n    assert len(changes)==3 and {x[\"path\"] for x in changes}==set(PRODUCT_BLOBS)\n    for change in changes:\n        name=change[\"path\"]; old=change[\"old\"].encode(\"utf-8\"); new=change[\"new\"].encode(\"utf-8\")\n        assert bodies[name]==old and old!=new\n        variants[\"candidate\"][name]=new\n    assert set(manifest[\"originalPackagePaths\"])==set(LOCAL_PACKAGES)\n    assert manifest[\"compiledRoots\"]==list(COMPILED_ROOTS)\n    for cohort in (\"baseline\",\"candidate\"):\n        selected=manifest[cohort+\"Files\"]; phase_bodies=variants[cohort]\n        assert len(selected)==72 and set(selected)==set(phase_bodies)\n        for name,item in selected.items():\n            assert not P(name).is_absolute() and \"..\" not in P(name).parts\n            assert any(name.startswith(prefix+\"/\") for prefix in LOCAL_PACKAGES)\n            raw=phase_bodies[name]\n            assert item[\"gitMode\"]==\"100644\" and len(raw)==item[\"bytes\"]\n            assert hashlib.sha256(raw).hexdigest()==item[\"sha256\"]\n            assert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==item[\"gitBlob\"]\n        assert sum(x[\"bytes\"] for x in selected.values())==PACKAGE_BYTES[cohort]\n        for name,blobs in PRODUCT_BLOBS.items(): assert selected[name][\"gitBlob\"]==blobs[cohort]\n        for name,klass,blob in FIXTURES: assert selected[name][\"gitBlob\"]==blob\n    assert {n for n in bodies if manifest[\"baselineFiles\"][n]!=manifest[\"candidateFiles\"][n]}==set(PRODUCT_BLOBS)\n    result={name:{**item,\"content\":variants[COHORT][name]} for name,item in manifest[COHORT+\"Files\"].items()}\n    assert sum(name.startswith(\"Modules/AnytypeCore/Tests/AnytypeCoreTests/\") for name in result)==10\n    return result"
+      },
+      "actual_cases": {
+        "bytes": 5493,
+        "sha256": "ed989fe08e64ec7e1608ea33eb99dc197e09d63b1981d10cc980ae2caa42519c",
+        "completeSource": "def actual_cases():\n    expected=[]\n    fixture_cases={}\n    for path,klass,blob in FIXTURES:\n        raw=regular(WORK/\"source\"/path)\n        assert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==blob\n        methods=re.findall(r\"^    func (test[A-Za-z0-9_]+)\\(\",raw.decode(\"utf-8\"),re.M)\n        assert len(methods)==len(set(methods))==10\n        cases=sorted(klass+\"/\"+name+\"()\" for name in methods)\n        fixture_cases[klass]=cases; expected.extend(cases)\n    expected=sorted(expected)\n    assert len(expected)==len(set(expected))==40 and expected==spec[\"expectedCases\"]\n    result_path=phase/\"AnytypeCoreCohort40.xcresult\"\n    observation={\"expected\":expected,\"rawNativeExit\":r.get(\"nativeExit\"),\n        \"complete40\":False,\"nativeAcceptance\":False,\"cases\":[],\"counts\":None,\n        \"wholeAppAcceptance\":False,\"currentApplicationCallerClaim\":False,\n        \"baselineFailureAssumed\":False,\"resultBundlePresent\":os.path.lexists(result_path)}\n    if os.path.lexists(result_path):\n        st=result_path.lstat()\n        assert stat.S_ISDIR(st.st_mode) and not result_path.is_symlink() and result_path.resolve()==result_path\n        summary_row,out,err=command(\"xcresult-summary\",[\"/usr/bin/xcrun\",\"xcresulttool\",\"get\",\n            \"test-results\",\"summary\",\"--path\",str(result_path)],60)\n        tests_row,tests_out,tests_err=command(\"xcresult-tests\",[\"/usr/bin/xcrun\",\"xcresulttool\",\"get\",\n            \"test-results\",\"tests\",\"--path\",str(result_path)],60)\n        observation[\"summaryExit\"]=summary_row[\"exit\"]; observation[\"testsExit\"]=tests_row[\"exit\"]\n        if summary_row[\"exit\"]==0 and tests_row[\"exit\"]==0:\n            summary=json.loads(regular(out,8*MIB)); native_tree=json.loads(regular(tests_out,8*MIB))\n            counts={key:summary.get(key) for key in (\"totalTestCount\",\"passedTests\",\"failedTests\",\"skippedTests\")}\n            nodes=[]\n            def visit(value):\n                if isinstance(value,dict):\n                    if value.get(\"nodeType\")==\"Test Case\": nodes.append(value)\n                    for child in value.values(): visit(child)\n                elif isinstance(value,list):\n                    for child in value: visit(child)\n            visit(native_tree)\n            found=[]; unknown=[]\n            for node in nodes:\n                identifier=node.get(\"nodeIdentifier\")\n                matches=[name for name in expected if isinstance(identifier,str)\n                         and (identifier==name or identifier.endswith(\"/\"+name))]\n                if len(matches)!=1 or node.get(\"result\") not in (\"Passed\",\"Failed\",\"Skipped\"):\n                    unknown.append(node)\n                else:\n                    found.append({\"sourceCase\":matches[0],\"nativeIdentifier\":identifier,\n                                  \"result\":node[\"result\"],\"nativeNode\":node})\n            observation.update(counts=counts,cases=found,unexpectedCases=unknown,\n                actualNativeCaseNodes=len(nodes),rawIssueDescriptions=summary.get(\"testFailures\"),\n                wholeOriginalTestTargetCompiledClaim=r.get(\"nativeExit\")==0 or bool(nodes))\n            complete=(not unknown and len(found)==40 and sorted(x[\"sourceCase\"] for x in found)==expected\n                and counts[\"totalTestCount\"]==40\n                and all(type(counts[k]) is int for k in counts)\n                and sum(counts[k] for k in (\"passedTests\",\"failedTests\",\"skippedTests\"))==40\n                and counts[\"passedTests\"]==sum(x[\"result\"]==\"Passed\" for x in found)\n                and counts[\"failedTests\"]==sum(x[\"result\"]==\"Failed\" for x in found)\n                and counts[\"skippedTests\"]==sum(x[\"result\"]==\"Skipped\" for x in found))\n            observation[\"fixtureCohorts\"]={}\n            for klass,cases in fixture_cases.items():\n                actual=[row for row in found if row[\"sourceCase\"] in cases]\n                observation[\"fixtureCohorts\"][klass]={\"expected\":cases,\"actualCases\":actual,\n                    \"complete10\":len(actual)==10 and sorted(row[\"sourceCase\"] for row in actual)==cases,\n                    \"passed\":sum(row[\"result\"]==\"Passed\" for row in actual),\n                    \"failed\":sum(row[\"result\"]==\"Failed\" for row in actual),\n                    \"skipped\":sum(row[\"result\"]==\"Skipped\" for row in actual)}\n            assert len(observation[\"fixtureCohorts\"])==4\n            observation[\"complete40\"]=complete and all(row[\"complete10\"] for row in observation[\"fixtureCohorts\"].values())\n            complete=observation[\"complete40\"]\n            observation[\"nativeAcceptance\"]=bool(r.get(\"nativeExit\")==0 and complete\n                and counts[\"passedTests\"]==40 and counts[\"failedTests\"]==counts[\"skippedTests\"]==0)\n            if type(counts[\"totalTestCount\"]) is int:\n                r[\"tests_run\"]=counts[\"totalTestCount\"]\n        attachments=phase/\"native-attachments\"\n        assert not os.path.lexists(attachments)\n        row,out,err=command(\"xcresult-attachments\",[\"/usr/bin/xcrun\",\"xcresulttool\",\"export\",\n            \"attachments\",\"--path\",str(result_path),\"--output-path\",str(attachments)],60)\n        observation[\"attachmentExportExit\"]=row[\"exit\"]\n        observation[\"attachmentExport\"]=tree(attachments)\n        observation[\"originalXCResultRetainedForWitnessReadback\"]=True\n        observation[\"exportedWitnessContentQualified\"]=False\n    r[\"actualCases\"]=observation\n    r[\"nativeAcceptance\"]=observation[\"nativeAcceptance\"]\n    put(phase/\"actual-cases.json\",observation)\n    save()\n    return observation"
+      }
+    }
+  },
+  "packageMap": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/inputs/original-package-inputs.json",
+    "bytes": 265863,
+    "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397",
+    "original68": true,
+    "fourOriginalFixturesUnchanged": true,
+    "both72Complete": true,
+    "baselineBytes": 188829,
+    "candidateBytes": 189552,
+    "candidateChangedExactlyThreePaths": [
+      "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
+    ],
+    "allRows": {
+      "baseline": [
+        {
+          "path": "Modules/AnytypeCore/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata",
+          "bytes": 135,
+          "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "gitBlob": "919434a6254f0e9651f402737811be6634a03e9c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/Array+Extensions.swift",
+          "bytes": 659,
+          "sha256": "58c16f7b2ddab212a86a6becd1422cc05aa04f2bb25c7d1470a4b21777d9c3e4",
+          "gitBlob": "d6df6ef543c2b6cbe64face78918b15861384271",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/AttributedString+Extensions.swift",
+          "bytes": 877,
+          "sha256": "5f25df50e26a13544a342c36f7d90c7619ac35e9090415004a0dc28879956860",
+          "gitBlob": "28877e75d106f2ccb9544ca19843033a8a24848a",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/CharacterExtensions.swift",
+          "bytes": 572,
+          "sha256": "95a3b0d64a1a2193b576b187c6908b854eca0c24508312f613f481adcb29bb9c",
+          "gitBlob": "bc0d26fea18105084876b26b63e3777054dba21e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/ContainerExtension.swift",
+          "bytes": 153,
+          "sha256": "6536489f24d00b129bce8d3c4fedbc9fa037d3519b3c5dbb6f546e2510fdc7dc",
+          "gitBlob": "ec5d2b5329887f221250afcf5ef2d2dfc930764c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/DateFormatter+Anytype.swift",
+          "bytes": 736,
+          "sha256": "255bd28f66d16f7e11a75b28cbe2bf6e270845ca21aa895323c0a4f3b7bf6ff2",
+          "gitBlob": "d8a5961bc06f23fe5c759162072e4dceeb9b4ee6",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/FileManager+Extension.swift",
+          "bytes": 277,
+          "sha256": "a2a205568ce5a20b615e8074bd4a9379bdde4b33fd7412efaabefffe06a880e8",
+          "gitBlob": "f9db19f4fd2dcf9f9204d7ca2c73cb35409e771e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/NSAttributedString+Extensions.swift",
+          "bytes": 1247,
+          "sha256": "56a573fbcaf667eb434bb330f7740f63186ba54ce7d9f474dd52fce4d9f6a0dc",
+          "gitBlob": "d4f31389bb0ef65ae1daeae18c9490e3e05a581b",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/OptionalExtension.swift",
+          "bytes": 347,
+          "sha256": "dac2957fcda45e02165242c6d06c2c971e284e57bfa3a6d96dd49ea9254d78b1",
+          "gitBlob": "adc42c98d3a24e8e0e053994da423ad087987386",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/ProtobufExtensions.swift",
+          "bytes": 1586,
+          "sha256": "db8f65d3809a75a8464ff071570449d0586227dbbfa5d2e34227856bb6c90d86",
+          "gitBlob": "4c0efd9a20ea1f2162fd258581c6db99ed1890d7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/String+Emoji.swift",
+          "bytes": 94,
+          "sha256": "5c4458ddac70fec51da3ef013d5b709f0bf35f66d7313c15239ce640baf7e230",
+          "gitBlob": "be1b947c8fb53db670e2f72139a3a48626d79ddd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/StringExtension.swift",
+          "bytes": 1061,
+          "sha256": "cc7b5f9e062c85d234064584eef2540668d511f83c42bc367ea1bc0bb33beb17",
+          "gitBlob": "14132d67114667adbc271297c261eab668f28642",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/UIDeviceExtension.swift",
+          "bytes": 226,
+          "sha256": "d9bf12a266aef15c1685b2ab0c0bdbb0cfc1964d5998a36ed30825bfb46beaa8",
+          "gitBlob": "227540b44b0ea48dc3ae8fc62d274d90347b363d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Generated/FeatureFlags+Flags.swift",
+          "bytes": 4572,
+          "sha256": "7f1f83572938928aec1048aaaf6daec9895352bed740d8ac184340c3ebfec2b4",
+          "gitBlob": "0b41b26b751851b69147e0bafc853eab3f2efcb8",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Logging/ErrorDomain.swift",
+          "bytes": 551,
+          "sha256": "29dffaa4ea170c96faea93d8719e008e52ed2149532a68f6cbf70642e9e673cf",
+          "gitBlob": "7869f7cf1db4ba643a5152b60807270e52acad52",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/AnytypeURL.swift",
+          "bytes": 4017,
+          "sha256": "20ab0af212cd11f0320e631a8b057f11f008906213dd33e8772aa3c9f70a4feb",
+          "gitBlob": "aa74fc323790b34de5c5874d4e83888b94b91c8c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Either.swift",
+          "bytes": 349,
+          "sha256": "ab9bd13b032d590c941a4b8b5b0c84417151d04251e2af2be09b9efa8ad49e08",
+          "gitBlob": "27370fa05af40675aaaafc6178bbcbedfd3cfac4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Emoji.swift",
+          "bytes": 386,
+          "sha256": "4ff2c819d33c3050f08936eb389b3bbd034109af5fa6ecaeb2c3b839754c5078",
+          "gitBlob": "2df3442cf6e22f8e8782842f67cfdad64fd4fba7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/SafeSendable.swift",
+          "bytes": 491,
+          "sha256": "a8c11f7b4e2be3e64c4b07d4f1a8081b447b82a2e17465350f3603b7b5bc9281",
+          "gitBlob": "0f55e49a5a532264e2bd12a50e384c808c450a08",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Stack.swift",
+          "bytes": 345,
+          "sha256": "6b46d0ac1ec9d26ab5640f21d7554ee5bfb410645e8eced3b17b03e9647d9c49",
+          "gitBlob": "0b908982a536d3a3ac738fa5f2287f63deff7178",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/ArrayBuilder.swift",
+          "bytes": 1321,
+          "sha256": "9538c0b4af501a23b6b0df6e1648e059d623f4381fa5d7dfb3b611c50bc583fe",
+          "gitBlob": "6726722242cebd114a851c888707ef6980fc7caf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Asserts.swift",
+          "bytes": 2505,
+          "sha256": "c3c1fefb23726c63d6c3b98535b9806d2c4e3a0d266d283d87cce978be297298",
+          "gitBlob": "d4e07a7facf66b3b45d43bdf9633d954e37193d6",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AsyncHelpers.swift",
+          "bytes": 769,
+          "sha256": "cb26186ebe0bc95a9298a146acae972f00cd58bda33c5a519a9a0c53b49a5dc8",
+          "gitBlob": "536cc2b85a325c42728fa82b4d1f3c0941d27bef",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AsyncOperation/AsyncOperation.swift",
+          "bytes": 2762,
+          "sha256": "e0af7c9d63aace0ec16378d5a531238a256d711da441dc80de610a30bf5c91ef",
+          "gitBlob": "ea8ec288541a7f8109b70b2b6a9bcdb1e6c92765",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+          "bytes": 559,
+          "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063",
+          "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+          "bytes": 944,
+          "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a",
+          "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+          "bytes": 700,
+          "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add",
+          "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/BuildTypeProvider.swift",
+          "bytes": 1016,
+          "sha256": "95d056b3406e8e26b2100f6661d7fd115fe127a65f10d247e1a5db4f28f36b23",
+          "gitBlob": "4ab130a01f6c46ced2920be6544b2fa3c15e066d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/CoreEnvironment.swift",
+          "bytes": 2249,
+          "sha256": "5c20956e40b3187f4bfbbef1e7bef79222782da2f0dcd5eabc0e4d78cbb1d88d",
+          "gitBlob": "449898a8dc628f13018a0a050787a19868d68903",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/DictionaryBuilder.swift",
+          "bytes": 1058,
+          "sha256": "3f9cd8b218ca8d909357299aa9db311725cd6b7bd21b9490498bbea6c76efad3",
+          "gitBlob": "6071a2c57867529db9c0955be6f2337320618607",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureDescription+Flags.swift",
+          "bytes": 8252,
+          "sha256": "9aa37e846305ed93e2c031663c7b9df59487c50c98f4075fa212d763ad1633e5",
+          "gitBlob": "7c3bc698bc58eb2f90a03389bcc5acbcbbc07607",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureDescription.swift",
+          "bytes": 1092,
+          "sha256": "76962d3d7faca54f2d9daa21496e3f41e8ac8ab054c16eef0814f7b18264f15b",
+          "gitBlob": "e2d0f98b00d5f0caa35127c485c693f42615fd43",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureFlags.swift",
+          "bytes": 775,
+          "sha256": "3890d14abb46d2fa9a293fe90b820652f7f16308af1ba0f9304dda5c775de99f",
+          "gitBlob": "9b55fcf6eac6aa2f31edd46a0228769ef7fc14cd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureFlagsStorage.swift",
+          "bytes": 431,
+          "sha256": "4a84357fbff6415c27d36165f7cb602f41a43cba9ea124fca53b36632b06597c",
+          "gitBlob": "758bae2f79bdc46e65389a685cfe7353e77ff3e4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+          "bytes": 584,
+          "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+          "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+          "bytes": 1190,
+          "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+          "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/MetadataProvider.swift",
+          "bytes": 437,
+          "sha256": "ce5c837d01b3ebdb3873c76a5727e47096dafbffb5cb71975d8b0c772ea92b09",
+          "gitBlob": "ced4bdd5b0ec1eac145b8c0c4580d1d09a6378ef",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/NSItemProvider+Safe.swift",
+          "bytes": 207,
+          "sha256": "46886c8a8d96ba22d6cf92a98585e5f70d8ab59126fe8392d8d9125274c22b54",
+          "gitBlob": "5b317f0dc7a9004cba5a5d6a27d72a235622c155",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/SwiftProtobuf/GoogleProtobufValueExtensions.swift",
+          "bytes": 358,
+          "sha256": "c00c2ac6965033f1824f6c1f61fd907afc3760b43efe39a43b73fae0579d1ef2",
+          "gitBlob": "2eefa6a26d27826c0c1cb9634a496fe777a4c36c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+          "bytes": 2066,
+          "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+          "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+          "bytes": 1470,
+          "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+          "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TargetsConstants.swift",
+          "bytes": 665,
+          "sha256": "569209d3dafcfca4a476b47b25cc9dcf01d478f4ec17526ce0ba2c384094950b",
+          "gitBlob": "fe557c1bf6e2247afa4efbf8819c6ff1ea6d446c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TaskGroup.swift",
+          "bytes": 1657,
+          "sha256": "74c1cf71a6997e31540987cd4f6ae4368f935a346da71b73ec742d7dfd6e347f",
+          "gitBlob": "d17839d49b8d51c01c2999316203e202a13bc88d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TypeAliases.swift",
+          "bytes": 74,
+          "sha256": "32292665da6923ab09fe524b137af7e997e479d76dcbfd8cb1c103987b16c770",
+          "gitBlob": "b1a984a46a29f28ddfd2717bf62835d8718cf77a",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UIViewController+TopPresentationController.swift",
+          "bytes": 851,
+          "sha256": "8f38c27f4bc2ad99d65642a7f9a9488866f6f8001710f9009d48d3408faf6984",
+          "gitBlob": "182467afa46e25f31386bc81811ffcd202dbb0ba",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultByAppGroupStorage.swift",
+          "bytes": 2272,
+          "sha256": "e5ec6b7c8dd0a2b3fca7a9ab2ee32ebbc0605f8a94f5efe405dcafe7e2f8179f",
+          "gitBlob": "d0a654969ae7f13bb91f21a186a787bb09f91d31",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultStorage.swift",
+          "bytes": 1852,
+          "sha256": "bacb7ba88e7148d280d39fa454743072531d28d7d2b74d639b03363bd5a3c3f5",
+          "gitBlob": "3f387ada24c7ba17b44486ce769d5ee02bc7b7e1",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultWrapper.swift",
+          "bytes": 815,
+          "sha256": "c2388e18257e83686b49e6dce85fcf28499aeed0a0fa39ab66f69daa677c0edf",
+          "gitBlob": "55601de6cfe1ffbf6c20066dd489364b71cab6f5",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/CODE_GENERATION_GUIDE.md",
+          "bytes": 11009,
+          "sha256": "404d8fd4e118a0839d80602cec6670cd4407f2d8aa32b12cbbd83648d4d6b750",
+          "gitBlob": "65aa2539f69da2fa062dd00bb9abb7e470bc0a1c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Package.swift",
+          "bytes": 982,
+          "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+          "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/SourceryTemplates/Toggles.stencil",
+          "bytes": 935,
+          "sha256": "dc271cb915f2f0b93a213efccd6cf1735fbfcb143fc7dd7cbfa7ecc9f3db6042",
+          "gitBlob": "aa7361dbb04aef48ceb4f5cc02eb78319b19efdc",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AnytypeURLIdentityTests.swift",
+          "bytes": 13674,
+          "sha256": "6ffd94d0c7d46b323e6a41649e0d14023e9f4d6140701158e6c9e8f07caeb2b6",
+          "gitBlob": "22d6546f29830af8009e09d7d609fd559b707ab4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AnytypeURLTests.swift",
+          "bytes": 4617,
+          "sha256": "0b66b9dcbd7ec87ac78c484eb332de02f8d14f0c2971d55122ec54a8b493c77a",
+          "gitBlob": "1de5f3e768d84295084825e63b04c5d3a4a6d21c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicPublishedStorageTests.swift",
+          "bytes": 5861,
+          "sha256": "b89357dc2fe4c7ccb43ecec8e3973371890872dc1442ecd79164d72cdcc65f95",
+          "gitBlob": "0691013ad5c38e9f94d7498e45da20ba59b2e149",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AttributedStringTrimmingTests.swift",
+          "bytes": 962,
+          "sha256": "d4a221caf24c0f268e34a42baa34f0175254d0aa178ecc250c018b9ff097dbee",
+          "gitBlob": "defb3a257a990731364784cc4a3d0b395a942baf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+          "bytes": 16423,
+          "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+          "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift",
+          "bytes": 11905,
+          "sha256": "f5e209d9636cabb13f6326a0fb2ce4d3a9b219b7d04061e743b47c8738158bf9",
+          "gitBlob": "4d81d209c74870251aac9084d32e35d8df2c6994",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+          "bytes": 18993,
+          "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+          "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+          "bytes": 13464,
+          "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+          "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+          "bytes": 16619,
+          "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+          "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/UserDefaultEncodingPreservationTests.swift",
+          "bytes": 7178,
+          "sha256": "6c59a4ba3566e90ea6a7c8d6cc430ab1ef0f8f27e083d7b0dec2b6615eb829b4",
+          "gitBlob": "87f4eb348d40734641123cec1727a25fc9c80582",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/sourcery.yml",
+          "bytes": 185,
+          "sha256": "407f8c442b5fecf6c2a901ea6daa34f7b4ff51b7903861a6acc9de172053ec21",
+          "gitBlob": "63b39c09cdc7aa534a3d8349a324bd10182d60a2",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AppTarget/Package.swift",
+          "bytes": 545,
+          "sha256": "db2098d5ec84d7bbf19871929b0b86706bb06a956aa77b097ab9c72796d19cf1",
+          "gitBlob": "eceb868fd9cef56a613b97b829f7d9e3a1006e55",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AppTarget/Sources/AppTarget/AppTargetType.swift",
+          "bytes": 333,
+          "sha256": "eaa1b84516c2736966970ac0cf214eb966102c4654a708ec4ce7713917b56d0e",
+          "gitBlob": "5a6034b8e82ea037a102aaf36e5ee3b4a0675a85",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata",
+          "bytes": 135,
+          "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "gitBlob": "919434a6254f0e9651f402737811be6634a03e9c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Package.swift",
+          "bytes": 1403,
+          "sha256": "9698e55cd9c0aa0c69119471eed50b48119b4f27e2fa295ad5fa24245af9ed62",
+          "gitBlob": "d2a04fe9b27dd239d1e587195746ebdf2db20949",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Analytics/AnalyticsLogger.swift",
+          "bytes": 797,
+          "sha256": "515b22b2b3e15b4d5c427ac32f6f610f303689ce5d9431d534d3693d842656be",
+          "gitBlob": "b0d6c1910b4d9329294cbe537658433959d28857",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Assertation/AssertionLogger.swift",
+          "bytes": 1462,
+          "sha256": "feaa86dc99c484801a03f6358f14f14c1380940a0be89491a6897095a6c51e4f",
+          "gitBlob": "5d75772adbafe1341bfc6eeb86f7f6d6d4d7f810",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Event/EventLogger.swift",
+          "bytes": 2213,
+          "sha256": "adfb6b21008d9e8889dfe84946c54ed3be8de478e63d52e7825a40058a064f5f",
+          "gitBlob": "37642ca9604e7b99c3ed40a1c05cacf1fae25904",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Event/EventLoggerCategory.swift",
+          "bytes": 519,
+          "sha256": "c57055b14dd024543a43a79b776bbb7bdcbd2d37b8686320c974845dbb9e52d4",
+          "gitBlob": "33f44d32aa1dc0f9d8244438301c04c535bf9bf5",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Networking/NetworkingLogger.swift",
+          "bytes": 789,
+          "sha256": "e09b9e2bf5241867c3f9950746594ebe96d0a980c8ba8f492d371c87dba4eeb7",
+          "gitBlob": "c51b0ffcdfd3dc263ab1e1961ce79b16f81d58ad",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/UI/LoggerUI.swift",
+          "bytes": 214,
+          "sha256": "87181f36a4269465199f01c824e6d312cbb1068ef3382745518fd74fe914ecec",
+          "gitBlob": "ee4aad43f424f9da2b686b7f37e49aaadc28657e",
+          "gitMode": "100644"
+        }
+      ],
+      "candidate": [
+        {
+          "path": "Modules/AnytypeCore/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata",
+          "bytes": 135,
+          "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "gitBlob": "919434a6254f0e9651f402737811be6634a03e9c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/Array+Extensions.swift",
+          "bytes": 659,
+          "sha256": "58c16f7b2ddab212a86a6becd1422cc05aa04f2bb25c7d1470a4b21777d9c3e4",
+          "gitBlob": "d6df6ef543c2b6cbe64face78918b15861384271",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/AttributedString+Extensions.swift",
+          "bytes": 877,
+          "sha256": "5f25df50e26a13544a342c36f7d90c7619ac35e9090415004a0dc28879956860",
+          "gitBlob": "28877e75d106f2ccb9544ca19843033a8a24848a",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/CharacterExtensions.swift",
+          "bytes": 572,
+          "sha256": "95a3b0d64a1a2193b576b187c6908b854eca0c24508312f613f481adcb29bb9c",
+          "gitBlob": "bc0d26fea18105084876b26b63e3777054dba21e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/ContainerExtension.swift",
+          "bytes": 153,
+          "sha256": "6536489f24d00b129bce8d3c4fedbc9fa037d3519b3c5dbb6f546e2510fdc7dc",
+          "gitBlob": "ec5d2b5329887f221250afcf5ef2d2dfc930764c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/DateFormatter+Anytype.swift",
+          "bytes": 736,
+          "sha256": "255bd28f66d16f7e11a75b28cbe2bf6e270845ca21aa895323c0a4f3b7bf6ff2",
+          "gitBlob": "d8a5961bc06f23fe5c759162072e4dceeb9b4ee6",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/FileManager+Extension.swift",
+          "bytes": 277,
+          "sha256": "a2a205568ce5a20b615e8074bd4a9379bdde4b33fd7412efaabefffe06a880e8",
+          "gitBlob": "f9db19f4fd2dcf9f9204d7ca2c73cb35409e771e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/NSAttributedString+Extensions.swift",
+          "bytes": 1247,
+          "sha256": "56a573fbcaf667eb434bb330f7740f63186ba54ce7d9f474dd52fce4d9f6a0dc",
+          "gitBlob": "d4f31389bb0ef65ae1daeae18c9490e3e05a581b",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/OptionalExtension.swift",
+          "bytes": 347,
+          "sha256": "dac2957fcda45e02165242c6d06c2c971e284e57bfa3a6d96dd49ea9254d78b1",
+          "gitBlob": "adc42c98d3a24e8e0e053994da423ad087987386",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/ProtobufExtensions.swift",
+          "bytes": 1586,
+          "sha256": "db8f65d3809a75a8464ff071570449d0586227dbbfa5d2e34227856bb6c90d86",
+          "gitBlob": "4c0efd9a20ea1f2162fd258581c6db99ed1890d7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/String+Emoji.swift",
+          "bytes": 94,
+          "sha256": "5c4458ddac70fec51da3ef013d5b709f0bf35f66d7313c15239ce640baf7e230",
+          "gitBlob": "be1b947c8fb53db670e2f72139a3a48626d79ddd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/StringExtension.swift",
+          "bytes": 1061,
+          "sha256": "cc7b5f9e062c85d234064584eef2540668d511f83c42bc367ea1bc0bb33beb17",
+          "gitBlob": "14132d67114667adbc271297c261eab668f28642",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Extensions/UIDeviceExtension.swift",
+          "bytes": 226,
+          "sha256": "d9bf12a266aef15c1685b2ab0c0bdbb0cfc1964d5998a36ed30825bfb46beaa8",
+          "gitBlob": "227540b44b0ea48dc3ae8fc62d274d90347b363d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Generated/FeatureFlags+Flags.swift",
+          "bytes": 4572,
+          "sha256": "7f1f83572938928aec1048aaaf6daec9895352bed740d8ac184340c3ebfec2b4",
+          "gitBlob": "0b41b26b751851b69147e0bafc853eab3f2efcb8",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Logging/ErrorDomain.swift",
+          "bytes": 551,
+          "sha256": "29dffaa4ea170c96faea93d8719e008e52ed2149532a68f6cbf70642e9e673cf",
+          "gitBlob": "7869f7cf1db4ba643a5152b60807270e52acad52",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/AnytypeURL.swift",
+          "bytes": 4017,
+          "sha256": "20ab0af212cd11f0320e631a8b057f11f008906213dd33e8772aa3c9f70a4feb",
+          "gitBlob": "aa74fc323790b34de5c5874d4e83888b94b91c8c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Either.swift",
+          "bytes": 349,
+          "sha256": "ab9bd13b032d590c941a4b8b5b0c84417151d04251e2af2be09b9efa8ad49e08",
+          "gitBlob": "27370fa05af40675aaaafc6178bbcbedfd3cfac4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Emoji.swift",
+          "bytes": 386,
+          "sha256": "4ff2c819d33c3050f08936eb389b3bbd034109af5fa6ecaeb2c3b839754c5078",
+          "gitBlob": "2df3442cf6e22f8e8782842f67cfdad64fd4fba7",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/SafeSendable.swift",
+          "bytes": 491,
+          "sha256": "a8c11f7b4e2be3e64c4b07d4f1a8081b447b82a2e17465350f3603b7b5bc9281",
+          "gitBlob": "0f55e49a5a532264e2bd12a50e384c808c450a08",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Structs/Stack.swift",
+          "bytes": 345,
+          "sha256": "6b46d0ac1ec9d26ab5640f21d7554ee5bfb410645e8eced3b17b03e9647d9c49",
+          "gitBlob": "0b908982a536d3a3ac738fa5f2287f63deff7178",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/ArrayBuilder.swift",
+          "bytes": 1321,
+          "sha256": "9538c0b4af501a23b6b0df6e1648e059d623f4381fa5d7dfb3b611c50bc583fe",
+          "gitBlob": "6726722242cebd114a851c888707ef6980fc7caf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Asserts.swift",
+          "bytes": 2505,
+          "sha256": "c3c1fefb23726c63d6c3b98535b9806d2c4e3a0d266d283d87cce978be297298",
+          "gitBlob": "d4e07a7facf66b3b45d43bdf9633d954e37193d6",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AsyncHelpers.swift",
+          "bytes": 769,
+          "sha256": "cb26186ebe0bc95a9298a146acae972f00cd58bda33c5a519a9a0c53b49a5dc8",
+          "gitBlob": "536cc2b85a325c42728fa82b4d1f3c0941d27bef",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AsyncOperation/AsyncOperation.swift",
+          "bytes": 2762,
+          "sha256": "e0af7c9d63aace0ec16378d5a531238a256d711da441dc80de610a30bf5c91ef",
+          "gitBlob": "ea8ec288541a7f8109b70b2b6a9bcdb1e6c92765",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+          "bytes": 559,
+          "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063",
+          "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+          "bytes": 944,
+          "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a",
+          "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+          "bytes": 700,
+          "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add",
+          "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/BuildTypeProvider.swift",
+          "bytes": 1016,
+          "sha256": "95d056b3406e8e26b2100f6661d7fd115fe127a65f10d247e1a5db4f28f36b23",
+          "gitBlob": "4ab130a01f6c46ced2920be6544b2fa3c15e066d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/CoreEnvironment.swift",
+          "bytes": 2249,
+          "sha256": "5c20956e40b3187f4bfbbef1e7bef79222782da2f0dcd5eabc0e4d78cbb1d88d",
+          "gitBlob": "449898a8dc628f13018a0a050787a19868d68903",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/DictionaryBuilder.swift",
+          "bytes": 1058,
+          "sha256": "3f9cd8b218ca8d909357299aa9db311725cd6b7bd21b9490498bbea6c76efad3",
+          "gitBlob": "6071a2c57867529db9c0955be6f2337320618607",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureDescription+Flags.swift",
+          "bytes": 8252,
+          "sha256": "9aa37e846305ed93e2c031663c7b9df59487c50c98f4075fa212d763ad1633e5",
+          "gitBlob": "7c3bc698bc58eb2f90a03389bcc5acbcbbc07607",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureDescription.swift",
+          "bytes": 1092,
+          "sha256": "76962d3d7faca54f2d9daa21496e3f41e8ac8ab054c16eef0814f7b18264f15b",
+          "gitBlob": "e2d0f98b00d5f0caa35127c485c693f42615fd43",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureFlags.swift",
+          "bytes": 775,
+          "sha256": "3890d14abb46d2fa9a293fe90b820652f7f16308af1ba0f9304dda5c775de99f",
+          "gitBlob": "9b55fcf6eac6aa2f31edd46a0228769ef7fc14cd",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/FeatureFlags/FeatureFlagsStorage.swift",
+          "bytes": 431,
+          "sha256": "4a84357fbff6415c27d36165f7cb602f41a43cba9ea124fca53b36632b06597c",
+          "gitBlob": "758bae2f79bdc46e65389a685cfe7353e77ff3e4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+          "bytes": 630,
+          "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+          "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+          "bytes": 1190,
+          "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+          "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/MetadataProvider.swift",
+          "bytes": 437,
+          "sha256": "ce5c837d01b3ebdb3873c76a5727e47096dafbffb5cb71975d8b0c772ea92b09",
+          "gitBlob": "ced4bdd5b0ec1eac145b8c0c4580d1d09a6378ef",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/NSItemProvider+Safe.swift",
+          "bytes": 207,
+          "sha256": "46886c8a8d96ba22d6cf92a98585e5f70d8ab59126fe8392d8d9125274c22b54",
+          "gitBlob": "5b317f0dc7a9004cba5a5d6a27d72a235622c155",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/SwiftProtobuf/GoogleProtobufValueExtensions.swift",
+          "bytes": 358,
+          "sha256": "c00c2ac6965033f1824f6c1f61fd907afc3760b43efe39a43b73fae0579d1ef2",
+          "gitBlob": "2eefa6a26d27826c0c1cb9634a496fe777a4c36c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+          "bytes": 2429,
+          "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337",
+          "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+          "bytes": 1784,
+          "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+          "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TargetsConstants.swift",
+          "bytes": 665,
+          "sha256": "569209d3dafcfca4a476b47b25cc9dcf01d478f4ec17526ce0ba2c384094950b",
+          "gitBlob": "fe557c1bf6e2247afa4efbf8819c6ff1ea6d446c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TaskGroup.swift",
+          "bytes": 1657,
+          "sha256": "74c1cf71a6997e31540987cd4f6ae4368f935a346da71b73ec742d7dfd6e347f",
+          "gitBlob": "d17839d49b8d51c01c2999316203e202a13bc88d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/TypeAliases.swift",
+          "bytes": 74,
+          "sha256": "32292665da6923ab09fe524b137af7e997e479d76dcbfd8cb1c103987b16c770",
+          "gitBlob": "b1a984a46a29f28ddfd2717bf62835d8718cf77a",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UIViewController+TopPresentationController.swift",
+          "bytes": 851,
+          "sha256": "8f38c27f4bc2ad99d65642a7f9a9488866f6f8001710f9009d48d3408faf6984",
+          "gitBlob": "182467afa46e25f31386bc81811ffcd202dbb0ba",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultByAppGroupStorage.swift",
+          "bytes": 2272,
+          "sha256": "e5ec6b7c8dd0a2b3fca7a9ab2ee32ebbc0605f8a94f5efe405dcafe7e2f8179f",
+          "gitBlob": "d0a654969ae7f13bb91f21a186a787bb09f91d31",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultStorage.swift",
+          "bytes": 1852,
+          "sha256": "bacb7ba88e7148d280d39fa454743072531d28d7d2b74d639b03363bd5a3c3f5",
+          "gitBlob": "3f387ada24c7ba17b44486ce769d5ee02bc7b7e1",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/UserDefaultWrapper/UserDefaultWrapper.swift",
+          "bytes": 815,
+          "sha256": "c2388e18257e83686b49e6dce85fcf28499aeed0a0fa39ab66f69daa677c0edf",
+          "gitBlob": "55601de6cfe1ffbf6c20066dd489364b71cab6f5",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/CODE_GENERATION_GUIDE.md",
+          "bytes": 11009,
+          "sha256": "404d8fd4e118a0839d80602cec6670cd4407f2d8aa32b12cbbd83648d4d6b750",
+          "gitBlob": "65aa2539f69da2fa062dd00bb9abb7e470bc0a1c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Package.swift",
+          "bytes": 982,
+          "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+          "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/SourceryTemplates/Toggles.stencil",
+          "bytes": 935,
+          "sha256": "dc271cb915f2f0b93a213efccd6cf1735fbfcb143fc7dd7cbfa7ecc9f3db6042",
+          "gitBlob": "aa7361dbb04aef48ceb4f5cc02eb78319b19efdc",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AnytypeURLIdentityTests.swift",
+          "bytes": 13674,
+          "sha256": "6ffd94d0c7d46b323e6a41649e0d14023e9f4d6140701158e6c9e8f07caeb2b6",
+          "gitBlob": "22d6546f29830af8009e09d7d609fd559b707ab4",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AnytypeURLTests.swift",
+          "bytes": 4617,
+          "sha256": "0b66b9dcbd7ec87ac78c484eb332de02f8d14f0c2971d55122ec54a8b493c77a",
+          "gitBlob": "1de5f3e768d84295084825e63b04c5d3a4a6d21c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicPublishedStorageTests.swift",
+          "bytes": 5861,
+          "sha256": "b89357dc2fe4c7ccb43ecec8e3973371890872dc1442ecd79164d72cdcc65f95",
+          "gitBlob": "0691013ad5c38e9f94d7498e45da20ba59b2e149",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AttributedStringTrimmingTests.swift",
+          "bytes": 962,
+          "sha256": "d4a221caf24c0f268e34a42baa34f0175254d0aa178ecc250c018b9ff097dbee",
+          "gitBlob": "defb3a257a990731364784cc4a3d0b395a942baf",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+          "bytes": 16423,
+          "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+          "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerStorageCancellationTests.swift",
+          "bytes": 11905,
+          "sha256": "f5e209d9636cabb13f6326a0fb2ce4d3a9b219b7d04061e743b47c8738158bf9",
+          "gitBlob": "4d81d209c74870251aac9084d32e35d8df2c6994",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+          "bytes": 18993,
+          "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+          "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+          "bytes": 13464,
+          "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+          "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+          "bytes": 16619,
+          "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+          "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/UserDefaultEncodingPreservationTests.swift",
+          "bytes": 7178,
+          "sha256": "6c59a4ba3566e90ea6a7c8d6cc430ab1ef0f8f27e083d7b0dec2b6615eb829b4",
+          "gitBlob": "87f4eb348d40734641123cec1727a25fc9c80582",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AnytypeCore/sourcery.yml",
+          "bytes": 185,
+          "sha256": "407f8c442b5fecf6c2a901ea6daa34f7b4ff51b7903861a6acc9de172053ec21",
+          "gitBlob": "63b39c09cdc7aa534a3d8349a324bd10182d60a2",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AppTarget/Package.swift",
+          "bytes": 545,
+          "sha256": "db2098d5ec84d7bbf19871929b0b86706bb06a956aa77b097ab9c72796d19cf1",
+          "gitBlob": "eceb868fd9cef56a613b97b829f7d9e3a1006e55",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/AppTarget/Sources/AppTarget/AppTargetType.swift",
+          "bytes": 333,
+          "sha256": "eaa1b84516c2736966970ac0cf214eb966102c4654a708ec4ce7713917b56d0e",
+          "gitBlob": "5a6034b8e82ea037a102aaf36e5ee3b4a0675a85",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata",
+          "bytes": 135,
+          "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "gitBlob": "919434a6254f0e9651f402737811be6634a03e9c",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Package.swift",
+          "bytes": 1403,
+          "sha256": "9698e55cd9c0aa0c69119471eed50b48119b4f27e2fa295ad5fa24245af9ed62",
+          "gitBlob": "d2a04fe9b27dd239d1e587195746ebdf2db20949",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Analytics/AnalyticsLogger.swift",
+          "bytes": 797,
+          "sha256": "515b22b2b3e15b4d5c427ac32f6f610f303689ce5d9431d534d3693d842656be",
+          "gitBlob": "b0d6c1910b4d9329294cbe537658433959d28857",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Assertation/AssertionLogger.swift",
+          "bytes": 1462,
+          "sha256": "feaa86dc99c484801a03f6358f14f14c1380940a0be89491a6897095a6c51e4f",
+          "gitBlob": "5d75772adbafe1341bfc6eeb86f7f6d6d4d7f810",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Event/EventLogger.swift",
+          "bytes": 2213,
+          "sha256": "adfb6b21008d9e8889dfe84946c54ed3be8de478e63d52e7825a40058a064f5f",
+          "gitBlob": "37642ca9604e7b99c3ed40a1c05cacf1fae25904",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Event/EventLoggerCategory.swift",
+          "bytes": 519,
+          "sha256": "c57055b14dd024543a43a79b776bbb7bdcbd2d37b8686320c974845dbb9e52d4",
+          "gitBlob": "33f44d32aa1dc0f9d8244438301c04c535bf9bf5",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/Networking/NetworkingLogger.swift",
+          "bytes": 789,
+          "sha256": "e09b9e2bf5241867c3f9950746594ebe96d0a980c8ba8f492d371c87dba4eeb7",
+          "gitBlob": "c51b0ffcdfd3dc263ab1e1961ce79b16f81d58ad",
+          "gitMode": "100644"
+        },
+        {
+          "path": "Modules/Logger/Sources/Logger/UI/LoggerUI.swift",
+          "bytes": 214,
+          "sha256": "87181f36a4269465199f01c824e6d312cbb1068ef3382745518fd74fe914ecec",
+          "gitBlob": "ee4aad43f424f9da2b686b7f37e49aaadc28657e",
+          "gitMode": "100644"
+        }
+      ]
+    }
+  },
+  "declaredControlInputs": {
+    "count": 15,
+    "bytes": 722766,
+    "allPhysicalGCPHashesAndModesEqual": true,
+    "rows": [
+      {
+        "bytes": 6408,
+        "mode": "100644",
+        "path": "canonical-phase-accounting-r2.py",
+        "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+      },
+      {
+        "bytes": 7494,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+        "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+      },
+      {
+        "bytes": 29808,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/legacy-primary.json",
+        "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+      },
+      {
+        "bytes": 11508,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+        "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+      },
+      {
+        "bytes": 25826,
+        "mode": "100644",
+        "path": "cohort-compatibility-r1.json",
+        "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+      },
+      {
+        "bytes": 25383,
+        "mode": "100644",
+        "path": "cohort-pdf-array-source-review-r1.json",
+        "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+      },
+      {
+        "bytes": 61078,
+        "mode": "100644",
+        "path": "cohort-public-source-readback-r1.json",
+        "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+      },
+      {
+        "bytes": 19411,
+        "mode": "100644",
+        "path": "cohort-source-materialization-r1.json",
+        "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+      },
+      {
+        "bytes": 6459,
+        "mode": "100644",
+        "path": "historical-dictionary-target-membership.json",
+        "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+      },
+      {
+        "bytes": 21317,
+        "mode": "100644",
+        "path": "original-App-Package.resolved",
+        "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+      },
+      {
+        "bytes": 216553,
+        "mode": "100644",
+        "path": "original-dependency-git-map.json",
+        "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+      },
+      {
+        "bytes": 265863,
+        "mode": "100644",
+        "path": "original-package-inputs.json",
+        "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+      },
+      {
+        "bytes": 14861,
+        "mode": "100644",
+        "path": "original-target-membership.json",
+        "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+      },
+      {
+        "bytes": 6079,
+        "mode": "100644",
+        "path": "research-fixture-source-review.json",
+        "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+      },
+      {
+        "bytes": 4718,
+        "mode": "100644",
+        "path": "root-product-fixture-source-review.json",
+        "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+      }
+    ]
+  },
+  "publicReadback": {
+    "count": 13,
+    "bytes": 77392,
+    "rows": [
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 13464,
+        "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+        "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 16423,
+        "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+        "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 16619,
+        "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+        "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 18993,
+        "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+        "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/Package.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "cohort": "baseline",
+        "bytes": 982,
+        "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+        "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/Logger/Package.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "cohort": "baseline",
+        "bytes": 1403,
+        "sha256": "9698e55cd9c0aa0c69119471eed50b48119b4f27e2fa295ad5fa24245af9ed62",
+        "gitBlob": "d2a04fe9b27dd239d1e587195746ebdf2db20949",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AppTarget/Package.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "cohort": "baseline",
+        "bytes": 545,
+        "sha256": "db2098d5ec84d7bbf19871929b0b86706bb06a956aa77b097ab9c72796d19cf1",
+        "gitBlob": "eceb868fd9cef56a613b97b829f7d9e3a1006e55",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 584,
+        "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+        "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 1470,
+        "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+        "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+        "ref": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+        "cohort": "baseline",
+        "bytes": 2066,
+        "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+        "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+        "ref": "0af837576d9632f208adab56ce87892be64113cc",
+        "cohort": "candidate",
+        "bytes": 630,
+        "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+        "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "ref": "0af837576d9632f208adab56ce87892be64113cc",
+        "cohort": "candidate",
+        "bytes": 1784,
+        "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+        "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+        "fullBytesAndGitBlobEqual": true
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+        "ref": "0af837576d9632f208adab56ce87892be64113cc",
+        "cohort": "candidate",
+        "bytes": 2429,
+        "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337",
+        "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+        "fullBytesAndGitBlobEqual": true
+      }
+    ]
+  },
+  "fixtureExpectedCases": [
+    "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+    "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+    "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+    "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+    "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+    "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+    "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+    "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+    "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+    "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+    "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+    "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+    "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+    "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+    "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+    "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+    "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+    "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+    "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+    "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+    "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+    "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+    "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+    "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+    "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+    "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()"
+  ],
+  "sourceConclusions": [
+    "The loader binds the full input-map hash,68 original bodies and four source-identical fixtures, then verifies every path,mode,size,SHA256 and Git blob for both72-file alternatives before selecting COHORT.",
+    "Both original manifests and all four fixture bodies were independently fetched in full; the public three product bodies for each cohort also equal the decoded input map. No standalone original fixture was replaced.",
+    "All40 expected identities derive from the exact fixture bytes and must equal the spec. Per-fixture ten-case accounting remains distinct and no baseline failure is assumed.",
+    "Case acceptance rejects unknown,duplicate,missing,extra or unrecognized outcomes and count/type disagreements. Complete40 can retain a real red result; nativeAcceptance additionally requires nativeExit0 and40passed/0failed/0skipped.",
+    "A missing or failed result-reader path leaves complete40/nativeAcceptance false. Original xcresult and attachment export are retained; exported witness contents are explicitly not qualified.",
+    "Current candidate controls remain unbound and require a future genuine baseline disposition input plus separate candidate allocation. This review does not supply that missing future authority."
+  ],
+  "limitations": [
+    "No controller main,extracted function,Swift,Xcode,Mac,cache,Git-ref or native execution was performed for this review.",
+    "Original test bodies and all13 other changed-or-renamed controller functions were not semantically re-reviewed under this bounded slice.",
+    "The full68-file Git tree was not independently re-fetched; all72 decoded map rows and13 direct relevant public bodies were independently checked.",
+    "No test counts,baseline red outcome,App/device acceptance or resource release is claimed."
+  ],
+  "newFilesOnly": true
+}

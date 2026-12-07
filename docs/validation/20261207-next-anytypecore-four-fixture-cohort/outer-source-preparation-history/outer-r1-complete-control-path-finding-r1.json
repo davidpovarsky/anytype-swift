@@ -1,0 +1,31 @@
+{
+  "affected": [
+    {
+      "actualAssertion": "assert control==Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/native-r2\")",
+      "bytes": 10550,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r1/baseline/read_native_closure.py",
+      "profile": "baseline",
+      "requiredControl": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r1",
+      "sha256": "b37401062824fbaba3d0b406328bb680abc867aa81a912e489bf6992a5613c46"
+    },
+    {
+      "actualAssertion": "assert control==Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/native-r2\")",
+      "bytes": 10553,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r1/candidate/read_native_closure.py",
+      "profile": "candidate",
+      "requiredControl": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r1",
+      "sha256": "7903ce790af9f4536705e417b8d7a4bf0d776ac46b20e42bcb5af91b35922765"
+    }
+  ],
+  "atUTC": "2026-12-07T21:13:54.265764+00:00",
+  "correction": "New separate native-outer-r2-control-path directory; only complete reader control literal plus dependent closure SHA/launcher hash/GCP locations. Strengthen the complete literal assertion and exact attempt regex audit.",
+  "finding": "The complete literal Path in read_native_closure.py still ends /native-r2 although inner/spec/bootstrap/cancel use the exact profile baseline-r1 or candidate-r1. Original first audit tested only the standalone quoted literal and missed this embedded suffix. The reported allOldActiveNamespaceLiteralsRemoved flag in the retained R1 audit is not a valid current qualification.",
+  "nativeOrMacActions": 0,
+  "schema": "pinkha-core40-pre-execution-control-literal-finding/1",
+  "sourceAndSpecUnchanged": true,
+  "sourceReadDiagnostic": {
+    "error": "SyntaxError: Bad control character in string literal in JSON at position 68000 (line 1 column 68001)",
+    "scope": "First combined GCP diagnostic output could not be parsed in the orchestrator. It did not execute runtime code or modify source. Split bounded full source reads succeeded and supplied the finding."
+  },
+  "status": "R1_SOURCE_RETAINED_UNEXECUTED_SUPERSEDED_BEFORE_PUBLICATION"
+}

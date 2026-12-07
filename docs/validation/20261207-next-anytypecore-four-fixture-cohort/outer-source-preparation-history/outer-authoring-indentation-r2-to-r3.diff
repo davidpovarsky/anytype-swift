@@ -1,0 +1,17 @@
+--- author-native-outer-r2.py
++++ author-native-outer-r3.py
+@@ -259,10 +259,10 @@
+   if name=="control_bootstrap.py":
+    regexes=[n.args[0].value for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=="fullmatch" and n.args and isinstance(n.args[0],ast.Constant)]
+    assert native["attempt"] in regexes and re.fullmatch(native["attempt"],native["attempt"])
+-    assert not re.fullmatch(native["attempt"],"baseline-r2-20261207")
+-   if name=="read_native_closure.py":
+-    assert 'assert control==Path('+json.dumps(native["control"])+')' in text
+-   assert '/native-r2\"' not in text,(cohort,name,'stale complete control path')
++   assert not re.fullmatch(native["attempt"],"baseline-r2-20261207")
++  if name=="read_native_closure.py":
++   assert 'assert control==Path('+json.dumps(native["control"])+')' in text
++  assert '/native-r2\"' not in text,(cohort,name,'stale complete control path')
+  profiles[cohort]={"scripts":scripts,"nativeSpec":native_raw,"allocation":allocation_raw,"launch":launch_raw,
+     "proofs":proofs,"allocationInverse":alloc_inverse,"launchInverse":launch_inverse,"audit":namespace,
+     "metadata":{"profile":cohort,"source":native["source"],"attempt":native["attempt"],"workspace":native["work"],

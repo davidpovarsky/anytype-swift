@@ -1,0 +1,11 @@
+--- verify-source-outer-r2.py
++++ verify-source-outer-r3.py
+@@ -33,7 +33,7 @@
+ def inverse_spans(parent,child):
+  s=parent.decode();t=child.decode();assert s.isascii() and t.isascii()
+  ops=[]
+- for tag,i,j,k,l in difflib.SequenceMatcher(None,s,t,autojunk=False).get_opcodes():
++ for tag,i,j,k,l in difflib.SequenceMatcher(None,s,t,autojunk=True).get_opcodes():
+   if tag!="equal":ops.append({"beforeOffset":i,"afterOffset":k,"old":s[i:j],"new":t[k:l]})
+  f=s
+  for x in reversed(ops):
