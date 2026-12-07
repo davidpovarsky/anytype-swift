@@ -1,0 +1,119 @@
+{
+  "addedExactSealerDefinitions": [
+    "node_rows",
+    "punctuation_case_records"
+  ],
+  "allParentDefinitionsUnchanged": [
+    "cancel",
+    "h",
+    "fs",
+    "budget",
+    "safe_rel",
+    "read_json_bytes",
+    "blob",
+    "TaskInfo",
+    "group",
+    "sample_group",
+    "signal_owned",
+    "retire",
+    "owned",
+    "git",
+    "now",
+    "regular_bytes",
+    "snapshots",
+    "bytes_checked",
+    "j",
+    "regular_map",
+    "source_binding",
+    "dependency_binding",
+    "observe",
+    "closed",
+    "record",
+    "streamed_reference",
+    "reference_binding",
+    "observed_methods",
+    "retain"
+  ],
+  "archiveLoopOnlyChange": "literal nativeOutcome from CANDIDATE_10_PASS_0_FAILURES to ORIGINAL_BASELINE_2_FAIL_20_ASSERTIONS_0_UNEXPECTED",
+  "archiveSourceSHA256": "dc54d64e7d4ad72a0e5377a69fe2f00b7fc052566bbad61f327e3da3e7693ddf",
+  "operations": [
+    {
+      "afterSHA256": "0a2b4a6fb029c53ac2affeda9e6c6372fbe51aed8309540a78a14adb97a6a8c8",
+      "beforeSHA256": "b3946f80b002749900bc1a3c02921d6ef68605f8517d4dc646aea9811f4d3bd9",
+      "index": 23,
+      "new": "\"\"\"UNBOUND full-custody observer for the actual original punctuation red baseline; never execute before seal binding.\"\"\"",
+      "old": "\"\"\"Actual-bound original Hebrew-punctuation baseline2 terminal-result observer; immutable red result retained.\"\"\""
+    },
+    {
+      "afterSHA256": "5ba8e44cf181cdbc91ad6941839f43cd9d6da28a43898d8cbae4f9db4d085e3e",
+      "beforeSHA256": "0a2b4a6fb029c53ac2affeda9e6c6372fbe51aed8309540a78a14adb97a6a8c8",
+      "index": 144,
+      "new": "import base64,collections,tarfile,ctypes,",
+      "old": "import base64,collections,ctypes,"
+    },
+    {
+      "afterSHA256": "c1e3972720047490ea72c8def9652d700826978800b1a2851f8d814980cf47ee",
+      "beforeSHA256": "5ba8e44cf181cdbc91ad6941839f43cd9d6da28a43898d8cbae4f9db4d085e3e",
+      "index": 1168,
+      "new": "OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure.json'",
+      "old": "OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json'"
+    },
+    {
+      "afterSHA256": "5f3ea3a7d0fbcacbcc6ab916eb2220f778af5b404895b6b5d99fea439f363793",
+      "beforeSHA256": "c1e3972720047490ea72c8def9652d700826978800b1a2851f8d814980cf47ee",
+      "index": 2908,
+      "new": "SEAL_EXPECTED=None\nassert isinstance(SEAL_EXPECTED,dict), 'UNBOUND actual full seal result; source-only template'\nassert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'",
+      "old": "assert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'"
+    },
+    {
+      "afterSHA256": "7803b20d45e8922de4bfba83d3baed21f630f2061d37ffa09282454d08979552",
+      "beforeSHA256": "5f3ea3a7d0fbcacbcc6ab916eb2220f778af5b404895b6b5d99fea439f363793",
+      "index": 25357,
+      "new": "def node_rows(root,prefix):\n rows={}\n for p in [root]+sorted(root.rglob('*')):\n  n=prefix if p==root else prefix+'/'+str(p.relative_to(root));s=p.lstat();v={'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'gid':s.st_gid}\n  assert s.st_uid==501\n  if stat.S_ISDIR(s.st_mode):v['type']='directory'\n  elif stat.S_ISREG(s.st_mode):v.update(type='file',bytes=s.st_size,sha256=fs(p))\n  elif stat.S_ISLNK(s.st_mode):v.update(type='symlink',target=os.readlink(p))\n  else:raise AssertionError(('unexpected node',str(p),s.st_mode))\n  rows[n]=v\n return rows\n\ndef punctuation_case_records():\n cases=['maqaf-05be','paseq-05c0','sof-pasuq-05c3','geresh-05f3','gershayim-05f4']\n lines=(WORK/'native-test.log').read_text().splitlines()\n logCases=[line for line in lines if line.startswith('PDF_HEBREW_PUNCTUATION_CASE ')]\n expectedLog=[];retained=[]\n for route in ['body','table']:\n  outcome=j(WORK/'artifacts'/(route+'-all-outcomes.json'))\n  assert outcome['route']==route and outcome['shortAttempts']==outcome['longAttempts']==10\n  assert outcome['copy804']==outcome['color69']=='OPEN'\n  assert outcome['wholePDFGlyphAndRGBAComparison']=='NOT_CAPTURED' and outcome['nativeReferenceCapture'] is False\n  rows=outcome['outcomes'];assert len(rows)==20;index=0\n  for case in cases:\n   for legacy in [False,True]:\n    mode='legacy' if legacy else 'modern';stem=route+'-'+case+'-'+mode\n    inputs=j(WORK/'artifacts'/(stem+'-inputs.json'))\n    assert set(inputs)=={'short','long','shortSource','longSource'}\n    for repetitions,key,returned in [(1,'short',True),(200,'long',False)]:\n     row=rows[index];index+=1\n     assert row['case']==case and row['legacy'] is legacy and row['repetitions']==repetitions and row['exportReturned'] is returned\n     assert type(row['defaultWholeTypesetterReturnedNil']) is bool\n     assert row['defaultWholeTypesetterReturnedNil']==inputs[key]['defaultWholeTypesetterReturnedNil']\n     prefix='PDF_HEBREW_PUNCTUATION_CASE route='+route+' case='+case+' mode='+mode+' repetitions='+str(repetitions)+' export='\n     if returned:\n      expectedLog.append(prefix+'returned')\n      assert (WORK/'artifacts'/(stem+'-short.pdf')).is_file()\n      j(WORK/'artifacts'/(stem+'-short-fidelity.json'))\n     else:\n      error=j(WORK/'artifacts'/(stem+'-long-error.json'));assert error==row\n      assert error['route']==route and error['unsupportedBlock'] is True and error['reason']=='CoreText could not safely lay out the complete native paragraph at UTF-16 offset 0.'\n      assert error['sourceSHA256']==inputs[key]['sourceSHA256']\n      expectedLog.append(prefix+'threw error='+error['error'])\n     retained.append({'route':route,'case':case,'legacy':legacy,'repetitions':repetitions,'exportReturned':returned,'defaultWholeTypesetterReturnedNil':row['defaultWholeTypesetterReturnedNil'],'inputSourceSHA256':inputs[key]['sourceSHA256']})\n assert logCases==expectedLog and len(retained)==40\n errors=[line for line in lines if ': error:' in line]\n assert len(errors)==20 and all('.swift:140:' in line and 'unsupportedBlock' in line and 'UTF-16 offset 0.' in line for line in errors)\n fidelity=[line for line in lines if line.startswith('PDF_HEBREW_PUNCTUATION_FIDELITY ')]\n assert len(fidelity)==20\n return {'cases':retained,'logCases':logCases,'rawAssertionLines':errors,'shortFidelityLines':fidelity,'shortReturned':20,'longRefused':20,'assertionFailures':20,'unexpectedFailures':0,'acceptanceScope':'ORIGINAL_BASELINE_OBSERVATION_ONLY','wholePDFAndApp':'NOT_ASSERTED','copy804':'OPEN','color69':'OPEN'}\n\ndocuments={};held=[]",
+      "old": "documents={};held=[]"
+    },
+    {
+      "afterSHA256": "60ef705efa2eaa25c128639812ae8f4ff3dabf66c7732d46b83bdffd3446b986",
+      "beforeSHA256": "7803b20d45e8922de4bfba83d3baed21f630f2061d37ffa09282454d08979552",
+      "index": 28886,
+      "new": "'schema':'pinkha-hebrew-punctuation-independent-full-custody/1'",
+      "old": "'schema':'pinkha-hebrew-punctuation-independent-native-closure/1'"
+    },
+    {
+      "afterSHA256": "9d4f7311961425d87cf937c33a5abf4c138618df0b547c619ce69af1528c9775",
+      "beforeSHA256": "60ef705efa2eaa25c128639812ae8f4ff3dabf66c7732d46b83bdffd3446b986",
+      "index": 39186,
+      "new": " # The completed native snapshot remains immutable. This custody observer\n # does not access Root Git; it binds the actual accepted native snapshot.\n priorNative=retain('prior-native-independent-closure.json',BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json','44796e4b21e35be9a97a2ce65e076026016b6296e31b9a40bce7c9d8c87bd1a4')\n assert priorNative['status']=='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' and priorNative['allOwnObserverGroupsClosed']\n proof['historicalNativeRootSnapshotPreserved']=record(BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json')\n proof['rootRepositoryAccessed']=False\n assert derived is False and proof['methods']['counts']=={'started':2,'passed':0,'failed':2}\n assert proof['methods']['rawCaseSummaries']==[['2','20','0']]*3\n assert len(proof['methods']['failureLines'])==20\n assert proof['methods']['log']['bytes']==27763 and proof['methods']['log']['sha256']=='d5cfc084fa8da6c87cd618d4a0d616fc15ef05c3399c2d07ca3bf14076cc65b5'\n assert len(artifacts)==82 and sum(v['bytes'] for v in artifacts.values())==3141784\n assert [sum(n.endswith(ext) for n in artifacts) for ext in ['.rgba.deflate','.json','.pdf']]==[0,62,20]\n cases=punctuation_case_records();proof['caseRecords']=cases\n seal=retain('full-seal-result.json',P(SEAL_EXPECTED['receipt']),SEAL_EXPECTED['sha256'])\n assert len(documents['full-seal-result.json'])==SEAL_EXPECTED['bytes']\n assert seal['status']=='BASELINE_FULL_PACKET_SEALED' and seal['nativeInvocations']==0 and seal['nativeExecuted'] is False\n assert seal['allOwnChildGroupsClosed'] and seal['ownActiveCount']==0 and seal['locksReleased']\n assert seal['sourceInputs']==297 and seal['dependencyInputs']==417 and seal['executedBundleMembers']==38\n assert seal['originalReferenceInputs']==71 and seal['originalReferenceBytes']==239563156\n assert seal['actualMethods']==seal['failedMethods']==2 and seal['passedMethods']==0 and seal['assertionFailures']==20 and seal['unexpectedFailures']==0\n assert seal['retainedOriginalNumberedCases']==4 and seal['retainedOriginalNumberedBitmapInputs']==32 and seal['retainedOriginalStyledBitmapInputs']==23\n assert seal['artifactFiles']==82 and seal['artifactBytes']==3141784 and seal['caseRecords']==cases\n assert seal['shortDocumentsReturned']==seal['longDocumentsRefused']==20\n assert seal['fullMemberReadback'] and seal['productAcceptance']=='NOT_ASSERTED' and seal['componentNativeAcceptance'] is False and seal['baselineObservationOnly'] is True\n assert seal['sealSourceSHA256']=='69783d4f4838344a11a108cf819b3b44ebb168a120c5bee1794adb217d1efe06'\n assert seal['diskBudgetBytes']==768*MIB and seal['memoryBudgetBytes']==256*MIB and seal['nativeManualHoldReleased'] is False\n assert seal['admission']['ownSourceForecast']=={'diskBytes':160*MIB,'memoryBytes':256*MIB,'separateFromCustody':True}\n assert seal['admission']['ownCustodyForecast']=={'diskBytes':768*MIB,'memoryBytes':256*MIB,'insideExistingHeldAllocation':True}\n assert seal['admission']['stillHeldNativeAllocation']=={'diskBytes':1024*MIB,'memoryBytes':1536*MIB,'grantSHA256':'0d1244798f883df4ffde0dc83073e9fdd7c3bec74eba8315fe265bb2d281acb0','released':False,'admissionUsesMaximumNotSum':True}\n proof['nativeManualHoldReleased']=False;proof['resourceAccounting']=seal['admission']['stillHeldNativeAllocation']\n assert seal['controllerPID']==SEAL_EXPECTED['sourceControllerPID'] and seal['controllerPGID']==SEAL_EXPECTED['sourceControllerPGID']\n assert len(seal['ownRetired'])==SEAL_EXPECTED['retired']\n proof['sealerProcessObservations']=[observe(seal['controllerPID'],seal['controllerPGID'])]\n for row in seal['ownRetired'].values():\n  assert row['retired'] and row['wait4ReapedExactOwnPID'] and row['groupObservationAfterRetirement']==[]\n  proof['sealerProcessObservations'].append(observe(row['pid'],row['pgid']))\n proof['priorNativeAndObserverObservations']=[observe(row['numericPID'],row['numericPGID']) for row in seal['closureAfter']['observations']]\n assert all(closed(x) for x in proof['sealerProcessObservations']+proof['priorNativeAndObserverObservations'])\n lease=retain('custody-lease.json',P(seal['custodyLease']['path']),seal['custodyLease']['sha256'])\n assert lease['state']=='finished' and lease['closure_state']=='verified' and lease['closure_pending'] is False\n assert lease['outcome']=='BASELINE_FULL_PACKET_SEALED' and lease['nativeInvocations']==0\n assert lease['pid']==seal['controllerPID'] and lease['pgid']==seal['controllerPGID']\n assert lease['agent_id']=='agent-ebb7b5e133444fe2b05edab1e3730b6d' and lease['conversation_id']=='conv-255b921ab603498188a57fe1ea49dfdb'\n assert lease['insideExistingHeldNativeAllocation'] is True and lease['parentNativeManualHoldReleased'] is False\n assert lease['parentNativeDiskBytes']==1024*MIB and lease['parentNativeMemoryBytes']==1536*MIB\n proof['custodyLease']=record(seal['custodyLease']['path']);proof['custodyLeaseValue']=lease\n meta=BASE/'hebrew-punctuation-baseline-r1-custody'\n assert retain('source-git-bindings.json',meta/'source-git-bindings.json')==source\n assert retain('dependency-git-bindings.json',meta/'dependency-git-bindings.json')==dependency\n assert retain('original-reference-git-bindings.json',meta/'original-reference-git-bindings.json')==references\n reconciliation=retain('native-reconciliation.json',meta/'native-reconciliation.json')\n assert reconciliation['source']==OLD and reconciliation['componentNativeAcceptance'] is False and reconciliation['productAcceptance']=='NOT_ASSERTED' and reconciliation['baselineObservationOnly'] is True\n assert reconciliation['executedMethods']==reconciliation['failedMethods']==2 and reconciliation['passedMethods']==0 and reconciliation['assertionFailures']==20 and reconciliation['unexpectedFailures']==0\n assert reconciliation['artifactFiles']==artifacts and reconciliation['retainedOriginalNumberedBitmapInputs']==32 and reconciliation['retainedOriginalStyledBitmapInputs']==23\n assert reconciliation['cases']==cases and reconciliation['nativeManualHoldReleased'] is False\n assert reconciliation['copy804']==reconciliation['color69']=='OPEN' and reconciliation['dynamicFirstNoteAndFullPDFAndApp']=='NOT_ASSERTED'\n assert [x['key'] for x in reconciliation['historicalPhases']]==['previous','retainedOriginalReference','retainedOriginalNumberedBaseline']\n for history in reconciliation['historicalPhases']:\n  key=history['key'];prior=history['bindings'];assert prior==spec[key] and history['bundleComparisonScope']=='SEALED_ONLY'\n  assert fs(P(prior['closedPacket']))==prior['closedPacketSHA256']\n  oldNative=retain(key+'-native-result.json',P(prior['receipt']),prior['receiptSHA256'])\n  assert oldNative['source']==prior['source']\n  if key=='previous':\n   assert oldNative['source']=='dd3724011258f5a8a748fee179ef511d71ecee02' and oldNative['nativeAcceptance'] is True and oldNative['originalReferenceCaptureOnly'] is False\n   assert len(oldNative['passedMethods'])==10 and oldNative['failedMethods']==[] and len(oldNative['artifactFiles'])==136\n   assert oldNative['nativeCaseSummaries']==[['1','0','0'],['1','0','0'],['2','0','0'],['3','0','0'],['1','0','0'],['2','0','0'],['10','0','0'],['10','0','0']]\n  elif key=='retainedOriginalReference':\n   assert oldNative['source']=='0434644ea14d526e5e4583237deaa2022a9332f9' and oldNative['nativeAcceptance'] is True and oldNative['originalReferenceCaptureOnly'] is True\n   assert oldNative['nativeCaseSummaries']==[['1','0','0']]*3 and len(oldNative['artifactFiles'])==37\n  else:\n   assert oldNative['source']=='27759903b7abe28c75f732c30aea1fcfbc585099' and oldNative['nativeAcceptance'] is False\n   assert oldNative['nativeCaseSummaries']==[['2','8','0']]*3 and len(oldNative['artifactFiles'])==24\n proof['historicalPhases']=reconciliation['historicalPhases']\n for key in ['packet','manifest']:\n  assert seal[key]==SEAL_EXPECTED[key]\n  proof[key]=record(seal[key]['path'])\n  assert proof[key]['bytes']==seal[key]['bytes'] and proof[key]['sha256']==seal[key]['sha256']\n manifest=retain('archive-manifest.json',P(seal['manifest']['path']),seal['manifest']['sha256'])\n assert manifest['schema']=='pinkha-complete-tar-member-manifest/1' and manifest['nativeSource']==OLD\n assert manifest['rawResultSHA256']==EXPECTED['nativeResult']['sha256'] and manifest['nativeOutcome']=='ORIGINAL_BASELINE_2_FAIL_20_ASSERTIONS_0_UNEXPECTED'\n assert manifest['noNativeReplay'] is True and manifest['productAcceptance']=='NOT_ASSERTED'\n members=manifest['members'];assert len(members)==manifest['nodeCount']==seal['manifest']['nodeCount']\n assert sum(v['type']=='file' for v in members.values())==manifest['regularFiles']==seal['manifest']['regularFiles']\n assert sum(v.get('bytes',0) for v in members.values())==manifest['regularBytes']==seal['manifest']['regularBytes']\n current={**node_rows(WORK,'phase'),**node_rows(meta,'metadata')};assert current==members\n seen=set()\n with tarfile.open(P(seal['packet']['path']),mode='r|gz') as archive:\n  for item in archive:\n   budget();name=item.name;safe_rel(name);assert name in members and name not in seen\n   row=members[name];assert item.mode==row['mode'] and item.uid==row['uid'] and item.gid==row['gid']\n   if row['type']=='file':\n    assert item.isfile() and item.size==row['bytes'];digest=hashlib.sha256();count=0\n    with archive.extractfile(item) as stream:\n     for chunk in iter(lambda:stream.read(65536),b''):digest.update(chunk);count+=len(chunk);budget()\n    assert count==row['bytes'] and digest.hexdigest()==row['sha256']\n   elif row['type']=='directory':assert item.isdir()\n   else:assert row['type']=='symlink' and item.issym() and item.linkname==row['target']\n   seen.add(name)\n assert seen==set(members)\n assert bytes_checked(P(SEAL_EXPECTED['receipt']))==documents['full-seal-result.json']\n assert fs(P(seal['packet']['path']))==seal['packet']['sha256']\n assert {**node_rows(WORK,'phase'),**node_rows(meta,'metadata')}==members\n assert source_binding()==source and dependency_binding()==dependency and reference_binding()==references\n assert regular_map(P(native['binary']['original']))==regular_map(P(native['binary']['sealed']))==binary\n proof['fullArchiveReadback']={'nodeCount':len(seen),'regularFiles':manifest['regularFiles'],'regularBytes':manifest['regularBytes'],'allBytesAndMetadataExact':True,'currentPhaseAndMetadataTreesExact':True}\n\n",
+      "old": " proof['currentSourceAndRootSnapshot']=snapshots()\n"
+    },
+    {
+      "afterSHA256": "3e3c71e34c8eb9fa69be6fd3c88fb0b375edf55af8c369deee73519958291063",
+      "beforeSHA256": "9d4f7311961425d87cf937c33a5abf4c138618df0b547c619ce69af1528c9775",
+      "index": 49893,
+      "new": "proof['status']='BASELINE_FULL_CUSTODY_AND_CLOSURE_VERIFIED'",
+      "old": "proof['status']='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED'"
+    },
+    {
+      "afterSHA256": "94f27318eea110d81979999bb339a6a18b970fd13fd9e280d56e13e5c96fdd45",
+      "beforeSHA256": "3e3c71e34c8eb9fa69be6fd3c88fb0b375edf55af8c369deee73519958291063",
+      "index": 51798,
+      "new": "sys.exit(0 if proof['status']=='BASELINE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' else 125)",
+      "old": "sys.exit(0 if proof['status']=='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' else 125)"
+    }
+  ],
+  "parent": {
+    "bytes": 38034,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-native-plan-r3-bound/postflight-r1/hebrew-punctuation-native-independent-r1.py",
+    "sha256": "b3946f80b002749900bc1a3c02921d6ef68605f8517d4dc646aea9811f4d3bd9"
+  },
+  "sealerSHA256": "69783d4f4838344a11a108cf819b3b44ebb168a120c5bee1794adb217d1efe06",
+  "source": {
+    "bytes": 51884,
+    "gitBlob": "04648fa79c577a63f199903bd4d029c28bad0028",
+    "name": "hebrew-punctuation-full-custody-independent-template-r1.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-full-custody-independent-template-r1/hebrew-punctuation-full-custody-independent-template-r1.py",
+    "repositoryPath": "docs/validation/20261207-next-pdf-hebrew-punctuation/full-custody-independent-template-r1/hebrew-punctuation-full-custody-independent-template-r1.py",
+    "sha256": "94f27318eea110d81979999bb339a6a18b970fd13fd9e280d56e13e5c96fdd45"
+  },
+  "wholeInverseVerified": true
+}
