@@ -1,0 +1,141 @@
+{
+  "actualRestoration": {
+    "controller": {
+      "candidateSHA256": "0e489044da97c5c84f3706e9777cf03e35b6be90a2df948c374fc16d598aaf3f",
+      "changedFunctions": [
+        "perform_intake"
+      ],
+      "fullInverseRestoresParent": true,
+      "functionCount": 16,
+      "parentSHA256": "ac01461a5a1e52ac5f41551fa6556da49f3e96a530e624eb0bc16a8b398e7e1d",
+      "unchangedFunctions": [
+        "admission",
+        "alarm",
+        "amount",
+        "closed",
+        "command",
+        "g",
+        "interrupt",
+        "known_device",
+        "read_command",
+        "record_closure",
+        "save",
+        "sha",
+        "stop_owned",
+        "utc",
+        "write"
+      ]
+    },
+    "transport": {
+      "candidateSHA256": "50d9bc1b9f3f34665ed72642940a20579c171cf626fdb67563eaee8155b91190",
+      "changedFunctions": [],
+      "fullInverseRestoresParent": true,
+      "functionCount": 3,
+      "parentSHA256": "c084d7cd14e8ea2f7b324ed919a9ee8e3f5f5fb66ac1f3b51d46110350deb223",
+      "unchangedFunctions": [
+        "absent",
+        "on_cancel",
+        "restore"
+      ]
+    }
+  },
+  "parents": [
+    {
+      "bytes": 25316,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/source-study-root-intake-r1.py",
+      "sha256": "ac01461a5a1e52ac5f41551fa6556da49f3e96a530e624eb0bc16a8b398e7e1d"
+    },
+    {
+      "bytes": 5249,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1/source-study-root-intake-transport-r1.py",
+      "sha256": "c084d7cd14e8ea2f7b324ed919a9ee8e3f5f5fb66ac1f3b51d46110350deb223"
+    }
+  ],
+  "replacements": {
+    "controller": [
+      {
+        "count": 1,
+        "new": "intake-pdf-long-numbered-root-footnote-controller-20261207",
+        "old": "intake-collected-source-study-controller-20261207"
+      },
+      {
+        "count": 1,
+        "new": "pinkha-next-root-pdf-long-numbered-root-footnote-intake-255b921a-r1.json",
+        "old": "pinkha-next-root-collected-source-study-intake-255b921a-r1.json"
+      },
+      {
+        "count": 1,
+        "new": "specs=json.loads('[{\"label\":\"pdf-long-numbered-root-footnote\",\"leaf\":\"f9b6af47f05618b27f53a2c34629f8e6bf3f1eb9\",\"source\":\"dd3724011258f5a8a748fee179ef511d71ecee02\",\"proof\":\"/Users/m1/builds/pinkha-next-255b921a/evidence/pdf-numbered-root-intake-bootstrap-r1-20261207/root-complete-delivery-and-product-review-r1.json\",\"proofSHA256\":\"e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465\",\"allowedPaths\":[\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift\"],\"allowedPrefixes\":[\"docs/validation/20261206-next-pdf-long-numbered-root-footnote/\"],\"expectedMergeBases\":[\"ea0e5a6933b84704b931cc100fdf966cc6fe8d07\"],\"expectedScopedPathCount\":176,\"expectedScopedPathsSHA256\":\"f20e6bf4f16abe4f406e3c5abaff22a90ae88286860bd6f249fe9bb81f968e7e\",\"expectedScopedPathsHashEncoding\":\"UTF-8 sorted path names, each followed by LF\",\"facts\":{\"actualNativeMethods\":10,\"actualNativePassed\":10,\"actualNativeFailed\":0,\"actualNativeAssertionFailures\":0,\"originalNumberedRootBaseline\":{\"source\":\"27759903b7abe28c75f732c30aea1fcfbc585099\",\"passed\":0,\"failed\":2,\"assertions\":8,\"unexpected\":0,\"shortControls\":8,\"longVariantsRefused\":8,\"status\":\"PRESERVED_ORIGINAL_RED\"},\"originalReference\":{\"source\":\"0434644ea14d526e5e4583237deaa2022a9332f9\",\"passed\":1,\"failed\":0,\"cases\":4,\"artifacts\":37,\"nativeBitmaps\":32,\"bytes\":131937072,\"manifestSHA256\":\"70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402\",\"status\":\"INDEPENDENT_ACTUAL_ORIGINAL_CAPTURE\"},\"sourceInputs\":294,\"originalKitInputs\":417,\"originalReferenceInputs\":71,\"originalReferenceBytes\":239563156,\"candidateArtifacts\":136,\"candidateArtifactBytes\":250253142,\"candidateBitmapComparisons\":55,\"bitmapByteTolerance\":0,\"absoluteNativeOriginTolerance\":1e-06,\"executedBinaryMembers\":38,\"packetNodes\":1254,\"packetRegularFiles\":1105,\"packetDirectories\":149,\"packetSymlinks\":0,\"packetRegularBytes\":553617112,\"packetBytes\":49812194,\"packetSHA256\":\"1533dbbb4de6ecff7b4231b20ba30ed1b52331412779783d843c6bf81196aa01\",\"archiveManifestSHA256\":\"4b0f5c34284e70070761d18952e83dce07ebdc583b0b03c1dfb536ca6bde1df2\",\"deliveredEvidenceFiles\":33,\"deliveredEvidenceBytes\":4211236,\"retainedConstructedContextControls\":25,\"olderControls\":26,\"nativeActualDispositionSHA256\":\"6befcc6b680ae00df096e136c9f03eb1a9b9424879a0ab3587a33c9083036423\",\"rootFullLiveCustodyDispositionSHA256\":\"98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95\",\"rootCompleteDeliveryAndProductReviewSHA256\":\"e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465\",\"transferTransportSHA256\":\"5cf9eb13a005f9bb82c878bea9e619393c13a3b165df24994606208d3f419ff5\",\"transferIndependentClosureSHA256\":\"292234ca27410f8353ed2fa7fdb64be8c57fe3d52888530ecc8c669fed883ded\",\"writerOriginalSHA256\":\"fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79\",\"writerCandidateSHA256\":\"b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1\",\"wholeProductDiffSHA256\":\"9bdf9c13cb8cc94aa70a1075a6cfa7ff099ed658635076c60733b0444ee63f7e\",\"productAddedLines\":151,\"productDeletedLines\":4,\"legacyHelperAndFourExistingFixturesByteExact\":true,\"originalRedFixtureByteExact\":true,\"originalContextFixtureChangedOnlyStaticOraclePin\":true,\"root19StatusAndTwoUntrackedPinsPreserved\":true,\"nativeReplay\":false,\"newMacVerifierReplay\":false,\"captureFlags\":false,\"historicalOriginalBinaries\":\"SEALED_ONLY\",\"currentCandidateBinaries\":\"LIVE_AND_SEALED\",\"originalOwnerObligationsReleased\":false,\"openGates\":[\"PDFKit exact scalar copy804\",\"Original color69\",\"Dynamic first-note whole-PDF equivalence outside this exact cohort\",\"Full App typecheck/runtime/iPad/iPhone\",\"Broader export parent acceptance\"]},\"description\":\"Adds bounded PDF layout for a long generated numbered footnote root. Admission binds the real note-number prefix, its exact same-number reciprocal destination/target attributes and effective ranges, the original two-stage list-prefix width, and all seven original paragraph settings. Plain note roots retain zero hanging indent. For later windows of an admitted numbered root, only the temporary first-line indent becomes the already-proved continuation indent; original whole-first, scalar/context, 4096-window, font/style/color/link and unknown-attribute restrictions remain. The writer change is exactly151 added and4 removed lines; every other writer byte, the legacy structure helper and four existing fixtures remain unchanged. The genuine original baseline is preserved as0 PASS/2 FAIL/8 assertions across eight long variants, with eight short controls without assertion failures. A separate original reference capture passed one method and produced four cases,37 immutable artifacts and32 bitmaps. The actual candidate passed exactly ten methods with zero assertion failures, preserving all26 older and25 constructed controls. Root independently accepted294 source/417 original Kit/71 reference inputs,136 candidate artifacts,55 exact RGBA comparisons and38 live/sealed binaries. Root then independently streamed the entire delivered1254-node packet and all33 raw evidence files, and read the complete product diff. This intake performs only a normal Git merge and normal push of that accepted component. PDFKit exact scalar copy804, original color69, dynamic first-note whole-PDF equivalence outside this cohort, full App/device execution and broader export acceptance remain OPEN.\"}]')",
+        "old": "specs=json.loads('[{\"label\":\"collected-source-study\",\"leaf\":\"d0d6ccbd6e7241f1d77798cea1d9ec956fc37ebc\",\"source\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"proof\":\"/Users/m1/builds/pinkha-next-255b921a/source-study-native/root-complete-verification-r1.json\",\"proofSHA256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\",\"allowedPaths\":[\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift\",\"Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift\",\"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift\"],\"allowedPrefixes\":[\"docs/validation/20261207-next-collected-source-study/\"],\"expectedMergeBases\":[\"1e640c7058d04649cd826a05cefc3258be79baf7\"],\"facts\":{\"actualNativeMethods\":10,\"actualNativePassed\":10,\"actualNativeFailed\":0,\"actualAppGrammarOnly\":3,\"fullAppTypecheckRuntimeDevice\":\"NOT_RUN\",\"mountedSourceStudyAndOriginalReaderHandoff\":\"NOT_RUN\",\"sourceInputs\":295,\"originalKitInputs\":417,\"originalContractInputs\":6,\"executedBinaryMembers\":38,\"outerPacketMembers\":1156,\"recursivePacketMembers\":4778,\"recursiveRegularEntries\":4770,\"literalSymlinkEntries\":8,\"rootReadOnlyGitChildrenClosed\":23,\"rootVerifierSourceSHA256\":\"7c7f8528231e722eb03975f35cca0fc29cfe19940c69d8d37f1c55201b01b997\",\"rootProofSHA256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\",\"independentRootClosureSHA256\":\"37dbd29ac9a5ea481683ee560c8b88b536fb0e2b3e521caef580e12f7a289a0e\",\"rootTransportSHA256\":\"a5c383875c05d649e68bd45d179d0e4f1fb21bb8506571de848151458ab4bcd0\",\"rootClosureTransportSHA256\":\"254066fd16965425e5d29d8d5b46de7bdc862eb97844cbbc262d4376f15b215c\",\"originalHeadingProofSHA256\":\"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a\",\"originalTopicProofSHA256\":\"1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a\",\"previousQualifiedRootClosureSHA256\":\"6374803014d5d11fc8b0fc35b49221de857d3540054a4f5b41cf986074e56ca1\",\"nativeReplay\":false,\"sourceRefusalsAndPriorHistoryPreserved\":true,\"originalOwnerObligationsReleased\":false},\"description\":\"Adds ordered study of the saved excerpts in an existing collected-source group through the original captured-source review. Exact ordered canonical records, including link-only entries and edition/source provenance, remain the membership witness. Next, Previous, Close, refresh and competing presentation retire the prior selection before reuse; original full-group and selected-source reads plus a synchronous currentness check authorize the once-only original reader handoff. Standalone review preserves its original final cancellation check. The original whole PinkhaKit execution passed ten methods; three App files passed grammar only. Root independently verified all4778 recursive entries,295 source/417 original Kit/6 original contracts,38 binaries, eight literal symlinks and the complete prior Heading/Topic success and failure custody. Root verifier controller and23 Git children closed, three locks free and complete proof unchanged. Full App typecheck, mounted source-study/reader navigation, offline/device/VoiceOver acceptance remain NOT_RUN; IDEA01/06 and original broader requirements remain OPEN.\"}]')"
+      },
+      {
+        "count": 1,
+        "new": "spec=json.loads('{\"peers\":[{\"agent_id\":\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":268435456},{\"agent_id\":\"agent-3f0aa566e5f5467cb3a39b8f30884658\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":2214592512,\"memoryBytes\":1879048192},{\"agent_id\":\"agent-ebb7b5e133444fe2b05edab1e3730b6d\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":167772160,\"memoryBytes\":268435456}]}')",
+        "old": "spec=json.loads('{\"peers\":[{\"agent_id\":\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":67108864,\"memoryBytes\":268435456},{\"agent_id\":\"agent-3f0aa566e5f5467cb3a39b8f30884658\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":2214592512,\"memoryBytes\":1879048192},{\"agent_id\":\"agent-ebb7b5e133444fe2b05edab1e3730b6d\",\"conversation_id\":\"conv-255b921ab603498188a57fe1ea49dfdb\",\"diskBytes\":1241513984,\"memoryBytes\":1879048192}]}')"
+      },
+      {
+        "count": 1,
+        "new": "assert sha(ledger/\"pinkha-next-root-heading-hierarchy-intake-255b921a-r1.json\")==\"2e9772abc88c5230a2b57d1e586cd969315725a6930dff4b9a213e5c1c320829\"\nassert sha(\"/Users/m1/builds/pinkha-next-255b921a/evidence/intake-collected-source-study-controller-20261207/receipt.json\")==\"93869e7353b623cc6b8c20c8bf67b3fe4c234bada12874ee6ec5d3aa3c8af317\"\n",
+        "old": "assert sha(ledger/\"pinkha-next-root-heading-hierarchy-intake-255b921a-r1.json\")==\"2e9772abc88c5230a2b57d1e586cd969315725a6930dff4b9a213e5c1c320829\"\n"
+      },
+      {
+        "count": 1,
+        "new": "assert g(\"rev-parse\",\"HEAD\").decode().strip()==\"ccd2948038b16edef7224e112a94383348968c9c\"",
+        "old": "assert g(\"rev-parse\",\"HEAD\").decode().strip()==\"ea0e5a6933b84704b931cc100fdf966cc6fe8d07\""
+      },
+      {
+        "count": 1,
+        "new": "all(refs_before[k]==\"ccd2948038b16edef7224e112a94383348968c9c\" for k in mutable_refs)",
+        "old": "all(refs_before[k]==\"ea0e5a6933b84704b931cc100fdf966cc6fe8d07\" for k in mutable_refs)"
+      },
+      {
+        "count": 1,
+        "new": "   for p in changes:assert p in s.get(\"allowedPaths\",[]) or any(p.startswith(x) for x in s[\"allowedPrefixes\"]),(s[\"label\"],p)\n   assert len(changes)==s[\"expectedScopedPathCount\"] and hashlib.sha256((\"\\n\".join(sorted(changes))+\"\\n\").encode()).hexdigest()==s[\"expectedScopedPathsSHA256\"],(s[\"label\"],\"Exact reviewed path set changed\",changes)\n",
+        "old": "   for p in changes:assert p in s.get(\"allowedPaths\",[]) or any(p.startswith(x) for x in s[\"allowedPrefixes\"]),(s[\"label\"],p)\n"
+      },
+      {
+        "count": 1,
+        "new": "Qualified original PDF numbered-root10 normal Git intake; no native tests",
+        "old": "Qualified original SourceStudy10 normal Git intake; no native tests"
+      },
+      {
+        "count": 1,
+        "new": "Broader export tasks stay open for their remaining acceptance requirements.",
+        "old": "Product tasks stay open for their remaining acceptance requirements."
+      }
+    ],
+    "transport": [
+      {
+        "count": 8,
+        "new": "pdf-numbered-root-root-intake-",
+        "old": "source-study-root-intake-"
+      },
+      {
+        "count": 1,
+        "new": "pdf-numbered-root-intake-bootstrap-r1-20261207",
+        "old": "collected-source-study-intake-bootstrap-r1-20261207"
+      },
+      {
+        "count": 2,
+        "new": "pinkha-root-pdf-numbered-intake-",
+        "old": "pinkha-root-source-study-intake-"
+      },
+      {
+        "count": 1,
+        "new": "files={'pdf-numbered-root-root-intake-r1.py': ('pdf-numbered-root-root-intake-r1.py', '0e489044da97c5c84f3706e9777cf03e35b6be90a2df948c374fc16d598aaf3f'), 'root-complete-delivery-and-product-review-r1.json': ('root-complete-delivery-and-product-review-r1.json', 'e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465')}",
+        "old": "files={\"pdf-numbered-root-root-intake-r1.py\":(\"pdf-numbered-root-root-intake-r1.py\",\"ac01461a5a1e52ac5f41551fa6556da49f3e96a530e624eb0bc16a8b398e7e1d\")}"
+      },
+      {
+        "count": 1,
+        "new": "\"sourceIndependentCustodyProofSHA256\":\"e7cb45f62bd50176d39411b27bf5e9954ae513cde964f4114a8e8c6439d13465\"",
+        "old": "\"sourceIndependentCustodyProofSHA256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\""
+      },
+      {
+        "count": 1,
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-root-intake-proposal-r1",
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-intake-proposal-r1"
+      }
+    ]
+  },
+  "schema": "pinkha.pdf.numbered-root.root-intake-whole-inverse/1"
+}
