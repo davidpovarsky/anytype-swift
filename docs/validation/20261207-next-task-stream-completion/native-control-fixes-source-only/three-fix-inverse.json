@@ -1,0 +1,108 @@
+{
+  "actualFailuresPreserved": true,
+  "addedFunctions": [
+    "stable_identity",
+    "original_swiftpm_command"
+  ],
+  "bytes": 56989,
+  "changedFunctions": [
+    "regular",
+    "tree",
+    "seal_complete_phase",
+    "execute_baseline"
+  ],
+  "executionStillRequiresFailedCustodyClosureAndNewDistinctWorkspaceAttemptSpecGrant": true,
+  "historicalSourceProtocolBoundary": "Original accepted route8d355 uses local clone--mirror--no-hardlinks and inherited Git policy; it supplies no exact inherited GIT_ALLOW_PROTOCOL value. It is precedent for local cache clones, not authorization to reuse its shared-cache source or old lifecycle.",
+  "lifecycleFunctionsByteExact": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure"
+  ],
+  "nativeInvocations": 0,
+  "newSHA256": "81d18fee6917fb4ae6008a0ecaf274a2686f060bc7c651354a0426df71baae0e",
+  "priorActualControllerSHA256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+  "replacements": [
+    {
+      "after": "def stable_identity(st):\n    # A read may update access time; identity/content metadata remains mandatory.\n    return (st.st_dev,st.st_ino,st.st_mode,st.st_nlink,st.st_uid,st.st_gid,st.st_size,\n            st.st_mtime_ns,st.st_ctime_ns,getattr(st,\"st_birthtime\",None),getattr(st,\"st_flags\",None))\n\ndef regular(path, limit=16*MIB, owner=501):",
+      "before": "def regular(path, limit=16*MIB, owner=501):"
+    },
+    {
+      "after": "assert stable_identity(path.lstat())==stable_identity(st), \"Stable input identity changed during bounded read\"",
+      "before": "assert path.lstat()==st, \"Input changed during bounded read\""
+    },
+    {
+      "after": "assert stable_identity(p.lstat())==stable_identity(st), \"Stable tree identity changed while reading: \"+str(p)",
+      "before": "assert p.lstat()==st, \"Tree changed while reading: \"+str(p)"
+    },
+    {
+      "after": "    # SwiftPM help/resolve can create a real .build subtree beside the raw logs.\n    # Retain every actual node, including unfinished .next files; exclude only this\n    # sealer's four mutable top-level outputs from its immutable input manifest.\n    evidence={name:row for name,row in tree(phase).items()\n              if name not in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\")}\n",
+      "before": "    evidence={}\n    for p in sorted(phase.iterdir()):\n        if p.name in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\"): continue\n        st=p.lstat()\n        assert stat.S_ISREG(st.st_mode) and not p.is_symlink()\n        evidence[p.name]={\"type\":\"file\",\"mode\":stat.S_IMODE(st.st_mode),\"uid\":st.st_uid,\"gid\":st.st_gid,\n                          \"size\":st.st_size,\"mtime_ns\":st.st_mtime_ns,\"sha256\":sha(p)}\n"
+    },
+    {
+      "after": "def original_swiftpm_command(label, argv, limit):\n    expected={\n        \"original-resolve\":[\"/usr/bin/xcrun\",\"swift\",\"package\",*swiftpm_arguments(),\"resolve\"],\n        \"original-native13\":[\"/usr/bin/xcrun\",\"swift\",\"test\",*swiftpm_arguments(),\n            \"--skip-update\",\"--force-resolved-versions\",\"--triple\",\"arm64-apple-macosx27.0\",\n            \"--jobs\",\"1\",\"--filter\",\"TaskStreamCompletionTests\"]}\n    assert label in expected and argv==expected[label]\n    owner=json.loads(regular(WORK/\".task-stream-owner.json\"))\n    assert owner[\"agent_id\"]==AGENT and owner[\"conversation_id\"]==CONVERSATION\n    assert owner[\"attempt\"]==spec[\"attempt\"] and owner[\"source\"]==spec[\"source\"]\n    verified=[]\n    for path in [WORK,package,WORK/\"cache\",*[WORK/\"cache\"/name for name in\n                 (\"scratch\",\"repositories\",\"configuration\",\"security\")]]:\n        st=path.lstat()\n        assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501\n        verified.append(str(path))\n    # SwiftPM creates its working copies by cloning the exact private repository\n    # cache with Git's file transport after the original HTTPS fetch. Scope this\n    # environment to these two exact original commands; ordinary Git readers keep\n    # their existing protocol denial and the original complete pin/tree gates.\n    previous=env[\"GIT_ALLOW_PROTOCOL\"];assert previous==\"https\"\n    r.setdefault(\"scopedSwiftPMProtocol\",{})[label]={\"protocols\":[\"https\",\"file\"],\n        \"verifiedPrivatePaths\":verified,\"originalCommandExact\":True,\n        \"hostOrGlobalGitConfigurationChanged\":False,\"originalPinAndFullTreeGatesUnchanged\":True}\n    save()\n    try:\n        env[\"GIT_ALLOW_PROTOCOL\"]=\"https:file\"\n        return command(label,argv,limit)\n    finally:\n        env[\"GIT_ALLOW_PROTOCOL\"]=previous\n\ndef execute_baseline(args):",
+      "before": "def execute_baseline(args):"
+    },
+    {
+      "after": "row,out,err=original_swiftpm_command(\"original-resolve\",resolve_args,180)",
+      "before": "row,out,err=command(\"original-resolve\",resolve_args,180)"
+    },
+    {
+      "after": "row,out,err=original_swiftpm_command(\"original-native13\",native_args,420)",
+      "before": "row,out,err=command(\"original-native13\",native_args,420)"
+    }
+  ],
+  "sameOriginal15FilesAnd13FixtureMethodsAnd1067Dependencies": true,
+  "schema": "pinkha.task-stream-three-actual-control-fixes/1",
+  "semanticFixes": [
+    "Scope https:file only to the two exact original SwiftPM commands and verified own directories; default/read-only Git protocol guards unchanged.",
+    "Compare full stable identity/content metadata, excluding atime only; no metadata rewriting.",
+    "Recursively retain all actual raw evidence nodes including .build/.next, with the same four mutable output exclusions."
+  ],
+  "status": "SOURCE_ONLY_NOT_EXECUTABLE_WITH_CURRENT_FAILED_WORKSPACE",
+  "unchangedFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure",
+    "exact_input",
+    "amount",
+    "allocated_owned_bytes",
+    "observe_budget",
+    "load_accounting",
+    "capacity",
+    "policy_inputs",
+    "policy_and_toolchain",
+    "package_rows",
+    "source_snapshot",
+    "materialize_package",
+    "swiftpm_arguments",
+    "dependency_snapshot",
+    "actual_cases",
+    "normalized_content",
+    "validate_controls",
+    "close_phase",
+    "main"
+  ],
+  "wholeInverseRestoresActualController": true
+}
