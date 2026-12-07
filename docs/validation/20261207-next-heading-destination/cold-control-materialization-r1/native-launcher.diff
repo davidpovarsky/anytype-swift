@@ -1,0 +1,42 @@
+--- actual-5dbee
++++ cold-launcher-r1
+@@ -1,12 +1,14 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final")
+-SCRIPT=BASE/"native-r1-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='2847485421357de677998f327934040889af7ba6d3840c540bffd38040e4004c'
+-RECEIPT=BASE/"native-r1-transport.json"
+-OUT=BASE/"native-r1-stdout.bin"
+-ERR=BASE/"native-r1-stderr.bin"
++ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT"
++assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final")
++SCRIPT=BASE/"native-cold-r1-remote-dispatch.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159'
++RECEIPT=BASE/"native-cold-r1-transport.json"
++OUT=BASE/"native-cold-r1-stdout.bin"
++ERR=BASE/"native-cold-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-heading-destination-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":420,"outerWaitSeconds":720,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-cold-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":1200,"outerWaitSeconds":1500,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -36,7 +38,7 @@
+  raise InterruptedError("source-freeze transport signal "+str(sig))
+ signals={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ for sig in signals:signal.signal(sig,interrupted)
+-save();signal.alarm(750)
++save();signal.alarm(1530)
+ try:
+  command=["sudo","-n","-u","ubuntu","-H","ssh","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=5","scaleway-mac","python3 -"]
+  with SCRIPT.open("rb") as inputFile,OUT.open("xb") as outFile,ERR.open("xb") as errFile:
+@@ -47,7 +49,7 @@
+    r.update(state="running",pid=p.pid,pgid=p.pid,command=command,registeredBeforeUnmask=True);save()
+   finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)
+   waitmask=signal.pthread_sigmask(signal.SIG_BLOCK,signals)
+-  try:r["exitCode"]=p.wait(timeout=720)
++  try:r["exitCode"]=p.wait(timeout=1500)
+   finally:signal.pthread_sigmask(signal.SIG_SETMASK,waitmask)
+  r["transportClosure"]=observe()
+  r["stdout"]={"path":str(OUT),"bytes":OUT.stat().st_size,"sha256":hashlib.sha256(OUT.read_bytes()).hexdigest()}

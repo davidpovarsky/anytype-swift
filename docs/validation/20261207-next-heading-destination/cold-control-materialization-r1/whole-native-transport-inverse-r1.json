@@ -1,0 +1,135 @@
+{
+  "all4FunctionsExact": true,
+  "forwardAndReverseExact": true,
+  "launcher": {
+    "bytes": 4948,
+    "gitBlob": "a9e20029380a2cb39d9597f8970dc90cbd9fd734",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/launch-native-cold-r1.template.py",
+    "sha256": "e50a6cfc34e03748b74171fb6953c3b616ae77e394553ed35d1a66ea8c11f45e"
+  },
+  "launcherOperations": [
+    {
+      "count": 1,
+      "label": "new absent GCP namespace and early UNBOUND guard",
+      "new": "ROOT_COLD_GRANT_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\"\nassert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in \"0123456789abcdef\" for c in ROOT_COLD_GRANT_SHA256),\"Source-only cold transport requires a separately bound Root grant\"\nBASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final\")",
+      "old": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final\")"
+    },
+    {
+      "count": 1,
+      "label": "new remote filename",
+      "new": "SCRIPT=BASE/\"native-cold-r1-remote-dispatch.py\"",
+      "old": "SCRIPT=BASE/\"native-r1-remote-dispatch.py\""
+    },
+    {
+      "count": 1,
+      "label": "current remote hash",
+      "new": "dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159",
+      "old": "2847485421357de677998f327934040889af7ba6d3840c540bffd38040e4004c"
+    },
+    {
+      "count": 1,
+      "label": "new receipt",
+      "new": "\"native-cold-r1-transport.json\"",
+      "old": "\"native-r1-transport.json\""
+    },
+    {
+      "count": 1,
+      "label": "new stdout",
+      "new": "\"native-cold-r1-stdout.bin\"",
+      "old": "\"native-r1-stdout.bin\""
+    },
+    {
+      "count": 1,
+      "label": "new stderr",
+      "new": "\"native-cold-r1-stderr.bin\"",
+      "old": "\"native-r1-stderr.bin\""
+    },
+    {
+      "count": 1,
+      "label": "schema",
+      "new": "\"pinkha-heading-destination-cold-native-transport/1\"",
+      "old": "\"pinkha-heading-destination-native-transport/1\""
+    },
+    {
+      "count": 1,
+      "label": "exact cold bounds",
+      "new": "\"nativeDeadlineSeconds\":1200,\"outerWaitSeconds\":1500",
+      "old": "\"nativeDeadlineSeconds\":420,\"outerWaitSeconds\":720"
+    },
+    {
+      "count": 1,
+      "label": "finite alarm",
+      "new": "save();signal.alarm(1530)",
+      "old": "save();signal.alarm(750)"
+    },
+    {
+      "count": 1,
+      "label": "finite wait",
+      "new": "p.wait(timeout=1500)",
+      "old": "p.wait(timeout=720)"
+    }
+  ],
+  "launcherParent": {
+    "bytes": 4679,
+    "gitBlob": "4777c16c0781961b0bc6de1a3da408e7b575333f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/launch-native-r1.py",
+    "sha256": "5dbee861612fe4ef862dcf98291247ec12e0696d085165b934156fe011bbd915"
+  },
+  "remote": {
+    "bytes": 1303,
+    "gitBlob": "7d673ea1ae37a79881b8c9724ae2e6e36ff4d1a5",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1/native-cold-r1-remote-dispatch.template.py",
+    "sha256": "dcc4d1547729484684d46054165ee6c4c9b2fc27db63f3f523a0c431219a8159"
+  },
+  "remoteOperations": [
+    {
+      "count": 1,
+      "label": "unbound separate cold authority",
+      "new": "ROOT_REVIEW_SHA256=\"UNBOUND_ROOT_SINGLE_COLD_NATIVE_GRANT\"",
+      "old": "ROOT_REVIEW_SHA256=\"55a01f023c26cab26867e55d402591919a408f6ac1ded59668ecfde53acf54d9\""
+    },
+    {
+      "count": 1,
+      "label": "new runner path",
+      "new": "run-heading-destination10-mac1-cold-r1.py",
+      "old": "run-heading-destination10-mac1-r1.py"
+    },
+    {
+      "count": 1,
+      "label": "new spec path",
+      "new": "native-spec-cold-r1.json",
+      "old": "native-spec-r1.json"
+    },
+    {
+      "count": 2,
+      "label": "frozen cold source",
+      "new": "123e5318fbd6c9bbbe62e09ccfe7f1beb002bf5232bd0d3ef16f99638e1e8aef",
+      "old": "18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52"
+    },
+    {
+      "count": 2,
+      "label": "frozen cold spec",
+      "new": "9141fdbd5ef33c1b667865046ddf6843d37d4cbeafaa4dacb2560d8eb998d280",
+      "old": "5bf7963771392dff321b958805c02475d33beb483ed567e386838040bbd9cacb"
+    },
+    {
+      "count": 1,
+      "label": "new phase true absence",
+      "new": "assert not os.path.lexists(r/'mac1-heading-destination-cold-r1')",
+      "old": "assert not (r/'mac1-heading-destination-r1-warm').exists()"
+    },
+    {
+      "count": 1,
+      "label": "new dispatch receipt",
+      "new": "controller-cold-r1-dispatch.json",
+      "old": "controller-r1-dispatch.json"
+    }
+  ],
+  "remoteParent": {
+    "bytes": 1309,
+    "gitBlob": "8237fcf2b4ccb8de351c6ff60bcced9d3be4599a",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-transport-r1-final/native-r1-remote-dispatch.py",
+    "sha256": "2847485421357de677998f327934040889af7ba6d3840c540bffd38040e4004c"
+  },
+  "schema": "pinkha-full-source-inverse/1"
+}

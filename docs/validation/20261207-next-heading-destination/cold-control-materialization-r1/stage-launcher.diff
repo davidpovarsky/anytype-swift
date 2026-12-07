@@ -1,0 +1,35 @@
+--- actual-08b1
++++ cold-stage-launcher-r1
+@@ -1,12 +1,14 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/control-stage-r1")
+-SCRIPT=BASE/"final-controller-stage-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='11bdfd496dd9940739b9d590443d30245ecff954533db6ef8ab29fd1ee76e872'
+-RECEIPT=BASE/"final-controller-stage-r1-transport.json"
+-OUT=BASE/"final-controller-stage-r1-stdout.bin"
+-ERR=BASE/"final-controller-stage-r1-stderr.bin"
++ROOT_STAGE_GRANT_SHA256="UNBOUND_ROOT_SINGLE_COLD_CONTROL_STAGE_GRANT"
++assert len(ROOT_STAGE_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_STAGE_GRANT_SHA256),"Source-only cold stage launcher requires a separately bound Root grant"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final")
++SCRIPT=BASE/"cold-controller-stage-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='9e2b09da84449957b734f6120da5fc315e305f23dd69746f2691bf0d2bfaf533'
++RECEIPT=BASE/"cold-controller-stage-r1-transport.json"
++OUT=BASE/"cold-controller-stage-r1-stdout.bin"
++ERR=BASE/"cold-controller-stage-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-heading-destination-control-stage-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-cold-control-stage-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -66,8 +68,8 @@
+  frozen=[x for x in rows if "frozenSourceBase64" in x]
+  assert not frozen,"Control-only stage must not emit or replace the accepted source freeze"
+  if summary["sourcePrepared"]:
+-  assert summary["sourceCount"]==301 and summary["sourceBytes"]==3628921 and summary["stagedControlFiles"]==6
+-  assert summary["nativeControlDirectory"]=="/Users/m1/builds/pinkha-next-255b921a/heading-destination-native"
++  assert summary["sourceCount"]==301 and summary["sourceBytes"]==3628921 and summary["stagedControlFiles"]==21
++  assert summary["nativeControlDirectory"]=="/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r1-control-inputs"
+   r["stagedControlFiles"]=summary["stagedControlFiles"];r["stagedControlBytes"]=summary["stagedControlBytes"]
+  r["state"]="closed" if r["transportClosure"]["verified"] and summary["allOwnedChildrenClosed"] else "closure_pending"
+ except BaseException as error:
