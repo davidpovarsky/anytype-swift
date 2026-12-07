@@ -1,0 +1,60 @@
+{
+  "atUTC": "2026-12-07T01:24:28.692514+00:00",
+  "boundaries": [
+    "Source-only review. No controller, generator, native test, cache, remote job or device action was executed.",
+    "Templates and allocation/source fields remain explicitly unbound until Root supplies a concrete reviewed tuple.",
+    "The parent owns the complete original hosted route, resource policy, source cohort and final allocation review."
+  ],
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "embeddedInputs": {
+    "cancelSHA256": "477f9e1f00b38f2eb89a2edd2932229ee397b944ddad9b1c52b5e66fd3366298",
+    "snapshotSHA256": "e96c7d050f5dc0186e807f7169102a6962e8f724450ab9e312368832f6a2c216"
+  },
+  "inputs": [
+    {
+      "bytes": 17854,
+      "file": "remote_supervisor.py",
+      "sha256": "0fdc9f5d0bd8600d8007697e1dd998290b545799adc3374a6f18cf428323726c"
+    },
+    {
+      "bytes": 26110,
+      "file": "gcp_launcher.py",
+      "sha256": "318a4725252adfd8bddb5a634af39c9b8f169caf69c2ce33f6d5e4cf2d4afdac"
+    }
+  ],
+  "mechanicalSourceChecks": [
+    {
+      "AST": true,
+      "PopenSites": 1,
+      "alternativeReaperSites": 0,
+      "file": "remote_supervisor.py",
+      "wait4Sites": 1
+    },
+    {
+      "AST": true,
+      "PopenSites": 1,
+      "alternativeReaperSites": 0,
+      "file": "gcp_launcher.py",
+      "wait4Sites": 1
+    }
+  ],
+  "nativeExecuted": false,
+  "observations": [
+    "Catchable signals are masked through each actual Popen registration, and the same-PID exec envelope restores the inherited mask.",
+    "Each program retains its actual Popen handles and uses a single wait4 implementation; returncode and permanent retirement are recorded under the mask before unmasking. A retired identity never regains signal authority from numeric PID reuse.",
+    "Signal handlers set cooperative cancellation flags. The supervisor forwards one termination request only to the actual unreaped controller identity; unresolved inner groups remain held rather than being declared closed.",
+    "The GCP cancellation helper writes an exact attempt/source/agent/conversation/run/supervisor/allocation-bound request, and does not signal PID values taken from files.",
+    "The launch is finite and single-attempt; final acceptance requires actual inner and supervisor receipt/lease identities, all owned closure evidence, source hashes and actual process exits. The explicit no-controller branch remains distinct from execution.",
+    "The closure reader uses declared numeric identities only for current presence observations, not renewed signal authority. A later numeric presence can conservatively withhold closure.",
+    "Original runtime qualification is copied from the bound original inner result and is not inferred from process closure alone."
+  ],
+  "publicSource": "1aa9a6f43a4fff48640291a621341bae0abdb1cf",
+  "result": "CLEAR_FOR_REQUESTED_SOURCE_SLICE",
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "schema": "pinkha-media-hosted-outer-peer-source-review/1",
+  "scope": [
+    "remote_supervisor cancellation chain and owned actual-handle lifetime",
+    "gcp_launcher cancellation, permanent retirement and final actual receipt/lease closure binding",
+    "embedded cancel and snapshot reader inputs; no complete-hosted-route qualification"
+  ]
+}

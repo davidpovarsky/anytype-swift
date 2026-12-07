@@ -1,0 +1,11 @@
+--- unexecuted1aa9/gcp_launcher.py
++++ gcp_launcher_ubuntu_r2.py
+@@ -136,7 +136,7 @@
+     r.setdefault("signals",[]).append({"signal":int(number),"at":now()})
+ 
+ def ssh_argv(code_string):
+-    return ["sudo","-n","-u","d_povarsky","-H","ssh","-T","-o","BatchMode=yes",
++    return ["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes",
+             "-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac-2",
+             shlex.join(["/usr/bin/python3","-c",code_string])]
+ 

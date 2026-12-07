@@ -1,0 +1,76 @@
+{
+  "actualRoute": {
+    "command": [
+      "sudo",
+      "-n",
+      "-u",
+      "ubuntu",
+      "-H",
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "ServerAliveInterval=10",
+      "-o",
+      "ServerAliveCountMax=2",
+      "scaleway-mac-2",
+      "python3 -"
+    ],
+    "endedUTC": "2026-12-07T00:46:28.794374+00:00",
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "pgid": 1639845,
+    "pid": 1639845,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "remoteUID": 501,
+    "sourceHostGuardExact": true,
+    "startedUTC": "2026-12-07T00:43:32.826722+00:00",
+    "stderrBytes": 0,
+    "stdoutSHA256": "b4d68574f53f203cae39afcb2c1e9b5d6c254a3612e210aa0678636c11a59ec6"
+  },
+  "atUTC": "2026-12-07T01:31:30.954217+00:00",
+  "correction": {
+    "aliasUnchanged": "scaleway-mac-2",
+    "newRouteSource": "Actual retained strict Ubuntu Mac2 read, not an assumed sibling alias",
+    "newUser": "ubuntu",
+    "oldLauncherSHA256": "318a4725252adfd8bddb5a634af39c9b8f169caf69c2ce33f6d5e4cf2d4afdac",
+    "oldUnexecutedPublicCommit": "1aa9a6f43a4fff48640291a621341bae0abdb1cf",
+    "reason": "Earlier d_povarsky source evidence bound a Mac1 transport only. It did not independently bind a Mac2 route; no Media outer was executed."
+  },
+  "identityChanged": false,
+  "inputs": [
+    {
+      "bytes": 120322,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/ownership-union-r1.json",
+      "sha256": "c67280499891fdf57dc0eff2523a397abb52cf0283fcbb82ec3ab97eab1caf84"
+    },
+    {
+      "bytes": 5484,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/ownership-audit-transport-r1.json",
+      "sha256": "d175edbdbeb3e021b62c19c14cb4b33d693b0cec44852d25e6ce9694959b95f0"
+    },
+    {
+      "bytes": 870924,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/ownership-mac2-r1.json",
+      "sha256": "b4d68574f53f203cae39afcb2c1e9b5d6c254a3612e210aa0678636c11a59ec6"
+    },
+    {
+      "bytes": 106846,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/ownership-mac2-r1.py",
+      "sha256": "99d90e83a04416c723a94a4601e6fd4f88fa584ffc4aea47bd7a43ee107027b3"
+    }
+  ],
+  "keyBytesReadOrPrinted": false,
+  "newNativeInvocation": false,
+  "newRemoteConnections": 0,
+  "ownerReleaseInferred": false,
+  "schema": "pinkha-media-existing-ubuntu-mac2-route-binding/1",
+  "sshConfigChanged": false,
+  "status": "RETAINED_ACTUAL_STRICT_SSH_ROUTE_BOUND_SOURCE_ONLY"
+}
