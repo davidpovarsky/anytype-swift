@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r1.py", line 922, in <module>
+    otherGrowth=sum(lease_growth(x["lease"]) for x in liveLeases)
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r1.py", line 922, in <genexpr>
+    otherGrowth=sum(lease_growth(x["lease"]) for x in liveLeases)
+  File "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r1.py", line 909, in lease_growth
+    assert any(k in value for k in diskKeys),{"unquantifiedManagedBuildReservation":value}
+AssertionError: {'unquantifiedManagedBuildReservation': {'schema': 'vreader-native-resource-ownership/1', 'owner': 'conv-2c29b841b0974da0a8d3f05412071897', 'run': 'chat-a259687fe17d448caf119b65de6928c5', 'host': '109bcd84-6a7a-475f-9c53-0cf427912d04', 'simulator_udid': 'DD69AE64-49AC-4B01-84F8-490BBC4975E4', 'name': 'VReader-Wave4-2c29b841-iPhone', 'workspace': '/Users/m1/builds/vreader-native-acceptance-2c29b841-mac1-iphone-20261207', 'resource_receipt': '/Users/m1/builds/vreader-native-acceptance-2c29b841-mac1-iphone-20261207/evidence/root-native-resource/resource.json', 'state': 'root_owned_active', 'created_at': '2026-12-07T19:35:26.048592+00:00', 'scope': 'New exclusively owned iPhone for required device coverage/per-device startup isolation; no global service reset or foreign device action'}}

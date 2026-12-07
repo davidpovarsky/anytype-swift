@@ -1,0 +1,56 @@
+{
+  "schema": "pinkha-heading-original-cold-failure-source-order/1",
+  "at": "2026-12-07T19:58:12.978660+00:00",
+  "actualJob": "job_56dc3637f12a",
+  "runnerSHA256": "9f8c1e7c1e1e02fe1d1f1f4f98b722f2b49ce8bb7cdde3029eb12c20b30f8ba7",
+  "actualFailureLines": {
+    "909": " assert any(k in value for k in diskKeys),{\"unquantifiedManagedBuildReservation\":value}",
+    "922": "otherGrowth=sum(lease_growth(x[\"lease\"]) for x in liveLeases)"
+  },
+  "preservedBoundaries": {
+    "phaseDirectory": 21,
+    "actualGrantHash": 37,
+    "researchLock": 40,
+    "exceptionHook": 44,
+    "sourceBeforeCopied": 702,
+    "pendingReceipt": 715,
+    "workspaceLocks": 728,
+    "priorWorkspaceLock": 731,
+    "managedLeaseVariableNone": 735,
+    "resourceRefusal": 922,
+    "normalAdmissionResult": 957,
+    "receiptStarted": 959,
+    "managedLeaseCreate": 973,
+    "privateSourceMaterializer": 1032
+  },
+  "interpretation": "Actual stderr matches unchanged resource guard before normal admission and cold lease/source/resolve/test. This source-order evidence is not a substitute for complete actual phase and process closure.",
+  "currentGCPNumericObservations": [
+    {
+      "label": "actual-native-transport",
+      "pid": 2226195,
+      "pgid": 2226195,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "actual-native-invoker",
+      "pid": 2226194,
+      "pgid": 2226193,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "actual-heartbeat",
+      "pid": 2229561,
+      "pgid": 2229561,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "allObservedGCPIdentitiesAbsent": true,
+  "foreignOwnerReservationPreserved": true,
+  "nativeAllocationReleased": false
+}

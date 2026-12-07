@@ -1,0 +1,92 @@
+{
+  "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-transport-r1-final/launch-native-cold-r1.py",
+  "parentSHA256": "9b20f6d7c882b6289a349bdf539fb9d463643499a7fc8743e35aaecf61ceeb27",
+  "childSHA256": "74aae48db899b534c4f6acf65f3f1814f7c1f1400197cb4dd0aed284f5787386",
+  "steps": [
+    {
+      "before": "ROOT_COLD_GRANT_SHA256=\"cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b\"\nassert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in \"0123456789abcdef\" for c in ROOT_COLD_GRANT_SHA256),\"Source-only cold transport requires a separately bound Root grant\"",
+      "after": "ROOT_READ_GRANT_SHA256=\"UNBOUND_ROOT_COLD_PREFLIGHT_READ\"\nassert len(ROOT_READ_GRANT_SHA256)==64 and all(c in \"0123456789abcdef\" for c in ROOT_READ_GRANT_SHA256),\"Source-only read transport requires exact Root authority\"",
+      "parentSHA256": "9b20f6d7c882b6289a349bdf539fb9d463643499a7fc8743e35aaecf61ceeb27",
+      "childSHA256": "c96811e79fad2af3c0393aa850c294cac828bf4a87b536c49f1522c880fbe5cf"
+    },
+    {
+      "before": "heading-destination-preclaim/cold-native-transport-r1-final",
+      "after": "heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1",
+      "parentSHA256": "c96811e79fad2af3c0393aa850c294cac828bf4a87b536c49f1522c880fbe5cf",
+      "childSHA256": "cc7f540f19aa939d0b1c20b159892d7cb9584b30ee6dee7f3b8f82b2c17b02c4"
+    },
+    {
+      "before": "SCRIPT=BASE/\"native-cold-r1-remote-dispatch.py\"",
+      "after": "SCRIPT=BASE/\"read-cold-preflight-refusal-r1.py\"",
+      "parentSHA256": "cc7f540f19aa939d0b1c20b159892d7cb9584b30ee6dee7f3b8f82b2c17b02c4",
+      "childSHA256": "57cbddded3621571f85316f89ae9237b26872f2bc1a33cb3b4f504bcbc8bed46"
+    },
+    {
+      "before": "native-cold-r1-transport.json",
+      "after": "cold-preflight-refusal-read-r1-transport.json",
+      "parentSHA256": "57cbddded3621571f85316f89ae9237b26872f2bc1a33cb3b4f504bcbc8bed46",
+      "childSHA256": "79c2ff013c7ce9cca9c0ea9d4dc4d5975050b2588f810fce617a8b60e9eb4b9e"
+    },
+    {
+      "before": "native-cold-r1-stdout.bin",
+      "after": "cold-preflight-refusal-read-r1-stdout.bin",
+      "parentSHA256": "79c2ff013c7ce9cca9c0ea9d4dc4d5975050b2588f810fce617a8b60e9eb4b9e",
+      "childSHA256": "f68a574034d399d47a5af1ec1c5944842c8bed170c755f0571b7aaeba7ae47ef"
+    },
+    {
+      "before": "native-cold-r1-stderr.bin",
+      "after": "cold-preflight-refusal-read-r1-stderr.bin",
+      "parentSHA256": "f68a574034d399d47a5af1ec1c5944842c8bed170c755f0571b7aaeba7ae47ef",
+      "childSHA256": "1e0ff3da5b9d795e0936d71c94400d1912dbe5732122404b7cf2ea8897f8ad16"
+    },
+    {
+      "before": "pinkha-heading-destination-cold-native-transport/1",
+      "after": "pinkha-heading-cold-preflight-independent-read-transport/1",
+      "parentSHA256": "1e0ff3da5b9d795e0936d71c94400d1912dbe5732122404b7cf2ea8897f8ad16",
+      "childSHA256": "153228cef1dd0fc000457f5a012be519a24c441c1511fb9ebda44a50697c3653"
+    },
+    {
+      "before": "\"nativeAdmission\":\"PENDING_RUNNER_FRESH_GUARDS\"",
+      "after": "\"readScope\":\"Complete actual cold preflight refusal phase\",\"nativeDispatched\":False",
+      "parentSHA256": "153228cef1dd0fc000457f5a012be519a24c441c1511fb9ebda44a50697c3653",
+      "childSHA256": "4d3e3465f4204b44b9eb20ae1eb9d2cb92a858656e405c8565ec66d7930bc8e9"
+    },
+    {
+      "before": "\"nativeDeadlineSeconds\":1200,\"outerWaitSeconds\":1500",
+      "after": "\"remoteReadDeadlineSeconds\":90,\"outerWaitSeconds\":120",
+      "parentSHA256": "4d3e3465f4204b44b9eb20ae1eb9d2cb92a858656e405c8565ec66d7930bc8e9",
+      "childSHA256": "653fc2e5d2806d3155d9302f0ada5d6546b066d97434fc37b7329468c7844fc1"
+    },
+    {
+      "before": "signal.alarm(1530)",
+      "after": "signal.alarm(150)",
+      "parentSHA256": "653fc2e5d2806d3155d9302f0ada5d6546b066d97434fc37b7329468c7844fc1",
+      "childSHA256": "23e27701fd25cc7070419d88632055e5f27eb22f8e83307ddcd758dc876b3d22"
+    },
+    {
+      "before": "p.wait(timeout=1500)",
+      "after": "p.wait(timeout=120)",
+      "parentSHA256": "23e27701fd25cc7070419d88632055e5f27eb22f8e83307ddcd758dc876b3d22",
+      "childSHA256": "6b39c0209bfd36d0329e0fa71a99030c41fc4a295a405000600fe85926a720f2"
+    },
+    {
+      "before": "OUT.stat().st_size<=2*1024**2",
+      "after": "OUT.stat().st_size<=8*1024**2",
+      "parentSHA256": "6b39c0209bfd36d0329e0fa71a99030c41fc4a295a405000600fe85926a720f2",
+      "childSHA256": "377e054b7ed33c9be30efae386544bf7e2e25b53dc5b7c8d84daace44387640e"
+    },
+    {
+      "before": " rows=[]\n for line in OUT.read_text().splitlines():\n  try:value=json.loads(line)\n  except json.JSONDecodeError:continue\n  if isinstance(value,dict):rows.append(value)\n r[\"remoteJSONLines\"]=rows\n r[\"remotePhaseClosure\"]=\"PENDING_INDEPENDENT_READBACK\"\n",
+      "after": " value=json.loads(OUT.read_bytes())\n assert value[\"schema\"]==\"pinkha-heading-cold-preflight-full-phase-read-transport/1\"\n compressed=base64.b64decode(value[\"gzipBase64\"],validate=True)\n assert len(compressed)==value[\"gzipBytes\"]<=4*1024**2 and hashlib.sha256(compressed).hexdigest()==value[\"gzipSHA256\"]\n import gzip,stat\n raw=gzip.decompress(compressed)\n assert len(raw)==value[\"rawBytes\"]<=48*1024**2 and hashlib.sha256(raw).hexdigest()==value[\"rawSHA256\"]\n document=json.loads(raw)\n assert document[\"schema\"]==\"pinkha-heading-cold-preflight-full-phase-read/1\"\n assert document[\"allCurrentControllerGroupAbsent\"] and len(document[\"locks\"])==3 and all(x[\"free\"] for x in document[\"locks\"])\n assert document[\"nativeDispatched\"] is False and document[\"grammarDispatched\"] is False and document[\"actualTestCounts\"] is None and document[\"managedLeaseAbsent\"]\n assert document[\"sourceInputsRehashed\"]==301 and document[\"phaseLogicalBytes\"]<=32*1024**2\n archive=BASE/\"complete-phase-read-r1.json.gz\"\n with archive.open(\"xb\") as f:f.write(compressed)\n copyRoot=BASE/\"actual-phase-originals\";copyRoot.mkdir(exist_ok=False)\n nodes=document[\"phaseNodes\"];assert len(nodes)==document[\"phaseNodeCount\"]<=256\n for node in nodes:\n  rel=pathlib.PurePosixPath(node[\"relative\"]);assert not rel.is_absolute() and \"..\" not in rel.parts\n  target=copyRoot/rel\n  if node[\"type\"]==\"directory\":\n   if str(rel)!=\".\":target.mkdir(exist_ok=False)\n  else:\n   assert node[\"type\"]==\"file\"\n   data=base64.b64decode(node[\"contentBase64\"],validate=True);assert len(data)==node[\"bytes\"] and hashlib.sha256(data).hexdigest()==node[\"sha256\"]\n   with target.open(\"xb\") as f:f.write(data)\n   os.chmod(target,node[\"mode\"])\n  if node[\"type\"]==\"directory\":os.chmod(target,node[\"mode\"])\n dispatchRaw=base64.b64decode(document[\"dispatchRawBase64\"],validate=True)\n assert len(dispatchRaw)==document[\"dispatchBinding\"][\"bytes\"] and hashlib.sha256(dispatchRaw).hexdigest()==document[\"dispatchBinding\"][\"sha256\"]\n with (BASE/\"controller-cold-r1-dispatch.json\").open(\"xb\") as f:f.write(dispatchRaw)\n metadata={key:value for key,value in document.items() if key not in {\"phaseNodes\",\"dispatchRawBase64\"}}\n metadata[\"phaseNodes\"]=[{key:value for key,value in node.items() if key!=\"contentBase64\"} for node in nodes]\n metadata[\"compressedCompleteOriginals\"]={\"path\":str(archive),\"bytes\":len(compressed),\"sha256\":hashlib.sha256(compressed).hexdigest()}\n metadata[\"notFullArchiveCustody\"]=True\n metadata[\"qualificationBoundary\"]=\"Complete actual phase regular bytes and recorded POSIX metadata, controller group/three locks and301 original source hashes; no full xattr/archive or native acceptance claim.\"\n proof=BASE/\"actual-preflight-refusal-independent-read-r1.json\"\n with proof.open(\"x\") as f:json.dump(metadata,f,sort_keys=True,indent=2);f.write(\"\\n\")\n r[\"remoteSummary\"]={\"proofPath\":str(proof),\"proofBytes\":proof.stat().st_size,\"proofSHA256\":hashlib.sha256(proof.read_bytes()).hexdigest(),\"completePhaseGzipSHA256\":value[\"gzipSHA256\"],\"phaseNodeCount\":document[\"phaseNodeCount\"],\"phaseFileCount\":document[\"phaseFileCount\"],\"phaseLogicalBytes\":document[\"phaseLogicalBytes\"],\"allCurrentControllerGroupAbsent\":True,\"allThreeLocksFree\":True,\"nativeDispatched\":False,\"actualTestCounts\":None,\"sourceInputsRehashed\":301}\n r[\"remotePhaseClosure\"]=\"ACTUAL_PREFLIGHT_REFUSAL_CONTROLLER_GROUP_AND_THREE_LOCKS_OBSERVED\"\n",
+      "parentSHA256": "377e054b7ed33c9be30efae386544bf7e2e25b53dc5b7c8d84daace44387640e",
+      "childSHA256": "eacc14278f42d4b0087aa823dab9899323a56711269aa7071d69abe0dfc2a4ce"
+    },
+    {
+      "before": "79a861078f802d082a787940b9017812ea55270611f2d1266b9b8faec33d1fb3",
+      "after": "192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9",
+      "parentSHA256": "eacc14278f42d4b0087aa823dab9899323a56711269aa7071d69abe0dfc2a4ce",
+      "childSHA256": "74aae48db899b534c4f6acf65f3f1814f7c1f1400197cb4dd0aed284f5787386"
+    }
+  ],
+  "all4OriginalFunctionsExact": true
+}

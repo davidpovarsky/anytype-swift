@@ -1,0 +1,90 @@
+{
+  "rawToolResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_95b08b09cda54a98bb3fa330ee4928b9/script.py\"],\"output\":\"{\\\"project\\\": \\\"Anytype / Pinkha\\\", \\\"project_id\\\": \\\"7853a1da0910baa288f733d9bac9188b\\\", \\\"run\\\": \\\"chat-b7578f4c020e43849da5337f9fd906ab\\\", \\\"state\\\": \\\"working\\\", \\\"stage\\\": \\\"Heading cold preflight refused; closure pending\\\", \\\"evidence\\\": \\\"Job56dc exit1: unquantified foreign VReader reservation. No retry. Research2624MiB/2304MiB held; full phase/closure read192f proposed.\\\", \\\"at\\\": 1796673401, \\\"conversation_id\\\": \\\"conv-255b921ab603498188a57fe1ea49dfdb\\\", \\\"agent_id\\\": \\\"agent-30674a23edc04dc3b3771c6d255c64dd\\\", \\\"agent_kind\\\": \\\"chatgpt\\\", \\\"conversation_title\\\": \\\"Anytype Pinkha original research workspace\\\", \\\"first_at\\\": 1796504342}\",\"duration\":0.48,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": true,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_95b08b09cda54a98bb3fa330ee4928b9/script.py"
+      ],
+      "output": "{\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-b7578f4c020e43849da5337f9fd906ab\", \"state\": \"working\", \"stage\": \"Heading cold preflight refused; closure pending\", \"evidence\": \"Job56dc exit1: unquantified foreign VReader reservation. No retry. Research2624MiB/2304MiB held; full phase/closure read192f proposed.\", \"at\": 1796673401, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"Anytype Pinkha original research workspace\", \"first_at\": 1796504342}",
+      "duration": 0.48,
+      "returncode": 0
+    },
+    "isError": false
+  },
+  "start": {
+    "at": "2026-12-07T19:56:41.225174+00:00",
+    "pid": 2229561,
+    "pgid": 2229561,
+    "argv": [
+      "/usr/bin/python3",
+      "/opt/project-heartbeat/heartbeat.py",
+      "--project",
+      "Anytype / Pinkha",
+      "--run",
+      "chat-b7578f4c020e43849da5337f9fd906ab",
+      "--state",
+      "working",
+      "--stage",
+      "Heading cold preflight refused; closure pending",
+      "--evidence",
+      "Job56dc exit1: unquantified foreign VReader reservation. No retry. Research2624MiB/2304MiB held; full phase/closure read192f proposed.",
+      "--conversation-id",
+      "conv-255b921ab603498188a57fe1ea49dfdb",
+      "--agent-id",
+      "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "--agent-kind",
+      "chatgpt",
+      "--conversation-title",
+      "Anytype Pinkha original research workspace"
+    ],
+    "researchTotalMiB": [
+      2624,
+      2304
+    ],
+    "noReplay": true
+  },
+  "currentNumericObservations": [
+    {
+      "label": "actual-native-transport",
+      "pid": 2226195,
+      "pgid": 2226195,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "actual-native-invoker",
+      "pid": 2226194,
+      "pgid": 2226193,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "actual-heartbeat",
+      "pid": 2229561,
+      "pgid": 2229561,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "researchTotalMiB": [
+    2624,
+    2304
+  ],
+  "nativeOutcome": "PRE_ADMISSION_FAILURE_FULL_REMOTE_PHASE_CLOSURE_PENDING",
+  "noReplay": true
+}
