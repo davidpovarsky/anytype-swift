@@ -1,0 +1,22 @@
+--- actual-launcher-r1
++++ supplement-launcher-r2
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/control-stage-r1")
+-SCRIPT=BASE/"final-controller-stage-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='8e629fcd3a0f8d33dea90f0ab75ded1e45550bf01608511cc3ee732890812e54'
+-RECEIPT=BASE/"final-controller-stage-r1-transport.json"
+-OUT=BASE/"final-controller-stage-r1-stdout.bin"
+-ERR=BASE/"final-controller-stage-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/control-stage-r2-pointer-types")
++SCRIPT=BASE/"final-controller-stage-r2-pointer-types.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='7feeda8aa91b89cf1828cf17c39a79d65c343bc9bf72650b9697796c954b632d'
++RECEIPT=BASE/"final-controller-stage-r2-pointer-types-transport.json"
++OUT=BASE/"final-controller-stage-r2-pointer-types-stdout.bin"
++ERR=BASE/"final-controller-stage-r2-pointer-types-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-source-study-control-stage-transport/1","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-source-study-control-stage-transport/2","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
