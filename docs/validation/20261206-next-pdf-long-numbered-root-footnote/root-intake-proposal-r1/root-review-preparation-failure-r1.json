@@ -1,0 +1,24 @@
+{
+  "MacOrNativeInvocation": false,
+  "ReviewOrGrantCreated": false,
+  "atUTC": "2026-12-07T06:57:59.080717+00:00",
+  "error": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b1c482eb131e42c5826ef1e523dc5e4d/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.36,
+    "hub_request_id": "hreq_1cc0593455d44213",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b1c482eb131e42c5826ef1e523dc5e4d/script.py\", line 36, in <module>\n    if isinstance(t,ast.Name):assign[t.id]=json.loads(ast.literal_eval(n.value.args[0]))\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 112, in literal_eval\n    return _convert(node_or_string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 111, in _convert\n    return _convert_signed_num(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 85, in _convert_signed_num\n    return _convert_num(node)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 76, in _convert_num\n    _raise_malformed_node(node)\n  File \"/usr/lib/python3.12/ast.py\", line 73, in _raise_malformed_node\n    raise ValueError(msg + f': {node!r}')\nValueError: malformed node or string on line 31: <ast.Call object at 0x76b7aff6f750>",
+    "returncode": 1,
+    "sudo": true
+  },
+  "mistake": "AST verifier selected every json.loads assignment, including a runtime file read; correction narrows literal inspection to spec/specs only.",
+  "originalReviewSourceSHA256": "aaa6f6f22463c6ae69cfc5064776f8a97d8e96bace86d9fa655075242968d9ea",
+  "schema": "pinkha.root-intake-review-preparation-history/1"
+}
