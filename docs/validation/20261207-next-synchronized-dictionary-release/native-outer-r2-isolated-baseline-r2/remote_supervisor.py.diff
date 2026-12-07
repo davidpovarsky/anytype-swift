@@ -1,0 +1,30 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a")
+ SOURCE = "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-CONTROLLER_SHA = "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
++CONTROLLER_SHA = "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("baseline-r1-20261207",args.attempt)
++assert re.fullmatch("baseline-r2-20261207",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-r1"
++CONTROL = CONTROL_ROOT/"native-r2"
+ CONTROLLER = CONTROL/"run_original_anytypecore_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt

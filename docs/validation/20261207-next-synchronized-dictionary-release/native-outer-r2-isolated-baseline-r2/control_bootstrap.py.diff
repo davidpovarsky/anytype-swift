@@ -1,0 +1,36 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-CONTROL_SHA="90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
++CONTROL_SHA="fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.synchronized-dictionary-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r1-20261207",obj["attempt"])
++    assert re.fullmatch("baseline-r2-20261207",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==14 and set(obj["files"])==expected
+     files={}
+@@ -150,7 +150,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-r2";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():

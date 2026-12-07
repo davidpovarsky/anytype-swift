@@ -1,0 +1,15 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/read_native_closure.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1")
+-assert CFG["attempt"]=="baseline-r1-20261207"
++assert work==Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r2")
++assert CFG["attempt"]=="baseline-r2-20261207"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-synchronized-dictionary-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.synchronized-dictionary-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
