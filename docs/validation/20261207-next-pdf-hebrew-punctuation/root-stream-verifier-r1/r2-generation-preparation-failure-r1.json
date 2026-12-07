@@ -1,0 +1,19 @@
+{
+  "scope": "GCP source-generation only; failed before target directory/create/SSH/native; no client executed",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_01ee77cbd26d420c8311539d60d6bc95/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_01ee77cbd26d420c8311539d60d6bc95/script.py\", line 54, in <module>\n    assert new.count(a)==1,(a,new.count(a))\n           ^^^^^^^^^^^^^^^\nAssertionError: (\"     assert item.isdir(),('directory metadata',name);directories+=1\", 0)",
+    "duration": 0.26,
+    "returncode": 1,
+    "hub_request_id": "hreq_abd8b92c3cb64e45"
+  }
+}

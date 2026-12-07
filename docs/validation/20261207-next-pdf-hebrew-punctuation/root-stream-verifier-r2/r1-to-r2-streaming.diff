@@ -1,0 +1,76 @@
+--- unexecuted-r1
++++ source-only-r2
+@@ -4,8 +4,8 @@
+ """
+ import ast,base64,datetime,hashlib,json,os,pathlib,resource,selectors,signal,stat,subprocess,sys,tarfile,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+-BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r1')
+-ERR=BASE/'root-stream-r1.stderr';STDIN=BASE/'root-stream-r1.stdin';RECEIPT=BASE/'root-stream-r1.receipt.json'
++BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2')
++ERR=BASE/'root-stream-r2.stderr';STDIN=BASE/'root-stream-r2.stdin';RECEIPT=BASE/'root-stream-r2.receipt.json'
+ MANIFEST=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/readback/archive-manifest.json')
+ PACKET_BYTES=32969833
+ PACKET_SHA256='92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'
+@@ -100,7 +100,7 @@
+   s=p.lstat()
+   assert stat.S_ISREG(s.st_mode) and not p.is_symlink(),('unexpected metadata node',str(p))
+   size+=s.st_size
+- assert size<=8*MIB,('bounded metadata total',size)
++ assert size<=4*MIB,('bounded live metadata; reserve 4MiB for final proof',size)
+  return {'selfKernelPeakBytes':own,'liveOwnedGroupRSSBytes':current,'retiredChildKernelPeakBytes':retired,'metadataBytes':size}
+ 
+ class CompressedPipe:
+@@ -145,12 +145,18 @@
+     assert not self.pending and not self.decoder.unconsumed_tail and not self.decoder.unused_data
+     assert self.compressed.read_chunk()==b'', 'trailing compressed bytes or concatenated gzip member'
+     self.finished=True;return b''
++   # Drain decoder output before requesting more compressed input. An empty
++   # call is deliberate: bounded zlib output may still be internally buffered.
+    chunk=self.pending;self.pending=b''
+-   if not chunk:chunk=self.compressed.read_chunk()
+-   assert chunk, 'truncated gzip before verified EOF'
+    out=self.decoder.decompress(chunk,65536)
+    self.pending=self.decoder.unconsumed_tail
+    assert not self.decoder.unused_data, 'compressed data after single gzip member'
++   if not out and not self.pending and not self.decoder.eof:
++    chunk=self.compressed.read_chunk()
++    assert chunk, 'truncated gzip before verified EOF'
++    out=self.decoder.decompress(chunk,65536)
++    self.pending=self.decoder.unconsumed_tail
++    assert not self.decoder.unused_data, 'compressed data after single gzip member'
+    self.rawBytes+=len(out)
+    assert self.rawBytes<=512*MIB,('bounded total uncompressed tar bytes',self.rawBytes)
+    if out:return out
+@@ -209,7 +215,7 @@
+       assert count<=expected['bytes'],name
+     observed.update(bytes=count,sha256=digest.hexdigest());regular+=1;logical+=count
+    else:
+-    assert item.isdir(),('directory metadata',name);directories+=1
++    assert item.isdir() and item.size==0,('directory metadata',name);directories+=1
+    assert observed==expected,('full declared member metadata and bytes',name,observed,expected)
+    seen[name]=observed
+  assert seen==manifest['members'] and len(seen)==1179 and regular==1024 and directories==155 and logical==308518670
+@@ -297,8 +303,12 @@
+ finally:
+  signal.setitimer(signal.ITIMER_REAL,0)
+  try:
+-  if compressed is not None:compressed.close()
+-  cleanup();r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)
++  try:
++   if compressed is not None:compressed.close()
++  finally:
++   # A pipe/selector close error must not bypass actual owned SSH cleanup.
++   cleanup()
++  r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)
+   assert not ACTIVE
+   if child is not None:
+    assert len(RETIRED)==1
+@@ -316,6 +326,8 @@
+  if STDIN.exists():r['stdin']={'path':str(STDIN),'bytes':STDIN.stat().st_size,'sha256':sha(STDIN)}
+  data=(json.dumps(r,sort_keys=True,indent=2)+'\n').encode()
+  assert len(data)<=4*MIB
++ metadataBeforeProof=sum(p.lstat().st_size for p in BASE.iterdir())
++ assert metadataBeforeProof+len(data)<=8*MIB,('complete metadata/proof bound',metadataBeforeProof,len(data))
+  with RECEIPT.open('xb') as f:f.write(data)
+  print(json.dumps({'status':r['status'],'exitCode':code,'receipt':str(RECEIPT),'bytes':len(data),'sha256':sha(RECEIPT),
+   'allOwnedTransportProcessesClosed':r.get('allOwnedTransportProcessesClosed',False),'packetStoredOnGCP':False,'nativeInvocations':0,'manualHoldReleased':False,

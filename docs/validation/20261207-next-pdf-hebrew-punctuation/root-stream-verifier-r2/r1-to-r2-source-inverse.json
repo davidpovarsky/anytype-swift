@@ -1,0 +1,52 @@
+{
+  "completeInverseExact": true,
+  "newSHA256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8",
+  "operations": [
+    {
+      "afterSHA256": "bb862e4eaf6afb46b07ae02d693755b4a81e879784433585efa86b49d7f39501",
+      "beforeSHA256": "d194e56bd45111019aa704b7ae4d152259dbc1af92d870aaade12ae60709a741",
+      "new": "BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2')",
+      "old": "BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r1')"
+    },
+    {
+      "afterSHA256": "d6e236c11f2480b54c79fd848b7344915e25a01c17c50834d41af4e776e53a50",
+      "beforeSHA256": "bb862e4eaf6afb46b07ae02d693755b4a81e879784433585efa86b49d7f39501",
+      "new": "ERR=BASE/'root-stream-r2.stderr';STDIN=BASE/'root-stream-r2.stdin';RECEIPT=BASE/'root-stream-r2.receipt.json'",
+      "old": "ERR=BASE/'root-stream-r1.stderr';STDIN=BASE/'root-stream-r1.stdin';RECEIPT=BASE/'root-stream-r1.receipt.json'"
+    },
+    {
+      "afterSHA256": "449af38e3224001dcfd3286c18a7cb57c61a52c98dd5f8c1769861de58aad4a3",
+      "beforeSHA256": "d6e236c11f2480b54c79fd848b7344915e25a01c17c50834d41af4e776e53a50",
+      "new": " assert size<=4*MIB,('bounded live metadata; reserve 4MiB for final proof',size)",
+      "old": " assert size<=8*MIB,('bounded metadata total',size)"
+    },
+    {
+      "afterSHA256": "a8a631cdd2ce11a28279ba799ef29ddca010413ea1840894c68a2a0f8028c32a",
+      "beforeSHA256": "449af38e3224001dcfd3286c18a7cb57c61a52c98dd5f8c1769861de58aad4a3",
+      "new": "   # Drain decoder output before requesting more compressed input. An empty\n   # call is deliberate: bounded zlib output may still be internally buffered.\n   chunk=self.pending;self.pending=b''\n   out=self.decoder.decompress(chunk,65536)\n   self.pending=self.decoder.unconsumed_tail\n   assert not self.decoder.unused_data, 'compressed data after single gzip member'\n   if not out and not self.pending and not self.decoder.eof:\n    chunk=self.compressed.read_chunk()\n    assert chunk, 'truncated gzip before verified EOF'\n    out=self.decoder.decompress(chunk,65536)\n    self.pending=self.decoder.unconsumed_tail\n    assert not self.decoder.unused_data, 'compressed data after single gzip member'\n",
+      "old": "   chunk=self.pending;self.pending=b''\n   if not chunk:chunk=self.compressed.read_chunk()\n   assert chunk, 'truncated gzip before verified EOF'\n   out=self.decoder.decompress(chunk,65536)\n   self.pending=self.decoder.unconsumed_tail\n   assert not self.decoder.unused_data, 'compressed data after single gzip member'\n"
+    },
+    {
+      "afterSHA256": "d2a9c2d31d25419b927611aef07e4f348699403a0fe002f114fcd01ae60d1f15",
+      "beforeSHA256": "a8a631cdd2ce11a28279ba799ef29ddca010413ea1840894c68a2a0f8028c32a",
+      "new": "    assert item.isdir() and item.size==0,('directory metadata',name);directories+=1",
+      "old": "    assert item.isdir(),('directory metadata',name);directories+=1"
+    },
+    {
+      "afterSHA256": "c30436594ecdb60daafd80955bfdf5ffc53fe7e1fa65e633ccebd9dd013c75a1",
+      "beforeSHA256": "d2a9c2d31d25419b927611aef07e4f348699403a0fe002f114fcd01ae60d1f15",
+      "new": "  try:\n   if compressed is not None:compressed.close()\n  finally:\n   # A pipe/selector close error must not bypass actual owned SSH cleanup.\n   cleanup()\n  r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)\n",
+      "old": "  if compressed is not None:compressed.close()\n  cleanup();r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)\n"
+    },
+    {
+      "afterSHA256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8",
+      "beforeSHA256": "c30436594ecdb60daafd80955bfdf5ffc53fe7e1fa65e633ccebd9dd013c75a1",
+      "new": " assert len(data)<=4*MIB\n metadataBeforeProof=sum(p.lstat().st_size for p in BASE.iterdir())\n assert metadataBeforeProof+len(data)<=8*MIB,('complete metadata/proof bound',metadataBeforeProof,len(data))\n with RECEIPT.open('xb') as f:f.write(data)\n",
+      "old": " assert len(data)<=4*MIB\n with RECEIPT.open('xb') as f:f.write(data)\n"
+    }
+  ],
+  "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r1/verify-original-punctuation-packet-stream-r1.py",
+  "parentSHA256": "d194e56bd45111019aa704b7ae4d152259dbc1af92d870aaade12ae60709a741",
+  "schema": "pinkha-source-only-whole-inverse/1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}

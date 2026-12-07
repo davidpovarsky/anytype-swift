@@ -1,0 +1,256 @@
+{
+  "allOriginalFunctionsByteExact": true,
+  "forwardAndReverseWholeBytesExact": true,
+  "newSHA256": "b630add157984303f6a35771d7cc2762bf22c6cfd85f0ff21cbb9557940da2f8",
+  "operations": [
+    {
+      "new": "\"\"\"Source-only Root physical packet stream verifier. No GCP/Mac2 packet copy or extraction.\nExecution requires one separately signed Root grant; historical a269 transfer grant is incompatible.\n\"\"\"\nimport ast,base64,datetime,hashlib,json,os,pathlib,resource,selectors,signal,stat,subprocess,sys,tarfile,time,traceback,zlib\n",
+      "newEnd": 345,
+      "newStart": 23,
+      "old": "import ast,base64,datetime,hashlib,json,os,pathlib,resource,signal,subprocess,sys,tarfile,time,traceback,zlib\n",
+      "oldEnd": 133,
+      "oldStart": 23,
+      "tag": "replace"
+    },
+    {
+      "new": "BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-verifier-r2')\nERR=BASE/'root-stream-r2.stderr';STDIN=BASE/'root-stream-r2.stdin';RECEIPT=BASE/'root-stream-r2.receipt.json'\nMANIFEST=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/postflight-r2/readback/archive-manifest.json')\nPACKET_BYTES=32969833\nPACKET_SHA256='92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'\nMANIFEST_SHA256='6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947'\nREMOTE_SHA='ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce'\nROOT_HEAD='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'\n",
+      "newEnd": 1072,
+      "newStart": 372,
+      "old": "BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1')\nFINAL=BASE.parent.parent/'pdf-hebrew-punctuation-baseline-final-r1'\nOUT=FINAL/'pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz';ERR=BASE/'hebrew-punctuation-packet-transfer-r1.stderr'\nSTDIN=BASE/'hebrew-punctuation-packet-transfer-r1.stdin';RECEIPT=BASE/'hebrew-punctuation-packet-transfer-r1.transport.json'\n",
+      "oldEnd": 602,
+      "oldStart": 160,
+      "tag": "replace"
+    },
+    {
+      "new": "",
+      "newEnd": 1249,
+      "newStart": 1249,
+      "old": "r={'schema':'pinkha-hebrew-punctuation-packet-transfer-transport/1','status':'PREFLIGHT','nativeInvocations':0,'readOnlyRemote':True,'bounds':{'gcpSeconds':155,'remoteSeconds':120,'memoryBytes':256*MIB}}\n",
+      "oldEnd": 983,
+      "oldStart": 779,
+      "tag": "delete"
+    },
+    {
+      "new": "",
+      "newEnd": 31743,
+      "newStart": 31743,
+      "old": "REMOTE_SHA='ed9cf147645f6adca528c6b40542e329615ec292b61c0ff489f4fbe8d60f08ce'\n",
+      "oldEnd": 31555,
+      "oldStart": 31477,
+      "tag": "delete"
+    },
+    {
+      "new": "\n",
+      "newEnd": 31818,
+      "newStart": 31817,
+      "old": "",
+      "oldEnd": 31629,
+      "oldStart": 31629,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 31953,
+      "newStart": 31952,
+      "old": "",
+      "oldEnd": 31763,
+      "oldStart": 31763,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 32004,
+      "newStart": 32003,
+      "old": "",
+      "oldEnd": 31813,
+      "oldStart": 31813,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 32329,
+      "newStart": 32328,
+      "old": "",
+      "oldEnd": 32137,
+      "oldStart": 32137,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 32608,
+      "newStart": 32607,
+      "old": "",
+      "oldEnd": 32415,
+      "oldStart": 32415,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 32830,
+      "newStart": 32829,
+      "old": "",
+      "oldEnd": 32636,
+      "oldStart": 32636,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 33313,
+      "newStart": 33312,
+      "old": "",
+      "oldEnd": 33118,
+      "oldStart": 33118,
+      "tag": "insert"
+    },
+    {
+      "new": "\n",
+      "newEnd": 33569,
+      "newStart": 33568,
+      "old": "",
+      "oldEnd": 33373,
+      "oldStart": 33373,
+      "tag": "insert"
+    },
+    {
+      "new": "def budget():\n assert CANCEL is None and time.monotonic()<STOP, ('bounded stream cancelled/deadline',CANCEL)\n own=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024\n current=0\n for pid in list(ACTIVE):\n  for n in group(pid):\n   try:\n    raw=P('/proc')/str(n)/'status'\n    lines=raw.read_text().splitlines()\n    values=[int(line.split()[1])*1024 for line in lines if line.startswith('VmRSS:')]\n    current+=values[0] if values else 0\n   except (FileNotFoundError,ProcessLookupError):pass\n retired=max([v['kernelMaximumRSSBytes'] for v in RETIRED.values()],default=0)\n assert own+max(current,retired)<=256*MIB,('aggregate stream RSS',own,current,retired)\n size=0\n for p in BASE.iterdir():\n  s=p.lstat()\n  assert stat.S_ISREG(s.st_mode) and not p.is_symlink(),('unexpected metadata node',str(p))\n  size+=s.st_size\n assert size<=4*MIB,('bounded live metadata; reserve 4MiB for final proof',size)\n return {'selfKernelPeakBytes':own,'liveOwnedGroupRSSBytes':current,'retiredChildKernelPeakBytes':retired,'metadataBytes':size}\n\nclass CompressedPipe:\n \"\"\"Owned nonblocking SSH stdout, fixed-size reads, full compressed count/hash through EOF.\"\"\"\n def __init__(self,handle):\n  self.handle=handle;self.selector=None;self.count=0;self.digest=hashlib.sha256();self.eof=False\n  try:\n   os.set_blocking(handle.fileno(),False)\n   self.selector=selectors.DefaultSelector()\n   self.selector.register(handle,selectors.EVENT_READ)\n  except BaseException:\n   if self.selector is not None:self.selector.close()\n   raise\n def read_chunk(self):\n  if self.eof:return b''\n  while True:\n   budget()\n   ready=self.selector.select(.05)\n   if not ready:continue\n   try:b=os.read(self.handle.fileno(),65536)\n   except BlockingIOError:continue\n   if not b:\n    self.eof=True;self.selector.unregister(self.handle);return b''\n   self.count+=len(b);assert self.count<=PACKET_BYTES,('compressed packet exceeds exact size',self.count)\n   self.digest.update(b);return b\n def close(self):\n  if self.selector is not None:self.selector.close()\n  if not self.handle.closed:self.handle.close()\n\nclass GzipStream:\n \"\"\"Bounded gzip decoder exposed to tarfile's uncompressed streaming reader.\n Uses zlib's gzip trailer/CRC checks, rejects extra members/tails, and consumes SSH stdout to EOF.\n \"\"\"\n def __init__(self,compressed):\n  self.compressed=compressed;self.decoder=zlib.decompressobj(16+zlib.MAX_WBITS)\n  self.pending=b'';self.buffer=b'';self.finished=False;self.rawBytes=0\n def piece(self):\n  if self.finished:return b''\n  while True:\n   budget()\n   if self.decoder.eof:\n    assert not self.pending and not self.decoder.unconsumed_tail and not self.decoder.unused_data\n    assert self.compressed.read_chunk()==b'', 'trailing compressed bytes or concatenated gzip member'\n    self.finished=True;return b''\n   # Drain decoder output before requesting more compressed input. An empty\n   # call is deliberate: bounded zlib output may still be internally buffered.\n   chunk=self.pending;self.pending=b''\n   out=self.decoder.decompress(chunk,65536)\n   self.pending=self.decoder.unconsumed_tail\n   assert not self.decoder.unused_data, 'compressed data after single gzip member'\n   if not out and not self.pending and not self.decoder.eof:\n    chunk=self.compressed.read_chunk()\n    assert chunk, 'truncated gzip before verified EOF'\n    out=self.decoder.decompress(chunk,65536)\n    self.pending=self.decoder.unconsumed_tail\n    assert not self.decoder.unused_data, 'compressed data after single gzip member'\n   self.rawBytes+=len(out)\n   assert self.rawBytes<=512*MIB,('bounded total uncompressed tar bytes',self.rawBytes)\n   if out:return out\n def read(self,n):\n  assert type(n) is int and 0<=n<=65536,('bounded tar reader request',n)\n  if n==0:return b''\n  out=bytearray()\n  while len(out)<n:\n   if self.buffer:\n    take=min(n-len(out),len(self.buffer));out.extend(self.buffer[:take]);self.buffer=self.buffer[take:]\n   else:\n    self.buffer=self.piece()\n    if not self.buffer:break\n  return bytes(out)\n def drain(self):\n  # tarfile can stop at the end marker before gzip trailer/SSH EOF. Consume every remaining byte.\n  trailing=0\n  while True:\n   b=self.read(65536)\n   if not b:break\n   trailing+=len(b)\n  assert self.finished and self.decoder.eof and self.compressed.eof\n  assert not self.pending and not self.buffer and not self.decoder.unused_data and not self.decoder.unconsumed_tail\n  return trailing\n\ndef manifest_checked():\n b=MANIFEST.read_bytes();assert len(b)==338371 and hashlib.sha256(b).hexdigest()==MANIFEST_SHA256\n v=json.loads(b)\n assert v['schema']=='pinkha-complete-tar-member-manifest/1'\n assert v['nativeOutcome']=='ORIGINAL_BASELINE_2_FAIL_20_ASSERTIONS_0_UNEXPECTED'\n assert v['nativeSource']=='546644d4984b371a4fe528d1060e59468e67bf81'\n assert v['rawResultSHA256']=='f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000'\n assert v['nodeCount']==1179 and v['regularFiles']==1024 and v['regularBytes']==308518670\n assert v['productAcceptance']=='NOT_ASSERTED' and v['noNativeReplay'] is True\n members=v['members'];assert len(members)==1179\n for name,row in members.items():\n  p=P(name);assert name and not p.is_absolute() and '..' not in p.parts and str(p)==name\n  assert row['type'] in ('file','directory')\n  assert set(row)==({'type','mode','uid','gid','bytes','sha256'} if row['type']=='file' else {'type','mode','uid','gid'})\n return v\n\ndef verify_stream(compressed,manifest):\n decoded=GzipStream(compressed);seen={};regular=0;logical=0;directories=0\n with tarfile.open(fileobj=decoded,mode='r|',bufsize=65536) as archive:\n  for item in archive:\n   budget();name=item.name\n   assert name in manifest['members'] and name not in seen,('unexpected/duplicate tar member',name)\n   expected=manifest['members'][name]\n   observed={'mode':item.mode,'uid':item.uid,'gid':item.gid,'type':expected['type']}\n   if expected['type']=='file':\n    assert item.isfile() and item.size==expected['bytes'],('regular metadata',name)\n    digest=hashlib.sha256();count=0\n    with archive.extractfile(item) as stream:\n     for chunk in iter(lambda:stream.read(65536),b''):\n      budget();digest.update(chunk);count+=len(chunk)\n      assert count<=expected['bytes'],name\n    observed.update(bytes=count,sha256=digest.hexdigest());regular+=1;logical+=count\n   else:\n    assert item.isdir() and item.size==0,('directory metadata',name);directories+=1\n   assert observed==expected,('full declared member metadata and bytes',name,observed,expected)\n   seen[name]=observed\n assert seen==manifest['members'] and len(seen)==1179 and regular==1024 and directories==155 and logical==308518670\n trailing=decoded.drain()\n assert compressed.eof and compressed.count==PACKET_BYTES and compressed.digest.hexdigest()==PACKET_SHA256\n return {'nodeCount':len(seen),'regularFiles':regular,'directories':directories,'regularBytes':logical,\n  'observedMembers':seen,'allDeclaredMetadataAndFileBytesExact':True,'compressedBytes':compressed.count,\n  'compressedSHA256':compressed.digest.hexdigest(),'compressedEOF':compressed.eof,'gzipEOF':decoded.decoder.eof,\n  'singleGzipMemberNoTrailingBytes':True,'uncompressedTarBytes':decoded.rawBytes,'postTarEndDrainBytes':trailing,\n  'noExtraction':True,'packetStoredOnGCP':False,'packetStoredOnMac2':False}\n\n\n",
+      "newEnd": 41173,
+      "newStart": 33966,
+      "old": "",
+      "oldEnd": 33770,
+      "oldStart": 33770,
+      "tag": "insert"
+    },
+    {
+      "new": "# Only a newly issued Root stream grant can authorize invocation; consumed a269 is incompatible.\nassert len(sys.argv)==5 and sys.argv[1]=='--grant' and sys.argv[3]=='--sha256', 'SOURCE_ONLY: exact new Root stream grant required'\ngrantPath=P(sys.argv[2]);grantBytes=grantPath.read_bytes();assert hashlib.sha256(grantBytes).hexdigest()==sys.argv[4]\ngrant=json.loads(grantBytes)\nassert grant['schema']=='pinkha-punctuation-root-physical-stream-grant/1'\nassert grant['status']=='AUTHORIZED_ONE_READ_ONLY_STREAM' and grant['oneAttempt'] is True\nassert grant['clientSHA256']==sha(__file__) and grant['remoteSHA256']==REMOTE_SHA\nassert grant['rootHEAD']==ROOT_HEAD and grant['packetSHA256']==PACKET_SHA256 and grant['manifestSHA256']==MANIFEST_SHA256\nassert grant['metadataMaximumBytes']==8*MIB and grant['memoryBytes']==256*MIB\nassert grant['remoteDeadlineSeconds']==120 and grant['gcpDeadlineSeconds']==155\nassert grant['nativeInvocations']==0 and grant['manualHoldReleased'] is False\nrequired=grant['freshGCPRequiredBytes'];assert type(required) is int and required>=8*MIB\nfor path in [ERR,STDIN,RECEIPT]:assert not os.path.lexists(path)\nnoPacketPaths=[BASE/'pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz',\n P('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-final-r1')]\nassert all(not os.path.lexists(p) for p in noPacketPaths)\n",
+      "newEnd": 42610,
+      "newStart": 41233,
+      "old": "for path in [OUT,ERR,STDIN,RECEIPT]:assert not os.path.lexists(path)\n",
+      "oldEnd": 33899,
+      "oldStart": 33830,
+      "tag": "replace"
+    },
+    {
+      "new": "assert custodyBinding=={'path':'/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-custody-independent-closure-r2.json',\n 'bytes':335548,'sha256':'46c5bc8739ccf40b4d709e8c9a1327ad9839899222443d36a5e2a18fa84a7985','observerPID':95946,'observerPGID':95946,'childCount':14}\nmanifest=manifest_checked()\nr={'schema':'pinkha-root-complete-physical-packet-stream/1','status':'PREFLIGHT','started':now(),\n 'nativeInvocations':0,'packetStoredOnGCP':False,'packetStoredOnMac2':False,'noExtraction':True,\n 'manualHoldReleased':False,'sourceMutation':False,'cacheMutation':False,'rootGitMutation':False,\n 'grant':{'path':str(grantPath),'bytes':len(grantBytes),'sha256':sys.argv[4]},\n 'bounds':{'gcpSeconds':155,'remoteSeconds':120,'memoryBytes':256*MIB,'metadataBytes':8*MIB,'pipeChunkBytes':65536},\n 'clientSHA256':sha(__file__),'remoteSourceSHA256':REMOTE_SHA,'manifest':{'path':str(MANIFEST),'bytes':338371,'sha256':MANIFEST_SHA256}}\ncompressed=None\n",
+      "newEnd": 43908,
+      "newStart": 42913,
+      "old": "assert isinstance(custodyBinding,dict), 'UNBOUND actual successful custody observer: no stdin, output or SSH creation'\nwith STDIN.open('xb') as f:f.write(remote)\n",
+      "oldEnd": 34364,
+      "oldStart": 34202,
+      "tag": "replace"
+    },
+    {
+      "new": "argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6',\n '-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac','/usr/bin/python3 -']\n",
+      "newEnd": 44215,
+      "newStart": 43991,
+      "old": "argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac','/usr/bin/python3 -']\nr.update(started=now(),launcherSHA256=sha(__file__),remoteSourceSHA256=REMOTE_SHA)\n",
+      "oldEnd": 34752,
+      "oldStart": 34447,
+      "tag": "replace"
+    },
+    {
+      "new": " v=os.statvfs(BASE);free=v.f_bavail*v.f_frsize\n r['actualAdmission']={'availableBytes':free,'requiredBytes':required,'mode':'no packet staging; bounded metadata only'}\n assert free>=required,('fresh GCP stream phase capacity',free,required)\n r['metadataAndMemoryBefore']=budget()\n with STDIN.open('xb') as f:f.write(remote)\n with ERR.open('xb') as err,STDIN.open('rb') as inputFile:\n",
+      "newEnd": 44603,
+      "newStart": 44220,
+      "old": " with OUT.open('xb') as out,ERR.open('xb') as err,STDIN.open('rb') as inputFile:\n",
+      "oldEnd": 34838,
+      "oldStart": 34757,
+      "tag": "replace"
+    },
+    {
+      "new": "   child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in old)),json.dumps(argv)],\n    stdin=inputFile,stdout=subprocess.PIPE,stderr=err,start_new_session=True)\n",
+      "newEnd": 45023,
+      "newStart": 44830,
+      "old": "   child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in old)),json.dumps(argv)],stdin=inputFile,stdout=out,stderr=err,start_new_session=True)\n",
+      "oldEnd": 35241,
+      "oldStart": 35065,
+      "tag": "replace"
+    },
+    {
+      "new": "   r.update(status='STREAM_VERIFYING',sshPID=child.pid,sshPGID=child.pid)\n",
+      "newEnd": 45232,
+      "newStart": 45158,
+      "old": "   r.update(status='READBACK_RUNNING',sshPID=child.pid,sshPGID=child.pid)\n",
+      "oldEnd": 35450,
+      "oldStart": 35376,
+      "tag": "replace"
+    },
+    {
+      "new": "  compressed=CompressedPipe(child.stdout)\n  r['fullPhysicalStream']=verify_stream(compressed,manifest)\n  compressed.close()\n",
+      "newEnd": 45413,
+      "newStart": 45289,
+      "old": "",
+      "oldEnd": 35507,
+      "oldStart": 35507,
+      "tag": "insert"
+    },
+    {
+      "new": "   budget()\n",
+      "newEnd": 45454,
+      "newStart": 45442,
+      "old": "   assert CANCEL is None and time.monotonic()<STOP\n   assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=256*MIB\n   assert OUT.stat().st_size<=32969833 and ERR.stat().st_size<=4*MIB\n",
+      "oldEnd": 35731,
+      "oldStart": 35536,
+      "tag": "replace"
+    },
+    {
+      "new": "  assert child.returncode==0,('remote packet reader',child.returncode)\n  value=json.loads(ERR.read_bytes());r['remoteProof']=value\n  assert value['status']=='EXACT_PACKET_STREAMED' and value['value']['status']=='EXACT_PACKET_STREAMED'\n  proof=value['value']\n  assert proof['packet']['bytes']==PACKET_BYTES and proof['packet']['sha256']==PACKET_SHA256\n  assert proof['streamBytes']==PACKET_BYTES and proof['streamSHA256']==PACKET_SHA256\n  assert proof['originalUnchangedAfterRead'] is True and proof['spawnedChildren']==0 and proof['nativeInvocations']==0\n  assert proof['independentCustodyProof']=={k:custodyBinding[k] for k in ['path','bytes','sha256']}\n  observations=proof['independentObserverCurrentClosure'];assert len(observations)==15\n  assert all(q['pidProbe']==q['groupProbe']=='ESRCH' and q['groupMembers']==[] for q in observations)\n  assert proof['nativeManualHoldReleased'] is False and proof['sourceMutation'] is False and proof['cacheMutation'] is False\n  assert all(not os.path.lexists(p) for p in noPacketPaths)\n  r.update(status='ROOT_FULL_PHYSICAL_STREAM_VERIFIED',originalMac1PacketPreserved=True,\n   remoteReaderClosureBasis='exact strict SSH zero exit plus original ed9 final proof with zero spawned children; no separate fresh remote numeric observation claimed',\n   secondPhysicalCopy='NOT_CREATED',coldArchive='OPEN_NOT_ASSERTED',productAcceptance='NOT_ASSERTED')\n",
+      "newEnd": 46956,
+      "newStart": 45567,
+      "old": "  value=json.loads(ERR.read_bytes())\n  r['remoteProof']=value\n  assert child.returncode==0 and value['status']=='EXACT_PACKET_STREAMED'\n  assert OUT.stat().st_size==32969833 and sha(OUT)=='92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'\n  assert value['value']['packet']['bytes']==32969833 and value['value']['packet']['sha256']==sha(OUT)\n  manifestPath=BASE.parent/'postflight-r2/readback/archive-manifest.json'\n  assert sha(manifestPath)=='6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947'\n  manifest=json.loads(manifestPath.read_bytes());members=manifest['members'];seen=set()\n  with tarfile.open(OUT,mode='r|gz') as archive:\n   for item in archive:\n    assert CANCEL is None and time.monotonic()<STOP\n    assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=256*MIB\n    name=item.name;assert name in members and name not in seen\n    row=members[name];assert item.mode==row['mode'] and item.uid==row['uid'] and item.gid==row['gid']\n    if row['type']=='file':\n     assert item.isfile() and item.size==row['bytes'];digest=hashlib.sha256();count=0\n     with archive.extractfile(item) as stream:\n      for chunk in iter(lambda:stream.read(65536),b''):\n       assert CANCEL is None and time.monotonic()<STOP\n       digest.update(chunk);count+=len(chunk)\n     assert count==row['bytes'] and digest.hexdigest()==row['sha256']\n    elif row['type']=='directory':assert item.isdir()\n    else:assert row['type']=='symlink' and item.issym() and item.linkname==row['target']\n    seen.add(name)\n  assert seen==set(members) and len(seen)==1179\n  assert manifest['regularFiles']==1024 and manifest['regularBytes']==308518670\n  with (FINAL/'pinkha-pdf-hebrew-punctuation-baseline-r1-manifest.json').open('xb') as f:f.write(manifestPath.read_bytes())\n  r.update(status='EXACT_PACKET_GCP_CUSTODY_VERIFIED',packet={'path':str(OUT),'bytes':OUT.stat().st_size,'sha256':sha(OUT)},memberReadback={'nodes':len(seen),'regularFiles':1024,'regularBytes':308518670,'everyMetadataAndByteExact':True})\n",
+      "oldEnd": 37864,
+      "oldStart": 35844,
+      "tag": "replace"
+    },
+    {
+      "new": "except BaseException as error:r.update(status='ROOT_STREAM_VERIFICATION_FAILED',error=repr(error),traceback=traceback.format_exc())\n",
+      "newEnd": 47097,
+      "newStart": 46965,
+      "old": "except BaseException as error:r.update(status='READBACK_ERROR',error=repr(error),traceback=traceback.format_exc())\n",
+      "oldEnd": 37988,
+      "oldStart": 37873,
+      "tag": "replace"
+    },
+    {
+      "new": "  try:\n   if compressed is not None:compressed.close()\n  finally:\n   # A pipe/selector close error must not bypass actual owned SSH cleanup.\n   cleanup()\n  r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)\n  assert not ACTIVE\n  if child is not None:\n   assert len(RETIRED)==1\n   q=RETIRED[1]['freshObservation'];assert q['pidProbe']==q['groupProbe']=='ESRCH' and not q['groupMembers']\n  else:assert not RETIRED\n",
+      "newEnd": 47578,
+      "newStart": 47152,
+      "old": "  cleanup();r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)\n  assert child is not None and not ACTIVE and len(RETIRED)==1\n  q=RETIRED[1]['freshObservation'];assert q['pidProbe']==q['groupProbe']=='ESRCH' and not q['groupMembers']\n",
+      "oldEnd": 38290,
+      "oldStart": 38043,
+      "tag": "replace"
+    },
+    {
+      "new": "  code=125;r.update(status='ROOT_STREAM_CLOSURE_PENDING',allOwnedTransportProcessesClosed=False,closureError=repr(error))\n",
+      "newEnd": 47777,
+      "newStart": 47655,
+      "old": "  code=125;r.update(status='READBACK_CLOSURE_PENDING',allOwnedTransportProcessesClosed=False,closureError=repr(error))\n",
+      "oldEnd": 38486,
+      "oldStart": 38367,
+      "tag": "replace"
+    },
+    {
+      "new": " if child is None:r['noSSHDispatch']=True\n if code!=0:r['remoteReaderClosure']='NOT_INFERRED_FROM_SSH_ERROR; any actual launched remote must be separately reconciled before disposition'\n r.update(finished=now(),exitCode=code,ownKernelMaximumRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\n  packetPathsAbsent={str(p):not os.path.lexists(p) for p in noPacketPaths})\n if ERR.exists():r['stderr']={'path':str(ERR),'bytes':ERR.stat().st_size,'sha256':sha(ERR)}\n if STDIN.exists():r['stdin']={'path':str(STDIN),'bytes':STDIN.stat().st_size,'sha256':sha(STDIN)}\n data=(json.dumps(r,sort_keys=True,indent=2)+'\\n').encode()\n assert len(data)<=4*MIB\n metadataBeforeProof=sum(p.lstat().st_size for p in BASE.iterdir())\n assert metadataBeforeProof+len(data)<=8*MIB,('complete metadata/proof bound',metadataBeforeProof,len(data))\n with RECEIPT.open('xb') as f:f.write(data)\n print(json.dumps({'status':r['status'],'exitCode':code,'receipt':str(RECEIPT),'bytes':len(data),'sha256':sha(RECEIPT),\n  'allOwnedTransportProcessesClosed':r.get('allOwnedTransportProcessesClosed',False),'packetStoredOnGCP':False,'nativeInvocations':0,'manualHoldReleased':False,\n  'error':r.get('error'),'closureError':r.get('closureError')}),flush=True)\n",
+      "newEnd": 49042,
+      "newStart": 47805,
+      "old": " r.update(finished=now(),exitCode=code,ownKernelMaximumRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)\n with RECEIPT.open('x') as f:json.dump(r,f,sort_keys=True,indent=2);f.write('\\n')\n print(json.dumps({'status':r['status'],'exitCode':code,'receipt':str(RECEIPT),'sha256':sha(RECEIPT),'allOwnedTransportProcessesClosed':r.get('allOwnedTransportProcessesClosed',False),'remoteProof':r.get('remoteProof'),'actualAdmission':r.get('actualAdmission'),'error':r.get('error'),'closureError':r.get('closureError')}),flush=True)\n",
+      "oldEnd": 39053,
+      "oldStart": 38514,
+      "tag": "replace"
+    }
+  ],
+  "originalFunctions": [
+    "now",
+    "sha",
+    "cancel",
+    "group",
+    "observation",
+    "signal_owned",
+    "retire",
+    "wait_once",
+    "cleanup"
+  ],
+  "parent": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-baseline-full-seal-r2/transfer-r1/hebrew-punctuation-packet-transfer-r1-ssh.py",
+  "parentSHA256": "28187288b22a61f7e2ba0157e2d34a331ee6d9c6e4825da9f0d452ecdd5f3d71",
+  "schema": "pinkha-source-only-indexed-whole-inverse/1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}
