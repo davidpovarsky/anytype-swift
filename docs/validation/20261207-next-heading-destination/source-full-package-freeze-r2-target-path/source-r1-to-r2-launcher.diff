@@ -1,0 +1,31 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r1/launch-source-full-package-freeze-r1.py
++++ launcher-r2
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r1")
+-SCRIPT=BASE/"source-full-package-freeze-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='bc8682ec8b0655352228249667c014f68daee7358e76e94991b0b1050b197807'
+-RECEIPT=BASE/"source-full-package-freeze-r1-transport.json"
+-OUT=BASE/"source-full-package-freeze-r1-stdout.bin"
+-ERR=BASE/"source-full-package-freeze-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-target-path")
++SCRIPT=BASE/"source-full-package-freeze-r2.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='47b41f545e5a21d06ea401d56c765732f9849dad053ee0130a6f4ff1220c2f80'
++RECEIPT=BASE/"source-full-package-freeze-r2-transport.json"
++OUT=BASE/"source-full-package-freeze-r2-stdout.bin"
++ERR=BASE/"source-full-package-freeze-r2-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-heading-destination-source-freeze-transport/1","source":"80dcc7332da3e0a46621df15c7461364b70e50e2","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-source-freeze-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -69,7 +69,7 @@
+   raw=base64.b64decode(frozen[0]["frozenSourceBase64"],validate=True);binding=frozen[0]["frozenSource"]
+   assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
+   value=json.loads(raw);assert value["source"]==r["source"] and value["native"]==0
+-  target=BASE/"native-source-freeze-r1.json"
++  target=BASE/"native-source-freeze-r2.json"
+   with target.open("xb") as f:f.write(raw)
+   r["frozenSource"]={**binding,"gcpCopy":str(target),"sourceCount":value["sourceCount"],"sourceBytes":value["sourceBytes"],"originalContractsCount":value["originalContractsCount"]}
+  else:assert not frozen
