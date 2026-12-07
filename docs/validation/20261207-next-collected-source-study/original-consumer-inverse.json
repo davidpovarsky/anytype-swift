@@ -1,0 +1,123 @@
+{
+  "schema": "pinkha-source-study-original-consumer-inverse/1",
+  "base": "1e640c7058d04649cd826a05cefc3258be79baf7",
+  "instructions": "Reverse substitutions in reverse order; each after text must occur exactly once. This restores both complete original files. New files have no original preimage.",
+  "files": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "baseBlob": "722fd7528f9529a875562c64b87e78a6edb65d87",
+      "substitutions": [
+        {
+          "before": "    @State private var reviewingCollectedSource: PinkhaCollectedSource?\n",
+          "after": "    @State private var reviewingCollectedSource: PinkhaCollectedSource?\n    @State private var sourceStudy: PinkhaResearchSourceStudySession?\n"
+        },
+        {
+          "before": "        let studySession = questionStudy\n",
+          "after": "        let sourceStudySession = sourceStudy\n        let studySession = questionStudy\n"
+        },
+        {
+          "before": "                .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in\n                    model.receiveSourceDrop(providers)\n",
+          "after": "                .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in\n                    sourceStudy?.retire()\n                    return model.receiveSourceDrop(providers)\n"
+        },
+        {
+          "before": "            .sheet(item: $reviewingCollectedSource) { source in\n                PinkhaCollectedSourceReviewView(model: model, source: source)\n            }\n",
+          "after": "            .sheet(item: $reviewingCollectedSource) { source in\n                PinkhaCollectedSourceReviewView(model: model, source: source)\n            }\n            .sheet(item: Binding(\n                get: { sourceStudy?.presentation },\n                set: { value in\n                    if case nil = value, sourceStudy === sourceStudySession {\n                        sourceStudySession?.retire()\n                    }\n                }), onDismiss: {\n                    guard sourceStudy === sourceStudySession else { return }\n                    sourceStudySession?.retire()\n                    sourceStudy = nil\n                }) { session in\n                    PinkhaResearchSourceStudyView(session: session) { admitsSourceStudy(session) }\n                }\n"
+        },
+        {
+          "before": "                    questionStudy?.retire()\n                    documentReferenceComparison?.retire()\n",
+          "after": "                    questionStudy?.retire()\n                    documentReferenceComparison?.retire()\n                    sourceStudy?.retire()\n"
+        },
+        {
+          "before": "                questionStudy?.retire()\n                documentReferenceComparison?.retire()\n",
+          "after": "                questionStudy?.retire()\n                documentReferenceComparison?.retire()\n                sourceStudy?.retire()\n"
+        },
+        {
+          "before": "            && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview\n",
+          "after": "            && reviewingCollectedSource == nil && sourceStudy?.presentation == nil\n            && !showsComparison && !showsCitationReview\n"
+        },
+        {
+          "before": "    private func retireDocumentReferenceComparison() {\n        documentReferenceComparison?.retire()\n    }\n",
+          "after": "    /// New workspace actions also retire a pending saved-source reader before\n    /// presenting another original route.\n    private func retireDocumentReferenceComparison() {\n        documentReferenceComparison?.retire()\n        sourceStudy?.retire()\n    }\n\n    private func admitsSourceStudy(_ session: PinkhaResearchSourceStudySession) -> Bool {\n        sourceStudy === session && !session.isClosed\n            && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil\n            && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil\n            && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview\n            && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions\n            && model.pendingSourceCapture == nil && documentReferenceComparison?.presentation == nil\n            && (questionStudy == nil || questionStudy?.isClosed == true)\n    }\n\n    private func startSourceStudy() {\n        guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,\n              reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,\n              reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,\n              !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions,\n              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,\n              questionStudy == nil || questionStudy?.isClosed == true,\n              sourceStudy?.presentation == nil else { return }\n        retireDocumentReferenceComparison()\n        do { sourceStudy = try PinkhaResearchSourceStudySession(model: model) }\n        catch { model.error = error }\n    }\n"
+        },
+        {
+          "before": "              questionStudy == nil || questionStudy?.isClosed == true,\n              documentReferenceComparison?.presentation == nil else { return }\n",
+          "after": "              questionStudy == nil || questionStudy?.isClosed == true,\n              sourceStudy?.presentation == nil,\n              documentReferenceComparison?.presentation == nil else { return }\n"
+        },
+        {
+          "before": "              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,\n              questionStudy == nil || questionStudy?.isClosed == true else { return }\n",
+          "after": "              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,\n              sourceStudy?.presentation == nil,\n              questionStudy == nil || questionStudy?.isClosed == true else { return }\n"
+        },
+        {
+          "before": "                  documentReferenceComparison?.presentation == nil else { return false }\n",
+          "after": "                  documentReferenceComparison?.presentation == nil, sourceStudy?.presentation == nil else { return false }\n"
+        },
+        {
+          "before": "    private func refreshBoard() async {\n        await model.reload()\n",
+          "after": "    private func refreshBoard() async {\n        sourceStudy?.retire()\n        await model.reload()\n"
+        },
+        {
+          "before": "                Picker(tr(\"סוגיה\", \"Topic\"), selection: Binding(get: { model.groupFilter }, set: { model.groupFilter = $0 })) {",
+          "after": "                Picker(tr(\"סוגיה\", \"Topic\"), selection: Binding(get: { model.groupFilter }, set: {\n                    sourceStudy?.retire()\n                    model.groupFilter = $0\n                })) {"
+        },
+        {
+          "before": "            if visible.isEmpty {\n",
+          "after": "            Button(tr(\"קריאת הקטעים השמורים בקבוצה\", \"Read saved excerpts in this group\"),\n                   systemImage: \"book.pages\") { startSourceStudy() }\n                .disabled(model.isLoading || model.isSaving || !model.topicSources.contains { $0.excerpt != nil })\n                .accessibilityIdentifier(\"pinkha-source-study-start\")\n            if visible.isEmpty {\n"
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "baseBlob": "bc6159acd9954aa6c5db61b21f77fb8dd26e7613",
+      "substitutions": [
+        {
+          "before": "    let source: PinkhaCollectedSource\n",
+          "after": "    let source: PinkhaCollectedSource\n    let presentation: PresentationHooks?\n\n    /// Optional containing-session authority. Standalone saved-excerpt review\n    /// supplies nil and keeps its original renderer and reader route.\n    @MainActor\n    struct PresentationHooks {\n        let controls: AnyView\n        let isCurrent: @MainActor () -> Bool\n        let validate: @MainActor () async throws -> Void\n        let readerWillOpen: @MainActor (PinkhaCollectedSourceReview.Input) throws -> Void\n        let retry: @MainActor () -> Void\n        let retire: @MainActor () -> Void\n    }\n\n    init(model: PinkhaResearchWorkspaceModel, source: PinkhaCollectedSource,\n         presentation: PresentationHooks? = nil) {\n        self.model = model\n        self.source = source\n        self.presentation = presentation\n    }\n"
+        },
+        {
+          "before": "    private var activeReview: PinkhaCollectedSourceReview? {\n        guard let input",
+          "after": "    private var presentationIsCurrent: Bool { presentation?.isCurrent() ?? true }\n\n    private var activeReview: PinkhaCollectedSourceReview? {\n        guard presentationIsCurrent, let input"
+        },
+        {
+          "before": "            List {\n                if load.isLoading {",
+          "after": "            List {\n                if let presentation { presentation.controls }\n                if load.isLoading && presentationIsCurrent {"
+        },
+        {
+          "before": "Button(tr(\"סגירה\", \"Close\")) { dismiss() }",
+          "after": "Button(tr(\"סגירה\", \"Close\")) {\n                        presentation?.retire()\n                        cancelNavigation()\n                        dismiss()\n                    }"
+        },
+        {
+          "before": "        .onDisappear {\n            cancelNavigation()",
+          "after": "        .onDisappear {\n            presentation?.retire()\n            cancelNavigation()"
+        },
+        {
+          "before": "        guard !Task.isCancelled else { return }\n        cancelNavigation()",
+          "after": "        guard !Task.isCancelled, presentationIsCurrent else { return }\n        cancelNavigation()"
+        },
+        {
+          "before": "            let review = try await model.collectedSourceReview(for: input)\n            try Task.checkCancellation()\n            load.complete(request, review: review)\n        } catch {\n            load.fail(request, error: error is CancellationError ? nil : error)\n",
+          "after": "            let review = try await model.collectedSourceReview(for: input)\n            try Task.checkCancellation()\n            guard presentationIsCurrent else { return }\n            if let presentation {\n                try await presentation.validate()\n                try Task.checkCancellation()\n                guard presentationIsCurrent else { return }\n                try model.validateCollectedSourceReviewSnapshot(input)\n            }\n            load.complete(request, review: review)\n        } catch {\n            guard presentationIsCurrent else { return }\n            load.fail(request, error: error is CancellationError ? nil : error)\n"
+        },
+        {
+          "before": "    private func retryRead() {\n        cancelNavigation()",
+          "after": "    private func retryRead() {\n        guard presentationIsCurrent else { return }\n        if let presentation {\n            presentation.retry()\n            return\n        }\n        cancelNavigation()"
+        },
+        {
+          "before": "            do {\n                let current = try await model.collectedSourceReview(for: input)\n                let selection = try current.source.selection\n                try Task.checkCancellation()\n                guard navigationID == operationID, load.input == input,\n",
+          "after": "            do {\n                guard presentationIsCurrent else { return }\n                let current = try await model.collectedSourceReview(for: input)\n                try Task.checkCancellation()\n                guard presentationIsCurrent else { return }\n                if let presentation {\n                    try await presentation.validate()\n                    try Task.checkCancellation()\n                    guard presentationIsCurrent else { return }\n                }\n                let selection = try current.source.selection\n                guard navigationID == operationID, load.input == input,\n"
+        },
+        {
+          "before": "                try model.validateCollectedSourceReviewSnapshot(input)\n                model.openSource(selection)\n            } catch {\n                guard navigationID == operationID else { return }",
+          "after": "                try model.validateCollectedSourceReviewSnapshot(input)\n                try presentation?.readerWillOpen(input)\n                model.openSource(selection)\n            } catch {\n                guard navigationID == operationID, presentationIsCurrent else { return }"
+        },
+        {
+          "before": "        let error = (notification.userInfo?[\"reason\"] as? String)\n",
+          "after": "        presentation?.retire()\n        let error = (notification.userInfo?[\"reason\"] as? String)\n"
+        },
+        {
+          "before": "                let selection = try current.source.selection\n                guard navigationID == operationID, load.input == input,\n",
+          "after": "                let selection = try current.source.selection\n                try Task.checkCancellation()\n                guard navigationID == operationID, load.input == input,\n"
+        }
+      ]
+    }
+  ]
+}

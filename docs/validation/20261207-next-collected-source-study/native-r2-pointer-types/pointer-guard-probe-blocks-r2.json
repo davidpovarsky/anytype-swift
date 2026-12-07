@@ -1,0 +1,26 @@
+{
+  "headingAfter": {
+    "after": "for p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+    "before": "for p in acceptedHeadingPointerPaths:\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+    "kind": "after",
+    "result": "priorHeadingPointersAfter"
+  },
+  "headingBefore": {
+    "after": "acceptedHeadingPointersBefore={}\nfor p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  acceptedHeadingPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  acceptedHeadingPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}",
+    "before": "acceptedHeadingPointersBefore={str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in acceptedHeadingPointerPaths}",
+    "kind": "before",
+    "result": "acceptedHeadingPointersBefore"
+  },
+  "topicAfter": {
+    "after": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+    "before": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+    "kind": "after",
+    "result": "oldSourcePointersAfter"
+  },
+  "topicBefore": {
+    "after": "oldPointersBefore={}\nfor p in oldPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  oldPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  oldPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}",
+    "before": "oldPointersBefore={str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in oldPointerPaths}",
+    "kind": "before",
+    "result": "oldPointersBefore"
+  }
+}

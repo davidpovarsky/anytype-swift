@@ -1,0 +1,130 @@
+--- 
++++ 
+@@ -1,14 +1,14 @@
+ import sys,pathlib,json,hashlib,datetime,importlib.util,shutil,subprocess,re,socket,os,signal,time,fcntl,stat
+ sys.dont_write_bytecode=True
+-CONTROL_FILES=<previous exact payloads>
+-CFG=<previous exact scope>
++CONTROL_FILES=<ten exact final payloads>
++CFG=<Study exact scope>
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+ root=pathlib.Path('/Users/m1/builds/pinkha-next-255b921a')
+-work=root/'heading-hierarchy';pre=root/'heading-hierarchy-preclaim'
++work=root/'source-study';pre=root/'source-study-preclaim'
+ pre.mkdir(exist_ok=True)
+ receiptPath=pre/'final-controller-stage-r1.json'
+ assert not receiptPath.exists() and work.is_dir()
+-r={'schema':'pinkha-heading-hierarchy-native-control-stage/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':CFG['source'],
++r={'schema':'pinkha-source-study-native-control-stage/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':CFG['source'],
+  'agent_id':'agent-30674a23edc04dc3b3771c6d255c64dd','conversation_id':'conv-255b921ab603498188a57fe1ea49dfdb',
+  'nativeDispatched':False,'cacheReadOrMutation':False,'sourcePrepared':False,'steps':[],'status':'PREFLIGHT',
+  'controllerPID':os.getpid(),'controllerPGID':os.getpgid(0)}
+@@ -75,10 +75,17 @@
+ try:
+  priorPath=pre/'source-full-package-freeze-r1.json'
+  priorRaw=priorPath.read_bytes()
+- assert hashlib.sha256(priorRaw).hexdigest()=='5ce3dbfc230a8c329fd8dda0cb6038aee049dcfcc8e847261298d21e2ac02b47'
++ assert hashlib.sha256(priorRaw).hexdigest()=='76dd2fdaee27e0246e6c91f1393e83d6f2dd1b5a0dd6eae45647b7749294088f'
+  prior=json.loads(priorRaw)
+- assert prior['status']=='NO_DISPATCH' and prior['sourcePrepared'] is False and prior['allOwnedChildrenClosed'] is True
+- r['priorSourceRefusal']={'path':str(priorPath),'sha256':hashlib.sha256(priorRaw).hexdigest(),'status':prior['status'],'children':len(prior['steps']),'preserved':True}
++ assert prior['status']=='SOURCE_PREPARED' and prior['sourcePrepared'] is True and prior['allOwnedChildrenClosed'] is True and prior['source']==CFG['source']
++ assert prior['sourceCount']==295 and prior['originalContractsCount']==6 and prior['nativeDispatched'] is False
++ priorClosurePath=pre/'source-full-package-freeze-r1-independent-closure.json';priorClosureRaw=priorClosurePath.read_bytes()
++ assert hashlib.sha256(priorClosureRaw).hexdigest()=='a6e36fd8dfd4430d27d12ff327fbfe6fa3bdfd6d1b10ba04dfbcbb5313a6448e'
++ priorClosure=json.loads(priorClosureRaw)
++ assert priorClosure['schema']=='pinkha-source-study-full-package-independent-closure/1' and priorClosure['source']==CFG['source']
++ assert priorClosure['historicalAll23ChildrenClosed'] is True and priorClosure['allCurrentNumericObservationsAbsent'] is True and priorClosure['allSourceAndContractBytesReverified'] is True
++ assert priorClosure['receipt']['sha256']==hashlib.sha256(priorRaw).hexdigest() and priorClosure['sourceFreeze']['sha256']=='6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c'
++ r['priorSourcePrepared']={'path':str(priorPath),'sha256':hashlib.sha256(priorRaw).hexdigest(),'status':prior['status'],'children':len(prior['steps']),'preserved':True,'independentClosure':{'path':str(priorClosurePath),'bytes':len(priorClosureRaw),'sha256':hashlib.sha256(priorClosureRaw).hexdigest()}}
+  helper=root/'document-comparison-native/canonical-phase-accounting-r2.py'
+  assert hashlib.sha256(helper.read_bytes()).hexdigest()=='77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6'
+  spec=importlib.util.spec_from_file_location('readonly_accounting',str(helper))
+@@ -88,9 +95,15 @@
+  '/Users/m1/builds/AGENTS.md':'a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76'}
+  for name,sha in policies.items():assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==sha
+  r['policies']=policies
+- proof=root/'topic-questions-native/root-complete-verification-r1.json'
++ proof=root/'heading-hierarchy-native/root-complete-verification-r1.json'
+  proofraw=proof.read_bytes();assert hashlib.sha256(proofraw).hexdigest()==CFG['rootProofSHA']
+  r['priorRootProof']={'path':str(proof),'sha256':CFG['rootProofSHA'],'bytes':len(proofraw)}
++ proofClosurePath=root/'heading-hierarchy-native/root-complete-verification-r1-independent-closure.json';proofClosureRaw=proofClosurePath.read_bytes()
++ assert len(proofClosureRaw)==6559 and hashlib.sha256(proofClosureRaw).hexdigest()=='7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c'
++ proofClosure=json.loads(proofClosureRaw)
++ assert proofClosure['status']=='ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT' and proofClosure['rootProofUnchanged'] is True and proofClosure['rootProof']['sha256']==CFG['rootProofSHA']
++ assert proofClosure['closedGitChildren']==23 and proofClosure['allCurrentNumericIdentitiesAbsent'] is True
++ r['priorRootIndependentClosure']={'path':str(proofClosurePath),'bytes':len(proofClosureRaw),'sha256':hashlib.sha256(proofClosureRaw).hexdigest(),'historicalObservationOnly':True}
+  rows=[];live=[]
+  for path in sorted(pathlib.Path('/Users/m1/.local/state/mac-storage/leases').glob('*.json')):
+   raw=path.read_bytes();value=json.loads(raw);assert isinstance(value,dict)
+@@ -112,7 +125,7 @@
+   return amount(value,diskKeys)
+  peers=[{'agent_id':'agent-47d24eb4e77347f6a89ad79ed46edd17','owner':'Root source/intake; no cold/native phase','disk':256*1024**2,'memory':256*1024**2},
+  {'agent_id':'agent-3f0aa566e5f5467cb3a39b8f30884658','owner':'Engine current source; native and custody released','disk':64*1024**2,'memory':256*1024**2},
+- {'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d','owner':'PDF current source; native and custody released','disk':160*1024**2,'memory':256*1024**2}]
++ {'agent_id':'agent-ebb7b5e133444fe2b05edab1e3730b6d','owner':'PDF conservative prior native plus source; actual native closed, current custody retained','disk':1024**3+160*1024**2,'memory':3*1024**3//2+256*1024**2}]
+  for peer in peers:
+   matched=[x for x in live if x['lease'].get('agent_id')==peer['agent_id'] and x['lease'].get('conversation_id')==r['conversation_id']]
+   peer['matched']=[x['path'] for x in matched]
+@@ -128,21 +141,28 @@
+  r['status']='ADMITTED' if free>neededDisk and r['admission']['availableMemory']>=neededMemory else 'NO_DISPATCH'
+  save()
+  if r['status']=='ADMITTED':
+-  lock=(root/'.heading-hierarchy-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  parent=root/'topic-questions';destination=root/'heading-hierarchy-native'
++  lock=(root/'.source-study-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++  parent=root/'topic-questions';accepted=root/'heading-hierarchy';destination=root/'source-study-native'
+   assert not destination.exists(),'Refuse existing native control directory'
+-  freezePath=pre/'native-source-freeze-r2.json';freezeRaw=freezePath.read_bytes()
+-  assert hashlib.sha256(freezeRaw).hexdigest()=='a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047'
++  freezePath=pre/'native-source-freeze-r1.json';freezeRaw=freezePath.read_bytes()
++  assert hashlib.sha256(freezeRaw).hexdigest()=='6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c'
+   frozen=json.loads(freezeRaw)
+   assert frozen['source']==CFG['source'] and frozen['sourceCount']==295 and len(frozen['sourceManifest'])==295 and len(frozen['sourceGitBindings'])==295
+-  assert frozen['originalContractsCount']==10 and len(frozen['originalContracts'])==10
++  assert frozen['originalContractsCount']==6 and len(frozen['originalContracts'])==6
+   assert frozen['priorTopicPointersBefore']==frozen['priorTopicPointersAfter'] and len(frozen['priorTopicPointersAfter'])==4
+   pinBefore=(work/'.storage-pin').read_bytes()
++  acceptedPinBefore=(accepted/'.storage-pin').read_bytes()
++  acceptedPointerPaths=[accepted/'Modules/PinkhaKit/Package.swift',accepted/'Modules/PinkhaKit/Package.resolved',accepted/'.swiftpm/configuration/mirrors.json',accepted/'Modules/PinkhaKit/.swiftpm/configuration/mirrors.json']
++  acceptedPointers={str(acceptedPointerPaths[0]):{'bytes':1374,'sha256':'66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123'},str(acceptedPointerPaths[1]):{'bytes':380,'sha256':'d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e'},str(acceptedPointerPaths[2]):None,str(acceptedPointerPaths[3]):None}
++  r['acceptedHeadingPointersBefore']=acceptedPointers
+   r['sourceFreeze']={'path':str(freezePath),'bytes':len(freezeRaw),'sha256':hashlib.sha256(freezeRaw).hexdigest()}
+   r['stagedControls']={}
+   for boundary in ['before','after']:
+    assert command(['git','-C',str(parent),'rev-parse','HEAD']).strip()=='c9fea61d2b88456051c58fc858280208ba6ccd18'
+    assert command(['git','-C',str(parent),'status','--porcelain'])=='?? .storage-pin\n'
++   assert command(['git','-C',str(accepted),'rev-parse','HEAD']).strip()=='13f560c0b66480eb959834557b87274ee84281a5'
++   assert command(['git','-C',str(accepted),'status','--porcelain'])=='?? .storage-pin\n'
++   assert (accepted/'.storage-pin').read_bytes()==acceptedPinBefore
+    assert command(['git','-C',str(work),'rev-parse','HEAD']).strip()==CFG['source']
+    assert command(['git','-C',str(work),'status','--porcelain'])=='?? .storage-pin\n'
+    assert (work/'.storage-pin').read_bytes()==pinBefore
+@@ -165,8 +185,17 @@
+     p=pathlib.Path(name)
+     if value is None:assert not p.exists() and not p.is_symlink(),name
+     else:assert p.stat().st_size==value['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==value['sha256'],name
++   actualAcceptedPointers={}
++   for name,value in acceptedPointers.items():
++    p=pathlib.Path(name)
++    if value is None:assert not p.exists() and not p.is_symlink(),name;actualAcceptedPointers[name]=None
++    else:
++     assert not p.is_symlink() and stat.S_ISREG(p.lstat().st_mode),name
++     actualAcceptedPointers[name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
++     assert actualAcceptedPointers[name]==value,name
++   r['acceptedHeadingPointers'+boundary.title()]=actualAcceptedPointers
+    assert hashlib.sha256(freezePath.read_bytes()).hexdigest()==r['sourceFreeze']['sha256']
+-   r['sourceChecks'+boundary.title()]={'sourceCount':295,'originalContractsCount':10,'priorPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
++   r['sourceChecks'+boundary.title()]={'sourceCount':295,'originalContractsCount':6,'priorTopicPointers':4,'priorHeadingPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
+    if boundary=='before':
+     destination.mkdir(exist_ok=False)
+     for item in CONTROL_FILES:
+@@ -190,7 +219,7 @@
+     assert target.stat().st_size==item['bytes'] and hashlib.sha256(target.read_bytes()).hexdigest()==item['sha256'],name
+    save()
+   r.update(sourcePrepared=True,status='SOURCE_PREPARED',sourceCount=295,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
+-   originalContractsCount=10,oldPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False)
++   originalContractsCount=6,oldPointersUnchanged=True,acceptedHeadingPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False)
+ except BaseException as error:
+  r['status']='SOURCE_PREPARATION_FAILED';r['error']={'type':type(error).__name__,'message':str(error)}
+ finally:

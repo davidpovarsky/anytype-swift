@@ -1,0 +1,31 @@
+--- run-source-study10-mac1-r1-template.py
++++ run-source-study10-mac1-r1.py
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert "UNBOUND" not in "6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c", "Source-only template: actual full package freeze required."
+-HEADING_ROOT_PROOF={"path":"UNBOUND_HEADING_ROOT_PROOF_PATH","bytes":0,"sha256":"UNBOUND_HEADING_ROOT_PROOF_SHA256"}
++HEADING_ROOT_PROOF={"bytes":1325339,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json","sha256":"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a"}
+ assert all("UNBOUND" not in HEADING_ROOT_PROOF[k] for k in ("path","sha256")) and HEADING_ROOT_PROOF["bytes"]>0, "Source-only template: actual independent Heading Root proof and separate native grant required."
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/source-study")
+ nativeRoot=root.parent/"source-study-native"
+@@ -182,6 +182,19 @@
+ assert acceptedHeadingRootProof["sourceGitBindings"]==295 and acceptedHeadingRootProof["originalKitGitBindings"]==417 and acceptedHeadingRootProof["originalContractGitBindings"]==10 and acceptedHeadingRootProof["binaryFiles"]==38
+ assert acceptedHeadingRootProof["allRegularEntriesIncludingNested"]==3622 and not acceptedHeadingRootProof["nativeReplay"] and not acceptedHeadingRootProof["cacheMutation"]
+ assert len(acceptedHeadingRootProof["actualAppGrammarOnly"])==3 and acceptedHeadingRootProof["fullAppTypecheckRuntimeDevice"]=="NOT_RUN"
++acceptedHeadingRootClosurePath=acceptedHeadingRoot/"root-complete-verification-r1-independent-closure.json"
++acceptedHeadingRootClosureRaw=acceptedHeadingRootClosurePath.read_bytes()
++assert len(acceptedHeadingRootClosureRaw)==6559 and hashlib.sha256(acceptedHeadingRootClosureRaw).hexdigest()=="7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c"
++acceptedHeadingRootClosure=json.loads(acceptedHeadingRootClosureRaw)
++assert acceptedHeadingRootClosure["schema"]=="pinkha-root-heading-complete-independent-closure/1" and acceptedHeadingRootClosure["status"]=="ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT"
++assert acceptedHeadingRootClosure["rootProof"]==HEADING_ROOT_PROOF and acceptedHeadingRootClosure["rootProofUnchanged"]
++assert acceptedHeadingRootClosure["closedGitChildren"]==23 and len(acceptedHeadingRootProof["ownGitRetired"])==23 and not acceptedHeadingRootProof["ownGitActive"]
++assert acceptedHeadingRootClosure["allCurrentNumericIdentitiesAbsent"] and len(acceptedHeadingRootClosure["currentNumericObservations"])==24
++assert all(row["pidProbe"]==row["groupProbe"]=="ESRCH" and not row["numericGroup"] and row["observationOnly"] and row["signalAuthority"] is False for row in acceptedHeadingRootClosure["currentNumericObservations"])
++assert len(acceptedHeadingRootClosure["locks"])==3 and all(row["exclusiveProbe"]=="FREE" for row in acceptedHeadingRootClosure["locks"])
++assert not acceptedHeadingRootClosure["nativeReplay"] and not acceptedHeadingRootClosure["cacheMutation"] and not acceptedHeadingRootClosure["sourceMutation"]
++(evidence/"prior-heading-hierarchy10-root-independent-closure.json").write_bytes(acceptedHeadingRootClosureRaw)
++
+ acceptedHeadingManifestPath=acceptedHeadingPhase/"binary-manifest.json"
+ acceptedHeadingManifestRaw=acceptedHeadingManifestPath.read_bytes()
+ assert hashlib.sha256(acceptedHeadingManifestRaw).hexdigest()=="a3a27f1c66c676ea10cf2b04ff2991e0303bc8ac950a202cb48fb55add37a29f"

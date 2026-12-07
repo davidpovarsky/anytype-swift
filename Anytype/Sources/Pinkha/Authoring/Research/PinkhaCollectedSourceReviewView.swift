@@ -7,6 +7,26 @@ import TorahInspectorCore
 struct PinkhaCollectedSourceReviewView: View {
     let model: PinkhaResearchWorkspaceModel
     let source: PinkhaCollectedSource
+    let presentation: PresentationHooks?
+
+    /// Optional containing-session authority. Standalone saved-excerpt review
+    /// supplies nil and keeps its original renderer and reader route.
+    @MainActor
+    struct PresentationHooks {
+        let controls: AnyView
+        let isCurrent: @MainActor () -> Bool
+        let validate: @MainActor () async throws -> Void
+        let readerWillOpen: @MainActor (PinkhaCollectedSourceReview.Input) throws -> Void
+        let retry: @MainActor () -> Void
+        let retire: @MainActor () -> Void
+    }
+
+    init(model: PinkhaResearchWorkspaceModel, source: PinkhaCollectedSource,
+         presentation: PresentationHooks? = nil) {
+        self.model = model
+        self.source = source
+        self.presentation = presentation
+    }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
@@ -23,8 +43,10 @@ struct PinkhaCollectedSourceReviewView: View {
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
 
+    private var presentationIsCurrent: Bool { presentation?.isCurrent() ?? true }
+
     private var activeReview: PinkhaCollectedSourceReview? {
-        guard let input = load.input,
+        guard presentationIsCurrent, let input = load.input,
               (try? model.validateCollectedSourceReviewSnapshot(input)) != nil else { return nil }
         return load.review
     }
@@ -32,7 +54,8 @@ struct PinkhaCollectedSourceReviewView: View {
     var body: some View {
         NavigationStack {
             List {
-                if load.isLoading {
+                if let presentation { presentation.controls }
+                if load.isLoading && presentationIsCurrent {
                     ProgressView(tr("טוען את הקטע השמור…", "Loading saved excerpt…"))
                         .accessibilityIdentifier("pinkha-saved-excerpt-loading")
                 } else if let review = activeReview {
@@ -53,7 +76,11 @@ struct PinkhaCollectedSourceReviewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { dismiss() }
+                    Button(tr("סגירה", "Close")) {
+                        presentation?.retire()
+                        cancelNavigation()
+                        dismiss()
+                    }
                 }
             }
         }
@@ -63,6 +90,7 @@ struct PinkhaCollectedSourceReviewView: View {
             accessDidChange($0)
         }
         .onDisappear {
+            presentation?.retire()
             cancelNavigation()
             load.discard()
         }
@@ -170,7 +198,7 @@ struct PinkhaCollectedSourceReviewView: View {
     }
 
     private func reloadReview() async {
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, presentationIsCurrent else { return }
         cancelNavigation()
         let input: PinkhaCollectedSourceReview.Input
         do { input = try model.collectedSourceReviewInput(for: source) }
@@ -182,13 +210,26 @@ struct PinkhaCollectedSourceReviewView: View {
         do {
             let review = try await model.collectedSourceReview(for: input)
             try Task.checkCancellation()
+            guard presentationIsCurrent else { return }
+            if let presentation {
+                try await presentation.validate()
+                try Task.checkCancellation()
+                guard presentationIsCurrent else { return }
+                try model.validateCollectedSourceReviewSnapshot(input)
+            }
             load.complete(request, review: review)
         } catch {
+            guard presentationIsCurrent else { return }
             load.fail(request, error: error is CancellationError ? nil : error)
         }
     }
 
     private func retryRead() {
+        guard presentationIsCurrent else { return }
+        if let presentation {
+            presentation.retry()
+            return
+        }
         cancelNavigation()
         load.discard()
         retry = UUID()
@@ -207,15 +248,24 @@ struct PinkhaCollectedSourceReviewView: View {
                 }
             }
             do {
+                guard presentationIsCurrent else { return }
                 let current = try await model.collectedSourceReview(for: input)
+                try Task.checkCancellation()
+                guard presentationIsCurrent else { return }
+                if let presentation {
+                    try await presentation.validate()
+                    try Task.checkCancellation()
+                    guard presentationIsCurrent else { return }
+                }
                 let selection = try current.source.selection
                 try Task.checkCancellation()
                 guard navigationID == operationID, load.input == input,
                       activeReview?.input == input else { return }
                 try model.validateCollectedSourceReviewSnapshot(input)
+                try presentation?.readerWillOpen(input)
                 model.openSource(selection)
             } catch {
-                guard navigationID == operationID else { return }
+                guard navigationID == operationID, presentationIsCurrent else { return }
                 load.discard(for: input, error: error is CancellationError ? nil : error)
             }
         }
@@ -230,6 +280,7 @@ struct PinkhaCollectedSourceReviewView: View {
     private func accessDidChange(_ notification: Notification) {
         guard let sender = notification.object as? TorahInspectorRepository,
               sender === model.inspectorRepository else { return }
+        presentation?.retire()
         let error = (notification.userInfo?["reason"] as? String)
             .flatMap(TorahRelatedDocumentsAccessError.init(rawValue:)) ?? .invalidated
         cancelNavigation()

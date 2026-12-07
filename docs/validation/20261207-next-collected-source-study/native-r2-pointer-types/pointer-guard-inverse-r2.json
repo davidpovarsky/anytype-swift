@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "bytes": 71096,
+    "name": "run-source-study10-mac1-r2-pointer-types.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-r2-pointer-types/run-source-study10-mac1-r2-pointer-types.py",
+    "sha256": "8cf9eb12ef11348c9ec57a39cb67d3be4803d8c5778e6f6a5ab19d50d8bdd262"
+  },
+  "orderedSubstitutions": [
+    {
+      "after": "acceptedHeadingPointersBefore={}\nfor p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  acceptedHeadingPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  acceptedHeadingPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}",
+      "before": "acceptedHeadingPointersBefore={str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in acceptedHeadingPointerPaths}",
+      "count": 1,
+      "label": "Heading preflight true absence or regular non-symlink"
+    },
+    {
+      "after": "oldPointersBefore={}\nfor p in oldPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  oldPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  oldPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\npreparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":acceptedHeadingReceipt[\"source\"],\n \"previousPacket\":str(acceptedHeadingPacket),\"previousPacketSHA256\":\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\",\n \"historicalTopicSource\":previousReceipt[\"source\"],\"historicalTopicPacket\":str(previousPacket),\"historicalTopicPacketSHA256\":previousSHA,\n \"acceptedHeadingMetadata\":acceptedHeadingPointersBefore,\n \"originalMetadata\":oldPointersBefore}",
+      "before": "preparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":acceptedHeadingReceipt[\"source\"],\n \"previousPacket\":str(acceptedHeadingPacket),\"previousPacketSHA256\":\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\",\n \"historicalTopicSource\":previousReceipt[\"source\"],\"historicalTopicPacket\":str(previousPacket),\"historicalTopicPacketSHA256\":previousSHA,\n \"acceptedHeadingMetadata\":acceptedHeadingPointersBefore,\n \"originalMetadata\":{str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in oldPointerPaths}}",
+      "count": 1,
+      "label": "Topic preflight true absence or regular non-symlink"
+    },
+    {
+      "after": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+      "before": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+      "count": 1,
+      "label": "Topic postflight true absence or regular non-symlink"
+    },
+    {
+      "after": "for p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+      "before": "for p in acceptedHeadingPointerPaths:\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+      "count": 1,
+      "label": "Heading postflight true absence or regular non-symlink"
+    }
+  ],
+  "parent": {
+    "bytes": 69670,
+    "sha256": "2b0a9ac56f3696f1287f1205536e27816d5c09a3c81e1802d6aa9885ffcb557e"
+  },
+  "schema": "pinkha-source-study-pointer-guard-inverse/1",
+  "wholeParentRestored": true
+}

@@ -1,0 +1,59 @@
+--- actual-Heading-controlstage
++++ Study-controlstage
+@@ -1,19 +1,26 @@
+  if r['status']=='ADMITTED':
+-  lock=(root/'.heading-hierarchy-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  parent=root/'topic-questions';destination=root/'heading-hierarchy-native'
++  lock=(root/'.source-study-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++  parent=root/'topic-questions';accepted=root/'heading-hierarchy';destination=root/'source-study-native'
+   assert not destination.exists(),'Refuse existing native control directory'
+-  freezePath=pre/'native-source-freeze-r2.json';freezeRaw=freezePath.read_bytes()
+-  assert hashlib.sha256(freezeRaw).hexdigest()=='a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047'
++  freezePath=pre/'native-source-freeze-r1.json';freezeRaw=freezePath.read_bytes()
++  assert hashlib.sha256(freezeRaw).hexdigest()=='6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c'
+   frozen=json.loads(freezeRaw)
+   assert frozen['source']==CFG['source'] and frozen['sourceCount']==295 and len(frozen['sourceManifest'])==295 and len(frozen['sourceGitBindings'])==295
+-  assert frozen['originalContractsCount']==10 and len(frozen['originalContracts'])==10
++  assert frozen['originalContractsCount']==6 and len(frozen['originalContracts'])==6
+   assert frozen['priorTopicPointersBefore']==frozen['priorTopicPointersAfter'] and len(frozen['priorTopicPointersAfter'])==4
+   pinBefore=(work/'.storage-pin').read_bytes()
++  acceptedPinBefore=(accepted/'.storage-pin').read_bytes()
++  acceptedPointerPaths=[accepted/'Modules/PinkhaKit/Package.swift',accepted/'Modules/PinkhaKit/Package.resolved',accepted/'.swiftpm/configuration/mirrors.json',accepted/'Modules/PinkhaKit/.swiftpm/configuration/mirrors.json']
++  acceptedPointers={str(acceptedPointerPaths[0]):{'bytes':1374,'sha256':'66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123'},str(acceptedPointerPaths[1]):{'bytes':380,'sha256':'d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e'},str(acceptedPointerPaths[2]):None,str(acceptedPointerPaths[3]):None}
++  r['acceptedHeadingPointersBefore']=acceptedPointers
+   r['sourceFreeze']={'path':str(freezePath),'bytes':len(freezeRaw),'sha256':hashlib.sha256(freezeRaw).hexdigest()}
+   r['stagedControls']={}
+   for boundary in ['before','after']:
+    assert command(['git','-C',str(parent),'rev-parse','HEAD']).strip()=='c9fea61d2b88456051c58fc858280208ba6ccd18'
+    assert command(['git','-C',str(parent),'status','--porcelain'])=='?? .storage-pin\n'
++   assert command(['git','-C',str(accepted),'rev-parse','HEAD']).strip()=='13f560c0b66480eb959834557b87274ee84281a5'
++   assert command(['git','-C',str(accepted),'status','--porcelain'])=='?? .storage-pin\n'
++   assert (accepted/'.storage-pin').read_bytes()==acceptedPinBefore
+    assert command(['git','-C',str(work),'rev-parse','HEAD']).strip()==CFG['source']
+    assert command(['git','-C',str(work),'status','--porcelain'])=='?? .storage-pin\n'
+    assert (work/'.storage-pin').read_bytes()==pinBefore
+@@ -36,8 +43,17 @@
+     p=pathlib.Path(name)
+     if value is None:assert not p.exists() and not p.is_symlink(),name
+     else:assert p.stat().st_size==value['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==value['sha256'],name
++   actualAcceptedPointers={}
++   for name,value in acceptedPointers.items():
++    p=pathlib.Path(name)
++    if value is None:assert not p.exists() and not p.is_symlink(),name;actualAcceptedPointers[name]=None
++    else:
++     assert not p.is_symlink() and stat.S_ISREG(p.lstat().st_mode),name
++     actualAcceptedPointers[name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
++     assert actualAcceptedPointers[name]==value,name
++   r['acceptedHeadingPointers'+boundary.title()]=actualAcceptedPointers
+    assert hashlib.sha256(freezePath.read_bytes()).hexdigest()==r['sourceFreeze']['sha256']
+-   r['sourceChecks'+boundary.title()]={'sourceCount':295,'originalContractsCount':10,'priorPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
++   r['sourceChecks'+boundary.title()]={'sourceCount':295,'originalContractsCount':6,'priorTopicPointers':4,'priorHeadingPointers':4,'allBytesTypesModesAndGitBlobsExact':True}
+    if boundary=='before':
+     destination.mkdir(exist_ok=False)
+     for item in CONTROL_FILES:
+@@ -61,4 +77,4 @@
+     assert target.stat().st_size==item['bytes'] and hashlib.sha256(target.read_bytes()).hexdigest()==item['sha256'],name
+    save()
+   r.update(sourcePrepared=True,status='SOURCE_PREPARED',sourceCount=295,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
+-   originalContractsCount=10,oldPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False)
++   originalContractsCount=6,oldPointersUnchanged=True,acceptedHeadingPointersUnchanged=True,existingPhysicalSourceUnchanged=True,nativeControlDirectory=str(destination),controllerExecuted=False)

@@ -1,0 +1,247 @@
+{
+  "candidate": {
+    "bytes": 71096,
+    "name": "run-source-study10-mac1-r2-pointer-types.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/native-r2-pointer-types/run-source-study10-mac1-r2-pointer-types.py",
+    "sha256": "8cf9eb12ef11348c9ec57a39cb67d3be4803d8c5778e6f6a5ab19d50d8bdd262"
+  },
+  "historical34InverseSHA256": "6e0a9646519600fcf76e082f5fee52f7173ca7c06013a427e9ec12627e3905f3",
+  "orderedSubstitutions": [
+    {
+      "after": "assert \"UNBOUND\" not in \"6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c\", \"Source-only template: actual full package freeze required.\"\nHEADING_ROOT_PROOF={\"path\":\"UNBOUND_HEADING_ROOT_PROOF_PATH\",\"bytes\":0,\"sha256\":\"UNBOUND_HEADING_ROOT_PROOF_SHA256\"}\nassert all(\"UNBOUND\" not in HEADING_ROOT_PROOF[k] for k in (\"path\",\"sha256\")) and HEADING_ROOT_PROOF[\"bytes\"]>0, \"Source-only template: actual independent Heading Root proof and separate native grant required.\"",
+      "before": "assert \"UNBOUND\" not in \"a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047\", \"Source-only template: actual full package freeze required.\"",
+      "count": 1,
+      "label": "actual Study freeze; fail-closed pending Heading proof before artifact creation"
+    },
+    {
+      "after": "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a/source-study\")",
+      "before": "root=pathlib.Path(\"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy\")",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "nativeRoot=root.parent/\"source-study-native\"",
+      "before": "nativeRoot=root.parent/\"heading-hierarchy-native\"",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "\"mac1-source-study-r1-warm\"",
+      "before": "\"mac1-heading-hierarchy-r1-warm\"",
+      "count": 2,
+      "label": "new single phase"
+    },
+    {
+      "after": "source=\"22302a3bc44717d13f1d65f14658fd886d0a40a8\"",
+      "before": "source=\"13f560c0b66480eb959834557b87274ee84281a5\"",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "apps=[root/name for name in [\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift\",\"Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift\"]]",
+      "before": "apps=[root/name for name in [\"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift\", \"Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift\", \"AnyTypeTests/Pinkha/PinkhaNativeHeadingHierarchyTests.swift\"]]",
+      "count": 1,
+      "label": "three Study App syntax inputs"
+    },
+    {
+      "after": "[previousPhase/\"PinkhaKitTests.xctest\"]",
+      "before": "[previousPhase/\"PinkhaKitTests.xctest\",cache/\"out/Products/Debug/PinkhaKitTests.xctest\"]",
+      "count": 2,
+      "label": "Topic38 retained as sealed history; latest Heading38 separately binds live cache"
+    },
+    {
+      "after": "# most recent executed HeadingHierarchy 38 is the current live cache witness.",
+      "before": "# most recent executed TopicR4 38 is the current live cache witness.",
+      "count": 1,
+      "label": "truthful newest executed cache identity"
+    },
+    {
+      "after": "(evidence/\"prior-topic10-root-proof.json\").write_bytes(rootProofPath.read_bytes())\n\n# The newest accepted HeadingHierarchy phase is the ONLY current live-cache witness.\nacceptedHeadingRoot=root.parent/\"heading-hierarchy-native\"\nacceptedHeadingPhase=acceptedHeadingRoot/\"mac1-heading-hierarchy-r1-warm\"\nacceptedHeadingReceiptPath=acceptedHeadingPhase/\"receipt.json\"\nacceptedHeadingReceiptRaw=acceptedHeadingReceiptPath.read_bytes()\nassert hashlib.sha256(acceptedHeadingReceiptRaw).hexdigest()==\"9c2aa72a1cd25c2b1cb17d5d837f4636096a4fbad435256a9f337c3f928a3e71\"\nacceptedHeadingReceipt=json.loads(acceptedHeadingReceiptRaw)\nassert acceptedHeadingReceipt[\"source\"]==\"13f560c0b66480eb959834557b87274ee84281a5\"\nassert acceptedHeadingReceipt[\"nativeAcceptance\"] and acceptedHeadingReceipt[\"exitCode\"]==0\nassert acceptedHeadingReceipt[\"sourceCount\"]==295 and acceptedHeadingReceipt[\"dependencyCount\"]==417\nassert acceptedHeadingReceipt[\"inputsUnchanged\"] and acceptedHeadingReceipt[\"dependencyUnchanged\"] and acceptedHeadingReceipt[\"configurationUnchanged\"]\nassert acceptedHeadingReceipt[\"nativeProcessClosureVerified\"] and not acceptedHeadingReceipt[\"ownNativeAfter\"]\nassert acceptedHeadingReceipt[\"managedLeaseClosure\"][\"verified\"] and len(acceptedHeadingReceipt[\"managedLeaseClosure\"][\"children\"])==4\nassert all(row[\"verified\"] for row in acceptedHeadingReceipt[\"managedLeaseClosure\"][\"children\"])\nassert len(acceptedHeadingReceipt[\"appGrammar\"])==3 and all(row[\"exitCode\"]==0 and row[\"closureVerified\"] for row in acceptedHeadingReceipt[\"appGrammar\"])\nacceptedHeadingInputPath=nativeRoot/\"prior-heading-hierarchy-root-verification-inputs.json\"\nacceptedHeadingInputRaw=acceptedHeadingInputPath.read_bytes()\nassert hashlib.sha256(acceptedHeadingInputRaw).hexdigest()==\"19c49b8526a8b05d6dcb02aa7f737250d03f04bf414aebb0e0df4eb7cf572c60\"\nacceptedHeadingInput=json.loads(acceptedHeadingInputRaw)\nassert acceptedHeadingInput[\"schema\"]==\"pinkha-heading-hierarchy-root-verification-inputs/1\"\nassert acceptedHeadingInput[\"nativeSource\"]==acceptedHeadingReceipt[\"source\"]\nassert len(acceptedHeadingInput[\"native\"][\"expectedMethods\"])==10\nassert collections.Counter(acceptedHeadingReceipt[\"startedMethods\"])==collections.Counter(acceptedHeadingReceipt[\"passedMethods\"])==collections.Counter(acceptedHeadingInput[\"native\"][\"expectedMethods\"])\nassert [row[\"path\"] for row in acceptedHeadingReceipt[\"appGrammar\"]]==[row[\"path\"] for row in acceptedHeadingInput[\"native\"][\"AppGrammar\"]]\nacceptedHeadingPacket=acceptedHeadingRoot/\"heading-hierarchy-13f560-evidence-r1.tar.gz\"\nassert acceptedHeadingPacket.stat().st_size==62247698 and hashlib.sha256(acceptedHeadingPacket.read_bytes()).hexdigest()==\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\"\nacceptedHeadingRootProofPath=pathlib.Path(HEADING_ROOT_PROOF[\"path\"])\nacceptedHeadingRootProofRaw=acceptedHeadingRootProofPath.read_bytes()\nassert len(acceptedHeadingRootProofRaw)==HEADING_ROOT_PROOF[\"bytes\"] and hashlib.sha256(acceptedHeadingRootProofRaw).hexdigest()==HEADING_ROOT_PROOF[\"sha256\"]\nacceptedHeadingRootProof=json.loads(acceptedHeadingRootProofRaw)\nassert acceptedHeadingRootProof[\"schema\"]==\"pinkha-root-heading-hierarchy-complete-verification/1\" and acceptedHeadingRootProof[\"status\"]==\"PASS_READ_ONLY_COMPONENT_CUSTODY\"\nassert acceptedHeadingRootProof[\"source\"]==acceptedHeadingReceipt[\"source\"] and acceptedHeadingRootProof[\"actualNativePassed\"]==10 and acceptedHeadingRootProof[\"actualNativeFailed\"]==0\nassert acceptedHeadingRootProof[\"sourceGitBindings\"]==295 and acceptedHeadingRootProof[\"originalKitGitBindings\"]==417 and acceptedHeadingRootProof[\"originalContractGitBindings\"]==10 and acceptedHeadingRootProof[\"binaryFiles\"]==38\nassert acceptedHeadingRootProof[\"allRegularEntriesIncludingNested\"]==3622 and not acceptedHeadingRootProof[\"nativeReplay\"] and not acceptedHeadingRootProof[\"cacheMutation\"]\nassert len(acceptedHeadingRootProof[\"actualAppGrammarOnly\"])==3 and acceptedHeadingRootProof[\"fullAppTypecheckRuntimeDevice\"]==\"NOT_RUN\"\nacceptedHeadingManifestPath=acceptedHeadingPhase/\"binary-manifest.json\"\nacceptedHeadingManifestRaw=acceptedHeadingManifestPath.read_bytes()\nassert hashlib.sha256(acceptedHeadingManifestRaw).hexdigest()==\"a3a27f1c66c676ea10cf2b04ff2991e0303bc8ac950a202cb48fb55add37a29f\"\nacceptedHeadingManifest=json.loads(acceptedHeadingManifestRaw);assert len(acceptedHeadingManifest)==38\nfor acceptedBundle in [acceptedHeadingPhase/\"PinkhaKitTests.xctest\",cache/\"out/Products/Debug/PinkhaKitTests.xctest\"]:\n assert {str(p.relative_to(acceptedBundle)) for p in acceptedBundle.rglob(\"*\") if p.is_file() or p.is_symlink()}==set(acceptedHeadingManifest)\n for name,value in acceptedHeadingManifest.items():\n  p=acceptedBundle/name\n  if \"sha256\" in value:\n   assert stat.S_ISREG(p.lstat().st_mode) and not p.is_symlink(),(\"accepted Heading regular member type\",str(p))\n   assert p.stat().st_size==value[\"size\"] and hashlib.sha256(p.read_bytes()).hexdigest()==value[\"sha256\"]\n   assert p.stat().st_mode & 0o777 == value[\"mode\"]\n  elif \"symlink\" in value:assert p.is_symlink() and os.readlink(p)==value[\"symlink\"]\nacceptedHeadingClosurePath=acceptedHeadingPhase/\"independent-readback-r1/receipt.json\"\nassert hashlib.sha256(acceptedHeadingClosurePath.read_bytes()).hexdigest()==\"f7f82877dff62746be9c012fc2cba72112f53e8f1b53bc1cf4c0568c59292b99\"\nacceptedHeadingClosure=json.loads(acceptedHeadingClosurePath.read_bytes())\nassert acceptedHeadingClosure[\"finitePhaseClosed\"] and acceptedHeadingClosure[\"allCurrentNumericObservationsAbsent\"] and acceptedHeadingClosure[\"sealedAndLiveBinaryFiles\"]==38\nassert len(acceptedHeadingClosure[\"locks\"])==3 and all(row[\"free\"] for row in acceptedHeadingClosure[\"locks\"])\nacceptedHeadingSealClosurePath=acceptedHeadingRoot/\"success-seal-r1-independent-closure.json\"\nassert hashlib.sha256(acceptedHeadingSealClosurePath.read_bytes()).hexdigest()==\"a2878e57cbfd7729ffa9e3d45c47235dc286bf321e1d947ebec33f3fab3fb8f0\"\nacceptedHeadingSealClosure=json.loads(acceptedHeadingSealClosurePath.read_bytes())\nassert acceptedHeadingSealClosure[\"sealerFinitePhaseClosed\"] and acceptedHeadingSealClosure[\"allCurrentNumericObservationsAbsent\"]\nassert acceptedHeadingSealClosure[\"custodyLeaseState\"]==\"finished\" and acceptedHeadingSealClosure[\"custodyLeaseClosureState\"]==\"verified\"\nassert acceptedHeadingSealClosure[\"packet\"][\"sha256\"]==\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\"\nassert acceptedHeadingSealClosure[\"packet\"][\"members\"]==960 and acceptedHeadingSealClosure[\"packet\"][\"indexedFiles\"]==959\nfor name,binding in [\n (\"managed-finished-lease\",acceptedHeadingClosure[\"managedLease\"]),\n (\"custody-finished-lease\",acceptedHeadingSealClosure[\"custodyLease\"]),\n (\"log\",acceptedHeadingClosure[\"log\"]),\n (\"sealer-receipt\",acceptedHeadingSealClosure[\"sealerReceipt\"])]:\n p=pathlib.Path(binding[\"path\"]);raw=p.read_bytes()\n assert len(raw)==binding[\"bytes\"] and hashlib.sha256(raw).hexdigest()==binding[\"sha256\"]\n if name.endswith(\"finished-lease\"):\n  value=json.loads(raw);assert value[\"state\"]==\"finished\" and value[\"closure_state\"]==\"verified\"\n (evidence/(\"prior-heading-hierarchy10-\"+name+\".json\")).write_bytes(raw)\nfor name,p in [(\"receipt\",acceptedHeadingReceiptPath),(\"binary-manifest\",acceptedHeadingManifestPath),(\"independent-closure\",acceptedHeadingClosurePath),(\"sealer-independent-closure\",acceptedHeadingSealClosurePath),(\"root-proof\",acceptedHeadingRootProofPath),(\"input-map\",acceptedHeadingInputPath)]:\n (evidence/(\"prior-heading-hierarchy10-\"+name+\".json\")).write_bytes(p.read_bytes())\nacceptedHeadingSource=root.parent/\"heading-hierarchy\"\nacceptedHeadingPointerPaths=[acceptedHeadingSource/\"Modules/PinkhaKit/Package.swift\",acceptedHeadingSource/\"Modules/PinkhaKit/Package.resolved\",acceptedHeadingSource/\".swiftpm/configuration/mirrors.json\",acceptedHeadingSource/\"Modules/PinkhaKit/.swiftpm/configuration/mirrors.json\"]\nacceptedHeadingPointersBefore={str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in acceptedHeadingPointerPaths}\nassert acceptedHeadingPointersBefore=={\n str(acceptedHeadingPointerPaths[0]):{\"bytes\":1374,\"sha256\":\"66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123\"},\n str(acceptedHeadingPointerPaths[1]):{\"bytes\":380,\"sha256\":\"d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e\"},\n str(acceptedHeadingPointerPaths[2]):None,str(acceptedHeadingPointerPaths[3]):None}\n(evidence/\"prior-heading-hierarchy10-pointers-before.json\").write_text(json.dumps(acceptedHeadingPointersBefore,indent=2,sort_keys=True))\n",
+      "before": "(evidence/\"prior-topic10-root-proof.json\").write_bytes(rootProofPath.read_bytes())",
+      "count": 1,
+      "label": "add newest actual Heading10 packet/Root proof/closure/live38 and four-pointer bindings"
+    },
+    {
+      "after": "preparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":acceptedHeadingReceipt[\"source\"],\n \"previousPacket\":str(acceptedHeadingPacket),\"previousPacketSHA256\":\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\",\n \"historicalTopicSource\":previousReceipt[\"source\"],\"historicalTopicPacket\":str(previousPacket),\"historicalTopicPacketSHA256\":previousSHA,\n \"acceptedHeadingMetadata\":acceptedHeadingPointersBefore,",
+      "before": "preparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":previousReceipt[\"source\"],\n \"previousPacket\":str(previousPacket),\"previousPacketSHA256\":previousSHA,",
+      "count": 1,
+      "label": "latest executed cache source; preserve historical Topic metadata"
+    },
+    {
+      "after": "sourceFreezePath=root.parent/\"source-study-preclaim/native-source-freeze-r1.json\"",
+      "before": "sourceFreezePath=root.parent/\"heading-hierarchy-preclaim/native-source-freeze-r2.json\"",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c\"",
+      "before": "assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()==\"a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047\"",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "assert sourceFreeze[\"schema\"]==\"pinkha-source-study-native-source-freeze/1\" and sourceFreeze[\"source\"]==source and sourceFreeze[\"sourceOnly\"] is True and sourceFreeze[\"native\"]==0",
+      "before": "assert sourceFreeze[\"head\"][\"code\"]==0 and sourceFreeze[\"head\"][\"stdout\"].strip()==source",
+      "count": 1,
+      "label": "actual Study freeze schema"
+    },
+    {
+      "after": "PinkhaResearchSourceStudyTests",
+      "before": "PinkhaHeadingHierarchyIntentTests",
+      "count": 5,
+      "label": "exact ten Study class and log identity"
+    },
+    {
+      "after": "Authoring/Research/PinkhaResearchSourceStudyTests.swift",
+      "before": "Authoring/Navigation/PinkhaResearchSourceStudyTests.swift",
+      "count": 2,
+      "label": "Study fixture paths"
+    },
+    {
+      "after": "Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "before": "Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift",
+      "count": 1,
+      "label": "Study Core path"
+    },
+    {
+      "after": "2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8",
+      "before": "abe46991511b34a32f4b1885fceba9ef9ee51ccfbf16386e6ffc4e13a9bec68e",
+      "count": 1,
+      "label": "unchanged reviewed ten Study fixtures"
+    },
+    {
+      "after": "2a33c57e2e805b2c32a3fb49493909ec48e21f9a89d5eac9d809397e9a1936d0",
+      "before": "b375005a2cc4fc8967df2f1611c73ffa9d9c4a343c06a332c32d7b11e7ca4be5",
+      "count": 1,
+      "label": "reviewed Study Core"
+    },
+    {
+      "after": "priorDependencyPath=acceptedHeadingPhase/\"dependency-before.json\"",
+      "before": "priorDependencyPath=previousPhase/\"dependency-before.json\"",
+      "count": 1,
+      "label": "original417 from newest executed Heading"
+    },
+    {
+      "after": "with tarfile.open(acceptedHeadingPacket,\"r:gz\") as archive:",
+      "before": "with tarfile.open(previousPacket,\"r:gz\") as archive:",
+      "count": 1,
+      "label": "bind same original dependency bytes to full current Heading packet"
+    },
+    {
+      "after": "   \"cacheReuse\":\"Own original research warm cache. Actual Heading13f receipt9c2, packeta954, independentf7f/seala287 and the exact independent Root proof are required with all38 executed sealed/live members before reuse. Original417fc4 plus four Heading and four historical Topic pointer paths remain exact. TopicR4 sealed38/Root1673, original compile/refusal/sealer history, Heading and Comparison packets remain immutable.\",",
+      "before": "   \"cacheReuse\":\"Own original research warm cache. Previous Topic c9fea receiptc60f, packetaaa251, Root1673 and all38 executed sealed/live members verified before reuse. Original417fc4 and four prior Topic pointer paths remain exact. Historical Topic compile/refusal packets and sealer failures, Heading and Comparison packets remain immutable; no borrowed cache.\",",
+      "count": 1,
+      "label": "truthful cacheReuse"
+    },
+    {
+      "after": "   \"dispatchNote\":\"Ordered saved-excerpt study through original captured-source review. Genuine full original PinkhaKit Core10; exact Study view, existing Workspace view and existing CollectedSourceReview view syntax parse ONLY. Full App typecheck/mounted original reader/modal/clipboard/device acceptance remains NOT_RUN.\",",
+      "before": "   \"dispatchNote\":\"Original captured heading parent actions. Genuine full original PinkhaKit Core10; exact App adapter, Sidebar and six original-type fixtures syntax parse ONLY. App typecheck/mounted native move/capture/ACK/Undo/device remain NOT_RUN.\",",
+      "count": 1,
+      "label": "truthful dispatchNote"
+    },
+    {
+      "after": "   \"priorAttempt\":\"First proposed SourceStudy native phase. HeadingHierarchy actually passed10 with App3 grammar and complete immutable custody. TopicR4 historical10/38 and original compile/refusal/sealer failures remain preserved. The newest executed Heading38 alone witnesses the current live cache. No source review or grammar result implies App runtime acceptance.\"}",
+      "before": "   \"priorAttempt\":\"First proposed HeadingHierarchy native phase. Prior Topic R4 actually passed10 after one compile failure and two admission refusals. All historical raw packets and sealer-only failure remain immutable. Failed Topic88 products are sealed history; completed TopicR4 live38 are the current cache witness. No source review is native acceptance.\"}",
+      "count": 1,
+      "label": "truthful priorAttempt"
+    },
+    {
+      "after": "PinkhaKit-macOS27.0-source-study10-warm-Mac1-R1",
+      "before": "PinkhaKit-macOS27.0-heading-hierarchy10-warm-Mac1-R1",
+      "count": 1,
+      "label": "scope binding"
+    },
+    {
+      "after": "priorWorkspaceLease=(storageState/\"locks\"/acceptedHeadingReceipt[\"storagePlan\"][\"workspace_lock_key\"]).open(\"a+\")",
+      "before": "priorWorkspaceLease=(storageState/\"locks\"/previousReceipt[\"storagePlan\"][\"workspace_lock_key\"]).open(\"a+\")",
+      "count": 1,
+      "label": "exclusive prior Heading workspace lock"
+    },
+    {
+      "after": "Owned SourceStudy phase interrupted by signal ",
+      "before": "Owned HeadingHierarchy phase interrupted by signal ",
+      "count": 1,
+      "label": "only lifecycle text label change"
+    },
+    {
+      "after": "receipt[\"sourceReviews\"]=[{\"reviewer\":\"/root/engine_editor\",\"source\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"result\":\"CORE10_SOURCE_CLEAR_UNCHANGED_FROM_4cc384\",\"proofSHA256\":\"e400e296b31e8665773f8bb160ca28d0d655c273269bff228a978a547905bea5\"},{\"reviewer\":\"/root\",\"source\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"result\":\"APP3_SOURCE_CLEAR_WITH_ORIGINAL_POST_SELECTION_CANCELLATION_RESTORED\",\"proofSHA256\":\"b7e6165f166008a20e04f33ad45ea970c92c31b78908dbe6555274f2e9cce254\"}]",
+      "before": "receipt[\"sourceReviews\"]=[{'reviewer': '/root/engine_editor', 'source': '13f560c0b66480eb959834557b87274ee84281a5', 'result': 'CORE10_SOURCE_CLEAR', 'proofSHA256': 'e0334bc03550a4e953f998257c66cb2bd29855edce8e0874591c5f4b7b7fdb1b'}, {'reviewer': '/root/pdf_export', 'source': '13f560c0b66480eb959834557b87274ee84281a5', 'result': 'APP_SOURCE_CLEAR', 'proofSHA256': '1ecfb2617b3dd887d3b45f7978a3d4072a32c56523ebe7f46b72088534ff2bc4'}]",
+      "count": 1,
+      "label": "reviewed Study source proofs"
+    },
+    {
+      "after": "{\"owner\":\"PDF conservative prior native+source ceiling1GiB+160MiB/1.5GiB+256MiB retained; actual current custody only, no queued native\",\"disk\":1024**3+160*1024**2,\"memory\":3*1024**3//2+256*1024**2,\"processes\":4,\"matches\":peer_matches(\"agent-ebb7b5e133444fe2b05edab1e3730b6d\")}",
+      "before": "{\"owner\":\"PDF original-reference SOURCE R3 temporarily allocated160MiB/512MiB; native0\",\"disk\":160*1024**2,\"memory\":512*1024**2,\"processes\":2,\"matches\":peer_matches(\"agent-ebb7b5e133444fe2b05edab1e3730b6d\")}",
+      "count": 1,
+      "label": "preserve explicit allocated PDF native+source total conservatively"
+    },
+    {
+      "after": "    \"authority\":\"Exact5 SourceStudy paths task1221205778055067 under IDEA01/06; source allocation4429b845. Original saved source review and authorized full-group/selected-source rereads, canonical capture/provenance/edition identity, one-use current handoff and existing Model/provider/Coordinator unchanged. Separate native grant required after actual Heading Root proof. Prior Heading10/live38/a954/f7/a287 and all Topic history retained. Own512MiB/1.5GiB, current conservative peer totals, canonical77ffe, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins; no process-count gate.\"}",
+      "before": "    \"authority\":\"Exact5 HeadingHierarchy paths claim1221204688622623 on original Sidebar1220172423938123; source allocationb1cac556. Original captured inner/lastChild and bottom/after, owner/permissions/ACK/Undo unchanged. Separate finite native grant required. Prior Topic10/38/root1673 and all historical packets preserved. Own512MiB/1.5GiB, current peer forecasts, canonical77ffe accounting, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins; no process-count gate.\"}",
+      "count": 1,
+      "label": "actual Study claim and preserved authority boundary"
+    },
+    {
+      "after": "receipt[\"appGrammarNote\"]=\"Three exact App consumer files syntax parse only: new saved-excerpt Study view, existing Workspace view, and existing CollectedSourceReview view. No full App typecheck, mounted modal/currentness/original reader/window/device acceptance. Core10 executes in the full original PinkhaKit package separately.\"",
+      "before": "receipt[\"appGrammarNote\"]=\"Three exact original-type App files syntax parse only: heading hierarchy adapter, existing Sidebar consumer, and six App fixtures. No App typecheck, mounted Context permissions/capture/move/ACK/Undo/window/device acceptance. Core10 executes full original PinkhaKit separately.\"",
+      "count": 1,
+      "label": "App3 grammar-only boundary"
+    },
+    {
+      "after": "receipt[\"oldSourcePointersUnchanged\"]=True\n\nreceipt[\"priorHeadingPointersAfter\"]={}\nassert len(acceptedHeadingPointerPaths)==4 and set(acceptedHeadingPointersBefore)=={str(p) for p in acceptedHeadingPointerPaths}\nfor p in acceptedHeadingPointerPaths:\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}\nassert receipt[\"priorHeadingPointersAfter\"]==acceptedHeadingPointersBefore\nreceipt[\"priorHeadingPointersUnchanged\"]=True\n",
+      "before": "receipt[\"oldSourcePointersUnchanged\"]=True",
+      "count": 1,
+      "label": "also verify exactly four protected latest Heading pointers"
+    },
+    {
+      "after": "receipt[\"qualificationBoundary\"]=\"Ten actual original-package Core methods qualify complete ordered capture/group/link-only/edition identity, saved-only navigation, full-input rereads, synchronous presentation retirement, once-only reader handoff and held Task retirement/cancellation. Original source DTOs/codec/formatter/reader-selection types are reused. App3 grammar only; full App typecheck/mounted modal and original reader behavior, UI and device acceptance remain NOT_RUN.\"",
+      "before": "receipt[\"qualificationBoundary\"]=\"Ten actual original-package Core methods qualify exact heading path/subtree/target witnesses, immediate-sibling/nonroot-parent placement intent, single-use retirement, malformed/Unicode refusal and4096-node iterative controls. Opaque native Data are witnesses, not protobuf/native move execution. App3 grammar only; App6 runtime/typecheck/mounted capture/ACK/Undo/device NOT_RUN.\"",
+      "count": 1,
+      "label": "true Study test qualification boundary"
+    },
+    {
+      "after": "HEADING_ROOT_PROOF={\"bytes\":1325339,\"path\":\"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/root-complete-verification-r1.json\",\"sha256\":\"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a\"}",
+      "before": "HEADING_ROOT_PROOF={\"path\":\"UNBOUND_HEADING_ROOT_PROOF_PATH\",\"bytes\":0,\"sha256\":\"UNBOUND_HEADING_ROOT_PROOF_SHA256\"}",
+      "count": 1,
+      "label": "Bind actual accepted Heading Root proof a590"
+    },
+    {
+      "after": "assert len(acceptedHeadingRootProof[\"actualAppGrammarOnly\"])==3 and acceptedHeadingRootProof[\"fullAppTypecheckRuntimeDevice\"]==\"NOT_RUN\"\nacceptedHeadingRootClosurePath=acceptedHeadingRoot/\"root-complete-verification-r1-independent-closure.json\"\nacceptedHeadingRootClosureRaw=acceptedHeadingRootClosurePath.read_bytes()\nassert len(acceptedHeadingRootClosureRaw)==6559 and hashlib.sha256(acceptedHeadingRootClosureRaw).hexdigest()==\"7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c\"\nacceptedHeadingRootClosure=json.loads(acceptedHeadingRootClosureRaw)\nassert acceptedHeadingRootClosure[\"schema\"]==\"pinkha-root-heading-complete-independent-closure/1\" and acceptedHeadingRootClosure[\"status\"]==\"ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT\"\nassert acceptedHeadingRootClosure[\"rootProof\"]==HEADING_ROOT_PROOF and acceptedHeadingRootClosure[\"rootProofUnchanged\"]\nassert acceptedHeadingRootClosure[\"closedGitChildren\"]==23 and len(acceptedHeadingRootProof[\"ownGitRetired\"])==23 and not acceptedHeadingRootProof[\"ownGitActive\"]\nassert acceptedHeadingRootClosure[\"allCurrentNumericIdentitiesAbsent\"] and len(acceptedHeadingRootClosure[\"currentNumericObservations\"])==24\nassert all(row[\"pidProbe\"]==row[\"groupProbe\"]==\"ESRCH\" and not row[\"numericGroup\"] and row[\"observationOnly\"] and row[\"signalAuthority\"] is False for row in acceptedHeadingRootClosure[\"currentNumericObservations\"])\nassert len(acceptedHeadingRootClosure[\"locks\"])==3 and all(row[\"exclusiveProbe\"]==\"FREE\" for row in acceptedHeadingRootClosure[\"locks\"])\nassert not acceptedHeadingRootClosure[\"nativeReplay\"] and not acceptedHeadingRootClosure[\"cacheMutation\"] and not acceptedHeadingRootClosure[\"sourceMutation\"]\n(evidence/\"prior-heading-hierarchy10-root-independent-closure.json\").write_bytes(acceptedHeadingRootClosureRaw)\n",
+      "before": "assert len(acceptedHeadingRootProof[\"actualAppGrammarOnly\"])==3 and acceptedHeadingRootProof[\"fullAppTypecheckRuntimeDevice\"]==\"NOT_RUN\"",
+      "count": 1,
+      "label": "Bind exact independent Root closure7f73; historical observation confers no signal authority"
+    },
+    {
+      "after": "acceptedHeadingPointersBefore={}\nfor p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  acceptedHeadingPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  acceptedHeadingPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}",
+      "before": "acceptedHeadingPointersBefore={str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in acceptedHeadingPointerPaths}",
+      "count": 1,
+      "label": "Heading preflight true absence or regular non-symlink"
+    },
+    {
+      "after": "oldPointersBefore={}\nfor p in oldPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  oldPointersBefore[str(p)]=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  oldPointersBefore[str(p)]={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\npreparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":acceptedHeadingReceipt[\"source\"],\n \"previousPacket\":str(acceptedHeadingPacket),\"previousPacketSHA256\":\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\",\n \"historicalTopicSource\":previousReceipt[\"source\"],\"historicalTopicPacket\":str(previousPacket),\"historicalTopicPacketSHA256\":previousSHA,\n \"acceptedHeadingMetadata\":acceptedHeadingPointersBefore,\n \"originalMetadata\":oldPointersBefore}",
+      "before": "preparation={\"source\":source,\"cache\":str(cache.resolve()),\"previousSource\":acceptedHeadingReceipt[\"source\"],\n \"previousPacket\":str(acceptedHeadingPacket),\"previousPacketSHA256\":\"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a\",\n \"historicalTopicSource\":previousReceipt[\"source\"],\"historicalTopicPacket\":str(previousPacket),\"historicalTopicPacketSHA256\":previousSHA,\n \"acceptedHeadingMetadata\":acceptedHeadingPointersBefore,\n \"originalMetadata\":{str(p):{\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None for p in oldPointerPaths}}",
+      "count": 1,
+      "label": "Topic preflight true absence or regular non-symlink"
+    },
+    {
+      "after": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+      "before": "for p in oldPointerPaths:\n path=str(p);value=preparation[\"originalMetadata\"][path]\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"oldSourcePointersAfter\"][path]=afterPointer\n assert afterPointer==value,{\"oldSourcePointerChanged\":path,\"before\":value,\"after\":afterPointer}",
+      "count": 1,
+      "label": "Topic postflight true absence or regular non-symlink"
+    },
+    {
+      "after": "for p in acceptedHeadingPointerPaths:\n try:pointerStat=p.lstat()\n except FileNotFoundError:pointerStat=None\n if pointerStat is None:\n  afterPointer=None\n else:\n  assert stat.S_ISREG(pointerStat.st_mode) and not p.is_symlink(),{\"unexpectedPointerType\":str(p),\"mode\":pointerStat.st_mode}\n  pointerRaw=p.read_bytes()\n  assert len(pointerRaw)==pointerStat.st_size,{\"pointerSizeChanged\":str(p)}\n  afterPointer={\"sha256\":hashlib.sha256(pointerRaw).hexdigest(),\"bytes\":len(pointerRaw)}\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+      "before": "for p in acceptedHeadingPointerPaths:\n afterPointer={\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"bytes\":p.stat().st_size} if p.exists() else None\n receipt[\"priorHeadingPointersAfter\"][str(p)]=afterPointer\n assert afterPointer==acceptedHeadingPointersBefore[str(p)],{\"acceptedHeadingPointerChanged\":str(p)}",
+      "count": 1,
+      "label": "Heading postflight true absence or regular non-symlink"
+    }
+  ],
+  "parent": {
+    "bytes": 57774,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim/final-controller-r2/run-heading-hierarchy10-mac1-r2-peer-source.py",
+    "sha256": "f93b6b6ba3df3804f0c8a4ecbcf4d35a4e0f97bcca5038f5474c4ddbc75071e9"
+  },
+  "restoreOrder": "Reverse all38 substitutions: four pointer guards restore immutable2b, then original34 restore actualHeadingf93.",
+  "restoredWholeParent": true,
+  "schema": "pinkha-complete-literal-inverse/1"
+}
