@@ -1,0 +1,53 @@
+--- actual-r2-92d15a72
++++ source-only-r3-final
+@@ -15,7 +15,7 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2*GIB, 1536*MIB
+@@ -734,9 +734,9 @@
+                         remaining(); h.update(data); count+=len(data)
+                 assert count==row["size"] and h.hexdigest()==row["sha256"]; total+=count
+     assert seen==set(expected)
+-    for prefix,path in payloads.items():
++    for prefix in manifests:
+         if prefix=="raw-evidence": continue
+-        assert tree(path)==manifests[prefix], "Complete native tree changed after archive readback"
++        assert tree(payloads[prefix])==manifests[prefix], "Complete native tree changed after archive readback"
+     raw_after={name:row for name,row in tree(phase).items()
+                if name not in ("receipt.json","complete-manifest.json","complete-phase.tar.gz","seal-readback.json")}
+     assert set(raw_after)==set(evidence), "Complete raw evidence membership changed"
+@@ -783,9 +783,9 @@
+     roots={"original-controls":old_control,"original-workspace":old_work,
+            "previous-failed-custody":old_custody}
+     single={
+-        "original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json":
++        "original-leases/inner.json":
+             LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json",
+-        "original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json":
++        "original-leases/supervisor.json":
+             LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json",
+         "original-locks/pinkha-task-stream-255b921a-workspace.lock":
+             LEDGER/"locks/pinkha-task-stream-255b921a-workspace.lock",
+@@ -854,7 +854,7 @@
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2")
++    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -874,7 +874,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("baseline-r2-[0-9]{8}-[0-9]{4}",spec["attempt"])
++    assert re.fullmatch("baseline-r3-[0-9]{8}-[0-9]{4}",spec["attempt"])
+     assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":"baseline","methods":13,"attempt":spec["attempt"],

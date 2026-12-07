@@ -1,0 +1,60 @@
+--- actual-r2-spec
++++ source-only-r3-spec
+@@ -1,13 +1,13 @@
+ {
+   "schema": "pinkha.task-stream-baseline-native-spec/1",
+   "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+-  "attempt": "baseline-r2-20261207-0540",
++  "attempt": "baseline-r3-20261207-0620",
+   "cohort": "baseline",
+   "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+   "candidateSourceNotAuthorized": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+-  "controllerSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+-  "work": "/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a",
+-  "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2",
++  "controllerSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
++  "work": "/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a",
++  "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "methods": 13,
+   "nativeDiskBytes": 2147483648,
+@@ -237,7 +237,7 @@
+     "byteExactFunctions": 14,
+     "provenanceSHA256": "88e68ffd8153c82e02f6677e79982ee29915fda493032dda2b85a16906b5de90",
+     "modeCorrectionInverseSHA256": "dfa7a4e87e3fddb0e1a0916d7bdb96befea62dfe7f9bcc0451e6fbb983e754a4",
+-    "currentNativeControllerSourceRevision": "Three actual control fixes from72580 plus distinct private paths and exact accepted prior-failure read-only protection;14 actual lifecycle functions unchanged."
++    "currentNativeControllerSourceRevision": "Actual92d15a72 plus two canonical manifest keys, postflight over actually archived roots, and distinct create-only WORK3/control3/attempt3 literals; all14 actual lifecycle functions unchanged."
+   },
+   "timeoutsSeconds": {
+     "resolve": 180,
+@@ -256,7 +256,7 @@
+   "device": false,
+   "originalSDK": false,
+   "native": "NOT_RUN_NEW_ISOLATED_BASELINE",
+-  "transport": "Source-only preparation: distinct native-r2 controls/fresh workspace. Separate exact outer review and Root grant required. Original failed work/receipts/raw leases stay unchanged.",
++  "transport": "Source-only proposal: distinct native-r3 controls, baseline-r3 attempt, and fresh workspace. Separate exact outer review and Root grant required. Both failed control scopes, original work/receipts/raw leases stay unchanged.",
+   "currentControllerReview": {
+     "status": "Independent review required before grant",
+     "binding": "Exact Root review is carried by the separate allocation and launch spec; this native spec has no self-referential review hash."
+@@ -288,5 +288,21 @@
+     "oldRootManualForecastReleased": true,
+     "priorNativeXattrsPreservedInAcceptedManifestAndArchive": true,
+     "newNativeXattrOrRestoreQualification": false
++  },
++  "previousControlOnlyRefusal": {
++    "actualControllerSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
++    "archiveMembers": 165,
++    "archiveSHA256": "00f0a14b59fbdf8fab0d701147a0daf97212ab4be23a193165693bdfb814b47a",
++    "attempt": "baseline-r2-20261207-0540",
++    "controlsKeptUnchanged": true,
++    "custodyProofSHA256": "8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236",
++    "exit": 75,
++    "job": "job_c1844f723e9f",
++    "nativeLeaseAbsent": true,
++    "nativeTests": 0,
++    "physicalOriginal277Exact": true,
++    "resolverInvocations": 0,
++    "sourceOnlyNoNewGrant": true,
++    "workspaceAbsent": true
+   }
+ }

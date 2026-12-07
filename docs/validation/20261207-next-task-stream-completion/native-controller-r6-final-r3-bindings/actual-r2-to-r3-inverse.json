@@ -1,0 +1,88 @@
+{
+  "actualOldControllerSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+  "all14LifecycleFunctionsUnchanged": true,
+  "all31InputBytesAndOrderUnchanged": true,
+  "byteExactOtherFunctions": [
+    "absent",
+    "acquire",
+    "actual_cases",
+    "allocated_owned_bytes",
+    "amount",
+    "capacity",
+    "close_phase",
+    "command",
+    "current_child_closure",
+    "dependency_snapshot",
+    "exact_input",
+    "execute_baseline",
+    "interrupted",
+    "lease_save",
+    "load_accounting",
+    "main",
+    "materialize_package",
+    "normalized_content",
+    "now",
+    "observe_budget",
+    "original_swiftpm_command",
+    "package_rows",
+    "policy_and_toolchain",
+    "policy_inputs",
+    "put",
+    "reap_owned",
+    "regular",
+    "remaining",
+    "run",
+    "save",
+    "sha",
+    "source_snapshot",
+    "stable_identity",
+    "stop_owned",
+    "swiftpm_arguments",
+    "tree"
+  ],
+  "changedFunctions": [
+    "seal_complete_phase",
+    "protected_failure_snapshot",
+    "validate_controls"
+  ],
+  "nativeInvocations": 0,
+  "newControllerSHA256": "17fc9241f0adbf86b3f39bd65f3db23abd9a5819c20ea63ebcd8c9dd98f49e40",
+  "peerAndOwnResourceFieldsUnchanged": true,
+  "replacements": [
+    {
+      "kind": "logical-manifest-key",
+      "new": "\"original-leases/inner.json\":",
+      "old": "\"original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json\":"
+    },
+    {
+      "kind": "logical-manifest-key",
+      "new": "\"original-leases/supervisor.json\":",
+      "old": "\"original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json\":"
+    },
+    {
+      "kind": "actual-archived-root-postflight",
+      "new": "    for prefix in manifests:\n        if prefix==\"raw-evidence\": continue\n        assert tree(payloads[prefix])==manifests[prefix], \"Complete native tree changed after archive readback\"",
+      "old": "    for prefix,path in payloads.items():\n        if prefix==\"raw-evidence\": continue\n        assert tree(path)==manifests[prefix], \"Complete native tree changed after archive readback\""
+    },
+    {
+      "kind": "distinct-create-only-workspace",
+      "new": "WORK = P(\"/Users/m1/builds/pinkha-next-task-stream-completion-r3-255b921a\")",
+      "old": "WORK = P(\"/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a\")"
+    },
+    {
+      "kind": "distinct-create-only-controls",
+      "new": "assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r3\")",
+      "old": "assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2\")"
+    },
+    {
+      "kind": "distinct-attempt-namespace",
+      "new": "assert re.fullmatch(\"baseline-r3-[0-9]{8}-[0-9]{4}\",spec[\"attempt\"])",
+      "old": "assert re.fullmatch(\"baseline-r2-[0-9]{8}-[0-9]{4}\",spec[\"attempt\"])"
+    }
+  ],
+  "retainedActualControlOnlyProof": "8026184cd4db4ab0e349a0ac3184ba2e56f6e29dd3d070de0b1d12f83ac0a236",
+  "retainedFunctionalDraft": "c2bf2075f20e43eed17981026c2a2c8499a655a9a44d7f817d07401277f5b697",
+  "schema": "pinkha.task-stream-exact-actual-r2-final-r3-correction/1",
+  "status": "SOURCE_ONLY_NOT_ALLOCATED",
+  "wholeForwardAndInverseExact": true
+}
