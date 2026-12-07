@@ -1,0 +1,126 @@
+{
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-allocation.json",
+  "allocationSHA256": "fbc2f12b0939b98367e0bb934c6a5d92c28c343114e61d8a00ee0376f2b7db37",
+  "attempt": "baseline-r2-20261207",
+  "attempts": 1,
+  "automaticRetry": false,
+  "bootstrapSHA256": "ce047626bfe94160d0dd3decd72261149351ded68dd05a7dfdd5b0587b875a8a",
+  "cancelReaderSHA256": "85bb051c9b6cb5deb9e813972891660116854c844671a95135e5eb65bd1f3264",
+  "candidateAuthorized": false,
+  "closureReaderSHA256": "c3c448d232494055ef3f72ab7b1a780434170d121c0bb8c9f3c56151c7099e7e",
+  "cohort": "baseline",
+  "control": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r2",
+  "controllerSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "gcpExecutionDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-native-execution/baseline-r2-20261207",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "launcherSHA256": "325463095f4f63107e099182aef11eeb511b3d752d62c92ac3c02143b3868fec",
+  "methods": 10,
+  "nativeAllocation": false,
+  "nativeDiskBytes": 2684354560,
+  "nativeMemoryBytes": 2147483648,
+  "nativeSpecSHA256": "c36cd41211f0f2c99e7b146a83ee693f6e8e7a9d663f1cac13bc7550bda13203",
+  "outerTotalSeconds": 2640,
+  "peers": [
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "label": "root",
+      "memoryBytes": 268435456,
+      "note": "Current Root source/read forecast; original owners remain held."
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 67108864,
+      "label": "research",
+      "memoryBytes": 268435456,
+      "note": "Current Research source only. Any future allocation must be rebound before this separate native grant."
+    },
+    {
+      "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 1241513984,
+      "label": "pdf",
+      "memoryBytes": 1879048192,
+      "note": "Conservative actual PDF native1024/1536 plus source160/256 remains held under Root10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9; actual12PASS does not release it. Any newer separate Root allocation/disposition must be bound before future dispatch."
+    }
+  ],
+  "reviewInputs": {
+    "controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json",
+      "sha256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+    },
+    "narrow-live-generated-sampler-root-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json",
+      "sha256": "7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4"
+    },
+    "native-controller-public-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json",
+      "sha256": "530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07"
+    },
+    "original-consumed-controller-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json",
+      "sha256": "f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19"
+    },
+    "original-consumed-controller-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+      "sha256": "1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702"
+    },
+    "original-fixture-peer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    "original-product-fixture": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    },
+    "parent-outer-lifecycle": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json",
+      "sha256": "48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f"
+    },
+    "prior-complete-actual-custody-handoff": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json",
+      "sha256": "5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed"
+    },
+    "prior-complete-actual-custody-public-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json",
+      "sha256": "053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c"
+    },
+    "prior-ended-native-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json",
+      "sha256": "357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1"
+    },
+    "six-source-boundary-probe-root-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json",
+      "sha256": "d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82"
+    },
+    "source-scope-allocation": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+      "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+    },
+    "whole-new-outer-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json",
+      "sha256": "a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01"
+    },
+    "whole-original-package-route": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json",
+      "sha256": "aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb"
+    }
+  },
+  "rootAuthorizationReference": "UNBOUND_SEPARATE_ROOT_NATIVE_GRANT",
+  "rootSourceReviewSHA256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f",
+  "root_agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "routeBindingSHA256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4",
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "schema": "pinkha.synchronized-dictionary-native-launch-spec/1",
+  "source": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+  "sourceDiskBytes": 67108864,
+  "sourceMemoryBytes": 268435456,
+  "status": "SOURCE_ONLY_UNBOUND_NO_NATIVE_AUTHORIZATION",
+  "supervisorSHA256": "d133a5b02a45eaaa451d59cc141be10c7a53c57e6741ccb260ead5341a4f0a80",
+  "templateBoundary": "Source-only isolated baselineR2. A separate actual Root disposition, complete source review, exact native grant and full actual payload/public readback are required before one launch; no original failed state reuse.",
+  "workspace": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a"
+}
