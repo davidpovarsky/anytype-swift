@@ -1,0 +1,21 @@
+--- reviewed-template
++++ actual-bound
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""UNBOUND original Hebrew-punctuation baseline2 terminal-result observer; no Mac read before actual binding."""
++"""Actual-bound original Hebrew-punctuation baseline2 terminal-result observer; immutable red result retained."""
+ import base64,collections,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+@@ -16,9 +16,9 @@
+ OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json'
+ # This value must be populated from the actual, closed, hash-bound outer result.
+ # Template construction assigns no actual PID, exit code, native count or receipt hash.
+-EXPECTED=None
++EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 1, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json', 'leaseSHA256': 'ba3d8f779a65bd5827139bf39857acd1e75c46c4f8e274914903d992417fffc4', 'nativeResult': {'dependencyCount': 417, 'failedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'inputCount': 297, 'nativeAcceptance': False, 'ownedClosureVerified': True, 'passedMethods': [], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1/result-controller.json', 'resolveExit': 0, 'sha256': 'f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000', 'startedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'testExit': 1}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer.json', 'receiptSHA256': 'ea97bddfc83efbfcb996330e5a652bdd048c41b61c737a07adfc54931e7fdb24', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
+ # Future exact native-spec/wrapper hashes are bound only after actual source freeze and native closure.
+-CONTROL_BINDING=None
++CONTROL_BINDING={'specSHA256': 'b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517', 'wrapperSHA256': '4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426'}
+ assert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'
+ assert isinstance(CONTROL_BINDING,dict) and set(CONTROL_BINDING)=={'specSHA256','wrapperSHA256'}, 'UNBOUND: actual executed control hashes must be bound'
+ assert all(type(value) is str and re.fullmatch(r'[0-9a-f]{64}',value) for value in CONTROL_BINDING.values())
