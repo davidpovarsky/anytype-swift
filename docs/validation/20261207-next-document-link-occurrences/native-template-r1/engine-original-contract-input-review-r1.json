@@ -1,0 +1,159 @@
+{
+  "atUTC": "2026-12-07T14:42:00.855040+00:00",
+  "boundaries": {
+    "core10PriorProofUnchanged": "fed24",
+    "fullPhysicalFreeze": "UNBOUND",
+    "noAppOrMountedAcceptance": true,
+    "noCompleteTransitiveAppClosure": true,
+    "noMacOrRuntime": true,
+    "noNewSourceOrProvider": true
+  },
+  "currentMap": {
+    "bytes": 2661,
+    "count": 9,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/original-contract-map-r1.json",
+    "sha256": "5dda2c911014616cc6bd4f758c72ade9e679c535272f3d1ac1b34cb2b2cc7fed"
+  },
+  "currentSidebar": {
+    "bytes": 115962,
+    "gitBlob": "d2de1035d08f88241e881ce50b8344e8fe65bf59",
+    "readScope": "Relevant declaration/constructor/current snapshot/action and retirement sections, not entire file.",
+    "sha256": "7f24bee8db2c2108e9fdae39b386a482173b198a6cbf835f5e62b51ef041da74"
+  },
+  "currentSource": "052ef250ced0678e2471903731e633b8d7f1f557",
+  "currentView": {
+    "bytes": 14316,
+    "gitBlob": "ba49a83e2c00cc006dd185742561d625d18a34c3",
+    "sha256": "9784b727f0735a54685d975dbbc73ec66fbc2184884a4eddb940734d06764dc5"
+  },
+  "directOriginalMap": {
+    "AnyTypeTests/Pinkha/PinkhaNativeLinkedDocumentTests.swift": {
+      "bytes": 8903,
+      "gitBlob": "4bcd5b8bf6710d05f69388aabea345f6fc8f98b8",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "3c6ae9dd93b3a9a26ea53df91f7f96124b25ddb52bebb121fb6bdc1384dae353"
+    },
+    "AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift": {
+      "bytes": 8980,
+      "gitBlob": "c32d6f3f20ac252608f4e4fd10f1d41b4ed9a4a2",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "07228160ac5db0f9a9e05f175ce8747a866ffae0200fd21c14cde4ec939ca4c8"
+    },
+    "Anytype.xcodeproj/project.pbxproj": {
+      "bytes": 166737,
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "ref": "052ef250ced0678e2471903731e633b8d7f1f557",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "bytes": 106967,
+      "gitBlob": "c2d0288d16433c063f9132e04125d12cc0362050",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "a44e4ec1fa4d2c498e03d85b9c161a1fb8ae16293ffd22e23ec4932d09d753c4"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift": {
+      "bytes": 19111,
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift": {
+      "bytes": 3447,
+      "gitBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift": {
+      "bytes": 5907,
+      "gitBlob": "5422cea90d366c8ddfd26e1d9f4a17570b222182",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "db4a0ed646cb57d4d6d56d210306500a63a81cc013243089e4162d274b107436"
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift": {
+      "bytes": 4072,
+      "gitBlob": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "13b895c20597759363717df78bea7e3bad44646388086907ba41cc1e00516bdd"
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift": {
+      "bytes": 3176,
+      "gitBlob": "03de388f81a0e083186340832b6ad68bc62920e0",
+      "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "sha256": "79b24cd9b9da733663d127b150e8fc118aeff680ceef0ee90c70b51e16f81bb0"
+    }
+  },
+  "findings": [
+    "No concrete missing original direct UI/context/model contract found in this bounded nine-row mapping.",
+    "Original SidebarItems keeps actual original block/target identities and cached target state; full same LinkItem mapping is used by new adapter.",
+    "Original LinkedDocument.Selection and Request own current target/details checks and the final existing router handoff; new caller does not replace them.",
+    "Current Sidebar verifies original Context before and after actual traversal and full input reconstruction, consumes action before current read, then uses original navigate or prepareLinkedDocument.",
+    "Original BlockNavigation.Context retains document/editor/model/window/owner/account/presentation identity and cancellation checks; map binds its actual declaration.",
+    "PinkhaSidebarItemNavigation.swift includes original SwiftUI #if section defining pinkhaSidebarKeyboardRow and pinkhaSidebarRotor, in addition to Core navigation types.",
+    "Added original Sidebar, BlockTraversal and unchanged PBX rows complete the specific original comparison/path/member routes requested; old AnyTypeTests fixtures are source witnesses only."
+  ],
+  "independentPublicFullBodyIdentities": [
+    {
+      "bytes": 3176,
+      "currentPublicBytesEqualOriginalBoundRow": true,
+      "gitBlob": "03de388f81a0e083186340832b6ad68bc62920e0",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift",
+      "sha256": "79b24cd9b9da733663d127b150e8fc118aeff680ceef0ee90c70b51e16f81bb0"
+    },
+    {
+      "bytes": 19111,
+      "currentPublicBytesEqualOriginalBoundRow": true,
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9"
+    },
+    {
+      "bytes": 4072,
+      "currentPublicBytesEqualOriginalBoundRow": true,
+      "gitBlob": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift",
+      "sha256": "13b895c20597759363717df78bea7e3bad44646388086907ba41cc1e00516bdd"
+    },
+    {
+      "bytes": 5907,
+      "currentPublicBytesEqualOriginalBoundRow": true,
+      "gitBlob": "5422cea90d366c8ddfd26e1d9f4a17570b222182",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift",
+      "sha256": "db4a0ed646cb57d4d6d56d210306500a63a81cc013243089e4162d274b107436"
+    },
+    {
+      "bytes": 3447,
+      "currentPublicBytesEqualOriginalBoundRow": true,
+      "gitBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc"
+    }
+  ],
+  "requestedOriginalMap": {
+    "bytes": 2223,
+    "count": 6,
+    "path": "document-link-occurrences-preclaim/source-r1/docs/original-contracts-r1.json",
+    "sha256": "e050364ce3eb6f3b6ef08d58925e8a78a1444ada8687138ad03236fd4f3f2fb7"
+  },
+  "reviewerDiagnostics": [
+    {
+      "details": "Initial question supposed View helpers lived outside the existing Core navigation file; full3176B read proves they are included. No source change requested.",
+      "kind": "preliminary_missing_UI_helper_premise",
+      "outcome": "WITHDRAWN_AFTER_FULL_ORIGINAL_DECLARATION_READ"
+    },
+    {
+      "correction": "Read current View wholly and bounded relevant Sidebar sections; retain exact full-file hash and public Git blob.",
+      "details": {
+        "continuation_available": false,
+        "delivered_bytes": 124102,
+        "execution_status": "completed",
+        "original_bytes": 148298,
+        "response_truncated": true
+      },
+      "kind": "oversized_combined_sidebar_read",
+      "outcome": "REJECTED_AS_COMPLETE_SOURCE_READ"
+    }
+  ],
+  "schema": "pinkha-document-link-occurrences-original-input-peer-review/1",
+  "scopeRead": "Complete current Link View; exact Sidebar currentLinkOccurrences/prepare/perform/retire and constructor/context sections; full original SidebarItems, LinkedDocument, BlockTraversal, SidebarItemNavigation; Context declaration in full BlockNavigation source. This is not a complete App dependency/compiler review.",
+  "status": "SOURCE_CLEAR_BOUNDED_CONTRACT_MAPPING"
+}

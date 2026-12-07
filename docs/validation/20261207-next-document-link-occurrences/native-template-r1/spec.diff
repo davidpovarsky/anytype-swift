@@ -1,0 +1,684 @@
+--- accepted-Heading512f-source-only
++++ Link303-native-source-only-spec
+@@ -161,7 +161,7 @@
+     "swift",
+     "test",
+     "--package-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination/Modules/PinkhaKit",
++    "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences/Modules/PinkhaKit",
+     "--scratch-path",
+     "/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review",
+     "--cache-path",
+@@ -170,9 +170,9 @@
+     "--jobs",
+     "1",
+     "--filter",
+-    "PinkhaHeadingDestinationIntentTests"
++    "PinkhaDocumentLinkOccurrencesTests"
+   ],
+-  "controlRevision": 2,
++  "controlRevision": 1,
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "currentConfigPointerCount": 2,
+   "currentConfigTypeGuard": {
+@@ -192,8 +192,9 @@
+   },
+   "currentQualifiedRootObserved": {
+     "atExecution": "UNBOUND_AFTER_PDF_CUSTODY_AND_QUALIFIED_EXCERPT_INTAKE",
+-    "observationBoundary": "Historical source base CDD remains exact. Root-at-execution must be bound to the actual later qualified intake and separately allocated; no fresh Git probe or current Root mutation is performed by this template. Historical d164 proof snapshot remains unchanged.",
+-    "sourceBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011"
++    "sourceBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
++    "productDescendantBase": "80dcc7332da3e0a46621df15c7461364b70e50e2",
++    "observationBoundary": "Fixed product052ef is a descendant of80dcc/qualifiedCDD. Future Root is not read or mutated by this source-only template and remains UNBOUND; historical d164/317d snapshot stays exact."
+   },
+   "currentSourceOnlyForecast": {
+     "diskBytes": 67108864,
+@@ -205,29 +206,29 @@
+   "dependencyFiles": 417,
+   "executionAllowed": false,
+   "expectedMethods": [
+-    "testActualAlreadySatisfiedPlacementsRefuseAsNoChange",
+-    "testAllThreePlacementsUseAnExplicitNonAdjacentNativeHeading",
+-    "testCompleteNativeAndOptionalConfigurationValuesInvalidateTheRequest",
+-    "testCyclesAmbiguousKeysAndConflictingNativeParentsAreRejected",
+-    "testLargeOriginalShapedPathsAndSubtreesAreIterativeAndFullyWitnessed",
+-    "testNativeSiblingAndTargetChildOrderChangesInvalidateTheRequest",
+-    "testScopeGenerationLevelsPlacementAndRawIdentifierSpellingRemainExact",
+-    "testSelfDescendantsDocumentRootAndMissingEdgesAreRejected",
+-    "testSiblingAndAncestorDestinationsUseTheirActualParentsAndOrder",
+-    "testSuccessRefusalAndExplicitRetirementNeverRearmTheSameRequest"
++    "testEachSourceAndPresentationIdentityInvalidatesTheRetainedAction",
++    "testEmptyUnavailableArchivedDeletedAndUntitledOccurrencesRemainExplicit",
++    "testFailedOriginalReadAndExplicitRetirementCannotReviveARequest",
++    "testFullCurrentSnapshotRejectsChangesOutsideSelectedOccurrence",
++    "testInvalidScopeAndAmbiguousOriginalRowIdentitiesAreRefused",
++    "testLargeLoadedSnapshotKeepsAllGroupsAndOccurrencesWithoutTruncation",
++    "testOpaqueTargetIdentityUsesBytesRatherThanLabelsOrUnicodeEquivalence",
++    "testPreviousNextNeverWrapOrSkipUnavailableOccurrences",
++    "testRepeatedTargetsKeepFirstDestinationOrderAndEveryOriginalOccurrence",
++    "testSameOccurrenceActionsAreOnceOnlyAndSelectionRetiresOtherButtons"
+   ],
+   "frozenSource": {
+     "bytes": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES",
+-    "count": 301,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json",
++    "count": 303,
++    "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/native-source-freeze-r2.json",
+     "sha256": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256",
+-    "sourceBytes": 3628921
++    "sourceBytes": 3662893
+   },
+   "grammar": {
+-    "boundary": "Exactly three original App consumer/test files syntax parse only: new captured-move adapter, existing Sidebar and six original-model/converter/command-value fixtures. No surrogate App harness. App6 execution, full App typecheck, mounted Context/permission/capture/save/ACK/Undo and device NOT_RUN.",
++    "boundary": "Loaded original document-link occurrences grouped by exact opaque target IDs with all original occurrence order and explicit unavailable states. Full original PinkhaKit Core10; original SwiftUI consumer, existing Sidebar and original-type App6 fixture syntax parse ONLY. No substitute App harness. App6 execution, full App typecheck, mounted Context navigation/linked-reader handoff/permission, VoiceOver/RTL and device acceptance remain NOT_RUN.",
+     "paths": [
+-      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift",
+-      "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift",
++      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentLinkOccurrencesView.swift",
++      "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentLinkOccurrencesTests.swift",
+       "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+     ],
+     "perChildTimeoutSeconds": 30
+@@ -518,18 +519,25 @@
+   "incrementalDiskBytes": 536870912,
+   "jobs": 1,
+   "lifecycleInverse": {
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/native-template-r1/controller-inverse.json",
++    "replacements": 15,
+     "changedFunctions": {},
+     "exactFunctions": 23,
+     "functionDefinitions": 23,
+-    "inheritedDiagnostic": "interrupt_owned retains the exact predecessor ExcerptFind diagnostic label; it conveys no source qualification.",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/controller-inverse.json",
+-    "replacements": 5,
++    "wholeDirectPredecessorInverseExact": true,
+     "wholeActualCa7bInverseExact": true,
++    "composedWholeActualCa7bInverseIndependentlyExact": true,
+     "directPredecessor": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r1/run-heading-destination10-mac1.template.py",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/run-heading-destination10-mac1-r2.template.py",
+       "bytes": 102577,
+-      "sha256": "c7113ccc801a111d3e93dd8aa3109e19ac0a0cf35b4dd882ceddf808bccad0ec",
+-      "gitBlob": "5e98ae379eeeca3546cb3d676716c71b3936049b"
++      "sha256": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146",
++      "gitBlob": "054e87caa06f9ff026069cfa02a3b4c9bc644c93"
++    },
++    "precedingHeadingPathCorrectionInverse": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/controller-inverse.json",
++      "bytes": 2819,
++      "sha256": "f5db381173aa7deb7544d98fabc56003c590ced0c93c39baeda18fe5cceaa5f8",
++      "gitBlob": "43c74411670c958e73c19f7a838e95637b68ec67"
+     },
+     "precedingWholeActualCa7bInverse": {
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r1/controller-inverse.json",
+@@ -537,18 +545,16 @@
+       "sha256": "13ab2f04c7bfcfea5a32e1451d0613cde29fbd8b8b76313d34ebfd560df0eff4",
+       "gitBlob": "32fd058dfc8b32059c60b0d8ca34af9229bfce03"
+     },
+-    "wholeDirectPredecessorInverseExact": true,
+-    "composedWholeActualCa7bInverseIndependentlyExact": true
++    "inheritedDiagnostic": "interrupt_owned retains the exact actual ExcerptFind diagnostic label; no current source qualification is inferred from that text."
+   },
+   "nativeAttemptNumber": 1,
+   "nativeMemoryBytes": 1610612736,
+   "newControllerChanges": [
+-    "Exact five-path80dcc product, whole301 original package/App inputs and thirteen original route contracts; physical source phase/hash/counts remain explicitly UNBOUND until actual accepted source freeze.",
+-    "Add actual Excerpt307/e51/6ff777/a9f/891f/Rootd164/317d complete custody and newest live38 gate. Study/Heading/Topic binaries are sealed historical witnesses and all original compile/refusal/sealer/Comparison evidence remains.",
+-    "Retain the original twelve prior pointers and add four accepted Excerpt pointers, all with true lstat absence or regular non-symlink exact bytes; thirteen current contracts retain fresh pre/post content/mode/Git checks.",
+-    "Select the original ten HeadingDestination Core methods with unchanged whole PinkhaKit/417fc4 route. Exactly three original App files receive syntax parse only; six original-type App fixtures are not executed by this route.",
+-    "Own new paths, exact current source-review proofs and conservative peers. All23 function bodies remain byte-exact to actual ca7b, including the inherited interruption diagnostic string; every resource/lifecycle/test/deadline bound remains unchanged.",
+-    "Correct original App fixture target path with exact same bytes and301 membership; current product source and three pending source-stage paths now bind corrected successor. Historical sourceReviews and13 original contract refs remain byte-exact."
++    "Current corrected product052ef with all303 original package/App inputs and nine exact original UI/model/context/target-discovery contracts. Physical source receipt/freeze/closure and future Root remain UNBOUND.",
++    "Current original ten-method DocumentLinkOccurrences class and exact Core/fixture hashes. Exactly three original App files receive syntax parse only; original-type App6 runtime remains NOT_RUN.",
++    "Preserve actual accepted Excerpt307/live38/417fc4 and complete d164/317d/891f/6ff777 history. All earlier Study/Heading/Topic/Comparison/raw failures,16 exact lstat pointer guards and original ownership/accounting remain unchanged.",
++    "Own new namespace and current source review/authority/qualification metadata. All23 source function definitions and all resource/lifecycle/deadline/native method-count limits are byte-exact to actual ca7b.",
++    "Current supplemental contract paths explicitly match the proposed source R2 original-contracts-r2 directory and native-source-freeze-r2 custody manifest; no inherited descriptive R1 path is treated as current."
+   ],
+   "olderAcceptedHeadingAndComparisonGuards": "All original historical packet/hash/closure guards retained in the mechanically inverted controller; this new phase does not replay them.",
+   "originalLifecycleController": {
+@@ -558,103 +564,82 @@
+   },
+   "originalSupplementalContracts": {
+     "bindings": {
+-      "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift": {
+-        "bytes": 47094,
+-        "gitBlob": "12e488700fdeafb8d6ab85199300496af2adb36f",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
++      "AnyTypeTests/Pinkha/PinkhaNativeLinkedDocumentTests.swift": {
++        "bytes": 8903,
++        "gitBlob": "4bcd5b8bf6710d05f69388aabea345f6fc8f98b8",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "f9c676cac569bbe71efdc4dcc82c8a286de6d74806ece73576adcfc7040363f5"
+-      },
+-      "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift": {
+-        "bytes": 28567,
+-        "gitBlob": "63fd82938016d2389d2ee2036903133b9df49d72",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift",
++        "sha256": "3c6ae9dd93b3a9a26ea53df91f7f96124b25ddb52bebb121fb6bdc1384dae353",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/AnyTypeTests/Pinkha/PinkhaNativeLinkedDocumentTests.swift"
++      },
++      "AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift": {
++        "bytes": 8980,
++        "gitBlob": "c32d6f3f20ac252608f4e4fd10f1d41b4ed9a4a2",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "38effcc6897fb1511b90aeb3da4de267fc5edbe29e48bf45db3de262f52bf6b3"
++        "sha256": "07228160ac5db0f9a9e05f175ce8747a866ffae0200fd21c14cde4ec939ca4c8",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/AnyTypeTests/Pinkha/PinkhaNativeSidebarItemsTests.swift"
++      },
++      "Anytype.xcodeproj/project.pbxproj": {
++        "bytes": 166737,
++        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
++        "ref": "052ef250ced0678e2471903731e633b8d7f1f557",
++        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype.xcodeproj/project.pbxproj"
+       },
+       "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+-        "bytes": 93992,
+-        "gitBlob": "eda35f198ce063b2c836a12cca06ed61e1c70441",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+-        "ref": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+-        "sha256": "2c1ab2e5c8a39d664a5f0ae575f3e9f3849a609910156085cf98966be58ff162"
++        "bytes": 106967,
++        "gitBlob": "c2d0288d16433c063f9132e04125d12cc0362050",
++        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
++        "sha256": "a44e4ec1fa4d2c498e03d85b9c161a1fb8ae16293ffd22e23ec4932d09d753c4",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+       },
+       "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift": {
+         "bytes": 19111,
+         "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9"
++        "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift"
+       },
+       "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift": {
+         "bytes": 3447,
+         "gitBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc"
+-      },
+-      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift": {
+-        "bytes": 11042,
+-        "gitBlob": "e926a3dbe4000b05c7f32c62db12c1890b212247",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift",
++        "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift"
++      },
++      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift": {
++        "bytes": 5907,
++        "gitBlob": "5422cea90d366c8ddfd26e1d9f4a17570b222182",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "344d4f6c4c8b7b646c9c969c57053c66464eb5513fbf6c71234f5b3f29ec1d85"
+-      },
+-      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift": {
+-        "bytes": 9582,
+-        "gitBlob": "c90c9e7934a239026bb581c95b0bdbd6052ba184",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingMove.swift",
++        "sha256": "db4a0ed646cb57d4d6d56d210306500a63a81cc013243089e4162d274b107436",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift"
++      },
++      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift": {
++        "bytes": 4072,
++        "gitBlob": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "e81466ee4f414e7b873e109f88a91194e196c060d6964adccb38810cdd0b2885"
+-      },
+-      "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingStyle.swift": {
+-        "bytes": 6276,
+-        "gitBlob": "d2aee0ab9319c17364603d0645dba5474ddfebe3",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingStyle.swift",
++        "sha256": "13b895c20597759363717df78bea7e3bad44646388086907ba41cc1e00516bdd",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift"
++      },
++      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift": {
++        "bytes": 3176,
++        "gitBlob": "03de388f81a0e083186340832b6ad68bc62920e0",
+         "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "d55087570815c0b81fc512298fc05a4d51080073e8ee5e573e64022fb89c246c"
+-      },
+-      "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorCapturedTextInput.swift": {
+-        "bytes": 5650,
+-        "gitBlob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorCapturedTextInput.swift",
+-        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "af623dc850e7741c65678ac0e3ce13c4c46870d34fc5401be87e797c9b52fc8f"
+-      },
+-      "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift": {
+-        "bytes": 50759,
+-        "gitBlob": "719b02f1ce8e24d672ab448a592286f97ce78559",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+-        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "bf619f8e022c99d6f7f5f8e374b7213989639502801d36b754dcd95aedae9873"
+-      },
+-      "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift": {
+-        "bytes": 9167,
+-        "gitBlob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift",
+-        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "ea8e963045f0bfa03f3ae730bbb5eae224e1812bdebba990f8ca3409bdf190ea"
+-      },
+-      "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift": {
+-        "bytes": 23918,
+-        "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+-        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "0f714607d058542037eaf8896102d4ab9e9333030ac0e3b085b68d0658a34041"
+-      },
+-      "Modules/Services/Sources/Models/Block/Common/BlockPosition.swift": {
+-        "bytes": 881,
+-        "gitBlob": "50f050ddd3ec66d0f839f77e68851e5486e2b8ab",
+-        "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/original-contracts-r1/Modules/Services/Sources/Models/Block/Common/BlockPosition.swift",
+-        "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-        "sha256": "1166d84991ba31fdc3078b85d4133c2085c86161b7fbea20e39a387e871938c7"
++        "sha256": "79b24cd9b9da733663d127b150e8fc118aeff680ceef0ee90c70b51e16f81bb0",
++        "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/original-contracts-r2/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift"
+       }
+     },
+-    "count": 13,
+-    "custodyManifest": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r1.json",
++    "count": 9,
++    "custodyManifest": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/native-source-freeze-r2.json",
+     "freshPreAndPostRegularBytesAndModesRequired": true,
+-    "originalSidebarPreimageRef": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+-    "ref": "80dcc7332da3e0a46621df15c7461364b70e50e2"
++    "originalSidebarPreimageRef": "80dcc7332da3e0a46621df15c7461364b70e50e2",
++    "refs": "Eight unchanged original contracts at80dcc; unchanged original PBX at052ef. Every exact ref is recorded per binding.",
++    "boundary": "Six unchanged original source/fixture contracts at80dcc; original Sidebar106967 Context/handoff at80dcc, original BlockTraversal and unchanged original PBX target discovery are explicit additional inputs. Historical original AnyTypeTests fixtures are retained as source witnesses, not execution or target-registration proof.",
++    "sourceOnlyMappingPeer": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-link-original-contract-input-review-r1.json",
++      "bytes": 8359,
++      "sha256": "06c61265228e2a32e6f330680ecc1ab907ce22fee9bfed26966ca6765c0db377",
++      "gitBlob": "77e83da34d94b6e9dcc30b9ebf754f1047397b70"
++    }
+   },
+   "peerForecasts": [
+     {
+@@ -680,12 +665,12 @@
+     }
+   ],
+   "pendingConditions": [
+-    "Actual qualified Excerpt normal intake after PDF custody must close before Root-at-execution bindings and a separate Research Mac window.",
+-    "ONE separately allocated full-package source301/13/four-pointer freeze and its actual independent closure; all physical source binding placeholders remain UNBOUND before that.",
+-    "Bind the exact actual source receipt/hash/child observations and future Root witness in a distinct immutable successor; complete independent source review/public readback then a separate native allocation.",
+-    "Create-only exact controls with actual source admission and closure; no compiler/cache during staging. Fresh canonical foreign owners, exact Xcode/header, native disk/RAM/locks, actual current Excerpt38 and417 dependency gates remain required at native dispatch."
++    "Root-at-execution must be bound to the actual qualified Root intake and closed PDF window before any separately allocated Research Mac stage; historical proofs retain their original Root snapshots.",
++    "ONE separately allocated full original-package source303/nine-contract/four-pointer freeze and actual independent closure. All physical source binding placeholders remain UNBOUND beforehand.",
++    "Bind actual receipt/freeze/closure hashes, actual owned child identities/counts and qualified Root in a distinct immutable successor; complete exact source review/public readback and separate native allocation.",
++    "Create-only exact native controls with actual source admission/closure. Fresh canonical foreign owners, Xcode/header, disk/RAM/locks, actual current Excerpt38 and417 fc4 dependency guards remain mandatory at native dispatch."
+   ],
+-  "phase": "mac1-heading-destination-r1-warm",
++  "phase": "mac1-document-link-occurrences-r1-warm",
+   "previousExecutedControl": {
+     "outcome": "Actual Excerpt Core10 PASS/App2 grammar only, all raw phase/custody and Rootd164/317d accepted. Exact newest Excerpt sealed38 plus live38 alone form the prior-current-cache gate; all older packets and sealed binaries remain immutable.",
+     "runner": {
+@@ -895,7 +880,7 @@
+     }
+   ],
+   "processCountsAreDiagnosticOnly": true,
+-  "qualificationBoundary": "Exactly ten original whole-package Core methods if actually executed: chosen native heading before/after/lastChild, complete subtree and two root paths, byte-exact UTF8/native/config/children, parent/cycle/alias/no-op refusal, one-use retirement and iterative4096+4096 depth. Original Node reused; opaque Core native data are witnesses only. App3 grammar only; App6 original-model/converter/command-value execution, full App typecheck, mounted Context/permission/capture/save/ACK/Undo and device remain NOT_RUN.",
++  "qualificationBoundary": "Exactly ten actual original-package Core methods qualify complete loaded document-link occurrences: opaque byte-exact target grouping with first-destination and original occurrence order, separate empty/unavailable/deleted/archive/untitled states, nonwrapping navigation, complete snapshot/context identity, consume-before-synchronous-read, stale callback rejection and once-only retained Review action, and all8192 original-shaped rows without truncation. The Core values are source witnesses only. App3 grammar includes the original-model/converter/Selection-value App6 source without executing it. App6 runtime, full App typecheck, mounted Context navigation/linked reader/permission, VoiceOver/RTL and device remain NOT_RUN.",
+   "qualifiedRoot": "UNBOUND_AFTER_PDF_CUSTODY_AND_QUALIFIED_EXCERPT_INTAKE",
+   "qualifiedRootIntakeClosure": {
+     "bytes": "UNBOUND_ACTUAL_QUALIFIED_EXCERPT_INTAKE_CLOSURE_BYTES",
+@@ -906,48 +891,82 @@
+     "allOwnedChildrenClosed": "UNBOUND_ACTUAL_SOURCE_CLOSURE",
+     "children": "UNBOUND_ACTUAL_SOURCE_CHILD_COUNT",
+     "closureChildrenField": "UNBOUND_ACTUAL_SOURCE_CLOSURE_CHILDREN_FIELD",
+-    "contracts": 13,
++    "contracts": 9,
+     "currentObservations": "UNBOUND_ACTUAL_SOURCE_CURRENT_OBSERVATION_COUNT",
+     "independentClosure": {
+       "bytes": "UNBOUND_ACTUAL_SOURCE_CLOSURE_BYTES",
+-      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json",
++      "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-independent-closure.json",
+       "sha256": "UNBOUND_ACTUAL_SOURCE_CLOSURE_SHA256"
+     },
+     "native": false,
+     "parentPointers": 4,
+     "physicalSourceFreeze": {
+       "bytes": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_BYTES",
+-      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json",
++      "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/native-source-freeze-r2.json",
+       "sha256": "UNBOUND_ACTUAL_FULL_SOURCE_FREEZE_SHA256"
+     },
+     "receipt": {
+       "bytes": "UNBOUND_ACTUAL_SOURCE_RECEIPT_BYTES",
+-      "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json",
++      "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2.json",
+       "sha256": "UNBOUND_ACTUAL_SOURCE_RECEIPT_SHA256"
+     },
+-    "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+-    "sourceBytes": 3628921,
+-    "sourceCount": 301,
++    "source": "052ef250ced0678e2471903731e633b8d7f1f557",
++    "sourceBytes": 3662893,
++    "sourceCount": 303,
+     "sourcePrepared": "UNBOUND_ACTUAL_SOURCE_PREPARED_OUTCOME",
+     "sourceProposal": {
+-      "commit": "d0344443cf110f86031f72d2a792978fc300f5b4",
++      "commit": "279d5711379d2eed65f8e51dc5e61661cec0c39d",
+       "controller": {
+-        "bytes": 77705,
+-        "sha256": "47b41f545e5a21d06ea401d56c765732f9849dad053ee0130a6f4ff1220c2f80"
++        "bytes": 79538,
++        "gitBlob": "7d5c96064b3d0b28ae84b7b491b09b844225d639",
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/source-full-package-freeze-r2.py",
++        "sha256": "90b3da564f30ae753ba0da1445ba21b6a58e174d91d7ad9670bc0a38e8a60728"
+       },
+       "launcher": {
+-        "bytes": 5749,
+-        "sha256": "f847f1c1973c7a660b4cc1112d68233a376f6e0bb531e6844b99f77391955882"
++        "bytes": 5769,
++        "gitBlob": "a9d4e492f7a7fd9ee894f6037036d2f77919a798",
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/launch-source-full-package-freeze-r2.py",
++        "sha256": "154ffbdb63870dacbae0730878a917583d16d39dec60bc21815a30f73d621147"
+       },
+       "map": {
+-        "bytes": 65961,
+-        "sha256": "d5b75a5077e81193f4d09636ec6dda7c416a8254c1a3834e0e4756e7889f58b3"
++        "bytes": 79757,
++        "gitBlob": "30a4bf6d43b7d6cd71738f59009754a31f00172f",
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/public-full-package-input-map-r2.json",
++        "sha256": "48d2316893167c9be2dd1254f658fb77ea3542a30b83b47d69e67fa1ec732ad5"
++      },
++      "originalContractMap": {
++        "bytes": 2661,
++        "gitBlob": "442819a11eb1540a4000ff0ab8ad679a2088897e",
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/original-contract-map-r1.json",
++        "sha256": "5dda2c911014616cc6bd4f758c72ade9e679c535272f3d1ac1b34cb2b2cc7fed"
+       },
+       "fullPublicReadback": {
+-        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-target-path/public-full-readback-r2.json",
+-        "bytes": 6508,
+-        "sha256": "e82da18514a6974845cda0239df00895b95c19d920162452e7be2a2939a2a14f",
+-        "gitBlob": "7f7cc2824a670613b3497703dce3b3d448852125"
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r2-original-membership/public-full-readback-r1.json",
++        "bytes": 15068,
++        "sha256": "1b7bc8213b0b2e59e8994ebb0c5eed7978c14d3317dfb3f48ab73f69fea8234c",
++        "gitBlob": "7e5b27751ab2b9ff831a8a2f301dd0e37662d519"
++      },
++      "retainedUnexecutedR1Finding": {
++        "actualSourceOrNativeAttempts": 0,
++        "controller": {
++          "bytes": 79548,
++          "gitBlob": "3c894bcdb86741487cb509ac86fc328ce00b0d80",
++          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r1/source-full-package-freeze-r1.py",
++          "sha256": "f4c9037123bcf54254b79a85f2b6e919c20a4640dcef2846112fd91f0930acde"
++        },
++        "correction": "Restore exactly two inherited original HeadingDestination map paths; no original file or map changes. Distinct control/output namespace.",
++        "finding": {
++          "bytes": 1816,
++          "gitBlob": "3558605c563d22b0b53581ef29d739e411cc73c3",
++          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r1-preparation/retained-current-cfg-membership-finding-r1.json",
++          "sha256": "de8442bb4e4f95c67dc9283ccb5bbae4d224a0d71db9bb309eaf0fe92d1064d7"
++        },
++        "launcher": {
++          "bytes": 5749,
++          "gitBlob": "8eb3443e2ae006705d8ac755eabc5cef110cfd44",
++          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r1/launch-source-full-package-freeze-r1.py",
++          "sha256": "168fe2c87e11502fd0994f8570fbb4576286e0ede2d7fd0e7030f40628e88e25"
++        }
+       }
+     },
+     "status": "NOT_RUN_SOURCE_ONLY_PROPOSAL"
+@@ -963,36 +982,36 @@
+   "reviewStateAtFreeze": "UNBOUND_SOURCE_ONLY_TEMPLATE_NOT_ALLOCATED_NOT_RUN",
+   "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+   "runner": {
+-    "bytes": 102577,
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-r1.py",
+-    "sha256": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146"
+-  },
+-  "schema": "pinkha-heading-destination-native-spec/1",
++    "path": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences-native/run-document-link-occurrences10-mac1-r1.py",
++    "bytes": 103281,
++    "sha256": "b17fbfc07faba02ae577d5448ab759a574a6e6fc256e3eabfb96269c4a83be3f"
++  },
++  "schema": "pinkha-document-link-occurrences-native-spec/1",
+   "scopedSource": {
+-    "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift": {
+-      "gitBlob": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f",
+-      "sha256": "86050591f68e65eb232e58f35a69b98850c387ab407e3fbabbec71037bd4769c",
+-      "size": 16168
+-    },
+     "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+-      "gitBlob": "c2d0288d16433c063f9132e04125d12cc0362050",
+-      "sha256": "a44e4ec1fa4d2c498e03d85b9c161a1fb8ae16293ffd22e23ec4932d09d753c4",
+-      "size": 106967
+-    },
+-    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift": {
+-      "gitBlob": "9c986436cba7ea6b7e2e1fc554b27293d90d17fa",
+-      "sha256": "055e6fc60c14fc0d8a26d79fb1002f9d1a2bb3f7df2eadcb1835aa0a325eb0a5",
+-      "size": 12590
+-    },
+-    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift": {
+-      "gitBlob": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+-      "sha256": "33fad4f833395fdc18dbbb03b861be59b20a600eb1f73b75bd9cc3c9baa0d2af",
+-      "size": 9532
+-    },
+-    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift": {
+-      "gitBlob": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+-      "sha256": "ec4ef875f0b330d99551cea59ea9f27a53b7f3cb7bccc02ea5f09a92dc1ab8ec",
+-      "size": 15890
++      "gitBlob": "d2de1035d08f88241e881ce50b8344e8fe65bf59",
++      "sha256": "7f24bee8db2c2108e9fdae39b386a482173b198a6cbf835f5e62b51ef041da74",
++      "size": 115962
++    },
++    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentLinkOccurrencesView.swift": {
++      "gitBlob": "ba49a83e2c00cc006dd185742561d625d18a34c3",
++      "sha256": "9784b727f0735a54685d975dbbc73ec66fbc2184884a4eddb940734d06764dc5",
++      "size": 14316
++    },
++    "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentLinkOccurrencesTests.swift": {
++      "gitBlob": "10f1136bedd1a9771301a3e6602b929f7c667870",
++      "sha256": "88bbdd20c4051018c251d65eb24abb63684a7b4676eee5a2eb7e697f7e5359a1",
++      "size": 12840
++    },
++    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrences.swift": {
++      "gitBlob": "3c3aaa66177874bf7c36fa573d0f47f9d11795cc",
++      "sha256": "4a465cb5dfeeaf2518b4d4c0bfc4885489f187cfae8597c692a861ab23891253",
++      "size": 10219
++    },
++    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift": {
++      "gitBlob": "0a623065e1c2145f7c75a67b67d85a5fccf6f6f4",
++      "sha256": "8a720b7ad5ae81ff9c5e79e05c05cfb6851025479ecf1ba0429a786ed1a9d9de",
++      "size": 16360
+     }
+   },
+   "sharedAccountingHelper": {
+@@ -1000,37 +1019,51 @@
+     "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+   },
+   "simulator": false,
+-  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
++  "source": "052ef250ced0678e2471903731e633b8d7f1f557",
+   "sourceAllocation": {
+-    "bytes": 4035,
+-    "nativeGrant": false,
++    "bytes": 3583,
++    "gitBlob": "ebf7f956f66569d6ad9cd8aa649c935ab88e6467",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/root-source-allocation-r1.json",
++    "sha256": "883915e0f091554416c917f97317f3327330cfa6f35ccb2cf3bef32e7330418a",
++    "task": "1221232605742711",
+     "parent": "1220172423938123",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/root-source-allocation-r1.json",
+-    "sha256": "369d2a04b6b0cce82a6f9ae04c1b91d15cbde0ed8a391a6c29c4c763de19f1a9",
+-    "task": "1221229866970859"
+-  },
+-  "sourceClass": "PinkhaHeadingDestinationIntentTests",
+-  "sourceCount": 301,
++    "nativeGrant": false
++  },
++  "sourceClass": "PinkhaDocumentLinkOccurrencesTests",
++  "sourceCount": 303,
+   "sourceReviews": [
+     {
++      "reviewer": "/root/engine_editor",
++      "source": "3211b52ebb44f7aaca0456f7c42b94d0c0d6b727",
++      "result": "CORE10_SOURCE_CLEAR_UNCHANGED_AT_CORRECTED_052ef_NO_NATIVE_OR_APP_RUNTIME",
+       "proof": {
+-        "bytes": 7779,
+-        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-destination-core-review-r1/core-ten-fixture-source-review-r1.json",
+-        "sha256": "fbd8698899b4830a67ad126f87346cdbbf870523f360fa99c1e49bee92a95e96"
+-      },
+-      "result": "CORE10_SOURCE_CLEAR_NO_NATIVE_OR_APP_RUNTIME",
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-link-occurrences-core10-source-review-r1.json",
++        "bytes": 7898,
++        "sha256": "fed24f3815324af9af2dcb04617106d07fcb337d7667695f07a55933b96f25dc",
++        "gitBlob": "6181aa3c038b3611adc28d9286602ff1f35c9439"
++      }
++    },
++    {
++      "reviewer": "/root",
++      "source": "052ef250ced0678e2471903731e633b8d7f1f557",
++      "result": "FIVE_PATH_SOURCE_CLEAR_WITH_ORIGINAL_APP_TARGET_PATH_CORRECTED_NO_RUNTIME",
++      "proof": {
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r2-target-path/root-five-path-source-review-r1.json",
++        "bytes": 7621,
++        "sha256": "11ce44fc8e830327c1f70431256954ec7f0cad81807b2ddf4c844b79d05986b5",
++        "gitBlob": "6d6d9b24fbf5de2cf9f0555e3859da51d9990a7c"
++      }
++    },
++    {
+       "reviewer": "/root/engine_editor",
+-      "source": "80dcc7332da3e0a46621df15c7461364b70e50e2"
+-    },
+-    {
++      "source": "052ef250ced0678e2471903731e633b8d7f1f557",
++      "result": "BOUNDED_NINE_ORIGINAL_INPUT_CONTRACT_MAPPING_SOURCE_CLEAR_NO_TRANSITIVE_APP_CLAIM",
+       "proof": {
+-        "bytes": 4384,
+-        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/root-five-path-source-review-r1.json",
+-        "sha256": "c40a789140bfb89dc77ace02fb193db18cb65f037bdaea6767ded31247646426"
+-      },
+-      "result": "FIVE_PATH_SOURCE_CLEAR_CORE_APP_ADAPTER_APP6_SIDEBAR_NO_RUNTIME",
+-      "reviewer": "/root",
+-      "source": "80dcc7332da3e0a46621df15c7461364b70e50e2"
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-link-original-contract-input-review-r1.json",
++        "bytes": 8359,
++        "sha256": "06c61265228e2a32e6f330680ecc1ab907ce22fee9bfed26966ca6765c0db377",
++        "gitBlob": "77e83da34d94b6e9dcc30b9ebf754f1047397b70"
++      }
+     }
+   ],
+   "specSerializationHistory": {
+@@ -1042,7 +1075,7 @@
+       "sha256": "b6d6b14a20dcc412bee64066290108747b2d9ab35c5d6b3ecaf72cbaad70d265"
+     }
+   },
+-  "workspace": "/Users/m1/builds/pinkha-next-255b921a/heading-destination",
++  "workspace": "/Users/m1/builds/pinkha-next-255b921a/document-link-occurrences",
+   "acceptedExcerptFourPointerPaths": [
+     "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/Modules/PinkhaKit/Package.swift",
+     "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/Modules/PinkhaKit/Package.resolved",
+@@ -1223,30 +1256,30 @@
+   "sourcePathCorrection": {
+     "PBXChanges": 0,
+     "actualAppTests": false,
++    "contentChanges": 0,
++    "correctedSource": "052ef250ced0678e2471903731e633b8d7f1f557",
++    "fixtureBytes": 12840,
++    "gitBlob": "10f1136bedd1a9771301a3e6602b929f7c667870",
++    "grant": {
++      "bytes": 2649,
++      "gitBlob": "d2b9d28cce2116b1b1184f52cbf2e1cd8385ea9c",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/test-target-path-correction-preclaim-r1/root-exact-path-correction-grant-r1.json",
++      "sha256": "2330e512dda6ecff7b04a2adeb32c626edda0ca40243a6ffb7754281cab06027"
++    },
++    "originalSource": "219749ce038730cc441c9c59539424e77a69c071",
++    "originalTargetDiscovery": {
++      "bytes": 2035,
++      "gitBlob": "9312eea0a6aa0e593611f59dc17772d2f1093598",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r2-target-path/docs/corrected-original-app-test-target-discovery-r1.json",
++      "sha256": "6a363316c064b75b7f27eb1d745d72fecfc9012f3b789a4894bdd5dd7ab39192"
++    },
++    "publicEvidence": "8adc78cc1e7821ead1e0847ae1f5ea8eee2f19fe",
+     "actualReadback": {
+-      "bytes": 31518,
+-      "gitBlob": "f81ba87a86e42c109bd623811b9ddd2fc95e8c56",
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-r2-target-path/docs/actual-normal-rename-public-readback-r1.json",
+-      "sha256": "f332d04af4d86e3450040a3173a71c34a8e490951f1b1f280706b096e43ad8e9"
+-    },
+-    "contentChanges": 0,
+-    "correctedSource": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+-    "fixtureBytes": 16168,
+-    "gitBlob": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f",
+-    "grant": {
+-      "bytes": 3151,
+-      "gitBlob": "a1741c9bf3cc80409dd7b234f9337299b75a6a4c",
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/test-target-path-correction-preclaim-r1/root-exact-path-correction-grant-r1.json",
+-      "sha256": "d2ce9a882eba22215d7670c497a81417fbdd839d0bffabb0d0408b00f0030c42"
+-    },
+-    "originalSource": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+-    "originalTargetDiscovery": {
+-      "bytes": 2330,
+-      "gitBlob": "7e579088b8e22536a0442961905c055785ce4941",
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/source-r2-target-path/docs/corrected-original-app-test-target-discovery-r1.json",
+-      "sha256": "e065f8199f99784502f94bff0011099b97f776ec0b02f51ecc817c4bff64ee26"
+-    },
+-    "publicEvidence": "f05561ac7c6eff426bcdc85b5a1f2b33fcdc5165"
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r2-target-path/docs/actual-normal-rename-public-readback-r1.json",
++      "bytes": 21466,
++      "sha256": "21465be102f0bfde97b24ea3b1f2c1d0a0d983e737aab60263e7e6339ca6ad9d",
++      "gitBlob": "6ad8effd41923772bc821993346aea09243c1418"
++    }
+   },
+   "historicalNativeTemplate": {
+     "runner": {
+@@ -1269,5 +1302,53 @@
+     },
+     "publicLeaf": "097b96308430dd07f2780c45fb2e9364135d6d7c",
+     "execution": "NOT_RUN"
++  },
++  "App6": {
++    "methods": 6,
++    "expectedMethods": [
++      "testOriginalLinkProjectionPreservesEveryOccurrenceAndDestinationOrder",
++      "testOriginalEmptyUnavailableArchivedAndDeletedStatesStayNavigableOccurrences",
++      "testSelectedRepeatedOccurrenceKeepsTheOriginalNativeLayoutAndBlockIdentity",
++      "testNativeRetargetRemovalAndOtherRowUpdatesRetireTheCompleteReview",
++      "testOriginalUTF8TargetsAndLabelsRemainExactInTheConsumerWitness",
++      "testOriginalKeyboardOrderUsesEveryRetainedOccurrenceWithoutWrapping"
++    ],
++    "executed": false,
++    "boundary": "Original model/converter/Selection values only. Mounted Context navigation, linked reader, permission, VoiceOver/RTL and device remain NOT_RUN.",
++    "originalTargetDiscovery": {
++      "bytes": 2035,
++      "gitBlob": "9312eea0a6aa0e593611f59dc17772d2f1093598",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r2-target-path/docs/corrected-original-app-test-target-discovery-r1.json",
++      "sha256": "6a363316c064b75b7f27eb1d745d72fecfc9012f3b789a4894bdd5dd7ab39192"
++    }
++  },
++  "sourceOnlyTemplatePredecessor": {
++    "runner": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/run-heading-destination10-mac1-r2.template.py",
++      "bytes": 102577,
++      "sha256": "2b4375f8f751cd5e860285581a0e3622d7b549c9153999488b9b2467f9771146",
++      "gitBlob": "054e87caa06f9ff026069cfa02a3b4c9bc644c93"
++    },
++    "spec": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/native-spec-r2.template.json",
++      "bytes": 67810,
++      "sha256": "512f65b0be497b2a1c4ae3272db4b39c94f7b3d33c53ff80fa34bc6c07b8d1ae",
++      "gitBlob": "23fcf08a701a9e47e8bfbd9e87fc405571988ed6"
++    },
++    "sourceReview": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r2-target-path/root-target-corrected-control-source-review-r1.json",
++      "bytes": 4585,
++      "sha256": "16bf03c848f467d870a611e334ca6baf52ada02bfc68a73fb37ebcc582df0914",
++      "gitBlob": "02bef275afa4e19c45482f9a3e73a2763c8e5e38"
++    },
++    "publicCommit": "61536e2afa40d66446de59baf64ad6d4aff0ee69",
++    "reviewsPublication": "16929b0ef7f720b6c2f611ca13ced5ef87fbffac",
++    "status": "SOURCE_CLEAR_UNBOUND_NOT_EXECUTED"
++  },
++  "sourcePreparationProvenance": {
++    "bytes": 3918,
++    "gitBlob": "16b100817a720a5d5d4cec89564b95fea9e948ba",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r1-preparation/existing-scope-current-preparation-provenance-r1.json",
++    "sha256": "7c0b485d831777154889580c1678e11ad82be60ddafbaf4931e16b6e6ecf5b7c"
+   }
+ }
