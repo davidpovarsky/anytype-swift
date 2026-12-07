@@ -1,0 +1,260 @@
+{
+  "GitMutation": false,
+  "baselineRed38": "MANIFEST_ONLY_PRESERVED",
+  "beforeAfter": "Root19/refs/pins, full294 input hashes/GitIDs,71 original refs fullbytes/hash/GitIDs/mode, actual freezeee78 and distinct two38 manifests",
+  "bounds": {
+    "sourceSeconds": 300,
+    "transportSeconds": 340
+  },
+  "cacheAccess": false,
+  "copies": {
+    "candidate-numbered-root-r1-remote.py": [
+      "2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf",
+      12491
+    ],
+    "candidate-numbered-root-r1-spec.json": [
+      "68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282",
+      52135
+    ],
+    "numbered-root-candidate-controller-r1.py": [
+      "ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4",
+      41406
+    ],
+    "run-candidate-numbered-root-r1.py": [
+      "fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83",
+      8217
+    ]
+  },
+  "currentReference38": "MANIFEST_ONLY_PRESERVED; ACTUAL_LIVE_AND_SEALED_MEMBERS_REQUIRED_BY_NATIVE_PREFLIGHT",
+  "files": {
+    "candidate-launch-copy-r2-payload.json": {
+      "bytes": 119592,
+      "sha256": "78e1887ddead2e8b5c5fdae00e726725919a5b2e9d4fa231f2ae188fd63d27d2"
+    },
+    "candidate-launch-copy-r2-ssh.py": {
+      "bytes": 8699,
+      "sha256": "cb5bd189404589997749e4850b8b914da86d5aed01d5073d6ce3e79d32fda76f"
+    },
+    "candidate-launch-copy-r2.py": {
+      "bytes": 26443,
+      "sha256": "fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc"
+    }
+  },
+  "functions": {
+    "onlyChangedSource": [
+      "snapshots"
+    ],
+    "totalSource": 18,
+    "unchangedSSH": 9,
+    "unchangedSource": 17
+  },
+  "inverse": {
+    "ssh": {
+      "fullInverseExact": true,
+      "newSHA256": "cb5bd189404589997749e4850b8b914da86d5aed01d5073d6ce3e79d32fda76f",
+      "oldSHA256": "118b4ec3869ec690e4706062f961e232cfd26ba0e82d9a81681bba9b09b39a8f",
+      "replacements": [
+        {
+          "count": 1,
+          "new": "One finite create-only copy of frozen candidate10 launch files; no native, cache or Git mutation.",
+          "old": "One finite create-only copy of frozen original-reference launch files; no native, cache or Git mutation."
+        },
+        {
+          "count": 1,
+          "new": "pdf-numbered-root-candidate-launch-copy-r2",
+          "old": "pdf-numbered-root-reference-launch-copy-r1"
+        },
+        {
+          "count": 2,
+          "new": "candidate-launch-copy-r2.py",
+          "old": "original-reference-launch-copy-r1.py"
+        },
+        {
+          "count": 1,
+          "new": "candidate-launch-copy-r2-payload.json",
+          "old": "original-reference-launch-copy-r1-payload.json"
+        },
+        {
+          "count": 1,
+          "new": "STAGE_SHA='fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc'",
+          "old": "STAGE_SHA='62dd2f6c14f2a3e65d17b71a1216dab0449c8ebb306ac92677dd43d1ce8177ec'"
+        },
+        {
+          "count": 1,
+          "new": "PAYLOAD_SHA='78e1887ddead2e8b5c5fdae00e726725919a5b2e9d4fa231f2ae188fd63d27d2'",
+          "old": "PAYLOAD_SHA='e96d36516a6a214004b60846a6a52b444452f666d24a23a538b7f84aac6587a5'"
+        },
+        {
+          "count": 1,
+          "new": "'referenceSource':'dd3724011258f5a8a748fee179ef511d71ecee02'",
+          "old": "'referenceSource':'0434644ea14d526e5e4583237deaa2022a9332f9'"
+        },
+        {
+          "count": 1,
+          "new": "assert REFERENCE.stat().st_size==26443",
+          "old": "assert REFERENCE.stat().st_size==24778"
+        },
+        {
+          "count": 1,
+          "new": "assert PAYLOAD.stat().st_size==119592",
+          "old": "assert PAYLOAD.stat().st_size==75175"
+        }
+      ]
+    },
+    "stage": {
+      "fullInverseExact": true,
+      "newSHA256": "fc91f14fc8b85a100bbffe3c49cea914d6f309413935c34c95ba91bbf1d586bc",
+      "oldSHA256": "62dd2f6c14f2a3e65d17b71a1216dab0449c8ebb306ac92677dd43d1ce8177ec",
+      "replacements": [
+        {
+          "count": 1,
+          "new": "REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-with-original-references')",
+          "old": "REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference')"
+        },
+        {
+          "count": 1,
+          "new": "BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'",
+          "old": "BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206'"
+        },
+        {
+          "count": 1,
+          "new": "OLD='dd3724011258f5a8a748fee179ef511d71ecee02'",
+          "old": "OLD='0434644ea14d526e5e4583237deaa2022a9332f9'"
+        },
+        {
+          "count": 1,
+          "new": "NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'",
+          "old": "NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'"
+        },
+        {
+          "count": 3,
+          "new": "candidate-launch-copy-r2",
+          "old": "original-reference-launch-copy-r1"
+        },
+        {
+          "count": 1,
+          "new": "'publicLeaf':'d4fbf4ffd24b2cbac09d02f2fb3ff56fa25f0b69'",
+          "old": "'publicLeaf':'fd75a9e5ea7d9c1d8c95ec92ba99cac3790c6d2f'"
+        },
+        {
+          "count": 1,
+          "new": "assert len(source)==294",
+          "old": "assert len(source)==292"
+        },
+        {
+          "count": 1,
+          "new": "'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift':'b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1'",
+          "old": "'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift':'fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79'"
+        },
+        {
+          "count": 1,
+          "new": "'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c'",
+          "old": "'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab'"
+        },
+        {
+          "count": 1,
+          "new": "prior=BASE/'original-context-reference-r1/binary-manifest.json'",
+          "old": "prior=BASE/'baseline-r1/binary-manifest.json'"
+        },
+        {
+          "count": 1,
+          "new": "assert fs(prior)=='af88e32f6729cff004f8e3fc0e892f78d42a9447a1e8fbc2dbde03a179ebabaf'",
+          "old": "assert fs(prior)=='fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160'"
+        },
+        {
+          "count": 1,
+          "new": "payload['files']['candidate-numbered-root-r1-spec.json']",
+          "old": "payload['files']['original-context-reference-r1-spec.json']"
+        },
+        {
+          "count": 1,
+          "new": "EXPECTED['candidate-numbered-root-r1-spec.json']",
+          "old": "EXPECTED['original-context-reference-r1-spec.json']"
+        },
+        {
+          "count": 2,
+          "new": "name=='candidate-numbered-root-r1-spec.json'",
+          "old": "name=='original-context-reference-r1-spec.json'"
+        },
+        {
+          "count": 1,
+          "new": "for n in ['candidate-numbered-root-r1','candidate-numbered-root-r1-admission.json']:",
+          "old": "for n in ['original-context-reference-r1','original-context-reference-r1-admission.json']:"
+        },
+        {
+          "count": 1,
+          "new": "allSource294Unchanged=True",
+          "old": "allSource292Unchanged=True"
+        },
+        {
+          "count": 1,
+          "new": "EXPECTED={'numbered-root-candidate-controller-r1.py': ('ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4', 41406), 'candidate-numbered-root-r1-spec.json': ('68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282', 52135), 'run-candidate-numbered-root-r1.py': ('fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83', 8217), 'candidate-numbered-root-r1-remote.py': ('2b166f096d06738cc8c0bbc358ec41c4dc29ec3e82ca5f680ae8a48690bde9bf', 12491)}",
+          "old": "EXPECTED={'original-numbered-root-reference-controller-r1.py': ('a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc', 37071), 'original-context-reference-r1-spec.json': ('7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844', 14397), 'run-original-context-reference-r1.py': ('b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a', 7615), 'original-context-reference-r1-remote.py': ('87de0a0d1f0d30e2e449194ef07e0d019ef36aad1318d5c4a8771d52edc8af33', 12505)}"
+        },
+        {
+          "count": 1,
+          "new": "    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'Current Root source, read-only proof and normal intake: 256 MiB disk / 256 MiB RAM. No allocated native, archive or restoration phase; all current foreign records remain accounted independently. Historical process field is diagnostic only.'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 2214592512, 'memoryBytes': 1879048192, 'processes': 100, 'reason': 'Conservative announced TaskStream proposal2GiB disk/1.5GiB RAM plus Engine source64MiB/256MiB; not a claim of actual native dispatch. Root sequences its actual baseline before this candidate. Exact canonical live overlap deduction remains unchanged; all foreign owners retained.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 603979776, 'memoryBytes': 1879048192, 'processes': 85, 'reason': 'Conservative retained Study native+source footprint576MiB/1792MiB; actual Study native closed with remaining success custody at preparation. This is a conservative forecast, not a running-phase claim. Exact canonical peer overlap accounting remains unchanged.'}]",
+          "old": "    assert peers==[{'agent_id': 'agent-47d24eb4e77347f6a89ad79ed46edd17', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 268435456, 'memoryBytes': 268435456, 'processes': 12, 'reason': 'Current Root source, read-only proof and normal intake: 256 MiB disk / 256 MiB RAM. No allocated native, archive or restoration phase; all current foreign records remain accounted independently. Historical process field is diagnostic only.'}, {'agent_id': 'agent-3f0aa566e5f5467cb3a39b8f30884658', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 67108864, 'memoryBytes': 268435456, 'processes': 100, 'reason': 'Engine reports source only 64 MiB disk / 256 MiB RAM. Space native and custody are closed; Media source remains separate and no new native allocation was announced. Historical process field is diagnostic only.'}, {'agent_id': 'agent-30674a23edc04dc3b3771c6d255c64dd', 'conversation_id': 'conv-255b921ab603498188a57fe1ea49dfdb', 'diskBytes': 603979776, 'memoryBytes': 1879048192, 'processes': 85, 'reason': 'Conservatively retain the separately allocated Heading native512MiB/1.5GiB plus Research source64MiB/256MiB for this source-copy admission. Exact registered agent+conversation overlap is deducted once. No PDF native allocation is inferred.'}]"
+        },
+        {
+          "count": 1,
+          "new": "    for n,d in expected.items():assert source[n]['sha256']==d\n    # Source-copy checks immutable input bytes only. It never opens native\n    # cache output; actual live+sealed38 members stay mandatory in native preflight.\n    freeze=spec['sourceFreezeFile'];regular_bytes(freeze['path'],freeze['sha256'],freeze['bytes'])\n    assert json.loads(P(freeze['path']).read_text())==spec['sourceFreeze']\n    tree={}\n    for row in git('ls-tree','-rz',OLD,'--',DOCS,'docs/validation/20261206-next-pdf-long-styled-footnote/').split(b'\\0'):\n        if not row:continue\n        meta,name=row.split(b'\\t',1);mode,typ,oid=meta.split()\n        if name.decode() in spec['additionalInputFiles']:tree[name.decode()]=(mode,typ,oid.decode())\n    assert set(tree)==set(spec['additionalInputFiles']) and len(tree)==71\n    refs={}\n    for name,expectedRef in spec['additionalInputFiles'].items():\n        safe_rel(name);p=REPO/name;st=p.lstat()\n        assert stat.S_ISREG(st.st_mode) and not p.is_symlink() and st.st_uid==501 and p.resolve()==p\n        assert st.st_mode & 0o777==0o644\n        assert tree[name]==(b'100644',b'blob',spec['additionalInputGitBlobs'][name])\n        actualRef={'bytes':st.st_size,'sha256':fs(p)};assert actualRef==expectedRef\n        refs[name]={**actualRef,'gitBlob':tree[name][2],'mode':st.st_mode & 0o777}\n    assert sum(v['bytes'] for v in refs.values())==239563156\n    redManifest=BASE/'baseline-r1/binary-manifest.json'\n    assert fs(redManifest)=='fc4a2baee1958c742d31d8272cc0a68bc25c50d4211000c00932edaeed8f0160'\n",
+          "old": "    for n,d in expected.items():assert source[n]['sha256']==d\n"
+        },
+        {
+          "count": 1,
+          "new": "'prior38ManifestSHA256':fs(prior),'retainedRed38ManifestSHA256':fs(redManifest),'originalReferences':refs,'referenceCount':len(refs),'sourceFreezeSHA256':fs(freeze['path'])}",
+          "old": "'prior38ManifestSHA256':fs(prior)}"
+        }
+      ]
+    }
+  },
+  "nativeInvocations": 0,
+  "nativeSource": "dd3724011258f5a8a748fee179ef511d71ecee02",
+  "originalHelper": "VERIFY_EXISTING_ONLY",
+  "packageInputs": 294,
+  "peerForecast": [
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "memoryBytes": 268435456,
+      "processes": 12,
+      "reason": "Current Root source, read-only proof and normal intake: 256 MiB disk / 256 MiB RAM. No allocated native, archive or restoration phase; all current foreign records remain accounted independently. Historical process field is diagnostic only."
+    },
+    {
+      "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 2214592512,
+      "memoryBytes": 1879048192,
+      "processes": 100,
+      "reason": "Conservative announced TaskStream proposal2GiB disk/1.5GiB RAM plus Engine source64MiB/256MiB; not a claim of actual native dispatch. Root sequences its actual baseline before this candidate. Exact canonical live overlap deduction remains unchanged; all foreign owners retained."
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 603979776,
+      "memoryBytes": 1879048192,
+      "processes": 85,
+      "reason": "Conservative retained Study native+source footprint576MiB/1792MiB; actual Study native closed with remaining success custody at preparation. This is a conservative forecast, not a running-phase claim. Exact canonical peer overlap accounting remains unchanged."
+    }
+  ],
+  "priorUnexecutedDraft": {
+    "finding": "One-directory ls-tree omitted the34 styled references and would refuse before mutation. R2 only adds that second exact input directory and distinct phase paths.",
+    "stageSHA256": "79a5ff42d0d6b8d0511cf8276c819b8f5b29b5aee40472de05f057e87ec88b33"
+  },
+  "publicNativeControls": "d4fbf4ffd24b2cbac09d02f2fb3ff56fa25f0b69",
+  "qualifiedRoot": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+  "referenceBytes": 239563156,
+  "referenceCount": 71,
+  "referenceRoots": {
+    "docs/validation/20261206-next-pdf-long-numbered-root-footnote/": 37,
+    "docs/validation/20261206-next-pdf-long-styled-footnote/": 34
+  },
+  "schema": "pinkha-candidate10-launch-copy-source-proposal/1",
+  "sourceAllocation": {
+    "diskBytes": 167772160,
+    "memoryBytes": 268435456
+  },
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}
