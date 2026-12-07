@@ -1,0 +1,13 @@
+{
+  "generator": "prepare-candidate-full-seal-bindings-r1.py",
+  "generatorSHA256": "1a61ac08a63820dc85996faf6d9034d47410c29d6f27932b0cdf32b4a32cbde3",
+  "macInvocations": 0,
+  "nativeInvocations": 0,
+  "rawOutput": "{\"sourceOnly\": true, \"files\": [{\"file\": \"prepare-candidate-full-seal-r1.py\", \"bytes\": 15685, \"sha256\": \"bba040c692407b453ec734840ec284bc7883714ae5817f3162b740fa3c7e4392\"}, {\"file\": \"prepare-candidate-full-seal-bindings-r1.py\", \"bytes\": 17885, \"sha256\": \"1a61ac08a63820dc85996faf6d9034d47410c29d6f27932b0cdf32b4a32cbde3\"}]}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_976db0c562284290a23a89ba23ae8818/script.py\", line 11, in <module>\n    exec(compile(p.read_bytes(),str(p),'exec'),{'__name__':'__main__','__file__':str(p)})\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/prepare-candidate-full-seal-bindings-r1.py\", line 104, in <module>\n    v=json.loads(read(R/name,digest));assert v['state']=='finished' and v['closure_state']=='verified' and not v['closure_pending'] and v['exit']==0\n                                                                                                               ~^^^^^^^^^^^^^^^^^^^\nKeyError: 'closure_pending'",
+  "reason": "The source-only JSON schema preflight incorrectly required an optional closure_pending key. The accepted sealer already uses .get('closure_pending',False).",
+  "returncode": 1,
+  "schema": "pinkha-candidate10-custody-source-preparation-failure/1",
+  "sealerExecuted": false,
+  "sourceChanges": "Generator only; candidate sealer afbc390d unchanged.",
+  "sourceOnly": true
+}
