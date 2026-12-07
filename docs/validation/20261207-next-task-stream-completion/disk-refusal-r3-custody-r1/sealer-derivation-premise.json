@@ -1,0 +1,21 @@
+{
+  "cause": "The composed stream block contains one additional separating newline before the next function.",
+  "oneAddedBlankLine": true,
+  "raw": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4ccc634b21ab44a2b38f256fd5e084e1/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.22,
+    "hub_request_id": "hreq_171c0e5bd6f64b18",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4ccc634b21ab44a2b38f256fd5e084e1/script.py\", line 14, in <module>\n    assert v[\"old\"][v[\"old\"].index(begin):v[\"old\"].index(end)]==actual[actual.index(begin):actual.index(end)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "status": "SOURCE_PROOF_ONLY_FAILED_BEFORE_SEALER_INVOCATION"
+}
