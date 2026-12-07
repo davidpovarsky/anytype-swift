@@ -1,0 +1,11 @@
+--- launch_failure_custody.template.py
++++ launch_failure_custody.py
+@@ -5,7 +5,7 @@
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers")
+ SOURCE=BASE/"seal_original_failure_r2.py"
+ EXPECTED="7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2"
+-ROOT_GRANT_SHA256="UNBOUND_ROOT_FAILURE_CUSTODY_GRANT"
++ROOT_GRANT_SHA256="49e60383fca59c1240529301f64aeca89ce315b9fa93e9b7deb0fb6740b4d8b0"
+ ROOT_GRANT_PATH=BASE/"root-one-failure-custody-grant-r1.json"
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
