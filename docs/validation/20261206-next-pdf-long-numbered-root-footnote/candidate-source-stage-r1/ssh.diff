@@ -1,0 +1,56 @@
+--- accepted-original-reference-source-stage-r3-ssh.py
++++ proposed-numbered-root-candidate-source-stage-r1-ssh.py
+@@ -1,25 +1,25 @@
+ #!/usr/bin/env python3
+-"""One finite isolated original-reference Git source stage; no native or cache mutation."""
++"""One finite isolated candidate Git source stage; no native or cache mutation."""
+ import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-DIRECTORY=BASE/'pdf-numbered-root-original-reference-source-stage-r3'
+-REFERENCE=DIRECTORY/'original-context-reference-source-stage-r3.py'
+-SPEC=DIRECTORY/'original-context-reference-source-stage-r3-spec.json'
+-PAYLOAD=DIRECTORY/'original-context-reference-source-stage-r3-inputs.json'
+-STAGE_SHA='4dc7b1f2a4ad38ffb2e588caf45cef5c89daf91806e4715d08d16fe682f18d48'
+-SPEC_SHA='a8d4eb859afef150de1341262704f347f86c928e68302d2c0742494cf16df6be'
+-PAYLOAD_SHA='15aff459e57727a9962fc0379ca0f772de394f2e99c82a9393540272facb4a49'
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-source-stage-r3.py'
+-OUT=DIRECTORY/'source-stage-r3-transport.stdout'
+-ERR=DIRECTORY/'source-stage-r3-transport.stderr'
+-RECEIPT=DIRECTORY/'source-stage-r3-transport.json'
+-STDIN=DIRECTORY/'source-stage-r3-transport.stdin'
++DIRECTORY=BASE/'pdf-numbered-root-candidate-source-preparation-r1'
++REFERENCE=DIRECTORY/'numbered-root-candidate-source-stage-r1.py'
++SPEC=DIRECTORY/'numbered-root-candidate-source-stage-r1-spec.json'
++PAYLOAD=DIRECTORY/'numbered-root-candidate-source-stage-r1-inputs.json'
++STAGE_SHA='bb82180fcaf5a82ed542648d35f7bcd7a87e6db807e9c329c50c9c28bf217fda'
++SPEC_SHA='74538cb61bc8340089839cee409e50a749f03ad9645dd4d5e258760df7e01186'
++PAYLOAD_SHA='7886ae55196c4d8b60cbc371fdae9045e598b34fcbc72c05e56a454aa2c5a046'
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/numbered-root-candidate-source-stage-r1.py'
++OUT=DIRECTORY/'candidate-source-stage-r1-transport.stdout'
++ERR=DIRECTORY/'candidate-source-stage-r1-transport.stderr'
++RECEIPT=DIRECTORY/'candidate-source-stage-r1-transport.json'
++STDIN=DIRECTORY/'candidate-source-stage-r1-transport.stdin'
+ START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+ CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+-r={'schema':'pinkha-numbered-root-original-reference-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+- 'referenceSource':'ac53601c045a6397fe72853d0942fa7a7c8c024d','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA,
++r={'schema':'pinkha-numbered-root-candidate-source-ssh/1','protectedTestedSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
++ 'referenceSource':'e8ed840919ead3bd7b2cfe3e6f5b6c69aca93e84','stageSHA256':STAGE_SHA,'specSHA256':SPEC_SHA,'payloadSHA256':PAYLOAD_SHA,
+  'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':'OWN_NEW_SOURCE_ONLY','cacheMutation':False,
+  'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':512*MIB}}
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -79,9 +79,9 @@
+   wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+ assert sys.platform.startswith('linux') and os.geteuid()==0
+-assert REFERENCE.stat().st_size==30124 and sha(REFERENCE)==STAGE_SHA
+-assert SPEC.stat().st_size==13664 and sha(SPEC)==SPEC_SHA
+-assert PAYLOAD.stat().st_size==148190 and sha(PAYLOAD)==PAYLOAD_SHA
++assert REFERENCE.stat().st_size==36105 and sha(REFERENCE)==STAGE_SHA
++assert SPEC.stat().st_size==15383 and sha(SPEC)==SPEC_SHA
++assert PAYLOAD.stat().st_size==331192 and sha(PAYLOAD)==PAYLOAD_SHA
+ for path in [OUT,ERR,RECEIPT,STDIN]:assert not os.path.lexists(path),str(path)
+ for sig in MASK:signal.signal(sig,cancel)
+ signal.setitimer(signal.ITIMER_REAL,330)
