@@ -1,0 +1,40 @@
+--- preserved03a901
++++ gcp-budget-separate
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+ """One failure-custody SSH invocation; no replay of the resolver or tests."""
+-import base64,datetime,hashlib,json,os,re,resource,shlex,signal,socket,stat,subprocess,sys,time
++import base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+-BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r1")
+-SOURCE=BASE/"seal_original_failure_r1.py"
+-EXPECTED="690601bb748ca92d4e63846581f67c31ae2643c5d42187e1ca543c726d011a70"
++BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers")
++SOURCE=BASE/"seal_original_failure_r2.py"
++EXPECTED="7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2"
+ ROOT_GRANT_SHA256="UNBOUND_ROOT_FAILURE_CUSTODY_GRANT"
+ ROOT_GRANT_PATH=BASE/"root-one-failure-custody-grant-r1.json"
+ OUTPUT=BASE/"execution"
+@@ -15,16 +15,20 @@
+ grant_stat=ROOT_GRANT_PATH.lstat()
+ assert stat.S_ISREG(grant_stat.st_mode) and not ROOT_GRANT_PATH.is_symlink() and grant_stat.st_uid==0 and grant_stat.st_size<=128*1024
+ grant_raw=ROOT_GRANT_PATH.read_bytes();assert hashlib.sha256(grant_raw).hexdigest()==ROOT_GRANT_SHA256
++gcp_free=shutil.disk_usage(BASE).free
++assert gcp_free>4*1024**3+64*1024**2,"Current GCP OS floor plus source output budget"
+ assert not os.path.lexists(OUTPUT)
+ OUTPUT.mkdir(mode=0o700)
+-remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-dictionary-failure-custody690601bb>','exec'))")
++remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-dictionary-failure-custody7b1e0d29>','exec'))")
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",remote])]
+ assert len(argv[-1].encode())<=96*1024,"Bounded exact remote command argument"
+ r={"schema":"pinkha.synchronized-dictionary-original-failure-custody-transport/1","sourceSHA256":EXPECTED,
+    "rootAuthorizationReference":ROOT_GRANT_SHA256,"rootGrantSHA256":hashlib.sha256(grant_raw).hexdigest(),
+    "started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"nativeInvocations":0,
+    "originalSourceOrLeaseWrites":False,"nonzeroSignalsSent":False,"automaticRetry":False,
+-   "closure_pending":True,"state":"running","GCPDiskBudget":64*1024**2,"GCPMemoryBudget":256*1024**2}
++   "closure_pending":True,"state":"running","GCPDiskBudget":64*1024**2,"GCPMemoryBudget":256*1024**2,
++   "GCPArchiveStorageBytes":0,"archiveStagedOnGCP":False,"gcpFreeBytesBeforeLaunch":gcp_free,
++   "gcpOSFloorBytes":4*1024**3,"gcpFutureOutputBudgetBytes":64*1024**2}
+ def write():
+     p=OUTPUT/"receipt.json";tmp=p.with_name(p.name+".next-"+str(os.getpid()))
+     with tmp.open("x") as f:json.dump(r,f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())

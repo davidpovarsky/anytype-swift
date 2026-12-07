@@ -1,0 +1,84 @@
+{
+  "child": {
+    "bytes": 6254,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r1/launch_failure_custody.template.py",
+    "sha256": "03a9017f618516910a5ab932c1b1e82e4d1c52b1467a87452b4d6b5403d9760e"
+  },
+  "exactRemoteArgumentBytes": 51892,
+  "futureBinding": "Only the single ROOT_GRANT_SHA256 literal may bind the exact separately materialized Root grant. Full readback precedes one invocation; original argv/session/lifecycle retained.",
+  "operations": [
+    {
+      "after": "import base64,datetime,hashlib,json,os,re,resource,shlex,signal,socket,stat,subprocess,sys,time",
+      "before": "import base64,datetime,hashlib,json,os,resource,shlex,signal,socket,stat,subprocess,sys,time",
+      "count": 1
+    },
+    {
+      "after": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r1\")",
+      "before": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/failure-custody-r3-pdf-forecast\")",
+      "count": 1
+    },
+    {
+      "after": "SOURCE=BASE/\"seal_original_failure_r1.py\"",
+      "before": "SOURCE=BASE/\"seal_original_failure_r4.py\"",
+      "count": 1
+    },
+    {
+      "after": "EXPECTED=\"690601bb748ca92d4e63846581f67c31ae2643c5d42187e1ca543c726d011a70\"",
+      "before": "EXPECTED=\"7bc70d1a80e5b378e8b8f58ad7b7d90c4706a09697c7b3dd235ef13b2e7e5d95\"",
+      "count": 1
+    },
+    {
+      "after": "ROOT_GRANT_SHA256=\"UNBOUND_ROOT_FAILURE_CUSTODY_GRANT\"\nROOT_GRANT_PATH=BASE/\"root-one-failure-custody-grant-r1.json\"\nOUTPUT=BASE/\"execution\"",
+      "before": "OUTPUT=BASE/\"execution\"",
+      "count": 1
+    },
+    {
+      "after": "assert re.fullmatch(\"[a-f0-9]{64}\",ROOT_GRANT_SHA256),\"UNBOUND_ROOT_FAILURE_CUSTODY_GRANT\"\ngrant_stat=ROOT_GRANT_PATH.lstat()\nassert stat.S_ISREG(grant_stat.st_mode) and not ROOT_GRANT_PATH.is_symlink() and grant_stat.st_uid==0 and grant_stat.st_size<=128*1024\ngrant_raw=ROOT_GRANT_PATH.read_bytes();assert hashlib.sha256(grant_raw).hexdigest()==ROOT_GRANT_SHA256\nassert not os.path.lexists(OUTPUT)",
+      "before": "assert not os.path.lexists(OUTPUT)",
+      "count": 1
+    },
+    {
+      "after": "<exact-dictionary-failure-custody690601bb>",
+      "before": "<exact-failure-custody7bc70d1a>",
+      "count": 1
+    },
+    {
+      "after": "assert len(argv[-1].encode())<=96*1024,\"Bounded exact remote command argument\"\nr={\"schema\":\"pinkha.synchronized-dictionary-original-failure-custody-transport/1\",\"sourceSHA256\":EXPECTED,\n   \"rootAuthorizationReference\":ROOT_GRANT_SHA256,\"rootGrantSHA256\":hashlib.sha256(grant_raw).hexdigest(),",
+      "before": "r={\"schema\":\"pinkha.task-stream-original-failure-custody-transport/1\",\"sourceSHA256\":EXPECTED,",
+      "count": 1
+    },
+    {
+      "after": "signal.alarm(630)",
+      "before": "signal.alarm(330)",
+      "count": 1
+    },
+    {
+      "after": "end=time.monotonic()+600",
+      "before": "end=time.monotonic()+300",
+      "count": 1
+    },
+    {
+      "after": "# Inner owns a480s work/540s hard bound and its two real read commands.",
+      "before": "# Inner owns a240s work/270s hard bound and its two real read commands.",
+      "count": 1
+    },
+    {
+      "after": "ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY",
+      "before": "ORIGINAL_RESOLVE_FAILURE_SEALED_NO_NATIVE_REPLAY",
+      "count": 1
+    }
+  ],
+  "parent": {
+    "bytes": 5562,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/failure-custody-r3-pdf-forecast/launch_failure_custody_r4.py",
+    "sha256": "3b61d4679cc5929a1cf6e105c454fd1aa9d81f42e8c880dccb995122cdb7ae01"
+  },
+  "schema": "pinkha.synchronized-dictionary-failure-custody-transport-derivation/1",
+  "status": "SOURCE_ONLY_UNBOUND",
+  "unchangedDefinitions": [
+    "write",
+    "absent",
+    "interrupted"
+  ],
+  "wholeForwardAndInverseExact": true
+}

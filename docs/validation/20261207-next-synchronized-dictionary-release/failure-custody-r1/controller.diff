@@ -1,0 +1,351 @@
+--- actual-taskstream-7bc70
++++ dictionary-failure-custody-source-r1
+@@ -6,26 +6,25 @@
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+-ATTEMPT="baseline-r1-20261207-0400"
+-OLD=P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1")
+-WORK=P("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
++ATTEMPT="baseline-r1-20261207"
++OLD=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1")
++WORK=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
+ LEDGER=P("/Users/m1/.local/state/mac-storage")
+-PREVIOUS=P("/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a")/"baseline-r1-resolve-failure"
+-PREVIOUS_LEASE=LEDGER/"leases"/"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json"
+-OUT=PREVIOUS.parent/"baseline-r1-resolve-failure-r2-native-xattrs"
++OUT=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a")/"baseline-r1-budget-race"
+ phase=OUT
+-leasepath=LEDGER/"leases"/"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody-r2.json"
+-START=time.monotonic();DEADLINE=START+240;HARD_DEADLINE=START+270
++leasepath=LEDGER/"leases"/"pinkha-next-synchronized-dictionary-255b921a-baseline-r1-failure-custody.json"
++START=time.monotonic();DEADLINE=START+480;HARD_DEADLINE=START+540
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ finalizing=False;cancel_requested=None;lease=None;small_number=0;budget_last=0
+ children=[];locks=[];retired_popen_identities={};child_rows={};libc=None
+ env=dict(os.environ,LC_ALL="C")
+-r={"schema":"pinkha.task-stream-independent-failure-custody/1","agent_id":AGENT,
++r={"schema":"pinkha.synchronized-dictionary-independent-failure-custody/1","agent_id":AGENT,
+    "conversation_id":CONVERSATION,"run":RUN,"attempt":ATTEMPT,"commands":[],
+    "controller_pid":os.getpid(),"controller_pgid":os.getpgid(0),"nativeInvocations":0,
+    "originalLeaseWrites":False,"originalReceiptWrites":False,"originalSourceWrites":False,
+-   "oldNativeResult":"RESOLVER_FAILURE_BEFORE_NATIVE_TESTS","oldNativeTests":0,
+-   "priorCustodyResult":"OS_LISTXATTR_UNAVAILABLE_BEFORE_ARCHIVE","priorCustodyKeptUnchanged":True,
++   "oldNativeResult":"BUILD_INTERRUPTED_AFTER_OWNED_BUDGET_SAMPLING_ERROR","oldNativeTests":None,
++   "oldNativeExit":-15,"oldResolveExit":0,"actualCases":None,"oldNativeDispatched":True,
++   "originalCustodyFailurePath":"UNKNOWN_RETAINED_ORIGINAL_EXCEPTION_HAS_NO_FILENAME",
+    "cacheReuseAuthorized":False,"originalOwnersReleased":False,"status":"PREFLIGHT"}
+ 
+ def now():
+@@ -277,67 +276,61 @@
+             for name in files:total+=(P(directory)/name).lstat().st_blocks*512
+     peak=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)+int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
+     r["budgetObservation"]={"label":label,"allocatedOutputBytes":total,"kernelHighWaterSumBytes":peak,
+-        "allocationDiskBytes":512*MIB,"allocationMemoryBytes":256*MIB,
++        "allocationDiskBytes":1024*MIB,"allocationMemoryBytes":256*MIB,
+         "withinStillHeldOriginalNativeAllocation":True,"notSimultaneousPhysicalPeak":True}
+-    assert total<=512*MIB and peak<=232*MIB
++    assert total<=1024*MIB and peak<=232*MIB
+ 
+ def original_bindings():
+     assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+     assert os.getuid()==os.geteuid()==501 and os.getpgrp()==os.getpid()
+-    expected={
+-      str(OLD/"run_original_task_stream_baseline.py"):"785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+-      str(OLD/"native-spec.json"):"f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e",
+-      str(OLD/"root-allocation.json"):"734501df4d848a16b643d308b39485aae49ab08c12149f8063ae5caa13d8ba57",
+-      str(OLD/"remote_supervisor.py"):"7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0",
+-      str(OLD/"evidence"/ATTEMPT/"receipt.json"):"7332ebcfa3b4bc286786782841ee839f60b919352ac7345c9e350184743bc026",
+-      str(OLD/"evidence"/ATTEMPT/"execution-receipt-before-seal.json"):"cda1bb655397afa3963f77cf6dc2d9e132e99c488cdfa906499f3321cbe4abee",
+-      str(OLD/(ATTEMPT+"-supervisor.json")):"e87a9c2638b921e513ce5cf9dcc278803f53421c2d4348f40f50d2745f9982c0",
+-      str(WORK/".task-stream-owner.json"):"2c1382e65708a10fc79ad7cbee01cdf01d82af180aad9602d3929c10a49dc5ce",
+-      str(LEDGER/"leases"/("pinkha-next-task-stream-255b921a-"+ATTEMPT+".json")):"164b43fcdc9eff15afbebc870e8c2d945a57446bf5198607bd6599219c7c4c47",
+-      str(LEDGER/"leases"/("pinkha-next-task-stream-255b921a-"+ATTEMPT+"-supervisor.json")):"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002",
+-      str(PREVIOUS/"receipt.json"):"b9405ad48bf1edc967dd0742335edf1411bba8e7871cb14ec14c3278618a8669",
+-      str(PREVIOUS/"executed-failure-custody.py"):"62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0",
+-      str(PREVIOUS_LEASE):"04b5daab91b5da9fc9e56bde2951be7247e9738fd0cca013ef0f2375948d0a49"}
++    expected=json.loads("{\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/run_original_anytypecore_baseline.py\":\"90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/native-spec.json\":\"90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/root-allocation.json\":\"22e21e130a78ac5ec5c91b2c3286df9d5d0da64bb63db10db3e2d6e6ef5f1ed8\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/remote_supervisor.py\":\"78edefb681def4dd49722fd53038ec098fe8ee0a9e21bdea369725ceb628ec47\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-package-inputs.json\":\"fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-dependency-git-map.json\":\"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/before-native-dependencies.json\":\"bd7c4af58907ecefe4117bcfbcf920a0ce96078554a6cc7a7fe3258d9e812042\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/execution-receipt-before-seal.json\":\"0bafd843d33adf53bde7467d6f326b1f6a7d4cf934643551831f1cea6e3579e2\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stderr\":\"52a61ed81e9982a4d19f28921850bc95b5cea592c255dbb388c3eb166c3b8bce\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stdout\":\"f31eb0ac22a3fb02533813c3b85392f24a968f8d6e54e9a8193e564d1913435d\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/receipt.json\":\"e28a6bf6167216d8ba3c5a777ebf3be88bd0bcd13682c8c16217a9ffa67438ef\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolved-pin-before.json\":\"5d0327e5bf30292ef8ee7538c6d24875e2b1aec546f17b1b22a2fca1c0b6ed97\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolver-outputs-before.json\":\"5f8c00906b4be6fa6ca9f594c9cf77f8c862e6b1d42a5ca270bb43cf5d792fd7\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-after-final.json\":\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-before.json\":\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/baseline-r1-20261207-supervisor.json\":\"98440ad2aef7fe2eae0539c912ed78be04d81e11969c2b5b70a55a15409f86a0\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/.synchronized-dictionary-owner.json\":\"c1a80f7b37028d0415b7a74a122686dc8a0a4a5d051f0c9b11c1ed06e2c261e6\",\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207.json\":\"2b195b928976392424c996c5ffb7745731eb2f83e2eb0833f31095c340e77b3b\",\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207-supervisor.json\":\"c191741221d32c3d0e0e1d73922c5dd5c7cb5f938456854f088d7197aac1f896\"}")
+     records={path:read_exact(path,digest) for path,digest in expected.items()}
+-    owner=json.loads(records[str(WORK/".task-stream-owner.json")])
++    owner=json.loads(records[str(WORK/".synchronized-dictionary-owner.json")])
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+-    assert owner["attempt"]==ATTEMPT and owner["source"]=="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
++    assert owner["attempt"]==ATTEMPT and owner["source"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++    assert owner["phaseFinished"] is True and owner["cacheReuseSafe"] is False and owner["archive"] is None
+     pre=json.loads(records[str(OLD/"evidence"/ATTEMPT/"execution-receipt-before-seal.json")])
+     raw=json.loads(records[str(OLD/"evidence"/ATTEMPT/"receipt.json")])
+     outer=json.loads(records[str(OLD/(ATTEMPT+"-supervisor.json"))])
+     for value in (pre,raw):
+         assert value["agent_id"]==AGENT and value["conversation_id"]==CONVERSATION and value["run"]==RUN
+-        assert value["attempt"]==ATTEMPT and value["source"]==owner["source"] and value["nativeDispatched"] is False
+-        assert value["tests_run"]==0 and value["controller_pid"]==65699 and value["controller_pgid"]==65699
+-    assert pre["resolveExit"]==1 and pre["allActualChildrenClosed"] is True and pre["sourceStable"] is True
+-    assert pre["commands"]==raw["commands"] and len(pre["commands"])==9
+-    assert outer["controllerPID"]==65699 and outer["wrapperPID"]==65683 and outer["exitCode"]==125
+-    ids=[("original-supervisor",65683,65683),("original-controller",65699,65699)]
+-    for item in pre["commands"]:
++        assert value["attempt"]==ATTEMPT and value["source"]==owner["source"]
++        assert value["nativeDispatched"] is True and value["resolveDispatched"] is True
++        assert value["resolveExit"]==0 and value["nativeExit"]==-15
++        assert value["tests_run"] is None and value.get("actualCases") is None
++        assert value["controller_pid"]==value["controller_pgid"]==34749
++        assert value["allActualChildrenClosed"] is True and value["sourceStable"] is True
++    assert raw["exit"]==1 and raw["custodyComplete"] is False and raw["cacheReuseSafe"] is False
++    assert raw["error"]["type"]=="FileNotFoundError" and raw["custodyError"]=="FileNotFoundError(2, 'No such file or directory')"
++    assert pre["commands"]==raw["commands"] and len(raw["commands"])==49
++    assert outer["controllerPID"]==outer["controllerPGID"]==34749
++    assert outer["wrapperPID"]==outer["wrapperPGID"]==34736 and outer["exitCode"]==1
++    assert outer["allOriginalProcessesClosed"] is True and outer["originalChildClosureCount"]==49
++    ids=[("original-supervisor",34736,34736),("original-controller",34749,34749)]
++    for item in raw["commands"]:
+         assert item["launchStarted"] and item["parentReaped"] and item["signalAuthorityRetired"] and item["closureVerified"]
+         ids.append((item["label"],item["pid"],item["pgid"]))
+-    assert [x[1] for x in ids]==[65683,65699,65701,65703,65705,65708,65713,65716,65718,65720,65724]
+-    prior=json.loads(records[str(PREVIOUS/"receipt.json")])
+-    prior_lease=json.loads(records[str(PREVIOUS_LEASE)])
+-    assert prior["agent_id"]==AGENT and prior["conversation_id"]==CONVERSATION and prior["run"]==RUN
+-    assert prior["attempt"]==ATTEMPT and prior["sourceSHA256"]=="62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0"
+-    assert prior["status"]=="CUSTODY_FAILED" and prior["exit"]==1 and prior["allOwnChildrenClosed"] is True and prior["closure_pending"] is False
+-    assert prior["nativeInvocations"]==0 and prior["oldNativeTests"]==0 and not prior.get("originalFailureCustodyComplete",False)
+-    assert prior["error"]["type"]=="AttributeError" and prior["error"]["message"]=="module 'os' has no attribute 'listxattr'"
+-    assert prior_lease["agent_id"]==AGENT and prior_lease["conversation_id"]==CONVERSATION and prior_lease["run"]==RUN
+-    assert prior_lease["workspace"]==str(PREVIOUS) and prior_lease["state"]=="finished" and prior_lease["exit"]==1
+-    assert prior_lease["closure_pending"] is False and prior_lease["closure_state"]=="verified"
+-    assert prior["controller_pid"]==prior["controller_pgid"]==prior_lease["pid"]==prior_lease["pgid"]==73449
+-    assert len(prior["commands"])==2
+-    assert [(x["label"],x["pid"],x["pgid"]) for x in prior["commands"]]==[("read-1",73456,73456),("read-2",73457,73457)]
+-    assert all(x["parentReaped"] and x["signalAuthorityRetired"] and x["closureVerified"] for x in prior["commands"])
+-    ids.extend([("previous-custody-controller",73449,73449),("previous-custody-read-1",73456,73456),("previous-custody-read-2",73457,73457)])
++    assert [x[1] for x in ids]==[34736,34749,34750,34751,34752,34755,34756,34757,34758,34782,35048,35049,35050,35053,35054,35055,35056,35057,35058,35060,35074,35075,35076,35079,35081,35086,35088,35091,35093,35094,35096,35100,35101,35102,35106,35108,35109,35110,35111,35112,35114,35116,35117,35121,35123,35127,35130,35138,35144,35146,35150]
++    native=next(x for x in raw["commands"] if x["label"]=="original-native10")
++    assert native["pid"]==native["pgid"]==35150 and native["exit"]==-15 and native["waitStatus"]==15
++    assert native["interruption"]["type"]=="FileNotFoundError" and native["cleanup"]["signals"]==[15]
++    inner=json.loads(records[str(LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+".json"))])
++    wrapper=json.loads(records[str(LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+"-supervisor.json"))])
++    for value in (inner,wrapper):
++        assert value["agent_id"]==AGENT and value["conversation_id"]==CONVERSATION and value["run"]==RUN
++        assert value["state"]=="finished" and value["closure_pending"] is False and value["closure_state"]=="verified"
++        assert not value.get("child_pid")
++    assert inner["pid"]==inner["pgid"]==34749 and inner["exit"]==1 and inner["phase"]=="original-native10"
++    assert inner["source"]==owner["source"] and inner["workspace"]==str(WORK)
++    assert inner["custodyComplete"] is False and inner["cache_reuse_safe"] is False
++    assert wrapper["pid"]==wrapper["pgid"]==34736 and wrapper["exit_code"]==1 and wrapper["attempt"]==ATTEMPT
++    assert wrapper["source_head"]==owner["source"] and wrapper["workspace"]==str(OLD)
+     observed=[{"label":label,"pid":pid,"pgid":pgid,"pidAbsent":absent(pid),"groupAbsent":absent(pgid,True),"signalsSent":False} for label,pid,pgid in ids]
+     assert all(x["pidAbsent"] and x["groupAbsent"] for x in observed)
+     return {"files":[{"path":path,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()} for path,data in records.items()],
+-            "actualOriginalProcesses":observed,"actualResolveExit":1,"actualTests":0,
+-            "staleOriginalReceiptRemainsUnmodified":True,"supervisor125Retained":True,
+-            "originalSupervisorLeaseRemainsRawRunningRecord":True}
++            "actualOriginalProcesses":observed,"actualResolveExit":0,"actualNativeExit":-15,
++            "actualTests":None,"actualCases":None,"originalResultAndLeasesKeptUnmodified":True,
++            "historicalCustodyMissingPath":"UNKNOWN_ORIGINAL_RECEIPT_DID_NOT_PERSIST_FILENAME"}
+ 
+ def amount(v,keys):
+     found=[]
+@@ -370,21 +363,21 @@
+     d=sum(x["disk"] or 0 for x in live);m=sum(x["memory"] or 0 for x in live);peers=[]
+     for peer in spec["peers"]:
+         peer=dict(peer)
+-        if peer.get("agent_id")=="agent-ebb7b5e133444fe2b05edab1e3730b6d" and peer.get("conversation_id")==CONVERSATION:
+-            peer["diskBytes"]=max(peer["diskBytes"],1184*MIB)
+-            peer["memoryBytes"]=max(peer["memoryBytes"],1792*MIB)
+         matches=[x for x in live if x["record"].get("agent_id")==peer["agent_id"] and x["record"].get("conversation_id")==CONVERSATION]
+         pd=max(0,peer["diskBytes"]-sum(x["disk"] or 0 for x in matches));pm=max(0,peer["memoryBytes"]-sum(x["memory"] or 0 for x in matches))
+         d+=pd;m+=pm;peers.append({**peer,"additionalDisk":pd,"additionalMemory":pm})
+-    # The old unresolved supervisor stays in live. This new custody demand is below the still-held2GiB/1.5GiB phase.
++    # All original nonterminal holds remain counted. Reserve the full still-held native forecast;
++    # this custody's 1GiB/256MiB demand is contained within it, with separate source64/256.
+     pressure=run(["/usr/bin/memory_pressure","-Q"])
+     pct=re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure);assert pct
+     physical=int(run(["/usr/sbin/sysctl","-n","hw.memsize"]))
+     available=int(physical*float(pct.group(1))/100)
+     free=shutil.disk_usage("/System/Volumes/Data").free
+     proof={"live":live,"finishedFinitePhases":finished,"peers":peers,"freeDisk":free,"availableMemoryEstimate":available,
+-           "requiredDisk":4*GIB+512*MIB+64*MIB+d,"requiredMemory":2*GIB+256*MIB+256*MIB+m,
+-           "originalAllocationStillHeld":True,"memoryPressure":pressure}
++           "requiredDisk":4*GIB+5*GIB//2+64*MIB+d,"requiredMemory":2*GIB+2*GIB+256*MIB+m,
++           "originalAllocationStillHeld":True,"manualHeldNativeDiskBytes":5*GIB//2,
++           "manualHeldNativeMemoryBytes":2*GIB,"custodyOutputDiskBytes":1024*MIB,
++           "custodyMemoryBytes":256*MIB,"memoryPressure":pressure}
+     r["admission"]=proof;save()
+     assert free>proof["requiredDisk"] and available>proof["requiredMemory"]
+ 
+@@ -399,22 +392,20 @@
+         os.close(fd);raise
+ 
+ def original_package():
+-    manifest=json.loads(read_exact(OLD/"inputs"/"whole-original-package.json",
+-        "40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255"))
+-    rows=[x for x in manifest["files"] if x["sha"]!="1066477df6395743ac8e101785a02a0bd3037a81"]
+-    assert len(rows)==15 and len({x["path"] for x in rows})==15
++    manifest=json.loads(read_exact(OLD/"inputs"/"original-package-inputs.json",
++        "fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"))
++    assert manifest["baseline"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
++    rows=manifest["baselineFiles"];assert len(rows)==69 and manifest["originalFileCount"]==68
+     result=[]
+-    for row in rows:
+-        assert row["path"].startswith("Modules/AsyncTools/") and row["mode"]=="100644"
+-        p=WORK/"source"/row["path"]
+-        raw=read_exact(p,row["sha256"]);assert len(raw)==row["bytes"]
+-        assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==row["sha"]
+-        result.append({"path":row["path"],"bytes":len(raw),"gitBlob":row["sha"],"sha256":row["sha256"]})
+-    lock=read_exact(WORK/"source"/"Modules"/"AsyncTools"/"Package.resolved",
+-        "8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba")
+-    assert len(lock)==685 and sum(x["bytes"] for x in result)==54669
+-    return {"source":"808c5075ab260a57844ba2c5127c7e1299ec9ffe","files":result,"filesCount":15,
+-            "bytes":54669,"originalResolvedLockBytes":685,"fixtureMethodsUnchanged":13}
++    for name,row in sorted(rows.items()):
++        assert name.startswith(("Modules/AnytypeCore/","Modules/Logger/","Modules/AppTarget/"))
++        assert row["gitMode"]=="100644"
++        raw=read_exact(WORK/"source"/name,row["sha256"]);assert len(raw)==row["bytes"]
++        assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==row["gitBlob"]
++        result.append({"path":name,"bytes":len(raw),"gitBlob":row["gitBlob"],"sha256":row["sha256"]})
++    assert sum(x["bytes"] for x in result)==139949
++    return {"source":manifest["baseline"],"files":result,"filesCount":69,"bytes":139949,
++            "originalLocalPackages":3,"fixtureMethodsUnchanged":10,"nativeAcceptanceInferred":False}
+ 
+ def native_xattrs(path):
+     """Original Darwin getter contract, retaining complete raw values."""
+@@ -449,21 +440,26 @@
+ 
+ def inventory(prefix,path,rows):
+     path=P(path)
++    logical=sum(x["size"] for x in rows.values() if x["type"]=="file")
+     def visit(p,name):
+-        remaining();assert len(rows)<120000
++        nonlocal logical
++        remaining();observe_budget("strict-original-inventory");assert len(rows)<120000
+         a=p.lstat();assert a.st_uid==501
+         row={"mode":stat.S_IMODE(a.st_mode),"uid":a.st_uid,"gid":a.st_gid,"size":a.st_size,
+              "mtime_ns":a.st_mtime_ns,"ctime_ns":a.st_ctime_ns,"birthtime":getattr(a,"st_birthtime",None),
+-             "flags":getattr(a,"st_flags",None),"dev":a.st_dev,"ino":a.st_ino,"nlink":a.st_nlink}
++             "flags":getattr(a,"st_flags",None),"dev":a.st_dev,"ino":a.st_ino,"nlink":a.st_nlink,
++             "blocks512":a.st_blocks,"allocatedBytes":a.st_blocks*512}
+         row["xattrsBase64"]=native_xattrs(p)
+         if stat.S_ISREG(a.st_mode):
++            assert a.st_size<=32*GIB
++            logical+=a.st_size;assert logical<=48*GIB
+             row["type"]="file";row["sha256"]=sha(p)
+         elif stat.S_ISLNK(a.st_mode):
+             row["type"]="symlink";row["target"]=os.readlink(p)
+         elif stat.S_ISDIR(a.st_mode):
+             row["type"]="directory";row["size"]=0
+         else:raise AssertionError("Unsupported original node "+str(p))
+-        assert stable(p.lstat())==stable(a)
++        after=p.lstat();assert stable(after)==stable(a) and after.st_blocks==a.st_blocks
+         rows[name]=row
+         if row["type"]=="directory":
+             for child in sorted(p.iterdir(),key=lambda x:x.name):visit(child,name+"/"+child.name)
+@@ -473,29 +469,32 @@
+     rows={}
+     inventory("original-controls",OLD,rows)
+     inventory("original-workspace",WORK,rows)
+-    inventory("previous-failed-custody",PREVIOUS,rows)
+-    inventory("previous-failed-custody-lease.json",PREVIOUS_LEASE,rows)
+-    for kind,name in [("inner","pinkha-next-task-stream-255b921a-"+ATTEMPT+".json"),
+-                      ("supervisor","pinkha-next-task-stream-255b921a-"+ATTEMPT+"-supervisor.json")]:
++    for kind,name in [("inner","pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+".json"),
++                      ("supervisor","pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+"-supervisor.json")]:
+         inventory("original-leases/"+kind+".json",LEDGER/"leases"/name,rows)
+-    for name in ["pinkha-task-stream-255b921a-workspace.lock","pinkha-task-stream-255b921a-private-cache.lock","pinkha-task-stream-255b921a-native.lock"]:
++    for name in ["pinkha-synchronized-dictionary-255b921a-workspace.lock","pinkha-synchronized-dictionary-255b921a-private-cache.lock","pinkha-synchronized-dictionary-255b921a-native.lock"]:
+         inventory("original-locks/"+name,LEDGER/"locks"/name,rows)
++    assert sum(x["size"] for x in rows.values() if x["type"]=="file")<=48*GIB
+     return rows
+ 
+ def native_path(name):
+-    if name=="previous-failed-custody" or name.startswith("previous-failed-custody/"):
+-        return PREVIOUS/name.removeprefix("previous-failed-custody/") if name!="previous-failed-custody" else PREVIOUS
+-    if name=="previous-failed-custody-lease.json":return PREVIOUS_LEASE
+     if name=="original-controls" or name.startswith("original-controls/"):return OLD/name.removeprefix("original-controls/") if name!="original-controls" else OLD
+     if name=="original-workspace" or name.startswith("original-workspace/"):return WORK/name.removeprefix("original-workspace/") if name!="original-workspace" else WORK
+     if name.startswith("original-leases/"):
++        assert name in ("original-leases/inner.json","original-leases/supervisor.json")
+         suffix="-supervisor" if name.endswith("/supervisor.json") else ""
+-        return LEDGER/"leases"/("pinkha-next-task-stream-255b921a-"+ATTEMPT+suffix+".json")
+-    assert name.startswith("original-locks/")
++        return LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+suffix+".json")
++    assert name.startswith("original-locks/") and name.count("/")==1
+     return LEDGER/"locks"/name.split("/",1)[1]
+ 
+ def seal(rows):
+     archive=OUT/"complete-original-failure.tar.gz"
++    class BoundedInput:
++        def __init__(self,handle):self.handle=handle
++        def read(self,size=-1):
++            remaining();observe_budget("archive-write-block")
++            assert 0<=size<=MIB
++            return self.handle.read(size)
+     with tarfile.open(archive,"x:gz",format=tarfile.PAX_FORMAT,compresslevel=3) as tf:
+         for name,row in sorted(rows.items()):
+             remaining();observe_budget("archive-write")
+@@ -506,7 +505,7 @@
+             elif row["type"]=="symlink":info.type=tarfile.SYMTYPE;info.linkname=row["target"];tf.addfile(info)
+             else:
+                 info.type=tarfile.REGTYPE;info.size=row["size"]
+-                with native_path(name).open("rb") as f:tf.addfile(info,f)
++                with native_path(name).open("rb") as f:tf.addfile(info,BoundedInput(f))
+     seen=set();filebytes=0
+     with tarfile.open(archive,"r|gz") as tf:
+         for member in tf:
+@@ -520,18 +519,20 @@
+                 assert member.isfile() and member.size==row["size"]
+                 h=hashlib.sha256();count=0
+                 with tf.extractfile(member) as f:
+-                    for block in iter(lambda:f.read(MIB),b""):remaining();h.update(block);count+=len(block)
++                    for block in iter(lambda:f.read(MIB),b""):
++                        remaining();observe_budget("archive-readback-block");h.update(block);count+=len(block)
+                 assert count==row["size"] and h.hexdigest()==row["sha256"];filebytes+=count
+     assert seen==set(rows)
+     assert snapshot()==rows,"Complete original content/stable metadata changed"
+     return {"path":str(archive),"bytes":archive.stat().st_size,"sha256":sha(archive),"members":len(rows),
+         "fileBytes":filebytes,"allMembersReadBack":True,"fullOriginalTreesStable":True,
+-        "hardlinkTopologyAndXattrsRecordedInManifest":True,"noRestoreOrDeletionQualification":True}
++        "sparseLogicalBytesPreserved":True,"originalAllocationMetadataRecorded":True,
++        "hardlinkTopologyAndXattrsRecordedInManifest":True,"noSparseLayoutRestoreOrDeletionQualification":True}
+ 
+ def main():
+     global lease,finalizing,DEADLINE,libc
+     for number in HANDLED:signal.signal(number,interrupted)
+-    signal.alarm(240)
++    signal.alarm(480)
+     original_before=original_bindings()
+     libc=ctypes.CDLL("/usr/lib/libSystem.B.dylib",use_errno=True)
+     libc.listxattr.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int];libc.listxattr.restype=ctypes.c_ssize_t
+@@ -552,18 +553,20 @@
+     save();error=None
+     try:
+         admission()
+-        for name in ["pinkha-task-stream-255b921a-workspace.lock","pinkha-task-stream-255b921a-private-cache.lock","pinkha-task-stream-255b921a-native.lock"]:
++        for name in ["pinkha-synchronized-dictionary-255b921a-workspace.lock","pinkha-synchronized-dictionary-255b921a-private-cache.lock","pinkha-synchronized-dictionary-255b921a-native.lock"]:
+             hold_original_lock(LEDGER/"locks"/name)
+-        lease={"schema":"pinkha.task-stream-failure-custody-lease/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+-            "workspace":str(OUT),"phase":ATTEMPT+"-failure-custody-r2","pid":os.getpid(),"pgid":os.getpgrp(),
+-            "state":"running","closure_pending":True,"closure_state":"pending","estimate_incremental_bytes":512*MIB,
++        lease={"schema":"pinkha.synchronized-dictionary-failure-custody-lease/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
++            "workspace":str(OUT),"phase":ATTEMPT+"-failure-custody-r1","pid":os.getpid(),"pgid":os.getpgrp(),
++            "state":"running","closure_pending":True,"closure_state":"pending","estimate_incremental_bytes":1024*MIB,
+             "estimate_memory_bytes":256*MIB,"withinHeldOriginalAllocation":True,"started":now()}
+         lease_save()
+         assert original_bindings()==original_before
+         r["originalPackageBefore"]=original_package()
+-        rows=snapshot();manifest={"schema":"pinkha.task-stream-original-failure-full-manifest/1",
++        rows=snapshot();manifest={"schema":"pinkha.synchronized-dictionary-original-failure-full-manifest/1",
+             "attempt":ATTEMPT,"rows":rows,"members":len(rows),"noNativeReplay":True,
+-            "accessTimeExcludedOnlyFromStabilityComparison":True,"metadataIncludesXattrsFlagsCreationAndHardlinkIdentity":True}
++            "accessTimeExcludedOnlyFromStabilityComparison":True,"metadataIncludesXattrsFlagsCreationAndHardlinkIdentity":True,
++            "allocationBlocksRecorded":True,"maximumLogicalFileBytes":48*GIB,
++            "originalSparseFilesNotRewritten":True,"sparseExtentRestorationQualified":False}
+         put(OUT/"complete-manifest.json",manifest)
+         r["originalFailureArchive"]=seal(rows)
+         r["manifestSHA256"]=sha(OUT/"complete-manifest.json")
+@@ -580,7 +583,7 @@
+             closures.append(current_child_closure(label,p))
+         closed=all(x.get("historicallyClosed") is True for x in closures) and not any(x.get("launchIdentityUnknown") for x in r["commands"])
+         code=0 if error is None and closed and r.get("originalFailureCustodyComplete") else 1 if closed else 125
+-        r.update(status="ORIGINAL_RESOLVE_FAILURE_SEALED_NO_NATIVE_REPLAY" if code==0 else "CUSTODY_FAILED" if closed else "CLOSURE_PENDING",
++        r.update(status="ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY" if code==0 else "CUSTODY_FAILED" if closed else "CLOSURE_PENDING",
+                  exit=code,finished=now(),actualChildClosure=closures,allOwnChildrenClosed=closed,closure_pending=not closed)
+         if lease is not None:
+             lease.update(state="finished" if closed else "running",closure_pending=not closed,

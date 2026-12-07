@@ -1,0 +1,53 @@
+{
+  "actualRead": {
+    "deduplicatedAllocatedBytes": 639553536,
+    "logicalFileBytes": 40348960903,
+    "members": 8214,
+    "metadataSHA256": "7d9a4a57357fa60e9cb6646182cf0bdad11b29ede7886144710ae28da257ca70",
+    "originalCustodyMissingPath": "UNKNOWN",
+    "strictFirstPassSHA256": "7b01128f2a5d058b5c52e700f18a4a95c9d0d790bb4dab25b9bbbd54241bbda8",
+    "strictSecondPassTimedOut": true
+  },
+  "invariants": [
+    "No resolver/compiler/test/device calls.",
+    "Unchanged canonical owner/foreign/legacy67fe accounting and full still-held manual native demand retained at admission.",
+    "No old receipt/lease/source/cache writes or deletion.",
+    "Strict whole before/after content, owner/type/mode/ns times,raw xattrs/flags/birth/links/inodes/blocks; archive every logical byte with bounded chunk checks.",
+    "Archive restoration/sparse extent layout is not qualified. Original physical sparse files remain unchanged.",
+    "Only Root may release ended manual hold after actual full custody and independent closure.",
+    "No retry or candidate authority."
+  ],
+  "originalResult": {
+    "actualCases": null,
+    "cacheReuseSafe": false,
+    "custodyComplete": false,
+    "nativeExit": -15,
+    "resolveExit": 0,
+    "sourceStable": true,
+    "tests_run": null
+  },
+  "proposedCustody": {
+    "additionalNative": false,
+    "cleanupSeconds": 60,
+    "logicalBytesBound": 51539607552,
+    "memoryBytes": 268435456,
+    "outerSeconds": 600,
+    "outputDiskBytes": 1073741824,
+    "singleFileBytesBound": 34359738368,
+    "withinExistingHeldNativeDiskBytes": 2684354560,
+    "withinExistingHeldNativeMemoryBytes": 2147483648,
+    "workSeconds": 480
+  },
+  "reason": "Actual original baseline compilation interrupted after live budget lstat race; original complete custody failed separately with unknown path.",
+  "rootActualReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-root-actual-failure-review-r1/root-actual-failure-and-producer-closure-r1.json",
+    "sha256": "df6eebd7f3e3074ddb1d7ef41c2018621902b391e22502b926ecbb7060844738"
+  },
+  "schema": "pinkha.synchronized-dictionary-original-failure-custody-plan/1",
+  "scope": [
+    "Entire original controls/evidence including XCResult/logs/.next",
+    "Entire original workspace/source/private caches including all37GiB sparse compilation-cache logical files",
+    "Both original leases and three original lock files"
+  ],
+  "status": "SOURCE_ONLY_NO_EXECUTION_ALLOCATION"
+}

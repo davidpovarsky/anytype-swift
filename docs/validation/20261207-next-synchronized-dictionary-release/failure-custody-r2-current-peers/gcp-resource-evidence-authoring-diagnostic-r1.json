@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha.gcp-authoring-diagnostic/1",
+  "scope": "GCP-only resource evidence authoring",
+  "failure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1eb53773796c4e32a60b7f707b1be0f6/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1eb53773796c4e32a60b7f707b1be0f6/script.py\", line 16, in <module>\n    sources.append(put(D/'actual-gcp-history-sealer-job.json',(json.dumps({\"ok\":true,\"job\":{\"id\":\"job_47aabd54c8a0\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796666736.567632,\"started_at\":\"2026-12-07T18:05:36.605140+00:00\",\"finished_at\":\"2026-12-07T18:05:38.092496+00:00\",\"duration_s\":1.49,\"error\":null,\"output_truncated\":false,\"timeout_s\":100,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"receipt\\\": {\\\"schema\\\": \\\"pinkha.synchronized-dictionary-gcp-failure-custody-readback/1\\\", \\\"status\\\": \\\"FULL_GCP_HISTORY_SEALED_NO_MAC_CUSTODY_CLAIM\\\", \\\"at\\\": \\\"2026-12-07T18:05:38.032071+00:00\\\", \\\"archive\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-complete-gcp-failure-custody-r1/complete-gcp-failure.tar.gz\\\", \\\"bytes\\\": 7353546, \\\"sha256\\\": \\\"eb527a06fdc04ac260869d8bf3db9ccc57b6070b1b5ea1b923509398b6d61aef\\\", \\\"gitBlob\\\": \\\"b4fb2f0af3ef289af3d7c2235f62f7f7724cc98e\\\"}, \\\"manifest\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-complete-gcp-failure-custody-r1/complete-manifest.json\\\", \\\"bytes\\\": 60807, \\\"sha256\\\": \\\"5923c54db11ba072711ea919d6fe5d022c5d2b3c1cd1cc4d0a657ad285ddb585\\\"}, \\\"members\\\": 167, \\\"files\\\": 159, \\\"fileBytes\\\": 41564357, \\\"everyMemberReadBack\\\": true, \\\"allOriginalRowsExactAfter\\\": true, \\\"nativeInvocationCount\\\": 0, \\\"MacInvocationCount\\\": 0, \\\"manualHoldReleased\\\": false, \\\"elapsed\\\": 1.3917027179850265, \\\"kernelSelfMaxRSSBytes\\\": 35647488}, \\\"receiptFile\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-complete-gcp-failure-custody-r1/seal-readback.json\\\", \\\"bytes\\\": 1136, \\\"sha256\\\": \\\"eb3aa9d7b405422a6e22f28a5305df0e3d35d3b544c5d385f9f9b9402fa9da6c\\\"}}\"}},ensure_ascii=False,indent=2)+'\\n').encode()))\n                                                                                ^^^^\nNameError: name 'true' is not defined. Did you mean: 'True'?",
+    "duration": 0.22,
+    "returncode": 1,
+    "hub_request_id": "hreq_6f26a60cbc004b2c"
+  },
+  "existingReadback": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_42f38d0e515f46608685372b4fab534b/script.py"
+    ],
+    "output": "[{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-complete-gcp-failure-custody-r1/executed-gcp-history-sealer.py\", \"bytes\": 23988, \"sha256\": \"c0228085c974beaa7870a518b13c4adc8f656b21fe6b90664b0b23dff4e508ab\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline-r1-complete-gcp-failure-custody-r1/actual-gcp-history-sealer-job.json\", \"absent\": true}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/actual-current-peer-grant-binding-r1.json\", \"absent\": true}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/pdf-current-root-grant-evidence-r1.json\", \"absent\": true}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/canonical-heartbeat-update-r1.json\", \"absent\": true}]",
+    "duration": 0.07,
+    "returncode": 0
+  },
+  "cause": "JSON booleans were directly interpolated into Python data instead of parsed JSON. One source evidence file was already created; read-only exact existence/hash checks preceded correction.",
+  "productOrControllerChanged": false,
+  "MacInvocationCount": 0,
+  "nativeInvocationCount": 0
+}

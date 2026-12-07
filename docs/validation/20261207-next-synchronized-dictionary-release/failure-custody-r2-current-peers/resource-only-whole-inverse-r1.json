@@ -1,0 +1,90 @@
+{
+  "GCPBoundary": "Zero archive bytes staged on GCP; separate64MiB/256MiB source/output ceiling and fresh4GiB+64MiB free gate. Mac archive/output\u22641GiB is contained within the separately held2560MiB native disk budget.",
+  "launcher": {
+    "allDefinitionsExact": [
+      "write",
+      "absent",
+      "interrupted"
+    ],
+    "exactRemoteArgumentBytes": 52224,
+    "operations": [
+      {
+        "after": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers",
+        "before": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r1",
+        "count": 1
+      },
+      {
+        "after": "seal_original_failure_r2.py",
+        "before": "seal_original_failure_r1.py",
+        "count": 1
+      },
+      {
+        "after": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2",
+        "before": "690601bb748ca92d4e63846581f67c31ae2643c5d42187e1ca543c726d011a70",
+        "count": 1
+      },
+      {
+        "after": "<exact-dictionary-failure-custody7b1e0d29>",
+        "before": "<exact-dictionary-failure-custody690601bb>",
+        "count": 1
+      },
+      {
+        "after": "os,re,resource,shlex,shutil,signal",
+        "before": "os,re,resource,shlex,signal",
+        "count": 1
+      },
+      {
+        "after": "gcp_free=shutil.disk_usage(BASE).free\nassert gcp_free>4*1024**3+64*1024**2,\"Current GCP OS floor plus source output budget\"\nassert not os.path.lexists(OUTPUT)",
+        "before": "assert not os.path.lexists(OUTPUT)",
+        "count": 1
+      },
+      {
+        "after": "\"GCPDiskBudget\":64*1024**2,\"GCPMemoryBudget\":256*1024**2,\n   \"GCPArchiveStorageBytes\":0,\"archiveStagedOnGCP\":False,\"gcpFreeBytesBeforeLaunch\":gcp_free,\n   \"gcpOSFloorBytes\":4*1024**3,\"gcpFutureOutputBudgetBytes\":64*1024**2}",
+        "before": "\"GCPDiskBudget\":64*1024**2,\"GCPMemoryBudget\":256*1024**2}",
+        "count": 1
+      }
+    ],
+    "parentSHA256": "03a9017f618516910a5ab932c1b1e82e4d1c52b1467a87452b4d6b5403d9760e",
+    "sha256": "926a6558d6c2eb49bff75f5ece5299fb9bc825bfad2c4c9b6292f0cdc76dde31",
+    "wholeInverseExact": true
+  },
+  "peerBoundary": "Only an additive PDF1184MiB/1792MiB floor keyed to exact existing agent/conversation; immutable90bbe and all other peers/unknown holds unchanged.",
+  "schema": "pinkha.synchronized-dictionary-custody-resource-successor/1",
+  "sealer": {
+    "after": "        peer=dict(peer)\n        if peer.get(\"agent_id\")==\"agent-ebb7b5e133444fe2b05edab1e3730b6d\" and peer.get(\"conversation_id\")==CONVERSATION:\n            peer[\"diskBytes\"]=max(peer[\"diskBytes\"],1184*MIB)\n            peer[\"memoryBytes\"]=max(peer[\"memoryBytes\"],1792*MIB)\n",
+    "before": "        peer=dict(peer)\n",
+    "parentSHA256": "690601bb748ca92d4e63846581f67c31ae2643c5d42187e1ca543c726d011a70",
+    "sha256": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2",
+    "unchangedTopLevelFunctions": [
+      "now",
+      "remaining",
+      "sha",
+      "put",
+      "save",
+      "lease_save",
+      "absent",
+      "stop_owned",
+      "command",
+      "run",
+      "acquire",
+      "interrupted",
+      "reap_owned",
+      "current_child_closure",
+      "stable",
+      "read_exact",
+      "observe_budget",
+      "original_bindings",
+      "amount",
+      "hold_original_lock",
+      "original_package",
+      "native_xattrs",
+      "inventory",
+      "snapshot",
+      "native_path",
+      "seal",
+      "main"
+    ],
+    "wholeInverseExact": true
+  },
+  "status": "SOURCE_ONLY_UNBOUND"
+}
