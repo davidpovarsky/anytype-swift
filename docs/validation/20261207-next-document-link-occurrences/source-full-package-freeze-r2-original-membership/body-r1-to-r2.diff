@@ -1,0 +1,20 @@
+--- rejected-unexecuted-r1/body
++++ corrected-r2/body
+@@ -63,7 +63,7 @@
+    bindings[name]=binding
+   assert set(bindings)==set(manifest)
+   assert sum(x['size'] for x in manifest.values())<CFG['sourceBudget']
+-  supplementary={};supplementRoot=pre/'original-contracts-r1';supplementRoot.mkdir(exist_ok=False)
++  supplementary={};supplementRoot=pre/'original-contracts-r2';supplementRoot.mkdir(exist_ok=False)
+   for name,expectedContract in CFG['contracts'].items():
+    raw=command(['git','-C',str(work),'show',expectedContract['ref']+':'+name],timeout=20).encode()
+    assert len(raw)==expectedContract['bytes'] and hashlib.sha256(raw).hexdigest()==expectedContract['sha256'],name
+@@ -87,7 +87,7 @@
+   assert r['parentPinAfter']==r['parentPinBefore']
+   assert command(['git','-C',str(work),'status','--porcelain'])=='?? .storage-pin\n'
+   frozen={'schema':'pinkha-document-link-occurrences-native-source-freeze/1','source':CFG['source'],'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCount':len(manifest),'sourceBytes':sum(x['size'] for x in manifest.values()),'sourceManifest':manifest,'sourceGitBindings':bindings,'scope':actual,'grammarPaths':CFG['apps'],'originalContracts':supplementary,'originalContractsCount':len(supplementary),'priorExcerptFindPointersBefore':pointerBefore,'priorExcerptFindPointersAfter':pointerAfter,'originalDependency':CFG['originalDependency'],'gitOnlyMapSHA256':CFG['gitOnlyMapSHA256'],'sourceOnly':True,'native':0}
+-  freezePath=pre/'native-source-freeze-r1.json';assert not freezePath.exists()
++  freezePath=pre/'native-source-freeze-r2.json';assert not freezePath.exists()
+   freezePath.write_text(json.dumps(frozen,sort_keys=True,indent=2)+'\n')
+   r.update(sourcePrepared=True,status='SOURCE_PREPARED',scope=actual,sourceCount=len(manifest),sourceManifest=manifest,sourceBytes=frozen['sourceBytes'],workspace=str(work),sourceOnly=True,
+    frozenSource={'path':str(freezePath),'bytes':freezePath.stat().st_size,'sha256':hashlib.sha256(freezePath.read_bytes()).hexdigest()},originalContractsCount=len(supplementary),oldPointersUnchanged=True,cacheReadOrMutation=False)

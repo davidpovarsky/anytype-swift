@@ -1,0 +1,44 @@
+{
+  "actualRows": 303,
+  "cause": "Namespace replacement occurred after CFG insertion and changed two inherited HeadingDestination path literals in trackedInputs. Original source files and map remain unchanged; this unexecuted controller is rejected.",
+  "controller": {
+    "bytes": 79548,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-full-package-freeze-r1/source-full-package-freeze-r1.py",
+    "sha256": "f4c9037123bcf54254b79a85f2b6e919c20a4640dcef2846112fd91f0930acde"
+  },
+  "differences": [
+    {
+      "actual": {
+        "bytes": 9532,
+        "mode": "100644",
+        "oid": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrencesIntent.swift"
+      },
+      "expected": {
+        "bytes": 9532,
+        "mode": "100644",
+        "oid": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift"
+      }
+    },
+    {
+      "actual": {
+        "bytes": 15890,
+        "mode": "100644",
+        "oid": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesIntentTests.swift"
+      },
+      "expected": {
+        "bytes": 15890,
+        "mode": "100644",
+        "oid": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift"
+      }
+    }
+  ],
+  "exact": false,
+  "expectedRows": 303,
+  "mapSHA256": "48d2316893167c9be2dd1254f658fb77ea3542a30b83b47d69e67fa1ec732ad5",
+  "nativeOrMacInvocations": 0,
+  "schema": "pinkha-link-source-generator-current-CFG-validation/1"
+}
