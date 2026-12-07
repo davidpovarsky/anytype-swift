@@ -1,0 +1,225 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-native-postflight-r1/candidate-native-independent-observer-r1.py
++++ hebrew-punctuation-native-independent-template-r1.py
+@@ -1,22 +1,27 @@
+ #!/usr/bin/env python3
+-"""UNBOUND candidate terminal-result observer template; never execute before actual outcome binding."""
++"""UNBOUND original Hebrew-punctuation baseline2 terminal-result observer; no Mac read before actual binding."""
+ import base64,collections,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-with-original-references')
+-BASE=REPO.parent;WORK=BASE/'candidate-numbered-root-r1'
+-BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'
+-OLD='dd3724011258f5a8a748fee179ef511d71ecee02';NEW='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'
++REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline')
++BASE=REPO.parent;WORK=BASE/'hebrew-punctuation-baseline-r1'
++BRANCH='codex/chatgpt-wave15-next-pdf-hebrew-punctuation-baseline-20261207'
++OLD='546644d4984b371a4fe528d1060e59468e67bf81';NEW='cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
++PUNCTUATION='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFHebrewPunctuationTests.swift'
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-OUT=BASE/'coordination/candidate-numbered-root-r1-independent-closure.json'
++OUT=BASE/'coordination/hebrew-punctuation-baseline-r1-independent-closure.json'
+ # This value must be populated from the actual, closed, hash-bound outer result.
+ # Template construction assigns no actual PID, exit code, native count or receipt hash.
+-EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 0, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json', 'leaseSHA256': '8a8dcaa90c925b5689a9c300eb9aef98bacbf02cf44db7fa302b4625aad12cef', 'nativeResult': {'dependencyCount': 417, 'failedMethods': [], 'inputCount': 294, 'nativeAcceptance': True, 'ownedClosureVerified': True, 'passedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-numbered-root-r1/result-controller.json', 'resolveExit': 0, 'sha256': '6739450a9f9961224da9fa8783de21ad80a7ee7b2f2ff14965d4fe60c95309aa', 'startedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'testExit': 0}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-outer.json', 'receiptSHA256': 'a747f95c874e050c4aa0aa1adf66d351744e5675ca456c30c2aff9bed3683e1c', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
++EXPECTED=None
++# Future exact native-spec/wrapper hashes are bound only after actual source freeze and native closure.
++CONTROL_BINDING=None
+ assert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'
++assert isinstance(CONTROL_BINDING,dict) and set(CONTROL_BINDING)=={'specSHA256','wrapperSHA256'}, 'UNBOUND: actual executed control hashes must be bound'
++assert all(type(value) is str and re.fullmatch(r'[0-9a-f]{64}',value) for value in CONTROL_BINDING.values())
+ 
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not os.path.lexists(OUT)
+@@ -235,8 +240,9 @@
+         assert typ==b'blob' and mode in [b'100644',b'100755']
+         data=regular_bytes(REPO/n);assert blob(data)==oid.decode(),n
+         source[n]={'bytes':len(data),'sha256':h(data),'gitBlob':oid.decode()}
+-    assert len(source)==294
++    assert len(source)==297
+     expected={FIXTURE:'68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc',
++      PUNCTUATION:'d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift':'b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1',
+       'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift':'ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68',
+       'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift':'743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c'}
+@@ -286,7 +292,7 @@
+  return out
+ def source_binding():
+  assert git('rev-parse','HEAD').decode().strip()==OLD and git('status','--porcelain=v1','-z','--untracked-files=all')==b''
+- before=j(WORK/'inputs-before.json');after=j(WORK/'inputs-after.json');assert before==after and len(before)==294
++ before=j(WORK/'inputs-before.json');after=j(WORK/'inputs-after.json');assert before==after and len(before)==297
+  tree=git('ls-tree','-rz',OLD,'--','Modules/PinkhaKit');out={}
+  for row in tree.split(b'\0'):
+   if not row:continue
+@@ -297,6 +303,7 @@
+   out[n]={'bytes':len(b),'sha256':h(b),'gitBlob':oid.decode(),'gitMode':mode.decode()}
+  assert set(out)==set(before)
+  assert out[FIXTURE]['sha256']=='68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc'
++ assert out[PUNCTUATION]['sha256']=='d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21'
+  assert out['Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift']['sha256']=='b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1'
+  assert out['Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift']['sha256']=='ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68'
+  return out
+@@ -365,7 +372,8 @@
+  value=raw.decode()
+  events=re.findall(r"Test Case '-\[(?:\w+\.)?(\w+) (test\w+)\]' (started|passed|failed)",value)
+  expected=[(x['class'],x['method']) for x in spec['methodPairs']]
+- assert len(expected)==10 and len(set(expected))==10
++ assert len(expected)==2 and len(set(expected))==2
++ assert expected==[('PinkhaPDFHebrewPunctuationTests','testOriginalLongHebrewPunctuationBodyDocuments'),('PinkhaPDFHebrewPunctuationTests','testOriginalLongHebrewPunctuationCanonicalTableCells')]
+  assert all((c,m) in expected for c,m,event in events),events
+  pairs={event:[(c,m) for c,m,e in events if e==event] for event in ['started','passed','failed']}
+  for event,key in [('started','startedMethods'),('passed','passedMethods'),('failed','failedMethods')]:
+@@ -376,7 +384,7 @@
+  summaries=re.findall(r'Executed (\d+) tests?, with (\d+) failures? \((\d+) unexpected\)',value)
+  assert [list(row) for row in summaries]==native['nativeCaseSummaries']
+  # Per-class and overall summaries are retained verbatim; none is silently
+- # replaced with a ten-method total, or counted as a distinct native method.
++ # replaced with a two-method total, or counted as a distinct native method.
+  failures=[line for line in value.splitlines() if 'error:' in line or 'XCTAssert' in line or 'threw error' in line]
+  exact=(collections.Counter(pairs['started'])==collections.Counter(expected) and
+         collections.Counter(pairs['passed'])==collections.Counter(expected) and not pairs['failed'])
+@@ -384,18 +392,18 @@
+  elif not pairs['started'] and native['testExit'] is None:outcome='RESOLVE_ONLY_NO_METHODS'
+  elif not pairs['started']:outcome='COMPILE_OR_DISCOVERY_ONLY_NO_METHODS'
+  elif pairs['failed']:outcome='METHOD_FAILURES_RETAINED'
+- elif exact:outcome='TEN_METHODS_PASSED_PENDING_REMAINING_GUARDS'
++ elif exact:outcome='TWO_METHODS_PASSED_PENDING_REMAINING_GUARDS'
+  else:outcome='PARTIAL_METHOD_EXECUTION_NO_ACCEPTANCE'
+  return {'events':[{'class':c,'method':m,'event':e} for c,m,e in events],
+   'counts':{key:len(rows) for key,rows in pairs.items()},'rawCaseSummaries':[list(row) for row in summaries],
+-  'failureLines':failures,'allTenMethodsPassed':exact,'observedOutcome':outcome,
++  'failureLines':failures,'allTwoMethodsPassed':exact,'observedOutcome':outcome,
+   'log':record(path) if path.exists() else {'path':str(path),'absent':True}}
+ 
+ documents={};held=[]
+-proof={'schema':'pinkha-candidate-numbered-root-independent-native-closure/1','status':'VERIFYING','at':now(),
+- 'source':OLD,'phase':'candidate-numbered-root-r1','observerPID':os.getpid(),'observerPGID':os.getpgrp(),
++proof={'schema':'pinkha-hebrew-punctuation-independent-native-closure/1','status':'VERIFYING','at':now(),
++ 'source':OLD,'phase':'hebrew-punctuation-baseline-r1','observerPID':os.getpid(),'observerPGID':os.getpgrp(),
+  'nativeReplays':0,'cacheMutation':False,'gitMutation':False,'sourceMutation':False,
+- 'productAcceptance':'NOT_ASSERTED','bounds':{'seconds':120,'memoryBytes':LIMIT},
++ 'productAcceptance':'NOT_ASSERTED','baselineObservationOnly':True,'bounds':{'seconds':120,'memoryBytes':LIMIT},
+  'copy804':'OPEN','color69':'OPEN','dynamicFirstNoteFullPDFAndApp':'NOT_ASSERTED'}
+ def retain(name,path,digest=None):
+  raw=bytes_checked(path,digest);documents[name]=raw;return json.loads(raw)
+@@ -403,21 +411,25 @@
+  # No-result/admission-only paths require their actual outcome-specific binding;
+  # this terminal-result template never manufactures a result from an absent file.
+  assert EXPECTED.get('nativeResult') is not None,'No terminal native result: preserve raw admission/outer evidence and review its actual closure path'
+- assert EXPECTED['receipt']==str(BASE/'coordination/candidate-numbered-root-r1-outer.json')
+- assert EXPECTED['lease']==str(P('/Users/m1/.local/state/mac-storage/leases')/'pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json')
++ assert EXPECTED['receipt']==str(BASE/'coordination/hebrew-punctuation-baseline-r1-outer.json')
++ assert EXPECTED['lease']==str(P('/Users/m1/.local/state/mac-storage/leases')/'pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json')
+  assert EXPECTED['nativeResult']['path']==str(WORK/'result-controller.json')
+  native=retain('result-controller.json',WORK/'result-controller.json',EXPECTED['nativeResult']['sha256'])
+  outer=retain('outer.json',P(EXPECTED['receipt']),EXPECTED['receiptSHA256'])
+- assert outer['innerAdmission']['path']==str(BASE/'candidate-numbered-root-r1-admission.json')
++ assert outer['innerAdmission']['path']==str(BASE/'hebrew-punctuation-baseline-r1-admission.json')
+  admit=retain('admission.json',P(outer['innerAdmission']['path']),outer['innerAdmission']['sha256'])
+- spec=retain('spec.json',BASE/'candidate-numbered-root-r1-spec.json','68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282')
+- assert spec['source']==OLD and spec['phase']==native['phase']=='candidate-numbered-root-r1'
++ spec=retain('spec.json',BASE/'hebrew-punctuation-baseline-r1-spec.json',CONTROL_BINDING['specSHA256'])
++ assert spec['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS'
++ assert spec['sourceFreeze']['independentClosureVerified'] is True
++ assert spec['source']==OLD and spec['phase']==native['phase']=='hebrew-punctuation-baseline-r1'
+  assert native['source']==outer['source']==OLD and outer['phase']==native['phase']
+- assert native['controllerSHA256']==outer['controllerSHA256']=='ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4'
+- assert outer['specSHA256']=='68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282'
+- assert outer['wrapperSHA256']=='fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83'
+- assert native['expectedMethods']==spec['methods'] and len(spec['methods'])==10 and len(spec['classes'])==6
++ assert native['controllerSHA256']==outer['controllerSHA256']=='ff2d5bcc8764921ea337d56183896113d5bc92ef3d6271a23454d949749926da'
++ assert outer['specSHA256']==CONTROL_BINDING['specSHA256']
++ assert outer['wrapperSHA256']==CONTROL_BINDING['wrapperSHA256']
++ assert native['expectedMethods']==spec['methods'] and len(spec['methods'])==2 and spec['classes']==['PinkhaPDFHebrewPunctuationTests']
+  assert native['originalReferenceCaptureOnly'] is False and native['productAcceptance']=='NOT_ASSERTED'
++ assert native['baselineObservationOnly'] is True
++ assert native['punctuationFixtureSHA256']==spec['punctuationFixtureSHA256']=='d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21'
+  assert not any(spec[k] for k in ['captureOriginalBodyOracle','captureOriginalFootnoteOracle','captureOriginalNumberedRootOracle','captureOriginalStyledOracle'])
+  assert native['writerSHA256']==spec['writerSHA256']=='b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1'
+  assert native['fixtureSHA256']==spec['fixtureSHA256']=='68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc'
+@@ -431,7 +443,7 @@
+  boundedExit=125 if native['cancellationSignal'] is not None or rawExit<0 else rawExit
+  assert native['controllerOutcomeExit']==boundedExit
+  wrapper=retain('wrapper-launch-result.json',P(outer['innerWrapperReceipt']['path']),outer['innerWrapperReceipt']['sha256'])
+- assert outer['innerWrapperReceipt']['path']==str(BASE/'coordination/candidate-numbered-root-r1-launch-result.json')
++ assert outer['innerWrapperReceipt']['path']==str(BASE/'coordination/hebrew-punctuation-baseline-r1-launch-result.json')
+  assert wrapper['controllerReturncode']==admit['controllerExit'] and wrapper['returncode']==outer['exitCode']
+  assert wrapper['controllerSHA256']==native['controllerSHA256'] and wrapper['specSHA256']==outer['specSHA256']
+  proof['nativeProcessObservations']=[observe(outer['supervisorPID'],outer['supervisorPGID']),observe(outer['wrapperPID'],outer['wrapperPID'])]
+@@ -447,7 +459,7 @@
+  if native['testExit'] is not None:assert native['phases'][1]['exit']==native['testExit']
+  assert all(closed(x) for x in proof['nativeProcessObservations'])
+  proof['finishedLeases']=[]
+- assert outer['nativeLease']['path']==str(P('/Users/m1/.local/state/mac-storage/leases')/'pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1.json')
++ assert outer['nativeLease']['path']==str(P('/Users/m1/.local/state/mac-storage/leases')/'pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1.json')
+  for name,path,digest,expectedExit in [('launch-lease.json',P(EXPECTED['lease']),EXPECTED['leaseSHA256'],outer['exitCode']),('native-lease.json',P(outer['nativeLease']['path']),outer['nativeLease']['sha256'],native['controllerOutcomeExit'])]:
+   lease=retain(name,path,digest)
+   assert lease['state']=='finished' and lease.get('closure_state')=='verified' and not lease.get('closure_pending',False) and lease['exit']==expectedExit
+@@ -461,7 +473,7 @@
+   handle=path.open('rb');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);held.append(handle)
+   proof['fourLocks'].append({'path':str(path),'availableBeforeRead':True,'heldDuringRead':True})
+  source=source_binding();references=reference_binding()
+- assert native['inputsStable'] and native['inputCount']==len(source)==294 and native['gitStatusAfter']==''
++ assert native['inputsStable'] and native['inputCount']==len(source)==297 and native['gitStatusAfter']==''
+  assert native['additionalInputsStable'] and native['additionalInputCount']==len(references)==71 and native['additionalInputs']==references
+  proof['sourceGitBindings']=source;proof['sourceCount']=len(source)
+  proof['originalReferenceGitBindings']=references;proof['referenceCount']=len(references);proof['referenceLogicalBytes']=239563156
+@@ -474,7 +486,7 @@
+   proof['dependencyBinding']='NOT_REACHED_AFTER_RESOLVE_FAILURE'
+  proof['methods']=observed_methods(native)
+  sourceOK=native['inputsStable'] and native['additionalInputsStable'] and native['dependencyStable'] and native['ownedClosureVerified']
+- derived=(native['cancellationSignal'] is None and native['testExit']==0 and proof['methods']['allTenMethodsPassed'] and sourceOK)
++ derived=(native['cancellationSignal'] is None and native['testExit']==0 and proof['methods']['allTwoMethodsPassed'] and sourceOK)
+  assert native['nativeAcceptance'] is derived
+  proof['actualComponentNativeAcceptance']=derived
+  if native['startedMethods']:
+@@ -486,11 +498,11 @@
+   proof['currentLiveAndSealedBinaryMembers']=38;proof['binary']=native['binary'];proof['binaryExecutionScope']='ACTUAL_STARTED_METHODS'
+  else:
+   assert native['binary'] is None
+-  proof['currentLiveAndSealedBinaryMembers']=None;proof['binaryExecutionScope']='NO_EXECUTED_CANDIDATE_BUNDLE_ASSERTED'
+- # The two prior bundles are sealed-only after this attempt; neither prior
+- # manifest is compared to a candidate build's current live output.
++  proof['currentLiveAndSealedBinaryMembers']=None;proof['binaryExecutionScope']='NO_EXECUTED_BASELINE_BUNDLE_ASSERTED'
++ # All three prior bundles are sealed-only after this attempt; no prior
++ # manifest is compared to this baseline build's current live output.
+  proof['retainedHistoricalBundles']=[]
+- for key in ['previous','retainedOriginalNumberedBaseline']:
++ for key in ['previous','retainedOriginalReference','retainedOriginalNumberedBaseline']:
+   prior=spec[key];manifest=j(prior['manifest'],prior['manifestSHA256'])
+   assert len(manifest)==38 and regular_map(P(prior['bundle']))==manifest
+   j(prior['receipt'],prior['receiptSHA256'])
+@@ -505,9 +517,9 @@
+  if native['resolveExit']==0:
+   for name in ['dependency-before.json','dependency-after.json']:retain(name,WORK/name)
+  assert bytes_checked(WORK/'result-controller.json')==documents['result-controller.json'] and bytes_checked(P(EXPECTED['receipt']))==documents['outer.json']
+- proof['status']='ACTUAL_CANDIDATE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED'
++ proof['status']='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED'
+ except BaseException as error:
+- proof.update(status='CANDIDATE_CLOSURE_DIAGNOSTIC_ERROR',error=repr(error),traceback=traceback.format_exc())
++ proof.update(status='BASELINE_CLOSURE_DIAGNOSTIC_ERROR',error=repr(error),traceback=traceback.format_exc())
+ finally:
+  for handle in reversed(held):fcntl.flock(handle,fcntl.LOCK_UN);handle.close()
+  proof['locksReleasedAfterRead']=True
+@@ -515,9 +527,9 @@
+  proof['observerChildren']=list(RETIRED.values());proof['observerActivePIDs']=list(ACTIVE)
+  proof['freshObserverChildren']=[observe(row['pid'],row['pgid']) for row in RETIRED.values()]
+  proof['allOwnObserverGroupsClosed']=not ACTIVE and all(closed(x) for x in proof['freshObserverChildren']) and all(row['retired'] and row['wait4ReapedExactOwnPID'] and row['groupObservationAfterRetirement']==[] for row in RETIRED.values())
+- if not proof['allOwnObserverGroupsClosed']:proof['status']='CANDIDATE_OBSERVER_CLOSURE_PENDING'
++ if not proof['allOwnObserverGroupsClosed']:proof['status']='BASELINE_OBSERVER_CLOSURE_PENDING'
+  proof.update(finished=now(),kernelSelfPeak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,kernelChildPeak=CHILD_MAX_RSS)
+- if proof['kernelSelfPeak']+proof['kernelChildPeak']>LIMIT:proof['status']='CANDIDATE_OBSERVER_MEMORY_BOUND_FAILED'
++ if proof['kernelSelfPeak']+proof['kernelChildPeak']>LIMIT:proof['status']='BASELINE_OBSERVER_MEMORY_BOUND_FAILED'
+  data=(json.dumps(proof,indent=2,sort_keys=True)+'\n').encode()
+  with OUT.open('xb') as q:q.write(data)
+  assert OUT.read_bytes()==data
+@@ -525,4 +537,4 @@
+  rows={name:{'bytes':len(b),'sha256':h(b),'base64':base64.b64encode(b).decode()} for name,b in documents.items()}
+  bundle=json.dumps(rows,sort_keys=True).encode();assert len(bundle)<=8*MIB
+  print(json.dumps({'status':proof['status'],'nativeReplays':0,'proofPath':str(OUT),'proofBytes':len(data),'proofSHA256':h(data),'bundleBytes':len(bundle),'bundleSHA256':h(bundle),'bundleZ':base64.b64encode(zlib.compress(bundle,9)).decode(),'artifactCount':proof.get('artifactCount'),'artifactLogicalBytes':proof.get('artifactLogicalBytes'),'observerPID':os.getpid(),'observerPGID':os.getpgrp()}),flush=True)
+-sys.exit(0 if proof['status']=='ACTUAL_CANDIDATE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' else 125)
++sys.exit(0 if proof['status']=='ACTUAL_BASELINE_RESULT_AND_INDEPENDENT_CLOSURE_VERIFIED' else 125)
