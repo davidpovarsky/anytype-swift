@@ -1,0 +1,162 @@
+--- 72580-source-only.py
++++ run_original_task_stream_baseline.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2*GIB, 1536*MIB
+@@ -756,11 +756,105 @@
+ 
+ 
+ 
++def protected_failure_snapshot():
++    """Read the accepted failed attempt without changing or reusing its paths."""
++    disposition=json.loads(exact_input("prior-failure/root-disposition.json",
++        "33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886"))
++    proof=json.loads(exact_input("prior-failure/independent-proof.json",
++        "b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b"))
++    manifest_raw=exact_input("prior-failure/complete-manifest.json",
++        "9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc")
++    manifest=json.loads(manifest_raw)
++    assert disposition["status"]=="COMPLETE_ORIGINAL_FAILURE_CUSTODY_AND_INDEPENDENT_CLOSURE_VERIFIED"
++    assert disposition["actualNativeResolverExit"]==1 and disposition["actualNativeTests"]==0
++    assert disposition["oldRawPendingSupervisorLeaseUnmodified"] is True
++    assert disposition["oldPendingLedgerRecordMustStillBeCountedConservativelyByFutureAdmission"] is True
++    assert disposition["genericLeaseExceptionAuthorized"] is False
++    assert proof["custodyPass"] is True and proof["nativeTests"]==0
++    assert proof["originalRawPendingLeaseUnchanged"] is True
++    assert disposition["completeReconciliationSHA256"]=="b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b"
++    assert manifest["schema"]=="pinkha.task-stream-original-failure-full-manifest/1"
++    assert manifest["attempt"]=="baseline-r1-20261207-0400" and manifest["members"]==277
++    assert manifest["noNativeReplay"] is True and len(manifest["rows"])==277
++    old_control=P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1")
++    old_work=P("/Users/m1/builds/pinkha-next-task-stream-completion-255b921a")
++    old_custody=P("/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure")
++    assert old_work!=WORK and old_control!=control
++    roots={"original-controls":old_control,"original-workspace":old_work,
++           "previous-failed-custody":old_custody}
++    single={
++        "original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json":
++            LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400.json",
++        "original-leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json":
++            LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json",
++        "original-locks/pinkha-task-stream-255b921a-workspace.lock":
++            LEDGER/"locks/pinkha-task-stream-255b921a-workspace.lock",
++        "original-locks/pinkha-task-stream-255b921a-private-cache.lock":
++            LEDGER/"locks/pinkha-task-stream-255b921a-private-cache.lock",
++        "original-locks/pinkha-task-stream-255b921a-native.lock":
++            LEDGER/"locks/pinkha-task-stream-255b921a-native.lock",
++        "previous-failed-custody-lease.json":
++            LEDGER/"leases/pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json"}
++    paths=dict(single)
++    for prefix,root in roots.items():
++        assert root.is_dir() and not root.is_symlink() and root.resolve()==root
++        for directory,dirs,files in os.walk(root,followlinks=False):
++            remaining();dirs.sort();files.sort()
++            nodes=[P(directory),*[P(directory)/name for name in files],
++                   *[P(directory)/name for name in dirs if (P(directory)/name).is_symlink()]]
++            for path in nodes:
++                name=path.relative_to(root).as_posix()
++                key=prefix if name=="." else prefix+"/"+name
++                assert key not in paths and len(paths)<278
++                paths[key]=path
++    assert set(paths)==set(manifest["rows"]), "Original failure tree membership changed"
++    checked={}
++    for name,path in sorted(paths.items()):
++        remaining();before=path.lstat();expected=manifest["rows"][name]
++        assert path.resolve()==path and not path.is_symlink()
++        actual={"dev":before.st_dev,"ino":before.st_ino,"mode":stat.S_IMODE(before.st_mode),
++                "uid":before.st_uid,"gid":before.st_gid,"nlink":before.st_nlink,
++                "mtime_ns":before.st_mtime_ns,"ctime_ns":before.st_ctime_ns,
++                "birthtime":getattr(before,"st_birthtime",None),"flags":getattr(before,"st_flags",None)}
++        assert before.st_uid==501
++        if stat.S_ISREG(before.st_mode):
++            actual.update(type="file",size=before.st_size,sha256=sha(path))
++        else:
++            assert stat.S_ISDIR(before.st_mode)
++            actual.update(type="directory",size=0)
++        # Raw xattrs stay in the exact accepted manifest/archive. This read binds
++        # every original inode and ctime; it makes no new native-xattr replay claim.
++        assert actual=={k:v for k,v in expected.items() if k!="xattrsBase64"}
++        assert stable_identity(path.lstat())==stable_identity(before)
++        checked[name]=actual
++    archive=proof["archive"];assert disposition["archive"]==archive
++    assert archive["path"]=="/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz"
++    assert archive["bytes"]==50799703 and archive["sha256"]=="31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1"
++    p=P(archive["path"]);before=p.lstat()
++    assert stat.S_ISREG(before.st_mode) and before.st_uid==501 and not p.is_symlink() and p.resolve()==p
++    assert before.st_size==archive["bytes"] and sha(p)==archive["sha256"]
++    assert stable_identity(p.lstat())==stable_identity(before)
++    for binding in list(proof["files"].values())+proof["originalBindings"]:
++        p=P(binding["path"]);raw=regular(p)
++        assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
++    assert regular(P(proof["files"]["manifest"]["path"]))==manifest_raw
++    prior_lease=json.loads(regular(P(proof["files"]["lease"]["path"])))
++    assert prior_lease["state"]=="finished" and prior_lease["exit"]==0
++    assert prior_lease["closure_pending"] is False and prior_lease["closure_state"]=="verified"
++    return {"rootDispositionSHA256":"33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886",
++            "independentProofSHA256":"b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b",
++            "manifestSHA256":"9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc",
++            "originalNodes":len(checked),"contentAndStableMetadataSHA256":
++                hashlib.sha256(json.dumps(checked,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
++            "archiveSHA256":archive["sha256"],"originalRawPendingRecordUnmodified":True,
++            "originalPhaseReused":False,"originalProcessSignals":False,
++            "newNativeXattrOrRestoreQualification":False}
++
+ def validate_controls(args):
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -780,7 +874,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("baseline-r1-[0-9]{8}-[0-9]{4}",spec["attempt"])
++    assert re.fullmatch("baseline-r2-[0-9]{8}-[0-9]{4}",spec["attempt"])
+     assert allocation["schema"]=="pinkha.task-stream-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":"baseline","methods":13,"attempt":spec["attempt"],
+@@ -863,6 +957,8 @@
+ def execute_baseline(args):
+     global lease
+     validate_controls(args)
++    r["priorFailureBefore"]=protected_failure_snapshot()
++    save()
+     capacity("admission")
+     for name in ["pinkha-task-stream-255b921a-workspace.lock",
+                  "pinkha-task-stream-255b921a-private-cache.lock",
+@@ -953,7 +1049,8 @@
+     except BaseException as final_error:
+         r["finalEvidenceError"]=repr(final_error); r["custodyComplete"]=False
+     r["cacheReuseSafe"]=bool(all_closed and r.get("custodyComplete") and r.get("sourceStable")
+-                              and r.get("dependenciesStable") and r.get("sourceAndDependencyProofComplete"))
++                              and r.get("dependenciesStable") and r.get("sourceAndDependencyProofComplete")
++                              and r.get("priorFailureStable"))
+     native_exit=r.get("nativeExit")
+     if not all_closed: exit_code=125; status="CLOSURE_PENDING"
+     elif error is not None: exit_code=75 if not r["nativeDispatched"] and not r.get("resolveDispatched") else 1; status="ACTUAL_PHASE_FAILURE_RETAINED"
+@@ -1005,6 +1102,15 @@
+     except BaseException as caught:
+         error=caught
+         r["traceback"]=traceback.format_exc()
++    if r.get("priorFailureBefore") is not None:
++        try:
++            r["priorFailureAfter"]=protected_failure_snapshot()
++            assert r["priorFailureAfter"]==r["priorFailureBefore"], "Protected original failure changed"
++            r["priorFailureStable"]=True
++        except BaseException as prior_error:
++            r["priorFailureStable"]=False
++            r["priorFailurePostflightError"]=repr(prior_error)
++            if error is None: error=prior_error
+     exit_code=close_phase(error)
+     signal.alarm(0)
+     print(json.dumps({"status":r.get("status"),"exit":exit_code,"phase":str(phase) if phase else None,

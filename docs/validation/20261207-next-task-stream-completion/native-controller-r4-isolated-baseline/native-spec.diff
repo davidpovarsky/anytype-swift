@@ -1,0 +1,129 @@
+--- actual-f091-native-spec.json
++++ distinct-native-spec.json
+@@ -1,13 +1,13 @@
+ {
+   "schema": "pinkha.task-stream-baseline-native-spec/1",
+   "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+-  "attempt": "baseline-r1-20261207-0400",
++  "attempt": "baseline-r2-20261207-0540",
+   "cohort": "baseline",
+   "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+   "candidateSourceNotAuthorized": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+-  "controllerSHA256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+-  "work": "/Users/m1/builds/pinkha-next-task-stream-completion-255b921a",
+-  "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1",
++  "controllerSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
++  "work": "/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a",
++  "control": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "methods": 13,
+   "nativeDiskBytes": 2147483648,
+@@ -20,23 +20,24 @@
+       "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+       "diskBytes": 268435456,
+-      "memoryBytes": 268435456
++      "memoryBytes": 268435456,
++      "note": "Current Root source/read forecast. Root reported Study intake CCD294; no original owner release."
+     },
+     {
+       "label": "research",
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 276824064,
+-      "memoryBytes": 536870912,
+-      "note": "Root explicit source64MiB/256MiB plus pending custody200MiB/256MiB after actual Study10 closure0f9d/de053; no Study native reservation remains."
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
++      "note": "Actual Research native and custody closed; current source64MiB/256MiB, per explicit owner report."
+     },
+     {
+       "label": "pdf",
+       "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 167772160,
+-      "memoryBytes": 268435456,
+-      "note": "Actual PDF source-stage closure f3045d2a/dd372401/02aebb03:34:37; current source160MiB/256MiB, native0."
++      "diskBytes": 1778384896,
++      "memoryBytes": 536870912,
++      "note": "Root explicit conservative next PDF custody1536MiB/256MiB plus source160MiB/256MiB. Actual PDF candidate10 native closed; this is a future custody forecast, not a native allocation."
+     }
+   ],
+   "inputs": [
+@@ -206,6 +207,24 @@
+       "path": "whole-original-package.json",
+       "bytes": 8910,
+       "sha256": "40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255",
++      "mode": "100644"
++    },
++    {
++      "path": "prior-failure/complete-manifest.json",
++      "bytes": 133570,
++      "sha256": "9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc",
++      "mode": "100644"
++    },
++    {
++      "path": "prior-failure/independent-proof.json",
++      "bytes": 10575,
++      "sha256": "b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b",
++      "mode": "100644"
++    },
++    {
++      "path": "prior-failure/root-disposition.json",
++      "bytes": 5923,
++      "sha256": "33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886",
+       "mode": "100644"
+     }
+   ],
+@@ -218,7 +237,7 @@
+     "byteExactFunctions": 14,
+     "provenanceSHA256": "88e68ffd8153c82e02f6677e79982ee29915fda493032dda2b85a16906b5de90",
+     "modeCorrectionInverseSHA256": "dfa7a4e87e3fddb0e1a0916d7bdb96befea62dfe7f9bcc0451e6fbb983e754a4",
+-    "currentNativeControllerSourceRevision": "R2 source-only; 35 functions exact R1, one read-only checkout mode premise corrected."
++    "currentNativeControllerSourceRevision": "Three actual control fixes from72580 plus distinct private paths and exact accepted prior-failure read-only protection;14 actual lifecycle functions unchanged."
+   },
+   "timeoutsSeconds": {
+     "resolve": 180,
+@@ -236,14 +255,38 @@
+   "simulator": false,
+   "device": false,
+   "originalSDK": false,
+-  "native": "NOT_RUN",
+-  "transport": "Finite outer prepared separately; first baseline requires exact explicit Root native grant and final launcher allocation binding.",
++  "native": "NOT_RUN_NEW_ISOLATED_BASELINE",
++  "transport": "Source-only preparation: distinct native-r2 controls/fresh workspace. Separate exact outer review and Root grant required. Original failed work/receipts/raw leases stay unchanged.",
+   "currentControllerReview": {
+-    "path": "task-stream-completion-preclaim/native-controller-r2/root-controller-source-review-r2.json",
+-    "sha256": "d48056877614f8def41e3c5f187f0ef233501e6c4bb20414398316ea50a596e1"
++    "status": "Independent review required before grant",
++    "binding": "Exact Root review is carried by the separate allocation and launch spec; this native spec has no self-referential review hash."
+   },
+   "currentPackagePeerReview": {
+     "path": "task-stream-research-package-review-r2.json",
+     "sha256": "bc637ed208cab0170138e7e8f6a1e1839660eb077a0189d5f99aca556fd068e1"
++  },
++  "priorFailure": {
++    "originalAttempt": "baseline-r1-20261207-0400",
++    "originalResolveExit": 1,
++    "originalTests": 0,
++    "originalOuterExit": 125,
++    "completeArchivePath": "/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a/baseline-r1-resolve-failure-r2-native-xattrs/complete-original-failure.tar.gz",
++    "completeArchiveBytes": 50799703,
++    "completeArchiveSHA256": "31fdcded717a95036cbe1044fcf3e2518f7fcc47858a3549c103b1c0d44e45c1",
++    "manifestSHA256": "9d4aecc838d6aaed04c119b0aacc9fa6fad35e550afbb1200af3531879f84cbc",
++    "independentProofSHA256": "b1c4065b0912f48de5fea8a739316ca8c16ab22f67dbdd58012b804b26c0fe3b",
++    "rootDispositionSHA256": "33e700f23c850b9d66c86d469613f84d7d83df1b94097ae8f20aa4a8a937d886",
++    "originalNodes": 277,
++    "allOriginalFailedPathsPreserved": true,
++    "oldWorkspaceReusable": false,
++    "rawPendingSupervisorLeaseUnchanged": true,
++    "rawPendingSupervisorSHA256": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002",
++    "rawPendingSupervisorDeclaredDiskBytes": 4194304,
++    "rawPendingSupervisorDeclaredMemoryBytes": 25165824,
++    "rawPendingStillConservativelyCounted": true,
++    "genericLeaseException": false,
++    "oldRootManualForecastReleased": true,
++    "priorNativeXattrsPreservedInAcceptedManifestAndArchive": true,
++    "newNativeXattrOrRestoreQualification": false
+   }
+ }
