@@ -19,8 +19,10 @@ public final class AtomicStorage<T>: @unchecked Sendable {
         }
         set {
             lock.lock()
-            defer { lock.unlock() }
+            let previousValue = storage
             storage = newValue
+            lock.unlock()
+            withExtendedLifetime(previousValue) {}
         }
     }
     
