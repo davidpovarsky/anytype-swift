@@ -1,0 +1,225 @@
+{
+  "atUTC": "2026-12-07T20:25:08.736969+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseline": "e12f972e05aeacfa9cff3eb57e745d04c31792b3",
+  "branch": "codex/chatgpt-wave15-next-synchronized-array-value-release-20261207",
+  "candidate": "a5c30698943056ca609791a2b269dbf549bae369",
+  "cohortAssessment": {
+    "bytes": 25826,
+    "gitBlob": "80a8c31c88dc13280c49b3117230936e58374010",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-compatibility-r1.json",
+    "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee",
+    "status": "ASSESSMENT_ONLY; no aggregate branch/source/controller or native invocation"
+  },
+  "comparisons": {
+    "baseline": {
+      "commits": [
+        "e12f972e05aeacfa9cff3eb57e745d04c31792b3"
+      ],
+      "files": [
+        {
+          "additions": 441,
+          "deletions": 0,
+          "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+          "sha": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+          "status": "added"
+        },
+        {
+          "additions": 40,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/README.md",
+          "sha": "25cba2f23230caf45182bccf06f45747acd989eb",
+          "status": "added"
+        },
+        {
+          "additions": 131,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/claim-and-resume-r1.json",
+          "sha": "093b4d3414ee589a90bd761cb72cac9567fbace0",
+          "status": "added"
+        },
+        {
+          "additions": 70,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/fixture-plan-r1.json",
+          "sha": "9fe58afb1eabf9e7b3f8dae850dfd8d03430347a",
+          "status": "added"
+        },
+        {
+          "additions": 54,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/original-contracts-r1.json",
+          "sha": "346485ffc0c4b60c7466e600c89b876cc493731f",
+          "status": "added"
+        },
+        {
+          "additions": 41,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/product-whole-inverse-r1.json",
+          "sha": "f808ff588ede21e83fdd0936fa8aa62815bfe384",
+          "status": "added"
+        },
+        {
+          "additions": 37,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/product.diff",
+          "sha": "76585e83e88638dd0dae6b84ab96134d49d41f05",
+          "status": "added"
+        },
+        {
+          "additions": 54,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/root-source-allocation-r1.json",
+          "sha": "0e1e16ea44c96b6aca5649555bf4c9b5306f5771",
+          "status": "added"
+        },
+        {
+          "additions": 78,
+          "deletions": 0,
+          "path": "docs/validation/20261207-next-synchronized-array-value-release/source-frozen-inputs-r1.json",
+          "sha": "a345aba027d9a7bec46a0a443c8458b66cd546d7",
+          "status": "added"
+        }
+      ],
+      "status": "ahead"
+    },
+    "candidate": {
+      "commits": [
+        "a5c30698943056ca609791a2b269dbf549bae369"
+      ],
+      "files": [
+        {
+          "additions": 11,
+          "deletions": 1,
+          "patch": "@@ -46,8 +46,10 @@ public final class SynchronizedArray<T>: @unchecked Sendable {\n         }\n         set {\n             lock.lock()\n+            let removed = storage[index]\n             storage[index] = newValue\n             lock.unlock()\n+            withExtendedLifetime(removed) {}\n         }\n     }\n \n@@ -84,14 +86,22 @@ public final class SynchronizedArray<T>: @unchecked Sendable {\n \n     public func removeAll() {\n         lock.lock()\n+        let removed = storage\n         storage.removeAll()\n         lock.unlock()\n+        withExtendedLifetime(removed) {}\n     }\n \n     public func removeAll(where shouldBeRemoved: (T) -> Bool) {\n         lock.lock()\n-        storage.removeAll(where: shouldBeRemoved)\n+        var removed: [T] = []\n+        storage.removeAll { element in\n+            let remove = shouldBeRemoved(element)\n+            if remove { removed.append(element) }\n+            return remove\n+        }\n         lock.unlock()\n+        withExtendedLifetime(removed) {}\n     }\n     \n     public func mutate(_ closure: (_ array: inout [T]) -> Void)  {",
+          "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+          "sha": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+          "status": "modified"
+        }
+      ],
+      "status": "ahead"
+    }
+  },
+  "copiedEvidence": [
+    {
+      "bytes": 11691,
+      "gitBlob": "fa8cf53b52cff5f1dd8ab1049ab68d560c6b48fd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/public-full-readback-r1.json",
+      "sha256": "1129081c00da378f4d24934834e85066540e5c9e2fc46ea8f605127b63150e9b",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/public-full-readback-r1.json"
+    },
+    {
+      "bytes": 8913,
+      "gitBlob": "3be22faf8a0e8cab599d231325d8832b4d510bdf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/publication-input-r1.json",
+      "sha256": "0450350fb8adc08d22bdf7619b0404bcccfc844e4e7ac9db042a62a610b27d79",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/publication-input-r1.json"
+    },
+    {
+      "bytes": 25383,
+      "gitBlob": "31f52f7aafde89d39c60200497978f0fd13be2f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/pdf-product-fixture-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-synchronized-array-value-release-source-review-r1.json"
+    },
+    {
+      "bytes": 40038,
+      "gitBlob": "fa1f9862c8230363674051948549208a0b33585e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-assessment/fixed-83e-full-git-trees.json",
+      "sha256": "c2fce3b5e52a7acedf8eb4a75080263a57319cda954bcc48fbf62be1294ecf07",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r2/fixed-83e-full-git-trees.json"
+    },
+    {
+      "bytes": 47171,
+      "gitBlob": "99b152a90096e0a4fcee26326e8805097655530b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-assessment/source-checker-r2.py",
+      "sha256": "3632ba95daf24108571bdd950d063413e0b72c5a84297191752c1f151a031e32",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r2/source-checker-r2.py"
+    },
+    {
+      "bytes": 46414,
+      "gitBlob": "770c9bcb4b4c85c69121db20a9b882d4adb4e674",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-assessment/failed-source-checker-r1.py",
+      "sha256": "8f86555e50adbccdf85df0cb2c1be287f43258c1bb80c1e7a1a43c4edb11c7bb",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r1/source-checker-failed.py"
+    },
+    {
+      "bytes": 600,
+      "gitBlob": "48c790831a5cd96939bb38fdff9eaca82100c1bd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-assessment/source-checker-failure-r1.json",
+      "sha256": "93c6a4767aeee6d0fadcc65a8ebe4534f0e6cb923f93631dad1e9c97c54eefe2",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r1/source-checker-failure.json"
+    },
+    {
+      "bytes": 1222,
+      "gitBlob": "4242f637f1d1f6695ac125e718c3f5e9561faa98",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-assessment/array-four-block-composition.diff",
+      "sha256": "c06a3dd63a7c7ec01b29fdba7ec0acb11fc6f0301e8d34f62784ce5903e69e38",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r2/array-four-block-composition.diff"
+    }
+  ],
+  "currentResourcesMiB": {
+    "engine": [
+      64,
+      256
+    ],
+    "engineNative": [
+      0,
+      0
+    ],
+    "pdf": [
+      160,
+      256
+    ],
+    "researchHeld": [
+      2624,
+      2304
+    ]
+  },
+  "fixture": {
+    "bytes": 18993,
+    "methods": 10,
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+    "sameBaselineCandidate": true,
+    "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72"
+  },
+  "initialPlanPendingCommitLabels": "Historical original fixture plan remains unchanged; this delivery binds the actual baseline and candidate refs.",
+  "originalThrowingFixPreserved": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+  "physicalBytesDeleted": 0,
+  "product": {
+    "bytes": 2419,
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+  },
+  "publicReadback": {
+    "bytes": 11691,
+    "gitBlob": "fa8cf53b52cff5f1dd8ab1049ab68d560c6b48fd",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/public-full-readback-r1.json",
+    "sha256": "1129081c00da378f4d24934834e85066540e5c9e2fc46ea8f605127b63150e9b",
+    "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/public-full-readback-r1.json"
+  },
+  "schema": "pinkha-original-array-value-release-source-delivery/1",
+  "sourcePeer": {
+    "publicProofPath": "docs/validation/20261207-next-export-document-filename/peer-reviews/synchronized-array-value-release/pdf-source-review-r1.json",
+    "publicRef": "a17772bcce47cd5ce45843d1f706ef4ea65f3fa5",
+    "record": {
+      "bytes": 25383,
+      "gitBlob": "31f52f7aafde89d39c60200497978f0fd13be2f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/pdf-product-fixture-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5",
+      "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-synchronized-array-value-release-source-review-r1.json"
+    },
+    "verdict": "SOURCE_CLEAR_NOT_NATIVE"
+  },
+  "task": "1221257475746888",
+  "validation": {
+    "compile": "NOT_RUN",
+    "currentApplicationHang": "NOT_OBSERVED",
+    "nativeBaseline": "NOT_RUN",
+    "nativeCandidate": "NOT_RUN",
+    "performance": "NOT_MEASURED",
+    "publicWholeBodyReadback": true,
+    "sourcePeer": "CLEAR",
+    "wholeThreeBlockInverse": true
+  }
+}
