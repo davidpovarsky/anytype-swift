@@ -1,0 +1,39 @@
+--- actual-native-r1-9f8
++++ fresh-native-r2-unbound
+@@ -1,6 +1,6 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat,time
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-COLD_GRANT_SHA256="cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
++COLD_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_NATIVE_R2"
+ assert re.fullmatch(r"[0-9a-f]{64}",COLD_GRANT_SHA256),"Source-only cold proposal: separate exact Root grant required."
+ COLD_STARTED=time.monotonic()
+ COLD_PHASE_SECONDS=1200
+@@ -17,7 +17,7 @@
+ EXCERPT_ROOT_PROOF={"bytes":2182927,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json","sha256":"d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe"}
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/heading-destination")
+ nativeRoot=root.parent/"heading-destination-native"
+-evidence=nativeRoot/"mac1-heading-destination-cold-r1"
++evidence=nativeRoot/"mac1-heading-destination-cold-r2"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ oldWarmCache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -29,8 +29,8 @@
+ cache=evidence/"private-cache/scratch"
+ downloads=evidence/"private-cache/downloads"
+ buildBase=evidence/"original-package/PinkhaKit"
+-coldControls=nativeRoot/"cold-r1-control-inputs"
+-grantPath=coldControls/"root-one-cold-native-allocation-r1.json"
++coldControls=nativeRoot/"cold-r2-control-inputs"
++grantPath=coldControls/"root-one-cold-native-allocation-r2.json"
+ grantStat=grantPath.lstat()
+ assert stat.S_ISREG(grantStat.st_mode) and not grantPath.is_symlink() and grantStat.st_size<=65536
+ grantRaw=grantPath.read_bytes()
+@@ -712,7 +712,7 @@
+  "--config-path",str(evidence/"private-cache/configuration"),"--security-path",str(evidence/"private-cache/security")]
+ resolveCommand=["/usr/bin/xcrun","swift","package",*coldArguments,"resolve"]
+ cmd=["/usr/bin/xcrun","swift","test",*coldArguments,"--disable-automatic-resolution","--jobs","1","--filter","PinkhaHeadingDestinationIntentTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-destination-cold-r1",
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-destination-cold-r2",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"DISTINCT_ORIGINAL_COLD_RESOLVE_PENDING","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
