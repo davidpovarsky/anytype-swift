@@ -1,0 +1,13 @@
+{
+  "schema": "pinkha.root-grant-preparation-schema-diagnostic/1",
+  "failure": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_71dc3020a28241af8773f8afc7eb6951/script.py\", line 13, in <module>\n    m=json.loads((D/'public-full-readback-r1.json').read_bytes());assert m['commit']=='400af9b16c42b5a09ea0786c5606fc46ac3c7358' and m['fileCount']==9 and m['totalBytes']==438720 and m['allWholeBytesAndGitBlobsEqual']\n                                                                                                                                     ~^^^^^^^^^^^^^\nKeyError: 'fileCount'",
+    "hub_request_id": "hreq_d4d7bdf879974672"
+  },
+  "finding": "Root checker assumed fileCount/allWholeBytesAndGitBlobsEqual. Actual retained publication uses totalFiles plus each files[].fullPublicBytesEqual. Failure occurred before public proof or grant writes.",
+  "correction": "Read actual totalFiles9 and every fullPublicBytesEqual plus independent all9 local bytes/hash/blob and both whole GitHub runtime bodies. No source/runtime/acceptance criterion changed.",
+  "newMacInvocations": 0,
+  "newNativeInvocations": 0,
+  "grantWrittenBeforeCorrection": false
+}
