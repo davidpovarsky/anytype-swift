@@ -1,0 +1,20 @@
+--- reviewed-ssh
++++ final-ssh
+@@ -3,12 +3,12 @@
+ import datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+-REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-remote-cooperative-r2.py'
+-REMOTE_SHA='fd22040dcb1ab51bc692dbb76e8f1f6c7effae333d2fd006c7ecea2964695398'; REMOTE_BYTES=12355
++REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/baseline-r1-remote-cooperative-final-r2.py'
++REMOTE_SHA='31f6cf26ef172eb13e1bc67a75969edb2cc6b428835edbaf713ea7c6164f6013'; REMOTE_BYTES=12373
+ SOURCE='27759903b7abe28c75f732c30aea1fcfbc585099'
+-SPEC_SHA='4692bf4a649ba38d69898a898961d91b252b712327a2f51f9f0796cd98bcf810'
+-WRAPPER_SHA='269d3577f1a442ba23345f0c2df05afa7136d5c52d5add80f17baf083f8dccaa'
+-REFERENCE=BASE/'pdf-numbered-root-baseline-r1-remote-cooperative-r2.py'
++SPEC_SHA='1fd6b139eeb6a56f96cf355c5d9028ce9ed740367b19ec148ba934332a4d3008'
++WRAPPER_SHA='400e9f980846a08673a3b86934f43d9391ce148b22d01df559a7242b5a717fe2'
++REFERENCE=BASE/'pdf-numbered-root-baseline-r1-remote-cooperative-final-r2.py'
+ OUT=BASE/'pdf-numbered-root-baseline-r1-transport.stdout'
+ ERR=BASE/'pdf-numbered-root-baseline-r1-transport.stderr'
+ RECEIPT=BASE/'pdf-numbered-root-baseline-r1-transport.json'

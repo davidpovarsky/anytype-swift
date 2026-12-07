@@ -1,0 +1,54 @@
+--- accepted/original-context-reference-r1-remote.py
++++ candidate/candidate-numbered-root-r1-remote.py
+@@ -3,16 +3,16 @@
+ import ctypes,datetime,hashlib,json,os,pathlib,resource,signal,socket,stat,subprocess,sys,time,traceback
+ P=pathlib.Path; MIB=1024**2
+ BASE=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+-SOURCE='0434644ea14d526e5e4583237deaa2022a9332f9'; PHASE='original-context-reference-r1'
++SOURCE='dd3724011258f5a8a748fee179ef511d71ecee02'; PHASE='candidate-numbered-root-r1'
+ AGENT='agent-ebb7b5e133444fe2b05edab1e3730b6d'; CONV='conv-255b921ab603498188a57fe1ea49dfdb'
+-WRAPPER=BASE/'coordination/run-original-context-reference-r1.py'; WRAPPER_SHA='b9bd4576f27561a78cb74f9d95cd9cb62853f5cb895d5265cb03f3c575af330a'
+-SPEC=BASE/'original-context-reference-r1-spec.json'; SPEC_SHA='7493524bf56350981133eed11726e5a0ae682bb57ec172b286340dd5ec098844'
+-CONTROLLER=BASE/'coordination/original-numbered-root-reference-controller-r1.py'
+-CONTROLLER_SHA='a09d9629435394b1017d30a143153c397fb03fc8daf3fccce29f1a0712b099bc'
++WRAPPER=BASE/'coordination/run-candidate-numbered-root-r1.py'; WRAPPER_SHA='fa8cf99afb4f7a397b5619ac0146014a302d5887de2e30e5da7b1f08a35d3f83'
++SPEC=BASE/'candidate-numbered-root-r1-spec.json'; SPEC_SHA='68d3dd1b005cacb78deb1330fc967071a810d859833df63ed3373cb01fe00282'
++CONTROLLER=BASE/'coordination/numbered-root-candidate-controller-r1.py'
++CONTROLLER_SHA='ee1c0c46b37c12a3a0238e98967f1808191b6f52e44855f9695cddd3358961a4'
+ STATE=P('/Users/m1/.local/state/mac-storage/leases')
+-LEASE=STATE/'pinkha-next-numbered-root-255b921a-original-context-reference-r1-launch.json'
+-INNER=STATE/'pinkha-next-numbered-root-255b921a-original-context-reference-r1.json'
+-PREFIX=BASE/'coordination/original-context-reference-r1-outer'
++LEASE=STATE/'pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json'
++INNER=STATE/'pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1.json'
++PREFIX=BASE/'coordination/candidate-numbered-root-r1-outer'
+ RECEIPT=P(str(PREFIX)+'.json'); OUT=P(str(PREFIX)+'.stdout'); ERR=P(str(PREFIX)+'.stderr')
+ START=time.monotonic(); NORMAL=START+840; HARD=START+900
+ MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+@@ -103,7 +103,7 @@
+ def reconcile():
+  admission=BASE/(PHASE+'-admission.json');a=json.loads(regular(admission,16*MIB))
+  assert a['source']==SOURCE and a['phase']==PHASE and a['host']=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+- launch=BASE/'coordination/original-context-reference-r1-launch-result.json';w=json.loads(regular(launch,MIB))
++ launch=BASE/'coordination/candidate-numbered-root-r1-launch-result.json';w=json.loads(regular(launch,MIB))
+  assert w['specSHA256']==SPEC_SHA and w['controllerSHA256']==CONTROLLER_SHA and w['returncode']==child.returncode
+  assert a['controllerExit']==w['controllerReturncode']
+  assert 0<=w['returncode']<=255 and 0<=a['controllerExit']<=255
+@@ -127,7 +127,7 @@
+   if 'ownedClosureVerified' in a:assert a['ownedClosureVerified'] is True
+  if INNER.exists():
+   value=json.loads(regular(INNER,8*MIB))
+-  assert value['agent_id']==AGENT and value['conversation_id']==CONV and value['workspace']==str(BASE/'original-context-reference')
++  assert value['agent_id']==AGENT and value['conversation_id']==CONV and value['workspace']==str(BASE/'candidate-with-original-references')
+   assert value['state']=='finished' and value['closure_state']=='verified' and not value.get('closure_pending',False) and value['exit']==a['controllerExit']
+   r['nativeLease']={'path':str(INNER),'sha256':sha(INNER),'state':value['state'],'numericControllerPID':value['pid']}
+   controllerObservation=numeric(value['pid'],child.pid)
+@@ -142,7 +142,7 @@
+  assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<=64*MIB
+  return True
+ assert sys.platform=='darwin' and socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+-for p in [BASE,BASE/'coordination',BASE/'original-context-reference',STATE]:
++for p in [BASE,BASE/'coordination',BASE/'candidate-with-original-references',STATE]:
+  s=p.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and p.resolve()==p
+ for p in [LEASE,INNER,RECEIPT,OUT,ERR,BASE/PHASE,BASE/(PHASE+'-admission.json')]:assert not os.path.lexists(p),str(p)
+ assert sha(WRAPPER)==WRAPPER_SHA and sha(SPEC)==SPEC_SHA and sha(CONTROLLER)==CONTROLLER_SHA

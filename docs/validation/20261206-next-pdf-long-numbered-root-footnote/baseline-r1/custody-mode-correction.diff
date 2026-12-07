@@ -1,0 +1,45 @@
+--- R2
++++ R3
+@@ -11,7 +11,7 @@
+ NEW='e57f1c8a285f48cc01b2230bca735d9894173aea'
+ DOCS='docs/validation/20261206-next-pdf-long-numbered-root-footnote/'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+-OUT=BASE/'coordination/baseline-r1-full-seal-result.json'
++OUT=BASE/'coordination/baseline-r1-full-seal-result-r3.json'
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not OUT.exists() and not OUT.is_symlink()
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=256*1024**2
+@@ -194,10 +194,10 @@
+ 
+ 
+ MIB=1024**2;OWN_DISK=322122548
+-WORK=BASE/'baseline-r1';META=BASE/'baseline-r1-custody';DELIVERY=BASE/'delivery'
+-PACKET=DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-20261206.tar.gz'
+-MANIFEST=DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-manifest.json'
+-LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-baseline-r1-custody.json')
++WORK=BASE/'baseline-r1';META=BASE/'baseline-r1-custody-r3';DELIVERY=BASE/'delivery'
++PACKET=DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-20261206.tar.gz'
++MANIFEST=DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-seal-r3-manifest.json'
++LEASE=P('/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-baseline-r1-custody-r3.json')
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+ assert len(sys.argv)==2
+@@ -365,6 +365,9 @@
+  fixed+=list((helper.parent/'canonical-phase-proof-inputs').glob('*.json'))
+  for v in spec['sourceFreeze']['files']:
+   p=P(v['path']);bytes_checked(p,v['sha256'],v['bytes']);fixed.append(p)
++ for p in [BASE/'coordination/baseline-r1-full-seal-result.json',DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-manifest.json',DELIVERY/'pinkha-pdf-numbered-root-original-baseline-r1-20261206.tar.gz']:
++  fixed.append(p)
++ assert fs(BASE/'coordination/baseline-r1-full-seal-result.json')=='7698c89fb2868b7be6510c981b5e3a9ff29a3e3b28f7b79648b03c483edb7910'
+  for p in fixed:
+   safe_rel(str(p.relative_to(BASE)));copied.append(put(META/'original-controls'/p.relative_to(BASE),bytes_checked(p)))
+  for row in result['closureBefore']['finishedLeases']:copied.append(put(META/'leases'/P(row['path']).name,bytes_checked(row['path'],row['sha256'])))
+@@ -379,7 +382,7 @@
+    for root,prefix in [(WORK,'phase'),(META,'metadata')]:
+     for p in [root]+sorted(root.rglob('*')):
+      budget();name=prefix if p==root else prefix+'/'+str(p.relative_to(root));v=members[name];info=archive.gettarinfo(str(p),arcname=name)
+-     assert info.mode==v['mode'] and info.uid==v['uid'] and info.gid==v['gid']
++     assert stat.S_IMODE(info.mode)==v['mode'] and info.uid==v['uid'] and info.gid==v['gid']
+      if v['type']=='file':
+       assert fs(p)==v['sha256'] and info.size==v['bytes']
+       with p.open('rb') as f:archive.addfile(info,f)

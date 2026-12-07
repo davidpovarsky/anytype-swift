@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""One finite create-only Mac source staging operation; no native or Git mutation."""
+import base64,datetime,hashlib,json,os,pathlib,resource,shlex,signal,subprocess,sys,time,traceback,zlib
+P=pathlib.Path;MIB=1024**2
+BASE=P('/mnt/development/projects/evidence/pinkha-next-255b921a')
+DIRECTORY=BASE/'pdf-numbered-root-baseline-r1-custody'
+REFERENCE=DIRECTORY/'numbered-baseline-r1-full-seal-r3.py'
+PAYLOAD=DIRECTORY/'native-seal-payload-r3.json'
+STAGE_SHA='fcc035bc9a3d5dcaf4855fa54a9289272d0ec5ad2ea351350b8a42c0522bc222'
+PAYLOAD_SHA='14189c9d46ebdc191cb49fb4af16bc8baf7617648d889ef708b3e58c0d275842'
+REMOTE='/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/numbered-baseline-r1-full-seal-r3.py'
+OUT=BASE/'pdf-numbered-root-baseline-r1-custody-r3-transport.stdout'
+ERR=BASE/'pdf-numbered-root-baseline-r1-custody-r3-transport.stderr'
+RECEIPT=BASE/'pdf-numbered-root-baseline-r1-custody-r3-transport.json'
+START=time.monotonic();DEADLINE=START+340;STOP=DEADLINE-10
+MASK={signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM}
+CANCEL=None;ACTIVE={};RETIRED={};child=None;code=125
+r={'schema':'pinkha-numbered-root-cooperative-source-ssh/1','nativeSource':'27759903b7abe28c75f732c30aea1fcfbc585099',
+ 'publicLeaf':'187b066cb7366bafd634bca46c693ce39c9af576','stageSHA256':STAGE_SHA,'payloadSHA256':PAYLOAD_SHA,
+ 'status':'PREFLIGHT','nativeInvocations':0,'gitMutation':False,'cacheMutation':False,
+ 'bounds':{'totalSeconds':340,'cleanupReserveSeconds':10,'outputBytesPerStream':4*MIB,'gcpMemoryBytes':256*MIB,'remoteSourceSeconds':300,'remoteSourceMemoryBytes':256*MIB}}
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def sha(p):
+ h=hashlib.sha256()
+ with P(p).open('rb') as f:
+  for b in iter(lambda:f.read(MIB),b''):h.update(b)
+ return h.hexdigest()
+def cancel(sig,frame):
+ global CANCEL
+ CANCEL=sig
+def group(pgid):
+ result=[]
+ for p in P('/proc').iterdir():
+  if not p.name.isdigit():continue
+  try:raw=(p/'stat').read_text()
+  except (FileNotFoundError,ProcessLookupError):continue
+  suffix=raw[raw.rfind(')')+2:].split()
+  assert len(suffix)>2
+  if int(suffix[2])==pgid:result.append(int(p.name))
+ return sorted(result)
+def observation(pid):
+ v={'numericPID':pid,'numericPGID':pid,'groupMembers':group(pid)}
+ for key,fn in [('pidProbe',os.kill),('groupProbe',os.killpg)]:
+  try:fn(pid,0);v[key]='PRESENT'
+  except ProcessLookupError:v[key]='ESRCH'
+  except PermissionError:v[key]='EPERM'
+ return v
+def signal_owned(row,sig):
+ assert ACTIVE.get(row['pid']) is row and not row['retired'] and row['handle'].returncode is None
+ try:os.killpg(row['pid'],sig)
+ except ProcessLookupError:pass
+ row['signals'].append(int(sig))
+def retire(row,status,usage):
+ assert ACTIVE.get(row['pid']) is row and not row['retired']
+ row['handle'].returncode=os.waitstatus_to_exitcode(status)
+ row['retired']=True;del ACTIVE[row['pid']]
+ v={k:x for k,x in row.items() if k!='handle'}
+ v.update(exit=row['handle'].returncode,wait4ReapedExactOwnPID=True,kernelMaximumRSSBytes=usage.ru_maxrss*1024,
+  retiredAt=now(),futureSignalAuthority=False)
+ RETIRED[row['serial']]=v;v['freshObservation']=observation(row['pid']);return v
+def wait_once(row):
+ old=signal.pthread_sigmask(signal.SIG_BLOCK,MASK)
+ try:
+  w,status,usage=os.wait4(row['pid'],os.WNOHANG)
+  if w:assert w==row['pid'];return retire(row,status,usage)
+ finally:signal.pthread_sigmask(signal.SIG_SETMASK,old)
+ return None
+def cleanup():
+ if child is None or child.pid not in ACTIVE:return
+ row=ACTIVE[child.pid];signal_owned(row,signal.SIGTERM)
+ until=min(DEADLINE,time.monotonic()+2)
+ while time.monotonic()<until:time.sleep(.05)
+ signal_owned(row,signal.SIGKILL)
+ until=min(DEADLINE,time.monotonic()+8)
+ while child.pid in ACTIVE and time.monotonic()<until:
+  wait_once(row)
+  if child.pid in ACTIVE:time.sleep(.05)
+assert sys.platform.startswith('linux') and os.geteuid()==0
+assert REFERENCE.stat().st_size==30924 and sha(REFERENCE)==STAGE_SHA
+assert PAYLOAD.stat().st_size==369612 and sha(PAYLOAD)==PAYLOAD_SHA
+for path in [OUT,ERR,RECEIPT]:assert not os.path.lexists(path),str(path)
+for sig in MASK:signal.signal(sig,cancel)
+signal.setitimer(signal.ITIMER_REAL,330)
+WIRE=DIRECTORY/'native-seal-wire-r3.json'
+assert WIRE.stat().st_size==402058 and sha(WIRE)=='8c1189acae2eba1b2f9317364987fbd4a1e99e674bc4f6fcee442e682cb6638a'
+bootstrap="import hashlib,json,os,pathlib,socket,sys; assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501; raw=sys.stdin.buffer.read(2097153); assert len(raw)==402058 and hashlib.sha256(raw).hexdigest()=='8c1189acae2eba1b2f9317364987fbd4a1e99e674bc4f6fcee442e682cb6638a'; q=json.loads(raw); b=q['source'].encode(); assert len(b)==30924 and hashlib.sha256(b).hexdigest()=='fcc035bc9a3d5dcaf4855fa54a9289272d0ec5ad2ea351350b8a42c0522bc222'; assert hashlib.sha256(q['payload'].encode()).hexdigest()=='14189c9d46ebdc191cb49fb4af16bc8baf7617648d889ef708b3e58c0d275842'; sys.argv=['/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/numbered-baseline-r1-full-seal-r3.py',q['payload']]; exec(compile(b,sys.argv[0],'exec'),{'__name__':'__main__','__file__':sys.argv[0],'EXECUTED_STAGE_SOURCE':b,'EXECUTED_STAGE_SHA256':'fcc035bc9a3d5dcaf4855fa54a9289272d0ec5ad2ea351350b8a42c0522bc222'})"
+remoteCommand='/usr/bin/python3 -c '+shlex.quote(bootstrap)
+argv=['sudo','-n','-u','ubuntu','-H','ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=6','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','scaleway-mac',remoteCommand]
+r.update(started=now(),transportSHA256=sha(__file__),payloadBytes=PAYLOAD.stat().st_size,strictSSH=True)
+try:
+ with OUT.open('xb') as out,ERR.open('xb') as err,WIRE.open('rb') as inputFile:
+  previous=signal.pthread_sigmask(signal.SIG_BLOCK,MASK)
+  try:
+   envelope="import json,os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1])));a=json.loads(sys.argv[2]);os.execvpe(a[0],a,os.environ)"
+   child=subprocess.Popen([sys.executable,'-c',envelope,json.dumps(sorted(int(x) for x in previous)),json.dumps(argv)],stdin=inputFile,stdout=out,stderr=err,start_new_session=True)
+   row={'handle':child,'serial':1,'pid':child.pid,'pgid':child.pid,'retired':False,'signals':[],'started':now()};ACTIVE[child.pid]=row
+   r.update(status='SOURCE_SSH_RUNNING',sshPID=child.pid,sshPGID=child.pid)
+  finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)
+  while child.pid in ACTIVE:
+   assert CANCEL is None and time.monotonic()<STOP,('Source SSH deadline/signal',CANCEL)
+   assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=256*MIB
+   assert OUT.stat().st_size<=4*MIB and ERR.stat().st_size<=4*MIB
+   if not [x for x in group(child.pid) if x!=child.pid]:wait_once(row)
+   if child.pid in ACTIVE:time.sleep(.05)
+  result=json.loads(OUT.read_bytes());r['remoteSourceResult']=result
+  assert result['nativeExecuted'] is False and result['allOwnChildGroupsClosed'] is True and result['active']==0
+  assert result['status'] in ['ORIGINAL_RED_BASELINE_FULL_PACKET_SEALED','CUSTODY_FAILED_RETAINED']
+  assert (child.returncode==0)==(result['status']=='ORIGINAL_RED_BASELINE_FULL_PACKET_SEALED')
+  code=child.returncode;r['status']='SOURCE_RESULT_RETAINED'
+except BaseException as error:r.update(status='SOURCE_TRANSPORT_UNRESOLVED',error=repr(error),traceback=traceback.format_exc())
+finally:
+ signal.setitimer(signal.ITIMER_REAL,0)
+ try:
+  cleanup();r['retired']=list(RETIRED.values());r['activePIDs']=list(ACTIVE)
+  assert child is not None and not ACTIVE and len(RETIRED)==1
+  q=RETIRED[1]['freshObservation'];assert q['pidProbe']==q['groupProbe']=='ESRCH' and not q['groupMembers']
+  r['allOwnedTransportProcessesClosed']=True
+ except BaseException as error:
+  code=125;r.update(status='SOURCE_TRANSPORT_CLOSURE_PENDING',allOwnedTransportProcessesClosed=False,closureError=repr(error))
+ if r.get('error'):code=125
+ r.update(finished=now(),exitCode=code,ownKernelMaximumRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+  stdout={'path':str(OUT),'bytes':OUT.stat().st_size if OUT.exists() else None,'sha256':sha(OUT) if OUT.exists() else None},
+  stderr={'path':str(ERR),'bytes':ERR.stat().st_size if ERR.exists() else None,'sha256':sha(ERR) if ERR.exists() else None})
+ if r['status']!='SOURCE_RESULT_RETAINED':r['remotePhaseReleased']=False;r['remoteClosure']='UNKNOWN_OR_PENDING; inspect actual source receipt before another action'
+ with RECEIPT.open('x') as f:json.dump(r,f,indent=2,sort_keys=True);f.write('\n')
+ print(json.dumps({'status':r['status'],'exitCode':code,'receipt':str(RECEIPT),'sha256':sha(RECEIPT),'allOwnedTransportProcessesClosed':r.get('allOwnedTransportProcessesClosed',False),'remoteSourceResult':r.get('remoteSourceResult'),'error':r.get('error'),'closureError':r.get('closureError')}),flush=True)
+sys.exit(code)

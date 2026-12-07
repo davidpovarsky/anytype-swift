@@ -434,6 +434,81 @@ public enum PinkhaPDFExport {
                 self.paragraphSpacing = paragraphSpacing
             }
 
+            /// Only the original note-number metadata can admit ASCII prefix
+            /// digits. Ordinary body digits or an unrelated link are not a root.
+            private struct GeneratedRootPrefix {
+                let digits: NSRange
+                let length: Int
+                let destination: String
+                let target: String
+                let hasNumberedList: Bool
+            }
+
+            private static func generatedRootPrefix(_ text: NSAttributedString,
+                                                    paragraphSpacing: CGFloat) -> GeneratedRootPrefix? {
+                guard paragraphSpacing == 5 else { return nil }
+                let string = text.string as NSString
+                func positiveNumber(at start: Int) -> (number: String, end: Int)? {
+                    var end = start
+                    while end < string.length, (0x30...0x39).contains(string.character(at: end)) { end += 1 }
+                    guard end > start, end + 2 <= string.length,
+                          string.character(at: end) == 0x2E,
+                          string.character(at: end + 1) == 0x20 else { return nil }
+                    let number = string.substring(with: NSRange(location: start, length: end - start))
+                    guard let value = Int(number), value > 0, String(value) == number else { return nil }
+                    return (number, end + 2)
+                }
+                guard let note = positiveNumber(at: 0) else { return nil }
+                let digits = NSRange(location: 0, length: note.number.utf16.count)
+                let destination = "pinkha-footnote-\(note.number)"
+                let target = "pinkha-footnote-reference-\(note.number)"
+                var destinationRange = NSRange(), targetRange = NSRange()
+                guard text.attribute(destinationKey, at: 0, effectiveRange: &destinationRange) as? String == destination,
+                      text.attribute(targetKey, at: 0, effectiveRange: &targetRange) as? String == target,
+                      destinationRange == digits, targetRange == digits else { return nil }
+                let list = positiveNumber(at: note.end)
+                return GeneratedRootPrefix(digits: digits, length: list?.end ?? note.end,
+                    destination: destination, target: target, hasNumberedList: list != nil)
+            }
+
+            /// These are the same seven settings as the original right-aligned
+            /// 9.5-point footnote factory. A generated root must equal that exact
+            /// original style before a temporary continuation style is created.
+            private static func rootParagraphStyle(firstLineIndent: CGFloat,
+                                                   continuationIndent: CGFloat) -> CTParagraphStyle {
+                var direction = CTWritingDirection.rightToLeft
+                var alignment = CTTextAlignment.right
+                var spacing: CGFloat = 5
+                var lineSpacing: CGFloat = 1.5
+                var head = continuationIndent
+                var tail: CGFloat = 0
+                var firstLine = firstLineIndent
+                return withUnsafePointer(to: &direction) { directionPtr in
+                    withUnsafePointer(to: &alignment) { alignmentPtr in
+                        withUnsafePointer(to: &spacing) { spacingPtr in
+                            withUnsafePointer(to: &lineSpacing) { linePtr in
+                                withUnsafePointer(to: &head) { headPtr in
+                                    withUnsafePointer(to: &tail) { tailPtr in
+                                        withUnsafePointer(to: &firstLine) { firstPtr in
+                                            let settings = [
+                                                CTParagraphStyleSetting(spec: .baseWritingDirection, valueSize: MemoryLayout<CTWritingDirection>.size, value: directionPtr),
+                                                CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: alignmentPtr),
+                                                CTParagraphStyleSetting(spec: .paragraphSpacing, valueSize: MemoryLayout<CGFloat>.size, value: spacingPtr),
+                                                CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size, value: linePtr),
+                                                CTParagraphStyleSetting(spec: .headIndent, valueSize: MemoryLayout<CGFloat>.size, value: headPtr),
+                                                CTParagraphStyleSetting(spec: .tailIndent, valueSize: MemoryLayout<CGFloat>.size, value: tailPtr),
+                                                CTParagraphStyleSetting(spec: .firstLineHeadIndent, valueSize: MemoryLayout<CGFloat>.size, value: firstPtr)
+                                            ]
+                                            return CTParagraphStyleCreate(settings, settings.count)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             static func admits(_ text: NSAttributedString, paragraphSpacing: CGFloat) -> Bool {
                 let fontSize: CGFloat
                 let lineSpacing: CGFloat
@@ -444,9 +519,13 @@ public enum PinkhaPDFExport {
                 }
                 guard text.length > limit,
                       text.string.utf16.count == text.length else { return false }
+                let generatedRoot = generatedRootPrefix(text, paragraphSpacing: paragraphSpacing)
                 let scalars = Array(text.string.unicodeScalars)
                 var sawLetter = false, attachedToBase = false
                 for (index, scalar) in scalars.enumerated() {
+                    // This prefix is ASCII, so its scalar and UTF-16 lengths
+                    // coincide. The source body keeps every original filter.
+                    if index < (generatedRoot?.length ?? 0) { continue }
                     switch scalar.value {
                     case 0x05D0...0x05EA:
                         sawLetter = true; attachedToBase = true
@@ -485,17 +564,18 @@ public enum PinkhaPDFExport {
                     MemoryLayout<CTTextAlignment>.size, &alignment), alignment == .right else { return false }
                 let metrics: [(CTParagraphStyleSpecifier, CGFloat)] = [
                     (.paragraphSpacing, paragraphSpacing), (.lineSpacingAdjustment, lineSpacing),
-                    (.headIndent, 0), (.tailIndent, 0), (.firstLineHeadIndent, 0)
+                    (.tailIndent, 0), (.firstLineHeadIndent, 0)
                 ]
                 for (key, expected) in metrics {
                     var actual: CGFloat = .nan
                     guard CTParagraphStyleGetValueForSpecifier(style, key, MemoryLayout<CGFloat>.size, &actual),
                           actual == expected else { return false }
                 }
-                let allowed: Set<NSAttributedString.Key> = [
+                var allowed: Set<NSAttributedString.Key> = [
                     fontKey, paragraphKey, colorKey, indentationKey, rightToLeftKey,
                     .underlineStyle, .strikethroughStyle
                 ]
+                if generatedRoot != nil { allowed.formUnion([destinationKey, targetKey]) }
                 let black = CGColor(gray: 0, alpha: 1)
                 let originalIndent = first[indentationKey] as? NSNumber
                 let originalRTL = first[rightToLeftKey] as? Bool
@@ -511,6 +591,17 @@ public enum PinkhaPDFExport {
                           values[indentationKey] as? NSNumber == originalIndent,
                           values[rightToLeftKey] as? Bool == originalRTL else {
                         admitted = false; stop.pointee = true; return
+                    }
+                    if let generatedRoot {
+                        if range.location < generatedRoot.digits.length {
+                            guard NSMaxRange(range) <= generatedRoot.digits.length,
+                                  values[destinationKey] as? String == generatedRoot.destination,
+                                  values[targetKey] as? String == generatedRoot.target else {
+                                admitted = false; stop.pointee = true; return
+                            }
+                        } else if values[destinationKey] != nil || values[targetKey] != nil {
+                            admitted = false; stop.pointee = true; return
+                        }
                     }
                     let decorationKeys: [NSAttributedString.Key] = [.underlineStyle, .strikethroughStyle]
                     for key in decorationKeys {
@@ -535,7 +626,40 @@ public enum PinkhaPDFExport {
                         admitted = false; stop.pointee = true
                     }
                 }
-                return admitted
+                guard admitted else { return false }
+                var head: CGFloat = .nan
+                guard CTParagraphStyleGetValueForSpecifier(style, .headIndent,
+                    MemoryLayout<CGFloat>.size, &head) else { return false }
+                guard let generatedRoot else { return head == 0 }
+                // A note root is relative to itself. Descendant indentation
+                // remains on the separately qualified original Hebrew path.
+                guard originalIndent?.doubleValue == 0, originalRTL == true else { return false }
+                var continuation: CGFloat = 0
+                if generatedRoot.hasNumberedList {
+                    // Reproduce the original two measurements: attributed()
+                    // first measures the list prefix with its zero-indent
+                    // style, then render() measures the combined note/list
+                    // prefix with that original intermediate paragraph style.
+                    let noteEnd = generatedRoot.digits.length + 2
+                    let list = NSMutableAttributedString(attributedString: text.attributedSubstring(
+                        from: NSRange(location: noteEnd, length: generatedRoot.length - noteEnd)))
+                    list.addAttribute(paragraphKey,
+                        value: rootParagraphStyle(firstLineIndent: 0, continuationIndent: 0),
+                        range: NSRange(location: 0, length: list.length))
+                    let listIndent = CGFloat(CTLineGetTypographicBounds(
+                        CTLineCreateWithAttributedString(list), nil, nil, nil))
+                    guard listIndent.isFinite, listIndent > 0 else { return false }
+                    let prefix = NSMutableAttributedString(attributedString: text.attributedSubstring(
+                        from: NSRange(location: 0, length: generatedRoot.length)))
+                    prefix.addAttribute(paragraphKey,
+                        value: rootParagraphStyle(firstLineIndent: 0, continuationIndent: listIndent),
+                        range: NSRange(location: 0, length: prefix.length))
+                    continuation = CGFloat(CTLineGetTypographicBounds(
+                        CTLineCreateWithAttributedString(prefix), nil, nil, nil))
+                    guard continuation.isFinite, continuation > 0 else { return false }
+                }
+                return head == continuation && CFEqual(style,
+                    rootParagraphStyle(firstLineIndent: 0, continuationIndent: continuation))
             }
 
             private func window(from start: Int) throws -> Window {
@@ -554,7 +678,30 @@ public enum PinkhaPDFExport {
                     throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no safe bounded ordinary-space context.")
                 }
                 let range = NSRange(location: start, length: end - start)
-                let original = text.attributedSubstring(from: range)
+                let substring = text.attributedSubstring(from: range)
+                let original: NSAttributedString
+                if start > 0,
+                   let root = Self.generatedRootPrefix(text, paragraphSpacing: paragraphSpacing),
+                   root.hasNumberedList {
+                    guard let value = text.attribute(paragraphKey, at: 0, effectiveRange: nil) as AnyObject?,
+                          CFGetTypeID(value) == CTParagraphStyleGetTypeID() else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    let style = value as! CTParagraphStyle
+                    var head: CGFloat = .nan
+                    guard CTParagraphStyleGetValueForSpecifier(style, .headIndent,
+                        MemoryLayout<CGFloat>.size, &head), head.isFinite, head > 0,
+                          CFEqual(style, Self.rootParagraphStyle(firstLineIndent: 0, continuationIndent: head)) else {
+                        throw PinkhaDocumentExportError.exportFailed
+                    }
+                    let continuation = NSMutableAttributedString(attributedString: substring)
+                    continuation.addAttribute(paragraphKey,
+                        value: Self.rootParagraphStyle(firstLineIndent: head, continuationIndent: head),
+                        range: NSRange(location: 0, length: continuation.length))
+                    original = continuation
+                } else {
+                    original = substring
+                }
                 guard let typesetter = CTTypesetterCreateWithAttributedStringAndOptions(original, nil) else {
                     throw PinkhaDocumentExportError.unsupportedBlock("CoreText refused a bounded original paragraph context.")
                 }

@@ -1,0 +1,44 @@
+--- actual-reference-transfer5c077
++++ actual-candidate-transfer
+@@ -4,16 +4,16 @@
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference')
+-BASE=REPO.parent;WORK=BASE/'original-context-reference-r1'
+-BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-original-context-20261206'
+-OLD='0434644ea14d526e5e4583237deaa2022a9332f9';NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'
++REPO=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-with-original-references')
++BASE=REPO.parent;WORK=BASE/'candidate-numbered-root-r1'
++BRANCH='codex/chatgpt-wave15-next-pdf-numbered-root-real-oracle-candidate-20261207'
++OLD='dd3724011258f5a8a748fee179ef511d71ecee02';NEW='065c3e893bdcf9765ab3890e5bb2236a33393aff'
+ FIXTURE='Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'
+ KIT=P('/Users/m1/builds/pinkha-next-pdf-bounded-paragraph-255b921a/original-package-cache/checkouts/TorahInspectorKit')
+ KIT_HEAD='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-OUT=BASE/'coordination/original-context-reference-r1-packet-transfer-r1.json'
+-SEAL_EXPECTED={'status': 'ORIGINAL_REFERENCE_FULL_PACKET_SEALED', 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-r1-full-seal-result.json', 'bytes': 1067895, 'sha256': '4612c458023124979912d0ec69b48327d9260446e5dc251438209431a5c04a89', 'sourceControllerPID': 45889, 'sourceControllerPGID': 45889, 'active': 0, 'retired': 14, 'allOwnChildGroupsClosed': True, 'nativeExecuted': False, 'packet': {'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-reference-r1-20261207.tar.gz', 'bytes': 22637132, 'sha256': '14173ef544b95aaa55973169009b056dd591be369ed18f440fe38a98d3bccf92'}, 'manifest': {'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-original-reference-r1-manifest.json', 'bytes': 297213, 'sha256': '2fdfdcfe958bd360c07e5b120bde89a3ed5efb88f81922a331a3df322bc34193', 'nodeCount': 1037, 'regularFiles': 895, 'regularBytes': 187384731}, 'error': None}
+-EXPECTED={'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED', 'exitCode': 0, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-r1-outer.json', 'receiptSHA256': 'c0cea5a4a8af8a6597769073f0b32655d67a8cd0479139839298b3798fd9d662', 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-original-context-reference-r1-launch.json', 'leaseSHA256': '9eb69bf48d62ac38759625eb94e4ed8dd197b77f2afc23242359ee6761f70666', 'allOriginalProcessesClosed': True, 'nativeResult': {'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference-r1/result-controller.json', 'sha256': 'cbfc5dc56516ddeab3a8fd8712d556d6c37b310dc129360f027bde69a8c4addc', 'resolveExit': 0, 'testExit': 0, 'inputCount': 292, 'dependencyCount': 417, 'startedMethods': ['testCaptureImmutableOriginalNumberedRootOracle'], 'passedMethods': ['testCaptureImmutableOriginalNumberedRootOracle'], 'failedMethods': [], 'nativeAcceptance': True, 'ownedClosureVerified': True}, 'error': None, 'closureError': None}
++OUT=BASE/'coordination/candidate-numbered-root-r1-packet-transfer-r1.json'
++SEAL_EXPECTED={'active': 0, 'allOwnChildGroupsClosed': True, 'bytes': 1130188, 'error': None, 'manifest': {'bytes': 359603, 'nodeCount': 1254, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-manifest.json', 'regularBytes': 553617112, 'regularFiles': 1105, 'sha256': '4b0f5c34284e70070761d18952e83dce07ebdc583b0b03c1dfb536ca6bde1df2'}, 'nativeExecuted': False, 'packet': {'bytes': 49812194, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-numbered-root-candidate-r1-20261207.tar.gz', 'sha256': '1533dbbb4de6ecff7b4231b20ba30ed1b52331412779783d843c6bf81196aa01'}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-full-seal-result.json', 'retired': 16, 'sha256': '28fa3ba886cf6243e4833d623e96a91aea509facc35f83b3a3c4552f0fe59286', 'sourceControllerPGID': 92127, 'sourceControllerPID': 92127, 'status': 'CANDIDATE_FULL_PACKET_SEALED'}
++EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 0, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-numbered-root-255b921a-candidate-numbered-root-r1-launch.json', 'leaseSHA256': '8a8dcaa90c925b5689a9c300eb9aef98bacbf02cf44db7fa302b4625aad12cef', 'nativeResult': {'dependencyCount': 417, 'failedMethods': [], 'inputCount': 294, 'nativeAcceptance': True, 'ownedClosureVerified': True, 'passedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/candidate-numbered-root-r1/result-controller.json', 'resolveExit': 0, 'sha256': '6739450a9f9961224da9fa8783de21ad80a7ee7b2f2ff14965d4fe60c95309aa', 'startedMethods': ['testUnprovedContextsNeverSelectBoundedParagraphLayout', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages', 'testUnprovedFontAndDecorationContextsRemainExcluded', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'], 'testExit': 0}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-outer.json', 'receiptSHA256': 'a747f95c874e050c4aa0aa1adf66d351744e5675ca456c30c2aff9bed3683e1c', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ assert not os.path.lexists(OUT)
+ START=time.monotonic();DEADLINE=START+120;LIMIT=256*MIB
+@@ -302,13 +302,13 @@
+ def record(p):
+  p=P(p);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501
+  return {'path':str(p),'bytes':s.st_size,'sha256':fs(p)}
+-proof={'schema':'pinkha-original-reference-exact-packet-transfer/1','status':'VERIFYING','at':now(),
++proof={'schema':'pinkha-candidate-numbered-root-exact-packet-transfer/1','status':'VERIFYING','at':now(),
+  'pid':os.getpid(),'pgid':os.getpgrp(),'nativeInvocations':0,'sourceMutation':False,'cacheMutation':False,'bounds':{'seconds':120,'memoryBytes':LIMIT}}
+ code=125
+ try:
+- previous=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/original-context-reference-r1-full-custody-independent-closure.json')
+- original=j(previous,'0fa4d2b1e85fc5ad4295a308537f29ba19bde0ec69899f50da0a4f239780c016')
+- assert original['status']=='ORIGINAL_REFERENCE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' and original['allOwnObserverGroupsClosed']
++ previous=P('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/candidate-numbered-root-r1-full-custody-independent-closure.json')
++ original=j(previous,'0b357f317fcf596ea39485acb1d76653a8b5fca444ae3a8aca88b051003b92cd')
++ assert original['status']=='CANDIDATE_FULL_CUSTODY_AND_CLOSURE_VERIFIED' and original['allOwnObserverGroupsClosed']
+  observations=[observe(original['observerPID'],original['observerPGID'])]
+  observations += [observe(v['pid'],v['pgid']) for v in original['observerChildren']]
+  assert all(closed(v) for v in observations)

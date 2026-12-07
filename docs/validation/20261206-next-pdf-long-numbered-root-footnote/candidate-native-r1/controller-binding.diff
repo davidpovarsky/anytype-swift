@@ -1,0 +1,153 @@
+--- accepted/original-numbered-root-reference-controller-r1.py
++++ candidate/numbered-root-candidate-controller-r1.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One separately admitted finite ORIGINAL numbered-root context capture; no candidate/product acceptance."""
++"""One separately admitted finite numbered-root candidate10 comparison; all original references immutable."""
+ import pathlib,subprocess,json,datetime,shutil,os,fcntl,resource,re,hashlib,signal,sys,ctypes,time,errno,collections,importlib.util
+ sys.dont_write_bytecode=True
+ spec=json.loads(sys.argv[1])
+@@ -54,8 +54,8 @@
+  'developerDirectory':'/Applications/Xcode.app/Contents/Developer',
+  'testFilter':spec['filter'],'expectedMethods':spec['methods'],
+  'processPolicy':'Owner directive in /Users/m1/AGENTS.md: PID counts and inherited/kernel headroom are diagnostic only; no numerical process-count or simulator admission gate. Actual spawn errors remain failures. OS limits are never modified.',
+- 'scope':'Exactly one finite original numbered-root reference capture on unchanged Writer fa657. Four genuine prefix shapes and two fixed component geometries; full original PinkhaKit/fc4. Explicit whole-context option stays inside the guarded test method only. Original baseline2/8 remains red; no candidate, copy/color/App, full-PDF or dynamic first-note acceptance.',
+- 'productAcceptance':'NOT_ASSERTED','originalReferenceCaptureOnly':True}
++ 'scope':'Exactly ten candidate numbered-root and unchanged styled-footnote/context controls on source dd372, Writer b670. Full original PinkhaKit/fc4; all71 immutable original references (37 numbered/32 bitmaps and34 styled/23 bitmaps), old26 and styled25 controls retained. Original baseline2/8 remains red; prior043 reference1PASS is the actual current38 bundle. No capture method/environment, no copy/color/App/full-PDF/dynamic first-note acceptance.',
++ 'productAcceptance':'NOT_ASSERTED','originalReferenceCaptureOnly':False}
+ def save():write(admit,plan)
+ save()
+ leasePath=None;child=None;result=125;records=[];locks=[];before=None
+@@ -266,12 +266,12 @@
+   pins=json.loads((package/'Package.resolved').read_text())['pins']
+   assert len(pins)==1 and pins[0]['identity']=='torahinspectorkit' and pins[0]['state']['revision']==expectedKit
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift')==spec['fixtureSHA256']
+-  assert spec['contextFixtureSHA256']=='3c93085c44b68e8468d33b70bd18a998ad5d7f9374bcbc8ad91ade6e2031c5ab'
++  assert spec['contextFixtureSHA256']=='743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c'
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift')==spec['contextFixtureSHA256']
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift')=='e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211'
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift')=='6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0'
+   assert sha(repo/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift')=='ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68'
+-  assert spec['writerSHA256']=='fa65771d932849f2d17dec2388672b03b12f793a20a704d3c8e30b57c7140e79'
++  assert spec['writerSHA256']=='b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1'
+   assert sha(repo/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift')==spec['writerSHA256']
+   for path in [base/'native-workspace.lock',cache.parent/'original-package-cache.lock',downloads.parent/'native-workspace.lock']:
+    lock=path.open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(lock)
+@@ -283,16 +283,17 @@
+    assert sha(previousReceipt)==previous['receiptSHA256']
+    prior=json.loads(previousReceipt.read_text())
+    assert prior['ownedClosureVerified'] and prior['inputsStable'] and prior['dependencyStable']
+-   previousMethods=['testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks','testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks']
+-   assert prior['source']=='27759903b7abe28c75f732c30aea1fcfbc585099'
+-   assert prior['nativeAcceptance'] is False and prior['resolveExit']==0 and prior['testExit']==1
+-   assert prior['startedMethods']==prior['failedMethods']==previousMethods and prior['passedMethods']==[]
+-   assert prior['nativeCaseSummaries']==[['2','8','0'],['2','8','0'],['2','8','0']]
+-   assert prior['inputCount']==289 and prior['dependencyCount']==417 and prior['binary']['members']==38
+-   assert len(prior['artifactFiles'])==24
+-   assert sum(name.endswith('-short.pdf') for name in prior['artifactFiles'])==8
+-   assert sum(name.endswith('-short-fidelity.json') for name in prior['artifactFiles'])==8
+-   assert sum(name.endswith('-long-error.json') for name in prior['artifactFiles'])==8
++   previousMethods=['testCaptureImmutableOriginalNumberedRootOracle']
++   assert prior['source']=='0434644ea14d526e5e4583237deaa2022a9332f9'
++   assert prior['nativeAcceptance'] is True and prior['resolveExit']==0 and prior['testExit']==0
++   assert prior['originalReferenceCaptureOnly'] is True and prior['productAcceptance']=='NOT_ASSERTED'
++   assert prior['startedMethods']==prior['passedMethods']==previousMethods and prior['failedMethods']==[]
++   assert prior['nativeCaseSummaries']==[['1','0','0'],['1','0','0'],['1','0','0']]
++   assert prior['inputCount']==292 and prior['dependencyCount']==417 and prior['binary']['members']==38
++   assert len(prior['artifactFiles'])==37 and sum(v['bytes'] for v in prior['artifactFiles'].values())==131937072
++   assert sum(name.endswith('.rgba.deflate') for name in prior['artifactFiles'])==32
++   assert bundleManifest(pathlib.Path(previous['artifacts']))==prior['artifactFiles']
++   assert sha(pathlib.Path(previous['nativeIndependentClosure']))==previous['nativeIndependentClosureSHA256']
+    assert sha(pathlib.Path(previous['closedPacket']))==previous['closedPacketSHA256']
+    assert sha(pathlib.Path(previous['reconciliation']))==previous['reconciliationSHA256']
+    assert sha(pathlib.Path(previous['completePacket']))==previous['completePacketSHA256']
+@@ -306,6 +307,30 @@
+    assert bundleManifest(previousBundle)==expectedBundle
+    assert bundleManifest(pathlib.Path(prior['binary']['original']))==expectedBundle
+    write(work/'previous-cache-custody.json',previous)
++   # Historical red baseline stays sealed and separately labelled; its older
++   # binary is never substituted for the actual latest reference live bundle.
++   red=spec['retainedOriginalNumberedBaseline']
++   assert red['source']=='27759903b7abe28c75f732c30aea1fcfbc585099'
++   for key,hashKey in [('receipt','receiptSHA256'),('closedPacket','closedPacketSHA256'),
++       ('completePacket','completePacketSHA256'),('reconciliation','reconciliationSHA256'),
++       ('independentClosure','independentClosureSHA256'),('archiveManifest','archiveManifestSHA256'),
++       ('sealResult','sealResultSHA256'),('manifest','manifestSHA256')]:
++    assert sha(pathlib.Path(red[key]))==red[hashKey]
++   redResult=json.loads(pathlib.Path(red['receipt']).read_text())
++   redMethods=['testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks','testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks']
++   assert redResult['source']==red['source'] and redResult['nativeAcceptance'] is False
++   assert redResult['ownedClosureVerified'] and redResult['inputsStable'] and redResult['dependencyStable']
++   assert redResult['resolveExit']==0 and redResult['testExit']==1
++   assert redResult['startedMethods']==redResult['failedMethods']==redMethods and redResult['passedMethods']==[]
++   assert redResult['nativeCaseSummaries']==[['2','8','0'],['2','8','0'],['2','8','0']]
++   assert redResult['inputCount']==289 and redResult['dependencyCount']==417 and redResult['binary']['members']==38
++   assert len(redResult['artifactFiles'])==24
++   assert sum(n.endswith('-short.pdf') for n in redResult['artifactFiles'])==8
++   assert sum(n.endswith('-short-fidelity.json') for n in redResult['artifactFiles'])==8
++   assert sum(n.endswith('-long-error.json') for n in redResult['artifactFiles'])==8
++   assert bundleManifest(pathlib.Path(red['bundle']))==json.loads(pathlib.Path(red['manifest']).read_text())
++   assert bundleManifest(pathlib.Path(red['receipt']).parent/'artifacts')==redResult['artifactFiles']
++   write(work/'retained-original-red-baseline.json',red)
+   storagePlan=json.loads(checked(['/Users/m1/.local/bin/mac-storage','plan','--workspace',str(repo),'--project','Anytype / Pinkha','--profile','original-PDF-numbered-root-'+spec['phase']],30))
+   assert storagePlan['workspace']==str(repo)
+   write(work/'storage-plan.json',storagePlan)
+@@ -321,13 +346,25 @@
+   write(leasePath,lease)
+   plan.update(outcome='ADMITTED',leasePath=str(leasePath));save()
+   before=packageManifest();write(work/'inputs-before.json',before)
++  assert len(before)==spec['sourceFreeze']['packageTrackedInputCount']==294
++  frozenReceipt=pathlib.Path(spec['sourceFreeze']['receipt'])
++  assert sha(frozenReceipt)==spec['frozenSourceReceiptSHA256']
++  frozenSource=json.loads(frozenReceipt.read_text())
++  assert frozenSource['newSource']==spec['source'] and frozenSource['sourceCount']==294
++  assert before=={n:{'bytes':v['bytes'],'sha256':v['sha256']} for n,v in frozenSource['sourceManifest'].items()}
+   additionalExpected=spec.get('additionalInputFiles',{})
+-  assert additionalExpected=={}, 'This original reference capture consumes no candidate oracle'
+-  assert not any(spec.get(key,False) for key in ['captureOriginalStyledOracle','captureOriginalFootnoteOracle','captureOriginalBodyOracle'])
+-  assert spec['captureOriginalNumberedRootOracle'] is True
+-  assert spec['classes']==['PinkhaPDFNumberedRootContextTests']
+-  assert spec['methods']==['testCaptureImmutableOriginalNumberedRootOracle']
+-  assert spec['filter']=='PinkhaPDFNumberedRootContextTests/testCaptureImmutableOriginalNumberedRootOracle'
++  assert len(additionalExpected)==71 and sum(v['bytes'] for v in additionalExpected.values())==239563156
++  assert additionalExpected=={n:{'bytes':v['bytes'],'sha256':v['sha256']} for n,v in frozenSource['referenceInputs'].items()}
++  assert spec['additionalInputGitBlobs']=={n:v['gitBlob'] for n,v in frozenSource['referenceInputs'].items()}
++  oracle=spec['originalNumberedOracle']
++  assert oracle['sha256']=='70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402'
++  assert additionalExpected[oracle['path']]=={'bytes':1866,'sha256':oracle['sha256']}
++  assert not any(spec.get(key,False) for key in ['captureOriginalStyledOracle','captureOriginalFootnoteOracle','captureOriginalBodyOracle','captureOriginalNumberedRootOracle'])
++  assert not any(key.startswith('PINKHA_CAPTURE_') for key in os.environ), 'Capture environment forbidden in candidate comparison'
++  expectedPairs=[('PinkhaPDFLongNumberedRootFootnoteTests', 'testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks'), ('PinkhaPDFLongNumberedRootFootnoteTests', 'testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks'), ('PinkhaPDFNumberedRootContextTests', 'testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting'), ('PinkhaPDFNumberedRootContextTests', 'testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded'), ('PinkhaPDFLongStyledFootnoteTests', 'testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks'), ('PinkhaPDFLongStyledFootnoteTests', 'testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages'), ('PinkhaPDFLongStyledFootnoteTests', 'testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting'), ('PinkhaPDFLongStyledParagraphTests', 'testUnprovedFontAndDecorationContextsRemainExcluded'), ('PinkhaPDFLongBodyParagraphTests', 'testUnprovedBodyProfilesAndSourceContextsRemainExcluded'), ('PinkhaPDFBoundedParagraphTests', 'testUnprovedContextsNeverSelectBoundedParagraphLayout')]
++  assert spec['classes']==list(dict.fromkeys(c for c,m in expectedPairs))
++  assert spec['methods']==[m for c,m in expectedPairs]
++  assert spec['filter']=='|'.join(c+'/'+m for c,m in expectedPairs)
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift')=='2932137b38bcc05829c924295a51fd5c441caf6ad1cffb23c02af55b8bcbeaee'
+   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledFootnoteTests.swift')=='b3f0c5ed42584f28f22a4abc69341f91d4f066e1207d5594c4ee524f2be89611'
+   def additionalManifest():
+@@ -342,6 +379,7 @@
+     values[name]={**actual,'gitBlob':blob}
+    return values
+   additionalBefore=additionalManifest();write(work/'additional-inputs-before.json',additionalBefore)
++  assert {n:v['gitBlob'] for n,v in additionalBefore.items()}==spec['additionalInputGitBlobs']
+   for name,value in additionalBefore.items():
+    path=work/'additional-source-inputs'/name;path.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(repo/name,path);assert sha(path)==value['sha256']
+@@ -356,8 +394,7 @@
+   expectedDependency=originalKit[0]['files'];assert len(expectedDependency)==417
+   (work/'previous-exact-dependency-inputs.json').write_bytes(oldManifest.read_bytes())
+   developer=pathlib.Path(plan['developerDirectory'])
+-  env=dict(os.environ,DEVELOPER_DIR=str(developer),PINKHA_AUTHORING_ARTIFACTS=str(work/'artifacts'),
+-           PINKHA_CAPTURE_NUMBERED_ROOT_ORACLE='20261206')
++  env=dict(os.environ,DEVELOPER_DIR=str(developer),PINKHA_AUTHORING_ARTIFACTS=str(work/'artifacts'))
+   (work/'artifacts').mkdir()
+   # Same real Apple SwiftPM graph as the package's original manifest. Each
+   # phase has its own captured group and finite deadline.
+@@ -434,7 +471,7 @@
+    'writerSHA256':sha(repo/'Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift'),
+    'fixtureSHA256':sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift'),
+    'contextFixtureSHA256':sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift'),
+-   'originalReferenceCaptureOnly':True,'productAcceptance':'NOT_ASSERTED',
++   'originalReferenceCaptureOnly':False,'productAcceptance':'NOT_ASSERTED',
+     'originalStrictFixtureSHA256':sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift'),
+    'changedInputs':{p:[before.get(p),after.get(p)] for p in before.keys()|after.keys() if before.get(p)!=after.get(p)},
+    'controllerSHA256':sha(pathlib.Path(__file__)),'artifactFiles':bundleManifest(work/'artifacts'),

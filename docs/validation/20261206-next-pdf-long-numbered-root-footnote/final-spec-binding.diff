@@ -1,0 +1,25 @@
+--- reviewed-spec
++++ final-spec
+@@ -39,10 +39,10 @@
+     {
+       "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 2751463424,
+-      "memoryBytes": 2415919104,
++      "diskBytes": 67108864,
++      "memoryBytes": 268435456,
+       "processes": 100,
+-      "reason": "Root allocated ONE original SpaceRecency baseline9: native2.5GiB disk/2GiB RAM plus existing source64MiB disk/256MiB RAM. Pending actual fresh guard/child; retain full allocation until explicit closure or exact agent+conversation registered overlap. Historical diagnostic process forecast retained, not an admission gate."
++      "reason": "Current Engine source64MiB/256MiB only. Space baseline9 native and full packet custody are actually closed; warm candidate is not allocated. Historical process forecast remains diagnostic only."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+@@ -50,7 +50,7 @@
+       "diskBytes": 603979776,
+       "memoryBytes": 1879048192,
+       "processes": 85,
+-      "reason": "Root allocated ONE corrected TopicQuestions Core10 plus App3grammar on sourcec9fea/controller6b02/spec3e41: native512MiB disk/1.5GiB RAM plus source64MiB disk/256MiB RAM. Retain total576MiB/1.75GiB until actual closure or exact agent+conversation registered overlap. Historical diagnostic process forecast retained, not an admission gate."
++      "reason": "Root announced the forthcoming single TopicQuestions Core10 plus App3grammar phase: native512MiB disk/1.5GiB RAM plus source64MiB disk/256MiB RAM. Conservatively retain total576MiB/1.75GiB until actual closure or exact agent+conversation registered overlap. Historical process forecast remains diagnostic only."
+     }
+   ],
+   "phase": "baseline-r1",
