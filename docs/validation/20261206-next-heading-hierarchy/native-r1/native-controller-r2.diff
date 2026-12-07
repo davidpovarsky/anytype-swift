@@ -1,0 +1,345 @@
+--- actual-topic-r6-6a5ad.py
++++ run-heading-hierarchy10-mac1-r2-peer-source.py
+@@ -1,8 +1,9 @@
+-import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback
++import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/topic-questions")
+-nativeRoot=root.parent/"topic-questions-native"
+-evidence=nativeRoot/"mac1-topic-questions-r4-third-refusal-preserved"
++assert "UNBOUND" not in "a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047", "Source-only template: actual full package freeze required."
++root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy")
++nativeRoot=root.parent/"heading-hierarchy-native"
++evidence=nativeRoot/"mac1-heading-hierarchy-r1-warm"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ cache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -11,9 +12,9 @@
+ assert downloads.exists(), "original owned downloads cache is required"
+ lease=(root.parent/".research-native.lock").open("a+")
+ fcntl.flock(lease.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-source="c9fea61d2b88456051c58fc858280208ba6ccd18"
++source="13f560c0b66480eb959834557b87274ee84281a5"
+ expectedKit="fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+-apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift","Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"]]
++apps=[root/name for name in ["Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingHierarchy.swift", "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift", "AnyTypeTests/Pinkha/PinkhaNativeHeadingHierarchyTests.swift"]]
+ def save_progress(stage, data=None):
+  entry={"stage":stage,"time":datetime.datetime.now(datetime.timezone.utc).isoformat(),"data":data}
+  with (evidence/"progress.jsonl").open("a") as f:f.write(json.dumps(entry,sort_keys=True)+"\n")
+@@ -91,12 +92,12 @@
+ (evidence/"owned-storage-pin.txt").write_bytes(ownedPinBefore)
+ assert expectedKit in (base/"Package.swift").read_text()
+ dep=cache/"checkouts/TorahInspectorKit"
+-previousRoot=root.parent/"heading-paragraph-native"
+-previousPhase=previousRoot/"mac1-heading-paragraph-r2-lifecycle-reviewed"
++previousRoot=root.parent/"topic-questions-native"
++previousPhase=previousRoot/"mac1-topic-questions-r4-third-refusal-preserved"
+ previousReceiptPath=previousPhase/"receipt.json"
+-assert hashlib.sha256(previousReceiptPath.read_bytes()).hexdigest()=="64f3bcc7cfdbb2f357f05baee545ce02fb2f6cc8c28b1cea70d58e4b5f296dec"
++assert hashlib.sha256(previousReceiptPath.read_bytes()).hexdigest()=="c60f21e48090e21909698e56a060f085ee60e798ecbadf1b19e01db60f872601"
+ previousReceipt=json.loads(previousReceiptPath.read_bytes())
+-assert previousReceipt["source"]=="2ebbf65d740d487bfe6abd263fbbd35aa48321eb"
++assert previousReceipt["source"]=="c9fea61d2b88456051c58fc858280208ba6ccd18"
+ assert previousReceipt["nativeAcceptance"] and previousReceipt["exitCode"]==0
+ assert len(previousReceipt["startedMethods"])==10 and collections.Counter(previousReceipt["passedMethods"])==collections.Counter(previousReceipt["startedMethods"]) and len(set(previousReceipt["passedMethods"]))==10
+ assert previousReceipt["nativeProcessClosureVerified"] and not previousReceipt["ownNativeAfter"]
+@@ -104,53 +105,54 @@
+ assert previousReceipt["managedLeaseClosure"]["verified"] and len(previousReceipt["managedLeaseClosure"]["children"])==4
+ assert all(row["verified"] for row in previousReceipt["managedLeaseClosure"]["children"])
+ assert len(previousReceipt["appGrammar"])==3 and all(row["exitCode"]==0 for row in previousReceipt["appGrammar"])
+-(evidence/"prior-heading10-receipt.json").write_bytes(previousReceiptPath.read_bytes())
+-previousPacket=previousRoot/"heading-paragraph-2ebbf65-evidence.tar.gz"
++(evidence/"prior-topic10-receipt.json").write_bytes(previousReceiptPath.read_bytes())
++previousPacket=previousRoot/"topic-questions-c9fea61-evidence-r2.tar.gz"
+ previousSHA=hashlib.sha256(previousPacket.read_bytes()).hexdigest()
+-assert previousPacket.stat().st_size==14359307 and previousSHA=="3d47630217ec672fe3b9f9cc1cd38cfd5afb31441f57abdbf9159f3edb2be7e5"
++assert previousPacket.stat().st_size==46328644 and previousSHA=="aaa251acdca979724ee933ff68d60df846cf5c9f19e72da8827ba4b0527bf3c1"
+ priorManifestPath=previousPhase/"binary-manifest.json"
+ priorManifest=json.loads(priorManifestPath.read_text())
+-assert hashlib.sha256(priorManifestPath.read_bytes()).hexdigest()=="b7e72fb56dd09d0fe78a3aea3efd8796565546fc9467e9248b404396aea3c9df"
++assert hashlib.sha256(priorManifestPath.read_bytes()).hexdigest()=="842f609f976f0d1f4c671ceede9fb2381567a2c2aac93aa92392f58c09a19cac"
+ assert len(priorManifest)==38
++for priorBundle in [previousPhase/"PinkhaKitTests.xctest",cache/"out/Products/Debug/PinkhaKitTests.xctest"]:
++ assert {str(p.relative_to(priorBundle)) for p in priorBundle.rglob("*") if p.is_file() or p.is_symlink()}==set(priorManifest)
+ for name,value in priorManifest.items():
+  for bundle in [previousPhase/"PinkhaKitTests.xctest",cache/"out/Products/Debug/PinkhaKitTests.xctest"]:
+   p=bundle/name
+   if "sha256" in value:
++   assert stat.S_ISREG(p.lstat().st_mode) and not p.is_symlink(), ("prior regular member type",str(p))
+    assert p.stat().st_size==value["size"] and hashlib.sha256(p.read_bytes()).hexdigest()==value["sha256"]
+    assert p.stat().st_mode & 0o777 == value["mode"]
+   elif "symlink" in value:assert os.readlink(p)==value["symlink"]
+-(evidence/"prior-heading10-binary-manifest.json").write_bytes(priorManifestPath.read_bytes())
+-previousClosurePath=previousPhase/"independent-readback-r2-schema/receipt.json"
+-assert hashlib.sha256(previousClosurePath.read_bytes()).hexdigest()=="237cc76e5d09b6c6679177128fd9bf15aed7022cd378d1b2fc9ae697fcd5d902"
+-(evidence/"prior-heading10-independent-closure.json").write_bytes(previousClosurePath.read_bytes())
+-numericClosurePath=previousPhase/"independent-readback-r2-schema/numeric-identity-supplement.json"
+-assert hashlib.sha256(numericClosurePath.read_bytes()).hexdigest()=="348c0ffabcc69f525a2ae8b919cb5eb415569683ff2cf1921be07a32bb0e718d"
+-(evidence/"prior-heading10-numeric-closure.json").write_bytes(numericClosurePath.read_bytes())
+-finishedLeasePath=previousRoot/"managed-lease-finished-snapshot.json"
+-assert hashlib.sha256(finishedLeasePath.read_bytes()).hexdigest()=="2ffd9b32532537f9d5d47572c57b500879924e405dc9ec85691e2f00f5a5d52d"
++(evidence/"prior-topic10-binary-manifest.json").write_bytes(priorManifestPath.read_bytes())
++previousClosurePath=previousPhase/"independent-readback-r4/receipt.json"
++assert hashlib.sha256(previousClosurePath.read_bytes()).hexdigest()=="d345a8416d6186ccff8a63579b394c354cc111659457ab58f529198fbd4a574f"
++(evidence/"prior-topic10-independent-closure.json").write_bytes(previousClosurePath.read_bytes())
++# The prior Topic independent receipt binds all actual identities; no separate numeric supplement exists for this phase.
++finishedLeasePath=pathlib.Path("/Users/m1/.local/state/mac-storage/leases/57f12c40ae032809ff31fd78.direct-swiftpm.json")
++assert hashlib.sha256(finishedLeasePath.read_bytes()).hexdigest()=="f677b99d51292077e7b2630b56c122b54271b7f8a87b7d1365a30f5301538652"
+ finishedLease=json.loads(finishedLeasePath.read_bytes())
+ assert finishedLease["state"]=="finished"
+-(evidence/"prior-heading10-managed-finished-lease.json").write_bytes(finishedLeasePath.read_bytes())
++(evidence/"prior-topic10-managed-finished-lease.json").write_bytes(finishedLeasePath.read_bytes())
+ historicalRoot=root.parent/"document-comparison-native"
+ failedPacket=historicalRoot/"document-comparison-d959aa2-compile-failure-r1.tar.gz"
+ assert failedPacket.stat().st_size==22226030 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()=="fc689b903ae2164bf9edf181a164477a2d66bb0fe1d448a3393e5335d8c79f5e"
+ comparisonPacket=historicalRoot/"document-comparison-2d6cd6c-evidence.tar.gz"
+ assert comparisonPacket.stat().st_size==34775471 and hashlib.sha256(comparisonPacket.read_bytes()).hexdigest()=="a0fb39d2ec445091973cd0537da091b3a04094f5670130061f0610a2e2b73295"
+ # Historical failed/successful comparison packets remain immutable. Only the
+-# most recent executed Heading38 is the current live cache witness.
+-
+-rootProofPath=root.parent/"evidence/intake-heading-paragraph-20261206/root-verification-r2.json"
+-assert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()=="b271fc1de1d672081e2b9c0776b78714ca91dab9452b53b9ce9cbbe3b9c8b367"
+-(evidence/"prior-heading10-root-proof.json").write_bytes(rootProofPath.read_bytes())
++# most recent executed TopicR4 38 is the current live cache witness.
++
++rootProofPath=previousRoot/"root-complete-verification-r1.json"
++assert hashlib.sha256(rootProofPath.read_bytes()).hexdigest()=="1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a"
++(evidence/"prior-topic10-root-proof.json").write_bytes(rootProofPath.read_bytes())
+ 
+ # Preserve the genuine first compilation failure before any second cache use.
+ # Preserve the admission-only R2 refusal and the actual completed peer phase.
+ # Preserve actual R3 admission-only refusal and its completed custody; historical numeric IDs confer no signal authority.
+-thirdRefusedPhase=nativeRoot/"mac1-topic-questions-r3-current-peers"
++thirdRefusedPhase=previousRoot/"mac1-topic-questions-r3-current-peers"
+ thirdRefusedReceiptPath=thirdRefusedPhase/"receipt.json"
+ assert hashlib.sha256(thirdRefusedReceiptPath.read_bytes()).hexdigest()=="ce67db84323513a6c3e3165731dc6f37a162087bcf683473d2f4c7849e12e7fd"
+ thirdRefusedReceipt=json.loads(thirdRefusedReceiptPath.read_bytes())
+-assert thirdRefusedReceipt["source"]==source and thirdRefusedReceipt["noDispatch"] and not thirdRefusedReceipt["nativeDispatched"]
++assert thirdRefusedReceipt["source"]==previousReceipt["source"] and thirdRefusedReceipt["noDispatch"] and not thirdRefusedReceipt["nativeDispatched"]
+ assert not thirdRefusedReceipt.get("ownedLaunches") and not thirdRefusedReceipt.get("appGrammar")
+ assert thirdRefusedReceipt["inputsUnchanged"] and thirdRefusedReceipt["configurationUnchanged"] and thirdRefusedReceipt["sourceCount"]==293
+ thirdRefusedProofPath=thirdRefusedPhase/"independent-no-dispatch-r3/receipt.json"
+@@ -161,7 +163,7 @@
+ assert not thirdRefusedProof["controllerNumericClosure"]["groupMembers"] and len(thirdRefusedProof["locks"])==3 and all(x["free"] for x in thirdRefusedProof["locks"])
+ thirdRefusedLeasePath=pathlib.Path(thirdRefusedProof["noOwnLease"])
+ assert thirdRefusedLeasePath==pathlib.Path("/Users/m1/.local/state/mac-storage/leases/08ea5384acb6eb4c281adb12.direct-swiftpm.json") and not thirdRefusedLeasePath.exists()
+-thirdRefusedPacket=nativeRoot/"topic-questions-c9fea-no-dispatch-r3.tar.gz"
++thirdRefusedPacket=previousRoot/"topic-questions-c9fea-no-dispatch-r3.tar.gz"
+ assert thirdRefusedPacket.stat().st_size==2166487 and hashlib.sha256(thirdRefusedPacket.read_bytes()).hexdigest()=="db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10"
+ thirdRefusedSealPath=root.parent/"topic-questions-preclaim/native-r3-no-dispatch-seal-r1.json"
+ assert hashlib.sha256(thirdRefusedSealPath.read_bytes()).hexdigest()=="946cdc93cceb73d9f1fdf51beda6239429c863437086f38c84ffadcd5bf25a90"
+@@ -173,11 +175,11 @@
+ (evidence/"prior-topic-r3-no-dispatch-sealer.json").write_bytes(thirdRefusedSealPath.read_bytes())
+ (evidence/"prior-topic-r3-no-dispatch-packet.json").write_text(json.dumps({"path":str(thirdRefusedPacket),"bytes":2166487,"sha256":"db4fcd0077243f09da03a15350dfffca21f7278249f9825d4030767e69619b10","nativeChildren":0,"grammarChildren":0,"methods":0,"noOwnLease":str(thirdRefusedLeasePath),"historicalClosureOnly":True},indent=2,sort_keys=True))
+ 
+-refusedPhase=nativeRoot/"mac1-topic-questions-r2-fixture-api-corrected"
++refusedPhase=previousRoot/"mac1-topic-questions-r2-fixture-api-corrected"
+ refusedReceiptPath=refusedPhase/"receipt.json"
+ assert hashlib.sha256(refusedReceiptPath.read_bytes()).hexdigest()=="733e96d9e701009a11b357a24d5eab9ffdcab5b63f9ee801088f90210fbfd8f4"
+ refusedReceipt=json.loads(refusedReceiptPath.read_bytes())
+-assert refusedReceipt["source"]==source and refusedReceipt["noDispatch"] and not refusedReceipt["nativeDispatched"]
++assert refusedReceipt["source"]==previousReceipt["source"] and refusedReceipt["noDispatch"] and not refusedReceipt["nativeDispatched"]
+ assert not refusedReceipt.get("ownedLaunches") and not refusedReceipt.get("appGrammar")
+ assert refusedReceipt["inputsUnchanged"] and refusedReceipt["configurationUnchanged"] and refusedReceipt["sourceCount"]==293
+ refusedProofPath=refusedPhase/"independent-no-dispatch-r2/receipt.json"
+@@ -188,7 +190,7 @@
+ assert not refusedProof["controllerNumericClosure"]["groupMembers"] and len(refusedProof["locks"])==3 and all(x["free"] for x in refusedProof["locks"])
+ refusedLeasePath=pathlib.Path(refusedProof["noOwnLease"])
+ assert refusedLeasePath==pathlib.Path("/Users/m1/.local/state/mac-storage/leases/2175fd560b6203eb6747ddf2.direct-swiftpm.json") and not refusedLeasePath.exists()
+-refusedPacket=nativeRoot/"topic-questions-c9fea-no-dispatch-r2.tar.gz"
++refusedPacket=previousRoot/"topic-questions-c9fea-no-dispatch-r2.tar.gz"
+ assert refusedPacket.stat().st_size==1810688 and hashlib.sha256(refusedPacket.read_bytes()).hexdigest()=="436acbb1611675780d56c2b6e21ae605a16d71592e3df5649d282f49aab3bf10"
+ for name,expected in [
+  ("native-r2-no-dispatch-seal-r1.json","d2c1c81fb1df170fe3d927419beceae64555e29b52e1761ba63ccf6a8707df7f"),
+@@ -207,7 +209,7 @@
+  (evidence/("closed-engine-phase-proof-%d.json"%index)).write_bytes(raw)
+ (evidence/"peer-budget-closure-bindings.json").write_text(json.dumps({"proofs":peerClosureProofs,"scope":"Completed Space baseline and custody only. Current Engine source64MiB/256MiB; future allocations and all current live foreign leases remain separately accounted. No owner/UI/workspace release."},indent=2,sort_keys=True))
+ 
+-failedPhase=nativeRoot/"mac1-topic-questions-r1-warm"
++failedPhase=previousRoot/"mac1-topic-questions-r1-warm"
+ failedReceiptPath=failedPhase/"receipt.json"
+ assert hashlib.sha256(failedReceiptPath.read_bytes()).hexdigest()=="7ee5ce04f085e54d773332ba02709514f1d2649d42ce1ef8843e400dbeedce92"
+ failedReceipt=json.loads(failedReceiptPath.read_bytes())
+@@ -224,27 +226,16 @@
+ failedLeasePath=pathlib.Path(failedProof["managedLease"]["path"])
+ assert hashlib.sha256(failedLeasePath.read_bytes()).hexdigest()=="d022eebce062d6e1b5f6b69a986a9a532c45d4749d1b2a459b62fa84911cb9ff"
+ assert json.loads(failedLeasePath.read_bytes())["state"]=="finished"
+-failedPacket=nativeRoot/"topic-questions-556a6b-compile-failure-r1.tar.gz"
++failedPacket=previousRoot/"topic-questions-556a6b-compile-failure-r1.tar.gz"
+ assert failedPacket.stat().st_size==25990856 and hashlib.sha256(failedPacket.read_bytes()).hexdigest()=="91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e"
+-assert hashlib.sha256((nativeRoot/"compile-failure-seal-r2-controller.json").read_bytes()).hexdigest()=="7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830"
+-assert hashlib.sha256((nativeRoot/"compile-failure-seal-r1-controller.json").read_bytes()).hexdigest()=="0068da131730cf2d949a3ca4139c9480b15d16774ff3432461dc03345efa55b6"
+-assert hashlib.sha256((nativeRoot/"compile-failure-seal-r1-independent-closure.json").read_bytes()).hexdigest()=="b6c67820f595387907aa849a790f9dd0d4c15a2be7ac44149a6d67b732bed903"
+-failedProducts=pathlib.Path(failedProof["productsRoot"])
++assert hashlib.sha256((previousRoot/"compile-failure-seal-r2-controller.json").read_bytes()).hexdigest()=="7f532f47be58f6cbd04ee9eb5120ce3baa46f4d872f14102d4726baed229e830"
++assert hashlib.sha256((previousRoot/"compile-failure-seal-r1-controller.json").read_bytes()).hexdigest()=="0068da131730cf2d949a3ca4139c9480b15d16774ff3432461dc03345efa55b6"
++assert hashlib.sha256((previousRoot/"compile-failure-seal-r1-independent-closure.json").read_bytes()).hexdigest()=="b6c67820f595387907aa849a790f9dd0d4c15a2be7ac44149a6d67b732bed903"
+ failedProductManifest=failedProof["productsManifest"]
+-assert failedProducts==cache/"out/Products" and len(failedProductManifest)==121
+-assert {p.relative_to(failedProducts).as_posix() for p in failedProducts.rglob("*")}==set(failedProductManifest)
+-import stat
+-failedFileCount=0
+-for name,value in failedProductManifest.items():
+- p=failedProducts/name;attrs=p.lstat()
+- assert stat.S_IMODE(attrs.st_mode)==value["mode"],name
+- if value["type"]=="directory":assert stat.S_ISDIR(attrs.st_mode)
+- elif value["type"]=="symlink":assert p.is_symlink() and os.readlink(p)==value["target"]
+- else:
+-  assert value["type"]=="file" and stat.S_ISREG(attrs.st_mode)
+-  assert p.stat().st_size==value["bytes"] and hashlib.sha256(p.read_bytes()).hexdigest()==value["sha256"],name
+-  failedFileCount+=1
+-assert failedFileCount==88
++assert len(failedProductManifest)==121 and sum(v["type"]=="file" for v in failedProductManifest.values())==88
++# These121/88 failed products are sealed in the immutable91f50 packet and
++# independently verified by Root1673. TopicR4 replaced the live cache with38.
++# Do not require or manufacture the historical failure as the current cache.
+ correctedFixturePath=root/"Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"
+ restoredFixture=correctedFixturePath.read_text()
+ for corrected,failed in [
+@@ -260,7 +251,27 @@
+ (evidence/"prior-topic-r1-packet-binding.json").write_text(json.dumps({"path":str(failedPacket),"bytes":25990856,"sha256":"91f50b82481a14191b7a8b2c26197a6d213f778433c43f0461e6e398430d651e","originalSource":failedReceipt["source"],"nativeMethods":0,"fullSourceInputs":293,"originalKitInputs":417,"failedProductNodes":121,"failedProductFiles":88,"originalAssertionsPreserved":True},indent=2,sort_keys=True))
+ 
+ 
+-oldSource=root.parent/"heading-paragraph"
++priorInputsPath=nativeRoot/"prior-topic-root-verification-inputs.json"
++priorInputsRaw=priorInputsPath.read_bytes()
++assert hashlib.sha256(priorInputsRaw).hexdigest()=="9ada0c44e82e50834ae01e5522dfd8594fbbeacd0def8f5654385a54aed2f886"
++priorInputs=json.loads(priorInputsRaw)
++assert priorInputs["schema"]=="pinkha-topic-questions-root-verification-inputs/2"
++assert priorInputs["nativeSource"]==previousReceipt["source"]
++assert previousReceipt["sourceCount"]==293 and previousReceipt["dependencyCount"]==417
++assert collections.Counter(previousReceipt["startedMethods"])==collections.Counter(priorInputs["native"]["expectedMethods"])
++assert [row["path"] for row in previousReceipt["appGrammar"]]==[row["path"] for row in priorInputs["native"]["AppGrammar"]]
++(evidence/"prior-topic-root-verification-inputs.json").write_bytes(priorInputsRaw)
++for label,binding in [("log",priorInputs["native"]["bindings"]["log"]),("sealerReceipt",priorInputs["assembly"]["sealerReceipt"]),("finalReadback",priorInputs["assembly"]["finalReadback"])]:
++ raw=pathlib.Path(binding["path"]).read_bytes()
++ assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
++ (evidence/("prior-topic10-"+label)).write_bytes(raw)
++failedSuccessSeal=previousRoot/"success-seal-r1-controller.json"
++assert hashlib.sha256(failedSuccessSeal.read_bytes()).hexdigest()=="789c6a4d49aa8b36d62c143d0845c943796c3a7c0777d787bc6d752d859796d6"
++(evidence/"prior-topic10-failed-sealer-r1.json").write_bytes(failedSuccessSeal.read_bytes())
++headingPacket=root.parent/"heading-paragraph-native/heading-paragraph-2ebbf65-evidence.tar.gz"
++assert headingPacket.stat().st_size==14359307 and hashlib.sha256(headingPacket.read_bytes()).hexdigest()=="3d47630217ec672fe3b9f9cc1cd38cfd5afb31441f57abdbf9159f3edb2be7e5"
++
++oldSource=root.parent/"topic-questions"
+ oldPointerPaths=[oldSource/"Modules/PinkhaKit/Package.swift",oldSource/"Modules/PinkhaKit/Package.resolved",
+  oldSource/".swiftpm/configuration/mirrors.json",oldSource/"Modules/PinkhaKit/.swiftpm/configuration/mirrors.json"]
+ preparation={"source":source,"cache":str(cache.resolve()),"previousSource":previousReceipt["source"],
+@@ -271,15 +282,15 @@
+  p=cache/name
+  if p.is_file():(evidence/("prior-cache-"+name)).write_bytes(p.read_bytes())
+ before=manifest();configBefore=configs()
+-sourceFreezePath=root.parent/"topic-questions-preclaim/native-source-freeze-r2.json"
+-assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="7fa97d10f71f16a5128d7ce83740e3a54e50edc6fe08ce461c7504034c27230f"
++sourceFreezePath=root.parent/"heading-hierarchy-preclaim/native-source-freeze-r2.json"
++assert hashlib.sha256(sourceFreezePath.read_bytes()).hexdigest()=="a7a541600e36118299f72749bf653d9f8267db0a7af1f1d5184968bb18640047"
+ sourceFreeze=json.loads(sourceFreezePath.read_bytes())
+ assert sourceFreeze["head"]["code"]==0 and sourceFreeze["head"]["stdout"].strip()==source
+ assert before==sourceFreeze["sourceManifest"],"all frozen current source/App inputs must match the exact preflight original source"
+ (evidence/"prior-source-freeze.json").write_bytes(sourceFreezePath.read_bytes())
+-assert len(before)==293
+-assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"]["sha256"]=="8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a"
+-assert before["Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift"]["sha256"]=="b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03"
++assert len(before)==int("295")
++assert before["Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift"]["sha256"]=="abe46991511b34a32f4b1885fceba9ef9ee51ccfbf16386e6ffc4e13a9bec68e"
++assert before["Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift"]["sha256"]=="b375005a2cc4fc8967df2f1611c73ffa9d9c4a343c06a332c32d7b11e7ca4be5"
+ (evidence/"source-before.json").write_text(json.dumps(before,indent=2,sort_keys=True))
+ priorDependencyPath=previousPhase/"dependency-before.json"
+ priorDependencyBytes=priorDependencyPath.read_bytes()
+@@ -289,17 +300,17 @@
+ expectedDependency=json.loads(priorDependencyBytes)
+ assert len(expectedDependency)==417
+ (evidence/"prior-fc4-dependency-manifest.json").write_bytes(priorDependencyBytes)
+-cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchTopicQuestionsTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-topic-questions-r4-third-refusal-preserved",
++cmd=["/usr/bin/xcrun","swift","test","--package-path",str(base),"--scratch-path",str(cache),"--cache-path",str(downloads),"--disable-automatic-resolution","--jobs","1","--filter","PinkhaHeadingHierarchyIntentTests"]
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-hierarchy-r1-warm",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"EXISTING_ORIGINAL_FC4_WARM_CACHE","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+  "toolchain":run(["/usr/bin/xcrun","swift","--version"]),"xcode":run(["/usr/bin/xcodebuild","-version"]),
+  "sdk":run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"]),
+-  "cacheReuse":"Own original research warm cache. Previous Heading2ebb receipt64f3, packet3d4763, root verificationb271 and all38 executed sealed/live members verified before reuse; original417fc4, metadata, pins and mirrors retained. Historical comparison d959/fc689 and2d6/a0fb packets remain sealed. No borrowed cache.",
+-  "dispatchNote":"Original collected-group question review through unchanged canonical source resolvers and authorized full-record supplier. Genuine full original PinkhaKit Core10; three App files syntax parse ONLY. App typecheck/mounted/native question route/device remain NOT_RUN.",
+-  "priorAttempt":"TopicQuestions R1 actually compiled and failed before methods; all293/417 and121nodes/88Products remain sealed in91f50. Two exact original customMetadata fixture mutations preserve every assertion. R2 on the same corrected source was actual admission-only NO_DISPATCH733e/569a at22:01:08, with zero native/grammar and no own lease; complete refusal packet436a retains the assembler-only missing-postflight-file error. Engine native/custody closure73cff/fc694 remains bound. R3 was also actual admission-only NO_DISPATCHce67/4a9ad with zero native/grammar/no08ea lease; packetdb4fcd and sealer946cdc preserve that new foreign Notebook5GiB+iTorah2GiB disk refusal. Later custody-only capacity improved, justifying separately reviewed R4 preparation; fresh native admission remains mandatory, with no foreign owner release."}
+-plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-topic-questions10-warm-Mac1-R4"],30))
++   "cacheReuse":"Own original research warm cache. Previous Topic c9fea receiptc60f, packetaaa251, Root1673 and all38 executed sealed/live members verified before reuse. Original417fc4 and four prior Topic pointer paths remain exact. Historical Topic compile/refusal packets and sealer failures, Heading and Comparison packets remain immutable; no borrowed cache.",
++   "dispatchNote":"Original captured heading parent actions. Genuine full original PinkhaKit Core10; exact App adapter, Sidebar and six original-type fixtures syntax parse ONLY. App typecheck/mounted native move/capture/ACK/Undo/device remain NOT_RUN.",
++   "priorAttempt":"First proposed HeadingHierarchy native phase. Prior Topic R4 actually passed10 after one compile failure and two admission refusals. All historical raw packets and sealer-only failure remain immutable. Failed Topic88 products are sealed history; completed TopicR4 live38 are the current cache witness. No source review is native acceptance."}
++plan=json.loads(output(["/Users/m1/.local/bin/mac-storage","plan","--workspace",str(root),"--project","Anytype / Pinkha","--profile","PinkhaKit-macOS27.0-heading-hierarchy10-warm-Mac1-R1"],30))
+ assert plan["workspace"]==str(root)
+ storageState=pathlib.Path("/Users/m1/.local/state/mac-storage")
+ workspaceLease=(storageState/"locks"/plan["workspace_lock_key"]).open("a+")
+@@ -395,13 +406,13 @@
+  finally:
+   signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
+ def interrupt_owned(signum,frame):
+- raise InterruptedError("Owned TopicQuestions phase interrupted by signal "+str(signum))
++ raise InterruptedError("Owned HeadingHierarchy phase interrupted by signal "+str(signum))
+ for caughtSignal in [signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM]:
+  signal.signal(caughtSignal,interrupt_owned)
+ atexit.register(close_storage_lease)
+ 
+-receipt["sourceReviews"]=[{"reviewer":"/root","reviewedSource":"ddc68f56d99a9ff7e149edd2f2f22123378fd4e2","result":"CORE_TEN_FIXTURES_CLEAR","text":"Independent full Core296/all437line ten fixtures review: original resolver/group reuse, full payload/unknown/Date witness, scope/order/edition semantics, retired late read/action suppression, real Task cancellation and64captures8192matches. Source only."},{"reviewer":"/root/engine_editor","reviewedSource":"ddc68f56d99a9ff7e149edd2f2f22123378fd4e2","result":"CORE_TEN_FIXTURES_CLEAR","text":"Original SourceQuestions be0f, TopicDocuments 5c49 and CitationReview 70bcc independently matched. Full capture/order/edition and question witnesses, shadow fields/Date bits, both generations and complete ordered canonical result bind row actions. Original codec roundtrip, per-capture unavailable counts, held Task retirement/cancellation and8192matches are substantive. Source only; no native/App claim."},{"reviewer":"/root","reviewedSource":"3cd020a97a9105cf50f789dde4d00b5d7f9c1ded","result":"APP_SOURCE_CLEAR","text":"Explicit read; original owner and source/question before-after read; cancellable detached resolver; full generation/payload revalidation without suspension before original QuestionReview/openQuestion. New modal guards comparison/study; edition provenance and partial coverage explicit. Section header delta separately read/CLEAR; App runtime remains NOT_RUN."}]
+-receipt["cacheExclusivity"]="Own research-native/current workspace locks plus prior Heading10 workspace lock. Exact original own warm cache, all prior executed sealed/live38 and original fc4 clean verified. Every live overlapping managed lease rejected."
++receipt["sourceReviews"]=[{'reviewer': '/root/engine_editor', 'source': '13f560c0b66480eb959834557b87274ee84281a5', 'result': 'CORE10_SOURCE_CLEAR', 'proofSHA256': 'e0334bc03550a4e953f998257c66cb2bd29855edce8e0874591c5f4b7b7fdb1b'}, {'reviewer': '/root/pdf_export', 'source': '13f560c0b66480eb959834557b87274ee84281a5', 'result': 'APP_SOURCE_CLEAR', 'proofSHA256': '1ecfb2617b3dd887d3b45f7978a3d4072a32c56523ebe7f46b72088534ff2bc4'}]
++receipt["cacheExclusivity"]="Own research-native/current workspace locks plus prior Topic10 workspace lock. Exact original warm cache, all prior executed sealed/live38 and original fc4 clean verified. Every live overlapping managed lease rejected."
+ headerRoot=pathlib.Path("/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk")
+ receipt["numericHeaderBinding"]={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [
+  headerRoot/"usr/include/libproc.h",headerRoot/"usr/include/sys/proc_info.h"]}
+@@ -501,8 +512,8 @@
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+  {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+- {"owner":"Engine Space baseline and full custody actually closed73cff/fc694; current source64MiB/256MiB only","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+- {"owner":"PDF numbered-root source160MiB/256MiB; native forecasts suspended until new allocation","disk":160*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
++ {"owner":"Engine Space candidate9 and full custody closed; current source64MiB/256MiB only","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++ {"owner":"PDF original-reference SOURCE R3 temporarily allocated160MiB/512MiB; native0","disk":160*1024**2,"memory":512*1024**2,"processes":2,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")}
+ ]
+ pendingDisk=0;pendingMemory=0
+ for item in announced:
+@@ -522,7 +533,7 @@
+  "requiredMemory":requiredMemory,"diagnosticProcessForecast":diagnosticProcessForecast,"processAdmissionGate":False,
+  "memoryForecast":{"ownWarmNative":3*1024**3//2,"OSAndDynamicMargin":3*1024**3//2},
+  "zeroQuantifiedIncrementReservations":[x["path"] for x in liveLeases if not known_exclusive_device_only(x["lease"]) and lease_growth(x["lease"])==0],
+-   "authority":"Exact5 TopicQuestions paths claim1221202793844308 on IDEA06 task1219881052322677. Original group and canonical SourceQuestions resolver, authorized full-record read and original QuestionReview/openQuestion. Separate finite allocation required. Prior Heading10/38 and both historical comparison packets preserved. Own512MiB/1.5GiB; current peers bound. Original canonical77ffe exact path/hash proof accounting, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins and no process-count gate."}
++    "authority":"Exact5 HeadingHierarchy paths claim1221204688622623 on original Sidebar1220172423938123; source allocationb1cac556. Original captured inner/lastChild and bottom/after, owner/permissions/ACK/Undo unchanged. Separate finite native grant required. Prior Topic10/38/root1673 and all historical packets preserved. Own512MiB/1.5GiB, current peer forecasts, canonical77ffe accounting, UNKNOWN owner/device holds, five disk/seven RAM aliases, unchanged OS margins; no process-count gate."}
+ receipt["conflictingOriginalCompiler"]=[x for x in liveLeases if originalSDK in str(x["lease"].get("workspace",""))]
+ receipt["originalSDKHostBoundary"]="Original SDK/App producer remains on Mac2 under root coordination; no SDK cache, source, lock or pin is changed. Fresh managed leases on this host are protected independently; named process inventory is not claimed complete."
+ receipt["originalSDKPins"]={}
+@@ -594,7 +605,7 @@
+  (evidence/"app-grammar.json").write_text(json.dumps(receipt["appGrammar"],indent=2,sort_keys=True))
+  assert grammarResult["closureVerified"],grammarResult
+  assert grammarCode==0,grammarResult
+-receipt["appGrammarNote"]="Three exact original-type App files syntax parse only: native paragraph adapter, existing Sidebar consumer, and six App fixtures. No App typecheck, mounted original Context permissions/capture/ACK/Undo/window/device acceptance. Core10 executes full original PinkhaKit separately."
++receipt["appGrammarNote"]="Three exact original-type App files syntax parse only: heading hierarchy adapter, existing Sidebar consumer, and six App fixtures. No App typecheck, mounted Context permissions/capture/move/ACK/Undo/window/device acceptance. Core10 executes full original PinkhaKit separately."
+ nativeEnvironment=dict(os.environ)
+ with (evidence/"swift-test.log").open("w") as log:
+  nativeProcess=launch_owned(cmd,"Original full PinkhaKit Core10",log,nativeEnvironment)
+@@ -636,14 +647,14 @@
+ receipt["logSHA256"]=hashlib.sha256((evidence/"swift-test.log").read_bytes()).hexdigest()
+ receipt["runnerSHA256"]=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+ logText=(evidence/"swift-test.log").read_text()
+-testSource=(base/"Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift").read_text()
++testSource=(base/"Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift").read_text()
+ allMethodNames=sorted(re.findall(r"\bfunc (test\w+)\(",testSource))
+ assert len(allMethodNames)==10 and len(set(allMethodNames))==10
+ expectedNames=allMethodNames
+ assert all(name in allMethodNames for name in expectedNames)
+ receipt["unchangedAcceptanceMethodsNotSelected"]=[name for name in allMethodNames if name not in expectedNames]
+-startedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchTopicQuestionsTests (test\w+)\]' started",logText)
+-passedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaResearchTopicQuestionsTests (test\w+)\]' passed",logText)
++startedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaHeadingHierarchyIntentTests (test\w+)\]' started",logText)
++passedNames=re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaHeadingHierarchyIntentTests (test\w+)\]' passed",logText)
+ receipt["expectedMethods"]=expectedNames
+ receipt["startedMethods"]=startedNames
+ receipt["passedMethods"]=passedNames
+@@ -651,7 +662,7 @@
+ receipt["nativeAcceptance"]=(receipt["exitCode"]==0 and collections.Counter(startedNames)==collections.Counter(expectedNames)
+  and collections.Counter(passedNames)==collections.Counter(expectedNames) and "Executed 10 tests, with 0 failures" in logText)
+ receipt["measurementOnly"]=False
+-receipt["qualificationBoundary"]="Ten actual full original-package Core methods qualify group/canonical membership and complete working-set/record identity, request retirement, original resolver reuse, held read and real Task cancellation. Three App files grammar only. App typecheck/mounted/native question route/device remain NOT_RUN. The64capture8192match fixture is Core coverage, not mounted UI or corpus completeness."
++receipt["qualificationBoundary"]="Ten actual original-package Core methods qualify exact heading path/subtree/target witnesses, immediate-sibling/nonroot-parent placement intent, single-use retirement, malformed/Unicode refusal and4096-node iterative controls. Opaque native Data are witnesses, not protobuf/native move execution. App3 grammar only; App6 runtime/typecheck/mounted capture/ACK/Undo/device NOT_RUN."
+ 
+ if startedNames:
+  bundle=cache/"out/Products/Debug/PinkhaKitTests.xctest"
