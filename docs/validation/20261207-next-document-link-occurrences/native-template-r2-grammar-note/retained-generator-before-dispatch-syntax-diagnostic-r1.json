@@ -1,0 +1,10 @@
+{
+  "MacAction": false,
+  "cause": "An unescaped Markdown backtick inside the outer JavaScript template literal terminated that literal before evaluation.",
+  "correction": "Remove optional Markdown backticks from the generated README text; controller/spec semantic edit is unchanged. The successful create-only generator independently asserts its destination absent before any write.",
+  "observedError": "SyntaxError: Unexpected identifier 'receipt'",
+  "remoteToolInvoked": false,
+  "schema": "document-link-correction-preparation-diagnostic/1",
+  "sourceFilesChangedByFailedCall": false,
+  "stage": "functions.exec JavaScript parse before evaluation"
+}
