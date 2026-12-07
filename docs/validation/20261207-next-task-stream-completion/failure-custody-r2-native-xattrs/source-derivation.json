@@ -1,0 +1,100 @@
+{
+  "changedExistingFunctions": [
+    "original_bindings",
+    "inventory",
+    "snapshot",
+    "native_path",
+    "main"
+  ],
+  "distinctOutputAndLease": true,
+  "executionAuthorized": false,
+  "nativeInvocations": 0,
+  "newSHA256": "31c90bd35f1cd193b8139cb141af5e9db6f850ccb1f4b2fd925ee3c74bb3313e",
+  "oldSHA256": "62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0",
+  "originalLeaseWrites": false,
+  "previousFailedCustodyRecursivelyIncluded": true,
+  "replacements": [
+    {
+      "after": "import base64,ctypes,datetime,fcntl",
+      "before": "import base64,datetime,fcntl"
+    },
+    {
+      "after": "PREVIOUS=P(\"/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a\")/\"baseline-r1-resolve-failure\"\nPREVIOUS_LEASE=LEDGER/\"leases\"/\"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json\"\nOUT=PREVIOUS.parent/\"baseline-r1-resolve-failure-r2-native-xattrs\"",
+      "before": "OUT=P(\"/Users/m1/builds/pinkha-next-task-stream-failure-custody-255b921a\")/\"baseline-r1-resolve-failure\""
+    },
+    {
+      "after": "leasepath=LEDGER/\"leases\"/\"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody-r2.json\"",
+      "before": "leasepath=LEDGER/\"leases\"/\"pinkha-next-task-stream-255b921a-baseline-r1-failure-custody.json\""
+    },
+    {
+      "after": "children=[];locks=[];retired_popen_identities={};child_rows={};libc=None",
+      "before": "children=[];locks=[];retired_popen_identities={};child_rows={}"
+    },
+    {
+      "after": "\"oldNativeResult\":\"RESOLVER_FAILURE_BEFORE_NATIVE_TESTS\",\"oldNativeTests\":0,\n   \"priorCustodyResult\":\"OS_LISTXATTR_UNAVAILABLE_BEFORE_ARCHIVE\",\"priorCustodyKeptUnchanged\":True,",
+      "before": "\"oldNativeResult\":\"RESOLVER_FAILURE_BEFORE_NATIVE_TESTS\",\"oldNativeTests\":0,"
+    },
+    {
+      "after": "      str(LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\"-supervisor.json\")):\"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002\",\n      str(PREVIOUS/\"receipt.json\"):\"b9405ad48bf1edc967dd0742335edf1411bba8e7871cb14ec14c3278618a8669\",\n      str(PREVIOUS/\"executed-failure-custody.py\"):\"62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0\",\n      str(PREVIOUS_LEASE):\"04b5daab91b5da9fc9e56bde2951be7247e9738fd0cca013ef0f2375948d0a49\"}",
+      "before": "      str(LEDGER/\"leases\"/(\"pinkha-next-task-stream-255b921a-\"+ATTEMPT+\"-supervisor.json\")):\"67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002\"}"
+    },
+    {
+      "after": "    prior=json.loads(records[str(PREVIOUS/\"receipt.json\")])\n    prior_lease=json.loads(records[str(PREVIOUS_LEASE)])\n    assert prior[\"agent_id\"]==AGENT and prior[\"conversation_id\"]==CONVERSATION and prior[\"run\"]==RUN\n    assert prior[\"attempt\"]==ATTEMPT and prior[\"sourceSHA256\"]==\"62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0\"\n    assert prior[\"status\"]==\"CUSTODY_FAILED\" and prior[\"exit\"]==1 and prior[\"allOwnChildrenClosed\"] is True and prior[\"closure_pending\"] is False\n    assert prior[\"nativeInvocations\"]==0 and prior[\"oldNativeTests\"]==0 and not prior.get(\"originalFailureCustodyComplete\",False)\n    assert prior[\"error\"][\"type\"]==\"AttributeError\" and prior[\"error\"][\"message\"]==\"module 'os' has no attribute 'listxattr'\"\n    assert prior_lease[\"agent_id\"]==AGENT and prior_lease[\"conversation_id\"]==CONVERSATION and prior_lease[\"run\"]==RUN\n    assert prior_lease[\"workspace\"]==str(PREVIOUS) and prior_lease[\"state\"]==\"finished\" and prior_lease[\"exit\"]==1\n    assert prior_lease[\"closure_pending\"] is False and prior_lease[\"closure_state\"]==\"verified\"\n    assert prior[\"controller_pid\"]==prior[\"controller_pgid\"]==prior_lease[\"pid\"]==prior_lease[\"pgid\"]==73449\n    assert len(prior[\"commands\"])==2\n    assert [(x[\"label\"],x[\"pid\"],x[\"pgid\"]) for x in prior[\"commands\"]]==[(\"read-1\",73456,73456),(\"read-2\",73457,73457)]\n    assert all(x[\"parentReaped\"] and x[\"signalAuthorityRetired\"] and x[\"closureVerified\"] for x in prior[\"commands\"])\n    ids.extend([(\"previous-custody-controller\",73449,73449),(\"previous-custody-read-1\",73456,73456),(\"previous-custody-read-2\",73457,73457)])\n    observed=[{\"label\":label,\"pid\":pid,\"pgid\":pgid,\"pidAbsent\":absent(pid),\"groupAbsent\":absent(pgid,True),\"signalsSent\":False} for label,pid,pgid in ids]",
+      "before": "    observed=[{\"label\":label,\"pid\":pid,\"pgid\":pgid,\"pidAbsent\":absent(pid),\"groupAbsent\":absent(pgid,True),\"signalsSent\":False} for label,pid,pgid in ids]"
+    },
+    {
+      "after": "def native_xattrs(path):\n    \"\"\"Original Darwin getter contract, retaining complete raw values.\"\"\"\n    remaining()\n    pb=os.fsencode(path);flags=0x0001|0x0020\n    count=libc.listxattr(pb,None,0,flags)\n    if count<0:\n        error=ctypes.get_errno();raise OSError(error,os.strerror(error),str(path))\n    if count>MIB:raise RuntimeError(\"xattr names exceed finite bound\")\n    if count==0:return {}\n    buffer=ctypes.create_string_buffer(count)\n    actual=libc.listxattr(pb,buffer,count,flags)\n    if actual<0:\n        error=ctypes.get_errno();raise OSError(error,os.strerror(error),str(path))\n    if actual!=count:raise RuntimeError(\"xattr name set changed \"+str(path))\n    names=buffer.raw[:actual].split(b\"\\0\")\n    assert names[-1]==b\"\" and all(names[:-1]) and len(names[:-1])==len(set(names[:-1]))\n    result={}\n    for name in sorted(names[:-1]):\n        remaining()\n        n=libc.getxattr(pb,name,None,0,0,flags)\n        if n<0:\n            error=ctypes.get_errno();raise OSError(error,os.strerror(error),str(path))\n        if n>MIB:raise RuntimeError(\"xattr payload exceeds unchanged finite bound\")\n        value=ctypes.create_string_buffer(max(n,1))\n        got=libc.getxattr(pb,name,value,n,0,flags)\n        if got<0:\n            error=ctypes.get_errno();raise OSError(error,os.strerror(error),str(path))\n        if got!=n:raise RuntimeError(\"xattr changed \"+str(path))\n        result[os.fsdecode(name)]=base64.b64encode(value.raw[:n]).decode()\n    return result\n\ndef inventory(prefix,path,rows):",
+      "before": "def inventory(prefix,path,rows):"
+    },
+    {
+      "after": "        row[\"xattrsBase64\"]=native_xattrs(p)",
+      "before": "        attributes={}\n        for attr in sorted(os.listxattr(p,follow_symlinks=False)):\n            value=os.getxattr(p,attr,follow_symlinks=False);assert len(value)<=MIB\n            attributes[attr]=base64.b64encode(value).decode()\n        row[\"xattrsBase64\"]=attributes"
+    },
+    {
+      "after": "    inventory(\"original-workspace\",WORK,rows)\n    inventory(\"previous-failed-custody\",PREVIOUS,rows)\n    inventory(\"previous-failed-custody-lease.json\",PREVIOUS_LEASE,rows)",
+      "before": "    inventory(\"original-workspace\",WORK,rows)"
+    },
+    {
+      "after": "def native_path(name):\n    if name==\"previous-failed-custody\" or name.startswith(\"previous-failed-custody/\"):\n        return PREVIOUS/name.removeprefix(\"previous-failed-custody/\") if name!=\"previous-failed-custody\" else PREVIOUS\n    if name==\"previous-failed-custody-lease.json\":return PREVIOUS_LEASE\n",
+      "before": "def native_path(name):\n"
+    },
+    {
+      "after": "    global lease,finalizing,DEADLINE,libc\n",
+      "before": "    global lease,finalizing,DEADLINE\n"
+    },
+    {
+      "after": "    original_before=original_bindings()\n    libc=ctypes.CDLL(\"/usr/lib/libSystem.B.dylib\",use_errno=True)\n    libc.listxattr.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int];libc.listxattr.restype=ctypes.c_ssize_t\n    libc.getxattr.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_uint32,ctypes.c_int];libc.getxattr.restype=ctypes.c_ssize_t\n",
+      "before": "    original_before=original_bindings()\n"
+    },
+    {
+      "after": "\"workspace\":str(OUT),\"phase\":ATTEMPT+\"-failure-custody-r2\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),",
+      "before": "\"workspace\":str(OUT),\"phase\":ATTEMPT+\"-failure-custody\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),"
+    }
+  ],
+  "schema": "pinkha.task-stream-failure-custody-native-xattrs-derivation/1",
+  "unchangedExistingFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "put",
+    "save",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure",
+    "stable",
+    "read_exact",
+    "observe_budget",
+    "amount",
+    "admission",
+    "hold_original_lock",
+    "original_package",
+    "seal"
+  ],
+  "wholeForwardAndInverseExact": true
+}

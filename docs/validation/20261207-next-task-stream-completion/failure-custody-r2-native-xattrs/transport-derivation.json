@@ -1,0 +1,25 @@
+{
+  "allThreeFunctionsExact": true,
+  "newSHA256": "357b476020f7b45c84c6d84dac5e38321e66f40715edb000e310f698b9ab1631",
+  "noExecution": true,
+  "oldSHA256": "1024c19da0f5d690cfc27e94e2fd4e6ef282c46f412f7dc6ab8742510dd4176e",
+  "replacements": [
+    {
+      "after": "task-stream-completion-preclaim/failure-custody-r2-native-xattrs",
+      "before": "task-stream-completion-preclaim/failure-custody-r1"
+    },
+    {
+      "after": "SOURCE=BASE/\"seal_original_failure_r3.py\"",
+      "before": "SOURCE=BASE/\"seal_original_failure_r2.py\""
+    },
+    {
+      "after": "EXPECTED=\"31c90bd35f1cd193b8139cb141af5e9db6f850ccb1f4b2fd925ee3c74bb3313e\"",
+      "before": "EXPECTED=\"62bacc5faffb0d25faf309cd275dc06cd8c1b6497123c8baf323b5c05d91e9c0\""
+    },
+    {
+      "after": "<exact-failure-custody31c90bd3>",
+      "before": "<exact-failure-custody62bacc5f>"
+    }
+  ],
+  "wholeForwardAndInverseExact": true
+}
