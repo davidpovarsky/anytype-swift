@@ -21,6 +21,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State private var sourceForQuestions: PinkhaCollectedSource?
     @State private var reviewingCollectedSource: PinkhaCollectedSource?
     @State private var sourceStudy: PinkhaResearchSourceStudySession?
+    @State private var excerptFind: PinkhaResearchExcerptFindSession?
     @State private var showsComparison = false
     @State private var showsCitationReview = false
     @State private var documentReferenceComparison: PinkhaDocumentReferenceComparisonSession?
@@ -37,6 +38,7 @@ struct PinkhaResearchWorkspaceView: View {
         @Bindable var model = model
         let sourceDropDismissalID = model.sourceDropPresentationID
         let sourceStudySession = sourceStudy
+        let excerptFindSession = excerptFind
         let studySession = questionStudy
         let studyDismissalID = studySession?.state.reviewID
         let studyEditor = questionStudyEditor
@@ -95,6 +97,7 @@ struct PinkhaResearchWorkspaceView: View {
                 .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
                 .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
                     sourceStudy?.retire()
+                    excerptFind?.retire()
                     return model.receiveSourceDrop(providers)
                 }
             }
@@ -182,6 +185,19 @@ struct PinkhaResearchWorkspaceView: View {
                 }) { session in
                     PinkhaResearchSourceStudyView(session: session) { admitsSourceStudy(session) }
                 }
+            .sheet(item: Binding(
+                get: { excerptFind?.presentation },
+                set: { value in
+                    if case nil = value, excerptFind === excerptFindSession {
+                        excerptFindSession?.retire()
+                    }
+                }), onDismiss: {
+                    guard excerptFind === excerptFindSession else { return }
+                    excerptFindSession?.retire()
+                    excerptFind = nil
+                }) { session in
+                    PinkhaResearchExcerptFindView(session: session) { admitsExcerptFind(session) }
+                }
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
             }
@@ -238,6 +254,7 @@ struct PinkhaResearchWorkspaceView: View {
                     questionStudy?.retire()
                     documentReferenceComparison?.retire()
                     sourceStudy?.retire()
+                    excerptFind?.retire()
                 }
             }
             .onDisappear {
@@ -251,6 +268,7 @@ struct PinkhaResearchWorkspaceView: View {
                 questionStudy?.retire()
                 documentReferenceComparison?.retire()
                 sourceStudy?.retire()
+                excerptFind?.retire()
             }
             .accessibilityIdentifier("pinkha-research-workspace")
         }
@@ -263,7 +281,7 @@ struct PinkhaResearchWorkspaceView: View {
         documentReferenceComparison === session && session.presentation == nil
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
-            && reviewingCollectedSource == nil && sourceStudy?.presentation == nil
+            && reviewingCollectedSource == nil && sourceStudy?.presentation == nil && excerptFind?.presentation == nil
             && !showsComparison && !showsCitationReview
             && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions && model.pendingSourceCapture == nil
             && (questionStudy == nil || questionStudy?.isClosed == true)
@@ -274,16 +292,41 @@ struct PinkhaResearchWorkspaceView: View {
     private func retireDocumentReferenceComparison() {
         documentReferenceComparison?.retire()
         sourceStudy?.retire()
+        excerptFind?.retire()
     }
 
     private func admitsSourceStudy(_ session: PinkhaResearchSourceStudySession) -> Bool {
-        sourceStudy === session && !session.isClosed
+        sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
             && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
             && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions
             && model.pendingSourceCapture == nil && documentReferenceComparison?.presentation == nil
             && (questionStudy == nil || questionStudy?.isClosed == true)
+    }
+
+    private func admitsExcerptFind(_ session: PinkhaResearchExcerptFindSession) -> Bool {
+        excerptFind === session && !session.isClosed
+            && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
+            && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
+            && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
+            && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions
+            && model.pendingSourceCapture == nil && documentReferenceComparison?.presentation == nil
+            && sourceStudy?.presentation == nil
+            && (questionStudy == nil || questionStudy?.isClosed == true)
+    }
+
+    private func startExcerptFind() {
+        guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,
+              reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,
+              reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,
+              !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions,
+              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
+              questionStudy == nil || questionStudy?.isClosed == true,
+              sourceStudy?.presentation == nil, excerptFind?.presentation == nil else { return }
+        retireDocumentReferenceComparison()
+        do { excerptFind = try PinkhaResearchExcerptFindSession(model: model, localeIdentifier: locale.identifier) }
+        catch { model.error = error }
     }
 
     private func startSourceStudy() {
@@ -293,7 +336,7 @@ struct PinkhaResearchWorkspaceView: View {
               !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions,
               model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
               questionStudy == nil || questionStudy?.isClosed == true,
-              sourceStudy?.presentation == nil else { return }
+              sourceStudy?.presentation == nil && excerptFind?.presentation == nil else { return }
         retireDocumentReferenceComparison()
         do { sourceStudy = try PinkhaResearchSourceStudySession(model: model) }
         catch { model.error = error }
@@ -305,7 +348,7 @@ struct PinkhaResearchWorkspaceView: View {
               reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,
               !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions, model.pendingSourceCapture == nil,
               questionStudy == nil || questionStudy?.isClosed == true,
-              sourceStudy?.presentation == nil,
+              sourceStudy?.presentation == nil && excerptFind?.presentation == nil,
               documentReferenceComparison?.presentation == nil else { return }
         do {
             _ = try model.citationReviewScope()
@@ -319,7 +362,7 @@ struct PinkhaResearchWorkspaceView: View {
               !showsSourcePicker, groupingSource == nil, sourceForQuestions == nil,
               reviewingCollectedSource == nil, !showsComparison, !showsSharedDocuments, !showsTopicQuestions,
               model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,
-              sourceStudy?.presentation == nil,
+              sourceStudy?.presentation == nil && excerptFind?.presentation == nil,
               questionStudy == nil || questionStudy?.isClosed == true else { return }
         retireDocumentReferenceComparison()
         do {
@@ -338,7 +381,7 @@ struct PinkhaResearchWorkspaceView: View {
                   reviewingQuestion == nil, !showsSourcePicker, groupingSource == nil,
                   sourceForQuestions == nil, reviewingCollectedSource == nil,
                   !showsComparison, !showsSharedDocuments, !showsTopicQuestions, model.pendingSourceCapture == nil,
-                  documentReferenceComparison?.presentation == nil, sourceStudy?.presentation == nil else { return false }
+                  documentReferenceComparison?.presentation == nil, sourceStudy?.presentation == nil && excerptFind?.presentation == nil else { return false }
             editingQuestion = editor.input.question
             questionStudyEditor = editor
             retireDocumentReferenceComparison()
@@ -373,6 +416,7 @@ struct PinkhaResearchWorkspaceView: View {
 
     private func refreshBoard() async {
         sourceStudy?.retire()
+        excerptFind?.retire()
         await model.reload()
         await model.reloadRelated(force: true)
     }
@@ -469,6 +513,7 @@ struct PinkhaResearchWorkspaceView: View {
             if !model.groups.isEmpty {
                 Picker(tr("סוגיה", "Topic"), selection: Binding(get: { model.groupFilter }, set: {
                     sourceStudy?.retire()
+                    excerptFind?.retire()
                     model.groupFilter = $0
                 })) {
                     Text(tr("הכול", "All")).tag("")
@@ -479,6 +524,11 @@ struct PinkhaResearchWorkspaceView: View {
                    systemImage: "book.pages") { startSourceStudy() }
                 .disabled(model.isLoading || model.isSaving || !model.topicSources.contains { $0.excerpt != nil })
                 .accessibilityIdentifier("pinkha-source-study-start")
+            Button(tr("חיפוש בתוך הקטעים השמורים", "Find within saved excerpts"),
+                   systemImage: "text.magnifyingglass") { startExcerptFind() }
+                .disabled(model.isLoading || model.isSaving || !model.topicSources.contains { $0.excerpt != nil })
+                .accessibilityIdentifier("pinkha-excerpt-find-start")
+
             if visible.isEmpty {
                 AnytypeText(model.sources.isEmpty
                     ? tr("אין מקורות שנאספו", "No collected sources")

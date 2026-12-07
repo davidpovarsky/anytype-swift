@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha.excerpt-find-workspace-inverse/1",
+  "preimageSHA256": "29ea9436e57f192cbee835f367fd274f37e21a30abf1389abb3919367abd8717",
+  "postimageSHA256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+  "substitutions": [
+    {
+      "old": "    @State private var sourceStudy: PinkhaResearchSourceStudySession?\n",
+      "new": "    @State private var sourceStudy: PinkhaResearchSourceStudySession?\n    @State private var excerptFind: PinkhaResearchExcerptFindSession?\n",
+      "count": 1
+    },
+    {
+      "old": "        let sourceStudySession = sourceStudy\n",
+      "new": "        let sourceStudySession = sourceStudy\n        let excerptFindSession = excerptFind\n",
+      "count": 1
+    },
+    {
+      "old": "\n                    sourceStudy?.retire()\n",
+      "new": "\n                    sourceStudy?.retire()\n                    excerptFind?.retire()\n",
+      "count": 3
+    },
+    {
+      "old": "\n                sourceStudy?.retire()\n",
+      "new": "\n                sourceStudy?.retire()\n                excerptFind?.retire()\n",
+      "count": 1
+    },
+    {
+      "old": "\n        sourceStudy?.retire()\n",
+      "new": "\n        sourceStudy?.retire()\n        excerptFind?.retire()\n",
+      "count": 2
+    },
+    {
+      "old": "sourceStudy?.presentation == nil",
+      "new": "sourceStudy?.presentation == nil && excerptFind?.presentation == nil",
+      "count": 5
+    },
+    {
+      "old": "        sourceStudy === session && !session.isClosed\n",
+      "new": "        sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil\n",
+      "count": 1
+    },
+    {
+      "old": "            .sheet(item: $groupingSource) { source in",
+      "new": "            .sheet(item: Binding(\n                get: { excerptFind?.presentation },\n                set: { value in\n                    if case nil = value, excerptFind === excerptFindSession {\n                        excerptFindSession?.retire()\n                    }\n                }), onDismiss: {\n                    guard excerptFind === excerptFindSession else { return }\n                    excerptFindSession?.retire()\n                    excerptFind = nil\n                }) { session in\n                    PinkhaResearchExcerptFindView(session: session) { admitsExcerptFind(session) }\n                }\n            .sheet(item: $groupingSource) { source in",
+      "count": 1
+    },
+    {
+      "old": "    private func startSourceStudy() {",
+      "new": "    private func admitsExcerptFind(_ session: PinkhaResearchExcerptFindSession) -> Bool {\n        excerptFind === session && !session.isClosed\n            && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil\n            && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil\n            && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview\n            && !showsSharedDocuments && !showsTopicDocuments && !showsTopicQuestions\n            && model.pendingSourceCapture == nil && documentReferenceComparison?.presentation == nil\n            && sourceStudy?.presentation == nil\n            && (questionStudy == nil || questionStudy?.isClosed == true)\n    }\n\n    private func startExcerptFind() {\n        guard !showsSourcePicker, !showsQuestionEditor, questionStudyEditor == nil,\n              reviewingQuestion == nil, groupingSource == nil, sourceForQuestions == nil,\n              reviewingCollectedSource == nil, !showsComparison, !showsCitationReview,\n              !showsSharedDocuments, !showsTopicDocuments, !showsTopicQuestions,\n              model.pendingSourceCapture == nil, documentReferenceComparison?.presentation == nil,\n              questionStudy == nil || questionStudy?.isClosed == true,\n              sourceStudy?.presentation == nil, excerptFind?.presentation == nil else { return }\n        retireDocumentReferenceComparison()\n        do { excerptFind = try PinkhaResearchExcerptFindSession(model: model, localeIdentifier: locale.identifier) }\n        catch { model.error = error }\n    }\n\n    private func startSourceStudy() {",
+      "count": 1
+    },
+    {
+      "old": "                .accessibilityIdentifier(\"pinkha-source-study-start\")\n",
+      "new": "                .accessibilityIdentifier(\"pinkha-source-study-start\")\n            Button(tr(\"חיפוש בתוך הקטעים השמורים\", \"Find within saved excerpts\"),\n                   systemImage: \"text.magnifyingglass\") { startExcerptFind() }\n                .disabled(model.isLoading || model.isSaving || !model.topicSources.contains { $0.excerpt != nil })\n                .accessibilityIdentifier(\"pinkha-excerpt-find-start\")\n\n",
+      "count": 1
+    }
+  ],
+  "wholeInverseExact": true
+}
