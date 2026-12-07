@@ -1,0 +1,93 @@
+{
+  "actions": {
+    "Mac": false,
+    "cache": false,
+    "native": false,
+    "resourceRelease": false,
+    "sharedRefMutation": false,
+    "sourceMutation": false
+  },
+  "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "atUTC": "2026-12-07T14:15:35.067031+00:00",
+  "baseline": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+  "candidate": "daddfeee71849ec7511f344c71b672ae57595056",
+  "counts": {
+    "handlersPerPartition": 8,
+    "nativeTokensPerRound": 128,
+    "partitionKeys": 8,
+    "rounds": 4,
+    "structuredChildrenPerRound": 64
+  },
+  "findings": [],
+  "inputs": [
+    {
+      "baselineAndCandidateCompletePublicBytesEqual": true,
+      "bytes": 16423,
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483"
+    },
+    {
+      "after": {
+        "bytes": 630,
+        "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+        "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6"
+      },
+      "before": {
+        "bytes": 584,
+        "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+        "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f"
+      },
+      "oneAssignmentWholeInverseExact": true,
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+    },
+    {
+      "baselineAndCandidateCompletePublicBytesEqual": true,
+      "bytes": 1190,
+      "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift",
+      "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e"
+    }
+  ],
+  "methods": [
+    "testUnknownKeysHaveNoHandlers",
+    "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+    "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+    "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+    "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+    "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+    "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+    "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+    "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+    "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler"
+  ],
+  "qualification": {
+    "AppAcceptance": false,
+    "CoreTestExecution": false,
+    "allSuccessfulWorkersAwaitActualValue": true,
+    "forcedRaceWitness": false,
+    "sourceOnly": true,
+    "swiftCompilation": false,
+    "unresolvedTimeoutJoined": false
+  },
+  "reviewedBoundaries": [
+    "All ten complete tests and every helper were read against the full original keyed actor and unchanged native HandlerStorage; imports use the original AnytypeCore target and native Combine AnyCancellable values.",
+    "Retained native tokens, sequential duplicate occurrences, independent interleaved keys, repeated explicit cancellation, optional-token deinitialization and empty/repopulated per-key storage use genuine original public registration and read methods.",
+    "The Hashable key provides equal keys with matching values and deliberate shared hashes for distinct values; assertions check equality semantics without assuming opaque tokens or dictionary iteration order.",
+    "The snapshot test retains the returned original closure after token cancellation, checks future snapshots empty, then removes its owned captured array and observes the original capture release counter. The native cancellation cell remains unchanged.",
+    "Four rounds each create a fresh original keyed actor and64 real TaskGroup children. Each child obtains one shared-key and one partitioned-key native token; the128 native tokens are retained until after actual join and snapshot assertions. Shared results are compared as sets/sorted values; no concurrent arrival order is promised.",
+    "The start gate is only alignment and is explicitly not treated as proof of child admission or a forced registration interleaving. Every returned result is collected by the actual structured group before operation/drain expectations are fulfilled.",
+    "Both the ordinary completion path and a proved cleanup-drain path await the actual detached worker.value. Timeout remains an XCTFail. If drain is unproven, the exact worker/storage/gate are retained with keepAlways evidence and no join/deallocation/closure claim.",
+    "The wrapper transports an immutable actual Combine token with unchecked Sendable explicitly confined to this fixture; cancellation reaches the unchanged original cell only after successful child join. It does not replace the native token or production synchronization.",
+    "The sole candidate assignment publishes the original per-key HandlerStorage into the dictionary before the existing await. Every other byte of the584-byte original keyed actor and the1190-byte original HandlerStorage is unchanged."
+  ],
+  "reviewer": "/root/research_workspace",
+  "schema": "pinkha-research-handler-key-storage-ten-fixture-source-review/1",
+  "scopeLimit": "Bounded source/API/token/concurrency/drain review. Root owns the whole package/dependency route, actual native allocation, runtime results and custody. No production caller, performance result or original-owner release is inferred.",
+  "sourceBudgetMiB": [
+    64,
+    256
+  ],
+  "sourceMethods": 10,
+  "status": "SOURCE_CLEAR_REQUESTED_TEN_FIXTURE_SLICE"
+}

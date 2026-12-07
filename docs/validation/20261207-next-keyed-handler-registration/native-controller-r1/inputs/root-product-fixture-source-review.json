@@ -1,0 +1,77 @@
+{
+  "schema": "pinkha-root-keyed-handler-whole-source-review/1",
+  "atUTC": "2026-12-07T14:09:05.251792+00:00",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "task": "1221235757723802",
+  "baseline": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+  "candidate": "daddfeee71849ec7511f344c71b672ae57595056",
+  "independentlyFetchedFullSources": {
+    "oldKey": {
+      "bytes": 584,
+      "sha256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+      "gitBlob": "8875bbdcf50f9b8f2666a603513cbcb3ba364a0d",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+    },
+    "candidate": {
+      "bytes": 630,
+      "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+      "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+    },
+    "fixture": {
+      "bytes": 16423,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift"
+    },
+    "baselineFixture": {
+      "bytes": 16423,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/0aa56a45ff22c29f0d46b93d88aec23df071aad1/Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift"
+    },
+    "underlying": {
+      "bytes": 1190,
+      "sha256": "ddd9240fe13fe5d3a993571258e963d7a252b534625f503df24141d764a6522e",
+      "gitBlob": "9e22ecb18a225c6aff0e861848e2e1c6d8cfc757",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/AnytypeCore/Utils/HandlerStorage.swift"
+    },
+    "package": {
+      "bytes": 982,
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/daddfeee71849ec7511f344c71b672ae57595056/Modules/AnytypeCore/Package.swift"
+    }
+  },
+  "wholeProductInverseExact": true,
+  "onlyOneProductAssignmentAdded": true,
+  "baselineCandidateFixtureWholeBytesExact": true,
+  "allTenMethods": [
+    "testUnknownKeysHaveNoHandlers",
+    "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+    "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+    "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+    "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+    "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+    "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+    "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+    "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+    "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler"
+  ],
+  "semanticReview": [
+    "Original per-key HandlerStorage is inserted before first suspension; concurrent/reentrant registrations reuse the actor-protected dictionary value.",
+    "Original underlying storage and native Combine token remain unchanged; no copied producer or public API seam.",
+    "Tests cover absence, retained retrieval, duplicate occurrences and order, independent keys, cancellation/deinit, replacement, equal/colliding keys, capture snapshot ownership and four rounds of64 real concurrent child tasks.",
+    "Success requires complete TaskGroup completion and separate actual worker.value join. Gate opening is explicitly not child-admission evidence.",
+    "Timeout records test failure, attempts actual bounded drain, and retains unresolved worker/storage/gate on failure; no timeout-to-success or fabricated drain.",
+    "Native token wrapper only transports an immutable actual AnyCancellable and cancels after joins. Original callbacks/capture deinit are exercised.",
+    "Swift6 original target and platform-specific native compilation remain to be run; source inspection is not compiler/runtime acceptance."
+  ],
+  "actualNativeInvocations": 0,
+  "actualBaselineCounts": null,
+  "actualCandidateCounts": null,
+  "applicationCallerOrFailure": "NOT_ESTABLISHED; preclaim exact search found declaration only",
+  "nativeGrant": "UNBOUND",
+  "rootMerge": false
+}
