@@ -1,0 +1,31 @@
+{
+  "actualConsumers": "10 original consumer files observed at current RootCDD; original Subscriber contains callback, InfoContainer removes, details/type/property caches clear. No observed reentrant application destructor or app failure.",
+  "original": {
+    "bytes": 1470,
+    "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+    "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+  },
+  "originalPackage": {
+    "bytes": 982,
+    "path": "Modules/AnytypeCore/Package.swift",
+    "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+  },
+  "originalPath": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+  "originalReleaseBoundary": "Original dictionary setter/removeValue/removeAll can destroy generic outgoing state under NSLock. Candidate retains that actual stored pair/native dictionary value through unlock. Generic hash/equality and explicit dictionary(using:) callback remain under original lock.",
+  "ownershipPreclaim": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/preclaim-r1.json",
+    "sha256": "b5ad57883ae03a1c3ad9a1c40444bdc5f030518aa3cbd5f39e136bc8a5a7bbb3"
+  },
+  "qualifiedBase": "cdd66b2399dc5e9ffb65f2e96e4cf5f4a6cf1011",
+  "schema": "pinkha-synchronized-dictionary-original-contracts/1",
+  "unchangedOwnerScopes": [
+    "Any",
+    "Anytwo",
+    "Heart",
+    "SDK",
+    "HandlerStorage",
+    "Services consumers",
+    "SynchronizedArray",
+    "TaskStream"
+  ]
+}

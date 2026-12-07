@@ -1,0 +1,37 @@
+{
+  "baselineOutcome": "NOT_RUN; no red assumed",
+  "candidateOutcome": "NOT_RUN",
+  "failure": "Every timeout/missing membership remains assertion failure and keepAlways attachment; no forced unlock/private reflection/cleanup PASS. Incomplete work retains original storage/witness/queue/group. Guarded finish prevents further storage access after incomplete drain.",
+  "fixture": {
+    "bytes": 16619,
+    "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+  },
+  "identicalBaselineCandidateFixture": true,
+  "lifetime": "Native dictionary snapshot and exact stored reference-key identity are preserved; no claim about hash/equality callback reentrancy or destruction order.",
+  "metadataRestoreAcceptance": false,
+  "methods": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+  ],
+  "parallel": "4actual workers x64 distinct-key sequences plus1actual snapshot reader x64, all true group and barrier drained.",
+  "resources": {
+    "nativeAllocated": false,
+    "sourceDiskMiB": 64,
+    "sourceRAMMiB": 256
+  },
+  "schema": "pinkha-synchronized-dictionary-release-acceptance-plan/1",
+  "sourceRoute": "Whole unchanged original AnytypeCore+Logger+AppTarget with new fixture; original dependency graph/defaultprotoc and Catalyst test target, not copied class or arbitrary source subset. Separate full source/controller review and fresh Root native grant required.",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "wholeAppAcceptance": false,
+  "witness": "Real outgoing reference deinit dispatches an actual original getter, records reader entry and bounded completion before deinit returns. Three-second admission and3-second result waits cannot indefinitely block mutation. After mutation/snapshot release, join actual reader group and queue barrier(10+5s)."
+}

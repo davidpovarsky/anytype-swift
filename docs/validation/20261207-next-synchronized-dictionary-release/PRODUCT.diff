@@ -1,0 +1,33 @@
+--- original/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift
++++ candidate/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift
+@@ -26,15 +26,19 @@
+         }
+         set {
+             lock.lock()
++            let retired = dictionary.index(forKey: key).map { dictionary[$0] }
+             dictionary[key] = newValue
+             lock.unlock()
++            withExtendedLifetime(retired) {}
+         }
+     }
+     
+     public func removeValue(forKey key: K) {
+         lock.lock()
++        let retired = dictionary.index(forKey: key).map { dictionary[$0] }
+         dictionary.removeValue(forKey: key)
+         lock.unlock()
++        withExtendedLifetime(retired) {}
+     }
+     
+     public var keys: Dictionary<K, V>.Keys {
+@@ -55,8 +59,10 @@
+     
+     public func removeAll() {
+         lock.lock()
++        let retired = dictionary
+         dictionary.removeAll()
+         lock.unlock()
++        withExtendedLifetime(retired) {}
+     }
+     
+     public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {

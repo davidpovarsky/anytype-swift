@@ -1,0 +1,46 @@
+{
+  "candidate": {
+    "bytes": 1784,
+    "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+    "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531"
+  },
+  "changedMethods": [
+    "subscript setter",
+    "removeValue(forKey:)",
+    "removeAll()"
+  ],
+  "extraEntryLookupExpectedComplexity": "O(1); no whole snapshot per setter/removeValue",
+  "fullOriginalRecovered": true,
+  "original": {
+    "bytes": 1470,
+    "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+    "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db"
+  },
+  "originalMutationStatementsUnchanged": true,
+  "originalStoredKeyIdentityPreserved": true,
+  "removedCandidateLines": [
+    {
+      "count": 1,
+      "exactLine": "            let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n"
+    },
+    {
+      "count": 1,
+      "exactLine": "            withExtendedLifetime(retired) {}\n"
+    },
+    {
+      "count": 1,
+      "exactLine": "        let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n"
+    },
+    {
+      "count": 1,
+      "exactLine": "        let retired = dictionary\n"
+    },
+    {
+      "count": 2,
+      "exactLine": "        withExtendedLifetime(retired) {}\n"
+    }
+  ],
+  "schema": "pinkha-synchronized-dictionary-original-product-inverse/1",
+  "sourceAPIChanged": false,
+  "underlyingNSLockReplaced": false
+}
