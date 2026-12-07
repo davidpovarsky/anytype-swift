@@ -1,0 +1,22 @@
+--- actual-heading-root-launcher15fab.py
++++ proposed-study-root-launcher-r1.py
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-hierarchy-preclaim")
+-SCRIPT=BASE.parent/"heading-hierarchy-root-verifier-r2.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='a0432c0c46f28a0560106ef5626349f057136535bdc3e43892bf820999722cc7'
+-RECEIPT=BASE/"root-verifier-r2-transport.json"
+-OUT=BASE/"root-verifier-r2-stdout.bin"
+-ERR=BASE/"root-verifier-r2-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/root-verifier-proposal-r1")
++SCRIPT=BASE/"source-study-root-verifier-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='7c7f8528231e722eb03975f35cca0fc29cfe19940c69d8d37f1c55201b01b997'
++RECEIPT=BASE/"root-verifier-r1-transport.json"
++OUT=BASE/"root-verifier-r1-stdout.bin"
++ERR=BASE/"root-verifier-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-heading-hierarchy-root-verifier-transport/1","source":"13f560c0b66480eb959834557b87274ee84281a5","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeReplay":False,"scope":"ROOT_READ_ONLY_COMPLETE_PACKET_VERIFICATION","fileBackedStdin":True,"readOnlyDeadlineSeconds":300,"outerWaitSeconds":360,"state":"preparing"}
++r={"schema":"pinkha-source-study-root-verifier-transport/1","source":"22302a3bc44717d13f1d65f14658fd886d0a40a8","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeReplay":False,"scope":"ROOT_READ_ONLY_COMPLETE_PACKET_VERIFICATION","fileBackedStdin":True,"readOnlyDeadlineSeconds":300,"outerWaitSeconds":360,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
