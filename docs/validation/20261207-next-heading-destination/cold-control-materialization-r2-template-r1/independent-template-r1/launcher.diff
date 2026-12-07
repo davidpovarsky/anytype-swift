@@ -1,0 +1,42 @@
+--- actually-executed-r1
++++ unbound-r2-template
+@@ -1,13 +1,13 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1")
+-SCRIPT=BASE/"cold-control-independent-read-r1.py"
+-EXPECTED_STAGE_RECEIPT_SHA256="d48ed749ff4a5d8f98df0be1c8d80b779939fedff878e4735dff04ff6fa88206"
+-EXPECTED_STAGE_RECEIPT_BYTES=1412918
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1")
++SCRIPT=BASE/"cold-control-independent-read-r2.py"
++EXPECTED_STAGE_RECEIPT_SHA256="UNBOUND_ACTUAL_COLD_R2_STAGE_RECEIPT_SHA256"
++EXPECTED_STAGE_RECEIPT_BYTES=None
+ assert "UNBOUND" not in EXPECTED_STAGE_RECEIPT_SHA256 and type(EXPECTED_STAGE_RECEIPT_BYTES) is int and EXPECTED_STAGE_RECEIPT_BYTES>0
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='ad47df02f97227ef41ae1e26ab5b853abd6865271942e850105d2b3241970369'
+-RECEIPT=BASE/"cold-control-independent-read-r1-transport.json"
+-OUT=BASE/"cold-control-independent-read-r1-stdout.bin"
+-ERR=BASE/"cold-control-independent-read-r1-stderr.bin"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='12c9a79c698c7a0b60fa84b9b0dada440508e7801f102b2d6b6898df4b49c12c'
++RECEIPT=BASE/"cold-control-independent-read-r2-transport.json"
++OUT=BASE/"cold-control-independent-read-r2-stdout.bin"
++ERR=BASE/"cold-control-independent-read-r2-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-destination-cold-control-stage-independent-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+@@ -65,13 +65,13 @@
+  assert proof["allCurrentNumericObservationsAbsent"] and len(proof["currentNumericObservations"])==11 and all(x["free"] for x in proof["locks"]) and len(proof["locks"])==2
+  assert proof["nativeDispatched"] is False and proof["grammarDispatched"] is False and proof["cacheReadOrMutation"] is False
+  assert proof["stagedFileCount"]==21 and proof["stagedNodeCount"]==22 and len(proof["stagedControls"])==21 and proof["controlCopyOnly"] is True
+- assert proof["stagedControlBytes"]==924780 and proof["allExistingNativeControlNodesUnchanged"] and proof["oldWarmRefusalPhaseUnchanged"]
+- assert proof["coldRuntimePhaseCreated"] is False and proof["rootStageGrantSHA256"]=="bea8b319d8d1cee21c6a9bb08afbe69f4bd9dd5f6c3e1656203d44e756a4f0da" and proof["coldNativeGrantSHA256"]=="cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
+- target=BASE/"cold-control-independent-closure-r1.json"
++ assert proof["stagedControlBytes"]==927190 and proof["allExistingNativeControlNodesUnchanged"] and proof["oldWarmRefusalPhaseUnchanged"]
++ assert proof["coldRuntimePhaseCreated"] is False and proof["rootStageGrantSHA256"]=="UNBOUND_ROOT_HEADING_COLD_R2_STAGE" and proof["coldNativeGrantSHA256"]=="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ target=BASE/"cold-control-independent-closure-r2.json"
+  with target.open("xb") as f:f.write(raw)
+  receiptRaw=base64.b64decode(value["sourceReceiptBase64"],validate=True);receiptBinding=proof["receipt"]
+  assert len(receiptRaw)==receiptBinding["bytes"]==EXPECTED_STAGE_RECEIPT_BYTES and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding["sha256"]==EXPECTED_STAGE_RECEIPT_SHA256
+- receiptTarget=BASE/"cold-controller-stage-r1.json"
++ receiptTarget=BASE/"cold-controller-stage-r2.json"
+  with receiptTarget.open("xb") as f:f.write(receiptRaw)
+  r["remoteSummary"]={"proofPath":value["path"],"proofBytes":value["bytes"],"proofSHA256":value["sha256"],"gcpProofCopy":str(target),"gcpSourceReceiptCopy":str(receiptTarget),"sourceInputs":proof["sourceInputs"],"sourceBytes":proof["sourceBytes"],"originalContracts":proof["originalContracts"],"allCurrentNumericObservationsAbsent":proof["allCurrentNumericObservationsAbsent"],"allOwnedChildrenClosed":proof["historicalAll10ChildrenClosed"],"locks":proof["locks"],"nativeDispatched":False,"cacheReadOrMutation":False}
+  r["state"]="closed" if r["transportClosure"]["verified"] else "closure_pending"

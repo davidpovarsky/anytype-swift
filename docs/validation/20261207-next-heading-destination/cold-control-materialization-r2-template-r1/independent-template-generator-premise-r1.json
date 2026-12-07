@@ -1,0 +1,26 @@
+{
+  "schema": "heading-r2-independent-template-generator-diagnostic/1",
+  "state": "LOCAL_SOURCE_GENERATOR_STOPPED_BEFORE_CREATION",
+  "error": "First native-grant replacement expected one bare hash, but the same old grant also appears inside the exact expectedControls map. Restrict the operation to the actual receipt assertion; the complete expectedControls map remains a separate exact substitution.",
+  "raw": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1cd72a131a9e4d368a5d99bf974c3078/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1cd72a131a9e4d368a5d99bf974c3078/script.py\", line 37, in <module>\n    reader,ri=change(rb,rp,D/\"cold-control-independent-read-r2.template.py\",[\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1cd72a131a9e4d368a5d99bf974c3078/script.py\", line 23, in change\n    x=old.encode();y=new.encode();assert b.count(x)==count,(label,b.count(x))\n                                         ^^^^^^^^^^^^^^^^^\nAssertionError: ('genuine conditional R2 native grant', 2)",
+    "duration": 0.24,
+    "returncode": 1,
+    "hub_request_id": "hreq_cde465c27eb842c4"
+  },
+  "sourceOnly": true,
+  "MacInvocation": false,
+  "actualStageRun": false,
+  "atUTC": "2026-12-07T21:14:26.720034+00:00",
+  "outputDirectoryStillAbsent": true
+}

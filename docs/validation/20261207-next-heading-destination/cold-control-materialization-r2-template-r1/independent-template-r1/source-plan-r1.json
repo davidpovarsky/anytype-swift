@@ -1,0 +1,50 @@
+{
+  "schema": "heading-cold-r2-later-independent-source-plan/1",
+  "atUTC": "2026-12-07T21:14:31.567116+00:00",
+  "state": "UNBOUND_ACTUAL_RECEIPT_PID_BYTES_STAGE_GRANT_NOT_RUN",
+  "parentReader": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1/cold-control-independent-read-r1.py",
+    "sha256": "ad47df02f97227ef41ae1e26ab5b853abd6865271942e850105d2b3241970369",
+    "bytes": 18158
+  },
+  "parentLauncher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/independent-r1/launch-cold-control-independent-read-r1.py",
+    "sha256": "ba329808543cb255cac5cf87aa12601c8fc0b28ac624ad07237b2b5b9c00685a",
+    "bytes": 7316
+  },
+  "newReader": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/cold-control-independent-read-r2.template.py",
+    "sha256": "12c9a79c698c7a0b60fa84b9b0dada440508e7801f102b2d6b6898df4b49c12c",
+    "bytes": 18103
+  },
+  "newLauncher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/independent-template-r1/launch-cold-control-independent-read-r2.template.py",
+    "sha256": "a47d1a6a5d920edfab052a73c29ab3d392f8447d252ead175fc73011b46cf9df",
+    "bytes": 7262
+  },
+  "futureFinalDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1",
+  "source301": true,
+  "originalContracts13": true,
+  "controls21": true,
+  "controlsBytes": 927190,
+  "retainedOriginalWalkLimits": {
+    "nodes": 4096,
+    "regularBytes": 33554432,
+    "memberBytes": 8388608
+  },
+  "retainedTransportBounds": {
+    "remoteSeconds": 150,
+    "outerSeconds": 180,
+    "alarmSeconds": 210,
+    "stdoutBytes": 2097152,
+    "stderrBytes": 1048576,
+    "completeProofBytes": 65536
+  },
+  "actualEnvelopeBeforeInvocation": "The actual complete future stage receipt length, exact expected proof framing and Base64 expansion must fit the retained 2MiB stdout cap before any invocation. No assumed future size or PID is inserted here.",
+  "nativeAndSourceStageAuthority": false,
+  "futureRootIndependentReadGrantRequired": true,
+  "wholeReaderSteps": 12,
+  "wholeLauncherSteps": 13,
+  "original2plus4FunctionsExact": true,
+  "allOldOriginalFilesUntouched": true
+}
