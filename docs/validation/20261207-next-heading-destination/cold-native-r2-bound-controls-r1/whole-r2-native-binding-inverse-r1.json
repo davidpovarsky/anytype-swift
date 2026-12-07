@@ -1,0 +1,165 @@
+{
+  "schema": "heading-cold-r2-conditional-native-binding-inverse/1",
+  "rootConditionalGrantSHA256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+  "locatorSupplementSHA256": "6b27957d4593286888248fe81a8e3e4d8d728409fe8aa2ca847d0ff972f2ff67",
+  "runner": {
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/run-heading-destination10-mac1-cold-r2.template.py",
+    "parentBytes": 130789,
+    "parentSHA256": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py",
+    "childBytes": 130818,
+    "childSHA256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+    "steps": [
+      {
+        "label": "single actual conditional grant",
+        "before": "COLD_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_COLD_NATIVE_R2\"",
+        "after": "COLD_GRANT_SHA256=\"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\"",
+        "count": 1,
+        "beforeSHA256": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+        "afterSHA256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
+      }
+    ],
+    "wholeForwardAndReverseExact": true,
+    "allFunctionBodiesExact": true,
+    "functionCountIncludingNested": 35
+  },
+  "spec": {
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/native-spec-cold-r2.template.json",
+    "parentBytes": 86488,
+    "parentSHA256": "fe05a2068b7496a384569709c58aa9e28c529f9ac256032264778e64f4fb8385",
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json",
+    "childBytes": 86574,
+    "childSHA256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc",
+    "indexedChanges": [
+      {
+        "path": [
+          "runner",
+          "bytes"
+        ],
+        "before": 130789,
+        "after": 130818
+      },
+      {
+        "path": [
+          "runner",
+          "sha256"
+        ],
+        "before": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+        "after": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
+      },
+      {
+        "path": [
+          "runner",
+          "gitBlob"
+        ],
+        "before": "b7288b30ac4e6b3d58c72dc35a24dd0e23c86e47",
+        "after": "99d8709b049892747bb74490958166a349972890"
+      },
+      {
+        "path": [
+          "coldGrant",
+          "state"
+        ],
+        "before": "UNBOUND_SOURCE_ONLY_FRESH_DISTINCT_COLD_R2",
+        "after": "CONDITIONALLY_BOUND_DISTINCT_COLD_R2_NOT_ACTIVATED"
+      },
+      {
+        "path": [
+          "coldGrant",
+          "literal"
+        ],
+        "before": "UNBOUND_ROOT_HEADING_COLD_NATIVE_R2",
+        "after": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+      },
+      {
+        "path": [
+          "reviewStateAtFreeze"
+        ],
+        "before": "Source-only fresh cold R2 after consumed cold R1 preflight refusal. No native or control-stage allocation exists. The exact grant remains UNBOUND; R1 controls, phase and returned independent closure evidence stay immutable. All35 original functions and original package/resource/owner guards remain unchanged.",
+        "after": "Source-only conditional R2 grant 3b74a295 is bound. Separate exact source-stage grant, actual complete stage closure and explicit Root native activation remain required. No Mac stage or native invocation is authorized by this source binding. Original35 functions, all original source/resource/owner gates and frozen conservative peer floors remain unchanged."
+      }
+    ],
+    "rawSerializer": {
+      "ensure_ascii": false,
+      "sort_keys": false,
+      "indent": 2
+    },
+    "wholeSemanticAndRawForwardReverseExact": true
+  },
+  "nativeRemote": {
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/native-cold-r2-remote-dispatch.py",
+    "parentBytes": 1301,
+    "parentSHA256": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py",
+    "childBytes": 1330,
+    "childSHA256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d",
+    "steps": [
+      {
+        "label": "native conditional grant",
+        "before": "ROOT_REVIEW_SHA256=\"UNBOUND_ROOT_HEADING_COLD_NATIVE_R2\"",
+        "after": "ROOT_REVIEW_SHA256=\"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\"",
+        "count": 1,
+        "beforeSHA256": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+        "afterSHA256": "14331b917d73a16f7d20e9127cc79bccb9c5c15033e04d25a6049eca9a6f5c46"
+      },
+      {
+        "label": "actual runner hash",
+        "before": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+        "after": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+        "count": 2,
+        "beforeSHA256": "14331b917d73a16f7d20e9127cc79bccb9c5c15033e04d25a6049eca9a6f5c46",
+        "afterSHA256": "7cb89969b27bad659be49fe180c38955d605e57a58ea18fb33f930af6511bcd7"
+      },
+      {
+        "label": "actual spec hash",
+        "before": "fe05a2068b7496a384569709c58aa9e28c529f9ac256032264778e64f4fb8385",
+        "after": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc",
+        "count": 2,
+        "beforeSHA256": "7cb89969b27bad659be49fe180c38955d605e57a58ea18fb33f930af6511bcd7",
+        "afterSHA256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d"
+      }
+    ],
+    "wholeForwardAndReverseExact": true,
+    "allFunctionBodiesExact": true,
+    "functionCountIncludingNested": 0
+  },
+  "nativeSSH": {
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/launch-native-cold-r2.py",
+    "parentBytes": 4952,
+    "parentSHA256": "84bef3dd6b0d892940e39412573063233c50af680660a6429467f132991c9d16",
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py",
+    "childBytes": 4978,
+    "childSHA256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9",
+    "steps": [
+      {
+        "label": "native conditional grant",
+        "before": "ROOT_COLD_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_COLD_NATIVE_R2\"",
+        "after": "ROOT_COLD_GRANT_SHA256=\"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\"",
+        "count": 1,
+        "beforeSHA256": "84bef3dd6b0d892940e39412573063233c50af680660a6429467f132991c9d16",
+        "afterSHA256": "c4d7b0e0aa5c64077c9603ec4a7423c032fdd1c642e7c3e624be65a508d289c3"
+      },
+      {
+        "label": "Root permitted create-only BASE",
+        "before": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1",
+        "after": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1",
+        "count": 1,
+        "beforeSHA256": "c4d7b0e0aa5c64077c9603ec4a7423c032fdd1c642e7c3e624be65a508d289c3",
+        "afterSHA256": "9ee0c35c58de540581c6f25a17166e21878feb627af7e256f6ebdd3627036921"
+      },
+      {
+        "label": "dependent remote hash",
+        "before": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+        "after": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d",
+        "count": 1,
+        "beforeSHA256": "9ee0c35c58de540581c6f25a17166e21878feb627af7e256f6ebdd3627036921",
+        "afterSHA256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9"
+      }
+    ],
+    "wholeForwardAndReverseExact": true,
+    "allFunctionBodiesExact": true,
+    "functionCountIncludingNested": 4
+  },
+  "MacAction": false,
+  "sourceOnlyNotActivated": true
+}

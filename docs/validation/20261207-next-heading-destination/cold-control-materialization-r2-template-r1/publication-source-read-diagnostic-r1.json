@@ -1,0 +1,30 @@
+{
+  "schema": "heading-r2-source-publication-read-diagnostic/1",
+  "kind": "CONNECTOR_INTERNAL_ERROR_READING_ONE_IMMUTABLE_GCP_SLICE",
+  "jobIndex": 41,
+  "item": {
+    "index": 7,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/whole-r2-stage-inverse-r1.json",
+    "sha256": "6942b4f8625874a8161161641255cc5cd34af5de63febed1b67ce8b072c79f49",
+    "bytes": 1473787,
+    "offset": 765000,
+    "end": 810000
+  },
+  "raw": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "MacInvocation": false,
+  "nativeInvocation": false,
+  "sourceBytesChanged": false,
+  "recoveryScope": "Read only the exact missing immutable byte slice; no control invocation.",
+  "atUTC": "2026-12-07T21:09:33.738855+00:00"
+}

@@ -1,0 +1,31 @@
+--- actual0b087
++++ r2-stage-unbound
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_STAGE_GRANT_SHA256="bea8b319d8d1cee21c6a9bb08afbe69f4bd9dd5f6c3e1656203d44e756a4f0da"
++ROOT_STAGE_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_R2_STAGE"
+ assert len(ROOT_STAGE_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_STAGE_GRANT_SHA256),"Source-only cold stage launcher requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final")
+-SCRIPT=BASE/"cold-controller-stage-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='c9ad20dc9da68eb23b525d81ab4c6500435be699173b80c67a284e43da718a8d'
+-RECEIPT=BASE/"cold-controller-stage-r1-transport.json"
+-OUT=BASE/"cold-controller-stage-r1-stdout.bin"
+-ERR=BASE/"cold-controller-stage-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1")
++SCRIPT=BASE/"cold-controller-stage-r2.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a'
++RECEIPT=BASE/"cold-controller-stage-r2-transport.json"
++OUT=BASE/"cold-controller-stage-r2-stdout.bin"
++ERR=BASE/"cold-controller-stage-r2-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-destination-cold-control-stage-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+@@ -69,7 +69,7 @@
+  assert not frozen,"Control-only stage must not emit or replace the accepted source freeze"
+  if summary["sourcePrepared"]:
+   assert summary["sourceCount"]==301 and summary["sourceBytes"]==3628921 and summary["stagedControlFiles"]==21
+-  assert summary["nativeControlDirectory"]=="/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r1-control-inputs"
++  assert summary["nativeControlDirectory"]=="/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r2-control-inputs"
+   r["stagedControlFiles"]=summary["stagedControlFiles"];r["stagedControlBytes"]=summary["stagedControlBytes"]
+  r["state"]="closed" if r["transportClosure"]["verified"] and summary["allOwnedChildrenClosed"] else "closure_pending"
+ except BaseException as error:

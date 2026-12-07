@@ -1,0 +1,56 @@
+--- actualc9ad-body-literals-omitted
++++ r2-body-literals-omitted
+@@ -1,7 +1,7 @@
+ import sys,pathlib,json,hashlib,datetime,importlib.util,shutil,subprocess,re,socket,os,signal,time,fcntl,stat,base64,zlib
+ sys.dont_write_bytecode=True
+-ROOT_STAGE_GRANT_SHA256="bea8b319d8d1cee21c6a9bb08afbe69f4bd9dd5f6c3e1656203d44e756a4f0da"
+-COLD_NATIVE_GRANT_SHA256="cbb6ae5fa5dd5a16a3ea438a2eaf72a483278457c9de3fc29976c3c92cbdfe2b"
++ROOT_STAGE_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_R2_STAGE"
++COLD_NATIVE_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+ assert re.fullmatch(r'[0-9a-f]{64}',ROOT_STAGE_GRANT_SHA256) and re.fullmatch(r'[0-9a-f]{64}',COLD_NATIVE_GRANT_SHA256),'Source-only cold stage: exact separate Root bindings required before any filesystem mutation'
+ CFG = <OMITTED_LITERAL_BOUND_BY_WHOLE_INVERSE>
+ CONTROL_FILES = <OMITTED_LITERAL_BOUND_BY_WHOLE_INVERSE>
+@@ -11,7 +11,7 @@
+ root=pathlib.Path('/Users/m1/builds/pinkha-next-255b921a')
+ work=root/'heading-destination';pre=root/'heading-destination-preclaim'
+ pre.mkdir(exist_ok=True)
+-receiptPath=pre/'cold-controller-stage-r1.json'
++receiptPath=pre/'cold-controller-stage-r2.json'
+ assert not os.path.lexists(receiptPath) and (root/'heading-destination-native').is_dir() and not (root/'heading-destination-native').is_symlink()
+ assert work.is_dir() and not work.is_symlink()
+ r={'schema':'pinkha-heading-destination-cold-controller-stage/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':CFG['source'],
+@@ -138,13 +138,13 @@
+  if r['status']=='ADMITTED':
+   nativeLock=(root/'.research-native.lock').open('a+');fcntl.flock(nativeLock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+   lock=(root/'.heading-destination-source-stage.lock').open('a+');fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  parent=root/'excerpt-find';nativeRoot=root/'heading-destination-native';destination=nativeRoot/'cold-r1-control-inputs'
++  parent=root/'excerpt-find';nativeRoot=root/'heading-destination-native';destination=nativeRoot/'cold-r2-control-inputs'
+   nativeRootStat=nativeRoot.lstat()
+   assert stat.S_ISDIR(nativeRootStat.st_mode) and not nativeRoot.is_symlink() and nativeRoot.resolve()==nativeRoot and nativeRootStat.st_uid==os.getuid()
+-  newSiblingNames={'run-heading-destination10-mac1-cold-r1.py','native-spec-cold-r1.json'}
++  newSiblingNames={'run-heading-destination10-mac1-cold-r2.py','native-spec-cold-r2.json'}
+   newTopNames=newSiblingNames|{destination.name}
+   assert all(not os.path.lexists(nativeRoot/name) for name in newTopNames),'Refuse existing cold controls, including dangling links'
+-  assert not os.path.lexists(nativeRoot/'mac1-heading-destination-cold-r1'),'Cold runtime phase must remain absent during source staging'
++  assert not os.path.lexists(nativeRoot/'mac1-heading-destination-cold-r2'),'Cold runtime phase must remain absent during source staging'
+   assert len(CONTROL_FILES)==21 and len({item['name'] for item in CONTROL_FILES})==21
+   assert {item['name'] for item in CONTROL_FILES}==EXPECTED_COLD_PAYLOAD_NAMES
+   assert sum(item['bytes'] for item in CONTROL_FILES)<CFG['sourceBudget']//4
+@@ -154,7 +154,7 @@
+    raw=base64.b64decode(item['contentBase64'],validate=True)
+    assert len(raw)==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256']
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==item['gitBlob'] and item['mode']==0o644
+-  nativeGrantItem=next(item for item in CONTROL_FILES if item['name']==destination.name+'/root-one-cold-native-allocation-r1.json')
++  nativeGrantItem=next(item for item in CONTROL_FILES if item['name']==destination.name+'/root-one-cold-native-allocation-r2.json')
+   assert nativeGrantItem['sha256']==COLD_NATIVE_GRANT_SHA256 and nativeGrantItem['bytes']<=65536
+   originalStagePath=pre/'final-controller-stage-r1.json';originalStageStat=originalStagePath.lstat();originalStageRaw=originalStagePath.read_bytes()
+   assert stat.S_ISREG(originalStageStat.st_mode) and not originalStagePath.is_symlink()
+@@ -220,7 +220,7 @@
+    warmPhase=nativeRoot/'mac1-heading-destination-r1-warm';warmStat=warmPhase.lstat()
+    assert stat.S_ISDIR(warmStat.st_mode) and not warmPhase.is_symlink() and list(warmPhase.iterdir())==[]
+    assert (warmStat.st_dev,warmStat.st_ino,stat.S_IMODE(warmStat.st_mode),warmStat.st_uid,warmStat.st_gid)==(16777232,126284849,0o755,501,20),'Retain original empty refusal phase identity'
+-   assert not os.path.lexists(nativeRoot/'mac1-heading-destination-cold-r1')
++   assert not os.path.lexists(nativeRoot/'mac1-heading-destination-cold-r2')
+    r['existingNativeControlNodes'+boundary.title()]=priorControlNodes
+    r['existingNativeControlBytes'+boundary.title()]=priorControlLogical
+    if boundary=='after':

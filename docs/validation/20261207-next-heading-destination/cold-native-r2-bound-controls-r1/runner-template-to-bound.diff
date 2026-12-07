@@ -1,0 +1,10 @@
+--- reviewed09f225
++++ conditional-bound-r2
+@@ -1,6 +1,6 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat,time
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-COLD_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_NATIVE_R2"
++COLD_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+ assert re.fullmatch(r"[0-9a-f]{64}",COLD_GRANT_SHA256),"Source-only cold proposal: separate exact Root grant required."
+ COLD_STARTED=time.monotonic()
+ COLD_PHASE_SECONDS=1200

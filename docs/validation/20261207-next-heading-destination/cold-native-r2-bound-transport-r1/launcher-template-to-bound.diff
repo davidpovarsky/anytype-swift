@@ -1,0 +1,15 @@
+--- reviewed84bef
++++ conditional-bound-r2
+@@ -1,9 +1,9 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_NATIVE_R2"
++ROOT_COLD_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+ assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1")
+ SCRIPT=BASE/"native-cold-r2-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d'
+ RECEIPT=BASE/"native-cold-r2-transport.json"
+ OUT=BASE/"native-cold-r2-stdout.bin"
+ ERR=BASE/"native-cold-r2-stderr.bin"
