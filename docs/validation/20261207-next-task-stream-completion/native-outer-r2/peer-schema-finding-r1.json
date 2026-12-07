@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-07T04:10:18.543671+00:00",
+  "checks": {
+    "ASTOnlyNoSourceExecution": true,
+    "MacActions": 0,
+    "allThreeFullHashesVerified": true,
+    "bothReaderAssertionsVerified": true,
+    "nativeInvocations": 0,
+    "phaseAssignmentAndNoTerminalResetVerified": true
+  },
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "finding": {
+    "consequence": "A normal admitted cohort with actual children retains the last command label and fails these outer lease-phase assertions even if its actual owned processes were closed. This is a source-derived schema contradiction, not a native result or evidence of leaked processes.",
+    "kind": "FALSE_CLOSURE_REFUSAL",
+    "producer": "Controller command() line153 writes lease.phase=label for every actual child; owned_children records that same actual phase label. close_phase() lines928-934 writes terminal outcome/closure but does not restore phase to spec.attempt.",
+    "proposedScope": "Bind the mutable phase to the exact original producer command/owned-child record while keeping immutable attempt/path/source/controller/spec/identity guards; retain the raw field. Do not modify product tests or reinterpret existing evidence.",
+    "reader": "Supervisor reconcile() and closure observer both require lease.phase to equal the stable attempt name."
+  },
+  "limitations": [
+    "Source only; no Mac, native, cache, process signalling, source mutation or grant execution by reviewer.",
+    "Root and Engine confirmed before this proof that no launcher/native dispatch had occurred. Old sources/grant remain preserved.",
+    "No claim of complete package, runtime cancellation or native acceptance from this bounded review."
+  ],
+  "otherReviewedBindings": [
+    "Actual inner receipt is control/evidence/attempt/receipt.json; native lease is pinkha-next-task-stream-255b921a-attempt.json. All agent/conversation/run/source/controller/spec/allocation/workspace identities remain separately bound.",
+    "Exit0 requires original status, 15/54669 source input declaration,13 complete native successes, complete source/dependency/custody and actual finished lease. Nonzero/red/refusal results remain raw and do not become native qualification.",
+    "Current supervisor/controller absence checks are separate from permanently retired historical child records. Historical numeric observations do not reacquire signal authority.",
+    "Absent inner lease is only accepted for nonzero/no-native/cache-unsafe outcome; bootstrap-only refusal requires no handoff/children and exact absent private scope."
+  ],
+  "reviewer": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "schema": "pinkha-task-stream-outer-schema-peer-review/1",
+  "scope": "Supervisor reconcile(), complete paired closure observer, and exact controller receipt/lease construction, actual_cases(), execute_baseline(), close_phase() and current_child_closure(). No full controller/lifecycle qualification.",
+  "sources": [
+    {
+      "bytes": 54768,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r2/run_original_task_stream_baseline.py",
+      "role": "controller",
+      "sha256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
+    },
+    {
+      "bytes": 18642,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r1/remote_supervisor.py",
+      "role": "supervisor",
+      "sha256": "903fecb03554e97c97a43bba12f5513935ec3dc2bbbd0a8c302c917d1f0e1544"
+    },
+    {
+      "bytes": 9348,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r1/read_native_closure.py",
+      "role": "observer",
+      "sha256": "12b1b76ba843d10e6bf221bf06b33a68df96d495c1ce625bbc28d648229bd6d1"
+    }
+  ],
+  "status": "SOURCE_FINDING_REQUIRES_NARROW_READER_CORRECTION"
+}

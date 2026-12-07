@@ -1,0 +1,24 @@
+--- native-outer-r1/gcp_launcher.py
++++ native-outer-r2/gcp_launcher.py
+@@ -3,7 +3,7 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r1"
++TRANSPORT_ROOT=BASE/"task-stream-completion-preclaim/native-outer-r2"
+ SOURCE_ROOT=BASE/"task-stream-completion-preclaim/native-controller-r2"
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-task-stream-controls-255b921a"
+ WORK="/Users/m1/builds/pinkha-next-task-stream-completion-255b921a"
+@@ -15,10 +15,10 @@
+ SOURCE="808c5075ab260a57844ba2c5127c7e1299ec9ffe"
+ CONTROLLER_SHA="785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f"
+ NATIVE_SPEC_SHA="f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e"
+-SUPERVISOR_SHA="903fecb03554e97c97a43bba12f5513935ec3dc2bbbd0a8c302c917d1f0e1544"
++SUPERVISOR_SHA="7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0"
+ BOOTSTRAP_SHA="a473ac6478e2afc022bedf0139b9802ff133ffee5e2c0c43849cd176e874449b"
+ CANCEL_SHA="641372588935a5d35fd8ef56ea7666c7acf6acc9a520b7a265764aca5aa90fd5"
+-SNAPSHOT_SHA="12b1b76ba843d10e6bf221bf06b33a68df96d495c1ce625bbc28d648229bd6d1"
++SNAPSHOT_SHA="466ff5ba4a255c72212d4d8ee9b5ece615f61e21b842adc81921862d57f1e72f"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()

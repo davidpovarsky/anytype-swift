@@ -1,0 +1,18 @@
+--- native-outer-r1/remote_supervisor.py
++++ native-outer-r2/remote_supervisor.py
+@@ -201,7 +201,14 @@
+         lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
+         assert lv["schema"]=="pinkha.task-stream-native-lease/1"
+         assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+-        assert lv["workspace"]==str(WORK) and lv["source"]==args.source and lv["phase"]==args.attempt
++        assert lv["workspace"]==str(WORK) and lv["source"]==args.source
++        # The original producer updates phase to each actual owned child label.
++        # Commands from admission precede lease creation; leased children are its suffix.
++        lease_children=lv["owned_children"]; assert isinstance(lease_children,list)
++        launched=[{"phase":item["label"],"pid":item["pid"],"pgid":item["pgid"]}
++                  for item in v["commands"] if item.get("launchStarted") is True]
++        assert lease_children==(launched[-len(lease_children):] if lease_children else [])
++        assert lv["phase"]==(lease_children[-1]["phase"] if lease_children else args.attempt)
+         assert lv["controllerSHA256"]==CONTROLLER_SHA and lv["specSHA256"]==SOURCE_SPEC_SHA
+         assert lv["pid"]==p.pid and lv["pgid"]==p.pid
+         assert lv["state"]=="finished" and lv["closure_pending"] is False

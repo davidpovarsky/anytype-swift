@@ -1,0 +1,17 @@
+--- native-outer-r1/read_native_closure.py
++++ native-outer-r2/read_native_closure.py
+@@ -107,7 +107,13 @@
+         if os.path.lexists(inner_lease):
+             lease=take("nativeLease",inner_lease);identity(lease)
+             assert lease["schema"]=="pinkha.task-stream-native-lease/1"
+-            assert lease["source"]==CFG["source"] and lease["phase"]==CFG["attempt"] and lease["workspace"]==str(work)
++            assert lease["source"]==CFG["source"] and lease["workspace"]==str(work)
++            # Preserve the original mutable child-label phase; attempt is bound above and in the lease path.
++            lease_children=lease["owned_children"]; assert isinstance(lease_children,list)
++            launched=[{"phase":item["label"],"pid":item["pid"],"pgid":item["pgid"]}
++                      for item in inner["commands"] if item.get("launchStarted") is True]
++            assert lease_children==(launched[-len(lease_children):] if lease_children else [])
++            assert lease["phase"]==(lease_children[-1]["phase"] if lease_children else CFG["attempt"])
+             assert lease["controllerSHA256"]==CFG["controllerSHA256"] and lease["specSHA256"]==CFG["nativeSpecSHA256"]
+             assert lease["pid"]==inner["controller_pid"] and lease["pgid"]==inner["controller_pgid"]
+             assert lease["state"]=="finished" and lease["closure_pending"] is False and lease["closure_state"]=="verified"
