@@ -1,0 +1,71 @@
+{
+  "actualController": {
+    "pgid": 43249,
+    "phase": "ROOT_READ_ONLY_EXCERPT_FIND_VERIFIER_STARTED",
+    "pid": 43249
+  },
+  "actualOutcome": {
+    "actualMethods": 10,
+    "archiveMembers": 5878,
+    "bytes": 2182927,
+    "grammarOnly": 2,
+    "nativeReplay": false,
+    "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json",
+    "retiredGitChildren": 24,
+    "sha256": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe",
+    "status": "PASS_READ_ONLY_COMPONENT_CUSTODY"
+  },
+  "actualTransport": {
+    "bytes": 2152,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-verifier-r1-transport.json",
+    "sha256": "09465a50454b256e0b38a438dc7e27ebe091926109a2de83d97de6b4de8481ce"
+  },
+  "all24ChildClosureChecksAreExecutionAssertions": true,
+  "at": "2026-12-07T09:35:55.692036+00:00",
+  "bounds": {
+    "compressedProofBytesStrictUpper": 1048576,
+    "memoryBytes": 268435456,
+    "outerAlarmSeconds": 110,
+    "outerWaitSeconds": 80,
+    "rawProofBytesExact": 2182927,
+    "readerSeconds": 60,
+    "stdoutBytesMaximum": 2097152
+  },
+  "launcher": {
+    "actualBindings": 3,
+    "allFunctionBodiesExact": true,
+    "bytes": 4802,
+    "functions": [
+      "save",
+      "observe",
+      "stop",
+      "interrupted"
+    ],
+    "sha256": "99476a7f21c0be3d0f7fe72abb5f00001ac552e604fd669152877217778cd753",
+    "wholeForwardAndInverseExact": true,
+    "wholeReplacements": 8
+  },
+  "newMacInvocation": false,
+  "rawProofNotReadDuringPreparation": true,
+  "reader": {
+    "actualBindings": 6,
+    "allFunctionBodiesExact": true,
+    "bytes": 5559,
+    "functions": [
+      "timeout",
+      "group",
+      "numeric_observation"
+    ],
+    "sha256": "31b3e1b55f039d59aa277d6e8c9e44d6553cee60aeee6724db67e1582537dc1e",
+    "wholeForwardAndInverseExact": true,
+    "wholeReplacements": 19
+  },
+  "schema": "pinkha-excerpt-find-actual-bound-root-independent-source-proof/1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "templateCountCorrection": {
+    "actualGitChildren": 24,
+    "actualTotalNumericIdentities": 25,
+    "reason": "Actual verifier receipt reports 24 retired Git children; the first observer will inspect all 24 exact proof rows plus the actual controller. No observer has run.",
+    "unexecutedTemplateGitChildren": 23
+  }
+}
