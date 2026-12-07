@@ -1,0 +1,10 @@
+import pathlib,hashlib,stat,os,json,datetime
+D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1')
+CHECKS=[['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/root-one-refusal-independent-read-grant-r1.json', 2674, 'e91bf1432d18b04258662551c385e2d882fba4d8bf84b0741e0596c06e2e0e3e'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/read-cold-preflight-refusal-r1.py', 8244, '192fefeb4458ff7535405c7966c0798a50811ee779bcb9e654b25dd4216dcce9'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r1/launch-cold-preflight-refusal-r1.py', 8192, 'fd4fa265d1ee256499274f1a7f693bc7d03307161f5397450afeacf51e923f43']]
+for name,size,sha in CHECKS:
+ p=pathlib.Path(name);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink();b=p.read_bytes();assert len(b)==size and hashlib.sha256(b).hexdigest()==sha
+for name in ("refusal-read-invocation-intent-r1.json","cold-preflight-refusal-read-r1-transport.json","cold-preflight-refusal-read-r1-stdout.bin","cold-preflight-refusal-read-r1-stderr.bin","complete-phase-read-r1.json.gz","actual-phase-originals","actual-preflight-refusal-independent-read-r1.json","controller-cold-r1-dispatch.json"):
+ assert not os.path.lexists(D/name),"The single independent read was already started or has output"
+intent={"schema":"pinkha-heading-refusal-one-read-intent/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"count":1,"grantSHA256":'e91bf1432d18b04258662551c385e2d882fba4d8bf84b0741e0596c06e2e0e3e',"state":"ONE_EXACT_READER_LAUNCH_NOW","nativeReplay":False,"releaseAuthorized":False,"pid":os.getpid(),"pgid":os.getpgrp()}
+with (D/"refusal-read-invocation-intent-r1.json").open("x") as f:json.dump(intent,f,indent=2,sort_keys=True);f.write("\n")
+os.execv("/usr/bin/python3",["/usr/bin/python3",str(D/"launch-cold-preflight-refusal-r1.py")])
