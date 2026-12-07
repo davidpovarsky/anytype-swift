@@ -1,0 +1,113 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning deferred tasks]
+[1 / 40]
+[7 / 62] TorahInspectorCore
+[17 / 73] TorahInspectorCore
+[19 / 73] TorahInspectorCore
+[21 / 74] TorahInspectorCore
+[25 / 74] TorahInspectorCore
+[26 / 74] TorahInspectorCore
+[27 / 74] TorahInspectorCore
+[29 / 74] TorahInspectorCore
+[54 / 78]
+[56 / 79] PinkhaKit_PinkhaKit
+[57 / 90] PinkhaKit_PinkhaKit
+[58 / 90] PinkhaKit
+[60 / 89] PinkhaKit
+[66 / 89] PinkhaKit
+[67 / 89] PinkhaKit
+[69 / 87] PinkhaKit
+[70 / 87] PinkhaKit
+[71 / 87] PinkhaKit
+[72 / 87] PinkhaKit
+[72 / 87]
+[77 / 87] PinkhaKitTests-product
+[79 / 98] PinkhaKitTests-product
+[80 / 98] PinkhaKitTests-product
+[82 / 98] PinkhaKitTests-product
+/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m24 |[0;0m         let repository = ProbeRepository()
+[0;36m25 |[0;0m         do {
+[0;36m26 |[0;0m             try await repository.setDocumentAssociations(objectId: "document", items: [], spaceId: "space")
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m27 |[0;0m             Issue.record("Document snapshot replacement unexpectedly succeeded")
+[0;36m28 |[0;0m         } catch let error as TorahAssociationRepositoryError {
+
+/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m33 |[0;0m 
+[0;36m34 |[0;0m         do {
+[0;36m35 |[0;0m             try await repository.setBlockAssociations(
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m36 |[0;0m                 objectId: "document",
+[0;36m37 |[0;0m                 blockId: "block",
+
+/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+ [0;36m84 |[0;0m         let flow = T5NoteCreationFlow()
+ [0;36m85 |[0;0m         let barrier = T5NoteWriteBarrier()
+ [0;36m86 |[0;0m         var permitted = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m87 |[0;0m         var creates = 0
+ [0;36m88 |[0;0m         var sourceWrites = 0
+ [0;36m89 |[0;0m         var textWrites = 0
+ [0;36m90 |[0;0m         var originWrites = 0
+ [0;36m91 |[0;0m         let authorize: T5NoteCreationFlow.Authorize = {
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m92 |[0;0m             guard permitted else { throw TorahAssociationRepositoryError.permissionDenied }
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39mcapturing use[0;0m
+ [0;36m93 |[0;0m         }
+ [0;36m94 |[0;0m         let request = Task { @MainActor in
+    [0;36m:[0;0m
+[0;36m122 |[0;0m         #expect(originWrites == 0)
+[0;36m123 |[0;0m 
+[0;36m124 |[0;0m         permitted = true
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+[0;36m125 |[0;0m         let resumed = try await flow.create(
+[0;36m126 |[0;0m             source: source, authorize: authorize,
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[88 / 98] PinkhaKitTests-product
+[89 / 98] PinkhaKitTests-product
+[90 / 98] PinkhaKitTests-product
+[93 / 98] PinkhaKitTests-product
+/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/original-context-reference/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSpaceNotesProjectionTests.swift:61:17: [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+ [0;36m52 |[0;0m         let identity = try identity()
+ [0;36m53 |[0;0m         let original = try source(identity)
+ [0;36m54 |[0;0m         var current = [original]
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m55 |[0;0m         let read: TorahSpaceNotesProjection.ReadAssociations = { _ in current }
+    [0;36m|[0;0m                                                                |      `- [1;39mnote: [1;39mcapturing use[0;0m
+    [0;36m|[0;0m                                                                `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m56 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m57 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).count == 1)
+    [0;36m:[0;0m
+ [0;36m59 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m60 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).isEmpty)
+ [0;36m61 |[0;0m         current = [try source(self.identity(edition: "different-edition"))]
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'current' mutated after capture by sendable closure[0;0m
+ [0;36m62 |[0;0m         #expect(try await TorahSpaceNotesProjection.resolve(
+ [0;36m63 |[0;0m             spaceID: "space", identity: identity, documents: [row()], readAssociations: read).isEmpty)
+[94 / 98] PinkhaKitTests-product
+[96 / 98] PinkhaKitTests-product
+[98 / 98] PinkhaKitTests-product
+Build complete! (68,66 secs)
+Test Suite 'Selected tests' started at 2026-12-07 03:22:47.122.
+Test Suite 'PinkhaKitTests.xctest' started at 2026-12-07 03:22:47.123.
+Test Suite 'PinkhaPDFNumberedRootContextTests' started at 2026-12-07 03:22:47.123.
+Test Case '-[PinkhaKitTests.PinkhaPDFNumberedRootContextTests testCaptureImmutableOriginalNumberedRootOracle]' started.
+Test Case '-[PinkhaKitTests.PinkhaPDFNumberedRootContextTests testCaptureImmutableOriginalNumberedRootOracle]' passed (6.565 seconds).
+Test Suite 'PinkhaPDFNumberedRootContextTests' passed at 2026-12-07 03:22:53.688.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.565 (6.565) seconds
+Test Suite 'PinkhaKitTests.xctest' passed at 2026-12-07 03:22:53.688.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.565 (6.565) seconds
+Test Suite 'Selected tests' passed at 2026-12-07 03:22:53.688.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6.565 (6.566) seconds
+PDF_NUMBERED_ROOT_ORACLE case=note1-plain geometry=whole-page pages=3 sourceUTF16=12434
+PDF_NUMBERED_ROOT_ORACLE case=note1-plain geometry=constant-note-cap pages=5 sourceUTF16=12434
+PDF_NUMBERED_ROOT_ORACLE case=note1-list7 geometry=whole-page pages=3 sourceUTF16=12437
+PDF_NUMBERED_ROOT_ORACLE case=note1-list7 geometry=constant-note-cap pages=5 sourceUTF16=12437
+PDF_NUMBERED_ROOT_ORACLE case=note12-plain geometry=whole-page pages=3 sourceUTF16=12435
+PDF_NUMBERED_ROOT_ORACLE case=note12-plain geometry=constant-note-cap pages=5 sourceUTF16=12435
+PDF_NUMBERED_ROOT_ORACLE case=note12-list7 geometry=whole-page pages=3 sourceUTF16=12438
+PDF_NUMBERED_ROOT_ORACLE case=note12-list7 geometry=constant-note-cap pages=5 sourceUTF16=12438
+PDF_NUMBERED_ROOT_ORACLE_SHA256 70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402
