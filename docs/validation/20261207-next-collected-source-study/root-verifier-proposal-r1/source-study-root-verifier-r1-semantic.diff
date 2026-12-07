@@ -1,0 +1,447 @@
+--- actual-heading-a043.py
++++ proposed-study-r1.py
+@@ -1,24 +1,24 @@
+ #!/usr/bin/env python3
+-"""Independent Root read-only Heading hierarchy packet verification; source-only handoff.
+-
+-Root owns execution and acceptance. Derived only for process/lifecycle mechanics
+-from reviewed PDF Root R3 SHA787c33cc. No native replay, fetch, checkout, merge,
++"""Independent Root read-only SourceStudy packet verification; source-only proposal.
++
++Root owns execution and acceptance. Derived from actually executed Heading Root
++verifier SHAa0432c0c; its owned process/Git helpers are unchanged. No native replay, fetch, checkout, merge,
+ cache mutation, foreign signal, or whole-archive/materialized binary buffer.
+ """
+ import base64,collections,ctypes,datetime,errno,fcntl,gc,hashlib,io,json,math,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,tarfile,time,zlib
+ P=pathlib.Path
+-ROOT_HEAD='065c3e893bdcf9765ab3890e5bb2236a33393aff'
+-NATIVE='13f560c0b66480eb959834557b87274ee84281a5'
+-LEAF='545832ab0ae3502e2570bf1fa46baeef22544787'
++ROOT_HEAD='ea0e5a6933b84704b931cc100fdf966cc6fe8d07'
++NATIVE='22302a3bc44717d13f1d65f14658fd886d0a40a8'
++LEAF='d0d6ccbd6e7241f1d77798cea1d9ec956fc37ebc'
+ CACHE_REV='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+-BASE=P('/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native')
++BASE=P('/Users/m1/builds/pinkha-next-255b921a/source-study-native')
+ ROOT=P('/Users/m1/builds/pinkha-next-255b921a/color-cohort')
+-REPO=P('/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy')
++REPO=P('/Users/m1/builds/pinkha-next-255b921a/source-study')
+ CACHE=P('/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review/checkouts/TorahInspectorKit')
+ OUT=BASE/'root-complete-verification-r1.json'
+-DOCS='docs/validation/20261206-next-heading-hierarchy/delivery-r1/'
++DOCS='docs/validation/20261207-next-collected-source-study/delivery-r1/'
+ assert len(sys.argv)==1
+-print(json.dumps({"phase":"ROOT_READ_ONLY_HEADING_VERIFIER_STARTED","pid":os.getpid(),"pgid":os.getpgrp()}),flush=True)
++print(json.dumps({"phase":"ROOT_READ_ONLY_SOURCE_STUDY_VERIFIER_STARTED","pid":os.getpid(),"pgid":os.getpgrp()}),flush=True)
+ assert sys.platform=='darwin' and socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==os.geteuid()==501
+ START=time.monotonic(); DEADLINE=START+300; LIMIT=256*1024**2
+ CANCEL=None; ACTIVE={}; RETIRED={}; SERIAL=0; CHILD_MAX_RSS=0; CHILD_SAMPLE_PEAK=0
+@@ -273,6 +273,13 @@
+ PUB=json.loads(zlib.decompress(base64.b64decode(PUBLIC_B64)))
+ PRIOR_S=json.loads(zlib.decompress(base64.b64decode(PRIOR_INPUT_B64)))
+ assert h(json.dumps(PRIOR_S,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode())=="11cab7d6813ac66a20b50dbc39b366a68d72f12bd4d7a969083ec992a64ebc27"
++headingInputRaw=zlib.decompress(base64.b64decode(HEADING_INPUT_B64))
++assert h(headingInputRaw)=="19c49b8526a8b05d6dcb02aa7f737250d03f04bf414aebb0e0df4eb7cf572c60"
++HS=read_json_bytes(headingInputRaw)
++gcpInputRaw=zlib.decompress(base64.b64decode(GCP_INPUT_B64))
++assert h(gcpInputRaw)=="d0dfcdf31c6bf66b352041c297eb0d0f79e52c80f3680ce9e9c1660d9122abf8"
++GCP_INPUTS=read_json_bytes(gcpInputRaw)
++EXTERNAL_TRANSPORTS=read_json_bytes(zlib.decompress(base64.b64decode(EXTERNAL_TRANSPORTS_B64)))
+ assert PUB["source"]==NATIVE and PUB["leaf"]==LEAF
+ publicRows={};publicFiles={}
+ for f in PUB["files"]:
+@@ -284,21 +291,21 @@
+ B=read_json_bytes(publicFiles[DOCS+"native-source-bindings.json"])
+ S=read_json_bytes(publicFiles[DOCS+"root-verification-inputs.json"])
+ C=read_json_bytes(publicFiles[DOCS+"independent-custody-closure.json"])
+-assert h(publicFiles[DOCS+"root-verification-inputs.json"])=="19c49b8526a8b05d6dcb02aa7f737250d03f04bf414aebb0e0df4eb7cf572c60"
+-assert h(publicFiles[DOCS+"independent-custody-closure.json"])=="a2878e57cbfd7729ffa9e3d45c47235dc286bf321e1d947ebec33f3fab3fb8f0"
+-assert S["schema"]=="pinkha-heading-hierarchy-root-verification-inputs/1"
++assert h(publicFiles[DOCS+"root-verification-inputs.json"])=="e41e3fd1d2950b80217e5212f22b795af9b171e6a5923a446b9e305e8fc3fbfe"
++assert h(publicFiles[DOCS+"independent-custody-closure.json"])=="00d6eb03fa3e38f2cbac1330bab5a23a8d2de8c8ad4f2cff6c2f8ded3c9cb8cf"
++assert S["schema"]=="pinkha-source-study-root-verification-inputs/1"
+ assert S["nativeSource"]==D["nativeSource"]==B["nativeSource"]==C["nativeSource"]==NATIVE
+-assert D["actualOutcome"]=="Core10 PASS; App3 grammar PASS" and D["App6RuntimeTypecheckMountedCaptureACKUndoDevice"]=="NOT_RUN"
+-assert D["counts"]=={"dependencyInputs":417,"nativeBinaryFiles":38,"nativeChildren":4,"originalContracts":10,"sealerChildren":7,"sourceInputs":295}
+-assert B["fullPackageInputs"]==295 and B["originalContractCount"]==10 and B["dependencyRevision"]==CACHE_REV
++assert D["actualOutcome"]=="Core10 PASS; App3 grammar PASS" and D["fullAppTypecheckMountedStudyModalOriginalReaderDevice"]=="NOT_RUN"
++assert D["counts"]=={"dependencyInputs":417,"nativeBinaryFiles":38,"nativeChildren":4,"originalContracts":6,"sealerChildren":7,"sourceInputs":295,"outerMembers":1156,"outerRegularMembers":1148,"outerSymlinks":8,"recursiveMembers":4778}
++assert B["fullPackageInputs"]==295 and B["originalContractCount"]==6 and B["dependencyRevision"]==CACHE_REV
+ assert set(B["scopedPaths"])==set(S["source"]["scopedPaths"])
+ for name,value in B["scopedPaths"].items():
+  assert publicRows[name]=={"bytes":value["manifest"]["size"],"sha256":value["manifest"]["sha256"],"gitBlob":value["git"]["gitBlob"]}
+-for key,baseRef in [("compareNativeToLeaf",NATIVE),("compareControllerToLeaf",S["controllerPublicCommit"])]:
++for key,baseRef in [("compareNativeToLeaf",NATIVE),("compareControllerToLeaf",S["controllerPublicCommit"]),("compareDeliveryParentToLeaf",D["evidenceParent"])]:
+  q=PUB[key];assert q["base"]==baseRef and q["head"]==LEAF and q["status"]=="ahead" and q["behind_by"]==0 and not q.get("too_large",False)
+- assert all(x["status"]=="added" and x["filename"].startswith("docs/validation/20261206-next-heading-hierarchy/") for x in q["files"])
+-assert len(PUB["compareNativeToLeaf"]["files"])==27
+-assert {x["filename"] for x in PUB["compareControllerToLeaf"]["files"]}=={n for n in publicFiles if n.startswith(DOCS)}
++ assert all(x["status"]=="added" and x["filename"].startswith("docs/validation/20261207-next-collected-source-study/") for x in q["files"])
++assert len(PUB["compareNativeToLeaf"]["files"])==92 and len(PUB["compareControllerToLeaf"]["files"])==25
++assert {x["filename"] for x in PUB["compareDeliveryParentToLeaf"]["files"]}=={n for n in publicFiles if n.startswith(DOCS)}
+ ROOT_BEFORE=snapshot_root()
+ assert ROOT_BEFORE["statusEntries"]==19 and ROOT_BEFORE["statusSHA256"]=="3852ef91bbcba5f1bd20479010c7911185a6e10cac5f31082696dc3c819e79b3"
+ SOURCE_BEFORE=source_snapshot();CACHE_BEFORE=repo_snapshot(CACHE,CACHE_REV)
+@@ -308,26 +315,45 @@
+  "native-r1/dependency-before.json","native-r1/dependency-after.json","native-r1/receipt.json",
+  "native-r1/swift-test.log","native-r1/binary-manifest.json","native-r1/cache-reuse.json",
+  "native-r1/managed-lease-closure.json","native-r1/managed-lease-finished.json",
+- "native-r1/independent-readback-r1/receipt.json","controllers/controller-r2-dispatch.json",
+- S["source"]["frozenManifest"],S["finitePhases"]["originalSourceRefusal"],S["finitePhases"]["sourceR2"],
+- S["priorTopic"]["rootProofMember"],S["priorTopic"]["historyBindings"],S["priorTopic"]["originalInputMap"]}
++ "native-r1/independent-readback-r1/receipt.json","controllers/controller-r1-dispatch.json",
++ S["source"]["frozenManifest"],S["priorHeading"]["rootProofMember"],
++ S["priorHeading"]["rootProofIndependentClosureMember"],S["priorHeading"]["historyBindings"],
++ S["priorHeading"]["originalInputMap"],S["priorHeading"]["historicalTopicInputMap"]}
+ KEEP.update(S["finitePhases"]["transportFiles"])
++for key in ["sourceR1","sourceR1IndependentClosure","controlStageR1","controlStageR1IndependentClosure","controlSupplementR2","controlSupplementR2IndependentClosure"]:
++ KEEP.add(S["finitePhases"][key])
+ topicKeep={"manifest.json","verification-inputs.json","native-r4/receipt.json","native-r4/swift-test.log"}
+ topicChildren={}
+ for q in PRIOR_S["priorTopic"]:
+  topicKeep.update([q["receiptMember"],q["closureMember"]])
+- topicChildren[q["packetMember"]]={"label":q["label"],"packet":{**q["packet"],"manifestPath":q["manifestPath"],"manifestSHA256":q["manifestSHA256"],"regularMembers":q["regularMembers"],"indexedFiles":q["indexedFiles"]},"keep":{"manifest.json"},"children":{}}
+-topicNode={"label":"accepted-topic","packet":S["priorTopic"]["packet"],"keep":topicKeep,"children":topicChildren}
+-outerNode={"label":"heading","packet":{**D["packet"],"regularMembers":D["packet"]["members"]},"keep":KEEP,"children":{S["priorTopic"]["packetMember"]:topicNode}}
++ topicChildren[q["packetMember"]]={"label":q["label"],"packet":{**q["packet"],"manifestPath":q["manifestPath"],"manifestSHA256":q["manifestSHA256"],"regularMembers":q["regularMembers"],"indexedFiles":q["indexedFiles"]},"keep":{"manifest.json"},"children":{},"symlinks":{}}
++topicNode={"label":"accepted-topic","packet":HS["priorTopic"]["packet"],"keep":topicKeep,"children":topicChildren,"symlinks":{}}
++headingKeep={"manifest.json","verification-inputs.json","native-r1/receipt.json","native-r1/swift-test.log",
++ HS["priorTopic"]["rootProofMember"],HS["priorTopic"]["originalInputMap"],HS["priorTopic"]["historyBindings"],
++ HS["finitePhases"]["originalSourceRefusal"],HS["finitePhases"]["sourceR2"]}
++headingKeep.update(HS["finitePhases"]["transportFiles"])
++headingNode={"label":"accepted-heading","packet":{**S["priorHeading"]["packet"],"regularMembers":960},"keep":headingKeep,"children":{HS["priorTopic"]["packetMember"]:topicNode},"symlinks":{}}
++fixtureLinks={x["member"]:x for x in C["metadataFixtureSymlinks"]}
++assert len(fixtureLinks)==8 and all(x["mode"]==0o777 and x["literal"] in ("target","missing-target") and x["originalModePreserved"] for x in fixtureLinks.values())
++outerNode={"label":"source-study","packet":{**D["packet"],"regularMembers":1148},"keep":KEEP,"children":{S["priorHeading"]["packetMember"]:headingNode},"symlinks":fixtureLinks}
+ 
+ def scan_archive(stream,node,depth=0):
+- assert 0<=depth<=2
++ assert 0<=depth<=3
+  cfg=node["packet"];root=cfg["manifestPath"].rsplit("/",1)[0]+"/"
+- rows={};kept={};children={}
++ rows={};kept={};children={};regularCount=0;symlinkCount=0
+  with tarfile.open(fileobj=stream,mode="r|gz") as archive:
+   for member in archive:
+-   budget();assert member.isfile() and member.name.startswith(root),(member.name,member.type)
++   budget();assert member.name.startswith(root),(member.name,member.type)
+    name=member.name[len(root):];safe_rel(name);assert name not in rows
++   if member.issym():
++    assert depth==0 and name in node["symlinks"] and member.size==0,(name,member.type,member.size)
++    expected=node["symlinks"][name];literal=member.linkname.encode()
++    assert member.linkname==expected["literal"] and member.mode==expected["mode"]==0o777
++    assert h(literal)==expected["sha256"]
++    rows[name]={"size":len(literal),"sha256":h(literal),"gitBlob":blob(literal),"mode":member.mode,"symlink":member.linkname}
++    symlinkCount+=1;continue
++   assert member.isfile() and name not in node["symlinks"],(name,member.type)
++   regularCount+=1
+    with archive.extractfile(member) as file:
+     reader=CountingReader(file,member.size)
+     if name in node["children"]:
+@@ -347,23 +373,27 @@
+      if keep:kept[name]=b"".join(chunks)
+     assert reader.count==member.size
+     rows[name]={"size":member.size,"sha256":reader.digest.hexdigest(),"gitBlob":reader.git.hexdigest(),"mode":member.mode}
+- assert len(rows)==cfg["regularMembers"],(node["label"],len(rows),cfg["regularMembers"])
++ assert regularCount==cfg["regularMembers"] and symlinkCount==len(node["symlinks"]),(node["label"],regularCount,symlinkCount)
++ assert len(rows)==cfg["regularMembers"]+len(node["symlinks"])
+  assert h(kept["manifest.json"])==cfg["manifestSHA256"]
+  manifest=read_json_bytes(kept["manifest.json"],8*1024**2)
+  assert manifest["schema"]=="pinkha-evidence-files/1"
+  assert len(manifest["files"])==cfg["indexedFiles"] and set(manifest["files"])==set(rows)-{"manifest.json"}
+  for name,value in manifest["files"].items():
+-  assert set(value)=={"size","sha256","mode"},(name,value)
++  expectedKeys={"size","sha256","mode","symlink"} if name in node["symlinks"] else {"size","sha256","mode"}
++  assert set(value)==expectedKeys,(name,value)
+   assert {k:rows[name][k] for k in value}==value,name
+  assert set(children)=={x["label"] for x in node["children"].values()}
+  return {"label":node["label"],"rows":rows,"kept":kept,"children":children,
+-         "members":len(rows),"totalMembers":len(rows)+sum(x["totalMembers"] for x in children.values())}
++         "members":len(rows),"regularMembers":regularCount,"symlinkMembers":symlinkCount,
++         "totalMembers":len(rows)+sum(x["totalMembers"] for x in children.values())}
+ 
+ packet=D["packet"];packetPath=regular(packet["path"],packet["sha256"]);packetBefore=packetPath.stat()
+-assert packetBefore.st_size==packet["bytes"]==62247698
++assert packetBefore.st_size==packet["bytes"]==79987169
+ with packetPath.open("rb") as file:tree=scan_archive(file,outerNode)
+-rows=tree["rows"];kept=tree["kept"];topic=tree["children"]["accepted-topic"]
+-assert tree["members"]==960 and tree["totalMembers"]==3622 and topic["totalMembers"]==2662
++rows=tree["rows"];kept=tree["kept"];heading=tree["children"]["accepted-heading"];topic=heading["children"]["accepted-topic"]
++assert tree["members"]==1156 and tree["regularMembers"]==1148 and tree["symlinkMembers"]==8 and tree["totalMembers"]==4778
++assert heading["members"]==960 and heading["totalMembers"]==3622 and topic["totalMembers"]==2662
+ def decode(name):return read_json_bytes(kept[name],8*1024**2)
+ assert kept["verification-inputs.json"]==publicFiles[DOCS+"root-verification-inputs.json"]
+ source=decode("native-r1/source-before.json");dep=decode("native-r1/dependency-before.json")
+@@ -374,7 +404,7 @@
+ assert frozen["source"]==NATIVE and frozen["sourceManifest"]==source and frozen["sourceCount"]==295
+ sourceIndex=decode("source-git-bindings.json");depIndex=decode("dependency-git-bindings.json");extraIndex=decode("supplemental-git-bindings.json")
+ assert sourceIndex==frozen["sourceGitBindings"] and set(sourceIndex)==set(source) and set(depIndex)==set(dep)
+-assert extraIndex==frozen["originalContracts"]==B["originalContracts"] and len(extraIndex)==10
++assert extraIndex==frozen["originalContracts"]==B["originalContracts"] and len(extraIndex)==6
+ 
+ def bind_literals(index,prefix,revision,where,actual,live):
+  nodes=git_nodes(revision,where,list(index));assert set(nodes)==set(index)
+@@ -403,12 +433,12 @@
+ for name,value in B["scopedPaths"].items():assert sourceIndex[name]==value["git"] and source[name]==value["manifest"]
+ 
+ raw=decode("native-r1/receipt.json")
+-for key in ["nativeAcceptance","nativeDispatched","inputsUnchanged","dependencyUnchanged","configurationUnchanged","nativeProcessClosureVerified","oldSourcePointersUnchanged","original417DependencyBytesVerified"]:
++for key in ["nativeAcceptance","nativeDispatched","inputsUnchanged","dependencyUnchanged","configurationUnchanged","nativeProcessClosureVerified","oldSourcePointersUnchanged","priorHeadingPointersUnchanged","original417DependencyBytesVerified"]:
+  assert raw[key] is True,key
+ assert raw["source"]==NATIVE and raw["sourceCount"]==295 and raw["dependencyCount"]==417
+ assert raw["dependencyHead"]["code"]==0 and raw["dependencyHead"]["stdout"].strip()==CACHE_REV
+ assert raw["exitCode"]==0 and not raw.get("timeout") and not raw["ownNativeAfter"]
+-assert raw["ended"]==D["nativeEnded"] and raw["runnerSHA256"]=="f93b6b6ba3df3804f0c8a4ecbcf4d35a4e0f97bcca5038f5474c4ddbc75071e9"
++assert raw["ended"]==D["nativeEnded"] and raw["runnerSHA256"]==D["nativeRunner"]["sha256"]=="8cf9eb12ef11348c9ec57a39cb67d3be4803d8c5778e6f6a5ab19d50d8bdd262"
+ bindings={"receipt":D["nativeReceipt"],"log":D["nativeLog"],"binaryManifest":D["nativeBinaryManifest"],"managedClosure":D["nativeManagedClosure"],"managedLease":D["nativeManagedLease"]}
+ for key,rel in [("receipt","native-r1/receipt.json"),("log","native-r1/swift-test.log"),("binaryManifest","native-r1/binary-manifest.json"),("managedClosure","native-r1/managed-lease-closure.json"),("managedLease","native-r1/managed-lease-finished.json")]:
+  value=bindings[key];assert rows[rel]["size"]==value["bytes"] and rows[rel]["sha256"]==value["sha256"]
+@@ -416,10 +446,10 @@
+ methods=S["native"]["expectedMethods"]
+ assert len(methods)==len(set(methods))==10 and raw["expectedMethods"]==raw["startedMethods"]==raw["passedMethods"]==D["nativeMethods"]==methods
+ log=kept["native-r1/swift-test.log"].decode()
+-starts=re.findall(r"Test Case '-\[PinkhaKitTests\.PinkhaHeadingHierarchyIntentTests (test\w+)\]' started\.",log)
+-passes=re.findall(r"Test Case '-\[PinkhaKitTests\.PinkhaHeadingHierarchyIntentTests (test\w+)\]' passed \(",log)
++starts=re.findall(r"Test Case '-\[PinkhaKitTests\.PinkhaResearchSourceStudyTests (test\w+)\]' started\.",log)
++passes=re.findall(r"Test Case '-\[PinkhaKitTests\.PinkhaResearchSourceStudyTests (test\w+)\]' passed \(",log)
+ assert starts==passes==methods
+-assert "Executed 10 tests, with 0 failures (0 unexpected) in 0.048" in log and " failed " not in log and " skipped " not in log
++assert "Executed 10 tests, with 0 failures (0 unexpected) in 0.704" in log and " failed " not in log and " skipped " not in log
+ binary=decode("native-r1/binary-manifest.json")
+ assert len(binary)==raw["binary"]["members"]==raw["binary"]["regularCount"]==38
+ assert raw["binary"]["manifestSHA256"]==D["nativeBinaryManifest"]["sha256"]
+@@ -440,7 +470,7 @@
+  assert all(x["closed"] and x["result"]=="ESRCH" for x in item["checks"]) and not item["group"]["pids"]
+ nativeLaunch=raw["ownedLaunches"][3]
+ assert nativeLaunch["pid"]==raw["pid"] and nativeLaunch["originalCommand"]==raw["command"]
+-assert raw["command"][-2:]==["--filter","PinkhaHeadingHierarchyIntentTests"] and raw["command"][raw["command"].index("--jobs")+1]=="1"
++assert raw["command"][-2:]==["--filter","PinkhaResearchSourceStudyTests"] and raw["command"][raw["command"].index("--jobs")+1]=="1"
+ managed=decode("native-r1/managed-lease-closure.json")
+ assert managed==raw["managedLeaseClosure"] and managed["verified"] and len(managed["children"])==4
+ assert {x["pid"] for x in managed["children"]}=={x["pid"] for x in raw["ownedLaunches"]}
+@@ -448,12 +478,12 @@
+  assert child["verified"] and child["waitedCode"]==0 and not child["group"]["pids"] and not child["futureSignalAuthority"] and not child["reacquiresSignalAuthority"]
+  assert all(x["closed"] and x["result"]=="ESRCH" for x in child["checks"])
+ closure=decode("native-r1/independent-readback-r1/receipt.json")
+-assert closure["schema"]=="pinkha-heading-hierarchy-independent-readback/1" and closure["source"]==NATIVE
++assert closure["schema"]=="pinkha-source-study-independent-readback/1" and closure["source"]==NATIVE
+ assert closure["sourceCount"]==295 and closure["dependencyCount"]==417 and closure["sealedAndLiveBinaryFiles"]==38
+ assert closure["finitePhaseClosed"] and closure["historicalAllFourChildrenVerified"]==managed and closure["nativeMethods"]==methods
+-assert closure["appGrammar"]==D["appGrammar"] and closure["oldPointerGuardCount"]==4 and closure["managedLeaseFinished"]==D["nativeManagedLeaseFinished"]
++assert closure["appGrammar"]==D["appGrammar"] and closure["oldPointerGuardCount"]==8 and closure["managedLeaseFinished"]==D["nativeManagedLeaseFinished"]
+ assert rows["native-r1/independent-readback-r1/receipt.json"]["sha256"]==D["nativeIndependentClosure"]["sha256"]
+-assert h(kept["controllers/controller-r2-dispatch.json"])==closure["controllerDispatch"]["sha256"]
++assert h(kept["controllers/controller-r1-dispatch.json"])==closure["controllerDispatch"]["sha256"]
+ current=[]
+ assert len(closure["currentNumericObservations"])==5
+ for row in closure["currentNumericObservations"]:
+@@ -471,20 +501,49 @@
+  locks.append({"path":row["path"],"exclusiveProbe":"FREE"})
+ assert len(locks)==3
+ cacheReuse=decode("native-r1/cache-reuse.json")
+-assert cacheReuse["source"]==NATIVE and cacheReuse["originalMetadata"]==raw["oldSourcePointersAfter"] and len(raw["oldSourcePointersAfter"])==4
+-for path,value in raw["oldSourcePointersAfter"].items():
+- p=P(path)
+- if value is None:assert not p.exists() and not p.is_symlink()
+- else:assert regular(p,value["sha256"]).stat().st_size==value["bytes"]
+-
+-priorProof=decode(S["priorTopic"]["rootProofMember"])
+-assert rows[S["priorTopic"]["rootProofMember"]]["sha256"]==S["priorTopic"]["rootProof"]["sha256"]=="1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a"
+-assert regular(S["priorTopic"]["rootProof"]["path"]).read_bytes()==kept[S["priorTopic"]["rootProofMember"]]
++assert cacheReuse["source"]==NATIVE
++oldPointers={}
++for item in S["oldPointers"]["groups"]:
++ before=cacheReuse[item["beforeField"]];after=raw[item["afterReceiptField"]]
++ assert before==after and len(after)==item["count"]==4 and raw[item["unchangedReceiptField"]] is True
++ for path,value in after.items():
++  assert path not in oldPointers;oldPointers[path]=value;p=P(path)
++  if value is None:
++   try:p.lstat()
++   except FileNotFoundError:pass
++   else:raise AssertionError(("expected true pointer absence",path))
++  else:assert regular(p,value["sha256"]).stat().st_size==value["bytes"]
++assert len(oldPointers)==S["oldPointers"]["count"]==8
++
++headingProof=decode(S["priorHeading"]["rootProofMember"])
++assert rows[S["priorHeading"]["rootProofMember"]]["sha256"]==S["priorHeading"]["rootProof"]["sha256"]=="a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a"
++assert regular(S["priorHeading"]["rootProof"]["path"]).read_bytes()==kept[S["priorHeading"]["rootProofMember"]]
++assert headingProof["status"]=="PASS_READ_ONLY_COMPONENT_CUSTODY" and headingProof["source"]=="13f560c0b66480eb959834557b87274ee84281a5"
++assert headingProof["actualNativePassed"]==10 and headingProof["actualNativeFailed"]==0 and headingProof["allRegularEntriesIncludingNested"]==3622
++assert headingProof["outerRows"]==heading["rows"] and set(headingProof["nestedPackets"])=={"accepted-topic"}
++assert headingProof["nestedPackets"]["accepted-topic"]["rows"]==topic["rows"]
++assert headingProof["nestedPackets"]["accepted-topic"]["totalMembers"]==2662
++headingProofClosure=decode(S["priorHeading"]["rootProofIndependentClosureMember"])
++assert rows[S["priorHeading"]["rootProofIndependentClosureMember"]]["sha256"]==S["priorHeading"]["rootProofIndependentClosure"]["sha256"]=="7f73e50c4a04a195d6a8600e3b937d5031b196cb4a40cb9c2e9891c28450980c"
++assert regular(S["priorHeading"]["rootProofIndependentClosure"]["path"]).read_bytes()==kept[S["priorHeading"]["rootProofIndependentClosureMember"]]
++assert headingProofClosure["schema"]=="pinkha-root-heading-complete-independent-closure/1" and headingProofClosure["status"]=="ACTUAL_ROOT_VERIFIER_CLOSED_AND_PROOF_EXACT"
++assert headingProofClosure["allCurrentNumericIdentitiesAbsent"] and headingProofClosure["rootProofUnchanged"] and headingProofClosure["closedGitChildren"]==23
++assert headingProofClosure["rootProof"]==S["priorHeading"]["rootProof"]
++assert headingProofClosure["executedSourceSHA256"]=="a0432c0c46f28a0560106ef5626349f057136535bdc3e43892bf820999722cc7"
++assert not headingProofClosure["nativeReplay"] and not headingProofClosure["cacheMutation"] and not headingProofClosure["sourceMutation"] and not headingProofClosure["nonzeroSignals"]
++assert h(kept[S["priorHeading"]["originalInputMap"]])==h(headingInputRaw)
++assert read_json_bytes(heading["kept"]["verification-inputs.json"])==HS
++assert read_json_bytes(kept[S["priorHeading"]["historicalTopicInputMap"]])==PRIOR_S
++priorProof=read_json_bytes(heading["kept"][HS["priorTopic"]["rootProofMember"]],8*1024**2)
++assert heading["rows"][HS["priorTopic"]["rootProofMember"]]["sha256"]==HS["priorTopic"]["rootProof"]["sha256"]=="1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a"
++assert regular(HS["priorTopic"]["rootProof"]["path"]).read_bytes()==heading["kept"][HS["priorTopic"]["rootProofMember"]]
+ assert priorProof["status"]=="PASS_READ_ONLY_COMPONENT_CUSTODY" and priorProof["source"]=="c9fea61d2b88456051c58fc858280208ba6ccd18"
+ assert priorProof["actualNativePassed"]==10 and priorProof["actualNativeFailed"]==0 and priorProof["allRegularEntriesIncludingNested"]==2662
+ assert priorProof["outerRows"]==topic["rows"]
+ assert set(priorProof["nestedPackets"])==set(topic["children"])
+-for label,value in topic["children"].items():assert value["rows"]==priorProof["nestedPackets"][label]["rows"]
++for label,value in topic["children"].items():
++ assert value["rows"]==priorProof["nestedPackets"][label]["rows"]
++ assert value["rows"]==headingProof["nestedPackets"]["accepted-topic"]["children"][label]["rows"]
+ history={}
+ for item in PRIOR_S["priorTopic"]:
+  rr=read_json_bytes(topic["kept"][item["receiptMember"]],8*1024**2)
+@@ -496,34 +555,113 @@
+  else:assert "exitCode" not in rr and rr["noDispatch"] and not rr["nativeDispatched"] and not rr["admissionPassed"]
+  history[item["label"]]={"outcome":item["outcome"],"receiptSHA256":item["receipt"]["sha256"],"closureSHA256":item["closure"]["sha256"],"members":topic["children"][item["label"]]["members"]}
+ assert len(priorProof["original959StageFiles"])==959
+-sourceRefusal=decode(S["finitePhases"]["originalSourceRefusal"])
++sourceRefusal=read_json_bytes(heading["kept"][HS["finitePhases"]["originalSourceRefusal"]],8*1024**2)
+ assert sourceRefusal["status"]=="NO_DISPATCH" and not sourceRefusal["sourcePrepared"] and not sourceRefusal["nativeDispatched"] and sourceRefusal["allOwnedChildrenClosed"]
+-sourcePrepared=decode(S["finitePhases"]["sourceR2"])
+-assert sourcePrepared["sourcePrepared"] and sourcePrepared["sourceCount"]==295 and sourcePrepared["allOwnedChildrenClosed"] and not sourcePrepared["nativeDispatched"]
+-for value in ["f93b6b6ba3df3804f0c8a4ecbcf4d35a4e0f97bcca5038f5474c4ddbc75071e9","31806df442d82f4bf14900553b158c79c1a03973c132a142099037d0503d2c49",S["source"]["freezeSHA256"]]:
+- assert any(row["sha256"]==value for row in rows.values())
+-transportExpected={
++headingPrepared=read_json_bytes(heading["kept"][HS["finitePhases"]["sourceR2"]],8*1024**2)
++assert headingPrepared["sourcePrepared"] and headingPrepared["sourceCount"]==295 and headingPrepared["allOwnedChildrenClosed"] and not headingPrepared["nativeDispatched"]
++headingTransportExpected={
+  "gcp-provenance/native-r1-transport.json":("pinkha-heading-hierarchy-native-transport/1","728c0fe39ef6f1e319c04263eaedde12984ce2a3dfab4e09aea5d81206588def",10632,1690338,"transportClosure"),
+  "gcp-provenance/native-r1-independent-read-transport.json":("pinkha-source-independent-read-transport/1","ff261b40b41512c03dc771a26d2f9f397f75f521642ce2011b783f367d3b7d6e",989,1691484,"closure"),
+  "gcp-provenance/final-controller-stage-r1-transport.json":("pinkha-heading-hierarchy-control-stage-transport/1","5f97985e8ffa5b317e4c028cf56f8b5f542afdbf5199e8bf2ccdfe9e733f4fdb",2188,1689946,"transportClosure")}
+-assert set(S["finitePhases"]["transportFiles"])==set(transportExpected)
+-for rel in S["finitePhases"]["transportFiles"]:
+- tr=decode(rel);schema,sha,size,pid,closureKey=transportExpected[rel]
+- assert rel in rows and rows[rel]["sha256"]==sha and rows[rel]["size"]==size
+- assert tr["schema"]==schema and tr["pid"]==tr["pgid"]==pid and tr["exitCode"]==0
+- assert tr["registeredBeforeUnmask"] is True
++assert set(HS["finitePhases"]["transportFiles"])==set(headingTransportExpected)
++for rel in HS["finitePhases"]["transportFiles"]:
++ tr=read_json_bytes(heading["kept"][rel]);schema,sha,size,pid,closureKey=headingTransportExpected[rel]
++ assert heading["rows"][rel]["sha256"]==sha and heading["rows"][rel]["size"]==size
++ assert tr["schema"]==schema and tr["pid"]==tr["pgid"]==pid and tr["exitCode"]==0 and tr["registeredBeforeUnmask"] is True
+  closed=tr[closureKey]
+  assert closed["pid"]==closed["pgid"]==pid and closed["exitCode"]==0
+  assert closed["reaped"] is True and closed["pidState"]==closed["groupState"]=="ESRCH"
+- if closureKey=="closure":
+-  assert tr["allOwnedTransportClosed"] is True and closed["signalAuthorityRetired"] is True
++ if closureKey=="closure":assert tr["allOwnedTransportClosed"] is True and closed["signalAuthorityRetired"] is True
++ else:assert tr["state"]=="closed" and closed["verified"] is True
++
++sourcePrepared=decode(S["finitePhases"]["sourceR1"])
++sourcePreparedClosure=decode(S["finitePhases"]["sourceR1IndependentClosure"])
++assert h(kept[S["finitePhases"]["sourceR1"]])=="76dd2fdaee27e0246e6c91f1393e83d6f2dd1b5a0dd6eae45647b7749294088f"
++assert h(kept[S["finitePhases"]["sourceR1IndependentClosure"]])=="a6e36fd8dfd4430d27d12ff327fbfe6fa3bdfd6d1b10ba04dfbcbb5313a6448e"
++assert sourcePrepared["sourcePrepared"] and sourcePrepared["sourceCount"]==295 and sourcePrepared["allOwnedChildrenClosed"] and not sourcePrepared["nativeDispatched"]
++assert sourcePreparedClosure["schema"]=="pinkha-source-study-full-package-independent-closure/1" and sourcePreparedClosure["source"]==NATIVE
++assert sourcePreparedClosure["historicalAll23ChildrenClosed"] and sourcePreparedClosure["allCurrentNumericObservationsAbsent"] and sourcePreparedClosure["allSourceAndContractBytesReverified"]
++assert sourcePreparedClosure["sourceInputs"]==295 and len(sourcePreparedClosure["historicalChildren"])==23 and sourcePreparedClosure["priorTopicPointerCount"]==4
++assert not sourcePreparedClosure["nativeDispatched"] and not sourcePreparedClosure["grammarDispatched"] and not sourcePreparedClosure["cacheReadOrMutation"]
++assert sourcePreparedClosure["sourceFreeze"]["sha256"]==S["source"]["freezeSHA256"]
++for item in sourcePreparedClosure["historicalChildren"]:
++ x=item["closure"];assert x["verified"] and x["reaped"] and x["signalAuthorityRetired"] and x["pidState"]==x["groupState"]=="ESRCH"
++stageEvidence={}
++for name,closureName,rawSHA,closeSHA,schema,fileCount in [
++ ("controlStageR1","controlStageR1IndependentClosure","d6a0f7a978e7d2f5fd938ca78692bd886cf771a50c4f7c01af480d7e3ffe039c","91aaa1eec25e63b317b4f4ca4bbf39d59bd6bd97fabea43103e410cfc258328c","pinkha-source-study-native-control-stage-independent/1",14),
++ ("controlSupplementR2","controlSupplementR2IndependentClosure","783976a676d91910fba8d26f30f8e267724bdf46af5197f246ff302bfb01a6c0","fbe76301fe8edcdfb1dbed7fc9a4b584ce766ff39386bc5d8978a2eb30467b14","pinkha-source-study-native-control-stage-independent/2",24)]:
++ rr=decode(S["finitePhases"][name]);cc=decode(S["finitePhases"][closureName])
++ assert h(kept[S["finitePhases"][name]])==rawSHA and h(kept[S["finitePhases"][closureName]])==closeSHA
++ assert rr["sourcePrepared"] and rr["sourceCount"]==295 and rr["allOwnedChildrenClosed"] and not rr["nativeDispatched"]
++ assert cc["schema"]==schema and cc["source"]==NATIVE and cc["sourceReceipt"]["sha256"]==rawSHA
++ assert cc["status"]=="PASS" and cc["sourcePrepared"] and cc["allOwnedProcessesAbsent"] and cc["allStagedRegularFilesExact"]
++ assert cc["sourceCheckBoundaries"]=={"allBytesTypesModesAndGitBlobsExact":True,"originalContractsCount":6,"priorHeadingPointers":4,"priorTopicPointers":4,"sourceCount":295}
++ assert not cc["nativeDispatched"] and not cc["cacheReadOrMutation"] and len(cc["ownedIdentities"])==15 and len(cc["stagedFiles"])==fileCount
++ for item in cc["ownedIdentities"]:assert item["pidState"]==item["groupState"]=="ESRCH" and item["pid"]==item["pgid"]
++ for item in cc["stagedFiles"]:
++  path=P(item["path"]);assert path.is_relative_to(BASE)
++  rel="controllers/"+path.relative_to(BASE).as_posix()
++  assert rows[rel]["size"]==item["bytes"] and rows[rel]["sha256"]==item["sha256"]
++  assert regular(path,item["sha256"]).stat().st_size==item["bytes"]
++ if fileCount==24:
++  assert cc["all14PriorControlsPreserved"] and cc["all24RegularFilesExact"] and cc["exactControlNodes"]==25
++  assert cc["priorStageClosureSHA256"]=="91aaa1eec25e63b317b4f4ca4bbf39d59bd6bd97fabea43103e410cfc258328c"
++  assert cc["priorStageReceiptSHA256"]=="d6a0f7a978e7d2f5fd938ca78692bd886cf771a50c4f7c01af480d7e3ffe039c"
++ stageEvidence[name]={"receiptSHA256":rawSHA,"closureSHA256":closeSHA,"stagedFiles":fileCount,"historicalOwnedIdentities":15}
++for value in [D["nativeRunner"]["sha256"],D["nativeSpec"]["sha256"],S["source"]["freezeSHA256"]]:
++ assert any(row["sha256"]==value for row in rows.values())
++transportBindings={x["member"]:x for x in S["finitePhases"]["transportBindings"]}
++assert len(transportBindings)==8 and set(S["finitePhases"]["transportFiles"])==set(transportBindings)
++transportPID=SOURCE_TRANSPORT_PID
++transportProof={}
++for rel in S["finitePhases"]["transportFiles"]:
++ tr=decode(rel);binding=transportBindings[rel]
++ assert rows[rel]["sha256"]==binding["sha256"] and rows[rel]["size"]==binding["bytes"] and sorted(tr)==binding["topLevelKeys"]
++ assert tr["schema"]==binding["schema"] and tr["pid"]==tr["pgid"]==transportPID[rel] and tr["exitCode"]==0 and tr["registeredBeforeUnmask"] is True
++ if binding["schema"]=="pinkha-source-independent-read-transport/1":
++  closed=tr["closure"];assert tr["allOwnedTransportClosed"] is True and tr["native"] is False and closed["signalAuthorityRetired"] is True
+  else:
+-  assert tr["state"]=="closed" and closed["verified"] is True
++  assert binding["schema"] in {"pinkha-source-study-source-freeze-transport/1","pinkha-source-study-control-stage-transport/1","pinkha-source-study-control-stage-transport/2","pinkha-source-study-native-transport/1"}
++  closed=tr["transportClosure"];assert tr["state"]=="closed" and closed["verified"] is True
++  if binding["schema"]!="pinkha-source-study-native-transport/1":
++   assert tr["remoteSummary"]==binding["actualRemoteSummary"] and tr["remoteSummary"]["sourcePrepared"] and tr["remoteSummary"]["allOwnedChildrenClosed"] and not tr["remoteSummary"]["nativeDispatched"]
++ assert closed["pid"]==closed["pgid"]==tr["pid"] and closed["exitCode"]==0 and closed["reaped"] is True and closed["pidState"]==closed["groupState"]=="ESRCH"
++ transportProof[rel]={"schema":tr["schema"],"sha256":binding["sha256"],"closedPID":tr["pid"]}
++assert len(EXTERNAL_TRANSPORTS)==2
++for label,key,schema,pid in [
++ ("sealer","sealerTransport","pinkha-source-study-success-seal-transport/1",1758617),
++ ("observer","observerTransport","pinkha-source-independent-read-transport/1",1759546)]:
++ value=EXTERNAL_TRANSPORTS[label];rawTransport=base64.b64decode(value["base64"],validate=True)
++ assert len(rawTransport)==D[key]["bytes"]==value["bytes"] and h(rawTransport)==D[key]["sha256"]==value["sha256"]
++ tr=read_json_bytes(rawTransport);assert tr["schema"]==schema and tr["pid"]==tr["pgid"]==pid and tr["exitCode"]==0
++ if label=="sealer":
++  x=tr["transportClosure"];assert tr["state"]=="closed" and x["verified"] and tr["remoteSummary"]["packet"]==D["packet"]
++  assert tr["remoteSummary"]["receiptSHA256"]==C["sealerReceipt"]["sha256"] and tr["remoteSummary"]["allOwnedChildrenClosed"] and not tr["remoteSummary"]["nativeDispatched"] and not tr["remoteSummary"]["cacheMutated"]
++ else:
++  x=tr["closure"];assert tr["allOwnedTransportClosed"] and x["signalAuthorityRetired"] and tr["remoteResult"]["sha256"]==D["independentCustodyClosure"]["sha256"] and tr["native"] is False
++ assert x["pid"]==x["pgid"]==pid and x["exitCode"]==0 and x["reaped"] and x["pidState"]==x["groupState"]=="ESRCH"
++
++assert GCP_INPUTS["schema"]=="pinkha-frozen-gcp-provenance/1" and GCP_INPUTS["count"]==len(GCP_INPUTS["files"])==291
++assert sum(x["bytes"] for x in GCP_INPUTS["files"])==GCP_INPUTS["bytes"]==12321981
++assert sum(x["kind"]=="file" for x in GCP_INPUTS["files"])==283 and sum(x["kind"]=="symlink" for x in GCP_INPUTS["files"])==8
++gcpMembers={"gcp-provenance/"+x["name"] for x in GCP_INPUTS["files"]}
++assert len(gcpMembers)==291 and {name for name in rows if name.startswith("gcp-provenance/")}==gcpMembers
++metadataRoot=P(C["manifest"]["path"]).parent
++for item in GCP_INPUTS["files"]:
++ name="gcp-provenance/"+item["name"];value=rows[name];p=metadataRoot/safe_rel(name);st=p.lstat()
++ assert value["size"]==item["bytes"] and value["sha256"]==item["sha256"] and value["mode"]==item["mode"]==stat.S_IMODE(st.st_mode)
++ if item["kind"]=="symlink":
++  assert name in fixtureLinks and stat.S_ISLNK(st.st_mode) and os.readlink(p)==value["symlink"]==fixtureLinks[name]["literal"]
++  assert item["mode"]==0o777
++ else:
++  assert item["kind"]=="file" and "symlink" not in value and stat.S_ISREG(st.st_mode) and not p.is_symlink()
++  assert p.stat().st_size==value["size"] and fs(p)==value["sha256"]
++
+ sealer=bound_json(C["sealerReceipt"]["path"],C["sealerReceipt"]["sha256"])
+ assert sealer["status"]=="SEALED" and sealer["allOwnedChildrenClosed"] and sealer["source"]==NATIVE
+ assert sealer["packet"]==packet and sealer["allOriginalInputsUnchanged"] and sealer["allMembersReadBack"] and sealer["allSourceAndDependencyReverified"]
+ assert C["sealerFinitePhaseClosed"] and C["allCurrentNumericObservationsAbsent"] and not C["sourceAndCacheMutated"]
+-assert C["custodyLeaseState"]=="finished" and C["custodyLeaseClosureState"]=="verified" and C["custodyAllocatedBytes"]==68386816<=C["custodyBudgetBytes"]
++assert C["custodyLeaseState"]=="finished" and C["custodyLeaseClosureState"]=="verified" and C["custodyAllocatedBytes"]==100225024<C["custodyBudgetBytes"]==209715200
+ custodyLease=bound_json(C["custodyLease"]["path"],C["custodyLease"]["sha256"])
+ assert custodyLease["state"]=="finished" and custodyLease["closure_state"]=="verified" and custodyLease["finished"]==C["custodyLeaseFinished"]
+ assert custodyLease["agent_id"]=="agent-30674a23edc04dc3b3771c6d255c64dd" and custodyLease["conversation_id"]=="conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -547,14 +685,14 @@
+ budget();assert not ACTIVE and all(x["retired"] and x["wait4ReapedExactOwnPID"] and not x["groupObservationAfterRetirement"] for x in RETIRED.values())
+ def public_tree(value):
+  return {"label":value["label"],"rows":value["rows"],"members":value["members"],"totalMembers":value["totalMembers"],"children":{k:public_tree(v) for k,v in value["children"].items()}}
+-proof={"schema":"pinkha-root-heading-hierarchy-complete-verification/1","status":"PASS_READ_ONLY_COMPONENT_CUSTODY",
++proof={"schema":"pinkha-root-source-study-complete-verification/1","status":"PASS_READ_ONLY_COMPONENT_CUSTODY",
+  "at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"conversation":"conv-255b921ab603498188a57fe1ea49dfdb","agent":"agent-47d24eb4e77347f6a89ad79ed46edd17",
+- "source":NATIVE,"publicLeaf":LEAF,"publicRecords":publicRows,"nativeToLeafDocsOnly":True,"packet":packet,"allRegularEntriesIncludingNested":tree["totalMembers"],
+- "outerRows":rows,"nestedPackets":{"accepted-topic":public_tree(topic)},"sourceGitBindings":295,"originalKitGitBindings":417,"originalContractGitBindings":10,
++ "source":NATIVE,"publicLeaf":LEAF,"publicRecords":publicRows,"nativeToLeafDocsOnly":True,"packet":packet,"allEntriesIncludingNested":tree["totalMembers"],"allRegularEntriesIncludingNested":tree["totalMembers"]-8,"literalSymlinkEntries":8,
++ "outerRows":rows,"nestedPackets":{"accepted-heading":public_tree(heading)},"sourceGitBindings":295,"originalKitGitBindings":417,"originalContractGitBindings":6,
+  "actualNativeMethods":methods,"actualNativePassed":10,"actualNativeFailed":0,"actualAppGrammarOnly":D["appGrammar"],"binaryFiles":38,"rawBindings":bindings,
+- "currentActualNativeAndControllerObservations":current,"finishedLease":lease,"locks":locks,"oldPointerGuards":raw["oldSourcePointersAfter"],
+- "originalTopicCompleteProofSHA256":S["priorTopic"]["rootProof"]["sha256"],"preservedOriginalTopicOutcomes":history,"preservedOriginal959StageEvidence":True,
+- "sourceR1NoDispatchPreserved":True,"sourceR2All295Preserved":True,"assemblyCurrentChildren":assemblyCurrent,"sealerProof":C,
++ "currentActualNativeAndControllerObservations":current,"finishedLease":lease,"locks":locks,"oldPointerGuards":oldPointers,
++ "originalTopicCompleteProofSHA256":HS["priorTopic"]["rootProof"]["sha256"],"originalHeadingCompleteProofSHA256":S["priorHeading"]["rootProof"]["sha256"],"preservedOriginalTopicOutcomes":history,"preservedOriginal959StageEvidence":True,
++ "priorHeadingSourceR1NoDispatchPreserved":True,"studySourceR1All295Preserved":True,"studyControls":stageEvidence,"studyTransports":transportProof,"frozenGCPRegularFiles":283,"frozenGCPLiteralLinks":C["metadataFixtureSymlinks"],"assemblyCurrentChildren":assemblyCurrent,"sealerProof":C,
+  "rootBefore":ROOT_BEFORE,"rootAfter":rootAfter,"sourceBefore":SOURCE_BEFORE,"sourceAfter":sourceAfter,"cacheBefore":CACHE_BEFORE,"cacheAfter":cacheAfter,
+  "nativeReplay":False,"fetchCheckoutMerge":False,"cacheMutation":False,"fullAppTypecheckRuntimeDevice":"NOT_RUN","ownGitRetired":RETIRED,"ownGitActive":[],
+  "kernelSelfMaximumRSS":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"maximumIndividualGitKernelRSS":CHILD_MAX_RSS,
