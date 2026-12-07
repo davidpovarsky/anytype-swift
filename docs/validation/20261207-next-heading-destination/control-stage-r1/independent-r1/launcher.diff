@@ -1,0 +1,34 @@
+--- actual-excerpt4f98
++++ heading301-actual-stage-observer-launcher
+@@ -1,15 +1,15 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/control-stage-r1/independent-r1-final")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/control-stage-r1/independent-r1")
+ SCRIPT=BASE/"control-independent-read-r1.py"
+-EXPECTED_STAGE_RECEIPT_SHA256="c32f840479ae63cc601b2ae9599e41bef21fc16b3883cd8af318ee5598b3a642"
+-EXPECTED_STAGE_RECEIPT_BYTES=1167977
++EXPECTED_STAGE_RECEIPT_SHA256="0f38569ebe1d5d77329f0369105fb1cf5cfe8fbed8d1292abddcc47aa45a8a2b"
++EXPECTED_STAGE_RECEIPT_BYTES=1326491
+ assert "UNBOUND" not in EXPECTED_STAGE_RECEIPT_SHA256 and type(EXPECTED_STAGE_RECEIPT_BYTES) is int and EXPECTED_STAGE_RECEIPT_BYTES>0
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='4511911ea137692217f431f2d86ea54b5943f2c9db11d644deb94ee7da0722ca'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='8929c3dd1ca78ef372cc701d1837fdb36f876ade8f74717aba165ad0b6fc22e6'
+ RECEIPT=BASE/"control-independent-read-r1-transport.json"
+ OUT=BASE/"control-independent-read-r1-stdout.bin"
+ ERR=BASE/"control-independent-read-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-excerpt-find-control-stage-independent-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-heading-destination-control-stage-independent-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -59,8 +59,8 @@
+  value=json.loads(OUT.read_bytes());proof=value["proof"]
+  raw=(json.dumps(proof,sort_keys=True,indent=2)+"\n").encode()
+  assert len(raw)==value["bytes"] and hashlib.sha256(raw).hexdigest()==value["sha256"]
+- assert proof["schema"]=="pinkha-excerpt-find-control-stage-independent-closure/1" and proof["source"]==r["source"]
+- assert proof["sourceInputs"]==298 and proof["sourceBytes"]==3484852 and proof["originalContracts"]==6 and proof["priorSourceStudyPointerCount"]==4
++ assert proof["schema"]=="pinkha-heading-destination-control-stage-independent-closure/1" and proof["source"]==r["source"]
++ assert proof["sourceInputs"]==301 and proof["sourceBytes"]==3628921 and proof["originalContracts"]==13 and proof["priorExcerptFindPointerCount"]==4
+  assert proof["allSourceAndContractBytesReverified"] and proof["oldPointersUnchanged"] and proof["historicalAll10ChildrenClosed"]
+  assert proof["allCurrentNumericObservationsAbsent"] and len(proof["currentNumericObservations"])==11 and all(x["free"] for x in proof["locks"]) and len(proof["locks"])==2
+  assert proof["nativeDispatched"] is False and proof["grammarDispatched"] is False and proof["cacheReadOrMutation"] is False

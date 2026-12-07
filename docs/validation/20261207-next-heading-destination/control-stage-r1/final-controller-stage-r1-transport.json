@@ -1,0 +1,78 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T16:13:15.104690+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 180,
+  "pgid": 2094932,
+  "pid": 2094932,
+  "registeredBeforeUnmask": true,
+  "remoteDeadlineSeconds": 150,
+  "remoteSourceSHA256": "11bdfd496dd9940739b9d590443d30245ecff954533db6ef8ab29fd1ee76e872",
+  "remoteSummary": {
+    "admission": {
+      "availableMemory": 9964324126,
+      "freeDisk": 27407044608,
+      "requiredDisk": 10234101760,
+      "requiredMemory": 5905580032
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheReadOrMutation": false,
+    "children": 10,
+    "controllerPGID": 92761,
+    "controllerPID": 92761,
+    "error": null,
+    "nativeControlDirectory": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native",
+    "nativeDispatched": false,
+    "receiptBytes": 1326491,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/final-controller-stage-r1.json",
+    "receiptSHA256": "0f38569ebe1d5d77329f0369105fb1cf5cfe8fbed8d1292abddcc47aa45a8a2b",
+    "sourceBytes": 3628921,
+    "sourceCount": 301,
+    "sourcePrepared": true,
+    "stagedControlBytes": 227431,
+    "stagedControlFiles": 6,
+    "status": "SOURCE_PREPARED"
+  },
+  "schema": "pinkha-heading-destination-control-stage-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "stagedControlBytes": 227431,
+  "stagedControlFiles": 6,
+  "started": "2026-12-07T16:13:12.174904+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/control-stage-r1/final-controller-stage-r1-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 772,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/control-stage-r1/final-controller-stage-r1-stdout.bin",
+    "sha256": "df01e5f8895ab1fd67213105e7ba388e08f741cf868adf971e323340f4013504"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2094932,
+    "pid": 2094932,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
