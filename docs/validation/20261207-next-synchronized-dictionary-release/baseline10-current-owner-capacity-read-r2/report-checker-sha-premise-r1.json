@@ -1,0 +1,109 @@
+{
+  "actualDigestLength": 64,
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f936998e2c13426abfa88a5897cabfee/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.36,
+    "hub_request_id": "hreq_87ae15d34eb24efd",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f936998e2c13426abfa88a5897cabfee/script.py\", line 28, in <module>\n    cs=(N/'run_original_anytypecore_baseline.py').read_text();assert H(cs.encode())=='90c803c170d29e733e01d6ea687243bd1b8abd6345206710c4bd42f60d492f8';st=ast.parse(cs);amountSource=ast.get_source_segment(cs,next(n for n in st.body if isinstance(n,ast.FunctionDef) and n.name=='amount'));capacitySource=ast.get_source_segment(cs,next(n for n in st.body if isinstance(n,ast.FunctionDef) and n.name=='capacity'))\n                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "atUTC": "2026-12-07T16:57:32.837695+00:00",
+  "classification": "GCP_REPORT_CHECKER_SHA_LITERAL_TYPO_BEFORE_OUTPUT_WRITES",
+  "correctedSource": {
+    "bytes": 12210,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/report-checker-sha-successor-r2.py",
+    "sha256": "274103b9864945dc470d9e31a24bb2dcadbbbc2747614ba4ca8959f7b8e4f773"
+  },
+  "failedExpectedDigestLength": 63,
+  "failedSource": {
+    "bytes": 12209,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/report-checker-sha-premise-r1.py",
+    "sha256": "2f9fd4fb0878a17bab4ac5e771bbe569447f9efda182b45bd519c7e26bce0ce6"
+  },
+  "nativeOrMacReplay": false,
+  "originalMacReadSucceededUnchanged": true,
+  "prewriteAbsenceAndOriginalControllerReadback": {
+    "headingDisposition": {
+      "bytes": 1453,
+      "content": {
+        "actualOutcome": "Required original warm scratch absent; no compiler/native/grammar child ran.",
+        "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+        "atUTC": "2026-12-07T16:55:59.338813+00:00",
+        "cacheRestorationAuthorized": false,
+        "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "endedOnlyRelease": {
+          "diskBytes": 536870912,
+          "memoryBytes": 1610612736
+        },
+        "nativeAcceptance": false,
+        "noPhysicalDeletionOrOwnerRelease": true,
+        "note": "Only this ended Root manual native reservation is released. All physical evidence/source/pins, raw unknown67fe and every foreign owner/device obligation remain protected. Source64/256 continues for public delivery and provenance recovery.",
+        "originalGrantSHA256": "55a01f023c26cab26867e55d402591919a408f6ac1ded59668ecfde53acf54d9",
+        "rawDynamicLeaseMutation": false,
+        "remainingSource": {
+          "diskBytes": 67108864,
+          "memoryBytes": 268435456
+        },
+        "retryAuthorized": false,
+        "review": {
+          "bytes": 4770,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-actual-refusal-and-custody-review-r1.json",
+          "sha256": "e7da5c53a853797fb558539f412a4249ac8483764ead5266a6edad9eee03bb8f"
+        },
+        "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "schema": "pinkha-root-ended-manual-allocation-disposition/1",
+        "state": "ENDED_MANUAL_NATIVE_FORECAST_RELEASED",
+        "task": "1221229866970859"
+      },
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
+      "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
+    },
+    "outputs": [
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/actual-readonly-job-r2.json"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.json.gz"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/current-observation-and-capacity-r2.json"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/report-checker-sha-premise-r1.py"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/report-checker-sha-premise-r1.json"
+      },
+      {
+        "lexists": false,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/report-checker-sha-successor-r2.py"
+      },
+      {
+        "bytes": 72014,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+        "sha256": "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
+      }
+    ]
+  },
+  "productControllerOrSpecMutation": false,
+  "schema": "pinkha-gcp-report-checker-metadata-premise-failure/1",
+  "wholeCorrectionOnly": {
+    "new": "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8",
+    "occurrences": 1,
+    "old": "90c803c170d29e733e01d6ea687243bd1b8abd6345206710c4bd42f60d492f8"
+  }
+}

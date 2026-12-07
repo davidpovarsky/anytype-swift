@@ -1,0 +1,74 @@
+{
+  "allOwnedGroupsClosed": true,
+  "elapsed": 3.2197234659688547,
+  "endedUTC": "2026-12-07T16:49:16.121262+00:00",
+  "error": null,
+  "nativeInvocationCount": 0,
+  "ownerReleaseInferred": false,
+  "peakSelfRSSBytes": 21467136,
+  "rows": [
+    {
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "ServerAliveInterval=10",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "python3 -"
+      ],
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "host": "mac1",
+      "pgid": 2127137,
+      "pid": 2127137,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "sourceSHA256": "d756385c466de3ed72808e280c07a46338a7142236f451e9d41a3883e059c302",
+      "startedUTC": "2026-12-07T16:49:12.902163+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 948800,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.stdout",
+        "sha256": "90f59cd2a0453f1c2b9ab1e80237bc6d3e55f57e0b5fcc975aaf1a1169d50cb1"
+      },
+      "verified": true
+    }
+  ],
+  "schema": "pinkha-synchronized-dictionary-baseline-current-readonly-transport/1",
+  "sourceWritesPerformed": false,
+  "startedMonotonic": 601639.664345009,
+  "summaries": [
+    {
+      "absent": 0,
+      "allOwnedCommandGroupsClosed": true,
+      "bare": 0,
+      "bytes": 948800,
+      "dirty": [],
+      "elapsed": null,
+      "errors": 0,
+      "host": "mac1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.json",
+      "peakSelfRSSBytes": 20725760,
+      "registrations": 0,
+      "rows": 0,
+      "sha256": "90f59cd2a0453f1c2b9ab1e80237bc6d3e55f57e0b5fcc975aaf1a1169d50cb1",
+      "unvisited": 0
+    }
+  ]
+}

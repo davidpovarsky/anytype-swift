@@ -1,0 +1,41 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-ownership-proposal-r1/launch-current-readonly-r1.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/launch-current-readonly-r2.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,subprocess,os,time,datetime,signal,sys,resource
+-P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-ownership-proposal-r1')
++P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2')
+ SIGS={signal.SIGHUP,signal.SIGINT,signal.SIGTERM,signal.SIGALRM}
+ OWN=[];RETIRED=set();ROWS=[]
+ START=time.monotonic()
+@@ -28,7 +28,7 @@
+ try:
+  signal.alarm(60)
+  for key in ("mac1",):
+-  source=P/("ownership-"+key+"-r1.py"); out=P/("ownership-"+key+"-r1.stdout");err=P/("ownership-"+key+"-r1.stderr")
++  source=P/("ownership-"+key+"-r2.py"); out=P/("ownership-"+key+"-r2.stdout");err=P/("ownership-"+key+"-r2.stderr")
+   command=([sys.executable,str(source)] if key=="gcp" else ["sudo","-n","-u","ubuntu","-H","ssh","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=5","-o","ServerAliveInterval=10","-o","ServerAliveCountMax=2",("scaleway-mac" if key=="mac1" else "scaleway-mac-2"),"python3 -"])
+   fi=source.open("rb") if key!="gcp" else open(os.devnull,"rb")
+   fo=out.open("xb");fe=err.open("xb")
+@@ -54,12 +54,12 @@
+    except BaseException:pass
+  summaries=[]
+  for row in ROWS:
+-  key=row["host"];op=P/("ownership-"+key+"-r1.stdout");ep=P/("ownership-"+key+"-r1.stderr")
++  key=row["host"];op=P/("ownership-"+key+"-r2.stdout");ep=P/("ownership-"+key+"-r2.stderr")
+   if op.exists():
+    raw=op.read_bytes();row["stdout"]={"path":str(op),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+    try:
+     j=json.loads(raw);assert isinstance(j,dict)
+-    dst=P/("ownership-"+key+"-r1.json")
++    dst=P/("ownership-"+key+"-r2.json")
+     with dst.open("xb") as f:f.write(raw)
+     rows=j.get("rows",[])
+     summaries.append({"host":key,"path":str(dst),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"registrations":len(j.get("registrations",[])),"rows":len(rows),"dirty":[{"path":v["path"],"status":v.get("status")} for v in rows if v.get("status",{}).get("stdout","").strip()],"unvisited":len(j.get("unvisitedRegistrations",[])),"errors":len(j.get("errors",[])),"absent":len(j.get("absent",[])),"bare":len(j.get("bare",[])),"allOwnedCommandGroupsClosed":j.get("allOwnedCommandGroupsClosed"),"peakSelfRSSBytes":j.get("peakSelfRSSBytes"),"elapsed":j.get("elapsed")})
+@@ -67,6 +67,6 @@
+   if ep.exists():
+    raw=ep.read_bytes();row["stderr"]={"path":str(ep),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+  receipt={"schema":"pinkha-synchronized-dictionary-baseline-current-readonly-transport/1","startedMonotonic":START,"endedUTC":now(),"elapsed":time.monotonic()-START,"error":error,"rows":ROWS,"allOwnedGroupsClosed":all(x.get("verified") for x in ROWS),"summaries":summaries,"peakSelfRSSBytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,"nativeInvocationCount":0,"sourceWritesPerformed":False,"ownerReleaseInferred":False}
+- raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode();dest=P/"ownership-audit-transport-r1.json"
++ raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode();dest=P/"ownership-audit-transport-r2.json"
+  with dest.open("xb") as f:f.write(raw)
+  print(json.dumps({"receipt":str(dest),"sha256":hashlib.sha256(raw).hexdigest(),"error":error,"allOwnedGroupsClosed":receipt["allOwnedGroupsClosed"],"summaries":summaries},ensure_ascii=False))

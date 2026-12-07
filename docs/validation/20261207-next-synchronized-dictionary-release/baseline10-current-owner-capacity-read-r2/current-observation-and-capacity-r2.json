@@ -1,0 +1,994 @@
+{
+  "actualReadCommandCount": 9,
+  "actualSSH": [
+    {
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "ServerAliveInterval=10",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "python3 -"
+      ],
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "host": "mac1",
+      "pgid": 2127137,
+      "pid": 2127137,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "sourceSHA256": "d756385c466de3ed72808e280c07a46338a7142236f451e9d41a3883e059c302",
+      "startedUTC": "2026-12-07T16:49:12.902163+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 948800,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.stdout",
+        "sha256": "90f59cd2a0453f1c2b9ab1e80237bc6d3e55f57e0b5fcc975aaf1a1169d50cb1"
+      },
+      "verified": true
+    }
+  ],
+  "allReadCommandsReapedAndNumericIDsAbsent": true,
+  "amountFunctionSHA256": "b1c2e93e53e5c04ef2d79daaff59743fb103ebd695a754c61162113e1ffa3d9f",
+  "atUTC": "2026-12-07T16:57:32.995713+00:00",
+  "cacheContentReads": 0,
+  "cacheMetadataObservations": 24,
+  "cacheMetadataStableObserved": true,
+  "cacheWrites": 0,
+  "canonicalAccountingSHA256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6",
+  "capacityFunctionSHA256": "c533b2651c2ed5ac8488b871da79f8fe3d385e5b1566b1a1e232830851e9dc8a",
+  "capacityOriginalControllerSHA256": "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8",
+  "capacityScenarios": [
+    {
+      "OSDiskBytes": 4294967296,
+      "OSMemoryBytes": 2147483648,
+      "additionalOwnSourceDiskBytes": 62914560,
+      "additionalOwnSourceMemoryBytes": 243269632,
+      "admissionOrAllocation": false,
+      "availableMemoryEstimateBytes": 9792525434,
+      "condition": "Heading manual576/1792 is retained until explicit Root disposition. This is observation arithmetic only, not concurrent native authority.",
+      "diskFitsAtRead": true,
+      "diskHeadroomBytes": 67242033152,
+      "freeDiskBytes": 77476134912,
+      "label": "CURRENT_HEADING_HELD_CONTEXT",
+      "memoryFitsAtRead": true,
+      "memoryHeadroomBytes": 2813203578,
+      "ownNativeDiskBytes": 2684354560,
+      "ownNativeMemoryBytes": 2147483648,
+      "peers": [
+        {
+          "additionalDisk": 268435456,
+          "additionalMemory": 268435456,
+          "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 268435456,
+          "label": "root",
+          "matchedRecords": [],
+          "memoryBytes": 268435456,
+          "note": "Current Root source/read forecast; original owners remain held."
+        },
+        {
+          "additionalDisk": 603979776,
+          "additionalMemory": 1879048192,
+          "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 603979776,
+          "label": "research",
+          "matchedRecords": [],
+          "memoryBytes": 1879048192,
+          "note": "Current Heading55a01f manual512/1536 plus source64/256 remains held after reported no-child refusal until explicit Root disposition. This is read-only context, not an allocation or release."
+        },
+        {
+          "additionalDisk": 167772160,
+          "additionalMemory": 268435456,
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 167772160,
+          "label": "pdf",
+          "matchedRecords": [],
+          "memoryBytes": 268435456,
+          "note": "Current PDF source160/256 only, exact actual Root disposition d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f. Original physical source/evidence/cache remain held; no future Native/custody release is inferred."
+        }
+      ],
+      "requiredDiskBytes": 10234101760,
+      "requiredMemoryBytes": 6979321856,
+      "unknownMemory": "Retained explicitly with original policy; availability and all positive explicit forecasts apply."
+    },
+    {
+      "OSDiskBytes": 4294967296,
+      "OSMemoryBytes": 2147483648,
+      "additionalOwnSourceDiskBytes": 62914560,
+      "additionalOwnSourceMemoryBytes": 243269632,
+      "admissionOrAllocation": false,
+      "availableMemoryEstimateBytes": 9792525434,
+      "condition": "Only after actual Heading ended-hold disposition and subsequent PDF512/512 source-stage closure return both peers to the frozen source-only forecasts. Those future boundaries are not claimed here.",
+      "diskFitsAtRead": true,
+      "diskHeadroomBytes": 67778904064,
+      "freeDiskBytes": 77476134912,
+      "label": "UNCHANGED_FROZEN_PEERS_AFTER_REQUIRED_DISPOSITIONS",
+      "memoryFitsAtRead": true,
+      "memoryHeadroomBytes": 4423816314,
+      "ownNativeDiskBytes": 2684354560,
+      "ownNativeMemoryBytes": 2147483648,
+      "peers": [
+        {
+          "additionalDisk": 268435456,
+          "additionalMemory": 268435456,
+          "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 268435456,
+          "label": "root",
+          "matchedRecords": [],
+          "memoryBytes": 268435456,
+          "note": "Current Root source/read forecast; original owners remain held."
+        },
+        {
+          "additionalDisk": 67108864,
+          "additionalMemory": 268435456,
+          "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 67108864,
+          "label": "research",
+          "matchedRecords": [],
+          "memoryBytes": 268435456,
+          "note": "Current Research source only. Any future allocation must be rebound before this separate native grant."
+        },
+        {
+          "additionalDisk": 167772160,
+          "additionalMemory": 268435456,
+          "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+          "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+          "diskBytes": 167772160,
+          "label": "pdf",
+          "matchedRecords": [],
+          "memoryBytes": 268435456,
+          "note": "Current PDF source160/256 only, exact actual Root disposition d3f35a2eb539378cf6337caa38458d7ef89ea3d7e53d7afaad079b884ea6705f. Original physical source/evidence/cache remain held; no future Native/custody release is inferred."
+        }
+      ],
+      "requiredDiskBytes": 9697230848,
+      "requiredMemoryBytes": 5368709120,
+      "unknownMemory": "Retained explicitly with original policy; availability and all positive explicit forecasts apply."
+    }
+  ],
+  "coldWorkspaceAndControlAbsent": true,
+  "declaredCachePathSource": {
+    "controllerSHA256": "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8",
+    "externalWarmPathPrerequisite": null,
+    "mode": "COLD_CREATE_ONLY_OWN_WORKSPACE",
+    "specSHA256": "90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6"
+  },
+  "declaredCachePathsAfter": [
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/derived-data",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/package-cache",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/clang-modules",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/swift-modules",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/tmp",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/repositories",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/package-cache/repositories",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/checkouts",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/artifacts",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/workspace-state.json",
+      "present": false
+    }
+  ],
+  "declaredCachePathsBefore": [
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/derived-data",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/package-cache",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/clang-modules",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/swift-modules",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/tmp",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/repositories",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/package-cache/repositories",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/checkouts",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/artifacts",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/cache/source-packages/workspace-state.json",
+      "present": false
+    }
+  ],
+  "endedUTC": "2026-12-07T16:49:15.301988+00:00",
+  "existingPublicProposal": {
+    "fullReadback": {
+      "bytes": 17768,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-ownership-proposal-r1/public-full-readback-r1.json",
+      "sha256": "227d567ce36b9de0a2b6f794004cde28a2750e25057c85b993cd748ca59f5db4"
+    },
+    "proposal": {
+      "bytes": 14511,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-ownership-proposal-r1/baseline10-execution-proposal-r1.json",
+      "sha256": "ca21d447bc89d69cb41e7702ff859938bf0dc1ba927578f4e8d1c8f1f0645a2b"
+    },
+    "readbackLeaf": "15e636d4c79e10abe1e95888c5a8eb89fcaa6461",
+    "sourceCommit": "c491366d3cbfc59873ea758aa33ff16ce98ed15f"
+  },
+  "freshGCPSSHNumericAbsences": [
+    {
+      "groupState": "ESRCH",
+      "pgid": 2127137,
+      "pid": 2127137,
+      "pidState": "ESRCH"
+    }
+  ],
+  "gitWrites": 0,
+  "knownHistoricalChange": {
+    "causeOfCapacityEvent": "UNCLAIMED; no cleanup or lease mutation by this lane.",
+    "currentFreeDisk": 77476134912,
+    "priorFreeDisk": 26804609024,
+    "priorNonterminalRecordsNowTerminalOrAbsent": [
+      {
+        "currentClassification": {
+          "businessStatus": null,
+          "ownerAndUIObligationsReleased": false,
+          "rawState": "finished",
+          "reason": "EXPLICIT_FINISHED_FINITE_PHASE",
+          "terminal": true
+        },
+        "currentSHA256": "90a481dd9892d8af350b3e4555fa943f6a0055b650ec8d254d13d48bd6544878",
+        "ownershipReleased": false,
+        "path": "/Users/m1/.local/state/mac-storage/leases/af69cd0419580b35679e570b.json",
+        "priorSHA256": "9ab2ca091eb24026775b2e9b12db2f05d16dd0c382cec32fab6133a5b9be4a60"
+      }
+    ],
+    "priorRead": {
+      "bytes": 940252,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-ownership-proposal-r1/ownership-mac1-r1.json",
+      "sha256": "79fed0988d18f87ed8f9442887e319751aace94ee7dd50af53d3041a26e4a25f"
+    }
+  },
+  "leaseRecordCount": 493,
+  "legacyPending67feRetainedAndCounted": true,
+  "losslessPublicRawCopy": {
+    "bytes": 143282,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.json.gz",
+    "sha256": "d46082d21fb1888256def198d3e305cea2054f68724bf4ddfa2f300117b5282e"
+  },
+  "nativeInvocations": 0,
+  "noAdditionalMacInvocationForThisReport": true,
+  "nonterminalRecords": [
+    {
+      "bytes": 690,
+      "classification": {
+        "businessStatus": null,
+        "ownerAndUIObligationsReleased": false,
+        "rawState": "running",
+        "reason": "MISSING_UNKNOWN_OR_NONTERMINAL_STATE",
+        "terminal": false
+      },
+      "declaredDiskBytes": 2147483648,
+      "declaredMemoryBytes": null,
+      "exactKnownDeviceOnly": false,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796181332226776105,
+      "ownerAndDeviceObligationsReleased": false,
+      "path": "/Users/m1/.local/state/mac-storage/leases/2085ac0ed0527a02e0eb4736.json",
+      "record": {
+        "before_bytes": 35990577152,
+        "child_pid": 81267,
+        "derived": "/Users/m1/caches/managed/derived/2085ac0ed0527a02e0eb4736",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 2147483648,
+        "job_key": "2085ac0ed0527a02e0eb4736",
+        "package_key": "c31b2d709e58258585f2418c",
+        "packages": "/Users/m1/caches/managed/packages/c31b2d709e58258585f2418c",
+        "pid": 81265,
+        "profile": "actions-ios27-debug",
+        "project": "iTorahShortcutsKit",
+        "sources": "/Users/m1/caches/managed/sources/2085ac0ed0527a02e0eb4736",
+        "started": "2026-12-02T03:15:32.224606+00:00",
+        "state": "running",
+        "workspace": "/Users/m1/builds/itorah-actions-bdec0fe-20261202",
+        "workspace_lock_key": "7e6caecdca14dd1d8585c15c.workspace.lock"
+      },
+      "sha256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0",
+      "uid": 501
+    },
+    {
+      "bytes": 2597,
+      "classification": {
+        "businessStatus": null,
+        "ownerAndUIObligationsReleased": false,
+        "rawState": "RESERVED",
+        "reason": "MISSING_UNKNOWN_OR_NONTERMINAL_STATE",
+        "terminal": false
+      },
+      "declaredDiskBytes": null,
+      "declaredMemoryBytes": null,
+      "exactKnownDeviceOnly": true,
+      "gid": 20,
+      "mode": 384,
+      "mtimeNS": 1796235284705942581,
+      "ownerAndDeviceObligationsReleased": false,
+      "path": "/Users/m1/.local/state/mac-storage/leases/cherri-app-four-ui-eb5f-9762df32c2604fd6a969a7d8377bab64.json",
+      "record": {
+        "createdByThisInvocation": false,
+        "createdUTC": "2026-12-02T17:49:32.353026+00:00",
+        "creatorResultPath": "/Users/m1/builds/cherri-complete202-final-20261202-01/evidence/app-four-ui-eb5f-device-reservation-02/result.original.json",
+        "deadlineUTC": "2026-12-02T19:44:44.705208+00:00",
+        "deviceName": "Cherri-AppFour-eb5f-9762df32c2604fd6a969a7d8377bab64",
+        "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-16",
+        "exclusiveDeviceScope": true,
+        "foreignDeviceDataUnchanged": true,
+        "nativeAcceptanceGranted": false,
+        "originalCreator": {
+          "bytes": 10696,
+          "path": "/Users/m1/builds/cherri-complete202-final-20261202-01/evidence/app-four-ui-eb5f-device-reservation-02/result.original.json",
+          "sha256": "ddbcb016786d135d2dbdeacccf535a9099a7314a93de703eaef23f48d9162980"
+        },
+        "originalReservation": {
+          "bytes": 1161,
+          "path": "/Users/m1/builds/cherri-complete202-final-20261202-01/evidence/app-four-ui-eb5f-device-reservation-02/reservation.original.json",
+          "sha256": "9e93980a211274f6bf9cc683d47836433fcb09a15cab08ee2cd854f9152e2afa"
+        },
+        "ownerSHA256": "c3d029b0896a89562e283a4888509341b6d131164e67cb57db833a9623842219",
+        "priorOwnerSHA256": "9f66ea70e59554eb1576ee4ac74fb1a47144acc4f3b21ee0b5fee1a457dd64bf",
+        "priorZeroTestCustody": {
+          "bytes": 2750,
+          "path": "/Users/m1/builds/cherri-complete202-final-20261202-01/evidence/app-four-ui-eb5f-zero-test-original-custody-01/result.original.json",
+          "sha256": "e142cd355cd5d2907c240569dce2e668dad944059298fca385eeda60e11128e7"
+        },
+        "registryLeasePath": "/Users/m1/.local/state/mac-storage/leases/cherri-app-four-ui-eb5f-9762df32c2604fd6a969a7d8377bab64.json",
+        "renewalLifetimeSeconds": 5400,
+        "renewalResultPath": "/Users/m1/builds/cherri-complete202-final-20261202-01/evidence/app-four-ui-eb5f-device-renewal-03/result.original.json",
+        "renewedByThisInvocation": true,
+        "renewedUTC": "2026-12-02T18:14:44.705208+00:00",
+        "reservationId": "9762df32c2604fd6a969a7d8377bab64",
+        "rootSourceReview": {
+          "bytes": 2370,
+          "path": "/Users/m1/builds/cherri-app-four-ui-eb5f-device-renewal-owner-20261202-03/root-native-source-review.original.json",
+          "sha256": "217bd4bd2e4b45b555b69bfd5f4a2104bd0dae0c37b40f86e1f5425c84f6930a"
+        },
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+        "schema": "cherri-app109-owned-device-reservation/1",
+        "source": "eb5f1841b1a8b69cce6608a37acacb1040264bf7",
+        "state": "RESERVED",
+        "task": "1220546358756808",
+        "uuid": "FA7778D8-CC73-45AA-9385-C31E2073E312",
+        "workspace": "/Users/m1/builds/cherri-complete202-final-20261202-01/source"
+      },
+      "sha256": "3a79fb1e4ddc4e6123c999bb8c4c8ec29ddf6c7d7049e6b8c55c1c3bbad15643",
+      "uid": 501
+    },
+    {
+      "bytes": 1294,
+      "classification": {
+        "businessStatus": "CLOSURE_PENDING",
+        "ownerAndUIObligationsReleased": false,
+        "rawState": "running",
+        "reason": "EXPLICIT_PROCESS_CLOSURE_UNRESOLVED",
+        "terminal": false
+      },
+      "declaredDiskBytes": 4194304,
+      "declaredMemoryBytes": 25165824,
+      "exactKnownDeviceOnly": false,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796617013610984207,
+      "ownerAndDeviceObligationsReleased": false,
+      "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json",
+      "record": {
+        "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+        "allocation_plan_sha256": "734501df4d848a16b643d308b39485aae49ab08c12149f8063ae5caa13d8ba57",
+        "attempt": "baseline-r1-20261207-0400",
+        "budgetWithinExistingSource": true,
+        "child_pgid": 65699,
+        "child_pid": 65699,
+        "closure_pending": true,
+        "closure_state": "pending",
+        "controller_sha256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "estimate_incremental_bytes": 4194304,
+        "estimate_memory_bytes": 25165824,
+        "exit_code": 125,
+        "finished": null,
+        "pgid": 65683,
+        "pid": 65683,
+        "project": "Anytype / Pinkha",
+        "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+        "schema": "pinkha.task-stream-native-supervisor-lease/1",
+        "sourceBudgetDiskBytes": 67108864,
+        "sourceBudgetMemoryBytes": 268435456,
+        "source_head": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+        "source_spec_sha256": "f0911ed74d31fd73721e049ac09a64fa0124b8d4b03a172ffdc681900df89d3e",
+        "started": "2026-12-07T04:16:48.870609+00:00",
+        "state": "running",
+        "status": "CLOSURE_PENDING",
+        "supervisor_sha256": "7df72edba209f5be7435d0b6eb2d9831a7e8b9bc5678d04090cd7a9a5a6f48e0",
+        "workspace": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r1"
+      },
+      "sha256": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002",
+      "uid": 501
+    }
+  ],
+  "notAdmission": true,
+  "oneJob": "job_dd50a119267b",
+  "originalToolJob": {
+    "bytes": 1482,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/actual-readonly-job-r2.json",
+    "sha256": "58ba5ef25a499682f47f054224a1cba43d0bc677cb8642bba0ad966c1828af21"
+  },
+  "ownerRelease": false,
+  "paths": [
+    {
+      "bytes": 2496,
+      "gid": 20,
+      "mode": 488,
+      "noMutation": true,
+      "path": "/Users/m1",
+      "present": true,
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "bytes": 41344,
+      "gid": 20,
+      "mode": 493,
+      "noMutation": true,
+      "path": "/Users/m1/builds",
+      "present": true,
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1",
+      "present": false
+    },
+    {
+      "absenceKind": "FileNotFoundError",
+      "noCreation": true,
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a",
+      "present": false
+    },
+    {
+      "bytes": 608,
+      "gid": 20,
+      "mode": 448,
+      "noMutation": true,
+      "path": "/Users/m1/.local/state/mac-storage",
+      "present": true,
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "bytes": 15840,
+      "gid": 20,
+      "mode": 448,
+      "noMutation": true,
+      "path": "/Users/m1/.local/state/mac-storage/leases",
+      "present": true,
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "bytes": 10176,
+      "gid": 20,
+      "mode": 448,
+      "noMutation": true,
+      "path": "/Users/m1/.local/state/mac-storage/locks",
+      "present": true,
+      "type": "directory",
+      "uid": 501
+    }
+  ],
+  "policies": [
+    {
+      "bytes": 9449,
+      "exact": true,
+      "expectedSHA256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796182491794747979,
+      "path": "/Users/m1/AGENTS.md",
+      "present": true,
+      "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",
+      "uid": 501
+    },
+    {
+      "bytes": 9060,
+      "exact": true,
+      "expectedSHA256": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76",
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796181425213376721,
+      "path": "/Users/m1/builds/AGENTS.md",
+      "present": true,
+      "sha256": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "exact": true,
+      "expectedSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "gid": 20,
+      "mode": 493,
+      "mtimeNS": 1796182458793967999,
+      "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+      "present": true,
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "uid": 501
+    }
+  ],
+  "processObservation": {
+    "argv": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,pgid=,uid=,comm="
+    ],
+    "compilerRows": [],
+    "processCountsAreDiagnosticOnly": true,
+    "rows": 1585,
+    "stdoutSHA256": "f67ae76ae6705bfaa9e7dcd3af08c4c36819e32b29da527cfdccc9e3370ea2fb"
+  },
+  "queue": "Root: actual Heading ended-only disposition, then one separately granted PDF source512/512 stage and its actual closure, then one separately granted original Dictionary baseline10. No automatic retry/candidate.",
+  "rawObservation": {
+    "bytes": 948800,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-mac1-r2.json",
+    "sha256": "90f59cd2a0453f1c2b9ab1e80237bc6d3e55f57e0b5fcc975aaf1a1169d50cb1"
+  },
+  "rawTransport": {
+    "bytes": 2359,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-current-owner-capacity-read-r2/ownership-audit-transport-r2.json",
+    "sha256": "cdf92484fd9f727f9d8f115e7080e90f93655a5a0afee77acfd2839b2515ec31"
+  },
+  "readCommands": [
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "duration": 0.023865707999999985,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15544,
+      "pid": 15544,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "duration": 0.022100291999999966,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15545,
+      "pid": 15545,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "duration": 0.08522004100000002,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15546,
+      "pid": 15546,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "rev-parse",
+        "--verify",
+        "HEAD"
+      ],
+      "duration": 0.03548516599999996,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15547,
+      "pid": 15547,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "symbolic-ref",
+        "-q",
+        "HEAD"
+      ],
+      "duration": 0.02962545800000005,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15548,
+      "pid": 15548,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all",
+        "--",
+        "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "docs/validation/20261207-next-synchronized-dictionary-release/"
+      ],
+      "duration": 0.11412791699999991,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15549,
+      "pid": 15549,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "ls-files",
+        "--stage",
+        "--",
+        "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "docs/validation/20261207-next-synchronized-dictionary-release/"
+      ],
+      "duration": 0.033607541999999935,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15550,
+      "pid": 15550,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "ls-tree",
+        "-r",
+        "HEAD",
+        "--",
+        "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "docs/validation/20261207-next-synchronized-dictionary-release/"
+      ],
+      "duration": 0.037026040999999954,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15551,
+      "pid": 15551,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "gc.auto=0",
+        "-C",
+        "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+        "rev-parse",
+        "--verify",
+        "HEAD"
+      ],
+      "duration": 0.026561540999999966,
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "pgid": 15552,
+      "pid": 15552,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    }
+  ],
+  "readerIdentity": {
+    "independentNumericReaderAbsenceNotClaimed": true,
+    "pgid": 15535,
+    "pid": 15535,
+    "terminalJSONAndStrictSSHExitZero": true
+  },
+  "readyToBind": {
+    "actualAllocationAndLaunchAreStillAbsent": true,
+    "allocationMandatoryChanges": {
+      "authorized": true,
+      "rootAuthorizationReference": "EXACT_FUTURE_ROOT_GRANT_SHA256_64_LOWERCASE_HEX"
+    },
+    "allocationPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/root-allocation.json",
+    "descriptiveLaunchFieldsToKeepTruthful": {
+      "nativeAllocation": true,
+      "templateBoundary": "Exact Root allocation and actual full payload/readback required; no template authorizes dispatch."
+    },
+    "futureGCPAttemptCurrentlyAbsent": true,
+    "futureGrantRequiresFullActual14PayloadDoubleRead": true,
+    "launchMandatoryChanges": {
+      "allocationSHA256": "SHA256_OF_EXACT_ACTUAL_ROOT_ALLOCATION_BYTES",
+      "rootAuthorizationReference": "SAME_EXACT_FUTURE_ROOT_GRANT_SHA256",
+      "status": "ROOT_ALLOCATED_ONE_ORIGINAL_BASELINE"
+    },
+    "launchPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/launch-spec.json",
+    "reviewHashesAlreadyBound": true
+  },
+  "root": {
+    "branch": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "refs/heads/codex/chatgpt-wave15-next-qualified-cohort-20261205\n"
+    },
+    "expectedQualifiedHead": "83eac610282470663ef9ae493070ee4576f07d49",
+    "head": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "83eac610282470663ef9ae493070ee4576f07d49\n"
+    },
+    "headAfter": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "83eac610282470663ef9ae493070ee4576f07d49\n"
+    },
+    "physical": {
+      "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift": {
+        "bytes": 1470,
+        "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+        "mode": 420,
+        "mtimeNS": 1796508397473503765,
+        "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+        "type": "file"
+      }
+    },
+    "qualifiedHeadObserved": true,
+    "repository": "/Users/m1/builds/pinkha-next-255b921a/color-cohort",
+    "scopeCleanObserved": true,
+    "scopeIndex": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "100644 20b8a645ba53f376300bf43ecab712dafb4000ee 0\tModules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift\n"
+    },
+    "scopeStatus": {
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "scopeTree": {
+      "code": 0,
+      "stderr": "",
+      "stdout": "100644 blob 20b8a645ba53f376300bf43ecab712dafb4000ee\tModules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift\n"
+    }
+  },
+  "schema": "pinkha-dictionary-current-owner-capacity-source-path-review/2",
+  "sourceFootprintMiB": {
+    "disk": 64,
+    "memory": 256
+  },
+  "sourceWritesOnMac": 0,
+  "startedUTC": "2026-12-07T16:49:14.711842+00:00",
+  "status": "ACTUAL_READ_ONLY_CLOSED_NATIVE_NOT_ALLOCATED",
+  "terminalFiniteRecordCount": 490,
+  "unchangedNativeTuple": {
+    "controller": {
+      "bytes": 72014,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+      "sha256": "90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8"
+    },
+    "launcher": {
+      "bytes": 25634,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r1/gcp_launcher.py",
+      "sha256": "c347a9ffe989968eaf6405d7c80e3d5d321622f876407d9c913a3174c02a591d"
+    },
+    "spec": {
+      "bytes": 8104,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/native-spec.json",
+      "sha256": "90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6"
+    }
+  }
+}
