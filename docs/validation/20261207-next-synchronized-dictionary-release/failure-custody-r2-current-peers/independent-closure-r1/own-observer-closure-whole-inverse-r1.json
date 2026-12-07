@@ -1,0 +1,88 @@
+{
+  "allThreeLifecycleHelpersExact": true,
+  "child": {
+    "bytes": 6959,
+    "gitBlob": "885a10cc43e2ee07e98af4a596ab480c539c4da3",
+    "sha256": "807dff0ee252ec444a88d695010b9d7d7ee665cd94d0fbf9980d5a5d3d552cf6"
+  },
+  "currentScope": "Only zero-signal PID/PGID71206; no other Mac probe",
+  "explicitRootRequest": {
+    "bytes": 1062,
+    "gitBlob": "9b29b0195fe6f378111796ed5e403e94d13b7dc1",
+    "sha256": "044e0ee9bb8ac098c9203f358bab9effee5f8f9d109ccb3a99b561313b737f27"
+  },
+  "heldEngineMiB": [
+    2624,
+    2304
+  ],
+  "heldPDFMiB": [
+    1184,
+    1792
+  ],
+  "invocations": 0,
+  "operations": [
+    {
+      "count": 1,
+      "new": "SOURCE=BASE/\"read-own-observer-closure-r1.py\"",
+      "old": "SOURCE=BASE/\"read-current-originals-r1.py\""
+    },
+    {
+      "count": 1,
+      "new": "EXPECTED=\"a3edfd25334bf02cc566a8424d7f9af3f7d61db9b0188ecc3ed09d6846a95a7a\"",
+      "old": "EXPECTED=\"36cb0ae26834f9cfb5f4b7a4f0bdccbc6874db7d80d8a0ffc25c993e28a02306\""
+    },
+    {
+      "count": 1,
+      "new": "ROOT_GRANT_SHA256=\"044e0ee9bb8ac098c9203f358bab9effee5f8f9d109ccb3a99b561313b737f27\"",
+      "old": "ROOT_GRANT_SHA256=\"de70ffd6c340afb92916e07ad1e51f3aad85236423780576034c238d3c5536ec\""
+    },
+    {
+      "count": 1,
+      "new": "ROOT_GRANT_PATH=BASE/\"root-authorized-own-observer-closure-request-r1.json\"",
+      "old": "ROOT_GRANT_PATH=BASE/\"root-one-independent-custody-read-grant-r1.json\""
+    },
+    {
+      "count": 1,
+      "new": "OUTPUT=BASE/\"own-observer-closure-execution-r1\"",
+      "old": "OUTPUT=BASE/\"execution\""
+    },
+    {
+      "count": 1,
+      "new": "'<exact-dictionary-own-observer-closure71206>'",
+      "old": "'<exact-dictionary-custody-independent-read36cb0ae2>'"
+    },
+    {
+      "count": 1,
+      "new": "\"schema\":\"pinkha.dictionary-own-observer-closure-readonly-transport/1\"",
+      "old": "\"schema\":\"pinkha.synchronized-dictionary-complete-custody-readonly-transport/1\""
+    },
+    {
+      "count": 1,
+      "new": "signal.alarm(60)",
+      "old": "signal.alarm(540)"
+    },
+    {
+      "count": 1,
+      "new": "end=time.monotonic()+40",
+      "old": "end=time.monotonic()+510"
+    },
+    {
+      "count": 1,
+      "new": "# Exact original absence helper probes only prior reader71206;10s remote bound; no child.",
+      "old": "# Reader owns a450s work/480s alarm bound and launches no child commands."
+    },
+    {
+      "count": 1,
+      "new": "            assert v[\"schema\"]==\"pinkha.dictionary-exact-observer-post-return-closure/1\"\n            assert v[\"pid\"]==v[\"pgid\"]==71206 and v[\"pidAbsent\"] is True and v[\"groupAbsent\"] is True\n            assert v[\"nonzeroSignalsSent\"] is False and v[\"otherMacProbes\"] is False\n            assert v[\"archiveReadOrCopy\"] is False and v[\"sourceOrLeaseWrites\"] is False\n            assert v[\"nativeOrResolverInvocations\"]==0\n            r[\"actualCustodyResult\"]=v\n            r[\"requestedPriorReaderClosureVerified\"]=True\n            r[\"resourceReleaseRequiresRootDisposition\"]=True",
+      "old": "            assert v[\"schema\"]==\"pinkha.synchronized-dictionary-complete-failure-independent-closure/1\"\n            assert v[\"custodyPass\"] is True and v[\"actualCustodyControllerAndChildrenClosed\"] is True\n            assert v[\"all8219MembersIndependentlyReadAndMatched\"] is True\n            assert v[\"all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact\"] is True\n            assert v[\"archive\"][\"sha256\"]==\"3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9\"\n            assert v[\"archive\"][\"bytes\"]==522521190 and v[\"archive\"][\"members\"]==8219\n            assert v[\"archive\"][\"fileBytes\"]==v[\"logicalFileBytes\"]==40348995666\n            assert len(v[\"observations\"])==54 and all(x[\"pidAbsent\"] and x[\"groupAbsent\"] for x in v[\"observations\"])\n            assert len(v[\"locks\"])==3 and all(x[\"free\"] is True for x in v[\"locks\"])\n            assert len(v[\"original69Files\"])==69 and sum(x[\"bytes\"] for x in v[\"original69Files\"])==139949\n            assert len(v[\"originalBindings\"])==19 and v[\"originalRawResultAndLeasesUnchanged\"] is True\n            assert v[\"actualResolveExit\"]==0 and v[\"actualNativeExit\"]==-15 and v[\"actualTests\"] is None and v[\"actualCases\"] is None\n            assert v[\"noSourceOrLeaseWrites\"] is True and v[\"resourceReleaseRequiresRootDisposition\"] is True\n            assert v[\"sparseExtentRestoreOrDeletionQualified\"] is False\n            assert v[\"files\"][\"source\"][\"sha256\"]==\"7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2\"\n            r[\"actualCustodyResult\"]={k:v[k] for k in (\"schema\",\"atUTC\",\"readerPID\",\"readerPGID\",\"custodyPass\",\"archive\",\"logicalFileBytes\",\"nonemptyXattrNodes\",\"actualCustodyControllerAndChildrenClosed\",\"noSourceOrLeaseWrites\",\"resourceReleaseRequiresRootDisposition\")}\n            r[\"actualCustodyResult\"].update(observationCount=54,originalSourceCount=69,originalBindingsCount=19,\n                all8219MembersIndependentlyReadAndMatched=True,all8219OriginalNodesRawXattrsAndAllocationMetadataCurrentlyExact=True,\n                fullRawPath=str(OUTPUT/\"stdout.txt\"),fullRawSHA256=r[\"stdout.txt\"][\"sha256\"],fullRawBytes=r[\"stdout.txt\"][\"bytes\"])\n            r[\"independentMacClosureStillRequired\"]=True"
+    }
+  ],
+  "parent": {
+    "bytes": 8559,
+    "gitBlob": "d5ba4a5e7b6c385490ca3935da132b13ffb9d17e",
+    "sha256": "631c02ecb57773fbcea159a40223b28b88b446eac264a7d1967f15c114100510"
+  },
+  "remoteAbsenceHelperExact36cb": true,
+  "schema": "pinkha-dictionary-own-observer-closure-derivation/1",
+  "wholeForwardReverseExact": true
+}
