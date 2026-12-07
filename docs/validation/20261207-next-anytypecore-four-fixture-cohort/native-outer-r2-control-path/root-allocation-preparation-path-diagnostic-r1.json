@@ -1,0 +1,19 @@
+{
+  "originalResult": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_255d26be2c4348b395694cc98aa0a63d/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.26,
+    "hub_request_id": "hreq_61be3540d5c646a6",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_255d26be2c4348b395694cc98aa0a63d/script.py\", line 26, in <module>\n    for name,h in [(\"gcp_launcher.review-bound.py\",\"5f4cedf36e04d0b07223b679d2840a30c86ba22d88f5249b368076c9d842a644\"),(\"run_original_anytypecore_cohort.py\",\"d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5\"),(\"native-spec.json\",\"4e0faec469c9e3b19f2fa70d8119a7dcde9faf57819b0a316cb576d4763544eb\")]:check(D/name,h)\n                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_255d26be2c4348b395694cc98aa0a63d/script.py\", line 7, in check\n    m=meta(p);assert m[\"sha256\"]==d;return m\n      ^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_255d26be2c4348b395694cc98aa0a63d/script.py\", line 5, in meta\n    r=p.read_bytes();return {\"path\":str(p),\"bytes\":len(r),\"sha256\":sha(r)}\n      ^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r2-control-path/baseline/run_original_anytypecore_cohort.py'",
+    "returncode": 1,
+    "sudo": true
+  },
+  "reason": "Root checked the exact inner controller in the outer directory; original controller remains in native-controller-r1/baseline. Failure occurred before grant/allocation/launch creation. Prior readonly authority receipt retained unchanged. No runtime invocation."
+}
