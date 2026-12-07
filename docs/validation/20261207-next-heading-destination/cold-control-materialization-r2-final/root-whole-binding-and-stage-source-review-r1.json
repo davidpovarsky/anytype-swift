@@ -1,0 +1,465 @@
+{
+  "CFGAndOriginalSixControlsByteExact": true,
+  "atUTC": "2026-12-07T21:10:54.637022+00:00",
+  "conditionalGrant": {
+    "bytes": 13226,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-one-cold-native-allocation-r2.json",
+    "sha256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+  },
+  "inverses": [
+    {
+      "allWholeBytesForwardReverseExact": true,
+      "child": {
+        "bytes": 130818,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py",
+        "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
+      },
+      "label": "runner",
+      "parent": {
+        "bytes": 130789,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/run-heading-destination10-mac1-cold-r2.template.py",
+        "sha256": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98"
+      },
+      "steps": [
+        {
+          "afterSHA256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+          "beforeSHA256": "09f225c30bbe5fa04d7b3beff40ef6c262cf85b7ec8b62db265f073497a25b98",
+          "count": 1,
+          "label": "single actual conditional grant"
+        }
+      ],
+      "unchangedFunctionCount": 35
+    },
+    {
+      "allWholeBytesForwardReverseExact": true,
+      "child": {
+        "bytes": 1330,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py",
+        "sha256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d"
+      },
+      "label": "nativeRemote",
+      "parent": {
+        "bytes": 1301,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/native-cold-r2-remote-dispatch.py",
+        "sha256": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104"
+      },
+      "steps": [
+        {
+          "afterSHA256": "14331b917d73a16f7d20e9127cc79bccb9c5c15033e04d25a6049eca9a6f5c46",
+          "beforeSHA256": "82ee47ee1e4b840d4a39136ee02e32fd78d706dfabeeb65d90854747c4635104",
+          "count": 1,
+          "label": "native conditional grant"
+        },
+        {
+          "afterSHA256": "7cb89969b27bad659be49fe180c38955d605e57a58ea18fb33f930af6511bcd7",
+          "beforeSHA256": "14331b917d73a16f7d20e9127cc79bccb9c5c15033e04d25a6049eca9a6f5c46",
+          "count": 2,
+          "label": "actual runner hash"
+        },
+        {
+          "afterSHA256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d",
+          "beforeSHA256": "7cb89969b27bad659be49fe180c38955d605e57a58ea18fb33f930af6511bcd7",
+          "count": 2,
+          "label": "actual spec hash"
+        }
+      ],
+      "unchangedFunctionCount": 0
+    },
+    {
+      "allWholeBytesForwardReverseExact": true,
+      "child": {
+        "bytes": 4978,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py",
+        "sha256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9"
+      },
+      "label": "nativeSSH",
+      "parent": {
+        "bytes": 4952,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-transport-template-r1/launch-native-cold-r2.py",
+        "sha256": "84bef3dd6b0d892940e39412573063233c50af680660a6429467f132991c9d16"
+      },
+      "steps": [
+        {
+          "afterSHA256": "c4d7b0e0aa5c64077c9603ec4a7423c032fdd1c642e7c3e624be65a508d289c3",
+          "beforeSHA256": "84bef3dd6b0d892940e39412573063233c50af680660a6429467f132991c9d16",
+          "count": 1,
+          "label": "native conditional grant"
+        },
+        {
+          "afterSHA256": "9ee0c35c58de540581c6f25a17166e21878feb627af7e256f6ebdd3627036921",
+          "beforeSHA256": "c4d7b0e0aa5c64077c9603ec4a7423c032fdd1c642e7c3e624be65a508d289c3",
+          "count": 1,
+          "label": "Root permitted create-only BASE"
+        },
+        {
+          "afterSHA256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9",
+          "beforeSHA256": "9ee0c35c58de540581c6f25a17166e21878feb627af7e256f6ebdd3627036921",
+          "count": 1,
+          "label": "dependent remote hash"
+        }
+      ],
+      "unchangedFunctionCount": 4
+    },
+    {
+      "allWholeBytesForwardReverseExact": true,
+      "child": {
+        "bytes": 819847,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/cold-controller-stage-r2.py",
+        "sha256": "bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a"
+      },
+      "label": "stage",
+      "parent": {
+        "bytes": 818355,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/cold-controller-stage-r1.py",
+        "sha256": "c9ad20dc9da68eb23b525d81ab4c6500435be699173b80c67a284e43da718a8d"
+      },
+      "steps": [
+        {
+          "afterSHA256": "41a173f92e3b15b9cea7c9015018d527a9173426b66cac176c3a8cd096d04d65",
+          "beforeSHA256": "c9ad20dc9da68eb23b525d81ab4c6500435be699173b80c67a284e43da718a8d",
+          "count": 1,
+          "label": "unallocated distinct source-stage literal"
+        },
+        {
+          "afterSHA256": "8dcbf68a3d0f6f56fc65376479cf3343c42c6d851ed86e3e5a05aa1cd2fbff96",
+          "beforeSHA256": "41a173f92e3b15b9cea7c9015018d527a9173426b66cac176c3a8cd096d04d65",
+          "count": 1,
+          "label": "genuine R2 conditional native grant"
+        },
+        {
+          "afterSHA256": "c9d0230016b0c95fc06cd8c5d60d22d350f6e5ee47f733a4e3f4477b09c6473f",
+          "beforeSHA256": "8dcbf68a3d0f6f56fc65376479cf3343c42c6d851ed86e3e5a05aa1cd2fbff96",
+          "count": 1,
+          "label": "exact21 payload with18 retained"
+        },
+        {
+          "afterSHA256": "87519eddedf8ad1427288196d17310651cdd72b5c04650b044c54ae7853c1d81",
+          "beforeSHA256": "c9d0230016b0c95fc06cd8c5d60d22d350f6e5ee47f733a4e3f4477b09c6473f",
+          "count": 1,
+          "label": "exact new21 destination names"
+        },
+        {
+          "afterSHA256": "62e73b3ee2a67b7c2101507188fdf235d8bca3b656db7f73c49770fcb8ec9a00",
+          "beforeSHA256": "87519eddedf8ad1427288196d17310651cdd72b5c04650b044c54ae7853c1d81",
+          "count": 1,
+          "label": "new source-stage receipt"
+        },
+        {
+          "afterSHA256": "0df2ed88a22e99f9f59ff58a95a446f93ccee15cf6c407b4fcfef48415030859",
+          "beforeSHA256": "62e73b3ee2a67b7c2101507188fdf235d8bca3b656db7f73c49770fcb8ec9a00",
+          "count": 1,
+          "label": "new create-only payload directory"
+        },
+        {
+          "afterSHA256": "c001c9483488c42511dee0643d48bba1ea361daf7461953ee31ffe6616edb4b6",
+          "beforeSHA256": "0df2ed88a22e99f9f59ff58a95a446f93ccee15cf6c407b4fcfef48415030859",
+          "count": 1,
+          "label": "new create-only runner and spec siblings"
+        },
+        {
+          "afterSHA256": "7b37f51daf45a668e3245804cd5ac3ed77e383f50fb65e35739ce4099dd2fd18",
+          "beforeSHA256": "c001c9483488c42511dee0643d48bba1ea361daf7461953ee31ffe6616edb4b6",
+          "count": 2,
+          "label": "new R2 runtime phase must stay absent"
+        },
+        {
+          "afterSHA256": "bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a",
+          "beforeSHA256": "7b37f51daf45a668e3245804cd5ac3ed77e383f50fb65e35739ce4099dd2fd18",
+          "count": 1,
+          "label": "new genuine grant filename"
+        }
+      ],
+      "unchangedFunctionCount": 8
+    },
+    {
+      "allWholeBytesForwardReverseExact": true,
+      "child": {
+        "bytes": 5828,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/launch-cold-controller-stage-r2.py",
+        "sha256": "9d25a0d0250f97cc2365b231516fff3a5f0b7d685108ac344e0803bd13a185dc"
+      },
+      "label": "stageSSH",
+      "parent": {
+        "bytes": 5852,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r1-final/launch-cold-controller-stage-r1.py",
+        "sha256": "0b087aa8c2b9872fe4e7e7dcd382d76188c9210ffc4c82aadb5d2ae3c4714d9d"
+      },
+      "steps": [
+        {
+          "afterSHA256": "d957bc6a34dc8fcb5479e4770ab6c54e529024e8f9a2c2880bbe845e787d8390",
+          "beforeSHA256": "0b087aa8c2b9872fe4e7e7dcd382d76188c9210ffc4c82aadb5d2ae3c4714d9d",
+          "count": 1,
+          "label": "unallocated distinct source-stage literal"
+        },
+        {
+          "afterSHA256": "a6e681d6c1007e16fdb8977a9634d78001f59ef1cee575e1db854341312e52df",
+          "beforeSHA256": "d957bc6a34dc8fcb5479e4770ab6c54e529024e8f9a2c2880bbe845e787d8390",
+          "count": 1,
+          "label": "new create-only source-stage BASE"
+        },
+        {
+          "afterSHA256": "35e852df068a00f573684b30445cc6dc1c108589de436f1c298fb5e32cff3d6f",
+          "beforeSHA256": "a6e681d6c1007e16fdb8977a9634d78001f59ef1cee575e1db854341312e52df",
+          "count": 1,
+          "label": "new stage script filename"
+        },
+        {
+          "afterSHA256": "5cf9eaf25528863deaa227b37650effa88df3c3427fa96f30c8428fd251a38d3",
+          "beforeSHA256": "35e852df068a00f573684b30445cc6dc1c108589de436f1c298fb5e32cff3d6f",
+          "count": 1,
+          "label": "dependent exact stage source hash"
+        },
+        {
+          "afterSHA256": "11cad868a345710dc0136bf91c921f2c043f1de620292d26b5b8c59348e59462",
+          "beforeSHA256": "5cf9eaf25528863deaa227b37650effa88df3c3427fa96f30c8428fd251a38d3",
+          "count": 1,
+          "label": "new transport receipt"
+        },
+        {
+          "afterSHA256": "129f5045a7c58a42f7e258c44a903ce7346f605e6f34d779a317cc4136291b86",
+          "beforeSHA256": "11cad868a345710dc0136bf91c921f2c043f1de620292d26b5b8c59348e59462",
+          "count": 1,
+          "label": "new transport stdout"
+        },
+        {
+          "afterSHA256": "1132e824a17113f1fb1e2420274cf3893154b7c9876636b77e6ea3e37768d436",
+          "beforeSHA256": "129f5045a7c58a42f7e258c44a903ce7346f605e6f34d779a317cc4136291b86",
+          "count": 1,
+          "label": "new transport stderr"
+        },
+        {
+          "afterSHA256": "9d25a0d0250f97cc2365b231516fff3a5f0b7d685108ac344e0803bd13a185dc",
+          "beforeSHA256": "1132e824a17113f1fb1e2420274cf3893154b7c9876636b77e6ea3e37768d436",
+          "count": 1,
+          "label": "new staged directory"
+        }
+      ],
+      "unchangedFunctionCount": 4
+    }
+  ],
+  "locatorSupplement": {
+    "bytes": 1313,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-native-transport-locator-supplement-r1.json",
+    "sha256": "6b27957d4593286888248fe81a8e3e4d8d728409fe8aa2ca847d0ff972f2ff67"
+  },
+  "payload": {
+    "files": [
+      {
+        "bytes": 102465,
+        "gitBlob": "bda4a384220a069d53db678271a2b2df478ca065",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-00-run-heading-destination10-mac1-r1.py",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "18c5070557cee00f77bd30db65bd3e8cda1f487c756095fa666bcf76110a9e52",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 69748,
+        "gitBlob": "5c0b3a3c25ef85eb29e2ae954f06956ca6277c9c",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-01-native-spec-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "5bf7963771392dff321b958805c02475d33beb483ed567e386838040bbd9cacb",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 2191,
+        "gitBlob": "82e2ae38a58614dbdc1703d259a2690b98f35f97",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-02-native-r1-transport.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "3df34dedee96c2d64cce39a50b69ab0bd483f377c37bf1cb477408df115577da",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 545,
+        "gitBlob": "e64afad41a0e1a07c4987bf393ce9ea9e12a56d0",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-03-native-r1-stdout.bin",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "921d3b4c282e582801e793d04a9f16f86675e6d25aeb2401a2ffc4b2936c72bb",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 317,
+        "gitBlob": "0f8f04f5c0b6e896c08c313544549d8eff24037f",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-04-native-r1-stderr.bin",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "8dfa76f221033f1fc7f76554e0e99dddc665256f54284c06dd56fa3de290dec3",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 6658,
+        "gitBlob": "8f8d25973ff4936dfcd2ecc6b8adcd692934a872",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-05-actual-early-refusal-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "aaf3241a4dae2f3a6aa937db4f67acd38bff23f683de846a63ced5da7980b0eb",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 13197,
+        "gitBlob": "57b47c6bb2001f15403acff2f7c23e8ef4752f8f",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-06-native-r1-independent-closure.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "ddbf7e227dd3e8f1fbd3f3647f367fdd1050fa299ebce42c1f8fc6503ba62cb2",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 902,
+        "gitBlob": "790c3042718da3c32f3894c239b22e482abb3395",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-07-native-r1-independent-read-transport.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "01a15d2dbc3fc099068f9098fc92d304c8595c8febb134ad6e9907b4204f5590",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 317630,
+        "gitBlob": "348a08ae4f13f3f644c554129913b45b4eb2f85d",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-08-heading-destination-native-r1-refusal.tar.gz",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "30ab87a65c86a9c6272b66b51a81c0ee8e70df6be374d0f62b6e7ce04a3f3f29",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 56859,
+        "gitBlob": "5f8ef0b48f4cfce637419324dfe0df7da03d0fdd",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-09-manifest.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "861c435a0b0d5c33875b7e8835ea7858d50d3d733ce56a6cad060b944623ba76",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 23220,
+        "gitBlob": "526fc89e4bdfb74b76706f624dc340bf7dde1931",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-10-complete-readback-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "cf1b60296d35a5e38a7b4896693298bf9f00765470500214e404294651e47569",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 4770,
+        "gitBlob": "f82c17c17bb8a3129b5f8af7173c79f52d625dec",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-11-root-actual-refusal-and-custody-review-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "e7da5c53a853797fb558539f412a4249ac8483764ead5266a6edad9eee03bb8f",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 1453,
+        "gitBlob": "113bf9a9b23a9c0aabc522c7c2b35da2bd97d97a",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-12-root-ended-native-resource-disposition-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 3504,
+        "gitBlob": "4e3a2b2516b3727c095b906a398476917099f748",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-13-root-actual-source-and-closure-review-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "68eb3620734b43e8dadc561edf622de8a6ac469c364d3c72647ec0af1eebab3c",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 1270,
+        "gitBlob": "74b04fadfccf9dbc7f0696238d6d91f94eee63f2",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-14-root-ended-source-stage-disposition-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 6508,
+        "gitBlob": "4e3f1144295567651121bc5c8563e76143eee739",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-15-root-actual-source-stage-review-r1.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 10812,
+        "gitBlob": "e0aa6cea4490842974ebb5d465ee694e24d1ed96",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/input-16-current-pdf-core12-native-grant.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 74523,
+        "gitBlob": "d1e4288b836631587aa193965edbd0daa498a762",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/original-fc4-git-inputs.json",
+        "role": "RETAIN_FULL_ORIGINAL_BYTES",
+        "sha256": "45f25ddb5f09171a5bc17751ad4d6761655a24dab76bdec3e58790c92861403a",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 13226,
+        "gitBlob": "8a58903c2d1e5072da269c038b525ab91e8b3103",
+        "mode": 420,
+        "name": "cold-r2-control-inputs/root-one-cold-native-allocation-r2.json",
+        "role": "REQUIRE_GENUINE_DISTINCT_R2_GRANT_NO_SUBSTITUTE",
+        "sha256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 86574,
+        "gitBlob": "8ccd8b96ab5c401ef4b3a62b7ddd0ac73991c7e4",
+        "mode": 420,
+        "name": "native-spec-cold-r2.json",
+        "role": "BIND_EXACT_R2_SPEC_ONLY_AFTER_GENUINE_R2_GRANT",
+        "sha256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc",
+        "wholeOriginalOrBoundBytesEqual": true
+      },
+      {
+        "bytes": 130818,
+        "gitBlob": "99d8709b049892747bb74490958166a349972890",
+        "mode": 420,
+        "name": "run-heading-destination10-mac1-cold-r2.py",
+        "role": "BIND_EXACT_R2_RUNNER_ONLY_AFTER_GENUINE_R2_GRANT",
+        "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+        "wholeOriginalOrBoundBytesEqual": true
+      }
+    ],
+    "totalBytes": 927190,
+    "unchangedOriginalFiles": 18
+  },
+  "result": "ALL_LOCAL_WHOLE_INVERSES_AND21_PAYLOADS_CLEAR_PENDING_FINAL_PUBLIC_READBACK_AND_SEPARATE_STAGE_GRANT",
+  "reviewBoundary": {
+    "MacWrites": false,
+    "NativeAllocation": 0,
+    "futureNativeActivationSeparate": true,
+    "independentActualStageClosureRequired": true,
+    "noRuntimeInvoked": true,
+    "publicReadbackStillRequired": true,
+    "sourceStageGrant": "UNBOUND_ROOT_HEADING_COLD_R2_STAGE"
+  },
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha-root-whole-bound-heading-r2-stage-source-review/1",
+  "spec": {
+    "child": {
+      "bytes": 86574,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json",
+      "sha256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc"
+    },
+    "parent": {
+      "bytes": 86488,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-isolated-proposal-r1/native-spec-cold-r2.template.json",
+      "sha256": "fe05a2068b7496a384569709c58aa9e28c529f9ac256032264778e64f4fb8385"
+    },
+    "sixIndexedFieldsWholeRawForwardAndReverseExact": true
+  }
+}

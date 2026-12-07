@@ -1,0 +1,15 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/launch-cold-controller-stage-r2.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/launch-cold-controller-stage-r2.py
+@@ -1,9 +1,9 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_STAGE_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_R2_STAGE"
++ROOT_STAGE_GRANT_SHA256="a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d"
+ assert len(ROOT_STAGE_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_STAGE_GRANT_SHA256),"Source-only cold stage launcher requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1")
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final")
+ SCRIPT=BASE/"cold-controller-stage-r2.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a'
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='db66893c7310854db0481ffd26e38a9f098bdcdbba8ba977930da6079f193fde'
+ RECEIPT=BASE/"cold-controller-stage-r2-transport.json"
+ OUT=BASE/"cold-controller-stage-r2-stdout.bin"
+ ERR=BASE/"cold-controller-stage-r2-stderr.bin"

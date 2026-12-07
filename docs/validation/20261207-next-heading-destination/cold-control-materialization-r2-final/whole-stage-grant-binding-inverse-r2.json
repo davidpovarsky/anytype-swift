@@ -1,0 +1,63 @@
+{
+  "CFGAndOriginalSixControlsByteExact": true,
+  "at": "2026-12-07T21:19:09.035727+00:00",
+  "grantSHA256": "a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d",
+  "launcher": {
+    "childBytes": 5852,
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/launch-cold-controller-stage-r2.py",
+    "childSHA256": "11d73c9587968f4fbaf5a7e3be13fc703b02bb7328de409af3387882836d7815",
+    "functionsExact": 4,
+    "parentBytes": 5828,
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/launch-cold-controller-stage-r2.py",
+    "parentSHA256": "9d25a0d0250f97cc2365b231516fff3a5f0b7d685108ac344e0803bd13a185dc",
+    "steps": [
+      {
+        "after": "ROOT_STAGE_GRANT_SHA256=\"a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d\"",
+        "afterSHA256": "b743f1b93e62d002c1373c0cb18e103fd7d0e130d2c079a0f35da4892062ffc3",
+        "before": "ROOT_STAGE_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_COLD_R2_STAGE\"",
+        "beforeSHA256": "9d25a0d0250f97cc2365b231516fff3a5f0b7d685108ac344e0803bd13a185dc",
+        "count": 1
+      },
+      {
+        "after": "hexdigest()=='db66893c7310854db0481ffd26e38a9f098bdcdbba8ba977930da6079f193fde'",
+        "afterSHA256": "b746cb4ff7c8605573d181e3f44fc7c8a7b150a20ec36634d0dacd9e35401d9a",
+        "before": "hexdigest()=='bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a'",
+        "beforeSHA256": "b743f1b93e62d002c1373c0cb18e103fd7d0e130d2c079a0f35da4892062ffc3",
+        "count": 1
+      },
+      {
+        "after": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final\")",
+        "afterSHA256": "11d73c9587968f4fbaf5a7e3be13fc703b02bb7328de409af3387882836d7815",
+        "before": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1\")",
+        "beforeSHA256": "b746cb4ff7c8605573d181e3f44fc7c8a7b150a20ec36634d0dacd9e35401d9a",
+        "count": 1
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "nativeAuthorized": false,
+  "payloadAssignmentByteExact": true,
+  "payloadBytes": 927190,
+  "payloadCount": 21,
+  "schema": "pinkha-heading-cold-r2-final-stage-grant-binding/1",
+  "stage": {
+    "childBytes": 819877,
+    "childPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/cold-controller-stage-r2.py",
+    "childSHA256": "db66893c7310854db0481ffd26e38a9f098bdcdbba8ba977930da6079f193fde",
+    "functionsExact": 8,
+    "parentBytes": 819847,
+    "parentPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-template-r1/cold-controller-stage-r2.py",
+    "parentSHA256": "bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a",
+    "steps": [
+      {
+        "after": "ROOT_STAGE_GRANT_SHA256=\"a7de5f960ec9d04602e649e7ab573c0019cd111b36cbfa7a0e71bf7c8728447d\"",
+        "afterSHA256": "db66893c7310854db0481ffd26e38a9f098bdcdbba8ba977930da6079f193fde",
+        "before": "ROOT_STAGE_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_COLD_R2_STAGE\"",
+        "beforeSHA256": "bddc64db920927209d27f8196630cd62eae2fe2d3d363e9ba2cdc1d88f85117a",
+        "count": 1
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "stageInvocations": 0
+}
