@@ -1,0 +1,30 @@
+{
+  "controller": [
+    {
+      "count": 1,
+      "new": "    p=meta/name;p.parent.mkdir(parents=True,exist_ok=True);p.symlink_to(target)\n    os.lchmod(p,item['mode'])\n    st=p.lstat();assert stat.S_ISLNK(st.st_mode) and os.readlink(p)==target and stat.S_IMODE(st.st_mode)==item['mode']\n    add_file(p,name)\n    assert entries[name]['mode']==item['mode'] and entries[name]['sha256']==item['sha256']",
+      "old": "    p=meta/name;p.parent.mkdir(parents=True,exist_ok=True);p.symlink_to(target);add_file(p,name)\n    assert entries[name]['mode']==item['mode'] and entries[name]['sha256']==item['sha256']"
+    }
+  ],
+  "launcher": [
+    {
+      "count": 1,
+      "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/success-custody-r2-symlink-mode",
+      "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-preclaim/success-custody-r1"
+    },
+    {
+      "count": 1,
+      "new": "SCRIPT=BASE/\"success-sealer-r2-symlink-mode.py\"",
+      "old": "SCRIPT=BASE/\"success-sealer-r1.py\""
+    },
+    {
+      "count": 1,
+      "new": "9d8b999c68dc35e8dd8cfae0dd2cb6992fe703f212c2196fb597b77af2d56279",
+      "old": "406c5f3812711d367a39c8a4efdbd2a5c8e2b0746d311cf56bade9061baeff51"
+    }
+  ],
+  "parentControllerSHA256": "406c5f3812711d367a39c8a4efdbd2a5c8e2b0746d311cf56bade9061baeff51",
+  "parentDisposition": "UNEXECUTED; Root concrete existing Mac symlink-mode observation before grant",
+  "parentLauncherSHA256": "88a9f23dd50579f8db70d97b1c0ae702c42c51ea69630f931ad8f51ef2ec4656",
+  "schema": "pinkha-complete-literal-inverse/1"
+}

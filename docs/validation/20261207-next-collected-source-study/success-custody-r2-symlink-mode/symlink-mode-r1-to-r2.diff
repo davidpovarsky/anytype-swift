@@ -1,0 +1,14 @@
+--- unexecuted-406c-body
++++ r2-original-metadata-mode
+@@ -101,7 +101,10 @@
+    name='gcp-provenance/'+item['name']
+    if item['kind']=='symlink':
+     target=raw.decode();assert item['name'].startswith('native-r2-pointer-types/pointer-refusal-fixtures/') and target in ['target','missing-target']
+-    p=meta/name;p.parent.mkdir(parents=True,exist_ok=True);p.symlink_to(target);add_file(p,name)
++    p=meta/name;p.parent.mkdir(parents=True,exist_ok=True);p.symlink_to(target)
++    os.lchmod(p,item['mode'])
++    st=p.lstat();assert stat.S_ISLNK(st.st_mode) and os.readlink(p)==target and stat.S_IMODE(st.st_mode)==item['mode']
++    add_file(p,name)
+     assert entries[name]['mode']==item['mode'] and entries[name]['sha256']==item['sha256']
+    else:
+     assert item['kind']=='file';add_bytes(raw,name,item['mode'])
