@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-numbered-root-real-reference-candidate-plan/1",
+  "status": "SOURCE_PREPARATION_ONLY_ORIGINAL_REFERENCE_CUSTODY_CLOSED",
+  "executed": false,
+  "nativeAllocated": false,
+  "sourceStageAllocated": false,
+  "candidateParent": "52d7f7a95219d69ef12b1580ff313ca48d577a52",
+  "requiredQualifiedRootForNormalMerge": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+  "normalMergeAndActualInputCount": "REQUIRED_BEFORE_EXECUTABLE_NATIVE_SPEC",
+  "candidateWriterSHA256": "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1",
+  "originalDocumentFixtureSHA256": "68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc",
+  "contextFixtureSHA256": "743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c",
+  "oracle": "70a6183b05b8b9605ee6755094865cfdcf787a206c739ae9a5ef92831de13402",
+  "originalReferenceSource": "0434644ea14d526e5e4583237deaa2022a9332f9",
+  "newReferenceInputs": 37,
+  "newReferenceBytes": 131937072,
+  "priorReferenceInputs": 34,
+  "priorReferenceBytes": 107626084,
+  "totalReferenceBytes": 239563156,
+  "proposedMethods": [
+    "PinkhaPDFLongNumberedRootFootnoteTests/testOriginalLongSingleDigitRootPreservesGeneratedPrefixAndLinks",
+    "PinkhaPDFLongNumberedRootFootnoteTests/testOriginalLongTwoDigitRootPreservesGeneratedPrefixAndLinks",
+    "PinkhaPDFNumberedRootContextTests/testBoundedGeneratedRootsMatchImmutableOriginalContextAndPainting",
+    "PinkhaPDFNumberedRootContextTests/testUnprovedGeneratedRootPrefixesAndContinuationContextsRemainExcluded",
+    "PinkhaPDFLongStyledFootnoteTests/testOriginalLongStyledDescendantFootnoteExportsWithImageAndReciprocalLinks",
+    "PinkhaPDFLongStyledFootnoteTests/testOriginalLongStyledTableInsideFootnoteExportsCanonicalRowsAndImages",
+    "PinkhaPDFLongStyledFootnoteTests/testBoundedOriginalStyledFootnotesMatchOriginalGlyphsAndNativePainting",
+    "PinkhaPDFLongStyledParagraphTests/testUnprovedFontAndDecorationContextsRemainExcluded",
+    "PinkhaPDFLongBodyParagraphTests/testUnprovedBodyProfilesAndSourceContextsRemainExcluded",
+    "PinkhaPDFBoundedParagraphTests/testUnprovedContextsNeverSelectBoundedParagraphLayout"
+  ],
+  "allCaptureMethodsExcluded": true,
+  "originalBaseline": {
+    "methods": 2,
+    "passed": 0,
+    "failed": 2,
+    "assertions": 8,
+    "packetSHA256": "0a791d6d3cf0357ae7a30cbfd291a6682f2f43064c8989c83ac106870cee2120"
+  },
+  "originalCapture": {
+    "methods": 1,
+    "passed": 1,
+    "failed": 0,
+    "assertions": 0,
+    "closureSHA256": "d7780f7178e3fc674599a696389ecc5abf32cceb4c7d7feb9323f855dd445c3a"
+  },
+  "inputMaterialization": "Exact sealed native artifacts copied to the unchanged fixed docs paths; Git IDs, sizes and SHA256 verified against original immutable packet and original capture. No helper path override or capture.",
+  "proposedSourcePhase": {
+    "diskBytes": 536870912,
+    "memoryBytes": 536870912,
+    "notAllocated": true
+  },
+  "productionUnboundedOptionAdded": false,
+  "sourceNativeExpectationsChanged": false,
+  "old26AndStyled25": "COMPLETE_BYTES_AND_ASSERTIONS_UNCHANGED",
+  "thresholds": {
+    "shortOriginalPDFGeometry": 0.05,
+    "absoluteComponentOrigins": 0.000001,
+    "RGBAByteDifference": 0
+  },
+  "openBoundaries": [
+    "exact PDFKit copy804",
+    "color69",
+    "dynamic first-note/fullPDF raster parity",
+    "full App acceptance"
+  ],
+  "originalReferencePublicLeaf": "ea0a3365777783f05e1c63ca98c6835d42e06e36",
+  "originalReferenceCustody": {
+    "packetSHA256": "14173ef544b95aaa55973169009b056dd591be369ed18f440fe38a98d3bccf92",
+    "independentClosureSHA256": "0fa4d2b1e85fc5ad4295a308537f29ba19bde0ec69899f50da0a4f239780c016",
+    "rootDispositionSHA256": "7b19816e98326f0876858fbdc9816744dce4cce57ec47daf789c1f90ce9a8d61",
+    "supplementalReaderFailurePreserved": "bab25c2e",
+    "reconciliationSHA256": "c96fca90a92a6efce7321ea9d6218a3d7c1403433aae193ff309e1e5a9764266"
+  },
+  "measuredReferenceMaterializationMapSHA256": "7677ffc511cf6053be42e7e20092fd0374c7be1a52c776b57ef15cc2693df1b6",
+  "sourceStageRecipe": [
+    "Initialize a separate Git store with read-only original object alternates and exact-source fetch only into the new store.",
+    "Normal-merge qualified ea0 with the candidate branch, preserving every original test and only the reviewed writer/context pin changes.",
+    "Read and verify all 34 existing reference files; copy all 37 new original-reference files to unchanged fixed docs paths and commit only those additions.",
+    "Record the actual full package/source count,71 reference Git IDs and growth; push normally only if the original branch still equals the frozen old head.",
+    "No resolver/compiler/native/cache mutation in this source phase."
+  ]
+}
