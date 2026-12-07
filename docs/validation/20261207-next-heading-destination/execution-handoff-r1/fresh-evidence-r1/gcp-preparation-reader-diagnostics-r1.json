@@ -1,0 +1,81 @@
+{
+  "boundary": "Three GCP-only metadata preparation reads stopped on AST/receipt schema assumptions before any audit source was created or any Mac/SSH invocation. Corrected source reads original CFG=json.loads and actual status stdoutSHA256. Earlier exact ref snapshots remain unchanged.",
+  "failures": [
+    {
+      "content": [
+        {
+          "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b790b36261a485d9db8891ff2ffff62/script.py\"],\"output\":\"{\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-0-r1.json\\\", \\\"bytes\\\": 1939, \\\"sha256\\\": \\\"753095cadc5e40d56184deb363806118629f7babd5f022754eb2b57bb602edd7\\\"}\\n{\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-1-r1.json\\\", \\\"bytes\\\": 1977, \\\"sha256\\\": \\\"683975cc1e429b8a79f262463d705c4719188e2a2a16fcf3900527ec3cf29564\\\"}\\n{\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-2-r1.json\\\", \\\"bytes\\\": 2091, \\\"sha256\\\": \\\"58e2e8eb0cf0c95b97eb8b0cec691202b951b6f7f40dffe6e8332ff130b38bac\\\"}\\nTraceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b790b36261a485d9db8891ff2ffff62/script.py\\\", line 8, in <module>\\n    p=H/'source-full-package-freeze-r2-target-path/source-full-package-freeze-r2.py';t=ast.parse(p.read_text());cfg=ast.literal_eval(t.body[0].value)\\n                                                                                                                                     ^^^^^^^^^^^^^^^\\nAttributeError: 'Import' object has no attribute 'value'\",\"duration\":0.26,\"returncode\":1,\"hub_request_id\":\"hreq_c9e10ab0f60c4a86\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b790b36261a485d9db8891ff2ffff62/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.26,
+        "hub_request_id": "hreq_c9e10ab0f60c4a86",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-0-r1.json\", \"bytes\": 1939, \"sha256\": \"753095cadc5e40d56184deb363806118629f7babd5f022754eb2b57bb602edd7\"}\n{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-1-r1.json\", \"bytes\": 1977, \"sha256\": \"683975cc1e429b8a79f262463d705c4719188e2a2a16fcf3900527ec3cf29564\"}\n{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/execution-handoff-r1/fresh-evidence-r1/github-ref-2-r1.json\", \"bytes\": 2091, \"sha256\": \"58e2e8eb0cf0c95b97eb8b0cec691202b951b6f7f40dffe6e8332ff130b38bac\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b790b36261a485d9db8891ff2ffff62/script.py\", line 8, in <module>\n    p=H/'source-full-package-freeze-r2-target-path/source-full-package-freeze-r2.py';t=ast.parse(p.read_text());cfg=ast.literal_eval(t.body[0].value)\n                                                                                                                                     ^^^^^^^^^^^^^^^\nAttributeError: 'Import' object has no attribute 'value'",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "content": [
+        {
+          "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py\\\", line 4, in <module>\\n    sourceCFG=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CFG' for t in n.targets))\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py\\\", line 4, in <genexpr>\\n    sourceCFG=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CFG' for t in n.targets))\\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ast.py\\\", line 112, in literal_eval\\n    return _convert(node_or_string)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ast.py\\\", line 111, in _convert\\n    return _convert_signed_num(node)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ast.py\\\", line 85, in _convert_signed_num\\n    return _convert_num(node)\\n           ^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/ast.py\\\", line 76, in _convert_num\\n    _raise_malformed_node(node)\\n  File \\\"/usr/lib/python3.12/ast.py\\\", line 73, in _raise_malformed_node\\n    raise ValueError(msg + f': {node!r}')\\nValueError: malformed node or string on line 3: <ast.Call object at 0x7f6f8e3df590>\",\"duration\":0.34,\"returncode\":1,\"hub_request_id\":\"hreq_13f62908688b4116\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.34,
+        "hub_request_id": "hreq_13f62908688b4116",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py\", line 4, in <module>\n    sourceCFG=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CFG' for t in n.targets))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f7b24a446b9b4ee0adc72c0098742f75/script.py\", line 4, in <genexpr>\n    sourceCFG=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CFG' for t in n.targets))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 112, in literal_eval\n    return _convert(node_or_string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 111, in _convert\n    return _convert_signed_num(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 85, in _convert_signed_num\n    return _convert_num(node)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 76, in _convert_num\n    _raise_malformed_node(node)\n  File \"/usr/lib/python3.12/ast.py\", line 73, in _raise_malformed_node\n    raise ValueError(msg + f': {node!r}')\nValueError: malformed node or string on line 3: <ast.Call object at 0x7f6f8e3df590>",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "content": [
+        {
+          "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_66d4d7e571f144f99c8fd1a50c3d0ae6/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_66d4d7e571f144f99c8fd1a50c3d0ae6/script.py\\\", line 6, in <module>\\n    rootStatus=[s['stdout'] for s in rootReceipt['steps'] if 'status' in s.get('argv',[]) and any(x.startswith('--porcelain') for x in s['argv'])]\\n                ~^^^^^^^^^^\\nKeyError: 'stdout'\",\"duration\":0.33,\"returncode\":1,\"hub_request_id\":\"hreq_affbf32827774a76\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_66d4d7e571f144f99c8fd1a50c3d0ae6/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.33,
+        "hub_request_id": "hreq_affbf32827774a76",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_66d4d7e571f144f99c8fd1a50c3d0ae6/script.py\", line 6, in <module>\n    rootStatus=[s['stdout'] for s in rootReceipt['steps'] if 'status' in s.get('argv',[]) and any(x.startswith('--porcelain') for x in s['argv'])]\n                ~^^^^^^^^^^\nKeyError: 'stdout'",
+        "returncode": 1,
+        "sudo": true
+      }
+    }
+  ],
+  "schema": "pinkha-source-preparation-reader-diagnostics/1"
+}
