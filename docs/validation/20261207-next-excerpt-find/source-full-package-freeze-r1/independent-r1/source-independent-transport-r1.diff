@@ -1,0 +1,66 @@
+--- actual-source-transport-32519
++++ ExcerptFind-independent-transport-r1
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1")
+-SCRIPT=BASE/"source-full-package-freeze-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='2819c69b8d954daadaaa6194503ad6b38d7e75a1744c8f020b922d397abf6fe1'
+-RECEIPT=BASE/"source-full-package-freeze-r1-transport.json"
+-OUT=BASE/"source-full-package-freeze-r1-stdout.bin"
+-ERR=BASE/"source-full-package-freeze-r1-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/independent-r1")
++SCRIPT=BASE/"source-independent-read-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='57a1c2a7ad8c541582f390c76a89c04e8081b2220ce23c4f2006db129a58887b'
++RECEIPT=BASE/"source-independent-read-r1-transport.json"
++OUT=BASE/"source-independent-read-r1-stdout.bin"
++ERR=BASE/"source-independent-read-r1-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+-r={"schema":"pinkha-excerpt-find-source-freeze-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
++r={"schema":"pinkha-excerpt-find-source-independent-transport/1","source":"307b962d3c1e3dcd0543b8fdbd61b6147735f366","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeDispatched":False,"fileBackedStdin":True,"remoteDeadlineSeconds":150,"outerWaitSeconds":180,"state":"preparing"}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -53,27 +53,22 @@
+  r["stdout"]={"path":str(OUT),"bytes":OUT.stat().st_size,"sha256":hashlib.sha256(OUT.read_bytes()).hexdigest()}
+  r["stderr"]={"path":str(ERR),"bytes":ERR.stat().st_size,"sha256":hashlib.sha256(ERR.read_bytes()).hexdigest()}
+  assert OUT.stat().st_size<=2*1024**2 and ERR.stat().st_size<=1024**2
+- rows=[]
+- for line in OUT.read_text().splitlines():
+-  try:value=json.loads(line)
+-  except json.JSONDecodeError:continue
+-  if isinstance(value,dict):rows.append(value)
+- summaries=[x for x in rows if "receiptPath" in x]
+- assert len(summaries)==1,{"summaryCount":len(summaries),"exitCode":r["exitCode"],"stderrTail":ERR.read_text()[-2000:]}
+- summary=summaries[0]
+- assert summary["nativeDispatched"] is False and summary["cacheReadOrMutation"] is False
+- r["remoteSummary"]=summary
+- frozen=[x for x in rows if "frozenSourceBase64" in x]
+- if summary["sourcePrepared"]:
+-  assert len(frozen)==1
+-  raw=base64.b64decode(frozen[0]["frozenSourceBase64"],validate=True);binding=frozen[0]["frozenSource"]
+-  assert len(raw)==binding["bytes"] and hashlib.sha256(raw).hexdigest()==binding["sha256"]
+-  value=json.loads(raw);assert value["source"]==r["source"] and value["native"]==0
+-  target=BASE/"native-source-freeze-r1.json"
+-  with target.open("xb") as f:f.write(raw)
+-  r["frozenSource"]={**binding,"gcpCopy":str(target),"sourceCount":value["sourceCount"],"sourceBytes":value["sourceBytes"],"originalContractsCount":value["originalContractsCount"]}
+- else:assert not frozen
+- r["state"]="closed" if r["transportClosure"]["verified"] and summary["allOwnedChildrenClosed"] else "closure_pending"
++ value=json.loads(OUT.read_bytes());proof=value["proof"]
++ raw=(json.dumps(proof,sort_keys=True,indent=2)+"\n").encode()
++ assert len(raw)==value["bytes"] and hashlib.sha256(raw).hexdigest()==value["sha256"]
++ assert proof["schema"]=="pinkha-excerpt-find-full-package-independent-closure/1" and proof["source"]==r["source"]
++ assert proof["sourceInputs"]==298 and proof["sourceBytes"]==3484852 and proof["originalContracts"]==6 and proof["priorSourceStudyPointerCount"]==4
++ assert proof["allSourceAndContractBytesReverified"] and proof["oldPointersUnchanged"] and proof["historicalAll23ChildrenClosed"]
++ assert proof["allCurrentNumericObservationsAbsent"] and len(proof["currentNumericObservations"])==24 and all(x["free"] for x in proof["locks"]) and len(proof["locks"])==2
++ assert proof["nativeDispatched"] is False and proof["grammarDispatched"] is False and proof["cacheReadOrMutation"] is False
++ target=BASE/"source-independent-closure-r1.json"
++ with target.open("xb") as f:f.write(raw)
++ receiptRaw=base64.b64decode(value["sourceReceiptBase64"],validate=True);receiptBinding=proof["receipt"]
++ assert len(receiptRaw)==receiptBinding["bytes"]==1341415 and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding["sha256"]=="8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b"
++ receiptTarget=BASE/"source-full-package-freeze-r1.json"
++ with receiptTarget.open("xb") as f:f.write(receiptRaw)
++ r["remoteSummary"]={"proofPath":value["path"],"proofBytes":value["bytes"],"proofSHA256":value["sha256"],"gcpProofCopy":str(target),"gcpSourceReceiptCopy":str(receiptTarget),"sourceInputs":proof["sourceInputs"],"sourceBytes":proof["sourceBytes"],"originalContracts":proof["originalContracts"],"allCurrentNumericObservationsAbsent":proof["allCurrentNumericObservationsAbsent"],"allOwnedChildrenClosed":proof["historicalAll23ChildrenClosed"],"locks":proof["locks"],"nativeDispatched":False,"cacheReadOrMutation":False}
++ r["state"]="closed" if r["transportClosure"]["verified"] else "closure_pending"
+ except BaseException as error:
+  r["error"]={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
+ finally:

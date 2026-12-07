@@ -1,0 +1,110 @@
+{
+  "bothWholeInversesExact": true,
+  "launcherParentSHA256": "32519e0a53d195baa0eaab07135913953575ca046ee0716a6528dd2fdd174def",
+  "launcherReplacements": [
+    {
+      "new": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1/independent-r1\")",
+      "old": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/source-full-package-freeze-r1\")"
+    },
+    {
+      "new": "SCRIPT=BASE/\"source-independent-read-r1.py\"",
+      "old": "SCRIPT=BASE/\"source-full-package-freeze-r1.py\""
+    },
+    {
+      "new": "57a1c2a7ad8c541582f390c76a89c04e8081b2220ce23c4f2006db129a58887b",
+      "old": "2819c69b8d954daadaaa6194503ad6b38d7e75a1744c8f020b922d397abf6fe1"
+    },
+    {
+      "new": "RECEIPT=BASE/\"source-independent-read-r1-transport.json\"",
+      "old": "RECEIPT=BASE/\"source-full-package-freeze-r1-transport.json\""
+    },
+    {
+      "new": "OUT=BASE/\"source-independent-read-r1-stdout.bin\"",
+      "old": "OUT=BASE/\"source-full-package-freeze-r1-stdout.bin\""
+    },
+    {
+      "new": "ERR=BASE/\"source-independent-read-r1-stderr.bin\"",
+      "old": "ERR=BASE/\"source-full-package-freeze-r1-stderr.bin\""
+    },
+    {
+      "new": "\"schema\":\"pinkha-excerpt-find-source-independent-transport/1\"",
+      "old": "\"schema\":\"pinkha-excerpt-find-source-freeze-transport/1\""
+    },
+    {
+      "new": " value=json.loads(OUT.read_bytes());proof=value[\"proof\"]\n raw=(json.dumps(proof,sort_keys=True,indent=2)+\"\\n\").encode()\n assert len(raw)==value[\"bytes\"] and hashlib.sha256(raw).hexdigest()==value[\"sha256\"]\n assert proof[\"schema\"]==\"pinkha-excerpt-find-full-package-independent-closure/1\" and proof[\"source\"]==r[\"source\"]\n assert proof[\"sourceInputs\"]==298 and proof[\"sourceBytes\"]==3484852 and proof[\"originalContracts\"]==6 and proof[\"priorSourceStudyPointerCount\"]==4\n assert proof[\"allSourceAndContractBytesReverified\"] and proof[\"oldPointersUnchanged\"] and proof[\"historicalAll23ChildrenClosed\"]\n assert proof[\"allCurrentNumericObservationsAbsent\"] and len(proof[\"currentNumericObservations\"])==24 and all(x[\"free\"] for x in proof[\"locks\"]) and len(proof[\"locks\"])==2\n assert proof[\"nativeDispatched\"] is False and proof[\"grammarDispatched\"] is False and proof[\"cacheReadOrMutation\"] is False\n target=BASE/\"source-independent-closure-r1.json\"\n with target.open(\"xb\") as f:f.write(raw)\n receiptRaw=base64.b64decode(value[\"sourceReceiptBase64\"],validate=True);receiptBinding=proof[\"receipt\"]\n assert len(receiptRaw)==receiptBinding[\"bytes\"]==1341415 and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]==\"8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b\"\n receiptTarget=BASE/\"source-full-package-freeze-r1.json\"\n with receiptTarget.open(\"xb\") as f:f.write(receiptRaw)\n r[\"remoteSummary\"]={\"proofPath\":value[\"path\"],\"proofBytes\":value[\"bytes\"],\"proofSHA256\":value[\"sha256\"],\"gcpProofCopy\":str(target),\"gcpSourceReceiptCopy\":str(receiptTarget),\"sourceInputs\":proof[\"sourceInputs\"],\"sourceBytes\":proof[\"sourceBytes\"],\"originalContracts\":proof[\"originalContracts\"],\"allCurrentNumericObservationsAbsent\":proof[\"allCurrentNumericObservationsAbsent\"],\"allOwnedChildrenClosed\":proof[\"historicalAll23ChildrenClosed\"],\"locks\":proof[\"locks\"],\"nativeDispatched\":False,\"cacheReadOrMutation\":False}\n r[\"state\"]=\"closed\" if r[\"transportClosure\"][\"verified\"] else \"closure_pending\"",
+      "old": " rows=[]\n for line in OUT.read_text().splitlines():\n  try:value=json.loads(line)\n  except json.JSONDecodeError:continue\n  if isinstance(value,dict):rows.append(value)\n summaries=[x for x in rows if \"receiptPath\" in x]\n assert len(summaries)==1,{\"summaryCount\":len(summaries),\"exitCode\":r[\"exitCode\"],\"stderrTail\":ERR.read_text()[-2000:]}\n summary=summaries[0]\n assert summary[\"nativeDispatched\"] is False and summary[\"cacheReadOrMutation\"] is False\n r[\"remoteSummary\"]=summary\n frozen=[x for x in rows if \"frozenSourceBase64\" in x]\n if summary[\"sourcePrepared\"]:\n  assert len(frozen)==1\n  raw=base64.b64decode(frozen[0][\"frozenSourceBase64\"],validate=True);binding=frozen[0][\"frozenSource\"]\n  assert len(raw)==binding[\"bytes\"] and hashlib.sha256(raw).hexdigest()==binding[\"sha256\"]\n  value=json.loads(raw);assert value[\"source\"]==r[\"source\"] and value[\"native\"]==0\n  target=BASE/\"native-source-freeze-r1.json\"\n  with target.open(\"xb\") as f:f.write(raw)\n  r[\"frozenSource\"]={**binding,\"gcpCopy\":str(target),\"sourceCount\":value[\"sourceCount\"],\"sourceBytes\":value[\"sourceBytes\"],\"originalContractsCount\":value[\"originalContractsCount\"]}\n else:assert not frozen\n r[\"state\"]=\"closed\" if r[\"transportClosure\"][\"verified\"] and summary[\"allOwnedChildrenClosed\"] else \"closure_pending\""
+    }
+  ],
+  "launcherSHA256": "f65e7e35ea19313d0f3e320becaf686abc73c2b4d8a09fef8df30de36e9217f0",
+  "observerFunctionsExact": 2,
+  "observerParentSHA256": "17492c946e5997f3b0643b426570b372b629f8faf4ccf256b5bfe789089e4143",
+  "observerReplacements": [
+    {
+      "new": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal\nsignal.alarm(150)",
+      "old": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat"
+    },
+    {
+      "new": "pre=root/\"excerpt-find-preclaim\";work=root/\"excerpt-find\"",
+      "old": "pre=root/\"source-study-preclaim\";work=root/\"source-study\""
+    },
+    {
+      "new": "8b864c947fd343d0e61a2b67e2ed81ed5cd5374150ae02e6a2d708adc271481b",
+      "old": "76dd2fdaee27e0246e6c91f1393e83d6f2dd1b5a0dd6eae45647b7749294088f"
+    },
+    {
+      "new": "r[\"source\"]==\"307b962d3c1e3dcd0543b8fdbd61b6147735f366\" and r[\"controllerPID\"]==r[\"controllerPGID\"]==1968",
+      "old": "r[\"source\"]==\"22302a3bc44717d13f1d65f14658fd886d0a40a8\" and r[\"controllerPID\"]==r[\"controllerPGID\"]==36081"
+    },
+    {
+      "new": "{\"head\":\"22302a3bc44717d13f1d65f14658fd886d0a40a8\",\"status\":\"?? .storage-pin\\n\"}",
+      "old": "{\"head\":\"c9fea61d2b88456051c58fc858280208ba6ccd18\",\"status\":\"?? .storage-pin\\n\"}"
+    },
+    {
+      "new": "d2df91339613536217189190ea16f051c4baa1701091fdef885bbd5613bff35e",
+      "old": "6c502fb2f04e2445fa695b3b8fd60c3efd6ca915a9755d5ed820f8cbe1312f2c"
+    },
+    {
+      "new": "f[\"sourceCount\"]==298 and f[\"sourceBytes\"]==3484852",
+      "old": "f[\"sourceCount\"]==295 and f[\"sourceBytes\"]==3423966"
+    },
+    {
+      "new": "len(f[\"sourceGitBindings\"])==298",
+      "old": "len(f[\"sourceGitBindings\"])==295"
+    },
+    {
+      "new": "assert f[\"priorSourceStudyPointersBefore\"]==f[\"priorSourceStudyPointersAfter\"] and len(f[\"priorSourceStudyPointersAfter\"])==4\nfor name,value in f[\"priorSourceStudyPointersAfter\"].items():\n p=pathlib.Path(name)\n try:st=p.lstat()\n except FileNotFoundError:\n  assert value is None\n else:\n  assert value is not None and stat.S_ISREG(st.st_mode) and not p.is_symlink()\n  assert st.st_size==value[\"bytes\"] and h(p)==value[\"sha256\"]\nparentPin=root/\"source-study\"/\".storage-pin\";parentPinStat=parentPin.lstat()\nassert stat.S_ISREG(parentPinStat.st_mode) and not parentPin.is_symlink() and stat.S_IMODE(parentPinStat.st_mode)==0o644 and parentPinStat.st_size==426\nassert h(parentPin)==\"f5077d635dbe0f53b0039f992f41530f006044587b87dbb80a261b1e5fafb65e\"",
+      "old": "assert f[\"priorTopicPointersBefore\"]==f[\"priorTopicPointersAfter\"] and len(f[\"priorTopicPointersAfter\"])==4\nfor name,value in f[\"priorTopicPointersAfter\"].items():\n p=pathlib.Path(name)\n if value is None:assert not p.exists() and not p.is_symlink()\n else:assert p.stat().st_size==value[\"bytes\"] and h(p)==value[\"sha256\"]"
+    },
+    {
+      "new": "pinValue[\"claimTask\"]==\"1221210479402423\"",
+      "old": "pinValue[\"claimTask\"]==\"1221205778055067\""
+    },
+    {
+      "new": "root/\".excerpt-find-source-stage.lock\"",
+      "old": "root/\".source-study-source-stage.lock\""
+    },
+    {
+      "new": "\"schema\":\"pinkha-excerpt-find-full-package-independent-closure/1\"",
+      "old": "\"schema\":\"pinkha-source-study-full-package-independent-closure/1\""
+    },
+    {
+      "new": "\"sourceInputs\":298,\"sourceBytes\":3484852,\"originalContracts\":6,\"priorSourceStudyPointerCount\":4",
+      "old": "\"sourceInputs\":295,\"sourceBytes\":3423966,\"originalContracts\":6,\"priorTopicPointerCount\":4"
+    },
+    {
+      "new": "\"parentBeforeAndAfter\":r[\"parentAfter\"],\"parentGitObservation\":\"HISTORICAL_SOURCE_PHASE_RECEIPT_NOT_FRESH_GIT\",\"parentStoragePin\":bind(parentPin),\"storagePin\":bind(pin)",
+      "old": "\"parentBeforeAndAfter\":r[\"parentAfter\"],\"storagePin\":bind(pin)"
+    },
+    {
+      "new": "\"acceptedSourceStudyLive38Protected\":True",
+      "old": "\"headingLive38Protected\":True"
+    },
+    {
+      "new": "signal.alarm(0)\nprint(json.dumps({\"proof\":out,\"path\":str(p),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"sourceReceiptBase64\":base64.b64encode(rp.read_bytes()).decode()}))",
+      "old": "print(json.dumps({\"proof\":out,\"path\":str(p),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}))"
+    }
+  ],
+  "observerSHA256": "57a1c2a7ad8c541582f390c76a89c04e8081b2220ce23c4f2006db129a58887b",
+  "schema": "pinkha-excerpt-find-source-independent-inverse/1",
+  "transportFunctionsExact": 4
+}
