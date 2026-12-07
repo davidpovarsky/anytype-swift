@@ -1,0 +1,18 @@
+--- UNBOUND94f273
++++ actual5404dd-custody-observer
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""UNBOUND full-custody observer for the actual original punctuation red baseline; never execute before seal binding."""
++"""Actual-bound independent full custody observer for the original punctuation red baseline; no native replay."""
+ import base64,collections,tarfile,ctypes,datetime,fcntl,hashlib,json,os,pathlib,re,resource,selectors,signal,socket,stat,subprocess,sys,time,traceback,zlib
+ P=pathlib.Path;MIB=1024**2
+ sys.dont_write_bytecode=True
+@@ -19,7 +19,7 @@
+ EXPECTED={'allOriginalProcessesClosed': True, 'closureError': None, 'error': None, 'exitCode': 1, 'lease': '/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-hebrew-punctuation-baseline-r1-launch.json', 'leaseSHA256': 'ba3d8f779a65bd5827139bf39857acd1e75c46c4f8e274914903d992417fffc4', 'nativeResult': {'dependencyCount': 417, 'failedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'inputCount': 297, 'nativeAcceptance': False, 'ownedClosureVerified': True, 'passedMethods': [], 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/hebrew-punctuation-baseline-r1/result-controller.json', 'resolveExit': 0, 'sha256': 'f3b5c9507fcb3758751d7939e2dbab53cc83bf3303f78da6c29c54346c165000', 'startedMethods': ['testOriginalLongHebrewPunctuationBodyDocuments', 'testOriginalLongHebrewPunctuationCanonicalTableCells'], 'testExit': 1}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-outer.json', 'receiptSHA256': 'ea97bddfc83efbfcb996330e5a652bdd048c41b61c737a07adfc54931e7fdb24', 'status': 'ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED'}
+ # Future exact native-spec/wrapper hashes are bound only after actual source freeze and native closure.
+ CONTROL_BINDING={'specSHA256': 'b7226436835e84b2eb395d4ee82a75bf3271fe4d88a9afe0d8dba0b676954517', 'wrapperSHA256': '4c6f8d12099cc4b32ff0d28aaa7d2c71a6074c863750548e9ba3c80e2331e426'}
+-SEAL_EXPECTED=None
++SEAL_EXPECTED={'active': 0, 'allOwnChildGroupsClosed': True, 'bytes': 1390285, 'error': None, 'manifest': {'bytes': 338371, 'nodeCount': 1179, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-manifest.json', 'regularBytes': 308518670, 'regularFiles': 1024, 'sha256': '6967749e5e757fa19d8e9468e8d9c68721f9b2ca8cf9436f947e34246ee14947'}, 'nativeExecuted': False, 'packet': {'bytes': 32969833, 'path': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/delivery/pinkha-pdf-hebrew-punctuation-baseline-r1-20261207.tar.gz', 'sha256': '92f8ebc78fc5ddfb53adf912dfc0153d31d80466c1599fd34430b67247713763'}, 'receipt': '/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/hebrew-punctuation-baseline-r1-full-seal-result.json', 'retired': 34, 'sha256': '5404dd015c8f3b72f237c34f350b0d82a671ac1142366b69f7567bd192646c88', 'sourceControllerPGID': 82666, 'sourceControllerPID': 82666, 'status': 'BASELINE_FULL_PACKET_SEALED'}
+ assert isinstance(SEAL_EXPECTED,dict), 'UNBOUND actual full seal result; source-only template'
+ assert isinstance(EXPECTED,dict), 'UNBOUND: actual result and closure have not been observed; do not execute'
+ assert isinstance(CONTROL_BINDING,dict) and set(CONTROL_BINDING)=={'specSHA256','wrapperSHA256'}, 'UNBOUND: actual executed control hashes must be bound'
