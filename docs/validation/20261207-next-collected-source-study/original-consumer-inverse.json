@@ -112,6 +112,10 @@
         {
           "before": "        let error = (notification.userInfo?[\"reason\"] as? String)\n",
           "after": "        presentation?.retire()\n        let error = (notification.userInfo?[\"reason\"] as? String)\n"
+        },
+        {
+          "before": "                let selection = try current.source.selection\n                guard navigationID == operationID, load.input == input,\n",
+          "after": "                let selection = try current.source.selection\n                try Task.checkCancellation()\n                guard navigationID == operationID, load.input == input,\n"
         }
       ]
     }

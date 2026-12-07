@@ -258,6 +258,7 @@ struct PinkhaCollectedSourceReviewView: View {
                     guard presentationIsCurrent else { return }
                 }
                 let selection = try current.source.selection
+                try Task.checkCancellation()
                 guard navigationID == operationID, load.input == input,
                       activeReview?.input == input else { return }
                 try model.validateCollectedSourceReviewSnapshot(input)
