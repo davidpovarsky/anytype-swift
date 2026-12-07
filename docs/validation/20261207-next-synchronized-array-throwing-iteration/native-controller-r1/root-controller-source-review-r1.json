@@ -1,0 +1,168 @@
+{
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "atUTC": "2026-12-07T13:33:14.188617+00:00",
+  "status": "SOURCE_REVIEW_CLEAR_UNBOUND_NOT_NATIVE_ACCEPTANCE",
+  "task": "1221231305918077",
+  "nativeGrant": false,
+  "nativeExecutions": 0,
+  "compilerExecutions": 0,
+  "sourceBudgetMiB": [
+    64,
+    256
+  ],
+  "nativeBudgetMiBUnallocated": [
+    2560,
+    2048
+  ],
+  "originalProducerOwnershipReleased": false,
+  "verification": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-all-controls-whole-source-verification-r1.json",
+    "bytes": 11572,
+    "sha256": "80e2ffe7430cb054ba992216120c0e85565ce3472788e7bd4995f794421a9d24"
+  },
+  "verifier": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-all-controls-source-verifier-r1.py",
+    "bytes": 180120,
+    "sha256": "e039a21ab1a3b9481dbd642a0e0453c8c66f3cac5ef8db726d2bd23fa7f99433"
+  },
+  "parentReviews": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/root-controller-source-review-r8.json",
+      "bytes": 3357,
+      "sha256": "1b8a56bf401f8a2575a61a94a957442c0e8c8e03780cd33a35b47d6f7fb8ab25"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/root-outer-source-review-r7.json",
+      "bytes": 3766,
+      "sha256": "e21b03dbfb72b8732e645e1048edf6facb3d3776c81d507cd519f2880137d300"
+    }
+  ],
+  "schema": "pinkha-root-original-anytypecore-controller-source-review/1",
+  "controllerPublic": "71ea01b7f197ca7a3abd57ce42e84bd405d353af",
+  "controller": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+    "bytes": 71947,
+    "sha256": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+    "gitBlob": "d205e0cbdf23ba6d3c5c048490da9a71b4d6f6d2",
+    "fullPublicBytesEqual": true
+  },
+  "spec": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/native-spec.json",
+    "bytes": 7921,
+    "sha256": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607",
+    "gitBlob": "cc2bdfdaf388434eb1540878e76c1afd45ba711d",
+    "fullPublicBytesEqual": true
+  },
+  "wholeInverse": {
+    "operations": 22,
+    "parent": {
+      "bytes": 78399,
+      "gitBlob": "0d786932073e7ae9151afe6dbfae9fc407afaf51",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/run_original_task_stream_baseline.py",
+      "sha256": "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
+    },
+    "child": {
+      "bytes": 71947,
+      "gitBlob": "d205e0cbdf23ba6d3c5c048490da9a71b4d6f6d2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+      "sha256": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+    },
+    "wholeForwardReverseExact": true,
+    "unchanged": [
+      "absent",
+      "acquire",
+      "allocated_owned_bytes",
+      "amount",
+      "capacity",
+      "command",
+      "current_child_closure",
+      "exact_input",
+      "interrupted",
+      "lease_save",
+      "load_accounting",
+      "now",
+      "observe_budget",
+      "policy_inputs",
+      "put",
+      "reap_owned",
+      "regular",
+      "remaining",
+      "run",
+      "save",
+      "sha",
+      "stable_identity",
+      "stop_owned",
+      "tree"
+    ],
+    "changed": [
+      "actual_cases",
+      "close_phase",
+      "dependency_snapshot",
+      "execute_baseline",
+      "main",
+      "materialize_package",
+      "package_rows",
+      "policy_and_toolchain",
+      "seal_complete_phase",
+      "source_snapshot",
+      "validate_controls"
+    ],
+    "added": [
+      "checkout_provenance",
+      "original_dependency_map",
+      "original_xcode_command",
+      "owned_directory",
+      "readonly_git",
+      "resolved_pin",
+      "resolver_outputs",
+      "xcode_arguments"
+    ],
+    "removed": [
+      "normalized_content",
+      "original_swiftpm_command",
+      "protected_failure_snapshot",
+      "protected_resolve_failure_snapshot",
+      "swiftpm_arguments"
+    ],
+    "claimUnchangedMatches": true,
+    "claimChangedMatches": true,
+    "lifecycle14Exact": true
+  },
+  "originalInputClosure": {
+    "files": 69,
+    "bytes": 136794,
+    "wholeBodiesAndGitBlobsVerified": true,
+    "originalManifestsUnchanged": 3,
+    "existingTestFixtures": 6,
+    "newOriginalTargetFixture": 1,
+    "sameMethods": [
+      "testBoundedParallelAppendsDrainAfterThrowReleaseWitness",
+      "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+      "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+      "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+      "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+      "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+      "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+      "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+      "testThrowAtLastElementStillReleasesLock",
+      "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates"
+    ],
+    "originalDependencyEntriesInFrozenMap": 1028,
+    "actualFutureResolverOutputsNotClaimed": true
+  },
+  "semanticReview": [
+    "Original AnytypeCore/Logger/AppTarget manifests and original AnytypeCoreTests target; no replacement package or copied class.",
+    "Original same fixture10, exact original pinned3 revisions,1028 Git-map entries,2 original literal links, default protoc preserved.",
+    "All19 changed/new top-level definitions read with complete source and control flow;24 unchanged bodies including14 retained-object lifecycle helpers independently byte-compared to accepted parent.",
+    "One same-PID cwd exec starts actual Xcode; explicit scheme/destination, no simulator, no original Root ref or cache mutations.",
+    "Counts come from complete original xcresult membership; red/compile/resolve/missing/skipped distinct, baseline not assumed, candidate not authorized.",
+    "All existing private source/cache/raw trees sealed and streamed member-by-member; no archive extraction/deletion/restore qualification.",
+    "Actual finished resource closure distinct from unqualified native result; current foreign/unknown leases and peer forecasts remain counted."
+  ],
+  "futureRequirements": [
+    "Fresh Asana/HB/Git/server ownership, capacity and exact separate Root grant before stage/native.",
+    "Preserve actual failures and full original products, logs and XCResult.",
+    "Separate candidate proposal and actual baseline custody needed after first baseline."
+  ]
+}

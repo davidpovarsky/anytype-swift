@@ -1,0 +1,282 @@
+{
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "atUTC": "2026-12-07T13:33:14.188617+00:00",
+  "status": "SOURCE_REVIEW_CLEAR_UNBOUND_NOT_NATIVE_ACCEPTANCE",
+  "task": "1221231305918077",
+  "nativeGrant": false,
+  "nativeExecutions": 0,
+  "compilerExecutions": 0,
+  "sourceBudgetMiB": [
+    64,
+    256
+  ],
+  "nativeBudgetMiBUnallocated": [
+    2560,
+    2048
+  ],
+  "originalProducerOwnershipReleased": false,
+  "verification": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-all-controls-whole-source-verification-r1.json",
+    "bytes": 11572,
+    "sha256": "80e2ffe7430cb054ba992216120c0e85565ce3472788e7bd4995f794421a9d24"
+  },
+  "verifier": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-all-controls-source-verifier-r1.py",
+    "bytes": 180120,
+    "sha256": "e039a21ab1a3b9481dbd642a0e0453c8c66f3cac5ef8db726d2bd23fa7f99433"
+  },
+  "parentReviews": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/root-controller-source-review-r8.json",
+      "bytes": 3357,
+      "sha256": "1b8a56bf401f8a2575a61a94a957442c0e8c8e03780cd33a35b47d6f7fb8ab25"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/root-outer-source-review-r7.json",
+      "bytes": 3766,
+      "sha256": "e21b03dbfb72b8732e645e1048edf6facb3d3776c81d507cd519f2880137d300"
+    }
+  ],
+  "schema": "pinkha-root-original-anytypecore-outer-source-review/1",
+  "public": "5d673dd2223e35630c7ae2970f016818d6ed3124",
+  "controllerReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+    "bytes": 7111,
+    "sha256": "99f257b142320d4d779d99a48331e33cb11a0357eb46a64dc996ec988e6f5a6a"
+  },
+  "runtimeFullPublicBytes": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/gcp_launcher.template.py",
+      "bytes": 25604,
+      "sha256": "e3f7c792dda04a80d1e37523d4c02cda22e52bdac109fdc25a9a18fa854fee85",
+      "gitBlob": "b26702a7a0293c605f1380a74cbc0a7c178152b9",
+      "fullPublicBytesEqual": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/remote_supervisor.py",
+      "bytes": 19740,
+      "sha256": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b",
+      "gitBlob": "d194846eb4dec74c35797d3f595dfc872e7aae4b",
+      "fullPublicBytesEqual": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/control_bootstrap.py",
+      "bytes": 12725,
+      "sha256": "cc6f6f6b1bdcc3b182cfde11760a7aab9ea06b889ad309f33b071a7758984621",
+      "gitBlob": "fecb875ad5753aa27a415169fd70a3e05b81ddf0",
+      "fullPublicBytesEqual": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/read_native_closure.py",
+      "bytes": 10527,
+      "sha256": "8d490a61127e0dcf7a679cd54c3990c1e0eab6411ba3ffc188edd8af12b1e872",
+      "gitBlob": "376749204c84768d127bf5e0d4c51f16a841b645",
+      "fullPublicBytesEqual": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/cancel_native.py",
+      "bytes": 2759,
+      "sha256": "08eff7370ba9237869aecaceaf9d9753a874b3c08169d06054e0fe9386e9d9da",
+      "gitBlob": "19cee355c301478ff96451c92f68ea07718559a4",
+      "fullPublicBytesEqual": true
+    }
+  ],
+  "wholeFiveFileInverses": [
+    {
+      "file": "control_bootstrap.py",
+      "parent": {
+        "bytes": 12452,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/control_bootstrap.py",
+        "sha256": "01119d360f86d3d7344bb75a43bd8bae67c17cb04613c50e712ddf28211f9627"
+      },
+      "child": {
+        "bytes": 12725,
+        "gitBlob": "fecb875ad5753aa27a415169fd70a3e05b81ddf0",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/control_bootstrap.py",
+        "sha256": "cc6f6f6b1bdcc3b182cfde11760a7aab9ea06b889ad309f33b071a7758984621"
+      },
+      "substitutions": 14,
+      "allForwardReverseExact": true,
+      "unchangedDefinitions": [
+        "directory",
+        "interrupted",
+        "record",
+        "regular"
+      ],
+      "changedDefinitions": [
+        "disk_admission"
+      ],
+      "requiredLifecycleDefinitionsAllExact": [
+        "interrupted",
+        "record",
+        "directory",
+        "regular"
+      ]
+    },
+    {
+      "file": "remote_supervisor.py",
+      "parent": {
+        "bytes": 19260,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/remote_supervisor.py",
+        "sha256": "dad6150fbad53f08974a3e80a9cbc7d5df7243df0a5c92d6b07b975a8582dfde"
+      },
+      "child": {
+        "bytes": 19740,
+        "gitBlob": "d194846eb4dec74c35797d3f595dfc872e7aae4b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/remote_supervisor.py",
+        "sha256": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b"
+      },
+      "substitutions": 23,
+      "allForwardReverseExact": true,
+      "unchangedDefinitions": [
+        "absent",
+        "forward_cancel",
+        "now",
+        "observe",
+        "on_signal",
+        "put",
+        "reap",
+        "regular",
+        "save",
+        "sha"
+      ],
+      "changedDefinitions": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "requiredLifecycleDefinitionsAllExact": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe",
+        "forward_cancel"
+      ]
+    },
+    {
+      "file": "read_native_closure.py",
+      "parent": {
+        "bytes": 10016,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/read_native_closure.py",
+        "sha256": "5d5c4c35cda8d189270d5916c88e38274874f9caef2ede8147a9c8a10722bdb4"
+      },
+      "child": {
+        "bytes": 10527,
+        "gitBlob": "376749204c84768d127bf5e0d4c51f16a841b645",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/read_native_closure.py",
+        "sha256": "8d490a61127e0dcf7a679cd54c3990c1e0eab6411ba3ffc188edd8af12b1e872"
+      },
+      "substitutions": 11,
+      "allForwardReverseExact": true,
+      "unchangedDefinitions": [
+        "absent",
+        "control_hash",
+        "identity",
+        "probe",
+        "take"
+      ],
+      "changedDefinitions": [],
+      "requiredLifecycleDefinitionsAllExact": [
+        "take",
+        "identity",
+        "absent",
+        "probe",
+        "control_hash"
+      ]
+    },
+    {
+      "file": "cancel_native.py",
+      "parent": {
+        "bytes": 2675,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/cancel_native.py",
+        "sha256": "9412795291a9bb8a6f73ea2e348a4282d750cd0358fc58d4df37ff1f247385a4"
+      },
+      "child": {
+        "bytes": 2759,
+        "gitBlob": "19cee355c301478ff96451c92f68ea07718559a4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/cancel_native.py",
+        "sha256": "08eff7370ba9237869aecaceaf9d9753a874b3c08169d06054e0fe9386e9d9da"
+      },
+      "substitutions": 4,
+      "allForwardReverseExact": true,
+      "unchangedDefinitions": [],
+      "changedDefinitions": [],
+      "requiredLifecycleDefinitionsAllExact": []
+    },
+    {
+      "file": "gcp_launcher.template.py",
+      "parent": {
+        "bytes": 29144,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/gcp_launcher.py",
+        "sha256": "94d32837b63c18ec95ce675125e6a1930c6f1564fe25a793a17b528f0a7b0fa0"
+      },
+      "child": {
+        "bytes": 25604,
+        "gitBlob": "b26702a7a0293c605f1380a74cbc0a7c178152b9",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/gcp_launcher.template.py",
+        "sha256": "e3f7c792dda04a80d1e37523d4c02cda22e52bdac109fdc25a9a18fa854fee85"
+      },
+      "substitutions": 34,
+      "allForwardReverseExact": true,
+      "unchangedDefinitions": [
+        "absent",
+        "digest",
+        "finish_local",
+        "now",
+        "observe",
+        "on_signal",
+        "plain",
+        "put",
+        "reap",
+        "remote",
+        "request_cancel",
+        "save",
+        "ssh_argv",
+        "start",
+        "stop_local",
+        "wait_until"
+      ],
+      "changedDefinitions": [
+        "read_snapshot",
+        "run_small"
+      ],
+      "requiredLifecycleDefinitionsAllExact": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "ssh_argv",
+        "start",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "remote",
+        "request_cancel"
+      ]
+    }
+  ],
+  "all84SubstitutionsReviewed": true,
+  "semanticReview": [
+    "All five complete forward/reverse transformations independently recomputed against exact accepted O7 parent files.",
+    "Original16 GCP+10 supervisor+4 bootstrap+5 reader lifecycle/helper bodies unchanged; exact new names and time/resource limits reviewed.",
+    "Source template is deliberately UNBOUND; one future exact grant/hash binding required. No present template is executable authorization.",
+    "Both closure readers use actualCases.counts with exact10/10/0/0 plus complete10 and nativeAcceptance; earlier draft schema error remains retained.",
+    "GCP source-only disk64MiB/RAM256MiB; proposed Mac baseline2560MiB/2048MiB unallocated, with held PDF1184/1792 conservatively included.",
+    "All children use retained ownership, finite same-session lifecycle and explicit post-reap observation; no signals to old receipt PIDs."
+  ],
+  "futureRequirements": [
+    "Bind only actual Root review hash in new normal-descendant launcher/spec with full inverse.",
+    "Do not change inner096e/spec81ce or current holds as part of source-review binding.",
+    "Fresh measured GCP/Mac capacity and ownership before any actual launch."
+  ]
+}
