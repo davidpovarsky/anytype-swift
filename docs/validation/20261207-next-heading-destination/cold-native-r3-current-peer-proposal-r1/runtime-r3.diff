@@ -1,0 +1,258 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-current-peer-proposal-r1/run-heading-destination10-mac1-cold-r3.py
+@@ -1,6 +1,6 @@
+ import pathlib,subprocess,json,hashlib,datetime,os,signal,shutil,collections,re,fcntl,atexit,resource,ctypes,socket,sys,traceback,stat,time
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-COLD_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++COLD_GRANT_SHA256="UNBOUND_ROOT_COLD_R3_GRANT"
+ assert re.fullmatch(r"[0-9a-f]{64}",COLD_GRANT_SHA256),"Source-only cold proposal: separate exact Root grant required."
+ COLD_STARTED=time.monotonic()
+ COLD_PHASE_SECONDS=1200
+@@ -17,7 +17,7 @@
+ EXCERPT_ROOT_PROOF={"bytes":2182927,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json","sha256":"d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe"}
+ root=pathlib.Path("/Users/m1/builds/pinkha-next-255b921a/heading-destination")
+ nativeRoot=root.parent/"heading-destination-native"
+-evidence=nativeRoot/"mac1-heading-destination-cold-r2"
++evidence=nativeRoot/"mac1-heading-destination-cold-r3"
+ evidence.mkdir(parents=True,exist_ok=False)
+ base=root/"Modules/PinkhaKit"
+ oldWarmCache=pathlib.Path("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
+@@ -29,8 +29,8 @@
+ cache=evidence/"private-cache/scratch"
+ downloads=evidence/"private-cache/downloads"
+ buildBase=evidence/"original-package/PinkhaKit"
+-coldControls=nativeRoot/"cold-r2-control-inputs"
+-grantPath=coldControls/"root-one-cold-native-allocation-r2.json"
++coldControls=nativeRoot/"cold-r3-control-inputs"
++grantPath=coldControls/"root-one-cold-native-allocation-r3.json"
+ grantStat=grantPath.lstat()
+ assert stat.S_ISREG(grantStat.st_mode) and not grantPath.is_symlink() and grantStat.st_size<=65536
+ grantRaw=grantPath.read_bytes()
+@@ -712,7 +712,7 @@
+  "--config-path",str(evidence/"private-cache/configuration"),"--security-path",str(evidence/"private-cache/security")]
+ resolveCommand=["/usr/bin/xcrun","swift","package",*coldArguments,"resolve"]
+ cmd=["/usr/bin/xcrun","swift","test",*coldArguments,"--disable-automatic-resolution","--jobs","1","--filter","PinkhaHeadingDestinationIntentTests"]
+-receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-destination-cold-r2",
++receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-heading-destination-cold-r3",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"DISTINCT_ORIGINAL_COLD_RESOLVE_PENDING","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),
+  "memoryPressureBefore":run(["memory_pressure","-Q"],10),"processLimits":run(["sysctl","kern.maxproc","kern.maxprocperuid","hw.memsize"],10),
+@@ -925,8 +925,8 @@
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+  {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+-  {"owner":"Engine current original Dictionary native2560MiB/2048MiB plus source64MiB/256MiB held through actual failure custody/disposition; this cold proposal allocates none","disk":2624*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+-  {"owner":"PDF original filename Core12 one native grant10ee is held: native1024MiB/1536MiB plus source160MiB/256MiB; actual outcome and disposition remain separate","disk":1184*1024**2,"memory":1792*1024**2,"processes":4,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")},
++  {"owner":"Engine conservative queued Core40 baseline2560MiB/2048MiB plus source64MiB/256MiB; current native0 and no allocation from this cold source proposal","disk":2624*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
++  {"owner":"PDF current source160MiB/256MiB only after actual ended-native disposition bce475; native0, all physical originals protected","disk":160*1024**2,"memory":256*1024**2,"processes":4,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")},
+   {"owner":"Research separate continuing source64MiB/256MiB; ended warm native/custody explicitly released704bc1","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-30674a23edc04dc3b3771c6d255c64dd")}
+ ]
+ pendingDisk=0;pendingMemory=0
+@@ -947,7 +947,7 @@
+  "requiredMemory":requiredMemory,"diagnosticProcessForecast":diagnosticProcessForecast,"processAdmissionGate":False,
+  "memoryForecast":{"ownColdNative":COLD_MEMORY,"OSAndDynamicMargin":3*1024**3//2},
+  "zeroQuantifiedIncrementReservations":[x["path"] for x in liveLeases if not known_exclusive_device_only(x["lease"]) and lease_growth(x["lease"])==0],
+-     "authority":"Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Distinct original cold route after accepted early refusal704, new private package/cache only. Source64/256 is explicit; native2560/2048 is proposed only until exact grant, with build disk stop2048MiB and512MiB closure/sealing margin. Actual current Dictionary2624/2304 and allocated PDF1184/1792 retained. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged."}
++     "authority":"Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Distinct original cold route after accepted early refusal704, new private package/cache only. Source64/256 is explicit; native2560/2048 is proposed only until exact grant, with build disk stop2048MiB and512MiB closure/sealing margin. Conservative queued Engine2624/2304 and actual PDF source160/256 after ended-only bce475 retained. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged."}
+ receipt["conflictingOriginalCompiler"]=[x for x in liveLeases if originalSDK in str(x["lease"].get("workspace",""))]
+ receipt["originalSDKHostBoundary"]="Original SDK/App producer remains on Mac2 under root coordination; no SDK cache, source, lock or pin is changed. Fresh managed leases on this host are protected independently; named process inventory is not claimed complete."
+ receipt["originalSDKPins"]={}
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-current-peer-proposal-r1/native-spec-cold-r3.json
+@@ -166,22 +166,22 @@
+     "swift",
+     "test",
+     "--package-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/original-package/PinkhaKit",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/original-package/PinkhaKit",
+     "--scratch-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/scratch",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/scratch",
+     "--cache-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/downloads",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/downloads",
+     "--config-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/configuration",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/configuration",
+     "--security-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/security",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/security",
+     "--disable-automatic-resolution",
+     "--jobs",
+     "1",
+     "--filter",
+     "PinkhaHeadingDestinationIntentTests"
+   ],
+-  "controlRevision": 5,
++  "controlRevision": 6,
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "currentConfigPointerCount": 2,
+   "currentConfigTypeGuard": {
+@@ -574,7 +574,7 @@
+     "Register and wait every new resolver/help/Git query and original compiler handle with the genuine original lifecycle. Added wait4 masks sole reaping and permanently drops signal authority after reaping.",
+     "Measure current owned process RSS and private footprint within explicit proposed ceilings; narrowly report only active owned mutable-cache ENOENT. Closed inventories remain strict.",
+     "Discover the actual cold bundle and require a pre-copy forecast plus post-copy budget, preserving all existing method acceptance and App3-only qualification boundaries.",
+-    "R2 changes only current PDF resource literals and its mandatory exact grant input; all35 functions and all original301/13/417/bounds remain unchanged."
++    "R3 derives from the staged but unconsumed R2 tuple using fresh R3/UNBOUND identities and current PDF source160/256 under bce475. Engine2624/2304 remains conservative for queued Core40. All35 function bodies,301/13/fc4/417/Core10/App3, original resource/owner guards and own bounds remain byte-exact."
+   ],
+   "olderAcceptedHeadingAndComparisonGuards": "All original historical packet/hash/closure guards retained in the mechanically inverted controller; this new phase does not replay them.",
+   "originalLifecycleController": {
+@@ -695,14 +695,14 @@
+       "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+       "disk": 2751463424,
+       "memory": 2415919104,
+-      "scope": "Dictionary2560/2048 plus source64/256 stays held through actual failure custody/disposition; no new Engine allocation is inferred."
++      "scope": "Conservative queued Core40 baseline2560/2048 plus source64/256 retained; current Engine Native0. Root source continuation8a2ed8 requires this unchanged2624/2304 floor for the next queued baseline."
+     },
+     {
+       "owner": "/root/pdf_export",
+       "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+-      "disk": 1241513984,
+-      "memory": 1879048192,
+-      "scope": "Current Root grant10ee holds original filename Core12 native1024/1536 plus source160/256 through actual outcome/custody/disposition."
++      "disk": 167772160,
++      "memory": 268435456,
++      "scope": "Actual ended-only Root dispositionbce475 released filename Core12 native1024/1536; current PDF source160/256, native0/custody0. Physical bytes freed0; original evidence/caches remain protected."
+     },
+     {
+       "owner": "/root/research_workspace source separate",
+@@ -714,11 +714,11 @@
+   ],
+   "pendingConditions": [
+     "Root full source/public review and an exact separate one-attempt cold allocation are required; this source exits at the UNBOUND grant guard before any mutation.",
+-    "Create-only supplemental control staging, full staged-byte readback and actual closure remain separate unallocated work. Existing six warm controls and all historical bytes remain untouched.",
++    "Create-only distinct R3 controls require separate allocation, full staged-byte readback and actual closure. Accepted R2 all21 controls/927190B, its unconsumed Native tuple and all112 historical nodes stay unchanged; no R2 reuse or dispatch is authorized.",
+     "Fresh original canonical owners/leases/disk/RAM/Xcode/header/locks and qualified83e coordination must pass at actual invocation. Mac2 UNKNOWN records and all unknown/original owners stay held.",
+     "After any actual outcome, independent exact process/lease closure plus complete actual-bound failure/success custody is required before Root can release the new manual allocation. No retry is implicit."
+   ],
+-  "phase": "mac1-heading-destination-cold-r2",
++  "phase": "mac1-heading-destination-cold-r3",
+   "previousExecutedControl": {
+     "runner": {
+       "bytes": 102465,
+@@ -1013,13 +1013,13 @@
+     "remainingClosureMargin": 536870912
+   },
+   "resourceObservationBoundary": "All original source301/13 and old actual refusal/Root release are immutable evidence. No cold peak has been measured. Proposed ceilings are conservative stopping/admission bounds, not a prediction of cold completion. Current ordinary-directory traversal is a budget observation only; closed/source/dependency inventories remain strict. Transient ENOENT can be recorded only for enumerated generated private cache nodes while its actual registered owned resolve/compiler handle remains active; all other errors are fatal. Actual sampled highwater/gaps and final allocation are recorded.",
+-  "reviewStateAtFreeze": "Source-only conditional R2 grant 3b74a295 is bound. Separate exact source-stage grant, actual complete stage closure and explicit Root native activation remain required. No Mac stage or native invocation is authorized by this source binding. Original35 functions, all original source/resource/owner gates and frozen conservative peer floors remain unchanged.",
++  "reviewStateAtFreeze": "Root source-only continuation8a2ed8 authorizes this separate R3 proposal, not Mac staging or Native. New R3 grant is UNBOUND. The successful R2 source stage/closure88aa and its unconsumed native tuple remain immutable. All35 functions, original bounds and unknown-owner guards remain exact; only current PDF160/256, conservative Engine2624/2304 descriptions and fresh R3 identity literals change.",
+   "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+   "runner": {
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py",
+-    "bytes": 130818,
+-    "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+-    "gitBlob": "99d8709b049892747bb74490958166a349972890"
++    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r3.py",
++    "bytes": 130760,
++    "sha256": "643aa4572965450149da929d6dc81d72e91b7efc2b2d7623888a87dc1e5875e9",
++    "gitBlob": "ec661f8f65542554e1f320ed7bc9f72053b9c495"
+   },
+   "schema": "pinkha-heading-destination-original-cold-native-spec/1",
+   "scopedSource": {
+@@ -1353,32 +1353,32 @@
+     "swift",
+     "package",
+     "--package-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/original-package/PinkhaKit",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/original-package/PinkhaKit",
+     "--scratch-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/scratch",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/scratch",
+     "--cache-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/downloads",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/downloads",
+     "--config-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/configuration",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/configuration",
+     "--security-path",
+-    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/security",
++    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/security",
+     "resolve"
+   ],
+   "coldGrant": {
+-    "state": "CONDITIONALLY_BOUND_DISTINCT_COLD_R2_NOT_ACTIVATED",
+-    "literal": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+-    "expectedPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r2-control-inputs/root-one-cold-native-allocation-r2.json",
++    "state": "UNBOUND_DISTINCT_COLD_R3_SOURCE_ONLY",
++    "literal": "UNBOUND_ROOT_COLD_R3_GRANT",
++    "expectedPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r3-control-inputs/root-one-cold-native-allocation-r3.json",
+     "beforeAnyMutation": false,
+     "oneDistinctAttemptOnly": true,
+     "unboundLiteralBeforeAnyMutation": true,
+     "boundActualGrantAfterEmptyOwnPhaseMkdir": true
+   },
+   "newPrivatePaths": {
+-    "phase": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2",
+-    "originalPackageCopy": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/original-package/PinkhaKit",
+-    "scratch": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/scratch",
+-    "downloads": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/downloads",
+-    "controls": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r2-control-inputs",
++    "phase": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3",
++    "originalPackageCopy": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/original-package/PinkhaKit",
++    "scratch": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/scratch",
++    "downloads": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3/private-cache/downloads",
++    "controls": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r3-control-inputs",
+     "allMustBeAbsentBeforeTheirCreateOnlyPhase": true,
+     "noWarmRestoreOrReuse": true
+   },
+@@ -1572,10 +1572,10 @@
+     "newColdInputsNeverCopyOrReuseOldWarmCache": true
+   },
+   "currentPDFForecastAuthority": {
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-bound-r1/root-native-grant-r1/root-one-original-core12-native-grant-r1.json",
+-    "bytes": 10812,
+-    "sha256": "10ee3038bcb7e3aad091ef6318f74353ac1030cb5bd63fcbd6b89901b68231b9",
+-    "gitBlob": "e0aa6cea4490842974ebb5d465ee694e24d1ed96"
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json",
++    "bytes": 1224,
++    "sha256": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf",
++    "gitBlob": "1e56ac1184d8af58320796bed8b8f2e6dff9fb7c"
+   },
+   "priorColdSourceProposal": {
+     "runner": {
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-current-peer-proposal-r1/native-cold-r3-remote-dispatch.py
+@@ -1,13 +1,13 @@
+ import os,sys,pathlib,hashlib,json,datetime
+-ROOT_REVIEW_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ROOT_REVIEW_SHA256="UNBOUND_ROOT_COLD_R3_GRANT"
+ assert "UNBOUND" not in ROOT_REVIEW_SHA256,"Separate final Root native grant is not bound"
+ r=pathlib.Path('/Users/m1/builds/pinkha-next-255b921a/heading-destination-native')
+-runner=r/'run-heading-destination10-mac1-cold-r2.py'
+-spec=r/'native-spec-cold-r2.json'
+-assert hashlib.sha256(runner.read_bytes()).hexdigest()=='0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161'
+-assert hashlib.sha256(spec.read_bytes()).hexdigest()=='6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc'
+-assert not os.path.lexists(r/'mac1-heading-destination-cold-r2')
+-dispatch={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'runner':str(runner),'runnerSHA256':'0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161','specSHA256':'6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc','source':'d4712b7042d0928f902e1b06a5cf114c685291bd','rootReviewSHA256':ROOT_REVIEW_SHA256,'nativeAdmission':'PENDING_RUNNER_FRESH_GUARDS'}
+-with (r/'controller-cold-r2-dispatch.json').open('x') as f:json.dump(dispatch,f,indent=2,sort_keys=True)
++runner=r/'run-heading-destination10-mac1-cold-r3.py'
++spec=r/'native-spec-cold-r3.json'
++assert hashlib.sha256(runner.read_bytes()).hexdigest()=='643aa4572965450149da929d6dc81d72e91b7efc2b2d7623888a87dc1e5875e9'
++assert hashlib.sha256(spec.read_bytes()).hexdigest()=='34b1bad831053f895642e2124d01dc03ea7d9ec93a84d26a10a0934f540c3951'
++assert not os.path.lexists(r/'mac1-heading-destination-cold-r3')
++dispatch={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'runner':str(runner),'runnerSHA256':'643aa4572965450149da929d6dc81d72e91b7efc2b2d7623888a87dc1e5875e9','specSHA256':'34b1bad831053f895642e2124d01dc03ea7d9ec93a84d26a10a0934f540c3951','source':'d4712b7042d0928f902e1b06a5cf114c685291bd','rootReviewSHA256':ROOT_REVIEW_SHA256,'nativeAdmission':'PENDING_RUNNER_FRESH_GUARDS'}
++with (r/'controller-cold-r3-dispatch.json').open('x') as f:json.dump(dispatch,f,indent=2,sort_keys=True)
+ print(json.dumps(dispatch),flush=True)
+ os.execv(sys.executable,[sys.executable,str(runner)])
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-current-peer-proposal-r1/launch-native-cold-r3.py
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_COLD_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_COLD_R3_GRANT"
+ assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1")
+-SCRIPT=BASE/"native-cold-r2-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d'
+-RECEIPT=BASE/"native-cold-r2-transport.json"
+-OUT=BASE/"native-cold-r2-stdout.bin"
+-ERR=BASE/"native-cold-r2-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-current-peer-proposal-r1")
++SCRIPT=BASE/"native-cold-r3-remote-dispatch.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='e3c355b40cfa1831674ff6a1dd44462417a44ac5410c3dfd508be983f9d3bf8d'
++RECEIPT=BASE/"native-cold-r3-transport.json"
++OUT=BASE/"native-cold-r3-stdout.bin"
++ERR=BASE/"native-cold-r3-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-destination-cold-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":1200,"outerWaitSeconds":1500,"state":"preparing"}
+ p=None;retired=False
