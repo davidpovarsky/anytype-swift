@@ -1,0 +1,44 @@
+--- author-native-controller-r2.py
++++ author-native-controller-r3.py
+@@ -38,8 +38,18 @@
+ def replace(old,new,count=1,label=None):
+     global source
+     actual=source.count(old);assert actual==count,(label,actual,count,old[:120])
++    assert source.isascii() and old.isascii() and new.isascii()
++    previous=source; positions=[]; cursor=0
++    while True:
++        found=previous.find(old,cursor)
++        if found<0:break
++        positions.append(found);cursor=found+len(old)
++    assert len(positions)==count
+     source=source.replace(old,new)
+-    operations.append({"label":label or "exact literal","old":old,"new":new,"count":count})
++    operations.append({"label":label or "exact literal","old":old,"new":new,"count":count,
++        "offsetUnit":"ASCII bytes","beforeOffsets":positions,
++        "afterOffsets":[pos+i*(len(new)-len(old)) for i,pos in enumerate(positions)],
++        "beforeSHA256":h(previous.encode()),"afterSHA256":h(source.encode())})
+ def change_function(name,new):
+     nodes=[n for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name==name]
+     assert len(nodes)==1
+@@ -214,8 +224,11 @@
+ candidate_source=candidate_source.encode()
+ inverse=source
+ for op in reversed(operations):
+-    assert inverse.count(op["new"])==op["count"],(op["label"],inverse.count(op["new"]),op["count"])
+-    inverse=inverse.replace(op["new"],op["old"])
++    assert h(inverse.encode())==op["afterSHA256"]
++    for offset in reversed(op["afterOffsets"]):
++        assert inverse[offset:offset+len(op["new"])]==op["new"]
++        inverse=inverse[:offset]+op["old"]+inverse[offset+len(op["new"]):]
++    assert h(inverse.encode())==op["beforeSHA256"]
+ assert inverse.encode()==parent
+ inverse_candidate=candidate_source.decode()
+ for old,new in reversed(candidate_ops):
+@@ -351,6 +364,7 @@
+     "parentAllocation":meta(PO/"root-allocation.template.json",parent_alloc_raw),
+     "parentRootReviewSHA256":"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f",
+     "baselineWholeLiteralSubstitutions":operations,"wholeForwardAndReverseExact":True,
++    "inverseApplication":"Exact recorded ASCII byte spans, each intermediate whole-source SHA256 checked; unrelated equal new namespace text is not replaced.",
+     "candidateWholeSubstitutions":[{"old":old,"new":new,"count":1} for old,new in candidate_ops],
+     "candidateReverseToBaselineExact":True,"candidateAll43FunctionBodiesExact":True,
+     "all43ParentDefinitionsAccounted":True,"unchangedParentFunctions":unchanged,

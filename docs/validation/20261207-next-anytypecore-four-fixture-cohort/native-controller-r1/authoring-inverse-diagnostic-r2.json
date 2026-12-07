@@ -1,0 +1,24 @@
+{
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aae702ca6e08454da9846574b351235f/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.34,
+    "hub_request_id": "hreq_6c69a279f8fa4fff",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "{\"correctedAuthoring\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/author-native-controller-r2.py\", \"bytes\": 32769, \"sha256\": \"90c36dae7b4105276d4e1a2b89f0e4c36968bd4963ea02a5fa4080aa76b97a4b\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aae702ca6e08454da9846574b351235f/script.py\", line 16, in <module>\n    runpy.run_path(str(p),run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/author-native-controller-r2.py\", line 217, in <module>\n    assert inverse.count(op[\"new\"])==op[\"count\"],(op[\"label\"],inverse.count(op[\"new\"]),op[\"count\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('exact cohort namespace', 4, 2)",
+    "returncode": 1,
+    "sudo": true
+  },
+  "nativeOrMacAction": false,
+  "newAuthoringSHA256": "b04cbe9f455d958188b7cf41638ab2de3456ca7bb0f5036d1440aedf91b81201",
+  "newControllerDirectoryAbsentAfterFailure": true,
+  "oldAuthoringSHA256": "90c36dae7b4105276d4e1a2b89f0e4c36968bd4963ea02a5fa4080aa76b97a4b",
+  "reason": "A later old-prefix substitution has new-prefix text also introduced by an earlier full WORK/CONTROL replacement. Global reverse-count equality cannot distinguish those occurrences. The corrected author records exact before/after byte offsets and whole intermediate hashes; reversal only touches the original matched spans. Controller transformations themselves are unchanged.",
+  "schema": "pinkha-core40-authoring-inverse-diagnostic/2"
+}

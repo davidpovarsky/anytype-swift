@@ -1,0 +1,24 @@
+--- probe-core40-source-boundaries-r1.py
++++ probe-core40-source-boundaries-r2.py
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+ """Only extracted Core40 source functions with labelled GCP data models; no native/main."""
+-import ast, copy, hashlib, json, os, pathlib, re
++import ast, copy, hashlib, json, os, pathlib, re, stat
+ P=pathlib.Path
+ B=P("/mnt/development/projects/evidence/pinkha-next-255b921a")
+ A=B/"anytypecore-four-fixture-cohort-preclaim";N=A/"native-controller-r1";S=A/"source-r1"
+-D=N/"gcp-boundary-probe-r1"
++D=N/"gcp-boundary-probe-r2"
+ assert not D.exists();D.mkdir()
+ source_path=N/"baseline/run_original_anytypecore_cohort.py"
+ raw=source_path.read_bytes();assert hashlib.sha256(raw).hexdigest()=="d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
+@@ -88,7 +88,7 @@
+     def put(path,value):writes[str(path)]=copy.deepcopy(value)
+     ns.update(WORK=work,phase=phase,r={"nativeExit":model["nativeExit"],"tests_run":None},
+               regular=regular,command=command,put=put,save=lambda:None,tree=lambda p:{},
+-              os=os,MIB=1024**2)
++              os=os,stat=stat,MIB=1024**2)
+     observed=ns["actual_cases"]()
+     assert observed["complete40"] is model["complete"],model["name"]
+     assert observed["nativeAcceptance"] is model["accept"],model["name"]

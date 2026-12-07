@@ -1,0 +1,206 @@
+{
+  "actualHostAdmission": "NOT_RUN",
+  "baselineCandidateAll43FunctionBodiesEqual": true,
+  "candidateOnlyFourTopLevelLiteralsDiffer": true,
+  "completeOuterNamespaceAudit": "UNBOUND; bootstrap/supervisor/observer/launcher are not yet derived or executable",
+  "count": 40,
+  "dependencyEntries": 1028,
+  "dependencyPins": 3,
+  "expectedCases": [
+    "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+    "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+    "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+    "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+    "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+    "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+    "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+    "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+    "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+    "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+    "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+    "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+    "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+    "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+    "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+    "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+    "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+    "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+    "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+    "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+    "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+    "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+    "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+    "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+    "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+    "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()"
+  ],
+  "nativeAllocated": false,
+  "nativeInvocationInputs": {
+    "baselineCount": 15,
+    "candidateCurrentTemplateCount": 15,
+    "candidateNeedsOneActualDispositionInputBeforeAnyFutureGrant": true,
+    "rows": [
+      {
+        "bytes": 6408,
+        "mode": "100644",
+        "path": "canonical-phase-accounting-r2.py",
+        "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+      },
+      {
+        "bytes": 7494,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+        "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+      },
+      {
+        "bytes": 29808,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/legacy-primary.json",
+        "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+      },
+      {
+        "bytes": 11508,
+        "mode": "100644",
+        "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+        "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+      },
+      {
+        "bytes": 25826,
+        "mode": "100644",
+        "path": "cohort-compatibility-r1.json",
+        "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+      },
+      {
+        "bytes": 25383,
+        "mode": "100644",
+        "path": "cohort-pdf-array-source-review-r1.json",
+        "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+      },
+      {
+        "bytes": 61078,
+        "mode": "100644",
+        "path": "cohort-public-source-readback-r1.json",
+        "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+      },
+      {
+        "bytes": 19411,
+        "mode": "100644",
+        "path": "cohort-source-materialization-r1.json",
+        "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+      },
+      {
+        "bytes": 6459,
+        "mode": "100644",
+        "path": "historical-dictionary-target-membership.json",
+        "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+      },
+      {
+        "bytes": 21317,
+        "mode": "100644",
+        "path": "original-App-Package.resolved",
+        "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+      },
+      {
+        "bytes": 216553,
+        "mode": "100644",
+        "path": "original-dependency-git-map.json",
+        "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+      },
+      {
+        "bytes": 265863,
+        "mode": "100644",
+        "path": "original-package-inputs.json",
+        "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+      },
+      {
+        "bytes": 14861,
+        "mode": "100644",
+        "path": "original-target-membership.json",
+        "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+      },
+      {
+        "bytes": 6079,
+        "mode": "100644",
+        "path": "research-fixture-source-review.json",
+        "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+      },
+      {
+        "bytes": 4718,
+        "mode": "100644",
+        "path": "root-product-fixture-source-review.json",
+        "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+      }
+    ]
+  },
+  "newFixtureFiles": 4,
+  "oldExecutableWorkspaceControlAttemptNative10Literals": 0,
+  "originalDictionaryProductAndFixturePathsRetainedAsOneOfFour": true,
+  "originalFiles": 68,
+  "originalMapSHA256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397",
+  "profiles": {
+    "baseline": {
+      "actualInputBytes": 722766,
+      "actualInputsCount": 15,
+      "allocation": {
+        "bytes": 1113,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/root-allocation.template.json",
+        "sha256": "2771c6c0f62d852cecaa020994843da31917b0f9d179cb2433341bce254e73de"
+      },
+      "attempt": "core40-baseline-r1-20261207",
+      "control": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r1",
+      "controller": {
+        "bytes": 80774,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/run_original_anytypecore_cohort.py",
+        "sha256": "d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5"
+      },
+      "source": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+      "sourceBytes": 188829,
+      "spec": {
+        "bytes": 13898,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/native-spec.json",
+        "sha256": "4e0faec469c9e3b19f2fa70d8119a7dcde9faf57819b0a316cb576d4763544eb"
+      },
+      "work": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a"
+    },
+    "candidate": {
+      "actualInputBytes": 722766,
+      "actualInputsCount": 15,
+      "allocation": {
+        "bytes": 1124,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/candidate/root-allocation.template.json",
+        "sha256": "ec779ef474cf0f9ef5af5f3180005789801e4582f7614244b9f629d6b197c4b7"
+      },
+      "attempt": "core40-candidate-r1-20261207",
+      "control": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r1",
+      "controller": {
+        "bytes": 80778,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/candidate/run_original_anytypecore_cohort.py",
+        "sha256": "310ad2b44c948380bdb2a80814e9ec94d4a25fa73f1bc0a65fce7cac8c8093db"
+      },
+      "source": "0af837576d9632f208adab56ce87892be64113cc",
+      "sourceBytes": 189552,
+      "spec": {
+        "bytes": 13912,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/candidate/native-spec.json",
+        "sha256": "601beee6fc5024b0c575d13080ce2219565c3c83ae17dd92e2215e6ba442883c"
+      },
+      "work": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r1-255b921a"
+    }
+  },
+  "schema": "pinkha-core40-inner-namespace-input-audit/1",
+  "sourceFileCount": 72
+}

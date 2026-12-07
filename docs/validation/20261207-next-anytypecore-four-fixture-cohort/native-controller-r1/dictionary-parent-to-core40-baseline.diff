@@ -1,0 +1,445 @@
+--- original/dictionary-parent-to-core40-baseline.diff
++++ derived/dictionary-parent-to-core40-baseline.diff
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""One separately allocated original AnytypeCoreTests Catalyst baseline.
+-
+-All 68 original local package files and the identical new ten-method fixture
+-are materialized exactly. Original manifests, targets and default protoc stay
++"""One separately allocated original AnytypeCoreTests Catalyst cohort.
++
++All 68 original local package files and four unchanged ten-method fixtures
++are materialized exactly; one separately authorized profile selects 40 methods. Original manifests, targets and default protoc stay
+ unchanged. Source-only until the exact separate Root allocation is supplied.
+ """
+ import argparse, base64, datetime, fcntl, hashlib, importlib.util, json, os
+@@ -15,11 +15,17 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a")
++COHORT = "baseline"
++ATTEMPT = "core40-baseline-r1-20261207"
++WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a")
++CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r1")
++BASELINE_SOURCE = "b766e38a3f84b359d59e992eb513fbce54ee0e54"
++CANDIDATE_SOURCE = "0af837576d9632f208adab56ce87892be64113cc"
++PACKAGE_BYTES = {"baseline":188829,"candidate":189552}
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+-PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
+-FIXTURE = "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift"
++PRODUCT_BLOBS = {'Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift': {'baseline': '8875bbdcf50f9b8f2666a603513cbcb3ba364a0d', 'candidate': '492b6e64c7cd9b95b52d0b9870135d15b4352a45'}, 'Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift': {'baseline': '20b8a645ba53f376300bf43ecab712dafb4000ee', 'candidate': '03a06176990133518cac114e9a910b99d22497e8'}, 'Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift': {'baseline': '75843993db5779252edeeaabfc8860a5071c256a', 'candidate': '1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3'}}
++FIXTURES = (('Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift', 'SynchronizedArrayThrowingIterationTests', '3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c'), ('Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift', 'HandlerKeyStorageRegistrationTests', '0988f64226e91944f688755b2c6763347616136d'), ('Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift', 'SynchronizedDictionaryReleaseTests', '97d725adb804174d400320e334188681a23e961e'), ('Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift', 'SynchronizedArrayReleaseTests', 'cb0d9ae58faef0ec99b857049bb8545b855d5783'))
+ LOCAL_PACKAGES = ("Modules/AnytypeCore","Modules/Logger","Modules/AppTarget")
+ COMPILED_ROOTS = ("Modules/AnytypeCore/AnytypeCore","Modules/AnytypeCore/Tests/AnytypeCoreTests",
+                   "Modules/Logger/Sources","Modules/AppTarget/Sources")
+@@ -43,7 +49,7 @@
+ initial_allocated = 0
+ env = dict(os.environ, DEVELOPER_DIR=str(DEV), LC_ALL="C", GIT_NO_LAZY_FETCH="1",
+            GIT_OPTIONAL_LOCKS="0", GIT_ALLOW_PROTOCOL="https")
+-r = {"schema":"pinkha.original-synchronized-dictionary-native-controller/1",
++r = {"schema":"pinkha.original-anytypecore-cohort40-native-controller/1",
+      "agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+      "controller_pid":os.getpid(),"controller_pgid":os.getpgid(0),
+      "status":"PREFLIGHT","commands":[],"tests_run":0,"nativeAcceptance":False,
+@@ -346,7 +352,7 @@
+     active = [(label,p) for label,p in children
+               if id(p) not in retired_popen_identities and p.returncode is None]
+     native = active[0][1] if (not finalizing and r.get("nativeDispatched") is True
+-                             and len(active)==1 and active[0][0]=="original-native10") else None
++                             and len(active)==1 and active[0][0]=="original-native40") else None
+     inspected = 0
+     samples = []
+     races = r.setdefault("generatedCacheBudgetRaces",[])
+@@ -374,7 +380,7 @@
+                                 or p.parent!=P(directory) or p.name not in fs
+                                 or not p.is_relative_to(volatile)):
+                             raise
+-                        owner=json.loads(regular(WORK/".synchronized-dictionary-owner.json"))
++                        owner=json.loads(regular(WORK/".anytypecore-cohort40-owner.json"))
+                         assert (owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+                                 and owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"])
+                         # Every ancestor is still the exact owned, ordinary directory.
+@@ -388,7 +394,7 @@
+                             ancestor=ancestor.parent
+                         assert len(races)<256, "Finite generated-cache race evidence bound"
+                         event={"path":str(p),"at":now(),"sweep":sweep,
+-                               "childLabel":"original-native10","observedErrno":missing.errno,
++                               "childLabel":"original-native40","observedErrno":missing.errno,
+                                "originalInputsExcluded":True,"missingOnImmediateReread":None}
+                         races.append(event); raced += 1
+                         try:
+@@ -534,34 +540,57 @@
+ 
+ 
+ def package_rows():
+-    manifest=json.loads(exact_input("original-package-inputs.json","fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"))
+-    assert manifest["baseline"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-    assert manifest["candidate"]=="01eb9fe24b3da561ba208996b95c81d145c968a1"
+-    assert manifest["originalFileCount"]==68 and manifest["phaseFileCount"]==69
+-    assert manifest["baselinePackageBytes"]==139949
+-    assert manifest["newOriginalManifest"] is False and manifest["copiedClassOrSubstituteModule"] is False
++    manifest=json.loads(exact_input("original-package-inputs.json","2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"))
++    assert COHORT in ("baseline","candidate")
++    assert manifest["baseline"]==BASELINE_SOURCE and manifest["candidate"]==CANDIDATE_SOURCE
++    assert manifest["qualifiedBase"]=="83eac610282470663ef9ae493070ee4576f07d49"
++    assert manifest["originalFileCount"]==68 and manifest["phaseFileCount"]==72
++    assert manifest["baselinePackageBytes"]==PACKAGE_BYTES["baseline"]
++    assert manifest["candidatePackageBytes"]==PACKAGE_BYTES["candidate"]
++    assert manifest["originalManifestsUnchanged"] is True
++    assert manifest["allOriginal68EqualQualified83e"] is True
+     bodies={x["path"]:x["content"].encode("utf-8") for x in manifest["originalBodies"]}
+     assert len(bodies)==len(manifest["originalBodies"])==68
+-    fixture=manifest["newIdenticalFixture"]
+-    assert fixture["path"]==FIXTURE and fixture["path"] not in bodies
+-    bodies[fixture["path"]]=fixture["content"].encode("utf-8")
+-    selected=manifest["baselineFiles"]
+-    assert len(selected)==69 and set(selected)==set(bodies)
++    fixture_rows=manifest["newIdenticalFixtures"]
++    assert len(fixture_rows)==4 and len({x["path"] for x in fixture_rows})==4
++    assert {(x["path"],x["testClass"],x["gitBlob"]) for x in fixture_rows}==set(FIXTURES)
++    expected_cases=[]
++    for fixture in fixture_rows:
++        name=fixture["path"]; assert name not in bodies
++        raw=fixture["content"].encode("utf-8")
++        methods=re.findall(r"^    func (test[A-Za-z0-9_]+)\(",fixture["content"],re.M)
++        assert len(methods)==len(set(methods))==10 and methods==fixture["methods"]
++        assert len(raw)==fixture["bytes"] and hashlib.sha256(raw).hexdigest()==fixture["sha256"]
++        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==fixture["gitBlob"]
++        bodies[name]=raw
++        expected_cases.extend(fixture["testClass"]+"/"+method+"()" for method in methods)
++    assert len(expected_cases)==len(set(expected_cases))==40
++    assert sorted(expected_cases)==manifest["expectedCases"]==spec["expectedCases"]
++    variants={"baseline":bodies,"candidate":dict(bodies)}
++    changes=manifest["candidateReplacements"]
++    assert len(changes)==3 and {x["path"] for x in changes}==set(PRODUCT_BLOBS)
++    for change in changes:
++        name=change["path"]; old=change["old"].encode("utf-8"); new=change["new"].encode("utf-8")
++        assert bodies[name]==old and old!=new
++        variants["candidate"][name]=new
+     assert set(manifest["originalPackagePaths"])==set(LOCAL_PACKAGES)
+     assert manifest["compiledRoots"]==list(COMPILED_ROOTS)
+-    result={}
+-    for name,item in selected.items():
+-        assert not P(name).is_absolute() and ".." not in P(name).parts
+-        assert any(name.startswith(prefix+"/") for prefix in LOCAL_PACKAGES)
+-        raw=bodies[name]
+-        assert item["gitMode"]=="100644" and len(raw)==item["bytes"]
+-        assert hashlib.sha256(raw).hexdigest()==item["sha256"]
+-        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["gitBlob"]
+-        result[name]={**item,"content":raw}
+-    assert sum(x["bytes"] for x in result.values())==139949
+-    assert result[PRODUCT]["gitBlob"]=="20b8a645ba53f376300bf43ecab712dafb4000ee"
+-    assert result[FIXTURE]["gitBlob"]=="97d725adb804174d400320e334188681a23e961e"
+-    assert sum(name.startswith("Modules/AnytypeCore/Tests/AnytypeCoreTests/") for name in result)==7
++    for cohort in ("baseline","candidate"):
++        selected=manifest[cohort+"Files"]; phase_bodies=variants[cohort]
++        assert len(selected)==72 and set(selected)==set(phase_bodies)
++        for name,item in selected.items():
++            assert not P(name).is_absolute() and ".." not in P(name).parts
++            assert any(name.startswith(prefix+"/") for prefix in LOCAL_PACKAGES)
++            raw=phase_bodies[name]
++            assert item["gitMode"]=="100644" and len(raw)==item["bytes"]
++            assert hashlib.sha256(raw).hexdigest()==item["sha256"]
++            assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["gitBlob"]
++        assert sum(x["bytes"] for x in selected.values())==PACKAGE_BYTES[cohort]
++        for name,blobs in PRODUCT_BLOBS.items(): assert selected[name]["gitBlob"]==blobs[cohort]
++        for name,klass,blob in FIXTURES: assert selected[name]["gitBlob"]==blob
++    assert {n for n in bodies if manifest["baselineFiles"][n]!=manifest["candidateFiles"][n]}==set(PRODUCT_BLOBS)
++    result={name:{**item,"content":variants[COHORT][name]} for name,item in manifest[COHORT+"Files"].items()}
++    assert sum(name.startswith("Modules/AnytypeCore/Tests/AnytypeCoreTests/") for name in result)==10
+     return result
+ 
+ def source_snapshot():
+@@ -605,14 +634,14 @@
+                     assert p.name!="mirrors.json", "No dependency redirection in package support"
+     assert {p.name for p in (root/"Modules").iterdir()}=={"AnytypeCore","Logger","AppTarget"}
+     assert {p.name for p in root.iterdir()}=={"Modules"}
+-    return {"source":spec["source"],"files":result,"fileCount":69,"sourceBytes":139949,
+-            "wholeOriginalTestTarget":"AnytypeCoreTests","existingTestFiles":6,"newTestFiles":1,
++    return {"source":spec["source"],"files":result,"fileCount":72,"sourceBytes":PACKAGE_BYTES[COHORT],
++            "wholeOriginalTestTarget":"AnytypeCoreTests","existingTestFiles":6,"newTestFiles":4,
+             "originalManifestChanged":False,"adaptations":[]}
+ 
+ def materialize_package():
+     assert not os.path.lexists(WORK), "New exclusive original-package workspace required"
+     WORK.mkdir(mode=0o700)
+-    put(WORK/".synchronized-dictionary-owner.json",{"schema":"pinkha.synchronized-dictionary-workspace/1",
++    put(WORK/".anytypecore-cohort40-owner.json",{"schema":"pinkha.anytypecore-cohort40-workspace/1",
+         "agent_id":AGENT,"conversation_id":CONVERSATION,"createdAt":now(),
+         "source":spec["source"],"attempt":spec["attempt"],"cacheReuseSafe":False})
+     for name,item in sorted(inputs.items()):
+@@ -647,12 +676,12 @@
+     if action=="original-resolve": return ["-resolvePackageDependencies",*flags]
+     if action=="original-schemes": return ["-list","-json",*locked]
+     if action=="original-destinations": return ["-showdestinations",*locked]
+-    assert action=="original-native10"
++    assert action=="original-native40"
+     return ["test",*locked,"-destination",DESTINATION,"-jobs","1",
+             "-parallel-testing-enabled","NO","-test-timeouts-enabled","YES",
+             "-default-test-execution-time-allowance","30","-maximum-test-execution-time-allowance","60",
+-            "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests",
+-            "-resultBundlePath",str(phase/"SynchronizedDictionaryRelease.xcresult"),
++            *["-only-testing:AnytypeCoreTests/"+case.removesuffix("()") for case in spec["expectedCases"]],
++            "-resultBundlePath",str(phase/"AnytypeCoreCohort40.xcresult"),
+             "CODE_SIGNING_ALLOWED=NO"]
+ 
+ def original_dependency_map():
+@@ -716,7 +745,7 @@
+             "-c","protocol.allow=never","-c","core.fsmonitor=false","-c","gc.auto=0","-C",str(root)]
+ 
+ def checkout_provenance(root, original, expected_tree):
+-    owner=json.loads(regular(WORK/".synchronized-dictionary-owner.json"))
++    owner=json.loads(regular(WORK/".anytypecore-cohort40-owner.json"))
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+     assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
+     directories=owned_directory(root)
+@@ -864,13 +893,20 @@
+         "newDownloadChecksumIndependentlyRecomputed":False}
+ 
+ def actual_cases():
+-    fixture=regular(WORK/"source"/FIXTURE).decode("utf-8")
+-    expected=sorted("SynchronizedDictionaryReleaseTests/"+name+"()" for name in
+-                    re.findall(r"^    func (test[A-Za-z0-9_]+)\(",fixture,re.M))
+-    assert len(expected)==len(set(expected))==10 and expected==spec["expectedCases"]
+-    result_path=phase/"SynchronizedDictionaryRelease.xcresult"
++    expected=[]
++    fixture_cases={}
++    for path,klass,blob in FIXTURES:
++        raw=regular(WORK/"source"/path)
++        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob
++        methods=re.findall(r"^    func (test[A-Za-z0-9_]+)\(",raw.decode("utf-8"),re.M)
++        assert len(methods)==len(set(methods))==10
++        cases=sorted(klass+"/"+name+"()" for name in methods)
++        fixture_cases[klass]=cases; expected.extend(cases)
++    expected=sorted(expected)
++    assert len(expected)==len(set(expected))==40 and expected==spec["expectedCases"]
++    result_path=phase/"AnytypeCoreCohort40.xcresult"
+     observation={"expected":expected,"rawNativeExit":r.get("nativeExit"),
+-        "complete10":False,"nativeAcceptance":False,"cases":[],"counts":None,
++        "complete40":False,"nativeAcceptance":False,"cases":[],"counts":None,
+         "wholeAppAcceptance":False,"currentApplicationCallerClaim":False,
+         "baselineFailureAssumed":False,"resultBundlePresent":os.path.lexists(result_path)}
+     if os.path.lexists(result_path):
+@@ -905,16 +941,26 @@
+             observation.update(counts=counts,cases=found,unexpectedCases=unknown,
+                 actualNativeCaseNodes=len(nodes),rawIssueDescriptions=summary.get("testFailures"),
+                 wholeOriginalTestTargetCompiledClaim=r.get("nativeExit")==0 or bool(nodes))
+-            complete=(not unknown and len(found)==10 and sorted(x["sourceCase"] for x in found)==expected
+-                and counts["totalTestCount"]==10
++            complete=(not unknown and len(found)==40 and sorted(x["sourceCase"] for x in found)==expected
++                and counts["totalTestCount"]==40
+                 and all(type(counts[k]) is int for k in counts)
+-                and sum(counts[k] for k in ("passedTests","failedTests","skippedTests"))==10
++                and sum(counts[k] for k in ("passedTests","failedTests","skippedTests"))==40
+                 and counts["passedTests"]==sum(x["result"]=="Passed" for x in found)
+                 and counts["failedTests"]==sum(x["result"]=="Failed" for x in found)
+                 and counts["skippedTests"]==sum(x["result"]=="Skipped" for x in found))
+-            observation["complete10"]=complete
++            observation["fixtureCohorts"]={}
++            for klass,cases in fixture_cases.items():
++                actual=[row for row in found if row["sourceCase"] in cases]
++                observation["fixtureCohorts"][klass]={"expected":cases,"actualCases":actual,
++                    "complete10":len(actual)==10 and sorted(row["sourceCase"] for row in actual)==cases,
++                    "passed":sum(row["result"]=="Passed" for row in actual),
++                    "failed":sum(row["result"]=="Failed" for row in actual),
++                    "skipped":sum(row["result"]=="Skipped" for row in actual)}
++            assert len(observation["fixtureCohorts"])==4
++            observation["complete40"]=complete and all(row["complete10"] for row in observation["fixtureCohorts"].values())
++            complete=observation["complete40"]
+             observation["nativeAcceptance"]=bool(r.get("nativeExit")==0 and complete
+-                and counts["passedTests"]==10 and counts["failedTests"]==counts["skippedTests"]==0)
++                and counts["passedTests"]==40 and counts["failedTests"]==counts["skippedTests"]==0)
+             if type(counts["totalTestCount"]) is int:
+                 r["tests_run"]=counts["totalTestCount"]
+         attachments=phase/"native-attachments"
+@@ -936,9 +982,9 @@
+ def seal_complete_phase():
+     assert all(current_child_closure(label,p).get("historicallyClosed",False) for label,p in children)
+     if os.path.lexists(WORK):
+-        assert {p.name for p in WORK.iterdir()} <= {".synchronized-dictionary-owner.json","source","cache"}
+-        if os.path.lexists(WORK/".synchronized-dictionary-owner.json"):
+-            owner_raw=regular(WORK/".synchronized-dictionary-owner.json")
++        assert {p.name for p in WORK.iterdir()} <= {".anytypecore-cohort40-owner.json","source","cache"}
++        if os.path.lexists(WORK/".anytypecore-cohort40-owner.json"):
++            owner_raw=regular(WORK/".anytypecore-cohort40-owner.json")
+             with (phase/"workspace-owner-before-seal.json").open("xb") as handle: handle.write(owner_raw)
+     if leasepath is not None and os.path.lexists(leasepath):
+         lease_raw=regular(leasepath)
+@@ -956,7 +1002,7 @@
+     manifests["raw-evidence"]=evidence; payloads["raw-evidence"]=phase
+     member_count=sum(len(x) for x in manifests.values())
+     assert member_count<=150000
+-    manifest={"schema":"pinkha.synchronized-dictionary-complete-native-custody/1","attempt":spec["attempt"],
++    manifest={"schema":"pinkha.anytypecore-cohort40-complete-native-custody/1","attempt":spec["attempt"],
+         "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+         "trees":manifests,"members":member_count,"actualCases":r.get("actualCases"),
+         "nativeExit":r.get("nativeExit"),"allExistingSelectedRootsRetained":True,
+@@ -964,7 +1010,7 @@
+         "metadataRestoreQualification":False,
+         "sourceDirectoryPresent":os.path.lexists(WORK/"source"),
+         "cacheDirectoryPresent":os.path.lexists(WORK/"cache"),
+-        "originalSource69Materialized":r.get("sourceBefore",{}).get("fileCount")==69,
++        "originalSource72Materialized":r.get("sourceBefore",{}).get("fileCount")==72,
+         "nativeDispatched":r["nativeDispatched"],"retainedRoots":sorted(manifests)}
+     put(phase/"complete-manifest.json",manifest)
+     archive=phase/"complete-phase.tar.gz"
+@@ -1038,7 +1084,7 @@
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert os.getpgrp()==os.getpid(), "Explicit own controller session required"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r2")
++    assert control==CONTROL
+     for p in (P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",
+               LEDGER,LEDGER/"leases",LEDGER/"locks"):
+         st=p.lstat()
+@@ -1050,26 +1096,37 @@
+     assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_sha256
+     spec=json.loads(spec_raw); allocation=json.loads(allocation_raw)
+     controller_raw=regular(P(__file__)); controller_sha=hashlib.sha256(controller_raw).hexdigest()
+-    assert spec["schema"]=="pinkha.synchronized-dictionary-baseline-native-spec/1"
++    assert spec["schema"]=="pinkha.anytypecore-cohort40-native-spec/1"
+     assert spec["status"]=="SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT"
+-    assert spec["controllerSHA256"]==controller_sha and spec["source"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-    assert spec["candidateSourceNotAuthorized"]=="01eb9fe24b3da561ba208996b95c81d145c968a1"
+-    assert spec["cohort"]=="baseline" and spec["methods"]==10
++    assert COHORT in ("baseline","candidate")
++    expected_source=BASELINE_SOURCE if COHORT=="baseline" else CANDIDATE_SOURCE
++    other_source=CANDIDATE_SOURCE if COHORT=="baseline" else BASELINE_SOURCE
++    assert spec["controllerSHA256"]==controller_sha and spec["source"]==expected_source
++    assert spec["otherSourceNotAuthorized"]==other_source
++    assert spec["cohort"]==COHORT and spec["methods"]==40
+     assert spec["work"]==str(WORK) and spec["control"]==str(control) and spec["host"]==EXPECTED_HOST
+     assert spec["destination"]==DESTINATION and spec["jobs"]==1 and spec["simulator"] is False
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert spec["attempt"]=="baseline-r2-20261207"
+-    assert allocation["schema"]=="pinkha.synchronized-dictionary-root-native-allocation/1"
++    assert spec["attempt"]==ATTEMPT
++    assert allocation["schema"]=="pinkha.anytypecore-cohort40-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootAuthorizationReference"])
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootSourceReviewSHA256"])
+-    for key,expected in {"source":spec["source"],"cohort":"baseline","methods":10,
++    for key,expected in {"source":spec["source"],"cohort":COHORT,"methods":40,
+             "attempt":spec["attempt"],"controllerSHA256":controller_sha,"specSHA256":args.spec_sha256,
+             "host":EXPECTED_HOST,"agent_id":AGENT,"conversation_id":CONVERSATION,
+             "nativeDiskBytes":OWN_DISK,"nativeMemoryBytes":OWN_MEMORY}.items():
+         assert allocation[key]==expected, "Exact separate Root grant mismatch: "+key
+-    assert allocation["candidateAuthorized"] is False
++    assert allocation["candidateAuthorized"] is (COHORT=="candidate")
++    assert allocation["otherCohortAuthorized"] is False
++    if COHORT=="candidate":
++        # A future candidate is a separate attempt, bound to a real Root baseline
++        # disposition. No expected red result or unobserved baseline is accepted.
++        disposition=spec["baselineOutcomeDispositionSHA256"]
++        assert re.fullmatch("[0-9a-f]{64}",disposition)
++        assert allocation["baselineOutcomeDispositionSHA256"]==disposition
++        assert isinstance(json.loads(exact_input("qualified-baseline-disposition.json",disposition)),dict)
+     assert set(x["agent_id"] for x in spec["peers"])=={
+         ROOT_AGENT,"agent-30674a23edc04dc3b3771c6d255c64dd","agent-ebb7b5e133444fe2b05edab1e3730b6d"}
+     for peer in spec["peers"]:
+@@ -1095,14 +1152,14 @@
+     phase=evidence/spec["attempt"]
+     phase.mkdir(mode=0o700)
+     package=WORK/"source/Modules/AnytypeCore"
+-    leasepath=LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+spec["attempt"]+".json")
++    leasepath=LEDGER/"leases"/("pinkha-next-anytypecore-cohort40-255b921a-"+spec["attempt"]+".json")
+     assert not os.path.lexists(leasepath), "No lease replay"
+-    r.update(attempt=spec["attempt"],source=spec["source"],cohort="baseline",
++    r.update(attempt=spec["attempt"],source=spec["source"],cohort=COHORT,
+         controllerSHA256=controller_sha,specSHA256=args.spec_sha256,
+         allocationSHA256=args.allocation_sha256,workspace=str(WORK),phase=str(phase),
+-        sourceInputCount=69,sourceInputBytes=139949,fixtureMethods=10,
++        sourceInputCount=72,sourceInputBytes=PACKAGE_BYTES[COHORT],fixtureMethods=40,
+         controlsInputCount=len(expected_inputs),originalPackageManifestUnchanged=True,
+-        wholeOriginalTestTarget="AnytypeCoreTests",futureCandidateAuthorized=False)
++        wholeOriginalTestTarget="AnytypeCoreTests",otherCohortAuthorized=False)
+     for name,raw in (("executed-controller.py",controller_raw),("executed-spec.json",spec_raw),
+                      ("root-allocation.json",allocation_raw)):
+         with (phase/name).open("xb") as handle: handle.write(raw)
+@@ -1112,8 +1169,8 @@
+     save()
+ 
+ def original_xcode_command(label, limit):
+-    assert label in ("original-resolve","original-schemes","original-destinations","original-native10")
+-    owner=json.loads(regular(WORK/".synchronized-dictionary-owner.json"))
++    assert label in ("original-resolve","original-schemes","original-destinations","original-native40")
++    owner=json.loads(regular(WORK/".anytypecore-cohort40-owner.json"))
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+     assert owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"]
+     verified=[]
+@@ -1139,15 +1196,15 @@
+     finally:
+         env["GIT_ALLOW_PROTOCOL"]=previous
+ 
+-def execute_baseline(args):
++def execute_cohort(args):
+     global lease
+     validate_controls(args)
+     capacity("admission")
+-    for name in ("pinkha-synchronized-dictionary-255b921a-workspace.lock",
+-                 "pinkha-synchronized-dictionary-255b921a-private-cache.lock",
+-                 "pinkha-synchronized-dictionary-255b921a-native.lock"):
++    for name in ("pinkha-anytypecore-cohort40-255b921a-workspace.lock",
++                 "pinkha-anytypecore-cohort40-255b921a-private-cache.lock",
++                 "pinkha-anytypecore-cohort40-255b921a-native.lock"):
+         acquire(LEDGER/"locks"/name)
+-    lease={"schema":"pinkha.synchronized-dictionary-native-lease/1","agent_id":AGENT,
++    lease={"schema":"pinkha.anytypecore-cohort40-native-lease/1","agent_id":AGENT,
+         "conversation_id":CONVERSATION,"run":RUN,"state":"running","status":"ADMITTED",
+         "workspace":str(WORK),"phase":spec["attempt"],"pid":os.getpid(),"pgid":os.getpgid(0),
+         "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+@@ -1193,7 +1250,7 @@
+     capacity("preNativeAdmission")
+     r.update(status="NATIVE_RUNNING",nativeDispatched=True,tests_run=None)
+     save()
+-    row,out,err=original_xcode_command("original-native10",900)
++    row,out,err=original_xcode_command("original-native40",900)
+     r["nativeExit"]=row["exit"]; save()
+     actual_cases()
+     after=dependency_snapshot("after-native")
+@@ -1228,7 +1285,7 @@
+     r["allActualChildrenClosed"]=all_closed; r["innerChildrenClosed"]=all_closed
+     r["closure_pending"]=not all_closed
+     for row in r["commands"]:
+-        if row["label"]=="original-native10" and "exit" in row: r["nativeExit"]=row["exit"]
++        if row["label"]=="original-native40" and "exit" in row: r["nativeExit"]=row["exit"]
+         if row["label"]=="original-resolve" and "exit" in row: r["resolveExit"]=row["exit"]
+     if phase is None:
+         assert not children
+@@ -1263,12 +1320,12 @@
+     elif not r.get("custodyComplete") or not r.get("sourceStable") or not r.get("dependenciesStable"):
+         exit_code=1; status="CUSTODY_OR_SOURCE_QUALIFICATION_FAILED"
+     elif native_exit==0 and r.get("nativeAcceptance"):
+-        exit_code=0; status="ACTUAL_BASELINE10_PASS_ALL_CUSTODY_CLOSED"
++        exit_code=0; status="ACTUAL_CORE40_"+COHORT.upper()+"_PASS_ALL_CUSTODY_CLOSED"
+     elif native_exit is not None and native_exit!=0:
+         exit_code=native_exit if isinstance(native_exit,int) and 0<native_exit<126 else 125
+-        status="ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED"
++        status="ACTUAL_CORE40_"+COHORT.upper()+"_RESULT_RETAINED_ALL_CUSTODY_CLOSED"
+     else:
+-        exit_code=1; status="ACTUAL_NATIVE_OUTPUT_NOT_QUALIFIED_AS10"
++        exit_code=1; status="ACTUAL_NATIVE_OUTPUT_NOT_QUALIFIED_AS40"
+     r.update(status=status,exit=exit_code,finishedAt=now(),finalResourceObservations=budget_highwater,
+              pendingCandidateAuthorized=False,originalOwnersReleased=False)
+     try:
+@@ -1281,7 +1338,7 @@
+             if all_closed: lease.pop("child_pid",None)
+             lease_save()
+             r["finishedLeaseSHA256"]=sha(leasepath)
+-        owner_path=WORK/".synchronized-dictionary-owner.json"
++        owner_path=WORK/".anytypecore-cohort40-owner.json"
+         if os.path.lexists(owner_path):
+             owner=json.loads(regular(owner_path))
+             assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+@@ -1318,7 +1375,7 @@
+     signal.alarm(2100)
+     error=None
+     try:
+-        execute_baseline(args)
++        execute_cohort(args)
+     except BaseException as caught:
+         error=caught
+         r["traceback"]=traceback.format_exc()

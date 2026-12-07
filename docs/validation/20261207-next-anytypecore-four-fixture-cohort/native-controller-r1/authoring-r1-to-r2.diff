@@ -1,0 +1,20 @@
+--- author-native-controller-r1.py
++++ author-native-controller-r2.py
+@@ -131,7 +131,7 @@
+ # Replace only the original function's source-derived case prefix. The original
+ # streaming XCResult parsing, raw issue retention and attachment reads remain.
+ old=ast.get_source_segment(source,next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=="actual_cases"))
+-new=old.replace('''    fixture=regular(WORK/"source"/FIXTURE).decode("utf-8")
++new=old.replace(r'''    fixture=regular(WORK/"source"/FIXTURE).decode("utf-8")
+     expected=sorted("SynchronizedDictionaryReleaseTests/"+name+"()" for name in
+                     re.findall(r"^    func (test[A-Za-z0-9_]+)\(",fixture,re.M))
+     assert len(expected)==len(set(expected))==10 and expected==spec["expectedCases"]''',
+@@ -194,7 +194,7 @@
+ replace('wholeOriginalTestTarget="AnytypeCoreTests",futureCandidateAuthorized=False)',
+         'wholeOriginalTestTarget="AnytypeCoreTests",otherCohortAuthorized=False)')
+ replace('def execute_baseline(args):','def execute_cohort(args):')
+-replace('execute_baseline(args)','execute_cohort(args)')
++replace('        execute_baseline(args)','        execute_cohort(args)')
+ replace('"ACTUAL_BASELINE10_PASS_ALL_CUSTODY_CLOSED"',
+         '"ACTUAL_CORE40_"+COHORT.upper()+"_PASS_ALL_CUSTODY_CLOSED"')
+ replace('"ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED"',

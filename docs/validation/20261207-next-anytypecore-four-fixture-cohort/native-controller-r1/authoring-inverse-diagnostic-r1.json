@@ -1,0 +1,24 @@
+{
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b5ad1f8f06a341ce919a11925875d145/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.35,
+    "hub_request_id": "hreq_a65eb2bace2843db",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "{\"authoringSource\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/author-native-controller-r1.py\", \"bytes\": 32752, \"sha256\": \"084604dab594472698b3c6f991c4921c14b28d59cd64cbb0c655f8840d63bdf1\"}\n/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/author-native-controller-r1.py:134: SyntaxWarning: invalid escape sequence '\\('\n  new=old.replace('''    fixture=regular(WORK/\"source\"/FIXTURE).decode(\"utf-8\")\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b5ad1f8f06a341ce919a11925875d145/script.py\", line 6, in <module>\n    runpy.run_path(str(p),run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/author-native-controller-r1.py\", line 217, in <module>\n    assert inverse.count(op[\"new\"])==op[\"count\"],(op[\"label\"],inverse.count(op[\"new\"]),op[\"count\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('exact literal', 2, 1)",
+    "returncode": 1,
+    "sudo": true
+  },
+  "correctedAuthoringSHA256": "90c36dae7b4105276d4e1a2b89f0e4c36968bd4963ea02a5fa4080aa76b97a4b",
+  "nativeOrMacAction": false,
+  "newControllerDirectoryAbsentAfterFailure": true,
+  "originalAuthoringSHA256": "084604dab594472698b3c6f991c4921c14b28d59cd64cbb0c655f8840d63bdf1",
+  "reason": "Inverse of an unanchored call-site substitution matched the renamed declaration as well; scope the main call substitution to its original eight-space indentation. Also preserve the exact regex string with raw Python syntax. Both changes affect the GCP authoring script, not any executed controller.",
+  "schema": "pinkha-core40-authoring-inverse-diagnostic/1"
+}

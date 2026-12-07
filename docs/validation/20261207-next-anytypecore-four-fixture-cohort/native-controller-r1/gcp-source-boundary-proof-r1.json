@@ -1,0 +1,283 @@
+{
+  "SwiftOrMacExecution": false,
+  "caseCount": 13,
+  "cases": [
+    {
+      "complete40": true,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 40,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "all40_pass_with_zero_native_exit",
+      "nativeAcceptance": true,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": true,
+      "counts": {
+        "failedTests": 2,
+        "passedTests": 38,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "actual_two_failed_methods_preserved",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": true,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 40,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "nonzero_native_exit_not_green",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 39,
+        "skippedTests": 0,
+        "totalTestCount": 39
+      },
+      "modeledCalls": 3,
+      "name": "missing_one_case_not_complete",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 40,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "duplicate_identity_not_complete",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 41,
+        "skippedTests": 0,
+        "totalTestCount": 41
+      },
+      "modeledCalls": 3,
+      "name": "extra_unknown_case_not_complete",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 40,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "summary_disagrees_with_actual_case_results",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": true,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": 39,
+        "skippedTests": 1,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "skipped_case_is_not_acceptance",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": null,
+      "modeledCalls": 0,
+      "name": "no_result_bundle_keeps_counts_null",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": null,
+      "modeledCalls": 3,
+      "name": "failed_original_result_reader_keeps_counts_null",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 1,
+        "passedTests": 39,
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "unknown_result_value_not_complete",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "complete40": false,
+      "counts": {
+        "failedTests": 0,
+        "passedTests": "40",
+        "skippedTests": 0,
+        "totalTestCount": 40
+      },
+      "modeledCalls": 3,
+      "name": "noninteger_summary_not_complete",
+      "nativeAcceptance": false,
+      "status": "SOURCE_BOUNDARY_PASS"
+    },
+    {
+      "fixtureSHAChanged": true,
+      "modelOnly": true,
+      "name": "changed_fixture_bytes_refused_before_native_reader",
+      "refused": true,
+      "status": "SOURCE_BOUNDARY_PASS"
+    }
+  ],
+  "exactSelectors": [
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease"
+  ],
+  "functions": {
+    "actual_cases": {
+      "bytes": 5493,
+      "sha256": "ed989fe08e64ec7e1608ea33eb99dc197e09d63b1981d10cc980ae2caa42519c"
+    },
+    "package_rows": {
+      "bytes": 3664,
+      "sha256": "1a2b332cabc0f766c6aff8f5b3899de7372ca9f0908d9e7fc90dbed14a2f0802"
+    },
+    "xcode_arguments": {
+      "bytes": 1089,
+      "sha256": "c4991d80ceb013d8545ddda5217f946c20136bb7cad53e5839885c77a7cc25bb"
+    }
+  },
+  "models": "These are explicit local JSON/XCResult-structure models and original source-byte checks, not native outcomes, owned-child observations or compiler acceptance.",
+  "nativeAcceptanceRemains": "NOT_RUN",
+  "original40SourceCases": [
+    "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+    "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+    "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+    "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+    "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+    "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+    "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+    "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+    "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+    "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+    "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+    "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+    "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+    "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+    "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+    "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+    "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+    "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+    "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+    "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+    "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+    "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+    "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+    "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+    "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+    "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+    "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+    "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+    "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+    "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+    "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()"
+  ],
+  "packageProfiles": [
+    {
+      "allActualGCPMaterializedBytesExact": true,
+      "bytes": 188829,
+      "candidateChangedProductFiles": 0,
+      "cohort": "baseline",
+      "files": 72,
+      "fixtureFiles": 4
+    },
+    {
+      "allActualGCPMaterializedBytesExact": true,
+      "bytes": 189552,
+      "candidateChangedProductFiles": 3,
+      "cohort": "candidate",
+      "files": 72,
+      "fixtureFiles": 4
+    }
+  ],
+  "processesSpawned": 0,
+  "schema": "pinkha-core40-extracted-source-boundary-check/1",
+  "source": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline/run_original_anytypecore_cohort.py",
+  "sourceSHA256": "d250f092242db8d669dd39bee86371eb6acb712b1774f8857f882e9b1ee87cd5",
+  "status": "GCP_SOURCE_BOUNDARIES_PASS_NATIVE_NOT_RUN",
+  "wholeControllerMainExecuted": false
+}

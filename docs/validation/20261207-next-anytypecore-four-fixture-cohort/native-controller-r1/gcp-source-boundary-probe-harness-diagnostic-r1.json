@@ -1,0 +1,23 @@
+{
+  "MacOrSwiftExecution": false,
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c32f171f1ee240f4a1831dbaf32c3907/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.96,
+    "hub_request_id": "hreq_d88cf5d1091645eb",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "{\"probeScript\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/probe-core40-source-boundaries-r1.py\", \"bytes\": 9558, \"sha256\": \"debc7c29a8200b331a25583eabcb168be61222525d047086950d87896ae7124a\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c32f171f1ee240f4a1831dbaf32c3907/script.py\", line 6, in <module>\n    runpy.run_path(str(p),run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/probe-core40-source-boundaries-r1.py\", line 92, in <module>\n    observed=ns[\"actual_cases\"]()\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"EXTRACTED_SOURCE_FUNCTIONS_ONLY\", line 74, in actual_cases\nNameError: name 'stat' is not defined. Did you forget to import 'stat'?",
+    "returncode": 1,
+    "sudo": true
+  },
+  "cause": "The extracted function namespace omitted its imported stat module; the first modeled bundle type assertion raised NameError. The original controller imports stat and is unchanged. The first isolated GCP model directory and all raw outputs are retained.",
+  "correctedProbeSHA256": "7eef348c56e593a1c570a4a8c35734647dc9606d254364c76e7064af2cbe5142",
+  "originalControllerUnchanged": true,
+  "schema": "pinkha-core40-source-probe-harness-diagnostic/1"
+}

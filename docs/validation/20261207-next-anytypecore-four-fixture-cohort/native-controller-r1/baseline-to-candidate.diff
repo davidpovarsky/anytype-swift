@@ -1,0 +1,17 @@
+--- original/baseline-to-candidate.diff
++++ derived/baseline-to-candidate.diff
+@@ -15,10 +15,10 @@
+ RUN = "chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-COHORT = "baseline"
+-ATTEMPT = "core40-baseline-r1-20261207"
+-WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r1-255b921a")
+-CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r1")
++COHORT = "candidate"
++ATTEMPT = "core40-candidate-r1-20261207"
++WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r1-255b921a")
++CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r1")
+ BASELINE_SOURCE = "b766e38a3f84b359d59e992eb513fbce54ee0e54"
+ CANDIDATE_SOURCE = "0af837576d9632f208adab56ce87892be64113cc"
+ PACKAGE_BYTES = {"baseline":188829,"candidate":189552}
