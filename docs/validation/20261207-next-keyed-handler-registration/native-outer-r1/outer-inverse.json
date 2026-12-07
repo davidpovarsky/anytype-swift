@@ -1,0 +1,508 @@
+{
+  "derivations": [
+    {
+      "bytes": 19690,
+      "changedDefinitions": [
+        "observe_cancel",
+        "reconcile"
+      ],
+      "file": "remote_supervisor.py",
+      "operations": [
+        {
+          "count": 10,
+          "new": "keyed-handler",
+          "old": "synchronized-array"
+        },
+        {
+          "count": 1,
+          "new": "HandlerKeyStorage",
+          "old": "SynchronizedArray"
+        },
+        {
+          "count": 1,
+          "new": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "old": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
+        },
+        {
+          "count": 1,
+          "new": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "old": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+        },
+        {
+          "count": 1,
+          "new": "139753",
+          "old": "136794"
+        }
+      ],
+      "parent": {
+        "bytes": 19740,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/remote_supervisor.py",
+        "sha256": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b"
+      },
+      "sha256": "324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e",
+      "unchangedDefinitions": [
+        "now",
+        "sha",
+        "regular",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "reap",
+        "observe",
+        "forward_cancel"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 10482,
+      "changedDefinitions": [],
+      "file": "read_native_closure.py",
+      "operations": [
+        {
+          "count": 9,
+          "new": "keyed-handler",
+          "old": "synchronized-array"
+        },
+        {
+          "count": 1,
+          "new": "139753",
+          "old": "136794"
+        }
+      ],
+      "parent": {
+        "bytes": 10527,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/read_native_closure.py",
+        "sha256": "8d490a61127e0dcf7a679cd54c3990c1e0eab6411ba3ffc188edd8af12b1e872"
+      },
+      "sha256": "3fe8d945f072156edfaaaa36ebfe39e7a95b18bb90bf826876192a924185e32e",
+      "unchangedDefinitions": [
+        "take",
+        "identity",
+        "absent",
+        "probe",
+        "control_hash"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 12700,
+      "changedDefinitions": [],
+      "file": "control_bootstrap.py",
+      "operations": [
+        {
+          "count": 5,
+          "new": "keyed-handler",
+          "old": "synchronized-array"
+        },
+        {
+          "count": 1,
+          "new": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "old": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
+        },
+        {
+          "count": 1,
+          "new": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "old": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+        }
+      ],
+      "parent": {
+        "bytes": 12725,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/control_bootstrap.py",
+        "sha256": "cc6f6f6b1bdcc3b182cfde11760a7aab9ea06b889ad309f33b071a7758984621"
+      },
+      "sha256": "1b867282edb42dd220946effcf0ba985cbb5be349edf9941c3195a465bc8da20",
+      "unchangedDefinitions": [
+        "interrupted",
+        "record",
+        "directory",
+        "regular",
+        "disk_admission"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 2744,
+      "changedDefinitions": [],
+      "file": "cancel_native.py",
+      "operations": [
+        {
+          "count": 3,
+          "new": "keyed-handler",
+          "old": "synchronized-array"
+        }
+      ],
+      "parent": {
+        "bytes": 2759,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/cancel_native.py",
+        "sha256": "08eff7370ba9237869aecaceaf9d9753a874b3c08169d06054e0fe9386e9d9da"
+      },
+      "sha256": "a012fadec401d280744fada1621821167081e52e7bf87172a759e9cbbbccb324",
+      "unchangedDefinitions": [],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 25486,
+      "changedDefinitions": [
+        "run_small",
+        "read_snapshot"
+      ],
+      "file": "gcp_launcher.template.py",
+      "operations": [
+        {
+          "count": 17,
+          "new": "keyed-handler",
+          "old": "synchronized-array"
+        },
+        {
+          "count": 7,
+          "new": "keyed-handler-registration-preclaim",
+          "old": "keyed-handler-throwing-iteration-preclaim"
+        },
+        {
+          "count": 1,
+          "new": "HandlerKeyStorage",
+          "old": "SynchronizedArray"
+        },
+        {
+          "count": 1,
+          "new": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "old": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
+        },
+        {
+          "count": 1,
+          "new": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "old": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+        },
+        {
+          "count": 1,
+          "new": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1",
+          "old": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607"
+        },
+        {
+          "count": 1,
+          "new": "324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e",
+          "old": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b"
+        },
+        {
+          "count": 1,
+          "new": "3fe8d945f072156edfaaaa36ebfe39e7a95b18bb90bf826876192a924185e32e",
+          "old": "8d490a61127e0dcf7a679cd54c3990c1e0eab6411ba3ffc188edd8af12b1e872"
+        },
+        {
+          "count": 1,
+          "new": "1b867282edb42dd220946effcf0ba985cbb5be349edf9941c3195a465bc8da20",
+          "old": "cc6f6f6b1bdcc3b182cfde11760a7aab9ea06b889ad309f33b071a7758984621"
+        },
+        {
+          "count": 1,
+          "new": "a012fadec401d280744fada1621821167081e52e7bf87172a759e9cbbbccb324",
+          "old": "08eff7370ba9237869aecaceaf9d9753a874b3c08169d06054e0fe9386e9d9da"
+        },
+        {
+          "count": 1,
+          "new": "expected_reviews={\"controller\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\"sha256\":\"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_REQUIRED\"},\"whole-original-package-route\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/whole-original-route-r1/public-full-readback-r1.json\",\"sha256\":\"1094d52d6b29cdf7ddd8c1a28ff346d2f12d82773238cef60a123cf608bddef2\"},\"native-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"e9873cd45515e9c8ed87c3c7a86910549e2a8bda4a9070efd5f22c3802c567f5\"},\"original-product-fixture\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/source-r1/root-whole-source-review-r1.json\",\"sha256\":\"963502f42dd61696650b11dc0632260436e1bb01f351a668428b5079e38c2c45\"},\"original-fixture-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-keyed-handler-registration-ten-fixture-source-review-r1.json\",\"sha256\":\"15afd74e865cf22141a97df5aacf9cad27590ae698a64bf38508649ec433ac75\"},\"source-scope-allocation\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-source-allocation-r1.json\",\"sha256\":\"33ba5c9b5be772ece689cdc637edd23666fd9f4d2aaf72ad9b97af7ac94c63c0\"},\"parent-outer-lifecycle\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/root-outer-source-review-r2.json\",\"sha256\":\"097df118513eae248f9601968935da0defd194170c843dc93fb02d737a8c58ea\"}}",
+          "old": "expected_reviews={\"controller\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\"sha256\":\"99f257b142320d4d779d99a48331e33cb11a0357eb46a64dc996ec988e6f5a6a\"},\"whole-original-package-route\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-route-r1/public-full-readback-r1.json\",\"sha256\":\"aaef433cc122b6bf4add44eb693fd2ca4886b02a29dfcdaee22fdfeb189f6478\"},\"native-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"1633661e97b6aff2dcf2159675b84d35fddc927853cc41124942eca7c9463394\"},\"original-product-fixture\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-original-product-and-fixture-source-review-r1.json\",\"sha256\":\"e15fcfdc2f82aa4f76d3ef18787bb2a13410b34691911dcf5f94b482bec725c6\"},\"original-fixture-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-keyed-handler-ten-fixture-source-review-r1.json\",\"sha256\":\"7dec895c4a229298db4637ca92b1f3f1ca242bee3a26f0b7fcc401cf6c701ae5\"},\"source-scope-allocation\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-source-allocation-r1.json\",\"sha256\":\"45818d5972edfe16e0fa9d92e214a8a6f43efc8f5d5198bceb9992587ab518f7\"},\"parent-outer-lifecycle\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/root-outer-source-review-r7.json\",\"sha256\":\"e21b03dbfb72b8732e645e1048edf6facb3d3776c81d507cd519f2880137d300\"}}"
+        }
+      ],
+      "parent": {
+        "bytes": 25622,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/gcp_launcher.py",
+        "sha256": "980d086b189b17ec0d0c485c76af7b4c15a8a8c4103d2238defc386ed9e2f6ff"
+      },
+      "sha256": "1126cd558f54c31d5ce1bbdb6f57b2fa9c712cf97ef5e7abfda3f2998c3c806e",
+      "unchangedDefinitions": [
+        "now",
+        "plain",
+        "digest",
+        "put",
+        "save",
+        "absent",
+        "on_signal",
+        "ssh_argv",
+        "start",
+        "reap",
+        "observe",
+        "wait_until",
+        "stop_local",
+        "finish_local",
+        "remote",
+        "request_cancel"
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 1022,
+      "file": "root-allocation.template.json",
+      "jsonOperations": [
+        {
+          "new": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "old": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+          "path": [
+            "controllerSHA256"
+          ]
+        },
+        {
+          "new": "pinkha.keyed-handler-root-native-allocation/1",
+          "old": "pinkha.synchronized-array-root-native-allocation/1",
+          "path": [
+            "schema"
+          ]
+        },
+        {
+          "new": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "old": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+          "path": [
+            "source"
+          ]
+        },
+        {
+          "new": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1",
+          "old": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607",
+          "path": [
+            "specSHA256"
+          ]
+        },
+        {
+          "new": "324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e",
+          "old": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b",
+          "path": [
+            "supervisorSHA256"
+          ]
+        }
+      ],
+      "parent": {
+        "bytes": 1027,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/root-allocation.template.json",
+        "sha256": "2cfe05d127813faee5e30c8a6ce99321485a8b8c7991da8b911310fd8a1da6d8"
+      },
+      "sha256": "0bf417939b8b0a2fa7a3215180ffef98bd89fc3ad04b913aa692523136ea074b",
+      "wholeInverseExact": true
+    },
+    {
+      "bytes": 5328,
+      "file": "launch-spec.template.json",
+      "jsonOperations": [
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-allocation.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/root-allocation.json",
+          "path": [
+            "allocationGCPPath"
+          ]
+        },
+        {
+          "new": "1b867282edb42dd220946effcf0ba985cbb5be349edf9941c3195a465bc8da20",
+          "old": "cc6f6f6b1bdcc3b182cfde11760a7aab9ea06b889ad309f33b071a7758984621",
+          "path": [
+            "bootstrapSHA256"
+          ]
+        },
+        {
+          "new": "a012fadec401d280744fada1621821167081e52e7bf87172a759e9cbbbccb324",
+          "old": "08eff7370ba9237869aecaceaf9d9753a874b3c08169d06054e0fe9386e9d9da",
+          "path": [
+            "cancelReaderSHA256"
+          ]
+        },
+        {
+          "new": "3fe8d945f072156edfaaaa36ebfe39e7a95b18bb90bf826876192a924185e32e",
+          "old": "8d490a61127e0dcf7a679cd54c3990c1e0eab6411ba3ffc188edd8af12b1e872",
+          "path": [
+            "closureReaderSHA256"
+          ]
+        },
+        {
+          "new": "/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a/native-r1",
+          "old": "/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a/native-r1",
+          "path": [
+            "control"
+          ]
+        },
+        {
+          "new": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4",
+          "old": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d",
+          "path": [
+            "controllerSHA256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-native-execution/baseline-r1-20261207",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-native-execution/baseline-r1-20261207",
+          "path": [
+            "gcpExecutionDirectory"
+          ]
+        },
+        {
+          "new": "1126cd558f54c31d5ce1bbdb6f57b2fa9c712cf97ef5e7abfda3f2998c3c806e",
+          "old": "e3f7c792dda04a80d1e37523d4c02cda22e52bdac109fdc25a9a18fa854fee85",
+          "path": [
+            "launcherSHA256"
+          ]
+        },
+        {
+          "new": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1",
+          "old": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607",
+          "path": [
+            "nativeSpecSHA256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+          "path": [
+            "reviewInputs",
+            "controller",
+            "path"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/public-full-readback-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/public-full-readback-r1.json",
+          "path": [
+            "reviewInputs",
+            "native-controller-public-readback",
+            "path"
+          ]
+        },
+        {
+          "new": "e9873cd45515e9c8ed87c3c7a86910549e2a8bda4a9070efd5f22c3802c567f5",
+          "old": "1633661e97b6aff2dcf2159675b84d35fddc927853cc41124942eca7c9463394",
+          "path": [
+            "reviewInputs",
+            "native-controller-public-readback",
+            "sha256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-keyed-handler-registration-ten-fixture-source-review-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-array-ten-fixture-source-review-r1.json",
+          "path": [
+            "reviewInputs",
+            "original-fixture-peer",
+            "path"
+          ]
+        },
+        {
+          "new": "15afd74e865cf22141a97df5aacf9cad27590ae698a64bf38508649ec433ac75",
+          "old": "7dec895c4a229298db4637ca92b1f3f1ca242bee3a26f0b7fcc401cf6c701ae5",
+          "path": [
+            "reviewInputs",
+            "original-fixture-peer",
+            "sha256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/source-r1/root-whole-source-review-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/root-original-product-and-fixture-source-review-r1.json",
+          "path": [
+            "reviewInputs",
+            "original-product-fixture",
+            "path"
+          ]
+        },
+        {
+          "new": "963502f42dd61696650b11dc0632260436e1bb01f351a668428b5079e38c2c45",
+          "old": "e15fcfdc2f82aa4f76d3ef18787bb2a13410b34691911dcf5f94b482bec725c6",
+          "path": [
+            "reviewInputs",
+            "original-product-fixture",
+            "sha256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/root-outer-source-review-r2.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/root-outer-source-review-r7.json",
+          "path": [
+            "reviewInputs",
+            "parent-outer-lifecycle",
+            "path"
+          ]
+        },
+        {
+          "new": "097df118513eae248f9601968935da0defd194170c843dc93fb02d737a8c58ea",
+          "old": "e21b03dbfb72b8732e645e1048edf6facb3d3776c81d507cd519f2880137d300",
+          "path": [
+            "reviewInputs",
+            "parent-outer-lifecycle",
+            "sha256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/root-source-allocation-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/root-source-allocation-r1.json",
+          "path": [
+            "reviewInputs",
+            "source-scope-allocation",
+            "path"
+          ]
+        },
+        {
+          "new": "33ba5c9b5be772ece689cdc637edd23666fd9f4d2aaf72ad9b97af7ac94c63c0",
+          "old": "45818d5972edfe16e0fa9d92e214a8a6f43efc8f5d5198bceb9992587ab518f7",
+          "path": [
+            "reviewInputs",
+            "source-scope-allocation",
+            "sha256"
+          ]
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/whole-original-route-r1/public-full-readback-r1.json",
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-route-r1/public-full-readback-r1.json",
+          "path": [
+            "reviewInputs",
+            "whole-original-package-route",
+            "path"
+          ]
+        },
+        {
+          "new": "1094d52d6b29cdf7ddd8c1a28ff346d2f12d82773238cef60a123cf608bddef2",
+          "old": "aaef433cc122b6bf4add44eb693fd2ca4886b02a29dfcdaee22fdfeb189f6478",
+          "path": [
+            "reviewInputs",
+            "whole-original-package-route",
+            "sha256"
+          ]
+        },
+        {
+          "new": "pinkha.keyed-handler-native-launch-spec/1",
+          "old": "pinkha.synchronized-array-native-launch-spec/1",
+          "path": [
+            "schema"
+          ]
+        },
+        {
+          "new": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+          "old": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+          "path": [
+            "source"
+          ]
+        },
+        {
+          "new": "324ff5d2bc8dfa928d337820b00b3deab4feafb3e398db713dcae76acbfc356e",
+          "old": "8620995bb0a05c4ac6a1ffa262843631e7d23e37133e5eff21e50ab516d9930b",
+          "path": [
+            "supervisorSHA256"
+          ]
+        },
+        {
+          "new": "/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a",
+          "old": "/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a",
+          "path": [
+            "workspace"
+          ]
+        }
+      ],
+      "parent": {
+        "bytes": 5410,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/launch-spec.template.json",
+        "sha256": "01bcc6cadfbe16b164a9ec0d7eb4ddc70728f186790aa3ce77f856aa2ec6b88e"
+      },
+      "sha256": "6831986b4eb7fad4f3d329672b304e7a0e95cb2a7d8e1db5d74418146b7b4b99",
+      "wholeInverseExact": true
+    }
+  ],
+  "parentReviewIsNotChildOrRuntimeAcceptance": true,
+  "parentSourceReview": "097df118513eae248f9601968935da0defd194170c843dc93fb02d737a8c58ea",
+  "schema": "pinkha-keyed-handler-outer-source-inverse/1",
+  "sourceOnly": true
+}

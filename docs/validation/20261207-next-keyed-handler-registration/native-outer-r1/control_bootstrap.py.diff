@@ -1,0 +1,44 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-outer-r1/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/control_bootstrap.py
+@@ -2,18 +2,18 @@
+ from pathlib import Path
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+-ROOT=Path("/Users/m1/builds/pinkha-next-synchronized-array-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a")
++ROOT=Path("/Users/m1/builds/pinkha-next-keyed-handler-controls-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a")
+ AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-SOURCE="93c11ac3bd0ca85e9abb212d2a4c94791fe39834"
+-CONTROL_SHA="096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
++SOURCE="0aa56a45ff22c29f0d46b93d88aec23df071aad1"
++CONTROL_SHA="7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+-r={"schema":"pinkha.synchronized-array-native-bootstrap/1","agent_id":AGENT,
++r={"schema":"pinkha.keyed-handler-native-bootstrap/1","agent_id":AGENT,
+    "conversation_id":CONVERSATION,"run":RUN,"host":socket.gethostname(),
+    "pid":os.getpid(),"pgid":os.getpgrp(),"files":{},"status":"PREFLIGHT",
+    "source":SOURCE,"nativeTestsByBootstrap":0,"generatorInvocations":0,"compilerCommands":0,
+@@ -103,7 +103,7 @@
+     payload=sys.stdin.buffer.read(2*MIB+1)
+     assert len(payload)<=2*MIB and hashlib.sha256(payload).hexdigest()==CFG["payloadSHA256"]
+     obj=json.loads(payload)
+-    assert obj["schema"]=="pinkha.synchronized-array-native-control-payload/1"
++    assert obj["schema"]=="pinkha.keyed-handler-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+     assert re.fullmatch("baseline-r1-20261207",obj["attempt"])
+@@ -122,7 +122,7 @@
+     assert sum(map(len,files.values()))<=MIB
+     allocation=json.loads(files["root-allocation.json"])
+     assert hashlib.sha256(files["root-allocation.json"]).hexdigest()==CFG["allocationSHA256"]
+-    assert allocation["schema"]=="pinkha.synchronized-array-root-native-allocation/1"
++    assert allocation["schema"]=="pinkha.keyed-handler-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert allocation["root_agent_id"]=="agent-47d24eb4e77347f6a89ad79ed46edd17"
+     for key,expected_value in {"agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,"source":SOURCE,
