@@ -1,0 +1,81 @@
+{
+  "actualChildClosure": [],
+  "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "allActualChildrenClosed": true,
+  "allocationSHA256": "526bd28b9d6e367ff1d8181880358fa1d72f7a90d59424cc3391c31efc2bc4a2",
+  "attempt": "baseline-r2-20261207-0540",
+  "cacheReuseSafe": false,
+  "canonicalAccountingProofs": [
+    {
+      "bytes": 11508,
+      "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 29808,
+      "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 7494,
+      "path": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    }
+  ],
+  "closure_pending": false,
+  "cohort": "baseline",
+  "commands": [],
+  "controllerSHA256": "92d15a72b1de434ab8e16a9cad06bb6eb52a612619ec1dbf63e89d357e81e493",
+  "controller_pgid": 93468,
+  "controller_pid": 93468,
+  "controlsInputCount": 31,
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "createdAt": "2026-12-07T05:50:28.478392+00:00",
+  "custodyComplete": false,
+  "custodyError": "KeyError('original-package')",
+  "deviceActions": 0,
+  "error": {
+    "message": "Original failure tree membership changed",
+    "type": "AssertionError"
+  },
+  "exit": 75,
+  "finalResourceObservations": {
+    "allocatedGrowthBytes": 0,
+    "childMaxRSSBytes": 0,
+    "conservativeHighWaterSumBytes": 0,
+    "selfMaxRSSBytes": 0
+  },
+  "finishedAt": "2026-12-07T05:50:28.509506+00:00",
+  "fixtureMethods": 13,
+  "futureCandidateAuthorized": false,
+  "generatorInvocations": 0,
+  "innerChildrenClosed": true,
+  "nativeAcceptance": false,
+  "nativeDispatched": false,
+  "originalOwnersReleased": false,
+  "originalPackageManifestUnchanged": true,
+  "pendingCandidateAuthorized": false,
+  "phase": "/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/evidence/baseline-r2-20261207-0540",
+  "policyInputs": {
+    "/Users/m1/AGENTS.md": {
+      "present": true,
+      "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+    },
+    "/Users/m1/builds/AGENTS.md": {
+      "present": true,
+      "sha256": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76"
+    }
+  },
+  "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+  "schema": "pinkha.original-task-stream-native-controller/1",
+  "simulatorActions": 0,
+  "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "sourceInputBytes": 54669,
+  "sourceInputCount": 15,
+  "sourceStable": false,
+  "specSHA256": "25ca574936653167da6caecc53d421ecfcf227e8970e8da3ffecb84705a79d8a",
+  "status": "ACTUAL_PHASE_FAILURE_RETAINED",
+  "tests_run": 0,
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/run_original_task_stream_baseline.py\", line 1101, in main\n    execute_baseline(args)\n  File \"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/run_original_task_stream_baseline.py\", line 960, in execute_baseline\n    r[\"priorFailureBefore\"]=protected_failure_snapshot()\n  File \"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r2/run_original_task_stream_baseline.py\", line 810, in protected_failure_snapshot\n    assert set(paths)==set(manifest[\"rows\"]), \"Original failure tree membership changed\"\nAssertionError: Original failure tree membership changed\n",
+  "workspace": "/Users/m1/builds/pinkha-next-task-stream-completion-r2-255b921a"
+}
