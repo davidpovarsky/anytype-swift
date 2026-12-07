@@ -1,0 +1,328 @@
+--- accepted-template/document-filename-core12-r1-spec.json
++++ actual-bound/document-filename-core12-r1-spec.json
+@@ -396,20 +396,49 @@
+   "contextFixtureSHA256": "743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c",
+   "diskBytes": 1073741824,
+   "executionBinding": {
+-    "actualIndependentSourceClosure": null,
+-    "actualSourceStageReceipt": null,
++    "actualIndependentSourceClosure": {
++      "bytes": 248429,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-independent-closure.json",
++      "sha256": "06b79024ecdcf5016c21839399de53da036106e86f898feff9b8abc8b61d3c27"
++    },
++    "actualSourceStageReceipt": {
++      "bytes": 2615865,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-raw-receipt.json",
++      "sha256": "f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d"
++    },
+     "allMacLaunchControlsRequireSeparateSourceCopy": true,
+-    "currentPeerDispositionBindings": null,
++    "currentPeerDispositionBindings": {
++      "EngineDictionaryNativeGrant": {
++        "bytes": 8993,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-root-grant-r1/root-one-original-baseline-grant-r1.json",
++        "sha256": "a6aa4c0016165af05f2bb804594ba46bdd3e4ecb5aa348235ae0a76ec8eca3ff"
++      },
++      "OwnEndedSourceStage": {
++        "bytes": 1270,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-ended-source-stage-disposition-r1.json",
++        "sha256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7"
++      },
++      "ResearchHeadingEndedNative": {
++        "bytes": 1453,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
++        "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
++      },
++      "RootSource": {
++        "diskBytes": 268435456,
++        "memoryBytes": 268435456,
++        "scope": "CURRENT conservative coordination/source forecast; Root83e fixed, no new Root native execution"
++      }
++    },
+     "nativeOutcome": null,
+     "separateRootNativeAllocationRequired": true,
+-    "status": "UNBOUND"
+-  },
+-  "executionStatus": "SOURCE_TEMPLATE_ONLY_NATIVE_NOT_RUN",
++    "status": "BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS"
++  },
++  "executionStatus": "BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS_NATIVE_NOT_ALLOCATED",
+   "filenameFixtureSHA256": "9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8",
+   "filenameHelperSHA256": "25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef",
+   "filter": "PinkhaDocumentExportFileNameTests/testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes|PinkhaDocumentExportFileNameTests/testTrimsOnlyEdgesAndKeepsInternalWhitespace|PinkhaDocumentExportFileNameTests/testReplacesSeparatorsAndControlScalarsWithoutDecoding|PinkhaDocumentExportFileNameTests/testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners|PinkhaDocumentExportFileNameTests/testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems|PinkhaDocumentExportFileNameTests/testKeepsLiteralPercentSequencesAndActualFormatExtension|PinkhaDocumentExportFileNameTests/testBoundsASCIIByCompleteComponentBytesIncludingExtension|PinkhaDocumentExportFileNameTests/testBoundsMultibyteHebrewWithoutSplittingAScalar|PinkhaDocumentExportFileNameTests/testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary|PinkhaDocumentExportFileNameTests/testFallsBackWhenTheFirstCompleteGraphemeCannotFit|PinkhaDocumentExportFileNameTests/testTruncationCannotProduceAnUnusableDotOnlyPrefix|PinkhaDocumentExportFileNameTests/testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle",
+   "fixtureSHA256": "68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc",
+-  "frozenSourceReceiptSHA256": null,
++  "frozenSourceReceiptSHA256": "f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d",
+   "knownActiveFinitePhaseLeasePaths": [],
+   "memoryBytes": 1610612736,
+   "methodPairs": [
+@@ -495,17 +524,17 @@
+       "diskBytes": 268435456,
+       "memoryBytes": 268435456,
+       "processes": 12,
+-      "reason": "Must bind then-current actual owner/lease forecasts and a separate Root native grant; no allocation from this source template.",
+-      "scope": "SOURCE_TEMPLATE_OBSERVATION_ONLY: CURRENT conservative source/coordination256MiB/256MiB confirmed by Root; completed intake manual allocation08b474 released, no new Root native/intake execution"
++      "reason": "Root current explicit coordination/source forecast; no inference of new Root native or intake allocation.",
++      "scope": "CURRENT conservative Root source/coordination256MiB/256MiB; qualifiedRoot83e unchanged during current queue."
+     },
+     {
+       "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 67108864,
+-      "memoryBytes": 268435456,
++      "diskBytes": 2751463424,
++      "memoryBytes": 2415919104,
+       "processes": 100,
+-      "reason": "Must bind then-current actual owner/lease forecasts and a separate Root native grant; no allocation from this source template.",
+-      "scope": "SOURCE_TEMPLATE_OBSERVATION_ONLY: CURRENT source-only64MiB/256MiB after actual O6 resolve-only failure and complete custody Root disposition21159; native0/custody0. Old raw67fe remains unchanged and canonically accounted."
++      "reason": "Exact current Root grant a6aa4c independently read. Canonical matching same-agent/conversation live lease overlap deduction unchanged; actual PDF native remains unallocated and sequenced after its actual boundary.",
++      "scope": "CURRENT Root-granted ONE original Dictionary baseline10 native2560MiB/2048MiB plus source64MiB/256MiB; total2624MiB/2304MiB retained until actual owned closure and Root custody disposition, no release inferred."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+@@ -513,8 +542,8 @@
+       "diskBytes": 67108864,
+       "memoryBytes": 268435456,
+       "processes": 85,
+-      "reason": "Must bind then-current actual owner/lease forecasts and a separate Root native grant; no allocation from this source template.",
+-      "scope": "SOURCE_TEMPLATE_OBSERVATION_ONLY: CURRENT source-only64MiB/256MiB after actual ExcerptFind full proof/closure and Root disposition59d703; native0/custody0."
++      "reason": "Exact actual Root704bc1 disposition; no Research native/custody allocation. Future actual peer changes require an explicit reviewed successor or conservative retained forecast.",
++      "scope": "CURRENT Research source64MiB/256MiB after actual Heading native refusal complete custody and Root704bc1 ended-only disposition; physical caches/evidence and original owners held."
+     },
+     {
+       "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+@@ -642,19 +671,42 @@
+     "source": "2970b83ad9b8359d13eeb7a0c44b9fecfca8af95"
+   },
+   "productAcceptance": "NOT_ASSERTED",
+-  "qualifiedSourceDisposition": null,
++  "qualifiedSourceDisposition": {
++    "actualSourceReview": {
++      "bytes": 6508,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-actual-source-stage-review-r1.json",
++      "sha256": "58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b"
++    },
++    "endedSourceStageDisposition": {
++      "bytes": 1270,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-ended-source-stage-disposition-r1.json",
++      "sha256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7"
++    },
++    "scope": "Only actual original source freeze and ended512/512 stage accepted. Core12/App2 NOT_RUN; no native allocation from this binding."
++  },
+   "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/document-filename-core12",
+   "resourceProposal": {
++    "actualSourceStageDisposition": {
++      "bytes": 1270,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-ended-source-stage-disposition-r1.json",
++      "sha256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7"
++    },
++    "currentEngineTotalMiB": {
++      "disk": 2624,
++      "memory": 2304
++    },
+     "existingOwnSourceDiskBytes": 167772160,
+     "existingOwnSourceMemoryBytes": 268435456,
+     "nativeDiskBytes": 1073741824,
++    "nativeDispatchRequiresSeparateGrantAndActualQueueBoundary": true,
+     "nativeMemoryBytes": 1610612736,
+     "sourceOnlyCurrentGCPDiskBytes": 167772160,
+     "sourceOnlyCurrentGCPMemoryBytes": 268435456,
+     "sourceStageDiskBytesProposed": 536870912,
+     "sourceStageMemoryBytesProposed": 536870912,
+-    "stageIsSeparateAndNotAllocated": true,
+-    "status": "UNALLOCATED"
++    "sourceStageOutcome": "Actual one512MiB/512MiB source stage and independent closure ACCEPTED, ended forecast released by Root4b6d50; static physical data remains protected.",
++    "stageIsSeparateAndNotAllocated": false,
++    "status": "NATIVE_PROPOSAL_UNALLOCATED_AFTER_ACTUAL_SOURCE"
+   },
+   "retainedActualDispositionBindings": {
+     "actualSourceClosure": {
+@@ -677,6 +729,11 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-numbered-root-candidate-full-seal-r1/postflight-r1/root-full-custody-actual-disposition-r1.json",
+       "sha256": "98fbe314f0b44c7a1596fd4432f143900aada7efd8064df67767a177fd086b95"
+     },
++    "currentEngineDictionaryGrant": {
++      "bytes": 8993,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/baseline10-root-grant-r1/root-one-original-baseline-grant-r1.json",
++      "sha256": "a6aa4c0016165af05f2bb804594ba46bdd3e4ecb5aa348235ae0a76ec8eca3ff"
++    },
+     "engineO5": {
+       "bytes": 8296,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-disk-refusal-custody-r1/root-disk-refusal-actual-disposition-r1.json",
+@@ -687,10 +744,30 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/baseline-r3-resolve-only-observation-r2/root-actual-disposition-r1.json",
+       "sha256": "21159fbce31b8b88dd68663bf5a549633618f4b685d4fb73b6b776812961e1a4"
+     },
++    "filenameSourceClosure": {
++      "bytes": 248429,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-independent-closure.json",
++      "sha256": "06b79024ecdcf5016c21839399de53da036106e86f898feff9b8abc8b61d3c27"
++    },
++    "filenameSourceEndedDisposition": {
++      "bytes": 1270,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-ended-source-stage-disposition-r1.json",
++      "sha256": "4b6d501c830ec8c8ff959a341bec806d56671322bddffe74784fd06929805cf7"
++    },
++    "filenameSourceStage": {
++      "bytes": 2615865,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-raw-receipt.json",
++      "sha256": "f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d"
++    },
+     "researchExcerptFind": {
+       "bytes": 4469,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/excerpt-find-preclaim/root-verifier-proposal-r1/root-acceptance-disposition-r1.json",
+       "sha256": "59d703243540240e912a8aa273884b8b963626df33dcc4a8676253405d860766"
++    },
++    "researchHeading": {
++      "bytes": 1453,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-r1-root-disposition-r1/root-ended-native-resource-disposition-r1.json",
++      "sha256": "704bc1b40abde5819d13cd0514fc190427ad8a229bbfca77ea1a9bf759303fcd"
+     },
+     "rootIntake": {
+       "bytes": 4605,
+@@ -879,25 +956,61 @@
+   },
+   "source": "0852e47bc5894c28f8281c649c5c26557c207762",
+   "sourceFreeze": {
+-    "files": [],
+-    "independentClosureVerified": false,
++    "appNativeInvocations": 0,
++    "currentPunctuationSource": "546644d4984b371a4fe528d1060e59468e67bf81",
++    "currentPunctuationSourceCount": 297,
++    "files": [
++      {
++        "bytes": 2615865,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1.json",
++        "sha256": "f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d"
++      },
++      {
++        "bytes": 42361,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1.py",
++        "sha256": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c"
++      },
++      {
++        "bytes": 28747,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1-spec.json",
++        "sha256": "816d48693f6dc30f2403d10ca5544e800c640e3df0febdd4d9e3f8c8dc913b76"
++      },
++      {
++        "bytes": 473305,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1-inputs.json",
++        "sha256": "b73349e6cea6a36b306953a271792d1cc2645fa0620b8efd5a2aaf0f0bef274b"
++      },
++      {
++        "bytes": 680,
++        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-pdf-255b921a-document-filename-core12-source-r1.json",
++        "sha256": "d60abd74f8c99e3f682d15efdb1772438d9f3812def4ed4955f5b9ff4d451651"
++      },
++      {
++        "bytes": 248429,
++        "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-r1-independent-closure.json",
++        "sha256": "06b79024ecdcf5016c21839399de53da036106e86f898feff9b8abc8b61d3c27"
++      }
++    ],
++    "independentClosureVerified": true,
+     "nativeAcceptanceNotInferred": true,
+     "packageTrackedInputCount": 300,
+     "parents": [
+       "c4e644ee051470ceaecaa54d88cac51769b54ab5"
+     ],
++    "punctuationNativeAcceptance": false,
+     "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+     "receipt": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-stage-r1.json",
+     "referenceBytes": 239563156,
+     "referenceCount": 71,
++    "referenceInputsSHA256": "9fd84b31123f12652fa2da75a976448ec5a2c7fbef4127e9b18bb030e93cfb65",
+     "repository": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/document-filename-core12",
+-    "schema": "pinkha-export-document-filename-source-freeze/1",
++    "schema": "pinkha-document-filename-core12-source-freeze/1",
+     "source": "0852e47bc5894c28f8281c649c5c26557c207762"
+   },
+   "sourceFreezeFile": {
+-    "bytes": null,
++    "bytes": 2463,
+     "path": "/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a/coordination/document-filename-core12-source-freeze-r1.json",
+-    "sha256": null
++    "sha256": "cfa066c4902a8d67cc19fca5269aab0684479c6331e7dfea6772b05e9de3b8e6"
+   },
+   "sourceProductFiles": {
+     "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift": {
+@@ -927,11 +1040,21 @@
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-export-filename-whole-product-source-review-r1.json",
+       "sha256": "efaba02f8a634a37f5f8629347a69f3f99cab9c9fc8f83b770a6baff697bb293"
+     },
++    "engineTerminalTemplate": {
++      "bytes": 13402,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-filename-core12-terminal-schema-peer-review-r1.json",
++      "sha256": "e60f1ff98aceed9febdcbba0b233ad0675c13507b107034eabf83c2f3ddbc30f"
++    },
+     "fullPublicReadback": {
+       "bytes": 20102,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/full-public-readback-r1.json",
+       "sha256": "7f04fe28e5cb9bd75e3faded51d8df7a53920c4eff6431c4ad1026bacf571fb7"
+     },
++    "rootNativeTemplate": {
++      "bytes": 9150,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-template-r1/root-whole-native-template-source-review-r1.json",
++      "sha256": "9f25165154170595be570cd33e1c53dc94571990d99490e978db14562084bc0f"
++    },
+     "rootProduct": {
+       "bytes": 5269,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/root-whole-product-source-review-r1.json",
+@@ -946,17 +1069,51 @@
+       "bytes": 3829,
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-hebrew-punctuation-root-stream-grant-r2/root-actual-full-physical-stream-review-r2.json",
+       "sha256": "37d2da934d39cebb2e1fce153c9ef77db925988941fb64288a29a2d83d533cf9"
++    },
++    "rootSourceStage": {
++      "bytes": 6508,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/root-disposition-r1/root-actual-source-stage-review-r1.json",
++      "sha256": "58c128fb9923dbbce246984d6b8370742f56ff354d425f068f7e5e7bb381518b"
++    },
++    "rootTerminalTemplate": {
++      "bytes": 8863,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-native-independent-template-r1/root-whole-terminal-source-review-r1.json",
++      "sha256": "345ed71275804ef13ce8ba49631e98669410f6cf948295f6b1b08d3d0bc50f79"
+     }
+   },
+   "sourceStageProposal": {
+-    "actualReceipt": null,
++    "actualIndependentClosure": {
++      "bytes": 248429,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-independent-closure.json",
++      "sha256": "06b79024ecdcf5016c21839399de53da036106e86f898feff9b8abc8b61d3c27"
++    },
++    "actualObserverJob": "job_b6d72fa05ca6",
++    "actualReceipt": {
++      "bytes": 2615865,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-stage-r1-raw-receipt.json",
++      "sha256": "f317dbf80dab715fc06dfbff778b84423b51ada8291f3ac9dd92a1adc8cd6c9d"
++    },
++    "actualSourceFreeze": {
++      "bytes": 2463,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/postflight-r1/document-filename-core12-source-freeze-r1.json",
++      "sha256": "cfa066c4902a8d67cc19fca5269aab0684479c6331e7dfea6772b05e9de3b8e6"
++    },
++    "actualSourceJob": "job_e3a197ca3fd7",
+     "currentWholeOriginalModuleRequired": true,
+     "packageInputCount": 300,
+     "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+     "sourceCommit": "0852e47bc5894c28f8281c649c5c26557c207762",
+-    "sourceController": null,
+-    "sourceSpec": null,
+-    "status": "UNBOUND_SOURCE_STAGE_NOT_RUN"
++    "sourceController": {
++      "bytes": 42361,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/document-filename-core12-source-stage-r1.py",
++      "sha256": "942431577b3d5a167bf4c96a4db32a17a01ba1127eaae56d3066f86b4767014c"
++    },
++    "sourceSpec": {
++      "bytes": 28747,
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-source-stage-bound-r1/document-filename-core12-source-stage-r1-spec.json",
++      "sha256": "816d48693f6dc30f2403d10ca5544e800c640e3df0febdd4d9e3f8c8dc913b76"
++    },
++    "status": "ACTUAL_SOURCE_STAGE_ACCEPTED"
+   },
+   "writerSHA256": "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1"
+ }

@@ -1,0 +1,11 @@
+--- accepted-template/run-document-filename-core12-r1.py
++++ actual-bound/run-document-filename-core12-r1.py
+@@ -70,7 +70,7 @@
+             assert captured, 'Controller communication/closure pending after cooperative cleanup; remote reservation remains held'
+ base=pathlib.Path('/Users/m1/builds/pinkha-next-pdf-numbered-root-255b921a')
+ specPath=base/'document-filename-core12-r1-spec.json'
+-assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='eb0e70e7458d40a263582b25ca00c9ee90e0f6095f5d5b22a14ac7ca5e0c728f'
++assert hashlib.sha256(specPath.read_bytes()).hexdigest()=='006fc8a81e93e8673701a17720173683c6c6bda73f5be437c81c1de0ce64b380'
+ spec=json.loads(specPath.read_text())
+ assert spec['executionBinding']['status']=='BOUND_ACTUAL_SOURCE_AND_CURRENT_PEERS', 'UNBOUND filename Core12 wrapper; no controller dispatch'
+ freezeFile=spec['sourceFreezeFile']
