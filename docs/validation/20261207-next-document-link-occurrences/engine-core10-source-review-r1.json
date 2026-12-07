@@ -1,0 +1,140 @@
+{
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "findings": [],
+  "inputs": [
+    {
+      "bytes": 10219,
+      "commit": "3211b52ebb44f7aaca0456f7c42b94d0c0d6b727",
+      "fullBodyExact": true,
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrences.swift",
+      "sha256": "4a465cb5dfeeaf2518b4d4c0bfc4885489f187cfae8597c692a861ab23891253",
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/3211b52ebb44f7aaca0456f7c42b94d0c0d6b727/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrences.swift"
+    },
+    {
+      "bytes": 16360,
+      "commit": "3211b52ebb44f7aaca0456f7c42b94d0c0d6b727",
+      "fullBodyExact": true,
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift",
+      "sha256": "8a720b7ad5ae81ff9c5e79e05c05cfb6851025479ecf1ba0429a786ed1a9d9de",
+      "url": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/3211b52ebb44f7aaca0456f7c42b94d0c0d6b727/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift"
+    }
+  ],
+  "limitations": [
+    "No native test execution or compiler qualification.",
+    "No review credit for the App adapter/View/Sidebar in this receipt.",
+    "The component covers original outgoing links in the supplied loaded document snapshot; it is not a global backlink index.",
+    "Once-only consumption is scoped to the same retained mutable Review value; copied snapshots are not global authority.",
+    "No asynchronous task-drain claim is made because this reviewed Core route is synchronous."
+  ],
+  "meaningfulFixtureCoverage": [
+    "Concrete repeated destination groups, first-appearance order, duplicate labels and every original occurrence.",
+    "Independent empty destinations, nil versus empty title, unavailable/deleted/archived state and open eligibility.",
+    "Composed versus decomposed UTF8 target identity, case and surrounding spaces, with exact Data assertions.",
+    "Invalid account/space/object/window and ambiguous native row IDs, plus empty-valid snapshot.",
+    "Forward/backward no-wrap traversal through all four target states, direct occurrence bounds and actual Effects.",
+    "Eight changes outside the selected occurrence each retire the held request.",
+    "All six context identity fields and canonically equivalent but byte-distinct source object IDs invalidate the action.",
+    "Repeated same-action/open/next callbacks cannot trigger another original-context read or retire the replacement revision.",
+    "Exact original-read throw propagation, retired review refusal and a new review's immunity to an old action.",
+    "All 8192 loaded rows, exact singleton empty groups, all four nonempty destination groups, full target order and final occurrence reveal without truncation."
+  ],
+  "methods": [
+    {
+      "index": 1,
+      "name": "testRepeatedTargetsKeepFirstDestinationOrderAndEveryOriginalOccurrence",
+      "reviewedInFull": true
+    },
+    {
+      "index": 2,
+      "name": "testEmptyUnavailableArchivedDeletedAndUntitledOccurrencesRemainExplicit",
+      "reviewedInFull": true
+    },
+    {
+      "index": 3,
+      "name": "testOpaqueTargetIdentityUsesBytesRatherThanLabelsOrUnicodeEquivalence",
+      "reviewedInFull": true
+    },
+    {
+      "index": 4,
+      "name": "testInvalidScopeAndAmbiguousOriginalRowIdentitiesAreRefused",
+      "reviewedInFull": true
+    },
+    {
+      "index": 5,
+      "name": "testPreviousNextNeverWrapOrSkipUnavailableOccurrences",
+      "reviewedInFull": true
+    },
+    {
+      "index": 6,
+      "name": "testFullCurrentSnapshotRejectsChangesOutsideSelectedOccurrence",
+      "reviewedInFull": true
+    },
+    {
+      "index": 7,
+      "name": "testEachSourceAndPresentationIdentityInvalidatesTheRetainedAction",
+      "reviewedInFull": true
+    },
+    {
+      "index": 8,
+      "name": "testSameOccurrenceActionsAreOnceOnlyAndSelectionRetiresOtherButtons",
+      "reviewedInFull": true
+    },
+    {
+      "index": 9,
+      "name": "testFailedOriginalReadAndExplicitRetirementCannotReviveARequest",
+      "reviewedInFull": true
+    },
+    {
+      "index": 10,
+      "name": "testLargeLoadedSnapshotKeepsAllGroupsAndOccurrencesWithoutTruncation",
+      "reviewedInFull": true
+    }
+  ],
+  "observations": [
+    {
+      "finding": "Projection keys nonempty target IDs by Data of exact UTF8 bytes. Display labels, case, whitespace and Unicode canonical equivalence never merge distinct destination bytes. The first actual appearance establishes group order, and every group's occurrences preserve original source order.",
+      "topic": "Destination identity and order"
+    },
+    {
+      "finding": "Each empty destination remains a separate singleton, and empty target/state consistency is mandatory. Missing title versus empty title and unavailable/archived/deleted states remain explicit. Reveal remains possible for an actual loaded occurrence; open is available only for a nonempty available or archived destination.",
+      "topic": "Unqualified and unavailable targets"
+    },
+    {
+      "finding": "Nonempty original occurrence IDs are checked through Set<String>; duplicate or canonically equivalent native/SwiftUI row IDs refuse projection. This is distinct from byte-exact target grouping and prevents ambiguous row identity.",
+      "topic": "Native row ambiguity"
+    },
+    {
+      "finding": "Input equality covers ordered complete occurrences and every account, space, object, window, session and generation field. Custom Context/Occurrence equality preserves raw UTF8 identities and optional title bytes. An unselected occurrence's title/state/order/target/ID/count change also makes the held action stale.",
+      "topic": "Complete currentness witness"
+    },
+    {
+      "finding": "Action issuance binds private review ID and presentation revision. perform checks staleness before invoking the supplied read, then consumes its revision before the synchronous full-input read. A read error or changed witness retires that review; a callback from an earlier revision fails before it can read or retire its replacement. The stated boundary is one retained mutable Review value; independent value copies are not a global consumed-action registry.",
+      "topic": "One retained review value"
+    },
+    {
+      "finding": "Only in-range group/occurrence actions are issued. Nonempty groups establish index zero; next/previous respect boundaries and visit unavailable/deleted occurrences rather than skip or wrap. Returning to destinations clears both selection fields. Public immutable projection construction prevents an externally empty Group from entering a Review.",
+      "topic": "Selection and navigation"
+    },
+    {
+      "finding": "The Core creates no Task, provider, index, document owner or external navigation operation. Current read and effect issuance are synchronous; any real App context/reveal/open authority must be checked in the separately reviewed adapter.",
+      "topic": "Synchronous lifecycle"
+    }
+  ],
+  "publicCommit": "3211b52ebb44f7aaca0456f7c42b94d0c0d6b727",
+  "reviewedAt": "2026-12-07T12:56:08.386126+00:00",
+  "reviewer": "Engine agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "schema": "pinkha.document-link-occurrences-core-ten-peer-source-review/1",
+  "scope": "Complete new pure Core implementation and complete ten-method fixture/helpers. App adapter, MainActor View, Sidebar mutation, mounted UI and actual native behavior are outside this slice.",
+  "sourceValidation": {
+    "allHelpersRead": true,
+    "bothPublicFullBodiesExactlyMatchFrozenGCP": true,
+    "coreBytes": 10219,
+    "fixtureBytes": 16360,
+    "macActions": 0,
+    "methods": 10,
+    "nativeInvocations": 0,
+    "sourceOrFixtureEdits": false,
+    "testsExecuted": 0
+  },
+  "status": "SOURCE_CLEAR_FOR_REQUESTED_CORE_AND_TEN_FIXTURES"
+}

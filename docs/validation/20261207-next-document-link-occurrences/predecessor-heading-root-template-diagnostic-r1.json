@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha.root-heading-template-checker-scope-diagnostic/1",
+  "atUTC": "2026-12-07T12:51:38.569748+00:00",
+  "failure": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5f2d217c10a14a6c83951229212641a4/script.py\", line 25, in <module>\n    assert defs(old)==defs(new) and len(defs(new))==23;row['allRuntimeDefinitionsByteExact']=23\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "hub_request_id": "hreq_57cdd211c1754053"
+  },
+  "sources": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r1/root-template-checker-r1.py",
+      "bytes": 197233,
+      "sha256": "76bd6f9fbaa5dd0d1c14c75cff8c35f7393b8ff2ec4b8506f8cb2d0cdd569174"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/native-template-r1/root-template-checker-r2.py",
+      "bytes": 197238,
+      "sha256": "64d966ce4cd0bd4747ad3e40669fa40dbf238724ee89475f038850eb9507d5f8"
+    }
+  ],
+  "actualFinding": "All22 direct module-body function definitions already equal, but expected23 counted the additional conditional bundle_manifest definition. Original Root checker traversed direct module body only.",
+  "correction": "Traverse all AST definitions; require all23 complete function source spans byte-exact. No runtime source/control/native/acceptance predicate changes.",
+  "newMacInvocations": 0,
+  "newNativeInvocations": 0,
+  "reviewOrGrantWrittenBeforeCorrection": false
+}
