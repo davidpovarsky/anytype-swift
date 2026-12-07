@@ -1,0 +1,91 @@
+{
+  "allFunctions": 15,
+  "atUTC": "2026-12-07T00:22:24.400982+00:00",
+  "changes": [
+    [
+      "intake-topic-questions-controller-20261206",
+      "intake-space-recency-controller-20261207"
+    ],
+    [
+      "pinkha-next-root-topic-questions-intake-255b921a-r1.json",
+      "pinkha-next-root-space-recency-intake-255b921a-r1.json"
+    ],
+    [
+      "assert g(\"rev-parse\",\"HEAD\").decode().strip()==\"e57f1c8a285f48cc01b2230bca735d9894173aea\"",
+      "assert g(\"rev-parse\",\"HEAD\").decode().strip()==\"1e640c7058d04649cd826a05cefc3258be79baf7\""
+    ],
+    [
+      "Qualified original Topic questions Core10 normal Git intake; no native tests",
+      "Qualified original SpaceRecency9 normal Git intake; no native tests"
+    ]
+  ],
+  "exactInverse": true,
+  "exactUnchangedFunctions": 14,
+  "executeBeforeFreshAdmission": false,
+  "nativeReplay": false,
+  "normalMergeOnly": true,
+  "normalPushOnly": true,
+  "onlyChangedFunction": "perform_intake: initial qualified HEAD guard e57 to1e640 only",
+  "parentSHA256": "361e64a9dfb358155b3d091a6e7088a4ce64a0ed8172eca5b187911d3e71366b",
+  "preexisting19StatusAndTwoPinsRemainProtected": true,
+  "runtimeSourceAndProofChecksRemainStrict": true,
+  "schema": "pinkha-space-root-intake-source-review/1",
+  "sourceBytes": 23275,
+  "sourceSHA256": "4c95d4696a269f2d63258a6cce307dd035dac685dd4bc53e8028567f0dec9784",
+  "specs": [
+    {
+      "allowedPaths": [
+        "Anytype/Sources/ServiceLayer/SpaceRecency/SpaceRecencyStorage.swift",
+        "AnyTypeTests/Services/SpaceRecencyStorageTests.swift"
+      ],
+      "allowedPrefixes": [
+        "docs/validation/20261206-next-space-recency/"
+      ],
+      "description": "The original SpaceRecencyStorage now holds one instance lock across its original synchronous read, Date.now update and UserDefaultStorage write. This prevents concurrent updates through that instance from overwriting other Spaces or publishing an older captured timestamp after a newer update. The original storage implementation and whole test fixture remain bound to the native packets. Actual Catalyst baseline ran nine methods: five passed and four failed, with five assertion failures; the candidate ran the identical nine methods and all passed with zero failures or skips. Root independently streamed all5776 native archive nodes plus39 source-refusal nodes, verified complete original modules/dependencies, command and lease closures, original UserDefaults payloads, products, xcresults and live component inputs. Forty-two owned Root Git children and strict SSH closed. R1 transport no-dispatch and R2 collector-directory metadata failure remain recorded; R3 corrects only the live-container metadata boundary and passes without replaying native tests. Full App/Home acceptance, cross-process or cross-instance serialization, disk durability/crash recovery, TSan and measured performance remain unclaimed.",
+      "expectedMergeBases": [
+        "e57f1c8a285f48cc01b2230bca735d9894173aea"
+      ],
+      "facts": {
+        "TSanOrPerformanceImprovement": "NOT_CLAIMED",
+        "actualBaselineAssertionFailures": 5,
+        "actualBaselineFailed": 4,
+        "actualBaselineNativeMethods": 9,
+        "actualBaselinePassed": 5,
+        "actualCandidateFailed": 0,
+        "actualCandidateNativeMethods": 9,
+        "actualCandidatePassed": 9,
+        "actualCandidateSkipped": 0,
+        "baselineArchiveNodes": 3795,
+        "candidateArchiveNodes": 1981,
+        "crossProcessOrCrossInstanceSafety": "NOT_CLAIMED",
+        "diskDurabilityOrCrashRecovery": "NOT_CLAIMED",
+        "fullAppTypecheck": "NOT_RUN",
+        "mountedOriginalHomeNavigation": "NOT_RUN",
+        "nativeCommandChildrenPerPhase": 40,
+        "nativeReplay": false,
+        "originalDependencyNodesPerPhase": 1028,
+        "originalDependencySymlinksPerPhase": 2,
+        "originalModuleGitFilesPerPhase": 68,
+        "ownerProducerSDKEditorObligationsReleased": false,
+        "rootProofSHA256": "a6c3b4edb82f2fdc2b6b5b58e4b00fee96d83221edf61e231f888553a1897e39",
+        "rootR1Actual": "NO_REMOTE_READER_DISPATCH: partial PIPE stdin, independent closure c42f1a3744b48d5ff60650f8892a0edc8227b1d9108bed1e54c4d9d3b569b68d",
+        "rootR2Actual": "Reader failed at collector container directory mode boundary; original raw receipt9e8089115b654a8519ae16c3072a65cae6a3be81a8d938f489dadd5731971b77 retained; no native replay",
+        "rootReadOnlyGitChildrenClosed": 42,
+        "rootReaderActualTransportSHA256": "159d99d49ba56e79620c70846de478f1267759a70363a618ffaefba9e03277eb",
+        "rootReaderPublicCommit": "374543737a5b73716bb7e958c7a2593a57d6ea59",
+        "rootReaderPublicReviewCommit": "4386c4e9cddbf81ed6aa2298ae82655240f2111b",
+        "rootReaderSHA256": "65fce48617a3f230ca2df286d4b5cb8d73e0687c9de282efbe4aa63dc217ef69",
+        "sourceRefusalArchiveNodes": 39,
+        "totalNativeArchiveNodes": 5776,
+        "wholeFixtureBytes": 13045,
+        "wholeFixtureSHA256": "d7f0098aecde1726c0f40b4ed4e112db64a8070fdf46d711aa18d4f1183b7574"
+      },
+      "label": "space-recency",
+      "leaf": "573ce25eb99cd4447e4eb5849b11aac91f077009",
+      "proof": "/Users/m1/builds/pinkha-next-space-recency-255b921a/evidence/root-complete-verification-r3.json",
+      "proofSHA256": "a6c3b4edb82f2fdc2b6b5b58e4b00fee96d83221edf61e231f888553a1897e39",
+      "source": "0abb333723cb644c4a2903c156803700488eb616"
+    }
+  ],
+  "status": "SOURCE_READY_NOT_EXECUTED_CAPACITY_HELD"
+}
