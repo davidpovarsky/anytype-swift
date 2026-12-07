@@ -1,0 +1,16 @@
+{
+  "inverse": {
+    "occurrences": 1,
+    "recoversWholeOldController": true,
+    "replaceExact": "                expected_executable=binding[\"mode\"]==\"100755\"\n                assert bool(current[\"mode\"] & 0o111)==expected_executable\n                assert current[\"mode\"] & 0o400 and not current[\"mode\"] & 0o7000\n                # SwiftPM may make original Git files read-only (0444/0555).\n                # Preserve the observed POSIX mode in the full before/after witness;\n                # no checkout mode is normalized or changed.",
+    "withExact": "                expected_mode=0o755 if binding[\"mode\"]==\"100755\" else 0o644\n                assert current[\"mode\"]==expected_mode"
+  },
+  "newControllerSHA256": "785cb6a55ebf5fb2a057c87d5759e2c7b18597f4f068eb12793d55cc07546c3f",
+  "oldControllerSHA256": "8e8470de4f751a0dd00689e910f439923744ce68f8d66559ce25af0daf6c9e23",
+  "onlyChangedFunction": [
+    "dependency_snapshot"
+  ],
+  "otherFunctionsByteExact": 35,
+  "rootFinding": "A genuine SwiftPM checkout may be read-only0444/0555 while its original Git blob mode is100644/100755. Preserve Git type/executable-bit fidelity plus all observed POSIX modes; do not chmod or relax hashes/membership.",
+  "status": "SOURCE_ONLY_NOT_RUN"
+}

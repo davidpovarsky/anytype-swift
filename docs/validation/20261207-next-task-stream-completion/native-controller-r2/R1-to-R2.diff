@@ -1,0 +1,17 @@
+--- 8e8470de-r1
++++ r2-read-only-checkout-modes
+@@ -605,8 +605,12 @@
+                 historical_sha=sha(p)
+             else:
+                 assert current["type"]=="file" and not p.is_symlink()
+-                expected_mode=0o755 if binding["mode"]=="100755" else 0o644
+-                assert current["mode"]==expected_mode
++                expected_executable=binding["mode"]=="100755"
++                assert bool(current["mode"] & 0o111)==expected_executable
++                assert current["mode"] & 0o400 and not current["mode"] & 0o7000
++                # SwiftPM may make original Git files read-only (0444/0555).
++                # Preserve the observed POSIX mode in the full before/after witness;
++                # no checkout mode is normalized or changed.
+                 h=hashlib.sha1(b"blob "+str(current["size"]).encode()+b"\0")
+                 with p.open("rb") as handle:
+                     for data in iter(lambda:handle.read(MIB),b""): remaining(); h.update(data)
