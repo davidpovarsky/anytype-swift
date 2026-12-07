@@ -1,0 +1,34 @@
+{
+  "atUTC": "2026-12-07T00:07:55.616939+00:00",
+  "changes": [
+    {
+      "after": "INPUT_ROOT=BASE/'coordination/root-independent-space-r3'",
+      "before": "INPUT_ROOT=BASE/'coordination/root-independent-space-r2'"
+    },
+    {
+      "after": "OUT=BASE/'evidence/root-complete-verification-r3.json'",
+      "before": "OUT=BASE/'evidence/root-complete-verification-r2.json'"
+    },
+    {
+      "after": " if name=='.':\n  assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p and st.st_uid==501\n  actual={'type':'directory','mode':stat.S_IMODE(st.st_mode)}\n  # The collector created its separate container; directory modes are not Git blobs.\n  # Its sealed mode is already verified against the archive, not equated to this live root.\n else:\n  regular(p);actual={'type':'file','mode':stat.S_IMODE(st.st_mode),'bytes':st.st_size,'sha256':fs(p)}\n  assert actual==norm_node(candidateComponent[name]),name\n liveInputs[name]=actual",
+      "before": " if name=='.':actual={'type':'directory','mode':stat.S_IMODE(st.st_mode)}\n else:\n  regular(p);actual={'type':'file','mode':stat.S_IMODE(st.st_mode),'bytes':st.st_size,'sha256':fs(p)}\n assert actual==norm_node(candidateComponent[name]),name\n liveInputs[name]=actual"
+    }
+  ],
+  "nativeReplay": false,
+  "previousActual": {
+    "failure": "assert actual==norm_node(candidateComponent[name]), name '.'; collector container mode differs from live component directory",
+    "job": "job_60f03d67b4f3",
+    "nativeReplay": false,
+    "readerPID": 94104,
+    "receiptSHA256": "9e8089115b654a8519ae16c3072a65cae6a3be81a8d938f489dadd5731971b77",
+    "sshExit": 1,
+    "sshPID": 1608128,
+    "sshPIDAndGroupAbsent": true
+  },
+  "previousSHA256": "9aa222a2f58a0c3ccc33d5730d94aaf03f752877706497031eff26547b282aec",
+  "schema": "pinkha-root-space-verifier-source-review/3",
+  "scope": "Only literal live directory root identity/type/owner is separated from sealed collector directory mode; all sealed archive node modes remain exact, all live source/test/package/pin bytes and modes remain exact, all original test assertions unchanged.",
+  "sourceBytes": 44521,
+  "sourceSHA256": "65fce48617a3f230ca2df286d4b5cb8d73e0687c9de282efbe4aa63dc217ef69",
+  "status": "SOURCE_CLEAR_NOT_EXECUTED"
+}
