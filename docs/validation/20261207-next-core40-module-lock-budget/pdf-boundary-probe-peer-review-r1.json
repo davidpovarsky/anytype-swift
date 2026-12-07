@@ -1,0 +1,554 @@
+{
+  "atUTC": "2026-12-07T22:29:50.590971+00:00",
+  "cases": [
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/01-original-resolver-reproduces-observed-lock-race/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "original-resolver-reproduces-observed-lock-race",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "resolver-lock-disappears",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": 24576
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true
+      },
+      "name": "resolver-lock-reappears-counted",
+      "retainedFilesystem": {
+        "allocatedBytes": 61440,
+        "bytes": 59392,
+        "exists": true,
+        "sha256": "1acbe76637a33dc137dbadfe891d1e2a87dc1d4fcab1a2c6986e7af8a37ed612"
+      },
+      "sample": 86016
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "native-lock-disappears",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": 24576
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true
+      },
+      "name": "native-lock-reappears-counted",
+      "retainedFilesystem": {
+        "allocatedBytes": 61440,
+        "bytes": 59392,
+        "exists": true,
+        "sha256": "1acbe76637a33dc137dbadfe891d1e2a87dc1d4fcab1a2c6986e7af8a37ed612"
+      },
+      "sample": 86016
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "native-original-intermediate-path-retained",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": 32768
+    },
+    {
+      "actualOutcome": "bounded-live-sampling",
+      "error": null,
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true
+      },
+      "name": "native-original-intermediate-refill-counted",
+      "retainedFilesystem": {
+        "allocatedBytes": 61440,
+        "bytes": 59392,
+        "exists": true,
+        "sha256": "1acbe76637a33dc137dbadfe891d1e2a87dc1d4fcab1a2c6986e7af8a37ed612"
+      },
+      "sample": 94208
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/08-immutable-source-unchanged-strictness/work/source/Module/Foundation.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "immutable-source-unchanged-strictness",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/09-immutable-control-input-strict/control/inputs/Foundation.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "immutable-control-input-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/10-module-content-is-not-a-lock/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "module-content-is-not-a-lock",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/11-unrecognized-module-key-is-strict/work/cache/swift-modules/lowercase/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "unrecognized-module-key-is-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/12-deeper-module-cache-shape-is-strict/work/cache/swift-modules/N48ZP3I2LNUD/deeper/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "deeper-module-cache-shape-is-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/13-schemes-command-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "schemes-command-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/14-destinations-command-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "destinations-command-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/15-no-live-child-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "no-live-child-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/16-retired-popen-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "retired-popen-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/17-actually-exited-popen-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "actually-exited-popen-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/18-finalizing-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "finalizing-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/19-resolver-not-dispatched-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "resolver-not-dispatched-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/20-resolver-with-observed-exit-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "resolver-with-observed-exit-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/21-native-not-dispatched-remains-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "native-not-dispatched-remains-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "FileNotFoundError",
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/22-two-live-children-remain-strict/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "FileNotFoundError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "two-live-children-remain-strict",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "AssertionError",
+      "error": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "wrong-owner-record-rejected",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "AssertionError",
+      "error": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "wrong-owned-ancestor-rejected",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "PermissionError",
+      "error": {
+        "message": "[Errno 13] Injected lstat permission boundary: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1/25-permission-error-is-not-forgiven/work/cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock'",
+        "type": "PermissionError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": true,
+        "refilled": false
+      },
+      "name": "permission-error-is-not-forgiven",
+      "retainedFilesystem": {
+        "allocatedBytes": 4096,
+        "bytes": 22,
+        "exists": true,
+        "sha256": "72928730e3e0e44ae4ad8ad32085da31b26bcd531e5bd1bf834c817855fe078f"
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "AssertionError",
+      "error": {
+        "message": "Finite generated-cache race evidence bound",
+        "type": "AssertionError"
+      },
+      "interleave": {
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "finite-256-race-bound-retained",
+      "retainedFilesystem": {
+        "exists": false
+      },
+      "sample": null
+    },
+    {
+      "actualOutcome": "AssertionError",
+      "error": {
+        "message": "A live original build root disappeared",
+        "type": "AssertionError"
+      },
+      "interleave": {
+        "interleaved": false,
+        "permissionRaised": false,
+        "refilled": false
+      },
+      "name": "missing-live-root-is-rejected",
+      "retainedFilesystem": {
+        "allocatedBytes": 4096,
+        "bytes": 22,
+        "exists": true,
+        "sha256": "72928730e3e0e44ae4ad8ad32085da31b26bcd531e5bd1bf834c817855fe078f"
+      },
+      "sample": null
+    }
+  ],
+  "exactProbeCaseCount": 27,
+  "inputs": [
+    {
+      "bytes": 12035,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/run-filesystem-boundary-probes-r1.py",
+      "sha256": "f3dba3546ede65556b58a6117c54c0a354c71acc5a1accd1b950dcd73e7fbe51"
+    },
+    {
+      "bytes": 27117,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/filesystem-boundary-probes-r1.json",
+      "sha256": "f934a212beb04122cb30b9e4e082592511e8af7f0b5384ffb3ca4f71b8a51a47"
+    },
+    {
+      "bytes": 5715,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/allocated_owned_bytes.module-lock-r2.py",
+      "sha256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb"
+    },
+    {
+      "bytes": 81890,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/baseline-controller-source-only-prototype-r2.py",
+      "sha256": "14c0732380a57cfc5a53fcdecbafbb9fbba50d4f70c300f31bf0beb2b4a587bb"
+    },
+    {
+      "bytes": 13143,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-core40-module-lock-r2-source-peer-review-r1.json",
+      "sha256": "747b07603de5acca5aedfdcdf1a0a096a1810a2b347744fbd944aec1f2587e77"
+    }
+  ],
+  "limits": [
+    "The production 150000-node ceiling was verified from byte-exact source, not exercised by a 150000-node stress case.",
+    "Both reported positive sweep totals happen to be equal. The larger-of-two operation is exact in source, but these outcomes do not separately discriminate it from choosing the second equal value.",
+    "Additional shape variants, every owner-field variant, resolver-intermediate refusal and symlink-ancestor refusal are source-reviewed predicates rather than separate cases in this27-case report.",
+    "No additional probe, Mac action, Swift/XCTest/App execution or original native acceptance is claimed. No failure/cache/lease/source/owner data was changed or released.",
+    "Actual future execution requires its own source binding, resource admission and Root grant; these proofs do not authorize it."
+  ],
+  "originalUnfixedNegativeControl": 1,
+  "otherRejectedBoundaryCases": 20,
+  "positiveCases": 6,
+  "qualityAssessment": [
+    "Read the entire runner and report. Exact candidate function body is taken from the frozen prototype and SHA-bound; original negative control uses the exact prior function. The original regular/stable_identity helper bodies are taken from that same prototype.",
+    "A deterministic wrapper removes actual enumerated filesystem leaves before lstat. Refill writes actual nonempty bytes after the owner read and before immediate reread. All three positive refill targets were independently reread and matched their complete expected bytes; all retained target presence/absence/UID states matched the report.",
+    "The live, second-live and already-exited subprocesses were real retained Python Popen objects. Command names, dispatch flags and the retired set are modeled controller inputs. This is a control-boundary test, not an Xcode process or native-runtime replay.",
+    "The one permission error is an explicitly injected lstat fault. Other ENOENT paths use real unlink. Source/control/content/wrong shape/phase/lifecycle/owner rejection boundaries remain error outcomes, with the unfixed original reproducing the specific lock ENOENT.",
+    "All six positive cases recorded exactly two sweeps, a real single race and actual allocated byte accounting equal to the retained filesystem measurement. The original native intermediate branch and the new resolver/native lock branches are both covered.",
+    "Three original owned probe children report normal exit0, parent reaping and absent PID/group, with no signals. This review validates the exact retained closure evidence; it does not claim a fresh numeric PID observation."
+  ],
+  "resourceFootprint": {
+    "native": 0,
+    "sourceDiskMiB": 160,
+    "sourceRAMMiB": 256
+  },
+  "retainedOriginalProcessClosure": [
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-live-control-child",
+      "parentReaped": true,
+      "pgid": 2316633,
+      "pid": 2316633,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "second-live-control-child",
+      "parentReaped": true,
+      "pgid": 2316634,
+      "pid": 2316634,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-exited-control-child",
+      "parentReaped": true,
+      "pgid": 2316635,
+      "pid": 2316635,
+      "pidAbsent": true,
+      "signals": []
+    }
+  ],
+  "reviewActions": {
+    "Mac": 0,
+    "Native": 0,
+    "newSubprocess": false,
+    "probeRerun": false,
+    "readOnlyGCPFilesystemComparison": true
+  },
+  "reviewer": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "schema": "pinkha.pdf-peer.core40-module-lock-r2-boundary-probes/1",
+  "status": "RETAINED_GCP_CONTROL_BOUNDARY_EVIDENCE_CLEAR_NO_RERUN"
+}
