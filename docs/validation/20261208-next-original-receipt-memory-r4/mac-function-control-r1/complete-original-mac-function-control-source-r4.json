@@ -1,0 +1,197 @@
+{
+  "schema": "pinkha-root-original-mac-complete-framed-function-control-source/1",
+  "atUTC": "2026-12-08T17:58:43.469338+00:00",
+  "writer": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/mac-function-control-r1/write-own-original-member-framed-receipt-mac-control-r4.py",
+    "bytes": 3959,
+    "sha256": "2bfa4fa2f0e6833cae6ff9c972216538458039b72e5a04e3424935b778eb3395"
+  },
+  "reader": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/mac-function-control-r1/read-own-complete-original-member-framed-mac-control-r4.py",
+    "bytes": 16854,
+    "sha256": "afab76f3b0e30ff81ec8a368fada74ea4554e69c1557525cdaa86aa83875379e"
+  },
+  "originalWriter": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/compact-original-mac-function-control-r1/write-own-original-compact-receipt-mac-control-r1.py",
+    "sha256": "b7147be141f5ca46ce7f3316974e2f1b5f60290500c5513e371d5d738463fe3f"
+  },
+  "originalReader": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/compact-original-mac-function-control-r1/read-own-complete-original-anonymous-compact-mac-control-r1.py",
+    "sha256": "b0d1d9494f203db19ba3b1b741b66912d11051bc0a94494b9d13484321deec3f"
+  },
+  "fullWholeSourceForwardReverseExact": true,
+  "writerOperations": [
+    {
+      "old": "def put(path, value, *, compact=False):\n    path = P(path)\n    temporary = path.with_name(path.name + \".next-\" + str(os.getpid()))\n    with temporary.open(\"x\") as f:\n        if compact:\n            json.dump(value, f, separators=(\",\", \":\"), sort_keys=True)\n        else:\n            json.dump(value, f, indent=2, sort_keys=True)\n        f.write(\"\\n\")\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(temporary, path)",
+      "new": "def put(path, value, *, compact=False):\n    path = P(path)\n    temporary = path.with_name(path.name + \".next-\" + str(os.getpid()))\n    with temporary.open(\"x\") as f:\n        if compact and isinstance(value, dict) and all(isinstance(key, str) for key in value):\n            # JSON whitespace only: every complete member stays on one ASCII\n            # line so the original supervisor can release its input promptly.\n            f.write(\"{ \\n\")\n            keys = sorted(value)\n            for index, key in enumerate(keys):\n                json.dump(key, f)\n                f.write(\":\")\n                json.dump(value[key], f, separators=(\",\", \":\"), sort_keys=True)\n                f.write(\",\\n\" if index + 1 < len(keys) else \"\\n\")\n            f.write(\"}\")\n        elif compact:\n            json.dump(value, f, separators=(\",\", \":\"), sort_keys=True)\n        else:\n            json.dump(value, f, indent=2, sort_keys=True)\n        f.write(\"\\n\")\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(temporary, path)",
+      "count": 1
+    },
+    {
+      "old": "root-original-compact-receipt-function-control-r1",
+      "new": "root-original-member-framed-receipt-function-control-r4",
+      "count": 1
+    },
+    {
+      "old": "bookmark-controls-255b921a/baseline-r1",
+      "new": "bookmark-controls-255b921a/baseline-r3",
+      "count": 1
+    },
+    {
+      "old": "bookmark-baseline-r1-20261208",
+      "new": "bookmark-baseline-r3-20261208",
+      "count": 1
+    },
+    {
+      "old": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
+      "new": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+      "count": 1
+    },
+    {
+      "old": "576616651edccdabb93a1ef46a4b9aa22195e40d9932bed9f21221675127b23d",
+      "new": "0800a6802eea99cbe3b8418c838153c5bd93834002158efbb4463e7393d6700c",
+      "count": 2
+    },
+    {
+      "old": "3883719",
+      "new": "2623473",
+      "count": 1
+    },
+    {
+      "old": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf",
+      "new": "987b059c15b805304871695ec6d196c67dc8a046abf0513985f6e11bd5dec375",
+      "count": 1
+    },
+    {
+      "old": "2461327",
+      "new": "2623539",
+      "count": 1
+    },
+    {
+      "old": "f0a1f343085250065581f863b1b3f126a93eff0630ecfdb19808f981c3992ea4",
+      "new": "50023656c19254ba6a17e49117bffde4ac2f9d06b54c13fc889736f9940a95bb",
+      "count": 1
+    }
+  ],
+  "readerOperations": [
+    {
+      "old": "def reconcile():\n    import mmap\n    receipt_path=PHASE/\"receipt.json\"\n    before=receipt_path.lstat()\n    assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()\n    assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB\n    identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)\n    # The original full byte snapshot lives in a private anonymous buffer.\n    # Closing it releases those pages before the complete JSON graph is built.\n    # It never maps the source file, so truncation cannot invalidate this buffer.\n    with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:\n        with memoryview(allocation)[:before.st_size] as raw:\n            with receipt_path.open(\"rb\",buffering=0) as receipt_file:\n                opened=os.fstat(receipt_file.fileno())\n                assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n                position=0\n                while position<len(raw):\n                    count=receipt_file.readinto(raw[position:])\n                    assert count is not None and count>0, \"Incomplete original receipt snapshot\"\n                    position+=count\n                after=receipt_path.lstat()\n                after_open=os.fstat(receipt_file.fileno())\n                assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n            receipt_input={\"path\":str(receipt_path),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n            # Encoding detection needs at most the original first four bytes.\n            # The standard decoder consumes the buffer directly, without a\n            # second full Python bytes allocation. Empty inputs stay empty.\n            text=str(raw,json.detect_encoding(bytes(raw[:4])),\"surrogatepass\")\n    # Preserve every decoded value while sharing only equal immutable strings.\n    # The local cache is bounded and retired before receipt validation continues.\n    shared_strings={}\n    shared_string_bytes=0\n    def share_strings(record):\n        nonlocal shared_string_bytes\n        pending=[record]\n        while pending:\n            container=pending.pop()\n            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n                if isinstance(value,str):\n                    shared=shared_strings.get(value)\n                    if shared is not None:\n                        container[key]=shared\n                    elif len(shared_strings)<8192:\n                        size=sys.getsizeof(value)\n                        if shared_string_bytes+size<=512*1024:\n                            shared_strings[value]=value\n                            shared_string_bytes+=size\n                elif isinstance(value,list):\n                    pending.append(value)\n        return record\n    v=json.loads(text,object_hook=share_strings)\n    del text, shared_strings, share_strings\n    assert v[\"schema\"]==\"pinkha.original-revision-bookmark-native-controller/1\"\n    assert v[\"agent_id\"]==AGENT and v[\"conversation_id\"]==CONVERSATION and v[\"run\"]==RUN\n    assert v[\"source\"]==args.source and v[\"attempt\"]==args.attempt and v[\"cohort\"]==\"baseline\"\n    assert v[\"controllerSHA256\"]==CONTROLLER_SHA and v[\"specSHA256\"]==SOURCE_SPEC_SHA\n    assert v[\"allocationSHA256\"]==args.allocation_plan_sha256\n    assert v[\"controller_pid\"]==p.pid and v[\"controller_pgid\"]==p.pid\n    assert v[\"workspace\"]==str(WORK) and v[\"phase\"]==str(PHASE)\n    assert all(v[k]==0 for k in (\"generatorInvocations\",\"simulatorActions\",\"deviceActions\"))\n    assert v[\"innerChildrenClosed\"] is True and v[\"allActualChildrenClosed\"] is True\n    assert v[\"closure_pending\"] is False and not v.get(\"terminalWriteError\")\n    assert isinstance(v[\"commands\"],list)\n    for item in v[\"commands\"]:\n        assert not item.get(\"launchIdentityUnknown\")\n        if not item.get(\"launchStarted\"):continue\n        assert item[\"parentReaped\"] is True and item[\"signalAuthorityRetired\"] is True\n        assert item[\"closureVerified\"] is True and not item.get(\"outputCloseErrors\")\n    r[\"innerReceipt\"]=receipt_input\n    if os.path.lexists(INNER_LEASE):\n        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)\n        assert lv[\"schema\"]==\"pinkha.revision-bookmark-native-lease/1\"\n        assert lv[\"agent_id\"]==AGENT and lv[\"conversation_id\"]==CONVERSATION and lv[\"run\"]==RUN\n        assert lv[\"workspace\"]==str(WORK) and lv[\"source\"]==args.source\n        # The original producer updates phase to each actual owned child label.\n        # Commands from admission precede lease creation; leased children are its suffix.\n        lease_children=lv[\"owned_children\"]; assert isinstance(lease_children,list)\n        launched=[{\"phase\":item[\"label\"],\"pid\":item[\"pid\"],\"pgid\":item[\"pgid\"]}\n                  for item in v[\"commands\"] if item.get(\"launchStarted\") is True]\n        assert lease_children==(launched[-len(lease_children):] if lease_children else [])\n        assert lv[\"phase\"]==(lease_children[-1][\"phase\"] if lease_children else args.attempt)\n        assert lv[\"controllerSHA256\"]==CONTROLLER_SHA and lv[\"specSHA256\"]==SOURCE_SPEC_SHA\n        assert lv[\"pid\"]==p.pid and lv[\"pgid\"]==p.pid\n        assert lv[\"state\"]==\"finished\" and lv[\"closure_pending\"] is False\n        assert lv[\"closure_state\"]==\"verified\" and not lv.get(\"child_pid\") and lv[\"exit\"]==v[\"exit\"]\n        assert all(x.get(\"historicallyClosed\") is True for x in lv[\"actual_children\"])\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"bytes\":len(lr),\"sha256\":hashlib.sha256(lr).hexdigest(),\"state\":\"finished\"}\n    else:\n        assert v[\"exit\"]!=0 and v[\"nativeDispatched\"] is False and v[\"cacheReuseSafe\"] is False\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"absent\":True,\"nativeQualified\":False}\n    assert v[\"exit\"]==p.returncode\n    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\n    assert sha(args.allocation_plan)==args.allocation_plan_sha256\n    if v[\"exit\"]==0:\n        assert v[\"status\"]==\"ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED\"\n        assert all(v[k] is True for k in (\"sourceStable\",\"dependenciesStable\",\"custodyComplete\",\"cacheReuseSafe\",\"nativeAcceptance\",\"originalRouteStable\"))\n        assert v[\"sourceInputCount\"]==5 and v[\"sourceInputBytes\"]==79977 and v[\"tests_run\"]==15\n        assert v[\"actualCases\"][\"passed\"]==15 and v[\"actualCases\"][\"failed\"]==0 and v[\"actualCases\"][\"complete15\"] is True\n        assert v[\"completeCustody\"][\"allMembersReadBack\"] is True and v[\"completeCustody\"][\"liveTreesStable\"] is True\n        assert r[\"innerLease\"][\"state\"]==\"finished\"\n    r[\"nativeResult\"]={k:v.get(k) for k in (\"status\",\"exit\",\"sourceStable\",\"dependenciesStable\",\n        \"tests_run\",\"nativeExit\",\"nativeAcceptance\",\"custodyComplete\",\"cacheReuseSafe\",\"actualCases\",\"originalRouteStable\",\"error\")}\n    r[\"originalChildClosureCount\"]=sum(x.get(\"launchStarted\") is True for x in v[\"commands\"])\n    return v",
+      "new": "def reconcile():\n    import mmap\n    receipt_path=PHASE/\"receipt.json\"\n    before=receipt_path.lstat()\n    assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()\n    assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB\n    identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)\n    # Preserve every decoded value while sharing only equal immutable strings.\n    # The local cache is bounded and retired before receipt validation continues.\n    shared_strings={}\n    shared_string_bytes=0\n    def share_strings(record):\n        nonlocal shared_string_bytes\n        pending=[record]\n        while pending:\n            container=pending.pop()\n            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n                if isinstance(value,str):\n                    shared=shared_strings.get(value)\n                    if shared is not None:\n                        container[key]=shared\n                    elif len(shared_strings)<8192:\n                        size=sys.getsizeof(value)\n                        if shared_string_bytes+size<=512*1024:\n                            shared_strings[value]=value\n                            shared_string_bytes+=size\n                elif isinstance(value,list):\n                    pending.append(value)\n        return record\n    # The original producer may frame each complete top-level member on one\n    # ASCII line using JSON whitespace only. Decode each full value with the\n    # standard decoder, retaining every member and independent mutable container.\n    # The hash covers exactly the bytes consumed; both path and open descriptor\n    # must retain the original identity until the entire stream has been read.\n    decoder=json.JSONDecoder(object_hook=share_strings)\n    def read_framed_receipt():\n        with receipt_path.open(\"rb\") as receipt_file:\n            opened=os.fstat(receipt_file.fileno())\n            assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n            prefix=receipt_file.read(3)\n            if prefix!=b\"{ \\n\":\n                return None\n            digest=hashlib.sha256(prefix)\n            consumed=len(prefix)\n            value={}\n            seen_member=False\n            previous_comma=True\n            while True:\n                raw_line=receipt_file.readline(before.st_size-consumed+1)\n                if not raw_line:\n                    raise ValueError(\"Incomplete framed original receipt\")\n                consumed+=len(raw_line)\n                assert consumed<=before.st_size, \"Original receipt grew during framed read\"\n                digest.update(raw_line)\n                if raw_line==b\"}\\n\":\n                    if seen_member and previous_comma:\n                        raise ValueError(\"Trailing framed member comma\")\n                    if receipt_file.read(1):\n                        raise ValueError(\"Trailing framed receipt bytes\")\n                    assert consumed==before.st_size\n                    after=receipt_path.lstat()\n                    after_open=os.fstat(receipt_file.fileno())\n                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n                    return share_strings(value),{\"path\":str(receipt_path),\"bytes\":consumed,\"sha256\":digest.hexdigest()}\n                if seen_member and not previous_comma:\n                    raise ValueError(\"Missing framed member comma\")\n                member=raw_line.decode(\"ascii\")\n                del raw_line\n                key,key_end=decoder.raw_decode(member)\n                if not isinstance(key,str) or member[key_end:key_end+1]!=\":\":\n                    raise ValueError(\"Invalid framed original member key\")\n                item,item_end=decoder.raw_decode(member,key_end+1)\n                delimiter=member[item_end:]\n                if delimiter not in (\",\\n\",\"\\n\"):\n                    raise ValueError(\"Incomplete framed original member\")\n                # Last duplicate key wins, exactly as in the original decoder.\n                value[key]=item\n                seen_member=True\n                previous_comma=delimiter==\",\\n\"\n                del member,item\n    try:\n        framed=read_framed_receipt()\n    except (ValueError,UnicodeError):\n        # Historical JSON encodings, whitespace and unframed values retain the\n        # original complete decoder path. Identity failures never use fallback.\n        framed=None\n    if framed is None:\n        shared_strings.clear()\n        shared_string_bytes=0\n        # The original full byte snapshot lives in a private anonymous buffer.\n        # Closing it releases those pages before the complete JSON graph is built.\n        # It never maps the source file, so truncation cannot invalidate this buffer.\n        with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:\n            with memoryview(allocation)[:before.st_size] as raw:\n                with receipt_path.open(\"rb\",buffering=0) as receipt_file:\n                    opened=os.fstat(receipt_file.fileno())\n                    assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n                    position=0\n                    while position<len(raw):\n                        count=receipt_file.readinto(raw[position:])\n                        assert count is not None and count>0, \"Incomplete original receipt snapshot\"\n                        position+=count\n                    after=receipt_path.lstat()\n                    after_open=os.fstat(receipt_file.fileno())\n                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n                receipt_input={\"path\":str(receipt_path),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n                # Encoding detection needs at most the original first four bytes.\n                # The standard decoder consumes the buffer directly, without a\n                # second full Python bytes allocation. Empty inputs stay empty.\n                text=str(raw,json.detect_encoding(bytes(raw[:4])),\"surrogatepass\")\n        v=json.loads(text,object_hook=share_strings)\n        del text\n    else:\n        v,receipt_input=framed\n    del framed, decoder, read_framed_receipt, shared_strings, share_strings\n    assert v[\"schema\"]==\"pinkha.original-revision-bookmark-native-controller/1\"\n    assert v[\"agent_id\"]==AGENT and v[\"conversation_id\"]==CONVERSATION and v[\"run\"]==RUN\n    assert v[\"source\"]==args.source and v[\"attempt\"]==args.attempt and v[\"cohort\"]==\"baseline\"\n    assert v[\"controllerSHA256\"]==CONTROLLER_SHA and v[\"specSHA256\"]==SOURCE_SPEC_SHA\n    assert v[\"allocationSHA256\"]==args.allocation_plan_sha256\n    assert v[\"controller_pid\"]==p.pid and v[\"controller_pgid\"]==p.pid\n    assert v[\"workspace\"]==str(WORK) and v[\"phase\"]==str(PHASE)\n    assert all(v[k]==0 for k in (\"generatorInvocations\",\"simulatorActions\",\"deviceActions\"))\n    assert v[\"innerChildrenClosed\"] is True and v[\"allActualChildrenClosed\"] is True\n    assert v[\"closure_pending\"] is False and not v.get(\"terminalWriteError\")\n    assert isinstance(v[\"commands\"],list)\n    for item in v[\"commands\"]:\n        assert not item.get(\"launchIdentityUnknown\")\n        if not item.get(\"launchStarted\"):continue\n        assert item[\"parentReaped\"] is True and item[\"signalAuthorityRetired\"] is True\n        assert item[\"closureVerified\"] is True and not item.get(\"outputCloseErrors\")\n    r[\"innerReceipt\"]=receipt_input\n    if os.path.lexists(INNER_LEASE):\n        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)\n        assert lv[\"schema\"]==\"pinkha.revision-bookmark-native-lease/1\"\n        assert lv[\"agent_id\"]==AGENT and lv[\"conversation_id\"]==CONVERSATION and lv[\"run\"]==RUN\n        assert lv[\"workspace\"]==str(WORK) and lv[\"source\"]==args.source\n        # The original producer updates phase to each actual owned child label.\n        # Commands from admission precede lease creation; leased children are its suffix.\n        lease_children=lv[\"owned_children\"]; assert isinstance(lease_children,list)\n        launched=[{\"phase\":item[\"label\"],\"pid\":item[\"pid\"],\"pgid\":item[\"pgid\"]}\n                  for item in v[\"commands\"] if item.get(\"launchStarted\") is True]\n        assert lease_children==(launched[-len(lease_children):] if lease_children else [])\n        assert lv[\"phase\"]==(lease_children[-1][\"phase\"] if lease_children else args.attempt)\n        assert lv[\"controllerSHA256\"]==CONTROLLER_SHA and lv[\"specSHA256\"]==SOURCE_SPEC_SHA\n        assert lv[\"pid\"]==p.pid and lv[\"pgid\"]==p.pid\n        assert lv[\"state\"]==\"finished\" and lv[\"closure_pending\"] is False\n        assert lv[\"closure_state\"]==\"verified\" and not lv.get(\"child_pid\") and lv[\"exit\"]==v[\"exit\"]\n        assert all(x.get(\"historicallyClosed\") is True for x in lv[\"actual_children\"])\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"bytes\":len(lr),\"sha256\":hashlib.sha256(lr).hexdigest(),\"state\":\"finished\"}\n    else:\n        assert v[\"exit\"]!=0 and v[\"nativeDispatched\"] is False and v[\"cacheReuseSafe\"] is False\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"absent\":True,\"nativeQualified\":False}\n    assert v[\"exit\"]==p.returncode\n    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\n    assert sha(args.allocation_plan)==args.allocation_plan_sha256\n    if v[\"exit\"]==0:\n        assert v[\"status\"]==\"ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED\"\n        assert all(v[k] is True for k in (\"sourceStable\",\"dependenciesStable\",\"custodyComplete\",\"cacheReuseSafe\",\"nativeAcceptance\",\"originalRouteStable\"))\n        assert v[\"sourceInputCount\"]==5 and v[\"sourceInputBytes\"]==79977 and v[\"tests_run\"]==15\n        assert v[\"actualCases\"][\"passed\"]==15 and v[\"actualCases\"][\"failed\"]==0 and v[\"actualCases\"][\"complete15\"] is True\n        assert v[\"completeCustody\"][\"allMembersReadBack\"] is True and v[\"completeCustody\"][\"liveTreesStable\"] is True\n        assert r[\"innerLease\"][\"state\"]==\"finished\"\n    r[\"nativeResult\"]={k:v.get(k) for k in (\"status\",\"exit\",\"sourceStable\",\"dependenciesStable\",\n        \"tests_run\",\"nativeExit\",\"nativeAcceptance\",\"custodyComplete\",\"cacheReuseSafe\",\"actualCases\",\"originalRouteStable\",\"error\")}\n    r[\"originalChildClosureCount\"]=sum(x.get(\"launchStarted\") is True for x in v[\"commands\"])\n    return v",
+      "count": 1
+    },
+    {
+      "old": "root-original-compact-receipt-function-control-r1",
+      "new": "root-original-member-framed-receipt-function-control-r4",
+      "count": 1
+    },
+    {
+      "old": "bookmark-identity-baseline-r1-255b921a",
+      "new": "bookmark-identity-baseline-r3-255b921a",
+      "count": 1
+    },
+    {
+      "old": "bookmark-controls-255b921a/baseline-r1",
+      "new": "bookmark-controls-255b921a/baseline-r3",
+      "count": 1
+    },
+    {
+      "old": "bookmark-baseline-r1-20261208",
+      "new": "bookmark-baseline-r3-20261208",
+      "count": 2
+    },
+    {
+      "old": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
+      "new": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+      "count": 1
+    },
+    {
+      "old": "3883719",
+      "new": "2623473",
+      "count": 1
+    },
+    {
+      "old": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf",
+      "new": "987b059c15b805304871695ec6d196c67dc8a046abf0513985f6e11bd5dec375",
+      "count": 1
+    },
+    {
+      "old": "2461327",
+      "new": "2623539",
+      "count": 1
+    },
+    {
+      "old": "f0a1f343085250065581f863b1b3f126a93eff0630ecfdb19808f981c3992ea4",
+      "new": "50023656c19254ba6a17e49117bffde4ac2f9d06b54c13fc889736f9940a95bb",
+      "count": 1
+    },
+    {
+      "old": "pid=94311",
+      "new": "pid=79702",
+      "count": 1
+    },
+    {
+      "old": "anonymousR3CompactOriginalReceipt",
+      "new": "memberFramedR4CompleteOriginalR3Receipt",
+      "count": 1
+    },
+    {
+      "old": "8782c23919816b4466b9f50fac41ca9dbabf8e5368f2e8f8779aa1823778d80a",
+      "new": "b65a0e693013870ddefd80c0dc57411dc5b3c3cc1f0230c29394d8599c3adb52",
+      "count": 1
+    },
+    {
+      "old": "fcdb1ed47a6c551f88dc874dcf866dd8b8069a0f5a8c0ee065d93556ef2d5dc7",
+      "new": "ada6d29824bb64d5e77c822cbe37eea2d87182a21cf1deedd27db2ca8821c1d9",
+      "count": 1
+    },
+    {
+      "old": "75d94a63fdc5f57ad284f9195bd00aaa0caa7562283640f8b0b85d1a9cf2cd6d",
+      "new": "5e914ba4d4563cc502111ca8940c4fd60ddd4a337aba8e11bd14479a70bebef0",
+      "count": 1
+    },
+    {
+      "old": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+      "new": "5332c629a857b4df68b8d19dba91f89d31d6f44e2c6b203182b8150b993fc68c",
+      "count": 1
+    },
+    {
+      "old": "sha/regular/R3 reconcile",
+      "new": "sha/regular/R4 reconcile",
+      "count": 1
+    },
+    {
+      "old": "own compact file",
+      "new": "own member-framed file",
+      "count": 1
+    },
+    {
+      "old": "exact own compact copy",
+      "new": "exact own member-framed copy",
+      "count": 1
+    }
+  ],
+  "exactOriginalProducerPut": true,
+  "exactOriginalShaRegularAndFinalReconcile": true,
+  "sameOriginal15ImportsAndArgparse": true,
+  "sameOriginal18SecondAlarmAnd17SecondReadDeadline": true,
+  "nativeR3OriginalRaw": {
+    "bytes": 2623473,
+    "sha256": "987b059c15b805304871695ec6d196c67dc8a046abf0513985f6e11bd5dec375"
+  },
+  "expectedNewOwnFramedReceipt": {
+    "bytes": 2623539,
+    "sha256": "50023656c19254ba6a17e49117bffde4ac2f9d06b54c13fc889736f9940a95bb"
+  },
+  "fullOriginalValuesSHA256": "5332c629a857b4df68b8d19dba91f89d31d6f44e2c6b203182b8150b993fc68c",
+  "fullOriginalResultAfterOnlyPhysicalReceiptProvenanceNormalization": "ada6d29824bb64d5e77c822cbe37eea2d87182a21cf1deedd27db2ca8821c1d9",
+  "physicalMacOwnRoot": "/Users/m1/builds/pinkha-next-255b921a/root-original-member-framed-receipt-function-control-r4",
+  "sourceBudgetMiB": [
+    256,
+    256
+  ],
+  "currentRoleSHA256": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e",
+  "actualMacInvocations": 0,
+  "Native": 0,
+  "wholeSupervisorQualification": false,
+  "originalSourcesReceiptsLeasesArchivesUnmodified": true,
+  "scope": "Same original finite writer of two new own private control files, then one read-only exact complete reconcile measurement. Only source functions, truthful own namespace and actual original R3 bindings change; no controller/module/Swift execution or historical PID signaling."
+}
