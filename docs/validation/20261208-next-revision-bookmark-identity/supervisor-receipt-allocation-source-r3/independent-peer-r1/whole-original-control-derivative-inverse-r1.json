@@ -1,0 +1,226 @@
+{
+  "Native": 0,
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "allocationMetricIsNotMacAcceptance": true,
+  "atUTC": "2026-12-08T15:14:12.958919+00:00",
+  "candidate": {
+    "bytes": 22482,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/control-original-anonymous-buffer-guards-r1.py",
+    "sha256": "ec73108acbede206266c3a8a2ab7ddef87e87579b4798aab093fabb5fbfd74e1"
+  },
+  "existingOriginalNegativeEncodingSharingCasesUnchanged": true,
+  "operations": [
+    {
+      "afterSHA256": "483418be13c401f0752aa6b1f7185ee9b3c1a47cb500f6462feab2f6e9705537",
+      "beforeSHA256": "9b898aa42e2a5346cc8cee61772a1008664b6afe1ef71d363973e28cfc01ad25",
+      "count": 1,
+      "new": "import ast,copy,datetime,gc,hashlib,json,os,pathlib,resource,signal,stat,subprocess,sys,time,tracemalloc,types",
+      "newPositions": [
+        246
+      ],
+      "old": "import ast,copy,datetime,gc,hashlib,json,os,pathlib,resource,signal,subprocess,sys,time,tracemalloc,types",
+      "oldPositions": [
+        246
+      ]
+    },
+    {
+      "afterSHA256": "b16fb01a09b5c5fc8d5906368bc99923f9fff7adf1aa9649dd1a664aeec6375a",
+      "beforeSHA256": "483418be13c401f0752aa6b1f7185ee9b3c1a47cb500f6462feab2f6e9705537",
+      "count": 1,
+      "new": "D=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1\")\nA=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1\")\nN=A/'native-retained-controls-r1'\nORIGINAL=A/'supervisor-receipt-allocation-source-r2/remote_supervisor.receipt-string-sharing.py'\nDERIVATIVE=D.parent/'root-supervisor-receipt-allocation-source-r3/remote_supervisor.receipt-anonymous-buffer.py'",
+      "newPositions": [
+        357
+      ],
+      "old": "D=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2\")\nA=D.parent\nN=A/'native-retained-controls-r1'\nORIGINAL=N/'baseline/outer/remote_supervisor.py'\nDERIVATIVE=D/'remote_supervisor.receipt-string-sharing.py'",
+      "oldPositions": [
+        357
+      ]
+    },
+    {
+      "afterSHA256": "e50ba6e3f2df07c34ea3e6e7f1bd9d1247faee6f581ce960a4ade174384d7f43",
+      "beforeSHA256": "b16fb01a09b5c5fc8d5906368bc99923f9fff7adf1aa9649dd1a664aeec6375a",
+      "count": 1,
+      "new": "str(ORIGINAL):\"c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5\",\n str(DERIVATIVE):\"8782c23919816b4466b9f50fac41ca9dbabf8e5368f2e8f8779aa1823778d80a\",",
+      "newPositions": [
+        1071
+      ],
+      "old": "str(ORIGINAL):\"42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519\",\n str(DERIVATIVE):\"c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5\",",
+      "oldPositions": [
+        1071
+      ]
+    },
+    {
+      "afterSHA256": "915eb8681fd150d698f2b07f1afc18a52562b76fe077e0b58de2ccc0221bbb26",
+      "beforeSHA256": "e50ba6e3f2df07c34ea3e6e7f1bd9d1247faee6f581ce960a4ade174384d7f43",
+      "count": 1,
+      "new": "# This adapter changes only GCP fixture paths. str() retains the exact canonical\n# Mac input identity inside original JSON validations; actual stat/open/read/fstat\n# operate on newly owned regular files, chowned 501, in this peer's own directory.\n# No original source module, mutable historical file or Mac path is executed.\n_fixture_events=[]\ndef install_fixture(path,raw):\n path=pathlib.Path(path)\n assert path.is_relative_to(D/'owned-control-fixtures')\n path.parent.mkdir(parents=True,exist_ok=True)\n if os.path.lexists(path):\n  st=path.lstat()\n  assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and st.st_uid==501\n with path.open('wb' if path.exists() else 'xb') as handle:handle.write(raw)\n os.chown(path,501,-1)\n assert path.read_bytes()==raw\n return path\n\nclass FixtureFile:\n def __init__(self,handle,owner):\n  self.handle=handle;self.owner=owner\n def __enter__(self):\n  self.handle.__enter__();return self\n def __exit__(self,*args):\n  try:return self.handle.__exit__(*args)\n  finally:\n   self.owner.events.append({'event':'fileClosed','closed':self.handle.closed})\n   if self.owner.after_close:self.owner.after_close(self)\n def fileno(self):return self.handle.fileno()\n def readinto(self,target):\n  if self.owner.chunk is None:count=self.handle.readinto(target)\n  else:\n   with target[:self.owner.chunk] as part:count=self.handle.readinto(part)\n  self.owner.events.append({'event':'readinto','count':count,'requested':len(target)})\n  if self.owner.after_read:self.owner.after_read(self,count)\n  return count\n\nclass FixturePath:\n def __init__(self,canonical,local,events=None,chunk=None,before_open=None,after_read=None,after_close=None):\n  self.canonical=pathlib.Path(canonical);self.local=pathlib.Path(local)\n  self.events=[] if events is None else events\n  self.chunk=chunk;self.before_open=before_open;self.after_read=after_read;self.after_close=after_close\n def __str__(self):return str(self.canonical)\n def __fspath__(self):return str(self.local)\n def __eq__(self,other):\n  return isinstance(other,FixturePath) and self.canonical==other.canonical and self.local==other.local\n def lstat(self):\n  value=self.local.lstat()\n  self.events.append({'event':'lstat','dev':value.st_dev,'ino':value.st_ino,'size':value.st_size,\n   'mtime_ns':value.st_mtime_ns,'ctime_ns':value.st_ctime_ns,'uid':value.st_uid,'mode':value.st_mode})\n  return value\n def is_symlink(self):return self.local.is_symlink()\n def resolve(self):\n  resolved=self.local.resolve()\n  return self if resolved==self.local else resolved\n def read_bytes(self):return self.local.read_bytes()\n def open(self,*args,**kwargs):\n  if self.before_open:self.before_open(self)\n  return FixtureFile(self.local.open(*args,**kwargs),self)\n\nclass FixturePhase:\n def __init__(self,receipt):self.receipt=receipt\n def __str__(self):return str(PHASE)\n def __truediv__(self,name):\n  assert name=='receipt.json'\n  return self.receipt\n\ndef regular_body(path):\n text=checked(path).decode();lines=text.splitlines(keepends=True)\n node=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef) and n.name=='regular')\n return ''.join(lines[node.lineno-1:node.end_lineno])\n\ndef context(path, replacements=None, receipt_override=None):\n replacements={} if replacements is None else replacements\n fixture_dir=D/'owned-control-fixtures'/str(os.getpid())\n fixture_dir.mkdir(parents=True,exist_ok=True)\n regular_calls=[]\n receipt_raw=replacements[str(PHASE/'receipt.json')] if str(PHASE/'receipt.json') in replacements else checked(NATIVE)\n lease_raw=replacements[str(INNER)] if str(INNER) in replacements else checked(LEASE)\n receipt_local=install_fixture(fixture_dir/'receipt.json',receipt_raw)\n lease_local=install_fixture(fixture_dir/'lease.json',lease_raw)\n receipt=receipt_override or FixturePath(PHASE/'receipt.json',receipt_local)\n inner=FixturePath(INNER,lease_local)\n mapping={str(PHASE/'receipt.json'):receipt,str(INNER):inner}\n def original_path(value):\n  if isinstance(value,FixturePath):return value\n  return mapping.get(str(value),pathlib.Path(value))\n def sha(remote):\n  return {str(CONTROL/'run_original_revision_bookmarks.py'):CSHA,str(CONTROL/'native-spec.json'):SSHA,str(CONTROL/'root-allocation.json'):ASHA}[str(remote)]\n namespace=dict(json=json,MIB=MIB,PHASE=FixturePhase(receipt),AGENT='agent-e5f3e53795564c35a8d9e0db3f7368b4',\n  CONVERSATION='conv-255b921ab603498188a57fe1ea49dfdb',RUN='chat-3c33b21eeb3f4aae90058dc1f3074308',\n  args=types.SimpleNamespace(source='83eac610282470663ef9ae493070ee4576f07d49',attempt='bookmark-baseline-r1-20261208',\n   allocation_plan_sha256=ASHA,allocation_plan=str(CONTROL/'root-allocation.json')),\n  CONTROLLER_SHA=CSHA,SOURCE_SPEC_SHA=SSHA,p=types.SimpleNamespace(pid=94311,returncode=1),WORK=WORK,r={},\n  hashlib=hashlib,sys=sys,stat=stat,Path=original_path,\n  os=types.SimpleNamespace(fstat=os.fstat,path=types.SimpleNamespace(lexists=lambda p: os.path.lexists(os.fspath(p)))),\n  INNER_LEASE=inner,sha=sha,CONTROLLER=CONTROL/'run_original_revision_bookmarks.py',SOURCE_SPEC=CONTROL/'native-spec.json')\n exec(compile(regular_body(path),str(path)+':original-regular','exec'),namespace)\n original_regular=namespace['regular']\n def tracked_regular(remote,maximum):\n  raw=original_regular(remote,maximum)\n  regular_calls.append(dict(remote=str(remote),bytes=len(raw),originalRegularBodyExecuted=True))\n  return raw\n namespace['regular']=tracked_regular\n exec(compile(function_body(path),str(path)+':reconcile','exec'),namespace)\n namespace['_receiptFixture']=receipt\n return namespace,regular_calls\n",
+      "newPositions": [
+        2537
+      ],
+      "old": "def context(path, replacements=None):\n replacements={} if replacements is None else replacements\n regular_calls=[]\n def regular(remote,maximum):\n  local={str(PHASE/'receipt.json'):NATIVE,str(INNER):LEASE}[str(remote)]\n  b=replacements[str(remote)] if str(remote) in replacements else checked(local)\n  assert len(b)<=maximum\n  regular_calls.append(dict(remote=str(remote),originalLocal=str(local),bytes=len(b)))\n  return b\n def sha(remote):\n  return {str(CONTROL/'run_original_revision_bookmarks.py'):CSHA,str(CONTROL/'native-spec.json'):SSHA,str(CONTROL/'root-allocation.json'):ASHA}[str(remote)]\n namespace=dict(regular=regular,json=json,MIB=MIB,PHASE=PHASE,AGENT='agent-e5f3e53795564c35a8d9e0db3f7368b4',\n  CONVERSATION='conv-255b921ab603498188a57fe1ea49dfdb',RUN='chat-3c33b21eeb3f4aae90058dc1f3074308',\n  args=types.SimpleNamespace(source='83eac610282470663ef9ae493070ee4576f07d49',attempt='bookmark-baseline-r1-20261208',\n   allocation_plan_sha256=ASHA,allocation_plan=str(CONTROL/'root-allocation.json')),\n  CONTROLLER_SHA=CSHA,SOURCE_SPEC_SHA=SSHA,p=types.SimpleNamespace(pid=94311,returncode=1),WORK=WORK,r={},\n  hashlib=hashlib,sys=sys,os=types.SimpleNamespace(path=types.SimpleNamespace(lexists=lambda p: str(p)==str(INNER))),\n  INNER_LEASE=INNER,sha=sha,CONTROLLER=CONTROL/'run_original_revision_bookmarks.py',SOURCE_SPEC=CONTROL/'native-spec.json')\n exec(compile(function_body(path),str(path)+':reconcile','exec'),namespace)\n return namespace,regular_calls\n",
+      "oldPositions": [
+        2537
+      ]
+    },
+    {
+      "afterSHA256": "f2ff58b02c9417b3a188b1e408f1399bbcc47693fface79e6d3efb2b1a172fc2",
+      "beforeSHA256": "915eb8681fd150d698f2b07f1afc18a52562b76fe077e0b58de2ccc0221bbb26",
+      "count": 1,
+      "new": "def encoding_control(path,raw):\n body=function_body(path)\n prefix=body[body.index('\\n')+1:body.index('    assert v[\"schema\"]')]\n ns,_=context(path,{str(PHASE/'receipt.json'):raw})\n try:\n  exec(compile(\"def decode_only():\\n\"+prefix+\"    return v\\n\",str(path)+':decode-prefix','exec'),ns)\n  value=ns['decode_only']()\n  return dict(result='ACCEPTED',fullValue=digest_object(value))\n except (json.JSONDecodeError,UnicodeDecodeError) as e:\n  return dict(result=type(e).__name__)\n",
+      "newPositions": [
+        9049
+      ],
+      "old": "def encoding_control(path,raw):\n body=function_body(path)\n prefix=body[body.index('\\n')+1:body.index('    assert v[\"schema\"]')]\n ns=dict(regular=lambda p,n:raw,PHASE=PHASE,MIB=MIB,json=json,hashlib=hashlib,sys=sys)\n try:\n  exec(compile(\"def decode_only():\\n\"+prefix+\"    return v\\n\",str(path)+':decode-prefix','exec'),ns)\n  value=ns['decode_only']()\n  return dict(result='ACCEPTED',fullValue=digest_object(value))\n except (json.JSONDecodeError,UnicodeDecodeError) as e:\n  return dict(result=type(e).__name__)\n",
+      "oldPositions": [
+        9049
+      ]
+    },
+    {
+      "afterSHA256": "2a1055460cf4a34d0653963329a30dbaeb8463904656ebccb2bcffa9f44c1e94",
+      "beforeSHA256": "f2ff58b02c9417b3a188b1e408f1399bbcc47693fface79e6d3efb2b1a172fc2",
+      "count": 1,
+      "new": "output=D/'actual-original-anonymous-buffer-controls-r1.json'",
+      "newPositions": [
+        9916
+      ],
+      "old": "output=D/'actual-original-bounded-string-sharing-controls-r2.json'",
+      "oldPositions": [
+        9916
+      ]
+    },
+    {
+      "afterSHA256": "793f993998fbb2818d60e7622ee9bba9619bff5b3be3042c2946c9f77c26813f",
+      "beforeSHA256": "2a1055460cf4a34d0653963329a30dbaeb8463904656ebccb2bcffa9f44c1e94",
+      "count": 1,
+      "new": "# Tracemalloc cannot account for anonymous pages; retain both actual values without\n# treating a Python allocation delta as a Mac RSS or whole-supervisor acceptance gate.",
+      "newPositions": [
+        11326
+      ],
+      "old": "assert saved>=MIB,(saved,NATIVE.stat().st_size)",
+      "oldPositions": [
+        11326
+      ]
+    },
+    {
+      "afterSHA256": "d2d1cb474950cb31d97156a915b8197656a3b7f85c176b07f92afc4b981e5dfd",
+      "beforeSHA256": "793f993998fbb2818d60e7622ee9bba9619bff5b3be3042c2946c9f77c26813f",
+      "count": 1,
+      "new": "   ns,_=context(path,{str(PHASE/'receipt.json'):raw})",
+      "newPositions": [
+        14916
+      ],
+      "old": "   ns=dict(regular=lambda p,n:raw,PHASE=PHASE,MIB=MIB,json=json,hashlib=hashlib,sys=sys)",
+      "oldPositions": [
+        14916
+      ]
+    },
+    {
+      "afterSHA256": "80937ffcdc4e9e19040616ea1cbcda9a61ab11e286fca87fadba23d466baffcb",
+      "beforeSHA256": "d2d1cb474950cb31d97156a915b8197656a3b7f85c176b07f92afc4b981e5dfd",
+      "count": 1,
+      "new": "# Additional controls exercise actual owned GCP file/descriptor boundaries of\n# this exact original reconcile body; none rewrites a historical original.\nguard_rows=[]\nguard_root=D/'owned-control-fixtures'/'boundary'\nguard_root.mkdir(parents=True,exist_ok=True)\nguard_path=guard_root/'receipt.json'\nother=install_fixture(guard_root/'other.json',b'{}')\nbaseline_raw=checked(NATIVE)\nexpected_value=digest_object(json.loads(baseline_raw))\ndef reset_guard():\n if os.path.lexists(guard_path) and guard_path.is_symlink():guard_path.unlink()\n if guard_path.exists():os.chown(guard_path,501,-1)\n return install_fixture(guard_path,baseline_raw)\ndef run_boundary(label,make,expected):\n reset_guard()\n events=[]\n receipt=make(events)\n ns,_=context(DERIVATIVE,receipt_override=receipt)\n try:\n  value=ns['reconcile']()\n  outcome='ACCEPTED'\n  assert digest_object(value)==expected_value\n  assert ns['r']['innerReceipt']['sha256']==BOUND[str(NATIVE)]\n  assert ns['r']['innerReceipt']['bytes']==len(baseline_raw)\n except (AssertionError,json.JSONDecodeError,UnicodeDecodeError) as error:\n  outcome=type(error).__name__\n assert outcome==expected,(label,outcome,expected)\n assert all(e['closed'] for e in events if e['event']=='fileClosed'),label\n guard_rows.append(dict(label=label,outcome=outcome,events=events,expected=expected,\n  finalRegular=guard_path.is_file() and not guard_path.is_symlink(),\n  finalBytes=guard_path.lstat().st_size,canonicalReceiptPath=str(PHASE/'receipt.json')))\ndef ordinary(events,**kw):\n return FixturePath(PHASE/'receipt.json',guard_path,events,**kw)\nrun_boundary('complete-partial-read-loop',lambda e:ordinary(e,chunk=65536),'ACCEPTED')\nassert sum(x['event']=='readinto' for x in guard_rows[-1]['events'])>1\ndef truncated(events):\n fired=[False]\n def after(handle,count):\n  if not fired[0]:\n   fired[0]=True\n   with guard_path.open('r+b') as target:target.truncate(0)\n return ordinary(events,chunk=65536,after_read=after)\nrun_boundary('real-truncation-causes-zero-short-read',truncated,'AssertionError')\nassert guard_rows[-1]['events'][-2]['count']==0\ndef replaced_before_open(events):\n def before(path):\n  os.replace(other,guard_path)\n return ordinary(events,before_open=before)\nrun_boundary('opened-descriptor-is-replacement',replaced_before_open,'AssertionError')\nother=install_fixture(guard_root/'other.json',b'{}')\ndef replaced_after_read(events):\n fired=[False]\n def after(handle,count):\n  if not fired[0]:\n   fired[0]=True;os.replace(other,guard_path)\n return ordinary(events,after_read=after)\nrun_boundary('pathname-replaced-after-complete-read',replaced_after_read,'AssertionError')\nother=install_fixture(guard_root/'other.json',b'{}')\ndef changed_metadata(events):\n fired=[False]\n def after(handle,count):\n  if not fired[0]:\n   fired[0]=True\n   st=guard_path.stat()\n   os.utime(guard_path,ns=(st.st_atime_ns,st.st_mtime_ns+1000000000))\n return ordinary(events,after_read=after)\nrun_boundary('real-metadata-changed-after-read',changed_metadata,'AssertionError')\ndef changed_descriptor(events):\n fired=[False]\n def after(handle,count):\n  if not fired[0]:\n   fired[0]=True\n   descriptor=os.open(other,os.O_RDONLY)\n   try:os.dup2(descriptor,handle.fileno())\n   finally:os.close(descriptor)\n return ordinary(events,after_read=after)\nrun_boundary('opened-descriptor-changed-with-path-unchanged',changed_descriptor,'AssertionError')\ndef snapshot_after_close(events):\n def after(handle):\n  with guard_path.open('r+b') as target:target.truncate(0)\n return ordinary(events,after_close=after)\nrun_boundary('validated-private-snapshot-survives-file-truncation-after-close',snapshot_after_close,'ACCEPTED')\nassert guard_rows[-1]['finalBytes']==0\ndef wrong_uid(events):\n os.chown(guard_path,0,-1)\n return ordinary(events)\nrun_boundary('original-UID501-guard',wrong_uid,'AssertionError')\ndef symlink_input(events):\n guard_path.unlink();guard_path.symlink_to(other)\n return ordinary(events)\nrun_boundary('original-nonsymlink-guard',symlink_input,'AssertionError')\ndef noncanonical_input(events):\n alias=guard_root/'parent-alias'\n if not os.path.lexists(alias):alias.symlink_to(guard_root,target_is_directory=True)\n return FixturePath(PHASE/'receipt.json',alias/'receipt.json',events)\nrun_boundary('original-resolved-path-guard',noncanonical_input,'AssertionError')\ndef oversized_input(events):\n with guard_path.open('r+b') as target:target.truncate(16*MIB+1)\n return ordinary(events)\nrun_boundary('original16MiB-input-ceiling',oversized_input,'AssertionError')\nreset_guard()\nempty_outcomes=[encoding_control(path,b'') for path in (ORIGINAL,DERIVATIVE)]\nassert empty_outcomes==[{'result':'JSONDecodeError'},{'result':'JSONDecodeError'}]\nguard_rows.append(dict(label='empty-input-retains-original-JSON-rejection',outcomes=empty_outcomes))\ndel baseline_raw\n\nafter={p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in BOUND}",
+      "newPositions": [
+        15462
+      ],
+      "old": "after={p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in BOUND}",
+      "oldPositions": [
+        15462
+      ]
+    },
+    {
+      "afterSHA256": "d803e692a47fe24233efd8d6caccb8e05ec5b8b3d4b37f64779e1f94ff1d8610",
+      "beforeSHA256": "80937ffcdc4e9e19040616ea1cbcda9a61ab11e286fca87fadba23d466baffcb",
+      "count": 1,
+      "new": "schema=\"pinkha.engine-independent-original-anonymous-buffer-controls/1\"",
+      "newPositions": [
+        20338
+      ],
+      "old": "schema=\"pinkha.bookmark-original-supervisor-bounded-string-sharing-controls/1\"",
+      "oldPositions": [
+        20338
+      ]
+    },
+    {
+      "afterSHA256": "0474e61d8758c370d0ff83eeb766642dd7efc5700fbe3c3df5b20fb597532452",
+      "beforeSHA256": "d803e692a47fe24233efd8d6caccb8e05ec5b8b3d4b37f64779e1f94ff1d8610",
+      "count": 1,
+      "new": "macPeakAfterChange=25886720,macGuardPassAfterChange=False,macPeakCausality=\"Root independently measured only original reconcile on Mac at25,886,720B, still above24MiB. These Linux controls execute complete exact reconcile and original regular helpers through owned real-file adapters; they cannot qualify the original Mac whole-supervisor gate.\",\n fileBoundaryControls=guard_rows,realOwnedGCPFixturesOnly=True,fixtureUID=501,\n originalControllerSpecAllocationDigestStubBoundary=\"The original source-control context keeps exact three immutable digest bindings. This is not original Native admission or execution.\",",
+      "newPositions": [
+        20829
+      ],
+      "old": "macPeakAfterChange=None,macGuardPassAfterChange=None,macPeakCausality=\"The original complete JSON allocates repeated equal string values. Bounded immutable sharing reduces actual GCP traced allocations without changing the complete decoded value or any validation. No post-change Mac measurement exists; the complete 24 MiB gate remains unqualified.\",",
+      "oldPositions": [
+        20829
+      ]
+    },
+    {
+      "afterSHA256": "3c6316f12015e799c777dd213d957dbcb517fd1f007182168dccadac815614c2",
+      "beforeSHA256": "0474e61d8758c370d0ff83eeb766642dd7efc5700fbe3c3df5b20fb597532452",
+      "count": 1,
+      "new": "fileBoundaries=len(guard_rows),childrenClosed=len(closure),macGuardPass=False)))",
+      "newPositions": [
+        22076
+      ],
+      "old": "childrenClosed=len(closure),macGuardPass=None)))",
+      "oldPositions": [
+        22076
+      ]
+    },
+    {
+      "afterSHA256": "78426c5382c7f06a72c004d9d9a5ba25db6cb38d137d8edd44e04011e79dbfaa",
+      "beforeSHA256": "3c6316f12015e799c777dd213d957dbcb517fd1f007182168dccadac815614c2",
+      "count": 1,
+      "new": "Only extracted original reconcile()/regular() bodies execute. No original module, Mac, SSH,",
+      "newPositions": [
+        103
+      ],
+      "old": "Only extracted reconcile() bodies execute. No original module, Mac, SSH,",
+      "oldPositions": [
+        103
+      ]
+    },
+    {
+      "afterSHA256": "cb9a731c9dcfcf404825b0ab72a046d3e27b70ba801b64bbaa6eda0d42a4bace",
+      "beforeSHA256": "78426c5382c7f06a72c004d9d9a5ba25db6cb38d137d8edd44e04011e79dbfaa",
+      "count": 1,
+      "new": " raised_at=None\n try:\n  value=ns['reconcile']()\n  outcome='ACCEPTED'\n except (AssertionError,json.JSONDecodeError,UnicodeDecodeError) as error:\n  outcome=type(error).__name__\n  tb=error.__traceback__\n  while tb.tb_next is not None:tb=tb.tb_next\n  raised_at={'filename':tb.tb_frame.f_code.co_filename,'line':tb.tb_lineno,'message':str(error)}\n  assert raised_at['filename']==str(DERIVATIVE)+':reconcile',raised_at\n assert outcome==expected,(label,outcome,expected)\n if outcome=='ACCEPTED':\n  assert digest_object(value)==expected_value\n  assert ns['r']['innerReceipt']['sha256']==BOUND[str(NATIVE)]\n  assert ns['r']['innerReceipt']['bytes']==len(baseline_raw)",
+      "newPositions": [
+        16254
+      ],
+      "old": " try:\n  value=ns['reconcile']()\n  outcome='ACCEPTED'\n  assert digest_object(value)==expected_value\n  assert ns['r']['innerReceipt']['sha256']==BOUND[str(NATIVE)]\n  assert ns['r']['innerReceipt']['bytes']==len(baseline_raw)\n except (AssertionError,json.JSONDecodeError,UnicodeDecodeError) as error:\n  outcome=type(error).__name__\n assert outcome==expected,(label,outcome,expected)",
+      "oldPositions": [
+        16254
+      ]
+    },
+    {
+      "afterSHA256": "ec73108acbede206266c3a8a2ab7ddef87e87579b4798aab093fabb5fbfd74e1",
+      "beforeSHA256": "cb9a731c9dcfcf404825b0ab72a046d3e27b70ba801b64bbaa6eda0d42a4bace",
+      "count": 1,
+      "new": "guard_rows.append(dict(label=label,outcome=outcome,events=events,expected=expected,raisedAt=raised_at,",
+      "newPositions": [
+        16989
+      ],
+      "old": "guard_rows.append(dict(label=label,outcome=outcome,events=events,expected=expected,",
+      "oldPositions": [
+        16989
+      ]
+    }
+  ],
+  "original": {
+    "bytes": 12839,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/control-original-supervisor-bounded-string-sharing-r2.py",
+    "sha256": "9b898aa42e2a5346cc8cee61772a1008664b6afe1ef71d363973e28cfc01ad25"
+  },
+  "originalFiniteChildLifecycleUnchanged": true,
+  "originalUnchangedFiveHelperSHA256": {
+    "checked": "22a48288b07dccba1758e57f8d1cab4cd999fd194944debef0b30f427b878bea",
+    "digest_object": "a84441868c8102b8bf2a9dc79078ef7a2e91b01948df07e7e80a8c1de9af206a",
+    "function_body": "3191d2d3ff91e2c1b36d657fb3369e4dffa78f2acef6c8f88014dade6c4c3950",
+    "measure": "372711429b89c9a14f97189e33d1bafe86cdd4e60fcfaede9572fc8384b2f571",
+    "reject": "acc1b1cb85b6c2d157b6fb6a0b54acefe70822fb277c7668c1aa56e232103b0a"
+  },
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.engine.original-anonymous-buffer-control-inverse/1",
+  "sourceOnly": true,
+  "wholeForwardAndReverseExact": true
+}

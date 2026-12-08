@@ -1,0 +1,124 @@
+{
+  "schema": "pinkha-root-original-receipt-only-compaction-source/1",
+  "atUTC": "2026-12-08T15:10:10.880103+00:00",
+  "owner": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "original": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/run_original_revision_bookmarks.py",
+    "bytes": 52988,
+    "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+  },
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/receipt-producer-r1/run_original_revision_bookmarks.receipt-compact.py",
+    "bytes": 53129,
+    "sha256": "576616651edccdabb93a1ef46a4b9aa22195e40d9932bed9f21221675127b23d"
+  },
+  "diff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/receipt-producer-r1/original-receipt-only-format.diff",
+    "bytes": 791,
+    "sha256": "eac34f5cb9c122b290208822775feed47bef308da2007f3d98e0f9f6b2c2d5dd"
+  },
+  "sourceOperations": [
+    [
+      "def put(path, value):",
+      "def put(path, value, *, compact=False):"
+    ],
+    [
+      "        json.dump(value, f, indent=2, sort_keys=True)",
+      "        if compact:\n            json.dump(value, f, separators=(\",\", \":\"), sort_keys=True)\n        else:\n            json.dump(value, f, indent=2, sort_keys=True)"
+    ],
+    [
+      "    put(phase / \"receipt.json\", r)",
+      "    put(phase / \"receipt.json\", r, compact=True)"
+    ]
+  ],
+  "wholeForwardReverseExact": true,
+  "protectedOtherFunctions": [
+    "now",
+    "remaining",
+    "sha",
+    "lease_save",
+    "absent",
+    "stop_owned",
+    "command",
+    "run",
+    "acquire",
+    "interrupted",
+    "reap_owned",
+    "current_child_closure",
+    "stable_identity",
+    "regular",
+    "exact_input",
+    "amount",
+    "tree",
+    "allocated_owned_bytes",
+    "observe_budget",
+    "load_accounting",
+    "capacity",
+    "policy_inputs",
+    "policy_and_toolchain",
+    "package_rows",
+    "source_snapshot",
+    "materialize_package",
+    "actual_cases",
+    "normalized_content",
+    "seal_complete_phase",
+    "protected_original_route_snapshot",
+    "validate_controls",
+    "execute_baseline",
+    "close_phase",
+    "main"
+  ],
+  "protectedOtherFunctionCount": 34,
+  "totalPutCallers": 11,
+  "defaultOtherPutCallersUnchanged": 10,
+  "singleCompactCaller": "put(phase / \"receipt.json\", r, compact=True)",
+  "unchangedBehavior": [
+    "exclusive temporary",
+    "newline",
+    "flush",
+    "fsync",
+    "atomic os.replace",
+    "all values",
+    "sort_keys",
+    "default ensure_ascii",
+    "default allow_nan",
+    "lease and all other callers pretty"
+  ],
+  "actualGCPExtractedOriginalPutControls": [
+    {
+      "case": "full_original_receipt",
+      "originalDefaultBytes": 3883719,
+      "newDefaultBytes": 3883719,
+      "newCompactBytes": 2461327,
+      "defaultByteIdentical": true,
+      "completeJSONValuesIdentical": true,
+      "compactSHA256": "f0a1f343085250065581f863b1b3f126a93eff0630ecfdb19808f981c3992ea4"
+    },
+    {
+      "case": "full_original_canonical_lease",
+      "originalDefaultBytes": 8279,
+      "newDefaultBytes": 8279,
+      "newCompactBytes": 6017,
+      "defaultByteIdentical": true,
+      "completeJSONValuesIdentical": true,
+      "compactSHA256": "71fccca437942737e2dda2218cffebad26d3b05475b9a3c129685bf47095c024"
+    },
+    {
+      "case": "unicode_numbers_null_nested",
+      "originalDefaultBytes": 188,
+      "newDefaultBytes": 188,
+      "newCompactBytes": 145,
+      "defaultByteIdentical": true,
+      "completeJSONValuesIdentical": true,
+      "compactSHA256": "22eb8542b90858e4ef7bcc43e46f746ec44afbf29be5f91bbe5b08e2e98ff1c9"
+    },
+    {
+      "case": "existing_temporary_refused_destination_and_pending_unchanged",
+      "pass": true
+    }
+  ],
+  "MacNativeExecuted": false,
+  "wholeSupervisor24MiBQualified": false,
+  "classification": "This proof contains own code and counts only; original receipt and lease values remained private and are not included."
+}

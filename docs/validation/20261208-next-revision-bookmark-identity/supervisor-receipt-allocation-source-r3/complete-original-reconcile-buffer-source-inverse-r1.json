@@ -1,0 +1,44 @@
+{
+  "schema": "pinkha.root.original-reconcile-anonymous-buffer-source/1",
+  "atUTC": "2026-12-08T14:55:51.166906+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "task": "1221275045435624",
+  "sourceHandoff": "Engine explicitly handed Root disjoint originalreconcile continuation; originalR2 immutable; no Native authority",
+  "original": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/remote_supervisor.receipt-string-sharing.py",
+    "bytes": 20711,
+    "sha256": "c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5"
+  },
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/remote_supervisor.receipt-anonymous-buffer.py",
+    "bytes": 22332,
+    "sha256": "8782c23919816b4466b9f50fac41ca9dbabf8e5368f2e8f8779aa1823778d80a"
+  },
+  "operation": {
+    "offset": 7570,
+    "old": "    raw=regular(PHASE/\"receipt.json\",16*MIB)\n    receipt_input={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    # json.loads(bytes) decodes the same text while its caller still owns raw.\n    # Retire that full binary copy before allocating the complete JSON object.\n    text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n    del raw\n",
+    "new": "    import mmap\n    receipt_path=PHASE/\"receipt.json\"\n    before=receipt_path.lstat()\n    assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()\n    assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB\n    identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)\n    # The original full byte snapshot lives in a private anonymous buffer.\n    # Closing it releases those pages before the complete JSON graph is built.\n    # It never maps the source file, so truncation cannot invalidate this buffer.\n    with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:\n        with memoryview(allocation)[:before.st_size] as raw:\n            with receipt_path.open(\"rb\",buffering=0) as receipt_file:\n                opened=os.fstat(receipt_file.fileno())\n                assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n                position=0\n                while position<len(raw):\n                    count=receipt_file.readinto(raw[position:])\n                    assert count is not None and count>0, \"Incomplete original receipt snapshot\"\n                    position+=count\n                after=receipt_path.lstat()\n                after_open=os.fstat(receipt_file.fileno())\n                assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n            receipt_input={\"path\":str(receipt_path),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n            # Encoding detection needs at most the original first four bytes.\n            # The standard decoder consumes the buffer directly, without a\n            # second full Python bytes allocation. Empty inputs stay empty.\n            text=str(raw,json.detect_encoding(bytes(raw[:4])),\"surrogatepass\")\n"
+  },
+  "wholeForwardEqual": true,
+  "wholeInverseEqual": true,
+  "onlyChangedFunction": "reconcile",
+  "unchanged11Functions": [
+    "now",
+    "sha",
+    "regular",
+    "put",
+    "save",
+    "absent",
+    "on_signal",
+    "reap",
+    "observe",
+    "observe_cancel",
+    "forward_cancel"
+  ],
+  "originalCompleteJSONDecoderAndBoundedStringPoolUnchanged": true,
+  "original24MiBLimitUnchanged": true,
+  "fileSafety": "Original UID501, regular/non-symlink, resolved identity,16MiB bound and full before/after metadata guards retained; additionally opened descriptor identity and complete read checked. Anonymous mapping is private owned memory, never a mapping of a mutable file. All mapped pages close before json.loads.",
+  "actualTestExecution": "NOT_RUN",
+  "nativeOrMacExecution": 0,
+  "rawOriginalReceiptOrForeignRowsIncluded": false
+}

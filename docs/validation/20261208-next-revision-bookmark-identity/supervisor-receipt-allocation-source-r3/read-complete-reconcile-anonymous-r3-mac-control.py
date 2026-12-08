@@ -1,0 +1,191 @@
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import time
+import traceback
+
+AFTER_IMPORTS=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+assert sys.platform=="darwin" and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==os.geteuid()==501
+signal.alarm(18)
+MIB=1024**2
+HARD=time.monotonic()+17
+WORK=Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
+CONTROL=Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1")
+PHASE=CONTROL/"evidence/bookmark-baseline-r1-20261208"
+CONTROLLER=CONTROL/"run_original_revision_bookmarks.py"
+SOURCE_SPEC=CONTROL/"native-spec.json"
+INNER_LEASE=Path("/Users/m1/.local/state/mac-storage/leases/pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r1-20261208.json")
+CONTROLLER_SHA="408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+r={}
+# Historical recorded identity for validating the immutable receipt only.
+# This read-only process never signals, waits on or launches that numeric PID.
+p=argparse.Namespace(pid=94311,returncode=1)
+
+a = argparse.ArgumentParser()
+a.add_argument("--source",required=True)
+a.add_argument("--attempt",required=True)
+a.add_argument("--allocation-plan",required=True)
+a.add_argument("--allocation-plan-sha256",required=True)
+a.add_argument("--expected-supervisor-sha256",required=True)
+a.add_argument("--spec-sha256",required=True)
+args = a.parse_args()
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for data in iter(lambda:f.read(MIB),b""):
+            assert time.monotonic()<HARD
+            h.update(data)
+    return h.hexdigest()
+
+def regular(path,maximum):
+    path=Path(path)
+    before=path.lstat()
+    assert stat.S_ISREG(before.st_mode) and not path.is_symlink()
+    assert before.st_uid==501 and path.resolve()==path and before.st_size<=maximum
+    raw=path.read_bytes()
+    after=path.lstat()
+    assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(
+        after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
+    return raw
+
+def reconcile():
+    import mmap
+    receipt_path=PHASE/"receipt.json"
+    before=receipt_path.lstat()
+    assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()
+    assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB
+    identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)
+    # The original full byte snapshot lives in a private anonymous buffer.
+    # Closing it releases those pages before the complete JSON graph is built.
+    # It never maps the source file, so truncation cannot invalidate this buffer.
+    with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:
+        with memoryview(allocation)[:before.st_size] as raw:
+            with receipt_path.open("rb",buffering=0) as receipt_file:
+                opened=os.fstat(receipt_file.fileno())
+                assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
+                position=0
+                while position<len(raw):
+                    count=receipt_file.readinto(raw[position:])
+                    assert count is not None and count>0, "Incomplete original receipt snapshot"
+                    position+=count
+                after=receipt_path.lstat()
+                after_open=os.fstat(receipt_file.fileno())
+                assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
+                assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
+            receipt_input={"path":str(receipt_path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+            # Encoding detection needs at most the original first four bytes.
+            # The standard decoder consumes the buffer directly, without a
+            # second full Python bytes allocation. Empty inputs stay empty.
+            text=str(raw,json.detect_encoding(bytes(raw[:4])),"surrogatepass")
+    # Preserve every decoded value while sharing only equal immutable strings.
+    # The local cache is bounded and retired before receipt validation continues.
+    shared_strings={}
+    shared_string_bytes=0
+    def share_strings(record):
+        nonlocal shared_string_bytes
+        pending=[record]
+        while pending:
+            container=pending.pop()
+            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):
+                if isinstance(value,str):
+                    shared=shared_strings.get(value)
+                    if shared is not None:
+                        container[key]=shared
+                    elif len(shared_strings)<8192:
+                        size=sys.getsizeof(value)
+                        if shared_string_bytes+size<=512*1024:
+                            shared_strings[value]=value
+                            shared_string_bytes+=size
+                elif isinstance(value,list):
+                    pending.append(value)
+        return record
+    v=json.loads(text,object_hook=share_strings)
+    del text, shared_strings, share_strings
+    assert v["schema"]=="pinkha.original-revision-bookmark-native-controller/1"
+    assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+    assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="baseline"
+    assert v["controllerSHA256"]==CONTROLLER_SHA and v["specSHA256"]==SOURCE_SPEC_SHA
+    assert v["allocationSHA256"]==args.allocation_plan_sha256
+    assert v["controller_pid"]==p.pid and v["controller_pgid"]==p.pid
+    assert v["workspace"]==str(WORK) and v["phase"]==str(PHASE)
+    assert all(v[k]==0 for k in ("generatorInvocations","simulatorActions","deviceActions"))
+    assert v["innerChildrenClosed"] is True and v["allActualChildrenClosed"] is True
+    assert v["closure_pending"] is False and not v.get("terminalWriteError")
+    assert isinstance(v["commands"],list)
+    for item in v["commands"]:
+        assert not item.get("launchIdentityUnknown")
+        if not item.get("launchStarted"):continue
+        assert item["parentReaped"] is True and item["signalAuthorityRetired"] is True
+        assert item["closureVerified"] is True and not item.get("outputCloseErrors")
+    r["innerReceipt"]=receipt_input
+    if os.path.lexists(INNER_LEASE):
+        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)
+        assert lv["schema"]=="pinkha.revision-bookmark-native-lease/1"
+        assert lv["agent_id"]==AGENT and lv["conversation_id"]==CONVERSATION and lv["run"]==RUN
+        assert lv["workspace"]==str(WORK) and lv["source"]==args.source
+        # The original producer updates phase to each actual owned child label.
+        # Commands from admission precede lease creation; leased children are its suffix.
+        lease_children=lv["owned_children"]; assert isinstance(lease_children,list)
+        launched=[{"phase":item["label"],"pid":item["pid"],"pgid":item["pgid"]}
+                  for item in v["commands"] if item.get("launchStarted") is True]
+        assert lease_children==(launched[-len(lease_children):] if lease_children else [])
+        assert lv["phase"]==(lease_children[-1]["phase"] if lease_children else args.attempt)
+        assert lv["controllerSHA256"]==CONTROLLER_SHA and lv["specSHA256"]==SOURCE_SPEC_SHA
+        assert lv["pid"]==p.pid and lv["pgid"]==p.pid
+        assert lv["state"]=="finished" and lv["closure_pending"] is False
+        assert lv["closure_state"]=="verified" and not lv.get("child_pid") and lv["exit"]==v["exit"]
+        assert all(x.get("historicallyClosed") is True for x in lv["actual_children"])
+        r["innerLease"]={"path":str(INNER_LEASE),"bytes":len(lr),"sha256":hashlib.sha256(lr).hexdigest(),"state":"finished"}
+    else:
+        assert v["exit"]!=0 and v["nativeDispatched"] is False and v["cacheReuseSafe"] is False
+        r["innerLease"]={"path":str(INNER_LEASE),"absent":True,"nativeQualified":False}
+    assert v["exit"]==p.returncode
+    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA
+    assert sha(args.allocation_plan)==args.allocation_plan_sha256
+    if v["exit"]==0:
+        assert v["status"]=="ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED"
+        assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance","originalRouteStable"))
+        assert v["sourceInputCount"]==5 and v["sourceInputBytes"]==79977 and v["tests_run"]==15
+        assert v["actualCases"]["passed"]==15 and v["actualCases"]["failed"]==0 and v["actualCases"]["complete15"] is True
+        assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+        assert r["innerLease"]["state"]=="finished"
+    r["nativeResult"]={k:v.get(k) for k in ("status","exit","sourceStable","dependenciesStable",
+        "tests_run","nativeExit","nativeAcceptance","custodyComplete","cacheReuseSafe","actualCases","originalRouteStable","error")}
+    r["originalChildClosureCount"]=sum(x.get("launchStarted") is True for x in v["commands"])
+    return v
+
+MODE='anonymousR3'
+ORIGINAL_SOURCE_SHA='8782c23919816b4466b9f50fac41ca9dbabf8e5368f2e8f8779aa1823778d80a'
+GOLDEN_RESULT='fcdb1ed47a6c551f88dc874dcf866dd8b8069a0f5a8c0ee065d93556ef2d5dc7'
+SOURCE_SPEC_SHA=args.spec_sha256
+BEFORE_RECONCILE=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+started=time.monotonic()
+v=reconcile()
+AFTER_RECONCILE=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+elapsed=time.monotonic()-started
+assert r["innerReceipt"]["sha256"]=="ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf" and r["innerReceipt"]["bytes"]==3883719
+assert r["innerLease"]["sha256"]=="75d94a63fdc5f57ad284f9195bd00aaa0caa7562283640f8b0b85d1a9cf2cd6d"
+# Stream only control evidence hashing; full parsed value stays intact.
+h=hashlib.sha256()
+for chunk in json.JSONEncoder(sort_keys=True,separators=(",",":"),ensure_ascii=True).iterencode(v):h.update(chunk.encode())
+fullValueSHA256=h.hexdigest()
+assert fullValueSHA256=="49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689"
+hr=hashlib.sha256()
+for chunk in json.JSONEncoder(sort_keys=True,separators=(",",":"),ensure_ascii=True).iterencode(r):hr.update(chunk.encode())
+assert hr.hexdigest()==GOLDEN_RESULT
+assert v["tests_run"]==15 and r["originalChildClosureCount"]==11
+print(json.dumps({"schema":"pinkha.original-mac-reconcile-memory-observation/1","mode":MODE,"originalSourceSHA256":ORIGINAL_SOURCE_SHA,"pid":os.getpid(),"pgid":os.getpgrp(),"host":socket.gethostname(),"uid":os.getuid(),"python":sys.executable,"version":sys.version,"afterOriginal15ImportsMaxRSSBytes":AFTER_IMPORTS,"beforeCompleteOriginalReconcileMaxRSSBytes":BEFORE_RECONCILE,"afterCompleteOriginalReconcileMaxRSSBytes":AFTER_RECONCILE,"afterControlEvidenceDigestMaxRSSBytes":int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),"reconcileSeconds":elapsed,"completeValueSHA256":fullValueSHA256,"completeSupervisorResultSHA256":hr.hexdigest(),"allOriginalGuardsInsideReconcilePassed":True,"nativeOriginalExitRetained":v["exit"],"inputOriginalTestsRetained":v["tests_run"],"inputOriginalChildrenRetained":r["originalChildClosureCount"],"actualNewNativeInvocations":0,"actualModuleOrControllerExecuted":False,"actualWholeSupervisor24MiBQualification":False,"reconcileObservationBelow24MiB":AFTER_RECONCILE<=24*MIB,"MacFileWrites":0,"signalsToOtherProcesses":0,"childrenSpawned":0,"scope":"Only original15 imports, original argparse and complete exact sha/regular/reconcile bodies on the actual immutable original Mac inputs; not a whole-supervisor or Native acceptance run."}),flush=True)

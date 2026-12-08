@@ -1,0 +1,169 @@
+{
+  "actionableSourceDefects": [],
+  "actualGCPControls": {
+    "addedFileBoundaries": 12,
+    "allFourActualControlProcessesClosed": true,
+    "candidateReceiptBytes": 2461327,
+    "candidateReceiptSHA256": "f0a1f343085250065581f863b1b3f126a93eff0630ecfdb19808f981c3992ea4",
+    "combinedControlPID": 3017246,
+    "completeOriginalReceiptBytes": 3883719,
+    "completeValueSHA256": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+    "defaultWriterOutputByteIdentical": true,
+    "fileBoundarySemantics": [
+      "Multiple genuine partial readinto calls must complete the whole original snapshot.",
+      "A real truncation produces a zero read and rejects.",
+      "Replacement before opening rejects the opened descriptor identity.",
+      "Path replacement and metadata change after reading reject.",
+      "A real dup2 of an owned different descriptor rejects while the pathname is unchanged.",
+      "Truncating the source after the validated file closes leaves the complete anonymous snapshot and decoded values intact; this does not claim the live file remains unchanged after capture.",
+      "Real UID, symlink, noncanonical parent path and16MiB ceiling reject; zero-length JSON rejects."
+    ],
+    "fullValuesIdentical": true,
+    "measurementChildPIDs": [
+      3016146,
+      3016147
+    ],
+    "noOriginalSourceInputEdited": true,
+    "onlyCombinedOutputFieldChanges": [
+      "innerReceipt.bytes",
+      "innerReceipt.sha256"
+    ],
+    "originalBaselineMethods15And11ClosedChildrenRetained": true,
+    "originalCompleteSupervisorResultSHA256": "fcdb1ed47a6c551f88dc874dcf866dd8b8069a0f5a8c0ee065d93556ef2d5dc7",
+    "originalControlParentPID": 3016145,
+    "originalExpectedBaselineFailuresRetained": true,
+    "preservedOriginalCases": {
+      "encoding": 11,
+      "rejections": 11,
+      "sharingAndAliasing": 5
+    },
+    "receiptBytesSaved": 1422392,
+    "testBoundary": "GCP real owned fixture files with UID501 and canonical-string adapters; exact original reconcile/regular/put/save bodies. Existing three controller/spec/allocation digest stubs retain original source-control context. This is not Native admission, a full supervisor run or a new App acceptance.",
+    "threeWriterCases": 3,
+    "twoCombinedCompleteDecoderCases": 2
+  },
+  "atUTC": "2026-12-08T15:21:15.408588+00:00",
+  "completeSourceReview": [
+    "Read the complete Root supervisor and complete producer; independently replayed supervisor prefix forward/reverse and all three producer whole-file operations against immutable full originals.",
+    "Only reconcile changed in the 12-function supervisor; all 11 other function bodies and top-level lifecycle/allocation/cancellation/closure/24MiB enforcement remain exact.",
+    "Original regular/non-symlink/resolved-path/UID501/16MiB input checks and full before/after inode/size/mtime/ctime identity are retained. Opened descriptor identity is checked both before and after the complete read.",
+    "The receipt is read into an anonymous private mapping, not a mapping of the source file. Every remaining byte must be read; zero/None short reads reject. File and mapping contexts close on normal and exceptional paths; complete JSON is decoded only after mapped pages close.",
+    "The first four bytes provide the same standard-library encoding detection. Empty data retains JSONDecodeError. Full standard JSON values, duplicate-key semantics, NaN/infinity/numeric types and distinct mutable containers remain covered.",
+    "String sharing remains bounded to 8192 entries and512KiB of value-object bytes, plus bounded dictionary overhead. This is not a claim that the whole cache uses only512KiB.",
+    "Producer has36 functions: only put's optional keyword-only compact parameter/format branch and save's receipt-only compact=True call change. All34 other functions and all10 other put callers remain byte-exact.",
+    "Only receipt.json written through save becomes compact. Canonical leases, owner files, source snapshots, manifests, actual-cases, seal-readback and execution-receipt-before-seal keep original pretty formatting. Newline, exclusive temporary, flush/fsync and atomic os.replace remain.",
+    "The archive still excludes the original mutable top-level receipt; complete-custody membership and guards are unchanged. No original controller, supervisor or Native module top level was executed by the peer."
+  ],
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_WHOLE_SUPERVISOR_MEMORY_AND_NATIVE_ACCEPTANCE",
+  "evidence": [
+    {
+      "bytes": 2468,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/independent-whole-supervisor-source-mechanical-r1.json",
+      "sha256": "4ac7a4114f3394e3d1d1455dacaf0bdf802e8cfdcc6d2fef3cb4ca28eb50e7f3"
+    },
+    {
+      "bytes": 24302,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/whole-original-control-derivative-inverse-r1.json",
+      "sha256": "ba6255ea77061547899e8c04b9a52d5f9e44d74b8caa1a757cab909462c71bfa"
+    },
+    {
+      "bytes": 31686,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/actual-original-anonymous-buffer-controls-r1.json",
+      "sha256": "c1206e7e9007cf9fd5378f2bc36fa9dffcb7e44bc3f81f60a5f26fd3d36978ab"
+    },
+    {
+      "bytes": 888,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/actual-original-gcp-control-execution-r1.json",
+      "sha256": "fde6a5fb54aeff25eaa986cf9f7cfc937938ff5e0f3f62fddb624dada4403068"
+    },
+    {
+      "bytes": 10881,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/independent-receipt-only-compaction-and-complete-decoder-r1.json",
+      "sha256": "a6b6f3f43ae1a9ed1dc35475370802356ef39c08daf93373f49ee858305f0755"
+    },
+    {
+      "bytes": 935,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-supervisor-anonymous-buffer-source-peer-r1/actual-original-producer-combination-control-execution-r1.json",
+      "sha256": "bfa2370c5813610478ced7d57866e5d47161b73c021ddb41a7351afa379e112e"
+    }
+  ],
+  "freshActualGCPProcessAbsence": [
+    {
+      "groupAbsent": true,
+      "pid": 3016145,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "pid": 3016146,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "pid": 3016147,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "pid": 3017246,
+      "pidAbsent": true
+    }
+  ],
+  "memoryEvidence": {
+    "MacActions": 0,
+    "NativeActions": 0,
+    "actualRootR3ReconcileOnlyBytes": 25886720,
+    "combinedMacControlByRoot": "Separate Root read is pending at this review; no result inferred.",
+    "combinedMacPeak": null,
+    "originalActualBookmarkWrapperBytes": 31686656,
+    "ownGCPTracedBytesSaved": -13885,
+    "ownGCPTracedPeakBytes": [
+      9017399,
+      9031284
+    ],
+    "rootR3StillExceedsLimit": true,
+    "tracedMeasurementBoundary": "Anonymous mapped pages are outside tracemalloc. No traced reduction or Mac memory acceptance is claimed. Historical R2's separate string-sharing measurement and >=1MiB source-control gate remain immutable; this derivative records metrics without applying that unrelated mechanism's predicate.",
+    "unchangedMacLimitBytes": 25165824,
+    "wholeSupervisorMemoryQualified": false
+  },
+  "ownGCPPeerArtifactsCurrent": {
+    "allocatedBytes": 24645632,
+    "announcedDiskBytes": 67108864,
+    "fileNodes": 29,
+    "logicalBytes": 24543701
+  },
+  "publication": {
+    "classification": "Own source and safe counts/hashes only. Full native receipts, lease values, GCP ownership intake and owned test-fixture data remain private.",
+    "owner": "Root will publish this exact safe peer packet in its original R3 source branch; this peer makes no Git branch mutation.",
+    "safeFiles": [
+      "independent-original-anonymous-buffer-and-receipt-compaction-source-review-r1.json",
+      "independent-whole-supervisor-source-mechanical-r1.json",
+      "whole-original-control-derivative-inverse-r1.json",
+      "control-original-anonymous-buffer-guards-r1.py",
+      "actual-original-anonymous-buffer-controls-r1.json",
+      "actual-original-gcp-control-execution-r1.json",
+      "control-original-receipt-compaction-and-decoder-r1.py",
+      "independent-receipt-only-compaction-and-complete-decoder-r1.json",
+      "actual-original-producer-combination-control-execution-r1.json",
+      "REVIEW.md"
+    ]
+  },
+  "reviewerAgent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "reviewerRun": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.engine.independent-original-anonymous-buffer-and-receipt-compaction-source-review/1",
+  "sourceScope": {
+    "actualCurrentEngineRole": "Source64MiB disk /256MiB RAM, Native0. Root notified current Callout phase belongs to PDF; no competing Native allocation.",
+    "originalProducer": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
+    "originalSupervisor": "c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5",
+    "producer": "Root receipt-only 576616651edccdabb93a1ef46a4b9aa22195e40d9932bed9f21221675127b23d",
+    "producerOwnership": "Original Engine explicitly handed only receipt serialization source continuation to Root. Original files, runtime allocations, fixtures and every consumed phase are retained; this is not a replay or original producer ownership takeover.",
+    "supervisor": "Root R3 8782c23919816b4466b9f50fac41ca9dbabf8e5368f2e8f8779aa1823778d80a"
+  },
+  "task": "1221275045435624",
+  "unresolvedAcceptance": [
+    "Complete original supervisor24MiB gate and full Native lifecycle have not passed for this combination.",
+    "No current Native allocation, baseline retry, candidate launch, cache reuse, physical cleanup or owner release follows from this source review.",
+    "Original baseline13PASS/2FAIL/8assertions and original outer memory failure remain retained."
+  ]
+}
