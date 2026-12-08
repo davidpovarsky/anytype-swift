@@ -1,0 +1,65 @@
+{
+  "MacAction": false,
+  "corrections": "Author-only AST decode lookup, four actual301 occurrences, and exact four-space writer indentation. All happened before any output directory creation; final functions and full inverses passed.",
+  "prewriteFailures": [
+    {
+      "attempt": 1,
+      "result": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_037e82ae5a594c0fa2bb67e239dfed45/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.31,
+        "hub_request_id": "hreq_b626956c767d491f",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_037e82ae5a594c0fa2bb67e239dfed45/script.py\", line 26, in <module>\n    encoded=ast.literal_eval(node.args[0].args[0].args[0])\n                             ~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "attempt": 2,
+      "result": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_83f322c769d149639428a9924a9aa40d/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.69,
+        "hub_request_id": "hreq_9a6089f0758e4d68",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_83f322c769d149639428a9924a9aa40d/script.py\", line 77, in <module>\n    replace(a,z,c)\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_83f322c769d149639428a9924a9aa40d/script.py\", line 46, in replace\n    assert x.count(a)==count,(label,a[:100],x.count(a),count)\n           ^^^^^^^^^^^^^^^^^\nAssertionError: ('literal', '==301', 4, 5)",
+        "returncode": 1,
+        "sudo": true
+      }
+    },
+    {
+      "attempt": 3,
+      "result": {
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0dc0b0fa32834235b24baaad49119fad/script.py"
+        ],
+        "cwd": null,
+        "duration": 0.54,
+        "hub_request_id": "hreq_b3723b2724c44653",
+        "interpreter": "python3",
+        "ok": false,
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0dc0b0fa32834235b24baaad49119fad/script.py\", line 78, in <module>\n    oldwrite=x[x.index(\"     destination.mkdir(exist_ok=False)\"):x.index(\"     controlCopies=\")]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: substring not found",
+        "returncode": 1,
+        "sudo": true
+      }
+    }
+  ],
+  "runtimeAttempt": false,
+  "schema": "pinkha-study27-materializer-source-authoring-diagnostic/1"
+}
