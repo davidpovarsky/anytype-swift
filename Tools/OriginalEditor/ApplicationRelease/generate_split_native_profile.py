@@ -107,6 +107,27 @@ def validate_binding(record, before, source_root):
             'Native profile borrowed a different compiler observation')
 
 
+def republished_artifact(original, current, release_tag):
+    """Bind a new release URL only when every original payload field is exact."""
+    require(isinstance(original, dict) and isinstance(current, dict)
+            and set(original) == set(current)
+            and {k: v for k, v in original.items() if k != 'url'}
+                == {k: v for k, v in current.items() if k != 'url'},
+            'Republished native artifact changed original payload identity')
+    require(isinstance(release_tag, str)
+            and re.fullmatch('sdk-native-v1-[a-f0-9]{64}', release_tag),
+            'Unbound native artifact publication tag')
+    pieces = original.get('url', '').rsplit('/', 2)
+    require(len(pieces) == 3
+            and pieces[0].startswith('https://github.com/')
+            and pieces[0].endswith('/releases/download')
+            and re.fullmatch('sdk-native-v1-[a-f0-9]{64}', pieces[1])
+            and pieces[2] == original['archive']
+            and current.get('url') == pieces[0] + '/' + release_tag + '/' + pieces[2],
+            'Republished native artifact changed source or archive URL')
+    return copy.deepcopy(current)
+
+
 def derive(originals, record, additional):
     """Render only literal source binding/import changes; never edit predicates."""
     require(set(originals) == set(NAMES), 'Incomplete original native profile closure')
@@ -119,9 +140,16 @@ def derive(originals, record, additional):
             and record['source_files']['Tools/Hanlin/prepare_application_sdk.py']
                 == old_record['source_files']['Tools/Hanlin/prepare_application_sdk.py'],
             'Original native source profile scope or preparer changed')
+    republished_artifact(old_record['python_artifact'], record['python_artifact'],
+                         record['catalog_release_tag'])
     expected = copy.deepcopy(old_additional)
     expected['source_revision'] = record['source_sha']
-    expected['profiles']['TNSWidgets.framework']['original_source']['catalog_sha256'] = record['catalog_sha256']
+    expected_source = expected['profiles']['TNSWidgets.framework']['original_source']
+    expected_source['catalog_sha256'] = record['catalog_sha256']
+    expected_source['artifact'] = republished_artifact(
+        old_additional['profiles']['TNSWidgets.framework']['original_source']['artifact'],
+        additional['profiles']['TNSWidgets.framework']['original_source']['artifact'],
+        record['catalog_release_tag'])
     require(additional == expected,
             'Additional native profile changed original bytes, artifacts, modes or predicates')
     native_raw, additional_raw = encoded(record), encoded(additional)
@@ -278,9 +306,12 @@ def prepare(root, evidence, control, destination):
     catalog = json.loads(catalog_raw)
     python = [x for x in catalog['artifacts'] if x['target'] == 'Python']
     widgets = [x for x in catalog['artifacts'] if x['target'] == 'TNSWidgets']
-    require(len(python) == len(widgets) == 1 and python[0] == previous['python_artifact']
-            and widgets[0] == additional['profiles']['TNSWidgets.framework']['original_source']['artifact'],
-            'New source changed the exact original Python or TNSWidgets artifact')
+    require(len(python) == len(widgets) == 1,
+            'Missing or ambiguous original Python or TNSWidgets artifact')
+    republished_artifact(previous['python_artifact'], python[0], catalog['releaseTag'])
+    widget_source = additional['profiles']['TNSWidgets.framework']['original_source']
+    widget_source['artifact'] = republished_artifact(
+        widget_source['artifact'], widgets[0], catalog['releaseTag'])
     record = {'schema': previous['schema'], 'framework_acceptance': False,
         'source_sha': before['head_sha'],
         'revision': before['assistant_dependency_source']['hanlin_source'],
@@ -292,7 +323,8 @@ def prepare(root, evidence, control, destination):
         'installation': file_identity(regular_file(sdk / '.hanlin-sdk/installation.json', root)),
         'native_installation': file_identity(regular_file(sdk / '.hanlin-sdk/native-artifacts-installed.json', root)),
         'generated_package_sha256': digest(regular_file(sdk / 'Package.swift', root)),
-        'catalog_sha256': digest(catalog_raw), 'python_artifact': python[0]}
+        'catalog_sha256': digest(catalog_raw), 'catalog_release_tag': catalog['releaseTag'],
+        'python_artifact': python[0]}
     record.update(sdk_tree=git(sdk, 'rev-parse', 'HEAD^{tree}').decode().strip(),
         application_source_state_sha256=digest(regular_file(root / 'Tools/OriginalEditor/ApplicationSDK50b/source-transition.json', root)),
         complete_physical_inventory_entries=before['assistant_dependency_source']['application_sdk']['completePhysicalInventoryEntries'])

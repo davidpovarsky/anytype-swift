@@ -20,6 +20,7 @@ class NativeBindingControls(unittest.TestCase):
         root = Path('/fixture/original-source')
         record = json.loads(self.originals['application-native-simulator-source-fresh05.json'])
         record.update(source_sha='1' * 40, revision='2' * 40, catalog_sha256='3' * 64)
+        record['catalog_release_tag'] = record['python_artifact']['url'].rsplit('/', 2)[1]
         record.update(sdk_tree='4' * 40, application_source_state_sha256='5' * 64,
                       complete_physical_inventory_entries=27532)
         record['compiled_source_observation']['path'] = str(root / 'build/fresh-evidence/source-before.json')
@@ -46,6 +47,54 @@ class NativeBindingControls(unittest.TestCase):
         files, manifest = native.derive(self.originals, record, additional)
         self.assertEqual(len(files), 19)
         self.assertFalse(manifest['framework_acceptance'])
+
+    def test_identical_native_payload_republication_retains_original_predicates(self):
+        _, record, _, additional = self.fixture()
+        tag = 'sdk-native-v1-' + 'a' * 64
+        record['catalog_release_tag'] = tag
+        for row in (record['python_artifact'],
+                    additional['profiles']['TNSWidgets.framework']['original_source']['artifact']):
+            prefix, _, archive = row['url'].rsplit('/', 2)
+            row['url'] = prefix + '/' + tag + '/' + archive
+        generated, manifest = native.derive(self.originals, record, additional)
+        self.assertEqual(len(generated), 19)
+        self.assertFalse(manifest['framework_acceptance'])
+        for row in manifest['adapters']:
+            raw = generated[row['derived']].decode()
+            for old, new in reversed(row['edits']):
+                self.assertEqual(raw.count(new), 1)
+                raw = raw.replace(new, old, 1)
+            self.assertEqual(raw.encode(), self.originals[row['original']])
+
+    def test_republication_rejects_changed_archive_or_native_binary(self):
+        _, record, _, _ = self.fixture()
+        original = record['python_artifact']
+        for change in ('checksum', 'bytes', 'binary', 'extra'):
+            current = copy.deepcopy(original)
+            if change == 'checksum':
+                current['checksum'] = '0' * 64
+            elif change == 'bytes':
+                current['bytes'] += 1
+            elif change == 'binary':
+                current['libraries'][0]['binarySHA256'] = '0' * 64
+            else:
+                current['additionalNativeArtifact'] = True
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'payload identity'):
+                native.republished_artifact(original, current, record['catalog_release_tag'])
+
+    def test_republication_rejects_unbound_repository_tag_or_archive(self):
+        _, record, _, _ = self.fixture()
+        original = record['python_artifact']
+        for url, tag in (
+            (original['url'].replace('github.com', 'example.invalid'), record['catalog_release_tag']),
+            (original['url'] + '?replacement=true', record['catalog_release_tag']),
+            (original['url'], 'sdk-native-v1-' + 'f' * 64),
+            (original['url'], 'unbound'),
+        ):
+            current = copy.deepcopy(original)
+            current['url'] = url
+            with self.subTest(url=url, tag=tag), self.assertRaises(ValueError):
+                native.republished_artifact(original, current, tag)
 
     def test_wrong_source_rejected(self):
         root, record, before, _ = self.fixture()

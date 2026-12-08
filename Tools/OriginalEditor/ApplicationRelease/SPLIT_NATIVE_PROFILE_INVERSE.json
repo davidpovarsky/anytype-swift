@@ -1,0 +1,446 @@
+{
+  "adapters": [
+    {
+      "derived": "application_split_native_simulator_signing.py",
+      "derived_sha256": "85c1d8d9a12ff1a6a232c312cb4444963f94d33f1e558e1f7609d4433dd82ade",
+      "edits": [
+        [
+          "from application_native_source_identity import source_identity as actual_application_source",
+          "from application_split_native_source_identity import source_identity as actual_application_source"
+        ]
+      ],
+      "original": "application_native_simulator_signing.py",
+      "original_sha256": "9c942334b53ccbec3a3faea27f63a06d128f461a79b5205d033ad55db6ded2a5"
+    },
+    {
+      "derived": "application_split_additional_native_seals.py",
+      "derived_sha256": "1d8fd57ad0f679c93a999428b60ec311545d608066ae31122f97dec0057e5408",
+      "edits": [
+        [
+          "PROFILE = HERE / 'application-additional-native-signing.json'",
+          "PROFILE = HERE / 'application-split-additional-native-signing.json'"
+        ],
+        [
+          "REVISION = 'f34d0ffecf613c1219ac5bab00ae2bde2ca03507'",
+          "REVISION = '917570b6e00a86235f62261ea31e4f0277f0a42d'"
+        ],
+        [
+          "PROFILE_SHA256 = '7987faeb6e9cca16de666e350fff9fe8680ee42808f442067282756dc37237fc'",
+          "PROFILE_SHA256 = '4a0ba5357e94ac4dc9fe494188cee47d64a283365cf0e2b7abf2154b85aa5201'"
+        ],
+        [
+          "from application_additional_native_source import source_identity as original_additional_source",
+          "from application_split_additional_native_source import source_identity as original_additional_source"
+        ]
+      ],
+      "original": "application_additional_native_seals.py",
+      "original_sha256": "b9b50ac1f3f52d74df845f3db3f953f1f849e5b55cd0d2276744e6e1e39b9acc"
+    },
+    {
+      "derived": "application_split_native_source_identity.py",
+      "derived_sha256": "0832620793f84897b0b3fc3e77eadc23a75f88520ab4c8493c2fefd78c5fcc4c",
+      "edits": [
+        [
+          "PIN=Path(__file__).with_name('application-native-simulator-source-fresh05.json')",
+          "PIN=Path(__file__).with_name('application-split-native-source.json')"
+        ],
+        [
+          "SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'",
+          "SOURCE='917570b6e00a86235f62261ea31e4f0277f0a42d'"
+        ],
+        [
+          "REVISION='50b69740252c519d46a46ec0e766b17cf25c8064'",
+          "REVISION='284b54803ab9708526cb19afcd5b89f36b72b141'"
+        ]
+      ],
+      "original": "application_native_source_identity.py",
+      "original_sha256": "c65adab9f27872f0da999d374d5f9a08f031eb6e7600a9d03b5074a97404e94c"
+    },
+    {
+      "derived": "application_split_additional_native_source.py",
+      "derived_sha256": "6c459d8d0a3b50c194f03253a413082180a812455662d9288ab6bf455efab9c4",
+      "edits": [
+        [
+          "from application_native_source_identity import source_identity as application_identity",
+          "from application_split_native_source_identity import source_identity as application_identity"
+        ],
+        [
+          "SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'",
+          "SOURCE='917570b6e00a86235f62261ea31e4f0277f0a42d'"
+        ],
+        [
+          "from application_additional_native_seals import observe_original",
+          "from application_split_additional_native_seals import observe_original"
+        ]
+      ],
+      "original": "application_additional_native_source.py",
+      "original_sha256": "afe04e653712e1adf7bb23fd16c671166545c3311cfe48658ede519fca7d16b0"
+    },
+    {
+      "derived": "application_split_native_device_export.py",
+      "derived_sha256": "e8a81dcec8bc83de91ad6215003b2fbbcb1b8e19d9cf1e2d847670b67119d5e1",
+      "edits": [
+        [
+          "from application_native_source_identity import source_identity as original_identity",
+          "from application_split_native_source_identity import source_identity as original_identity"
+        ]
+      ],
+      "original": "application_native_device_export.py",
+      "original_sha256": "64dd4425f1cd9664fc229fd938f47cdcd82eb6badff6de054b684d78e60445c6"
+    },
+    {
+      "derived": "application_split_python_device_export.py",
+      "derived_sha256": "a2ea19f53437bfd43b57c4e2f9972a906d3d854c0b7aac34e6767435d9b20ae3",
+      "edits": [
+        [
+          "from application_python_device_source import source_identity as original_application_device_identity",
+          "from application_split_python_device_source import source_identity as original_application_device_identity"
+        ]
+      ],
+      "original": "application_python_device_export.py",
+      "original_sha256": "6f15f64591629baf4a26cb392d7d57c47d650e4da6751e180295ddf9b6e37be3"
+    },
+    {
+      "derived": "application_split_python_device_source.py",
+      "derived_sha256": "2075e87401096c825a4f8d2f7de359315bc74225daf29b6dd45dae02419e507d",
+      "edits": [
+        [
+          "from application_native_source_identity import source_identity as application_identity",
+          "from application_split_native_source_identity import source_identity as application_identity"
+        ],
+        [
+          "from application_python_device_export import read_profile",
+          "from application_split_python_device_export import read_profile"
+        ],
+        [
+          "from application_python_device_export import observe_original",
+          "from application_split_python_device_export import observe_original"
+        ]
+      ],
+      "original": "application_python_device_source.py",
+      "original_sha256": "66cba6a533d222784795fb720497e02f19327ce2d86d7f072bd1fc4d5fd181ab"
+    },
+    {
+      "derived": "application_split_source_owner.py",
+      "derived_sha256": "d2f4ea7c88e1206ed4d73bb323284e4b6ce7ecabb83c2e8dc926da3fcbf5e363",
+      "edits": [
+        [
+          "SOURCE=\"f34d0ffecf613c1219ac5bab00ae2bde2ca03507\"",
+          "SOURCE=\"917570b6e00a86235f62261ea31e4f0277f0a42d\""
+        ],
+        [
+          "SDK=\"50b69740252c519d46a46ec0e766b17cf25c8064\"",
+          "SDK=\"284b54803ab9708526cb19afcd5b89f36b72b141\""
+        ],
+        [
+          "STATE_SHA=\"05c79cd454d7c3cc516e4aef53014d7ca40284f23bf5c049beb3e299163306ca\"",
+          "STATE_SHA=\"cf306bb8b7012114e0994e9bd52c2a1ecd86dc3972f7d18e17a47a34e0cc010c\""
+        ],
+        [
+          "==\"982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01\"",
+          "==\"c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220\""
+        ],
+        [
+          "==27532",
+          "==27539"
+        ]
+      ],
+      "original": "application_source_owner.py",
+      "original_sha256": "82d1c3ea5916df04327c111158de00aa3b6d016400f0da0534c85a3f63e88a3a"
+    },
+    {
+      "derived": "verify_application_split_framework_ownership.py",
+      "derived_sha256": "130fdaf734e90b8be8eeb02f13619cd4b4137023bc947a4bc1af5a6ba2a8de2b",
+      "edits": [
+        [
+          "from application_source_owner import expected_source",
+          "from application_split_source_owner import expected_source"
+        ]
+      ],
+      "original": "verify_application_framework_ownership.py",
+      "original_sha256": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0"
+    },
+    {
+      "derived": "application_split_hanlin_clang.py",
+      "derived_sha256": "561c3f8ce3d2086d25289f9f19a686faa8a0022bc0847897c864a8ec37705fc3",
+      "edits": [
+        [
+          "PIN_PATH = Path(__file__).with_name('application-hanlin-clang-source.json')",
+          "PIN_PATH = Path(__file__).with_name('application-split-hanlin-clang-source.json')"
+        ],
+        [
+          "REVISION = '50b69740252c519d46a46ec0e766b17cf25c8064'",
+          "REVISION = '284b54803ab9708526cb19afcd5b89f36b72b141'"
+        ]
+      ],
+      "original": "application_hanlin_clang.py",
+      "original_sha256": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff"
+    },
+    {
+      "derived": "application_split_clang_product_closure.py",
+      "derived_sha256": "4bfcb046592776c530aefd87ab27694b10142b61e27e4bb54901aa54cc92b6a8",
+      "edits": [
+        [
+          "from application_hanlin_clang import HanlinDeclarations",
+          "from application_split_hanlin_clang import HanlinDeclarations"
+        ]
+      ],
+      "original": "application_clang_product_closure.py",
+      "original_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91"
+    },
+    {
+      "derived": "run_application_split_release.py",
+      "derived_sha256": "1dc615b2a5d8d9d7a2a90db91f9f8a344dc8a3070d7cc96414da40a980ec99fd",
+      "edits": [
+        [
+          "from application_native_simulator_signing import ",
+          "from application_split_native_simulator_signing import "
+        ],
+        [
+          "from application_additional_native_seals import ",
+          "from application_split_additional_native_seals import "
+        ],
+        [
+          "from application_native_device_export import ",
+          "from application_split_native_device_export import "
+        ],
+        [
+          "from application_python_device_export import ",
+          "from application_split_python_device_export import "
+        ],
+        [
+          "from application_hanlin_clang import ",
+          "from application_split_hanlin_clang import "
+        ],
+        [
+          "from release_clang import export_clang_declarations",
+          "from application_split_release_clang import export_clang_declarations"
+        ],
+        [
+          "from release_ownership import verify_ownership",
+          "from application_split_release_ownership import verify_ownership"
+        ],
+        [
+          "from archived_packet_inputs import debug_control_binding",
+          "from application_split_archived_packet_inputs import debug_control_binding"
+        ]
+      ],
+      "original": "run_release.py",
+      "original_sha256": "94e6699b422ff8e08f1505ea9bd7d138f9b620d72a64d11509748ea28d9e6b79"
+    },
+    {
+      "derived": "application_split_release_ownership.py",
+      "derived_sha256": "d6a8fd45d64862c69abc40046869da87c31831d8ec88da3540bd2dbda77201fd",
+      "edits": [
+        [
+          "from verify_application_framework_ownership import ",
+          "from verify_application_split_framework_ownership import "
+        ],
+        [
+          "from application_source_owner import expected_source",
+          "from application_split_source_owner import expected_source"
+        ]
+      ],
+      "original": "release_ownership.py",
+      "original_sha256": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121"
+    },
+    {
+      "derived": "application_split_release_clang.py",
+      "derived_sha256": "38cc63f300b1be1db68bb6f387539eb602353617ce0bc4d2dbcb319334fd1e56",
+      "edits": [
+        [
+          "from application_hanlin_clang import HanlinDeclarations",
+          "from application_split_hanlin_clang import HanlinDeclarations"
+        ]
+      ],
+      "original": "release_clang.py",
+      "original_sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602"
+    },
+    {
+      "derived": "application_split_archived_packet_inputs.py",
+      "derived_sha256": "d9d2b2c5ab32a34ae7ade0be60c552a314fb4ce7e943e0b2a2e2be045c0edc7d",
+      "edits": [
+        [
+          "before[\"head_sha\"]==\"f34d0ffecf613c1219ac5bab00ae2bde2ca03507\"",
+          "before[\"head_sha\"]==\"917570b6e00a86235f62261ea31e4f0277f0a42d\""
+        ],
+        [
+          "observation.get(\"schema\")==\"otzaria.original-editor.application-debug-control/1\"",
+          "observation.get(\"schema\")==\"otzaria.original-editor.local-split-host/1\""
+        ],
+        [
+          "    from application_postbuild_input import qualified_postbuild_proof",
+          "    from application_split_admission import verify_release_debug_split\n    verify_release_debug_split(q, before)\n    from application_postbuild_input import qualified_postbuild_proof"
+        ]
+      ],
+      "original": "archived_packet_inputs.py",
+      "original_sha256": "a9637a3d64e12cda05efbe39b0de6936fed9f9d8fb3d2134818ca0c301e622d8"
+    }
+  ],
+  "derived_files": {
+    "application-split-additional-native-signing.json": {
+      "bytes": 16484,
+      "sha256": "4a0ba5357e94ac4dc9fe494188cee47d64a283365cf0e2b7abf2154b85aa5201"
+    },
+    "application-split-hanlin-clang-source.json": {
+      "bytes": 14902,
+      "sha256": "7fcd2c01d5e81004bc6582b4471beae1b863fe5dac4d43d37b5045e48b7ebb2e"
+    },
+    "application-split-native-source.json": {
+      "bytes": 3317,
+      "sha256": "423f8d96194c60e7e1102fab945f44fd590153128312379fd970ae6a1e5585a4"
+    },
+    "application_split_additional_native_seals.py": {
+      "bytes": 29640,
+      "sha256": "1d8fd57ad0f679c93a999428b60ec311545d608066ae31122f97dec0057e5408"
+    },
+    "application_split_additional_native_source.py": {
+      "bytes": 4913,
+      "sha256": "6c459d8d0a3b50c194f03253a413082180a812455662d9288ab6bf455efab9c4"
+    },
+    "application_split_archived_packet_inputs.py": {
+      "bytes": 5358,
+      "sha256": "d9d2b2c5ab32a34ae7ade0be60c552a314fb4ce7e943e0b2a2e2be045c0edc7d"
+    },
+    "application_split_clang_product_closure.py": {
+      "bytes": 26749,
+      "sha256": "4bfcb046592776c530aefd87ab27694b10142b61e27e4bb54901aa54cc92b6a8"
+    },
+    "application_split_hanlin_clang.py": {
+      "bytes": 16808,
+      "sha256": "561c3f8ce3d2086d25289f9f19a686faa8a0022bc0847897c864a8ec37705fc3"
+    },
+    "application_split_native_device_export.py": {
+      "bytes": 19171,
+      "sha256": "e8a81dcec8bc83de91ad6215003b2fbbcb1b8e19d9cf1e2d847670b67119d5e1"
+    },
+    "application_split_native_simulator_signing.py": {
+      "bytes": 29609,
+      "sha256": "85c1d8d9a12ff1a6a232c312cb4444963f94d33f1e558e1f7609d4433dd82ade"
+    },
+    "application_split_native_source_identity.py": {
+      "bytes": 6718,
+      "sha256": "0832620793f84897b0b3fc3e77eadc23a75f88520ab4c8493c2fefd78c5fcc4c"
+    },
+    "application_split_python_device_export.py": {
+      "bytes": 10004,
+      "sha256": "a2ea19f53437bfd43b57c4e2f9972a906d3d854c0b7aac34e6767435d9b20ae3"
+    },
+    "application_split_python_device_source.py": {
+      "bytes": 3194,
+      "sha256": "2075e87401096c825a4f8d2f7de359315bc74225daf29b6dd45dae02419e507d"
+    },
+    "application_split_release_clang.py": {
+      "bytes": 11845,
+      "sha256": "38cc63f300b1be1db68bb6f387539eb602353617ce0bc4d2dbcb319334fd1e56"
+    },
+    "application_split_release_ownership.py": {
+      "bytes": 7175,
+      "sha256": "d6a8fd45d64862c69abc40046869da87c31831d8ec88da3540bd2dbda77201fd"
+    },
+    "application_split_source_owner.py": {
+      "bytes": 1761,
+      "sha256": "d2f4ea7c88e1206ed4d73bb323284e4b6ce7ecabb83c2e8dc926da3fcbf5e363"
+    },
+    "run_application_split_release.py": {
+      "bytes": 38825,
+      "sha256": "1dc615b2a5d8d9d7a2a90db91f9f8a344dc8a3070d7cc96414da40a980ec99fd"
+    },
+    "verify_application_split_framework_ownership.py": {
+      "bytes": 18988,
+      "sha256": "130fdaf734e90b8be8eeb02f13619cd4b4137023bc947a4bc1af5a6ba2a8de2b"
+    }
+  },
+  "framework_acceptance": false,
+  "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "historical_helpers_modified": false,
+  "native_seal_predicates_modified": false,
+  "original_files": {
+    "application-additional-native-signing.json": {
+      "bytes": 16484,
+      "sha256": "7987faeb6e9cca16de666e350fff9fe8680ee42808f442067282756dc37237fc"
+    },
+    "application-hanlin-clang-source.json": {
+      "bytes": 14793,
+      "sha256": "ea9e555141845c87a1dad611794504fc94af0786f6becc902525c15d4f2c2844"
+    },
+    "application-native-simulator-source-fresh05.json": {
+      "bytes": 5216,
+      "sha256": "196bd6cd6f45ccd0807efdc999ad1565116150d0288ff339cd7457c53cb70cc1"
+    },
+    "application_additional_native_seals.py": {
+      "bytes": 29628,
+      "sha256": "b9b50ac1f3f52d74df845f3db3f953f1f849e5b55cd0d2276744e6e1e39b9acc"
+    },
+    "application_additional_native_source.py": {
+      "bytes": 4901,
+      "sha256": "afe04e653712e1adf7bb23fd16c671166545c3311cfe48658ede519fca7d16b0"
+    },
+    "application_clang_product_closure.py": {
+      "bytes": 26743,
+      "sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91"
+    },
+    "application_hanlin_clang.py": {
+      "bytes": 16802,
+      "sha256": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff"
+    },
+    "application_native_device_export.py": {
+      "bytes": 19165,
+      "sha256": "64dd4425f1cd9664fc229fd938f47cdcd82eb6badff6de054b684d78e60445c6"
+    },
+    "application_native_simulator_signing.py": {
+      "bytes": 29603,
+      "sha256": "9c942334b53ccbec3a3faea27f63a06d128f461a79b5205d033ad55db6ded2a5"
+    },
+    "application_native_source_identity.py": {
+      "bytes": 6730,
+      "sha256": "c65adab9f27872f0da999d374d5f9a08f031eb6e7600a9d03b5074a97404e94c"
+    },
+    "application_python_device_export.py": {
+      "bytes": 9998,
+      "sha256": "6f15f64591629baf4a26cb392d7d57c47d650e4da6751e180295ddf9b6e37be3"
+    },
+    "application_python_device_source.py": {
+      "bytes": 3176,
+      "sha256": "66cba6a533d222784795fb720497e02f19327ce2d86d7f072bd1fc4d5fd181ab"
+    },
+    "application_source_owner.py": {
+      "bytes": 1761,
+      "sha256": "82d1c3ea5916df04327c111158de00aa3b6d016400f0da0534c85a3f63e88a3a"
+    },
+    "archived_packet_inputs.py": {
+      "bytes": 5254,
+      "sha256": "a9637a3d64e12cda05efbe39b0de6936fed9f9d8fb3d2134818ca0c301e622d8"
+    },
+    "native-simulator-signing-original.json": {
+      "bytes": 90909,
+      "sha256": "cc3146e24bfd3d8a5e049443c8533607d388ca5149f8ddf1d74912e30fd3f421"
+    },
+    "release_clang.py": {
+      "bytes": 11839,
+      "sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602"
+    },
+    "release_ownership.py": {
+      "bytes": 7163,
+      "sha256": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121"
+    },
+    "run_release.py": {
+      "bytes": 38741,
+      "sha256": "94e6699b422ff8e08f1505ea9bd7d138f9b620d72a64d11509748ea28d9e6b79"
+    },
+    "verify_application_framework_ownership.py": {
+      "bytes": 18982,
+      "sha256": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0"
+    }
+  },
+  "original_source": "4a8049283c41cd72d08f22b66b58f0c2066b0c02",
+  "schema": "otzaria.original-editor.split-native-profile-inverse/1",
+  "source_observation": {
+    "identity": {
+      "bytes": 492599,
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    },
+    "path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/source-before.json"
+  },
+  "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d"
+}
