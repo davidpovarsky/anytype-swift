@@ -1,0 +1,44 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/sentinel-one-use-invoker-r4.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/sentinel-one-use-invoker-r4.py
+@@ -1,6 +1,6 @@
+ import datetime,hashlib,json,os,socket,stat,sys
+ from pathlib import Path
+-D=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline')
++D=Path('/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline')
+ assert socket.gethostname()=='development-server' and os.getuid()==os.geteuid()==0
+ def exact(name,digest):
+  p=D/name;s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -8,23 +8,23 @@
+  assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(q.st_dev,q.st_ino,q.st_mode,q.st_uid,q.st_gid,q.st_size,q.st_mtime_ns,q.st_ctime_ns)
+  assert hashlib.sha256(b).hexdigest()==digest,name
+  return b
+-intent=json.loads(exact('one-use-invocation-intent-r4.json','f9d81ff22672129b004b6d5089621348a7b286d94fe8a6116582ce9192d4bd48'))
+-proof=json.loads(exact('actual-native-public-full-readback-r4.json','e9b49660394da59f4b5aa7597662648f3fdce2d5f04a735fcefc2dda0104958e'))
+-exact('root-one-original-baseline40-grant-r4-bound-paths-r1.json','1cf2e600cd3dcb43c0ce0558b1c56c242c9133a4db530fbcb6015458e66f4918')
+-exact('root-allocation.json','8ba2cf7883fcff70fbbd0eff9b36b7dbc48b937f393836ee811ab15bf5b825e6')
+-exact('launch-spec.json','8b91edc3f8aa1be6228ce6ab3d671ecbae2a9c1d9721a6a356124682114ece13')
+-exact('gcp_launcher.execution-bound.py','47cc433d59e82892d59d265f6412e130083ad0aa86ed8e5e68a0a6ad21fc9265')
+-exact('actual-control-payload-r4.json','f74df67cec57b62110ea8fd7bf2ba94afa6ae9f0225aebfe464bd9227e9843f9')
++intent=json.loads(exact('one-use-invocation-intent-r4.json','51642812c3bf0dff13690ce1f319c16bb314a2388bfddb672964931d21d0ddd0'))
++proof=json.loads(exact('actual-native-public-full-readback-r4.json','2acb1f62f114bf0cadf1917b575d8e51591b17d5da6290b4aa5ed975d8f9cf6e'))
++exact('root-one-original-atomic-baseline10-grant-r4.json','26f71a5f22ad07c4c48ae89cdc0b313aca3209e9e6fe3a513e167cf17d3b8aab')
++exact('root-allocation.json','c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82')
++exact('launch-spec.json','0f896d9ae6f1c849633452edbe91fb260bbcaf08836db6cbd6d2e8ff4fdced56')
++exact('gcp_launcher.review-bound.py','4adbc0560cab4380778ffa0222b6e03ffbe06abd89442a6ec0f1ee62bb597bb6')
++exact('actual-control-payload-r4.json','5964f8d6b95555985b778894c58413c6e5ab10a9a7a3ff40c81dae8f0601e0cf')
+ assert proof['status']=='ALL_ACTUAL_GRANT_CONTROLS_PAYLOAD_FULLY_READ_BACK_BEFORE_DISPATCH' and proof['allFullBodyAndGitBlobEqual'] is True
+-assert proof['publicCommit']=='f1c535cd0b30f12da681d9abf91fe16431a287a6' and len(proof['fresh19PayloadInputs'])==19
++assert proof['publicCommit']=='4d1f463f2fbceb64e7838eb8e1486af27fdb21ba' and len(proof['fresh14PayloadInputs'])==14
+ assert intent['maximumInvocations']==1 and intent['automaticRetry'] is False and intent['candidateAuthorized'] is False
+ assert not os.path.lexists(intent['gcpExecutionDirectory'])
+-argv=['/usr/bin/python3',str(D/'gcp_launcher.execution-bound.py'),'--launch-spec',str(D/'launch-spec.json'),'--launch-spec-sha256','8b91edc3f8aa1be6228ce6ab3d671ecbae2a9c1d9721a6a356124682114ece13','--expected-launcher-sha256','47cc433d59e82892d59d265f6412e130083ad0aa86ed8e5e68a0a6ad21fc9265']
++argv=['/usr/bin/python3',str(D/'gcp_launcher.review-bound.py'),'--launch-spec',str(D/'launch-spec.json'),'--launch-spec-sha256','0f896d9ae6f1c849633452edbe91fb260bbcaf08836db6cbd6d2e8ff4fdced56','--expected-launcher-sha256','4adbc0560cab4380778ffa0222b6e03ffbe06abd89442a6ec0f1ee62bb597bb6']
+ assert intent['argv']==argv
+ marker=D/'one-use-dispatch-start-r4.json';source=D/'actual-sentinel-one-use-invoker-r4.py'
+ assert not os.path.lexists(marker) and not os.path.lexists(source)
+ with source.open('xb') as f:f.write(Path(__file__).read_bytes());f.flush();os.fsync(f.fileno())
+-record={'schema':'pinkha.core40-one-use-dispatch/1','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'EXACT_LOCAL_EXEC_REQUESTED_REMOTE_ADMISSION_UNKNOWN','pid':os.getpid(),'pgid':os.getpgrp(),'parentPID':os.getppid(),'argv':argv,'grantSHA256':intent['grantSHA256'],'intentSHA256':'f9d81ff22672129b004b6d5089621348a7b286d94fe8a6116582ce9192d4bd48','publicReadbackSHA256':'e9b49660394da59f4b5aa7597662648f3fdce2d5f04a735fcefc2dda0104958e','sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'nativeAdmissionObserved':False,'remoteIdentityObserved':False,'automaticRetry':False}
++record={'schema':'pinkha.atomic-storage-one-use-dispatch/1','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'EXACT_LOCAL_EXEC_REQUESTED_REMOTE_ADMISSION_UNKNOWN','pid':os.getpid(),'pgid':os.getpgrp(),'parentPID':os.getppid(),'argv':argv,'grantSHA256':intent['grantSHA256'],'intentSHA256':'51642812c3bf0dff13690ce1f319c16bb314a2388bfddb672964931d21d0ddd0','publicReadbackSHA256':'2acb1f62f114bf0cadf1917b575d8e51591b17d5da6290b4aa5ed975d8f9cf6e','sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'nativeAdmissionObserved':False,'remoteIdentityObserved':False,'automaticRetry':False}
+ fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ with os.fdopen(fd,'w') as f:json.dump(record,f,sort_keys=True);f.write('\n');f.flush();os.fsync(f.fileno())
+ print(json.dumps({'oneUseMarker':str(marker),'localPID':os.getpid(),'status':record['status']}),flush=True)
