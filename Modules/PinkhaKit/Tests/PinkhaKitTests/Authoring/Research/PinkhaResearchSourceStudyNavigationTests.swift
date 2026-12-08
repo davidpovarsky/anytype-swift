@@ -392,6 +392,153 @@ final class PinkhaResearchSourceStudyNavigationTests: XCTestCase {
         XCTAssertEqual(state.presentation?.source.id, study.savedSourceIDs[3070])
     }
 
+    func testIndexSearchMatchesOriginalLabelsEditionAndAllWordsAcrossFields() throws {
+        let sky = try source(0, text: "שמים")
+        let earth = try source(1, text: "ארץ")
+        let link = try source(2, saved: false)
+        let study = try Study(input: input([sky, link, earth]))
+
+        XCTAssertEqual(study.indexSources(matching: "GENESIS").map(\.id), [sky.id, link.id, earth.id])
+        XCTAssertEqual(study.indexSources(matching: "Recorded display").map(\.id), [sky.id, earth.id])
+        XCTAssertEqual(study.indexSources(matching: "Genesis Recorded שמים").map(\.id), [sky.id])
+        XCTAssertEqual(study.indexSources(matching: "CC-BY ארץ").map(\.id), [earth.id])
+        XCTAssertTrue(study.indexSources(matching: "שמים ארץ").isEmpty,
+                      "All terms belong to one capture, not to different members of the group")
+        XCTAssertTrue(study.indexSources(matching: "edition-A").isEmpty,
+                      "An opaque edition identifier is not promoted to a display/search title")
+    }
+
+    func testIndexSearchKeepsHebrewUnicodeAndDistinctCaptureBytes() throws {
+        let pointed = try source(0, edition: "edition-A", text: "שָׁלוֹם café \u{00e9} 📖")
+        let plain = try source(1, edition: "edition-B", text: "שלום cafe\u{0301} e\u{0301} 📖")
+        let study = try Study(input: input([pointed, plain]))
+        let original = try bytes(study.input.sources)
+
+        for query in ["שלום", "שָׁלוֹם", "CAFÉ", "📖"] {
+            let found = study.indexSources(matching: query)
+            XCTAssertEqual(found.map(\.id), [pointed.id, plain.id])
+            XCTAssertEqual(try bytes(found), original)
+        }
+        XCTAssertNotEqual(Data(try XCTUnwrap(pointed.excerpt).text.utf8),
+                          Data(try XCTUnwrap(plain.excerpt).text.utf8))
+        XCTAssertEqual(try bytes(study.input.sources), original)
+        XCTAssertEqual(study.savedIndex(for: pointed.id), 0)
+        XCTAssertEqual(study.savedIndex(for: plain.id), 1)
+    }
+
+    func testIndexSearchNeverSearchesOpaqueProviderPayloadOrProvenanceIDs() throws {
+        let capture = try source(7, text: "טקסט שמור", group: "סוגיה")
+        let study = try Study(input: input([capture]))
+        for hidden in ["provider-7", "opaque-7", "installation-7", "original-profile", "future-item"] {
+            XCTAssertTrue(study.indexSources(matching: hidden).isEmpty, hidden)
+        }
+        XCTAssertEqual(study.indexSources(matching: "sefaria טקסט").map(\.id), [capture.id])
+        XCTAssertEqual(study.indexSources(matching: "סוגיה").map(\.id), [capture.id])
+    }
+
+    func testClearingOrWhitespaceSearchRestoresRowsWithoutChangingIndexAuthority() throws {
+        let first = try source(0, text: "ראשון")
+        let link = try source(1, saved: false)
+        let last = try source(2, text: "אחרון")
+        let study = try Study(input: input([first, link, last]))
+        var state = try ready(study)
+        let card = try XCTUnwrap(state.presentation)
+        let index = try XCTUnwrap(state.beginIndex(from: card.id))
+
+        XCTAssertEqual(study.indexSources(matching: "אחרון").map(\.id), [last.id])
+        XCTAssertTrue(study.indexSources(matching: "אין־תוצאה־כזאת").isEmpty)
+        for query in ["", " ", "\t\n", "\u{2003}\u{00a0}"] {
+            XCTAssertEqual(study.indexSources(matching: query).map(\.id), [first.id, link.id, last.id])
+            XCTAssertTrue(state.isCurrent(indexID: index.id))
+            XCTAssertEqual(state.indexPresentation?.originSourceID, first.id)
+            XCTAssertNil(state.presentation)
+        }
+        let request = try XCTUnwrap(state.returnFromIndex(index.id))
+        XCTAssertTrue(try state.complete(request, current: study.input))
+        XCTAssertEqual(state.presentation?.source.id, first.id)
+        XCTAssertNotEqual(state.presentation?.id, card.id)
+    }
+
+    func testFilteredLinkAndOtherTopicCannotAcquireSavedReadAuthority() throws {
+        let saved = try source(0, text: "נבחר")
+        let link = try source(1, saved: false)
+        let foreign = try source(2, text: "מחוץ", group: "other")
+        let study = try Study(input: input([saved, link, foreign]))
+        var state = try ready(study)
+        let card = try XCTUnwrap(state.presentation)
+        let index = try XCTUnwrap(state.beginIndex(from: card.id))
+
+        XCTAssertEqual(study.indexSources(matching: "Genesis").map(\.id), [saved.id, link.id])
+        XCTAssertTrue(study.indexSources(matching: "מחוץ").isEmpty)
+        XCTAssertNil(state.select(sourceID: link.id, from: index.id))
+        XCTAssertNil(state.select(sourceID: foreign.id, from: index.id))
+        XCTAssertTrue(state.isCurrent(indexID: index.id))
+        let filtered = try XCTUnwrap(study.indexSources(matching: "נבחר").first)
+        let request = try XCTUnwrap(state.select(sourceID: filtered.id, from: index.id))
+        XCTAssertNil(state.select(sourceID: filtered.id, from: index.id))
+        XCTAssertTrue(try state.complete(request, current: study.input))
+        XCTAssertEqual(try bytes(XCTUnwrap(state.presentation).source), try bytes(saved))
+    }
+
+    func testFilteredSelectionStillRejectsChangesToHiddenMembersAndGeneration() throws {
+        let selected = try source(0, text: "נבחר")
+        let hidden = try source(1, text: "מוסתר")
+        let link = try source(2, saved: false)
+        let generation = UUID()
+        let accepted = try input([selected, hidden, link], generation: generation)
+        let study = try Study(input: accepted)
+        let changedHidden = try source(1, id: hidden.id, text: "עודכן")
+        let alternatives = [
+            try input([selected, changedHidden, link], generation: generation),
+            try input([selected, link], generation: generation),
+            try input([selected, hidden], generation: generation),
+            try input([selected, hidden, link], generation: UUID())
+        ]
+        for current in alternatives {
+            var state = try ready(study)
+            let card = try XCTUnwrap(state.presentation)
+            let index = try XCTUnwrap(state.beginIndex(from: card.id))
+            let found = try XCTUnwrap(study.indexSources(matching: "נבחר").first)
+            let request = try XCTUnwrap(state.select(sourceID: found.id, from: index.id))
+            XCTAssertThrowsError(try state.complete(request, current: current)) {
+                XCTAssertEqual($0 as? Study.Failure, .changedInput)
+            }
+            XCTAssertNil(state.study)
+            XCTAssertNil(state.presentation)
+            XCTAssertNil(state.indexPresentation)
+            XCTAssertFalse(try state.complete(request, current: accepted))
+            XCTAssertNil(state.select(sourceID: selected.id, from: index.id))
+        }
+    }
+
+    func testLargeFilteredIndexKeepsOriginalPositionAndUnfilteredNextPreviousOrder() throws {
+        let captures = try (0..<4096).map {
+            try source($0, saved: !$0.isMultiple(of: 4), edition: "edition-\($0 % 7)",
+                       text: "קטע \($0) — e\u{0301} 📖")
+        }
+        let study = try Study(input: input(captures))
+        let last = try XCTUnwrap(captures.last)
+        let found = study.indexSources(matching: "קטע 4095")
+        XCTAssertEqual(found.map(\.id), [last.id])
+        XCTAssertEqual(try bytes(XCTUnwrap(found.first)), try bytes(last))
+        XCTAssertEqual(study.totalCount, 4096)
+        XCTAssertEqual(study.savedCount, 3072)
+        XCTAssertEqual(study.savedIndex(for: last.id), 3071)
+
+        var state = try ready(study)
+        let card = try XCTUnwrap(state.presentation)
+        let index = try XCTUnwrap(state.beginIndex(from: card.id))
+        let request = try XCTUnwrap(state.select(sourceID: last.id, from: index.id))
+        XCTAssertTrue(try state.complete(request, current: study.input))
+        let selected = try XCTUnwrap(state.presentation)
+        XCTAssertEqual(selected.index, 3071)
+        XCTAssertFalse(selected.canMoveNext)
+        let previous = try XCTUnwrap(state.move(.previous, from: selected.id))
+        XCTAssertTrue(try state.complete(previous, current: study.input))
+        XCTAssertEqual(state.presentation?.source.id, study.savedSourceIDs[3070],
+                       "Index filtering does not rewrite the saved-study sequence")
+    }
+
     @MainActor
     private final class Holder {
         var state = State()

@@ -34,6 +34,15 @@ public struct PinkhaResearchSourceStudy: Sendable {
         savedIndices[sourceID]
     }
 
+    /// A transient view over this exact collected group. Reuse the board's
+    /// original text/label matching; results never become a new read snapshot.
+    /// UUIDs, stored bytes, link-only rows and native collection order survive.
+    public func indexSources(matching query: String) -> [PinkhaCollectedSource] {
+        guard query.contains(where: { !$0.isWhitespace }) else { return input.sources }
+        return PinkhaResearchBoardProjection(spaceID: input.spaceID,
+            sources: input.sources, questions: [], related: nil, query: query).sources
+    }
+
     public func source(at index: Int) throws -> PinkhaCollectedSource {
         guard savedSourceIDs.indices.contains(index),
               let source = input.source(for: savedSourceIDs[index]), source.excerpt != nil else {
