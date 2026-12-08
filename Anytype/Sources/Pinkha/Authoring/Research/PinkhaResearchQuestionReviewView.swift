@@ -123,7 +123,11 @@ struct PinkhaResearchQuestionReviewView: View {
                             if await removal.perform(request, operation: { request in
                                 try await model.removeQuestion(request)
                             }) {
-                                dismiss()
+                                if let removalCompleted = study?.removalCompleted {
+                                    removalCompleted()
+                                } else {
+                                    dismiss()
+                                }
                             }
                         }
                     }
@@ -171,6 +175,11 @@ struct PinkhaResearchQuestionReviewView: View {
                                "This working set contains the questions displayed when it was opened, in their original order."),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
+                if let showIndex = study.showIndex {
+                    Button(tr("בחירת קושיה בסבב", "Choose a question"), systemImage: "list.number", action: showIndex)
+                        .disabled(!study.isCurrent || study.isBusy)
+                        .accessibilityIdentifier("pinkha-question-study-index")
+                }
                 HStack {
                     Button(tr("הקודמת", "Previous"), systemImage: "chevron.backward", action: study.previous)
                         .disabled(!study.hasPrevious || !study.isCurrent || study.isBusy)
@@ -187,12 +196,24 @@ struct PinkhaResearchQuestionReviewView: View {
                 Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution"), action: study.edit)
                     .disabled(studyInteractionBlocked || !model.canEdit())
                     .accessibilityIdentifier("pinkha-question-study-edit")
+                if let changeState = study.changeState {
+                    Button(question.state == .resolved
+                        ? tr("פתיחה מחדש", "Reopen")
+                        : tr("סימון כנפתרה", "Resolve")) {
+                        guard !studyInteractionBlocked, model.canEdit(),
+                              !model.isSaving, !model.isLoading else { return }
+                        cancelSourceNavigation()
+                        changeState()
+                    }
+                    .disabled(studyInteractionBlocked || !model.canEdit() || model.isSaving || model.isLoading)
+                    .accessibilityIdentifier("pinkha-question-study-change-state")
+                }
                 if study.isMissing {
                     AnytypeText(tr("הקושיה אינה קיימת בקריאה העדכנית. הטקסט האחרון שנקרא נשאר כאן לעיון.",
                                    "This question is absent from the current read. Its last accepted text remains available here."),
                                 style: .bodyRegular).foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-question-study-missing")
-                } else if !study.isCurrent {
+                } else if !study.isCurrent && !study.isSavingState {
                     AnytypeText(tr("הרשימה השתנתה או אינה זמינה. רענן את הסבב לפני מעבר או עריכה.",
                                    "The snapshot changed or is unavailable. Refresh this working set before navigating or editing."),
                                 style: .bodyRegular).foregroundStyle(Color.Text.secondary)
@@ -208,7 +229,12 @@ struct PinkhaResearchQuestionReviewView: View {
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-question-study-error")
                 }
-                if study.isBusy { ProgressView() }
+                if study.isSavingState {
+                    ProgressView(tr("שומר את מצב הקושיה…", "Saving question status…"))
+                        .accessibilityIdentifier("pinkha-question-study-saving-state")
+                } else if study.isBusy {
+                    ProgressView()
+                }
                 Button(tr("רענון הקושיות שבסבב", "Refresh this working set"), action: study.refresh)
                     .disabled(study.isBusy || model.isSaving)
                     .accessibilityIdentifier("pinkha-question-study-refresh")

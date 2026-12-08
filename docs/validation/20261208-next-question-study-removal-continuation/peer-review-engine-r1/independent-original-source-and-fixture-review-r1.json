@@ -1,0 +1,176 @@
+{
+  "actionableSourceDefects": [],
+  "atUTC": "2026-12-08T17:27:25.557477+00:00",
+  "currentReviewerRole": {
+    "bytes": 2029,
+    "nativeDiskMiB": 0,
+    "nativeMemoryMiB": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r3-callout-candidate-r1.json",
+    "sha256": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e",
+    "sourceDiskMiB": 64,
+    "sourceMemoryMiB": 256
+  },
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_NATIVE_AND_APP_ACCEPTANCE",
+  "findings": [
+    {
+      "finding": "The sole Review change is inside the true result of the existing await removal.perform(request, operation: model.removeQuestion). The unchanged original Removal checks queued request identity before dispatch, checks phase/request identity after the actual operation returns, preserves a successful acknowledgement despite late cancellation, and returns false for unconfirmed, failed, pre-dispatch-cancelled or retired requests. No new write path, optimistic acknowledgement or retry is introduced.",
+      "topic": "Original acknowledgement controls continuation"
+    },
+    {
+      "finding": "The complete original WorkspaceModel body is byte-verified against the fixed parent; the relevant removeQuestion, save, readNative, reload and questionStudySnapshot/validation paths were inspected. The original native owner still authorizes the mutation, current question read and full request witness. save retains its existing reload. The Study continuation then requests its existing authorized reread; it does not invoke another deletion or bypass owner/scope checks.",
+      "topic": "Original write and read authority remains intact"
+    },
+    {
+      "finding": "The new Core operation requires reviewing, visible, no navigation selector, exact current Entry, current contentID and a nonmissing row. Entry includes the original Input whose equality binds the full sorted-JSON Data payload and snapshot UUID. Byte-distinct Unicode, hidden fields, stale snapshot or card identity cannot be replaced by a matching display string or question UUID alone. The inner card UUID changes before starting the existing refresh; duplicate or old-card callbacks no longer match.",
+      "topic": "Card and full input identity"
+    },
+    {
+      "finding": "The original outer presentation, captured UUIDs, order, index and accepted text remain unchanged while the refresh is pending. The byte-exact original complete implementation uses the fresh questions and snapshot to determine absence or recreation. Missing rows retain their last accepted input/text and are marked missing; recreated captured UUIDs use the fresh validated payload. Uncaptured new IDs are not added and no automatic advance occurs.",
+      "topic": "No optimistic deletion or automatic navigation"
+    },
+    {
+      "finding": "The unchanged original completion validates scope, a new snapshot, captured duplicate membership and each matching full payload before publishing any replacement list. Failure retains the captured context and requires an explicit refresh. Hidden entries participate in the same full validation; the new operation does not limit validation to the visible card.",
+      "topic": "All-or-nothing refresh and hidden rows"
+    },
+    {
+      "finding": "The full original Core complete/failure/retirement/matching suffix, Study reload body and index View suffix, and Review controls/linked-source/navigation suffix are byte-exact. Hiding the review or receiving its actual dismissal retires the pending visible refresh. Late success/failure cannot reopen the session. The original editor handoff, direct navigation, source opening, task cancellation and taskID fencing remain in place.",
+      "topic": "Original visible lifecycle retained"
+    },
+    {
+      "finding": "The optional Study removalCompleted callback defaults to nil. The unchanged standalone path still calls dismiss after acknowledged removal. A Study reader captures its actual Entry and card ID in the callback, so the continuation cannot operate on a later card merely because the same question UUID is visible.",
+      "topic": "Standalone behavior preserved"
+    },
+    {
+      "finding": "All ten new genuine XCTest bodies were read. They use the original Study, Input, PinkhaOpenQuestion and confirmed-removal types, including actual async perform acknowledgements. The operation closures model the original operation boundary; they do not prove native persistence. The two retained Study fixtures total twenty exact methods, giving thirty for this component with the new ten. Related Removal seven and QuestionSources seven are preserved separately. The 512-entry case is structural coverage, not a measured performance result.",
+      "topic": "Boundaries of the fixture evidence"
+    }
+  ],
+  "freshOwnership": {
+    "branchReadback": "330c883ef72fdde066e916bb789d507bf458abf2",
+    "exactArgvObservationIsNotOwnerRelease": true,
+    "rawTaskHeartbeatAndSourceMetadataPrivate": true,
+    "sameProducerAndScope": true,
+    "taskModifiedAt": "2026-12-08T17:01:56.375Z"
+  },
+  "mechanical": {
+    "Native": "NOT_RUN",
+    "bytes": 38266,
+    "chains": [
+      1,
+      4,
+      1
+    ],
+    "fullGitBodies": 21,
+    "fullGitBytes": 338679,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-question-study-removal-source-peer-r1/independent-source-mechanical-review-r1.json",
+    "protectedBodies": 24,
+    "sha256": "98deb50ac366fc4a48d939324060758e3ae6cca38ad6fb12dbe0f98da2206c7e",
+    "studyComponentMethods": 30
+  },
+  "newFixtureCoverage": [
+    "Successful original acknowledgement leaves the visible captured set intact until fresh data determines absence, retaining the complete prior text and resolution.",
+    "A recreated UUID accepts its actual fresh payload without an assumed absence or automatic index movement.",
+    "Wrong full Entry, raw Unicode payload, snapshot, inner card or a missing row is rejected.",
+    "A duplicate acknowledgement or old-card callback cannot start a second refresh.",
+    "Both visibility-close orderings retire the pending refresh and reject late success and late failure.",
+    "A failed reread preserves context and blocks stale actions until an explicit refresh.",
+    "Hidden duplicates, wrong scope and stale snapshots cannot partially publish a refreshed list.",
+    "Unconfirmed, failed and pre-dispatch-cancelled original removal operations do not continue.",
+    "Cancellation after a returned original acknowledgement preserves its success and continues exactly once; duplicate perform does not write again.",
+    "Successive removals in a 512-question captured set preserve full payloads, UUID order, current index and original direct-navigation behavior."
+  ],
+  "producer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "ownershipPreserved": true,
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "task": "1221289090548837"
+  },
+  "publication": "This final review, mechanical proof, concise REVIEW and checker/diagnostic records are safe source evidence. Private task/HB intake stays on GCP. No foreign lease or raw host registry body is included.",
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "reviewerDiagnostics": {
+    "first": "The first checker compared the producer's indexed whole-file SHA256 values with fragment SHA256 values. It was corrected to validate whole pre/post states and record fragment digests separately.",
+    "productChangeRequested": false,
+    "retainedOriginalCheckerAndDiagnostics": true,
+    "second": "The first suffix marker used the translation helper before the changed View body. It was corrected to the actual unchanged post-body study controls/source-navigation suffix."
+  },
+  "runtime": {
+    "AppTypecheck": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "SwiftCompiler": "NOT_RUN",
+    "iPadIPhone": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "nativeStudyComponent30": "NOT_RUN",
+    "newMacCalls": 0,
+    "newNativeCalls": 0,
+    "ownerRelease": false,
+    "performanceMeasurements": "NOT_RUN",
+    "productEdits": 0
+  },
+  "schema": "independent-original-question-study-removal-continuation-source-review-r1",
+  "source": {
+    "branch": "codex/chatgpt-wave15-next-question-study-removal-continuation-20261208",
+    "currentBodies": [
+      {
+        "bytes": 17449,
+        "gitBlob": "ea9b9de59c08fb1b9131e209c54800455ac23295",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-removal-continuation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+        "sha256": "ae9be8e0e822a3a99ce502ac3c8a1aa958cc8ceb15bc9339016867ea91b576d1"
+      },
+      {
+        "bytes": 15578,
+        "gitBlob": "823dc5a5414681951341817c8fa8fbdcd446ec0e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-removal-continuation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+        "sha256": "2f84855b7c0d846a136e43e72377d97d24d56789f81f54c3e0627ae1892bb609"
+      },
+      {
+        "bytes": 21497,
+        "gitBlob": "afff71dc78a2b222cd95ba2fe939231b298b81b6",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-removal-continuation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "sha256": "d21d9bb4943cd824eac1c16bca8f12891bcb5f0596b7a6c79551a1e9c38930b1"
+      },
+      {
+        "bytes": 19200,
+        "gitBlob": "2f02f4bac3913972de9acb083d65eb0b0c26b29c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-removal-continuation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyRemovalContinuationTests.swift",
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyRemovalContinuationTests.swift",
+        "sha256": "e7306b92f1bb07c6c74eaf1e76030d0ddfdd2452f5f5bf6b5cf4c5d9c04c8dc5"
+      }
+    ],
+    "docs": "26233d562f833132d3fdaf34bb63abe6d7c4d006",
+    "entry": {
+      "bytes": 12344,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-removal-continuation-preclaim-r1/source-r1/source-review-entry-r1.json",
+      "sha256": "561323fc58bfa2318044d24edf106eef34c6481a3a955a23156d4b480fa4e34e"
+    },
+    "parent": "a2ce0fb3a2a5c598f88dfc266b678e3ad51da530",
+    "product": "13a50c7b3478169ac1ba249f2dbb228ae02cf56f",
+    "readbackOnlyLeaf": "330c883ef72fdde066e916bb789d507bf458abf2"
+  },
+  "sourceConservation": {
+    "allOtherOriginalBytesUnchanged": true,
+    "fullIndependentGitBodies": 21,
+    "fullIndependentGitBytes": 338679,
+    "newFixtureMethods": 10,
+    "oldFixtureMethods": [
+      10,
+      10,
+      7,
+      7
+    ],
+    "protectedBodies": 24,
+    "studyComponentMethods": 30,
+    "wholeForwardReverseOperations": [
+      1,
+      4,
+      1
+    ],
+    "wholePackageMethodCountClaimed": false
+  }
+}
