@@ -1,0 +1,378 @@
+{
+  "allLauncherFunctionsExact": [
+    {
+      "name": "write",
+      "sha256": "40d8805bc0f0ce9e4297b518e9214c645248b2727133bdb6be09c2c3e96879ce"
+    },
+    {
+      "name": "absent",
+      "sha256": "55ee60edd60ad723b6db5439d091c97a84f664e20de07061068a145f485c3bc8"
+    },
+    {
+      "name": "interrupted",
+      "sha256": "5c79d5839a4345bd7cb6894ad5f686d8642e0a0826d42f62a8a5dd5b9b729c40"
+    }
+  ],
+  "launcherChild": {
+    "bytes": 27272,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/launch-original-heading-cold-r2-current-state-custody-r2.template.py",
+    "sha256": "8727af07e0d8225ea750be0d07b9d9e3bdcbc24a5f45743be70a1ab4e3690076"
+  },
+  "launcherOperations": [
+    {
+      "after": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2\")",
+      "afterSHA256": "f967e03d861d3a5fb274bab9c3a35019af95f9de905e3b0be4765dddab25b6d4",
+      "before": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1\")",
+      "beforeSHA256": "f7132c17eecb4f317ff935a63d2e6eb57d4470e2816268f3020b80d60accf5ea",
+      "count": 1,
+      "label": "new create-only GCP namespace"
+    },
+    {
+      "after": "SOURCE=BASE/\"seal-original-heading-cold-r2-current-state-r2.py\"",
+      "afterSHA256": "39ff1cf94374b1ab44f07ec4e991af586fcd99c00bf4df932170756d8d75899f",
+      "before": "SOURCE=BASE/\"seal-original-heading-cold-r2-failure-r1.py\"",
+      "beforeSHA256": "f967e03d861d3a5fb274bab9c3a35019af95f9de905e3b0be4765dddab25b6d4",
+      "count": 1,
+      "label": "new sealer filename"
+    },
+    {
+      "after": "EXPECTED='cf9f9ab613da4527d1932a4bedfb21cb7cebab0be87eb465fe75686be729662c'",
+      "afterSHA256": "2e4079c7628e148453193bef94c89bff597d95b4b642b160703964657e1ed528",
+      "before": "EXPECTED='84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd'",
+      "beforeSHA256": "39ff1cf94374b1ab44f07ec4e991af586fcd99c00bf4df932170756d8d75899f",
+      "count": 1,
+      "label": "exact new sealer bytes"
+    },
+    {
+      "after": "UNBOUND_ROOT_HEADING_COLD_R2_CURRENT_STATE_CUSTODY_R2_GRANT",
+      "afterSHA256": "1901d5ea6daa34df013ebe44cc0cc0fbeae5934a15c63f2e81d2d164e9ae313a",
+      "before": "UNBOUND_ROOT_HEADING_COLD_R2_CUSTODY_GRANT",
+      "beforeSHA256": "2e4079c7628e148453193bef94c89bff597d95b4b642b160703964657e1ed528",
+      "count": 1,
+      "label": "new unique UNBOUND execution authority"
+    },
+    {
+      "after": "ROOT_GRANT_PATH=BASE/\"root-one-heading-cold-r2-current-state-custody-grant-r2.json\"",
+      "afterSHA256": "610f5148ca7dc72c92a67ffdc47d554c57fd1c291af6b9b9af2fc60ee9ef301d",
+      "before": "ROOT_GRANT_PATH=BASE/\"root-one-heading-cold-r2-custody-grant-r1.json\"",
+      "beforeSHA256": "1901d5ea6daa34df013ebe44cc0cc0fbeae5934a15c63f2e81d2d164e9ae313a",
+      "count": 1,
+      "label": "new execution grant filename"
+    },
+    {
+      "after": "GCP_INPUTS=json.loads('[{\"bytes\":95920,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-cold-native-r2-failure-diagnostic-r1.json\",\"sha256\":\"4a3ad56803b3a11fb9126a54b57cbed46049b9e3636a3409768b2c851152912d\"},{\"bytes\":1004852,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/complete-selected-diagnostic-r1.json.gz\",\"sha256\":\"8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822\"},{\"bytes\":1340339,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stdout-r1.bin\",\"sha256\":\"16c35b725f33f021c86beb1a3cff0b61831b484d9e0472c8f7c73e62cc672a8b\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stderr-r1.bin\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":3570,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-transport-r1.json\",\"sha256\":\"31aab6193a40fa37646ee4565d98ec6fec503853a7b354999f31a04ec24541da\"},{\"bytes\":18810,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-full-selected-diagnostic-readback-r1.json\",\"sha256\":\"2fcd3c773f584b37c0c36f417984047da5b72658c89bccdbcd5a2f984eb2c72a\"},{\"bytes\":12475,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-actual-full-selected-diagnostic-review-r1.json\",\"sha256\":\"e82c27b56364c6a6f7dcf80269e089d42bd8158e1c55da39bd53f6b21be766b5\"},{\"bytes\":17197,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/original-managed-lease.json\",\"sha256\":\"bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15\"},{\"bytes\":569,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/controller-cold-r2-dispatch.json\",\"sha256\":\"0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d\"},{\"bytes\":5657,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-complete-diagnostic-source-review-r1.json\",\"sha256\":\"8a637e5484ba7961b0d063bc8334a194f1b889c5a99162ea16ba7f69e168a9ae\"},{\"bytes\":4212,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-one-native-failure-diagnostic-read-grant-r1.json\",\"sha256\":\"0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb\"},{\"bytes\":17840,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py\",\"sha256\":\"6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7\"},{\"bytes\":11191,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.py\",\"sha256\":\"258f1ad923f65cf9531fdcdb203ca86c9f155e4dc63a0a6e88a214b9cbc923ab\"},{\"bytes\":130818,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py\",\"sha256\":\"0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161\"},{\"bytes\":86574,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json\",\"sha256\":\"6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc\"},{\"bytes\":1330,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py\",\"sha256\":\"85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d\"},{\"bytes\":4978,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py\",\"sha256\":\"faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9\"},{\"bytes\":2229,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-transport.json\",\"sha256\":\"78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637\"},{\"bytes\":550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin\",\"sha256\":\"da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db\"},{\"bytes\":773,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin\",\"sha256\":\"0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f\"},{\"bytes\":7255,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-activation-r1/root-one-cold-native-activation-r2.json\",\"sha256\":\"20f597d10663b0767f126d173ba7958040ec285f8fab8140db95b3c07c9ed2a5\"},{\"bytes\":13226,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-one-cold-native-allocation-r2.json\",\"sha256\":\"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\"},{\"bytes\":1495720,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-controller-stage-r2.json\",\"sha256\":\"a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b\"},{\"bytes\":19627,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-control-independent-closure-r2.json\",\"sha256\":\"f80dd5c3e30edd9ab876383ae8a0f11f2e5928fb8f5faecc7821680fc32d665c\"},{\"bytes\":4022,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/root-actual-complete-source-stage-review-r1.json\",\"sha256\":\"88aa578b772063ff1e24949f58882ddda27e031879c11e4aaabdbe1ff779edc6\"},{\"bytes\":1691,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r1-root-acceptance-r1/root-ended-native-forecast-disposition-r1.json\",\"sha256\":\"6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c\"},{\"bytes\":1224,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\"sha256\":\"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"},{\"bytes\":38974,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/seal_original_failure_r2.py\",\"sha256\":\"7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2\"},{\"bytes\":6595,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py\",\"sha256\":\"68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389\"},{\"bytes\":55023,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/receipt.json\",\"sha256\":\"55d2a41086dae4dacd7501504532db8990f02cdbd865b3796cfe27aa287202da\"},{\"bytes\":972,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/stdout.txt\",\"sha256\":\"7740f9b278e1d294b744a77a7527041e92d8fba7e83efe9b1d98ba3cc5801a65\"},{\"bytes\":613,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/.heading-cold-owner.json\",\"sha256\":\"b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaAuthoringSidebar-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestination-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestinationTests-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":2809,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/app-grammar.json\",\"sha256\":\"9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639\"},{\"bytes\":122784,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/before-native-cold-dependency.json\",\"sha256\":\"08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583\"},{\"bytes\":41497,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-budget-observations.jsonl\",\"sha256\":\"6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c\"},{\"bytes\":81062,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-original-package-before.json\",\"sha256\":\"e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713\"},{\"bytes\":4368,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-preparation.json\",\"sha256\":\"d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7\"},{\"bytes\":1574804,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/controller-error.json\",\"sha256\":\"0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa\"},{\"bytes\":78550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/dependency-before.json\",\"sha256\":\"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46\"},{\"bytes\":24629,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/managed-lease-closure.json\",\"sha256\":\"156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d\"},{\"bytes\":68,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/pid.json\",\"sha256\":\"1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa\"},{\"bytes\":78550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-fc4-dependency-manifest.json\",\"sha256\":\"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46\"},{\"bytes\":190731,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-source-freeze.json\",\"sha256\":\"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb\"},{\"bytes\":7328,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/progress.jsonl\",\"sha256\":\"d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751\"},{\"bytes\":1601562,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/receipt.json\",\"sha256\":\"6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c\"},{\"bytes\":58977,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-before.json\",\"sha256\":\"59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a\"},{\"bytes\":5075,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-contracts-before.json\",\"sha256\":\"bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12\"},{\"bytes\":376,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-resolve.log\",\"sha256\":\"dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09\"},{\"bytes\":79,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-test.log\",\"sha256\":\"412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f\"},{\"bytes\":236682,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actual-heading-custody-initial-refusal-r1.json\",\"sha256\":\"b33a42938b96a406bee8b43640b4b2001cb84d6b50cc5f92d19a50be01dd24cf\"},{\"bytes\":24469,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/complete-actual-metadata-read-validation-r1.json\",\"sha256\":\"01dc5f0b92bf54cf9e8140699271bccc1aea6df1469d9ce6739711d0f1ddf62e\"},{\"bytes\":23390,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/root-complete-actual-refusal-metadata-review-r1.json\",\"sha256\":\"1b2fe32b7345c26350dcd7b829086673cc8b818d98a7d65d2c64c7ae2a7a7f27\"},{\"bytes\":70769,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/root-current-state-custody-successor-source-allocation-r1.json\",\"sha256\":\"57d4dfdfaa05364f01da471d38c3d6bdd9168141205b558ccd1093c760088d18\"},{\"bytes\":1018278,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/complete-selected-diagnostic-r1.json.gz\",\"sha256\":\"6beb98b39e4c6d270371ed6cc4003b72fe20712622f7e32ede19662db2ca90d2\"},{\"bytes\":1358241,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/heading-custody-initial-refusal-stdout-r1.bin\",\"sha256\":\"62300ba8d06fa49cdbbc14d46230a931dbad037d8fd834b2b8e0a298508edcb8\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/heading-custody-initial-refusal-stderr-r1.bin\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":4953,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/heading-custody-initial-refusal-transport-r1.json\",\"sha256\":\"03efe0ba5154cbcb40cccb0f177cb57d59bd393905611567d14ca6e8b62d337b\"},{\"bytes\":3083,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actual-metadata-read-terminal-r1.json\",\"sha256\":\"b4bf0d2d2f2bb68be3ecf6ac164480cc24563706e328699a7038b94e98d27162\"},{\"bytes\":526,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/metadata-read-invocation-intent-r1.json\",\"sha256\":\"b952e8995d3aa4febc50ba57f3171f89309268a5ebf256a8a1e3bbe1feb8e8f4\"},{\"bytes\":55892,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/seal-original-heading-cold-r2-failure-r1.py\",\"sha256\":\"84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd\"},{\"bytes\":21032,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/launch-original-heading-cold-r2-custody-r1.template.py\",\"sha256\":\"f7132c17eecb4f317ff935a63d2e6eb57d4470e2816268f3020b80d60accf5ea\"},{\"bytes\":21054,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/launch-original-heading-cold-r2-custody-r1.py\",\"sha256\":\"19252d71c4bb8b4c95edfaf7609efc72502afc9541cd093f34355f4fba015cf8\"},{\"bytes\":3016,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/invoke-one-original-heading-cold-r2-custody-r1.py\",\"sha256\":\"3128069a0b93c5957b9d60e9d4f7ac997bdacb17ed1c51301ca5b84a0e6caf9b\"},{\"bytes\":7815,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/root-one-heading-cold-r2-custody-grant-r1.json\",\"sha256\":\"0ab6855638faca9ce1aeeba7cf27dae78c8e1e90db40e50f4a2f14a20ed91c80\"},{\"bytes\":4071,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/root-one-idempotent-transport-recovery-r1.json\",\"sha256\":\"b0d8d77c29fb446fd50698b9870eb93e09890e0c4c1b66908b36eb5f09cae73d\"},{\"bytes\":92168,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/receipt.json\",\"sha256\":\"822fc4b2b83214e84e72d7fe9a7906c183247fe104be3fb7c2a909c40778699b\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/stdout.txt\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":310,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/stderr.txt\",\"sha256\":\"cb6f3ecd24f7e6c9a4c4fc86b648e26efc5025b29ffd1a60230d9aae54c9ccdc\"},{\"bytes\":514,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/custody-invocation-intent-r1.json\",\"sha256\":\"b0c7896911022aceacb15fb19749841d813bd94a7840fc84a3a0fb46c0dee195\"},{\"bytes\":1936,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/actual-custody-job-terminal-r1.json\",\"sha256\":\"d0741e28831cd3d7e850b0aa3aa8b669826b46eb0649e8f39dbf053d7ec7d452\"},{\"bytes\":5933,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/actual-prewrite-failure-source-and-gcp-closure-r1.json\",\"sha256\":\"19720bd968d482102f74ff479b78a482e97f683ccc78a0e7423729d36bccf420\"}]')",
+      "afterSHA256": "77262349635c12ff55149e18858b5a046e115148c84720636e520fa03bf2d3c8",
+      "before": "GCP_INPUTS=json.loads('[{\"bytes\":95920,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-cold-native-r2-failure-diagnostic-r1.json\",\"sha256\":\"4a3ad56803b3a11fb9126a54b57cbed46049b9e3636a3409768b2c851152912d\"},{\"bytes\":1004852,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/complete-selected-diagnostic-r1.json.gz\",\"sha256\":\"8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822\"},{\"bytes\":1340339,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stdout-r1.bin\",\"sha256\":\"16c35b725f33f021c86beb1a3cff0b61831b484d9e0472c8f7c73e62cc672a8b\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stderr-r1.bin\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":3570,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-transport-r1.json\",\"sha256\":\"31aab6193a40fa37646ee4565d98ec6fec503853a7b354999f31a04ec24541da\"},{\"bytes\":18810,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-full-selected-diagnostic-readback-r1.json\",\"sha256\":\"2fcd3c773f584b37c0c36f417984047da5b72658c89bccdbcd5a2f984eb2c72a\"},{\"bytes\":12475,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-actual-full-selected-diagnostic-review-r1.json\",\"sha256\":\"e82c27b56364c6a6f7dcf80269e089d42bd8158e1c55da39bd53f6b21be766b5\"},{\"bytes\":17197,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/original-managed-lease.json\",\"sha256\":\"bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15\"},{\"bytes\":569,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/controller-cold-r2-dispatch.json\",\"sha256\":\"0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d\"},{\"bytes\":5657,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-complete-diagnostic-source-review-r1.json\",\"sha256\":\"8a637e5484ba7961b0d063bc8334a194f1b889c5a99162ea16ba7f69e168a9ae\"},{\"bytes\":4212,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-one-native-failure-diagnostic-read-grant-r1.json\",\"sha256\":\"0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb\"},{\"bytes\":17840,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py\",\"sha256\":\"6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7\"},{\"bytes\":11191,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.py\",\"sha256\":\"258f1ad923f65cf9531fdcdb203ca86c9f155e4dc63a0a6e88a214b9cbc923ab\"},{\"bytes\":130818,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py\",\"sha256\":\"0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161\"},{\"bytes\":86574,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json\",\"sha256\":\"6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc\"},{\"bytes\":1330,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py\",\"sha256\":\"85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d\"},{\"bytes\":4978,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py\",\"sha256\":\"faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9\"},{\"bytes\":2229,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-transport.json\",\"sha256\":\"78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637\"},{\"bytes\":550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin\",\"sha256\":\"da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db\"},{\"bytes\":773,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin\",\"sha256\":\"0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f\"},{\"bytes\":7255,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-activation-r1/root-one-cold-native-activation-r2.json\",\"sha256\":\"20f597d10663b0767f126d173ba7958040ec285f8fab8140db95b3c07c9ed2a5\"},{\"bytes\":13226,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-one-cold-native-allocation-r2.json\",\"sha256\":\"3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371\"},{\"bytes\":1495720,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-controller-stage-r2.json\",\"sha256\":\"a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b\"},{\"bytes\":19627,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-control-independent-closure-r2.json\",\"sha256\":\"f80dd5c3e30edd9ab876383ae8a0f11f2e5928fb8f5faecc7821680fc32d665c\"},{\"bytes\":4022,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/root-actual-complete-source-stage-review-r1.json\",\"sha256\":\"88aa578b772063ff1e24949f58882ddda27e031879c11e4aaabdbe1ff779edc6\"},{\"bytes\":1691,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r1-root-acceptance-r1/root-ended-native-forecast-disposition-r1.json\",\"sha256\":\"6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c\"},{\"bytes\":1224,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\"sha256\":\"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"},{\"bytes\":38974,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/seal_original_failure_r2.py\",\"sha256\":\"7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2\"},{\"bytes\":6595,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py\",\"sha256\":\"68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389\"},{\"bytes\":55023,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/receipt.json\",\"sha256\":\"55d2a41086dae4dacd7501504532db8990f02cdbd865b3796cfe27aa287202da\"},{\"bytes\":972,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/stdout.txt\",\"sha256\":\"7740f9b278e1d294b744a77a7527041e92d8fba7e83efe9b1d98ba3cc5801a65\"},{\"bytes\":613,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/.heading-cold-owner.json\",\"sha256\":\"b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaAuthoringSidebar-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestination-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":0,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestinationTests-grammar.log\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},{\"bytes\":2809,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/app-grammar.json\",\"sha256\":\"9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639\"},{\"bytes\":122784,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/before-native-cold-dependency.json\",\"sha256\":\"08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583\"},{\"bytes\":41497,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-budget-observations.jsonl\",\"sha256\":\"6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c\"},{\"bytes\":81062,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-original-package-before.json\",\"sha256\":\"e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713\"},{\"bytes\":4368,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-preparation.json\",\"sha256\":\"d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7\"},{\"bytes\":1574804,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/controller-error.json\",\"sha256\":\"0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa\"},{\"bytes\":78550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/dependency-before.json\",\"sha256\":\"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46\"},{\"bytes\":24629,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/managed-lease-closure.json\",\"sha256\":\"156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d\"},{\"bytes\":68,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/pid.json\",\"sha256\":\"1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa\"},{\"bytes\":78550,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-fc4-dependency-manifest.json\",\"sha256\":\"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46\"},{\"bytes\":190731,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-source-freeze.json\",\"sha256\":\"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb\"},{\"bytes\":7328,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/progress.jsonl\",\"sha256\":\"d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751\"},{\"bytes\":1601562,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/receipt.json\",\"sha256\":\"6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c\"},{\"bytes\":58977,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-before.json\",\"sha256\":\"59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a\"},{\"bytes\":5075,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-contracts-before.json\",\"sha256\":\"bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12\"},{\"bytes\":376,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-resolve.log\",\"sha256\":\"dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09\"},{\"bytes\":79,\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-test.log\",\"sha256\":\"412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f\"}]')",
+      "beforeSHA256": "610f5148ca7dc72c92a67ffdc47d554c57fd1c291af6b9b9af2fc60ee9ef301d",
+      "count": 1,
+      "label": "retain all52 original inputs and add exact actual refusal/proof originals"
+    },
+    {
+      "after": "<exact-heading-cold-r2-current-state-custody-r2>",
+      "afterSHA256": "47a40c8157bf0a9e730c100cb199f2d66096f6104b968f8e370eb909f72f7964",
+      "before": "<exact-heading-cold-r2-failure-custody>",
+      "beforeSHA256": "77262349635c12ff55149e18858b5a046e115148c84720636e520fa03bf2d3c8",
+      "count": 1,
+      "label": "distinct trace label"
+    },
+    {
+      "after": "\"schema\":\"pinkha.heading-destination-cold-r2-current-state-custody-transport/2\"",
+      "afterSHA256": "2c08591691b66f83cff4f55ba415031526b2bcc840d0e52daa54f1d95f898641",
+      "before": "\"schema\":\"pinkha.heading-destination-cold-r2-original-failure-custody-transport/1\"",
+      "beforeSHA256": "47a40c8157bf0a9e730c100cb199f2d66096f6104b968f8e370eb909f72f7964",
+      "count": 1,
+      "label": "versioned current-state transport schema"
+    },
+    {
+      "after": "\"CURRENT_STATE_BUILD_INTERRUPTION_SEALED_HISTORICAL_CONTINUITY_FAILED\"",
+      "afterSHA256": "bac95a5c373ecc4b8f667c6bf6e54690a1236d1c31c2d6798aba4eb6690ea219",
+      "before": "\"ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY\"",
+      "beforeSHA256": "2c08591691b66f83cff4f55ba415031526b2bcc840d0e52daa54f1d95f898641",
+      "count": 1,
+      "label": "current-state success status"
+    },
+    {
+      "after": "            assert v[\"allOwnChildrenClosed\"] is True and v[\"originalFailureCustodyComplete\"] is True\n            assert v[\"historicalPhysicalIdentityContinuity\"]==\"FAILED\" and v[\"historicalMetadataChangeCause\"]==\"UNATTRIBUTED\"\n            assert v[\"currentStateCustodyProfile\"]==\"EXACT_NINE_PINNED_OBSERVATIONS_PLUS_103_ORIGINAL_BINDINGS\"\n",
+      "afterSHA256": "8727af07e0d8225ea750be0d07b9d9e3bdcbc24a5f45743be70a1ab4e3690076",
+      "before": "            assert v[\"allOwnChildrenClosed\"] is True and v[\"originalFailureCustodyComplete\"] is True\n",
+      "beforeSHA256": "bac95a5c373ecc4b8f667c6bf6e54690a1236d1c31c2d6798aba4eb6690ea219",
+      "count": 1,
+      "label": "explicit failed historical continuity in returned result"
+    }
+  ],
+  "launcherParent": {
+    "bytes": 21032,
+    "gitBlob": "fa0f4297756f2fa32e8ed7aad374e3d8dfa2606a",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/launch-original-heading-cold-r2-custody-r1.template.py",
+    "sha256": "f7132c17eecb4f317ff935a63d2e6eb57d4470e2816268f3020b80d60accf5ea"
+  },
+  "noExecutedControllerOrMacInvocation": true,
+  "parentSealerFunctionCount": 31,
+  "schema": "pinkha-heading-current-state-whole-source-inverse/2",
+  "sealerChild": {
+    "bytes": 69723,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/seal-original-heading-cold-r2-current-state-r2.py",
+    "sha256": "cf9f9ab613da4527d1932a4bedfb21cb7cebab0be87eb465fe75686be729662c"
+  },
+  "sealerFunctionsChanged": [
+    "original_bindings",
+    "snapshot",
+    "native_path",
+    "main"
+  ],
+  "sealerFunctionsUnchanged": [
+    {
+      "name": "now",
+      "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+    },
+    {
+      "name": "remaining",
+      "sha256": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612"
+    },
+    {
+      "name": "sha",
+      "sha256": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4"
+    },
+    {
+      "name": "put",
+      "sha256": "7c11b4a6d37a3baad0dcb4becd45e054941c9213ddc771fcd71b0fbd6d550046"
+    },
+    {
+      "name": "save",
+      "sha256": "9aa7ac889fb584295793a10237a86d67904435d62cb461ad79c3cba67cbf0fd9"
+    },
+    {
+      "name": "lease_save",
+      "sha256": "ca09ae1e891602df8fe9d2047a555db43a6138b41d89e3f917f03017b0674b1a"
+    },
+    {
+      "name": "absent",
+      "sha256": "d4445f4bc251516bc269914492b27a6aa0a1b7bfd4898fe2e6d7e3ca8fcbdf14"
+    },
+    {
+      "name": "stop_owned",
+      "sha256": "e46dd939b08fcea7d1799f8c835c5b0401a8c4065a01bc4b6e3ecbfbd3ba10e6"
+    },
+    {
+      "name": "command",
+      "sha256": "74dcb243bae58397184ff9ecfc5a9d9dec647251f0560a6d0e583b82fab07300"
+    },
+    {
+      "name": "run",
+      "sha256": "35798eaa27ee053e7e1134dfb6e27932331a724c3834e728a2343b423d470a52"
+    },
+    {
+      "name": "acquire",
+      "sha256": "2bf6c057e9694be0517e6ffd32ef8478ac27f9145e01c2a83a2c4febe9bbc291"
+    },
+    {
+      "name": "interrupted",
+      "sha256": "2146adaa7151922bb21a13da60b56613bc9dd15b0b0ffda34fe493bdad6d94d1"
+    },
+    {
+      "name": "reap_owned",
+      "sha256": "fa9fc3feab19ec4c22e8ee929bd5672939c4c5e8e3f6ae6c9ffe7f0564695611"
+    },
+    {
+      "name": "current_child_closure",
+      "sha256": "260f0e8686ce075977a2098e2dfe8e555dca6560fc5d1d89f0e782d8b4eb2b54"
+    },
+    {
+      "name": "stable",
+      "sha256": "395fcfadf34b5854bed8d140f07e61e96ae9c39b33d0bbbbfea52221c37f1048"
+    },
+    {
+      "name": "read_exact",
+      "sha256": "236d3cc6b73ce4746c40f0d0fb6e1695ed978cfafe2630a35e1801482fe34332"
+    },
+    {
+      "name": "observe_budget",
+      "sha256": "2f862058359dde7e003fb358dd6894c35b0926ce8a1045d98a67c26748602712"
+    },
+    {
+      "name": "amount",
+      "sha256": "07c7c3f16b05c9585be935ecd93ccc8971894a73bcd14d65a268b4eff77a1adb"
+    },
+    {
+      "name": "admission",
+      "sha256": "78eff4d8bc12b6a25a6a3f9b98b30cd870fb31a7bea065d6e15f379a77642fa3"
+    },
+    {
+      "name": "hold_original_lock",
+      "sha256": "9c8a6c0eb901f33edec683582f228a4655106594d1bcd582b7d05296dbb7c1a3"
+    },
+    {
+      "name": "original_package",
+      "sha256": "113f41b53149fdfb6e689a064dbf09bc8f24c9a5169572a0338edf1a82490d72"
+    },
+    {
+      "name": "native_xattrs",
+      "sha256": "fae306ca4a0bdbeb552a49cdd42c54f734f989b8cfc301259e495b1da86126d5"
+    },
+    {
+      "name": "inventory",
+      "sha256": "abb9834db0c501cba45098be7e99677296aab739d601b993e1c461f5848cfa43"
+    },
+    {
+      "name": "seal",
+      "sha256": "451071089d246860f29a4ac00bbd975bf5e1e5d493a91c77bb3e8305074ad06c"
+    },
+    {
+      "name": "visit",
+      "sha256": "4ec4455c5674a3e96354118a32ea1c6f26c1731d215987e503ce8a0fcc23d497"
+    },
+    {
+      "name": "__init__",
+      "sha256": "fda62692f636fbb3954243b85af795ee4b18ecd66edb4dd81999aab7b5363b36"
+    },
+    {
+      "name": "read",
+      "sha256": "8c105a1f458c6a4c707444f0142040c2f1f4465a54f0cab9d7bb73d425807c4b"
+    }
+  ],
+  "sealerOperations": [
+    {
+      "after": "\"\"\"Bounded current-state Heading cold-R2 custody; historical continuity FAILED.\"\"\"",
+      "afterSHA256": "fc1def0909df1a38e18ef9a4f04ec1e548a8544b0833cb9d95dc21c7b01853cc",
+      "before": "\"\"\"Bounded complete original Heading cold-R2 failure custody; no native replay.\"\"\"",
+      "beforeSHA256": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd",
+      "count": 1,
+      "label": "current-state docstring"
+    },
+    {
+      "after": "OUT=ROOT/\"heading-destination-cold-r2-current-state-custody-r2\"",
+      "afterSHA256": "f8869e8312a6f0f78fc18ebefa9e2ff457cce85d5af06f083a6b41f20d9a4110",
+      "before": "OUT=ROOT/\"heading-destination-cold-r2-custody-r1\"",
+      "beforeSHA256": "fc1def0909df1a38e18ef9a4f04ec1e548a8544b0833cb9d95dc21c7b01853cc",
+      "count": 1,
+      "label": "new Mac output"
+    },
+    {
+      "after": "leasepath=LEDGER/\"leases\"/\"pinkha-heading-destination-cold-r2-current-state-custody-r2.json\"",
+      "afterSHA256": "87e36a07efd371726046e47631c667e3629e0853304af062c298d6e9825f2ef8",
+      "before": "leasepath=LEDGER/\"leases\"/\"pinkha-heading-destination-cold-r2-full-custody-r1.json\"",
+      "beforeSHA256": "f8869e8312a6f0f78fc18ebefa9e2ff457cce85d5af06f083a6b41f20d9a4110",
+      "count": 1,
+      "label": "new own lease"
+    },
+    {
+      "after": "CURRENT_METADATA_OBSERVATIONS=json.loads('{\"mac1-heading-destination-cold-r1\":{\"current\":{\"blocks512\":0,\"children\":[\"cache-reuse.json\",\"canonical-mac_storage.py\",\"canonical-phase-accounting-r2.py\",\"closed-engine-phase-proof-0.json\",\"closed-engine-phase-proof-1.json\",\"cold-preparation.json\",\"controller-error.json\",\"host-AGENTS.md\",\"owned-storage-pin.txt\",\"peer-budget-closure-bindings.json\",\"primary-legacy-native03-current-closure.json\",\"primary-legacy-primary.json\",\"primary-root-cold-r4-receipt.json\",\"prior-excerpt-find10-binary-manifest.json\",\"prior-excerpt-find10-custody-finished-lease.json\",\"prior-excerpt-find10-independent-closure.json\",\"prior-excerpt-find10-input-map.json\",\"prior-excerpt-find10-log.json\",\"prior-excerpt-find10-managed-finished-lease.json\",\"prior-excerpt-find10-pointers-before.json\",\"prior-excerpt-find10-receipt.json\",\"prior-excerpt-find10-root-independent-closure.json\",\"prior-excerpt-find10-root-proof.json\",\"prior-excerpt-find10-sealer-independent-closure.json\",\"prior-excerpt-find10-sealer-receipt.json\",\"prior-fc4-dependency-manifest.json\",\"prior-heading-hierarchy10-binary-manifest.json\",\"prior-heading-hierarchy10-custody-finished-lease.json\",\"prior-heading-hierarchy10-independent-closure.json\",\"prior-heading-hierarchy10-input-map.json\",\"prior-heading-hierarchy10-log.json\",\"prior-heading-hierarchy10-managed-finished-lease.json\",\"prior-heading-hierarchy10-pointers-before.json\",\"prior-heading-hierarchy10-receipt.json\",\"prior-heading-hierarchy10-root-independent-closure.json\",\"prior-heading-hierarchy10-root-proof.json\",\"prior-heading-hierarchy10-sealer-independent-closure.json\",\"prior-heading-hierarchy10-sealer-receipt.json\",\"prior-source-freeze.json\",\"prior-source-stage-independent-closure.json\",\"prior-source-stage-receipt.json\",\"prior-source-study10-binary-manifest.json\",\"prior-source-study10-custody-finished-lease.json\",\"prior-source-study10-independent-closure.json\",\"prior-source-study10-input-map.json\",\"prior-source-study10-log.json\",\"prior-source-study10-managed-finished-lease.json\",\"prior-source-study10-pointers-before.json\",\"prior-source-study10-receipt.json\",\"prior-source-study10-root-independent-closure.json\",\"prior-source-study10-root-proof.json\",\"prior-source-study10-sealer-independent-closure.json\",\"prior-source-study10-sealer-receipt.json\",\"prior-topic-r1-independent-closure.json\",\"prior-topic-r1-managed-finished-lease.json\",\"prior-topic-r1-packet-binding.json\",\"prior-topic-r1-products-manifest.json\",\"prior-topic-r1-receipt.json\",\"prior-topic-r2-no-dispatch-closure.json\",\"prior-topic-r2-no-dispatch-packet.json\",\"prior-topic-r2-no-dispatch-receipt.json\",\"prior-topic-r3-no-dispatch-closure.json\",\"prior-topic-r3-no-dispatch-packet.json\",\"prior-topic-r3-no-dispatch-receipt.json\",\"prior-topic-r3-no-dispatch-sealer.json\",\"prior-topic-root-verification-inputs.json\",\"prior-topic10-binary-manifest.json\",\"prior-topic10-failed-sealer-r1.json\",\"prior-topic10-finalReadback\",\"prior-topic10-independent-closure.json\",\"prior-topic10-log\",\"prior-topic10-managed-finished-lease.json\",\"prior-topic10-receipt.json\",\"prior-topic10-root-proof.json\",\"prior-topic10-sealerReceipt\",\"progress.jsonl\",\"source-before.json\",\"source-contracts-before.json\"],\"ctimeNs\":1796682831561309840,\"device\":16777232,\"gid\":20,\"inode\":126804565,\"mode\":493,\"mtimeNs\":1796682831561309840,\"nlink\":80,\"size\":2560,\"type\":\"directory\",\"uid\":501},\"differences\":[\"mtimeNs\"],\"expected\":{\"device\":16777232,\"gid\":20,\"inode\":126804565,\"mode\":493,\"mtimeNs\":1796672896829536529,\"type\":\"directory\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-heading-hierarchy10-receipt.json\":{\"current\":{\"blocks512\":2328,\"bytes\":1190763,\"ctimeNs\":1796682827126048119,\"device\":16777232,\"gid\":20,\"inode\":127088121,\"mode\":420,\"mtimeNs\":1796672895527342658,\"nlink\":1,\"sha256\":\"9c2aa72a1cd25c2b1cb17d5d837f4636096a4fbad435256a9f337c3f928a3e71\",\"size\":1190763,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1190763,\"device\":16777232,\"gid\":20,\"inode\":126804579,\"mode\":420,\"mtimeNs\":1796672895527342658,\"sha256\":\"9c2aa72a1cd25c2b1cb17d5d837f4636096a4fbad435256a9f337c3f928a3e71\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-heading-hierarchy10-root-proof.json\":{\"current\":{\"blocks512\":2592,\"bytes\":1325339,\"ctimeNs\":1796682818429425834,\"device\":16777232,\"gid\":20,\"inode\":127086404,\"mode\":420,\"mtimeNs\":1796672895528139197,\"nlink\":1,\"sha256\":\"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a\",\"size\":1325339,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1325339,\"device\":16777232,\"gid\":20,\"inode\":126804583,\"mode\":420,\"mtimeNs\":1796672895528139197,\"sha256\":\"a590ee82e46b7d866f13356fd81abb6f97f717d2f345dcdcf31ca4753e175c6a\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-heading-hierarchy10-sealer-receipt.json\":{\"current\":{\"blocks512\":2136,\"bytes\":1092485,\"ctimeNs\":1796682831561309798,\"device\":16777232,\"gid\":20,\"inode\":127088967,\"mode\":420,\"mtimeNs\":1796672895526957242,\"nlink\":1,\"sha256\":\"48b8e41684c251a1f2912ef41f4fb1ba8e693b4745ba9cce26cf6dda059113e7\",\"size\":1092485,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1092485,\"device\":16777232,\"gid\":20,\"inode\":126804578,\"mode\":420,\"mtimeNs\":1796672895526957242,\"sha256\":\"48b8e41684c251a1f2912ef41f4fb1ba8e693b4745ba9cce26cf6dda059113e7\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-source-stage-receipt.json\":{\"current\":{\"blocks512\":3392,\"bytes\":1736604,\"ctimeNs\":1796682799791636796,\"device\":16777232,\"gid\":20,\"inode\":127083127,\"mode\":420,\"mtimeNs\":1796672896041040474,\"nlink\":1,\"sha256\":\"cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a\",\"size\":1736604,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1736604,\"device\":16777232,\"gid\":20,\"inode\":126804634,\"mode\":420,\"mtimeNs\":1796672896041040474,\"sha256\":\"cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-source-study10-receipt.json\":{\"current\":{\"blocks512\":2400,\"bytes\":1228353,\"ctimeNs\":1796682825333212174,\"device\":16777232,\"gid\":20,\"inode\":127087771,\"mode\":420,\"mtimeNs\":1796672895638182551,\"nlink\":1,\"sha256\":\"a832ba040e4c660bfe6dff55a1feee09c61c5363367eb2ce83faa65d0605a438\",\"size\":1228353,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1228353,\"device\":16777232,\"gid\":20,\"inode\":126804591,\"mode\":420,\"mtimeNs\":1796672895638182551,\"sha256\":\"a832ba040e4c660bfe6dff55a1feee09c61c5363367eb2ce83faa65d0605a438\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-source-study10-root-proof.json\":{\"current\":{\"blocks512\":3440,\"bytes\":1759484,\"ctimeNs\":1796682799543785383,\"device\":16777232,\"gid\":20,\"inode\":127083084,\"mode\":420,\"mtimeNs\":1796672895638891216,\"nlink\":1,\"sha256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\",\"size\":1759484,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1759484,\"device\":16777232,\"gid\":20,\"inode\":126804595,\"mode\":420,\"mtimeNs\":1796672895638891216,\"sha256\":\"9fda393fadbd882fa44b4f406eb3df0e75088ce2ae0fb8a175340a6896dcd9eb\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-source-study10-sealer-receipt.json\":{\"current\":{\"blocks512\":2224,\"bytes\":1135039,\"ctimeNs\":1796682829070026698,\"device\":16777232,\"gid\":20,\"inode\":127088526,\"mode\":420,\"mtimeNs\":1796672895637798260,\"nlink\":1,\"sha256\":\"830d83f9c967f83ae9ff257caa1ff6d6abcd64c6100ce6bd9176acb5817e8d84\",\"size\":1135039,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1135039,\"device\":16777232,\"gid\":20,\"inode\":126804590,\"mode\":420,\"mtimeNs\":1796672895637798260,\"sha256\":\"830d83f9c967f83ae9ff257caa1ff6d6abcd64c6100ce6bd9176acb5817e8d84\",\"type\":\"file\",\"uid\":501}},\"mac1-heading-destination-cold-r1/prior-topic10-root-proof.json\":{\"current\":{\"blocks512\":2384,\"bytes\":1219183,\"ctimeNs\":1796682825774128941,\"device\":16777232,\"gid\":20,\"inode\":127087851,\"mode\":420,\"mtimeNs\":1796672895431765310,\"nlink\":1,\"sha256\":\"1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a\",\"size\":1219183,\"type\":\"file\",\"uid\":501},\"differences\":[\"inode\"],\"expected\":{\"bytes\":1219183,\"device\":16777232,\"gid\":20,\"inode\":126804573,\"mode\":420,\"mtimeNs\":1796672895431765310,\"sha256\":\"1673c17cd8f1c2e08ad62cbcc40131b09a5101a63e8d83a346a9392e3fde2e2a\",\"type\":\"file\",\"uid\":501}}}')\nCURRENT_METADATA_PROVENANCE=json.loads('{\"actualCompleteGCPValidation\":{\"bytes\":24469,\"gitBlob\":\"e85522748b664775be3bb40a91fcca2571779bd2\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/complete-actual-metadata-read-validation-r1.json\",\"sha256\":\"01dc5f0b92bf54cf9e8140699271bccc1aea6df1469d9ce6739711d0f1ddf62e\"},\"actualMetadataRead\":{\"bytes\":236682,\"gitBlob\":\"dbaf896760b94ec490b6eab2da225014ecf5f469\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actual-heading-custody-initial-refusal-r1.json\",\"sha256\":\"b33a42938b96a406bee8b43640b4b2001cb84d6b50cc5f92d19a50be01dd24cf\"},\"exactChangedRows\":9,\"metadataChangeCause\":\"UNATTRIBUTED\",\"metadataReadFreshRemoteAbsenceObserved\":false,\"metadataReadPGID\":70115,\"metadataReadPID\":70115,\"metadataWrite\":false,\"nativeReplay\":false,\"observedHistoricalRows\":112,\"originalCustodyCurrentNumericClosureClaimed\":false,\"originalCustodyJob\":\"job_b54f0715df93\",\"originalCustodyPID\":null,\"originalCustodyPIDReason\":\"Not emitted before the original prewrite assertion\",\"originalCustodySourceSHA256\":\"84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd\",\"originalHistoricalPhysicalIdentityContinuity\":\"FAILED\",\"physicalIdentityContinuityAccepted\":false,\"rootActualMetadataReview\":{\"bytes\":23390,\"gitBlob\":\"508e529c5a434ad02a5b81e337558df961102219\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/root-complete-actual-refusal-metadata-review-r1.json\",\"sha256\":\"1b2fe32b7345c26350dcd7b829086673cc8b818d98a7d65d2c64c7ae2a7a7f27\"},\"rootSourceAllocation\":{\"bytes\":70769,\"gitBlob\":\"13de3bc07541945ab9414154989375801f0f2afc\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/root-current-state-custody-successor-source-allocation-r1.json\",\"sha256\":\"57d4dfdfaa05364f01da471d38c3d6bdd9168141205b558ccd1093c760088d18\"},\"schema\":\"pinkha-heading-cold-r2-current-metadata-profile/1\",\"sparseExtentRestorationQualified\":false,\"unchangedHistoricalRows\":103}')\nSTART=time.monotonic();DEADLINE=START+480;HARD_DEADLINE=START+540",
+      "afterSHA256": "6b0bf846649d1ff83798fbbdd2d24b6a08b97a3e5c2d6c722c2b6f700dd1e050",
+      "before": "START=time.monotonic();DEADLINE=START+480;HARD_DEADLINE=START+540",
+      "beforeSHA256": "87e36a07efd371726046e47631c667e3629e0853304af062c298d6e9825f2ef8",
+      "count": 1,
+      "label": "exact nine observations and complete provenance digests"
+    },
+    {
+      "after": "\"schema\":\"pinkha.heading-destination-cold-r2-current-state-failure-custody/2\"",
+      "afterSHA256": "616f19e96d24f1e3d1330d97a8db42ddb9ea056014615279e9b4d630a2c145c0",
+      "before": "\"schema\":\"pinkha.heading-destination-cold-r2-independent-failure-custody/1\"",
+      "beforeSHA256": "6b0bf846649d1ff83798fbbdd2d24b6a08b97a3e5c2d6c722c2b6f700dd1e050",
+      "count": 1,
+      "label": "versioned current-state receipt schema"
+    },
+    {
+      "after": "   \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"historicalMetadataChangeCause\":\"UNATTRIBUTED\",\n   \"originalCustodyJob\":\"job_b54f0715df93\",\"originalCustodyStatus\":\"FAILED_PREWRITE_HISTORICAL_IDENTITY_CHECK\",\n   \"currentStateCustodyProfile\":\"EXACT_NINE_PINNED_OBSERVATIONS_PLUS_103_ORIGINAL_BINDINGS\",\n   \"cacheReuseAuthorized\":False,\"originalOwnersReleased\":False,\"status\":\"PREFLIGHT\"}",
+      "afterSHA256": "e2b1f52a63865d41c0e19507313c6bd94302dae7d4b8eb9b66f4009f41a0aa14",
+      "before": "   \"cacheReuseAuthorized\":False,\"originalOwnersReleased\":False,\"status\":\"PREFLIGHT\"}",
+      "beforeSHA256": "616f19e96d24f1e3d1330d97a8db42ddb9ea056014615279e9b4d630a2c145c0",
+      "count": 1,
+      "label": "retain failed continuity as failed"
+    },
+    {
+      "after": "    assert len(CURRENT_METADATA_OBSERVATIONS)==9\n    current_seen=set()\n    for name,row in sorted(oldnodes.items()):\n        rel=P(name);assert not rel.is_absolute() and \"..\" not in rel.parts\n        path=OLD/rel;st=path.lstat()\n        current= CURRENT_METADATA_OBSERVATIONS.get(name)\n        if current is not None:\n            assert current[\"expected\"]==row\n            differences=[key for key,value in row.items() if current[\"current\"].get(key)!=value]\n            assert differences==current[\"differences\"]\n            assert differences==([\"mtimeNs\"] if name==\"mac1-heading-destination-cold-r1\" else [\"inode\"])\n            if row[\"type\"]==\"file\":\n                assert all(row[key]==current[\"current\"][key] for key in [\"bytes\",\"sha256\",\"mtimeNs\",\"device\",\"mode\",\"uid\",\"gid\"])\n            row=current[\"current\"]\n            current_seen.add(name)\n        assert (stat.S_IMODE(st.st_mode),st.st_uid,st.st_gid,st.st_dev,st.st_ino)==(row[\"mode\"],row[\"uid\"],row[\"gid\"],row[\"device\"],row[\"inode\"])\n        if \"mtimeNs\" in row:assert st.st_mtime_ns==row[\"mtimeNs\"]\n        if row[\"type\"]==\"directory\":assert stat.S_ISDIR(st.st_mode) and not path.is_symlink()\n        elif row[\"type\"]==\"file\":\n            data=read_exact(path,row[\"sha256\"]);assert len(data)==row[\"bytes\"]\n        elif row[\"type\"]==\"symlink\":assert stat.S_ISLNK(st.st_mode) and os.readlink(path)==row[\"target\"]\n        else:raise AssertionError(\"Unexpected historical control type\")\n        if current is not None:\n            observed=path.lstat()\n            actual={\"mode\":stat.S_IMODE(observed.st_mode),\"uid\":observed.st_uid,\"gid\":observed.st_gid,\n                    \"device\":observed.st_dev,\"inode\":observed.st_ino,\"mtimeNs\":observed.st_mtime_ns,\n                    \"ctimeNs\":observed.st_ctime_ns,\"size\":observed.st_size,\"blocks512\":observed.st_blocks,\n                    \"nlink\":observed.st_nlink,\"type\":row[\"type\"]}\n            if row[\"type\"]==\"directory\":actual[\"children\"]=sorted(p.name for p in path.iterdir())\n            else:\n                assert row[\"type\"]==\"file\"\n                actual.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())\n            assert actual==current[\"current\"],\"Unexpected change to an exactly pinned current-state identity\"\n    assert current_seen==set(CURRENT_METADATA_OBSERVATIONS) and len(oldnodes)-len(current_seen)==103\n    historical_identity={\"schema\":\"pinkha-heading-current-state-historical-identity/1\",\n        \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"cause\":\"UNATTRIBUTED\",\n        \"historicalExpectedRows\":oldnodes,\"observedCurrentDiscrepancies\":CURRENT_METADATA_OBSERVATIONS,\n        \"provenance\":CURRENT_METADATA_PROVENANCE,\"currentStateProfileValidated\":True,\n        \"unchangedHistoricalRows\":103,\"exactChangedRows\":9,\n        \"historicalContinuityAccepted\":False,\"originalMetadataWritten\":False}\n",
+      "afterSHA256": "fdc37fde265ecbbcc69a3b9a9a5bae3396bcd18375b9f44a992326670f1c8f49",
+      "before": "    for name,row in sorted(oldnodes.items()):\n        rel=P(name);assert not rel.is_absolute() and \"..\" not in rel.parts\n        path=OLD/rel;st=path.lstat()\n        assert (stat.S_IMODE(st.st_mode),st.st_uid,st.st_gid,st.st_dev,st.st_ino)==(row[\"mode\"],row[\"uid\"],row[\"gid\"],row[\"device\"],row[\"inode\"])\n        if \"mtimeNs\" in row:assert st.st_mtime_ns==row[\"mtimeNs\"]\n        if row[\"type\"]==\"directory\":assert stat.S_ISDIR(st.st_mode) and not path.is_symlink()\n        elif row[\"type\"]==\"file\":\n            data=read_exact(path,row[\"sha256\"]);assert len(data)==row[\"bytes\"]\n        elif row[\"type\"]==\"symlink\":assert stat.S_ISLNK(st.st_mode) and os.readlink(path)==row[\"target\"]\n        else:raise AssertionError(\"Unexpected historical control type\")\n",
+      "beforeSHA256": "e2b1f52a63865d41c0e19507313c6bd94302dae7d4b8eb9b66f4009f41a0aa14",
+      "count": 1,
+      "label": "exact current-state profile instead of claiming old physical continuity"
+    },
+    {
+      "after": "\"stagedControls\":checked,\"originalHistoricalControlNodes\":112,\"actualOriginalProcesses\":observed,\n            \"historicalIdentityContinuity\":historical_identity,",
+      "afterSHA256": "591f10d242173b328912cbfb6b38722d96de3e47c51650ee3ce0d1f430e195f6",
+      "before": "\"stagedControls\":checked,\"originalHistoricalControlNodes\":112,\"actualOriginalProcesses\":observed,",
+      "beforeSHA256": "fdc37fde265ecbbcc69a3b9a9a5bae3396bcd18375b9f44a992326670f1c8f49",
+      "count": 1,
+      "label": "return complete historical and current bindings"
+    },
+    {
+      "after": "    rows={}\n    inventory(\"custody-profile/current-state-identity-profile.json\",OUT/\"current-state-identity-profile.json\",rows)\n    inventory(\"original-controls\",OLD,rows)",
+      "afterSHA256": "ffd991428547678eff8e01760495896bc7184126b329faedee74d7234a62da56",
+      "before": "    rows={}\n    inventory(\"original-controls\",OLD,rows)",
+      "beforeSHA256": "591f10d242173b328912cbfb6b38722d96de3e47c51650ee3ce0d1f430e195f6",
+      "count": 1,
+      "label": "archive exact own identity profile"
+    },
+    {
+      "after": "def native_path(name):\n    if name==\"custody-profile/current-state-identity-profile.json\":return OUT/\"current-state-identity-profile.json\"\n",
+      "afterSHA256": "12e5252f105a4b01cc22b47e31742193ec80366a47aa13322d1205b5e2c5441d",
+      "before": "def native_path(name):\n",
+      "beforeSHA256": "ffd991428547678eff8e01760495896bc7184126b329faedee74d7234a62da56",
+      "count": 1,
+      "label": "exact profile path mapping"
+    },
+    {
+      "after": "    (OUT/\"executed-failure-custody.py\").write_bytes(EXECUTED_SOURCE)\n    put(OUT/\"current-state-identity-profile.json\",original_before[\"historicalIdentityContinuity\"])\n    r.update(started=now()",
+      "afterSHA256": "00479cabeb8eb3d231f1e60108e60c4aa812f93700b1f3e79364a1e96dd776fd",
+      "before": "    (OUT/\"executed-failure-custody.py\").write_bytes(EXECUTED_SOURCE)\n    r.update(started=now()",
+      "beforeSHA256": "12e5252f105a4b01cc22b47e31742193ec80366a47aa13322d1205b5e2c5441d",
+      "count": 1,
+      "label": "write own profile only after original preflight"
+    },
+    {
+      "after": "\"schema\":\"pinkha.heading-destination-cold-r2-current-state-custody-lease/2\"",
+      "afterSHA256": "f7d89b7b0a520b9cf6c72e643efbf92d65c0a0c53f234afd584ce50383cc482f",
+      "before": "\"schema\":\"pinkha.heading-destination-cold-r2-failure-custody-lease/1\"",
+      "beforeSHA256": "00479cabeb8eb3d231f1e60108e60c4aa812f93700b1f3e79364a1e96dd776fd",
+      "count": 1,
+      "label": "versioned own lease schema"
+    },
+    {
+      "after": "\"phase\":ATTEMPT+\"-current-state-custody-r2\"",
+      "afterSHA256": "39713052929639625404a3c0adb37f5dea89092eac8aa929499a1bf3da174b4c",
+      "before": "\"phase\":ATTEMPT+\"-failure-custody-r1\"",
+      "beforeSHA256": "f7d89b7b0a520b9cf6c72e643efbf92d65c0a0c53f234afd584ce50383cc482f",
+      "count": 1,
+      "label": "new own lease phase"
+    },
+    {
+      "after": "\"schema\":\"pinkha.heading-destination-cold-r2-current-state-full-manifest/2\"",
+      "afterSHA256": "23041fcfd29535277e862d4e19c9de5cd7d29bd4c4bd043024a272ceaed4e863",
+      "before": "\"schema\":\"pinkha.heading-destination-cold-r2-original-failure-full-manifest/1\"",
+      "beforeSHA256": "39713052929639625404a3c0adb37f5dea89092eac8aa929499a1bf3da174b4c",
+      "count": 1,
+      "label": "versioned complete manifest schema"
+    },
+    {
+      "after": "            \"attempt\":ATTEMPT,\"rows\":rows,\"members\":len(rows),\"noNativeReplay\":True,\n            \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"historicalMetadataChangeCause\":\"UNATTRIBUTED\",\n            \"currentStateIdentityProfileSHA256\":sha(OUT/\"current-state-identity-profile.json\"),\n",
+      "afterSHA256": "f78ee1209fd82bce9fe799de7447ad3f27f5f774be60dd0b66b9819ec71bee00",
+      "before": "            \"attempt\":ATTEMPT,\"rows\":rows,\"members\":len(rows),\"noNativeReplay\":True,\n",
+      "beforeSHA256": "23041fcfd29535277e862d4e19c9de5cd7d29bd4c4bd043024a272ceaed4e863",
+      "count": 1,
+      "label": "manifest explicitly preserves failed historical continuity"
+    },
+    {
+      "after": "\"CURRENT_STATE_BUILD_INTERRUPTION_SEALED_HISTORICAL_CONTINUITY_FAILED\"",
+      "afterSHA256": "1c6f448163633319553425ff43309f833b804a4a18c401219b7bb92fd3abe695",
+      "before": "\"ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY\"",
+      "beforeSHA256": "f78ee1209fd82bce9fe799de7447ad3f27f5f774be60dd0b66b9819ec71bee00",
+      "count": 1,
+      "label": "distinct successful current-state status"
+    },
+    {
+      "after": "                       \"archive\":r.get(\"originalFailureArchive\"),\"error\":r.get(\"error\"),\n                       \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"historicalMetadataChangeCause\":\"UNATTRIBUTED\",\n                       \"currentStateCustodyProfile\":r[\"currentStateCustodyProfile\"]}))",
+      "afterSHA256": "cf9f9ab613da4527d1932a4bedfb21cb7cebab0be87eb465fe75686be729662c",
+      "before": "                      \"archive\":r.get(\"originalFailureArchive\"),\"error\":r.get(\"error\")}))",
+      "beforeSHA256": "1c6f448163633319553425ff43309f833b804a4a18c401219b7bb92fd3abe695",
+      "count": 1,
+      "label": "returned current-state qualification boundary"
+    }
+  ],
+  "sealerParent": {
+    "bytes": 55892,
+    "gitBlob": "ca9157fe35d2c7c3bfcb4f96d34919efd658e510",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/seal-original-heading-cold-r2-failure-r1.py",
+    "sha256": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd"
+  },
+  "wholeForwardAndInverseVerified": true
+}
