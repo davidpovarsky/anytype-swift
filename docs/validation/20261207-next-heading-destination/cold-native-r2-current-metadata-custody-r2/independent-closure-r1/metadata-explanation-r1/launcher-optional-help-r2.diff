@@ -1,0 +1,22 @@
+--- launcher-unexecuted-r1
++++ launcher-r2
+@@ -3,8 +3,8 @@
+ import base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1")
+-SOURCE=BASE/"read-current-originals-metadata-explanation-r1.py"
+-EXPECTED="f1240eb8cf68c91f1dede72ae2f8ad64704a6e74175a130d69c1e64618c78238"
++SOURCE=BASE/"read-current-originals-metadata-explanation-r2.py"
++EXPECTED="eb587513cce335f30cfcc59c19a909b548a28a5efcc978f3f7ce1c470bbf224d"
+ ROOT_GRANT_SHA256="4c656a166b652e473e3ba1d5606e845a196160307c2a390047630dae69879f8a"
+ ROOT_GRANT_PATH=BASE/"root-one-metadata-explanation-read-grant-r1.json"
+ OUTPUT=BASE/"execution"
+@@ -26,7 +26,7 @@
+ assert gcp_free>4*1024**3+64*1024**2,"Current GCP OS floor plus source output budget"
+ assert not os.path.lexists(OUTPUT)
+ OUTPUT.mkdir(mode=0o700)
+-remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-heading-current-state-metadata-explanation-read-r1>','exec'))")
++remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-heading-current-state-metadata-explanation-read-r2>','exec'))")
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",remote])]
+ assert len(argv[-1].encode())<=96*1024,"Bounded exact remote command argument"
+ r={"schema":"pinkha.heading-current-state-metadata-explanation-readonly-transport/1","sourceSHA256":EXPECTED,

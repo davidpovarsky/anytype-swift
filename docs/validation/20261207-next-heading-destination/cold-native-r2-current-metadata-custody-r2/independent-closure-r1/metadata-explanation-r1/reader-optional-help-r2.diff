@@ -1,0 +1,12 @@
+--- reader-unexecuted-r1
++++ reader-r2
+@@ -429,6 +429,9 @@
+ for help_name in ("cold-query-0.log","cold-query-1.log"):
+  remaining()
+  help_member="original-controls/"+ATTEMPT+"/"+help_name
++ if help_member not in rows:
++  print(json.dumps({"schema":"pinkha.heading-current-state-original-help-unavailable/1","name":help_member,"reason":"ABSENT_FROM_SEALED_MANIFEST","optionalHelpReadSkipped":True,"newCommandInvoked":False},sort_keys=True,separators=(",",":")),file=sys.stderr,flush=True)
++  continue
+  help_row=rows[help_member]
+  assert help_row["type"]=="file" and 0<=help_row["size"]<=MIB
+  help_raw=read_exact(native_path(help_member),help_row["sha256"],limit=MIB)
