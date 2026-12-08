@@ -27,7 +27,8 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
 
     public var locale: Locale { Locale(identifier: localeIdentifier) }
 
-    public func validated(requireExportable: Bool = true, supportsImages: Bool = false, supportsTextColors: Bool = false) throws -> Self {
+    public func validated(requireExportable: Bool = true, supportsImages: Bool = false, supportsTextColors: Bool = false,
+                          supportsCallouts: Bool = false) throws -> Self {
         guard !spaceID.isEmpty, !objectID.isEmpty,
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaDocumentExportError.invalidSnapshot
@@ -62,6 +63,7 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
         }
         try PinkhaAuthoringTable.validate(in: blocks)
         try PinkhaAuthoringImage.validate(in: blocks)
+        try PinkhaAuthoringCallout.validate(in: blocks)
         if requireExportable, !exportRestrictions.isEmpty {
             throw PinkhaDocumentExportError.unsupportedBlock(exportRestrictions.joined(separator: "; "))
         }
@@ -74,6 +76,9 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
            blocks.contains(where: { $0.textColor != nil || $0.inlineStyles.contains(where: { $0.textColor != nil }) }) {
             throw PinkhaDocumentExportError.unsupportedBlock("text color")
         }
+        if requireExportable, !supportsCallouts, blocks.contains(where: { $0.callout != nil }) {
+            throw PinkhaDocumentExportError.unsupportedBlock("native callout")
+        }
         return self
     }
 }
@@ -85,6 +90,48 @@ public enum PinkhaDocumentExportError: Error, Sendable, Equatable {
     case unsupportedBlock(String)
     case emptyDocument
     case exportFailed
+}
+
+/// A transient projection of the ORIGINAL native Callout presentation.
+/// The native adapter resolves Emoji.value (including its lamp fallback) and
+/// the original background into opaque sRGB for the same white export page.
+/// This is neither Codable nor a second document or icon store.
+public struct PinkhaAuthoringCallout: Sendable, Equatable {
+    public enum Icon: Sendable, Equatable {
+        /// Already resolved by the original Emoji initializer; not a new
+        /// Unicode emoji validator. Preserve every supplied scalar unchanged.
+        case emoji(String)
+        /// The original iconImage is an image ID, not a file-block object ID.
+        /// Retain that identity until an exporter supports its native provider.
+        case imageID(String)
+    }
+
+    public let icon: Icon
+    /// Reuse the original opaque sRGB channel projection, without a new palette.
+    public let backgroundColor: PinkhaAuthoringTextColor
+
+    public init(icon: Icon, backgroundColor: PinkhaAuthoringTextColor) {
+        self.icon = icon
+        self.backgroundColor = backgroundColor
+    }
+
+    static func validate(in blocks: [PinkhaAuthoringBlock]) throws {
+        for block in blocks {
+            guard let callout = block.callout else { continue }
+            try Task.checkCancellation()
+            guard block.style == .paragraph, block.table == nil, block.image == nil else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            switch callout.icon {
+            case .emoji(let value):
+                guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw PinkhaDocumentExportError.invalidSnapshot
+                }
+            case .imageID(let value):
+                guard !value.isEmpty else { throw PinkhaDocumentExportError.invalidSnapshot }
+            }
+        }
+    }
 }
 
 public enum PinkhaAuthoringBlockStyle: Sendable, Equatable {
@@ -165,6 +212,8 @@ public struct PinkhaAuthoringBlock: Sendable {
     public let image: PinkhaAuthoringImage?
     /// Foreground of the original text, resolved for the export's white paper.
     public let textColor: PinkhaAuthoringTextColor?
+    /// Original Callout presentation, separate from its unmodified text/anchors.
+    public let callout: PinkhaAuthoringCallout?
 
     public init(id: String, text: PinkhaSemanticText, style: PinkhaAuthoringBlockStyle = .paragraph,
                 inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
@@ -173,7 +222,7 @@ public struct PinkhaAuthoringBlock: Sendable {
                 indentationLevel: Int = 0, indentationPoints: Double = 0,
                 footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = [],
                 table: PinkhaAuthoringTable? = nil, image: PinkhaAuthoringImage? = nil,
-                textColor: PinkhaAuthoringTextColor? = nil) {
+                textColor: PinkhaAuthoringTextColor? = nil, callout: PinkhaAuthoringCallout? = nil) {
         self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
         self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
         self.indentationLevel = indentationLevel; self.indentationPoints = indentationPoints
@@ -181,6 +230,7 @@ public struct PinkhaAuthoringBlock: Sendable {
         self.table = table
         self.image = image
         self.textColor = textColor
+        self.callout = callout
     }
 
     /// Both original exporters call this after snapshot validation. A footnote
