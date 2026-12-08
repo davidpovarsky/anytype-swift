@@ -47,50 +47,86 @@ extension ParticipantSpacesStorageProtocol {
     }
 }
 
-final class ParticipantSpacesStorage: ParticipantSpacesStorageProtocol {
+actor ParticipantSpacesStorage: ParticipantSpacesStorageProtocol {
 
     // MARK: - DI
 
-    private let spaceViewsStorage: any SpaceViewsStorageProtocol = Container.shared.spaceViewsStorage()
-    private let participantsStorage: any ParticipantsStorageProtocol = Container.shared.participantsStorage()
-    private let serverConfigurationStorage: any ServerConfigurationStorageProtocol = Container.shared.serverConfigurationStorage()
-    private let profileStorage: any ProfileStorageProtocol = Container.shared.profileStorage()
-    
-    private let subscription = AtomicStorage<Task<Void, Never>?>(nil)
+    private let spaceViewsStorage: any SpaceViewsStorageProtocol
+    private let participantsStorage: any ParticipantsStorageProtocol
+    private let serverConfigurationStorage: any ServerConfigurationStorageProtocol
+    private nonisolated let profileStorage: any ProfileStorageProtocol
 
-    private let allParticipantSpacesStorage = AtomicPublishedStorage<[ParticipantSpaceViewData]>([])
+    private var subscription: Task<Void, Never>?
+    private var generation: UUID?
+    private nonisolated let allParticipantSpacesStorage = AtomicPublishedStorage<[ParticipantSpaceViewData]>([])
 
     // MARK: - Public
 
-    var allParticipantSpaces: [ParticipantSpaceViewData] { allParticipantSpacesStorage.value }
-    var allParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> {
+    nonisolated var allParticipantSpaces: [ParticipantSpaceViewData] { allParticipantSpacesStorage.value }
+    nonisolated var allParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> {
         allParticipantSpacesStorage.publisher.removeDuplicates().eraseToAnyPublisher()
     }
 
-    nonisolated init() {}
+    init() {
+        spaceViewsStorage = Container.shared.spaceViewsStorage()
+        participantsStorage = Container.shared.participantsStorage()
+        serverConfigurationStorage = Container.shared.serverConfigurationStorage()
+        profileStorage = Container.shared.profileStorage()
+    }
 
-    var spaceSharingInfo: SpaceSharingInfo? {
+    init(
+        spaceViewsStorage: any SpaceViewsStorageProtocol,
+        participantsStorage: any ParticipantsStorageProtocol,
+        serverConfigurationStorage: any ServerConfigurationStorageProtocol,
+        profileStorage: any ProfileStorageProtocol
+    ) {
+        self.spaceViewsStorage = spaceViewsStorage
+        self.participantsStorage = participantsStorage
+        self.serverConfigurationStorage = serverConfigurationStorage
+        self.profileStorage = profileStorage
+    }
+
+    deinit {
+        subscription?.cancel()
+    }
+
+    nonisolated var spaceSharingInfo: SpaceSharingInfo? {
         guard let sharedSpacesLimit = profileStorage.profile.sharedSpacesLimit else { return nil }
         let sharedSpacesCount = allParticipantSpaces.filter { $0.spaceView.isActive && $0.spaceView.isShared && $0.isOwner }.count
         return SpaceSharingInfo(sharedSpacesLimit: sharedSpacesLimit, sharedSpacesCount: sharedSpacesCount)
     }
 
     func startSubscription() async {
-        subscription.value = Task.detached { [weak self, spaceViewsStorage, participantsStorage] in
+        guard !Task.isCancelled, subscription == nil else { return }
+        let current = UUID()
+        generation = current
+        allParticipantSpacesStorage.value = []
+
+        subscription = Task.detached { [weak self, spaceViewsStorage, participantsStorage] in
             for await (spaces, participants) in combineLatest(spaceViewsStorage.allSpaceViewsPublisher.values, participantsStorage.participantsSequence) {
-                self?.updateData(spaces: spaces, participants: participants)
+                guard !Task.isCancelled else { break }
+                await self?.updateData(spaces: spaces, participants: participants, generation: current)
             }
+            await self?.finishSubscription(generation: current)
         }
     }
 
     func stopSubscription() async {
-        subscription.value?.cancel()
-        subscription.value = nil
+        // Retire the generation and its published snapshot before waiting.
+        // A new start may enter while this original consumer is draining.
+        generation = nil
+        let retiring = subscription
+        subscription = nil
+        allParticipantSpacesStorage.value = []
+        retiring?.cancel()
+        await retiring?.value
+        // Do not clear or detach a replacement subscription after this await.
     }
 
     // MARK: - Private
 
-    private func updateData(spaces: [SpaceView], participants: [Participant]) {
+    private func updateData(spaces: [SpaceView], participants: [Participant], generation current: UUID) {
+        guard !Task.isCancelled, generation == current else { return }
         allParticipantSpacesStorage.value = spaces.compactMap { space in
             let participant = participants.first(where:  { $0.spaceId == space.targetSpaceId })
             let permissions = SpacePermissions(
@@ -104,5 +140,11 @@ final class ParticipantSpacesStorage: ParticipantSpacesStorageProtocol {
                 permissions: permissions
             )
         }
+    }
+
+    private func finishSubscription(generation current: UUID) {
+        guard generation == current else { return }
+        generation = nil
+        subscription = nil
     }
 }
