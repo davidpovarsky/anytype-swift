@@ -1,0 +1,9 @@
+{"author": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/author-original-native-controls-r1.py", "bytes": 23493, "sha256": "ba517686593f83227cc9ac9ea9d4cce327566e3487d18d00e18e700e7c53c5a4"}
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_433d5a06b3bd48d9bab2a82edf15a94a/script.py", line 2, in <module>
+    p=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/author-original-native-controls-r1.py');b=sys.argv[1].encode();assert not p.exists();p.write_bytes(b);print(json.dumps({'author':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}));exec(compile(b,str(p),'exec'))
+                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/author-original-native-controls-r1.py", line 122, in <module>
+    a.replace(oldGrammarLine.replace('Core27','Core10'),
+  File "original-indexed-author-helpers", line 29, in replace
+AssertionError: ('/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-bound-r1/run-source-study27-mac1-cold-r1.py', 'missing', 'receipt["appGrammarNote"]="Three exact current original App consumers syntax parse only: StudyView, WorkspaceView and CollectedSourceReviewView. No App test execution or surrogate harness. Full App ty')
