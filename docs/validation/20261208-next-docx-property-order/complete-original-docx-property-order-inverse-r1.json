@@ -1,0 +1,49 @@
+{
+  "Native": "NOT_RUN",
+  "allOutsideExactFourOperationsUnchanged": true,
+  "baseline": {
+    "bytes": 56432,
+    "gitBlob": "effd2f06daaea3ff8c602768ca15b29061ef6ed8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-property-order-read-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "d17c70ee6820ef5e2f6f8407cdb66e3f3f2e05233ec5b33c5376b2b0005b72b9"
+  },
+  "candidate": {
+    "bytes": 56535,
+    "gitBlob": "645e6368332ea8aa690f4f8282f4c91e627cfbb0",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-property-order-read-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "890b98f3468341408baf3e66602bdf29a9e1c3f0ac09681758f06c9dd6505251"
+  },
+  "changedOriginalFunctions": [
+    "PinkhaDOCXExport.parts(for:)",
+    "Writer.paragraph",
+    "Writer.run"
+  ],
+  "forwardWholeBytesEqual": true,
+  "operationCount": 4,
+  "operations": [
+    {
+      "new": "        let section = \"<w:sectPr><w:footnotePr><w:numFmt w:val=\\\"decimal\\\"/><w:numRestart w:val=\\\"continuous\\\"/></w:footnotePr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1134\\\" w:right=\\\"1134\\\" w:bottom=\\\"1134\\\" w:left=\\\"1134\\\" w:header=\\\"567\\\" w:footer=\\\"567\\\"/></w:sectPr>\"",
+      "old": "        let section = \"<w:sectPr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1134\\\" w:right=\\\"1134\\\" w:bottom=\\\"1134\\\" w:left=\\\"1134\\\" w:header=\\\"567\\\" w:footer=\\\"567\\\"/><w:footnotePr><w:numFmt w:val=\\\"decimal\\\"/><w:numRestart w:val=\\\"continuous\\\"/></w:footnotePr></w:sectPr>\""
+    },
+    {
+      "new": "                properties += \"<w:pStyle w:val=\\\"Heading\\(level)\\\"/><w:keepNext/>\"",
+      "old": "                properties += \"<w:pStyle w:val=\\\"Heading\\(level)\\\"/><w:keepNext/><w:outlineLvl w:val=\\\"\\(level - 1)\\\"/>\""
+    },
+    {
+      "new": "            properties += \"<w:jc w:val=\\\"\\(alignment)\\\"/>\"\n            if case .heading(let level) = block.style {\n                properties += \"<w:outlineLvl w:val=\\\"\\(level - 1)\\\"/>\"\n            }\n",
+      "old": "            properties += \"<w:jc w:val=\\\"\\(alignment)\\\"/>\"\n"
+    },
+    {
+      "new": "            if styles.contains(.code) { properties += \"<w:rFonts w:ascii=\\\"Courier New\\\" w:hAnsi=\\\"Courier New\\\" w:cs=\\\"Courier New\\\"/>\" }\n            if styles.contains(.bold) { properties += \"<w:b/><w:bCs/>\" }\n            if styles.contains(.italic) { properties += \"<w:i/><w:iCs/>\" }\n            if styles.contains(.strikethrough) { properties += \"<w:strike/>\" }\n            if let textColor { properties += \"<w:color w:val=\\\"\\(textColor.hexRGB)\\\"/>\" }\n            if styles.contains(.underline) { properties += \"<w:u w:val=\\\"single\\\"/>\" }\n",
+      "old": "            if styles.contains(.bold) { properties += \"<w:b/><w:bCs/>\" }\n            if styles.contains(.italic) { properties += \"<w:i/><w:iCs/>\" }\n            if styles.contains(.underline) { properties += \"<w:u w:val=\\\"single\\\"/>\" }\n            if styles.contains(.strikethrough) { properties += \"<w:strike/>\" }\n            if styles.contains(.code) { properties += \"<w:rFonts w:ascii=\\\"Courier New\\\" w:hAnsi=\\\"Courier New\\\" w:cs=\\\"Courier New\\\"/>\" }\n            if let textColor { properties += \"<w:color w:val=\\\"\\(textColor.hexRGB)\\\"/>\" }\n"
+    }
+  ],
+  "originalParent": {
+    "bytes": 56432,
+    "gitBlob": "effd2f06daaea3ff8c602768ca15b29061ef6ed8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-native-image-media-reuse-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "d17c70ee6820ef5e2f6f8407cdb66e3f3f2e05233ec5b33c5376b2b0005b72b9"
+  },
+  "reverseWholeBytesEqual": true,
+  "schema": "pinkha-original-docx-property-order-whole-source-inverse/1"
+}

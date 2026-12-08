@@ -1,0 +1,51 @@
+{
+  "Native": "NOT_RUN",
+  "allAssertionLinesExact": true,
+  "allMethodsRetained": true,
+  "assertionLineCount": 75,
+  "authority": {
+    "bytes": 3576,
+    "gitBlob": "d3eae67d4a739219e017a1e9ab765ade78e209d8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-source-question-study-original-peer-r1/root-one-original-callout-golden-literal-handoff-r1.json",
+    "sha256": "09ec1bf97f06b30e9841cc6703dc023361eae63de5240d9d91c7de00c18a74bd"
+  },
+  "baseline": {
+    "bytes": 20254,
+    "gitBlob": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-property-order-read-r1/source-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+    "sha256": "df2142dc7090c5fadab40a7fe1d3fd94e273cbc3602cd1eda70535dcb2e17057"
+  },
+  "candidate": {
+    "bytes": 20254,
+    "gitBlob": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-property-order-read-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+    "sha256": "df2142dc7090c5fadab40a7fe1d3fd94e273cbc3602cd1eda70535dcb2e17057"
+  },
+  "historicalOriginalRetainedUnchanged": true,
+  "identicalBaselineAndCandidate": true,
+  "methods": [
+    "testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation",
+    "testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun",
+    "testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement",
+    "testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji",
+    "testCalloutMetadataCannotDisguiseAnotherNativeBlockKind",
+    "testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator",
+    "testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates",
+    "testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder",
+    "testNoCalloutKeepsOriginalDocumentAndProvenanceBytes",
+    "testAlreadyCancelledExportDoesNotReturnPartialCalloutParts"
+  ],
+  "operation": {
+    "count": 1,
+    "new": "        let section = \"<w:sectPr><w:footnotePr><w:numFmt w:val=\\\"decimal\\\"/><w:numRestart w:val=\\\"continuous\\\"/></w:footnotePr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1134\\\" w:right=\\\"1134\\\" w:bottom=\\\"1134\\\" w:left=\\\"1134\\\" w:header=\\\"567\\\" w:footer=\\\"567\\\"/></w:sectPr>\"",
+    "old": "        let section = \"<w:sectPr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1134\\\" w:right=\\\"1134\\\" w:bottom=\\\"1134\\\" w:left=\\\"1134\\\" w:header=\\\"567\\\" w:footer=\\\"567\\\"/><w:footnotePr><w:numFmt w:val=\\\"decimal\\\"/><w:numRestart w:val=\\\"continuous\\\"/></w:footnotePr></w:sectPr>\""
+  },
+  "original": {
+    "bytes": 20254,
+    "gitBlob": "55861c04e46bdea5ba355e6445f5550086ff4334",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-property-order-read-r1/original/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+    "sha256": "4f49c275df0893acafd0f6d8cd219dd638cd939e123332788b8a377973d35591"
+  },
+  "schema": "pinkha-original-callout-golden-literal-whole-inverse/1",
+  "wholeForwardAndReverseExact": true
+}
