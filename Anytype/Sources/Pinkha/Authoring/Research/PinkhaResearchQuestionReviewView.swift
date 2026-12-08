@@ -123,7 +123,11 @@ struct PinkhaResearchQuestionReviewView: View {
                             if await removal.perform(request, operation: { request in
                                 try await model.removeQuestion(request)
                             }) {
-                                dismiss()
+                                if let removalCompleted = study?.removalCompleted {
+                                    removalCompleted()
+                                } else {
+                                    dismiss()
+                                }
                             }
                         }
                     }

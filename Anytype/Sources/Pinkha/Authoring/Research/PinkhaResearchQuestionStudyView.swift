@@ -70,6 +70,11 @@ final class PinkhaResearchQuestionStudySession {
         refresh()
     }
 
+    func removalCompleted(_ entry: PinkhaResearchQuestionStudy.Entry, contentID: UUID) {
+        guard let request = state.beginRefreshAfterRemoval(of: entry, from: contentID) else { return }
+        reload(request)
+    }
+
     func showIndex(from contentID: UUID) {
         guard acceptsReviewCallback(contentID), isCurrent,
               state.beginNavigationIndex() != nil else { return }
@@ -193,6 +198,7 @@ struct PinkhaResearchQuestionStudyControls {
     let edit: () -> Void
     let refresh: () -> Void
     var showIndex: (() -> Void)? = nil
+    var removalCompleted: (() -> Void)? = nil
 }
 
 struct PinkhaResearchQuestionStudyView: View {
@@ -207,6 +213,7 @@ struct PinkhaResearchQuestionStudyView: View {
     var body: some View {
         let state = session.state
         let contentID = state.reviewContentID
+        let entry = state.current
         Group {
             if let ticket = state.navigationIndex {
                 PinkhaResearchQuestionStudyIndexView(session: session, ticket: ticket)
@@ -221,7 +228,8 @@ struct PinkhaResearchQuestionStudyView: View {
                                  open: { session.performFromReview(.open, contentID: contentID) },
                                  edit: { session.performFromReview(.edit, contentID: contentID) },
                                  refresh: { session.refreshFromReview(contentID: contentID) },
-                                 showIndex: { session.showIndex(from: contentID) }))
+                                 showIndex: { session.showIndex(from: contentID) },
+                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) }))
                     .id(ContentID(question: state.current.id, snapshot: state.snapshotID,
                                   reviewContent: contentID))
             }

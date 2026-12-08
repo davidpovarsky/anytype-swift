@@ -316,6 +316,18 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         return startRefresh()
     }
 
+    /// Called only after the original confirmed removal acknowledges success.
+    /// Keep the captured set and last accepted text until its authorized reread;
+    /// acknowledgement alone does not prove that the next read will be absent.
+    public mutating func beginRefreshAfterRemoval(of expected: Entry, from contentID: UUID) -> Refresh? {
+        guard phase == .reviewing, reviewIsVisible, navigationIndex == nil,
+              reviewContentID == contentID, current == expected, !expected.isMissing else { return nil }
+        // Retire callbacks from this card before starting the existing refresh.
+        // The outer review presentation and captured UUID/order stay unchanged.
+        reviewContentID = UUID()
+        return startRefresh()
+    }
+
     @discardableResult
     public mutating func complete(_ request: Refresh, questions: [PinkhaOpenQuestion],
                                   snapshotID: UUID, spaceID: String, objectID: String) throws -> Bool {
