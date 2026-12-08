@@ -1,0 +1,74 @@
+{
+  "ASTExceptLiteralsEqual": true,
+  "NativeAuthorized": false,
+  "actualInvocations": 0,
+  "atUTC": "2026-12-08T08:34:07.780959+00:00",
+  "child": {
+    "bytes": 2162,
+    "gitBlob": "7e56992a20607d8b04eb1c31a93e9650d9d5460d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/invoke-one-independent-read-r6-current-roles.py",
+    "sha256": "24e157cf8c910de939d8052fdf6656f25274e07f878bbb607a925874fe2b32dd"
+  },
+  "fiveInputsSixAbsenceGuardsExclusiveMarkerPreserved": true,
+  "fullForwardReverseEqual": true,
+  "grant": {
+    "bytes": 20260,
+    "gitBlob": "c28ef8f13980f478b18e8500f58527039bc10615",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/root-one-original-stage-independent-read-grant-r6.json",
+    "sha256": "4c22dfb349551e1ab4ee69afaacf4a2f7026238047bffce5eac484a3884c7d6a"
+  },
+  "intent": {
+    "bytes": 4016,
+    "gitBlob": "d6959d7cf45190d1c910a8ee986c43058aa7627f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/exclusive-independent-read-intent-r6.json",
+    "sha256": "3698909ec789aab139208b53002b3697f1bcfbc85ca9b902eddff49c1618ac45"
+  },
+  "parent": {
+    "bytes": 2051,
+    "gitBlob": "a21e5fc924b70bb2dd4a9e1d6c3ef7328e1e0124",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/invoke-one-independent-read-r6-current-roles.template.py",
+    "sha256": "acbaf3cf789323121ddd44dd16fa8dca00493e1c73c2e592558c38f867a0db7a"
+  },
+  "schema": "pinkha-original-r6-independent-invoker-final-binding-inverse/1",
+  "steps": [
+    {
+      "after": "(20260, '4c22dfb349551e1ab4ee69afaacf4a2f7026238047bffce5eac484a3884c7d6a')",
+      "afterOffsets": [
+        549
+      ],
+      "afterSHA256": "a7efe15ff0d2f1ec340fa75ec07ec34dacc2755db822dea21ec2a13d949876a4",
+      "before": "(0, 'UNBOUND_EXACT_ROOT_R6_READ_GRANT')",
+      "beforeOffsets": [
+        549
+      ],
+      "beforeSHA256": "acbaf3cf789323121ddd44dd16fa8dca00493e1c73c2e592558c38f867a0db7a",
+      "count": 1
+    },
+    {
+      "after": "(9504, '9944d01b6d76c0909e5ed68ea0fb1708d2cdbc1fac65b5e51d85010ad04a9451')",
+      "afterOffsets": [
+        676
+      ],
+      "afterSHA256": "656c0caa508a3382ab545bd41aef7a3abc37e716e8fc3d602e975da0cdf7518f",
+      "before": "(0, 'UNBOUND_EXACT_FULL_READBACK')",
+      "beforeOffsets": [
+        676
+      ],
+      "beforeSHA256": "a7efe15ff0d2f1ec340fa75ec07ec34dacc2755db822dea21ec2a13d949876a4",
+      "count": 1
+    },
+    {
+      "after": "(4016, '3698909ec789aab139208b53002b3697f1bcfbc85ca9b902eddff49c1618ac45')",
+      "afterOffsets": [
+        797
+      ],
+      "afterSHA256": "24e157cf8c910de939d8052fdf6656f25274e07f878bbb607a925874fe2b32dd",
+      "before": "(0, 'UNBOUND_EXACT_SINGLE_READ_INTENT')",
+      "beforeOffsets": [
+        797
+      ],
+      "beforeSHA256": "656c0caa508a3382ab545bd41aef7a3abc37e716e8fc3d602e975da0cdf7518f",
+      "count": 1
+    }
+  ]
+}
