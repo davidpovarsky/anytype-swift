@@ -1,0 +1,6 @@
+{
+  "schema": "pinkha-root-source-review-input-shape-diagnostic/1",
+  "failure": "KeyError path while treating immutableInputs {old,relative} records as direct path references",
+  "scope": "Reviewer GCP read-only checker failed before proof write; no source modification, remote command, Native or product test.",
+  "correction": "Read exact old descriptor and compare full target bytes at baseline/inputs/relative; all other original descriptors unchanged."
+}
