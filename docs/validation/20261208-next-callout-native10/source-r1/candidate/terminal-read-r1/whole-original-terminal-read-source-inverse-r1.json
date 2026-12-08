@@ -1,0 +1,443 @@
+{
+  "NativeReplay": false,
+  "actualExpectedNamedRecords": [
+    10,
+    10,
+    0
+  ],
+  "actualExpectedNativeExit": 0,
+  "all3And4FunctionsByteExact": true,
+  "all7ActualFinalPriorBindings": [
+    [
+      "callout10-candidate-native-transport-r1.json",
+      12939,
+      "f3d4ed1da7d5f46667b605a00596f7944493bb31f0b0570c3a11624e1240e0e9"
+    ],
+    [
+      "callout10-candidate-native-stdout-r1.bin",
+      16674,
+      "41051f0ec495096e53b841e617e9b5eb43cd318ce54eb36db4dba10db51d283d"
+    ],
+    [
+      "callout10-candidate-native-stderr-r1.bin",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "native-invocation-started-r1.json",
+      535,
+      "45ae6b223217cff0c6a151f3e2e6111f6f684b37ad69964b84f84d30add57862"
+    ],
+    [
+      "original-native-terminal-callout10-candidate-r1.json",
+      4500,
+      "613e069d9120e65404f8fd60eab49f1e0a53991b4e659abd48f2cd949eafb96d"
+    ],
+    [
+      "complete-original-native-gcp-intake-callout10-candidate-r1.json",
+      4324,
+      "db95e404151244c921fd4db26ef011f60b81e887ac77097b6f77a3894376ecd8"
+    ],
+    [
+      "gcp-native-terminal-closure-callout10-candidate-r1.json",
+      1380,
+      "c08e5bcd986259917cc6689268c8f1145b637e63387cf9f1f481a5248e01d27e"
+    ]
+  ],
+  "candidate3ReaderFunctions": {
+    "bind": "def bind(p):\n b,s=regular(p);return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\n",
+    "interrupted": "def interrupted(sig,frame):raise TimeoutError(\"Bounded cold preflight refusal read\")\n",
+    "regular": "def regular(p,limit=32*1024**2):\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=limit,str(p)\n b=p.read_bytes();a=p.lstat()\n assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns)==(a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns)\n assert len(b)==s.st_size\n return b,s\n"
+  },
+  "candidate4LauncherFunctions": {
+    "interrupted": "def interrupted(sig,frame):\n raise InterruptedError(\"source-freeze transport signal \"+str(sig))\n",
+    "observe": "def observe():\n global retired\n if p is None:return {\"launched\":False,\"verified\":True}\n result={\"pid\":p.pid,\"pgid\":p.pid,\"reaped\":p.poll() is not None,\"exitCode\":p.returncode}\n for label,fn in [(\"pidState\",os.kill),(\"groupState\",os.killpg)]:\n  try:fn(p.pid,0);result[label]=\"PRESENT\"\n  except ProcessLookupError:result[label]=\"ESRCH\"\n  except PermissionError:result[label]=\"EPERM\"\n result[\"verified\"]=result[\"reaped\"] and result[\"pidState\"]==result[\"groupState\"]==\"ESRCH\"\n if result[\"verified\"]:retired=True\n return result\n",
+    "save": "def save():\n RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+\"\\n\")\n",
+    "stop": "def stop():\n if p is None or retired:return\n if p.poll() is None:\n  try:os.killpg(p.pid,signal.SIGTERM)\n  except ProcessLookupError:pass\n  try:p.wait(timeout=5)\n  except subprocess.TimeoutExpired:\n   if p.poll() is None:\n    try:os.killpg(p.pid,signal.SIGKILL)\n    except ProcessLookupError:pass\n   p.wait(timeout=5)\n"
+  },
+  "chains": [
+    {
+      "candidate": {
+        "bytes": 21887,
+        "gitBlob": "f785672da1a2fc31a34b6e275fba6705c60e1e3e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/read-callout10-candidate-terminal-r1.py",
+        "sha256": "7871fc4ff9fdc66a79c3dd1dc3910b79d36b1c7e2261969797466e9b6be4d4f5"
+      },
+      "operations": [
+        {
+          "new": "callout10-candidate",
+          "offset": 23018,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 20259,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 20047,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 15719,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 11394,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 9301,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 6766,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 6385,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 3981,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1359,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1182,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1064,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 428,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 391,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "67905ddc2f42c8f155c8faf04d6044d48c5337b3335f80e084c02e5eb3a31478",
+          "offset": 1597,
+          "old": "8318f0d185c1ea252f35a8a6232b88e1318e16555b5d412e95ae72b87f6783eb"
+        },
+        {
+          "new": "67905ddc2f42c8f155c8faf04d6044d48c5337b3335f80e084c02e5eb3a31478",
+          "offset": 1104,
+          "old": "8318f0d185c1ea252f35a8a6232b88e1318e16555b5d412e95ae72b87f6783eb"
+        },
+        {
+          "new": "10a92281df8708d94a1c742fb402f472bf818cd81ac06c434f380c47cebf9662",
+          "offset": 1692,
+          "old": "63776fd4f60e8479b14ae494d930c493d48941037186ab514ca6878e4fe9c709"
+        },
+        {
+          "new": "10a92281df8708d94a1c742fb402f472bf818cd81ac06c434f380c47cebf9662",
+          "offset": 1220,
+          "old": "63776fd4f60e8479b14ae494d930c493d48941037186ab514ca6878e4fe9c709"
+        },
+        {
+          "new": "b77cf4eecfd4e21b0fe6d501a974def950fea6bc",
+          "offset": 1521,
+          "old": "5a0dab7db1830ae961924e913ed2722567fbfe87"
+        },
+        {
+          "new": "e1be58a35d383fdcdaa223580d3eac814e3d48602ab54c3f2837de135ea8d1d2",
+          "offset": 1796,
+          "old": "eefdc09de3fde9fa6021ab80c7eb030816a45f1ea0314c9ea42d6a0bb7c338a6"
+        },
+        {
+          "new": "87098",
+          "offset": 23396,
+          "old": "69056"
+        },
+        {
+          "new": "87098",
+          "offset": 7415,
+          "old": "69056"
+        },
+        {
+          "new": "87098",
+          "offset": 6639,
+          "old": "69056"
+        },
+        {
+          "new": "87098",
+          "offset": 1490,
+          "old": "69056"
+        },
+        {
+          "new": "receipt[\"exitCode\"]==0",
+          "offset": 4119,
+          "old": "receipt[\"exitCode\"]==1"
+        },
+        {
+          "new": "receipt[\"nativeAcceptance\"] is True",
+          "offset": 4192,
+          "old": "receipt[\"nativeAcceptance\"] is False"
+        },
+        {
+          "new": "nativeClosure[\"waitedCode\"]==0",
+          "offset": 5878,
+          "old": "nativeClosure[\"waitedCode\"]==1"
+        },
+        {
+          "new": "receipt[\"nativeOwnedClosure\"][\"waitedCode\"]==0",
+          "offset": 6027,
+          "old": "receipt[\"nativeOwnedClosure\"][\"waitedCode\"]==1"
+        },
+        {
+          "new": "f1f2e4613d69d76a576d2dca310dc7a1500caff7d7edd55139c8a7bcb95e049d",
+          "offset": 4940,
+          "old": "40a82d66f2b7d1373364d2d0d9d9d6d3d338670481798591b57028599e70e8a3"
+        },
+        {
+          "new": "byName[\"prior-source-freeze.json\"][\"bytes\"]==188091",
+          "offset": 8850,
+          "old": "byName[\"prior-source-freeze.json\"][\"bytes\"]==188084"
+        },
+        {
+          "new": "63967f3d757e98fd7905d90458f328677c98531e05b2672947cf5c79bf6fffd1",
+          "offset": 8953,
+          "old": "2e4f651ba7900efffa26864b152f06e98b6611eb537cc5494f96c5ec12f5bbb1"
+        },
+        {
+          "new": "# Keep the original strict raw matching; bind the actual candidate terminal values.\n# No warning stripping or log normalization is performed by this original selected-file reader.\nobservedMethods={state:[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaDOCXCalloutExportTests) (test\\w+)\\]' \"+state,logText)] for state in [\"started\",\"passed\",\"failed\"]}\nassert all(name in expectedNames for rows in observedMethods.values() for name in rows)\nassert sorted(observedMethods[\"started\"])==expectedNames and observedMethods[\"failed\"]==[]\nassert len(observedMethods[\"passed\"])==len(set(observedMethods[\"passed\"]))==10 and sorted(observedMethods[\"passed\"])==expectedNames\nassert \"Executed 10 tests, with 0 failures (0 unexpected)\" in logText\nassert receipt[\"expectedMethods\"]==expectedNames and receipt[\"startedMethods\"]==observedMethods[\"started\"] and receipt[\"passedMethods\"]==observedMethods[\"passed\"]\nassert receipt[\"methodWitness\"]=={name:1 for name in observedMethods[\"passed\"]}\nassert byName[\"swift-test.log\"][\"sha256\"]==receipt[\"logSHA256\"]\n",
+          "offset": 16131,
+          "old": "# Keep the original producer's exact strict matching. This read collects the\n# known failed-record interleaving; it does not normalize the log or turn acceptance true.\nobservedMethods={state:[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaDOCXCalloutExportTests) (test\\w+)\\]' \"+state,logText)] for state in [\"started\",\"passed\",\"failed\"]}\nassert all(name in expectedNames for rows in observedMethods.values() for name in rows)\nassert sorted(observedMethods[\"started\"])==expectedNames and observedMethods[\"failed\"]==['PinkhaDOCXCalloutExportTests.testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates', 'PinkhaDOCXCalloutExportTests.testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement', 'PinkhaDOCXCalloutExportTests.testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation', 'PinkhaDOCXCalloutExportTests.testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder', 'PinkhaDOCXCalloutExportTests.testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun', 'PinkhaDOCXCalloutExportTests.testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator']\nassert len(observedMethods[\"passed\"])==len(set(observedMethods[\"passed\"]))==3\nassert set(expectedNames)-set(observedMethods[\"passed\"])==set(['PinkhaDOCXCalloutExportTests.testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates', 'PinkhaDOCXCalloutExportTests.testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement', 'PinkhaDOCXCalloutExportTests.testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation', 'PinkhaDOCXCalloutExportTests.testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder', 'PinkhaDOCXCalloutExportTests.testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji', 'PinkhaDOCXCalloutExportTests.testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun', 'PinkhaDOCXCalloutExportTests.testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator']) and set(expectedNames)-set(observedMethods[\"passed\"])-set(observedMethods[\"failed\"])==set(['PinkhaDOCXCalloutExportTests.testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji'])\nassert \"Executed 10 tests, with 7 failures (6 unexpected)\" in logText\nassert receipt[\"expectedMethods\"]==expectedNames and receipt[\"startedMethods\"]==observedMethods[\"started\"] and receipt[\"passedMethods\"]==observedMethods[\"passed\"]\nassert receipt[\"methodWitness\"]=={name:1 for name in observedMethods[\"passed\"]}\nassert byName[\"swift-test.log\"][\"sha256\"]==receipt[\"logSHA256\"]\n"
+        },
+        {
+          "new": "\"completionQualified\":True",
+          "offset": 19871,
+          "old": "\"completionQualified\":False"
+        },
+        {
+          "new": "\"nativeAcceptance\":True",
+          "offset": 19901,
+          "old": "\"nativeAcceptance\":False"
+        },
+        {
+          "new": "\"qualificationBoundary\":\"Complete selected original Callout10 candidate receipt/budget/full raw log; original native exit0 and nativeAcceptance true must match exactly10 started,10 passed,0 failed original named methods and the zero-failure suite. No normalization or changed test assertion. Three original App grammar exits and registered-child/controller absence,three locks,302 source/6 contracts/299 copied inputs/417 dependencies and16 pointers verified. Full phase/binary/archive/xattr/sparse custody, physical Word rendering and original App/capture/mounted/RTL/device/PDF remain pending. No Native replay.\"",
+          "offset": 20299,
+          "old": "\"qualificationBoundary\":\"Complete selected original Callout10 baseline receipt/budget/full log bytes; original native exit1, exact raw strict parser10 starts/3 passes/6 intact failed names and original nativeAcceptancefalse remain unchanged. Suite reports10 tests/7 failures(6 unexpected); the warning-interleaved failed terminal record for testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji awaits separate exact full-log reconciliation. No normalization in this reader. Three original App grammar exits and registered-child/controller absence, three locks,302 source/6 contracts/299 copied inputs/417 dependencies and16 pointers verified. Full phase/binary/archive/xattr/sparse custody and full App/mounted/RTL/device remain pending. No Native replay or acceptance correction.\""
+        }
+      ],
+      "original": {
+        "bytes": 23540,
+        "gitBlob": "a6f3eeefcb55a602bd16bc1343d94128aee12a16",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1/read-callout10-baseline-terminal-r1.py",
+        "sha256": "31f92f8c8c2a9409e132a685e06f2ddc3752c6cf5a0c2d84e62a623de7919338"
+      },
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    },
+    {
+      "candidate": {
+        "bytes": 11893,
+        "gitBlob": "74c57e6475e695ec7d0c65155bc7a9c548dde06b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/launch-callout10-candidate-terminal-r1.py",
+        "sha256": "82441ab5d5c73d54475cd2b39a8338bfb4a3749d50c7378f7650aba8b65222e3"
+      },
+      "operations": [
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1",
+          "offset": 351,
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1"
+        },
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/native-transport-bound-r1",
+          "offset": 1092,
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/native-transport-bound-r1"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 9850,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 8958,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 7917,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 6898,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 6439,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 3027,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 2022,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1888,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1746,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1493,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1373,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 1249,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 781,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 728,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 671,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "callout10-candidate",
+          "offset": 499,
+          "old": "callout10-baseline"
+        },
+        {
+          "new": "e1be58a35d383fdcdaa223580d3eac814e3d48602ab54c3f2837de135ea8d1d2",
+          "offset": 103,
+          "old": "eefdc09de3fde9fa6021ab80c7eb030816a45f1ea0314c9ea42d6a0bb7c338a6"
+        },
+        {
+          "new": "7871fc4ff9fdc66a79c3dd1dc3910b79d36b1c7e2261969797466e9b6be4d4f5",
+          "offset": 592,
+          "old": "31f92f8c8c2a9409e132a685e06f2ddc3752c6cf5a0c2d84e62a623de7919338"
+        },
+        {
+          "new": "b77cf4eecfd4e21b0fe6d501a974def950fea6bc",
+          "offset": 3100,
+          "old": "5a0dab7db1830ae961924e913ed2722567fbfe87"
+        },
+        {
+          "new": "[3073682, 3073675, 3073683]",
+          "offset": 2494,
+          "old": "[3026849, 3026842, 3026850]"
+        },
+        {
+          "new": "job_055686755f7d",
+          "offset": 3701,
+          "old": "job_15ad38fd86f9"
+        },
+        {
+          "new": "\"proofSHA256\":\"db95e404151244c921fd4db26ef011f60b81e887ac77097b6f77a3894376ecd8\"",
+          "offset": 3719,
+          "old": "\"proofSHA256\":\"a72a4682065db1547a1aa93db4ccaf4d502c5e30c37f9d617308a4ae9b568d3c\""
+        },
+        {
+          "new": "87098",
+          "offset": 3887,
+          "old": "69056"
+        },
+        {
+          "new": "Selected complete actual Callout10 candidate exit0/raw10started10passed0failed terminal metadata/logs and original source/owned-process checks; original nativeAcceptance true is required without raw normalization; no full cache/binary/archive custody",
+          "offset": 3291,
+          "old": "Selected complete actual Callout10 baseline exit1/raw10start3pass6failed terminal metadata/logs and original source/owned-process checks; suite7failures and original nativeAcceptancefalse retained, no reconciliation or full cache/binary/archive custody"
+        },
+        {
+          "new": "document[\"nativeAcceptance\"] is True",
+          "offset": 7698,
+          "old": "document[\"nativeAcceptance\"] is False"
+        },
+        {
+          "new": "{\"observedStarted\":10,\"observedPassed\":10,\"observedFailed\":0,\"completionQualified\":True}",
+          "offset": 7769,
+          "old": "{\"observedStarted\":10,\"observedPassed\":3,\"observedFailed\":6,\"completionQualified\":False}"
+        },
+        {
+          "new": "document[\"nativeWaitedCode\"]==0",
+          "offset": 7862,
+          "old": "document[\"nativeWaitedCode\"]==1"
+        },
+        {
+          "new": "PRIOR_BINDINGS=[['callout10-candidate-native-transport-r1.json', 12939, 'f3d4ed1da7d5f46667b605a00596f7944493bb31f0b0570c3a11624e1240e0e9'], ['callout10-candidate-native-stdout-r1.bin', 16674, '41051f0ec495096e53b841e617e9b5eb43cd318ce54eb36db4dba10db51d283d'], ['callout10-candidate-native-stderr-r1.bin', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['native-invocation-started-r1.json', 535, '45ae6b223217cff0c6a151f3e2e6111f6f684b37ad69964b84f84d30add57862'], ['original-native-terminal-callout10-candidate-r1.json', 4500, '613e069d9120e65404f8fd60eab49f1e0a53991b4e659abd48f2cd949eafb96d'], ['complete-original-native-gcp-intake-callout10-candidate-r1.json', 4324, 'db95e404151244c921fd4db26ef011f60b81e887ac77097b6f77a3894376ecd8'], ['gcp-native-terminal-closure-callout10-candidate-r1.json', 1380, 'c08e5bcd986259917cc6689268c8f1145b637e63387cf9f1f481a5248e01d27e']]",
+          "offset": 1235,
+          "old": "PRIOR_BINDINGS=[['callout10-candidate-native-transport-r1.json', 11888, '553d797e82cf8eae375b5901f8ae46982094b531e92d74a17acf92800f6e2cb9'], ['callout10-candidate-native-stdout-r1.bin', 15684, '1bd64d2e2e7d9bc9c988bfac1848e9e9cf961a5a72db5e0cac794e461f2d0f96'], ['callout10-candidate-native-stderr-r1.bin', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['native-invocation-started-r1.json', 534, 'c0abbdb51e14900d29ae093b507c3bb440d031084900eb926b1f841220e1cd6d'], ['original-native-terminal-callout10-candidate-r1.json', 3636, 'b7081306e435afe527211af982ba8997f4cac995c4171533e055033107fb9723'], ['complete-original-native-gcp-intake-callout10-candidate-r1.json', 3409, 'a72a4682065db1547a1aa93db4ccaf4d502c5e30c37f9d617308a4ae9b568d3c'], ['gcp-native-terminal-closure-callout10-candidate-r1.json', 1376, 'e7c4572040e0d39fc58d8153666128a3624c0eb24862a600eaae11941cb4edb3']]"
+        }
+      ],
+      "original": {
+        "bytes": 11878,
+        "gitBlob": "ec49c03cf96e65b432c4c55d0d1ed6bbc4d80f59",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1/launch-callout10-baseline-terminal-r1.py",
+        "sha256": "0830e906d987b5240dc31038a2bb7b018adf932736e3854831e49c32f861a48f"
+      },
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    }
+  ],
+  "original3ReaderFunctions": {
+    "bind": "def bind(p):\n b,s=regular(p);return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\n",
+    "interrupted": "def interrupted(sig,frame):raise TimeoutError(\"Bounded cold preflight refusal read\")\n",
+    "regular": "def regular(p,limit=32*1024**2):\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=limit,str(p)\n b=p.read_bytes();a=p.lstat()\n assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns)==(a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns)\n assert len(b)==s.st_size\n return b,s\n"
+  },
+  "original4LauncherFunctions": {
+    "interrupted": "def interrupted(sig,frame):\n raise InterruptedError(\"source-freeze transport signal \"+str(sig))\n",
+    "observe": "def observe():\n global retired\n if p is None:return {\"launched\":False,\"verified\":True}\n result={\"pid\":p.pid,\"pgid\":p.pid,\"reaped\":p.poll() is not None,\"exitCode\":p.returncode}\n for label,fn in [(\"pidState\",os.kill),(\"groupState\",os.killpg)]:\n  try:fn(p.pid,0);result[label]=\"PRESENT\"\n  except ProcessLookupError:result[label]=\"ESRCH\"\n  except PermissionError:result[label]=\"EPERM\"\n result[\"verified\"]=result[\"reaped\"] and result[\"pidState\"]==result[\"groupState\"]==\"ESRCH\"\n if result[\"verified\"]:retired=True\n return result\n",
+    "save": "def save():\n RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+\"\\n\")\n",
+    "stop": "def stop():\n if p is None or retired:return\n if p.poll() is None:\n  try:os.killpg(p.pid,signal.SIGTERM)\n  except ProcessLookupError:pass\n  try:p.wait(timeout=5)\n  except subprocess.TimeoutExpired:\n   if p.poll() is None:\n    try:os.killpg(p.pid,signal.SIGKILL)\n    except ProcessLookupError:pass\n   p.wait(timeout=5)\n"
+  },
+  "originalByteCapsUnchanged": true,
+  "originalFiniteBoundsSeconds": [
+    90,
+    120,
+    150,
+    180
+  ],
+  "rawLogNormalization": "NONE",
+  "readInvoked": false,
+  "sameOriginal25FilesAndFull302_6_299_417_16Guards": true,
+  "schema": "pinkha-original-callout10-candidate-terminal-read-source-inverse/1"
+}

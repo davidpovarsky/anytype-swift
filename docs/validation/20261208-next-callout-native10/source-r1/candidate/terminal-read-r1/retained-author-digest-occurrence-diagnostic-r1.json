@@ -1,0 +1,40 @@
+{
+  "actualFailure": {
+    "job": {
+      "created_at": 1796749380.906922,
+      "duration_s": 0.33,
+      "error": null,
+      "exit_code": 1,
+      "finished_at": "2026-12-08T17:03:01.261205+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_59d6a40d6ca8",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 72, in <module>\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/author-original-source-stage-r1.py\", line 30, in replace\n    if count is not None:assert len(positions)==count,(str(self.parent),'count',old[:100],len(positions),count)\n                                ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1/launch-callout10-baseline-terminal-r1.py', 'count', 'a72a4682065db1547a1aa93db4ccaf4d502c5e30c37f9d617308a4ae9b568d3c', 2, 1)",
+      "output_truncated": false,
+      "read": false,
+      "severity": "warning",
+      "source": "exec@host_d9371d7904a92eba",
+      "started_at": "2026-12-08T17:03:00.935572+00:00",
+      "status": "failed",
+      "timeout_s": 60,
+      "tool": "exec",
+      "type": "job_result"
+    },
+    "ok": true
+  },
+  "atUTC": "2026-12-08T17:04:24.284826+00:00",
+  "launcherInvokerAndMacReadNotCreatedOrInvoked": true,
+  "readerAlreadyWritten": {
+    "bytes": 21887,
+    "gitBlob": "f785672da1a2fc31a34b6e275fba6705c60e1e3e",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/read-callout10-candidate-terminal-r1.py",
+    "sha256": "7871fc4ff9fdc66a79c3dd1dc3910b79d36b1c7e2261969797466e9b6be4d4f5"
+  },
+  "reason": "Original intake digest appears in both PRIOR_BINDINGS and summary; original author asserted one occurrence. Correct only exact summary key/value, then insert final physical PRIOR_BINDINGS last.",
+  "schema": "pinkha-callout10-candidate-terminal-source-author-occurrence-diagnostic/1",
+  "sourceOrNativeResultNotChanged": true
+}
