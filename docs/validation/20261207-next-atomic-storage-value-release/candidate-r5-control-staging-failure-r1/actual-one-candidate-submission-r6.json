@@ -1,0 +1,29 @@
+{
+  "SentinelSeconds": 2700,
+  "actualMethodOutcomeClaimed": false,
+  "actualNativeAdmissionClaimed": false,
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "atUTC": "2026-12-08T07:41:55.453068+00:00",
+  "automaticRetry": false,
+  "fullOriginalToolAcknowledgement": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_f70ebb6e757c",
+    "message": "Task started in background as job_f70ebb6e757c. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_f70ebb6e757c\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  },
+  "fullPrelaunchReadbackSHA256": "46a742ab28d34eaeb1fb190bc9fbda273e671666a7ab3d5174cce603993003c1",
+  "grantSHA256": "66e9578fc514f4da97bef96a5964dfee1f0e8e8060399b863130dc3786779000",
+  "invokerSHA256": "5e9cb2192ccb0e028a7f7fd455dd4fa01d8d21718885c2f57a3075875a8f73b0",
+  "ownTotalCommitmentMiB": [
+    2720,
+    2304
+  ],
+  "publicSourceCommit": "a7ecc4e700d50f191c7b0509314ea7a08013e8c3",
+  "resourceRelease": false,
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "pinkha.atomic-r6-actual-one-candidate-submission/1",
+  "submissionCount": 1
+}
