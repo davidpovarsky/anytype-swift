@@ -1,0 +1,94 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T07:45:13.689802+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2710669,
+  "pid": 2710669,
+  "priorNativeFailure": {
+    "actualRemoteControllerPID": 77946,
+    "freshGCPNumericObservations": [
+      {
+        "groupState": "ESRCH",
+        "identity": 2695498,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2695491,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2695499,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      }
+    ],
+    "job": "job_2ebe3b58abb9",
+    "noNativeReplay": true,
+    "proofSHA256": "fc51c50e086b5088971c2e101d40c1decf59e512c6507f0dbaf758819fd405cd"
+  },
+  "readScope": "Only exact emitted admission-refused R5 controller77946 current numeric absence and three recorded locks; no payload/archive read",
+  "registeredBeforeUnmask": true,
+  "remotePhaseClosure": "EXACT_R5_CONTROLLER77946_ABSENT_AND_THREE_RECORDED_LOCKS_FREE",
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "4b242d0cc6d737a0d7777ec409ea1412120052251e2ef36d4782626f296d916f",
+  "remoteSummary": {
+    "allCurrentNumericObservationsAbsent": true,
+    "allThreeLocksFree": true,
+    "originalCustodyCurrentNumericClosureClaimed": false,
+    "originalCustodyPID": null,
+    "priorControllerPGID": 77946,
+    "priorControllerPID": 77946,
+    "proofBytes": 1868,
+    "proofPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/actual-controller77946-closure-r1.json",
+    "proofSHA256": "40a8ee282378674c114fb36b476137fbe63e0b5983b0964ebaa6c31cae1030c9",
+    "resourceRelease": false,
+    "thisReaderFreshAbsenceClaimed": false,
+    "thisReaderPGID": 11298,
+    "thisReaderPID": 11298
+  },
+  "schema": "pinkha-heading-r5-controller77946-closure-ssh/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-08T07:45:12.117638+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/controller77946-closure-stderr-r1.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1614,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/controller77946-closure-stdout-r1.bin",
+    "sha256": "ddbb3a3626fef8be41b4d15ec88b0f47d9a06e6d92c954e81ba3925069b6cf5a"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2710669,
+    "pid": 2710669,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
