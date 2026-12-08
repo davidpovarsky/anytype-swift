@@ -1,0 +1,178 @@
+{
+  "schema": "pinkha.original-table-and-leading-app-admission-handoff/1",
+  "atUTC": "2026-12-08T11:22:58.634872+00:00",
+  "ownerAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "ownerRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "table": {
+    "task": "1221276204164635",
+    "parent": "1221014094580415",
+    "branch": "codex/chatgpt-wave15-next-simple-table-subscription-lifetime-20261208",
+    "sharedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+    "baseline": "89016aee190f083583ba5abf6671bb69ca490444",
+    "candidate": "ca5580a5abf42894ba9008a0287207d662467835",
+    "docsBeforeHandoff": "c9086a102b7da5001e058b590c3d365339a024fd",
+    "productPath": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift",
+    "productChange": "Cancel the prior original owner subscriptions before update replaces viewModel and stateManager. One added cancellables.removeAll() statement; all four other methods unchanged.",
+    "candidateProductSHA256": "a8092f9ff3963a5ca0a5b4822a283ee5d7924f2d40ce403e32e57a041a0a14dd",
+    "fixture": {
+      "path": "AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift",
+      "bytes": 14502,
+      "sha256": "a157193b510bd088e830582dfacabecf8603177f1d392a6f248395ecca87eb7e",
+      "gitBlob": "b1e66fbfc2d52651ba4801a39747493ab689c73f",
+      "sameInBaselineAndCandidate": true,
+      "methods": [
+        "testRebindingRetiresPreviousEditingAndLockPublications",
+        "testRebindingRetiresPreviousCellSelectionPublications",
+        "testSameTableReconfigurationRetiresItsPreviousOwner",
+        "testRepeatedOwnerChangesAndReturningTableKeepCurrentOwnership",
+        "testCurrentOwnerKeepsOriginalRowColumnAndCellSelectionAfterReuse"
+      ],
+      "selectors": [
+        "AnytypeTests/SimpleTableSubscriptionLifetimeTests/testRebindingRetiresPreviousEditingAndLockPublications",
+        "AnytypeTests/SimpleTableSubscriptionLifetimeTests/testRebindingRetiresPreviousCellSelectionPublications",
+        "AnytypeTests/SimpleTableSubscriptionLifetimeTests/testSameTableReconfigurationRetiresItsPreviousOwner",
+        "AnytypeTests/SimpleTableSubscriptionLifetimeTests/testRepeatedOwnerChangesAndReturningTableKeepCurrentOwnership",
+        "AnytypeTests/SimpleTableSubscriptionLifetimeTests/testCurrentOwnerKeepsOriginalRowColumnAndCellSelectionAfterReuse"
+      ]
+    },
+    "sourceVerdict": "IMPLEMENTED_PUBLISHED_ROOT_PEER_PENDING",
+    "publicReadbackSHA256": "9ebd196b4656908f3e5bf47231158179accc3fa81da445daba16edcc2e6bc52e",
+    "wholeSourceInverseSHA256": "c969a725ec4a9e2aa99b4e8a36cea3ba9ee1d1657daa5c677526ef1d170a6bba"
+  },
+  "leading": {
+    "task": "1221274721566435",
+    "baseline": "f15a68a9932445dcca85af029abdb410eee10f3d",
+    "candidate": "b2fb843ef66d673d45f79b7157fca3e3488f2caf",
+    "branch": "codex/chatgpt-wave15-next-leading-action-lifetime-20261208",
+    "fixture": {
+      "path": "AnytypeTests/TextBlockLeadingActionLifetimeTests.swift",
+      "bytes": 17420,
+      "sha256": "0c7f2c588dc90e914151ac32e32770d71255f0d37e0b223e9896e1a97212d321",
+      "gitBlob": "c3d2da11d1ba81a2039685de3a03a77c18ce400c",
+      "sameInBaselineAndCandidate": true,
+      "methods": [
+        "testCheckboxUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testCheckableTitleUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testToggleUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testToggleHeaderUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testToggleHeader2UsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testToggleHeader3UsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testCalloutUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "testSameOwnerModelEchoKeepsEachOriginalMountedControl",
+        "testReleasedPreviousOwnerDoesNotMakeTheCurrentMountedActionDisappear",
+        "testTransitionsToAndFromLegacyNilIdentityRefreshTheCurrentAction",
+        "testLegacyNilIdentityUsesTheOriginalEditorContextBoundary",
+        "testRepeatedOwnerReplacementUsesOnlyTheCurrentlyMountedAction",
+        "testOriginalResetPublisherRefreshesTheReplacementOwnersMountedAction",
+        "testSameOwnerChangedVisualStateStillRebuildsTheOriginalCheckbox",
+        "testDifferentBlockIDStillRefreshesTheOriginalActionForTheSameOwner"
+      ],
+      "selectors": [
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testCheckboxUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testCheckableTitleUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testToggleUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testToggleHeaderUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testToggleHeader2UsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testToggleHeader3UsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testCalloutUsesTheReplacementOwnerForTheSameBlockAndStyle",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testSameOwnerModelEchoKeepsEachOriginalMountedControl",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testReleasedPreviousOwnerDoesNotMakeTheCurrentMountedActionDisappear",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testTransitionsToAndFromLegacyNilIdentityRefreshTheCurrentAction",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testLegacyNilIdentityUsesTheOriginalEditorContextBoundary",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testRepeatedOwnerReplacementUsesOnlyTheCurrentlyMountedAction",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testOriginalResetPublisherRefreshesTheReplacementOwnersMountedAction",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testSameOwnerChangedVisualStateStillRebuildsTheOriginalCheckbox",
+        "AnytypeTests/TextBlockLeadingActionLifetimeTests/testDifferentBlockIDStillRefreshesTheOriginalActionForTheSameOwner"
+      ]
+    },
+    "sourceReview": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/next-original-product-preclaim-r1/ui03-ui04-original-read-r2/source-r1/root-leading-action-source-and-fixture-review-r1.json",
+      "bytes": 16651,
+      "sha256": "b425fe8aed809057f84c5ea1f396658a0a2b7c4b61780046aa280eb6326957bf",
+      "gitBlob": "49e24807b4f116d1ffd34d4bd8b3eedc0f244e39",
+      "parent": "840f22e1a441197c1814c663d606052998f0d863",
+      "publicPath": "docs/validation/20261208-next-leading-action-lifetime/root-leading-action-source-and-fixture-review-r1.json"
+    }
+  },
+  "existingOriginalTarget": {
+    "project": "Anytype.xcodeproj",
+    "scheme": "Anytype",
+    "configuration": "Debug",
+    "target": "AnytypeTests",
+    "targetID": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedFolder": "AnytypeTests",
+    "testPlan": "AnytypeTests/AnytypeTests.xctestplan",
+    "testHost": "$(BUILT_PRODUCTS_DIR)/Anytype.app/Anytype",
+    "deploymentTarget": "27.0",
+    "projectChangeRequired": false,
+    "alternateTargetCreated": false,
+    "executableWrapperCreated": false
+  },
+  "originalPreparation": {
+    "entry": "Tools/Hanlin/prepare_sdk.py --mode application-v1 --application-contract Tools/Hanlin/application-source.json --check",
+    "currentCommittedDescriptorRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "descriptorRuntimeAcceptance": false,
+    "selectedProducts": 16,
+    "descriptorReadinessNotCurrentPhysicalOrAppAcceptance": true,
+    "currentAppOwnerDraft": "Existing 1e6 root-owned original consumer draft; current immutable admitted handoff has not been supplied to this lane.",
+    "historicalCSQLiteFailureNotAssumedCurrent": true
+  },
+  "owners": [
+    {
+      "agent": "agent-cd94bd3acbaf4889a458f07da79997df",
+      "role": "original Pinkha App/build orchestration; current claim retained",
+      "lastObservedReport": 1796358172
+    },
+    {
+      "agent": "agent-1e6cf9e5800d440fa61c3f297217391d",
+      "role": "original current App consumer draft and Properties; no takeover",
+      "lastObservedReport": 1796358556
+    },
+    {
+      "agent": "PRO-03",
+      "role": "original unified three-App integration/release",
+      "conversation": "conv-7ba26ad237ae4ea2a3d404a853f073cb",
+      "run": "chat-6d61ab90b56046e5ab144e84c77924aa",
+      "lastObservedReport": 1796150808,
+      "identityConfirmedByRoot": true
+    },
+    {
+      "agent": "agent-f87e755c608d446f94959595e2df6989",
+      "role": "original export/Writer; coordination only, source remains protected",
+      "lastObservedReport": 1796427809
+    }
+  ],
+  "currentOwnerMeaning": "Fresh 2026-12-08 11:20 GCP Heartbeat and current Asana master retained the original claims. Historical report ages are explicit; neither missing replies nor age releases ownership. The two historical journal story IDs are not valid task IDs and returned errors; they are not claimed as successful fresh task reads.",
+  "currentOwnerEvidence": {
+    "intakePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source-r1/original-app-admission-handoff-r1/fresh-original-app-owner-and-route-intake-r1.json",
+    "intakeSHA256": "0f481664aeb28bbf463872efffc425fd5112bf36c17a80009bd1516452364195",
+    "newReplyCount": 0,
+    "replyReadSHA256": "f204b6c0f41e21bd906f9dc6d1c09e65ea32f43057c756aec9eb3317129d0d60",
+    "originalTableThreeHostOwnershipSHA256": "9f19084da380a9a3f68aa1b597c1a87afd4688e1428ed29f6bc91ce017d5abab",
+    "unobservedOrMissingRegistrationsRemainUnknown": true
+  },
+  "requestedOriginalHandoff": [
+    "A current original App consumer/input manifest and explicit operator handoff from the existing owners; no duplicate SDK or App producer.",
+    "Use the existing AnytypeTests / Anytype.app target and the five Table selectors plus the already delivered fifteen Leading selectors, on precisely matched sources. The two baseline/candidate pairs are distinct; this handoff does not assert they have been merged together.",
+    "Return the original source/pins/SDK/catalog/CSQLite graph and admitted device/simulator resource window before any App/native execution.",
+    "Retain real baseline failures and actual candidate outcomes with exact method discovery, original raw results, process closure and resource evidence."
+  ],
+  "actualStatus": {
+    "tableSwiftCompile": "NOT_RUN",
+    "tableAppFixtures": "NOT_RUN",
+    "leadingAppFixtures": "NOT_RUN",
+    "nativeAllocation": false,
+    "sourceDiskMiB": 160,
+    "sourceMemoryMiB": 256,
+    "existingProjectMembershipVerified": true,
+    "newTargetCreated": false,
+    "newRunnerCreated": false
+  },
+  "boundaries": [
+    "Original animated diffable data source, real mounted table, original builder/state/layout and original UIControl pathways are retained.",
+    "This is a source and acceptance-input handoff, not runtime acceptance or shared integration.",
+    "Current role authority is controlled by Root; the new Engine Bookmark baseline allocation does not allocate this worker an App/native window.",
+    "Existing Writer, Properties, SDK, physical files, caches, leases and original owners remain protected."
+  ]
+}
