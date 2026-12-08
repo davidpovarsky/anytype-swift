@@ -1,0 +1,148 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T05:55:40.811399+00:00",
+  "exitCode": 75,
+  "fileBackedStdin": true,
+  "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+  "nativeDeadlineSeconds": 1200,
+  "outerWaitSeconds": 1500,
+  "pgid": 2612308,
+  "pid": 2612308,
+  "registeredBeforeUnmask": true,
+  "remoteJSONLines": [
+    {
+      "at": "2026-12-08T05:55:38.414842+00:00",
+      "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+      "pgid": 1240,
+      "pid": 1240,
+      "rootReviewSHA256": "845b20a091e4efe9796e84da51aa53aa23e271ad61892e9f757efe81faa855b1",
+      "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r4-unique-profile.py",
+      "runnerSHA256": "571d263a6f45eb381d246e93b27eb45b57f2d7114e1033791ca517db84d2286f",
+      "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+      "specSHA256": "61b2e7e357c6eff529e39b21e7aa8b1f325b562be0de38fccd20781b63dcbe51"
+    },
+    {
+      "admissionPassed": false,
+      "configurationUnchanged": true,
+      "dependencyCount": 0,
+      "dependencyUnchanged": null,
+      "ended": "2026-12-08T05:55:40.614717+00:00",
+      "freeBefore": 14156840960,
+      "gitStatusAfter": "?? .storage-pin\n",
+      "globalHeadroom": 3359,
+      "inheritedProcessLimits": {
+        "effectiveLimit": 3500,
+        "hard": 4000,
+        "kernelUIDLimit": 3500,
+        "soft": 3500
+      },
+      "inputsUnchanged": true,
+      "memoryFreeFraction": 0.73,
+      "nativeDispatched": false,
+      "noDispatch": true,
+      "reservationBudget": {
+        "announcedConcurrent": [
+          {
+            "additionalDisk": 268435456,
+            "additionalMemory": 268435456,
+            "disk": 268435456,
+            "matchedLeases": [],
+            "memory": 268435456,
+            "owner": "Root current source/intake256MiB/256MiB; agent47d24/chat244d; no new Native allocation from this proposal",
+            "processes": 2
+          },
+          {
+            "additionalDisk": 2751463424,
+            "additionalMemory": 2415919104,
+            "disk": 2751463424,
+            "matchedLeases": [],
+            "memory": 2415919104,
+            "owner": "Engine current agente5f3/chat3c33 Core40 ended baseline forecast remains conservatively held2624MiB/2304MiB pending Root disposition; no new Engine allocation inferred",
+            "processes": 4
+          },
+          {
+            "additionalDisk": 2852126720,
+            "additionalMemory": 2415919104,
+            "disk": 2852126720,
+            "matchedLeases": [],
+            "memory": 2415919104,
+            "owner": "PDF / Atomic current agent8af61/chatf448; retained current floor2720MiB/2304MiB under Root22e3f155, including source160MiB/256MiB once; actual baseline ended, no new Native allocation",
+            "processes": 4
+          },
+          {
+            "additionalDisk": 67108864,
+            "additionalMemory": 268435456,
+            "disk": 67108864,
+            "matchedLeases": [],
+            "memory": 268435456,
+            "owner": "Research current agent30674/chatb757 separate continuing source64MiB/256MiB; ended-phase held allocation is separately controlled by Root; no new phase allocation here",
+            "processes": 2
+          }
+        ],
+        "authority": "Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Distinct original cold route after accepted early refusal704, new private package/cache only. Source64/256 is explicit; native2560/2048 is proposed only until exact grant, with build disk stop2048MiB and512MiB closure/sealing margin. Current retained Engine2624/2304 and PDF / Atomic2720/2304 role floors follow Root22e3f1554a8d1e53a3b23529bc5afe35f83b8653adda0f7b8607683550400364; terminal actual phases remain distinct, each role counted once by the unchanged live-plus-max-difference formula. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged.",
+        "diagnosticProcessForecast": 97,
+        "memoryForecast": {
+          "OSAndDynamicMargin": 1610612736,
+          "ownColdNative": 2147483648
+        },
+        "otherLiveGrowth": 2151677952,
+        "otherLiveMemory": 25165824,
+        "ownIncrement": 2684354560,
+        "pendingDisk": 5939134464,
+        "pendingMemory": 5368709120,
+        "processAdmissionGate": false,
+        "requiredBytes": 15070134272,
+        "requiredMemory": 9151971328,
+        "sharedOS": 4294967296,
+        "zeroQuantifiedIncrementReservations": [
+          "/Users/m1/.local/state/mac-storage/leases/vreader-simulator-2c29b841-mac1-iphone-20261207.json"
+        ]
+      },
+      "runnerSHA256": "571d263a6f45eb381d246e93b27eb45b57f2d7114e1033791ca517db84d2286f",
+      "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+      "sourceCount": 301,
+      "started": "2026-12-08T05:55:40.010972+00:00",
+      "uidHeadroom": 3143
+    }
+  ],
+  "remotePhaseClosure": "PENDING_INDEPENDENT_READBACK",
+  "remoteSourceSHA256": "5d8126ddc07af0e424cbd8c8a63a26841a727bee82423e9fd2fae9258ef6dd88",
+  "schema": "pinkha-heading-destination-cold-native-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-08T05:55:36.920103+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-transport-final/native-cold-r4-unique-profile-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3757,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-transport-final/native-cold-r4-unique-profile-stdout.bin",
+    "sha256": "e164c6e9bbaf6b06ab16bb78d5e4c4161c5e934db6c00a59718187f758682baa"
+  },
+  "transportClosure": {
+    "exitCode": 75,
+    "groupState": "ESRCH",
+    "pgid": 2612308,
+    "pid": 2612308,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
