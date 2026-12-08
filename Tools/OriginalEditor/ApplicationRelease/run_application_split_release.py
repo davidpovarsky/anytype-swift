@@ -129,7 +129,7 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
 
 def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, receipt):
     from framework_products import verify_observation
-    from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture
+    from application_split_release_consumer_failure_capture import combine_launch_help, prepare_launch_capture
     udid = preflight_value['selected']['ipad']['udid']
     bundle_id = 'org.otzaria.acceptance.original-editor'
     from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer
@@ -170,7 +170,7 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
             # Capture is evidence only inside the unchanged outer 9600-second
             # controller bound. Never replace or accept the original failure.
             try:
-                command([sys.executable, str(root / 'Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py'),
+                command([sys.executable, str(Path(__file__).with_name('application_split_release_consumer_failure_capture.py')),
                          '--capture-failure', str(capture_request)],
                         root, evidence, 'consumer-' + language + '-failure-capture', 30)
             except BaseException as capture_error:
@@ -181,7 +181,7 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
                 except BaseException:
                     pass
             try:
-                from release_launch_services import capture_launch_service_events
+                from application_split_release_launch_services import capture_launch_service_events
                 capture_launch_service_events(root, evidence, preflight_value, language, launch, command)
             except BaseException as service_error:
                 try:
@@ -233,7 +233,7 @@ def execute(args, receipt, execution, descriptor, control):
     work.mkdir()
     derived = work / 'producer-derived'
     if args.package_cache_seed is not None:
-        from application_release_package_cache import stage
+        from application_split_release_package_cache import stage
         receipt['qualified_package_cache'] = stage(root, args.package_cache_seed, derived, evidence, work,
             before, args.simulator_qualification, args.simulator_qualification_sha256)
     destination = ('platform=iOS Simulator,id=' + checked['selected']['ipad']['udid']
@@ -330,7 +330,11 @@ def execute(args, receipt, execution, descriptor, control):
     if args.platform == 'iphonesimulator':
         receipt['phase'] = 'ACTUAL_RELEASE_EXTERNAL_RESOURCE_RUNTIME'
         write(evidence / 'execution.json', receipt)
-        actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)
+        from application_release_capture_identity import capture_identity
+        with capture_identity(root, evidence, execution, descriptor, control, checked, before) as capture_binding:
+            receipt['capture_identity'] = capture_binding
+            write(evidence / 'execution.json', receipt)
+            actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)
         require(len(receipt['verified_runtime_observations']) == 2, 'Incomplete actual Release EN/HE resource execution')
     receipt['phase'] = 'ACTUAL_RELEASE_SHARED_IMPLEMENTATION_OWNERSHIP'
     write(evidence / 'execution.json', receipt)

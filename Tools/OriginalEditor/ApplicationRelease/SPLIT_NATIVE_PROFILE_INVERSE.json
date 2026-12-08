@@ -189,9 +189,53 @@
       "original_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91"
     },
     {
-      "derived": "run_application_split_release.py",
-      "derived_sha256": "1dc615b2a5d8d9d7a2a90db91f9f8a344dc8a3070d7cc96414da40a980ec99fd",
+      "derived": "application_split_release_consumer_failure_capture.py",
+      "derived_sha256": "bca5bbe9e7683f990262c0876c6e09c2579786111e4c09ce4c7c850891c9af66",
       "edits": [
+        [
+          "'Pinkha-UI27-' + preflight['run_id'] + '-ipad'",
+          "'OriginalEditor-Release-' + preflight['run_id'] + '-ipad'"
+        ]
+      ],
+      "original": "application_consumer_failure_capture.py",
+      "original_sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c"
+    },
+    {
+      "derived": "application_split_release_launch_services.py",
+      "derived_sha256": "18ce1be6f5e9bb734c8d73cbbb2036e81f397aaa214b8de8ef406d1ac9d3114b",
+      "edits": [
+        [
+          "from release_consumer_failure_capture import (",
+          "from application_split_release_consumer_failure_capture import ("
+        ]
+      ],
+      "original": "release_launch_services.py",
+      "original_sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
+    },
+    {
+      "derived": "run_application_split_release.py",
+      "derived_sha256": "f99f95e04df620004c083eb0a3f441da56d3d07490be4bb720ca3a9548b513e9",
+      "edits": [
+        [
+          "from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture",
+          "from application_split_release_consumer_failure_capture import combine_launch_help, prepare_launch_capture"
+        ],
+        [
+          "from release_launch_services import capture_launch_service_events",
+          "from application_split_release_launch_services import capture_launch_service_events"
+        ],
+        [
+          "str(root / 'Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py')",
+          "str(Path(__file__).with_name('application_split_release_consumer_failure_capture.py'))"
+        ],
+        [
+          "        actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)",
+          "        from application_release_capture_identity import capture_identity\n        with capture_identity(root, evidence, execution, descriptor, control, checked, before) as capture_binding:\n            receipt['capture_identity'] = capture_binding\n            write(evidence / 'execution.json', receipt)\n            actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)"
+        ],
+        [
+          "from application_release_package_cache import stage",
+          "from application_split_release_package_cache import stage"
+        ],
         [
           "from application_native_simulator_signing import ",
           "from application_split_native_simulator_signing import "
@@ -334,6 +378,14 @@
       "bytes": 11845,
       "sha256": "38cc63f300b1be1db68bb6f387539eb602353617ce0bc4d2dbcb319334fd1e56"
     },
+    "application_split_release_consumer_failure_capture.py": {
+      "bytes": 17159,
+      "sha256": "bca5bbe9e7683f990262c0876c6e09c2579786111e4c09ce4c7c850891c9af66"
+    },
+    "application_split_release_launch_services.py": {
+      "bytes": 5661,
+      "sha256": "18ce1be6f5e9bb734c8d73cbbb2036e81f397aaa214b8de8ef406d1ac9d3114b"
+    },
     "application_split_release_ownership.py": {
       "bytes": 7175,
       "sha256": "d6a8fd45d64862c69abc40046869da87c31831d8ec88da3540bd2dbda77201fd"
@@ -343,8 +395,8 @@
       "sha256": "d2f4ea7c88e1206ed4d73bb323284e4b6ce7ecabb83c2e8dc926da3fcbf5e363"
     },
     "run_application_split_release.py": {
-      "bytes": 38825,
-      "sha256": "1dc615b2a5d8d9d7a2a90db91f9f8a344dc8a3070d7cc96414da40a980ec99fd"
+      "bytes": 39176,
+      "sha256": "f99f95e04df620004c083eb0a3f441da56d3d07490be4bb720ca3a9548b513e9"
     },
     "verify_application_split_framework_ownership.py": {
       "bytes": 18988,
@@ -379,6 +431,10 @@
     "application_clang_product_closure.py": {
       "bytes": 26743,
       "sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91"
+    },
+    "application_consumer_failure_capture.py": {
+      "bytes": 17148,
+      "sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c"
     },
     "application_hanlin_clang.py": {
       "bytes": 16802,
@@ -419,6 +475,10 @@
     "release_clang.py": {
       "bytes": 11839,
       "sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602"
+    },
+    "release_launch_services.py": {
+      "bytes": 5643,
+      "sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
     },
     "release_ownership.py": {
       "bytes": 7163,

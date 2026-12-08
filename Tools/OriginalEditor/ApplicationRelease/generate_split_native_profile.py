@@ -41,6 +41,8 @@ NAMES = (
     'release_ownership.py',
     'release_clang.py',
     'archived_packet_inputs.py',
+    'application_consumer_failure_capture.py',
+    'release_launch_services.py',
 )
 
 
@@ -212,10 +214,26 @@ def derive(originals, record, additional):
             ('from application_hanlin_clang import HanlinDeclarations',
              'from application_split_hanlin_clang import HanlinDeclarations')],
     }
+    replacements['application_consumer_failure_capture.py'] = [
+        ("'Pinkha-UI27-' + preflight['run_id'] + '-ipad'",
+         "'OriginalEditor-Release-' + preflight['run_id'] + '-ipad'"),
+    ]
+    replacements['release_launch_services.py'] = [
+        ('from release_consumer_failure_capture import (',
+         'from application_split_release_consumer_failure_capture import ('),
+    ]
     # Release uses the same actual new source and preserves the original
     # compiler, signing, API, resource, ownership and archive predicates.
     replacements.update({
         'run_release.py': [
+            ('from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture',
+             'from application_split_release_consumer_failure_capture import combine_launch_help, prepare_launch_capture'),
+            ('from release_launch_services import capture_launch_service_events',
+             'from application_split_release_launch_services import capture_launch_service_events'),
+            ("str(root / 'Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py')",
+             "str(Path(__file__).with_name('application_split_release_consumer_failure_capture.py'))"),
+            ('        actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)',
+             "        from application_release_capture_identity import capture_identity\n        with capture_identity(root, evidence, execution, descriptor, control, checked, before) as capture_binding:\n            receipt['capture_identity'] = capture_binding\n            write(evidence / 'execution.json', receipt)\n            actual_resource_runs(root, evidence, derived, app, checked, oracle, receipt)"),
             ('from application_release_package_cache import stage',
              'from application_split_release_package_cache import stage'),
             ('from application_native_simulator_signing import ',
@@ -257,6 +275,8 @@ def derive(originals, record, additional):
         ],
     })
     release_names = {
+        'application_consumer_failure_capture.py': 'application_split_release_consumer_failure_capture.py',
+        'release_launch_services.py': 'application_split_release_launch_services.py',
         'run_release.py': 'run_application_split_release.py',
         'release_ownership.py': 'application_split_release_ownership.py',
         'release_clang.py': 'application_split_release_clang.py',

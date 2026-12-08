@@ -45,7 +45,7 @@ class NativeBindingControls(unittest.TestCase):
         root, record, before, additional = self.fixture()
         native.validate_binding(record, before, root)
         files, manifest = native.derive(self.originals, record, additional)
-        self.assertEqual(len(files), 19)
+        self.assertEqual(len(files), 21)
         self.assertFalse(manifest['framework_acceptance'])
 
     def test_identical_native_payload_republication_retains_original_predicates(self):
@@ -57,7 +57,7 @@ class NativeBindingControls(unittest.TestCase):
             prefix, _, archive = row['url'].rsplit('/', 2)
             row['url'] = prefix + '/' + tag + '/' + archive
         generated, manifest = native.derive(self.originals, record, additional)
-        self.assertEqual(len(generated), 19)
+        self.assertEqual(len(generated), 21)
         self.assertFalse(manifest['framework_acceptance'])
         for row in manifest['adapters']:
             raw = generated[row['derived']].decode()
