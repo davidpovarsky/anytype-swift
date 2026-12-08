@@ -403,7 +403,11 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
 
         textContainerView.updateWritingContext(configuration.pinkhaWritingContext,
                                                input: textView.textView)
-        textBlockLeadingView.update(blockId: configuration.blockId, style: TextBlockLeadingStyle(with: configuration))
+        textBlockLeadingView.update(
+            blockId: configuration.blockId,
+            style: TextBlockLeadingStyle(with: configuration),
+            forceActionRefresh: !sameInputOwner
+        )
         PinkhaTextBlockLeadingMarkerAdapter.applyNumberAlignment(
             context: configuration.pinkhaWritingContext,
             content: configuration.content,
