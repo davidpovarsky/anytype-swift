@@ -81,6 +81,33 @@ def select_compiler_input(root, current, args, work):
         'original_framework_compile_timeout_seconds': 6000}
 
 
+def validate_compiler_preflight(preflight, identity, inventory):
+    require(preflight.get('status') == 'PREFLIGHT_PASS_UI_NOT_RUN'
+            and preflight.get('source_sha') == identity['source_sha']
+            and preflight.get('run_id') == identity['run_id'] and preflight.get('run_attempt') == '1'
+            and preflight.get('producer_kind') == 'local-mac'
+            and preflight.get('local_execution_sha256') == identity['local_execution_sha256']
+            and preflight.get('xcode') == 'Xcode 27.2\nBuild version 27B52'
+            and preflight.get('host_architecture') == 'arm64'
+            and preflight.get('developer_dir') == '/Applications/Xcode_27.2.app/Contents/Developer'
+            and set(preflight.get('selected', {})) == {'ipad', 'iphone'},
+            'The original compiler preparer identity/toolchain or owned device pair differs')
+    ids = set()
+    for kind, selected in preflight['selected'].items():
+        expected_name = 'Pinkha-UI27-' + identity['run_id'] + '-' + kind
+        runtime = selected['runtime']['identifier']
+        require(runtime == 'com.apple.CoreSimulator.SimRuntime.iOS-27-2'
+                and selected['runtime']['version'] == '27.2' and selected['name'] == expected_name,
+                'Original compiler preflight selects a different runtime or owner')
+        observed = [v for v in inventory['devices'].get(runtime, []) if v.get('udid') == selected['udid']]
+        require(len(observed) == 1 and observed[0]['name'] == expected_name
+                and observed[0]['deviceTypeIdentifier'] == selected['device']['identifier']
+                and observed[0]['state'] == 'Shutdown' and observed[0].get('isAvailable') is True
+                and selected['udid'] not in ids, 'Actual original compiler-owned simulator changed')
+        ids.add(selected['udid'])
+    return preflight
+
+
 def prepare_compiler_preflight(args, before, command):
     contract = contract_input()
     identity = before['execution_identity']
@@ -89,12 +116,20 @@ def prepare_compiler_preflight(args, before, command):
             and identity['run_id'] == contract['compiler']['execution_id']
             and identity['local_execution']['host'] == contract['compiler']['host'],
             'New original compiler local identity differs')
-    require(not (args.evidence / 'preflight').exists(), 'New compiler preflight cannot reuse an old device identity')
+    # The unchanged original local producer entrypoint already creates this
+    # preflight. Authenticate that exact owner rather than create a second pair.
+    path = args.evidence / 'preflight/preflight.json'
+    require(path.is_file() and not path.is_symlink(), 'Original producer preflight is missing')
+    preflight = json.loads(path.read_bytes())
+    observed = json.loads(command(['xcrun', 'simctl', 'list', '--json'], args.root, args.evidence,
+                                  'compiler-preflight-live-inventory', 30))
+    validate_compiler_preflight(preflight, identity, observed)
     write_new(args.evidence / 'split-execution.json', {
         'schema': SCHEMA, 'role': 'compiler', 'compiler': contract['compiler'],
         'intended_consumer': contract['consumer'], 'contract_sha256': canonical(contract),
-        'original_local_execution': identity, 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'})
-    return prepare_runtime(args.root, args.evidence, identity, command)
+        'original_local_execution': identity, 'original_preflight_sha256': digest(path),
+        'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'})
+    return preflight
 
 
 def compiler_physical_inputs(evidence, derived, preserved, before):
@@ -265,6 +300,10 @@ def prepare_consumer(args, receipt, command):
     from application_framework_profile import read_manifest
     from application_framework_products import original_oracles, inventory
     context = admit_local_phase(args, 'consumer')
+    from application_fresh_runtime_input import user_session
+    session = user_session()
+    require(os.environ.get('DEVELOPER_DIR') == '/Applications/Xcode_27.2.app/Contents/Developer',
+            'Original runtime toolchain changed')
     contract = context['contract']
     work, evidence, root = args.work.resolve(), args.evidence.resolve(), args.root.resolve()
     require(not work.exists(), 'Independent consumer work already exists')
@@ -304,6 +343,7 @@ def prepare_consumer(args, receipt, command):
     descriptor = {'schema': SCHEMA, 'role': 'consumer', 'source': contract['source'],
         'execution_id': contract['consumer']['execution_id'], 'compiler': contract['compiler'],
         'consumer': contract['consumer'], 'host': machine_identity(), 'controller': context['control'],
+        'user_session': session,
         'contract_sha256': canonical(contract), 'handoff_sha256': canonical(handoff),
         'argv': list(sys.orig_argv), 'started_at': now(), 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}
     write_new(evidence / 'split-execution.json', descriptor)
@@ -350,6 +390,9 @@ def retain_split_consumer(app, root, evidence, work, context):
 
 def consumer_end(args, context, receipt):
     from application_framework_products import inventory, original_oracles
+    from application_fresh_runtime_input import user_session
+    require(user_session() == receipt['split_execution']['user_session'],
+            'Actual consumer login bootstrap context changed')
     require(observe_checkout(args.root.resolve(), context['contract'], 'consumer') == context['source']
             and control_observation(args.control_root, context['contract']) == context['control'],
             'Actual consumer source/controller changed')

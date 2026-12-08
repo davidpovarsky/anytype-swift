@@ -276,5 +276,45 @@ class PhysicalCustodyTests(unittest.TestCase):
                 t.validate_phase_pair(h, r, value)
 
 
+class OriginalPreflightBindingTests(unittest.TestCase):
+    def fixture(self):
+        identity = {'source_sha': 'a' * 40, 'run_id': 'local-' + str(uuid.uuid4()),
+                    'local_execution_sha256': 'b' * 64}
+        runtime = {'identifier': 'com.apple.CoreSimulator.SimRuntime.iOS-27-2', 'version': '27.2'}
+        preflight = {'status': 'PREFLIGHT_PASS_UI_NOT_RUN', 'source_sha': identity['source_sha'],
+            'run_id': identity['run_id'], 'run_attempt': '1', 'producer_kind': 'local-mac',
+            'local_execution_sha256': identity['local_execution_sha256'],
+            'xcode': 'Xcode 27.2\nBuild version 27B52', 'host_architecture': 'arm64',
+            'developer_dir': '/Applications/Xcode_27.2.app/Contents/Developer', 'selected': {}}
+        inventory = {'devices': {runtime['identifier']: []}}
+        for kind in ['ipad', 'iphone']:
+            udid = str(uuid.uuid4()).upper()
+            name = 'Pinkha-UI27-' + identity['run_id'] + '-' + kind
+            device = {'identifier': 'test.' + kind}
+            preflight['selected'][kind] = {'udid': udid, 'name': name, 'runtime': runtime, 'device': device}
+            inventory['devices'][runtime['identifier']].append({'udid': udid, 'name': name,
+                'deviceTypeIdentifier': device['identifier'], 'state': 'Shutdown', 'isAvailable': True})
+        return preflight, identity, inventory
+
+    def test_original_preparer_devices_are_admitted_without_second_creation(self):
+        from application_split_admission import validate_compiler_preflight
+        value, identity, observed = self.fixture()
+        self.assertEqual(validate_compiler_preflight(value, identity, observed), value)
+
+    def test_prior_owner_or_changed_live_device_rejected(self):
+        from application_split_admission import validate_compiler_preflight
+        for field, bad in [('run_id', 'local-' + str(uuid.uuid4())), ('local_execution_sha256', 'c' * 64),
+                           ('developer_dir', '/Applications/OtherXcode.app/Contents/Developer')]:
+            value, identity, observed = self.fixture()
+            value[field] = bad
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_compiler_preflight(value, identity, observed)
+        for field, bad in [('name', 'peer-device'), ('state', 'Booted'), ('deviceTypeIdentifier', 'peer.type')]:
+            value, identity, observed = self.fixture()
+            observed['devices'][next(iter(observed['devices']))][0][field] = bad
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_compiler_preflight(value, identity, observed)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
