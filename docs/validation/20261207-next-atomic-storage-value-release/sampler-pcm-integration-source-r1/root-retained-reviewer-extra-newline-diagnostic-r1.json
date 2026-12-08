@@ -1,0 +1,35 @@
+{
+  "scope": "Root reviewer only; no product/source/controller/test altered",
+  "failure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1fead7df6db14e1eac39615873b115bf/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1fead7df6db14e1eac39615873b115bf/script.py\", line 23, in <module>\n    assert b[\"allocated_owned_bytes\"]+\"\\n\"==atomic\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.37,
+    "returncode": 1,
+    "hub_request_id": "hreq_af2b1179fa7a4fc9"
+  },
+  "correction": "splitlines(keepends=True) already retains the terminal newline; compare entire exact AST function bytes without appending an extra newline",
+  "reconcile": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7e44613d4c7841f2a3f88eb24007bc11/script.py"
+    ],
+    "output": "{\"fileLength\": 6593, \"sourceASTLength\": 6593, \"prototypeASTLength\": 6593, \"wholeASTFunctionEqual\": true, \"fileTail\": \"'iveOriginalCommand\\\":live_label}\\\\n    return result\\\\n'\", \"ASTTail\": \"'iveOriginalCommand\\\":live_label}\\\\n    return result\\\\n'\", \"acceptanceFileExists\": false}",
+    "duration": 0.12,
+    "returncode": 0
+  }
+}

@@ -1,0 +1,51 @@
+--- original-Atomic-c6761-allocated_owned_bytes
++++ original-native10-only-pcm-temporary-sampling
+@@ -4,6 +4,7 @@
+     import errno
+     volatile = WORK/"cache/derived-data/Build/Intermediates.noindex"
+     module_cache = WORK/"cache/swift-modules"
++    derived_module_cache = WORK/"cache/derived-data/ModuleCache.noindex"
+     active = [(label,p) for label,p in children
+               if id(p) not in retired_popen_identities and p.returncode is None]
+     native = active[0][1] if (not finalizing and r.get("nativeDispatched") is True
+@@ -40,12 +41,20 @@
+                             and len(p.relative_to(module_cache).parts)==2
+                             and re.fullmatch(r"[A-Z0-9]{1,64}",p.parent.name) is not None
+                             and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\.pcm\.lock",p.name) is not None)
++                        # The actual native build may rename only this generated
++                        # two-level PCM temporary leaf. Permanent PCM content and
++                        # resolver/other phases retain their original strictness.
++                        native_pcm_tmp = (native is not None
++                            and p.is_relative_to(derived_module_cache)
++                            and len(p.relative_to(derived_module_cache).parts)==2
++                            and re.fullmatch(r"[A-Z0-9]{1,64}",p.parent.name) is not None
++                            and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\.pcm\.tmp",p.name) is not None)
+                         native_intermediate = native is not None and p.is_relative_to(volatile)
+                         if (missing.errno!=errno.ENOENT or live is None or finalizing
+                                 or id(live) in retired_popen_identities
+                                 or live.returncode is not None
+                                 or p.parent!=P(directory) or p.name not in fs
+-                                or not (native_intermediate or module_lock)):
++                                or not (native_intermediate or module_lock or native_pcm_tmp)):
+                             raise
+                         owner=json.loads(regular(WORK/".atomic-storage-owner.json"))
+                         assert (owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+@@ -63,7 +72,8 @@
+                         event={"path":str(p),"at":now(),"sweep":sweep,
+                                "childLabel":live_label,"observedErrno":missing.errno,
+                                "originalInputsExcluded":True,"missingOnImmediateReread":None,
+-                               "generatedScope":"swift-module-lock" if module_lock else "build-intermediate"}
++                               "generatedScope":("derived-module-pcm-temporary" if native_pcm_tmp
++                                                 else "swift-module-lock" if module_lock else "build-intermediate")}
+                         races.append(event); raced += 1
+                         try:
+                             st=p.lstat()
+@@ -72,7 +82,7 @@
+                             event["missingOnImmediateReread"]=True
+                             continue
+                         event["missingOnImmediateReread"]=False
+-                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode))
++                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or (not native_pcm_tmp and stat.S_ISLNK(st.st_mode)))
+                     key=(st.st_dev,st.st_ino)
+                     if key not in seen:
+                         total+=st.st_blocks*512; seen.add(key)

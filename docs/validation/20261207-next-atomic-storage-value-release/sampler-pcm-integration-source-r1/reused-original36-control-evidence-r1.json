@@ -1,0 +1,428 @@
+{
+  "MacActions": 0,
+  "NativeTests": 0,
+  "acceptedRootSource": {
+    "bytes": 3506,
+    "gitBlob": "22f5d01fe55423af3c3f20a971d149b5cac6ef05",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/root-focused-sampler-source-acceptance-r1.json",
+    "sha256": "5d317a3fdf56dee1eb6da2c882cf0e8ec447712693507b24b3fccadb8239bace"
+  },
+  "all36Cases": [
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "original-native-reproduces-observed-pcm-tmp-race",
+      "originalUnfixedNegativeControl": true,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-disappears",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-renamed-permanent-content-counted",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-reappears-counted",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "resolver-phase-cannot-forgive-derived-pcm-temporary",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "immutable-source-pcm-temporary-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "immutable-control-input-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "permanent-derived-module-content-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "unrelated-swift-module-temporary-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "other-temp-file-suffix-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "lowercase-module-key-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "deeper-module-shape-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "no-live-child-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "retired-popen-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "actually-exited-popen-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "finalizing-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "native-not-dispatched-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "two-live-children-remain-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "schemes-command-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "destinations-command-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "wrong-owner-record-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "wrong-owned-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "PermissionError",
+      "expected": "PermissionError",
+      "name": "permission-error-is-not-forgiven",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "finite-256-race-bound-retained",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "missing-live-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "aliased-control-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "aliased-work-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "aliased-temporary-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "temporary-symlink-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "temporary-directory-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "AssertionError",
+      "expected": "AssertionError",
+      "name": "temporary-fifo-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "existing-native-swift-module-lock-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "existing-resolver-swift-module-lock-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": null,
+      "expected": "bounded-live-sampling",
+      "name": "existing-native-build-intermediate-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "bounded-module-name-stays-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    },
+    {
+      "actualErrorType": "FileNotFoundError",
+      "expected": "FileNotFoundError",
+      "name": "bounded-module-key-stays-strict",
+      "originalUnfixedNegativeControl": false,
+      "result": "PASS_CONTROL_BOUNDARY"
+    }
+  ],
+  "atUTC": "2026-12-08T03:11:28.852425+00:00",
+  "atomicFunction": {
+    "bytes": 6593,
+    "gitBlob": "094d53bd804e40f4b936a89c756d63d5de0d86ad",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/sampler-pcm-integration-source-r1/allocated_owned_bytes.atomic-pcm-tmp-r1.py",
+    "sha256": "897d73156bcd946f5148dd6da12d4dc02fef9e18e0447966b02922dd4a156972"
+  },
+  "distinctUncoveredAdaptationRisk": null,
+  "executedByThisAtomicAdaptation": 0,
+  "fiveOriginalCalledHelpersExactPerProfile": {
+    "baseline": {
+      "now": {
+        "bytes": 79,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+      },
+      "regular": {
+        "bytes": 372,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1"
+      },
+      "remaining": {
+        "bytes": 312,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612"
+      },
+      "sha": {
+        "bytes": 202,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4"
+      },
+      "stable_identity": {
+        "bytes": 297,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e"
+      }
+    },
+    "candidate": {
+      "now": {
+        "bytes": 79,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+      },
+      "regular": {
+        "bytes": 372,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1"
+      },
+      "remaining": {
+        "bytes": 312,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612"
+      },
+      "sha": {
+        "bytes": 202,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4"
+      },
+      "stable_identity": {
+        "bytes": 297,
+        "exactAcceptedCoreHelper": true,
+        "sha256": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e"
+      }
+    }
+  },
+  "inheritedExecutedControlCount": 36,
+  "literalMappingExactly": [
+    {
+      "after": "\"original-native10\"",
+      "afterSHA256": "d88c97d554e5684d292c90026a7bb900e6611c420a6554f102b54c24c9656097",
+      "before": "\"original-native40\"",
+      "beforeSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+      "newBytes": 19,
+      "offset": 670,
+      "oldBytes": 19
+    },
+    {
+      "after": "\".atomic-storage-owner.json\"",
+      "afterSHA256": "897d73156bcd946f5148dd6da12d4dc02fef9e18e0447966b02922dd4a156972",
+      "before": "\".anytypecore-cohort40-owner.json\"",
+      "beforeSHA256": "d88c97d554e5684d292c90026a7bb900e6611c420a6554f102b54c24c9656097",
+      "newBytes": 28,
+      "offset": 3909,
+      "oldBytes": 34
+    }
+  ],
+  "mappingRationale": "Both the original and repaired complete function bytes are identical after exactly the existing original-native40 to original-native10 phase literal and .anytypecore-cohort40-owner.json to .atomic-storage-owner.json path literal. Both called original input helpers and deadline/time/hash helpers are raw-byte exact. Actual original Atomic callers and owner-file writers already bind those same original Atomic literals; every other byte, guard and numeric constant is preserved. The former accepted controls modeled phase labels; their real filesystem/Popen boundaries therefore map without new uncovered code or a duplicate suite.",
+  "newControlSuiteCreated": false,
+  "newProcessesStarted": 0,
+  "oldOriginalMappingExactly": [
+    {
+      "after": "\"original-native10\"",
+      "afterSHA256": "2fe29fa55c4b0d7ede8aaed4f2191625fd140329da5e0f2336c12a0967f91d31",
+      "before": "\"original-native40\"",
+      "beforeSHA256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb",
+      "newBytes": 19,
+      "offset": 597,
+      "oldBytes": 19
+    },
+    {
+      "after": "\".atomic-storage-owner.json\"",
+      "afterSHA256": "c6761ff7a9474acf2219df40361779907eecb303ead595ed9663e58710e27d30",
+      "before": "\".anytypecore-cohort40-owner.json\"",
+      "beforeSHA256": "2fe29fa55c4b0d7ede8aaed4f2191625fd140329da5e0f2336c12a0967f91d31",
+      "newBytes": 28,
+      "offset": 3155,
+      "oldBytes": 34
+    }
+  ],
+  "original36Controls": {
+    "bytes": 37159,
+    "gitBlob": "ae7ac2255a9ab239bc761ada8573053a2792779d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1.json",
+    "sha256": "f7ff767cdc8bb08359d177bd062fcfbaa3204b874bc3a98a2a1c010f4e2ac9f2"
+  },
+  "originalGCPChildrenReaped": [
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-live-control-child",
+      "parentReaped": true,
+      "pgid": 2486422,
+      "pid": 2486422,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "second-live-control-child",
+      "parentReaped": true,
+      "pgid": 2486423,
+      "pid": 2486423,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-exited-control-child",
+      "parentReaped": true,
+      "pgid": 2486424,
+      "pid": 2486424,
+      "pidAbsent": true,
+      "signals": []
+    }
+  ],
+  "originalHarness": {
+    "bytes": 15043,
+    "gitBlob": "ad9429c4e5994928bb96e51671172ac956f18bf7",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/run-pcm-tmp-boundary-probes-r1.py",
+    "sha256": "dec182abec1bf49630a0186fbe39b4ee8b2ff2fc51b0892ccda68df96cd28c52"
+  },
+  "owner": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "referenceScope": "Exact frozen original helper/function bodies, real isolated UID501 filesystem entries and actual retained Python Popen objects. Deterministic os.walk interleave removes or renames real PCM temporary files; regular/symlink/directory/FIFO revivals and root/ancestor aliases are real isolated filesystem entries. One lstat permission error is explicitly injected. Runtime phase labels are modeled. This proves control boundaries only and gives zero Swift/XCTest/App credit.",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "runtimeProductAcceptance": false,
+  "schema": "pinkha.atomic-pcm-exact-control-evidence-reuse/1",
+  "sourceFunction": {
+    "bytes": 6599,
+    "gitBlob": "51ad32462690ff961d0e1e918a58a4433753ecac",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/allocated_owned_bytes.pcm-tmp-r1.py",
+    "sha256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d"
+  }
+}
