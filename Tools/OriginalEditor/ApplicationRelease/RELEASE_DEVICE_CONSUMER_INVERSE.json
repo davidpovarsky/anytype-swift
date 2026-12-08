@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "derived_path": "Tools/OriginalEditor/ApplicationRelease/run_application_split_release_consumer.py",
+      "derived_sha256": "c4428fe86be177d7177130e3e7e13fad2b018ac13185b5f4682a70c28a949981",
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_split_release_postbuild.py",
+      "original_sha256": "5a998b3ac3977e0871997bbff770df907e7ea80c9db962ad9cd8339af62194a8",
+      "patches": [
+        {
+          "after": "    from application_release_device_consumer import resume_export\n    derived, exported, exported_proof, clang_identity, dynamic, oracle = resume_export(\n        args, receipt, before, checked, profile)\n    destination = 'generic/platform=iOS'\n",
+          "before": "    from application_release_device_postbuild import enter, reused_compiler_evidence\n    derived = work / 'producer-derived'\n    require(source_file_proof(root, derived, before, evidence) ==\n            args._postbuild_previous['actual_source_closure'],\n            'Retained original compiler input lists/accessors changed')\n    require(dependency_proof(root, derived, profile, evidence) ==\n            args._postbuild_previous['dependencies'],\n            'Retained actual dependency checkouts changed')\n    derived = enter(args, receipt, before, checked)\n    destination = 'generic/platform=iOS'\n    products = derived / ('Build/Products/' + CONFIGURATION + '-' + args.platform)\n    require(products.is_dir(), 'Actual Release products are absent')\n    exported = work / 'distribution'\n    exported_proof = export_products(products, exported, derived)\n    original_notices(root, derived, exported, profile, before, receipt['dependencies'])\n    # Retain the actual completed compiler graphs and their original owner.\n    collection = reused_compiler_evidence(args, receipt)\n    retain_actual_clang_inputs(derived, collection, context,\n        root / profile['package_resolved_path'], evidence, CONFIGURATION, args.platform)\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),\n        'header_root_count': len(clang['header_search_paths']), 'declaration_file_count': len(clang['files']),\n        'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}\n    clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}\n    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']\n    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)\n    receipt['actual_framework_install_name'] = install\n    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n        'preserved_original_seals': sum(v.get('signing_executed') is False for v in seals),\n        'new_export_seals': sum(v.get('signing_executed') is not False for v in seals),\n        'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n    exported_proof.update(files=inventory(exported))\n    exported_proof['bytes'] = sum(r['bytes'] for r in exported_proof['files'].values())\n    write(evidence / 'framework-distribution.json', exported_proof)\n    oracle = original_oracles(root, profile)\n    write(evidence / 'independent-original-resource-oracles.json', oracle)\n"
+        },
+        {
+          "after": "    from application_release_device_consumer import prepare, verify_end\n",
+          "before": "    from application_release_device_postbuild import prepare, verify_end\n"
+        },
+        {
+          "after": "    config['release_postbuild_execution'] = receipt['resumed_from']\n    config['release_consumer_execution'] = receipt['consumer_continuation']\n",
+          "before": "    config['release_postbuild_execution'] = receipt['resumed_from']\n"
+        },
+        {
+          "after": "'continuation_id': receipt['consumer_continuation']['execution_id'],",
+          "before": "'continuation_id': receipt['resumed_from']['execution_id'],"
+        }
+      ]
+    }
+  ],
+  "original_controller": "a1a373af962ffe940dcb971e3d28a3a67104e9ca",
+  "schema": "otzaria.original-release-device-consumer-inverse/1",
+  "scope": "Exact closed original export only; no producer compilation, graph extraction or native re-export"
+}
