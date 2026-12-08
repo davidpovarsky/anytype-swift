@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha-heading-r4-original-independent-invoker-whole-inverse/1",
+  "parent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/invoke-one-independent-read-r3-native-backend.py",
+    "bytes": 2161,
+    "sha256": "f9ce50fbe783757dc61fe80257c37b7ccdeaf1cf13cdde5ff0f78d4244dc5a8d",
+    "gitBlob": "08ca389d636bb8563872704ecb9c6289701e0ce1"
+  },
+  "child": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/independent-r1/invoke-one-independent-read-r4-unique-profile.py",
+    "bytes": 2184,
+    "sha256": "71ce25d18fd4979f02b7c4094b5faab5e4559c89ad25abdc1f9e40946885c4d6",
+    "gitBlob": "2326cc4e9aacfdf8e92a381f8e2f5a027bf9c7ab"
+  },
+  "operations": [
+    {
+      "before": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1')",
+      "after": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/independent-r1')",
+      "count": 1,
+      "parentSHA256": "f9ce50fbe783757dc61fe80257c37b7ccdeaf1cf13cdde5ff0f78d4244dc5a8d",
+      "childSHA256": "2d1d15fc9890020c7d48f68f07c40b02d35e8deaf8161c846ec96dab39e7bbc9"
+    },
+    {
+      "before": "expected={'cold-control-independent-read-r3-native-backend.py': (19446, '7d74cf26302114eb64d527a6fae32c3e6a16f7f1400dbad00019785525a2e5db'), 'launch-cold-control-independent-read-r3-native-backend.py': (7669, '1e0a3ab4ce78eb7faa1f9662d8ecc4290675ff0f1971b1cb6bb17f2b2c0f34df'), 'root-one-original-independent-stage-read-r3.json': (9640, '24c38de5f286d6060e8f62d7834c222d26ab8a8d5209867d1cce50cc11b64488'), 'full-source-and-actual-public-readback-r3.json': (11402, 'b020de594d5b906a9154cca3ed03850cc3cdefc136882caffe6ec2ee065db076'), 'exclusive-independent-read-intent-r3.json': (1881, 'f9270ea77f7036fdf09f4d32c168c86ef72dbfa87d6212778e61cca8b37ba5a9')}",
+      "after": "expected={'cold-control-independent-read-r4-unique-profile.py': (19454, '9707bb573ff1e5eefcb68071ddfea0b56194dd4ba1e88b7e541dee3db1a03c8b'), 'launch-cold-control-independent-read-r4-unique-profile.py': (7669, 'd498fcc07b5943e467daef5ae63799d1fb8282188ab18eb7956beaf3f98965e2'), 'root-one-original-stage-independent-read-grant-r4.json': (7564, 'f1161619e0f051bd5e7957f926741067492458287e9dea0a3dc67160b81265d6'), 'full-independent-source-and-actual-public-readback-r4.json': (8155, 'f0f5e2f39fab826f273bc0be1b08d6a446275deb6b499fe62cf12694a3921f6a'), 'exclusive-independent-read-intent-r4.json': (2985, 'bbc8116cb7344b1ae69cd337e6a532d684c5bb5884832ccd5c0117fd237b173d')}",
+      "count": 1,
+      "parentSHA256": "2d1d15fc9890020c7d48f68f07c40b02d35e8deaf8161c846ec96dab39e7bbc9",
+      "childSHA256": "385a011b58b0d8dbe1d622af5226dfa24af114f329a6bacd196f58a5868bf6cd"
+    },
+    {
+      "before": "for name in ['cold-control-independent-read-r3-native-backend-transport.json', 'cold-control-independent-read-r3-native-backend-stdout.bin', 'cold-control-independent-read-r3-native-backend-stderr.bin', 'cold-control-independent-closure-r3-native-backend.json', 'cold-controller-stage-r3-native-backend.json', 'independent-read-started-r3-native-backend.json']:",
+      "after": "for name in ['cold-control-independent-read-r4-unique-profile-transport.json', 'cold-control-independent-read-r4-unique-profile-stdout.bin', 'cold-control-independent-read-r4-unique-profile-stderr.bin', 'cold-control-independent-closure-r4-unique-profile.json', 'cold-controller-stage-r4-unique-profile.json', 'independent-read-started-r4-unique-profile.json']:",
+      "count": 1,
+      "parentSHA256": "385a011b58b0d8dbe1d622af5226dfa24af114f329a6bacd196f58a5868bf6cd",
+      "childSHA256": "1d819ca4f7b0d34f6fcac9cc420b399fe18fde06f1bfc28bf56423d09073a7ab"
+    },
+    {
+      "before": "record={'schema':'pinkha-heading-cold-independent-read-started/2','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-original-independent-stage-read-r3.json'][1],'intentSHA256':expected['exclusive-independent-read-intent-r3.json'][1],'count':1,'nativeInvocations':0,'state':'ONE_ORIGINAL_LAUNCHER_EXEC_NOW'}",
+      "after": "record={'schema':'pinkha-heading-cold-independent-read-started/2','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-original-stage-independent-read-grant-r4.json'][1],'intentSHA256':expected['exclusive-independent-read-intent-r4.json'][1],'count':1,'nativeInvocations':0,'state':'ONE_ORIGINAL_LAUNCHER_EXEC_NOW'}",
+      "count": 1,
+      "parentSHA256": "1d819ca4f7b0d34f6fcac9cc420b399fe18fde06f1bfc28bf56423d09073a7ab",
+      "childSHA256": "bed61be7a2d3969e1e0b7801426abf4f453e59196180141211d1dd360c0d1ae6"
+    },
+    {
+      "before": "with (D/'independent-read-started-r3-native-backend.json').open('x')",
+      "after": "with (D/'independent-read-started-r4-unique-profile.json').open('x')",
+      "count": 1,
+      "parentSHA256": "bed61be7a2d3969e1e0b7801426abf4f453e59196180141211d1dd360c0d1ae6",
+      "childSHA256": "c2e47568ab00c8dae7d1de2ca36c55aa18d870e1fe340c2d3a56668a9add688b"
+    },
+    {
+      "before": "str(D/'launch-cold-control-independent-read-r3-native-backend.py')",
+      "after": "str(D/'launch-cold-control-independent-read-r4-unique-profile.py')",
+      "count": 1,
+      "parentSHA256": "c2e47568ab00c8dae7d1de2ca36c55aa18d870e1fe340c2d3a56668a9add688b",
+      "childSHA256": "71ce25d18fd4979f02b7c4094b5faab5e4559c89ad25abdc1f9e40946885c4d6"
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "literalNormalizedASTExact": true,
+  "originalFiveInputChecks": true,
+  "originalSixAbsenceChecks": true,
+  "atomicExclusiveMarkerBeforeExecv": true,
+  "markerNeverRemoved": true,
+  "grant": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/independent-r1/root-one-original-stage-independent-read-grant-r4.json",
+    "bytes": 7564,
+    "sha256": "f1161619e0f051bd5e7957f926741067492458287e9dea0a3dc67160b81265d6",
+    "gitBlob": "54a203e63d00543103b69e9c4a98793ed659b0b6"
+  },
+  "sourceAndLauncherUnchanged": true,
+  "resourceAccounting": {
+    "MacSourceIncludedOnce": {
+      "diskMiB": 64,
+      "memoryMiB": 256
+    },
+    "resourcesReleased": false,
+    "separateGCP": {
+      "diskMiB": 256,
+      "memoryMiB": 512
+    },
+    "totalResearchHeld": {
+      "diskMiB": 2624,
+      "memoryMiB": 2304
+    }
+  }
+}
