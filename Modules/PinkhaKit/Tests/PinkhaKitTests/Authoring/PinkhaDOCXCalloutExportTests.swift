@@ -214,7 +214,7 @@ final class PinkhaDOCXCalloutExportTests: XCTestCase {
         let declaration = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
         let namespaces = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
         let paragraph = "<w:p><w:pPr><w:jc w:val=\"left\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Original &amp; e\u{0301}</w:t></w:r></w:p>"
-        let section = "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr></w:sectPr>"
+        let section = "<w:sectPr><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/></w:sectPr>"
         XCTAssertEqual(parts["word/document.xml"], Data((declaration + "<w:document \(namespaces)><w:body>\(paragraph)\(section)</w:body></w:document>").utf8))
         XCTAssertEqual(parts["customXml/item1.xml"], Data((declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"callout-space\" objectID=\"callout-document\"><block id=\"original\"></block></pinkhaExport>").utf8))
         XCTAssertEqual(parts.count, 10)
