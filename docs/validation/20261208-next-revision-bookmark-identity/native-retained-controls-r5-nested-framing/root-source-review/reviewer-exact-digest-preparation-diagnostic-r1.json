@@ -1,0 +1,21 @@
+{
+  "actualExpectedDigest": "3fa91434cf4b3ac68e3d280b88d270ba45a6e3230b3501726c270d24f7889b4f",
+  "correction": "Correct the reviewer-only abbreviated SOURCE_DELIVERY expected digest to the already independently read 64-character digest.",
+  "failure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_57d5abc9142e4f9c9fd91984bf9556f9/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.27,
+    "hub_request_id": "hreq_4d86233462f2450c",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_57d5abc9142e4f9c9fd91984bf9556f9/script.py\", line 29, in <module>\n    delivery=json.loads(read(N/\"SOURCE_DELIVERY.json\",{\"bytes\":19390,\"sha256\":\"3fa91434cf4b3ac68e3d280b88d270d24f7889b4f\",\"gitBlobSHA\": \"9fd0c8034f6ba956a5be0d1f12e1fcb406c4fc92\"} if False else {\"bytes\":19390,\"sha256\":\"3fa91434cf4b3ac68e3d280b88d270d24f7889b4f\"}))\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_57d5abc9142e4f9c9fd91984bf9556f9/script.py\", line 16, in read\n    if k in expected:assert row[k]==expected[k],(str(p),k,row[k],expected[k])\n                            ^^^^^^^^^^^^^^^^^^^\nAssertionError: ('/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/SOURCE_DELIVERY.json', 'sha256', '3fa91434cf4b3ac68e3d280b88d270ba45a6e3230b3501726c270d24f7889b4f', '3fa91434cf4b3ac68e3d280b88d270d24f7889b4f')",
+    "returncode": 1,
+    "sudo": true
+  },
+  "scope": "Read-only offline reviewer preparation; no original runtime mutated or run"
+}

@@ -1,0 +1,2859 @@
+{
+  "MacActions": 0,
+  "Native": 0,
+  "actualAllocationAndLaunchAbsent": true,
+  "all21ImmutableCopiesCompleteEqual": true,
+  "all320ProtectedOriginalsUnchanged": true,
+  "atUTC": "2026-12-08T19:00:33.128332+00:00",
+  "component": {
+    "all15OriginalFixtureMethods": true,
+    "allFiveActualInputs": [
+      {
+        "bytes": 7761,
+        "mode": "100644",
+        "relative": "Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+        "sha": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+        "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471",
+        "verifiedCompleteBytes": 7761
+      },
+      {
+        "bytes": 1163,
+        "mode": "100644",
+        "relative": "Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift",
+        "sha": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+        "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b",
+        "verifiedCompleteBytes": 1163
+      },
+      {
+        "bytes": 17667,
+        "mode": "100644",
+        "relative": "Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+        "sha": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+        "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f",
+        "verifiedCompleteBytes": 17667
+      },
+      {
+        "bytes": 398,
+        "mode": "100644",
+        "relative": "Package.swift",
+        "sha": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+        "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5",
+        "verifiedCompleteBytes": 398
+      },
+      {
+        "bytes": 53736,
+        "mode": "100644",
+        "relative": "run-baseline.py",
+        "sha": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+        "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213",
+        "verifiedCompleteBytes": 53736
+      }
+    ],
+    "methods": [
+      "testNativeRevisionNamesSurviveStoreRecreation",
+      "testUnknownMetadataRemainsUntouched",
+      "testConcurrentMetadataMutationIsNotOverwritten",
+      "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+      "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+      "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+      "testDuplicateNativeBlockIDsAreRejected",
+      "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+      "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+      "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+      "testRevisionComparisonDetectsByteDistinctCanonicalText",
+      "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+      "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+      "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+      "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+    ],
+    "nativeCommand": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r5-255b921a/component",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r5-255b921a/component/.build",
+      "--jobs",
+      "2",
+      "--filter",
+      "PinkhaRevisionBookmarksTests"
+    ],
+    "originalProductAndProtocolAndManifestUnchanged": true,
+    "sourceInputBytes": 80725
+  },
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "fixedSourceCommit": "b53c750503202812529d64b16e153f27bb0508d8",
+  "freshRootFixedGitBodies": [
+    {
+      "bytes": 53736,
+      "completeActualToolBodyCompared": true,
+      "completeOriginalLocalBodyEqual": true,
+      "gitBlobSHA": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+      "path": "docs/validation/20261208-next-revision-bookmark-identity/native-retained-controls-r5-nested-framing/baseline/run_original_revision_bookmarks.py",
+      "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213"
+    },
+    {
+      "bytes": 7192,
+      "completeActualToolBodyCompared": true,
+      "completeOriginalLocalBodyEqual": true,
+      "gitBlobSHA": "1c9aa470c28884c8771be77b6c324782e78466a0",
+      "path": "docs/validation/20261208-next-revision-bookmark-identity/native-retained-controls-r5-nested-framing/baseline/native-spec.json",
+      "sha256": "b526292e718d98a7731b65d33cead0b5b5366965ad27ba0e9fdbd044d554f975"
+    },
+    {
+      "bytes": 27706,
+      "completeActualToolBodyCompared": true,
+      "completeOriginalLocalBodyEqual": true,
+      "gitBlobSHA": "12a47cdcc47b315a6902b4e1736f00907e8c6919",
+      "path": "docs/validation/20261208-next-revision-bookmark-identity/native-retained-controls-r5-nested-framing/baseline/outer/remote_supervisor.py",
+      "sha256": "bc83022e601bbff3f82ec2cdef57105c35093b47dbdd3ca1894688045519c2ca"
+    },
+    {
+      "bytes": 24912,
+      "completeActualToolBodyCompared": true,
+      "completeOriginalLocalBodyEqual": true,
+      "gitBlobSHA": "8feefccbfa56bf134f680444e1d550acf4679392",
+      "path": "docs/validation/20261208-next-revision-bookmark-identity/native-retained-controls-r5-nested-framing/baseline/outer/gcp_launcher.template.py",
+      "sha256": "ef788b0ac5389e73c9afe74bfe33ae7d4fd7f7a151ea0be895981cdaecdcaa54"
+    }
+  ],
+  "freshRootFixedGitBodyCount": 4,
+  "freshRootFixedGitBytes": 113546,
+  "functionGroups": [
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [
+        "validate_controls"
+      ],
+      "count": 36,
+      "functionBodies": {
+        "absent": {
+          "afterSHA256": "d4445f4bc251516bc269914492b27a6aa0a1b7bfd4898fe2e6d7e3ca8fcbdf14",
+          "beforeSHA256": "d4445f4bc251516bc269914492b27a6aa0a1b7bfd4898fe2e6d7e3ca8fcbdf14"
+        },
+        "acquire": {
+          "afterSHA256": "2bf6c057e9694be0517e6ffd32ef8478ac27f9145e01c2a83a2c4febe9bbc291",
+          "beforeSHA256": "2bf6c057e9694be0517e6ffd32ef8478ac27f9145e01c2a83a2c4febe9bbc291"
+        },
+        "actual_cases": {
+          "afterSHA256": "087e0252f3316231a31335c8e163e9d6e33e0d0257ef0199630083ffecd2fa21",
+          "beforeSHA256": "087e0252f3316231a31335c8e163e9d6e33e0d0257ef0199630083ffecd2fa21"
+        },
+        "allocated_owned_bytes": {
+          "afterSHA256": "210396d3d487769aca0430c265f9efe2c5d7a554aa1757522b5d7442f0ec2f45",
+          "beforeSHA256": "210396d3d487769aca0430c265f9efe2c5d7a554aa1757522b5d7442f0ec2f45"
+        },
+        "amount": {
+          "afterSHA256": "e0b3a3c64cef87760f3e2a7b79a09642c8f7f2a097622ec8b2549fb19a4c22c1",
+          "beforeSHA256": "e0b3a3c64cef87760f3e2a7b79a09642c8f7f2a097622ec8b2549fb19a4c22c1"
+        },
+        "capacity": {
+          "afterSHA256": "415a62a53eae2b27c92234a571b3d263aaa366071aadbeb538b413bf8aa14e88",
+          "beforeSHA256": "415a62a53eae2b27c92234a571b3d263aaa366071aadbeb538b413bf8aa14e88"
+        },
+        "close_phase": {
+          "afterSHA256": "f1b167c5d9385c96f91dd2078d11a7ace9f30d8a7dc557ab89d1cce9d7dff613",
+          "beforeSHA256": "f1b167c5d9385c96f91dd2078d11a7ace9f30d8a7dc557ab89d1cce9d7dff613"
+        },
+        "command": {
+          "afterSHA256": "74dcb243bae58397184ff9ecfc5a9d9dec647251f0560a6d0e583b82fab07300",
+          "beforeSHA256": "74dcb243bae58397184ff9ecfc5a9d9dec647251f0560a6d0e583b82fab07300"
+        },
+        "current_child_closure": {
+          "afterSHA256": "260f0e8686ce075977a2098e2dfe8e555dca6560fc5d1d89f0e782d8b4eb2b54",
+          "beforeSHA256": "260f0e8686ce075977a2098e2dfe8e555dca6560fc5d1d89f0e782d8b4eb2b54"
+        },
+        "exact_input": {
+          "afterSHA256": "c325d4faa43d90b67cca94e0cef91cc463c62577c1d7dabf5729a7eea23d7c41",
+          "beforeSHA256": "c325d4faa43d90b67cca94e0cef91cc463c62577c1d7dabf5729a7eea23d7c41"
+        },
+        "execute_baseline": {
+          "afterSHA256": "5b58a4d717fd7326d79d03c8c6f07eaad340b697d9215b1a82179d36edff1e0f",
+          "beforeSHA256": "5b58a4d717fd7326d79d03c8c6f07eaad340b697d9215b1a82179d36edff1e0f"
+        },
+        "interrupted": {
+          "afterSHA256": "2146adaa7151922bb21a13da60b56613bc9dd15b0b0ffda34fe493bdad6d94d1",
+          "beforeSHA256": "2146adaa7151922bb21a13da60b56613bc9dd15b0b0ffda34fe493bdad6d94d1"
+        },
+        "lease_save": {
+          "afterSHA256": "ca09ae1e891602df8fe9d2047a555db43a6138b41d89e3f917f03017b0674b1a",
+          "beforeSHA256": "ca09ae1e891602df8fe9d2047a555db43a6138b41d89e3f917f03017b0674b1a"
+        },
+        "load_accounting": {
+          "afterSHA256": "390567c70184b043dbda115185ba815aac53fb221a265c84afe91384cd855c54",
+          "beforeSHA256": "390567c70184b043dbda115185ba815aac53fb221a265c84afe91384cd855c54"
+        },
+        "main": {
+          "afterSHA256": "6f7a364993b6f49ec06ff7e6f7d36ccc80d358bd8f830c19942f3694cd95030e",
+          "beforeSHA256": "6f7a364993b6f49ec06ff7e6f7d36ccc80d358bd8f830c19942f3694cd95030e"
+        },
+        "materialize_package": {
+          "afterSHA256": "881701566c507d543e39dba586809236ef3e3154432d4ab9497d2a8be8e70ac2",
+          "beforeSHA256": "881701566c507d543e39dba586809236ef3e3154432d4ab9497d2a8be8e70ac2"
+        },
+        "normalized_content": {
+          "afterSHA256": "2869b584381649ce14a996f6767fad35c929fe0ae1eb2dcd921af277ffdd5541",
+          "beforeSHA256": "2869b584381649ce14a996f6767fad35c929fe0ae1eb2dcd921af277ffdd5541"
+        },
+        "now": {
+          "afterSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+          "beforeSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+        },
+        "observe_budget": {
+          "afterSHA256": "35862aff37c4c32504e3fa65e09e700398c5d43ca839697ad83ca4cd0cc4613b",
+          "beforeSHA256": "35862aff37c4c32504e3fa65e09e700398c5d43ca839697ad83ca4cd0cc4613b"
+        },
+        "package_rows": {
+          "afterSHA256": "d0dbc1e8f9ea204299cda66263a268485e70dcb3b27f253145967880f96785e2",
+          "beforeSHA256": "d0dbc1e8f9ea204299cda66263a268485e70dcb3b27f253145967880f96785e2"
+        },
+        "policy_and_toolchain": {
+          "afterSHA256": "9e98900953c17fb14204f1e091a88a93c553b0e44f81b594d17109cfe06bec6b",
+          "beforeSHA256": "9e98900953c17fb14204f1e091a88a93c553b0e44f81b594d17109cfe06bec6b"
+        },
+        "policy_inputs": {
+          "afterSHA256": "0b882c9cdd77b8470b1e7abee1f1b149d06509b51e095d15203361f0f7406ee4",
+          "beforeSHA256": "0b882c9cdd77b8470b1e7abee1f1b149d06509b51e095d15203361f0f7406ee4"
+        },
+        "protected_original_route_snapshot": {
+          "afterSHA256": "c3a79e4c13cf70d58e41f1fbd7b7672ed567d8d278acbd113f62e7349928d46c",
+          "beforeSHA256": "c3a79e4c13cf70d58e41f1fbd7b7672ed567d8d278acbd113f62e7349928d46c"
+        },
+        "put": {
+          "afterSHA256": "abd1d84fd0a66f573ac67f00d73b38967ac0b8b1ecf35cf8e8b18406f95abd91",
+          "beforeSHA256": "abd1d84fd0a66f573ac67f00d73b38967ac0b8b1ecf35cf8e8b18406f95abd91"
+        },
+        "reap_owned": {
+          "afterSHA256": "fa9fc3feab19ec4c22e8ee929bd5672939c4c5e8e3f6ae6c9ffe7f0564695611",
+          "beforeSHA256": "fa9fc3feab19ec4c22e8ee929bd5672939c4c5e8e3f6ae6c9ffe7f0564695611"
+        },
+        "regular": {
+          "afterSHA256": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1",
+          "beforeSHA256": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1"
+        },
+        "remaining": {
+          "afterSHA256": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612",
+          "beforeSHA256": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612"
+        },
+        "run": {
+          "afterSHA256": "35798eaa27ee053e7e1134dfb6e27932331a724c3834e728a2343b423d470a52",
+          "beforeSHA256": "35798eaa27ee053e7e1134dfb6e27932331a724c3834e728a2343b423d470a52"
+        },
+        "save": {
+          "afterSHA256": "51dfe84eee042fec50f6f7087f69b5e86011bfa7186fd4b5914f517c9019c16e",
+          "beforeSHA256": "51dfe84eee042fec50f6f7087f69b5e86011bfa7186fd4b5914f517c9019c16e"
+        },
+        "seal_complete_phase": {
+          "afterSHA256": "2575f6485b310c004eb0e994589c2be51fdcc84e29797760943a1c49336bc28a",
+          "beforeSHA256": "2575f6485b310c004eb0e994589c2be51fdcc84e29797760943a1c49336bc28a"
+        },
+        "sha": {
+          "afterSHA256": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4",
+          "beforeSHA256": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4"
+        },
+        "source_snapshot": {
+          "afterSHA256": "f8838754ce1a1e9ff9b0a8dec1cb53f88c1d2565bc1eb7c34a303d8c76670b82",
+          "beforeSHA256": "f8838754ce1a1e9ff9b0a8dec1cb53f88c1d2565bc1eb7c34a303d8c76670b82"
+        },
+        "stable_identity": {
+          "afterSHA256": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e",
+          "beforeSHA256": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e"
+        },
+        "stop_owned": {
+          "afterSHA256": "e46dd939b08fcea7d1799f8c835c5b0401a8c4065a01bc4b6e3ecbfbd3ba10e6",
+          "beforeSHA256": "e46dd939b08fcea7d1799f8c835c5b0401a8c4065a01bc4b6e3ecbfbd3ba10e6"
+        },
+        "tree": {
+          "afterSHA256": "a4559814ac311b187e33538c2004126281910b05dbb4d6a2ef18c67843246410",
+          "beforeSHA256": "a4559814ac311b187e33538c2004126281910b05dbb4d6a2ef18c67843246410"
+        },
+        "validate_controls": {
+          "afterSHA256": "348826111c430a4a4f4e4a5fbdf6c6a7dfdcf1c9aaf5897237e3b4bbfdca49e5",
+          "beforeSHA256": "023bd7f692fb4259c734e576c580f3eb399ab1d99c30369d37dafbc4167a02f5"
+        }
+      },
+      "group": "native"
+    },
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [
+        "reconcile"
+      ],
+      "count": 12,
+      "functionBodies": {
+        "absent": {
+          "afterSHA256": "a5f4632891118f29aaf439ba7c1e39a08cc6d4c40030b3b6958e5cf1ac8a84cb",
+          "beforeSHA256": "a5f4632891118f29aaf439ba7c1e39a08cc6d4c40030b3b6958e5cf1ac8a84cb"
+        },
+        "forward_cancel": {
+          "afterSHA256": "ab353efe93e97ad92e27a8bd89090bc709f904335853613a2421f0138bf4bcf0",
+          "beforeSHA256": "ab353efe93e97ad92e27a8bd89090bc709f904335853613a2421f0138bf4bcf0"
+        },
+        "now": {
+          "afterSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+          "beforeSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+        },
+        "observe": {
+          "afterSHA256": "3b0b3318523b119c88e10c8fd26d3a769a3d38a23b3b96da4859a808c0733404",
+          "beforeSHA256": "3b0b3318523b119c88e10c8fd26d3a769a3d38a23b3b96da4859a808c0733404"
+        },
+        "observe_cancel": {
+          "afterSHA256": "b9063853a2ba7e55feb4b34883ca44a009d186d5c45ce0640e17936799cf1f14",
+          "beforeSHA256": "b9063853a2ba7e55feb4b34883ca44a009d186d5c45ce0640e17936799cf1f14"
+        },
+        "on_signal": {
+          "afterSHA256": "2abb7c9556d60d17f1aea80b1ef0086877913a8346be2200b5c8605eccc1ed0b",
+          "beforeSHA256": "2abb7c9556d60d17f1aea80b1ef0086877913a8346be2200b5c8605eccc1ed0b"
+        },
+        "put": {
+          "afterSHA256": "e49bc3145ac6b1c53fbeee260f3b87278325582c64ab5f86816183f0d819d6dd",
+          "beforeSHA256": "e49bc3145ac6b1c53fbeee260f3b87278325582c64ab5f86816183f0d819d6dd"
+        },
+        "reap": {
+          "afterSHA256": "89d7e2adcae5e7d23f82b390d2881d0282b9fc258bd3abb3820c90d3481e56eb",
+          "beforeSHA256": "89d7e2adcae5e7d23f82b390d2881d0282b9fc258bd3abb3820c90d3481e56eb"
+        },
+        "reconcile": {
+          "afterSHA256": "ac487fabc97603377e48912c14f79c48cbddd16543d8178e56ab7593f1d114b2",
+          "beforeSHA256": "d59e01c552af58f135afe4f3e21275155123b69c5c26654b9fd8b9b67d46a846"
+        },
+        "regular": {
+          "afterSHA256": "c228cbf4e239c5a6366aa8bd44e7e302837f4731cae541383196183ddd5f5ac6",
+          "beforeSHA256": "c228cbf4e239c5a6366aa8bd44e7e302837f4731cae541383196183ddd5f5ac6"
+        },
+        "save": {
+          "afterSHA256": "fa5acd445b0758d18bfaa901f6eff5b618f28e1098f352f5c2fe87ea22225031",
+          "beforeSHA256": "fa5acd445b0758d18bfaa901f6eff5b618f28e1098f352f5c2fe87ea22225031"
+        },
+        "sha": {
+          "afterSHA256": "326c610547d0e77bf443c04b2d9e0876c547d1ea874482d38a325ce9a2ee7e7f",
+          "beforeSHA256": "326c610547d0e77bf443c04b2d9e0876c547d1ea874482d38a325ce9a2ee7e7f"
+        }
+      },
+      "group": "supervisor"
+    },
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [],
+      "count": 5,
+      "functionBodies": {
+        "directory": {
+          "afterSHA256": "5417382d41b568c78147f16c2ef38d404f5277dc98114f99b020d547ed62fa36",
+          "beforeSHA256": "5417382d41b568c78147f16c2ef38d404f5277dc98114f99b020d547ed62fa36"
+        },
+        "disk_admission": {
+          "afterSHA256": "9bc1b316c485875416be5714db022523b5959f1d57866d1c1d60010e07bbb604",
+          "beforeSHA256": "9bc1b316c485875416be5714db022523b5959f1d57866d1c1d60010e07bbb604"
+        },
+        "interrupted": {
+          "afterSHA256": "1cc22fde2b0fcb462eadb32edec7ba9d44109b3ba9267283387b352e09706e20",
+          "beforeSHA256": "1cc22fde2b0fcb462eadb32edec7ba9d44109b3ba9267283387b352e09706e20"
+        },
+        "record": {
+          "afterSHA256": "b85553b4a7e42009c307e3d19a4c0f41d3d2226e3f90e3edad3d87186e793edc",
+          "beforeSHA256": "b85553b4a7e42009c307e3d19a4c0f41d3d2226e3f90e3edad3d87186e793edc"
+        },
+        "regular": {
+          "afterSHA256": "1ef31e43b76877fbaea2d8d73304ccb83d31ce50bc31e7f2a093369018fe61db",
+          "beforeSHA256": "1ef31e43b76877fbaea2d8d73304ccb83d31ce50bc31e7f2a093369018fe61db"
+        }
+      },
+      "group": "bootstrap"
+    },
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [],
+      "count": 5,
+      "functionBodies": {
+        "absent": {
+          "afterSHA256": "0d5d81eb15e8686bb3be730fe3a3d7721dd617246c3d0e8419c10e76e7d29602",
+          "beforeSHA256": "0d5d81eb15e8686bb3be730fe3a3d7721dd617246c3d0e8419c10e76e7d29602"
+        },
+        "control_hash": {
+          "afterSHA256": "5f0aa501890abd5410f74e4d84d47ca1e3a2c115f9f4d807983228e3f311a697",
+          "beforeSHA256": "5f0aa501890abd5410f74e4d84d47ca1e3a2c115f9f4d807983228e3f311a697"
+        },
+        "identity": {
+          "afterSHA256": "34108aee399f3cbad70cf49529fb334a6ade3125b210dfa5ff0ffe06fa81befd",
+          "beforeSHA256": "34108aee399f3cbad70cf49529fb334a6ade3125b210dfa5ff0ffe06fa81befd"
+        },
+        "probe": {
+          "afterSHA256": "f8908c5d6502541cafb15400fede77abfb41f07bc82cd02c9817f3201dfe7b21",
+          "beforeSHA256": "f8908c5d6502541cafb15400fede77abfb41f07bc82cd02c9817f3201dfe7b21"
+        },
+        "take": {
+          "afterSHA256": "30d1251253c180871fc4a71cda34617da48a1fbcf0fc3bc78136b168cf5a6f02",
+          "beforeSHA256": "30d1251253c180871fc4a71cda34617da48a1fbcf0fc3bc78136b168cf5a6f02"
+        }
+      },
+      "group": "closure"
+    },
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [],
+      "count": 0,
+      "functionBodies": {},
+      "group": "cancel"
+    },
+    {
+      "allOtherFunctionsRawEqual": true,
+      "changedOnly": [],
+      "count": 18,
+      "functionBodies": {
+        "absent": {
+          "afterSHA256": "aca476a1d76d68d09b78f63058a949fd1cc3568e9cb0b04faaf05b43aa026c14",
+          "beforeSHA256": "aca476a1d76d68d09b78f63058a949fd1cc3568e9cb0b04faaf05b43aa026c14"
+        },
+        "digest": {
+          "afterSHA256": "884bb01e185f2d9d9430301d9fae0ad420aa9c9ab5ec6be9c82587a6bf0ed525",
+          "beforeSHA256": "884bb01e185f2d9d9430301d9fae0ad420aa9c9ab5ec6be9c82587a6bf0ed525"
+        },
+        "finish_local": {
+          "afterSHA256": "f6f13978dc55b783ef971611abac9651ceb8a439eaae8bd496c773eda0f381d5",
+          "beforeSHA256": "f6f13978dc55b783ef971611abac9651ceb8a439eaae8bd496c773eda0f381d5"
+        },
+        "now": {
+          "afterSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+          "beforeSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+        },
+        "observe": {
+          "afterSHA256": "08ca2d854fffed7f857e0355a2d26b27164c6d51047e1e6930c28725885bf66a",
+          "beforeSHA256": "08ca2d854fffed7f857e0355a2d26b27164c6d51047e1e6930c28725885bf66a"
+        },
+        "on_signal": {
+          "afterSHA256": "cde7b6af397648dd0a6e080be67578a81b5e7f41073f2e979d4b6588410b979c",
+          "beforeSHA256": "cde7b6af397648dd0a6e080be67578a81b5e7f41073f2e979d4b6588410b979c"
+        },
+        "plain": {
+          "afterSHA256": "ab41568b7667e6387ae343fc3aeb6fa9efad952ed22c0c060be60ef0adf22202",
+          "beforeSHA256": "ab41568b7667e6387ae343fc3aeb6fa9efad952ed22c0c060be60ef0adf22202"
+        },
+        "put": {
+          "afterSHA256": "296f3218bd91a1cd7a9c194dd820291da858a61f8572be2b79a773cb956f8f92",
+          "beforeSHA256": "296f3218bd91a1cd7a9c194dd820291da858a61f8572be2b79a773cb956f8f92"
+        },
+        "read_snapshot": {
+          "afterSHA256": "daacffe98bae315b47de7b2b1984718fcd4e3c223c6bb97cd3e4689d8ae34371",
+          "beforeSHA256": "daacffe98bae315b47de7b2b1984718fcd4e3c223c6bb97cd3e4689d8ae34371"
+        },
+        "reap": {
+          "afterSHA256": "a9e436308294e5c8ad2e05a903834d79592f3c6568f16579a15eac661b038c71",
+          "beforeSHA256": "a9e436308294e5c8ad2e05a903834d79592f3c6568f16579a15eac661b038c71"
+        },
+        "remote": {
+          "afterSHA256": "a6f59acd29756a868adf5b0352cb414484f4397919b3dee71613a259457704fa",
+          "beforeSHA256": "a6f59acd29756a868adf5b0352cb414484f4397919b3dee71613a259457704fa"
+        },
+        "request_cancel": {
+          "afterSHA256": "efb07049b528e043fc5108710dc4a04d1b8ae0ae4ffee6e5fa203ff514364593",
+          "beforeSHA256": "efb07049b528e043fc5108710dc4a04d1b8ae0ae4ffee6e5fa203ff514364593"
+        },
+        "run_small": {
+          "afterSHA256": "e3337e2c4c08f45287db4cb85920cea111ec548c209e57b62aba37622f60a398",
+          "beforeSHA256": "e3337e2c4c08f45287db4cb85920cea111ec548c209e57b62aba37622f60a398"
+        },
+        "save": {
+          "afterSHA256": "c05e457e8a88cf2ed91c1c0baffcb38a24bc2a38214a644d5c0a0ad0d73f31d0",
+          "beforeSHA256": "c05e457e8a88cf2ed91c1c0baffcb38a24bc2a38214a644d5c0a0ad0d73f31d0"
+        },
+        "ssh_argv": {
+          "afterSHA256": "e942861ab897ba5a4d32366eb2d4d6f758c33a08b3ccf8a4c6bd2662dc522abf",
+          "beforeSHA256": "e942861ab897ba5a4d32366eb2d4d6f758c33a08b3ccf8a4c6bd2662dc522abf"
+        },
+        "start": {
+          "afterSHA256": "af5b1e11e6871f8a23e43b08a1754581134d504a08592198a29d27e3dde50b52",
+          "beforeSHA256": "af5b1e11e6871f8a23e43b08a1754581134d504a08592198a29d27e3dde50b52"
+        },
+        "stop_local": {
+          "afterSHA256": "7294365f386fe19dde14a82e87c67302658139961b1c5694fe4c1129a4ac8c73",
+          "beforeSHA256": "7294365f386fe19dde14a82e87c67302658139961b1c5694fe4c1129a4ac8c73"
+        },
+        "wait_until": {
+          "afterSHA256": "5d8ddd4ae1f3f5da46514126d066843f2c75210a038ff71eb1b5b7d60987a689",
+          "beforeSHA256": "5d8ddd4ae1f3f5da46514126d066843f2c75210a038ff71eb1b5b7d60987a689"
+        }
+      },
+      "group": "launcher"
+    }
+  ],
+  "independentlyExpectedCompleteJSONMappings": true,
+  "independentlyExpectedCompletePythonMappings": true,
+  "nineOriginalAuthorHelpersRawEqual": [
+    "sha",
+    "git",
+    "meta",
+    "put",
+    "js",
+    "funcs",
+    "change",
+    "swapfn",
+    "inverse"
+  ],
+  "parserReplays": 0,
+  "publicationClassification": "Own review metadata/source only. Three complete private canonical input bodies were read and preserved; their raw bytes are not present in this proof.",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "reviewerDiagnostic": "One initial read-only oversized source packet was rejected as incomplete; complete bounded source packets were used. No runtime source was changed.",
+  "schema": "pinkha-root-independent-original-bookmark-r5-integration-mechanical-review/1",
+  "sourceFreeze": {
+    "bytes": 649917,
+    "gitBlobSHA": "02a73807f6e4af7cdcfa4289622fb31afdfddc94",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/complete-original-bookmark15-r5-source-freeze-r1.json",
+    "sha256": "69ffa1195eff43a168e8d85eb3b57e26338096d01543e23fde4acbe8d8354a01"
+  },
+  "status": "COMPLETE_ORIGINAL_R5_SOURCE_BINDING_CLEAR",
+  "uniqueFullInputBytes": 70077545,
+  "uniqueFullInputCount": 359,
+  "uniqueFullInputs": [
+    {
+      "bytes": 2029,
+      "gitBlobSHA": "436865d2347b983eb2e52515d814b2f5f3cf4fa2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r3-callout-candidate-r1.json",
+      "sha256": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e"
+    },
+    {
+      "bytes": 21994,
+      "gitBlobSHA": "6b9008c8f54c88c33769f08d876f1ec4918d3820",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/create-original-retained-bookmark15-controls-r1.py",
+      "sha256": "f717eb6f144e4b4ffde959fb71be90247af1cbf5b184efabcd875fbc81d382cb"
+    },
+    {
+      "bytes": 3488,
+      "gitBlobSHA": "f561accde23a6b3e0ab52ad706f6767ecd30f28c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/README.md",
+      "sha256": "57f18f2d01cd67f35bc8c6cd23177618f6446abc3bfbb1312f50b31b6feb3c99"
+    },
+    {
+      "bytes": 6488,
+      "gitBlobSHA": "d4bb53c0ae172932ea4c713c5fc3437f6e839280",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/SOURCE_DELIVERY.json",
+      "sha256": "8c1a1b865601bafdfc6b165fe9c8fd67454ea8779c5d26283a1f68321457ddc4"
+    },
+    {
+      "bytes": 10897,
+      "gitBlobSHA": "2eb915fae5713cb5b81172bb6677bfafa47e3757",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/actual-sentinel-terminal-result-r1.json",
+      "sha256": "f9af962c8e23328b48e59d37bfbcc2b2ef747c65d56feb17d0eb790276fff77f"
+    },
+    {
+      "bytes": 20631,
+      "gitBlobSHA": "158f93ad3201039d9daf5420f89c6ebb77ed34d2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-original-seven-gcp-body-intake-r1.json",
+      "sha256": "8e537f843538da54e678b6a9e1313db410214518d23901cd60e6bd3c669270c1"
+    },
+    {
+      "bytes": 10433,
+      "gitBlobSHA": "fb06dd126f22d8756745a92ac7e3d2b5d348b335",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/SOURCE_PROPOSAL.json",
+      "sha256": "ad884721d081be20ec4a6947b62addcd7aaeeb3b917757facddc6bc7fd495088"
+    },
+    {
+      "bytes": 2527,
+      "gitBlobSHA": "eebb11f74a142a62f59e266d7c8c00b7fb199310",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/actual-failure-audit-transport-r2.json",
+      "sha256": "b3896921da6af50c41dc88ab6d53760edbc87971177b257620cc5288c04ba6a6"
+    },
+    {
+      "bytes": 11737191,
+      "gitBlobSHA": "c65028920fe4b43afeb5de23edbfca59204e895c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/actual-failure-mac1-r2.json",
+      "sha256": "6e2bed1746647813a2c69fc7a6e514b3171271df0fb938bf8e340d72269b7c9c"
+    },
+    {
+      "bytes": 2769,
+      "gitBlobSHA": "c72548d99471962c000fc4e1f0500fe87bac0505",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/actual-failure-mac1-r2.py",
+      "sha256": "634169173d4c9f9c888f1aabee9133123a37c8d91326f5e0ecb076651fe2e471"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/actual-failure-mac1-r2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11737191,
+      "gitBlobSHA": "c65028920fe4b43afeb5de23edbfca59204e895c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/actual-failure-mac1-r2.stdout",
+      "sha256": "6e2bed1746647813a2c69fc7a6e514b3171271df0fb938bf8e340d72269b7c9c"
+    },
+    {
+      "bytes": 1999,
+      "gitBlobSHA": "f7b344e1f125d31cdc29a9a9f07481f55aaf31ab",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/authorized-one-raw-read-invocation-bookmark15-r1.template.py",
+      "sha256": "697eee2a6a00c4b939ec425d71af72541a153c76bdb58f142b7d977b16774230"
+    },
+    {
+      "bytes": 1999,
+      "gitBlobSHA": "f7b344e1f125d31cdc29a9a9f07481f55aaf31ab",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/authorized-one-raw-read-invocation-r1.py",
+      "sha256": "697eee2a6a00c4b939ec425d71af72541a153c76bdb58f142b7d977b16774230"
+    },
+    {
+      "bytes": 5514,
+      "gitBlobSHA": "7adf90f0f28ec5df6c85108d51b197620762e43c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/bind-original-one-use-raw-read-bookmark15-r1.py",
+      "sha256": "0c1e51beac6546dd99eaa5b6dfded4d8d4b8b1bcf3fb9c5d135429a3ab23ce35"
+    },
+    {
+      "bytes": 3705,
+      "gitBlobSHA": "cdcc0aa466f8023c4ad158cc0f4c0c53dddaf86e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/complete-full-source-public-readback-r1.json",
+      "sha256": "7375e877d444bf09dacfd984f729ed055541834306250d32373cb9ed05b1769a"
+    },
+    {
+      "bytes": 3826,
+      "gitBlobSHA": "7e7c4d0701fbebd9ab7cad2f5f43edafb4258468",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/complete-one-use-source-public-readback-r1.json",
+      "sha256": "ff3f459d403b534e53030332690ad4211610199df3806ca8ac4e1ea67b2a1196"
+    },
+    {
+      "bytes": 62413,
+      "gitBlobSHA": "443858406eea3438e439b087400df2ac0dfeedb1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/complete-private-original36-body-and-native-diagnosis-r1.json",
+      "sha256": "20f5f6fb25f6399fc6f10281e080fc9e03da64069f417d9836fbe42115526b59"
+    },
+    {
+      "bytes": 7934,
+      "gitBlobSHA": "2ad7640fd250c04313cd81ce2e62c28b0fd1747a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/create-original-bookmark15-raw-reader-source-r1.py",
+      "sha256": "a7093a839e254cad69c394c1dfbe887a315d1e4f8f188081cba164e022569289"
+    },
+    {
+      "bytes": 9968,
+      "gitBlobSHA": "1ef6bc3853939330573d93765ccc81e376790afc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/000-actual-cases.json",
+      "sha256": "594a4e86d5eedc5c0be5774e68dbd55716fd63587a053a14470e27753799dac9"
+    },
+    {
+      "bytes": 939467,
+      "gitBlobSHA": "9efeb0391a597b28bbd2f2e4ad73b517d0eb7dcf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/001-complete-manifest.json",
+      "sha256": "a870b1afa9e7ca90953ac584bfb8230f58e141f3e06c48e813ccd179679d60dc"
+    },
+    {
+      "bytes": 7178,
+      "gitBlobSHA": "a6b8cdecffe630806e1066248b807f701257c273",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/002-executed-spec.json",
+      "sha256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+    },
+    {
+      "bytes": 3882687,
+      "gitBlobSHA": "a427360c029fc9b77b47b2f938f37bb632a78a8f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/003-execution-receipt-before-seal.json",
+      "sha256": "a4accaa2505cf54dcff03ac2575910164c43a56bb7efbb4a2c1943ee36bf16bc"
+    },
+    {
+      "bytes": 621,
+      "gitBlobSHA": "4aef57065635b124f23b3ebe906fb0c4a0ac10c6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/004-original-native15.stderr",
+      "sha256": "4847b8a6b4e28c87ce48ac7552905188e7d8ef1424cc18f76f8e1935b32b75c7"
+    },
+    {
+      "bytes": 7442,
+      "gitBlobSHA": "0806c0f74c88934921929dd664a2912c7f0c7a3f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/005-original-native15.stdout",
+      "sha256": "916dd7633a6311733ea42d8d7a3b6944ff217674e1029bb2238d699ec5742ace"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/006-read-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "9a543c76c126b3adc608ce0b71829030e23ef161",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/007-read-1.stdout",
+      "sha256": "3d96a1f980432258458ba8bc03cca01c9fe769db99b625b88c829a31e7b0009a"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/008-read-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/009-read-10.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/010-read-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/011-read-2.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/012-read-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobSHA": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/013-read-3.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "156c118032d5dbcad7097b0cc1bb24ee84a59d72",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/014-read-4.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "gitBlobSHA": "1b0f2ac9777e4f29e87fa4b3e03628285366b803",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/015-read-4.stdout",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/016-read-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "gitBlobSHA": "1e22d1247b39a774457094ce741ed43f0037e80b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/017-read-5.stdout",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/018-read-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "gitBlobSHA": "a53ce04491c76edad580ad796cff34b62f28c4c6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/019-read-6.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/020-read-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11837,
+      "gitBlobSHA": "df3a5db857a76382009d99ab96d8b44db54fb9f8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/021-read-7.stdout",
+      "sha256": "b921feb18e071c02caec6f212db25dc19480a4b238b58e52eaf3855c41977fa3"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/022-read-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11575,
+      "gitBlobSHA": "963340e9afce374bab534bd217bd691959964cea",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/023-read-8.stdout",
+      "sha256": "6a801b4e9cc5b6304fdfdfb2243b9aff75ea2b27b4b8afaa3c1372032af3f458"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/024-read-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "9a543c76c126b3adc608ce0b71829030e23ef161",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/025-read-9.stdout",
+      "sha256": "3d96a1f980432258458ba8bc03cca01c9fe769db99b625b88c829a31e7b0009a"
+    },
+    {
+      "bytes": 3883719,
+      "gitBlobSHA": "4d45b523e76f070cad6f84cc523a6f0782539f4f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/026-receipt.json",
+      "sha256": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf"
+    },
+    {
+      "bytes": 1024,
+      "gitBlobSHA": "56312f9d7f8408b1e18cbc09a9ad72932be80b69",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/027-root-allocation.json",
+      "sha256": "cd6b19c0c79830fe3a6145beb8784448a00ad5ea607de1952e1c763c1b486d8a"
+    },
+    {
+      "bytes": 643,
+      "gitBlobSHA": "9c6eccb7c37fe407cab5df55f922174852940b82",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/028-seal-readback.json",
+      "sha256": "d5c82fb80a52ca2e22ac5b9a30537edfcd723f9497e600ead35c1ba783d1c79b"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "ec884abf009e046209355cfe4a03d255cc9df497",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/029-source-after-final.json",
+      "sha256": "ab1e17fe6f41661e1f37252d624032e651040d926e1114c6afbf7b24307793f9"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "ec884abf009e046209355cfe4a03d255cc9df497",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/030-source-after.json",
+      "sha256": "ab1e17fe6f41661e1f37252d624032e651040d926e1114c6afbf7b24307793f9"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "ec884abf009e046209355cfe4a03d255cc9df497",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/031-source-before.json",
+      "sha256": "ab1e17fe6f41661e1f37252d624032e651040d926e1114c6afbf7b24307793f9"
+    },
+    {
+      "bytes": 14486,
+      "gitBlobSHA": "2c21fc19c160e071e53467f37a5af1c9bb159fa0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/032-bookmark-baseline-r1-20261208-supervisor.json",
+      "sha256": "a71eb4164fec40d7cc29c98af8a550a65d57c4edce04285f9e122d2ed81f8a1a"
+    },
+    {
+      "bytes": 1201,
+      "gitBlobSHA": "bbfdbcf2ab158ffc7dbd2d02260baaad996827a8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/033-.revision-bookmark-owner.json",
+      "sha256": "7630bc09c1a8948f13b5c2b35f29512aafb3f9c3830ef1df0fa227ad1528070c"
+    },
+    {
+      "bytes": 8279,
+      "gitBlobSHA": "891e7fffb879f18c9e6a99cd068793849ca8622e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/034-pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r1-20261208.json",
+      "sha256": "75d94a63fdc5f57ad284f9195bd00aaa0caa7562283640f8b0b85d1a9cf2cd6d"
+    },
+    {
+      "bytes": 1324,
+      "gitBlobSHA": "ce9bf41596215c1e416a67a16c56d177aeeb41bb",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/035-pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r1-20261208-supervisor.json",
+      "sha256": "58b76b0c878f59bf9d870841126a0540999fc05597f52516264156afcb8f5448"
+    },
+    {
+      "bytes": 4982,
+      "gitBlobSHA": "906014dffc922a0ecde4a21da8b238af62926c3c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/launch-actual-failure-read-r1.py",
+      "sha256": "8f76878b9059b747703377f5c3aa5324eea8d05d6b8818c3e98faf936bec7d9d"
+    },
+    {
+      "bytes": 31562,
+      "gitBlobSHA": "46e2f683f0a747678eae5b56ac53cb2b3dbba2dd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/one-use-publication-inputs-r1.json",
+      "sha256": "0872303f9026a9c6adda9f172264db87c44a279b1cc13e106af496b524d94223"
+    },
+    {
+      "bytes": 40956,
+      "gitBlobSHA": "fb0a23d9af88a0d06798748a53b7a99c4f7c2379",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/publication-inputs-r1.json",
+      "sha256": "780f41db7ab6b722b7421788400a7e8a88f805838a203450933f788f900126c0"
+    },
+    {
+      "bytes": 13201,
+      "gitBlobSHA": "94015670009d9d33504eeb5a128c3edb0d413468",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/qualify-original-private36-baseline15-r1.py",
+      "sha256": "3963624779cdcb9329e155c7aa022bde820af6dd8011b8d772b5b7fd24e2f623"
+    },
+    {
+      "bytes": 17628,
+      "gitBlobSHA": "3cb87eb3fee43a02ecd50fa3d7da8974df1a95b2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/root-complete-original-baseline15-result-and-closure-r1.json",
+      "sha256": "1f5e4954666b4aced1ce45a881b1f49845827962698a2fd13f99f41b027c14a4"
+    },
+    {
+      "bytes": 7953,
+      "gitBlobSHA": "414513dbf79671260a00db9e6bdee5c20f6b729d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/root-complete-original-raw-reader-review-r1.json",
+      "sha256": "b043b7593a74b4e505738ef79f380ea8c9ca878d72f2ae58abd20151c0e4e4a7"
+    },
+    {
+      "bytes": 2205,
+      "gitBlobSHA": "f664dd776ed1d424090b7adb41c798ed7780d9ec",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/root-one-original-complete-raw-read-grant-r1.json",
+      "sha256": "33d4ad545e985b79c336d5068f5f37cf9e281fad356a0116eec88527dfbb9073"
+    },
+    {
+      "bytes": 669,
+      "gitBlobSHA": "9bdc0428401428258e8d2c3127b53e4d90127de7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/root-one-read-invocation-intent-r1.json",
+      "sha256": "852924f88419a4d08ed1b7cfcf553c8919eeca51c7991bef9b8614930bbc50e9"
+    },
+    {
+      "bytes": 4321,
+      "gitBlobSHA": "2cf3a35ddc372af22a8f621939b8553d64afcca4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/sanitized-complete-baseline15-outcome-r2.json",
+      "sha256": "6918f744497e94645dfeee2e15c4c15402ed4ab1b43afb8388b61aa7ad19f99f"
+    },
+    {
+      "bytes": 9330,
+      "gitBlobSHA": "ad9087bc40f7f7217e5594cdd9b97f259a8da250",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/whole-one-use-invoker-literal-inverse-r1.json",
+      "sha256": "74dc1b7860a604da4ca5b09b019973043158e3d7b1e84e0bd4eaa4c6bf7b7a2d"
+    },
+    {
+      "bytes": 9785,
+      "gitBlobSHA": "8236293796249833f5ed69e0756502896f764ac9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/whole-original-reader-inverse-r1.json",
+      "sha256": "29abf5e40114dfab783db696242a31349a9c42e4b296a61c4e79353d5ef2ae07"
+    },
+    {
+      "bytes": 4655,
+      "gitBlobSHA": "76f426fe4777f61e0ea4bc17a4e8c6857572c31b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/sanitized-actual-baseline15-outcome-r1.json",
+      "sha256": "767b7b82a8ad2db3e0b42f2fd13bcde03847f8a54960f348456b00c8056a26d5"
+    },
+    {
+      "bytes": 13886,
+      "gitBlobSHA": "c81efcf0c19974650b76cf6d571b1e3cf075eb76",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/sanitized-outcome-and-source-readback-publication-r1.json",
+      "sha256": "578225f9dcba44533906c8fa444ec852bfbf986c48e5ab6a1b3b1b50f4edaecb"
+    },
+    {
+      "bytes": 6408,
+      "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 52988,
+      "gitBlobSHA": "391e15ac95cb2df1e46500564029fb4a25defa66",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/391e15ac95cb2df1e46500564029fb4a25defa66",
+      "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+    },
+    {
+      "bytes": 17667,
+      "gitBlobSHA": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    },
+    {
+      "bytes": 1163,
+      "gitBlobSHA": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 7761,
+      "gitBlobSHA": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471"
+    },
+    {
+      "bytes": 2199,
+      "gitBlobSHA": "3206dab51d504af88e9f95b35863bb3926200c43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-component.json",
+      "sha256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/Package.swift",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 6183,
+      "gitBlobSHA": "0d1e6ad3614bc64534745e3237c62609d9d10ebd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/README.md",
+      "sha256": "f7f132697324083aa7ccaa0a61815e1c270a1d19d8929b59ad7f7c2364bf37db"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "92a3d6ff22b3673773456611d9a984d25c42fa99",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/baseline-inputs.json",
+      "sha256": "3d6bf3dc0203055c56dc1882d25485cb11f4e90590591b46fe08648c083d6f26"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "26c28c5b36796c56dabe8f44970cbbd31fe03e9a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/baseline-receipt.json",
+      "sha256": "b591cd172a5da4b351de956d55dbeab90bc21b5c3432301b43768190e6e8fa3b"
+    },
+    {
+      "bytes": 3069,
+      "gitBlobSHA": "5c03bf22f6ef44c667611df5583d6324a54e772f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/baseline.log",
+      "sha256": "2a63c88b9f446e2c2869105fb56f94f256488062b0368bba7e7545e1f16d367d"
+    },
+    {
+      "bytes": 2817,
+      "gitBlobSHA": "7e0049f7c3ccf1f669544b407aaec5b9767e8513",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/final-inputs.json",
+      "sha256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "acee997f480b48c62ac0efd0ca43c1a730e4d922",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/final-receipt.json",
+      "sha256": "8c397568cd5838d7eeedba418ceaecb8e509e07df66de12920666495d9adda3d"
+    },
+    {
+      "bytes": 1349,
+      "gitBlobSHA": "a037986946ec4abfff9fb60286372feba3bf5b43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/final.log",
+      "sha256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319"
+    },
+    {
+      "bytes": 1883,
+      "gitBlobSHA": "0b2d264eb6042e11be9ef67d0500f67aedb6f99c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/run-baseline.py",
+      "sha256": "0321164b553b277d59f97fdced40d3bf92bd48285686beccc22431241c8fabaa"
+    },
+    {
+      "bytes": 1865,
+      "gitBlobSHA": "3bf2e4b01cd7b41554b7c984f8096c8c2d16b9c3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/run-final.py",
+      "sha256": "ac1f42175241567ed83c2cf575554c370a3c5e426e18b599d856429071404c1b"
+    },
+    {
+      "bytes": 5766,
+      "gitBlobSHA": "c120f2b748269e2f8d83d2d76ccdc4589198565f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/stage-baseline.py",
+      "sha256": "66e26e7d3863985147d6040ffe259d298f7179129ec204bce4b790069af5ea92"
+    },
+    {
+      "bytes": 4978,
+      "gitBlobSHA": "833a4a1d81ffd9d10a79b638bef462cf14d8af80",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/stage-final.py",
+      "sha256": "0fc969cc8a458680c6aaab37de21e662d0213c13b3346c040b3fe59ed9cbb024"
+    },
+    {
+      "bytes": 914,
+      "gitBlobSHA": "4e10b6e5d34fad39ea36224a7a64cef0e40c12c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-route/verification.json",
+      "sha256": "82dbe7f483c8006cb28ceee09c7f41cf090949e136053c599c55cc556b44c5bb"
+    },
+    {
+      "bytes": 7178,
+      "gitBlobSHA": "a6b8cdecffe630806e1066248b807f701257c273",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/native-spec.json",
+      "sha256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+    },
+    {
+      "bytes": 340546,
+      "gitBlobSHA": "c2eb72de11d7114e3650b7ee02f209fda4d0cf68",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-control-payload-baseline15-r1.json",
+      "sha256": "c659f296b639d2ce3848bf99a98118e500f544ba27b81ea6f7c6a4752c3034a3"
+    },
+    {
+      "bytes": 18858,
+      "gitBlobSHA": "aa379585a44cfdb5d00d3fabfc82b39a5b510265",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-native-public-full-readback-baseline15-r1.json",
+      "sha256": "b4f215a53c0a56176e3cd2e728febbacd68684968caf96e446e9e3f26ef5cd59"
+    },
+    {
+      "bytes": 12666,
+      "gitBlobSHA": "71c214e0b69a6cf1caf632e53626f357f8071a25",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-payload-double-read-baseline15-r1.json",
+      "sha256": "ba0447b02f413b5e7546c95532e028b245a0ad706a34140655699f29fb683b56"
+    },
+    {
+      "bytes": 491848,
+      "gitBlobSHA": "feffd3d4b44358100c7363b3f4efd3f666ed51dd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-publication-inputs-baseline15-r1.json",
+      "sha256": "65246bf0ce8b4ef71684c489bfc65e48a9a54e34c162c6ade8d1243cd4809e97"
+    },
+    {
+      "bytes": 66094,
+      "gitBlobSHA": "d547878a398d47f149abe17c63f4e5801d670fb3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-root-binding-inverse-baseline15-r1.json",
+      "sha256": "a2801c199f0767633d3483770d7ebd6a999a278ba6d267123045f75c58c60abe"
+    },
+    {
+      "bytes": 3614,
+      "gitBlobSHA": "39e5069d430988e26a4108904b32c6271f6c5bb2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-sentinel-one-use-invoker-baseline15-r1.py",
+      "sha256": "d30f3930ba4ee3d699663c46c01eb52823f50e590f60e88a4d8b9250b012618f"
+    },
+    {
+      "bytes": 1136,
+      "gitBlobSHA": "1d4dc632fbb75ba1c0cc79cb18c47cee23cf846e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/actual-sentinel-submission-ack-baseline15-r1.json",
+      "sha256": "6cd9d29cbdafd7d4cdca0ebe5334e3307146be9e2f56e05ea683008585139926"
+    },
+    {
+      "bytes": 10506,
+      "gitBlobSHA": "8bb50425a7ef54eb26c20122195204305110aaf4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/bind-one-original-baseline15-actual-r1.py",
+      "sha256": "7ad94e0b7fc6f8ccd993ba99b9813277dd325bd22be701abea03667e1213dc0d"
+    },
+    {
+      "bytes": 2699,
+      "gitBlobSHA": "b0fd40ff1c0d54375b0efd2efc5c9cf1a4dbd857",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/cancel_native.py",
+      "sha256": "d920163c3b4caca4a5e0a1684431bc71ffc3ec8ae854ef933ec5b9f84136e213"
+    },
+    {
+      "bytes": 2957,
+      "gitBlobSHA": "98a031d2dee44a6d1cec103b971ac10d733f7b17",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/complete-one-use-public-readback-baseline15-r1.json",
+      "sha256": "ba7f7d4ae11df8a0e44b70aabf333f0a14281a60b8f4293305daffc8d28dcd2e"
+    },
+    {
+      "bytes": 16867,
+      "gitBlobSHA": "c041f0462c435d615121898f921d39373f07d660",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/complete-original-one-use-invoker-inverse-baseline15-r1.json",
+      "sha256": "1aa54ccc6bd2b7da6443751f67285d71cda0ae949b948fab7682bd0bf2c3ae99"
+    },
+    {
+      "bytes": 12494,
+      "gitBlobSHA": "aa7d555a1efbfafdbabae5936cc32675d0b85d1a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/control_bootstrap.py",
+      "sha256": "30adee1b8b34e7a39911f9f67545f000ddf09528222e6353bde62d6cedf319b2"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "a3d68a07557534009bd303ec87045ce5e8c19e13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 24880,
+      "gitBlobSHA": "a5e90a7b8bd9c78b7edfeecad97a7e3fa7f2fbb7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/gcp_launcher.review-bound.py",
+      "sha256": "8bcfcc1f4dd90a0563830178d75e22f09b9344b700867b473a5c90096cbe5aaa"
+    },
+    {
+      "bytes": 24835,
+      "gitBlobSHA": "25ce6c0d783f6349b02e72f4db58b1e41f874216",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/gcp_launcher.template.py",
+      "sha256": "b9ec77160d49d01deea607e378b1a9e84046f2f8bf50e030e7d44e87d10a7528"
+    },
+    {
+      "bytes": 52566,
+      "gitBlobSHA": "260ac2bca4b7c828713622f4bde1fce6fb0578e8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/invoker-publication-inputs-baseline15-r1.json",
+      "sha256": "cce39ef1fc16a6e73e5b460c24a218c40bbcd637a723841742b6e265f563876d"
+    },
+    {
+      "bytes": 3521,
+      "gitBlobSHA": "cccbe96ca321ee99571d1cb7b104efbf6a77637c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/launch-spec.json",
+      "sha256": "8707cf8588dc3dd2614e05ca696918e7632ea69c682728a7ba4250f7504dbd7e"
+    },
+    {
+      "bytes": 3459,
+      "gitBlobSHA": "911d7cb44a6b2e8aca278672cdc29ecb602da149",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/launch-spec.review-bound.template.json",
+      "sha256": "1723ba58bb8afa1243191a99074dfad9151b352e464f1ed460f489b0da1861d9"
+    },
+    {
+      "bytes": 3414,
+      "gitBlobSHA": "0962dd06612fc88f96c1207b2bd484f617f0b3a2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/launch-spec.template.json",
+      "sha256": "d47385075c541c4120da613a6c70ec7f6ddfd662c2670bba48f537c4c2b82dc1"
+    },
+    {
+      "bytes": 7178,
+      "gitBlobSHA": "a6b8cdecffe630806e1066248b807f701257c273",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/native-spec.json",
+      "sha256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+    },
+    {
+      "bytes": 1230,
+      "gitBlobSHA": "9772bf47bdc7ffa5b19dfa51f9ddf1de61013203",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/one-use-dispatch-start-baseline15-r1.json",
+      "sha256": "e0f459f90422d5620f7b4f6863a73dfc4b920767d3aa6c485e0aba8a7535f0f1"
+    },
+    {
+      "bytes": 2659,
+      "gitBlobSHA": "32cc72b631c0a857404e425a43f8800563f97082",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/one-use-invocation-intent-baseline15-r1.json",
+      "sha256": "d8c9109ded4ce881d19967ef87425b73ed8f32d5229111189aad79f64b3a99ee"
+    },
+    {
+      "bytes": 8636,
+      "gitBlobSHA": "f0d6bb1eda2a69f44401ba569e8aedd7308a6ae5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/prepare-original-public-proof-and-invoker-baseline15-r1.py",
+      "sha256": "70f1e0b0bb040505533b77d2063d1dbcca17cbc4f24abdee9f0f16b2a05c93fd"
+    },
+    {
+      "bytes": 10083,
+      "gitBlobSHA": "2fe1eea85e6e2a099e388a97b30732bf1e560e4a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/read_native_closure.py",
+      "sha256": "67952e679566c9bdbcd0950eb9011817499d1f62bc15aaaf08e357b4ab62498c"
+    },
+    {
+      "bytes": 19620,
+      "gitBlobSHA": "3db86ad02fab23f259c804fb693bf1f0d4d5ce2f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/remote_supervisor.py",
+      "sha256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
+    },
+    {
+      "bytes": 1024,
+      "gitBlobSHA": "56312f9d7f8408b1e18cbc09a9ad72932be80b69",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.json",
+      "sha256": "cd6b19c0c79830fe3a6145beb8784448a00ad5ea607de1952e1c763c1b486d8a"
+    },
+    {
+      "bytes": 993,
+      "gitBlobSHA": "2fe8c439bc0b8bc7ffafb0582f772259a642bb67",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.review-bound.template.json",
+      "sha256": "2024211f1710ea167667902f0df483145d22aab701052bd49badb0c0a0d68505"
+    },
+    {
+      "bytes": 993,
+      "gitBlobSHA": "2fe8c439bc0b8bc7ffafb0582f772259a642bb67",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.template.json",
+      "sha256": "2024211f1710ea167667902f0df483145d22aab701052bd49badb0c0a0d68505"
+    },
+    {
+      "bytes": 3614,
+      "gitBlobSHA": "39e5069d430988e26a4108904b32c6271f6c5bb2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/sentinel-one-use-invoker-baseline15-r1.template.py",
+      "sha256": "d30f3930ba4ee3d699663c46c01eb52823f50e590f60e88a4d8b9250b012618f"
+    },
+    {
+      "bytes": 52988,
+      "gitBlobSHA": "391e15ac95cb2df1e46500564029fb4a25defa66",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/run_original_revision_bookmarks.py",
+      "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+    },
+    {
+      "bytes": 7981,
+      "gitBlobSHA": "b9cb881f81db88ece7607ca76c436c3e676ff064",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/bind-original-bookmark15-reviews-r1.py",
+      "sha256": "5236de3ee85cbaed4dcce782513cfbbf0236b8139c4d2750278680f258c280cf"
+    },
+    {
+      "bytes": 6408,
+      "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 52993,
+      "gitBlobSHA": "13ed835f4f392548e9b070d8f1f3687487fc7445",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/13ed835f4f392548e9b070d8f1f3687487fc7445",
+      "sha256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
+    },
+    {
+      "bytes": 17667,
+      "gitBlobSHA": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    },
+    {
+      "bytes": 1163,
+      "gitBlobSHA": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 7871,
+      "gitBlobSHA": "eb73a2340086833c2fb0d3354fc100dcb8f5ba4a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/eb73a2340086833c2fb0d3354fc100dcb8f5ba4a",
+      "sha256": "27ba502bde5d76166e6dc18008f78fad03c859c8b3ffd0f3955b20865860b299"
+    },
+    {
+      "bytes": 2199,
+      "gitBlobSHA": "9ed175a33372b0a7abc324e50db1df6afd75179d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-component.json",
+      "sha256": "fc02b224f1ee313a786f0ebe03cfc3898bc3ec1a18fcf1117178d58092e734b0"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/Package.swift",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 6183,
+      "gitBlobSHA": "0d1e6ad3614bc64534745e3237c62609d9d10ebd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/README.md",
+      "sha256": "f7f132697324083aa7ccaa0a61815e1c270a1d19d8929b59ad7f7c2364bf37db"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "92a3d6ff22b3673773456611d9a984d25c42fa99",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/baseline-inputs.json",
+      "sha256": "3d6bf3dc0203055c56dc1882d25485cb11f4e90590591b46fe08648c083d6f26"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "26c28c5b36796c56dabe8f44970cbbd31fe03e9a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/baseline-receipt.json",
+      "sha256": "b591cd172a5da4b351de956d55dbeab90bc21b5c3432301b43768190e6e8fa3b"
+    },
+    {
+      "bytes": 3069,
+      "gitBlobSHA": "5c03bf22f6ef44c667611df5583d6324a54e772f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/baseline.log",
+      "sha256": "2a63c88b9f446e2c2869105fb56f94f256488062b0368bba7e7545e1f16d367d"
+    },
+    {
+      "bytes": 2817,
+      "gitBlobSHA": "7e0049f7c3ccf1f669544b407aaec5b9767e8513",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/final-inputs.json",
+      "sha256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "acee997f480b48c62ac0efd0ca43c1a730e4d922",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/final-receipt.json",
+      "sha256": "8c397568cd5838d7eeedba418ceaecb8e509e07df66de12920666495d9adda3d"
+    },
+    {
+      "bytes": 1349,
+      "gitBlobSHA": "a037986946ec4abfff9fb60286372feba3bf5b43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/final.log",
+      "sha256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319"
+    },
+    {
+      "bytes": 1883,
+      "gitBlobSHA": "0b2d264eb6042e11be9ef67d0500f67aedb6f99c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/run-baseline.py",
+      "sha256": "0321164b553b277d59f97fdced40d3bf92bd48285686beccc22431241c8fabaa"
+    },
+    {
+      "bytes": 1865,
+      "gitBlobSHA": "3bf2e4b01cd7b41554b7c984f8096c8c2d16b9c3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/run-final.py",
+      "sha256": "ac1f42175241567ed83c2cf575554c370a3c5e426e18b599d856429071404c1b"
+    },
+    {
+      "bytes": 5766,
+      "gitBlobSHA": "c120f2b748269e2f8d83d2d76ccdc4589198565f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/stage-baseline.py",
+      "sha256": "66e26e7d3863985147d6040ffe259d298f7179129ec204bce4b790069af5ea92"
+    },
+    {
+      "bytes": 4978,
+      "gitBlobSHA": "833a4a1d81ffd9d10a79b638bef462cf14d8af80",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/stage-final.py",
+      "sha256": "0fc969cc8a458680c6aaab37de21e662d0213c13b3346c040b3fe59ed9cbb024"
+    },
+    {
+      "bytes": 914,
+      "gitBlobSHA": "4e10b6e5d34fad39ea36224a7a64cef0e40c12c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-route/verification.json",
+      "sha256": "82dbe7f483c8006cb28ceee09c7f41cf090949e136053c599c55cc556b44c5bb"
+    },
+    {
+      "bytes": 7179,
+      "gitBlobSHA": "1b5bcc05439320b5a82c616bf75d937d7db44814",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/native-spec.json",
+      "sha256": "fd3deae6defb077717136ad71b751a2314ccc4e568e87b2b2746e38800bfabbc"
+    },
+    {
+      "bytes": 2700,
+      "gitBlobSHA": "243d41208fdc76797ca2e831a7dbc25d66c36d2d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/cancel_native.py",
+      "sha256": "a4fb9eff47a2f509cc5298b9bf7b9815d5a0010b814a35cc85709ead01f5c70f"
+    },
+    {
+      "bytes": 12497,
+      "gitBlobSHA": "5e71c3e16ebbec4aed8880b494f082e6e16e925a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/control_bootstrap.py",
+      "sha256": "9063789028ac624b99fe6b796e8c5341660dadaef34d838655af575f704142e8"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "a3d68a07557534009bd303ec87045ce5e8c19e13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 24886,
+      "gitBlobSHA": "afda60bb85eeb3e123dbb3995c1ae292df727987",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/gcp_launcher.review-bound.py",
+      "sha256": "85745bc4f82ef08e523005d17cfb18717aae06bf93388a18a0f2816fcc07c5d0"
+    },
+    {
+      "bytes": 24841,
+      "gitBlobSHA": "2f3b3eec5719dae4e0fa1886bc3c1f058d92dbce",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/gcp_launcher.template.py",
+      "sha256": "d98eda550b73c04a8e910c466a100d9f0bcaae94c516fe227e78a9c30a72ebbf"
+    },
+    {
+      "bytes": 3462,
+      "gitBlobSHA": "98497f0194138de4c6c5b9b46c6d4801c9d84080",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/launch-spec.review-bound.template.json",
+      "sha256": "3914d40cfff559a76b9e7eaf6c69fa1846464407caecc1785b62fd973e927072"
+    },
+    {
+      "bytes": 3417,
+      "gitBlobSHA": "0af4f8e7c6ff3814cd79caaa8e5e2a4b84649e23",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/launch-spec.template.json",
+      "sha256": "a0c714aa51a88ef0f354966046d614f4ee9a42887aec435b23c559cf80ec5bfc"
+    },
+    {
+      "bytes": 7179,
+      "gitBlobSHA": "1b5bcc05439320b5a82c616bf75d937d7db44814",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/native-spec.json",
+      "sha256": "fd3deae6defb077717136ad71b751a2314ccc4e568e87b2b2746e38800bfabbc"
+    },
+    {
+      "bytes": 10087,
+      "gitBlobSHA": "8626dbf95d997d96d212b870e44c14e92d0729b6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/read_native_closure.py",
+      "sha256": "38889e9aeb1572785dc597e8bcbc8fee8ac4208d05c24b79263b2e212f2aad0c"
+    },
+    {
+      "bytes": 19625,
+      "gitBlobSHA": "93761dbc9010fc8b826f03e1b06ab99d18ecc9f3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/remote_supervisor.py",
+      "sha256": "2acaf6e950a83aeee2a80ed4a42b0bbddd7e29890acc16c1530779aac9986a02"
+    },
+    {
+      "bytes": 994,
+      "gitBlobSHA": "0f19b50e8336e02a740175d9c422abbef2f6eea0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/root-allocation.review-bound.template.json",
+      "sha256": "d93a633cad331a9eb3d757d00faa2af7b5bafdc268671174a720108c8d3ec800"
+    },
+    {
+      "bytes": 994,
+      "gitBlobSHA": "0f19b50e8336e02a740175d9c422abbef2f6eea0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/root-allocation.template.json",
+      "sha256": "d93a633cad331a9eb3d757d00faa2af7b5bafdc268671174a720108c8d3ec800"
+    },
+    {
+      "bytes": 52993,
+      "gitBlobSHA": "13ed835f4f392548e9b070d8f1f3687487fc7445",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/run_original_revision_bookmarks.py",
+      "sha256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
+    },
+    {
+      "bytes": 61390,
+      "gitBlobSHA": "7a84b25547ed0b0aeb5d10b1251a146e83b03bfe",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/complete-exact-original-review-binding-r1.json",
+      "sha256": "35e73c9b9f5b0cfcb1f2bee5cac2c5639812b1986c938bc11b33c108f2a699f2"
+    },
+    {
+      "bytes": 686461,
+      "gitBlobSHA": "8e1dcc9db9dde7cd209bf6e30027bccb13e15f38",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/complete-original-retained-bookmark15-source-freeze-r1.json",
+      "sha256": "14b6fee24b25e6df447fd64eccfa496f058b298f5c408ee54dca9fe88ba578c1"
+    },
+    {
+      "bytes": 70643,
+      "gitBlobSHA": "52f9452f6773bc71b05404f72e487c7ff611afa5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/complete-original-source-and-binding-public-readback-r1.json",
+      "sha256": "9e4163a34e296c944b75e5a5407b39934487a244473b0c241a36ebab711a7f80"
+    },
+    {
+      "bytes": 1434,
+      "gitBlobSHA": "a7d890bcf3ed93203eed0190764ba5c7d7658c5b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/complete-readback-docs-publication-r1.json",
+      "sha256": "88870cef8ad832385246878e0e97ba79d45175d6f5d99c19867821ab492c68d2"
+    },
+    {
+      "bytes": 1862576,
+      "gitBlobSHA": "f9470b8a05902a87c8de979003940153b961a517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/full-public-source-and-binding-bodies-r1.json",
+      "sha256": "721f5c5a069d2867d414ede8cfa18106715a83ba56129b839b41d66770557b1a"
+    },
+    {
+      "bytes": 9626,
+      "gitBlobSHA": "c8bcaa0d0921c2553a458588fcce8218e067014f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/gcp-complete-source-binding-and-parser-controls-r1.json",
+      "sha256": "95f5418b9ac924a9bf9db6901438c374f73cd0afbb97a828048aa7a5e4994e9d"
+    },
+    {
+      "bytes": 35396,
+      "gitBlobSHA": "36bd3c015c475d48eab534f16a826c8941cda5d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-complete-final-binding-and-public-source-review-r1.json",
+      "sha256": "55ce09bbb7cb85bad010aebe747cae4f5ea71dab5cb2e30dbb99a99d90ed140a"
+    },
+    {
+      "bytes": 26066,
+      "gitBlobSHA": "ccdd887b18ebf5abb1eab2922ed129b345d65cc8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-controller-source-review-r1.json",
+      "sha256": "62117a874b0b13d2527a99b7a299c796cb95f6422808d1b2abc929f6fd744d3e"
+    },
+    {
+      "bytes": 4772,
+      "gitBlobSHA": "75bd0415b66981a7cbd934ba7cb652990645a666",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-one-original-bookmark-baseline15-native-grant-r1.json",
+      "sha256": "23a2e78f90141f4fb206b7c7d72dbee4c7ddd26e89bcaba5ecf9853def54860c"
+    },
+    {
+      "bytes": 11503,
+      "gitBlobSHA": "2124db85fac85ca8d7d433b9913bf1e1860f6658",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-whole-outer-source-review-r1.json",
+      "sha256": "05ca0386c7e1d89ea4b4cebecfd46cdf5116cc2111580af01791f699e5e0f9f2"
+    },
+    {
+      "bytes": 2560,
+      "gitBlobSHA": "561f60aa539e234701f5e7c894dc3a70371f00ff",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/README.md",
+      "sha256": "60b788dcfca9d80e1cf3e043f6bfd733702ad6dc55f933806cdcacf93c2881f1"
+    },
+    {
+      "bytes": 19508,
+      "gitBlobSHA": "71a646de86c90f63d01b79fb57d7aaa49ae81c22",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/SOURCE_DELIVERY.json",
+      "sha256": "7bbac599f21adbf9b2fc67e7f0c2e1e237b61186702e0c075a8a1f6570181ca9"
+    },
+    {
+      "bytes": 13227,
+      "gitBlobSHA": "b0f308166ab14bb8bf47d7718071b81311fa0f3a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/SAFE_ORIGINAL_OUTCOME_AND_READ_SCOPE.json",
+      "sha256": "0780745d8ca9f192eb47de088ab06a79d06bfc609f62defe27b03332cb0a92ea"
+    },
+    {
+      "bytes": 2568,
+      "gitBlobSHA": "8b1945b4854c5b9de6e2383411b6e544ac8d5e9b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-audit-transport-r2.json",
+      "sha256": "46652a68aa982895eabddf7a6235229602a85c3b53b68534973c3c354ea60314"
+    },
+    {
+      "bytes": 10385263,
+      "gitBlobSHA": "72e2c3ce64f5bd6f648fd94b489b3195e51d70cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-mac1-r2.json",
+      "sha256": "93c916eb0f25837bdb20fdf59c89b781d9d2f798709cf0f15f1d827252306e5f"
+    },
+    {
+      "bytes": 2769,
+      "gitBlobSHA": "a91b5af93ce654c4fabb8ff584fd0ae79488b273",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-mac1-r2.py",
+      "sha256": "df2ce81b9c148f28a6f4c4dba3b06849eb951b09d72559f08ec2b43b4acc6cb8"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-mac1-r2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10385263,
+      "gitBlobSHA": "72e2c3ce64f5bd6f648fd94b489b3195e51d70cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-mac1-r2.stdout",
+      "sha256": "93c916eb0f25837bdb20fdf59c89b781d9d2f798709cf0f15f1d827252306e5f"
+    },
+    {
+      "bytes": 2020,
+      "gitBlobSHA": "f213d422589ccbee6424153e7dd691b534b68294",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/authorized-one-raw-read-invocation-bookmark15-r3.template.py",
+      "sha256": "e4b2a93f1adc920ee92cddc6db9342c87ea677d7990c03de422934fd34b18bfa"
+    },
+    {
+      "bytes": 2020,
+      "gitBlobSHA": "f213d422589ccbee6424153e7dd691b534b68294",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/authorized-one-raw-read-invocation-r1.py",
+      "sha256": "e4b2a93f1adc920ee92cddc6db9342c87ea677d7990c03de422934fd34b18bfa"
+    },
+    {
+      "bytes": 6130,
+      "gitBlobSHA": "51719e50603db55fbf3fac84ae27db911787bcfe",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/complete-full-source-public-readback-r3.json",
+      "sha256": "fca9cee13e3901264ae968c9445effeb56177cac61ce993c652d7680f619c0bd"
+    },
+    {
+      "bytes": 63278,
+      "gitBlobSHA": "5bd1ef81554752ddba35a92488690829e931e665",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/complete-private-original36-body-and-native-diagnosis-r1.json",
+      "sha256": "c546a720dfb0d2b515e63f53443b41ce8792051589cceacb81e7f89301d1d881"
+    },
+    {
+      "bytes": 3944,
+      "gitBlobSHA": "32a6fc227c775acb07ebe0cd4f2a095ff6ac28bd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/complete-safe-result-public-readback-r3.json",
+      "sha256": "0bab11cc7e989c34399e4ab095f37f911a671b6c945786575b156253bdf85b39"
+    },
+    {
+      "bytes": 8606,
+      "gitBlobSHA": "b4eae2c298ab6b13f6e4ff052aeb52b0a15805c1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/create-original-bookmark15-r3-raw-reader-source.py",
+      "sha256": "354da5b03ffb022be0e02ac6b482e706031b5495d56fc73b46bf019f23c918e4"
+    },
+    {
+      "bytes": 9968,
+      "gitBlobSHA": "7537e124d1deaf0999f21b54be49d57a0531d45f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/000-actual-cases.json",
+      "sha256": "e86e700a743caa51e8e6d55f2a64689481b7da4602594df86b1f57fd199a61df"
+    },
+    {
+      "bytes": 939804,
+      "gitBlobSHA": "a85a2530ae81e6b52e874e23d995e2b05333679d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/001-complete-manifest.json",
+      "sha256": "b651d4348fe9b43db01a161bfbbdda9d4e728a8361fed3a388cac9672da9e6e2"
+    },
+    {
+      "bytes": 7184,
+      "gitBlobSHA": "ad15709f572cfec829faed326758d1ecef3177b2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/002-executed-spec.json",
+      "sha256": "5f13bf70b820f28635350fa01ae4f33859ace3118d6204a460c4e1688eced430"
+    },
+    {
+      "bytes": 4128637,
+      "gitBlobSHA": "d8b679d79a4ab791c36f362d469d184b44d3fddf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/003-execution-receipt-before-seal.json",
+      "sha256": "ec880a119b2268ef4e218753e9f8c3d694ac23db9e5aa65ce56c4cc76d544046"
+    },
+    {
+      "bytes": 636,
+      "gitBlobSHA": "e172778375e81f147e00a7c2ed1971d87170af57",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/004-original-native15.stderr",
+      "sha256": "e7a056286655d2704e00e60f68bcbf61455a717275cf9ee6f92192a7765271f7"
+    },
+    {
+      "bytes": 7442,
+      "gitBlobSHA": "9af6c8cd5f8d5cd192a64903e360c6b3886d7221",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/005-original-native15.stdout",
+      "sha256": "593646d6f31bef7000582f7b379a2fd23cf65b357b974f02b5ef967dba4b9c6d"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/006-read-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "7e5c46511d53c115c2f4381402b4d295ab72e794",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/007-read-1.stdout",
+      "sha256": "cd437a5e75bbb4cedb2f491e114f958665370916789ee4c53eeb8a4e9e630f35"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/008-read-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/009-read-10.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/010-read-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/011-read-2.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/012-read-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobSHA": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/013-read-3.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "156c118032d5dbcad7097b0cc1bb24ee84a59d72",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/014-read-4.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "gitBlobSHA": "1b0f2ac9777e4f29e87fa4b3e03628285366b803",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/015-read-4.stdout",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/016-read-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "gitBlobSHA": "1e22d1247b39a774457094ce741ed43f0037e80b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/017-read-5.stdout",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/018-read-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "gitBlobSHA": "a53ce04491c76edad580ad796cff34b62f28c4c6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/019-read-6.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/020-read-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11837,
+      "gitBlobSHA": "df3a5db857a76382009d99ab96d8b44db54fb9f8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/021-read-7.stdout",
+      "sha256": "b921feb18e071c02caec6f212db25dc19480a4b238b58e52eaf3855c41977fa3"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/022-read-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11575,
+      "gitBlobSHA": "963340e9afce374bab534bd217bd691959964cea",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/023-read-8.stdout",
+      "sha256": "6a801b4e9cc5b6304fdfdfb2243b9aff75ea2b27b4b8afaa3c1372032af3f458"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/024-read-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "7e5c46511d53c115c2f4381402b4d295ab72e794",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/025-read-9.stdout",
+      "sha256": "cd437a5e75bbb4cedb2f491e114f958665370916789ee4c53eeb8a4e9e630f35"
+    },
+    {
+      "bytes": 2623473,
+      "gitBlobSHA": "6e5d5ad16cfbf01c04ffc0be4bb170d308253090",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/026-receipt.json",
+      "sha256": "987b059c15b805304871695ec6d196c67dc8a046abf0513985f6e11bd5dec375"
+    },
+    {
+      "bytes": 1024,
+      "gitBlobSHA": "d29eb8a6df217adc5df358fe438a82c44c3040a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/027-root-allocation.json",
+      "sha256": "e8bc399bb335c4d7c6b3fd14ae92023e97fce27e33f1f27a9772d7cbf4868dcb"
+    },
+    {
+      "bytes": 643,
+      "gitBlobSHA": "5ca0b69e920dda74494e134a7c20b1f8063c3202",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/028-seal-readback.json",
+      "sha256": "358b081adcf9002fc1dd85506b673fec6c78a09b511738a3e79b671ab78139f2"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "9db74cae614ba49c766b81cb069d9fe628a036b6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/029-source-after-final.json",
+      "sha256": "42f10dcd107ed990d358a8ddba8641444bc1bc0be8dab03604338ae12de76c1f"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "9db74cae614ba49c766b81cb069d9fe628a036b6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/030-source-after.json",
+      "sha256": "42f10dcd107ed990d358a8ddba8641444bc1bc0be8dab03604338ae12de76c1f"
+    },
+    {
+      "bytes": 2129,
+      "gitBlobSHA": "9db74cae614ba49c766b81cb069d9fe628a036b6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/031-source-before.json",
+      "sha256": "42f10dcd107ed990d358a8ddba8641444bc1bc0be8dab03604338ae12de76c1f"
+    },
+    {
+      "bytes": 14486,
+      "gitBlobSHA": "a12ddfe3c1326cf8602393f6a50f05091e3840d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/032-bookmark-baseline-r3-20261208-supervisor.json",
+      "sha256": "bcd3934183793530e2ffeae83dd590eeeb29f514d00190585392171046fff416"
+    },
+    {
+      "bytes": 1201,
+      "gitBlobSHA": "9a25befc37f47a03db280818e5b9feab2497cb13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/033-.revision-bookmark-owner.json",
+      "sha256": "2e0a29efa365e273a2a0ae2737fa579eae16c9e20f6140a877b06f8e684bc0db"
+    },
+    {
+      "bytes": 8279,
+      "gitBlobSHA": "9250a211ba68fb9a75ab2df68e64877fd81832c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/034-pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r3-20261208.json",
+      "sha256": "5e914ba4d4563cc502111ca8940c4fd60ddd4a337aba8e11bd14479a70bebef0"
+    },
+    {
+      "bytes": 1324,
+      "gitBlobSHA": "b7c7240c4175b0c85afebbfcdc478d5a9c977b35",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/035-pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r3-20261208-supervisor.json",
+      "sha256": "5652435b8da380bb9ddce764e031c59a175c1408028830c4d127fb276ac14df2"
+    },
+    {
+      "bytes": 5000,
+      "gitBlobSHA": "5e91f181bb554ab1dfdef0203ce97450535f1a1d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/launch-actual-failure-read-r1.py",
+      "sha256": "7f2434d2db54a2aea802e8ccf5b03c1dd5e2d38ef5eab6646c34fecec03bdaf1"
+    },
+    {
+      "bytes": 13285,
+      "gitBlobSHA": "e81cad79e3af2a7ace9c42f78e86e6d834067510",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/qualify-original-private36-baseline15-r1.py",
+      "sha256": "e366938f328bc6d93f6d590703e449d0dcc0cf1b498594d72097f8494b17d679"
+    },
+    {
+      "bytes": 179,
+      "gitBlobSHA": "e4f1747e9a741569f496d44c47b5368920ab15f8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/retained-qualifier-author-count-diagnostic-r3.json",
+      "sha256": "3cd7320a945f39ba747271d362b326cb0ccfd3b8e5f138ef1bd2511b2738b323"
+    },
+    {
+      "bytes": 7137,
+      "gitBlobSHA": "350f152cd30071077f61e9758f355d95f325cd35",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/root-one-original-bookmark15-r3-native-grant-r1.json",
+      "sha256": "9eafb41ad11b6dbe14b699d7b4fa4ff37a61ccd21230acadb47ccc11eb1a27c9"
+    },
+    {
+      "bytes": 669,
+      "gitBlobSHA": "cd57a6b91647957c2feba7c01a62b5fb559c8c7c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/root-one-read-invocation-intent-r1.json",
+      "sha256": "25b45814c8ad5a56f7940f615e8d0444a420db0c1abeeadac53c0e6875926aa7"
+    },
+    {
+      "bytes": 49467,
+      "gitBlobSHA": "b1b830a6e4777d25b6c8a79dd8194fec0f639c67",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/safe-complete-result-publication-inputs-r3.json",
+      "sha256": "4f85807dee5fb5a68ee6ce3fd335471d0b7b92e23550b6ee4eb2935358c6e4e5"
+    },
+    {
+      "bytes": 79130,
+      "gitBlobSHA": "55e69d77c3f6573b1c92d06eda40f81d097b6f1e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/safe-source-publication-inputs-r3.json",
+      "sha256": "c41789c896860549c215f6f0c15edbebed5df52916c9f16b056f78b45aeef71b"
+    },
+    {
+      "bytes": 8134,
+      "gitBlobSHA": "c893cb75f1381103e46cda4ff8c5244b9349b606",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/sanitized-complete-original-baseline15-r3.json",
+      "sha256": "4690d8e9b9c49800680b50fac153e9679c32a7484227b4ef4f5d6e2aa0dcaf26"
+    },
+    {
+      "bytes": 8303,
+      "gitBlobSHA": "af0fd990ef1ebc1298961a1225c73783d9761f1a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/whole-one-use-invoker-literal-inverse-r3.json",
+      "sha256": "45865b869efd417d8c2aa58b064058962908a98e9deffca02ea8d91e72e6a0eb"
+    },
+    {
+      "bytes": 16093,
+      "gitBlobSHA": "1e2cb270d3aca1a500f0e49331bc42ebb62b9aed",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/whole-original-private-qualifier-data-inverse-r3.json",
+      "sha256": "674e2a0ae51fd10afbdd1d82624c0b9a468b4bbdb98e5d02a5502bce021ab35c"
+    },
+    {
+      "bytes": 23348,
+      "gitBlobSHA": "c3207190dca42850a212ca9ee613d32f4592fa13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/whole-original-reader-inverse-r1.json",
+      "sha256": "f28bf5a30fd9bde5402cfa09bd0815b7b2c4305562f9a24d5607dec88d8ba8b4"
+    },
+    {
+      "bytes": 6408,
+      "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 17667,
+      "gitBlobSHA": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    },
+    {
+      "bytes": 1163,
+      "gitBlobSHA": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 7761,
+      "gitBlobSHA": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471"
+    },
+    {
+      "bytes": 53129,
+      "gitBlobSHA": "f89432b81d67db2d65f76c8577d7da2e59499321",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/f89432b81d67db2d65f76c8577d7da2e59499321",
+      "sha256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+    },
+    {
+      "bytes": 2199,
+      "gitBlobSHA": "dd9c9a9622b61f11e55790d6b0274e8504064224",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-component.json",
+      "sha256": "cb50958daf14e73a2419a7caf4df6304396f83adf695c10eb85fc5755e7fa4b3"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/Package.swift",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 6183,
+      "gitBlobSHA": "0d1e6ad3614bc64534745e3237c62609d9d10ebd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/README.md",
+      "sha256": "f7f132697324083aa7ccaa0a61815e1c270a1d19d8929b59ad7f7c2364bf37db"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "92a3d6ff22b3673773456611d9a984d25c42fa99",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/baseline-inputs.json",
+      "sha256": "3d6bf3dc0203055c56dc1882d25485cb11f4e90590591b46fe08648c083d6f26"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "26c28c5b36796c56dabe8f44970cbbd31fe03e9a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/baseline-receipt.json",
+      "sha256": "b591cd172a5da4b351de956d55dbeab90bc21b5c3432301b43768190e6e8fa3b"
+    },
+    {
+      "bytes": 3069,
+      "gitBlobSHA": "5c03bf22f6ef44c667611df5583d6324a54e772f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/baseline.log",
+      "sha256": "2a63c88b9f446e2c2869105fb56f94f256488062b0368bba7e7545e1f16d367d"
+    },
+    {
+      "bytes": 2817,
+      "gitBlobSHA": "7e0049f7c3ccf1f669544b407aaec5b9767e8513",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/final-inputs.json",
+      "sha256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "acee997f480b48c62ac0efd0ca43c1a730e4d922",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/final-receipt.json",
+      "sha256": "8c397568cd5838d7eeedba418ceaecb8e509e07df66de12920666495d9adda3d"
+    },
+    {
+      "bytes": 1349,
+      "gitBlobSHA": "a037986946ec4abfff9fb60286372feba3bf5b43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/final.log",
+      "sha256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319"
+    },
+    {
+      "bytes": 1883,
+      "gitBlobSHA": "0b2d264eb6042e11be9ef67d0500f67aedb6f99c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/run-baseline.py",
+      "sha256": "0321164b553b277d59f97fdced40d3bf92bd48285686beccc22431241c8fabaa"
+    },
+    {
+      "bytes": 1865,
+      "gitBlobSHA": "3bf2e4b01cd7b41554b7c984f8096c8c2d16b9c3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/run-final.py",
+      "sha256": "ac1f42175241567ed83c2cf575554c370a3c5e426e18b599d856429071404c1b"
+    },
+    {
+      "bytes": 5766,
+      "gitBlobSHA": "c120f2b748269e2f8d83d2d76ccdc4589198565f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/stage-baseline.py",
+      "sha256": "66e26e7d3863985147d6040ffe259d298f7179129ec204bce4b790069af5ea92"
+    },
+    {
+      "bytes": 4978,
+      "gitBlobSHA": "833a4a1d81ffd9d10a79b638bef462cf14d8af80",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/stage-final.py",
+      "sha256": "0fc969cc8a458680c6aaab37de21e662d0213c13b3346c040b3fe59ed9cbb024"
+    },
+    {
+      "bytes": 914,
+      "gitBlobSHA": "4e10b6e5d34fad39ea36224a7a64cef0e40c12c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-route/verification.json",
+      "sha256": "82dbe7f483c8006cb28ceee09c7f41cf090949e136053c599c55cc556b44c5bb"
+    },
+    {
+      "bytes": 7168,
+      "gitBlobSHA": "cabb82fca71594bab7e2d8ac6f3edee3c364408c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/native-spec.json",
+      "sha256": "9d2d396ac28d9dcafa2e654f280b00766ff39088e9906aebc494af6bc689a4a9"
+    },
+    {
+      "bytes": 2699,
+      "gitBlobSHA": "23000f693733d699aaad49b4755b3cb54e38573b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/cancel_native.py",
+      "sha256": "c12d3b595d7d209eeb901f786eedd143323d5b5b21b1a9380f548076c1db6b66"
+    },
+    {
+      "bytes": 12494,
+      "gitBlobSHA": "bcfc0e7ca82aa69739b12341b5078bb6269181f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/control_bootstrap.py",
+      "sha256": "6c65fb2cd56d316356e12e25d9b052fb2f544778d5d583caf8d2d85b7e7f412a"
+    },
+    {
+      "bytes": 344546,
+      "gitBlobSHA": "c88d7b1893968c37a20c8ed12e8b41c1dac5a594",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-control-payload-baseline15-r3.private.json",
+      "sha256": "23d5ac2ae62cab1c2edfea19e04ffb284346f2b4b4f51c82f72e5e9d47e2641c"
+    },
+    {
+      "bytes": 23833,
+      "gitBlobSHA": "b71c9ef11abe29017f39447f1441e95bfdb44ebe",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-native-public-full-readback-baseline15-r3.json",
+      "sha256": "146a5821916f9d7d7793e589e0a849dc7d9dd9dc7ed1d3be680075df8f43f344"
+    },
+    {
+      "bytes": 13305,
+      "gitBlobSHA": "efdbefd96142f1f876e2bca12b23c263c4007465",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-payload-double-read-baseline15-r3.json",
+      "sha256": "cf718b79b097fd73c50ed99b85adfaa443f3fe8db5c2eb669f3c03461f59a376"
+    },
+    {
+      "bytes": 306011,
+      "gitBlobSHA": "995e5179bad1b2f32aa0b2c79decd01d2674054f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-public-response-intake-baseline15-r3.private.json",
+      "sha256": "55aae77515c3ebb2b5b68763b61a76f02258061241a6e20f72a6a63ce4c7b328"
+    },
+    {
+      "bytes": 147987,
+      "gitBlobSHA": "e8d00dfbd7f0be422893896f21102c5919a4c676",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-root-binding-inverse-baseline15-r3.json",
+      "sha256": "fd018db14fa4b9041f448a6b9e8272e80a974cd304b08679b45063629d28d9c0"
+    },
+    {
+      "bytes": 3677,
+      "gitBlobSHA": "1fa3ca28c88857fef7a255afc072c96a2ea828fc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/actual-sentinel-one-use-invoker-baseline15-r3.py",
+      "sha256": "9b7b45032e2bf3e69c3e4ce7b49e05cbe05e1d1216457637de5be69d328cb91e"
+    },
+    {
+      "bytes": 2699,
+      "gitBlobSHA": "23000f693733d699aaad49b4755b3cb54e38573b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/cancel_native.py",
+      "sha256": "c12d3b595d7d209eeb901f786eedd143323d5b5b21b1a9380f548076c1db6b66"
+    },
+    {
+      "bytes": 3793,
+      "gitBlobSHA": "db260279e9c9ed96822bdb258b7434408b59bc0d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/complete-one-use-source-publication-and-pre-dispatch-r3.json",
+      "sha256": "34302c34839e184cb4a0e444038be11ab43515137208916538414323e1dc8883"
+    },
+    {
+      "bytes": 20110,
+      "gitBlobSHA": "d57e4f82cce2d2d4e4405aa10928df6ea6e980ad",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/complete-original-one-use-invoker-inverse-baseline15-r3.json",
+      "sha256": "b180634a52a3e17ab810bf504bc939c16eb9404475bb2132514cba13112ee114"
+    },
+    {
+      "bytes": 124817,
+      "gitBlobSHA": "f81257c6b685eddbc728720d1f385020927a1078",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/complete-pre-dispatch-authority-and-four-git-bodies-r3.private.json",
+      "sha256": "659772788fa0a0f5f55e7692807997d827ebdb3448628e857c69a21e8b962b2d"
+    },
+    {
+      "bytes": 12494,
+      "gitBlobSHA": "bcfc0e7ca82aa69739b12341b5078bb6269181f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/control_bootstrap.py",
+      "sha256": "6c65fb2cd56d316356e12e25d9b052fb2f544778d5d583caf8d2d85b7e7f412a"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "a3d68a07557534009bd303ec87045ce5e8c19e13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 24978,
+      "gitBlobSHA": "e051f27c7a0ce82d2d52c3fc7ef8beae4c62db5d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/gcp_launcher.execution-bound.py",
+      "sha256": "254f0924a2e011a6f7acfb224fb4bf3da69a16503f5edfa5a36ec54698c3d81b"
+    },
+    {
+      "bytes": 63072,
+      "gitBlobSHA": "9bf1ab1eb9bd9baab7e0adbeddf23e311c22a6a0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/invoker-publication-inputs-baseline15-r3.json",
+      "sha256": "6f7600ab0050ea8bf17e1d58b1fcc3c568443e783e708785b51eb67382f7deb7"
+    },
+    {
+      "bytes": 3601,
+      "gitBlobSHA": "4e019385ea0dbb2b41757da9a5407aaec8bb84a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/launch-spec.json",
+      "sha256": "53a2e60a0863a8e83233171807acc2b8f2b704d7e7664e3536198817ff510897"
+    },
+    {
+      "bytes": 7184,
+      "gitBlobSHA": "ad15709f572cfec829faed326758d1ecef3177b2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/native-spec.json",
+      "sha256": "5f13bf70b820f28635350fa01ae4f33859ace3118d6204a460c4e1688eced430"
+    },
+    {
+      "bytes": 1307,
+      "gitBlobSHA": "b2d8ffacaad35cfe7904f0857a3fcd2ac5fdffd7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/one-use-dispatch-start-baseline15-r3.json",
+      "sha256": "6f8660ac34e8a3f14b79c80e9bc7a139883fcdfcd6a4fad273dbc950f8f9eb01"
+    },
+    {
+      "bytes": 2783,
+      "gitBlobSHA": "225abba29464487fc550d3d2800b41f8a574034d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/one-use-invocation-intent-baseline15-r3.json",
+      "sha256": "545d480e48ff1ad1312a625d41e8e1d61b9e10ce02fa2036b3cfbac5b32b18bd"
+    },
+    {
+      "bytes": 592,
+      "gitBlobSHA": "a0a687d67508ba41abc38a1f7200dfb78d63f184",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/pre-dispatch-checker-retained-diagnostic-r1.private.json",
+      "sha256": "34fa272909b2f7533f93330897cd1df113552a88e46175050ad0a7ba8b2ee364"
+    },
+    {
+      "bytes": 10163,
+      "gitBlobSHA": "465df9cc963adc37ec5118d37d9a9d15efad2325",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/prepare-original-public-proof-and-invoker-baseline15-r3.py",
+      "sha256": "3f1853b449cda7cba18b8506335691814b57dca1268b3f067fb6496225e2bb1c"
+    },
+    {
+      "bytes": 10083,
+      "gitBlobSHA": "a051ef7a6c3df0d913ff25668ab5cb3c074d94f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/read_native_closure.py",
+      "sha256": "4c13544f524801da2a1f09f447e1bdc8df41bfc6b4264922a6d7d36a4c27d13e"
+    },
+    {
+      "bytes": 22332,
+      "gitBlobSHA": "c3c0d9af2b8f078d52158e20a5f4b809ed5d8323",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/remote_supervisor.py",
+      "sha256": "a4c0c6357a020941c3070c8709309881498e0983e5285173dcba14cbd0ac231d"
+    },
+    {
+      "bytes": 1024,
+      "gitBlobSHA": "d29eb8a6df217adc5df358fe438a82c44c3040a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/root-allocation.json",
+      "sha256": "e8bc399bb335c4d7c6b3fd14ae92023e97fce27e33f1f27a9772d7cbf4868dcb"
+    },
+    {
+      "bytes": 3677,
+      "gitBlobSHA": "1fa3ca28c88857fef7a255afc072c96a2ea828fc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/execution-bound-r1/sentinel-one-use-invoker-baseline15-r3.template.py",
+      "sha256": "9b7b45032e2bf3e69c3e4ce7b49e05cbe05e1d1216457637de5be69d328cb91e"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "a3d68a07557534009bd303ec87045ce5e8c19e13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 24895,
+      "gitBlobSHA": "e9b620a8c859bca1c05fa24a8a3817366a395c88",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/gcp_launcher.template.py",
+      "sha256": "b255183292318a42b4a4ffb23db32409375271198b746d165f52c632ce123ae6"
+    },
+    {
+      "bytes": 3456,
+      "gitBlobSHA": "fc6767208e2a7a59bc5760cf792abafedd864bd9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/launch-spec.template.json",
+      "sha256": "7449d255e2bc9937dccda749df0834b36c71294e6ff50267887305e5edd624af"
+    },
+    {
+      "bytes": 7168,
+      "gitBlobSHA": "cabb82fca71594bab7e2d8ac6f3edee3c364408c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/native-spec.json",
+      "sha256": "9d2d396ac28d9dcafa2e654f280b00766ff39088e9906aebc494af6bc689a4a9"
+    },
+    {
+      "bytes": 10083,
+      "gitBlobSHA": "a051ef7a6c3df0d913ff25668ab5cb3c074d94f1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/read_native_closure.py",
+      "sha256": "4c13544f524801da2a1f09f447e1bdc8df41bfc6b4264922a6d7d36a4c27d13e"
+    },
+    {
+      "bytes": 22332,
+      "gitBlobSHA": "c3c0d9af2b8f078d52158e20a5f4b809ed5d8323",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/remote_supervisor.py",
+      "sha256": "a4c0c6357a020941c3070c8709309881498e0983e5285173dcba14cbd0ac231d"
+    },
+    {
+      "bytes": 993,
+      "gitBlobSHA": "2655c7a1c391e3c25122086dd0a0705c9726c7a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/root-allocation.template.json",
+      "sha256": "980d17c50ed22e8492c5947857d5efd8e62539873547d632df57559361a3bd22"
+    },
+    {
+      "bytes": 53129,
+      "gitBlobSHA": "f89432b81d67db2d65f76c8577d7da2e59499321",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/run_original_revision_bookmarks.py",
+      "sha256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+    },
+    {
+      "bytes": 15608,
+      "gitBlobSHA": "e35605c33d6598b637bb4ed7151f080f5cb03e9e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/bind-one-original-baseline15-actual-r3.py",
+      "sha256": "bfbef0c97601c867eb5a35523cf80fd1ccffbdfc320a335089f44cab19603633"
+    },
+    {
+      "bytes": 25216,
+      "gitBlobSHA": "138ca30964528e5e877a4f8f13ab95bea7706727",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-actual-git-docs2-responses-r3.json",
+      "sha256": "b1b24b8f3ef27cf2ed42c194401ac74638a98a1bc3f96a1e689bbdd35053f8e3"
+    },
+    {
+      "bytes": 210687,
+      "gitBlobSHA": "05bfbb3c84b16de78f5d2f858b23209a3fc96cf9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-actual-git38-responses-r3.json.gz",
+      "sha256": "350dbe63c1e1f7de265b2e1f87d1f3ce5e708bca7ffb483a9896e03f369ab09a"
+    },
+    {
+      "bytes": 18636,
+      "gitBlobSHA": "19cb4ef1115a87c47bb6e36f9b6e9399dfc437de",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-original-bookmark15-r3-public-source-readback-r1.json",
+      "sha256": "2df0e0322a701224bcff4c5a9f1a6084e59487a4be9132ced7e54037072fed18"
+    },
+    {
+      "bytes": 575319,
+      "gitBlobSHA": "1fbc40df775f9a04ae2a4d2b5289e75b83916cf3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-original-bookmark15-r3-source-freeze-r1.json",
+      "sha256": "bd2bea26ac2810debb79a277011ee931bfc99fbb26c2437c40c93a0bd9807c41"
+    },
+    {
+      "bytes": 47245,
+      "gitBlobSHA": "c99e48b35b9c6ddd5c1e416ac696494dd2a57740",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-root-review-fixed-public-bodies-r1.private.json.gz",
+      "sha256": "d015b3c738c6518dac5920e264085a026b0b3bea3703a91e2fb5dbd5eb7bb503"
+    },
+    {
+      "bytes": 4106,
+      "gitBlobSHA": "97942aaf45aa48bea5616a9da253871e54987cf8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/complete-root-review-public-readback-r1.json",
+      "sha256": "ec955509100de69f9d9f1430a385aa8eec8b4e39b2941ad6bf58e0a1e91ede9d"
+    },
+    {
+      "bytes": 26410,
+      "gitBlobSHA": "8ec31931777d1ba0264fb277a62db81f767e3402",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/create-original-bookmark15-anonymous-compact-controls-r3-r2.py",
+      "sha256": "413849425a296df82a1775429b40f8a7e693423ab085e05c37e37fe09bda3ee1"
+    },
+    {
+      "bytes": 26016,
+      "gitBlobSHA": "8dfc0d32fa745bd0b891a8bd2499d527d4753cee",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/create-original-bookmark15-anonymous-compact-controls-r3.py",
+      "sha256": "cb11d17f5178051c19f9fbe0d9403204266a918b50443224111aed53ed6e3ee9"
+    },
+    {
+      "bytes": 2691,
+      "gitBlobSHA": "cf243bf0a7d6c63daf2a502602cd74a8939f0a4c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/final-source-and-docs-publication-readback-r3.json",
+      "sha256": "1c11ff87824cb7fb252a1441fea0733d1840c81c1dcd7a3f58ec5f7e64f60973"
+    },
+    {
+      "bytes": 34730,
+      "gitBlobSHA": "33aebf4708103f0a9d3d9c607b20f0df46ba2726",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/original-bookmark15-r3-source.diff",
+      "sha256": "11ee91134c04baa93d75d2776f53008f7e37199ded54c4da4858aea4f65ce416"
+    },
+    {
+      "bytes": 10163,
+      "gitBlobSHA": "465df9cc963adc37ec5118d37d9a9d15efad2325",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/prepare-original-public-proof-and-invoker-baseline15-r3.py",
+      "sha256": "3f1853b449cda7cba18b8506335691814b57dca1268b3f067fb6496225e2bb1c"
+    },
+    {
+      "bytes": 70170,
+      "gitBlobSHA": "df080f2ead27aed59bc36f7d6650ea6d99375b80",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/private-fresh-actual-binding-authority-r3.json",
+      "sha256": "8bc09382ea3d7f95aaf356a527bd844266aab213e0b662e162f95871d9f32441"
+    },
+    {
+      "bytes": 31499,
+      "gitBlobSHA": "8e73147c4cdd4a89d4966cfd8b2dde39fe303ac2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/private-fresh-source-ownership-intake-r3.json",
+      "sha256": "169faf30d325ef168e3bd067454881b63e9b3eddd378a1646f8a2b7e0433972a"
+    },
+    {
+      "bytes": 1216,
+      "gitBlobSHA": "1d4471ad6538c2e98c575c2849f0b93532ad2faa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/private-publication-transport-diagnostic-r1.json",
+      "sha256": "c8e1819459c281b71355fa9e2b1da6f9b85dba64e68152d76d385bdcb54b9e9d"
+    },
+    {
+      "bytes": 3792,
+      "gitBlobSHA": "4bf545ee6dd56b3da07fe51e717702f35074421e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/record-original-full-public-readback-r3.py",
+      "sha256": "59bc3cf24f40c0f0c65b97ac8b2a8f6964c7cf85c90110daf70b6b39a35895fd"
+    },
+    {
+      "bytes": 6729,
+      "gitBlobSHA": "7423cdb64155da9cc983062693843eb1d7bdc7f4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-controller-source-review-r1.json",
+      "sha256": "84f906f91a0509ab5fa587396cd92bcf4ad266487a56eaec28a1002ac2b999c4"
+    },
+    {
+      "bytes": 3457,
+      "gitBlobSHA": "fbe8a11af1c4cc27b52d90e7d9ad6b946097e8fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-independent-reviews-publication-input-r1.json",
+      "sha256": "3be45a1c8407c5bb40eded9c5fa1d8ced6a1dccf350bfdce506fb878b69d5fce"
+    },
+    {
+      "bytes": 7137,
+      "gitBlobSHA": "350f152cd30071077f61e9758f355d95f325cd35",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-one-original-bookmark15-r3-native-grant-r1.json",
+      "sha256": "9eafb41ad11b6dbe14b699d7b4fa4ff37a61ccd21230acadb47ccc11eb1a27c9"
+    },
+    {
+      "bytes": 9315,
+      "gitBlobSHA": "eb3b7f04714cdee6bb0d245398a912d8248a3349",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-whole-outer-source-review-r1.json",
+      "sha256": "7d1fd7461addb8711194e2d7bff1c66d92f6e3fb77d460d08773bac924a0d911"
+    },
+    {
+      "bytes": 210559,
+      "gitBlobSHA": "d20bb3b13b9316e5ed436fb24ca5937945603f15",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/safe-source-publication-packet-r3.json.gz",
+      "sha256": "01b7ab4002f0d021b8bfcea26e1fe4dd0f19ab0c626ecf903cc9f2f6ac9ddb29"
+    },
+    {
+      "bytes": 1589,
+      "gitBlobSHA": "9ab4926993af3f82cf6ff5e629bf6e2a17125d9b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/source-author-preparation-diagnostic-r1.json",
+      "sha256": "5a12903f6d0a0f555e56969b02bc7b7d849dc0dbc97d112e0f439b547fe7f94d"
+    },
+    {
+      "bytes": 19390,
+      "gitBlobSHA": "83113f2459980c4365b284030958dadf720b7b22",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/SOURCE_DELIVERY.json",
+      "sha256": "3fa91434cf4b3ac68e3d280b88d270ba45a6e3230b3501726c270d24f7889b4f"
+    },
+    {
+      "bytes": 6408,
+      "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 53736,
+      "gitBlobSHA": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+      "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213"
+    },
+    {
+      "bytes": 17667,
+      "gitBlobSHA": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    },
+    {
+      "bytes": 1163,
+      "gitBlobSHA": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 7761,
+      "gitBlobSHA": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471"
+    },
+    {
+      "bytes": 2199,
+      "gitBlobSHA": "3168d53ce907a2553cebe4296b31f6c732818f58",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-component.json",
+      "sha256": "8a9f41569b23b9952542b3e01ae8c3cb62a12f1202b58a8a99c423d1439a19b6"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/Package.swift",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    },
+    {
+      "bytes": 6183,
+      "gitBlobSHA": "0d1e6ad3614bc64534745e3237c62609d9d10ebd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/README.md",
+      "sha256": "f7f132697324083aa7ccaa0a61815e1c270a1d19d8929b59ad7f7c2364bf37db"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "92a3d6ff22b3673773456611d9a984d25c42fa99",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/baseline-inputs.json",
+      "sha256": "3d6bf3dc0203055c56dc1882d25485cb11f4e90590591b46fe08648c083d6f26"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "26c28c5b36796c56dabe8f44970cbbd31fe03e9a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/baseline-receipt.json",
+      "sha256": "b591cd172a5da4b351de956d55dbeab90bc21b5c3432301b43768190e6e8fa3b"
+    },
+    {
+      "bytes": 3069,
+      "gitBlobSHA": "5c03bf22f6ef44c667611df5583d6324a54e772f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/baseline.log",
+      "sha256": "2a63c88b9f446e2c2869105fb56f94f256488062b0368bba7e7545e1f16d367d"
+    },
+    {
+      "bytes": 2817,
+      "gitBlobSHA": "7e0049f7c3ccf1f669544b407aaec5b9767e8513",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/final-inputs.json",
+      "sha256": "db56ddacb222d88afe27e87ca83bcb4c7d5b8acf7162cbf16492e4fca62c1fa3"
+    },
+    {
+      "bytes": 1084,
+      "gitBlobSHA": "acee997f480b48c62ac0efd0ca43c1a730e4d922",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/final-receipt.json",
+      "sha256": "8c397568cd5838d7eeedba418ceaecb8e509e07df66de12920666495d9adda3d"
+    },
+    {
+      "bytes": 1349,
+      "gitBlobSHA": "a037986946ec4abfff9fb60286372feba3bf5b43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/final.log",
+      "sha256": "375d84182c269688453b3f95df21e9bb7bd35e67613e4c757620041177be0319"
+    },
+    {
+      "bytes": 1883,
+      "gitBlobSHA": "0b2d264eb6042e11be9ef67d0500f67aedb6f99c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/run-baseline.py",
+      "sha256": "0321164b553b277d59f97fdced40d3bf92bd48285686beccc22431241c8fabaa"
+    },
+    {
+      "bytes": 1865,
+      "gitBlobSHA": "3bf2e4b01cd7b41554b7c984f8096c8c2d16b9c3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/run-final.py",
+      "sha256": "ac1f42175241567ed83c2cf575554c370a3c5e426e18b599d856429071404c1b"
+    },
+    {
+      "bytes": 5766,
+      "gitBlobSHA": "c120f2b748269e2f8d83d2d76ccdc4589198565f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/stage-baseline.py",
+      "sha256": "66e26e7d3863985147d6040ffe259d298f7179129ec204bce4b790069af5ea92"
+    },
+    {
+      "bytes": 4978,
+      "gitBlobSHA": "833a4a1d81ffd9d10a79b638bef462cf14d8af80",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/stage-final.py",
+      "sha256": "0fc969cc8a458680c6aaab37de21e662d0213c13b3346c040b3fe59ed9cbb024"
+    },
+    {
+      "bytes": 914,
+      "gitBlobSHA": "4e10b6e5d34fad39ea36224a7a64cef0e40c12c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-route/verification.json",
+      "sha256": "82dbe7f483c8006cb28ceee09c7f41cf090949e136053c599c55cc556b44c5bb"
+    },
+    {
+      "bytes": 7192,
+      "gitBlobSHA": "1c9aa470c28884c8771be77b6c324782e78466a0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/native-spec.json",
+      "sha256": "b526292e718d98a7731b65d33cead0b5b5366965ad27ba0e9fdbd044d554f975"
+    },
+    {
+      "bytes": 2699,
+      "gitBlobSHA": "fff2a8f84f3b152a30e30c496aeccd0207ffeaef",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/cancel_native.py",
+      "sha256": "b91e9ae08f7c852ac3b2eb53b71a23d16c34b0d5a6fa01d1fd112979ae9f876d"
+    },
+    {
+      "bytes": 12494,
+      "gitBlobSHA": "f1f283404355fa6150eb4f2864dd82e0b84a2bdc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/control_bootstrap.py",
+      "sha256": "8423ac5373ba247161cbc7bc3c3c256f263f2f4849f25e9ccb163dc3fb2dd733"
+    },
+    {
+      "bytes": 2401,
+      "gitBlobSHA": "a3d68a07557534009bd303ec87045ce5e8c19e13",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 24912,
+      "gitBlobSHA": "8feefccbfa56bf134f680444e1d550acf4679392",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/gcp_launcher.template.py",
+      "sha256": "ef788b0ac5389e73c9afe74bfe33ae7d4fd7f7a151ea0be895981cdaecdcaa54"
+    },
+    {
+      "bytes": 3476,
+      "gitBlobSHA": "1841d282689fa46452bd87a97915bce7326c57a4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/launch-spec.template.json",
+      "sha256": "90ec49f2599ecf09f4554f84eeb5a348884ff9ec2203a302f08e3a766a44e1cb"
+    },
+    {
+      "bytes": 7192,
+      "gitBlobSHA": "1c9aa470c28884c8771be77b6c324782e78466a0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/native-spec.json",
+      "sha256": "b526292e718d98a7731b65d33cead0b5b5366965ad27ba0e9fdbd044d554f975"
+    },
+    {
+      "bytes": 10083,
+      "gitBlobSHA": "484aaf2644c946f0cdb757ba629043e6cfdf0b26",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/read_native_closure.py",
+      "sha256": "9906ad4bcc5f61fe60af4efbd2363bfe324ce5c34c895af3e6507746b2e94f56"
+    },
+    {
+      "bytes": 27706,
+      "gitBlobSHA": "12a47cdcc47b315a6902b4e1736f00907e8c6919",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/remote_supervisor.py",
+      "sha256": "bc83022e601bbff3f82ec2cdef57105c35093b47dbdd3ca1894688045519c2ca"
+    },
+    {
+      "bytes": 993,
+      "gitBlobSHA": "5165ee25329735f01c179ab037176437c4eede69",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/root-allocation.template.json",
+      "sha256": "583edcc6bd636baff76a9200c2ef80225690c1bdc9d47ba51330623415f07081"
+    },
+    {
+      "bytes": 53736,
+      "gitBlobSHA": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/run_original_revision_bookmarks.py",
+      "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213"
+    },
+    {
+      "bytes": 649917,
+      "gitBlobSHA": "02a73807f6e4af7cdcfa4289622fb31afdfddc94",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/complete-original-bookmark15-r5-source-freeze-r1.json",
+      "sha256": "69ffa1195eff43a168e8d85eb3b57e26338096d01543e23fde4acbe8d8354a01"
+    },
+    {
+      "bytes": 957,
+      "gitBlobSHA": "e69cbb43527bfe1f6d146a1c69808787739f1c38",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/complete-original-root-r5-source-public-readback-r1.json",
+      "sha256": "fa1463db9ff58299051698608fab846da93e04bd2644e199def2944570305e71"
+    },
+    {
+      "bytes": 27045,
+      "gitBlobSHA": "a1e30f658bf184793cf48b7b08aa9d702b0fedb0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/create-original-bookmark15-nested-framing-controls-r5-r1.py",
+      "sha256": "5082050318da7095948740e6be2ea218401ef5d9990b3d1fe535708f3c5b7dc8"
+    },
+    {
+      "bytes": 11172,
+      "gitBlobSHA": "23675b93181588f82d5488f1c71ba28ea34b9db0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-root-r5-receipt-memory-source-peer-r1/independent-original-r5-nested-receipt-source-review-r1.json",
+      "sha256": "d27bea630309f5d73608c1393d4a93d2240f260e2c094fa48778243f48dd14ae"
+    },
+    {
+      "bytes": 66343,
+      "gitBlobSHA": "b72bd789ac4bdb96673492b08dd39678181453a2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-original-source-peer-r1/complete-fixed-public-body-packet-0.json",
+      "sha256": "7b4092099fdfefee96e862b6454b91f5263d41cd0e38385af2dca99c461cd972"
+    },
+    {
+      "bytes": 56971,
+      "gitBlobSHA": "44d518086cc9b7813fd84410ebe921d10416757d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-original-source-peer-r1/complete-fixed-public-body-packet-1.json",
+      "sha256": "f3120519408fb169f66a68a1aae7fa0bfa05bef3c5107fe361f66ecef2d6ddd7"
+    },
+    {
+      "bytes": 12647,
+      "gitBlobSHA": "7f1e93cfa7a575c727b93469653d654a5b76babd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/SOURCE_ENTRY_R5.json",
+      "sha256": "f4a78a8a1420b8e9c378547c22d7e91488c4524e54fb73e310a9bd09ca739270"
+    },
+    {
+      "bytes": 3890,
+      "gitBlobSHA": "bad2eea23844686537b6bebc810f02949dd83742",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/complete-fixed-public-peer-and-function-outcome-readback-r5-r1.json",
+      "sha256": "7f238ffb5a2bc9f9c436bcf531f2b0bb9d5889c7354e88b436674f5ffe65de74"
+    },
+    {
+      "bytes": 8386,
+      "gitBlobSHA": "45175b2bfc431d3e43276a08c7b728465e2318e3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/complete-fixed-public-source-readback-r5-r1.json",
+      "sha256": "421d06c71ded38cc617ea073189accd57d58bf3734d61e8a181233b4501410cc"
+    },
+    {
+      "bytes": 13358,
+      "gitBlobSHA": "b8e577a9a318faae9d678eb0cf33022bba1d82ed",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/complete-whole-original-runtime-inverse-r5-r1.json",
+      "sha256": "58abad7a5bcb9452ee31934b7aa73ebb9859a93ed5bad5461ebbb8fd9dfb8e36"
+    },
+    {
+      "bytes": 4226,
+      "gitBlobSHA": "c777c8651a04e2e43bd2a0fad12eeb7da19a3a16",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/mac-function-control-r1/safe-complete-original-r5-mac-function-outcome-r1.json",
+      "sha256": "618c3e10aa0c6a3a0d10f1775e0ab673c953a5adb5bbf2dbf34e1bc59d32d153"
+    },
+    {
+      "bytes": 27706,
+      "gitBlobSHA": "f4f5c13c7ae15bc2af073fb2b4163a1ff3846f66",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/remote_supervisor.receipt-nested-framing-r1.py",
+      "sha256": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6"
+    },
+    {
+      "bytes": 53736,
+      "gitBlobSHA": "2fc13a41b73160a18f5feea7b6981cf7da79f637",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+      "sha256": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f"
+    }
+  ],
+  "wholeForwardReverseChains": [
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 53736,
+        "gitBlobSHA": "2fc13a41b73160a18f5feea7b6981cf7da79f637",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+        "sha256": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f"
+      },
+      "target": {
+        "bytes": 53736,
+        "gitBlobSHA": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/run_original_revision_bookmarks.py",
+        "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 27706,
+        "gitBlobSHA": "f4f5c13c7ae15bc2af073fb2b4163a1ff3846f66",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/remote_supervisor.receipt-nested-framing-r1.py",
+        "sha256": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6"
+      },
+      "target": {
+        "bytes": 27706,
+        "gitBlobSHA": "12a47cdcc47b315a6902b4e1736f00907e8c6919",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/remote_supervisor.py",
+        "sha256": "bc83022e601bbff3f82ec2cdef57105c35093b47dbdd3ca1894688045519c2ca"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 12494,
+        "gitBlobSHA": "aa7d555a1efbfafdbabae5936cc32675d0b85d1a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/control_bootstrap.py",
+        "sha256": "30adee1b8b34e7a39911f9f67545f000ddf09528222e6353bde62d6cedf319b2"
+      },
+      "target": {
+        "bytes": 12494,
+        "gitBlobSHA": "f1f283404355fa6150eb4f2864dd82e0b84a2bdc",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/control_bootstrap.py",
+        "sha256": "8423ac5373ba247161cbc7bc3c3c256f263f2f4849f25e9ccb163dc3fb2dd733"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 10083,
+        "gitBlobSHA": "2fe1eea85e6e2a099e388a97b30732bf1e560e4a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/read_native_closure.py",
+        "sha256": "67952e679566c9bdbcd0950eb9011817499d1f62bc15aaaf08e357b4ab62498c"
+      },
+      "target": {
+        "bytes": 10083,
+        "gitBlobSHA": "484aaf2644c946f0cdb757ba629043e6cfdf0b26",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/read_native_closure.py",
+        "sha256": "9906ad4bcc5f61fe60af4efbd2363bfe324ce5c34c895af3e6507746b2e94f56"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 2699,
+        "gitBlobSHA": "b0fd40ff1c0d54375b0efd2efc5c9cf1a4dbd857",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/cancel_native.py",
+        "sha256": "d920163c3b4caca4a5e0a1684431bc71ffc3ec8ae854ef933ec5b9f84136e213"
+      },
+      "target": {
+        "bytes": 2699,
+        "gitBlobSHA": "fff2a8f84f3b152a30e30c496aeccd0207ffeaef",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/cancel_native.py",
+        "sha256": "b91e9ae08f7c852ac3b2eb53b71a23d16c34b0d5a6fa01d1fd112979ae9f876d"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 2199,
+        "gitBlobSHA": "3206dab51d504af88e9f95b35863bb3926200c43",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-component.json",
+        "sha256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3"
+      },
+      "target": {
+        "bytes": 2199,
+        "gitBlobSHA": "3168d53ce907a2553cebe4296b31f6c732818f58",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-component.json",
+        "sha256": "8a9f41569b23b9952542b3e01ae8c3cb62a12f1202b58a8a99c423d1439a19b6"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 52988,
+        "gitBlobSHA": "391e15ac95cb2df1e46500564029fb4a25defa66",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/391e15ac95cb2df1e46500564029fb4a25defa66",
+        "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+      },
+      "target": {
+        "bytes": 53736,
+        "gitBlobSHA": "04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/inputs/original-blobs/04322437cdc5a0e4092381b4fbd3bfa405a4d831",
+        "sha256": "33ad1117a772ad92bb2a53213069543626a25590f76b0a3f45c7e89763f23213"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 7178,
+        "gitBlobSHA": "a6b8cdecffe630806e1066248b807f701257c273",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/native-spec.json",
+        "sha256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+      },
+      "target": {
+        "bytes": 7192,
+        "gitBlobSHA": "1c9aa470c28884c8771be77b6c324782e78466a0",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/native-spec.json",
+        "sha256": "b526292e718d98a7731b65d33cead0b5b5366965ad27ba0e9fdbd044d554f975"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 7178,
+        "gitBlobSHA": "a6b8cdecffe630806e1066248b807f701257c273",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/native-spec.json",
+        "sha256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+      },
+      "target": {
+        "bytes": 7192,
+        "gitBlobSHA": "1c9aa470c28884c8771be77b6c324782e78466a0",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/native-spec.json",
+        "sha256": "b526292e718d98a7731b65d33cead0b5b5366965ad27ba0e9fdbd044d554f975"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 24835,
+        "gitBlobSHA": "25ce6c0d783f6349b02e72f4db58b1e41f874216",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/gcp_launcher.template.py",
+        "sha256": "b9ec77160d49d01deea607e378b1a9e84046f2f8bf50e030e7d44e87d10a7528"
+      },
+      "target": {
+        "bytes": 24912,
+        "gitBlobSHA": "8feefccbfa56bf134f680444e1d550acf4679392",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/gcp_launcher.template.py",
+        "sha256": "ef788b0ac5389e73c9afe74bfe33ae7d4fd7f7a151ea0be895981cdaecdcaa54"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 993,
+        "gitBlobSHA": "2fe8c439bc0b8bc7ffafb0582f772259a642bb67",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.template.json",
+        "sha256": "2024211f1710ea167667902f0df483145d22aab701052bd49badb0c0a0d68505"
+      },
+      "target": {
+        "bytes": 993,
+        "gitBlobSHA": "5165ee25329735f01c179ab037176437c4eede69",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/root-allocation.template.json",
+        "sha256": "583edcc6bd636baff76a9200c2ef80225690c1bdc9d47ba51330623415f07081"
+      },
+      "wholeForwardAndReverseEqual": true
+    },
+    {
+      "operationCount": 1,
+      "origin": {
+        "bytes": 3414,
+        "gitBlobSHA": "0962dd06612fc88f96c1207b2bd484f617f0b3a2",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/launch-spec.template.json",
+        "sha256": "d47385075c541c4120da613a6c70ec7f6ddfd662c2670bba48f537c4c2b82dc1"
+      },
+      "target": {
+        "bytes": 3476,
+        "gitBlobSHA": "1841d282689fa46452bd87a97915bce7326c57a4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-nested-framing/baseline/outer/launch-spec.template.json",
+        "sha256": "90ec49f2599ecf09f4554f84eeb5a348884ff9ec2203a302f08e3a766a44e1cb"
+      },
+      "wholeForwardAndReverseEqual": true
+    }
+  ],
+  "wholeWrapper24MiBAcceptance": "NOT_RUN",
+  "wrapperMemoryLimitMiB": 24
+}
