@@ -1,0 +1,56 @@
+{
+  "absenceAtObservationDoesNotAuthorizeResubmission": true,
+  "atUTC": "2026-12-08T01:45:54.053701+00:00",
+  "automaticRetry": false,
+  "custodyToolSubmissionCount": 1,
+  "delivery": "UNKNOWN",
+  "firstGCPLoggingAndReadAttempt": {
+    "content": [
+      {
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  },
+  "grantSHA256": "bacc032b715795a4470946a11fd2d52f529cea11e1368dcfe2299702b8df04bf",
+  "heldMacMiB": [
+    2624,
+    2304
+  ],
+  "invokerSHA256": "a9f1f909c4b987f29aa231331ff922f477f217bb459c96458547f288b11889f8",
+  "knownJobID": null,
+  "launcherSHA256": "777a64476140028673294c28b7196fe44ccc9e2ab964b7aec12e7d3dc35cc627",
+  "noMarkerRemovedOrChanged": true,
+  "originalSubmission": {
+    "content": [
+      {
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  },
+  "resourceRelease": false,
+  "schema": "pinkha-current-state-custody-uncertain-submission-reconciliation/1",
+  "separateGCPMiB": [
+    256,
+    512
+  ],
+  "sourceSHA256": "cf9f9ab613da4527d1932a4bedfb21cb7cebab0be87eb465fe75686be729662c",
+  "successfulReadOnlyGCPReconciliation": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"output\":\"{\\\"atUTC\\\": \\\"2026-12-08T01:45:29.599356+00:00\\\", \\\"rows\\\": [{\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/first-submission-transport-error-r2.json\\\", \\\"lstat\\\": \\\"ABSENT\\\"}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/current-state-custody-invocation-intent-r2.json\\\", \\\"lstat\\\": \\\"ABSENT\\\"}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution\\\", \\\"lstat\\\": \\\"ABSENT\\\"}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/receipt.json\\\", \\\"lstat\\\": \\\"ABSENT\\\"}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/stdout.txt\\\", \\\"lstat\\\": \\\"ABSENT\\\"}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/stderr.txt\\\", \\\"lstat\\\": \\\"ABSENT\\\"}], \\\"MacQueries\\\": 0}\",\"duration\":0.1,\"returncode\":0}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "duration": 0.1,
+      "ok": true,
+      "output": "{\"atUTC\": \"2026-12-08T01:45:29.599356+00:00\", \"rows\": [{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/first-submission-transport-error-r2.json\", \"lstat\": \"ABSENT\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/current-state-custody-invocation-intent-r2.json\", \"lstat\": \"ABSENT\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution\", \"lstat\": \"ABSENT\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/receipt.json\", \"lstat\": \"ABSENT\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/stdout.txt\", \"lstat\": \"ABSENT\"}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/execution/stderr.txt\", \"lstat\": \"ABSENT\"}], \"MacQueries\": 0}",
+      "returncode": 0
+    }
+  }
+}
