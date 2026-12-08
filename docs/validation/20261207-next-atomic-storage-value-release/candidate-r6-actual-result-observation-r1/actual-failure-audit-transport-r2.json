@@ -1,0 +1,74 @@
+{
+  "allOwnedGroupsClosed": true,
+  "elapsed": 3.8800817650044337,
+  "endedUTC": "2026-12-08T08:58:17.455555+00:00",
+  "error": null,
+  "nativeInvocationCount": 0,
+  "ownerReleaseInferred": false,
+  "peakSelfRSSBytes": 75878400,
+  "rows": [
+    {
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "ServerAliveInterval=10",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "python3 -"
+      ],
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "host": "mac1",
+      "pgid": 2761909,
+      "pid": 2761909,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "sourceSHA256": "b4d7813345c74d455192970bbfda8df835287faec2d2200a4b32a48ed5369aa2",
+      "startedUTC": "2026-12-08T08:58:13.576210+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/actual-failure-mac1-r2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19572443,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/actual-failure-mac1-r2.stdout",
+        "sha256": "6fee19f6226e96a945ca497d3de30f4abdb26d6510360c25af5f6b652e034ea3"
+      },
+      "verified": true
+    }
+  ],
+  "schema": "pinkha-atomic-storage-actual-candidate-readonly-transport/1",
+  "sourceWritesPerformed": false,
+  "startedMonotonic": 659780.338275993,
+  "summaries": [
+    {
+      "absent": 0,
+      "allOwnedCommandGroupsClosed": true,
+      "bare": 0,
+      "bytes": 19572443,
+      "dirty": [],
+      "elapsed": 0.059073208,
+      "errors": 0,
+      "host": "mac1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/actual-failure-mac1-r2.json",
+      "peakSelfRSSBytes": 51724288,
+      "registrations": 0,
+      "rows": 0,
+      "sha256": "6fee19f6226e96a945ca497d3de30f4abdb26d6510360c25af5f6b652e034ea3",
+      "unvisited": 0
+    }
+  ]
+}
