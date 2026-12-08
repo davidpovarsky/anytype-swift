@@ -1,0 +1,29 @@
+{
+  "actualFunctionCounts": {
+    "allNames": 31,
+    "changedIncludingNestedVisit": 8,
+    "launcherFunctions": 3,
+    "unchanged": 23
+  },
+  "atUTC": "2026-12-08T00:02:07.995826+00:00",
+  "correction": "Count the changed nested inventory.visit definition as well as the seven changed top-level functions; runtime candidate unchanged.",
+  "earlierReadDiagnostic": "One read-only GCP schema output exceeded the connector JSON envelope; preserved tool output remained in session, then a bounded field-only read succeeded. No source or original evidence write.",
+  "effect": "Validation stopped before the new proposal directory or runtime sources were written. No Mac invocation.",
+  "failedCheck": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3937eb7abc3a4dddbfa906ba5a39a8c9/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.83,
+    "hub_request_id": "hreq_d5b1e8ef5cfc4d10",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3937eb7abc3a4dddbfa906ba5a39a8c9/script.py\", line 81, in <module>\n    assert set(changed)=={\"original_bindings\",\"admission\",\"original_package\",\"inventory\",\"snapshot\",\"native_path\",\"main\"}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "schema": "pinkha-heading-custody-source-preparation-diagnostic/1"
+}

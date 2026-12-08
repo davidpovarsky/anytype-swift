@@ -1,0 +1,467 @@
+--- actual-7b1e
++++ heading-cold-r2-custody-r1
+@@ -1,30 +1,44 @@
+ #!/usr/bin/env python3
+-"""Bounded independent custody of the actual first resolver/control failure; no native replay."""
++"""Bounded complete original Heading cold-R2 failure custody; no native replay."""
+ import base64,ctypes,datetime,fcntl,hashlib,json,os,re,resource,shutil,signal,socket,stat,subprocess,sys,tarfile,time,traceback
+ from pathlib import Path as P
+ MIB,GIB=1024**2,1024**3
+-AGENT="agent-3f0aa566e5f5467cb3a39b8f30884658"
++AGENT="agent-30674a23edc04dc3b3771c6d255c64dd"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+-RUN="chat-f5a7a372d31b4181a25a185af4a8ccc8"
+-ATTEMPT="baseline-r1-20261207"
+-OLD=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1")
+-WORK=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a")
++RUN="chat-b7578f4c020e43849da5337f9fd906ab"
++ATTEMPT="mac1-heading-destination-cold-r2"
++SOURCE="d4712b7042d0928f902e1b06a5cf114c685291bd"
++RUNNER_SHA="0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
++SPEC_SHA="6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc"
++CONDITIONAL_GRANT_SHA="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ROOT=P("/Users/m1/builds/pinkha-next-255b921a")
++OLD=ROOT/"heading-destination-native"
++WORK=ROOT/"heading-destination"
++FAILED=OLD/ATTEMPT
++CONTRACTS=ROOT/"heading-destination-preclaim/original-contracts-r2"
+ LEDGER=P("/Users/m1/.local/state/mac-storage")
+-OUT=P("/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a")/"baseline-r1-budget-race"
++OUT=ROOT/"heading-destination-cold-r2-custody-r1"
+ phase=OUT
+-leasepath=LEDGER/"leases"/"pinkha-next-synchronized-dictionary-255b921a-baseline-r1-failure-custody.json"
++leasepath=LEDGER/"leases"/"pinkha-heading-destination-cold-r2-full-custody-r1.json"
++ACTUAL_DIRECT=json.loads('{".heading-cold-owner.json":{"bytes":613,"sha256":"b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64"},"PinkhaAuthoringSidebar-grammar.log":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"PinkhaNativeHeadingDestination-grammar.log":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"PinkhaNativeHeadingDestinationTests-grammar.log":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"app-grammar.json":{"bytes":2809,"sha256":"9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639"},"before-native-cold-dependency.json":{"bytes":122784,"sha256":"08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583"},"cold-budget-observations.jsonl":{"bytes":41497,"sha256":"6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c"},"cold-original-package-before.json":{"bytes":81062,"sha256":"e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713"},"cold-preparation.json":{"bytes":4368,"sha256":"d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7"},"controller-error.json":{"bytes":1574804,"sha256":"0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa"},"dependency-before.json":{"bytes":78550,"sha256":"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46"},"managed-lease-closure.json":{"bytes":24629,"sha256":"156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d"},"pid.json":{"bytes":68,"sha256":"1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa"},"prior-fc4-dependency-manifest.json":{"bytes":78550,"sha256":"951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46"},"prior-source-freeze.json":{"bytes":190731,"sha256":"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb"},"progress.jsonl":{"bytes":7328,"sha256":"d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751"},"receipt.json":{"bytes":1601562,"sha256":"6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c"},"source-before.json":{"bytes":58977,"sha256":"59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a"},"source-contracts-before.json":{"bytes":5075,"sha256":"bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12"},"swift-resolve.log":{"bytes":376,"sha256":"dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09"},"swift-test.log":{"bytes":79,"sha256":"412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f"}}')
++EXTRA_FILES=json.loads('{"accepted-excerpt/custodyLease.json":{"bytes":2686,"path":"/Users/m1/.local/state/mac-storage/leases/pinkha-excerpt-find-success-custody-r1.json","sha256":"2e2a2eb611a2f590d818783c41e8fb18aa78a56c1a791412037d5e93bae18407"},"accepted-excerpt/custodyReceipt.json":{"bytes":1227079,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/success-seal-r1-controller.json","sha256":"cf57405d13ce255a2ea5f98a3f9d7bcd4539573e6447b08c21bfbf92e5eee49a"},"accepted-excerpt/independentCustodyClosure.json":{"bytes":34291,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/success-seal-r1-independent-closure.json","sha256":"891f9ad2047e9c5481fd13463983210b04f5515e4840ed94822e115fe315f71f"},"accepted-excerpt/inputMap.json":{"bytes":21173,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/excerpt-find-307b962-evidence-r1-metadata/verification-inputs.json","sha256":"01e1399617f94cf65975618b3f54986225e3f41e390fe337d4f466d481121fa0"},"accepted-excerpt/native-binaryManifest.json":{"bytes":8299,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/binary-manifest.json","sha256":"9b7d0512409aef415778f58492c237528994bcf556ff0609060afd0b881f20eb"},"accepted-excerpt/native-independentClosure.json":{"bytes":15912,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/independent-readback-r1/receipt.json","sha256":"a9f881b1509c2c47001d0d1a1befc70727d4bfabfed2f88ce71aabd57109f54e"},"accepted-excerpt/native-log.json":{"bytes":10341,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/swift-test.log","sha256":"cec4b3fd506389f65efcd6faf0f050c030ed5b3d5c5493ba30645313326d2438"},"accepted-excerpt/native-managedClosure.json":{"bytes":4127,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/managed-lease-closure.json","sha256":"ee51857bb0e7834fc74efa16f8a36f69121475adf978ac8a9662e9056a28e9fd"},"accepted-excerpt/native-managedLease.json":{"bytes":3110,"path":"/Users/m1/.local/state/mac-storage/leases/85e0f5a68b3410efcdb673f3.direct-swiftpm.json","sha256":"15ab4486916289b05db99e2d9ed4556f44be5178b6d367d709808a8dc92a9444"},"accepted-excerpt/native-receipt.json":{"bytes":1332113,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/receipt.json","sha256":"e51c685e8537e96ceafa71de6189e42aeee296c44aa9bc3fb4f7632d6a1561a2"},"accepted-excerpt/rootProof.json":{"bytes":2182927,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json","sha256":"d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe"},"accepted-excerpt/rootProofIndependentClosure.json":{"bytes":6771,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1-independent-closure.json","sha256":"317d10f0f1f4637030e3faba4b1d343949aa3e7fb31d45df237d2a52ad14e54a"},"dispatch/controller-cold-r2-dispatch.json":{"bytes":569,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/controller-cold-r2-dispatch.json","sha256":"0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d"},"leases/original-native.json":{"bytes":17197,"path":"/Users/m1/.local/state/mac-storage/leases/f69cf7336cbd8537f0da6502.direct-swiftpm.json","sha256":"bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15"},"pins/parent.json":{"bytes":433,"path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find/.storage-pin","sha256":"43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189"},"pins/workspace.json":{"bytes":449,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination/.storage-pin","sha256":"bd94bd161729cec4b6b8bab3e35ce56e279f12930742bd2bd741d6d7c82ac671"},"source-stage/actual-stage.json":{"bytes":1495720,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r2.json","sha256":"a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b"},"source-stage/sourceClosure.json":{"bytes":16876,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json","sha256":"6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173"},"source-stage/sourceFreeze.json":{"bytes":190731,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json","sha256":"3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb"},"source-stage/sourcePhase.json":{"bytes":1736604,"path":"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json","sha256":"cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a"}}')
++HISTORY_PACKETS=json.loads('{"excerpt.tar.gz":{"hashKey":"previousPacketSHA256","path":"/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/excerpt-find-307b962-evidence-r1.tar.gz","pathKey":"previousPacket","sha256":"6ff777a1fa450ab977264a4399c1b68bdbf9bedffea6e9243188f5d87730f10c"},"heading.tar.gz":{"hashKey":"historicalHeadingPacketSHA256","path":"/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/heading-hierarchy-13f560-evidence-r1.tar.gz","pathKey":"historicalHeadingPacket","sha256":"a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a"},"study.tar.gz":{"hashKey":"historicalStudyPacketSHA256","path":"/Users/m1/builds/pinkha-next-255b921a/source-study-native/source-study-22302a3-evidence-r1.tar.gz","pathKey":"historicalStudyPacket","sha256":"6b9e9403e437713f2112ef44455bcd09fed4e642a0a48d8274353a5c43a02253"},"topic.tar.gz":{"hashKey":"historicalTopicPacketSHA256","path":"/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-c9fea61-evidence-r2.tar.gz","pathKey":"historicalTopicPacket","sha256":"aaa251acdca979724ee933ff68d60df846cf5c9f19e72da8827ba4b0527bf3c1"}}')
++ORIGINAL_LOCKS=json.loads('{"accepted-excerpt-workspace.lock":"/Users/m1/.local/state/mac-storage/locks/013801835c76e3ef8fff6b25.workspace.lock","heading-workspace.lock":"/Users/m1/.local/state/mac-storage/locks/e23e412db3acf3f819a12ca1.workspace.lock","research-native.lock":"/Users/m1/builds/pinkha-next-255b921a/.research-native.lock"}')
++CUSTODY_PEERS=json.loads('[{"agent_id":"agent-47d24eb4e77347f6a89ad79ed46edd17","diskBytes":268435456,"memoryBytes":268435456,"owner":"/root"},{"agent_id":"agent-e5f3e53795564c35a8d9e0db3f7368b4","diskBytes":67108864,"endedNativeAuthority":"6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c","memoryBytes":268435456,"owner":"/root/engine_editor_r2"},{"agent_id":"agent-8af61d3d52e94198b2d2a0e250635bbb","diskBytes":167772160,"endedNativeAuthority":"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf","memoryBytes":268435456,"owner":"/root/pdf_export_r2"}]')
++ORIGINAL_PIDS=json.loads('[60101,60137,60138,60139,60261,60262,60263,60264,60265,60266,60269,60270,60271,60272,60273,60274,60279,60280,60281,60282]')
++APP_PATHS=json.loads('["Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift","AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift","Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"]')
+ START=time.monotonic();DEADLINE=START+480;HARD_DEADLINE=START+540
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ finalizing=False;cancel_requested=None;lease=None;small_number=0;budget_last=0
+ children=[];locks=[];retired_popen_identities={};child_rows={};libc=None
+ env=dict(os.environ,LC_ALL="C")
+-r={"schema":"pinkha.synchronized-dictionary-independent-failure-custody/1","agent_id":AGENT,
++r={"schema":"pinkha.heading-destination-cold-r2-independent-failure-custody/1","agent_id":AGENT,
+    "conversation_id":CONVERSATION,"run":RUN,"attempt":ATTEMPT,"commands":[],
+    "controller_pid":os.getpid(),"controller_pgid":os.getpgid(0),"nativeInvocations":0,
+    "originalLeaseWrites":False,"originalReceiptWrites":False,"originalSourceWrites":False,
+-   "oldNativeResult":"BUILD_INTERRUPTED_AFTER_OWNED_BUDGET_SAMPLING_ERROR","oldNativeTests":None,
++   "oldNativeResult":"BUILD_INTERRUPTED_AT_LOGICAL_BYTE_CEILING","oldNativeTests":None,"oldNativeObservedStartedMethods":0,"oldNativeObservedPassedMethods":0,"oldNativeObservedFailedMethods":0,
+    "oldNativeExit":-15,"oldResolveExit":0,"actualCases":None,"oldNativeDispatched":True,
+-   "originalCustodyFailurePath":"UNKNOWN_RETAINED_ORIGINAL_EXCEPTION_HAS_NO_FILENAME",
++   "originalBudgetFailure":"cold disk observation ceiling; only observed logical bytes exceeded",
+    "cacheReuseAuthorized":False,"originalOwnersReleased":False,"status":"PREFLIGHT"}
+ 
+ def now():
+@@ -283,55 +297,120 @@
+ def original_bindings():
+     assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+     assert os.getuid()==os.geteuid()==501 and os.getpgrp()==os.getpid()
+-    expected=json.loads("{\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/run_original_anytypecore_baseline.py\":\"90c803c170d29e733e01d6ea687243bd1b8aabd6345206710c4bd42f60d492f8\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/native-spec.json\":\"90bbe5aad2580e07ff66822a20c2d2614fe25ebeb3f4669d4c8f9924248703c6\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/root-allocation.json\":\"22e21e130a78ac5ec5c91b2c3286df9d5d0da64bb63db10db3e2d6e6ef5f1ed8\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/remote_supervisor.py\":\"78edefb681def4dd49722fd53038ec098fe8ee0a9e21bdea369725ceb628ec47\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-package-inputs.json\":\"fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/inputs/original-dependency-git-map.json\":\"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/before-native-dependencies.json\":\"bd7c4af58907ecefe4117bcfbcf920a0ce96078554a6cc7a7fe3258d9e812042\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/execution-receipt-before-seal.json\":\"0bafd843d33adf53bde7467d6f326b1f6a7d4cf934643551831f1cea6e3579e2\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stderr\":\"52a61ed81e9982a4d19f28921850bc95b5cea592c255dbb388c3eb166c3b8bce\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/original-native10.stdout\":\"f31eb0ac22a3fb02533813c3b85392f24a968f8d6e54e9a8193e564d1913435d\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/receipt.json\":\"e28a6bf6167216d8ba3c5a777ebf3be88bd0bcd13682c8c16217a9ffa67438ef\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolved-pin-before.json\":\"5d0327e5bf30292ef8ee7538c6d24875e2b1aec546f17b1b22a2fca1c0b6ed97\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/resolver-outputs-before.json\":\"5f8c00906b4be6fa6ca9f594c9cf77f8c862e6b1d42a5ca270bb43cf5d792fd7\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-after-final.json\":\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/evidence/baseline-r1-20261207/source-before.json\":\"634d21ca7c266474a7721dc81ca1e026886f386480697eec99ed124cb2791536\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-controls-255b921a/native-r1/baseline-r1-20261207-supervisor.json\":\"98440ad2aef7fe2eae0539c912ed78be04d81e11969c2b5b70a55a15409f86a0\",\"/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r1-255b921a/.synchronized-dictionary-owner.json\":\"c1a80f7b37028d0415b7a74a122686dc8a0a4a5d051f0c9b11c1ed06e2c261e6\",\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207.json\":\"2b195b928976392424c996c5ffb7745731eb2f83e2eb0833f31095c340e77b3b\",\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-20261207-supervisor.json\":\"c191741221d32c3d0e0e1d73922c5dd5c7cb5f938456854f088d7197aac1f896\"}")
+-    records={path:read_exact(path,digest) for path,digest in expected.items()}
+-    owner=json.loads(records[str(WORK/".synchronized-dictionary-owner.json")])
++    records={}
++    for name,row in sorted(ACTUAL_DIRECT.items()):
++        data=read_exact(FAILED/name,row["sha256"]);assert len(data)==row["bytes"]
++        records[name]=data
++    extra={}
++    for name,row in sorted(EXTRA_FILES.items()):
++        data=read_exact(row["path"],row["sha256"]);assert len(data)==row["bytes"]
++        extra[name]=data
++    stage=json.loads(extra["source-stage/actual-stage.json"])
++    assert stage["source"]==SOURCE and stage["sourceCount"]==301 and stage["originalContractsCount"]==13
++    controls=stage["stagedControls"];assert len(controls)==21 and sum(x["bytes"] for x in controls.values())==927190
++    checked=[]
++    for name,row in sorted(controls.items()):
++        rel=P(name);assert not rel.is_absolute() and ".." not in rel.parts and row["path"]==str(OLD/rel)
++        data=read_exact(OLD/rel,row["sha256"]);st=(OLD/rel).lstat()
++        assert len(data)==row["bytes"] and stat.S_IMODE(st.st_mode)==row["mode"]
++        assert (st.st_dev,st.st_ino,st.st_mtime_ns)==(row["device"],row["inode"],row["mtimeNs"])
++        assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==row["gitBlob"]
++        checked.append({"path":row["path"],"bytes":len(data),"sha256":row["sha256"],"gitBlob":row["gitBlob"]})
++    oldnodes=stage["existingNativeControlNodesAfter"]
++    assert oldnodes==stage["existingNativeControlNodesBefore"] and len(oldnodes)==112
++    for name,row in sorted(oldnodes.items()):
++        rel=P(name);assert not rel.is_absolute() and ".." not in rel.parts
++        path=OLD/rel;st=path.lstat()
++        assert (stat.S_IMODE(st.st_mode),st.st_uid,st.st_gid,st.st_dev,st.st_ino)==(row["mode"],row["uid"],row["gid"],row["device"],row["inode"])
++        if "mtimeNs" in row:assert st.st_mtime_ns==row["mtimeNs"]
++        if row["type"]=="directory":assert stat.S_ISDIR(st.st_mode) and not path.is_symlink()
++        elif row["type"]=="file":
++            data=read_exact(path,row["sha256"]);assert len(data)==row["bytes"]
++        elif row["type"]=="symlink":assert stat.S_ISLNK(st.st_mode) and os.readlink(path)==row["target"]
++        else:raise AssertionError("Unexpected historical control type")
++    dispatch=json.loads(extra["dispatch/controller-cold-r2-dispatch.json"])
++    assert dispatch["pid"]==dispatch["pgid"]==60101 and dispatch["source"]==SOURCE
++    assert dispatch["runnerSHA256"]==RUNNER_SHA and dispatch["specSHA256"]==SPEC_SHA
++    assert dispatch["rootReviewSHA256"]==CONDITIONAL_GRANT_SHA
++    owner=json.loads(records[".heading-cold-owner.json"])
++    assert owner["schema"]=="pinkha-heading-original-cold-owner/1"
+     assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+-    assert owner["attempt"]==ATTEMPT and owner["source"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-    assert owner["phaseFinished"] is True and owner["cacheReuseSafe"] is False and owner["archive"] is None
+-    pre=json.loads(records[str(OLD/"evidence"/ATTEMPT/"execution-receipt-before-seal.json")])
+-    raw=json.loads(records[str(OLD/"evidence"/ATTEMPT/"receipt.json")])
+-    outer=json.loads(records[str(OLD/(ATTEMPT+"-supervisor.json"))])
+-    for value in (pre,raw):
+-        assert value["agent_id"]==AGENT and value["conversation_id"]==CONVERSATION and value["run"]==RUN
+-        assert value["attempt"]==ATTEMPT and value["source"]==owner["source"]
+-        assert value["nativeDispatched"] is True and value["resolveDispatched"] is True
+-        assert value["resolveExit"]==0 and value["nativeExit"]==-15
+-        assert value["tests_run"] is None and value.get("actualCases") is None
+-        assert value["controller_pid"]==value["controller_pgid"]==34749
+-        assert value["allActualChildrenClosed"] is True and value["sourceStable"] is True
+-    assert raw["exit"]==1 and raw["custodyComplete"] is False and raw["cacheReuseSafe"] is False
+-    assert raw["error"]["type"]=="FileNotFoundError" and raw["custodyError"]=="FileNotFoundError(2, 'No such file or directory')"
+-    assert pre["commands"]==raw["commands"] and len(raw["commands"])==49
+-    assert outer["controllerPID"]==outer["controllerPGID"]==34749
+-    assert outer["wrapperPID"]==outer["wrapperPGID"]==34736 and outer["exitCode"]==1
+-    assert outer["allOriginalProcessesClosed"] is True and outer["originalChildClosureCount"]==49
+-    ids=[("original-supervisor",34736,34736),("original-controller",34749,34749)]
+-    for item in raw["commands"]:
+-        assert item["launchStarted"] and item["parentReaped"] and item["signalAuthorityRetired"] and item["closureVerified"]
+-        ids.append((item["label"],item["pid"],item["pgid"]))
+-    assert [x[1] for x in ids]==[34736,34749,34750,34751,34752,34755,34756,34757,34758,34782,35048,35049,35050,35053,35054,35055,35056,35057,35058,35060,35074,35075,35076,35079,35081,35086,35088,35091,35093,35094,35096,35100,35101,35102,35106,35108,35109,35110,35111,35112,35114,35116,35117,35121,35123,35127,35130,35138,35144,35146,35150]
+-    native=next(x for x in raw["commands"] if x["label"]=="original-native10")
+-    assert native["pid"]==native["pgid"]==35150 and native["exit"]==-15 and native["waitStatus"]==15
+-    assert native["interruption"]["type"]=="FileNotFoundError" and native["cleanup"]["signals"]==[15]
+-    inner=json.loads(records[str(LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+".json"))])
+-    wrapper=json.loads(records[str(LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+"-supervisor.json"))])
+-    for value in (inner,wrapper):
+-        assert value["agent_id"]==AGENT and value["conversation_id"]==CONVERSATION and value["run"]==RUN
+-        assert value["state"]=="finished" and value["closure_pending"] is False and value["closure_state"]=="verified"
+-        assert not value.get("child_pid")
+-    assert inner["pid"]==inner["pgid"]==34749 and inner["exit"]==1 and inner["phase"]=="original-native10"
+-    assert inner["source"]==owner["source"] and inner["workspace"]==str(WORK)
+-    assert inner["custodyComplete"] is False and inner["cache_reuse_safe"] is False
+-    assert wrapper["pid"]==wrapper["pgid"]==34736 and wrapper["exit_code"]==1 and wrapper["attempt"]==ATTEMPT
+-    assert wrapper["source_head"]==owner["source"] and wrapper["workspace"]==str(OLD)
+-    observed=[{"label":label,"pid":pid,"pgid":pgid,"pidAbsent":absent(pid),"groupAbsent":absent(pgid,True),"signalsSent":False} for label,pid,pgid in ids]
+-    assert all(x["pidAbsent"] and x["groupAbsent"] for x in observed)
+-    return {"files":[{"path":path,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()} for path,data in records.items()],
+-            "actualOriginalProcesses":observed,"actualResolveExit":0,"actualNativeExit":-15,
+-            "actualTests":None,"actualCases":None,"originalResultAndLeasesKeptUnmodified":True,
+-            "historicalCustodyMissingPath":"UNKNOWN_ORIGINAL_RECEIPT_DID_NOT_PERSIST_FILENAME"}
+-
++    assert owner["phase"]==str(FAILED) and owner["source"]==SOURCE and owner["grantSHA256"]==CONDITIONAL_GRANT_SHA
++    assert owner["cacheReuse"] is False and owner["originalSourceReadOnly"]==str(WORK)
++    assert owner["coldBuildAllocationBytes"]==5*GIB//2 and owner["coldMemoryBytes"]==2*GIB
++    for name in ["private-cache","private-cache/scratch","private-cache/downloads","private-cache/configuration",
++                 "private-cache/security","private-cache/clang-modules","private-cache/swift-modules","private-cache/tmp","original-package/PinkhaKit"]:
++        path=FAILED/name;st=path.lstat()
++        assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and st.st_uid==501 and path.resolve()==path
++    raw=json.loads(records["receipt.json"]);error=json.loads(records["controller-error.json"])
++    closure=json.loads(records["managed-lease-closure.json"])
++    assert raw["source"]==error["source"]==SOURCE and raw["attempt"]==error["attempt"]==ATTEMPT
++    assert raw["nativeDispatched"] is True and error["nativeDispatched"] is True and raw["pid"]==60282
++    assert raw["controllerError"]==error["controllerError"]
++    assert raw["controllerError"]["type"]=="AssertionError" and raw["controllerError"]["message"]=="cold disk observation ceiling"
++    assert raw["managedLeaseClosure"]==closure and closure["verified"] is True
++    launches=raw["ownedLaunches"];assert launches==error["ownedLaunches"] and len(launches)==19
++    assert [x["pid"] for x in launches]==ORIGINAL_PIDS[1:]
++    assert all(x["pgid"]==x["pid"] and x["registeredBeforeSignalUnmask"] for x in launches)
++    assert len(closure["children"])==19 and {x["pid"] for x in closure["children"]}==set(ORIGINAL_PIDS[1:])
++    assert all(x["verified"] and x["waitedCode"] is not None and not x["group"]["pids"]
++               and all(c["closed"] for c in x["checks"]) for x in closure["children"])
++    native=next(x for x in closure["children"] if x["pid"]==60282)
++    assert native["waitedCode"]==-15 and raw["nativeImmediateClosure"]["verified"] is True
++    assert raw["nativeImmediateClosure"]["pid"]==60282 and raw["nativeImmediateClosure"]["waitedCode"]==-15
++    assert raw["storagePlan"]["job_key"]=="f69cf7336cbd8537f0da6502"
++    assert raw["storagePlan"]["workspace_lock_key"]=="e23e412db3acf3f819a12ca1.workspace.lock"
++    assert raw["storagePlan"]["workspace"]==str(WORK)
++    inner=json.loads(extra["leases/original-native.json"])
++    assert inner["agent_id"]==AGENT and inner["conversation_id"]==CONVERSATION and inner["run"]==RUN
++    assert inner["state"]=="finished" and inner["closure_state"]=="verified" and inner["exit_code"]==125
++    assert inner["pid"]==60101 and inner["child_pid"]==60282 and inner["owned_children"]==launches
++    assert inner["derived"]==str(FAILED/"private-cache/scratch") and inner["workspace"]==str(WORK)
++    samples=[json.loads(line) for line in records["cold-budget-observations.jsonl"].splitlines() if line]
++    assert len(samples)==49 and raw["coldResourceHighWater"]["samples"]==49
++    last=samples[-1];sample=last["currentAllocatedObservation"]
++    assert last["label"]=="original-cold-native10" and last["diskStopBytes"]==2*GIB
++    assert sample["logicalBytes"]==39771986118 and sample["allocatedBytes"]==48967680
++    assert sample["logicalBytes"]>last["diskStopBytes"] and sample["allocatedBytes"]<last["diskStopBytes"]
++    apps=json.loads(records["app-grammar.json"]);assert apps==raw["appGrammar"] and len(apps)==3
++    assert [x["path"] for x in apps]==APP_PATHS
++    assert all(x["exitCode"]==0 and x["closureVerified"] is True for x in apps)
++    for row in apps:
++        log=records[P(row["path"]).stem+"-grammar.log"]
++        assert hashlib.sha256(log).hexdigest()==row["logSHA256"]
++    assert raw["coldResolution"]["exitCode"]==0 and raw["coldResolution"]["closure"]["verified"]
++    assert raw["coldResolution"]["logSHA256"]==hashlib.sha256(records["swift-resolve.log"]).hexdigest()
++    log=records["swift-test.log"].decode()
++    methods={state:re.findall(r"Test Case '-\[(?:\w+\.)?PinkhaHeadingDestinationIntentTests (test\w+)\]' "+state,log)
++             for state in ["started","passed","failed"]}
++    assert methods=={"started":[],"passed":[],"failed":[]}
++    proc=ctypes.CDLL("/usr/lib/libproc.dylib",use_errno=True)
++    proc.proc_listpids.argtypes=[ctypes.c_uint32,ctypes.c_uint32,ctypes.c_void_p,ctypes.c_int]
++    proc.proc_listpids.restype=ctypes.c_int
++    buf=(ctypes.c_int*1000000)();observed=[]
++    for pid in ORIGINAL_PIDS:
++        remaining();n=proc.proc_listpids(2,pid,buf,ctypes.sizeof(buf))
++        assert 0<=n<ctypes.sizeof(buf) and n%4==0
++        group=[x for x in list(buf)[:n//4] if x>0]
++        row={"pid":pid,"pgid":pid,"pidAbsent":absent(pid),"groupAbsent":absent(pid,True),
++             "groupMembers":group,"signalsSent":False,"numericObservationIsNotSignalAuthority":True}
++        assert row["pidAbsent"] and row["groupAbsent"] and not group;observed.append(row)
++    packets=[]
++    prep=json.loads(records["cold-preparation.json"])
++    for name,row in sorted(HISTORY_PACKETS.items()):
++        assert prep[row["pathKey"]]==row["path"] and prep[row["hashKey"]]==row["sha256"]
++        path=P(row["path"]);before=path.lstat()
++        assert stat.S_ISREG(before.st_mode) and not path.is_symlink() and before.st_uid==501 and path.resolve()==path
++        assert before.st_size<=GIB and sha(path)==row["sha256"] and stable(path.lstat())==stable(before)
++        packets.append({"path":str(path),"bytes":before.st_size,"sha256":row["sha256"]})
++    return {"selectedFiles":[{"path":str(FAILED/name),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()} for name,data in sorted(records.items())],
++            "extraFiles":[{"name":name,"path":EXTRA_FILES[name]["path"],"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()} for name,data in sorted(extra.items())],
++            "stagedControls":checked,"originalHistoricalControlNodes":112,"actualOriginalProcesses":observed,
++            "actualResolveExit":0,"actualNativeExit":-15,"actualObservedMethods":methods,
++            "actualCompletedNativeQualification":False,"actualGrammarExits":[x["exitCode"] for x in apps],
++            "lastObservedLogicalBytes":39771986118,"lastObservedAllocatedBytes":48967680,
++            "fourCompleteHistoricalPackets":packets,"originalResultAndLeasesKeptUnmodified":True,
++            "originalManagedLeaseExitCode":125,"originalNativeChildWaitedCode":-15}
+ def amount(v,keys):
+     found=[]
+     for key in keys:
+@@ -341,10 +420,9 @@
+     return max(found) if found else None
+ 
+ def admission():
+-    helper=read_exact(OLD/"inputs"/"canonical-phase-accounting-r2.py","77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6")
+-    n={"__name__":"exact_failure_custody_accounting","__file__":str(OLD/"inputs"/"canonical-phase-accounting-r2.py")};exec(compile(helper,n["__file__"],"exec"),n)
+-    n["validate_proofs"](OLD/"inputs"/"canonical-phase-proof-inputs")
+-    spec=json.loads(read_exact(OLD/"native-spec.json"))
++    helper=read_exact(OLD/"canonical-phase-accounting-r2.py","77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6")
++    n={"__name__":"exact_failure_custody_accounting","__file__":str(OLD/"canonical-phase-accounting-r2.py")};exec(compile(helper,n["__file__"],"exec"),n)
++    n["validate_proofs"](OLD/"canonical-phase-proof-inputs")
+     dk=["estimate_incremental_bytes","diskBudgetBytes","incremental_bytes","estimatedIncrementalBytes","estimated_incremental_bytes"]
+     mk=["estimate_memory_bytes","estimate_incremental_memory_bytes","memoryBudgetBytes","memory_bytes","ram_bytes","estimatedMemoryBytes","estimated_memory_bytes"]
+     live=[];finished=[]
+@@ -361,11 +439,8 @@
+         live.append({"path":str(p),"sha256":h,"record":v,"classification":c,"disk":d,"memory":m,
+                      "deviceOnly":device,"unknownMemory":m is None,"ownerReleased":False})
+     d=sum(x["disk"] or 0 for x in live);m=sum(x["memory"] or 0 for x in live);peers=[]
+-    for peer in spec["peers"]:
++    for peer in CUSTODY_PEERS:
+         peer=dict(peer)
+-        if peer.get("agent_id")=="agent-ebb7b5e133444fe2b05edab1e3730b6d" and peer.get("conversation_id")==CONVERSATION:
+-            peer["diskBytes"]=max(peer["diskBytes"],1184*MIB)
+-            peer["memoryBytes"]=max(peer["memoryBytes"],1792*MIB)
+         matches=[x for x in live if x["record"].get("agent_id")==peer["agent_id"] and x["record"].get("conversation_id")==CONVERSATION]
+         pd=max(0,peer["diskBytes"]-sum(x["disk"] or 0 for x in matches));pm=max(0,peer["memoryBytes"]-sum(x["memory"] or 0 for x in matches))
+         d+=pd;m+=pm;peers.append({**peer,"additionalDisk":pd,"additionalMemory":pm})
+@@ -380,10 +455,11 @@
+            "requiredDisk":4*GIB+5*GIB//2+64*MIB+d,"requiredMemory":2*GIB+2*GIB+256*MIB+m,
+            "originalAllocationStillHeld":True,"manualHeldNativeDiskBytes":5*GIB//2,
+            "manualHeldNativeMemoryBytes":2*GIB,"custodyOutputDiskBytes":1024*MIB,
+-           "custodyMemoryBytes":256*MIB,"memoryPressure":pressure}
++           "custodyMemoryBytes":256*MIB,"memoryPressure":pressure,
++           "newCustodyPeerAuthority":"Current source-only Engine6c917 and PDFbce475; all live old/unknown obligations still independently retained.",
++           "originalFrozenNativeForecastUnchanged":True}
+     r["admission"]=proof;save()
+     assert free>proof["requiredDisk"] and available>proof["requiredMemory"]
+-
+ 
+ def hold_original_lock(path):
+     fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+@@ -395,21 +471,80 @@
+         os.close(fd);raise
+ 
+ def original_package():
+-    manifest=json.loads(read_exact(OLD/"inputs"/"original-package-inputs.json",
+-        "fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"))
+-    assert manifest["baseline"]=="dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e"
+-    rows=manifest["baselineFiles"];assert len(rows)==69 and manifest["originalFileCount"]==68
++    freeze=json.loads(read_exact(FAILED/"prior-source-freeze.json",ACTUAL_DIRECT["prior-source-freeze.json"]["sha256"]))
++    source=json.loads(read_exact(FAILED/"source-before.json",ACTUAL_DIRECT["source-before.json"]["sha256"]))
++    assert freeze["source"]==SOURCE and freeze["sourceCount"]==301 and freeze["sourceBytes"]==3628921
++    assert source==freeze["sourceManifest"] and len(source)==len(freeze["sourceGitBindings"])==301
+     result=[]
+-    for name,row in sorted(rows.items()):
+-        assert name.startswith(("Modules/AnytypeCore/","Modules/Logger/","Modules/AppTarget/"))
+-        assert row["gitMode"]=="100644"
+-        raw=read_exact(WORK/"source"/name,row["sha256"]);assert len(raw)==row["bytes"]
+-        assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()==row["gitBlob"]
+-        result.append({"path":name,"bytes":len(raw),"gitBlob":row["gitBlob"],"sha256":row["sha256"]})
+-    assert sum(x["bytes"] for x in result)==139949
+-    return {"source":manifest["baseline"],"files":result,"filesCount":69,"bytes":139949,
+-            "originalLocalPackages":3,"fixtureMethodsUnchanged":10,"nativeAcceptanceInferred":False}
+-
++    for name,row in sorted(source.items()):
++        rel=P(name);assert not rel.is_absolute() and ".." not in rel.parts
++        raw=read_exact(WORK/rel,row["sha256"],limit=8*MIB);st=(WORK/rel).lstat();git=freeze["sourceGitBindings"][name]
++        assert len(raw)==row["size"]==git["literalBytes"] and row["sha256"]==git["literalSHA256"]
++        assert git["source"]==SOURCE and git["gitMode"]=="100644" and stat.S_IMODE(st.st_mode)==git["filesystemMode"]
++        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==git["gitBlob"]
++        result.append({"path":name,"bytes":len(raw),"sha256":row["sha256"],"gitBlob":git["gitBlob"],"mode":stat.S_IMODE(st.st_mode)})
++    assert sum(x["bytes"] for x in result)==3628921
++    contracts=json.loads(read_exact(FAILED/"source-contracts-before.json",ACTUAL_DIRECT["source-contracts-before.json"]["sha256"]))
++    assert len(contracts)==len(freeze["originalContracts"])==13 and set(contracts)==set(freeze["originalContracts"])
++    contract_result=[]
++    for name,row in sorted(contracts.items()):
++        expected=freeze["originalContracts"][name];path=P(row["path"])
++        assert path==CONTRACTS/P(name) and row["path"]==expected["path"]
++        data=read_exact(path,row["sha256"],limit=8*MIB)
++        assert len(data)==row["bytes"]==expected["bytes"] and row["sha256"]==expected["sha256"]
++        assert stat.S_IMODE(path.lstat().st_mode)==row["mode"]
++        assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==expected["gitBlob"]
++        contract_result.append({"path":str(path),"bytes":len(data),"sha256":row["sha256"],"gitBlob":expected["gitBlob"],"mode":row["mode"]})
++    copies=json.loads(read_exact(FAILED/"cold-original-package-before.json",ACTUAL_DIRECT["cold-original-package-before.json"]["sha256"]))
++    assert len(copies)==298 and set(copies)=={name for name in source if name.startswith("Modules/PinkhaKit/")}
++    for name,row in sorted(copies.items()):
++        path=FAILED/"original-package/PinkhaKit"/P(name).relative_to("Modules/PinkhaKit")
++        data=read_exact(path,row["sha256"],limit=8*MIB)
++        assert len(data)==row["size"]==source[name]["size"] and row["sha256"]==source[name]["sha256"]
++        assert stat.S_IMODE(path.lstat().st_mode)==row["mode"]
++        assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==row["gitBlob"]
++    dependency=json.loads(read_exact(FAILED/"before-native-cold-dependency.json",ACTUAL_DIRECT["before-native-cold-dependency.json"]["sha256"]))
++    raw=json.loads(read_exact(FAILED/"receipt.json",ACTUAL_DIRECT["receipt.json"]["sha256"]))
++    dep=P(dependency["path"]);assert dep==P(raw["coldActualDependencyPath"]) and dep.parent==FAILED/"private-cache/scratch/checkouts"
++    assert dep.resolve()==dep and dependency["head"]=="fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
++    rows=json.loads(read_exact(FAILED/"dependency-before.json",ACTUAL_DIRECT["dependency-before.json"]["sha256"]))
++    prior=json.loads(read_exact(FAILED/"prior-fc4-dependency-manifest.json",ACTUAL_DIRECT["prior-fc4-dependency-manifest.json"]["sha256"]))
++    kit=json.loads(read_exact(OLD/"cold-r2-control-inputs/original-fc4-git-inputs.json","45f25ddb5f09171a5bc17751ad4d6761655a24dab76bdec3e58790c92861403a"))
++    assert rows==prior and len(rows)==len(dependency["files"])==417
++    assert kit["revision"]==dependency["head"] and set(kit["files"])==set(rows)==set(dependency["files"])
++    stack=[dep];members=set();walked=0;dep_result=[]
++    while stack:
++        remaining();observe_budget("strict-original-dependency");assert walked<4096
++        path=stack.pop();st=path.lstat();walked+=1;rel=path.relative_to(dep)
++        if rel.parts and rel.parts[0]==".git":continue
++        assert not path.is_symlink()
++        if stat.S_ISDIR(st.st_mode):stack.extend(path.iterdir());continue
++        assert stat.S_ISREG(st.st_mode);name=str(rel);assert name in rows;members.add(name)
++        data=read_exact(path,rows[name]["sha256"],limit=8*MIB);row=dependency["files"][name]
++        assert len(data)==rows[name]["size"]==row["size"] and rows[name]["sha256"]==row["sha256"]
++        assert stat.S_IMODE(st.st_mode)==row["mode"]
++        assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==row["gitBlob"]==kit["files"][name]["gitBlob"]
++        assert bool(st.st_mode&0o111)==(kit["files"][name]["mode"]=="100755")
++        dep_result.append({"path":name,"bytes":len(data),"sha256":row["sha256"],"gitBlob":row["gitBlob"],"mode":row["mode"]})
++    assert members==set(rows)
++    prep=json.loads(read_exact(FAILED/"cold-preparation.json",ACTUAL_DIRECT["cold-preparation.json"]["sha256"]))
++    pointers={}
++    for group in ["originalMetadata","acceptedHeadingMetadata","acceptedStudyMetadata","acceptedExcerptMetadata"]:
++        assert len(prep[group])==4
++        for name,expected in sorted(prep[group].items()):
++            assert name not in pointers;path=P(name);assert path.is_absolute() and ".." not in path.parts
++            try:st=path.lstat()
++            except FileNotFoundError:st=None
++            if st is None:actual=None
++            else:
++                data=read_exact(path,limit=8*MIB);actual={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
++            assert actual==expected;pointers[name]=actual
++    assert len(pointers)==16
++    assert not os.path.lexists("/Users/m1/caches/DerivedData/pinkha-next-255b921a-source-drop-review")
++    return {"source":SOURCE,"files":result,"filesCount":301,"bytes":3628921,"originalContracts":contract_result,
++            "originalContractsCount":13,"originalColdCopyCount":298,"originalDependencyFiles":sorted(dep_result,key=lambda x:x["path"]),
++            "originalDependencyFilesCount":417,"originalDependency":dependency["head"],"priorPointers":pointers,
++            "fixtureMethodsUnchanged":10,"actualAppGrammarOnly":3,"nativeAcceptanceInferred":False}
+ def native_xattrs(path):
+     """Original Darwin getter contract, retaining complete raw values."""
+     remaining()
+@@ -454,8 +589,8 @@
+              "blocks512":a.st_blocks,"allocatedBytes":a.st_blocks*512}
+         row["xattrsBase64"]=native_xattrs(p)
+         if stat.S_ISREG(a.st_mode):
+-            assert a.st_size<=32*GIB
+-            logical+=a.st_size;assert logical<=48*GIB
++            assert a.st_size<=64*GIB
++            logical+=a.st_size;assert logical<=64*GIB
+             row["type"]="file";row["sha256"]=sha(p)
+         elif stat.S_ISLNK(a.st_mode):
+             row["type"]="symlink";row["target"]=os.readlink(p)
+@@ -467,29 +602,33 @@
+         if row["type"]=="directory":
+             for child in sorted(p.iterdir(),key=lambda x:x.name):visit(child,name+"/"+child.name)
+     visit(path,prefix)
+-
+ def snapshot():
+     rows={}
+     inventory("original-controls",OLD,rows)
+-    inventory("original-workspace",WORK,rows)
+-    for kind,name in [("inner","pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+".json"),
+-                      ("supervisor","pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+"-supervisor.json")]:
+-        inventory("original-leases/"+kind+".json",LEDGER/"leases"/name,rows)
+-    for name in ["pinkha-synchronized-dictionary-255b921a-workspace.lock","pinkha-synchronized-dictionary-255b921a-private-cache.lock","pinkha-synchronized-dictionary-255b921a-native.lock"]:
+-        inventory("original-locks/"+name,LEDGER/"locks"/name,rows)
+-    assert sum(x["size"] for x in rows.values() if x["type"]=="file")<=48*GIB
++    source=json.loads(read_exact(FAILED/"source-before.json",ACTUAL_DIRECT["source-before.json"]["sha256"]))
++    assert len(source)==301
++    for name in sorted(source):inventory("original-source/"+name,WORK/name,rows)
++    contracts=json.loads(read_exact(FAILED/"source-contracts-before.json",ACTUAL_DIRECT["source-contracts-before.json"]["sha256"]))
++    assert len(contracts)==13
++    for name,row in sorted(contracts.items()):inventory("original-contracts/"+name,row["path"],rows)
++    for name,row in sorted(EXTRA_FILES.items()):inventory("original-evidence/"+name,row["path"],rows)
++    for name,row in sorted(HISTORY_PACKETS.items()):inventory("historical-packets/"+name,row["path"],rows)
++    for name,path in sorted(ORIGINAL_LOCKS.items()):inventory("original-locks/"+name,path,rows)
++    prep=json.loads(read_exact(FAILED/"cold-preparation.json",ACTUAL_DIRECT["cold-preparation.json"]["sha256"]))
++    for group in ["originalMetadata","acceptedHeadingMetadata","acceptedStudyMetadata","acceptedExcerptMetadata"]:
++        for path,row in sorted(prep[group].items()):
++            if row is not None:inventory("historical-pointers/"+str(P(path).relative_to(ROOT)),path,rows)
++    assert sum(x["size"] for x in rows.values() if x["type"]=="file")<=64*GIB
+     return rows
+-
+ def native_path(name):
+     if name=="original-controls" or name.startswith("original-controls/"):return OLD/name.removeprefix("original-controls/") if name!="original-controls" else OLD
+-    if name=="original-workspace" or name.startswith("original-workspace/"):return WORK/name.removeprefix("original-workspace/") if name!="original-workspace" else WORK
+-    if name.startswith("original-leases/"):
+-        assert name in ("original-leases/inner.json","original-leases/supervisor.json")
+-        suffix="-supervisor" if name.endswith("/supervisor.json") else ""
+-        return LEDGER/"leases"/("pinkha-next-synchronized-dictionary-255b921a-"+ATTEMPT+suffix+".json")
++    if name.startswith("original-source/"):return WORK/name.removeprefix("original-source/")
++    if name.startswith("original-contracts/"):return CONTRACTS/name.removeprefix("original-contracts/")
++    if name.startswith("original-evidence/"):return P(EXTRA_FILES[name.removeprefix("original-evidence/")]["path"])
++    if name.startswith("historical-packets/"):return P(HISTORY_PACKETS[name.removeprefix("historical-packets/")]["path"])
++    if name.startswith("historical-pointers/"):return ROOT/name.removeprefix("historical-pointers/")
+     assert name.startswith("original-locks/") and name.count("/")==1
+-    return LEDGER/"locks"/name.split("/",1)[1]
+-
++    return P(ORIGINAL_LOCKS[name.split("/",1)[1]])
+ def seal(rows):
+     archive=OUT/"complete-original-failure.tar.gz"
+     class BoundedInput:
+@@ -540,7 +679,7 @@
+     libc=ctypes.CDLL("/usr/lib/libSystem.B.dylib",use_errno=True)
+     libc.listxattr.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int];libc.listxattr.restype=ctypes.c_ssize_t
+     libc.getxattr.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_uint32,ctypes.c_int];libc.getxattr.restype=ctypes.c_ssize_t
+-    for p in [P("/Users/m1"),P("/Users/m1/builds"),OLD,WORK,LEDGER/"leases",LEDGER/"locks"]:
++    for p in [P("/Users/m1"),P("/Users/m1/builds"),ROOT,OLD,WORK,FAILED,CONTRACTS,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat();assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and not p.is_symlink() and p.resolve()==p
+     assert not os.path.lexists(OUT) and not os.path.lexists(leasepath)
+     assert shutil.disk_usage("/System/Volumes/Data").free>4*GIB+64*MIB
+@@ -556,19 +695,22 @@
+     save();error=None
+     try:
+         admission()
+-        for name in ["pinkha-synchronized-dictionary-255b921a-workspace.lock","pinkha-synchronized-dictionary-255b921a-private-cache.lock","pinkha-synchronized-dictionary-255b921a-native.lock"]:
+-            hold_original_lock(LEDGER/"locks"/name)
+-        lease={"schema":"pinkha.synchronized-dictionary-failure-custody-lease/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
++        for path in ORIGINAL_LOCKS.values():
++            hold_original_lock(path)
++        lease={"schema":"pinkha.heading-destination-cold-r2-failure-custody-lease/1","agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+             "workspace":str(OUT),"phase":ATTEMPT+"-failure-custody-r1","pid":os.getpid(),"pgid":os.getpgrp(),
+             "state":"running","closure_pending":True,"closure_state":"pending","estimate_incremental_bytes":1024*MIB,
+             "estimate_memory_bytes":256*MIB,"withinHeldOriginalAllocation":True,"started":now()}
+         lease_save()
+         assert original_bindings()==original_before
+         r["originalPackageBefore"]=original_package()
+-        rows=snapshot();manifest={"schema":"pinkha.synchronized-dictionary-original-failure-full-manifest/1",
++        rows=snapshot();manifest={"schema":"pinkha.heading-destination-cold-r2-original-failure-full-manifest/1",
+             "attempt":ATTEMPT,"rows":rows,"members":len(rows),"noNativeReplay":True,
+             "accessTimeExcludedOnlyFromStabilityComparison":True,"metadataIncludesXattrsFlagsCreationAndHardlinkIdentity":True,
+-            "allocationBlocksRecorded":True,"maximumLogicalFileBytes":48*GIB,
++            "allocationBlocksRecorded":True,"maximumLogicalFileBytes":64*GIB,"maximumSingleLogicalFileBytes":64*GIB,
++            "actualLogicalFileBytes":sum(x["size"] for x in rows.values() if x["type"]=="file"),
++            "actualAllocatedPathBytes":sum(x["allocatedBytes"] for x in rows.values()),
++            "allocatedBytesArePerPathNotUniqueExtentAccounting":True,
+             "originalSparseFilesNotRewritten":True,"sparseExtentRestorationQualified":False}
+         put(OUT/"complete-manifest.json",manifest)
+         r["originalFailureArchive"]=seal(rows)
+@@ -601,5 +743,4 @@
+                       "allOwnChildrenClosed":closed,"originalFailureCustodyComplete":r.get("originalFailureCustodyComplete",False),
+                       "archive":r.get("originalFailureArchive"),"error":r.get("error")}))
+     raise SystemExit(code)
+-
+ if __name__=="__main__":main()

@@ -1,0 +1,2367 @@
+{
+  "actualTestCounts": {
+    "completionQualified": false,
+    "observedFailed": 0,
+    "observedPassed": 0,
+    "observedStarted": 0
+  },
+  "allCurrentNumericObservationsAbsent": true,
+  "appGrammar": [
+    {
+      "checks": [
+        {
+          "closed": true,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "closed": true,
+          "kind": "processGroup",
+          "result": "ESRCH"
+        }
+      ],
+      "closureVerified": true,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-next-255b921a/heading-destination/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift"
+      ],
+      "exitCode": 0,
+      "group": {
+        "bufferBytes": 20096,
+        "errno": 0,
+        "kind": 2,
+        "pids": [],
+        "returnedBytes": 0,
+        "typeinfo": 60279
+      },
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift",
+      "pid": 60279,
+      "sha256": "055e6fc60c14fc0d8a26d79fb1002f9d1a2bb3f7df2eadcb1835aa0a325eb0a5"
+    },
+    {
+      "checks": [
+        {
+          "closed": true,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "closed": true,
+          "kind": "processGroup",
+          "result": "ESRCH"
+        }
+      ],
+      "closureVerified": true,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-next-255b921a/heading-destination/AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift"
+      ],
+      "exitCode": 0,
+      "group": {
+        "bufferBytes": 20096,
+        "errno": 0,
+        "kind": 2,
+        "pids": [],
+        "returnedBytes": 0,
+        "typeinfo": 60280
+      },
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift",
+      "pid": 60280,
+      "sha256": "86050591f68e65eb232e58f35a69b98850c387ab407e3fbabbec71037bd4769c"
+    },
+    {
+      "checks": [
+        {
+          "closed": true,
+          "kind": "pid",
+          "result": "ESRCH"
+        },
+        {
+          "closed": true,
+          "kind": "processGroup",
+          "result": "ESRCH"
+        }
+      ],
+      "closureVerified": true,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-next-255b921a/heading-destination/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+      ],
+      "exitCode": 0,
+      "group": {
+        "bufferBytes": 20096,
+        "errno": 0,
+        "kind": 2,
+        "pids": [],
+        "returnedBytes": 0,
+        "typeinfo": 60281
+      },
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "pid": 60281,
+      "sha256": "a44e4ec1fa4d2c498e03d85b9c161a1fb8ae16293ffd22e23ec4932d09d753c4"
+    }
+  ],
+  "at": "2026-12-07T23:29:29.728471+00:00",
+  "budgetSampleCount": 49,
+  "coldResourceHighWater": {
+    "lastSampleMonotonic": 13.394661333,
+    "maxAllocatedBytes": 48967680,
+    "maxBudgetIntervalSeconds": 0.38284954199999977,
+    "maxLogicalBytes": 39771986118,
+    "maxRSSBytes": 574078976,
+    "samples": 49,
+    "transientMissingObservations": 0
+  },
+  "compressedSelectedOriginals": {
+    "bytes": 1004852,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/complete-selected-diagnostic-r1.json.gz",
+    "sha256": "8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822"
+  },
+  "controllerError": {
+    "message": "cold disk observation ceiling",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1399, in <module>\n    try:receipt[\"exitCode\"]=cold_wait_owned(nativeProcess,\"original-cold-native10\",COLD_TEST_SECONDS)\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1185, in cold_wait_owned\n    cold_budget(label,child)\n  File \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py\", line 1163, in cold_budget\n    assert coldLastDisk[\"allocatedBytes\"]<=disk_limit and coldLastDisk[\"logicalBytes\"]<=disk_limit,\"cold disk observation ceiling\"\nAssertionError: cold disk observation ceiling\n",
+    "type": "AssertionError"
+  },
+  "currentNumericObservations": [
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60101,
+      "pid": 60101,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60137,
+      "pid": 60137,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60138,
+      "pid": 60138,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60139,
+      "pid": 60139,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60261,
+      "pid": 60261,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60262,
+      "pid": 60262,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60263,
+      "pid": 60263,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60264,
+      "pid": 60264,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60265,
+      "pid": 60265,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60266,
+      "pid": 60266,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60269,
+      "pid": 60269,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60270,
+      "pid": 60270,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60271,
+      "pid": 60271,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60272,
+      "pid": 60272,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60273,
+      "pid": 60273,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60274,
+      "pid": 60274,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60279,
+      "pid": 60279,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60280,
+      "pid": 60280,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60281,
+      "pid": 60281,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 60282,
+      "pid": 60282,
+      "pidState": "ESRCH"
+    }
+  ],
+  "dispatch": {
+    "at": "2026-12-07T22:59:40.993735+00:00",
+    "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+    "pgid": 60101,
+    "pid": 60101,
+    "rootReviewSHA256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+    "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r2.py",
+    "runnerSHA256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+    "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+    "specSHA256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc"
+  },
+  "dispatchBinding": {
+    "bytes": 569,
+    "device": 16777232,
+    "gid": 20,
+    "inode": 127103282,
+    "mode": 420,
+    "mtimeNs": 1796684380994074648,
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/controller-cold-r2-dispatch.json",
+    "sha256": "0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d",
+    "uid": 501
+  },
+  "expectedTestMethods": [
+    "testActualAlreadySatisfiedPlacementsRefuseAsNoChange",
+    "testAllThreePlacementsUseAnExplicitNonAdjacentNativeHeading",
+    "testCompleteNativeAndOptionalConfigurationValuesInvalidateTheRequest",
+    "testCyclesAmbiguousKeysAndConflictingNativeParentsAreRejected",
+    "testLargeOriginalShapedPathsAndSubtreesAreIterativeAndFullyWitnessed",
+    "testNativeSiblingAndTargetChildOrderChangesInvalidateTheRequest",
+    "testScopeGenerationLevelsPlacementAndRawIdentifierSpellingRemainExact",
+    "testSelfDescendantsDocumentRootAndMissingEdgesAreRejected",
+    "testSiblingAndAncestorDestinationsUseTheirActualParentsAndOrder",
+    "testSuccessRefusalAndExplicitRetirementNeverRearmTheSameRequest"
+  ],
+  "fullPhaseInventoryComplete": false,
+  "fullPrivateCacheCustodyComplete": false,
+  "grammarDispatched": true,
+  "historicalAllOwnedChildrenClosed": true,
+  "lastBudgetSample": {
+    "activeOwnedGroupRSS": 126746624,
+    "allocationBytes": 2684354560,
+    "at": "2026-12-07T22:59:54.436766+00:00",
+    "currentAllocatedObservation": {
+      "activeMutableObservation": true,
+      "actualOwnedLabel": "Original full PinkhaKit Core10",
+      "allocatedBytes": 48967680,
+      "elapsedSeconds": 0.03771012500000026,
+      "logicalBytes": 39771986118,
+      "nodes": 1163,
+      "strictImmutableInventoryClaim": false,
+      "transientMissing": []
+    },
+    "diskStopBytes": 2147483648,
+    "elapsedSeconds": 13.388504833,
+    "freeBytes": 77339607040,
+    "groupObservations": [
+      {
+        "label": "Original full PinkhaKit Core10",
+        "pgid": 60282,
+        "values": [
+          {
+            "numericObservationOnly": true,
+            "physicalFootprintBytes": 73188168,
+            "pid": 60282,
+            "residentBytes": 126746624
+          }
+        ]
+      }
+    ],
+    "label": "original-cold-native10",
+    "memoryBytes": 2147483648,
+    "requiredFreeBytes": 13406359552,
+    "selfHighWaterRSS": 447332352,
+    "sumRSS": 574078976
+  },
+  "locks": [
+    {
+      "free": true,
+      "path": "/Users/m1/builds/pinkha-next-255b921a/.research-native.lock"
+    },
+    {
+      "free": true,
+      "path": "/Users/m1/.local/state/mac-storage/locks/e23e412db3acf3f819a12ca1.workspace.lock"
+    },
+    {
+      "free": true,
+      "path": "/Users/m1/.local/state/mac-storage/locks/013801835c76e3ef8fff6b25.workspace.lock"
+    }
+  ],
+  "managedLeaseBinding": {
+    "bytes": 17197,
+    "device": 16777232,
+    "gid": 20,
+    "inode": 127104592,
+    "mode": 420,
+    "mtimeNs": 1796684394477656576,
+    "path": "/Users/m1/.local/state/mac-storage/leases/f69cf7336cbd8537f0da6502.direct-swiftpm.json",
+    "sha256": "bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15",
+    "uid": 501
+  },
+  "managedLeaseFinished": true,
+  "nativeAcceptance": false,
+  "nativeDispatched": true,
+  "nativeWaitedCode": -15,
+  "notFullArchiveCustody": true,
+  "observedTestMethods": {
+    "failed": [],
+    "passed": [],
+    "started": []
+  },
+  "originalColdCopyRowsRehashed": 298,
+  "originalContractsRehashed": 13,
+  "originalDependencyFilesRehashed": 417,
+  "phase": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2",
+  "phaseAndOriginalsReadOnly": true,
+  "phaseNodes": [
+    {
+      "children": [
+        ".heading-cold-owner.json",
+        "PinkhaAuthoringSidebar-grammar.log",
+        "PinkhaNativeHeadingDestination-grammar.log",
+        "PinkhaNativeHeadingDestinationTests-grammar.log",
+        "app-grammar.json",
+        "before-native-cold-dependency.json",
+        "cache-reuse.json",
+        "canonical-mac_storage.py",
+        "canonical-phase-accounting-r2.py",
+        "closed-engine-phase-proof-0.json",
+        "closed-engine-phase-proof-1.json",
+        "cold-budget-observations.jsonl",
+        "cold-original-package-before.json",
+        "cold-preparation.json",
+        "cold-query-0.log",
+        "cold-query-1.log",
+        "cold-query-10.log",
+        "cold-query-11.log",
+        "cold-query-12.log",
+        "cold-query-13.log",
+        "cold-query-14.log",
+        "cold-query-3.log",
+        "cold-query-4.log",
+        "cold-query-5.log",
+        "cold-query-6.log",
+        "cold-query-7.log",
+        "cold-query-8.log",
+        "cold-query-9.log",
+        "controller-error.json",
+        "dependency-before.json",
+        "host-AGENTS.md",
+        "managed-lease-closure.json",
+        "original-package",
+        "owned-storage-pin.txt",
+        "peer-budget-closure-bindings.json",
+        "pid.json",
+        "primary-legacy-native03-current-closure.json",
+        "primary-legacy-primary.json",
+        "primary-root-cold-r4-receipt.json",
+        "prior-excerpt-find10-binary-manifest.json",
+        "prior-excerpt-find10-custody-finished-lease.json",
+        "prior-excerpt-find10-independent-closure.json",
+        "prior-excerpt-find10-input-map.json",
+        "prior-excerpt-find10-log.json",
+        "prior-excerpt-find10-managed-finished-lease.json",
+        "prior-excerpt-find10-pointers-before.json",
+        "prior-excerpt-find10-receipt.json",
+        "prior-excerpt-find10-root-independent-closure.json",
+        "prior-excerpt-find10-root-proof.json",
+        "prior-excerpt-find10-sealer-independent-closure.json",
+        "prior-excerpt-find10-sealer-receipt.json",
+        "prior-fc4-dependency-manifest.json",
+        "prior-heading-hierarchy10-binary-manifest.json",
+        "prior-heading-hierarchy10-custody-finished-lease.json",
+        "prior-heading-hierarchy10-independent-closure.json",
+        "prior-heading-hierarchy10-input-map.json",
+        "prior-heading-hierarchy10-log.json",
+        "prior-heading-hierarchy10-managed-finished-lease.json",
+        "prior-heading-hierarchy10-pointers-before.json",
+        "prior-heading-hierarchy10-receipt.json",
+        "prior-heading-hierarchy10-root-independent-closure.json",
+        "prior-heading-hierarchy10-root-proof.json",
+        "prior-heading-hierarchy10-sealer-independent-closure.json",
+        "prior-heading-hierarchy10-sealer-receipt.json",
+        "prior-source-freeze.json",
+        "prior-source-stage-independent-closure.json",
+        "prior-source-stage-receipt.json",
+        "prior-source-study10-binary-manifest.json",
+        "prior-source-study10-custody-finished-lease.json",
+        "prior-source-study10-independent-closure.json",
+        "prior-source-study10-input-map.json",
+        "prior-source-study10-log.json",
+        "prior-source-study10-managed-finished-lease.json",
+        "prior-source-study10-pointers-before.json",
+        "prior-source-study10-receipt.json",
+        "prior-source-study10-root-independent-closure.json",
+        "prior-source-study10-root-proof.json",
+        "prior-source-study10-sealer-independent-closure.json",
+        "prior-source-study10-sealer-receipt.json",
+        "prior-topic-r1-independent-closure.json",
+        "prior-topic-r1-managed-finished-lease.json",
+        "prior-topic-r1-packet-binding.json",
+        "prior-topic-r1-products-manifest.json",
+        "prior-topic-r1-receipt.json",
+        "prior-topic-r2-no-dispatch-closure.json",
+        "prior-topic-r2-no-dispatch-packet.json",
+        "prior-topic-r2-no-dispatch-receipt.json",
+        "prior-topic-r3-no-dispatch-closure.json",
+        "prior-topic-r3-no-dispatch-packet.json",
+        "prior-topic-r3-no-dispatch-receipt.json",
+        "prior-topic-r3-no-dispatch-sealer.json",
+        "prior-topic-root-verification-inputs.json",
+        "prior-topic10-binary-manifest.json",
+        "prior-topic10-failed-sealer-r1.json",
+        "prior-topic10-finalReadback",
+        "prior-topic10-independent-closure.json",
+        "prior-topic10-log",
+        "prior-topic10-managed-finished-lease.json",
+        "prior-topic10-receipt.json",
+        "prior-topic10-root-proof.json",
+        "prior-topic10-sealerReceipt",
+        "private-cache",
+        "progress.jsonl",
+        "receipt-started.json",
+        "receipt.json",
+        "retained-input-00-run-heading-destination10-mac1-r1.py",
+        "retained-input-01-native-spec-r1.json",
+        "retained-input-02-native-r1-transport.json",
+        "retained-input-03-native-r1-stdout.bin",
+        "retained-input-04-native-r1-stderr.bin",
+        "retained-input-05-actual-early-refusal-r1.json",
+        "retained-input-06-native-r1-independent-closure.json",
+        "retained-input-07-native-r1-independent-read-transport.json",
+        "retained-input-08-heading-destination-native-r1-refusal.tar.gz",
+        "retained-input-09-manifest.json",
+        "retained-input-10-complete-readback-r1.json",
+        "retained-input-11-root-actual-refusal-and-custody-review-r1.json",
+        "retained-input-12-root-ended-native-resource-disposition-r1.json",
+        "retained-input-13-root-actual-source-and-closure-review-r1.json",
+        "retained-input-14-root-ended-source-stage-disposition-r1.json",
+        "retained-input-15-root-actual-source-stage-review-r1.json",
+        "retained-input-16-current-pdf-core12-native-grant.json",
+        "source-before.json",
+        "source-contracts-before.json",
+        "swift-resolve.log",
+        "swift-test.log"
+      ],
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103283,
+      "mode": 493,
+      "mtimeNs": 1796684394478565741,
+      "relative": ".",
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "bytes": 1601562,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103730,
+      "mode": 420,
+      "mtimeNs": 1796684394506869790,
+      "relative": "receipt.json",
+      "sha256": "6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 1574804,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104591,
+      "mode": 420,
+      "mtimeNs": 1796684394470779220,
+      "relative": "controller-error.json",
+      "sha256": "0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 24629,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104593,
+      "mode": 420,
+      "mtimeNs": 1796684394478621824,
+      "relative": "managed-lease-closure.json",
+      "sha256": "156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 41497,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103731,
+      "mode": 420,
+      "mtimeNs": 1796684394436898603,
+      "relative": "cold-budget-observations.jsonl",
+      "sha256": "6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 79,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104516,
+      "mode": 420,
+      "mtimeNs": 1796684393356452979,
+      "relative": "swift-test.log",
+      "sha256": "412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 376,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103737,
+      "mode": 420,
+      "mtimeNs": 1796684387897193385,
+      "relative": "swift-resolve.log",
+      "sha256": "dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 7328,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103284,
+      "mode": 420,
+      "mtimeNs": 1796684392000833972,
+      "relative": "progress.jsonl",
+      "sha256": "d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 58977,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103354,
+      "mode": 420,
+      "mtimeNs": 1796684381864712173,
+      "relative": "source-before.json",
+      "sha256": "59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 5075,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103351,
+      "mode": 420,
+      "mtimeNs": 1796684381863634926,
+      "relative": "source-contracts-before.json",
+      "sha256": "bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 81062,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103727,
+      "mode": 420,
+      "mtimeNs": 1796684383212062493,
+      "relative": "cold-original-package-before.json",
+      "sha256": "e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 122784,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104505,
+      "mode": 420,
+      "mtimeNs": 1796684391084777612,
+      "relative": "before-native-cold-dependency.json",
+      "sha256": "08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 78550,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104507,
+      "mode": 420,
+      "mtimeNs": 1796684391174792828,
+      "relative": "dependency-before.json",
+      "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 78550,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103355,
+      "mode": 420,
+      "mtimeNs": 1796684382195394530,
+      "relative": "prior-fc4-dependency-manifest.json",
+      "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 2809,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104511,
+      "mode": 420,
+      "mtimeNs": 1796684391944526083,
+      "relative": "app-grammar.json",
+      "sha256": "9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 4368,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103349,
+      "mode": 420,
+      "mtimeNs": 1796684381818613047,
+      "relative": "cold-preparation.json",
+      "sha256": "d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 613,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103383,
+      "mode": 420,
+      "mtimeNs": 1796684383138549775,
+      "relative": ".heading-cold-owner.json",
+      "sha256": "b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 68,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104518,
+      "mode": 420,
+      "mtimeNs": 1796684392000971389,
+      "relative": "pid.json",
+      "sha256": "1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104508,
+      "mode": 420,
+      "mtimeNs": 1796684391174870077,
+      "relative": "PinkhaNativeHeadingDestination-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104512,
+      "mode": 420,
+      "mtimeNs": 1796684391417789879,
+      "relative": "PinkhaNativeHeadingDestinationTests-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127104514,
+      "mode": 420,
+      "mtimeNs": 1796684391670574448,
+      "relative": "PinkhaAuthoringSidebar-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "bytes": 190731,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 127103350,
+      "mode": 420,
+      "mtimeNs": 1796684381853646120,
+      "relative": "prior-source-freeze.json",
+      "sha256": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb",
+      "type": "file",
+      "uid": 501
+    }
+  ],
+  "pointerBindings": {
+    "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/Modules/PinkhaKit/Package.resolved": {
+      "bytes": 380,
+      "sha256": "d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/Modules/PinkhaKit/Package.swift": {
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy/Modules/PinkhaKit/Package.resolved": {
+      "bytes": 380,
+      "sha256": "d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy/Modules/PinkhaKit/Package.swift": {
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/source-study/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/source-study/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/source-study/Modules/PinkhaKit/Package.resolved": {
+      "bytes": 380,
+      "sha256": "d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/source-study/Modules/PinkhaKit/Package.swift": {
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/topic-questions/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/topic-questions/Modules/PinkhaKit/.swiftpm/configuration/mirrors.json": null,
+    "/Users/m1/builds/pinkha-next-255b921a/topic-questions/Modules/PinkhaKit/Package.resolved": {
+      "bytes": 380,
+      "sha256": "d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e"
+    },
+    "/Users/m1/builds/pinkha-next-255b921a/topic-questions/Modules/PinkhaKit/Package.swift": {
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123"
+    }
+  },
+  "processObservationNotSignalAuthority": true,
+  "qualificationBoundary": "Complete selected actual original receipt/error/budget/log bytes; actual registered children and controller numeric absence, three locks,301 source/13 contracts/298 copied original inputs/417 dependency files and16 pointers. Full phase/archive/xattr/sparse custody remains pending; no native or App acceptance.",
+  "schema": "pinkha-heading-cold-native-failure-diagnostic/1",
+  "selectedFileCount": 21,
+  "selectedLogicalBytes": 3873862,
+  "selectedNodeCount": 22,
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "sourceBindings": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "mode": 420,
+      "sha256": "a44e4ec1fa4d2c498e03d85b9c161a1fb8ae16293ffd22e23ec4932d09d753c4",
+      "size": 106967
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift": {
+      "mode": 420,
+      "sha256": "055e6fc60c14fc0d8a26d79fb1002f9d1a2bb3f7df2eadcb1835aa0a325eb0a5",
+      "size": 12590
+    },
+    "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift": {
+      "mode": 420,
+      "sha256": "86050591f68e65eb232e58f35a69b98850c387ab407e3fbabbec71037bd4769c",
+      "size": 16168
+    },
+    "Modules/PinkhaKit/Package.resolved": {
+      "mode": 420,
+      "sha256": "d0b15230b4092f4042e42e4119b65b0b88219352c772ed908df33e8380c14f3e",
+      "size": 380
+    },
+    "Modules/PinkhaKit/Package.swift": {
+      "mode": 420,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "size": 1374
+    },
+    "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md": {
+      "mode": 420,
+      "sha256": "5a623d6acf4cd35f51172f95efabe108136205a8f52d52921961bf48828e0c99",
+      "size": 12458
+    },
+    "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json": {
+      "mode": 420,
+      "sha256": "f08a0cb44dc4066db61151f5d6ab1e0df39bc2c578a61cf180041da36a00c5ab",
+      "size": 2156
+    },
+    "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md": {
+      "mode": 420,
+      "sha256": "2b2bc53b6fe6aadd835f2df66869afdb46a7acf508eeedba67da0d172f717632",
+      "size": 2813
+    },
+    "Modules/PinkhaKit/SHARED_TORAH.md": {
+      "mode": 420,
+      "sha256": "25113e8936910be468b60f3000c1079844550e48b09b605e2bbc48e8f3ca8ede",
+      "size": 3208
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringImage.swift": {
+      "mode": 420,
+      "sha256": "20977e1591740c20a38159bd5b5b91baebb26cda3687b636bf957c8ceb4f5063",
+      "size": 7173
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift": {
+      "mode": 420,
+      "sha256": "aa6499b23a042bd8f314d6a8167c9bf0df96fdce901a5d84d26c7955e1bd9d68",
+      "size": 4286
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTextColor.swift": {
+      "mode": 420,
+      "sha256": "607901627277343f6f904e5fb5874bdba6b7f5095e4ee557258a17aa547c165f",
+      "size": 664
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift": {
+      "mode": 420,
+      "sha256": "56408999d01c92061dbaccbc7054bc5d9feaaee2c4eacd140ed9cd5bc69d1cc3",
+      "size": 54143
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportPresentation.swift": {
+      "mode": 420,
+      "sha256": "090f5b8a0ed2ea74bb2e7d7d92ea15d778851f4756076a525c911b1a391269c2",
+      "size": 2305
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift": {
+      "mode": 420,
+      "sha256": "65d02f47a757ae8da13fa20f9d4a20a74267be412789dc428ed249489787dc7b",
+      "size": 8848
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": {
+      "mode": 420,
+      "sha256": "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1",
+      "size": 123386
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift": {
+      "mode": 420,
+      "sha256": "ba33efc5b61977fbfd9bde9fc615a7d0e959cc4d39420de882a5892b5f19eb68",
+      "size": 89361
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDisplayV1.swift": {
+      "mode": 420,
+      "sha256": "e4dd16a0be04d6d6c0574baa0c0fbcf07f07fe376ccb987336c222510d2f6706",
+      "size": 2842
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDraft.swift": {
+      "mode": 420,
+      "sha256": "bb05034e90d9e1934b1c8582cf50832539a5fab320fa4e8a0a6db541f2cc83f9",
+      "size": 1819
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift": {
+      "mode": 420,
+      "sha256": "270c9340bae2408b5dbb06e6898344c8af46e8fb6818e6f632131cf8d3dfd618",
+      "size": 5318
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift": {
+      "mode": 420,
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "size": 8338
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineFilter.swift": {
+      "mode": 420,
+      "sha256": "a26e5ee0b9c9216213bba9ba10662eb85ed40fbe45de13feaae080e52eb224b2",
+      "size": 2227
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift": {
+      "mode": 420,
+      "sha256": "b83ca0b958dbd11cbdd2bde6288b85fa745b590f5694b84563f4be6a98fc1f5a",
+      "size": 5241
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift": {
+      "mode": 420,
+      "sha256": "9bb547036e0ae7e50c712c1450924fa78d2f05f22a8f21cc4a17294a83c63546",
+      "size": 13356
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift": {
+      "mode": 420,
+      "sha256": "33fad4f833395fdc18dbbb03b861be59b20a600eb1f73b75bd9cc3c9baa0d2af",
+      "size": 9532
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift": {
+      "mode": 420,
+      "sha256": "b375005a2cc4fc8967df2f1611c73ffa9d9c4a343c06a332c32d7b11e7ca4be5",
+      "size": 7729
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingMoveIntent.swift": {
+      "mode": 420,
+      "sha256": "a515629fdbda41eb1a605934cdbc3454acf06276f8262666d3d8eeff5857b9ca",
+      "size": 7738
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingParagraphInsertion.swift": {
+      "mode": 420,
+      "sha256": "a412c6231ef06e1c1f6555d5150d5d34098603b940b40696e8d076503886a499",
+      "size": 4016
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingStyleIntent.swift": {
+      "mode": 420,
+      "sha256": "09cd954f95acd1af283f9e9962cf86540b7554188747ef06feafa3c6c5936b19",
+      "size": 3650
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarAssociationSelection.swift": {
+      "mode": 420,
+      "sha256": "ade6ae4fc57e81dbae83bcff799700e35ec34e90fb24a843714faa0c3811dc29",
+      "size": 2447
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift": {
+      "mode": 420,
+      "sha256": "79b24cd9b9da733663d127b150e8fc118aeff680ceef0ee90c70b51e16f81bb0",
+      "size": 3176
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTableCellVisibility.swift": {
+      "mode": 420,
+      "sha256": "37ef0299acdade29286b1c8d3e5cfbd372a7ecc1c2be975897c5d9250dea915a",
+      "size": 1167
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTaskCompletionIntent.swift": {
+      "mode": 420,
+      "sha256": "33ee0d0d6c01d5b9bba0393f6070613a33104c8f485f8c8ba591149ced81ec98",
+      "size": 2696
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/QuickCapture/PinkhaQuickIdeaRegistration.swift": {
+      "mode": 420,
+      "sha256": "63b3d41029ce27080f68198e96ebbe26619835abadb4de18c203698423e4dadd",
+      "size": 1667
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceCandidateReview.swift": {
+      "mode": 420,
+      "sha256": "fd10901349f32e66e55abf9abc25ed4c0a9290a3ef13c144add9447c6289cb5e",
+      "size": 6291
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceInteraction.swift": {
+      "mode": 420,
+      "sha256": "0a4c18aa38de8061b411a8f1cf2ff63a2b8ac52f089f643a69d3cbeb382cf822",
+      "size": 1986
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceRecognition.swift": {
+      "mode": 420,
+      "sha256": "7c5dfa4e2fd413a53daa8d2c2c0e93e29483a112cfc5f56a2c642ac40655ab20",
+      "size": 14584
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift": {
+      "mode": 420,
+      "sha256": "5442635e8ba3480004f449d4b1fa066505f8832b802e3b29201663ac090c71f6",
+      "size": 5831
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift": {
+      "mode": 420,
+      "sha256": "1013ae1cecc73685306a231b903540937fdb038a878a35187f0c817117f1f68e",
+      "size": 11663
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift": {
+      "mode": 420,
+      "sha256": "9dfd00a5b45ccd3844321eb986374ceeaccf686a55bf61bb923edd0eedaed6f2",
+      "size": 11213
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift": {
+      "mode": 420,
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b",
+      "size": 1163
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift": {
+      "mode": 420,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "size": 13716
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionRemoval.swift": {
+      "mode": 420,
+      "sha256": "0413e1b91becedc60ecbbc770027f41bae0e3d1cd4e017862c76023875e11826",
+      "size": 4131
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift": {
+      "mode": 420,
+      "sha256": "c71b7f4d380fd2221c34e6964d37317ca12d6d0cceee7175f8c0d20b0c292a3c",
+      "size": 8047
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift": {
+      "mode": 420,
+      "sha256": "8b0c59ce85d921730ebafc9aad291e8b0d7b9cad40c2cad976ac1a2c8a49c020",
+      "size": 12672
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionTopics.swift": {
+      "mode": 420,
+      "sha256": "95fe175d2f26352731cc073778536526d70325b825176e4f0d1d277b0134b0c7",
+      "size": 10247
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedDocumentList.swift": {
+      "mode": 420,
+      "sha256": "82ac0913919cdc7815f6b3c18fc73dd554368e3ddfa4a7746dff379033ac3bc3",
+      "size": 2485
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedLoadState.swift": {
+      "mode": 420,
+      "sha256": "6a75d4bfdc4a896a9dae3c33c2a70eacb0c3afd69bc4e5b83fa5c6608b8d20db",
+      "size": 3653
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift": {
+      "mode": 420,
+      "sha256": "54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8",
+      "size": 16339
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift": {
+      "mode": 420,
+      "sha256": "a4c352b6c8e1d81070f8dc660dfd0e2695e55b41a8f6ae5ed8405f9b2053da72",
+      "size": 13425
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceDrop.swift": {
+      "mode": 420,
+      "sha256": "acb878dc333e2925d712443ccb0539530a19ab924b5d87a8bef4ec89aaeb303e",
+      "size": 12523
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift": {
+      "mode": 420,
+      "sha256": "d85916932f1a7c21c5469ebd9542171e85c6b16d7eb7a9b78b635e4928bb8efc",
+      "size": 11672
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift": {
+      "mode": 420,
+      "sha256": "2a33c57e2e805b2c32a3fb49493909ec48e21f9a89d5eac9d809397e9a1936d0",
+      "size": 7839
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift": {
+      "mode": 420,
+      "sha256": "a4077e48bf28d8c7f3a047211f29fc0135c3d68a63e177b8170db853ca6ea066",
+      "size": 14078
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift": {
+      "mode": 420,
+      "sha256": "b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03",
+      "size": 14117
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift": {
+      "mode": 420,
+      "sha256": "f48eb6dda48b0f733051430cbbf890f04e509aa94b0202f623912ab9fbca5c5d",
+      "size": 12143
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift": {
+      "mode": 420,
+      "sha256": "5725714a4ae943e691e016dad8b19202d7b1e0fc2e48313bc4795a6da9cb5e67",
+      "size": 2405
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonDifferences.swift": {
+      "mode": 420,
+      "sha256": "02440c74071cba11b7518e6e60a8f05eb3cdff396283c688cdfa713bc7e818ef",
+      "size": 9493
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonFind.swift": {
+      "mode": 420,
+      "sha256": "9178aaa85ca55a3d1bfdc144b44bda7affcdecf81aef3a7383b04c50b5c9d76d",
+      "size": 10267
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonInsertion.swift": {
+      "mode": 420,
+      "sha256": "f4298b3a6fcc6e25d0607f81ca8148cd17221d88b65ee3c889dfcac809924f00",
+      "size": 3871
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift": {
+      "mode": 420,
+      "sha256": "99f14464bd5e10ecfe8ad7445abc694b769256f157d65a7431a047c4349a66f3",
+      "size": 4760
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPassage.swift": {
+      "mode": 420,
+      "sha256": "6ae8f3c21cc7fa69862714be950edf60d7812955f5fe84ae78c3a26819d31e68",
+      "size": 10398
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonTextDifferences.swift": {
+      "mode": 420,
+      "sha256": "afa1974cab0d964cae959ed6ace31c037b97d786562177b1d7b28a9535c7754a",
+      "size": 7072
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift": {
+      "mode": 420,
+      "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471",
+      "size": 7761
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionChangeReview.swift": {
+      "mode": 420,
+      "sha256": "5564dd86b8fab62eb0671e39f84aff09438b458448f42b30d281482601001e0a",
+      "size": 2176
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionComparisonPresentation.swift": {
+      "mode": 420,
+      "sha256": "64ab461bfa662a3bc0441e6693f0ab6be057aec3dd77f4071cc59a6e9574f531",
+      "size": 3581
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionHistoryPage.swift": {
+      "mode": 420,
+      "sha256": "fef2db13185c4604706be7494aaee886e93d6848f95deafffdc79ea59c83eb4d",
+      "size": 5033
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionNamingPresentation.swift": {
+      "mode": 420,
+      "sha256": "14a608bd7e81e5377958ae16bd58f9a49d1b2a27f7b512c76b11049f16aedf15",
+      "size": 4434
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionRestorePresentation.swift": {
+      "mode": 420,
+      "sha256": "619a6e6cbf9fdf6d20fd365c1f273c59d0567423a79a70f71da45fad2ddcf5bc",
+      "size": 5248
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift": {
+      "mode": 420,
+      "sha256": "3ed0139f08f1318861b19dcee44fe00c82087ed93862213f467390f1ab9606dd",
+      "size": 8386
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapOperations.swift": {
+      "mode": 420,
+      "sha256": "b34d91ba92951e02273acf7dd0cba8f16a4f612d84f10100bd1499d7a09f5c5e",
+      "size": 1427
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapProtocols.swift": {
+      "mode": 420,
+      "sha256": "1d3b20b5f88c2415a10ab21ba696bcfd821cca1b42979ffa51ad24c97818b525",
+      "size": 4878
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaSchemaMigrator.swift": {
+      "mode": 420,
+      "sha256": "fc7927655df55b019f9ccbbb2381427dc2624fb3b990acbab992739368c4ffaf",
+      "size": 794
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaSpaceBootstrapEngine.swift": {
+      "mode": 420,
+      "sha256": "ed3ece8bd4c5e80c8d2fd78c014b0598cbc50e0c2f5be151a9a6178dea11e1c6",
+      "size": 14820
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Domain/PinkhaRuntime.swift": {
+      "mode": 420,
+      "sha256": "c46aa3280a746f7e0fee5bae59ba94e3767b4c95a9d611cb007803d098f68970",
+      "size": 308
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticAnchorUI.swift": {
+      "mode": 420,
+      "sha256": "615d0199aa4afcec5ead6158987361b7b6402788043928bc44aa09aa3d806929",
+      "size": 5325
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift": {
+      "mode": 420,
+      "sha256": "c083116d4ea6cecb309a7deb350e68a6dc23d0439a852936cba3e4d7290c516f",
+      "size": 16737
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTypingContinuation.swift": {
+      "mode": 420,
+      "sha256": "1995b9b710ea42f14adab547d5ad54b912c6182e27b654eede5c35a32f921ef8",
+      "size": 2766
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift": {
+      "mode": 420,
+      "sha256": "ad5204428350a44aea0cdbebbdb88276340decc37021b03fed79d5d6eaaf53ac",
+      "size": 3371
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift": {
+      "mode": 420,
+      "sha256": "31638e43752cfad305d4e09f5f8042704f0002bc38728a0bc11f4956fa456549",
+      "size": 1016
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Editor/Resources/PinkhaSemanticAnchors.xcstrings": {
+      "mode": 420,
+      "sha256": "f7128f45e9505da77befdfc4818a812810e6797ce38ae5d10b081cfa37cc21c3",
+      "size": 7070
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyBuilder.swift": {
+      "mode": 420,
+      "sha256": "7ac6eea3d287c43afd9849e82093466987764c518d81880208dd5452c4112b97",
+      "size": 3339
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyCodec.swift": {
+      "mode": 420,
+      "sha256": "2a59babd76ef595796db6c322bcaf237f48856f2d88e24bf70f196934105846c",
+      "size": 1653
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyKeyBuilder.swift": {
+      "mode": 420,
+      "sha256": "430212dcafba45d2d985a4e858320d969e025d70342d107987c61aa8783749cf",
+      "size": 1431
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyModels.swift": {
+      "mode": 420,
+      "sha256": "7f201585eb76b34271e49fe686770302ece2d67d3e2ba4304167637ea0ddcb0b",
+      "size": 5447
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyMutationValidator.swift": {
+      "mode": 420,
+      "sha256": "3f5f9e21035851c171ee5c64e4789048ce2fcf78163d839ef69155499fbf0d21",
+      "size": 1804
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyOrdering.swift": {
+      "mode": 420,
+      "sha256": "7e33fc757c7c2888a8715fa7f110503bf9dc577ea06cf5bbbcd71e0793a9adf8",
+      "size": 6164
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyReconciler.swift": {
+      "mode": 420,
+      "sha256": "7cdbac75c73d6593ea39e044d380f5f11aaf03806b8623f22d541338f208ea75",
+      "size": 11842
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/PinkhaDocumentTransferPicker.swift": {
+      "mode": 420,
+      "sha256": "baad5d49111bd474a22c6e641b2747b0e5f19b2b006e4ad4d3bf52409e699020",
+      "size": 4607
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaNavigationDirectionPolicy.swift": {
+      "mode": 420,
+      "sha256": "2a771f372588423f98f772eae9e2b7a1cf5462fff50deccde11152e079ae05a6",
+      "size": 1712
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaTextDirectionMarker.swift": {
+      "mode": 420,
+      "sha256": "64c499a7b751d1442ec22ba2011e910876c8390703ff9e4440108f732fc7debe",
+      "size": 1122
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift": {
+      "mode": 420,
+      "sha256": "ed97bf466abbeaab71f9ecd48c29eeede220c6faf0056236f9c2ea12b7fbb6d3",
+      "size": 3268
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSchemaRoles.swift": {
+      "mode": 420,
+      "sha256": "891033c5597706f043026fbfa21cfe7eb010117bdbb0a6cdd194ba62e26103a3",
+      "size": 1555
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSpaceManifest.swift": {
+      "mode": 420,
+      "sha256": "d3d55b7b7c2ee1ea060af93ec42921a1634f97fd14254c2dc3ac49582c07f0f1",
+      "size": 12178
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Schema/TorahNativePropertySchema.swift": {
+      "mode": 420,
+      "sha256": "7b0ee780a11bc8416bff9006a87915e1201756c7494dd90d1f8f7f033481e4a1",
+      "size": 8708
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Storage/PinkhaPrivateDirectoryMigration.swift": {
+      "mode": 420,
+      "sha256": "f0693e8601d0f46298705d4f5a0f84a596cd7f713b8e66abb5c72da163d705a1",
+      "size": 7148
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/AnytypeTorahWorkspace.swift": {
+      "mode": 420,
+      "sha256": "3ea11a044313ac77bcb7ef2052b18d371d13a7f803902be3ed16fffca6b13a34",
+      "size": 6158
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Hierarchy/SefariaHierarchyProvider.swift": {
+      "mode": 420,
+      "sha256": "8a8db91c6f7c34bf58f9261ecd352bb3cb3293218b51b1bbaa8b293f46addf50",
+      "size": 3917
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Hierarchy/TorahSourceHierarchy.swift": {
+      "mode": 420,
+      "sha256": "29ea891c8b9b82aa1533bec5d7c52234ba651efc75f42587ef941b90111ad4c6",
+      "size": 6198
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift": {
+      "mode": 420,
+      "sha256": "38bae3f054a68a2230a67ea665b25c7f9d3957764a474d23f27ce14067e7bb5f",
+      "size": 10355
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaDisplayText.swift": {
+      "mode": 420,
+      "sha256": "52b60e1e3a341193947c44f193ff65ff39d5651c3ba31c03dc4734c076b9a36f",
+      "size": 6259
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaJSONText.swift": {
+      "mode": 420,
+      "sha256": "0bc0a2fa299d6520f5a167ceca23e1919c56e4cbc45e9786a2ac52121eeac1fd",
+      "size": 5253
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaLexicalProvider.swift": {
+      "mode": 420,
+      "sha256": "f87a7766bff7fe4bc50ea6ad349523db7ba1bf382fa28ae919a47916923e9c74",
+      "size": 3767
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaReferenceProvider.swift": {
+      "mode": 420,
+      "sha256": "97ffdc6427957d7a8ca4e3da06625c35112f0cf48f3b182ab4ce49ac58b6972f",
+      "size": 4673
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaRelationshipProvider.swift": {
+      "mode": 420,
+      "sha256": "46cc8297d642b762ab62838718baa256a2a9acf306af08d7293dd2873d255a2c",
+      "size": 4763
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift": {
+      "mode": 420,
+      "sha256": "598fcc3cb63187df1c164318872e8fb45bd16ab7b41355d05dcb9c87c23170ea",
+      "size": 17943
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift": {
+      "mode": 420,
+      "sha256": "c7a85d4786bf231970e93be73ca53836c6ed4b5f64dd4f03ec341e8e32874623",
+      "size": 13564
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTopicProvider.swift": {
+      "mode": 420,
+      "sha256": "ce1bdb5caabf0c1425747d4a6efba7a758746d52943f212018bd1b46833aa0ee",
+      "size": 7678
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/TorahHTTPTransport.swift": {
+      "mode": 420,
+      "sha256": "92392f721d9cdf6d51a83b80a6229b5b7e1587bca7debbd0e17cc70fdfb1854b",
+      "size": 1599
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/TorahTopicCache.swift": {
+      "mode": 420,
+      "sha256": "9d93edc3def71d1f7169c408bc63bd62e33a36fd48749dfecdbf17e3ca1b40ff",
+      "size": 924
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5BlockReachability.swift": {
+      "mode": 420,
+      "sha256": "b6fd4713c3471cd3aa567deb6dd83c216a41c55097a08cd57b8039a9c7e84c86",
+      "size": 4513
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5ExpandedRelatedDocumentsQuery.swift": {
+      "mode": 420,
+      "sha256": "5d54f6a5dbf85999089e6ee6f563559d9500fca7418aa36579587976027131c2",
+      "size": 3358
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5ExpandedRelatedTargets.swift": {
+      "mode": 420,
+      "sha256": "d472814aa6ba62c660e1cc8f5c2a5a1668bac8317184e2ed8acb69e10f665db4",
+      "size": 6757
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift": {
+      "mode": 420,
+      "sha256": "35cfd4208fad3dee1f181d4ace2b5d81c2f23109826b59a17813b4f9f5d6bb4f",
+      "size": 2365
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NoteCreationFlow.swift": {
+      "mode": 420,
+      "sha256": "bc01fc06a1826404db44e936ee70a45d2cb86b7f1214139700999d7261160381",
+      "size": 1996
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5SpaceRelatedDocumentsQuery.swift": {
+      "mode": 420,
+      "sha256": "91e16141103df1ad2fd8702fc312089c80acff1ccdcfc14d7c7ff3bce64c781c",
+      "size": 5743
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationIdentity.swift": {
+      "mode": 420,
+      "sha256": "85738df63c9ae987c1180c20e661cd21cd4acc20afcd376592f87ca32dcdb626",
+      "size": 5165
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationInspectorSelection.swift": {
+      "mode": 420,
+      "sha256": "d93d18261e5936227adbb0d62dd200e137d04dcfc3b53260afc500bc3cf979a7",
+      "size": 2161
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift": {
+      "mode": 420,
+      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1",
+      "size": 15128
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationPayloadCodec.swift": {
+      "mode": 420,
+      "sha256": "9956aa25174812c5878927b5c62cff5f5d1d16e8becb536e23dadb25a01422d1",
+      "size": 6237
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationRepository.swift": {
+      "mode": 420,
+      "sha256": "63c789b1e14b85fb8032f2cf8fecb4fcb7e768453c03b9304e78ac77775fb66e",
+      "size": 2445
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift": {
+      "mode": 420,
+      "sha256": "4ae1fc37e98b8ee7ec04d3ec7b2df6fcbdb0912ea2e5fab2378c5d0b9c066af0",
+      "size": 9728
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift": {
+      "mode": 420,
+      "sha256": "e5c988ebb64572e5228592f8a833ca8e5c2638fd991d0f7fc7e9bb114e4e3f3d",
+      "size": 8403
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahDerivedQueryProjection.swift": {
+      "mode": 420,
+      "sha256": "697ad9a90fdd19eee0f0c594f1a5014587623c84c4498074c148154128cdfa92",
+      "size": 1180
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahDocumentPropertyProjection.swift": {
+      "mode": 420,
+      "sha256": "a2326bff80b3c9f068f7ee8cf03c7d4d2f94423e36e24299ef471a6fb87a7d2d",
+      "size": 3949
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahImmutableAssociationPolicy.swift": {
+      "mode": 420,
+      "sha256": "5e80cb95aaffd87d4ba69c594a33a8ca7fce019d61ba6db192fe5f709bf2a498",
+      "size": 13104
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift": {
+      "mode": 420,
+      "sha256": "4223b5b67586a8ac0ed0bb8c724b5607f13224b239dd3871567b20f43495ad51",
+      "size": 1538
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahLegacyAssociationCutoverPlan.swift": {
+      "mode": 420,
+      "sha256": "747e6f65713460e99bb9bac93ea73eb7c20f4aa2048001460a33308662bc13a8",
+      "size": 8831
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift": {
+      "mode": 420,
+      "sha256": "381b964d60deff3e4c98b2c4a45a4f0b17e83fdd0240d0427fd516328a2f516d",
+      "size": 12232
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderModels.swift": {
+      "mode": 420,
+      "sha256": "bb52dab358d89dc248f2ba1ac868f53eb63d05baf4bb271ff3c4f47e5837e986",
+      "size": 4278
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderProtocols.swift": {
+      "mode": 420,
+      "sha256": "9d4d791f833ab1007e6dbe331e2c9d4646d8be0f168a5626d959f70d55d19f6b",
+      "size": 838
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderRegistry.swift": {
+      "mode": 420,
+      "sha256": "c0a7dfe039c12d66fc1e28939966b48a267bb26a5dc8bf09302dec9a3904a46c",
+      "size": 4278
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahReferenceUtil.swift": {
+      "mode": 420,
+      "sha256": "5271b1dad0b719fbe88daabde9a9fa83bbd305669c4951a533d41fda45c47de6",
+      "size": 1592
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSemanticAnchorAssociation.swift": {
+      "mode": 420,
+      "sha256": "17c469ea127bf01211c7e819c00a2e15ea07facbe2c6d86505a5f0fce82cb3f4",
+      "size": 3789
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSourceJSONGuard.swift": {
+      "mode": 420,
+      "sha256": "ad856a6ed49f645ec2d5cb6a0bc3c7b6e7566c5cd7ad2a3081ccd748849ab9f6",
+      "size": 7503
+    },
+    "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSpaceNotesProjection.swift": {
+      "mode": 420,
+      "sha256": "800faef076c13aef159acacf145c3aa833bc488e6080b33d42df9c472a73722d",
+      "size": 4948
+    },
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift": {
+      "mode": 420,
+      "sha256": "70f2a5685fa22ee7dd9400c68b53134b7442ded7cd1735ea13a33c145fc903fe",
+      "size": 6289
+    },
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedCorpusProvider.swift": {
+      "mode": 420,
+      "sha256": "703777126d860fed26a546f5ad11cd32f46c9d1cafdb13535b8c0980a9d32251",
+      "size": 4774
+    },
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift": {
+      "mode": 420,
+      "sha256": "4633636139f82820a0c06a5d1fdbe8542fbffd601566293b89e9226b8e44236b",
+      "size": 2973
+    },
+    "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift": {
+      "mode": 420,
+      "sha256": "a94973839668d092147d51d4a8ebf7962a90f71ef918abaa7568a1ace43d2b21",
+      "size": 10901
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaBavliRange20261204.json": {
+      "mode": 420,
+      "sha256": "58e19b19ef49289192618b6134041d72e5eb289f70d8921635e7f22f64a2ecbe",
+      "size": 545
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaGenesisRange20261204.json": {
+      "mode": 420,
+      "sha256": "792575866ef2458488cbc6a802b043f2dfc5598ac3edfaf6637170807f24f333",
+      "size": 570
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaLineRange20261204.json": {
+      "mode": 420,
+      "sha256": "4cf72a854306309feeabd1e64d1574047cbff499fa4fa684bb79a4e5d164fd9c",
+      "size": 582
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaMishnehTorah20261204.json": {
+      "mode": 420,
+      "sha256": "50d495d870465f07397873a1345a4458768e32e98484cd6f64a44f2e99b11699",
+      "size": 919
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaSameDafRange20261204.json": {
+      "mode": 420,
+      "sha256": "abac27a9a7b03e51780f55b0e804ae74b7e6f5e968357fe07a3b627c2014c7ae",
+      "size": 517
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Miqra20261204.json": {
+      "mode": 420,
+      "sha256": "d07583ab8517328501ec6c1fd25b62983634139f21bc7fc80cbcece875e39114",
+      "size": 104387
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Taamei20261204.json": {
+      "mode": 420,
+      "sha256": "f2e55bcd5c8e67a71d3c8cecf2fb532ff420ab6ef3ccb99aad805522b78d8a1f",
+      "size": 100641
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineFilterTests.swift": {
+      "mode": 420,
+      "sha256": "c47e6f2acf5435265183be286e1f37a566e5786cf1652906b442573b7e8cc7dd",
+      "size": 6467
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift": {
+      "mode": 420,
+      "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b",
+      "size": 13715
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift": {
+      "mode": 420,
+      "sha256": "abe46991511b34a32f4b1885fceba9ef9ee51ccfbf16386e6ffc4e13a9bec68e",
+      "size": 15371
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingMoveIntentTests.swift": {
+      "mode": 420,
+      "sha256": "bba135a44c4138665ae55fb0613dc882df462f17fd19e8f0913d1c5493f96fcf",
+      "size": 13090
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingParagraphInsertionTests.swift": {
+      "mode": 420,
+      "sha256": "dfcf397d29b640f891b873baf7f174f1f050fd72f8580b7ad649c9608f6c0d3d",
+      "size": 10428
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingStyleIntentTests.swift": {
+      "mode": 420,
+      "sha256": "7289e9f824d1f69e3464cc72c3f8f8d6b778a78337bacfe5509737230e833ac7",
+      "size": 9610
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift": {
+      "mode": 420,
+      "sha256": "53ec7a2cef3be75fe8751fdce8462f9cbc8e7d3fa772dc89982ff6bea2327004",
+      "size": 74511
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift": {
+      "mode": 420,
+      "sha256": "2c823e1fcd0afc504c24ad04fb9a07410670ae73c1483123a21780adf876c24b",
+      "size": 9219
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaCheckboxExportSnapshotTests.swift": {
+      "mode": 420,
+      "sha256": "0c623c704af4481b6f2ece39b59ca4ebf6c07c2518ad9512dd7073cc0b49d63a",
+      "size": 5075
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXReferenceIndexTests.swift": {
+      "mode": 420,
+      "sha256": "60f2d54e72d79f6ecd0c84bfd6a3fd756bc093d7da4b4cbf7834ec0561ccc0ab",
+      "size": 9800
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXTextColorTests.swift": {
+      "mode": 420,
+      "sha256": "4e9aa525374f9b12dcfb64d5cecdb2f8d646053f93c867a790522e42eca0ca1b",
+      "size": 16962
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportPresentationTests.swift": {
+      "mode": 420,
+      "sha256": "b0ade8deb8c09bffb0883356f23f12d4e178a4ea91593771d4e3197822a0f3e5",
+      "size": 4921
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentOutlineTests.swift": {
+      "mode": 420,
+      "sha256": "ba9131b1cc628a5db8824e82b008684ff650ee0a6f378d9248de88bb2077bb6c",
+      "size": 2621
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift": {
+      "mode": 420,
+      "sha256": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697",
+      "size": 7178
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaExportIndentationTests.swift": {
+      "mode": 420,
+      "sha256": "ad0b5f6b15229d5c6a65e232a7d15102ae561343c3a9327a17b8dc83ecc52ce9",
+      "size": 3060
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDisplayV1Tests.swift": {
+      "mode": 420,
+      "sha256": "49b576e3e13f45701f49391050f437d8e3e20f54b1903713459481cf0f1620a0",
+      "size": 5468
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDraftTests.swift": {
+      "mode": 420,
+      "sha256": "32eb9f7106c123057ba630b1fe50b002aaac18e31d9b3a370c8342b02fd90eb3",
+      "size": 4834
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift": {
+      "mode": 420,
+      "sha256": "ec4ef875f0b330d99551cea59ea9f27a53b7f3cb7bccc02ea5f09a92dc1ab8ec",
+      "size": 15890
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaImageDOCXExportTests.swift": {
+      "mode": 420,
+      "sha256": "86293c3139e2577c9711b822c67e7c29ea4aad72ebc8f7e7c66f9889a4de25d7",
+      "size": 13697
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaImageOrientationExportTests.swift": {
+      "mode": 420,
+      "sha256": "e7d794ed1812c26fdaa73cde40c5a21377d2a4a7c11f3bb6373dcff487780f44",
+      "size": 32411
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFEmptyTableTests.swift": {
+      "mode": 420,
+      "sha256": "abe1fb78fd01b6195110accb3bba4c4de6187b6b5df0725c7862ca3a3b2a96ff",
+      "size": 8702
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFFootnoteReferenceIndexTests.swift": {
+      "mode": 420,
+      "sha256": "0775553246c16f00f4846b7c16188c5b923c6b3cad30c30d0d343095ad778c3e",
+      "size": 13053
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFImageExportTests.swift": {
+      "mode": 420,
+      "sha256": "fd0a508cadd6c31a007ab464c2b0b0b41fa408ef5a47113bb80282489639653a",
+      "size": 23952
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFInlineConstructionTests.swift": {
+      "mode": 420,
+      "sha256": "bbf4d642697d29ed43299ba705a30caf3be6f78391b781567e6a8e1919280209",
+      "size": 21408
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLargeTableRowTests.swift": {
+      "mode": 420,
+      "sha256": "fe7af13ff96418c29ecad7a62d7bdd5f4210ccfef487ded495a4ce5e2635579c",
+      "size": 33458
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyActualTextTests.swift": {
+      "mode": 420,
+      "sha256": "4a9b506e20c815e5d1051f3e67a767e30ff95c9e83c32dcd03be9b5bfa730759",
+      "size": 10416
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyStructureTests.swift": {
+      "mode": 420,
+      "sha256": "a5c0fa94fb6296a24ca03b2a5ec737b588043c9082d47b9edce5b57e805136da",
+      "size": 12113
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableTests.swift": {
+      "mode": 420,
+      "sha256": "a4f6c8437175bacdba3d87c9d620ea197c45d4b57ec89516a5e912529409ccf6",
+      "size": 23125
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableWitnessTests.swift": {
+      "mode": 420,
+      "sha256": "676a2b5637ccfda58011d5eb81f91897a667acdaf82f95dd05911d851ec8b09f",
+      "size": 25305
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineLeadingLineTests.swift": {
+      "mode": 420,
+      "sha256": "a5676365397a42600588b4ca0bb2caec19eaa97520d46808e9819f0436f19baf",
+      "size": 10571
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineNavigationTests.swift": {
+      "mode": 420,
+      "sha256": "ecd9da458e6862628958616eefaeaa73c7f0662d2da582a77807a0c295347bff",
+      "size": 6305
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlinePrecisionProbeTests.swift": {
+      "mode": 420,
+      "sha256": "f3d86af2c5e534e3e7f9d410d1ca19973b6e6fff70899aa993b665a6f0d52c60",
+      "size": 13384
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineWitnessTests.swift": {
+      "mode": 420,
+      "sha256": "810e5757c38766f321211d0b5971c3c55c1457270b2769b67fd51555d737bbd2",
+      "size": 26510
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift": {
+      "mode": 420,
+      "sha256": "418baf32efe3feaa1e09dcb6dce5799e628484955924d2084942183fed8efd5c",
+      "size": 22453
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableStructureTests.swift": {
+      "mode": 420,
+      "sha256": "a647ec76a4fb772931fda80b936bf2da239b9153ff759b71dca8904f720dad70",
+      "size": 27886
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaQuickIdeaRegistrationTests.swift": {
+      "mode": 420,
+      "sha256": "4f44b976cb6d41313a9ffb8f9601658bba3eccaa3a481f76dc7c5b9c4c49fd51",
+      "size": 6715
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceCandidateReviewTests.swift": {
+      "mode": 420,
+      "sha256": "7cd3056d735b7596f0783e42f1f81c28f438ee79cc35f54c73608b4870ca31c2",
+      "size": 10617
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceInteractionTests.swift": {
+      "mode": 420,
+      "sha256": "644552d03193a8e0e16f8cc15a98ddbb07d1786073fa6ec833b20e28e8d7d1ce",
+      "size": 3168
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceRecognitionTests.swift": {
+      "mode": 420,
+      "sha256": "bfb91ae3419766c7f96aa573410aebf81ea8c2d008ae795aaf81b78346bfd3a5",
+      "size": 18663
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift": {
+      "mode": 420,
+      "sha256": "f5a2a17be61e1d236c7a366455e8240d01b00c9f72d19cb7b8dc07479d0397ae",
+      "size": 12977
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionChangeReviewTests.swift": {
+      "mode": 420,
+      "sha256": "cf43cbffe71c6513058988c7b93d66e8ea44dcdc0d782c6f044d5afa19259aec",
+      "size": 8768
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionComparisonPresentationTests.swift": {
+      "mode": 420,
+      "sha256": "529aac3ff36d87dcc253c59ebebf6cb0bdaa6bda609868b3ad976cf08a44e498",
+      "size": 8769
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionHistoryPageTests.swift": {
+      "mode": 420,
+      "sha256": "b7faff487b6b6269be2eea2cc54eac6e72339a1a01b81b6f4820152241ee867b",
+      "size": 9980
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNamingPresentationTests.swift": {
+      "mode": 420,
+      "sha256": "00d1729d2695c108db22fa48da27115f6c944282cac64b8c07f676f1cfc13f72",
+      "size": 7485
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionRestorePresentationTests.swift": {
+      "mode": 420,
+      "sha256": "e8f786c9796aa9385bf3cf04d6314a70e3167e690a184919e7a3f0188af4ed00",
+      "size": 8558
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarAssociationSelectionTests.swift": {
+      "mode": 420,
+      "sha256": "c72fa2caac832991374a26b9e59e6f0a3024abf763242927250f54c90c1c4c61",
+      "size": 8102
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarFacetScrollTests.swift": {
+      "mode": 420,
+      "sha256": "3a7e7f9711765ace1fd1c3d5bb63d00e36c7f8ffff8438a0446369f96b3b3097",
+      "size": 4052
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarItemNavigationTests.swift": {
+      "mode": 420,
+      "sha256": "d4f2a308950949d4c4a13db508c2949f16c1c2abb6c948b12e62873014aa46ed",
+      "size": 2496
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarLinkStateTests.swift": {
+      "mode": 420,
+      "sha256": "1d30a164d1b03fc1c7855ea7fecd3cccc89be97b0a7a48ef5f873f180d32b486",
+      "size": 5363
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarPreferencesTests.swift": {
+      "mode": 420,
+      "sha256": "c2db9cb82a547101a9b86e27b2648054cb871009a4de257368ed5ca98448a4c4",
+      "size": 4250
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTableCellVisibilityTests.swift": {
+      "mode": 420,
+      "sha256": "5dc01f62ff66935542fc2218d87d7294c831cbe8bd13a69d978c9e798077dfb6",
+      "size": 4009
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTaskCompletionIntentTests.swift": {
+      "mode": 420,
+      "sha256": "fe81539863d4504d16b26262143cd6e5c491d04288fe2738c7da1abf46b90592",
+      "size": 5380
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaCollectedSourceReviewTests.swift": {
+      "mode": 420,
+      "sha256": "1b4fd13e3f8722f83127f7ef809b0780622e7a4bdeaf9efd193271fa6482d205",
+      "size": 15134
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaCollectedSourceTitleTests.swift": {
+      "mode": 420,
+      "sha256": "27872e22e1331c03b75235b948bdcd669b9cb34a760deaf213ac30d558d5e39f",
+      "size": 4126
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonTests.swift": {
+      "mode": 420,
+      "sha256": "85a030afe9fc4f473e17d2f2b9e1aad4157b181d7b47c4fb0e79286a08230fc4",
+      "size": 22348
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaQuestionKindFilterTests.swift": {
+      "mode": 420,
+      "sha256": "1c866e9e3a9c44d1294a1bbb8e84d7c604f0e3a28a8032e7af7129c9f8c79af4",
+      "size": 5912
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBasketReadPerformanceTests.swift": {
+      "mode": 420,
+      "sha256": "df3fb0036d22e5fb3c89e26381fd8080da337d6f962ad03bd62349b56e26d828",
+      "size": 16865
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBasketSourceIdentityTests.swift": {
+      "mode": 420,
+      "sha256": "9b5e6e5f891ce267ee8851b657a0a3a365592961685cc1fdd89fce308f984445",
+      "size": 6178
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBoardProjectionTests.swift": {
+      "mode": 420,
+      "sha256": "289b0f66f24d9e04913054c90e391c3b16fc346b04d230c616260d97d74e3180",
+      "size": 10429
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift": {
+      "mode": 420,
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a",
+      "size": 18135
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionRemovalTests.swift": {
+      "mode": 420,
+      "sha256": "c0bf7baa0428a84a6b937b85def967304087f79a6920d3685468bbdd4c31ff73",
+      "size": 10034
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourcesTests.swift": {
+      "mode": 420,
+      "sha256": "073b1eedf89994e370ff99741dab789620e0cc688ca23042ebfbd38c1ca57a8c",
+      "size": 14802
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyTests.swift": {
+      "mode": 420,
+      "sha256": "44e09b61e5647fff004989ba683952c876626aa4a882770b5de9f2c7e44305df",
+      "size": 16474
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionTopicsTests.swift": {
+      "mode": 420,
+      "sha256": "abd33433ecfc5c6f6ebfce0b257214f244c749a4b691176c4928514e3655542f",
+      "size": 15700
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelatedDocumentListTests.swift": {
+      "mode": 420,
+      "sha256": "c5960b5a6dfa287040858d6cd8388c69b212adb24d68453581c479d6ffa90dd5",
+      "size": 7686
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelatedLoadStateTests.swift": {
+      "mode": 420,
+      "sha256": "2a145b32af1ce751d962f3f5aa220fb333f4d60d6171c4cd7dcaf0c74436f381",
+      "size": 8440
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelativeSourceMoveTests.swift": {
+      "mode": 420,
+      "sha256": "f1762d733bccefa8f70fa904026b794730f454996c53f03cbbbc1c6bf42b30d3",
+      "size": 15743
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift": {
+      "mode": 420,
+      "sha256": "71abee660862977b853625e80d3b6dac6f60bcdf3ccad66566c055abe458f795",
+      "size": 59221
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsTests.swift": {
+      "mode": 420,
+      "sha256": "a5c69d7778baea11af0a226c7d41c86960f8064dbd7f927f717d106fd591c736",
+      "size": 15586
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceDropTests.swift": {
+      "mode": 420,
+      "sha256": "ff3774d35a7837f227e5114d8a6882f26f6d7b767cd91411a028a33099ba2a81",
+      "size": 21957
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionPresentationTests.swift": {
+      "mode": 420,
+      "sha256": "211e32361d8d3925da5bd900bac56f576dd755d98082985796d2a6cc157c61fa",
+      "size": 12823
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionsTests.swift": {
+      "mode": 420,
+      "sha256": "a15b80074244261632f3cbfa2c42e7e67955500f8e67855209aa297808ec6d7f",
+      "size": 19429
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift": {
+      "mode": 420,
+      "sha256": "2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8",
+      "size": 22916
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift": {
+      "mode": 420,
+      "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c",
+      "size": 20829
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift": {
+      "mode": 420,
+      "sha256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a",
+      "size": 27095
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift": {
+      "mode": 420,
+      "sha256": "c2875d8efd78e3012cfeb5c5292a14a62c4b5eb4496e4c8aedcb94e44ece87c4",
+      "size": 46339
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonChoiceTests.swift": {
+      "mode": 420,
+      "sha256": "97c0647fcc908e455b5c2e39aaf017034e938cd9e94a34241f4cfa8d8ec3c75d",
+      "size": 6491
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferencesTests.swift": {
+      "mode": 420,
+      "sha256": "ad95670d3cd8268e486fde4716bcb22a8eb9278304bdfc745f7d075b5ac6e809",
+      "size": 16860
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonFindTests.swift": {
+      "mode": 420,
+      "sha256": "1a66d4f280d4b1c09e5d24c2619723a6bc8706b66594653294935ac8e4a7290a",
+      "size": 19725
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonIdentityTests.swift": {
+      "mode": 420,
+      "sha256": "740046d51394332ded890e2473b30c3dfeb85668ec4e72d2173a7f2d8f8aa674",
+      "size": 10359
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonInsertionTests.swift": {
+      "mode": 420,
+      "sha256": "878127999919bd3ae866c9995be22bb2b1bc0df29b7ea6285f0547c4a9d62f10",
+      "size": 12278
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonPaneTests.swift": {
+      "mode": 420,
+      "sha256": "210202f89ab3f83779da2360b2aab8580a566bb0890c794a264f6a6b073e266d",
+      "size": 11199
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonPassageTests.swift": {
+      "mode": 420,
+      "sha256": "46d8477b88f5ab65e15d5c00d49588503989abe38fae633aac9410353a1411f3",
+      "size": 20097
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonTextDifferencesTests.swift": {
+      "mode": 420,
+      "sha256": "a164771c3d9e083391876e9971ce4e93c7d7d957bb2aac3a1cff690f49f26744",
+      "size": 11668
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTextAnchorTests.swift": {
+      "mode": 420,
+      "sha256": "b9793ad7149a42d2d0941c1c038831faad1d8b5467be4df1583b0351e295f524",
+      "size": 11052
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTypingContinuationTests.swift": {
+      "mode": 420,
+      "sha256": "4fcb1e94f8b87aa64d3ccd694f3b856b750af8a45019e3ee3b49984cca311d8b",
+      "size": 4250
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSerialTextEditQueueTests.swift": {
+      "mode": 420,
+      "sha256": "022d11b7d369b305379d482698d17b580eb02403afe76cf0f72004b42f2046c2",
+      "size": 9281
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaTextInputRenderPolicyTests.swift": {
+      "mode": 420,
+      "sha256": "2fc6b63ae0b6351c932bd325ef4c0e3c645c0ce6a85949f40c656d4a50e29bb9",
+      "size": 2189
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyCodecTests.swift": {
+      "mode": 420,
+      "sha256": "6b49c88edd38296f77da03d8e6adb4385f6631ceaf0c38265d151ba00518b6a9",
+      "size": 4563
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyReconciliationTests.swift": {
+      "mode": 420,
+      "sha256": "d25383e29c2cf7ed53ca04af2da0bc95b562c3ac84fe0518a15b92252dcfe290",
+      "size": 21818
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyTests.swift": {
+      "mode": 420,
+      "sha256": "90e96a7b35468e2780047977706f4b8d892f98f59fdbfd8c2ae9a2b558acf3ad",
+      "size": 24535
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapOperationsTests.swift": {
+      "mode": 420,
+      "sha256": "0c781a49e42724775f1388b9b462fa5a12443a98133048fd2fd0aec61395c110",
+      "size": 4648
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift": {
+      "mode": 420,
+      "sha256": "1ce5d2783e19021566da0b3e944d8e643e2d0c4a85b1c375eb68ab21fc17bb83",
+      "size": 5343
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift": {
+      "mode": 420,
+      "sha256": "6e3ad402b2616eb9a62479051cd606c4007dbfed957c554a06169f75ace942e0",
+      "size": 58902
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift": {
+      "mode": 420,
+      "sha256": "6b318e32aeb9691d6908e245a36330a16fca0901311d48ad5ef6910ac48146a7",
+      "size": 30976
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift": {
+      "mode": 420,
+      "sha256": "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211",
+      "size": 55185
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift": {
+      "mode": 420,
+      "sha256": "68d2dfe689139678fb49cb97115206ffecea8fd24bb1567214aac93f64688abc",
+      "size": 25479
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledFootnoteTests.swift": {
+      "mode": 420,
+      "sha256": "b3f0c5ed42584f28f22a4abc69341f91d4f066e1207d5594c4ee524f2be89611",
+      "size": 95893
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift": {
+      "mode": 420,
+      "sha256": "2932137b38bcc05829c924295a51fd5c441caf6ad1cffb23c02af55b8bcbeaee",
+      "size": 96030
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift": {
+      "mode": 420,
+      "sha256": "743682c59393dca9a0e0e58b1cc9a6fe62fb83b7bc9ec3c7955cb4c281a2ac2c",
+      "size": 66641
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPrivateDirectoryMigrationTests.swift": {
+      "mode": 420,
+      "sha256": "2f33933f6c016542cdee888721677782433efc5f696820dda711aa563edf617b",
+      "size": 7569
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceBootstrapEngineTests.swift": {
+      "mode": 420,
+      "sha256": "eb6c69be20634784c4d0562e9175a0b6987aa849fcd750b2701b4bc74e21bf59",
+      "size": 38520
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceManifestTests.swift": {
+      "mode": 420,
+      "sha256": "54dbea6d435e169bf1346f3c573ee01a181a284dc1709cb0bbdabef16c328969",
+      "size": 5147
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaNavigationDirectionPolicyTests.swift": {
+      "mode": 420,
+      "sha256": "094850e99aaec2151b81a52e4f4556f715bc2e4dd00538b4ab7f789f0e4b9275",
+      "size": 3141
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaTextDirectionMarkerTests.swift": {
+      "mode": 420,
+      "sha256": "d58e3c6c8ed9c7ff4bc1e10e8b5a5c3ff18b1770dd05b670a45d74907118388f",
+      "size": 1344
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift": {
+      "mode": 420,
+      "sha256": "39a3373b62a956e198eaef9c86ff4af324af5428f2e79f5e5812a0172048423d",
+      "size": 7597
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringFindRefsPublic20261203.json": {
+      "mode": 420,
+      "sha256": "19d423b3cd4981f9ae3a98cf461bcfc84c58860731c1374cf811166b17519041",
+      "size": 13187
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringLegacyTagsPublic20261203.pdf": {
+      "mode": 420,
+      "sha256": "75f22309598dfb279c71ac908f92cc9eb42317fffe1fd2dfeec14ece9758f035",
+      "size": 57503
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringPDFFixtures.md": {
+      "mode": 420,
+      "sha256": "504b1bd3703f5ae057b18cb37466af31a8d907bdc99402233138d18c12b79a54",
+      "size": 1063
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringStructuredTagsPublic20261204.pdf": {
+      "mode": 420,
+      "sha256": "99532d08f5fbd9addadb2e63aed2e449a238ee03b14a64643edd4a980ec0d5ec",
+      "size": 57310
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/derived-query-golden.json": {
+      "mode": 420,
+      "sha256": "57270a2eeee6c48eddcf3a1ce497c7d2e634b005ad4be473a091b9d9405cbfb3",
+      "size": 28661
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/lexicon.json": {
+      "mode": 420,
+      "sha256": "41d587009a1d400db9aa335c8a67f3d4a0ae008e4af991e2a670f1ab087c9304",
+      "size": 608
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/links.json": {
+      "mode": 420,
+      "sha256": "ea87b9543ccb13c2cb0c66e4b181da63263eab72cfcbe40bdbf24725bdab5f45",
+      "size": 1661
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-name.json": {
+      "mode": 420,
+      "sha256": "9cbd4d8a141fe236042e534dac20f5d692bebd8e26a97b1b02e36add42a9c70c",
+      "size": 280
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-resolved.json": {
+      "mode": 420,
+      "sha256": "ab816e57830af5a3d39b578dc868766a6bbce0c7636cba8669d83b6a3ab0c2b6",
+      "size": 483
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-rosh-hashanah.json": {
+      "mode": 420,
+      "sha256": "d6fef95aeab44fb625bd52484a434d6af418988e38096b8d08f281c3d82b2085",
+      "size": 343
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/text-section.json": {
+      "mode": 420,
+      "sha256": "4df0275933c6d625379937c86450bd0e270fc75d24a15ce93ddb0992497a9762",
+      "size": 492
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/toc.json": {
+      "mode": 420,
+      "sha256": "ce6e75642c82465b79882f7dd641c6c9525d5918d0a332f40f31f76cdeee191a",
+      "size": 1188
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-name-en.json": {
+      "mode": 420,
+      "sha256": "e82faf8da4d8db1429dcdd0efc81f085f4276bb9439fb2e1be04bda2cc642329",
+      "size": 110
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-name-he.json": {
+      "mode": 420,
+      "sha256": "d2f6a33475cd2456e0389aeed3b3c7aff2efbcd311a7f4f8b98c1d89fc2ddfc2",
+      "size": 114
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-resolved.json": {
+      "mode": 420,
+      "sha256": "74db5b2ab38108a54d3d5edc0490053fe01d6f42b127466b7077ddfad1c1e286",
+      "size": 316
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topics.json": {
+      "mode": 420,
+      "sha256": "f3fb9ee2010eafa4f033a4568aae4633157ffe9336c6b9846e299da56fe59cb9",
+      "size": 294
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaHierarchyTests.swift": {
+      "mode": 420,
+      "sha256": "a8b43f4ee0ea20477cfdb57cd1b56befbc49fcae120d3c67c3a980ec6b1f8180",
+      "size": 6085
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaReferenceProviderTests.swift": {
+      "mode": 420,
+      "sha256": "15e8d631e5eb68eec816e071e665bd091939d46675634c3544d05ebda3957256",
+      "size": 5507
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaRelationshipProviderTests.swift": {
+      "mode": 420,
+      "sha256": "a6efc5d6bd48947480d78f02b52a3e669fdaf0f2224598e773bb93de4e05a61c",
+      "size": 4374
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift": {
+      "mode": 420,
+      "sha256": "6f7ee5b1de42bc9bbc4b37d3cc3258bb073180f1bb016ca1927a8bc8eb33603a",
+      "size": 17248
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTextProviderTests.swift": {
+      "mode": 420,
+      "sha256": "60142572f8f57dc68942821c41ee1befd1c32240a89356f749d9bd0fec587bcf",
+      "size": 15542
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTopicLexicalProviderTests.swift": {
+      "mode": 420,
+      "sha256": "98c589018704533cdd7d705e2968bc4e2d35e0fda53b2a7ed4ff7b3e00b3439a",
+      "size": 9332
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift": {
+      "mode": 420,
+      "sha256": "bc5c5910294c86952362eb3db593d141cc054946536bd4d2d471baddf3056e59",
+      "size": 3329
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationIdentityTests.swift": {
+      "mode": 420,
+      "sha256": "c40dc51c059f6b01105f8497df37bb8983c82cfeae4d2020132c5616bb6bbbb9",
+      "size": 4906
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationPayloadCodecTests.swift": {
+      "mode": 420,
+      "sha256": "0cbbdd3b0001e50b53f7688d3138f11f9cb538ed5d357e0399e4daf4d5bfb679",
+      "size": 6711
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahCanonicalAssociationsTests.swift": {
+      "mode": 420,
+      "sha256": "0aeb6d10617596e9d29b7a4c979ad7120f76a7e400378275744e240e482821b6",
+      "size": 4396
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahImmutableAssociationPolicyTests.swift": {
+      "mode": 420,
+      "sha256": "ffd5ec915e7244f362045d4a492686dee152a47b5573d40b8b6264ed64b02204",
+      "size": 13443
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahSourceJSONGuardTests.swift": {
+      "mode": 420,
+      "sha256": "763a09cdcfa366984e7e8a1454d7baf3b9f76e014c70913cb88a7253258a2223",
+      "size": 2958
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5BlockReachabilityTests.swift": {
+      "mode": 420,
+      "sha256": "fc32c2873bd4313ca35306b3d62c018887ad7ad2b8acc902d8b65ebc76e14748",
+      "size": 4108
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedDocumentsQueryTests.swift": {
+      "mode": 420,
+      "sha256": "180eaf91f6139b3e267a8c21b790cf4769fb0121e75ad8639686a004700ed390",
+      "size": 8585
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedTargetsTests.swift": {
+      "mode": 420,
+      "sha256": "70902d9c451e0ec2e39b01c60a7735fadf5b60fe736dcbe02ac04e0ab4331bb7",
+      "size": 13817
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NativeRelatedLookupCapabilityTests.swift": {
+      "mode": 420,
+      "sha256": "b472a4f3fe0ea24aa8621a770e6c2f4e8e35b138bafdb3db25ab0fb793892079",
+      "size": 2095
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift": {
+      "mode": 420,
+      "sha256": "cf410a34d0ce0258d7f32c73e831ce3df01ba3c2c5ea272c19f06651c8f93642",
+      "size": 7441
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5SpaceRelatedDocumentsQueryTests.swift": {
+      "mode": 420,
+      "sha256": "afb26050d70f42f9bf1390e2b131ac663758b70e05efb62ccf46bc3479d73b5c",
+      "size": 6998
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAssociationInspectorSelectionTests.swift": {
+      "mode": 420,
+      "sha256": "b8a3fe0587e71808f4f371733e4aee1fab51d30c924a4ef74fa4f6815fcf9192",
+      "size": 5679
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAuthorizedOperationReadTests.swift": {
+      "mode": 420,
+      "sha256": "16400aebfcb8c403d6e82654a1d46aeca50c7c120287280631e88d60ee5476c8",
+      "size": 4960
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDerivedQueryProjectionTests.swift": {
+      "mode": 420,
+      "sha256": "e62387a1ad10c8ff3df2fe155a9a7c8904c8c78af26f3c4d1f57ceb2f3f9e048",
+      "size": 2724
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDocumentPropertyProjectionTests.swift": {
+      "mode": 420,
+      "sha256": "fa811a1b099533b2597a818ec14aa3b24ce23bae7fe4ddc87eba83d788935136",
+      "size": 10954
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahHTTPTransportTests.swift": {
+      "mode": 420,
+      "sha256": "930068c6ef3c91142fc76a50afa45a3805ba67a5e9f31bb06e45a0095258339c",
+      "size": 7064
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift": {
+      "mode": 420,
+      "sha256": "3dadb02d4613e204c511a302e246cbdb310603046bb720afe8cc781debae26d4",
+      "size": 8794
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNativeSchemaProvisionerTests.swift": {
+      "mode": 420,
+      "sha256": "13d389d25fd935fa8afcaa7ddb9860d8b8fd140621d0e34c60e765a949888d7e",
+      "size": 5477
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift": {
+      "mode": 420,
+      "sha256": "a0d5d5750fb7fed2ac9a12d1b7b9adefd0c01551f14f6d0e2bb8ec33e0c9b427",
+      "size": 11786
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSemanticAnchorAssociationTests.swift": {
+      "mode": 420,
+      "sha256": "382c6801606f5b6f0bd8e66443a08d7e79cce3e339398011ea76142b5f724426",
+      "size": 4244
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSpaceNotesProjectionTests.swift": {
+      "mode": 420,
+      "sha256": "d92996fdbf5ef34e7305d162f12d8e9ec0e02880390cf0b1e0aa4b1e57f246e8",
+      "size": 7707
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahTestSupport.swift": {
+      "mode": 420,
+      "sha256": "7bce68cfc1fd6d92be4a1580749616e469e02b8bd23ff8edb8368347a0b66a64",
+      "size": 4926
+    },
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift": {
+      "mode": 420,
+      "sha256": "406f94811efeac796848c84b8064ab6b3a415a6aeb6c577c6aa1fa0b36df7757",
+      "size": 10975
+    },
+    "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift": {
+      "mode": 420,
+      "sha256": "c14678d9ca153953d247d31cf9aa8246da24f051b9b50388a067f9fdd9352c7a",
+      "size": 8900
+    },
+    "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SharedSourceCompositionTests.swift": {
+      "mode": 420,
+      "sha256": "49d57914067a27d80b1a07f38b36c61c38edc4c6194abd0205c063c774b38eff",
+      "size": 4301
+    }
+  },
+  "sourceInputsRehashed": 301,
+  "whichCeilingsExceeded": {
+    "allocated": false,
+    "logical": true
+  }
+}

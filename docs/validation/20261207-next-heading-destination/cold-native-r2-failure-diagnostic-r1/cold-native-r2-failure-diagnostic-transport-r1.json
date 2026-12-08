@@ -1,0 +1,106 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-07T23:29:30.759138+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2356668,
+  "pid": 2356668,
+  "priorNativeFailure": {
+    "actualRemoteControllerPID": 60101,
+    "freshGCPNumericObservations": [
+      {
+        "groupState": "ESRCH",
+        "identity": 2343113,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343106,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343114,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      }
+    ],
+    "job": "job_3d05db7758c2",
+    "noNativeReplay": true,
+    "proofSHA256": "e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8"
+  },
+  "readScope": "Selected complete actual R2 failure metadata/logs and original source/owned-process checks; private-cache custody pending",
+  "registeredBeforeUnmask": true,
+  "remotePhaseClosure": "ACTUAL_ORIGINAL_REGISTERED_CHILDREN_AND_CONTROLLER_ABSENT_THREE_LOCKS_FREE_CUSTODY_PENDING",
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7",
+  "remoteSummary": {
+    "actualTestCounts": {
+      "completionQualified": false,
+      "observedFailed": 0,
+      "observedPassed": 0,
+      "observedStarted": 0
+    },
+    "allCurrentNumericObservationsAbsent": true,
+    "allThreeLocksFree": true,
+    "completeSelectedGzipSHA256": "8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822",
+    "fullPrivateCacheCustodyComplete": false,
+    "nativeWaitedCode": -15,
+    "originalContractsRehashed": 13,
+    "originalDependencyFilesRehashed": 417,
+    "originalNativeDispatched": true,
+    "proofBytes": 95920,
+    "proofPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-cold-native-r2-failure-diagnostic-r1.json",
+    "proofSHA256": "4a3ad56803b3a11fb9126a54b57cbed46049b9e3636a3409768b2c851152912d",
+    "selectedFileCount": 21,
+    "selectedLogicalBytes": 3873862,
+    "selectedNodeCount": 22,
+    "sourceInputsRehashed": 301,
+    "whichCeilingsExceeded": {
+      "allocated": false,
+      "logical": true
+    }
+  },
+  "schema": "pinkha-heading-cold-native-failure-diagnostic-ssh/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-07T23:29:26.847330+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stderr-r1.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1340339,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stdout-r1.bin",
+    "sha256": "16c35b725f33f021c86beb1a3cff0b61831b484d9e0472c8f7c73e62cc672a8b"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2356668,
+    "pid": 2356668,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
