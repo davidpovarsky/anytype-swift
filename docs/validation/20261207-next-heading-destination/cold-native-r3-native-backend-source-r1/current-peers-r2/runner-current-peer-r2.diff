@@ -1,0 +1,17 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-source-r1/run-heading-destination10-mac1-cold-r3-native-backend.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-source-r1/current-peers-r2/run-heading-destination10-mac1-cold-r3-native-backend.template.py
+@@ -924,10 +924,10 @@
+ def peer_matches(agent):
+  return [x for x in liveLeases if x["lease"].get("agent_id")==agent and x["lease"].get("conversation_id")=="conv-255b921ab603498188a57fe1ea49dfdb"]
+ announced=[
+- {"owner":"Root source/intake256MiB/256MiB; all cold phases closed","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+-  {"owner":"Engine current original Dictionary native2560MiB/2048MiB plus source64MiB/256MiB held through actual failure custody/disposition; this cold proposal allocates none","disk":2624*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-3f0aa566e5f5467cb3a39b8f30884658")},
+-  {"owner":"PDF original filename Core12 one native grant10ee is held: native1024MiB/1536MiB plus source160MiB/256MiB; actual outcome and disposition remain separate","disk":1184*1024**2,"memory":1792*1024**2,"processes":4,"matches":peer_matches("agent-ebb7b5e133444fe2b05edab1e3730b6d")},
+-  {"owner":"Research separate continuing source64MiB/256MiB; ended warm native/custody explicitly released704bc1","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-30674a23edc04dc3b3771c6d255c64dd")}
++ {"owner":"Root current source/intake256MiB/256MiB; agent47d24/chat244d; no new Native allocation from this proposal","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
++  {"owner":"Engine current agente5f3/chat3c33 Core40 ended baseline forecast remains conservatively held2624MiB/2304MiB pending Root disposition; no new Engine allocation inferred","disk":2624*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-e5f3e53795564c35a8d9e0db3f7368b4")},
++  {"owner":"PDF current agent8af61/chatf448; conservative retained forecast1184MiB/1792MiB is unchanged until explicit Root disposition; not a new Native allocation","disk":1184*1024**2,"memory":1792*1024**2,"processes":4,"matches":peer_matches("agent-8af61d3d52e94198b2d2a0e250635bbb")},
++  {"owner":"Research current agent30674/chatb757 separate continuing source64MiB/256MiB; ended-phase held allocation is separately controlled by Root; no new phase allocation here","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-30674a23edc04dc3b3771c6d255c64dd")}
+ ]
+ pendingDisk=0;pendingMemory=0
+ for item in announced:
