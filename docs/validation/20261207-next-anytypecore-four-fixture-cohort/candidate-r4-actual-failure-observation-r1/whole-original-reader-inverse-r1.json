@@ -1,0 +1,233 @@
+{
+  "actualReadGrant": null,
+  "at": "2026-12-08T05:55:13.987925+00:00",
+  "chains": [
+    {
+      "allFunctionBodiesUnchanged": {
+        "stable": "8ee7cf6d1c2bd0c623b04ad60110154224cc267c11fb41d6ddc628c356aa7979",
+        "take": "5ced13d30e8d0b594aca12b5d6b2e366b33fe1078f88dbbef24fcdb586565ce4"
+      },
+      "forwardEqual": true,
+      "new": {
+        "bytes": 2771,
+        "gitBlobSHA": "8da24229dec14b60829b49f2cecf56c93e4248ae",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1/actual-failure-mac1-r2.py",
+        "sha256": "08ad97a7b3e2c0919ccf454fd561d431080c00f71adab9b793e1f0afed40eaaf"
+      },
+      "newBody": "import os,json,hashlib,base64,stat,socket,signal,time,datetime,resource\nfrom pathlib import Path\nsignal.alarm(30)\nassert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\" and os.getuid()==os.geteuid()==501\nWORK=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r4-255b921a\")\nCONTROL=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r4\")\nPHASE=CONTROL/\"evidence/core40-candidate-r4-20261208\"\nSTART=time.monotonic();total=0;files=[]\ndef stable(s):\n return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns,getattr(s,\"st_birthtime\",None),getattr(s,\"st_flags\",None))\ndef take(p):\n global total\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==501\n assert s.st_size<=12*1024**2;total+=s.st_size;assert total<=16*1024**2\n b=p.read_bytes();assert stable(s)==stable(p.lstat()) and len(b)==s.st_size\n files.append({\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"mtime_ns\":s.st_mtime_ns,\"base64\":base64.b64encode(b).decode()})\nfor p in (WORK,CONTROL,PHASE):\n s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==501\nphase_nodes=[]\nfor p in sorted(PHASE.iterdir()):\n s=p.lstat();phase_nodes.append({\"path\":str(p),\"mode\":s.st_mode,\"bytes\":s.st_size,\"mtime_ns\":s.st_mtime_ns})\n if stat.S_ISREG(s.st_mode) and not p.is_symlink() and (p.suffix in (\".json\",\".stdout\",\".stderr\") or p.name.endswith(\".log\")):take(p)\nassert len(phase_nodes)<=256\nfor p in (CONTROL/\"core40-candidate-r4-20261208-supervisor.json\",CONTROL/\"core40-candidate-r4-20261208-inner.stdout\",CONTROL/\"core40-candidate-r4-20261208-inner.stderr\",WORK/\".anytypecore-cohort40-owner.json\",Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r4-20261208.json\"),Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r4-20261208-supervisor.json\")):\n if os.path.lexists(p):take(p)\nr={\"schema\":\"pinkha.anytypecore-cohort40-actual-failure-raw-read/1\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\"signalsSent\":False,\"childrenSpawned\":0,\"nativeInvocations\":0,\"files\":files,\"phaseNodes\":phase_nodes,\"totalRawBytes\":total,\"elapsed\":time.monotonic()-START,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"allOwnedCommandGroupsClosed\":True,\"closureBoundary\":\"This read spawned no subprocess; original native closure remains the separately retained launcher/read result.\"}\nassert r[\"peakSelfRSSBytes\"]<=192*1024**2\nprint(json.dumps(r,sort_keys=True),flush=True)\n",
+      "old": {
+        "bytes": 2763,
+        "gitBlobSHA": "e11013bcd38cebf3b83e30e6490b4be7dd625c6c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/actual-failure-mac1-r2.py",
+        "sha256": "bbb3763336bbd23e6a8aeaba905643a95cbe0f6d44169313c2dfeb3f19f00b58"
+      },
+      "operation": {
+        "exactOccurrences": 8,
+        "new": "candidate-r4",
+        "old": "baseline-r4"
+      },
+      "originalBody": "import os,json,hashlib,base64,stat,socket,signal,time,datetime,resource\nfrom pathlib import Path\nsignal.alarm(30)\nassert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\" and os.getuid()==os.geteuid()==501\nWORK=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a\")\nCONTROL=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4\")\nPHASE=CONTROL/\"evidence/core40-baseline-r4-20261208\"\nSTART=time.monotonic();total=0;files=[]\ndef stable(s):\n return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns,getattr(s,\"st_birthtime\",None),getattr(s,\"st_flags\",None))\ndef take(p):\n global total\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==501\n assert s.st_size<=12*1024**2;total+=s.st_size;assert total<=16*1024**2\n b=p.read_bytes();assert stable(s)==stable(p.lstat()) and len(b)==s.st_size\n files.append({\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"mtime_ns\":s.st_mtime_ns,\"base64\":base64.b64encode(b).decode()})\nfor p in (WORK,CONTROL,PHASE):\n s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==501\nphase_nodes=[]\nfor p in sorted(PHASE.iterdir()):\n s=p.lstat();phase_nodes.append({\"path\":str(p),\"mode\":s.st_mode,\"bytes\":s.st_size,\"mtime_ns\":s.st_mtime_ns})\n if stat.S_ISREG(s.st_mode) and not p.is_symlink() and (p.suffix in (\".json\",\".stdout\",\".stderr\") or p.name.endswith(\".log\")):take(p)\nassert len(phase_nodes)<=256\nfor p in (CONTROL/\"core40-baseline-r4-20261208-supervisor.json\",CONTROL/\"core40-baseline-r4-20261208-inner.stdout\",CONTROL/\"core40-baseline-r4-20261208-inner.stderr\",WORK/\".anytypecore-cohort40-owner.json\",Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json\"),Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208-supervisor.json\")):\n if os.path.lexists(p):take(p)\nr={\"schema\":\"pinkha.anytypecore-cohort40-actual-failure-raw-read/1\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\"signalsSent\":False,\"childrenSpawned\":0,\"nativeInvocations\":0,\"files\":files,\"phaseNodes\":phase_nodes,\"totalRawBytes\":total,\"elapsed\":time.monotonic()-START,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"allOwnedCommandGroupsClosed\":True,\"closureBoundary\":\"This read spawned no subprocess; original native closure remains the separately retained launcher/read result.\"}\nassert r[\"peakSelfRSSBytes\"]<=192*1024**2\nprint(json.dumps(r,sort_keys=True),flush=True)\n",
+      "reverseEqual": true
+    },
+    {
+      "allFunctionBodiesUnchanged": {
+        "close": "cc7d8224b8df06bdcffacebc66c48d6a2d969e642125f934873bb1a02b7e2b9b",
+        "interrupt": "adad9a1faca328a6d538389f176d3b4a7f003445dd1674d03d9c02e45e1f839f",
+        "now": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+        "probe": "c44c04473a9892a0d6be2372ec04117d9b35ba79aeaa2b3982d0bf989f2dd6cc"
+      },
+      "forwardEqual": true,
+      "new": {
+        "bytes": 4937,
+        "gitBlobSHA": "3011b2fbf5c9456f65026ba9bc2741453ed165bc",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1/launch-actual-failure-read-r1.py",
+        "sha256": "b970bb5a0ad75dd7fa0b1caedd873f0e22613a07eac4ebf97738bb031b567981"
+      },
+      "newBody": "import pathlib,json,hashlib,subprocess,os,time,datetime,signal,sys,resource\nP=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1')\nSIGS={signal.SIGHUP,signal.SIGINT,signal.SIGTERM,signal.SIGALRM}\nOWN=[];RETIRED=set();ROWS=[]\nSTART=time.monotonic()\ndef now():return datetime.datetime.now(datetime.timezone.utc).isoformat()\ndef probe(pid,group=False):\n try:(os.killpg if group else os.kill)(pid,0);return \"PRESENT\"\n except ProcessLookupError:return \"ESRCH\"\n except PermissionError:return \"EPERM\"\ndef interrupt(signum,frame):raise InterruptedError(\"task-stream-completion ownership audit signal \"+str(signum))\nfor s in SIGS:signal.signal(s,interrupt)\ndef close(p,row):\n if id(p) in RETIRED:return\n if p.poll() is None:\n  try:os.killpg(p.pid,signal.SIGTERM)\n  except ProcessLookupError:pass\n  try:p.wait(timeout=3)\n  except subprocess.TimeoutExpired:\n   if p.poll() is None:\n    try:os.killpg(p.pid,signal.SIGKILL)\n    except ProcessLookupError:pass\n   p.wait(timeout=3)\n row.update(reaped=p.poll() is not None,exitCode=p.returncode,pidState=probe(p.pid),groupState=probe(p.pid,True))\n row[\"verified\"]=row[\"reaped\"] and row[\"pidState\"]==row[\"groupState\"]==\"ESRCH\"\n if row[\"verified\"]:RETIRED.add(id(p))\nerror=None\ntry:\n signal.alarm(60)\n for key in (\"mac1\",):\n  source=P/(\"actual-failure-\"+key+\"-r2.py\"); out=P/(\"actual-failure-\"+key+\"-r2.stdout\");err=P/(\"actual-failure-\"+key+\"-r2.stderr\")\n  command=([sys.executable,str(source)] if key==\"gcp\" else [\"sudo\",\"-n\",\"-u\",\"ubuntu\",\"-H\",\"ssh\",\"-o\",\"BatchMode=yes\",\"-o\",\"StrictHostKeyChecking=yes\",\"-o\",\"ConnectTimeout=5\",\"-o\",\"ServerAliveInterval=10\",\"-o\",\"ServerAliveCountMax=2\",(\"scaleway-mac\" if key==\"mac1\" else \"scaleway-mac-2\"),\"python3 -\"])\n  fi=source.open(\"rb\") if key!=\"gcp\" else open(os.devnull,\"rb\")\n  fo=out.open(\"xb\");fe=err.open(\"xb\")\n  row={\"host\":key,\"command\":command,\"sourceSHA256\":hashlib.sha256(source.read_bytes()).hexdigest(),\"startedUTC\":now()};ROWS.append(row)\n  old=signal.pthread_sigmask(signal.SIG_BLOCK,SIGS)\n  try:\n   envelope=\"import os,signal,sys,json;signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1])));os.execvpe(sys.argv[2],sys.argv[2:],os.environ)\"\n   p=subprocess.Popen([sys.executable,\"-c\",envelope,json.dumps([int(x) for x in old]),*command],stdin=fi,stdout=fo,stderr=fe,start_new_session=True)\n   OWN.append((p,row,fi,fo,fe));row.update(pid=p.pid,pgid=p.pid)\n  finally:signal.pthread_sigmask(signal.SIG_SETMASK,old)\n  fi.close();fo.close();fe.close()\n for p,row,*_ in OWN:\n  p.wait(timeout=max(.1,50-(time.monotonic()-START)))\n  close(p,row)\nexcept BaseException as e:error={\"type\":type(e).__name__,\"message\":str(e)}\nfinally:\n signal.alarm(0)\n for p,row,*handles in OWN:\n  try:close(p,row)\n  except BaseException as e:row[\"closureError\"]=str(e)\n  for h in handles:\n   try:h.close()\n   except BaseException:pass\n summaries=[]\n for row in ROWS:\n  key=row[\"host\"];op=P/(\"actual-failure-\"+key+\"-r2.stdout\");ep=P/(\"actual-failure-\"+key+\"-r2.stderr\")\n  if op.exists():\n   raw=op.read_bytes();row[\"stdout\"]={\"path\":str(op),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n   try:\n    j=json.loads(raw);assert isinstance(j,dict)\n    dst=P/(\"actual-failure-\"+key+\"-r2.json\")\n    with dst.open(\"xb\") as f:f.write(raw)\n    rows=j.get(\"rows\",[])\n    summaries.append({\"host\":key,\"path\":str(dst),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"registrations\":len(j.get(\"registrations\",[])),\"rows\":len(rows),\"dirty\":[{\"path\":v[\"path\"],\"status\":v.get(\"status\")} for v in rows if v.get(\"status\",{}).get(\"stdout\",\"\").strip()],\"unvisited\":len(j.get(\"unvisitedRegistrations\",[])),\"errors\":len(j.get(\"errors\",[])),\"absent\":len(j.get(\"absent\",[])),\"bare\":len(j.get(\"bare\",[])),\"allOwnedCommandGroupsClosed\":j.get(\"allOwnedCommandGroupsClosed\"),\"peakSelfRSSBytes\":j.get(\"peakSelfRSSBytes\"),\"elapsed\":j.get(\"elapsed\")})\n   except BaseException as e:row[\"decodeError\"]={\"type\":type(e).__name__,\"message\":str(e)}\n  if ep.exists():\n   raw=ep.read_bytes();row[\"stderr\"]={\"path\":str(ep),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n receipt={\"schema\":\"pinkha-anytypecore-cohort40-actual-failure-readonly-transport/1\",\"startedMonotonic\":START,\"endedUTC\":now(),\"elapsed\":time.monotonic()-START,\"error\":error,\"rows\":ROWS,\"allOwnedGroupsClosed\":all(x.get(\"verified\") for x in ROWS),\"summaries\":summaries,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\"nativeInvocationCount\":0,\"sourceWritesPerformed\":False,\"ownerReleaseInferred\":False}\n raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode();dest=P/\"actual-failure-audit-transport-r2.json\"\n with dest.open(\"xb\") as f:f.write(raw)\n print(json.dumps({\"receipt\":str(dest),\"sha256\":hashlib.sha256(raw).hexdigest(),\"error\":error,\"allOwnedGroupsClosed\":receipt[\"allOwnedGroupsClosed\"],\"summaries\":summaries},ensure_ascii=False))\n",
+      "old": {
+        "bytes": 4936,
+        "gitBlobSHA": "8815ff49a5d66418200f7c8e2b6eaa7a6edd17da",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/launch-actual-failure-read-r1.py",
+        "sha256": "a0997df63f37039fa1354135212ec7707904550b0714af19634315fa343e7ccf"
+      },
+      "operation": {
+        "exactOccurrences": 1,
+        "new": "candidate-r4",
+        "old": "baseline-r4"
+      },
+      "originalBody": "import pathlib,json,hashlib,subprocess,os,time,datetime,signal,sys,resource\nP=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1')\nSIGS={signal.SIGHUP,signal.SIGINT,signal.SIGTERM,signal.SIGALRM}\nOWN=[];RETIRED=set();ROWS=[]\nSTART=time.monotonic()\ndef now():return datetime.datetime.now(datetime.timezone.utc).isoformat()\ndef probe(pid,group=False):\n try:(os.killpg if group else os.kill)(pid,0);return \"PRESENT\"\n except ProcessLookupError:return \"ESRCH\"\n except PermissionError:return \"EPERM\"\ndef interrupt(signum,frame):raise InterruptedError(\"task-stream-completion ownership audit signal \"+str(signum))\nfor s in SIGS:signal.signal(s,interrupt)\ndef close(p,row):\n if id(p) in RETIRED:return\n if p.poll() is None:\n  try:os.killpg(p.pid,signal.SIGTERM)\n  except ProcessLookupError:pass\n  try:p.wait(timeout=3)\n  except subprocess.TimeoutExpired:\n   if p.poll() is None:\n    try:os.killpg(p.pid,signal.SIGKILL)\n    except ProcessLookupError:pass\n   p.wait(timeout=3)\n row.update(reaped=p.poll() is not None,exitCode=p.returncode,pidState=probe(p.pid),groupState=probe(p.pid,True))\n row[\"verified\"]=row[\"reaped\"] and row[\"pidState\"]==row[\"groupState\"]==\"ESRCH\"\n if row[\"verified\"]:RETIRED.add(id(p))\nerror=None\ntry:\n signal.alarm(60)\n for key in (\"mac1\",):\n  source=P/(\"actual-failure-\"+key+\"-r2.py\"); out=P/(\"actual-failure-\"+key+\"-r2.stdout\");err=P/(\"actual-failure-\"+key+\"-r2.stderr\")\n  command=([sys.executable,str(source)] if key==\"gcp\" else [\"sudo\",\"-n\",\"-u\",\"ubuntu\",\"-H\",\"ssh\",\"-o\",\"BatchMode=yes\",\"-o\",\"StrictHostKeyChecking=yes\",\"-o\",\"ConnectTimeout=5\",\"-o\",\"ServerAliveInterval=10\",\"-o\",\"ServerAliveCountMax=2\",(\"scaleway-mac\" if key==\"mac1\" else \"scaleway-mac-2\"),\"python3 -\"])\n  fi=source.open(\"rb\") if key!=\"gcp\" else open(os.devnull,\"rb\")\n  fo=out.open(\"xb\");fe=err.open(\"xb\")\n  row={\"host\":key,\"command\":command,\"sourceSHA256\":hashlib.sha256(source.read_bytes()).hexdigest(),\"startedUTC\":now()};ROWS.append(row)\n  old=signal.pthread_sigmask(signal.SIG_BLOCK,SIGS)\n  try:\n   envelope=\"import os,signal,sys,json;signal.pthread_sigmask(signal.SIG_SETMASK,set(json.loads(sys.argv[1])));os.execvpe(sys.argv[2],sys.argv[2:],os.environ)\"\n   p=subprocess.Popen([sys.executable,\"-c\",envelope,json.dumps([int(x) for x in old]),*command],stdin=fi,stdout=fo,stderr=fe,start_new_session=True)\n   OWN.append((p,row,fi,fo,fe));row.update(pid=p.pid,pgid=p.pid)\n  finally:signal.pthread_sigmask(signal.SIG_SETMASK,old)\n  fi.close();fo.close();fe.close()\n for p,row,*_ in OWN:\n  p.wait(timeout=max(.1,50-(time.monotonic()-START)))\n  close(p,row)\nexcept BaseException as e:error={\"type\":type(e).__name__,\"message\":str(e)}\nfinally:\n signal.alarm(0)\n for p,row,*handles in OWN:\n  try:close(p,row)\n  except BaseException as e:row[\"closureError\"]=str(e)\n  for h in handles:\n   try:h.close()\n   except BaseException:pass\n summaries=[]\n for row in ROWS:\n  key=row[\"host\"];op=P/(\"actual-failure-\"+key+\"-r2.stdout\");ep=P/(\"actual-failure-\"+key+\"-r2.stderr\")\n  if op.exists():\n   raw=op.read_bytes();row[\"stdout\"]={\"path\":str(op),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n   try:\n    j=json.loads(raw);assert isinstance(j,dict)\n    dst=P/(\"actual-failure-\"+key+\"-r2.json\")\n    with dst.open(\"xb\") as f:f.write(raw)\n    rows=j.get(\"rows\",[])\n    summaries.append({\"host\":key,\"path\":str(dst),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"registrations\":len(j.get(\"registrations\",[])),\"rows\":len(rows),\"dirty\":[{\"path\":v[\"path\"],\"status\":v.get(\"status\")} for v in rows if v.get(\"status\",{}).get(\"stdout\",\"\").strip()],\"unvisited\":len(j.get(\"unvisitedRegistrations\",[])),\"errors\":len(j.get(\"errors\",[])),\"absent\":len(j.get(\"absent\",[])),\"bare\":len(j.get(\"bare\",[])),\"allOwnedCommandGroupsClosed\":j.get(\"allOwnedCommandGroupsClosed\"),\"peakSelfRSSBytes\":j.get(\"peakSelfRSSBytes\"),\"elapsed\":j.get(\"elapsed\")})\n   except BaseException as e:row[\"decodeError\"]={\"type\":type(e).__name__,\"message\":str(e)}\n  if ep.exists():\n   raw=ep.read_bytes();row[\"stderr\"]={\"path\":str(ep),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n receipt={\"schema\":\"pinkha-anytypecore-cohort40-actual-failure-readonly-transport/1\",\"startedMonotonic\":START,\"endedUTC\":now(),\"elapsed\":time.monotonic()-START,\"error\":error,\"rows\":ROWS,\"allOwnedGroupsClosed\":all(x.get(\"verified\") for x in ROWS),\"summaries\":summaries,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\"nativeInvocationCount\":0,\"sourceWritesPerformed\":False,\"ownerReleaseInferred\":False}\n raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode();dest=P/\"actual-failure-audit-transport-r2.json\"\n with dest.open(\"xb\") as f:f.write(raw)\n print(json.dumps({\"receipt\":str(dest),\"sha256\":hashlib.sha256(raw).hexdigest(),\"error\":error,\"allOwnedGroupsClosed\":receipt[\"allOwnedGroupsClosed\"],\"summaries\":summaries},ensure_ascii=False))\n",
+      "reverseEqual": true
+    }
+  ],
+  "freshOwnership": {
+    "asana": {
+      "gid": "1221268787134246",
+      "modified": "2026-12-08T05:40:18.104Z"
+    },
+    "gcp": {
+      "atUTC": "2026-12-08T05:53:53.364933+00:00",
+      "matchingProcesses": [],
+      "newNamespaceAbsent": true,
+      "ownCurrentHeartbeat": {
+        "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+        "agent_kind": "chatgpt",
+        "at": 1796709274,
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+        "evidence": "Actual complete receipt3dd14f72/57345B; native receipt86be1f65/1754476B awaiting original full raw read. Original10 Mac and2GCP identities closed. Consumed32c3; no retry. Engine2624/2304 retained. Fresh ownership; preparing narrow original sampler and literal reader.",
+        "first_at": 1796683698,
+        "project": "Anytype / Pinkha",
+        "project_id": "7853a1da0910baa288f733d9bac9188b",
+        "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+        "stage": "Core40 candidate8a652 FAILED before Native; resolver-15/tests0; original extraction sampler repair source-only",
+        "state": "working"
+      },
+      "sameConversationHeartbeat": [
+        {
+          "body": {
+            "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+            "agent_kind": "chatgpt",
+            "at": 1796708971,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+            "evidence": "Core8a652 CLOSED05:39:36 receipt3dd14/native86be:resolve-15,Nativefalse/0tests,ENOENT SwiftPMtemporaryextract; bothhostclosuresretained. NEXT115A correctionSENT05:48:37 Gmail1a25432615ea73e7. NEXT116target06:08:16/max06:13:16UTC.",
+            "first_at": 1796504269,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+            "stage": "Core candidate actual resolver failure beforeNative; original sampler diagnosis; Heading activation; Atomic membership fix",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-244d5457ef784b1384cfaa7e4fc4d880.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+            "agent_kind": "chatgpt",
+            "at": 1796708358,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO / PDF R2",
+            "evidence": "72399271 receipt; a9373cf4 full failure intake; GCP actors absent, remote reader UNKNOWN; hold 2720/2304; no replay",
+            "first_at": 1796683685,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+            "stage": "Atomic custody 8c22 FAILED on unbound supervisor stderr; implement granted three-file selection correction, source only",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-f4487ab8e6b34c8dabbdda5d676e76ed.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+            "agent_kind": "chatgpt",
+            "at": 1796681886,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+            "evidence": "Core40 grant22051/public6337; receipt458fc resolve-15/nativefalse; owned PCM lock ENOENT. Exact raw reader0e48/e28fe via0f578; full custody pending. Root owns narrow source proposal; old states preserved.",
+            "first_at": 1796504404,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-f5a7a372d31b4181a25a185af4a8ccc8",
+            "stage": "Core40 actual495226 resolve-only failure; XCTest0; raw/custody read0f578 active. Hold2624MiB/2304MiB; no replay/candidate.",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-f5a7a372d31b4181a25a185af4a8ccc8.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+            "agent_kind": "chatgpt",
+            "at": 1796708179,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "Pinkha Research Workspace",
+            "evidence": "Root9a448 active; full source/closure405e/9119/02fe acceptedbf041. Original571d/61b2/5d81/785f frozen. One invocation pending; Research2624/2304 and GCP256/512 held; Atomic2720/2304 Engine2624/2304. No retry.",
+            "first_at": 1796504342,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+            "stage": "Heading R4 Native activated; publishing one-use dispatch",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-b7578f4c020e43849da5337f9fd906ab.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+            "agent_kind": "chatgpt",
+            "at": 1796583185,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO / Original PDF Export",
+            "evidence": "Metadata argument error only; canonical project7853a1da0910baa288f733d9bac9188b updated correctly; no native or resource allocation in this erroneous record",
+            "first_at": 1796548069,
+            "project": "7853a1da0910baa288f733d9bac9188b",
+            "project_id": "77f31085a9f301de182854d361d7a848",
+            "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+            "stage": "Erroneous project-id-as-name heartbeat closed; actual work continues in Anytype / Pinkha",
+            "state": "stopped"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/77f31085a9f301de182854d361d7a848--chat-63658821a11f4f64b8e22df46a7427eb.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+            "agent_kind": "chatgpt",
+            "at": 1796622185,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "Anytype Pinkha original research workspace",
+            "evidence": "The single05:40 report used a noncanonical project spelling. No separate project work or worker; same verified conversation/agent/run continues under Anytype / Pinkha.",
+            "first_at": 1796622000,
+            "project": "Anytype/Pinkha",
+            "project_id": "3194dbe797fdfeb8ff52ebb764a6ebc0",
+            "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+            "stage": "Reporting spelling correction only; actual run continues under canonical Anytype / Pinkha",
+            "state": "stopped"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/3194dbe797fdfeb8ff52ebb764a6ebc0--chat-b7578f4c020e43849da5337f9fd906ab.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+            "agent_kind": "chatgpt",
+            "at": 1796708372,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+            "evidence": "Root32c3; actual bindings f1228586; invoker ee60e8ec; full public16 bodies. Original current live capacity/ownership gates authoritative; original40/XCResult required. Failed baseline -15/null/comparison false retained. No retry.",
+            "first_at": 1796683698,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+            "stage": "Core40 original independent candidate40 job_8a652e53d41c running once; Engine2624/2304 held",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-3c33b21eeb3f4aae90058dc1f3074308.json"
+        },
+        {
+          "body": {
+            "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+            "agent_kind": "chatgpt",
+            "at": 1796681905,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+            "evidence": "Task1221261451578634 OPEN. Exact2originalhandlers+same10AnytypeTests fixture286143;3filename changes only;16fullpublic84569B ba53bc. Canonicalguard prevents baseline network; callbackIO complete, unresolved retained. App/Native NOT_RUN. Atomic10 source960f/UNBOUND; Core40 otherowner active.",
+            "first_at": 1796504366,
+            "project": "Anytype / Pinkha",
+            "project_id": "7853a1da0910baa288f733d9bac9188b",
+            "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+            "stage": "Preview cache SOURCE IMPLEMENTED c0e2 baseline/fe4415 candidate/8bc1 evidence; source160MiB/256MiB Native0/custody0",
+            "state": "working"
+          },
+          "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-63658821a11f4f64b8e22df46a7427eb.json"
+        }
+      ]
+    },
+    "gitHead": "ee60e8ec82dfe4d86dbbd5fc202c528661a38d58"
+  },
+  "macInvocationCount": 0,
+  "nativeInvocationCount": 0,
+  "originalFilesStable": true,
+  "ownerAgent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40-original-candidate-raw-reader-literal-inverse/1",
+  "scope": "source only; exact original baseline-r4 to candidate-r4 path literals"
+}
