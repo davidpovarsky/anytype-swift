@@ -1,0 +1,28 @@
+{
+  "NativeRetry": false,
+  "actualError": {
+    "message": "[Errno 2] No such file or directory: '/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a/component/.build/out/v5/records/OF/AEDataModel.h-2C9CA4B5YROOF-temp-53051fba'",
+    "type": "FileNotFoundError"
+  },
+  "controller": {
+    "bytes": 53741,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/run_original_revision_bookmarks.py",
+    "sha256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+  },
+  "functions": {
+    "allocated_owned_bytes": {
+      "bytes": 706,
+      "content": "def allocated_owned_bytes():\n    total=count=0; seen=set()\n    for root in [control,WORK]:\n        if not os.path.lexists(root): continue\n        assert root.is_dir() and not root.is_symlink() and root.resolve()==root\n        for directory,ds,fs in os.walk(root,followlinks=False):\n            for p in [P(directory),*[P(directory)/n for n in fs],\n                      *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:\n                count+=1\n                assert count<=150000, \"Private input/cache/output node bound\"\n                st=p.lstat(); key=(st.st_dev,st.st_ino)\n                if key not in seen:\n                    total+=st.st_blocks*512; seen.add(key)\n    return total\n",
+      "line": 349,
+      "sha256": "210396d3d487769aca0430c265f9efe2c5d7a554aa1757522b5d7442f0ec2f45"
+    },
+    "observe_budget": {
+      "bytes": 1499,
+      "content": "def observe_budget(label, force=False):\n    global budget_last\n    at=time.monotonic()\n    if not force and at-budget_last<0.5: return\n    budget_last=at\n    disk=allocated_owned_bytes()\n    self_peak=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)\n    child_peak=int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)\n    observed=self_peak+child_peak\n    budget_highwater[\"allocatedGrowthBytes\"]=max(budget_highwater[\"allocatedGrowthBytes\"],max(0,disk-initial_allocated))\n    budget_highwater[\"selfMaxRSSBytes\"]=max(budget_highwater[\"selfMaxRSSBytes\"],self_peak)\n    budget_highwater[\"childMaxRSSBytes\"]=max(budget_highwater[\"childMaxRSSBytes\"],child_peak)\n    budget_highwater[\"conservativeHighWaterSumBytes\"]=max(budget_highwater[\"conservativeHighWaterSumBytes\"],observed)\n    r[\"budgetObservations\"]={**budget_highwater,\"latestLabel\":label,\"currentAllocatedBytes\":disk,\n        \"initialAllocatedBytes\":initial_allocated,\"announcedNativeDiskBytes\":OWN_DISK,\n        \"announcedNativeMemoryBytes\":OWN_MEMORY,\"announcedSourceDiskBytes\":SOURCE_DISK,\n        \"announcedSourceMemoryBytes\":SOURCE_MEMORY,\n        \"caveat\":\"Kernel self and reaped-child high-water observations; not sampled simultaneous physical peak. Outer retains its own source allowance.\"}\n    assert max(0,disk-initial_allocated)<=OWN_DISK+SOURCE_DISK, \"Private phase disk increment exceeded allocation\"\n    assert observed<=OWN_MEMORY+SOURCE_MEMORY-32*MIB, \"Observed kernel high-water sum exceeded bounded allocation\"\n",
+      "line": 364,
+      "sha256": "35862aff37c4c32504e3fa65e09e700398c5d43ca839697ad83ca4cd0cc4613b"
+    }
+  },
+  "noSourceEdits": true,
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 942, in main\n    execute_baseline(args)\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 832, in execute_baseline\n    row,out,err=command(\"original-native15\",native_args,180)\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 212, in command\n    raise error\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 174, in command\n    observe_budget(\"owned-command-\"+label)\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 369, in observe_budget\n    disk=allocated_owned_bytes()\n  File \"/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5/run_original_revision_bookmarks.py\", line 359, in allocated_owned_bytes\n    st=p.lstat(); key=(st.st_dev,st.st_ino)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1360, in lstat\n    return self._accessor.lstat(self)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a/component/.build/out/v5/records/OF/AEDataModel.h-2C9CA4B5YROOF-temp-53051fba'\n"
+}
