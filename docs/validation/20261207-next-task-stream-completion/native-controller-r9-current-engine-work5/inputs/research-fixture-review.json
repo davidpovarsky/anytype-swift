@@ -1,0 +1,78 @@
+{
+  "atUTC": "2026-12-07T03:10:16.374347+00:00",
+  "baseline": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+  "candidate": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+  "findings": [
+    "All13 methods use genuine original AsyncStream.task consumers; three original ConvertData cases bind exact ConvertData38ce35 and AnyAsyncSequencecba64, including existing try?-to-nil handling without a new throwing API.",
+    "BoundedTask awaits both actual consumer Task.value and watchdog.value; rapid TaskGroup drains every result. Deadline cancellation is recorded as timedOut, and passing natural completion requires both !timedOut and !wasCancelled.",
+    "Every uncooperative held gate is opened before any assertions or test return; no throwing assertion exits cleanup. Hidden producer operation-return/cancellation/probe deinit are observed, without claiming a hidden Task.value join.",
+    "StreamSignal cancellation check and waiter registration share the same NSLock, so cancellation before registration and concurrent cancellation/open cannot orphan or double-resume a continuation.",
+    "Early loop exit scopes stream and iterator inside the real consumer, then separately observes producer cancellation and operation return after release; mere break is not accepted as producer closure.",
+    "Buffered UTF8/duplicates, empty and finite input, independent streams, inherited MainActor context, retained-stream weak capture and32 rapid producers are distinct behavioral witnesses."
+  ],
+  "fixtureIdenticalBoth": true,
+  "inputs": [
+    {
+      "bytes": 583,
+      "gitBlob": "7d1de13ee796ccb727e08e473df02223da3387a9",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "ref": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+      "sha256": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+    },
+    {
+      "bytes": 631,
+      "gitBlob": "1066477df6395743ac8e101785a02a0bd3037a81",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b"
+    },
+    {
+      "bytes": 19642,
+      "gitBlob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+      "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb"
+    },
+    {
+      "bytes": 648,
+      "gitBlob": "38ce35bd0af1c400d8adeb7e399f6c3f27853c38",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3"
+    },
+    {
+      "bytes": 1251,
+      "gitBlob": "cba64fc41e3009888c55021abc251dede890bd84",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5"
+    }
+  ],
+  "limits": [
+    "Source review only; native/compiler/package/device not run by reviewer.",
+    "The late-consumer signal witnesses operation closure exit; it is not a forced ordering after the hidden Task's final instruction.",
+    "Rapid producers do not claim forced onTermination registration interleaving."
+  ],
+  "macAction": false,
+  "methods": [
+    "emptyOperationFinishesWithoutCancellingTheConsumer",
+    "finiteOperationPreservesEveryOrderedUTF8ValueAndDuplicate",
+    "completedProducerKeepsBufferedValuesForALateConsumer",
+    "heldProducerMayYieldAgainBeforeItsFinalCompletion",
+    "consumerCancellationReachesTheOriginalHeldProducerTask",
+    "earlyLoopExitAndLastStreamReleaseCancelTheOriginalProducer",
+    "cancellingOneTaskStreamPreservesTheIndependentFiniteStream",
+    "finiteOperationKeepsItsOriginalInheritedActorContext",
+    "completedOperationReleasesItsCaptureWhileTheStreamIsRetained",
+    "originalConvertDataFinishesAfterFiniteInputAndSkipsNilValues",
+    "originalConvertDataFinishesEmptyInputWithoutCallingItsTransform",
+    "originalConvertDataFinishesWhenItsOriginalTypeEraserConsumesAnInputError",
+    "rapidFiniteProducersKeepTheirIndependentBufferedCompletion"
+  ],
+  "nativeInvocations": 0,
+  "result": "SOURCE_CLEAR",
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "schema": "pinkha-task-stream-research-fixture-review/1",
+  "soleProductDeferInverseExact": true,
+  "sourceMutation": false
+}

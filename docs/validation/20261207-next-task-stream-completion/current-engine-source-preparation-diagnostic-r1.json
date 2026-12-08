@@ -1,0 +1,20 @@
+{
+  "MacActions": 0,
+  "NativeActions": 0,
+  "after": "assert len(re.findall(rb'(?m)^\\s*@Test\\b',fixture))==13",
+  "at": "2026-12-08T07:22:08.549304+00:00",
+  "before": "assert len(re.findall(rb'\\bfunc\\s+test[A-Za-z0-9_]+\\s*\\(',fixture))==13",
+  "cause": "Preparation-only fixture syntax assumption: unchanged original fixture uses Swift Testing @Test methods, not XCTest test-prefixed function names.",
+  "correction": "Only the source-author fixture-count regex now counts original @Test declarations; the exact19642-byte fixture SHA60855 remains mandatory and all original13methods unchanged.",
+  "durationSeconds": 0.8,
+  "exit": 1,
+  "newRuntimeSourceNamespacesAbsent": true,
+  "productAndFixturesChanged": false,
+  "schema": "pinkha.taskstream-source-author-fixture-schema-diagnostic/1",
+  "source": {
+    "bytes": 17702,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/current-engine-source-author-first-attempt-r1.py",
+    "sha256": "eaeda5c675f3a709663dc514364b0575d201388e73b740910f4817a05918e53e"
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d1178909d1fc4ccfbb9b73324b70ae83/script.py\", line 197, in <module>\n    assert len(re.findall(rb'\\bfunc\\s+test[A-Za-z0-9_]+\\s*\\(',fixture))==13\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+}
