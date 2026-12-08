@@ -26,7 +26,7 @@ final class PropertyDetailsStorage: PropertyDetailsStorageProtocol, Sendable {
     
     // MARK: - Private properties
     
-    private let searchDetailsByKey = SynchronizedDictionary<PropertyDetailsKey, PropertyDetails>()
+    private let searchDetailsByKey = AtomicStorage<[PropertyDetailsKey: PropertyDetails]>([:])
     
     private let sync = AtomicPublishedStorage<Void>(())
     var syncPublisher: AnyPublisher<Void, Never> { sync.publisher.eraseToAnyPublisher() }
@@ -41,7 +41,8 @@ final class PropertyDetailsStorage: PropertyDetailsStorageProtocol, Sendable {
     // MARK: - PropertyDetailsStorageProtocol
     
     func relationsDetails(keys: [String], spaceId: String) -> [PropertyDetails] {
-        return keys.map { searchDetailsByKey[PropertyDetailsKey(key: $0, spaceId: spaceId)] ?? createDeletedRelation(key: $0) }
+        let snapshot = searchDetailsByKey.value
+        return keys.map { snapshot[PropertyDetailsKey(key: $0, spaceId: spaceId)] ?? createDeletedRelation(key: $0) }
     }
     
     func relationsDetails(ids: [String], spaceId: String) -> [PropertyDetails] {
@@ -55,14 +56,14 @@ final class PropertyDetailsStorage: PropertyDetailsStorageProtocol, Sendable {
     }
     
     func relationsDetails(bundledKey: BundledPropertyKey, spaceId: String) throws -> PropertyDetails {
-        guard let details = searchDetailsByKey[PropertyDetailsKey(key: bundledKey.rawValue, spaceId: spaceId)] else {
+        guard let details = searchDetailsByKey.value[PropertyDetailsKey(key: bundledKey.rawValue, spaceId: spaceId)] else {
             throw PropertyDetailsStorageError.relationNotFound
         }
         return details
     }
     
     func relationsDetails(key: String, spaceId: String) throws -> PropertyDetails {
-        guard let details = searchDetailsByKey[PropertyDetailsKey(key: key, spaceId: spaceId)] else {
+        guard let details = searchDetailsByKey.value[PropertyDetailsKey(key: key, spaceId: spaceId)] else {
             throw PropertyDetailsStorageError.relationNotFound
         }
         return details
@@ -91,15 +92,25 @@ final class PropertyDetailsStorage: PropertyDetailsStorageProtocol, Sendable {
     // MARK: - Private
     
     private func updateSearchCache() {
-        searchDetailsByKey.removeAll()
-        let values = multispaceSubscriptionHelper.data.values.flatMap { $0 }
+        updateSearchCache(readValues: {
+            multispaceSubscriptionHelper.data.values.flatMap { $0 }
+        })
+    }
+
+    /// Acquire the original values once, then publish the complete lookup cache.
+    /// Readers keep the previous snapshot while acquisition and indexing are in progress.
+    func updateSearchCache(readValues: () -> [PropertyDetails]) {
+        let values = readValues()
+        var snapshot: [PropertyDetailsKey: PropertyDetails] = [:]
+        snapshot.reserveCapacity(values.count)
         values.forEach {
             let key = PropertyDetailsKey(key: $0.key, spaceId: $0.spaceId)
-            if searchDetailsByKey[key] != nil {
+            if snapshot[key] != nil {
                 anytypeAssertionFailure("Dublicate relation found", info: ["key": $0.key, "id": $0.id, "spaceId": $0.spaceId])
             }
-            searchDetailsByKey[key] = $0
+            snapshot[key] = $0
         }
+        searchDetailsByKey.value = snapshot
     }
     
     private func createDeletedRelation(key: String) -> PropertyDetails {
