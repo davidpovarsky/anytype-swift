@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha.independent-reviewer-source-slice-convention-diagnostic/1",
+  "actualInitialJob": {
+    "id": "job_ca73bf0c910f",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796751621.4433858,
+    "started_at": "2026-12-08T17:40:21.478037+00:00",
+    "finished_at": "2026-12-08T17:40:32.393454+00:00",
+    "duration_s": 10.92,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 210,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"checkerPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1-checker.py\", \"checkerBytes\": 11562, \"checkerSHA256\": \"6a43a7fe46d9ed327c7990907966da1d0e7f5c41aba2d942ce7f18d31d043ec9\", \"code\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1-checker.py\\\", line 133, in <module>\\n    assert len(publisher)==conservation['originalPublisher']['bytes'] and sha(publisher)==conservation['originalPublisher']['sha256']\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\n\"}"
+  },
+  "observedDeclarationConvention": {
+    "variants": [
+      {
+        "trailingCharacterCount": 0,
+        "bytes": 200,
+        "sha256": "738e66875dbd89f74f5b8fbcc322d2e9ba2b62aa7da4e80072d8eb3d701bcc78",
+        "suffix": "b'AnyPublisher()\\n    }'"
+      },
+      {
+        "trailingCharacterCount": 1,
+        "bytes": 201,
+        "sha256": "d29ae393ef173c594f918e816821d8620e252951a1725616e2e6388ed3c9ff7d",
+        "suffix": "b'nyPublisher()\\n    }\\n'"
+      },
+      {
+        "trailingCharacterCount": 2,
+        "bytes": 202,
+        "sha256": "2298fb3ce74797cce9f081c6f18dc7d9a9f50d18638ba9ce058dd65a551bb9f3",
+        "suffix": "b'yPublisher()\\n    }\\n '"
+      },
+      {
+        "trailingCharacterCount": 3,
+        "bytes": 203,
+        "sha256": "a649bfd4cb66d1e290d32b0ba6e9f0e078ba7c76ac5a8787e5df92229f476512",
+        "suffix": "b'Publisher()\\n    }\\n  '"
+      },
+      {
+        "trailingCharacterCount": 4,
+        "bytes": 204,
+        "sha256": "08e020a077125a0d014a5b5ec43822170e1052ec21857d45d4df27a60a39140a",
+        "suffix": "b'ublisher()\\n    }\\n   '"
+      },
+      {
+        "trailingCharacterCount": 5,
+        "bytes": 205,
+        "sha256": "de50a3b9285de3da670a4fa5721272101c4eda89e0dfa3649ca3e489428fa508",
+        "suffix": "b'blisher()\\n    }\\n    '"
+      },
+      {
+        "trailingCharacterCount": 6,
+        "bytes": 206,
+        "sha256": "7cf73d0e5725b23ed1160473f138183843fecc28e778e640d0508e8c026cdeef",
+        "suffix": "b'lisher()\\n    }\\n    \\n'"
+      },
+      {
+        "trailingCharacterCount": 7,
+        "bytes": 207,
+        "sha256": "e5b6e4a92a1700c0ed6dfd0f8b056e0c0457db34aaab1f2f3b61fdb4529e9b3f",
+        "suffix": "b'isher()\\n    }\\n    \\n '"
+      }
+    ],
+    "declared": {
+      "bytes": 201,
+      "fullBytesEqual": true,
+      "sha256": "d29ae393ef173c594f918e816821d8620e252951a1725616e2e6388ed3c9ff7d"
+    },
+    "checkerTail": "\n    \n    func s"
+  },
+  "attribution": "Reviewer extractor omitted the declaration's final LF. Original product, fixture and producer claims unchanged; original raw function bodies matched before the hash-convention assertion.",
+  "nativeInvocations": 0
+}

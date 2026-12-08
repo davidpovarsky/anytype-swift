@@ -1,0 +1,28 @@
+{
+  "schema": "pinkha.independent-reviewer-registration-driver-slice-diagnostic/1",
+  "actualSecondChecker": {
+    "checkerPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-original-source-checker-r2.py",
+    "checkerBytes": 10648,
+    "checkerSHA256": "63fa28145991a847531a89d01b6835c6dc85bbb3f45f2113652612484a988be0",
+    "code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-original-source-checker-r2.py\", line 90, in <module>\n    assert driver==exact_decl(sf,p) and len(driver)==cons['originalRegistrationDriver']['bytes'] and sha(driver)==cons['originalRegistrationDriver']['sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "observedClass": {
+    "declared": {
+      "bytes": 3675,
+      "fullBytesEqual": true,
+      "sha256": "edebc82dd4df28a94680d9c1d5b4472244c48b401fafd1ad16751f86ccd737d1"
+    },
+    "withoutLF": {
+      "bytes": 3373,
+      "sha256": "5bd21a2b6c93016f6ca0a3d256828778335e4b0c2147198b37655c9cf627d876"
+    },
+    "withLF": {
+      "bytes": 3374,
+      "sha256": "68dd468e9d59e2f43a295775a2629014360a07a34c21797b50e121d60d91627b"
+    },
+    "tail": "'\\n'"
+  },
+  "finding": "The producer hashes the 301-byte original leading comment plus the complete 3374-byte class. The reviewer's class-only hash matched original Sync whole bytes but was not the producer's 3675-byte slice. Correct only the reviewer slice; no producer change."
+}
