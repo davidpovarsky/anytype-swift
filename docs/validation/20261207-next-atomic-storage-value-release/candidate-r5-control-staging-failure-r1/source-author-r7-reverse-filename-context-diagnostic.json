@@ -1,0 +1,16 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6016bc89ac824c27813e54e969a59532/script.py"
+  ],
+  "cwd": null,
+  "duration": 1.34,
+  "hub_request_id": "hreq_58936b1ab699450c",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6016bc89ac824c27813e54e969a59532/script.py\", line 129, in <module>\n    launcher,launcherchain=transform(old_launcherp,old_launcher,launcher_ops)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/create-root-review-binding-r1.py\", line 41, in transform\n    assert back.count(r['new'].encode())==r['occurrences']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "returncode": 1,
+  "sudo": true
+}

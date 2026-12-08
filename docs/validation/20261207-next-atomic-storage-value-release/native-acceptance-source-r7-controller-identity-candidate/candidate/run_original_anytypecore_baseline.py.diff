@@ -1,0 +1,29 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r6-protoc-extraction-candidate/candidate/run_original_anytypecore_baseline.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r7-controller-identity-candidate/candidate/run_original_anytypecore_baseline.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-atomic-storage-candidate-r5-pcm-tmp-255b921a-f4487ab8")
++WORK = P("/Users/m1/builds/pinkha-next-atomic-storage-candidate-r6-controller-identity-255b921a-f4487ab8")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift"
+@@ -1162,7 +1162,7 @@
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert os.getpgrp()==os.getpid(), "Explicit own controller session required"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-atomic-storage-controls-r5-pcm-tmp-255b921a-f4487ab8/native-candidate-r5-pcm-tmp")
++    assert control==P("/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity")
+     for p in (P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",
+               LEDGER,LEDGER/"leases",LEDGER/"locks"):
+         st=p.lstat()
+@@ -1191,7 +1191,7 @@
+     assert spec["destination"]==DESTINATION and spec["jobs"]==1 and spec["simulator"] is False
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert spec["attempt"]=="candidate-r5-pcm-tmp-20261208-f4487ab8"
++    assert spec["attempt"]=="candidate-r6-controller-identity-20261208-f4487ab8"
+     assert allocation["schema"]=="pinkha.atomic-storage-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootAuthorizationReference"])
