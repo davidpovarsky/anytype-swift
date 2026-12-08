@@ -1,0 +1,26 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r6-protoc-extraction-candidate/candidate/gcp_launcher.review-bound.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r6-protoc-extraction-candidate/candidate/gcp_launcher.current-role-r1.py
+@@ -14,7 +14,7 @@
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="e1d56f2a1474cb486e1acd475670470fe6b7be5a"
+ CONTROLLER_SHA="0267fe79e81af8a2e57c801faf817591edeb315ef49fcfb8d360482e2510ea26"
+-NATIVE_SPEC_SHA="5e2581e2f91aa7e96c8e1b2e53422199156986b8dedbb6db78067045b348de7b"
++NATIVE_SPEC_SHA="aac51595e8c1548ed7d01802c94f077c36f8dc4f06e5f5793a29874590e8f6aa"
+ SUPERVISOR_SHA="d811d3ad195c25096c36a030a6e1209dfb852279376e80b876954d6ba9dcd328"
+ BOOTSTRAP_SHA="b12fb565e686d748aa4bbc892a2cd3754e55cb0663343a8ccd2af24024de415b"
+ CANCEL_SHA="176155b4c0c13d00f3f77b5568d83677b02d08257dbf0130e48ec76f33a57ecb"
+@@ -302,12 +302,12 @@
+ SNAPSHOT_CODE=plain(TRANSPORT_ROOT/"read_native_closure.py",64*1024).decode()
+ assert digest(bootstrap_code.encode())==BOOTSTRAP_SHA
+ assert digest(CANCEL_CODE.encode())==CANCEL_SHA and digest(SNAPSHOT_CODE.encode())==SNAPSHOT_SHA
+-native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.json",MIB)
++native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.current-role-r1.json",MIB)
+ assert digest(native_spec_raw)==NATIVE_SPEC_SHA
+ native_spec=json.loads(native_spec_raw);assert native_spec["attempt"]==spec["attempt"]
+ fixed_inputs={
+     "run_original_anytypecore_baseline.py":(SOURCE_ROOT/"run_original_anytypecore_baseline.py",CONTROLLER_SHA),
+-    "native-spec.json":(TRANSPORT_ROOT/"native-spec.json",NATIVE_SPEC_SHA),
++    "native-spec.json":(TRANSPORT_ROOT/"native-spec.current-role-r1.json",NATIVE_SPEC_SHA),
+     "remote_supervisor.py":(TRANSPORT_ROOT/"remote_supervisor.py",SUPERVISOR_SHA)}
+ for row in native_spec["inputs"]:
+     name=row["path"];assert not Path(name).is_absolute() and ".." not in Path(name).parts
