@@ -12,6 +12,10 @@ struct PinkhaResearchTopicQuestionsView: View {
     @State private var workID: UUID?
     @State private var workTask: Task<Void, Never>?
     @State private var reviewingQuestion: PinkhaOpenQuestion?
+    @State private var query = ""
+    @State private var questionKind: PinkhaQuestionKind?
+    @State private var includesResolved = true
+    @State private var sourceID: UUID?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -45,10 +49,11 @@ struct PinkhaResearchTopicQuestionsView: View {
                             .accessibilityIdentifier("pinkha-topic-questions-cancel")
                     }
                 } footer: {
-                    Text(tr("כל הקושיות במסמך הנוכחי המקושרות למקורות שבקבוצה, לרבות קושיות שנפתרו. סינון החיפוש והסוג בלוח אינו חל כאן. קישור למסמך כולו חל על כל קושיותיו; ההתאמה היא למראה המקום, ולא למהדורה מסוימת.",
-                            "All questions in the current document linked to this group's sources, including resolved questions. The board's search and kind filters do not apply here. A document-wide link applies to every question; matching uses the canonical reference, not a particular edition."))
+                    Text(tr("הקריאה כוללת את כל הקושיות המקושרות במסמך, לרבות קושיות שנפתרו. המסננים המקומיים למטה משפיעים על הרשימה בלבד; מסנני הלוח אינם מועתקים לכאן. קישור למסמך כולו חל על כל קושיותיו; ההתאמה היא למראה המקום, ולא למהדורה מסוימת.",
+                            "The read includes all linked questions in this document, including resolved questions. The local filters below affect only this list; the board's filters are not copied here. A document-wide link applies to every question; matching uses the canonical reference, not a particular edition."))
                 }
                 if let projection {
+                    filters(projection)
                     questions(projection)
                     coverage(projection)
                 } else if !state.isLoading {
@@ -80,6 +85,7 @@ struct PinkhaResearchTopicQuestionsView: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .onChange(of: state.projection?.id) { _, _ in resetFilters() }
         .onChange(of: model.sourceSnapshotID) { _, _ in retire() }
         .onChange(of: model.questionTopicInput?.questionSnapshotID) { _, _ in retire() }
         .onChange(of: Data(model.groupFilter.utf8)) { _, _ in retire() }
@@ -97,15 +103,67 @@ struct PinkhaResearchTopicQuestionsView: View {
     }
 
     @ViewBuilder
+    private func filters(_ projection: PinkhaResearchTopicQuestions) -> some View {
+        Section {
+            TextField(tr("חיפוש בקושיה או בתירוץ", "Search question or resolution"), text: $query)
+                .accessibilityIdentifier("pinkha-topic-questions-query")
+            Picker(tr("סוג קושיה", "Question kind"), selection: $questionKind) {
+                Text(tr("כל הסוגים", "All kinds")).tag(Optional<PinkhaQuestionKind>.none)
+                ForEach(PinkhaQuestionKind.allCases, id: \.rawValue) { kind in
+                    Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(Optional(kind))
+                }
+            }
+            .accessibilityIdentifier("pinkha-topic-questions-kind")
+            Toggle(tr("כולל קושיות שנפתרו", "Include resolved questions"), isOn: $includesResolved)
+                .accessibilityIdentifier("pinkha-topic-questions-resolved")
+            Picker(tr("לכידת מקור", "Source capture"), selection: $sourceID) {
+                Text(tr("כל המקורות בקבוצה", "All captures in group")).tag(Optional<UUID>.none)
+                ForEach(Array(projection.input.sources.enumerated()), id: \.element.id) { ordinal, source in
+                    Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))
+                }
+            }
+            .accessibilityIdentifier("pinkha-topic-questions-source")
+            Button(tr("איפוס המסננים המקומיים", "Clear local filters")) { resetFilters() }
+                .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil)
+                .accessibilityIdentifier("pinkha-topic-questions-clear-filters")
+        } header: {
+            Text(tr("סינון הרשימה הזאת", "Filter this list"))
+        } footer: {
+            Text(tr("החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.",
+                    "Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again."))
+        }
+        .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
+                  || reviewingQuestion != nil)
+    }
+
+    private func resetFilters() {
+        query = ""
+        questionKind = nil
+        includesResolved = true
+        sourceID = nil
+    }
+
+    @ViewBuilder
     private func questions(_ projection: PinkhaResearchTopicQuestions) -> some View {
+        let visibleRows = projection.filteredRows(query: query, questionKind: questionKind,
+                                                   includesResolved: includesResolved, sourceID: sourceID)
         Section(tr("קושיות מקושרות במסמך", "Linked questions in this document")) {
+            AnytypeText(tr("\(visibleRows.count) מתוך \(projection.rows.count) קושיות מקושרות",
+                           "\(visibleRows.count) of \(projection.rows.count) linked questions"), style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("pinkha-topic-questions-filter-count")
             if projection.rows.isEmpty {
                 AnytypeText(tr("לא נמצאו קושיות מקושרות בקריאה הזאת.",
                                "No linked questions were found in this read."), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-topic-questions-empty")
+            } else if visibleRows.isEmpty {
+                AnytypeText(tr("אין קושיות התואמות למסננים המקומיים. אפשר לשנות אותם או לאפס את הסינון.",
+                               "No questions match the local filters. Change them or clear the filters."), style: .bodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-topic-questions-filter-empty")
             }
-            ForEach(projection.rows) { row in
+            ForEach(visibleRows) { row in
                 VStack(alignment: .leading, spacing: 8) {
                     AnytypeText(row.question.text, style: .bodyRegular).lineLimit(4)
                     AnytypeText(PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he)

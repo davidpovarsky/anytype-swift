@@ -169,6 +169,21 @@ public struct PinkhaResearchTopicQuestions: Sendable {
         }
     }
 
+    /// Local presentation filters reuse the original board's question matching.
+    /// Each returned row is the original token with its full input and canonical
+    /// witness. A capture facet never trims the row's other matching captures.
+    public func filteredRows(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                             includesResolved: Bool = true, sourceID: UUID? = nil) -> [Row] {
+        let matching = PinkhaResearchBoardProjection(
+            spaceID: input.spaceID, sources: [], questions: rows.map(\.question), related: nil,
+            query: query, includesResolved: includesResolved, questionKind: questionKind)
+        let questionIDs = Set(matching.questions.map(\.id))
+        return rows.filter { row in
+            questionIDs.contains(row.id)
+                && (sourceID.map { selected in row.matches.contains { $0.sourceID == selected } } ?? true)
+        }
+    }
+
     /// Called on a fresh authorized projection. Identical visible labels or
     /// question IDs cannot substitute for the complete original working set and
     /// canonical records. Supplier-order changes conservatively retire the row.
