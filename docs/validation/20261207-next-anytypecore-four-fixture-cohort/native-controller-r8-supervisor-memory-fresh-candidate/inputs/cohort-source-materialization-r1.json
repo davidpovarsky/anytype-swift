@@ -1,0 +1,205 @@
+{
+  "allFourFrozenFixturesExact": true,
+  "allOriginal68Exact": true,
+  "allOriginalManifestsExact": true,
+  "assessment": {
+    "bytes": 25826,
+    "gitBlob": "80a8c31c88dc13280c49b3117230936e58374010",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-compatibility-r1.json",
+    "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+  },
+  "atUTC": "2026-12-07T20:33:44.019077+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baselineBytes": 188829,
+  "candidateBytes": 189552,
+  "changedProductPaths": [
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
+  ],
+  "dependencies": {
+    "entries": 1028,
+    "mapSHA256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c",
+    "pins": 3
+  },
+  "existingTestFiles": 6,
+  "fileCountPerCohort": 72,
+  "fixtures": [
+    {
+      "baseline": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+      "bytes": 13464,
+      "candidate": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "lane": "arrayThrowing",
+      "methods": [
+        "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+        "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+        "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+        "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+        "testThrowAtLastElementStillReleasesLock",
+        "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+        "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+        "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+        "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+        "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+      "testClass": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "baseline": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+      "bytes": 16423,
+      "candidate": "daddfeee71849ec7511f344c71b672ae57595056",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "lane": "handler",
+      "methods": [
+        "testUnknownKeysHaveNoHandlers",
+        "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+        "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+        "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+        "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+        "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+        "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+        "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+        "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+        "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "testClass": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "baseline": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+      "bytes": 16619,
+      "candidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "lane": "dictionary",
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+        "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+        "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+        "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+        "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "testClass": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "baseline": "e12f972e05aeacfa9cff3eb57e745d04c31792b3",
+      "bytes": 18993,
+      "candidate": "a5c30698943056ca609791a2b269dbf549bae369",
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "lane": "arrayValueRelease",
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testReplacementRetainsReferenceInsideOriginalValueType",
+        "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+        "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+        "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+        "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+        "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+        "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+        "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+        "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+      "testClass": "SynchronizedArrayReleaseTests"
+    }
+  ],
+  "methods": 40,
+  "native": "NOT_RUN",
+  "newFixtureFiles": 4,
+  "noTaskStreamBundling": true,
+  "originalFiles": 68,
+  "originalPackageMap": {
+    "bytes": 265851,
+    "gitBlob": "7fb319ff647ba482789abe76ef3c3e59b57386c9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/original-package-inputs.template.json",
+    "sha256": "9dac9c7a68f0fa407240770fd7ee5de6b6a6bfab198dc419963d377da6deb96f"
+  },
+  "originalProductionSwiftFiles": 54,
+  "schema": "pinkha-core40-source-materialization/1",
+  "sourceClaim": {
+    "bytes": 12005,
+    "gitBlob": "a635104bcf4692797a94019bf9c142620fd71d6e",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json",
+    "sha256": "15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683"
+  },
+  "status": "SOURCE_MATERIALIZED_NATIVE_NOT_RUN",
+  "task": "1221258390677659",
+  "wholeReplacements": [
+    {
+      "exactStandaloneCandidate": "daddfeee71849ec7511f344c71b672ae57595056",
+      "new": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        cancellableHandlers[key] = keyStorage\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "old": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift"
+    },
+    {
+      "exactStandaloneCandidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "new": "/// A thread-safe dictionary.\nimport Foundation\n\npublic final class SynchronizedDictionary<K, V> : @unchecked Sendable where K: Hashable {\n\n    // MARK: - Private variables\n    \n    private var dictionary: [K: V] = [:]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init() {}\n\n    // MARK: - Public functions\n\n    public subscript(key: K) -> V? {\n        get {\n            var value: V?\n\n            lock.lock()\n            value = self.dictionary[key]\n            lock.unlock()\n\n            return value\n        }\n        set {\n            lock.lock()\n            let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n            dictionary[key] = newValue\n            lock.unlock()\n            withExtendedLifetime(retired) {}\n        }\n    }\n    \n    public func removeValue(forKey key: K) {\n        lock.lock()\n        let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n        dictionary.removeValue(forKey: key)\n        lock.unlock()\n        withExtendedLifetime(retired) {}\n    }\n    \n    public var keys: Dictionary<K, V>.Keys {\n        lock.lock()\n        let keys = dictionary.keys\n        lock.unlock()\n        \n        return keys\n    }\n    \n    public var values: Dictionary<K, V>.Values {\n        lock.lock()\n        let values = dictionary.values\n        lock.unlock()\n        \n        return values\n    }\n    \n    public func removeAll() {\n        lock.lock()\n        let retired = dictionary\n        dictionary.removeAll()\n        lock.unlock()\n        withExtendedLifetime(retired) {}\n    }\n    \n    public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {\n        lock.lock()\n        let generic = lockDictionary(dictionary)\n        lock.unlock()\n        \n        return generic\n    }\n}\n",
+      "old": "/// A thread-safe dictionary.\nimport Foundation\n\npublic final class SynchronizedDictionary<K, V> : @unchecked Sendable where K: Hashable {\n\n    // MARK: - Private variables\n    \n    private var dictionary: [K: V] = [:]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init() {}\n\n    // MARK: - Public functions\n\n    public subscript(key: K) -> V? {\n        get {\n            var value: V?\n\n            lock.lock()\n            value = self.dictionary[key]\n            lock.unlock()\n\n            return value\n        }\n        set {\n            lock.lock()\n            dictionary[key] = newValue\n            lock.unlock()\n        }\n    }\n    \n    public func removeValue(forKey key: K) {\n        lock.lock()\n        dictionary.removeValue(forKey: key)\n        lock.unlock()\n    }\n    \n    public var keys: Dictionary<K, V>.Keys {\n        lock.lock()\n        let keys = dictionary.keys\n        lock.unlock()\n        \n        return keys\n    }\n    \n    public var values: Dictionary<K, V>.Values {\n        lock.lock()\n        let values = dictionary.values\n        lock.unlock()\n        \n        return values\n    }\n    \n    public func removeAll() {\n        lock.lock()\n        dictionary.removeAll()\n        lock.unlock()\n    }\n    \n    public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {\n        lock.lock()\n        let generic = lockDictionary(dictionary)\n        lock.unlock()\n        \n        return generic\n    }\n}\n",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift"
+    },
+    {
+      "exactStandaloneCandidates": [
+        "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+        "a5c30698943056ca609791a2b269dbf549bae369"
+      ],
+      "fourBlockInverse": {
+        "allOtherArrayBytesExact": true,
+        "applyEitherOrderExact": true,
+        "base": {
+          "bytes": 2066,
+          "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+          "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+        },
+        "combinedInMemoryOnly": {
+          "bytes": 2429,
+          "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+          "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337"
+        },
+        "forEachReplacement": {
+          "new": "        lock.lock()\n        defer { lock.unlock() }\n        try storage.forEach(body)",
+          "old": "        lock.lock()\n        try storage.forEach(body)\n        lock.unlock()"
+        },
+        "frozenThrowingCandidate": {
+          "bytes": 2076,
+          "gitBlob": "0e672df577e4924cf520369990210d1351990a20",
+          "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8"
+        },
+        "frozenValueReleaseCandidate": {
+          "bytes": 2419,
+          "gitBlob": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+          "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+        },
+        "noCombinedSwiftFileOrBranchWritten": true,
+        "valueReleaseReplacements": [
+          {
+            "new": "            let removed = storage[index]\n            storage[index] = newValue\n            lock.unlock()\n            withExtendedLifetime(removed) {}",
+            "old": "            storage[index] = newValue\n            lock.unlock()"
+          },
+          {
+            "new": "        let removed = storage\n        storage.removeAll()\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+            "old": "        storage.removeAll()\n        lock.unlock()"
+          },
+          {
+            "new": "        var removed: [T] = []\n        storage.removeAll { element in\n            let remove = shouldBeRemoved(element)\n            if remove { removed.append(element) }\n            return remove\n        }\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+            "old": "        storage.removeAll(where: shouldBeRemoved)\n        lock.unlock()"
+          }
+        ],
+        "wholeFourBlockReverseExact": true
+      },
+      "new": "/// A thread-safe array.\nimport Foundation\n\npublic final class SynchronizedArray<T>: @unchecked Sendable {\n\n    // MARK: - Private variables\n\n    private var storage: [T]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init(array: [T] = []) {\n        self.storage = array\n    }\n\n    // MARK: - Public functions\n\n    public var array: [T] {\n        lock.lock()\n        defer { lock.unlock() }\n        return storage\n    }\n    \n    public func append(_ newElement: T) {\n        lock.lock()\n        storage.append(newElement)\n        lock.unlock()\n    }\n    \n    public func append(contentsOf newElements: [T]) {\n        lock.lock()\n        storage.append(contentsOf: newElements)\n        lock.unlock()\n    }\n\n    public subscript(index: Int) -> T {\n        get {\n            var element: T!\n\n            lock.lock()\n            element = self.storage[index]\n            lock.unlock()\n\n            return element\n        }\n        set {\n            lock.lock()\n            let removed = storage[index]\n            storage[index] = newValue\n            lock.unlock()\n            withExtendedLifetime(removed) {}\n        }\n    }\n\n    @discardableResult\n    public func removeFirst() -> T {\n        lock.lock()\n        let first = storage.removeFirst()\n        lock.unlock()\n\n        return first\n    }\n\n    public var first: T? {\n        lock.lock()\n        let first = storage.first\n        lock.unlock()\n\n        return first\n    }\n\n    public var count: Int {\n        lock.lock()\n        let count = storage.count\n        lock.unlock()\n\n        return count\n    }\n\n    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        defer { lock.unlock() }\n        try storage.forEach(body)\n    }\n\n    public func removeAll() {\n        lock.lock()\n        let removed = storage\n        storage.removeAll()\n        lock.unlock()\n        withExtendedLifetime(removed) {}\n    }\n\n    public func removeAll(where shouldBeRemoved: (T) -> Bool) {\n        lock.lock()\n        var removed: [T] = []\n        storage.removeAll { element in\n            let remove = shouldBeRemoved(element)\n            if remove { removed.append(element) }\n            return remove\n        }\n        lock.unlock()\n        withExtendedLifetime(removed) {}\n    }\n    \n    public func mutate(_ closure: (_ array: inout [T]) -> Void)  {\n        lock.lock()\n        closure(&storage)\n        lock.unlock()\n    }\n}\n\n",
+      "old": "/// A thread-safe array.\nimport Foundation\n\npublic final class SynchronizedArray<T>: @unchecked Sendable {\n\n    // MARK: - Private variables\n\n    private var storage: [T]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init(array: [T] = []) {\n        self.storage = array\n    }\n\n    // MARK: - Public functions\n\n    public var array: [T] {\n        lock.lock()\n        defer { lock.unlock() }\n        return storage\n    }\n    \n    public func append(_ newElement: T) {\n        lock.lock()\n        storage.append(newElement)\n        lock.unlock()\n    }\n    \n    public func append(contentsOf newElements: [T]) {\n        lock.lock()\n        storage.append(contentsOf: newElements)\n        lock.unlock()\n    }\n\n    public subscript(index: Int) -> T {\n        get {\n            var element: T!\n\n            lock.lock()\n            element = self.storage[index]\n            lock.unlock()\n\n            return element\n        }\n        set {\n            lock.lock()\n            storage[index] = newValue\n            lock.unlock()\n        }\n    }\n\n    @discardableResult\n    public func removeFirst() -> T {\n        lock.lock()\n        let first = storage.removeFirst()\n        lock.unlock()\n\n        return first\n    }\n\n    public var first: T? {\n        lock.lock()\n        let first = storage.first\n        lock.unlock()\n\n        return first\n    }\n\n    public var count: Int {\n        lock.lock()\n        let count = storage.count\n        lock.unlock()\n\n        return count\n    }\n\n    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        try storage.forEach(body)\n        lock.unlock()\n    }\n\n    public func removeAll() {\n        lock.lock()\n        storage.removeAll()\n        lock.unlock()\n    }\n\n    public func removeAll(where shouldBeRemoved: (T) -> Bool) {\n        lock.lock()\n        storage.removeAll(where: shouldBeRemoved)\n        lock.unlock()\n    }\n    \n    public func mutate(_ closure: (_ array: inout [T]) -> Void)  {\n        lock.lock()\n        closure(&storage)\n        lock.unlock()\n    }\n}\n\n",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift"
+    }
+  ]
+}
