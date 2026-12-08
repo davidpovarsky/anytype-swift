@@ -1,0 +1,243 @@
+{
+  "Native": false,
+  "allOriginalSourceClosureAndMembershipPredicatesPreserved": true,
+  "chains": [
+    {
+      "candidate": {
+        "bytes": 6821,
+        "gitBlob": "1b2b21e7af53c1ab86ed216b46b835f77781ff00",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/independent-r1/source-independent-read-r1.py",
+        "sha256": "488995dbc466947000d1343d4a56336fda9f59c4dbc38af30aa533fa00a2b6b0"
+      },
+      "operations": [
+        {
+          "new": "shared-documents-core18",
+          "offset": 4587,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "shared-documents-core18",
+          "offset": 4350,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "shared-documents-core18",
+          "offset": 200,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "shared-documents-core18",
+          "offset": 159,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "9585573de71ff804c0f8ac39e442761c23e2340a",
+          "offset": 728,
+          "old": "b77cf4eecfd4e21b0fe6d501a974def950fea6bc"
+        },
+        {
+          "new": "0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8",
+          "offset": 421,
+          "old": "e80ca1ccf0651252457048331961ba277d45464c69c876e1bc7c91373dde386d"
+        },
+        {
+          "new": "154fd9a84de677309322033456bba864800d8845265dd754c132067fbf99655a",
+          "offset": 1176,
+          "old": "63967f3d757e98fd7905d90458f328677c98531e05b2672947cf5c79bf6fffd1"
+        },
+        {
+          "new": "==72138",
+          "offset": 813,
+          "old": "==69604"
+        },
+        {
+          "new": "3670768",
+          "offset": 4818,
+          "old": "3577819"
+        },
+        {
+          "new": "3670768",
+          "offset": 1391,
+          "old": "3577819"
+        },
+        {
+          "new": "\"1221293779665760\"",
+          "offset": 3401,
+          "old": "\"1221279543708837\""
+        },
+        {
+          "new": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal,gzip\n",
+          "offset": 0,
+          "old": "import pathlib,json,hashlib,os,ctypes,fcntl,datetime,stat,base64,signal\n"
+        },
+        {
+          "new": "receiptRaw=rp.read_bytes()\nassert len(receiptRaw)==2421654 and hashlib.sha256(receiptRaw).hexdigest()==\"0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8\"\n# BEGIN original lossless receipt wire encoding\nreceiptCompressed=gzip.compress(receiptRaw,mtime=0)\nassert len(receiptCompressed)<=3*1024**2\nreceiptWire={\"codec\":\"gzip\",\"rawBytes\":len(receiptRaw),\"rawSHA256\":hashlib.sha256(receiptRaw).hexdigest(),\n \"compressedBytes\":len(receiptCompressed),\"compressedSHA256\":hashlib.sha256(receiptCompressed).hexdigest(),\n \"base64\":base64.b64encode(receiptCompressed).decode()}\n# END original lossless receipt wire encoding\nwire=json.dumps({\"proof\":out,\"path\":str(p),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"sourceReceiptGzip\":receiptWire})\nassert len(wire.encode(\"utf-8\"))+1<=3*1024**2\nsignal.alarm(0)\nprint(wire)\n",
+          "offset": 5984,
+          "old": "signal.alarm(0)\nprint(json.dumps({\"proof\":out,\"path\":str(p),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"sourceReceiptBase64\":base64.b64encode(rp.read_bytes()).decode()}))\n"
+        }
+      ],
+      "original": {
+        "bytes": 6149,
+        "gitBlob": "bd909d7a50ac9d70fc4751d052675469535398cb",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/source-independent-read-r1.py",
+        "sha256": "4abb059320a7e614c45d5779323568656efdce7041494577be1e5e80367a2832"
+      },
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    },
+    {
+      "candidate": {
+        "bytes": 7792,
+        "gitBlob": "2dd6080468879d1b086b5a3fd8cdffcbcc55198b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/independent-r1/launch-source-independent-read-r1.py",
+        "sha256": "c00dd3bce7efc7a84414fb4f0bb665c50163280cac01c9ce3a4c86cf66e43af5"
+      },
+      "operations": [
+        {
+          "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/independent-r1",
+          "offset": 98,
+          "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1"
+        },
+        {
+          "new": "488995dbc466947000d1343d4a56336fda9f59c4dbc38af30aa533fa00a2b6b0",
+          "offset": 344,
+          "old": "4abb059320a7e614c45d5779323568656efdce7041494577be1e5e80367a2832"
+        },
+        {
+          "new": "shared-documents-core18",
+          "offset": 3702,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "shared-documents-core18",
+          "offset": 639,
+          "old": "callout10-candidate"
+        },
+        {
+          "new": "9585573de71ff804c0f8ac39e442761c23e2340a",
+          "offset": 705,
+          "old": "b77cf4eecfd4e21b0fe6d501a974def950fea6bc"
+        },
+        {
+          "new": "3670768",
+          "offset": 3860,
+          "old": "3577819"
+        },
+        {
+          "new": "import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback,zlib\n",
+          "offset": 0,
+          "old": "import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback\n"
+        },
+        {
+          "new": " receiptBinding=proof[\"receipt\"]\n assert type(receiptBinding[\"bytes\"])is int and receiptBinding[\"bytes\"]==2421654 and receiptBinding[\"sha256\"]==\"0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8\"\n # BEGIN bounded original lossless receipt wire decoding\n receiptWire=value[\"sourceReceiptGzip\"]\n assert type(receiptWire)is dict and set(receiptWire)=={\"codec\",\"rawBytes\",\"rawSHA256\",\"compressedBytes\",\"compressedSHA256\",\"base64\"}\n assert receiptWire[\"codec\"]==\"gzip\" and type(receiptWire[\"rawBytes\"])is int\n assert receiptWire[\"rawBytes\"]==receiptBinding[\"bytes\"] and receiptWire[\"rawSHA256\"]==receiptBinding[\"sha256\"]\n assert type(receiptWire[\"compressedBytes\"])is int and 0<receiptWire[\"compressedBytes\"]<=3*1024**2\n assert type(receiptWire[\"base64\"])is str\n receiptCompressed=base64.b64decode(receiptWire[\"base64\"],validate=True)\n assert len(receiptCompressed)==receiptWire[\"compressedBytes\"] and hashlib.sha256(receiptCompressed).hexdigest()==receiptWire[\"compressedSHA256\"]\n receiptDecoder=zlib.decompressobj(wbits=31)\n receiptRaw=receiptDecoder.decompress(receiptCompressed,receiptBinding[\"bytes\"]+1)\n assert len(receiptRaw)==receiptBinding[\"bytes\"] and receiptDecoder.eof\n assert not receiptDecoder.unused_data and not receiptDecoder.unconsumed_tail\n assert hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]\n # END bounded original lossless receipt wire decoding\n assert len(receiptRaw)==receiptBinding[\"bytes\"]==2421654 and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]==\"0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8\"\n",
+          "offset": 4471,
+          "old": " receiptRaw=base64.b64decode(value[\"sourceReceiptBase64\"],validate=True);receiptBinding=proof[\"receipt\"]\n assert len(receiptRaw)==receiptBinding[\"bytes\"]==2187049 and hashlib.sha256(receiptRaw).hexdigest()==receiptBinding[\"sha256\"]==\"e80ca1ccf0651252457048331961ba277d45464c69c876e1bc7c91373dde386d\"\n"
+        }
+      ],
+      "original": {
+        "bytes": 6492,
+        "gitBlob": "eb95116f62c08230fd8a93f345b8a1d9463b2d41",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/launch-source-independent-read-r1.py",
+        "sha256": "f408657fc33018daeac0d38c83d133437811d3569c02e9f05ac364f1c015ba1f"
+      },
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    }
+  ],
+  "children": 23,
+  "contracts": 6,
+  "freezeExpected": {
+    "bytes": 188287,
+    "gitBlob": "535c35b1be956c3d73fe8a5a5e75994f8beb17be",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/native-source-freeze-r1.json",
+    "sha256": "154fd9a84de677309322033456bba864800d8845265dd754c132067fbf99655a"
+  },
+  "functionsExact": [
+    {
+      "count": 2,
+      "kind": "reader"
+    },
+    {
+      "count": 4,
+      "kind": "launcher"
+    }
+  ],
+  "newObserverOrWrapper": false,
+  "onlyRuntimeLogicChange": "Lossless gzip receipt wire; bounded max_length decode with exact codec/raw count/SHA/compressed count/SHA/EOF and no trailing/unconsumed data. Original full receipt bytes retained.",
+  "originalBoundsSeconds": [
+    150,
+    180,
+    210,
+    240
+  ],
+  "originalSourceBudgetMiB": [
+    64,
+    256
+  ],
+  "ownOriginalControllerPID": 72138,
+  "protectedOriginals": [
+    {
+      "bytes": 6149,
+      "gitBlob": "bd909d7a50ac9d70fc4751d052675469535398cb",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/source-independent-read-r1.py",
+      "sha256": "4abb059320a7e614c45d5779323568656efdce7041494577be1e5e80367a2832"
+    },
+    {
+      "bytes": 6492,
+      "gitBlob": "eb95116f62c08230fd8a93f345b8a1d9463b2d41",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/launch-source-independent-read-r1.py",
+      "sha256": "f408657fc33018daeac0d38c83d133437811d3569c02e9f05ac364f1c015ba1f"
+    },
+    {
+      "bytes": 2808,
+      "gitBlob": "d76a78bea6f6418aa3a160abbcd41d9b02e2f604",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/source-full-package-freeze-r1-transport.json",
+      "sha256": "afd1f4b336dd565178b638ca2fb1d7b7e3c8c30191d5c9e6351dfa1e245b04c5"
+    },
+    {
+      "bytes": 188287,
+      "gitBlob": "535c35b1be956c3d73fe8a5a5e75994f8beb17be",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/native-source-freeze-r1.json",
+      "sha256": "154fd9a84de677309322033456bba864800d8845265dd754c132067fbf99655a"
+    },
+    {
+      "bytes": 76591,
+      "gitBlob": "dce2667550a3fc272d5c83b484905bc4b364de1a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/source-full-package-freeze-r1.py",
+      "sha256": "d3e429eccb62fdd88ed09b0f63b597d26748cfa11964c37c363351b9a8f828a7"
+    },
+    {
+      "bytes": 8690,
+      "gitBlob": "55c81c6d58f8ec4ef78197558d7256bf153d72f0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/source-full-package-freeze-r1-body.py",
+      "sha256": "871fd58446b5415277efa768b03d23a12fa7f7d6fcc66d147cd76696075eb472"
+    },
+    {
+      "bytes": 5754,
+      "gitBlob": "378f0f82691b25799550d78ec928f0b5976b8cf9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/launch-source-full-package-freeze-r1.py",
+      "sha256": "1b01dcb918563748ab176f6559040baa0cf6cf8d0a3d57e0d6924c1951168da3"
+    },
+    {
+      "bytes": 7592,
+      "gitBlob": "c376d3ec0f875f6ac20517873e12c3d7b655be20",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/root-one-original-shared18-source-stage-grant-r1.json",
+      "sha256": "979ff6ed31fae26d9101c832c673584ca537339c8904b01ad09462bf2b983589"
+    }
+  ],
+  "rawForeignClassification": "PRIVATE on Mac/GCP only; never publish raw/base64/gzip receipt values.",
+  "rawReceiptExpected": {
+    "GCPPhysicalObservation": "NOT_YET_READ; requires this one authorized original Mac read",
+    "bytes": 2421654,
+    "sha256": "0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8"
+  },
+  "schema": "pinkha-original-shared18-source-read-bounded-lossless-wire-inverse/1",
+  "sourceBytes": 3670768,
+  "sourceCount": 302,
+  "sourceReadSubmitted": false,
+  "totalOwnSourceMiB": [
+    160,
+    256
+  ],
+  "wireLimitBytes": 3145728
+}
