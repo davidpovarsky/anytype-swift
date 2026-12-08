@@ -70,6 +70,32 @@ final class PinkhaResearchQuestionStudySession {
         refresh()
     }
 
+    func changeStateFromReview(contentID: UUID) {
+        guard acceptsReviewCallback(contentID), isCurrent, model.canEdit(),
+              let request = state.beginStateChange(from: contentID) else { return }
+        error = nil
+        taskID = request.id
+        task = Task {
+            defer {
+                if taskID == request.id { task = nil; taskID = nil }
+            }
+            do {
+                // Validate every captured question before the original write.
+                try await model.validateQuestionStudyAction(request)
+                try Task.checkCancellation()
+                guard model.canEdit() else { throw PinkhaResearchError.readOnly }
+                guard let updated = state.beginStateWrite(request, at: Date()) else { return }
+                try await model.saveQuestion(updated, expected: request.source.question)
+                // Do not reinterpret a returned acknowledgement as cancellation.
+                // A retired session rejects it; a live session rereads unchanged.
+                guard let refresh = state.completeStateWrite(request) else { return }
+                reload(refresh)
+            } catch {
+                if state.fail(request) { self.error = error }
+            }
+        }
+    }
+
     func removalCompleted(_ entry: PinkhaResearchQuestionStudy.Entry, contentID: UUID) {
         guard let request = state.beginRefreshAfterRemoval(of: entry, from: contentID) else { return }
         reload(request)
@@ -199,6 +225,8 @@ struct PinkhaResearchQuestionStudyControls {
     let refresh: () -> Void
     var showIndex: (() -> Void)? = nil
     var removalCompleted: (() -> Void)? = nil
+    var changeState: (() -> Void)? = nil
+    var isSavingState = false
 }
 
 struct PinkhaResearchQuestionStudyView: View {
@@ -229,7 +257,9 @@ struct PinkhaResearchQuestionStudyView: View {
                                  edit: { session.performFromReview(.edit, contentID: contentID) },
                                  refresh: { session.refreshFromReview(contentID: contentID) },
                                  showIndex: { session.showIndex(from: contentID) },
-                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) }))
+                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) },
+                                 changeState: { session.changeStateFromReview(contentID: contentID) },
+                                 isSavingState: state.phase == .savingState))
                     .id(ContentID(question: state.current.id, snapshot: state.snapshotID,
                                   reviewContent: contentID))
             }

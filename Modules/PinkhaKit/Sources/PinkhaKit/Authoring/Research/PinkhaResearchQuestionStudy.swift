@@ -40,8 +40,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         }
     }
 
-    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID) }
-    public enum Phase: Equatable, Sendable { case reviewing, selecting, checking, dismissingReview, checkingEditor, editing, refreshing, retired }
+    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID), changeState }
+    public enum Phase: Equatable, Sendable { case reviewing, selecting, checking, savingState, dismissingReview, checkingEditor, editing, refreshing, retired }
 
     public struct Action: Identifiable, Sendable {
         public let id: UUID
@@ -199,6 +199,43 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         return true
     }
 
+    /// A state change belongs to this visible card and the complete captured set.
+    /// It is neither navigation nor an acknowledgement of a native write.
+    public mutating func beginStateChange(from contentID: UUID) -> Action? {
+        guard phase == .reviewing, !needsRefresh, reviewIsVisible,
+              navigationIndex == nil, reviewContentID == contentID,
+              !current.isMissing else { return nil }
+        let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
+                             scope: scope, kind: .changeState, source: current,
+                             target: current, epoch: epoch, targetIndex: index,
+                             capturedEntries: entries)
+        action = request
+        phase = .checking
+        return request
+    }
+
+    /// Called after the unchanged authorized read. Consume write admission before
+    /// awaiting the original throwing save; preserve the accepted display values.
+    public mutating func beginStateWrite(_ request: Action, at date: Date) -> PinkhaOpenQuestion? {
+        guard phase == .checking, request.kind == .changeState,
+              matches(request) else { return nil }
+        var updated = request.source.question
+        updated.state = updated.state == .resolved ? .open : .resolved
+        updated.updatedAt = date
+        phase = .savingState
+        return updated
+    }
+
+    /// Only the original save acknowledgement admits the existing fresh read.
+    /// The read, not this callback, supplies the state shown in the retained card.
+    public mutating func completeStateWrite(_ request: Action) -> Refresh? {
+        guard phase == .savingState, request.kind == .changeState,
+              matches(request) else { return nil }
+        action = nil
+        reviewContentID = UUID()
+        return startRefresh()
+    }
+
     public mutating func begin(_ kind: ActionKind) -> Action? {
         guard phase == .reviewing, !needsRefresh else { return nil }
         let targetIndex: Int
@@ -212,8 +249,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         case .open, .edit:
             guard !current.isMissing else { return nil }
             targetIndex = index
-        case .select:
-            // Direct selection requires its once-only captured index ticket.
+        case .select, .changeState:
+            // Selection and state changes require their own captured tickets.
             return nil
         }
         let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
@@ -228,7 +265,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     /// This method fences late, duplicate and superseded read completions.
     @discardableResult
     public mutating func accept(_ request: Action) -> Bool {
-        guard phase == .checking, matches(request) else { return false }
+        guard phase == .checking, request.kind != .changeState, matches(request) else { return false }
         index = request.targetIndex
         navigationIndex = nil
         if request.kind == .edit {
@@ -243,7 +280,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
 
     @discardableResult
     public mutating func fail(_ request: Action) -> Bool {
-        guard phase == .checking || phase == .checkingEditor, matches(request) else { return false }
+        guard phase == .checking || phase == .checkingEditor || phase == .savingState,
+              matches(request) else { return false }
         action = nil
         navigationIndex = nil
         needsRefresh = true
@@ -256,7 +294,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     /// It cannot admit an editor or acknowledge a write.
     public mutating func hideReview(_ presentationID: UUID) {
         guard presentationID == reviewID else { return }
-        if phase == .reviewing || phase == .selecting || phase == .checking
+        if phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
             || (phase == .refreshing && refresh?.originatingReviewID == presentationID) {
             // Closing a visible refresh also retires it; its late completion
             // cannot recreate this presentation. A hidden post-editor refresh
@@ -273,7 +311,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
             retire()
             return nil
         }
-        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .dismissingReview else { return nil }
+        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
+            || phase == .dismissingReview else { return nil }
         reviewIsVisible = false
         guard phase == .dismissingReview, let action else {
             retire()
