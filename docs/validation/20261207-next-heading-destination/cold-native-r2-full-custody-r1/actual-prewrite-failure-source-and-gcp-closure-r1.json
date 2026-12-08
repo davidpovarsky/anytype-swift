@@ -1,0 +1,198 @@
+{
+  "atUTC": "2026-12-08T00:33:45.571762+00:00",
+  "currentGCPNumericObservations": [
+    {
+      "groupAbsent": true,
+      "id": 2392324,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "id": 2392331,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "id": 2392334,
+      "pidAbsent": true
+    }
+  ],
+  "source": [
+    {
+      "line": 311,
+      "text": "    checked=[]"
+    },
+    {
+      "line": 312,
+      "text": "    for name,row in sorted(controls.items()):"
+    },
+    {
+      "line": 313,
+      "text": "        rel=P(name);assert not rel.is_absolute() and \"..\" not in rel.parts and row[\"path\"]==str(OLD/rel)"
+    },
+    {
+      "line": 314,
+      "text": "        data=read_exact(OLD/rel,row[\"sha256\"]);st=(OLD/rel).lstat()"
+    },
+    {
+      "line": 315,
+      "text": "        assert len(data)==row[\"bytes\"] and stat.S_IMODE(st.st_mode)==row[\"mode\"]"
+    },
+    {
+      "line": 316,
+      "text": "        assert (st.st_dev,st.st_ino,st.st_mtime_ns)==(row[\"device\"],row[\"inode\"],row[\"mtimeNs\"])"
+    },
+    {
+      "line": 317,
+      "text": "        assert hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest()==row[\"gitBlob\"]"
+    },
+    {
+      "line": 318,
+      "text": "        checked.append({\"path\":row[\"path\"],\"bytes\":len(data),\"sha256\":row[\"sha256\"],\"gitBlob\":row[\"gitBlob\"]})"
+    },
+    {
+      "line": 319,
+      "text": "    oldnodes=stage[\"existingNativeControlNodesAfter\"]"
+    },
+    {
+      "line": 320,
+      "text": "    assert oldnodes==stage[\"existingNativeControlNodesBefore\"] and len(oldnodes)==112"
+    },
+    {
+      "line": 321,
+      "text": "    for name,row in sorted(oldnodes.items()):"
+    },
+    {
+      "line": 322,
+      "text": "        rel=P(name);assert not rel.is_absolute() and \"..\" not in rel.parts"
+    },
+    {
+      "line": 323,
+      "text": "        path=OLD/rel;st=path.lstat()"
+    },
+    {
+      "line": 324,
+      "text": "        assert (stat.S_IMODE(st.st_mode),st.st_uid,st.st_gid,st.st_dev,st.st_ino)==(row[\"mode\"],row[\"uid\"],row[\"gid\"],row[\"device\"],row[\"inode\"])"
+    },
+    {
+      "line": 325,
+      "text": "        if \"mtimeNs\" in row:assert st.st_mtime_ns==row[\"mtimeNs\"]"
+    },
+    {
+      "line": 326,
+      "text": "        if row[\"type\"]==\"directory\":assert stat.S_ISDIR(st.st_mode) and not path.is_symlink()"
+    },
+    {
+      "line": 327,
+      "text": "        elif row[\"type\"]==\"file\":"
+    },
+    {
+      "line": 328,
+      "text": "            data=read_exact(path,row[\"sha256\"]);assert len(data)==row[\"bytes\"]"
+    },
+    {
+      "line": 329,
+      "text": "        elif row[\"type\"]==\"symlink\":assert stat.S_ISLNK(st.st_mode) and os.readlink(path)==row[\"target\"]"
+    },
+    {
+      "line": 330,
+      "text": "        else:raise AssertionError(\"Unexpected historical control type\")"
+    },
+    {
+      "line": 331,
+      "text": "    dispatch=json.loads(extra[\"dispatch/controller-cold-r2-dispatch.json\"])"
+    },
+    {
+      "line": 332,
+      "text": "    assert dispatch[\"pid\"]==dispatch[\"pgid\"]==60101 and dispatch[\"source\"]==SOURCE"
+    },
+    {
+      "line": 333,
+      "text": "    assert dispatch[\"runnerSHA256\"]==RUNNER_SHA and dispatch[\"specSHA256\"]==SPEC_SHA"
+    },
+    {
+      "line": 334,
+      "text": "    assert dispatch[\"rootReviewSHA256\"]==CONDITIONAL_GRANT_SHA"
+    },
+    {
+      "line": 335,
+      "text": "    owner=json.loads(records[\".heading-cold-owner.json\"])"
+    },
+    {
+      "line": 670,
+      "text": "        \"fileBytes\":filebytes,\"allMembersReadBack\":True,\"fullOriginalTreesStable\":True,"
+    },
+    {
+      "line": 671,
+      "text": "        \"sparseLogicalBytesPreserved\":True,\"originalAllocationMetadataRecorded\":True,"
+    },
+    {
+      "line": 672,
+      "text": "        \"hardlinkTopologyAndXattrsRecordedInManifest\":True,\"noSparseLayoutRestoreOrDeletionQualification\":True}"
+    },
+    {
+      "line": 673,
+      "text": ""
+    },
+    {
+      "line": 674,
+      "text": "def main():"
+    },
+    {
+      "line": 675,
+      "text": "    global lease,finalizing,DEADLINE,libc"
+    },
+    {
+      "line": 676,
+      "text": "    for number in HANDLED:signal.signal(number,interrupted)"
+    },
+    {
+      "line": 677,
+      "text": "    signal.alarm(480)"
+    },
+    {
+      "line": 678,
+      "text": "    original_before=original_bindings()"
+    },
+    {
+      "line": 679,
+      "text": "    libc=ctypes.CDLL(\"/usr/lib/libSystem.B.dylib\",use_errno=True)"
+    },
+    {
+      "line": 680,
+      "text": "    libc.listxattr.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int];libc.listxattr.restype=ctypes.c_ssize_t"
+    },
+    {
+      "line": 681,
+      "text": "    libc.getxattr.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_uint32,ctypes.c_int];libc.getxattr.restype=ctypes.c_ssize_t"
+    },
+    {
+      "line": 682,
+      "text": "    for p in [P(\"/Users/m1\"),P(\"/Users/m1/builds\"),ROOT,OLD,WORK,FAILED,CONTRACTS,LEDGER/\"leases\",LEDGER/\"locks\"]:"
+    },
+    {
+      "line": 683,
+      "text": "        st=p.lstat();assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and not p.is_symlink() and p.resolve()==p"
+    },
+    {
+      "line": 684,
+      "text": "    assert not os.path.lexists(OUT) and not os.path.lexists(leasepath)"
+    },
+    {
+      "line": 685,
+      "text": "    assert shutil.disk_usage(\"/System/Volumes/Data\").free>4*GIB+64*MIB"
+    },
+    {
+      "line": 686,
+      "text": "    read_exact(\"/Users/m1/AGENTS.md\",\"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc\")"
+    },
+    {
+      "line": 687,
+      "text": "    try:read_exact(\"/Users/m1/builds/AGENTS.md\",\"a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76\")"
+    },
+    {
+      "line": 688,
+      "text": "    except FileNotFoundError:pass"
+    }
+  ]
+}

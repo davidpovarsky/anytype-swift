@@ -1,0 +1,78 @@
+{
+  "schema": "pinkha-root-explicit-idempotent-custody-transport-recovery/1",
+  "at": "2026-12-08T00:32:13.809069+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "ownerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "task": "1221229866970859",
+  "originalCustodyGrantSHA256": "0ab6855638faca9ce1aeeba7cf27dae78c8e1e90db40e50f4a2f14a20ed91c80",
+  "purpose": "Recover one uncertain tool delivery after h2 BrokenPipe/runtime reset, retaining at most ONE original custody execution.",
+  "firstSubmissionJobID": null,
+  "firstSubmissionOutcome": "UNKNOWN_TRANSPORT; no durable intent/output/current matchingprocess or ownjob observed",
+  "reconciliation": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/uncertain-submission-gcp-reconciliation-r1.json",
+    "bytes": 4871,
+    "sha256": "15048d6e54e5b7228a0ca09cb842042ce1f0e1a4f95c469470da69b67e50c07f"
+  },
+  "freshRootOutputObservations": [
+    {
+      "name": "custody-invocation-intent-r1.json",
+      "absent": true
+    },
+    {
+      "name": "execution",
+      "absent": true
+    },
+    {
+      "name": "execution/receipt.json",
+      "absent": true
+    },
+    {
+      "name": "execution/stdout.txt",
+      "absent": true
+    },
+    {
+      "name": "execution/stderr.txt",
+      "absent": true
+    }
+  ],
+  "fullPublicInvokerRead": {
+    "commit": "6cd6a519bdcf8ec19531eaa57f4b950391c6ad23",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/invoke-one-original-heading-cold-r2-custody-r1.py",
+    "bytes": 3016,
+    "sha256": "3128069a0b93c5957b9d60e9d4f7ac997bdacb17ed1c51301ca5b84a0e6caf9b",
+    "gitBlob": "e9ad68a2d1c9b07d6db277c545e90e36cefd3498"
+  },
+  "boundLauncherWholeInverseExact": true,
+  "boundLauncherSHA256": "19252d71c4bb8b4c95edfaf7609efc72502afc9541cd093f34355f4fba015cf8",
+  "sourceUnchangedSHA256": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd",
+  "authorized": true,
+  "additionalToolSubmissionsAllowed": 1,
+  "maximumTotalToolSubmissions": 2,
+  "maximumCustodySSHExecutions": 1,
+  "automaticRetry": false,
+  "idempotencyMechanism": [
+    "The unchanged full reviewed invoker atomically creates custody-invocation-intent-r1.json with open(x), which uses O_EXCL. It closes that file before its sole os.execv to the unchanged bound launcher.",
+    "No SSH/Popen or shell execution occurs before the atomic create. A second or delayed invoker cannot pass the same exclusive create and therefore cannot launch a second SSH.",
+    "The unchanged bound launcher independently uses a create-only execution directory. Neither invoker nor launcher removes, renames or resets the intent or prior outputs.",
+    "No marker/output may be removed, ignored, rewritten or regenerated to make this delivery succeed. Existing marker/output means reconcile the winner only."
+  ],
+  "instructions": [
+    "Submit the EXACT existing invoker3128069a once more through the same authenticated Sentinel route, with unchanged bounded lifecycle/Sentinel660. Do not dispatch the launcher or Macsource directly.",
+    "Do not change source/grant/launcher/invoker bytes, guards, forecasts or outputnames. Fresh existing capacity and originalsource/ownership checks remain mandatory.",
+    "If any result remains uncertain again, preserve both toolresponses and reconcile durableintent/execution/notifications; this record grants no third submission.",
+    "If the first delayed delivery wins, the second may truthfully fail at exclusive intent; accept only the actual winner and do not call that a productfailure.",
+    "Publish this explicit recovery decision alongside actual resulting evidence; original granted source and all15 full public bodies remain alreadyverified."
+  ],
+  "MacQueriesByRoot": 0,
+  "nativeReplayAuthorized": false,
+  "resourceRelease": false,
+  "ResearchHoldMiB": [
+    2624,
+    2304
+  ],
+  "separateGCPMiB": [
+    256,
+    512
+  ]
+}

@@ -1,0 +1,76 @@
+--- actual6d53
++++ custody-initial-refusal
+@@ -177,7 +177,63 @@
+  else:
+   b,_=regular(p,16*1024**2);assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+ assert bind(managed)==managedBinding and regular(managed,1024**2)[0]==managedRaw
+-document={"schema":"pinkha-heading-cold-native-failure-diagnostic/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
++
++# Observe the exact historical controls without treating their pre-Native mtimes as current truth.
++stagePath=ROOT/"heading-destination-preclaim/cold-controller-stage-r2.json"
++stageRaw,stageStat=regular(stagePath,4*1024**2)
++assert len(stageRaw)==1495720 and hashlib.sha256(stageRaw).hexdigest()=="a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b"
++stageValue=json.loads(stageRaw)
++historical=stageValue["existingNativeControlNodesAfter"]
++assert historical==stageValue["existingNativeControlNodesBefore"] and len(historical)==112
++assert len(stageValue["stagedControls"])==21
++currentControls=[]
++for name,row in sorted(stageValue["stagedControls"].items()):
++ rel=pathlib.PurePosixPath(name);assert not rel.is_absolute() and ".." not in rel.parts
++ p=N/rel;b,s=regular(p,16*1024**2)
++ assert str(p)==row["path"] and len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
++ assert (s.st_dev,s.st_ino,s.st_mtime_ns,stat.S_IMODE(s.st_mode))==(row["device"],row["inode"],row["mtimeNs"],row["mode"])
++ assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==row["gitBlob"]
++ currentControls.append({"name":name,"binding":bind(p),"gitBlob":row["gitBlob"]})
++historicalRows=[];historicalReadBytes=0
++for name,expected in sorted(historical.items()):
++ assert time.monotonic()-START<85
++ rel=pathlib.PurePosixPath(name);assert not rel.is_absolute() and ".." not in rel.parts
++ p=N/rel
++ try:s=p.lstat()
++ except FileNotFoundError:
++  historicalRows.append({"relative":name,"path":str(p),"expected":expected,"current":None,"differences":["absent"]});continue
++ actual={"mode":stat.S_IMODE(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino,
++         "mtimeNs":s.st_mtime_ns,"ctimeNs":s.st_ctime_ns,"size":s.st_size,"blocks512":s.st_blocks,"nlink":s.st_nlink}
++ if stat.S_ISREG(s.st_mode):
++  actual["type"]="file";assert p.resolve()==p and s.st_uid==501
++  b,a=regular(p,32*1024**2);historicalReadBytes+=len(b);assert historicalReadBytes<=32*1024**2
++  actual.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
++ elif stat.S_ISDIR(s.st_mode):
++  actual["type"]="directory";assert p.resolve()==p and s.st_uid==501
++  names=sorted(x.name for x in p.iterdir());assert len(names)<=4096;actual["children"]=names
++ elif stat.S_ISLNK(s.st_mode):
++  actual.update(type="symlink",target=os.readlink(p))
++ else:actual["type"]="unsupported"
++ a=p.lstat()
++ assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_blocks)==(a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns,a.st_ctime_ns,a.st_blocks)
++ differences=[key for key,value in expected.items() if actual.get(key)!=value]
++ historicalRows.append({"relative":name,"path":str(p),"expected":expected,"current":actual,"differences":differences})
++assert len(historicalRows)==112
++assert regular(stagePath,4*1024**2)[0]==stageRaw
++custodyAbsence=[]
++for q in [ROOT/"heading-destination-cold-r2-custody-r1",pathlib.Path("/Users/m1/.local/state/mac-storage/leases/pinkha-heading-destination-cold-r2-full-custody-r1.json")]:
++ assert not os.path.lexists(q)
++ custodyAbsence.append({"path":str(q),"lstatAbsent":True})
++historicalComparison={"stageBinding":bind(stagePath),"nodes":112,"rows":historicalRows,
++ "changed":[x["relative"] for x in historicalRows if x["differences"]],"regularBytesRead":historicalReadBytes,
++ "stagedControlFiles":currentControls,"custodyOutputAndLeaseAbsent":custodyAbsence,
++ "originalCustodySourceSHA256":"84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd",
++ "originalCustodyJob":"job_b54f0715df93","originalCustodyFailurePredicate":"line325: st.st_mtime_ns==row['mtimeNs']",
++ "historicalCustodyPID":None,"historicalCustodyPIDReason":"Not emitted before the original prewrite assertion",
++ "originalCustodyCurrentNumericClosureClaimed":False,"sourceOrMetadataWritten":False}
++
++document={"schema":"pinkha-heading-custody-initial-refusal-metadata/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
++ "readerPID":os.getpid(),"readerPGID":os.getpgrp(),"historicalControlComparison":historicalComparison,
+  "phase":str(P),"source":dispatch["source"],"dispatch":dispatch,"dispatchBinding":bind(N/"controller-cold-r2-dispatch.json"),
+  "dispatchRawBase64":base64.b64encode(dispatchBytes).decode(),"currentNumericObservations":observations,
+  "allCurrentNumericObservationsAbsent":True,"locks":locks,"managedLeaseBinding":managedBinding,
+@@ -198,7 +254,7 @@
+ raw=(json.dumps(document,sort_keys=True,separators=(",",":"))+"\n").encode();assert len(raw)<=48*1024**2
+ compressed=gzip.compress(raw,mtime=0);assert len(compressed)<=49*1024**2
+ signal.alarm(0)
+-print(json.dumps({"schema":"pinkha-heading-cold-native-failure-diagnostic-transport/1","rawBytes":len(raw),"rawSHA256":hashlib.sha256(raw).hexdigest(),
++print(json.dumps({"schema":"pinkha-heading-custody-initial-refusal-metadata-transport/1","rawBytes":len(raw),"rawSHA256":hashlib.sha256(raw).hexdigest(),
+  "gzipBytes":len(compressed),"gzipSHA256":hashlib.sha256(compressed).hexdigest(),"gzipBase64":base64.b64encode(compressed).decode(),
+  "selectedNodes":len(nodes),"selectedFiles":len(selectedNames),"selectedLogicalBytes":total,"controllerPID":60101,
+  "allCurrentNumericObservationsAbsent":True,"allThreeLocksFree":True,"nativeDispatched":True,"fullPrivateCacheCustodyComplete":False},sort_keys=True))

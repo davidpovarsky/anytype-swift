@@ -1,0 +1,87 @@
+--- actual258f
++++ custody-initial-refusal
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_READ_GRANT_SHA256="0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb"
++ROOT_READ_GRANT_SHA256="UNBOUND_ROOT_HEADING_CUSTODY_REFUSAL_READ"
+ assert len(ROOT_READ_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_READ_GRANT_SHA256),"Source-only read transport requires exact Root authority"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1")
+-SCRIPT=BASE/"read-cold-native-r2-failure-diagnostic-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7'
+-RECEIPT=BASE/"cold-native-r2-failure-diagnostic-transport-r1.json"
+-OUT=BASE/"cold-native-r2-failure-diagnostic-stdout-r1.bin"
+-ERR=BASE/"cold-native-r2-failure-diagnostic-stderr-r1.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1")
++SCRIPT=BASE/"read-heading-custody-initial-refusal-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='90ab6928f2120778cdf5101d0c237bd8713e4e7d05587206160b7d09bd6f8196'
++RECEIPT=BASE/"heading-custody-initial-refusal-transport-r1.json"
++OUT=BASE/"heading-custody-initial-refusal-stdout-r1.bin"
++ERR=BASE/"heading-custody-initial-refusal-stderr-r1.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ import stat,resource
+ assert sys.platform=="linux"
+@@ -17,8 +17,14 @@
+  priorPath=PRIOR_BASE/priorName;priorStat=priorPath.lstat()
+  assert stat.S_ISREG(priorStat.st_mode) and not priorPath.is_symlink()
+  priorBytes=priorPath.read_bytes();assert len(priorBytes)==priorSize and hashlib.sha256(priorBytes).hexdigest()==priorSHA
++CUSTODY_BINDINGS=[['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/receipt.json', 92168, '822fc4b2b83214e84e72d7fe9a7906c183247fe104be3fb7c2a909c40778699b'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/stdout.txt', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/execution/stderr.txt', 310, 'cb6f3ecd24f7e6c9a4c4fc86b648e26efc5025b29ffd1a60230d9aae54c9ccdc'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/custody-invocation-intent-r1.json', 514, 'b0c7896911022aceacb15fb19749841d813bd94a7840fc84a3a0fb46c0dee195'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/actual-custody-job-terminal-r1.json', 1936, 'd0741e28831cd3d7e850b0aa3aa8b669826b46eb0649e8f39dbf053d7ec7d452'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/actual-prewrite-failure-source-and-gcp-closure-r1.json', 5933, '19720bd968d482102f74ff479b78a482e97f683ccc78a0e7423729d36bccf420'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/root-one-heading-cold-r2-custody-grant-r1.json', 7815, '0ab6855638faca9ce1aeeba7cf27dae78c8e1e90db40e50f4a2f14a20ed91c80'], ['/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/root-one-idempotent-transport-recovery-r1.json', 4071, 'b0d8d77c29fb446fd50698b9870eb93e09890e0c4c1b66908b36eb5f09cae73d']]
++for custodyName,custodySize,custodySHA in CUSTODY_BINDINGS:
++ custodyPath=pathlib.Path(custodyName);custodyStat=custodyPath.lstat()
++ assert stat.S_ISREG(custodyStat.st_mode) and not custodyPath.is_symlink()
++ custodyBytes=custodyPath.read_bytes();assert len(custodyBytes)==custodySize and hashlib.sha256(custodyBytes).hexdigest()==custodySHA
++
+ priorReadClosureObservations=[]
+-for priorIdentity in [2343113,2343106,2343114]:
++for priorIdentity in [2343113,2343106,2343114,2392331,2392324,2392334]:
+  priorObservation={"identity":priorIdentity,"notSignalAuthority":True}
+  for priorLabel,priorFn in [("pidState",os.kill),("groupState",os.killpg)]:
+   try:priorFn(priorIdentity,0);priorObservation[priorLabel]="PRESENT"
+@@ -26,7 +32,7 @@
+   except PermissionError:priorObservation[priorLabel]="EPERM"
+  assert priorObservation["pidState"]==priorObservation["groupState"]=="ESRCH",priorObservation
+  priorReadClosureObservations.append(priorObservation)
+-r={"schema":"pinkha-heading-cold-native-failure-diagnostic-ssh/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"readScope":"Selected complete actual R2 failure metadata/logs and original source/owned-process checks; private-cache custody pending","nativeDispatched":False,"fileBackedStdin":True,"remoteReadDeadlineSeconds":90,"outerWaitSeconds":120,"state":"preparing"}
++r={"schema":"pinkha-heading-custody-initial-refusal-ssh/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"readScope":"Selected complete actual R2 failure metadata/logs and original source/owned-process checks; private-cache custody pending","nativeDispatched":False,"fileBackedStdin":True,"remoteReadDeadlineSeconds":90,"outerWaitSeconds":120,"state":"preparing"}
+ r["priorNativeFailure"]={"job":"job_3d05db7758c2","proofSHA256":"e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8","freshGCPNumericObservations":priorReadClosureObservations,"actualRemoteControllerPID":60101,"noNativeReplay":True}
+ p=None;retired=False
+ def save():
+@@ -75,14 +81,18 @@
+  r["stderr"]={"path":str(ERR),"bytes":ERR.stat().st_size,"sha256":hashlib.sha256(ERR.read_bytes()).hexdigest()}
+  assert OUT.stat().st_size<=66*1024**2 and ERR.stat().st_size<=1024**2
+  value=json.loads(OUT.read_bytes())
+- assert value["schema"]=="pinkha-heading-cold-native-failure-diagnostic-transport/1"
++ assert value["schema"]=="pinkha-heading-custody-initial-refusal-metadata-transport/1"
+  compressed=base64.b64decode(value["gzipBase64"],validate=True)
+  assert len(compressed)==value["gzipBytes"]<=49*1024**2 and hashlib.sha256(compressed).hexdigest()==value["gzipSHA256"]
+  import gzip,stat
+  raw=gzip.decompress(compressed)
+  assert len(raw)==value["rawBytes"]<=48*1024**2 and hashlib.sha256(raw).hexdigest()==value["rawSHA256"]
+  document=json.loads(raw)
+- assert document["schema"]=="pinkha-heading-cold-native-failure-diagnostic/1"
++ assert document["schema"]=="pinkha-heading-custody-initial-refusal-metadata/1"
++ assert document["historicalControlComparison"]["nodes"]==112 and len(document["historicalControlComparison"]["rows"])==112
++ assert len(document["historicalControlComparison"]["stagedControlFiles"])==21 and all(x["lstatAbsent"] for x in document["historicalControlComparison"]["custodyOutputAndLeaseAbsent"])
++ assert document["historicalControlComparison"]["originalCustodyCurrentNumericClosureClaimed"] is False and document["historicalControlComparison"]["sourceOrMetadataWritten"] is False
++ assert document["readerPID"]>1 and document["readerPGID"]>1
+  assert document["allCurrentNumericObservationsAbsent"] and len(document["locks"])==3 and all(x["free"] for x in document["locks"])
+  assert document["nativeDispatched"] is True and document["grammarDispatched"] is True and document["managedLeaseFinished"]
+  assert document["sourceInputsRehashed"]==301 and document["originalContractsRehashed"]==13 and document["originalDependencyFilesRehashed"]==417
+@@ -115,14 +125,16 @@
+  metadata["compressedSelectedOriginals"]={"path":str(archive),"bytes":len(compressed),"sha256":hashlib.sha256(compressed).hexdigest()}
+  metadata["notFullArchiveCustody"]=True
+  assert len(json.dumps(metadata,sort_keys=True).encode())<=4*1024**2
+- proof=BASE/"actual-cold-native-r2-failure-diagnostic-r1.json"
++ proof=BASE/"actual-heading-custody-initial-refusal-r1.json"
+  with proof.open("x") as f:json.dump(metadata,f,sort_keys=True,indent=2);f.write("\n")
+  r["remoteSummary"]={"proofPath":str(proof),"proofBytes":proof.stat().st_size,"proofSHA256":hashlib.sha256(proof.read_bytes()).hexdigest(),
+   "completeSelectedGzipSHA256":value["gzipSHA256"],"selectedNodeCount":document["selectedNodeCount"],"selectedFileCount":document["selectedFileCount"],
+   "selectedLogicalBytes":document["selectedLogicalBytes"],"allCurrentNumericObservationsAbsent":True,"allThreeLocksFree":True,
+   "originalNativeDispatched":True,"nativeWaitedCode":document["nativeWaitedCode"],"actualTestCounts":document["actualTestCounts"],
+   "whichCeilingsExceeded":document["whichCeilingsExceeded"],"sourceInputsRehashed":301,"originalContractsRehashed":13,"originalDependencyFilesRehashed":417,
+-  "fullPrivateCacheCustodyComplete":False}
++  "fullPrivateCacheCustodyComplete":False,"readerPID":document["readerPID"],"readerPGID":document["readerPGID"],
++  "historicalControlDifferences":document["historicalControlComparison"]["changed"],"historicalControlNodes":112,
++  "custodyOutputAndLeaseAbsent":True,"originalCustodyCurrentNumericClosureClaimed":False}
+  r["remotePhaseClosure"]="ACTUAL_ORIGINAL_REGISTERED_CHILDREN_AND_CONTROLLER_ABSENT_THREE_LOCKS_FREE_CUSTODY_PENDING"
+  r["state"]="closed" if r["transportClosure"]["verified"] else "closure_pending"
+ except BaseException as error:
