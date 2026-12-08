@@ -1,0 +1,12 @@
+{
+  "actual": {
+    "duration": 0.36,
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nNameError: name 'true' is not defined. Did you mean: 'True'?",
+    "returncode": 1
+  },
+  "cause": "Python evidence author inserted a JSON object literal with true/null instead of parsing the JSON string; all preceding read-only exact byte checks completed, no output file had been written",
+  "correction": "Use json.loads of the retained complete JSON text; runtime sources unchanged",
+  "phase": "GCP evidence intake after actual job exit0; no source or Mac action",
+  "schema": "pinkha-shared18-gcp-intake-json-literal-diagnostic/1"
+}
