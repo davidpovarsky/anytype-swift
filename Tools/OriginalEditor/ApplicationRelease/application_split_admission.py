@@ -811,17 +811,20 @@ def verify_release_debug_split(qualification, before):
     consumer_local = consumer.get('local_execution', {})
     require(retained == result.get('retained_signed_consumer')
             and retained.get('framework_producer') == before['execution_identity']
+            and consumer == result.get('execution_identity')
+            and consumer_local == result.get('split_execution')
             and consumer.get('producer_kind') == 'local-mac'
             and consumer.get('run_id') == contract['consumer']['execution_id']
             and consumer.get('source_sha') == before['head_sha']
+            and consumer_local.get('schema') == SCHEMA
+            and consumer_local.get('role') == 'consumer'
             and consumer_local.get('host') == contract['consumer']['host']
             and consumer_local.get('execution_id') == contract['consumer']['execution_id']
-            and consumer_local.get('root') == contract['consumer']['root']
-            and consumer_local.get('work_root') == contract['consumer']['work']
-            and consumer_local.get('evidence_root') == contract['consumer']['evidence']
-            and consumer_local.get('source_sha') == contract['source']['sha']
-            and consumer_local.get('source_tree') == contract['source']['tree']
-            and consumer_local.get('head_branch') == contract['source']['branch']
+            and consumer_local.get('source') == contract['source']
+            and consumer_local.get('compiler') == contract['compiler']
+            and consumer_local.get('consumer') == contract['consumer']
+            and consumer_local.get('contract_sha256') == canonical(contract)
+            and consumer_local.get('handoff_sha256') == canonical(handoff)
             and consumer != before['execution_identity'],
             'Release cannot relabel the independent signed consumer')
     return {'status': 'ORIGINAL_COMPLETED_SPLIT_DEBUG_INPUT_VERIFIED',

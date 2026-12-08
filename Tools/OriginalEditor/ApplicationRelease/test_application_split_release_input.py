@@ -90,14 +90,14 @@ class ReleaseSplitInputControls(unittest.TestCase):
                     'producer_kind': 'local-mac', 'source_sha': self.before['head_sha'],
                     'run_id': contract['consumer']['execution_id'],
                     'local_execution': {
+                        'schema': transport.SCHEMA, 'role': 'consumer',
                         'host': contract['consumer']['host'],
                         'execution_id': contract['consumer']['execution_id'],
-                        'root': contract['consumer']['root'],
-                        'work_root': contract['consumer']['work'],
-                        'evidence_root': contract['consumer']['evidence'],
-                        'source_sha': contract['source']['sha'],
-                        'source_tree': contract['source']['tree'],
-                        'head_branch': contract['source']['branch'],
+                        'source': copy.deepcopy(contract['source']),
+                        'compiler': copy.deepcopy(contract['compiler']),
+                        'consumer': copy.deepcopy(contract['consumer']),
+                        'contract_sha256': transport.canonical(contract),
+                        'handoff_sha256': transport.canonical(self.handoff),
                     },
                 },
             },
@@ -112,6 +112,8 @@ class ReleaseSplitInputControls(unittest.TestCase):
         }
 
         result['retained_signed_consumer'] = copy.deepcopy(self.q['retained_signed_consumer'])
+        result['execution_identity'] = copy.deepcopy(self.q['retained_signed_consumer']['consumer_producer'])
+        result['split_execution'] = copy.deepcopy(result['execution_identity']['local_execution'])
 
     def tearDown(self):
         self.temp.cleanup()
@@ -211,20 +213,33 @@ class ReleaseSplitInputControls(unittest.TestCase):
         q['retained_signed_consumer']['artifact'] = 'unreturned'
         with self.assertRaises(ValueError):
             self.verify(q)
-        for key, value in (
-            ('root', '/tmp/other-consumer'),
-            ('work_root', '/tmp/other-work'),
-            ('evidence_root', '/tmp/other-evidence'),
-            ('execution_id', 'local-' + str(uuid.uuid4())),
-            ('source_sha', '0' * 40),
-            ('source_tree', '0' * 40),
-            ('head_branch', 'other-branch'),
+        for path, value in (
+            (('consumer', 'root'), '/tmp/other-consumer'),
+            (('consumer', 'work'), '/tmp/other-work'),
+            (('consumer', 'evidence'), '/tmp/other-evidence'),
+            (('execution_id',), 'local-' + str(uuid.uuid4())),
+            (('source', 'sha'), '0' * 40),
+            (('source', 'tree'), '0' * 40),
+            (('source', 'branch'), 'other-branch'),
+            (('contract_sha256',), '0' * 64),
+            (('handoff_sha256',), '0' * 64),
         ):
             q = copy.deepcopy(self.q)
-            q['retained_signed_consumer']['consumer_producer']['local_execution'][key] = value
-            q['split_host_execution']['consumer_receipt']['retained_signed_consumer'] = copy.deepcopy(
-                q['retained_signed_consumer'])
-            with self.subTest(field=key), self.assertRaises(ValueError):
+            local = q['retained_signed_consumer']['consumer_producer']['local_execution']
+            target = local
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            result = q['split_host_execution']['consumer_receipt']
+            result['retained_signed_consumer'] = copy.deepcopy(q['retained_signed_consumer'])
+            result['execution_identity'] = copy.deepcopy(q['retained_signed_consumer']['consumer_producer'])
+            result['split_execution'] = copy.deepcopy(local)
+            with self.subTest(field=path), self.assertRaises(ValueError):
+                self.verify(q)
+        for field in ('execution_identity', 'split_execution'):
+            q = copy.deepcopy(self.q)
+            q['split_host_execution']['consumer_receipt'][field] = {}
+            with self.subTest(returned_field=field), self.assertRaises(ValueError):
                 self.verify(q)
 
     def test_release_receipt_cannot_replace_original_debug(self):
