@@ -1,0 +1,11 @@
+# Original Bookmark15 candidate R6 source integration
+
+This source-only continuation integrates the independently reviewed original live-allocation fix from 6a934c1232a861e1bf43efafe99924f692b403e4 and its independent peer at e90079d512914ebc308aedb38fcee55484022359. It retains original product fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4 and all fifteen original regression methods. The prior R5 failure, full raw receipts, baseline failures, source and physical custody remain unchanged.
+
+The controller is the exact qualified helper derivative with three fresh candidate-r6 phase literals. All five component inputs are recomputed to 82,759 bytes, including the 55,660-byte controller. The supervisor changes only phase/hash bindings and the exact sourceInputBytes equality from 80,840 to 82,759; its unchanged 24 MiB whole-process limit and all source, lifecycle, time, result and custody predicates remain. Original bootstrap, closure and eighteen launcher helper bodies remain unchanged. No alternate runner is introduced.
+
+The original generic reviewInputs dictionary additionally binds the complete original R5 failure disposition, helper source peer, genuine retained22 filesystem controls and complete peer publication readback. The original three canonical private proof bodies (48,810 bytes) remain private, copied unchanged and excluded from Git. Whole inverse records contain safe source, hashes and paths only.
+
+Root alone authors this isolated integration following Engine's explicit handoff. The original Engine runtime identity remains in inert templates for a future actual operator handoff; Root does not execute under that identity. Both actual allocation/launch files remain absent and authorization remains false/UNBOUND. The currently held PDF forecast is represented honestly in the source spec. A future one-use grant must bind the then-current role/peers and repeat original live admission after actual closure. This source publication allocates no Native work.
+
+The source author completed once on GCP: original nine author helpers exact,34 outputs,44 protected complete bodies,12 full forward/reverse chains,21 unchanged inputs and all15 unchanged fixtures. No Mac stage, Swift compiler, new runtime controls or Native retry ran. Independent source peer and complete publication readback are the next source gates.
