@@ -1,0 +1,124 @@
+{
+  "adapters": [
+    {
+      "derived": "application_split_release_package_cache.py",
+      "derived_sha256": "008f1250f58919a50f79b30c633b5df19b0b30071a19718610aa91411f00cf95",
+      "edits": [
+        [
+          "POLICY = HERE / \"application-release-package-cache.json\"",
+          "POLICY = HERE / \"application-split-release-package-cache.json\""
+        ],
+        [
+          "POLICY_SHA256 = \"f08674e13d788cc95d058ed8ff79885ba742c7b1a90e74614066e68f0523e1ff\"",
+          "POLICY_SHA256 = \"94bde5fa027ef023fc70aef1e68edbc41c691e0828fe9a0bc0cb5fed40393f07\""
+        ],
+        [
+          "SOURCE = \"f34d0ffecf613c1219ac5bab00ae2bde2ca03507\"",
+          "SOURCE = \"917570b6e00a86235f62261ea31e4f0277f0a42d\""
+        ],
+        [
+          "DEBUG_OWNER = \"local-b8279783-2661-4e9a-a366-035cfaf4ca9f\"",
+          "DEBUG_OWNER = \"local-ee2fdc2e-75c0-4631-8535-a05bed8266fc\""
+        ],
+        [
+          "HANLIN = \"50b69740252c519d46a46ec0e766b17cf25c8064\"",
+          "HANLIN = \"284b54803ab9708526cb19afcd5b89f36b72b141\""
+        ],
+        [
+          "from application_relocate_package_cache import relocate",
+          "from application_split_relocate_package_cache import relocate"
+        ]
+      ],
+      "original": "application_release_package_cache.py",
+      "original_sha256": "01fd8d2fc76506b309ce2002d24a46b3b37095fdfe4429e16b6cdb91020a8e5f"
+    },
+    {
+      "derived": "application_split_relocate_package_cache.py",
+      "derived_sha256": "e9a0e60c16ce14481fd5b3f809c0976dbdd7629907c5be9641e8790b7157a77c",
+      "edits": [
+        [
+          "from application_release_package_cache import read_policy",
+          "from application_split_release_package_cache import read_policy"
+        ]
+      ],
+      "original": "application_relocate_package_cache.py",
+      "original_sha256": "b14318e4608cd2a8c06dd0807880465c77a8c034c1d7486301e13091d979eb9c"
+    }
+  ],
+  "cache_validation_predicates_modified": false,
+  "clone_algorithm_modified": false,
+  "debug_owner": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+  "derived_files": {
+    "application-split-release-package-cache.json": {
+      "bytes": 115886,
+      "sha256": "94bde5fa027ef023fc70aef1e68edbc41c691e0828fe9a0bc0cb5fed40393f07"
+    },
+    "application_split_release_package_cache.py": {
+      "bytes": 9848,
+      "sha256": "008f1250f58919a50f79b30c633b5df19b0b30071a19718610aa91411f00cf95"
+    },
+    "application_split_relocate_package_cache.py": {
+      "bytes": 7389,
+      "sha256": "e9a0e60c16ce14481fd5b3f809c0976dbdd7629907c5be9641e8790b7157a77c"
+    }
+  },
+  "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "new_native_acceptance": false,
+  "original_files": {
+    "application-release-package-cache.json": {
+      "bytes": 118680,
+      "sha256": "f08674e13d788cc95d058ed8ff79885ba742c7b1a90e74614066e68f0523e1ff"
+    },
+    "application_release_package_cache.py": {
+      "bytes": 9836,
+      "sha256": "01fd8d2fc76506b309ce2002d24a46b3b37095fdfe4429e16b6cdb91020a8e5f"
+    },
+    "application_relocate_package_cache.py": {
+      "bytes": 7383,
+      "sha256": "b14318e4608cd2a8c06dd0807880465c77a8c034c1d7486301e13091d979eb9c"
+    }
+  },
+  "original_source": "3d6309af1e184636303017c0089cae33b6967b94",
+  "original_split_qualification": {
+    "compiler": {
+      "evidence": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence",
+      "execution_id": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+      "host": {
+        "architecture": "arm64",
+        "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "system": "Darwin"
+      },
+      "root": "/Users/m1/builds/otz-sdk-successor-475cf768/source",
+      "work": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work"
+    },
+    "consumer": {
+      "evidence": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source/build/split-consumer01-evidence",
+      "execution_id": "local-527213e5-a3b1-4bdc-a38a-1e3e3dcaa99d",
+      "host": {
+        "architecture": "arm64",
+        "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "system": "Darwin"
+      },
+      "root": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source",
+      "work": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source/build/split-consumer01-work"
+    },
+    "new_native_or_release_acceptance": false,
+    "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "status": "ORIGINAL_COMPLETED_SPLIT_DEBUG_INPUT_VERIFIED"
+  },
+  "package_clone_performed": false,
+  "preview_only": false,
+  "qualification": {
+    "path": "build/split-compiler01-work/distribution/QUALIFICATION.json",
+    "sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830"
+  },
+  "ready_for_staging": true,
+  "relocation_predicates_modified": false,
+  "schema": "otzaria.original-editor.split-release-package-cache-inverse/1",
+  "source_before": {
+    "path": "build/split-compiler01-evidence/source-before.json",
+    "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+  },
+  "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+  "status": "BOUND_TO_ACTUAL_COMPLETE_SPLIT_DEBUG_QUALIFICATION"
+}

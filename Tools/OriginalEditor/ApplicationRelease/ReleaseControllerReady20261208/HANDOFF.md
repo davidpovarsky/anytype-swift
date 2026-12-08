@@ -1,0 +1,7 @@
+# Committed Release controller closure
+
+This closure combines source-bound package-cache controller0c25, actual serialized Debug proof repair22e98 and independently reviewed capture8f83 (cherry-picked as caa7fa9). All final cache outputs bind the actual ownership-qualified Debug qualification74a8b34e. The cache policy, two helpers and inverse are tracked beside the original and generated native/capture helpers. No external helper import directory is needed or admitted.
+
+The combined import probe resolved the Release runner, cache, relocation and three capture modules physically inside the tracked control prefix. The original Debug transport binding accepted the actual qualification and read its returned hash-bound execution proofs. All21 regenerated native outputs were already byte-identical to the reviewed capture outputs. The prior failed actual-shape activation is retained. Earlier source-matched45cache/native controls,39original inverses,13actualshape tests+13actual tamper controls and16capture controls remain valid; no optional full rerun was performed.
+
+The post-commit external READY.json binds controller_observation to the final commit and exact loaded helper hashes. Root owns the actual Release invocation using the existing source/ABI receipts, current phase capacity and a fresh owned work/evidence directory. No SourcePackages clone, resolver, native compilation or Release product acceptance occurred in this preparation.

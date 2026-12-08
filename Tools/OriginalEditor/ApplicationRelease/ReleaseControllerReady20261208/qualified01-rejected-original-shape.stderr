@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 267, in <module>
+    print(json.dumps(prepare(args.root, args.evidence, args.control, args.destination,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 237, in prepare
+    qualification_proof = verify_release_debug_split(actual, before)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/application_split_admission.py", line 796, in verify_release_debug_split
+    require(observation.get('schema') == SCHEMA
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/application_split_transport.py", line 28, in require
+    raise ValueError(message)
+ValueError: Release split controller is not the original qualified controller
