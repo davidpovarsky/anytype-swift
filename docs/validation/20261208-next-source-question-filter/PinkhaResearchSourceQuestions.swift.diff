@@ -1,0 +1,21 @@
+--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift
++++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift
+@@ -268,6 +268,18 @@
+         unavailableRecordCount = membership.unavailableRecordCount
+     }
+ 
++    /// Local presentation over the original linked rows. Matching follows the
++    /// board's text/resolution, kind and open/resolved rules; every returned Row
++    /// retains the complete input and canonical record witnesses for fresh actions.
++    public func filteredRows(query: String = "", includesResolved: Bool = true,
++                             kind: PinkhaQuestionKind? = nil) -> [Row] {
++        let board = PinkhaResearchBoardProjection(spaceID: input.spaceID, sources: [],
++            questions: rows.map(\.question), related: nil, query: query,
++            includesResolved: includesResolved, questionKind: kind)
++        let matchingIDs = Set(board.questions.map(\.id))
++        return rows.filter { matchingIDs.contains($0.id) }
++    }
++
+     /// Resolve a reviewed row only from a fresh authorized projection. A retained
+     /// question ID cannot survive an unlink, retarget, recapture, payload change,
+     /// accepted-snapshot replacement or a change to the original link set.

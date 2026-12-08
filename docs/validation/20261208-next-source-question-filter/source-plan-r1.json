@@ -1,0 +1,84 @@
+{
+  "schema": "original-product-source-plan-v1",
+  "createdAtUTC": "2026-12-08T19:03:57.288981+00:00",
+  "task": "1221296018507344",
+  "parent": "1219881052322677",
+  "branch": "codex/chatgpt-wave15-next-source-question-filter-20261208",
+  "parentCommit": "307f06876910888a4344d0ae22dd5b76ae204c85",
+  "sharedCommitObserved": "83eac610282470663ef9ae493070ee4576f07d49",
+  "positiveOriginalOwnershipStory": "1221197087124426",
+  "scope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionFilteringTests.swift"
+  ],
+  "docsPrefix": "docs/validation/20261208-next-source-question-filter/",
+  "preservedBatching": {
+    "product": "bcf707b073a3fbd2500bf352ce129e45f02f4f4a",
+    "delivery": "307f06876910888a4344d0ae22dd5b76ae204c85",
+    "sourceCoreSHA256": "7ae489e1056a64bfbdf0ac1f51cdefc62e150c434b06cb62b0652e5606e48917",
+    "peerSHA256": "7e6ea004a66a90e7220a789a1b9826ab4945c18e000cd92af3e1ee9b424837a4"
+  },
+  "problem": "The original single-source sheet presents every linked question in the current document without local question/resolution search, kind or open/resolved filtering.",
+  "behavior": [
+    "Matching delegates to the existing original BoardProjection; all whitespace-separated terms must match original question text or resolution, with original case/diacritic rules.",
+    "Only original linked Row values are selected, in original order and UUID identity, retaining full Input and complete canonical record witnesses.",
+    "No provider read, canonical membership change, row reconstruction or authority-input reduction occurs when local filters change.",
+    "The native View provides text search, kind and resolved controls, clear action, shown/loaded counts and a distinct filter-empty state.",
+    "The UI explicitly says these local filters are separate from board filters and apply only to this source in the current document.",
+    "Every control binding synchronously retires the original pending navigation before changing local filter state.",
+    "Full unavailable link counts remain visible independently of filtering. Original accepted-generation and full authorized fresh-read/navigation paths remain byte-identical."
+  ],
+  "excluded": [
+    "WorkspaceModel/View",
+    "BoardProjection/Models",
+    "provider/repository/capture/SDK/T5/index/schema",
+    "TopicQuestions source or filters",
+    "all original fixtures",
+    "native controls/package/dependencies"
+  ],
+  "ownershipAudit": {
+    "job": "job_5a4afda081f2",
+    "proof": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-question-filter-preclaim-r1/complete-original-exact-ownership-and-closure-r1.json",
+    "sha256": "c300e76a9ac9a5de6783e01ebae34d29258df5683042d2bb94b1d6585c625ece",
+    "commands": 2388,
+    "observedExactScopeConflicts": 0,
+    "knownHistoricalCopiesMatchOwnHEAD": true,
+    "discoveryTruncated": true,
+    "unknownOwnersRemainProtected": true,
+    "remoteReaderSelfAbsence": "NOT_SEPARATELY_OBSERVED"
+  },
+  "resources": {
+    "MacSourceMiB": [
+      64,
+      256
+    ],
+    "MacNativeMiB": [
+      0,
+      0
+    ],
+    "separateGCPMiB": [
+      256,
+      512
+    ]
+  },
+  "validation": {
+    "completeTextInverse": "PASS",
+    "protectedOriginalRegions": "PASS",
+    "oldSourceMethods": 7,
+    "oldPresentationMethods": 5,
+    "unchangedBatchMethods": 10,
+    "newFilterMethods": 10,
+    "focusedSource22": "NOT_RUN",
+    "SwiftCompiler": "NOT_RUN",
+    "AppTypecheck": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "device": "NOT_RUN",
+    "performance": "NOT_MEASURED"
+  },
+  "informationClassification": {
+    "publicSafe": "Own source, original source diffs/inverses, semantic/mechanical proofs and hash-only private evidence references.",
+    "private": "Full host observations, registries, heartbeats, inbox, task bodies and inherited ownership payloads remain GCP/Mac-only."
+  }
+}
