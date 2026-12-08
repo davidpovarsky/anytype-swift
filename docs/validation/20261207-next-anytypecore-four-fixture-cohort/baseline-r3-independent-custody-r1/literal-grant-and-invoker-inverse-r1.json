@@ -1,0 +1,84 @@
+{
+  "schema": "pinkha.core40.r3.custody-literal-grant-and-one-use-inverse/1",
+  "grantSHA256": "faa2a1c11d15c9d6d51c89220aed9e7a41be7d9372de0e25593dc6812019fbd4",
+  "originalLauncherSHA256": "7a9094aaa60b1daa38359c6493f9f5a1f2b0ad380cd0830e9f201e31bfe665b9",
+  "boundLauncherSHA256": "f15d6b16e06f8489c1f7ec38cf9b0ce829a96a628b112b2624b20d98eea673af",
+  "launcherOnlyChangedLiteral": {
+    "old": "UNBOUND_SEPARATE_ROOT_INDEPENDENT_R3_CUSTODY_READ_GRANT",
+    "new": "faa2a1c11d15c9d6d51c89220aed9e7a41be7d9372de0e25593dc6812019fbd4"
+  },
+  "originalInvokerSHA256": "3a4984548f2d8e24013bcb951c55bef7111939b582997db99a49620bf4e7beb4",
+  "invokerSHA256": "56d57cf91c7af8eeecb13553bc2ac2d630ce51d744e2c787f267ed9e28703293",
+  "invokerOperations": [
+    {
+      "old": "baseline-r3-actual-failure-observation-r1",
+      "new": "baseline-r3-independent-custody-r1",
+      "count": 1,
+      "beforeSHA256": "3a4984548f2d8e24013bcb951c55bef7111939b582997db99a49620bf4e7beb4",
+      "afterSHA256": "83121c2afd96994fb1f66fb563881e1eab493cca5526f8768dfa38fbc43194a0"
+    },
+    {
+      "old": "authorized-one-raw-read-invocation-r1.py",
+      "new": "authorized-one-custody-read-invocation-r1.py",
+      "count": 1,
+      "beforeSHA256": "83121c2afd96994fb1f66fb563881e1eab493cca5526f8768dfa38fbc43194a0",
+      "afterSHA256": "460e975147031d8eb139fb70ba330409da49b43d8ef99710e6353e1a6f848459"
+    },
+    {
+      "old": "(\"actual-failure-mac1-r2.py\",\"d9e8d8c8b409b30a837e88a80e9a21c1160e2321ef59de01799d7855ab8f2f7b\"),(\"launch-actual-failure-read-r1.py\",\"dd6385d470fe75f88c9ba05a0b0b2035225bbb578a41bead3fac5a2181262efa\"),(\"whole-reader-source-inverse-r1.json\",\"9065b14709167cf332e4c36f0028d8c2a724b35a78a5ec9ed094089d08e51739\"),(\"root-one-original-raw-read-grant-r1.json\",\"d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b\")",
+      "new": "(\"read-current-originals-r1.py\",\"71e9c28404d64c8988ff4d0e96836c50f32b508bbaaf317afb40a4ca1442d749\"),(\"launch-current-originals-r1.py\",\"f15d6b16e06f8489c1f7ec38cf9b0ce829a96a628b112b2624b20d98eea673af\"),(\"whole-source-inverse-r1.json\",\"f2407f9ccc8e638465b246b54a489567b2a01f208e4e575e25d12f07ca452aa9\"),(\"root-one-original-r3-custody-read-grant-r1.json\",\"faa2a1c11d15c9d6d51c89220aed9e7a41be7d9372de0e25593dc6812019fbd4\")",
+      "count": 1,
+      "beforeSHA256": "460e975147031d8eb139fb70ba330409da49b43d8ef99710e6353e1a6f848459",
+      "afterSHA256": "3ac390a4173550ff0bf9007c231d1bcae18f8a6234b0c22d6d231dabbaddf0c7"
+    },
+    {
+      "old": "(\"actual-failure-mac1-r2.stdout\",\"actual-failure-mac1-r2.stderr\",\"actual-failure-mac1-r2.json\",\"actual-failure-audit-transport-r2.json\",\"root-one-read-invocation-intent-r1.json\")",
+      "new": "(\"execution\",\"root-one-custody-read-invocation-intent-r1.json\")",
+      "count": 1,
+      "beforeSHA256": "3ac390a4173550ff0bf9007c231d1bcae18f8a6234b0c22d6d231dabbaddf0c7",
+      "afterSHA256": "a127dbfbe9f2e3bf0e49b2a97827aef1e5160a5e8ed2eb70450424f7ef825cfa"
+    },
+    {
+      "old": "\"AUTHORIZED_ORIGINAL_FAILURE_READ_ONLY\"",
+      "new": "\"AUTHORIZED_ORIGINAL_FAILURE_COMPLETE_CUSTODY_READ_ONLY\"",
+      "count": 1,
+      "beforeSHA256": "a127dbfbe9f2e3bf0e49b2a97827aef1e5160a5e8ed2eb70450424f7ef825cfa",
+      "afterSHA256": "56f6c5928da5724f2ef17c32cbd7b3483c20abce1440ac1460fa3efdab44d933"
+    },
+    {
+      "old": "Root d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b one original bounded raw read; no native replay",
+      "new": "Root faa2a1c11d15c9d6d51c89220aed9e7a41be7d9372de0e25593dc6812019fbd4 one original bounded complete custody read; no native replay",
+      "count": 1,
+      "beforeSHA256": "56f6c5928da5724f2ef17c32cbd7b3483c20abce1440ac1460fa3efdab44d933",
+      "afterSHA256": "3c96a1a6d4e179b76b497c7cb2a70644dfa598337432cd92b0085d8d93e24064"
+    },
+    {
+      "old": "grantSHA256=\"d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b\"",
+      "new": "grantSHA256=\"faa2a1c11d15c9d6d51c89220aed9e7a41be7d9372de0e25593dc6812019fbd4\"",
+      "count": 1,
+      "beforeSHA256": "3c96a1a6d4e179b76b497c7cb2a70644dfa598337432cd92b0085d8d93e24064",
+      "afterSHA256": "2e048f33398a1d6abf3323596d635ffb2ab968d29ab4e26bdfc751b2c62a528d"
+    },
+    {
+      "old": "(P/\"root-one-read-invocation-intent-r1.json\")",
+      "new": "(P/\"root-one-custody-read-invocation-intent-r1.json\")",
+      "count": 1,
+      "beforeSHA256": "2e048f33398a1d6abf3323596d635ffb2ab968d29ab4e26bdfc751b2c62a528d",
+      "afterSHA256": "dc951fe658b2775dacea1e2b906c756d59a96e34f0cee406df305fe14e1c9dcc"
+    },
+    {
+      "old": "str(P/\"launch-actual-failure-read-r1.py\")",
+      "new": "str(P/\"launch-current-originals-r1.py\")",
+      "count": 1,
+      "beforeSHA256": "dc951fe658b2775dacea1e2b906c756d59a96e34f0cee406df305fe14e1c9dcc",
+      "afterSHA256": "56d57cf91c7af8eeecb13553bc2ac2d630ce51d744e2c787f267ed9e28703293"
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "maxSubmissions": 1,
+  "maxSSH": 1,
+  "NativeActions": 0,
+  "resourceRelease": false,
+  "exclusiveIntentBeforeExec": true,
+  "automaticRetry": false
+}
