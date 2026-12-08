@@ -1,0 +1,216 @@
+{
+  "MacActions": 0,
+  "NativeInvocations": 0,
+  "actualCustodyGrantIssuedByThisReview": false,
+  "actualResultBindings": {
+    "all90OriginalIdentitiesFromActualCommands": true,
+    "archive": {
+      "allMembersReadBack": true,
+      "allOwnedCommandGroupsClosed": true,
+      "archive": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/complete-phase.tar.gz",
+      "bytes": 423025682,
+      "fileBytes": 815819302,
+      "liveTreesStable": true,
+      "manifest": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/complete-manifest.json",
+      "manifestSHA256": "406731dd049068e54cc827a02249619f8a0758b34c1482cbc86901c4e91d06b3",
+      "members": 9949,
+      "sha256": "790ec510e77cf1dcdddeb11b86b0a72ecc30bfa56bfec15e54e2084ecbe2fcb1"
+    },
+    "futureAbsentIdentitiesRequired": 91,
+    "nativeCounts": {
+      "failedTests": 0,
+      "passedTests": 10,
+      "skippedTests": 0,
+      "totalTestCount": 10
+    },
+    "nativeExit": 0,
+    "nativeJob": "job_e9b8885e40b2",
+    "observedWrapperPeakBytes": 34947072,
+    "originalWrapperAllowanceBytes": 50331648,
+    "priorRawReaderPID": 62192,
+    "rawReadJob": "job_ec138bf7534b"
+  },
+  "atUTC": "2026-12-08T09:31:50.382468+00:00",
+  "checker": {
+    "bytes": 20680,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/verify-whole-original-custody-source-r2.py",
+    "sha256": "8ee03b1a01eee52b9fac81620ef3841a60b78ae1fff6d771dab2400e5ff8d53b"
+  },
+  "findings": [
+    {
+      "area": "Original mechanism and inverse",
+      "detail": "Both complete parent-to-child-to-parent indexed chains replay exactly: 38 reader and 13 launcher operations. All 46 reader and 37 launcher requested literal forward operations reproduce the same frozen source. All eight reader and three launcher helper bodies are byte-identical including complete original lines; the producer's AST-segment digests also match.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Whole protected history and current data",
+      "detail": "All 210 protected input files, totaling 15,894,780 bytes, were read in full and checked against exact SHA-256 and Git blob identities. All 224 complete peer inputs were reread after checking, with device/inode/mode/UID/GID/size/mtime/ctime unchanged. No historical input or source file was modified.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "All actual path and metadata bindings",
+      "detail": "All 238 original bindings reconcile: 198 already retained complete raw files (14,577,247 bytes) plus 40 future captured bodies (746,675 bytes), including 22 witness bodies (23,016 bytes). All retained nanosecond timestamps were parsed and compared as Python integers, without JavaScript rounding.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Actual producer contracts",
+      "detail": "All 15 original payload bodies were base64-decoded and checked in full; all 11 declared inputs total 520,261 bytes. The exact original controller, supervisor and bootstrap bodies match the actual payload and fixed Git. Both executable controller constants propagate the actual c360d78d digest. The 69 original package entries total 150,745 bytes and match the complete sealed source manifest; all ten original expected methods are retained.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Honest baseline and candidate results",
+      "detail": "The original accepted failing baseline disposition 0397f5ef remains bound: native exit 65, 3 passed and 7 failed, with its original 24 MiB wrapper budget failure retained. The current actual candidate receipt records ten passed, zero failed/skipped and all original exits zero under its separate original 48 MiB supervisor contract. The source does not turn baseline failures into passes or claim candidate witness semantics before reading the witnesses.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Complete archive and current control membership",
+      "detail": "The exact declared archive is 423,025,682 bytes, with 9,949 members and 815,819,302 file bytes. The reader retains complete streaming content hashes, original types/modes/UIDs/GIDs and PAX nanosecond mtime checks, plus complete before/after live tree comparisons. It reconstructs exactly 345 control nodes and 337 regular files. The 100-file, 390,836-byte XCResult subtree is still fully archive/live verified; only duplicate wire copies are suppressed. No extraction or archive copy is introduced.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Bootstrap and previously uncaptured original files",
+      "detail": "The exact executed controller and two supervisor log expectations are explicitly source-derived, not invented prior physical observations. The original terminal JSON expression was independently evaluated against the retained actual receipt and matches the complete expected 442-byte stdout; stderr is empty. Their actual physical bodies and stable metadata remain mandatory. The first physical bootstrap receipt must satisfy original identity, controller/spec/allocation, all 15 payload bodies and its unchanged 24 MiB bootstrap bound; it is additional to the 40 captured bodies.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Closure, ownership and original metadata limits",
+      "detail": "The 90 original process identities derive from the complete actual command history, and the prior raw reader 62192 is separately included, requiring 91 fresh absences and three original locks. The reader sends signal zero only. The existing archived raw root mtime treatment and four excluded terminal packet outputs are unchanged original producer contracts. No current metadata mismatch is waived, no owner is released and no metadata or xattr restoration claim is added.",
+      "result": "CLEAR"
+    },
+    {
+      "area": "Finite transport and authorization",
+      "detail": "The complete source produces a 96,563-byte SSH argument within the original 98,304-byte limit. Original 8 MiB/file, 12 MiB captured bytes, 32 MiB output, 232 MiB RSS and 450/480/510/540-second work/alarm/wait/lifecycle bounds are unchanged. Strict host key verification, original same-PID remote identity and original retained GCP SSH reaping remain. The Root grant digest is still explicitly UNBOUND; its path and execution directory were absent during this peer.",
+      "result": "CLEAR"
+    }
+  ],
+  "fixedPublicSourceCommit": "4dc92fab6b85f5b4b20c00be195e2a2f1a65fe6e",
+  "freshOwnership": {
+    "bytes": 77840,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/fresh-independent-peer-scope-r1.json",
+    "sha256": "a700ea99a1f75d081c1a9b9b7f727f3e36f096f29d921c8ae457eda298ef09ab"
+  },
+  "globalReverseCollisionNotACompiledSourceDefect": {
+    "actualCount": 3,
+    "earlierDiagnosticSpecificCauseWasAnExampleNotTheFirstObservedOperation": true,
+    "expectedCount": 2,
+    "newPrefix": "390836",
+    "oldPrefix": "116258573"
+  },
+  "launcherTemplate": {
+    "bytes": 11748,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/launch-current-originals-r1.template.py",
+    "sha256": "c4c877327d7c0b68d8f82b7e7e7855675bca64d97d9405727bf2376d984a1ecb"
+  },
+  "membership": {
+    "bytes": 234320,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/original-control-membership-and-wire-selection-r1.json",
+    "sha256": "befcbdf8e3c372a2122d432b7919533ba375f555a4f2307317d669ca1e5b79b3"
+  },
+  "newRuntimeOrObserverFramework": false,
+  "originalBounds": {
+    "SSHArgumentBytes": 96563,
+    "SSHArgumentLimitBytes": 98304,
+    "actualGrantUnbound": true,
+    "all8Plus3FunctionsByteExact": true,
+    "archiveCustodyAndWitnessSemanticsStillPending": true,
+    "fileBytes": 8388608,
+    "measuredWholeSSHArgumentBytes": 96563,
+    "noMacOutputOrExtraction": true,
+    "noNativeCommand": true,
+    "outerAlarmSeconds": 540,
+    "outputBytes": 33554432,
+    "proposedSentinelSeconds": 570,
+    "remoteAlarmSeconds": 480,
+    "retainedWaitSeconds": 510,
+    "rssBytes": 243269632,
+    "wireCaptureBytes": 12582912,
+    "workSeconds": 450
+  },
+  "originalFileMutations": 0,
+  "originalSourceOwner": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "unchanged": true
+  },
+  "producerDocsLeaf": "6c554eebc4e7b57fa3f8f2bef8ef50b00117c8f9",
+  "productImplementationDuplicated": false,
+  "publicVerification": {
+    "bytes": 757604,
+    "everyBodyComparedInFull": true,
+    "independentlyFetchedCompleteBodies": 9,
+    "producerLarger36BodyReadback": {
+      "bytes": 49355,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/complete-source-and-actual198-public-readback-r1.json",
+      "sha256": "bc2913dfd1a3463c0eba011942290ee232b2358f8241f647b53fb6b89b3a137f"
+    },
+    "producerLargerReadbackNotMisrepresentedAsIndependent36BodyFetch": true,
+    "sha256AndGitBlobCompared": true,
+    "sixFullResponses": {
+      "bytes": 688547,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/complete-six-fixed-public-source-bodies-r1.json",
+      "sha256": "a983ac2a97d5ac2a4f32f202e15226855c8c83cc374cae225ca75751b1089eb0"
+    },
+    "threeFullProducerResponses": {
+      "bytes": 251495,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/complete-three-fixed-public-producer-bodies-r1.json",
+      "sha256": "4bc6f2c558bd6011eb97207e873bb81b8777b7e489a86cb0568921bc84af8b01"
+    }
+  },
+  "resourceRelease": false,
+  "retainedProducerAuthorDiagnostic": {
+    "bytes": 7663,
+    "gitBlobSHA": "d85f724e6d407fa27ec217d626b165a28ccc1871",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/retained-custody-author-global-reverse-diagnostic-r1.json",
+    "sha256": "549c53858e6dab023552c37f9d3518a41b9360421a47d98b794fa8aea08de92c"
+  },
+  "retainedReviewerDiagnostic": {
+    "cause": "Reviewer initially compared a whole-function-line digest including the final newline to the producer's AST source-segment digest excluding that newline. Complete old/new function-line equality already held. Only the checker was corrected to require both complete-line equality and the producer's exact segment digest.",
+    "initialChecker": {
+      "bytes": 20433,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/verify-whole-original-custody-source-r1.py",
+      "sha256": "bdb4f94287555643c5c38aa02693ebb274c7469e37327ef35742c6aeade51315"
+    },
+    "initialDiagnostic": {
+      "bytes": 18028,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/retained-reviewer-diagnostic-r1.json",
+      "sha256": "7b00b56cb1b08a225e0d81d12874f1c141187ab415372544d81054a8f678dc47"
+    },
+    "runtimeOrProducerSourceChanged": false
+  },
+  "reviewer": {
+    "NativeAllocationMiB": 0,
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "sourceDiskMiB": 64,
+    "sourceMemoryMiB": 256
+  },
+  "schema": "pinkha.engine-independent-atomic-r6-original-custody-source-review/1",
+  "scope": "Complete read-only GCP source peer of the frozen literal-bound derivative of the actually successful original Atomic baseline custody reader. This is not an actual Mac custody observation, witness qualification, Native authorization, cache reuse permission or resource release.",
+  "source": {
+    "bytes": 72220,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/read-current-originals-r1.py",
+    "sha256": "8975cef6790125ba2706d1a001314b31401252f895c41b188e610794b52095c2"
+  },
+  "sourceOnlyLimitations": {
+    "MacArchiveNotReadByReviewer": true,
+    "NativeGrantRequiredForAnyNewNativePhase": true,
+    "actualArchiveAndLiveCustodyStillRequired": true,
+    "actualCurrentMacAbsencesNotClaimed": true,
+    "all22WitnessSemanticQualificationStillRequired": true,
+    "baselineFailureNotErased": true,
+    "independentReaderSelfClosureStillSeparate": true,
+    "noMetadataRestorationOrCacheReuseClaim": true
+  },
+  "verdict": "SOURCE_CLEAR",
+  "wholeIndependentMechanicalProof": {
+    "bytes": 267976,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-candidate-r6-custody-source-peer-r1/whole-source-mechanical-review-r2.json",
+    "sha256": "072fead1f2290a13cc74dd86239ee6dd224046640571221c62837d9b2a1a15bc"
+  },
+  "wholeInverse": {
+    "bytes": 302994,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/whole-original-candidate-custody-inverse-r1.json",
+    "sha256": "a00a2e2e463c30ff78736a75891eb9c986d5520f47674388f1375ba6276c942e"
+  }
+}
