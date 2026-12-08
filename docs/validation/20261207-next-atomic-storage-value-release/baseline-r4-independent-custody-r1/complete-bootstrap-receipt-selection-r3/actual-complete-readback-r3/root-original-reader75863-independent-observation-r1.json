@@ -1,0 +1,62 @@
+{
+  "actualGCPCommands": [
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "pid": 2633962,
+      "pidAbsent": true,
+      "timedOut": false
+    }
+  ],
+  "actualMacObservation": {
+    "atUTC": "2026-12-08T06:23:51.951536+00:00",
+    "childrenSpawned": 0,
+    "currentObserverPGID": 76527,
+    "currentObserverPID": 76527,
+    "currentObserverSelfAbsenceClaimed": false,
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "nativeInvocations": 0,
+    "nonzeroSignalsSent": false,
+    "originalReader": {
+      "groupMembers": [],
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 75863,
+      "pid": 75863,
+      "pidState": "ESRCH"
+    },
+    "originalReaderAbsent": true,
+    "peakSelfRSSBytes": 23232512,
+    "schema": "pinkha.root.atomic-original-reader75863-current-observation/1",
+    "sourceOrLeaseOrCacheWrites": false,
+    "sourceReceiptSHA256": "dc8f1f4bae6dba67167e5e9715b07813799e186a29000b8ef64c9acf84f1c668",
+    "uid": 501
+  },
+  "atUTC": "2026-12-08T06:23:52.012219+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "freshOwnership": {
+    "Asana": "1221258535194862 read06:22",
+    "GitHead": "511f2822ca26707d5ab942b73f8021504312a363",
+    "PDFWorkerExplicitlyToldNoDuplicateClosure": true,
+    "heartbeat": "same8af/f448 R3actualPASS, source160/256",
+    "serverOriginalReceiptReverified": true
+  },
+  "original75863Closed": true,
+  "originalHelperSHA256": "1da37e90f1845a5f365f41dc61ef63034e3bdfdf77e3af1b29c1759abd0693f2",
+  "originalReceipt": {
+    "bytes": 99065,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/execution/receipt.json",
+    "sha256": "dc8f1f4bae6dba67167e5e9715b07813799e186a29000b8ef64c9acf84f1c668"
+  },
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha.root.atomic-original-reader75863-independent-observation/1",
+  "scope": "Current exact original reader75863 PID/PGID/libproc absence only; no source/cache/lease/archive changes, no physical release, no Native or acceptance substitution, no recursive observer closure.",
+  "source": "import os,json,socket,ctypes,signal,datetime,resource\nassert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nassert os.getuid()==os.geteuid()==501\nsignal.alarm(15)\nlib=ctypes.CDLL(\"/usr/lib/libproc.dylib\",use_errno=True)\nlib.proc_listpids.argtypes=[ctypes.c_uint32,ctypes.c_uint32,ctypes.c_void_p,ctypes.c_int]\nlib.proc_listpids.restype=ctypes.c_int\nbuf=(ctypes.c_int*1000000)()\npid=75863\nrow={\"pid\":pid,\"pgid\":pid,\"notSignalAuthority\":True}\nfor label,fn in ((\"pidState\",os.kill),(\"groupState\",os.killpg)):\n try:fn(pid,0);row[label]=\"PRESENT\"\n except ProcessLookupError:row[label]=\"ESRCH\"\n except PermissionError:row[label]=\"EPERM\"\nn=lib.proc_listpids(2,pid,buf,ctypes.sizeof(buf))\nassert 0<=n<ctypes.sizeof(buf) and n%4==0\nrow[\"groupMembers\"]=[x for x in list(buf)[:n//4] if x>0]\nresult={\"schema\":\"pinkha.root.atomic-original-reader75863-current-observation/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"host\":socket.gethostname(),\"uid\":os.getuid(),\"originalReader\":row,\"originalReaderAbsent\":row[\"pidState\"]==row[\"groupState\"]==\"ESRCH\" and not row[\"groupMembers\"],\"currentObserverPID\":os.getpid(),\"currentObserverPGID\":os.getpgrp(),\"currentObserverSelfAbsenceClaimed\":False,\"childrenSpawned\":0,\"nativeInvocations\":0,\"nonzeroSignalsSent\":False,\"sourceOrLeaseOrCacheWrites\":False,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"sourceReceiptSHA256\":\"dc8f1f4bae6dba67167e5e9715b07813799e186a29000b8ef64c9acf84f1c668\"}\nassert result[\"peakSelfRSSBytes\"]<=256*1024**2\nsignal.alarm(0)\nprint(json.dumps(result,sort_keys=True),flush=True)\n",
+  "sourceSHA256": "893fb1cc47d6952ff5b613c5b21c5c61b0c56501aabc1aabd8987d753e9b453a",
+  "transport": {
+    "code": 0,
+    "stderr": "",
+    "stdout": "{\"atUTC\": \"2026-12-08T06:23:51.951536+00:00\", \"childrenSpawned\": 0, \"currentObserverPGID\": 76527, \"currentObserverPID\": 76527, \"currentObserverSelfAbsenceClaimed\": false, \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"nativeInvocations\": 0, \"nonzeroSignalsSent\": false, \"originalReader\": {\"groupMembers\": [], \"groupState\": \"ESRCH\", \"notSignalAuthority\": true, \"pgid\": 75863, \"pid\": 75863, \"pidState\": \"ESRCH\"}, \"originalReaderAbsent\": true, \"peakSelfRSSBytes\": 23232512, \"schema\": \"pinkha.root.atomic-original-reader75863-current-observation/1\", \"sourceOrLeaseOrCacheWrites\": false, \"sourceReceiptSHA256\": \"dc8f1f4bae6dba67167e5e9715b07813799e186a29000b8ef64c9acf84f1c668\", \"uid\": 501}\n",
+    "timedOut": false
+  }
+}

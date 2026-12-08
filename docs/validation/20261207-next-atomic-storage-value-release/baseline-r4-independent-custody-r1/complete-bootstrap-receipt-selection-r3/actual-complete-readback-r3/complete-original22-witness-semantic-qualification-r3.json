@@ -1,0 +1,1545 @@
+{
+  "MacReadsByThisChecker": 0,
+  "actualCases": {
+    "bytes": 29796,
+    "gitBlobSHA": "eace10033345d0998d07544bb4a456a4d10cf507",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/000-actual-cases.json",
+    "sha256": "bec6ca437b537af1ce997e3e69bba19052efb244be2bd3492a8511cf9a02b185"
+  },
+  "actualCounts": {
+    "failedTests": 7,
+    "passedTests": 3,
+    "skippedTests": 0,
+    "totalTestCount": 10
+  },
+  "actualCustodyProof": {
+    "bytes": 59401,
+    "gitBlobSHA": "160e40f3d2ffda889ca83094dde31deaa2d443ca",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/complete-original-40-body-readback-r3.json",
+    "sha256": "553564f5c15f6fa17ce3c1dd51d2367743ab13859a0e9f88e1a23b242d201fd1"
+  },
+  "actualGCPClosure": [
+    {
+      "groupAbsent": true,
+      "label": "actual-one-use-launcher",
+      "pgid": 2628159,
+      "pid": 2628160,
+      "pidAbsent": true,
+      "signalsSent": false
+    },
+    {
+      "groupAbsent": true,
+      "label": "actual-ssh",
+      "pgid": 2628161,
+      "pid": 2628161,
+      "pidAbsent": true,
+      "signalsSent": false
+    }
+  ],
+  "actualNativeExit": 65,
+  "actualOriginalFailureMessages": [
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"7\") is not less than (\"5\")",
+      "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"12\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"13\") is not less than (\"6\")",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 3 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+    },
+    {
+      "message": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+    }
+  ],
+  "actualReentrySuccessCount": 1,
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "all13DrainObservationsShowRealThreadCompletion": true,
+  "all237BindingsAnd198RawBodiesReverifiedByOriginalRead": true,
+  "archive": {
+    "allMembersReadBack": true,
+    "allOwnedCommandGroupsClosed": true,
+    "archive": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-phase.tar.gz",
+    "bytes": 538324203,
+    "fileBytes": 929708641,
+    "liveTreesStable": true,
+    "manifest": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-manifest.json",
+    "manifestSHA256": "1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7",
+    "members": 11888,
+    "sha256": "682918412cb143080a1e8b74f712b4aa20ecd977f505d81eea61c541bd19219f"
+  },
+  "archiveAndAll11888MembersCustodyPass": true,
+  "atUTC": "2026-12-08T06:26:31.421854+00:00",
+  "attachmentIsAssociatedWithFailureFieldIsNotATestVerdict": true,
+  "baselineProductPass": false,
+  "baselineSource": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "candidateExecutionAuthorized": false,
+  "candidateProductSource": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "caseQualifications": [
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"7\") is not less than (\"5\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 303,
+            "gitBlobSHA": "ff4a6d878b67757d1463db1421eba01664081122",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/14-8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt",
+            "sha256": "9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d"
+          },
+          "file": "8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 575,
+            "gitBlobSHA": "0bb5494dc92da8d67182027a5e09eaaee90f8599",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/18-A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt",
+            "sha256": "5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a"
+          },
+          "file": "A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 534,
+            "gitBlobSHA": "9275b41183bb154559390f9e5a7fd417ab2a69e9",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/04-02E230DA-0071-44FB-9525-D1171137F70C.txt",
+            "sha256": "9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041"
+          },
+          "file": "02E230DA-0071-44FB-9525-D1171137F70C.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 5,
+          "actualRead": [],
+          "actualReadReturnEventIndex": 7,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "remove",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80838783,
+          "releaseThread": 80838782,
+          "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+      "sourceFunctionBytes": 883,
+      "sourceFunctionSHA256": "d3b711b87697decfed0fe0f70b171dc2bf14edc1c03ec530e43bada8fd023bd7"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 494,
+            "gitBlobSHA": "b4a74ab20108e72ee25103c4265df79df37e10c1",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/15-899871A0-B36B-44AC-A826-9E8B689F7F04.txt",
+            "sha256": "ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2"
+          },
+          "file": "899871A0-B36B-44AC-A826-9E8B689F7F04.txt",
+          "kind": "concurrent-original-API"
+        }
+      ],
+      "concurrentOriginalAPI": {
+        "actualReads": 96,
+        "actualUniqueReleases": 48,
+        "allOwnedThreadsFinished": true,
+        "realDistinctThreads": 4,
+        "wholeValues": true,
+        "workerIterationsEach": 12
+      },
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+      "sourceFunctionBytes": 2409,
+      "sourceFunctionSHA256": "9ac538401d8ed705e37467059f7b3c4e7fa8371f2304aead67baa0a97e1c112f"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 491,
+            "gitBlobSHA": "7dead9fa8c222b2cd60d192daa4f0f76201dc979",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/23-E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt",
+            "sha256": "b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f"
+          },
+          "file": "E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 453,
+            "gitBlobSHA": "add4f4dae65bff91fe94b3a5142e2ef2b5cb50d6",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/10-5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt",
+            "sha256": "6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f"
+          },
+          "file": "5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [
+            2,
+            3
+          ],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80838832,
+          "releaseThread": 80838831,
+          "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+      "sourceFunctionBytes": 762,
+      "sourceFunctionSHA256": "3cfc13c790163f174fc8d3044a0d18416211d3901c0294775a62555021553a80"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"12\") is not less than (\"3\")",
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"13\") is not less than (\"6\")",
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 3 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 919,
+            "gitBlobSHA": "636254876b9fdd0d09144eb5f544e028d7826f07",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/17-9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt",
+            "sha256": "2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df"
+          },
+          "file": "9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 897,
+            "gitBlobSHA": "685482eaab2b1c10bd870c27193e9adc945bcf85",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/05-0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt",
+            "sha256": "d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e"
+          },
+          "file": "0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [
+            5,
+            4
+          ],
+          "actualReadReturnEventIndex": 12,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839032,
+          "releaseThread": 80839031,
+          "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "timeoutRemainsFailure": true
+        },
+        {
+          "actualDeinitExitEventIndex": 6,
+          "actualRead": [
+            5,
+            4
+          ],
+          "actualReadReturnEventIndex": 13,
+          "distinctRealThreads": true,
+          "id": 2,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839059,
+          "releaseThread": 80839031,
+          "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "timeoutRemainsFailure": true
+        },
+        {
+          "actualDeinitExitEventIndex": 9,
+          "actualRead": [
+            5,
+            4
+          ],
+          "actualReadReturnEventIndex": 11,
+          "distinctRealThreads": true,
+          "id": 3,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839091,
+          "releaseThread": 80839031,
+          "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+      "sourceFunctionBytes": 703,
+      "sourceFunctionSHA256": "912c251a0cda5560d3ad589694b1f03dab6e85aea00b5f9fea45d9434a18e9da"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 279,
+            "gitBlobSHA": "b91f2cdcf70e4f5f782a0ef78d61b9b4920d4e85",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/24-EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt",
+            "sha256": "d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9"
+          },
+          "file": "EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 593,
+            "gitBlobSHA": "a50fabe07150a8c1432fc963b7f716567652ffd0",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/08-3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt",
+            "sha256": "839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d"
+          },
+          "file": "3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 553,
+            "gitBlobSHA": "e167c115f423690f55613394c7913f4e8afd9999",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/13-6DF51741-A224-48D7-89E3-7C8F0D327F83.txt",
+            "sha256": "1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a"
+          },
+          "file": "6DF51741-A224-48D7-89E3-7C8F0D327F83.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 6,
+          "actualRead": [
+            2
+          ],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "externalRelease",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": true,
+          "readerThread": 80839128,
+          "releaseThread": 80839127,
+          "sourceCase": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+          "timeoutRemainsFailure": false
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+      "sourceFunctionBytes": 1093,
+      "sourceFunctionSHA256": "cf15c18d5a9e6d0487b1f52b4965c9e4a9c4b6d0c13efdb84e63179899537279"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 488,
+            "gitBlobSHA": "73ef333061eb324e24584de910c0500b14ba630f",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/16-929C43DF-5324-4746-8170-BED310573093.txt",
+            "sha256": "3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1"
+          },
+          "file": "929C43DF-5324-4746-8170-BED310573093.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 447,
+            "gitBlobSHA": "54e41aabd292c0d97d8192b602fec4374f66256a",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/19-A7C432C3-7E25-4D2D-AB31-D11591C33952.txt",
+            "sha256": "f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c"
+          },
+          "file": "A7C432C3-7E25-4D2D-AB31-D11591C33952.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839130,
+          "releaseThread": 80839129,
+          "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+      "sourceFunctionBytes": 499,
+      "sourceFunctionSHA256": "493bca99cc2af6ebea834aeb898f03399389389dda06639e91dbbd30d532ec77"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 489,
+            "gitBlobSHA": "00ad648dfc073dc3fb329ae2d96c121e485522b5",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/09-56A73A7B-9885-4864-A3C0-412F00E5317F.txt",
+            "sha256": "479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44"
+          },
+          "file": "56A73A7B-9885-4864-A3C0-412F00E5317F.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 449,
+            "gitBlobSHA": "0326a2794e4a0d844872562b3a1e37ba339ddf9e",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/20-B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt",
+            "sha256": "c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267"
+          },
+          "file": "B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [
+            2
+          ],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839161,
+          "releaseThread": 80839160,
+          "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+      "sourceFunctionBytes": 514,
+      "sourceFunctionSHA256": "f01efa77948b3a41819edb7165205177715fb3c661ea8ffd1574259491b72f92"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 352,
+            "gitBlobSHA": "9d7973af2bf1db4cd8b125c02acec37780e238a2",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/07-27CC079E-14A8-4042-9CEC-CCCA205188DA.txt",
+            "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf"
+          },
+          "file": "27CC079E-14A8-4042-9CEC-CCCA205188DA.txt",
+          "kind": "original-access-order"
+        }
+      ],
+      "boundedOriginalAccessNonreturnMilliseconds": 100,
+      "claimLimit": "Actual bounded original access-order witness; no proof about all schedules. Final storage 99/100 assertions are supported by the unchanged XCTest result, not invented JSON fields.",
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+      "sourceFunctionBytes": 2986,
+      "sourceFunctionSHA256": "66330570f806c7b9f2af5771f9b8bbadb26a1454805ed849499bc66866fbe0d8"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 491,
+            "gitBlobSHA": "5e5395d2d490aa8fd041c3670afba5a2feb19f05",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/11-65EAB262-EAEC-4D4E-92FA-801799B909F7.txt",
+            "sha256": "f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a"
+          },
+          "file": "65EAB262-EAEC-4D4E-92FA-801799B909F7.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 453,
+            "gitBlobSHA": "7664d4582b6d25bd674a866f2948411eb93e4259",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/21-CB536182-58EB-4B55-8E7E-8F71C305850F.txt",
+            "sha256": "f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77"
+          },
+          "file": "CB536182-58EB-4B55-8E7E-8F71C305850F.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [
+            2,
+            2
+          ],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "setter",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839271,
+          "releaseThread": 80839270,
+          "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+      "sourceFunctionBytes": 571,
+      "sourceFunctionSHA256": "ac743a397788ce693d4aed830963eb744cca9f9b882d2ad2c4a742ea09993c28"
+    },
+    {
+      "actualFailureMessages": [
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+        "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+        "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")"
+      ],
+      "actualResult": "Failed",
+      "attachments": [
+        {
+          "body": {
+            "bytes": 485,
+            "gitBlobSHA": "dc2c759f34cc2c9287873901445e2149adf46e16",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/06-20589F8A-D848-4C8F-A637-538D69005717.txt",
+            "sha256": "94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5"
+          },
+          "file": "20589F8A-D848-4C8F-A637-538D69005717.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 752,
+            "gitBlobSHA": "43081d61e81aa1105c86a62bebaeab405c0c38e4",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/12-67F81916-592A-4152-9960-AAAED21B3C2E.txt",
+            "sha256": "527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22"
+          },
+          "file": "67F81916-592A-4152-9960-AAAED21B3C2E.txt",
+          "kind": "owned-thread-drain"
+        },
+        {
+          "body": {
+            "bytes": 732,
+            "gitBlobSHA": "415a01eec2fd7564c6d55fb55f893b4254d1a4c0",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/22-CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt",
+            "sha256": "619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d"
+          },
+          "file": "CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt",
+          "kind": "actual-deinit-reentry"
+        }
+      ],
+      "laterDrainDoesNotRepairFailedReentry": true,
+      "releaseObservations": [
+        {
+          "actualDeinitExitEventIndex": 3,
+          "actualRead": [
+            2
+          ],
+          "actualReadReturnEventIndex": 5,
+          "distinctRealThreads": true,
+          "id": 1,
+          "origin": "first",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839646,
+          "releaseThread": 80839645,
+          "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+          "timeoutRemainsFailure": true
+        },
+        {
+          "actualDeinitExitEventIndex": 9,
+          "actualRead": [
+            3
+          ],
+          "actualReadReturnEventIndex": 11,
+          "distinctRealThreads": true,
+          "id": 2,
+          "origin": "second",
+          "readerEnteredInTime": true,
+          "readerReturnedBeforeDeinitEnd": false,
+          "readerThread": 80839668,
+          "releaseThread": 80839667,
+          "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+          "timeoutRemainsFailure": true
+        }
+      ],
+      "semanticEvidenceComplete": true,
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+      "sourceFunctionBytes": 846,
+      "sourceFunctionSHA256": "0ddfb9db93f7d6084957f49dc3bbeb3891770c2c7511be7c24154cb37a3ccf45"
+    }
+  ],
+  "checker": {
+    "bytes": 17697,
+    "gitBlobSHA": "4a0febe356fbd3aa42ee608a9c10a80d3e8bfaec",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/qualify-original22-witnesses-r3.py",
+    "sha256": "4a4632392fc525761003f84777dbe7f127062e5d00fa8e28e25ebfe1a3891211"
+  },
+  "claimLimits": [
+    "No App/iOS/iPad or full project acceptance.",
+    "No candidate execution or acceptance.",
+    "All seven actual baseline method failures and the 31.625MiB/24MiB wrapper failure remain failures.",
+    "Array element destruction order is not asserted.",
+    "No active process, file, cache, lease, archive or source is modified by this GCP-only qualification."
+  ],
+  "completeControlNodes": 2284,
+  "completeControlRegularFiles": 2276,
+  "completeWitnessBodies": {
+    "bytes": 53346,
+    "gitBlobSHA": "3a8c8d5339a6910e41a7636c0988ed95e4662277",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/full22-witness-json-bodies-r3.json",
+    "sha256": "75f0be9c0a3fa841dbd16278e516d3ecafb77f59496ed64b7b9d58e7d9d2204e"
+  },
+  "currentResourceCommitmentMiB": {
+    "disk": 160,
+    "memory": 256,
+    "reader232MiBIncludedOnce": true
+  },
+  "eachAttachmentUniquelyAssociatedByOriginalXCResultExportManifest": true,
+  "exactManifestCoversEveryOriginalMethod": true,
+  "exportedWitnessContentQualified": true,
+  "full22OriginalWitnesses": 22,
+  "full40OriginalBodiesReverified": [
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 0,
+        "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/00-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stderr"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 414,
+        "gitBlobSHA": "6ff0ef53084a10ebafdd2bf01660f0ff8e84b81c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/01-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stdout",
+        "sha256": "1ba9c6bfa3a3f3b6a3f992e0bd51cc62552741d82396d383eb2c3fb59385890b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stdout"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1576469,
+        "gitBlobSHA": "f1cd67272aaa802c10bf8826ed1de4fd7a54aa65",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/02-bootstrap-receipt.json",
+        "sha256": "07d584b5b58ec3cfd665cb27142377dc4e12d23d5e37d39cdccc71ddc5ef8bdc"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/bootstrap-receipt.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 78557,
+        "gitBlobSHA": "260ef75f4440642e68273917adff8725668675cf",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/03-executed-controller.py",
+        "sha256": "d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/executed-controller.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 534,
+        "gitBlobSHA": "9275b41183bb154559390f9e5a7fd417ab2a69e9",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/04-02E230DA-0071-44FB-9525-D1171137F70C.txt",
+        "sha256": "9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/02E230DA-0071-44FB-9525-D1171137F70C.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 897,
+        "gitBlobSHA": "685482eaab2b1c10bd870c27193e9adc945bcf85",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/05-0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt",
+        "sha256": "d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 485,
+        "gitBlobSHA": "dc2c759f34cc2c9287873901445e2149adf46e16",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/06-20589F8A-D848-4C8F-A637-538D69005717.txt",
+        "sha256": "94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/20589F8A-D848-4C8F-A637-538D69005717.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 352,
+        "gitBlobSHA": "9d7973af2bf1db4cd8b125c02acec37780e238a2",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/07-27CC079E-14A8-4042-9CEC-CCCA205188DA.txt",
+        "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/27CC079E-14A8-4042-9CEC-CCCA205188DA.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 593,
+        "gitBlobSHA": "a50fabe07150a8c1432fc963b7f716567652ffd0",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/08-3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt",
+        "sha256": "839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 489,
+        "gitBlobSHA": "00ad648dfc073dc3fb329ae2d96c121e485522b5",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/09-56A73A7B-9885-4864-A3C0-412F00E5317F.txt",
+        "sha256": "479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/56A73A7B-9885-4864-A3C0-412F00E5317F.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 453,
+        "gitBlobSHA": "add4f4dae65bff91fe94b3a5142e2ef2b5cb50d6",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/10-5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt",
+        "sha256": "6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 491,
+        "gitBlobSHA": "5e5395d2d490aa8fd041c3670afba5a2feb19f05",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/11-65EAB262-EAEC-4D4E-92FA-801799B909F7.txt",
+        "sha256": "f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/65EAB262-EAEC-4D4E-92FA-801799B909F7.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 752,
+        "gitBlobSHA": "43081d61e81aa1105c86a62bebaeab405c0c38e4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/12-67F81916-592A-4152-9960-AAAED21B3C2E.txt",
+        "sha256": "527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/67F81916-592A-4152-9960-AAAED21B3C2E.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 553,
+        "gitBlobSHA": "e167c115f423690f55613394c7913f4e8afd9999",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/13-6DF51741-A224-48D7-89E3-7C8F0D327F83.txt",
+        "sha256": "1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/6DF51741-A224-48D7-89E3-7C8F0D327F83.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 303,
+        "gitBlobSHA": "ff4a6d878b67757d1463db1421eba01664081122",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/14-8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt",
+        "sha256": "9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 494,
+        "gitBlobSHA": "b4a74ab20108e72ee25103c4265df79df37e10c1",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/15-899871A0-B36B-44AC-A826-9E8B689F7F04.txt",
+        "sha256": "ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/899871A0-B36B-44AC-A826-9E8B689F7F04.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 488,
+        "gitBlobSHA": "73ef333061eb324e24584de910c0500b14ba630f",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/16-929C43DF-5324-4746-8170-BED310573093.txt",
+        "sha256": "3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/929C43DF-5324-4746-8170-BED310573093.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 919,
+        "gitBlobSHA": "636254876b9fdd0d09144eb5f544e028d7826f07",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/17-9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt",
+        "sha256": "2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 575,
+        "gitBlobSHA": "0bb5494dc92da8d67182027a5e09eaaee90f8599",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/18-A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt",
+        "sha256": "5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 447,
+        "gitBlobSHA": "54e41aabd292c0d97d8192b602fec4374f66256a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/19-A7C432C3-7E25-4D2D-AB31-D11591C33952.txt",
+        "sha256": "f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/A7C432C3-7E25-4D2D-AB31-D11591C33952.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 449,
+        "gitBlobSHA": "0326a2794e4a0d844872562b3a1e37ba339ddf9e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/20-B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt",
+        "sha256": "c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 453,
+        "gitBlobSHA": "7664d4582b6d25bd674a866f2948411eb93e4259",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/21-CB536182-58EB-4B55-8E7E-8F71C305850F.txt",
+        "sha256": "f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/CB536182-58EB-4B55-8E7E-8F71C305850F.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 732,
+        "gitBlobSHA": "415a01eec2fd7564c6d55fb55f893b4254d1a4c0",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/22-CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt",
+        "sha256": "619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 491,
+        "gitBlobSHA": "7dead9fa8c222b2cd60d192daa4f0f76201dc979",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/23-E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt",
+        "sha256": "b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 279,
+        "gitBlobSHA": "b91f2cdcf70e4f5f782a0ef78d61b9b4920d4e85",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/24-EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt",
+        "sha256": "d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 11803,
+        "gitBlobSHA": "354cc05278fb1dd9349964e42d82294d6fb6714c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/25-manifest.json",
+        "sha256": "c8be9daeb10abbf148761ada24bef9c3bba2250ed40179d83a070dcd186c088e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/native-attachments/manifest.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 6408,
+        "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/26-canonical-phase-accounting-r2.py",
+        "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/canonical-phase-accounting-r2.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 7494,
+        "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/27-legacy-native03-current-closure.json",
+        "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 29808,
+        "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/28-legacy-primary.json",
+        "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/canonical-phase-proof-inputs/legacy-primary.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 11508,
+        "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/29-root-cold-r4-receipt.json",
+        "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 21317,
+        "gitBlobSHA": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/30-original-App-Package.resolved",
+        "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/original-App-Package.resolved"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 216553,
+        "gitBlobSHA": "ed24383084d717a838fe30e039fece2ecf619040",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/31-original-dependency-git-map.json",
+        "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/original-dependency-git-map.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 204187,
+        "gitBlobSHA": "18418d92b0aef37ffc9c40b22ed60b4c06d1d1c5",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/32-original-package-inputs.json",
+        "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/original-package-inputs.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 6522,
+        "gitBlobSHA": "bb1198f1fa634f0f5e9ba2bd97f71165647aff39",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/33-original-target-membership.json",
+        "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/original-target-membership.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1965,
+        "gitBlobSHA": "d98754a88bee266cd7f6e2829376e44ecbb7347b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/34-root-native-preparation-source-allocation.json",
+        "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/root-native-preparation-source-allocation.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1649,
+        "gitBlobSHA": "fa463bbeb8bf88ffbb3f2f436d406dc302a6d389",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/35-root-product-source-allocation.json",
+        "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/inputs/root-product-source-allocation.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 9965,
+        "gitBlobSHA": "56793ae19d15baffb107e9e05cbc38d90612a16d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/36-native-spec.json",
+        "sha256": "ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/native-spec.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 19769,
+        "gitBlobSHA": "0af6b7c7cbf5a5e9abd1597cd60433c6d4c20c86",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/37-remote_supervisor.py",
+        "sha256": "df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/remote_supervisor.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1094,
+        "gitBlobSHA": "ac0a87cb80eb775701597b848716e17d77bacc58",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/38-root-allocation.json",
+        "sha256": "c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/root-allocation.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 78557,
+        "gitBlobSHA": "260ef75f4440642e68273917adff8725668675cf",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/decoded-original-bodies/39-run_original_anytypecore_baseline.py",
+        "sha256": "d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/run_original_anytypecore_baseline.py"
+    }
+  ],
+  "fullActualOutput": {
+    "bytes": 7314839,
+    "gitBlobSHA": "8b12bb5d9d9d02eb1d966402d45f25618160db0b",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/execution/stdout.txt",
+    "sha256": "e013d4f835a8f5112f5cfc8dd5cd80cf140de5d239f1a0d4440ea4ead7cd3591"
+  },
+  "identicalOriginalFixture": {
+    "bytes": 27334,
+    "gitBlobSHA": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+    "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+    "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946",
+    "wholeInput": {
+      "bytes": 204187,
+      "gitBlobSHA": "18418d92b0aef37ffc9c40b22ed60b4c06d1d1c5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/inputs/original-package-inputs.json",
+      "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+    }
+  },
+  "immutableReleaseTimeoutCount": 10,
+  "nativeAcceptance": false,
+  "newNativeInvocations": 0,
+  "originalReader75863IndependentlyAbsent": true,
+  "originalReaderClosure": {
+    "bytes": 4796,
+    "gitBlobSHA": "0f5aef61ccef3f832c560924fdee1291fbf5ab47",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-baseline-r4-final-reader-root-observation-r1.json",
+    "sha256": "315918da6b35bc994135ef382fe07eb0aceac18f6d27787519d6a645d7719cb0"
+  },
+  "ownedThreadDrainObservations": [
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.sameInstance"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.remove",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.concurrent.0",
+          "ASR.concurrent.1",
+          "ASR.concurrent.2",
+          "ASR.concurrent.3"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "899871A0-B36B-44AC-A826-9E8B689F7F04.txt",
+      "kind": "concurrent-original-API"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1",
+          "ASR.reader.2",
+          "ASR.reader.3"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.externalRelease",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "929C43DF-5324-4746-8170-BED310573093.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "56A73A7B-9885-4864-A3C0-412F00E5317F.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.access",
+          "ASR.contendingSetter"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "27CC079E-14A8-4042-9CEC-CCCA205188DA.txt",
+      "kind": "original-access-order"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "65EAB262-EAEC-4D4E-92FA-801799B909F7.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.first",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "20589F8A-D848-4C8F-A637-538D69005717.txt",
+      "kind": "owned-thread-drain"
+    },
+    {
+      "actualOwnedThreadsFinished": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.second",
+          "ASR.reader.2"
+        ],
+        "unfinishedNames": []
+      },
+      "file": "67F81916-592A-4152-9960-AAAED21B3C2E.txt",
+      "kind": "owned-thread-drain"
+    }
+  ],
+  "priorR1R2FailuresRetained": [
+    "job_8c22a7ca4bcf",
+    "job_fa408ed16e5f"
+  ],
+  "priorR1R2RemoteReaderIDsRemainUnknown": true,
+  "qualifiedMethodCount": 10,
+  "releaseObservations": [
+    {
+      "actualDeinitExitEventIndex": 5,
+      "actualRead": [],
+      "actualReadReturnEventIndex": 7,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "remove",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80838783,
+      "releaseThread": 80838782,
+      "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [
+        2,
+        3
+      ],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80838832,
+      "releaseThread": 80838831,
+      "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [
+        5,
+        4
+      ],
+      "actualReadReturnEventIndex": 12,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839032,
+      "releaseThread": 80839031,
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 6,
+      "actualRead": [
+        5,
+        4
+      ],
+      "actualReadReturnEventIndex": 13,
+      "distinctRealThreads": true,
+      "id": 2,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839059,
+      "releaseThread": 80839031,
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 9,
+      "actualRead": [
+        5,
+        4
+      ],
+      "actualReadReturnEventIndex": 11,
+      "distinctRealThreads": true,
+      "id": 3,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839091,
+      "releaseThread": 80839031,
+      "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 6,
+      "actualRead": [
+        2
+      ],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "externalRelease",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": true,
+      "readerThread": 80839128,
+      "releaseThread": 80839127,
+      "sourceCase": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+      "timeoutRemainsFailure": false
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839130,
+      "releaseThread": 80839129,
+      "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [
+        2
+      ],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839161,
+      "releaseThread": 80839160,
+      "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [
+        2,
+        2
+      ],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "setter",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839271,
+      "releaseThread": 80839270,
+      "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 3,
+      "actualRead": [
+        2
+      ],
+      "actualReadReturnEventIndex": 5,
+      "distinctRealThreads": true,
+      "id": 1,
+      "origin": "first",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839646,
+      "releaseThread": 80839645,
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+      "timeoutRemainsFailure": true
+    },
+    {
+      "actualDeinitExitEventIndex": 9,
+      "actualRead": [
+        3
+      ],
+      "actualReadReturnEventIndex": 11,
+      "distinctRealThreads": true,
+      "id": 2,
+      "origin": "second",
+      "readerEnteredInTime": true,
+      "readerReturnedBeforeDeinitEnd": false,
+      "readerThread": 80839668,
+      "releaseThread": 80839667,
+      "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+      "timeoutRemainsFailure": true
+    }
+  ],
+  "resourceRelease": false,
+  "rootBaselineDisposition": "PENDING_ROOT",
+  "rootObserver76527SelfAbsenceNotClaimed": true,
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "pinkha.atomic-r4-original22-witness-semantic-qualification/1",
+  "verdict": "QUALIFIED_ACTUAL_FAILING_BASELINE",
+  "witnessKindCounts": {
+    "actual-deinit-reentry": 8,
+    "concurrent-original-API": 1,
+    "original-access-order": 1,
+    "owned-thread-drain": 11
+  },
+  "witnessTotalBytes": 23032,
+  "wrapperBudgetFailure": {
+    "erasedByCustody": false,
+    "wrapperAllowanceBytes": 25165824,
+    "wrapperKernelMaxRSSBytes": 33161216,
+    "wrapperMemoryBudgetExceeded": true
+  }
+}
