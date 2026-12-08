@@ -1,0 +1,89 @@
+{
+  "schema": "pinkha.root-one-original-core40-xcresult-read-r4/1",
+  "atUTC": "2026-12-08T04:50:26.551308+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "root_agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "actor": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "task": "1221258390677659",
+  "oneInvocation": true,
+  "automaticRetry": false,
+  "authority": "One original sequential summary/tests extraction from retained R4 XCResult, using original exact argv and accepted same-PID exec pattern. Publish full source/grant/original one-use invoker and complete readback, then invoke once without a further Root source pause.",
+  "sources": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/read-xcresult-summary-r4.py",
+      "bytes": 5710,
+      "sha256": "0a0002d1c6038f2477f27677d9116d9f7d02bebad6440f6ce7c659fce421c068"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/read-xcresult-tests-r4.py",
+      "bytes": 5708,
+      "sha256": "0818a99297a16cea485a85b908c64e7cfc9b54ff6c2ba435d91ea4724e6c021a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/launch-original-xcresult-read-r4.template.py",
+      "bytes": 5040,
+      "sha256": "ecf1498e413c3c315b8c8b16828275a0064734c373c8e207738ed9e0833cc9c0"
+    }
+  ],
+  "originalActualCasesFunction": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/original-actual-cases-function.py",
+    "bytes": 5494,
+    "sha256": "864e78d372e94698e291090cca0c1fb81d55f0fa715c7b911714f14e35a9773f"
+  },
+  "rootFullRead": {
+    "summaryAndTestsWholeBodiesRead": true,
+    "launcherWholeBodyRead": true,
+    "originalFourSSHLifecycleFunctionsByteExact": true,
+    "eightImmutableActualBindings": true,
+    "actualReceipt": "bdc17c83448ffa7f5235d2f7448947a1e54fd7421533c7f221a9ba33ac1e1796",
+    "actualPolicies": [
+      "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",
+      "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76",
+      "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+    ]
+  },
+  "commands": [
+    [
+      "/usr/bin/xcrun",
+      "xcresulttool",
+      "get",
+      "test-results",
+      "summary",
+      "--path",
+      "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult"
+    ],
+    [
+      "/usr/bin/xcrun",
+      "xcresulttool",
+      "get",
+      "test-results",
+      "tests",
+      "--path",
+      "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult"
+    ]
+  ],
+  "bounds": {
+    "commandsSequential": 2,
+    "eachRemoteAlarmSeconds": 60,
+    "eachSSHSeconds": 70,
+    "workSeconds": 140,
+    "outerAlarmSeconds": 150,
+    "sentinelSeconds": 180,
+    "eachCommandCombinedStdoutStderrBytes": 8388608,
+    "bothCommandsMaximumLogBytes": 16777216
+  },
+  "heldResources": "Within Engine retained2624/2304MiB, no new Native allocation; current Atomic2720/2304 and Research2624/2304 remain held conservatively. Both recent original Native phases are terminal, no resource release from this read.",
+  "limits": {
+    "nativeRun": false,
+    "candidateRun": false,
+    "MacOutputDirectory": false,
+    "archiveExtraction": false,
+    "attachmentExport": false,
+    "cacheWalk": false,
+    "ownerRelease": false,
+    "foreignProcessSignals": false,
+    "remoteReaderSelfAbsenceClaim": false
+  },
+  "acceptance": "Transport wrapper completion is not XCResult success. Inspect both actual SSH exit codes, full stdout and stderr, and all40 exact case identities. A nonzero tool or incomplete bundle remains failed evidence. Original native-15, tests_run=null, nativeAcceptance=false and 40stdout starts/9pass31fail133assertions remain unchanged. No baseline qualification or candidate execution follows automatically."
+}
