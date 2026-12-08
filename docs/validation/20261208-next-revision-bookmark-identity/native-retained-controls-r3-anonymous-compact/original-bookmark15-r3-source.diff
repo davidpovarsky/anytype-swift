@@ -1,0 +1,511 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/receipt-producer-r1/run_original_revision_bookmarks.receipt-compact.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/run_original_revision_bookmarks.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2560*MIB, 2048*MIB
+@@ -721,7 +721,7 @@
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -741,7 +741,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("bookmark-baseline-r1-20261208",spec["attempt"])
++    assert re.fullmatch("bookmark-baseline-r3-20261208",spec["attempt"])
+     assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":'baseline',"methods":15,"attempt":spec["attempt"],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r3/remote_supervisor.receipt-anonymous-buffer.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+ SOURCE = "83eac610282470663ef9ae493070ee4576f07d49"
+-CONTROLLER_SHA = "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
++CONTROLLER_SHA = "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("REVISION_BOOKMARK_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("bookmark-baseline-r1-20261208",args.attempt)
++assert re.fullmatch("bookmark-baseline-r3-20261208",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"baseline-r1"
++CONTROL = CONTROL_ROOT/"baseline-r3"
+ CONTROLLER = CONTROL/"run_original_revision_bookmarks.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
+@@ -275,7 +275,7 @@
+     if v["exit"]==0:
+         assert v["status"]=="ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED"
+         assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance","originalRouteStable"))
+-        assert v["sourceInputCount"]==5 and v["sourceInputBytes"]==79977 and v["tests_run"]==15
++        assert v["sourceInputCount"]==5 and v["sourceInputBytes"]==80118 and v["tests_run"]==15
+         assert v["actualCases"]["passed"]==15 and v["actualCases"]["failed"]==0 and v["actualCases"]["complete15"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+         assert r["innerLease"]["state"]=="finished"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
+ AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="83eac610282470663ef9ae493070ee4576f07d49"
+-CONTROL_SHA="408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
++CONTROL_SHA="45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.revision-bookmark-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("bookmark-baseline-r1-20261208",obj["attempt"])
++    assert re.fullmatch("bookmark-baseline-r3-20261208",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==27 and set(obj["files"])==expected
+     files={}
+@@ -147,7 +147,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"baseline-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"baseline-r3";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/read_native_closure.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1")
+-assert CFG["attempt"]=="bookmark-baseline-r1-20261208"
++assert work==Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3")
++assert CFG["attempt"]=="bookmark-baseline-r3-20261208"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-revision-bookmark-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.revision-bookmark-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/cancel_native.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/cancel_native.py
+@@ -2,8 +2,8 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ root=Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+-assert CFG["control"]==str(root/"baseline-r1")
+-assert CFG["attempt"]=="bookmark-baseline-r1-20261208"
++assert CFG["control"]==str(root/"baseline-r3")
++assert CFG["attempt"]=="bookmark-baseline-r3-20261208"
+ allocation=CFG["allocationRecord"];raw=CFG["allocationRaw"].encode()
+ assert hashlib.sha256(raw).hexdigest()==CFG["allocationSHA256"] and json.loads(raw)==allocation
+ assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-component.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-component.json
+@@ -30,11 +30,11 @@
+       "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+     },
+     {
+-      "bytes": 52988,
++      "bytes": 53129,
+       "mode": "100644",
+       "relative": "run-baseline.py",
+-      "sha": "391e15ac95cb2df1e46500564029fb4a25defa66",
+-      "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
++      "sha": "f89432b81d67db2d65f76c8577d7da2e59499321",
++      "sha256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+     }
+   ],
+   "methods": 15,
+@@ -43,9 +43,9 @@
+     "swift",
+     "test",
+     "--package-path",
+-    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a/component",
++    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component",
+     "--scratch-path",
+-    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a/component/.build",
++    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component/.build",
+     "--jobs",
+     "2",
+     "--filter",
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/inputs/original-blobs/391e15ac95cb2df1e46500564029fb4a25defa66
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/inputs/original-blobs/f89432b81d67db2d65f76c8577d7da2e59499321
+@@ -15,7 +15,7 @@
+ RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2560*MIB, 2048*MIB
+@@ -65,18 +65,21 @@
+             h.update(data)
+     return h.hexdigest()
+ 
+-def put(path, value):
++def put(path, value, *, compact=False):
+     path = P(path)
+     temporary = path.with_name(path.name + ".next-" + str(os.getpid()))
+     with temporary.open("x") as f:
+-        json.dump(value, f, indent=2, sort_keys=True)
++        if compact:
++            json.dump(value, f, separators=(",", ":"), sort_keys=True)
++        else:
++            json.dump(value, f, indent=2, sort_keys=True)
+         f.write("\n")
+         f.flush()
+         os.fsync(f.fileno())
+     os.replace(temporary, path)
+ 
+ def save():
+-    put(phase / "receipt.json", r)
++    put(phase / "receipt.json", r, compact=True)
+ 
+ def lease_save():
+     if lease is not None:
+@@ -718,7 +721,7 @@
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -738,7 +741,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("bookmark-baseline-r1-20261208",spec["attempt"])
++    assert re.fullmatch("bookmark-baseline-r3-20261208",spec["attempt"])
+     assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":'baseline',"methods":15,"attempt":spec["attempt"],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/native-spec.json
+@@ -1,17 +1,17 @@
+ {
+-  "attempt": "bookmark-baseline-r1-20261208",
++  "attempt": "bookmark-baseline-r3-20261208",
+   "baselineDisposition": null,
+   "cohort": "baseline",
+-  "componentManifestSHA256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3",
++  "componentManifestSHA256": "cb50958daf14e73a2419a7caf4df6304396f83adf695c10eb85fc5755e7fa4b3",
+   "componentRunner": "run-baseline.py",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1",
+-  "controllerSHA256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3",
++  "controllerSHA256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+   "currentExactToolchainGate": "Original Mac1 Xcode27.0 / 27A266a, original policy_and_toolchain() unchanged",
+   "currentRoleAuthority": {
+-    "bytes": 2901,
+-    "gitBlobSHA": "53b2e3aecf706138715ef699c24f623b862d7285",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-    "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++    "bytes": 2283,
++    "gitBlobSHA": "963b664b137bde80f6b54ccf752173971d8c2929",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-role-floor-callout10-baseline-r1.json",
++    "sha256": "a87d78082eb3d2a3f0fd6e42688ca8079a822f8f3920116b437f75d1430736fc"
+   },
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "inputs": [
+@@ -40,10 +40,10 @@
+       "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+     },
+     {
+-      "bytes": 52988,
+-      "mode": "100644",
+-      "path": "original-blobs/391e15ac95cb2df1e46500564029fb4a25defa66",
+-      "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
++      "bytes": 53129,
++      "mode": "100644",
++      "path": "original-blobs/f89432b81d67db2d65f76c8577d7da2e59499321",
++      "sha256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+     },
+     {
+       "bytes": 17667,
+@@ -73,7 +73,7 @@
+       "bytes": 2199,
+       "mode": "100644",
+       "path": "original-component.json",
+-      "sha256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3"
++      "sha256": "cb50958daf14e73a2419a7caf4df6304396f83adf695c10eb85fc5755e7fa4b3"
+     },
+     {
+       "bytes": 398,
+@@ -180,14 +180,14 @@
+     {
+       "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 167772160,
++      "diskBytes": 2852126720,
+       "label": "atomic",
+-      "memoryBytes": 268435456
++      "memoryBytes": 2415919104
+     }
+   ],
+   "schema": "pinkha.revision-bookmark-component-native-spec/1",
+   "source": "83eac610282470663ef9ae493070ee4576f07d49",
+-  "sourceBytes": 79977,
++  "sourceBytes": 80118,
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "sourceOnlyNativeAuthorized": false,
+@@ -199,5 +199,5 @@
+   },
+   "wholeAppAcceptance": false,
+   "wholeComponentFiles": 5,
+-  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a"
++  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/native-spec.json
+@@ -1,17 +1,17 @@
+ {
+-  "attempt": "bookmark-baseline-r1-20261208",
++  "attempt": "bookmark-baseline-r3-20261208",
+   "baselineDisposition": null,
+   "cohort": "baseline",
+-  "componentManifestSHA256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3",
++  "componentManifestSHA256": "cb50958daf14e73a2419a7caf4df6304396f83adf695c10eb85fc5755e7fa4b3",
+   "componentRunner": "run-baseline.py",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1",
+-  "controllerSHA256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3",
++  "controllerSHA256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+   "currentExactToolchainGate": "Original Mac1 Xcode27.0 / 27A266a, original policy_and_toolchain() unchanged",
+   "currentRoleAuthority": {
+-    "bytes": 2901,
+-    "gitBlobSHA": "53b2e3aecf706138715ef699c24f623b862d7285",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-    "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++    "bytes": 2283,
++    "gitBlobSHA": "963b664b137bde80f6b54ccf752173971d8c2929",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-role-floor-callout10-baseline-r1.json",
++    "sha256": "a87d78082eb3d2a3f0fd6e42688ca8079a822f8f3920116b437f75d1430736fc"
+   },
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "inputs": [
+@@ -40,10 +40,10 @@
+       "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+     },
+     {
+-      "bytes": 52988,
+-      "mode": "100644",
+-      "path": "original-blobs/391e15ac95cb2df1e46500564029fb4a25defa66",
+-      "sha256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
++      "bytes": 53129,
++      "mode": "100644",
++      "path": "original-blobs/f89432b81d67db2d65f76c8577d7da2e59499321",
++      "sha256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
+     },
+     {
+       "bytes": 17667,
+@@ -73,7 +73,7 @@
+       "bytes": 2199,
+       "mode": "100644",
+       "path": "original-component.json",
+-      "sha256": "f1958b0e6a7241aa97b6de5bcf900d98685d44ae139bbd574e184adc469bb0a3"
++      "sha256": "cb50958daf14e73a2419a7caf4df6304396f83adf695c10eb85fc5755e7fa4b3"
+     },
+     {
+       "bytes": 398,
+@@ -180,14 +180,14 @@
+     {
+       "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+-      "diskBytes": 167772160,
++      "diskBytes": 2852126720,
+       "label": "atomic",
+-      "memoryBytes": 268435456
++      "memoryBytes": 2415919104
+     }
+   ],
+   "schema": "pinkha.revision-bookmark-component-native-spec/1",
+   "source": "83eac610282470663ef9ae493070ee4576f07d49",
+-  "sourceBytes": 79977,
++  "sourceBytes": 80118,
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "sourceOnlyNativeAuthorized": false,
+@@ -199,5 +199,5 @@
+   },
+   "wholeAppAcceptance": false,
+   "wholeComponentFiles": 5,
+-  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a"
++  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/gcp_launcher.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/gcp_launcher.template.py
+@@ -3,22 +3,22 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer'
+-SOURCE_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline'
++TRANSPORT_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer'
++SOURCE_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline'
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a"
+-WORK="/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a"
++WORK="/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a"
+ AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="83eac610282470663ef9ae493070ee4576f07d49"
+-CONTROLLER_SHA="408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781"
+-NATIVE_SPEC_SHA="2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009"
+-SUPERVISOR_SHA="42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
+-BOOTSTRAP_SHA="30adee1b8b34e7a39911f9f67545f000ddf09528222e6353bde62d6cedf319b2"
+-CANCEL_SHA="d920163c3b4caca4a5e0a1684431bc71ffc3ec8ae854ef933ec5b9f84136e213"
+-SNAPSHOT_SHA="67952e679566c9bdbcd0950eb9011817499d1f62bc15aaaf08e357b4ab62498c"
++CONTROLLER_SHA="45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d"
++NATIVE_SPEC_SHA="9d2d396ac28d9dcafa2e654f280b00766ff39088e9906aebc494af6bc689a4a9"
++SUPERVISOR_SHA="a4c0c6357a020941c3070c8709309881498e0983e5285173dcba14cbd0ac231d"
++BOOTSTRAP_SHA="6c65fb2cd56d316356e12e25d9b052fb2f544778d5d583caf8d2d85b7e7f412a"
++CANCEL_SHA="c12d3b595d7d209eeb901f786eedd143323d5b5b21b1a9380f548076c1db6b66"
++SNAPSHOT_SHA="4c13544f524801da2a1f09f447e1bdc8df41bfc6b4264922a6d7d36a4c27d13e"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()
+@@ -257,8 +257,8 @@
+        "cancelReaderSHA256":CANCEL_SHA,"closureReaderSHA256":SNAPSHOT_SHA,
+        "launcherSHA256":args.expected_launcher_sha256}.items():assert spec[key]==value,key
+ assert spec["rootAuthorizationReference"]
+-assert re.fullmatch("bookmark-baseline-r1-20261208",spec["attempt"])
+-control=CONTROL_ROOT+"/baseline-r1";assert spec["control"]==control
++assert re.fullmatch("bookmark-baseline-r3-20261208",spec["attempt"])
++control=CONTROL_ROOT+"/baseline-r3";assert spec["control"]==control
+ assert spec["nativeDiskBytes"]==2560*MIB and spec["nativeMemoryBytes"]==2048*MIB
+ assert spec["sourceDiskBytes"]==64*MIB and spec["sourceMemoryBytes"]==256*MIB
+ assert spec["outerTotalSeconds"]==1350 and spec["candidateAuthorized"] is False
+@@ -274,7 +274,7 @@
+         "nativeDiskBytes":2560*MIB,"nativeMemoryBytes":2048*MIB,"cohort":"baseline","methods":15}.items():
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+-expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-controller-source-review-r1.json","sha256":"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"},"current-held-peer-envelopes":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json","sha256":"6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"},"original-bookmark-product":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json","sha256":"61298f130b78eb3425da855caf964e9bc8f479fc661374bd3ff2d556776db40b"},"original-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/complete-original-five-input-component-freeze-r1.json","sha256":"a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"},"outer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-whole-outer-source-review-r1.json","sha256":"UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"}}
++expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-controller-source-review-r1.json","sha256":"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"},"current-held-peer-envelopes":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-role-floor-callout10-baseline-r1.json","sha256":"a87d78082eb3d2a3f0fd6e42688ca8079a822f8f3920116b437f75d1430736fc"},"original-bookmark-product":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json","sha256":"61298f130b78eb3425da855caf964e9bc8f479fc661374bd3ff2d556776db40b"},"original-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/complete-original-five-input-component-freeze-r1.json","sha256":"a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"},"outer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-whole-outer-source-review-r1.json","sha256":"UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"}}
+ assert spec["reviewInputs"]==expected_reviews
+ for name,item in expected_reviews.items():assert digest(plain(item["path"],MIB))==item["sha256"],name
+ route_path=TRANSPORT_ROOT/"existing-ubuntu-mac1-route-r3.json"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.template.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/root-allocation.template.json
+@@ -1,12 +1,12 @@
+ {
+   "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+-  "attempt": "bookmark-baseline-r1-20261208",
++  "attempt": "bookmark-baseline-r3-20261208",
+   "attempts": 1,
+   "authorized": false,
+   "baselineDisposition": null,
+   "candidateAuthorized": false,
+   "cohort": "baseline",
+-  "controllerSHA256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
++  "controllerSHA256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "methods": 15,
+@@ -17,6 +17,6 @@
+   "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+   "schema": "pinkha.revision-bookmark-root-native-allocation/1",
+   "source": "83eac610282470663ef9ae493070ee4576f07d49",
+-  "specSHA256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009",
+-  "supervisorSHA256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
++  "specSHA256": "9d2d396ac28d9dcafa2e654f280b00766ff39088e9906aebc494af6bc689a4a9",
++  "supervisorSHA256": "a4c0c6357a020941c3070c8709309881498e0983e5285173dcba14cbd0ac231d"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/launch-spec.template.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/launch-spec.template.json
+@@ -1,29 +1,29 @@
+ {
+   "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+-  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/root-allocation.json",
++  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/outer/root-allocation.json",
+   "allocationSHA256": "UNBOUND_ROOT_ALLOCATION_SHA256",
+-  "attempt": "bookmark-baseline-r1-20261208",
+-  "bootstrapSHA256": "30adee1b8b34e7a39911f9f67545f000ddf09528222e6353bde62d6cedf319b2",
+-  "cancelReaderSHA256": "d920163c3b4caca4a5e0a1684431bc71ffc3ec8ae854ef933ec5b9f84136e213",
++  "attempt": "bookmark-baseline-r3-20261208",
++  "bootstrapSHA256": "6c65fb2cd56d316356e12e25d9b052fb2f544778d5d583caf8d2d85b7e7f412a",
++  "cancelReaderSHA256": "c12d3b595d7d209eeb901f786eedd143323d5b5b21b1a9380f548076c1db6b66",
+   "candidateAuthorized": false,
+-  "closureReaderSHA256": "67952e679566c9bdbcd0950eb9011817499d1f62bc15aaaf08e357b4ab62498c",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1",
+-  "controllerSHA256": "408fd37dbf8e386e66a2bf0e73c67c94684d7b2d75164c293eca963b70ff3781",
++  "closureReaderSHA256": "4c13544f524801da2a1f09f447e1bdc8df41bfc6b4264922a6d7d36a4c27d13e",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3",
++  "controllerSHA256": "45e0917f969ab724f6e49ada4e8750360be8557001cf64947d46dcf781f73d9d",
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+-  "launcherSHA256": "b9ec77160d49d01deea607e378b1a9e84046f2f8bf50e030e7d44e87d10a7528",
++  "launcherSHA256": "b255183292318a42b4a4ffb23db32409375271198b746d165f52c632ce123ae6",
+   "nativeDiskBytes": 2684354560,
+   "nativeMemoryBytes": 2147483648,
+-  "nativeSpecSHA256": "2de8260c7f5adb383ef9f5a427d6f0603819dca014965c9204a3d42671f54009",
++  "nativeSpecSHA256": "9d2d396ac28d9dcafa2e654f280b00766ff39088e9906aebc494af6bc689a4a9",
+   "outerTotalSeconds": 1350,
+   "reviewInputs": {
+     "controller": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-controller-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-controller-source-review-r1.json",
+       "sha256": "UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"
+     },
+     "current-held-peer-envelopes": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-      "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-role-floor-callout10-baseline-r1.json",
++      "sha256": "a87d78082eb3d2a3f0fd6e42688ca8079a822f8f3920116b437f75d1430736fc"
+     },
+     "original-bookmark-product": {
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json",
+@@ -34,7 +34,7 @@
+       "sha256": "a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"
+     },
+     "outer": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-whole-outer-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/root-whole-outer-source-review-r1.json",
+       "sha256": "UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"
+     }
+   },
+@@ -47,6 +47,6 @@
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+-  "supervisorSHA256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519",
+-  "workspace": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a"
++  "supervisorSHA256": "a4c0c6357a020941c3070c8709309881498e0983e5285173dcba14cbd0ac231d",
++  "workspace": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a"
+ }

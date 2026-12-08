@@ -1,0 +1,954 @@
+#!/usr/bin/env python3
+"""Original aa2bc66d Bookmark five-input component with retained TaskStream lifecycle.
+
+The original Package.swift, original production/protocol and genuine 15-method
+XCTest fixture are unchanged. The original swift test command remains jobs2,
+filter PinkhaRevisionBookmarksTests, and native deadline180. Separate Root grant required.
+"""
+import argparse, base64, datetime, fcntl, hashlib, importlib.util, json, os
+from pathlib import Path as P
+import re, resource, shutil, signal, socket, stat, subprocess, sys, tarfile, time, traceback
+
+MIB, GIB = 1024**2, 1024**3
+AGENT = "agent-e5f3e53795564c35a8d9e0db3f7368b4"
+CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a")
+LEDGER = P("/Users/m1/.local/state/mac-storage")
+DEV = P("/Applications/Xcode.app/Contents/Developer")
+OWN_DISK, OWN_MEMORY = 2560*MIB, 2048*MIB
+SOURCE_DISK, SOURCE_MEMORY = 64*MIB, 256*MIB
+HANDLED = {signal.SIGALRM, signal.SIGHUP, signal.SIGINT, signal.SIGTERM}
+START = time.monotonic()
+DEADLINE, HARD_DEADLINE = START+900, START+1020
+finalizing = False
+cancel_requested = None
+children, locks = [], []
+retired_popen_identities, child_rows = {}, {}
+phase = lease = leasepath = spec = allocation = package = None
+inputs = accounting = None
+control = P(__file__).resolve().parent
+small_number = 0
+budget_last = 0.0
+budget_highwater = {"allocatedGrowthBytes":0,"selfMaxRSSBytes":0,"childMaxRSSBytes":0,
+                   "conservativeHighWaterSumBytes":0}
+initial_allocated = 0
+env = dict(os.environ, DEVELOPER_DIR=str(DEV), LC_ALL="C", GIT_NO_LAZY_FETCH="1",
+           GIT_OPTIONAL_LOCKS="0", GIT_ALLOW_PROTOCOL="https")
+r = {"schema":"pinkha.original-revision-bookmark-native-controller/1",
+     "agent_id":AGENT,"conversation_id":CONVERSATION,"run":RUN,
+     "controller_pid":os.getpid(),"controller_pgid":os.getpgid(0),
+     "status":"PREFLIGHT","commands":[],"tests_run":0,"nativeAcceptance":False,
+     "nativeDispatched":False,"allActualChildrenClosed":False,"innerChildrenClosed":False,
+     "sourceStable":False,"cacheReuseSafe":False,"originalOwnersReleased":False,
+     "generatorInvocations":0,"simulatorActions":0,"deviceActions":0,
+     "createdAt":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+def remaining(cap=2400):
+    if not finalizing and cancel_requested is not None:
+        raise InterruptedError("Owned finite controller cancellation requested")
+    seconds = DEADLINE - time.monotonic()
+    assert seconds > 0, "Finite overall native phase deadline"
+    return max(0.01,min(float(cap),seconds))
+
+def sha(path):
+    h = hashlib.sha256()
+    with P(path).open("rb") as f:
+        for data in iter(lambda: f.read(MIB), b""):
+            remaining()
+            h.update(data)
+    return h.hexdigest()
+
+def put(path, value, *, compact=False):
+    path = P(path)
+    temporary = path.with_name(path.name + ".next-" + str(os.getpid()))
+    with temporary.open("x") as f:
+        if compact:
+            json.dump(value, f, separators=(",", ":"), sort_keys=True)
+        else:
+            json.dump(value, f, indent=2, sort_keys=True)
+        f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temporary, path)
+
+def save():
+    put(phase / "receipt.json", r, compact=True)
+
+def lease_save():
+    if lease is not None:
+        put(leasepath, lease)
+
+def absent(pid, group=False):
+    try:
+        (os.killpg if group else os.kill)(pid, 0)
+        return False
+    except ProcessLookupError:
+        return True
+    except PermissionError:
+        return False
+
+def stop_owned(p):
+    """Only the exact still-unreaped leader authorizes an owned group signal."""
+    row = child_rows[id(p)]
+    actions = []
+    for sig, grace in [(signal.SIGTERM,10),(signal.SIGKILL,10)]:
+        if id(p) in retired_popen_identities or time.monotonic() >= HARD_DEADLINE:
+            break
+        assert p.returncode is None
+        try:
+            os.killpg(p.pid,sig)
+            actions.append(int(sig))
+        except ProcessLookupError:
+            pass
+        until = min(time.monotonic()+grace,HARD_DEADLINE)
+        while time.monotonic() < until:
+            if reap_owned(p):
+                break
+            time.sleep(0.05)
+    # After wait4 no numeric PID/PGID observation revives signal authority.
+    until = min(time.monotonic()+2,HARD_DEADLINE)
+    observation = current_child_closure(row["label"],p)
+    while observation["parentReaped"] and not observation["groupAbsent"] and time.monotonic() < until:
+        time.sleep(0.05)
+        observation = current_child_closure(row["label"],p)
+    return {**observation,"signals":actions}
+
+def command(label, argv, limit=30, cleanup=False):
+    assert re.fullmatch("[a-z0-9-]+",label)
+    timeout = min(float(limit),HARD_DEADLINE-time.monotonic()) if cleanup else remaining(limit)
+    assert timeout > 0, "Finite cleanup deadline"
+    outpath, errpath = phase/(label+".stdout"), phase/(label+".stderr")
+    row = {"label":label,"argv":argv,"started":now(),"timeoutSeconds":timeout,
+           "parentReaped":False,"signalAuthorityRetired":False,"launchStarted":False}
+    p = None
+    stdout = stderr = None
+    error = None
+    r["commands"].append(row)
+    save()
+    try:
+        # Cleanup covers output creation, spawning, registration and receipt writes.
+        stdout = outpath.open("xb")
+        stderr = errpath.open("xb")
+        old = signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)
+        try:
+            if not cleanup and not finalizing and cancel_requested is not None:
+                raise InterruptedError("Cancellation was already observed before child launch")
+            inherited = sorted(int(x) for x in old)
+            bootstrap = ("import os,signal,sys; signal.pthread_sigmask(signal.SIG_SETMASK,"
+                         + repr(inherited) + "); os.execvpe(sys.argv[1],sys.argv[1:],os.environ)")
+            row["launchStarted"] = True
+            p = subprocess.Popen([sys.executable,"-c",bootstrap,*argv],cwd=phase,env=env,
+                                 stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+                                 start_new_session=True)
+            children.append((label,p))
+            child_rows[id(p)] = row
+            row.update(pid=p.pid,pgid=p.pid,samePIDExecEnvelope=True,inheritedSignalMask=inherited)
+            if lease is not None:
+                lease.setdefault("owned_children",[]).append({"phase":label,"pid":p.pid,"pgid":p.pid})
+                lease["child_pid"] = p.pid
+                lease["phase"] = label
+                lease_save()
+            save()
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK,old)
+        end = min(time.monotonic()+timeout,HARD_DEADLINE if cleanup else DEADLINE)
+        while True:
+            observe_budget("owned-command-"+label)
+            if not cleanup and not finalizing and cancel_requested is not None:
+                raise InterruptedError("Owned controller received cooperative cancellation")
+            if time.monotonic() >= end:
+                raise TimeoutError("Actual owned command exceeded finite deadline")
+            if outpath.stat().st_size + errpath.stat().st_size > 8*MIB:
+                raise RuntimeError("Actual owned command exceeded retained log budget")
+            if reap_owned(p):
+                break
+            time.sleep(0.1)
+    except BaseException as caught:
+        error = caught
+        row["interruption"] = {"type":type(caught).__name__,"message":str(caught)}
+        if row["launchStarted"] and p is None:
+            row["launchIdentityUnknown"] = True
+    finally:
+        close_errors = []
+        try:
+            if p is not None and id(p) not in retired_popen_identities:
+                row["cleanup"] = stop_owned(p)
+        except BaseException as caught:
+            row["cleanupError"] = repr(caught)
+        finally:
+            for handle in (stdout,stderr):
+                if handle is not None:
+                    try:
+                        handle.close()
+                    except BaseException as caught:
+                        close_errors.append(repr(caught))
+            row["outputCloseErrors"] = close_errors
+            if p is not None:
+                row.update(current_child_closure(label,p))
+            row["finished"] = now()
+            for key,path in (("stdout",outpath),("stderr",errpath)):
+                if path.exists():
+                    row[key+"Bytes"] = path.stat().st_size
+            save()
+    if error is not None:
+        raise error
+    assert p is not None
+    assert row["parentReaped"] and row["pidAbsent"] and row["groupAbsent"], "CLOSURE_PENDING"
+    assert row["signalAuthorityRetired"] and not row["outputCloseErrors"]
+    # Hashing occurs after actual closure and still respects the bounded phase.
+    if not cleanup:
+        row.update(stdoutSHA256=sha(outpath),stderrSHA256=sha(errpath))
+    save()
+    if lease is not None:
+        lease.pop("child_pid",None)
+        lease_save()
+    return row,outpath,errpath
+
+def run(argv, timeout=30):
+    global small_number
+    small_number += 1
+    row, out, err = command("read-"+str(small_number), argv, timeout)
+    assert out.stat().st_size <= 16*MIB and err.stat().st_size <= MIB
+    assert row["exit"] == 0, {"argv": argv, "exit": row["exit"], "stderr": err.read_text()[-2000:]}
+    return out.read_text().strip()
+
+def acquire(path):
+    path = P(path)
+    assert path.parent.is_dir() and path.parent.resolve() == path.parent
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    st = os.fstat(fd)
+    assert stat.S_ISREG(st.st_mode) and st.st_uid == 501
+    f = os.fdopen(fd, "a+")
+    fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    locks.append(f)
+    return str(path)
+
+def interrupted(signum,frame):
+    global cancel_requested
+    if cancel_requested is None:
+        cancel_requested = int(signum)
+    r.setdefault("cooperativeCancellationSignals",[]).append({"signal":int(signum),"at":now(),
+                                                            "duringCleanup":finalizing})
+
+def reap_owned(p):
+    """The only reaper. Retirement precedes unmasking and is permanent."""
+    if id(p) in retired_popen_identities:
+        return True
+    row = child_rows[id(p)]
+    old = signal.pthread_sigmask(signal.SIG_BLOCK, HANDLED)
+    try:
+        pid, status, usage = os.wait4(p.pid, os.WNOHANG)
+        assert pid in (0,p.pid)
+        if not pid:
+            return False
+        p.returncode = os.waitstatus_to_exitcode(status)
+        history = {"label":row["label"],"pid":p.pid,"pgid":p.pid,
+                   "exit":p.returncode,"waitStatus":status,"parentReaped":True,
+                   "childMaxRSSBytes":int(usage.ru_maxrss),"signalAuthorityRetired":True,
+                   "identityRetiredAt":now(),"futureSignalAuthority":False,
+                   "pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True)}
+        history["closureVerified"] = history["pidAbsent"] and history["groupAbsent"]
+        # Strong Popen references remain in children; object identities cannot recycle.
+        retired_popen_identities[id(p)] = history
+        row.update(history)
+        return True
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, old)
+
+def current_child_closure(label, p):
+    history = retired_popen_identities.get(id(p))
+    if history is None:
+        return {"label":label,"pid":p.pid,"pgid":p.pid,"exit":p.returncode,
+                "parentReaped":False,"signalAuthorityRetired":False,
+                "pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True)}
+    numeric = {"pidAbsent":absent(p.pid),"groupAbsent":absent(p.pid,True),
+               "reacquiresOwnership":False}
+    if not history["closureVerified"] and numeric["pidAbsent"] and numeric["groupAbsent"]:
+        history.update(pidAbsent=True,groupAbsent=True,closureVerified=True,closureVerifiedAt=now())
+    return {**history,"historicallyClosed":history["closureVerified"],
+            "currentNumericObservation":numeric}
+
+
+def stable_identity(st):
+    # A read may update access time; identity/content metadata remains mandatory.
+    return (st.st_dev,st.st_ino,st.st_mode,st.st_nlink,st.st_uid,st.st_gid,st.st_size,
+            st.st_mtime_ns,st.st_ctime_ns,getattr(st,"st_birthtime",None),getattr(st,"st_flags",None))
+
+def regular(path, limit=16*MIB, owner=501):
+    path=P(path); st=path.lstat()
+    assert stat.S_ISREG(st.st_mode) and not path.is_symlink()
+    assert owner is None or st.st_uid==owner
+    assert st.st_size<=limit
+    data=path.read_bytes()
+    assert stable_identity(path.lstat())==stable_identity(st), "Stable input identity changed during bounded read"
+    return data
+
+def exact_input(name, expected, limit=16*MIB):
+    assert isinstance(name,str) and not name.startswith("/") and ".." not in P(name).parts
+    path=control/"inputs"/name
+    assert path.resolve()==path and path.is_relative_to(control/"inputs")
+    data=regular(path,limit)
+    assert hashlib.sha256(data).hexdigest()==expected, "Frozen input hash changed: "+name
+    return data
+
+def amount(record,keys):
+    values=[record[k] for k in keys if k in record and record[k] is not None]
+    assert all(type(v) is int and v>=0 for v in values), "Invalid resource alias"
+    return max(values) if values else None
+
+def tree(root, include_hash=True, exclude_git=False):
+    root=P(root)
+    if not os.path.lexists(root):
+        return {}
+    assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+    rows={}
+    for directory,dirs,files in os.walk(root,followlinks=False):
+        dirs.sort(); files.sort()
+        if exclude_git and P(directory)==root:
+            dirs[:]=[x for x in dirs if x!=".git"]
+            files=[x for x in files if x!=".git"]
+        for p in [P(directory),*[P(directory)/x for x in files],
+                  *[P(directory)/x for x in dirs if (P(directory)/x).is_symlink()]]:
+            remaining()
+            assert len(rows)<100000, "Bounded complete node inventory"
+            name=p.relative_to(root).as_posix(); st=p.lstat()
+            row={"mode":stat.S_IMODE(st.st_mode),"uid":st.st_uid,"gid":st.st_gid,
+                 "size":st.st_size,"mtime_ns":st.st_mtime_ns}
+            assert st.st_uid==501, "Unexpected owner in private phase"
+            if stat.S_ISREG(st.st_mode):
+                row["type"]="file"
+                if include_hash: row["sha256"]=sha(p)
+            elif stat.S_ISDIR(st.st_mode):
+                row["type"]="directory"; row["size"]=0
+            elif stat.S_ISLNK(st.st_mode):
+                row["type"]="symlink"; row["target"]=os.readlink(p)
+            else:
+                raise AssertionError("Unsupported private tree node: "+str(p))
+            assert stable_identity(p.lstat())==stable_identity(st), "Stable tree identity changed while reading: "+str(p)
+            rows[name]=row
+    return rows
+
+def allocated_owned_bytes():
+    total=count=0; seen=set()
+    for root in [control,WORK]:
+        if not os.path.lexists(root): continue
+        assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+        for directory,ds,fs in os.walk(root,followlinks=False):
+            for p in [P(directory),*[P(directory)/n for n in fs],
+                      *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:
+                count+=1
+                assert count<=150000, "Private input/cache/output node bound"
+                st=p.lstat(); key=(st.st_dev,st.st_ino)
+                if key not in seen:
+                    total+=st.st_blocks*512; seen.add(key)
+    return total
+
+def observe_budget(label, force=False):
+    global budget_last
+    at=time.monotonic()
+    if not force and at-budget_last<0.5: return
+    budget_last=at
+    disk=allocated_owned_bytes()
+    self_peak=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    child_peak=int(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
+    observed=self_peak+child_peak
+    budget_highwater["allocatedGrowthBytes"]=max(budget_highwater["allocatedGrowthBytes"],max(0,disk-initial_allocated))
+    budget_highwater["selfMaxRSSBytes"]=max(budget_highwater["selfMaxRSSBytes"],self_peak)
+    budget_highwater["childMaxRSSBytes"]=max(budget_highwater["childMaxRSSBytes"],child_peak)
+    budget_highwater["conservativeHighWaterSumBytes"]=max(budget_highwater["conservativeHighWaterSumBytes"],observed)
+    r["budgetObservations"]={**budget_highwater,"latestLabel":label,"currentAllocatedBytes":disk,
+        "initialAllocatedBytes":initial_allocated,"announcedNativeDiskBytes":OWN_DISK,
+        "announcedNativeMemoryBytes":OWN_MEMORY,"announcedSourceDiskBytes":SOURCE_DISK,
+        "announcedSourceMemoryBytes":SOURCE_MEMORY,
+        "caveat":"Kernel self and reaped-child high-water observations; not sampled simultaneous physical peak. Outer retains its own source allowance."}
+    assert max(0,disk-initial_allocated)<=OWN_DISK+SOURCE_DISK, "Private phase disk increment exceeded allocation"
+    assert observed<=OWN_MEMORY+SOURCE_MEMORY-32*MIB, "Observed kernel high-water sum exceeded bounded allocation"
+
+def load_accounting():
+    source=exact_input("canonical-phase-accounting-r2.py","77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6")
+    namespace={"__file__":str(control/"inputs/canonical-phase-accounting-r2.py")}
+    exec(compile(source,namespace["__file__"],"exec"),namespace)
+    for name,expected in namespace["PROOF_FILES"].items():
+        exact_input("canonical-phase-proof-inputs/"+name,expected)
+    r["canonicalAccountingProofs"]=namespace["validate_proofs"](control/"inputs/canonical-phase-proof-inputs")
+    return namespace
+
+def capacity(label):
+    live=[]; terminal=[]
+    disk_keys=["estimate_incremental_bytes","diskBudgetBytes","incremental_bytes",
+               "estimatedIncrementalBytes","estimated_incremental_bytes"]
+    memory_keys=["estimate_memory_bytes","estimate_incremental_memory_bytes","memoryBudgetBytes",
+                 "memory_bytes","ram_bytes","estimatedMemoryBytes","estimated_memory_bytes"]
+    for path in sorted((LEDGER/"leases").glob("*.json")):
+        if path==leasepath: continue
+        raw=regular(path,owner=None); value=json.loads(raw); assert isinstance(value,dict)
+        identity={"path":str(path),"sha256":hashlib.sha256(raw).hexdigest()}
+        classification=accounting["classify_resource_phase"](value,path,identity["sha256"])
+        if classification["terminal"]:
+            terminal.append({**identity,"classification":classification,"record":value}); continue
+        disk=amount(value,disk_keys); memory=amount(value,memory_keys)
+        device_only=(value.get("schema")=="cherri-app109-owned-device-reservation/1"
+            and value.get("exclusiveDeviceScope") is True
+            and value.get("uuid")=="FA7778D8-CC73-45AA-9385-C31E2073E312"
+            and value.get("runtime")=="com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+            and value.get("workspace")=="/Users/m1/builds/cherri-complete202-final-20261202-01/source")
+        live.append({**identity,"classification":classification,"record":value,"disk":disk,"memory":memory,
+            "deviceOnly":device_only,"unknownDisk":disk is None,"unknownMemory":memory is None,
+            "ownerAndDeviceObligationsReleased":False})
+        workspace=str(value.get("workspace",""))
+        assert not (workspace==str(WORK) or workspace.startswith(str(WORK)+"/")), "Existing private workspace phase remains held"
+    disks=sum(x["disk"] or 0 for x in live); memories=sum(x["memory"] or 0 for x in live); peers=[]
+    for peer in spec["peers"]:
+        matches=[x for x in live if x["record"].get("agent_id")==peer["agent_id"]
+                 and x["record"].get("conversation_id")==peer["conversation_id"]]
+        d=max(0,peer["diskBytes"]-sum(x["disk"] or 0 for x in matches))
+        m=max(0,peer["memoryBytes"]-sum(x["memory"] or 0 for x in matches))
+        disks+=d; memories+=m
+        peers.append({**peer,"additionalDisk":d,"additionalMemory":m,
+                      "matchedRecords":[x["path"] for x in matches]})
+    own_matches=[x for x in live if x["record"].get("agent_id")==AGENT
+                 and x["record"].get("conversation_id")==CONVERSATION]
+    own_source_disk=max(0,SOURCE_DISK-sum(x["disk"] or 0 for x in own_matches))
+    own_source_memory=max(0,SOURCE_MEMORY-sum(x["memory"] or 0 for x in own_matches))
+    pressure=run(["/usr/bin/memory_pressure","-Q"])
+    match=re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%",pressure); assert match
+    physical=int(run(["/usr/sbin/sysctl","-n","hw.memsize"]))
+    available=int(physical*float(match.group(1))/100)
+    observation={"at":now(),"liveAllocations":live,"terminalFinitePhases":terminal,"peers":peers,
+        "freeDisk":shutil.disk_usage("/System/Volumes/Data").free,
+        "availableMemoryEstimate":available,"memoryPressure":pressure,"physicalMemory":physical,
+        "requiredDisk":OWN_DISK+4*GIB+disks+own_source_disk,
+        "requiredMemory":OWN_MEMORY+2*GIB+memories+own_source_memory,
+        "ownNativeDisk":OWN_DISK,"ownNativeMemory":OWN_MEMORY,
+        "ownSourceAdditionalDisk":own_source_disk,"ownSourceAdditionalMemory":own_source_memory,
+        "sharedOSDisk":4*GIB,"dynamicOSMemory":2*GIB,"processCountsAreDiagnosticOnly":True,
+        "unknownMemory":"Retained explicitly; measured availability and all positive explicit forecasts apply.",
+        "ownershipAndDeviceObligationsReleased":False}
+    r[label]=observation; save()
+    assert all(x["disk"] is not None or x["deviceOnly"] for x in live), "NO_DISPATCH: unresolved live allocation disk"
+    assert observation["freeDisk"]>observation["requiredDisk"], "NO_DISPATCH: actual package disk does not fit"
+    assert available>observation["requiredMemory"], "NO_DISPATCH: actual package memory does not fit"
+
+def policy_inputs():
+    r["policyInputs"]={}
+    for path,expected,required in [
+        (P("/Users/m1/AGENTS.md"),"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc",True),
+        (P("/Users/m1/builds/AGENTS.md"),"a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76",False)]:
+        try: raw=regular(path)
+        except FileNotFoundError as error:
+            assert not required
+            r["policyInputs"][str(path)]={"present":False,"error":repr(error)}; continue
+        assert hashlib.sha256(raw).hexdigest()==expected
+        assert b"mac-process-admission-policy-20261202" in raw
+        r["policyInputs"][str(path)]={"present":True,"sha256":expected}
+    assert sha("/Users/m1/.local/share/mac-storage/mac_storage.py")=="612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+
+def policy_and_toolchain():
+    r["xcodeVersion"]=run([str(DEV/"usr/bin/xcodebuild"),"-version"])
+    assert r["xcodeVersion"]=="Xcode 27.0\nBuild version 27A266a"
+    r["swiftVersion"]=run(["/usr/bin/xcrun","swift","--version"])
+    assert r["swiftVersion"].startswith("Apple Swift version 6.4")
+    r["osVersion"]=run(["/usr/bin/sw_vers"])
+    r["sdkPath"]=run(["/usr/bin/xcrun","--sdk","macosx","--show-sdk-path"])
+    assert r["sdkPath"].startswith(str(DEV)+"/") and r["sdkPath"].endswith("/MacOSX27.0.sdk")
+    assert os.uname().machine=="arm64"
+    test_help=run(["/usr/bin/xcrun","swift","test","--help"])
+    package_help=run(["/usr/bin/xcrun","swift","package","--help"])
+    for option in ["--package-path","--scratch-path","--cache-path","--config-path","--security-path"]:
+        assert option in test_help and option in package_help, "Installed original SwiftPM route lacks "+option
+    for option in ["--skip-update","--force-resolved-versions","--filter","--jobs","--triple"]:
+        assert option in test_help, "Installed original SwiftPM native route lacks "+option
+    r["installedHelpSHA256"]={"test":hashlib.sha256(test_help.encode()).hexdigest(),
+                              "package":hashlib.sha256(package_help.encode()).hexdigest()}
+    save()
+
+
+
+def package_rows():
+    manifest=json.loads(exact_input("original-component.json",spec["componentManifestSHA256"]))
+    assert manifest["schema"]=="pinkha.original-revision-bookmark-five-input-component/1"
+    assert manifest["source"]==spec["source"] and manifest["cohort"]==spec["cohort"]
+    assert manifest["originalRouteCommit"]=="aa2bc66d85e79b7467a5328740879a7f48dd1138"
+    selected={}
+    for item in manifest["files"]:
+        name=item["relative"]
+        assert name not in selected and not P(name).is_absolute() and ".." not in P(name).parts
+        raw=exact_input("original-blobs/"+item["sha"],item["sha256"])
+        assert len(raw)==item["bytes"]
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["sha"]
+        assert item["mode"]=="100644"
+        selected[name]=item
+    expected={"Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+        "Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift",
+        "Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift","Package.swift",spec["componentRunner"]}
+    assert set(selected)==expected and len(selected)==5
+    assert selected["Package.swift"]["sha256"]=="43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+    assert selected["Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift"]["sha256"]=="24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+    assert selected["Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift"]["sha256"]=="e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    assert selected[spec["componentRunner"]]["sha256"]==spec["controllerSHA256"]
+    expected_product={"baseline":"ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471",
+                      "candidate":"27ba502bde5d76166e6dc18008f78fad03c859c8b3ffd0f3955b20865860b299"}
+    assert selected["Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift"]["sha256"]==expected_product[spec["cohort"]]
+    return selected
+
+def source_snapshot():
+    expected=set(inputs)
+    directories=set()
+    for name in expected:
+        parent=P(name).parent
+        while str(parent)!=".":
+            directories.add(parent.as_posix()); parent=parent.parent
+    actual={}
+    for prefix in ["Sources","Tests"]:
+        for directory,ds,fs in os.walk(package/prefix,followlinks=False):
+            for p in [P(directory),*[P(directory)/n for n in fs],
+                      *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:
+                name=p.relative_to(package).as_posix(); st=p.lstat()
+                assert st.st_uid==501 and not p.is_symlink() and p.resolve()==p
+                if name in directories:
+                    assert stat.S_ISDIR(st.st_mode); actual[name]={"type":"directory"}
+                else:
+                    assert name in inputs and stat.S_ISREG(st.st_mode)
+                    raw=regular(p); item=inputs[name]
+                    assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+                    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["sha"]
+                    assert stat.S_IMODE(st.st_mode)==0o644
+                    actual[name]={"type":"file","bytes":len(raw),"sha256":item["sha256"],"gitBlob":item["sha"],"mode":"100644"}
+    for name in ["Package.swift",spec["componentRunner"]]:
+        raw=regular(package/name); item=inputs[name]
+        assert hashlib.sha256(raw).hexdigest()==item["sha256"] and len(raw)==item["bytes"]
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["sha"]
+        assert stat.S_IMODE((package/name).lstat().st_mode)==0o644
+        actual[name]={"type":"file","bytes":len(raw),"sha256":item["sha256"],"gitBlob":item["sha"],"mode":"100644"}
+    assert set(actual)==expected|directories
+    assert not os.path.lexists(package/"Package.resolved"), "Original component has no external package dependencies"
+    for p in package.iterdir():
+        assert p.name in {"Sources","Tests","Package.swift",spec["componentRunner"],".build",
+            ".module-cache",".clang-module-cache",".tmp",".swiftpm"}
+        if p.name in {".build",".module-cache",".clang-module-cache",".tmp",".swiftpm"}:
+            assert p.is_dir() and not p.is_symlink() and p.resolve()==p
+        if p.name==".swiftpm":
+            for entry in p.rglob("*"):
+                assert not entry.is_symlink() and entry.name!="mirrors.json"
+    return {"source":spec["source"],"files":actual,"fileCount":len(expected),
+            "sourceBytes":sum(x["bytes"] for x in inputs.values()),"externalPackageDependencies":0,
+            "originalManifestUnchanged":True,"productAdaptations":[]}
+
+def materialize_package():
+    assert not os.path.lexists(WORK), "Original component phase must be exclusive and new"
+    WORK.mkdir(mode=0o700)
+    put(WORK/".revision-bookmark-owner.json",{"schema":"pinkha.revision-bookmark-workspace/1","agent_id":AGENT,
+        "conversation_id":CONVERSATION,"createdAt":now(),"source":spec["source"],
+        "attempt":spec["attempt"],"cacheReuseSafe":False})
+    assert package==WORK/"component"
+    package.mkdir(mode=0o700)
+    for name,item in sorted(inputs.items()):
+        path=package/name; path.parent.mkdir(parents=True,exist_ok=True)
+        raw=exact_input("original-blobs/"+item["sha"],item["sha256"])
+        with path.open("xb") as handle: handle.write(raw)
+        path.chmod(0o644)
+    for name in [".module-cache",".clang-module-cache",".tmp"]:
+        (package/name).mkdir(mode=0o700)
+    env.update(CLANG_MODULE_CACHE_PATH=str(package/".clang-module-cache"),
+               SWIFTPM_MODULECACHE_OVERRIDE=str(package/".module-cache"),
+               TMPDIR=str(package/".tmp"),TERM="dumb",NO_COLOR="1",CLICOLOR="0")
+    assert "SWIFTCI_USE_LOCAL_DEPS" not in os.environ
+    for key in ["GIT_CONFIG_COUNT","GIT_CONFIG_PARAMETERS","GIT_DIR","GIT_WORK_TREE",
+                "GIT_INDEX_FILE","GIT_OBJECT_DIRECTORY","GIT_ALTERNATE_OBJECT_DIRECTORIES",
+                "SWIFTPM_MIRROR_CONFIG","SWIFTPM_CUSTOM_BIN_DIR","TOOLCHAINS","SDKROOT"]:
+        env.pop(key,None)
+    env.update(GIT_CONFIG_SYSTEM="/dev/null",GIT_CONFIG_GLOBAL="/dev/null",
+               GIT_TERMINAL_PROMPT="0",GIT_ALLOW_PROTOCOL="https",
+               GIT_NO_LAZY_FETCH="1",GIT_OPTIONAL_LOCKS="0")
+    r["sourceBefore"]=source_snapshot(); put(phase/"source-before.json",r["sourceBefore"])
+    r["packageSupportBefore"]=tree(package/".swiftpm")
+    save()
+
+
+
+
+
+def actual_cases(outpath,errpath,native_exit):
+    data=outpath.read_bytes()+b"\n"+errpath.read_bytes()
+    assert len(data)<=8*MIB
+    text=data.decode("utf-8","replace")
+    text=re.sub(r"\x1b\[[0-9;]*m","",text)
+    fixture=regular(package/"Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift").decode()
+    names=re.findall(r"(?m)^\s*func (test[A-Za-z0-9_]+)\(",fixture)
+    assert len(names)==len(set(names))==15
+    result={name:{"started":0,"passed":0,"failed":0,"skipped":0,"events":[]} for name in names}
+    unexpected=[]
+    for line in text.splitlines():
+        if not line.startswith("Test Case '"): continue
+        match=re.search(r"^Test Case '-\[PinkhaKitTests\.PinkhaRevisionBookmarksTests (test[A-Za-z0-9_]+)\]' (started|passed|failed|skipped)\b",line)
+        if not match:
+            unexpected.append(line); continue
+        name,kind=match.groups()
+        if name not in result:
+            unexpected.append(line); continue
+        result[name][kind]+=1; result[name]["events"].append(line)
+    terminal=sum(1 for row in result.values() if row["passed"]+row["failed"]+row["skipped"]==1)
+    complete=(not unexpected and all(row["started"]==1 and row["passed"]+row["failed"]+row["skipped"]==1 for row in result.values()))
+    passed=sum(1 for row in result.values() if row["passed"]==1 and row["failed"]+row["skipped"]==0)
+    failed=sum(1 for row in result.values() if row["failed"]==1 and row["passed"]+row["skipped"]==0)
+    skipped=sum(1 for row in result.values() if row["skipped"]==1 and row["passed"]+row["failed"]==0)
+    summaries=[line for line in text.splitlines() if re.search(r"\bExecuted \d+ tests?,",line)]
+    exact_summary=any(re.search(r"\bExecuted 15 tests, with \d+ failures? \(\d+ unexpected\)",line) for line in summaries)
+    assertion_failures=[line for line in text.splitlines() if " : XCTAssert" in line and " failed" in line]
+    observation={"expected":names,"methods":result,"unexpectedMethodEvents":unexpected,"summaries":summaries,
+        "rawNativeExit":native_exit,"started":sum(1 for row in result.values() if row["started"]>0),
+        "terminal":terminal,"passed":passed,"failed":failed,"skipped":skipped,"assertionFailures":assertion_failures,
+        "complete15":complete and exact_summary,
+        "nativeAcceptance":native_exit==0 and complete and exact_summary and passed==15 and failed==0 and skipped==0,
+        "originalMethods":12,"newMethods":3,"wholeAppAcceptance":False}
+    put(phase/"actual-cases.json",observation)
+    r["actualCases"]=observation; r["tests_run"]=observation["started"]
+    r["nativeAcceptance"]=observation["nativeAcceptance"]
+    save()
+    return observation
+
+def normalized_content(snapshot):
+    return {name:{key:value for key,value in row.items() if key not in ("mtime_ns","gid")}
+            for name,row in snapshot.items()}
+
+def seal_complete_phase():
+    assert all(current_child_closure(label,p).get("historicallyClosed",False) for label,p in children)
+    payloads={"original-component":package}
+    manifests={prefix:tree(path) for prefix,path in payloads.items() if os.path.lexists(path)}
+    # Immutable source controls and all original metadata/log files are also retained.
+    controls={name:tree(control/"inputs") for name in ["frozen-controls"]}
+    manifests.update(controls); payloads["frozen-controls"]=control/"inputs"
+    # SwiftPM help/resolve can create a real .build subtree beside the raw logs.
+    # Retain every actual node, including unfinished .next files; exclude only this
+    # sealer's four mutable top-level outputs from its immutable input manifest.
+    evidence={name:row for name,row in tree(phase).items()
+              if name not in ("receipt.json","complete-manifest.json","complete-phase.tar.gz","seal-readback.json")}
+    manifests["raw-evidence"]=evidence; payloads["raw-evidence"]=phase
+    member_count=sum(len(x) for x in manifests.values())
+    assert member_count<=150000
+    manifest={"schema":"pinkha.revision-bookmark-complete-native-custody/1","attempt":spec["attempt"],
+        "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+        "trees":manifests,"members":member_count,"actualCases":r.get("actualCases"),
+        "nativeExit":r.get("nativeExit"),"includesWholeActualScratch":True,
+        "mutableReceiptOutsidePacket":True}
+    put(phase/"complete-manifest.json",manifest)
+    archive=phase/"complete-phase.tar.gz"
+    with tarfile.open(archive,"x:gz",format=tarfile.PAX_FORMAT,compresslevel=3) as tf:
+        for prefix,rows in manifests.items():
+            for name,row in sorted(rows.items()):
+                remaining(); observe_budget("archive-write")
+                path=payloads[prefix] if name=="." else payloads[prefix]/name
+                info=tarfile.TarInfo(prefix if name=="." else prefix+"/"+name)
+                info.mode=row["mode"]; info.uid=row["uid"]; info.gid=row["gid"]
+                info.mtime=row["mtime_ns"]//1000000000
+                info.pax_headers={"mtime":str(row["mtime_ns"]//1000000000)+"."+str(row["mtime_ns"]%1000000000).zfill(9)}
+                if row["type"]=="directory":
+                    info.type=tarfile.DIRTYPE; tf.addfile(info)
+                elif row["type"]=="symlink":
+                    info.type=tarfile.SYMTYPE; info.linkname=row["target"]; tf.addfile(info)
+                else:
+                    info.type=tarfile.REGTYPE; info.size=row["size"]
+                    with path.open("rb") as handle: tf.addfile(info,handle)
+    expected={}
+    for prefix,rows in manifests.items():
+        for name,row in rows.items():
+            expected[prefix if name=="." else prefix+"/"+name]=row
+    seen=set(); total=0
+    with tarfile.open(archive,"r|gz") as tf:
+        for member in tf:
+            remaining(); observe_budget("archive-readback")
+            assert member.name in expected and member.name not in seen
+            seen.add(member.name); row=expected[member.name]
+            assert member.mode==row["mode"] and member.uid==row["uid"] and member.gid==row["gid"]
+            mtime=member.pax_headers.get("mtime")
+            assert mtime==str(row["mtime_ns"]//1000000000)+"."+str(row["mtime_ns"]%1000000000).zfill(9)
+            if row["type"]=="directory": assert member.isdir()
+            elif row["type"]=="symlink": assert member.issym() and member.linkname==row["target"]
+            else:
+                assert member.isfile() and member.size==row["size"]
+                h=hashlib.sha256(); count=0
+                with tf.extractfile(member) as handle:
+                    for data in iter(lambda:handle.read(MIB),b""):
+                        remaining(); h.update(data); count+=len(data)
+                assert count==row["size"] and h.hexdigest()==row["sha256"]; total+=count
+    assert seen==set(expected)
+    for prefix in manifests:
+        if prefix=="raw-evidence": continue
+        assert tree(payloads[prefix])==manifests[prefix], "Complete native tree changed after archive readback"
+    raw_after={name:row for name,row in tree(phase).items()
+               if name not in ("receipt.json","complete-manifest.json","complete-phase.tar.gz","seal-readback.json")}
+    assert set(raw_after)==set(evidence), "Complete raw evidence membership changed"
+    for name,row in evidence.items():
+        if name==".":
+            # Only this sealer's excluded own outputs change the root mtime.
+            assert {k:v for k,v in raw_after[name].items() if k!="mtime_ns"}=={k:v for k,v in row.items() if k!="mtime_ns"}
+        else:
+            assert raw_after[name]==row, "Original raw evidence changed after archive readback"
+    result={"archive":str(archive),"bytes":archive.stat().st_size,"sha256":sha(archive),
+            "manifest":str(phase/"complete-manifest.json"),"manifestSHA256":sha(phase/"complete-manifest.json"),
+            "members":len(seen),"fileBytes":total,"allMembersReadBack":True,
+            "liveTreesStable":True,"allOwnedCommandGroupsClosed":True}
+    put(phase/"seal-readback.json",result)
+    r["completeCustody"]=result; save()
+    return result
+
+
+
+
+
+
+
+def protected_original_route_snapshot():
+    rows={}
+    expected={x["path"]:x for x in spec["inputs"] if x["path"].startswith("original-route/")}
+    assert len(expected)==13
+    for name,item in sorted(expected.items()):
+        raw=exact_input(name,item["sha256"])
+        assert len(raw)==item["bytes"]
+        rows[name]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+    return {"originalCommit":"aa2bc66d85e79b7467a5328740879a7f48dd1138",
+        "files":rows,"historicalResultsAreNotCurrentAcceptance":True,
+        "oldPhysicalWorkspaceReadOrWritten":False}
+
+def validate_controls(args):
+    global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+    assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+    assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r3")
+    for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+        st=p.lstat()
+        assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+        assert st.st_uid==501
+    spec_path=P(args.spec); allocation_path=P(args.allocation)
+    assert spec_path==control/"native-spec.json" and allocation_path==control/"root-allocation.json"
+    spec_raw=regular(spec_path); allocation_raw=regular(allocation_path)
+    assert hashlib.sha256(spec_raw).hexdigest()==args.spec_sha256
+    assert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_sha256
+    spec=json.loads(spec_raw); allocation=json.loads(allocation_raw)
+    controller_raw=regular(P(__file__))
+    controller_sha=hashlib.sha256(controller_raw).hexdigest()
+    assert spec["schema"]=="pinkha.revision-bookmark-component-native-spec/1"
+    assert spec["status"]=="SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT"
+    assert spec["controllerSHA256"]==controller_sha and spec["source"]=="83eac610282470663ef9ae493070ee4576f07d49"
+    assert spec["cohort"]=='baseline' and spec["methods"]==15
+    assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+    assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+    assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+    assert re.fullmatch("bookmark-baseline-r3-20261208",spec["attempt"])
+    assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+    assert allocation["authorized"] is True and allocation["attempts"]==1
+    for key,expected in {"source":spec["source"],"cohort":'baseline',"methods":15,"attempt":spec["attempt"],
+                         "controllerSHA256":controller_sha,"specSHA256":args.spec_sha256,
+                         "host":EXPECTED_HOST,"agent_id":AGENT,"conversation_id":CONVERSATION,
+                         "nativeDiskBytes":OWN_DISK,"nativeMemoryBytes":OWN_MEMORY}.items():
+        assert allocation[key]==expected, "Exact separate Root grant mismatch: "+key
+    assert allocation["candidateAuthorized"] is False
+    assert set(x["agent_id"] for x in spec["peers"])=={
+        ROOT_AGENT,"agent-30674a23edc04dc3b3771c6d255c64dd","agent-8af61d3d52e94198b2d2a0e250635bbb"}
+    for peer in spec["peers"]:
+        assert peer["conversation_id"]==CONVERSATION
+        assert type(peer["diskBytes"]) is int and peer["diskBytes"]>=0
+        assert type(peer["memoryBytes"]) is int and peer["memoryBytes"]>=0
+    expected_inputs={entry["path"]:entry for entry in spec["inputs"]}
+    assert len(expected_inputs)==len(spec["inputs"])
+    actual_inputs=tree(control/"inputs")
+    assert {n for n,v in actual_inputs.items() if v["type"]!="directory"}==set(expected_inputs)
+    for name,entry in expected_inputs.items():
+        row=actual_inputs[name]
+        assert row["type"]=="file" and row["mode"]==0o644
+        assert row["size"]==entry["bytes"] and row["sha256"]==entry["sha256"]
+    policy_inputs()
+    accounting=load_accounting(); inputs=package_rows()
+    assert not os.path.lexists(WORK), "No cold-baseline replay or private workspace reuse"
+    evidence=control/"evidence"
+    if os.path.lexists(evidence):
+        assert evidence.is_dir() and not evidence.is_symlink() and evidence.resolve()==evidence
+    else: evidence.mkdir(mode=0o700)
+    phase=evidence/spec["attempt"]
+    phase.mkdir(mode=0o700)
+    package=WORK/"component"
+    leasepath=LEDGER/"leases"/("pinkha-next-revision-bookmark-255b921a-"+spec["attempt"]+".json")
+    assert not os.path.lexists(leasepath), "No lease replay"
+    r.update(attempt=spec["attempt"],source=spec["source"],cohort='baseline',
+             controllerSHA256=controller_sha,specSHA256=args.spec_sha256,
+             allocationSHA256=args.allocation_sha256,workspace=str(WORK),phase=str(phase),
+             sourceInputCount=5,sourceInputBytes=sum(x["bytes"] for x in inputs.values()),fixtureMethods=15,
+             controlsInputCount=len(expected_inputs),originalPackageManifestUnchanged=True,
+             futureCandidateAuthorized=False)
+    for name,raw in [("executed-controller.py",controller_raw),("executed-spec.json",spec_raw),
+                     ("root-allocation.json",allocation_raw)]:
+        with (phase/name).open("xb") as handle: handle.write(raw)
+        (phase/name).chmod(0o644)
+    initial_allocated=allocated_owned_bytes()
+    assert initial_allocated<=SOURCE_DISK, "New control/source inputs exceed announced source disk"
+    save()
+
+
+
+def execute_baseline(args):
+    global lease
+    validate_controls(args)
+    r["originalRouteBefore"]=protected_original_route_snapshot()
+    save()
+    capacity("admission")
+    for name in ["pinkha-revision-bookmark-255b921a-workspace.lock",
+                 "pinkha-revision-bookmark-255b921a-private-cache.lock",
+                 "pinkha-revision-bookmark-255b921a-native.lock"]:
+        acquire(LEDGER/"locks"/name)
+    lease={"schema":"pinkha.revision-bookmark-native-lease/1","agent_id":AGENT,
+        "conversation_id":CONVERSATION,"run":RUN,"state":"running","status":"ADMITTED",
+        "workspace":str(WORK),"phase":spec["attempt"],"pid":os.getpid(),"pgid":os.getpgid(0),
+        "source":spec["source"],"controllerSHA256":r["controllerSHA256"],"specSHA256":r["specSHA256"],
+        "estimate_incremental_bytes":OWN_DISK,"estimate_memory_bytes":OWN_MEMORY,
+        "sourceDiskBytes":SOURCE_DISK,"sourceMemoryBytes":SOURCE_MEMORY,
+        "sourceBudgetAccountedSeparately":True,"started":now(),"owned_children":[],
+        "originalOwnersReleased":False,"cache_reuse_safe":False}
+    lease_save(); r["status"]="ADMITTED"; save()
+    materialize_package()
+    policy_and_toolchain()
+    assert source_snapshot()==r["sourceBefore"]
+    capacity("preNativeAdmission")
+    r["status"]="NATIVE_RUNNING"; r["nativeDispatched"]=True; save()
+    native_args=["/usr/bin/xcrun","swift","test","--package-path",str(package),
+                 "--scratch-path",str(package/".build"),"--jobs","2","--filter","PinkhaRevisionBookmarksTests"]
+    row,out,err=command("original-native15",native_args,180)
+    r["nativeExit"]=row["exit"]; save()
+    actual_cases(out,err,row["exit"])
+    assert source_snapshot()==r["sourceBefore"], "Original component source changed"
+    r["sourceStable"]=True; r["dependenciesStable"]=True
+    r["dependencyMeaning"]="Exact original Package.swift contains no external package dependencies; system SDK/toolchain recorded separately."
+    r["packageSupportAfter"]=tree(package/".swiftpm")
+    put(phase/"source-after.json",source_snapshot())
+    r["sourceAndDependencyProofComplete"]=True
+    save()
+
+def close_phase(error):
+    global finalizing,DEADLINE
+    finalizing=True; DEADLINE=HARD_DEADLINE
+    if error is not None:
+        r["error"]={"type":type(error).__name__,"message":str(error)}
+    closures=[]
+    for label,p in children:
+        if id(p) not in retired_popen_identities:
+            try: stop_owned(p)
+            except BaseException as cleanup_error:
+                r.setdefault("cleanupErrors",[]).append({"label":label,"error":repr(cleanup_error)})
+        closures.append(current_child_closure(label,p))
+    unknown=any(row.get("launchIdentityUnknown") for row in r["commands"])
+    all_closed=not unknown and all(row.get("historicallyClosed",False) for row in closures)
+    r["actualChildClosure"]=closures
+    r["allActualChildrenClosed"]=all_closed; r["innerChildrenClosed"]=all_closed
+    r["closure_pending"]=not all_closed
+    for row in r["commands"]:
+        if row["label"]=="original-native15" and "exit" in row:
+            r["nativeExit"]=row["exit"]
+    if phase is None:
+        # Startup refused before private phase creation. No mutation or child launch is accepted.
+        assert not children
+        return 75
+    try:
+        if package is not None and package.exists():
+            try:
+                r["sourceAfter"]=source_snapshot()
+                r["sourceStable"]=r["sourceAfter"]==r.get("sourceBefore")
+                r["dependenciesStable"]=r["sourceStable"]
+                r["sourceAndDependencyProofComplete"]=r["sourceStable"]
+                put(phase/"source-after-final.json",r["sourceAfter"])
+            except BaseException as source_error:
+                r["sourceStable"]=False; r["sourceAfterError"]=repr(source_error)
+            if r.get("nativeDispatched") and "actualCases" not in r:
+                out,err=phase/"original-native15.stdout",phase/"original-native15.stderr"
+                if out.is_file() and err.is_file():
+                    try: actual_cases(out,err,r.get("nativeExit"))
+                    except BaseException as parse_error: r["actualCaseReadError"]=repr(parse_error)
+        put(phase/"execution-receipt-before-seal.json",r)
+        if all_closed and package is not None:
+            try:
+                seal_complete_phase()
+                r["custodyComplete"]=True
+            except BaseException as custody_error:
+                r["custodyComplete"]=False; r["custodyError"]=repr(custody_error)
+        else: r["custodyComplete"]=False
+    except BaseException as final_error:
+        r["finalEvidenceError"]=repr(final_error); r["custodyComplete"]=False
+    r["cacheReuseSafe"]=bool(all_closed and r.get("custodyComplete") and r.get("sourceStable")
+                              and r.get("dependenciesStable") and r.get("sourceAndDependencyProofComplete")
+                              and r.get("originalRouteStable"))
+    native_exit=r.get("nativeExit")
+    if not all_closed: exit_code=125; status="CLOSURE_PENDING"
+    elif error is not None: exit_code=75 if not r["nativeDispatched"] and not r.get("resolveDispatched") else 1; status="ACTUAL_PHASE_FAILURE_RETAINED"
+    elif not r.get("custodyComplete") or not r.get("sourceStable") or not r.get("dependenciesStable"):
+        exit_code=1; status="CUSTODY_OR_SOURCE_QUALIFICATION_FAILED"
+    elif native_exit==0 and r.get("nativeAcceptance"): exit_code=0; status="ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED"
+    elif native_exit is not None and native_exit!=0:
+        exit_code=native_exit if isinstance(native_exit,int) and 0<native_exit<126 else 125
+        status="ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED"
+    else: exit_code=1; status="ACTUAL_NATIVE_OUTPUT_NOT_QUALIFIED_AS15"
+    r.update(status=status,exit=exit_code,finishedAt=now(),finalResourceObservations=budget_highwater,
+             pendingCandidateAuthorized=False,originalOwnersReleased=False)
+    try:
+        if lease is not None:
+            lease.update(state="finished" if all_closed else "running",status=status,
+                exit=exit_code,finished=now() if all_closed else None,
+                closure_pending=not all_closed,closure_state="verified" if all_closed else "pending",
+                cache_reuse_safe=r["cacheReuseSafe"],actual_children=closures,
+                custodyComplete=r.get("custodyComplete",False))
+            if all_closed: lease.pop("child_pid",None)
+            lease_save()
+        if os.path.lexists(WORK/".revision-bookmark-owner.json"):
+            owner=json.loads(regular(WORK/".revision-bookmark-owner.json"))
+            assert owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION and owner["attempt"]==spec["attempt"]
+            owner.update(cacheReuseSafe=r["cacheReuseSafe"],phaseFinished=all_closed,
+                         receipt=str(phase/"receipt.json"),archive=r.get("completeCustody"))
+            put(WORK/".revision-bookmark-owner.json",owner)
+        save()
+    except BaseException as write_error:
+        r["terminalWriteError"]=repr(write_error)
+        return 125
+    finally:
+        if all_closed:
+            for handle in reversed(locks): handle.close()
+    return exit_code
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--spec",required=True)
+    parser.add_argument("--spec-sha256",required=True)
+    parser.add_argument("--allocation",required=True)
+    parser.add_argument("--allocation-sha256",required=True)
+    args=parser.parse_args()
+    for signum in HANDLED: signal.signal(signum,interrupted)
+    signal.alarm(900)
+    error=None
+    try:
+        execute_baseline(args)
+    except BaseException as caught:
+        error=caught
+        r["traceback"]=traceback.format_exc()
+    if r.get("originalRouteBefore") is not None:
+        try:
+            r["originalRouteAfter"]=protected_original_route_snapshot()
+            assert r["originalRouteAfter"]==r["originalRouteBefore"], "Protected original route evidence changed"
+            r["originalRouteStable"]=True
+        except BaseException as prior_error:
+            r["originalRouteStable"]=False
+            r["originalRoutePostflightError"]=repr(prior_error)
+            if error is None: error=prior_error
+    exit_code=close_phase(error)
+    signal.alarm(0)
+    print(json.dumps({"status":r.get("status"),"exit":exit_code,"phase":str(phase) if phase else None,
+                      "tests_run":r["tests_run"],"nativeAcceptance":r["nativeAcceptance"],
+                      "allActualChildrenClosed":r["allActualChildrenClosed"],
+                      "cacheReuseSafe":r["cacheReuseSafe"],"error":r.get("error")}))
+    raise SystemExit(exit_code)
+
+if __name__=="__main__":
+    main()
+
