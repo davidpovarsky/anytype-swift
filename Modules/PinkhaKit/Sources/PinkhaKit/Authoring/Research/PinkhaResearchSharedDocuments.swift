@@ -199,12 +199,23 @@ public struct PinkhaResearchSharedDocumentsLoadState {
         fileprivate let second: PinkhaResearchRelatedLoadState.Request
     }
 
+
+    /// A single explicitly retried side. The other side remains its original
+    /// independently read snapshot; this token grants no native read authority.
+    public struct RetryRequest: Equatable, Sendable {
+        fileprivate let id = UUID()
+        fileprivate let input: PinkhaResearchSharedDocuments.Input
+        public let side: PinkhaResearchSharedDocuments.Side
+        fileprivate let request: PinkhaResearchRelatedLoadState.Request
+    }
+
     public private(set) var input: PinkhaResearchSharedDocuments.Input?
     public private(set) var review: PinkhaResearchSharedDocuments?
     public private(set) var error: Error?
     private var first = PinkhaResearchRelatedLoadState()
     private var second = PinkhaResearchRelatedLoadState()
     private var request: Request?
+    private var retryRequest: RetryRequest?
 
     public init() {}
     public var isLoading: Bool { first.isLoading || second.isLoading }
@@ -279,8 +290,78 @@ public struct PinkhaResearchSharedDocumentsLoadState {
         return true
     }
 
+    public func canRetry(_ side: PinkhaResearchSharedDocuments.Side) -> Bool {
+        input != nil && !isLoading && request == nil && retryRequest == nil
+            && review == nil && failure(for: side) != nil && snapshot(for: side) == nil
+    }
+
+    /// The App reuses the original authorized read for this side, including
+    /// validation of BOTH complete captures before and after the provider call.
+    /// Only a failed terminal side can restart; a successful side is untouched.
+    public mutating func beginRetry(_ side: PinkhaResearchSharedDocuments.Side,
+                                    input expected: PinkhaResearchSharedDocuments.Input) -> RetryRequest? {
+        guard input == expected, canRetry(side) else { return nil }
+        let identity = PinkhaResearchRelatedLoadState.Identity(
+            spaceID: expected.spaceID, objectID: expected.objectID,
+            captureID: expected.source(for: side).id, selection: expected.selection(for: side))
+        let child: PinkhaResearchRelatedLoadState.Request
+        if side == .first { child = first.begin(for: identity) }
+        else { child = second.begin(for: identity) }
+        let value = RetryRequest(input: expected, side: side, request: child)
+        retryRequest = value
+        return value
+    }
+
+    public func isCurrent(_ request: RetryRequest) -> Bool {
+        retryRequest == request && input == request.input
+    }
+
+    @discardableResult
+    public mutating func complete(_ snapshot: TorahRelatedDocumentsSnapshot,
+                                  for request: RetryRequest) throws -> Bool {
+        guard isCurrent(request), isLoading(request.side) else { return false }
+        do {
+            try PinkhaResearchSharedDocuments.validate(snapshot, input: request.input, side: request.side)
+            if request.side == .first { _ = try first.complete(snapshot, for: request.request) }
+            else { _ = try second.complete(snapshot, for: request.request) }
+            try finishIfTerminal()
+            retryRequest = nil
+            return true
+        } catch {
+            if request.side == .first { first.fail(error, for: request.request) }
+            else { second.fail(error, for: request.request) }
+            review = nil
+            retryRequest = nil
+            throw error
+        }
+    }
+
+    @discardableResult
+    public mutating func fail(_ failure: Error, for request: RetryRequest) -> Bool {
+        guard isCurrent(request), isLoading(request.side) else { return false }
+        if failure is CancellationError {
+            discard()
+        } else if failure is TorahRelatedDocumentsAccessError {
+            discard(error: failure)
+        } else {
+            if request.side == .first { first.fail(failure, for: request.request) }
+            else { second.fail(failure, for: request.request) }
+            review = nil
+            retryRequest = nil
+        }
+        return true
+    }
+
+    @discardableResult
+    public mutating func cancel(_ request: RetryRequest) -> Bool {
+        guard isCurrent(request) else { return false }
+        discard()
+        return true
+    }
+
     public mutating func discard(error: Error? = nil) {
         request = nil
+        retryRequest = nil
         input = nil
         review = nil
         self.error = error
