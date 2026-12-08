@@ -1,0 +1,14 @@
+{
+  "schema": "pinkha-heading-source-authoring-diagnostic/1",
+  "atUTC": "2026-12-08T05:06:21.119794+00:00",
+  "scope": "GCP source authoring only; no controller main or Mac action",
+  "failedCheck": "IndexError at authoring line63 while assuming the existing CONTROL_FILES .decode() AST call nesting",
+  "failureOutput": "Traceback (most recent call last):\n  File \"<string>\", line 63, in <module>\nIndexError: list index out of range\n",
+  "allWritesAfterLine": 109,
+  "noFilesWrittenBeforeFailure": true,
+  "correctedCheck": "Locate the already existing base64.b64decode AST node; original runtime source and helper bodies unchanged.",
+  "beforeGeneratorSHA256": "c3425225992c69c099e0bde926abf0fe2dae1cb7cfe86d13cd70f24bc7755280",
+  "correctedGeneratorSHA256": "394937cca2e930300dac39d54953a6e32db2458b59119e0a9df2c0999f457173",
+  "originalSourcePreserved": true,
+  "correctedAllWholeForwardInverseAndHelpersPassed": true
+}

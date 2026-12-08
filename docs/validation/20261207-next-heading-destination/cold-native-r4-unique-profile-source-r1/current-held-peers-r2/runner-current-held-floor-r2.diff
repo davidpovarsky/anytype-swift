@@ -1,0 +1,20 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-source-r1/run-heading-destination10-mac1-cold-r4-unique-profile.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-source-r1/current-held-peers-r2/run-heading-destination10-mac1-cold-r4-unique-profile.template.py
+@@ -926,7 +926,7 @@
+ announced=[
+  {"owner":"Root current source/intake256MiB/256MiB; agent47d24/chat244d; no new Native allocation from this proposal","disk":256*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-47d24eb4e77347f6a89ad79ed46edd17")},
+   {"owner":"Engine current agente5f3/chat3c33 Core40 ended baseline forecast remains conservatively held2624MiB/2304MiB pending Root disposition; no new Engine allocation inferred","disk":2624*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-e5f3e53795564c35a8d9e0db3f7368b4")},
+-  {"owner":"PDF current agent8af61/chatf448; conservative retained forecast1184MiB/1792MiB is unchanged until explicit Root disposition; not a new Native allocation","disk":1184*1024**2,"memory":1792*1024**2,"processes":4,"matches":peer_matches("agent-8af61d3d52e94198b2d2a0e250635bbb")},
++  {"owner":"PDF / Atomic current agent8af61/chatf448; retained current floor2720MiB/2304MiB under Root22e3f155, including source160MiB/256MiB once; actual baseline ended, no new Native allocation","disk":2720*1024**2,"memory":2304*1024**2,"processes":4,"matches":peer_matches("agent-8af61d3d52e94198b2d2a0e250635bbb")},
+   {"owner":"Research current agent30674/chatb757 separate continuing source64MiB/256MiB; ended-phase held allocation is separately controlled by Root; no new phase allocation here","disk":64*1024**2,"memory":256*1024**2,"processes":2,"matches":peer_matches("agent-30674a23edc04dc3b3771c6d255c64dd")}
+ ]
+ pendingDisk=0;pendingMemory=0
+@@ -947,7 +947,7 @@
+  "requiredMemory":requiredMemory,"diagnosticProcessForecast":diagnosticProcessForecast,"processAdmissionGate":False,
+  "memoryForecast":{"ownColdNative":COLD_MEMORY,"OSAndDynamicMargin":3*1024**3//2},
+  "zeroQuantifiedIncrementReservations":[x["path"] for x in liveLeases if not known_exclusive_device_only(x["lease"]) and lease_growth(x["lease"])==0],
+-     "authority":"Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Distinct original cold route after accepted early refusal704, new private package/cache only. Source64/256 is explicit; native2560/2048 is proposed only until exact grant, with build disk stop2048MiB and512MiB closure/sealing margin. Actual current Dictionary2624/2304 and allocated PDF1184/1792 retained. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged."}
++     "authority":"Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Distinct original cold route after accepted early refusal704, new private package/cache only. Source64/256 is explicit; native2560/2048 is proposed only until exact grant, with build disk stop2048MiB and512MiB closure/sealing margin. Current retained Engine2624/2304 and PDF / Atomic2720/2304 role floors follow Root22e3f1554a8d1e53a3b23529bc5afe35f83b8653adda0f7b8607683550400364; terminal actual phases remain distinct, each role counted once by the unchanged live-plus-max-difference formula. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged."}
+ receipt["conflictingOriginalCompiler"]=[x for x in liveLeases if originalSDK in str(x["lease"].get("workspace",""))]
+ receipt["originalSDKHostBoundary"]="Original SDK/App producer remains on Mac2 under root coordination; no SDK cache, source, lock or pin is changed. Fresh managed leases on this host are protected independently; named process inventory is not claimed complete."
+ receipt["originalSDKPins"]={}
