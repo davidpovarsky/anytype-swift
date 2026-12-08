@@ -8,7 +8,7 @@ import CoreGraphics
 /// existing ZIPFoundation dependency; this type does not implement a ZIP codec.
 public enum PinkhaDOCXExport {
     public static func parts(for snapshot: PinkhaDocumentExportSnapshot) throws -> [String: Data] {
-        let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true)
+        let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true, supportsCallouts: true)
         let containsCheckboxes = snapshot.blocks.contains {
             if case .checkbox = $0.style { return true }
             return false
@@ -94,7 +94,7 @@ public enum PinkhaDOCXExport {
                     " displayMediaPart=\"word/\(resource.displayTarget)\" displayMimeType=\"image/png\" displayOrientation=\"1\" displayDerivation=\"native-CGContext-ImageIO-orientation\""
                 imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"\(orientationMetadata)\(displayMetadata)/>"
             } else { imageMetadata = "" }
-            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)</block>"
+            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)\(try calloutProvenance(block.callout))</block>"
         }.joined()
         let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(try xml(snapshot.spaceID))\" objectID=\"\(try xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
         var parts = [
@@ -119,6 +119,18 @@ public enum PinkhaDOCXExport {
             }
         }
         return parts
+    }
+
+    /// Preserve the projected native presentation without editing the source
+    /// block text or treating an icon image ID as a file-block object identity.
+    private static func calloutProvenance(_ callout: PinkhaAuthoringCallout?) throws -> String {
+        guard let callout else { return "" }
+        switch callout.icon {
+        case .emoji(let value):
+            return "<callout iconKind=\"emoji\" iconText=\"\(try xml(value))\" backgroundRGB=\"\(callout.backgroundColor.hexRGB)\"/>"
+        case .imageID:
+            throw PinkhaDocumentExportError.unsupportedBlock("native callout image icon")
+        }
     }
 
     /// Keep exact native row/column/cell identities alongside the existing source
@@ -345,10 +357,23 @@ public enum PinkhaDOCXExport {
             case .center: alignment = "center"
             case .justified: alignment = "both"
             }
+            if let callout = block.callout {
+                properties += "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"\(callout.backgroundColor.hexRGB)\"/>"
+            }
             if rtl { properties += "<w:bidi/>" }
             properties += try indentationProperties(indentation, style: block.style)
             properties += "<w:jc w:val=\"\(alignment)\"/>"
             var content = noteMarker ? "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space=\"preserve\"> </w:t></w:r>" : ""
+            if let callout = block.callout {
+                switch callout.icon {
+                case .emoji(let value):
+                    // A separate original run leaves every native UTF-16 span
+                    // and footnote offset relative to the unchanged body text.
+                    content += try run(value + " ", styles: [])
+                case .imageID:
+                    throw PinkhaDocumentExportError.unsupportedBlock("native callout image icon")
+                }
+            }
             if case .checkbox(let checked) = block.style {
                 checkboxCount += 1
                 content += checkbox(checked, id: checkboxCount, rtl: rtl)
