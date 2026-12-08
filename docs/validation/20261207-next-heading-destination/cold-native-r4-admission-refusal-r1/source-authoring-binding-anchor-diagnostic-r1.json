@@ -1,0 +1,9 @@
+{
+  "MacInvocation": false,
+  "cause": "Parent retained historical input table and current assertion both contain the same transport digest. The initial authoring inverse correctly refused a non-unique anchor before source creation.",
+  "correction": "Use the complete unchanged current value assertion as the unique replacement anchor; leave the original historical input digest intact.",
+  "failedBeforeAnySourceWrites": true,
+  "originalError": "AssertionError: (15, '\"c43d2e876db59f266b3ca00e49d7c6d6296a5eb8314652251ab3472d30481392\"', 2)",
+  "runtimeExecuted": false,
+  "schema": "pinkha-source-authoring-literal-anchor-diagnostic/1"
+}\n
