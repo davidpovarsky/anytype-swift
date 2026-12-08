@@ -1,0 +1,20 @@
+{
+  "schema": "pinkha.source-author-count-diagnostic/1",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ac245ca90e314cb8b5fb23e30fb42a67/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ac245ca90e314cb8b5fb23e30fb42a67/script.py\", line 57, in <module>\n    rep('baseline-r1','baseline-r3',4)\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ac245ca90e314cb8b5fb23e30fb42a67/script.py\", line 53, in rep\n    assert t.count(a)==n,(a[:200],t.count(a),n)\n           ^^^^^^^^^^^^^\nAssertionError: ('baseline-r1', 5, 4)",
+    "duration": 1.24,
+    "returncode": 1,
+    "hub_request_id": "hreq_84d28759b249444c"
+  },
+  "explanation": "Original R1 source has five baseline-r1 string occurrences; first author asserted four and stopped before creating the new directory or source. Corrected only author count and explicit indexed inverses; original helpers unchanged; no Mac or runtime executed."
+}
