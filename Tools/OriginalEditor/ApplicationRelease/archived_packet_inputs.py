@@ -79,4 +79,7 @@ def debug_control_binding(path,expected_sha256,before):
     postbuild = qualified_postbuild_proof(q)
     if postbuild is not None:
         result["postbuild_execution"] = postbuild
+    if "runtime_execution" in q:
+        from application_fresh_runtime_input import qualified_runtime_proof
+        result["runtime_execution"] = qualified_runtime_proof(q)
     return result

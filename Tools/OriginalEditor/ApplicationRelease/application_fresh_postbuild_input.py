@@ -238,6 +238,9 @@ def qualified_postbuild_proof(qualification):
             and observe_control(Path(proof['compiled_control']['controller']['root']))==proof['compiled_control'],
             'Current physical continuation or compiler controller differs')
     verify_preserved_failure(proof)  # qualified Debug handoff
+    if proof.get('execution_id')=='local-4e4f69d1-c0d2-43b8-bd3b-9d860c675817':
+        from application_fresh_runtime_input import qualified_runtime_proof
+        qualified_runtime_proof(qualification)
     return proof
 
 def verify_preserved_failure(proof):
