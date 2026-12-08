@@ -183,6 +183,9 @@ public enum PinkhaDOCXExport {
         }
         var images: [ImageResource] = []
         var imagesByBlockID: [String: ImageResource] = [:]
+        // One export may contain many occurrences of the same immutable native
+        // image. Match opaque identity bytes before comparing the full capture.
+        var imagesByNativeObjectID: [Data: [ImageResource]] = [:]
         var links: [String: String] = [:]
         var numberedStarts: [(level: Int, start: Int)] = []
         var maximumListLevel = 0
@@ -474,13 +477,26 @@ public enum PinkhaDOCXExport {
             guard imagesByBlockID[blockID] == nil else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
-            let number = images.count + 1
-            let resource = ImageResource(image: image, relationshipID: "image\(number)",
-                target: "media/image\(number).\(image.format.fileExtension)", drawingID: number,
-                displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))
-            images.append(resource)
+            // Drawing identity and geometry belong to each occurrence. Media
+            // identity belongs to one complete, byte-equivalent native capture.
+            let drawingID = imagesByBlockID.count + 1
+            let nativeID = Data(image.nativeObjectID.utf8)
+            let resource: ImageResource
+            if let reused = imagesByNativeObjectID[nativeID]?.first(where: {
+                $0.image == image &&
+                $0.image.fileName.utf8.elementsEqual(image.fileName.utf8)
+            }) {
+                resource = reused
+            } else {
+                let number = images.count + 1
+                resource = ImageResource(image: image, relationshipID: "image\(number)",
+                    target: "media/image\(number).\(image.format.fileExtension)", drawingID: number,
+                    displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))
+                images.append(resource)
+                imagesByNativeObjectID[nativeID, default: []].append(resource)
+            }
             imagesByBlockID[blockID] = resource
-            let name = try xml(image.fileName.isEmpty ? "Image \(number)" : image.fileName)
+            let name = try xml(image.fileName.isEmpty ? "Image \(drawingID)" : image.fileName)
             let description = try xml(image.fileName)
             // A processed display bitmap avoids reader-dependent application of
             // intrinsic EXIF plus DrawingML transforms. MS-ODRAWXML 1.3.3 keeps
@@ -497,7 +513,7 @@ public enum PinkhaDOCXExport {
             }
             let transform = "<a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"\(width)\" cy=\"\(height)\"/></a:xfrm>"
             return """
-            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill>\(blip)<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(drawingID)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill>\(blip)<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
             """
         }
 
