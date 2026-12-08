@@ -1,0 +1,35 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/gcp_launcher.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/gcp_launcher.review-bound.py
+@@ -14,7 +14,7 @@
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+ CONTROLLER_SHA="d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+-NATIVE_SPEC_SHA="cf86584c31e18057586b26da6355ba376fe36b27132025366a9c95f7ccce567a"
++NATIVE_SPEC_SHA="ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+ SUPERVISOR_SHA="df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa"
+ BOOTSTRAP_SHA="2af89afe4452788bdb3f3434c3dc05f156d7eb91fa7e454488d1a532cbae3417"
+ CANCEL_SHA="46108f9ca44a3a1e33382045b62de7e7c7d26d2d431c51646d7e51114187ac77"
+@@ -276,7 +276,7 @@
+          "rootSourceReviewSHA256":spec["rootSourceReviewSHA256"]}.items():
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is False
+-expected_reviews={'controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/root-controller-source-review-r1.json', 'sha256': None}, 'whole-new-outer-review': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/root-whole-outer-source-review-r1.json', 'sha256': None}, 'atomic-product-fixture': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/root-whole-product-source-review-r1.json', 'sha256': '4c9c9878a0f89c6664683814a643b855f5ccd21c5154b048f066f357d0136bdc'}, 'whole-original-package-route': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/whole-original-input-freeze-r1.json', 'sha256': '2c75a8498e1e24dacb19ea7f593161a313f69215df86ee3190cee8a688181b23'}, 'source-scope-allocation': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-source-allocation-r1.json', 'sha256': '65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc'}, 'native-preparation-source-allocation': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-native-preparation-source-allocation-r1.json', 'sha256': 'c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3'}, 'retained-parent-controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json', 'sha256': '474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f'}, 'retained-parent-outer': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json', 'sha256': 'a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01'}}
++expected_reviews={'controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/root-controller-source-review-r1.json', 'sha256': '24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed'}, 'whole-new-outer-review': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/root-whole-outer-source-review-r1.json', 'sha256': '24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed'}, 'atomic-product-fixture': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/root-whole-product-source-review-r1.json', 'sha256': '4c9c9878a0f89c6664683814a643b855f5ccd21c5154b048f066f357d0136bdc'}, 'whole-original-package-route': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/whole-original-input-freeze-r1.json', 'sha256': '2c75a8498e1e24dacb19ea7f593161a313f69215df86ee3190cee8a688181b23'}, 'source-scope-allocation': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-source-allocation-r1.json', 'sha256': '65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc'}, 'native-preparation-source-allocation': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-native-preparation-source-allocation-r1.json', 'sha256': 'c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3'}, 'retained-parent-controller': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json', 'sha256': '474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f'}, 'retained-parent-outer': {'path': '/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json', 'sha256': 'a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01'}}
+ assert spec["reviewInputs"]==expected_reviews
+ assert spec["rootSourceReviewSHA256"]==expected_reviews["controller"]["sha256"]
+ for name,item in expected_reviews.items():
+@@ -302,12 +302,12 @@
+ SNAPSHOT_CODE=plain(TRANSPORT_ROOT/"read_native_closure.py",64*1024).decode()
+ assert digest(bootstrap_code.encode())==BOOTSTRAP_SHA
+ assert digest(CANCEL_CODE.encode())==CANCEL_SHA and digest(SNAPSHOT_CODE.encode())==SNAPSHOT_SHA
+-native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.json",MIB)
++native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.review-bound.json",MIB)
+ assert digest(native_spec_raw)==NATIVE_SPEC_SHA
+ native_spec=json.loads(native_spec_raw);assert native_spec["attempt"]==spec["attempt"]
+ fixed_inputs={
+     "run_original_anytypecore_baseline.py":(SOURCE_ROOT/"run_original_anytypecore_baseline.py",CONTROLLER_SHA),
+-    "native-spec.json":(TRANSPORT_ROOT/"native-spec.json",NATIVE_SPEC_SHA),
++    "native-spec.json":(TRANSPORT_ROOT/"native-spec.review-bound.json",NATIVE_SPEC_SHA),
+     "remote_supervisor.py":(TRANSPORT_ROOT/"remote_supervisor.py",SUPERVISOR_SHA)}
+ for row in native_spec["inputs"]:
+     name=row["path"];assert not Path(name).is_absolute() and ".." not in Path(name).parts

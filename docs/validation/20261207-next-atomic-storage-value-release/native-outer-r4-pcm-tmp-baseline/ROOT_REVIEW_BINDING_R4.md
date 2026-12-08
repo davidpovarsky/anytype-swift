@@ -1,0 +1,7 @@
+# Original Atomic baseline10 R4: exact accepted source binding
+
+The same complete Root acceptance 24a403c6 is bound at the two existing controller and outer review paths. All six historical and product reviews remain byte-exact. The original nine author helpers and eighteen runtime launcher helpers are reused unchanged.
+
+The only native-spec change is the exact sourceExecutionBinding supplied by Root. The native controller remains d9fe2ec4; the accepted PCM sampler, all ten original test methods, original package and dependency source are unchanged. The two spec copies are separate .review-bound files. The launcher reads the new spec filename but keeps native-spec.json as the original remote payload name. Strictly dependent hashes are propagated through the source-only allocation and launch templates. Five complete forward/reverse chains are retained.
+
+Actual allocation/nativeAllocation stay false, actual Root authorization stays null, candidate stays untouched, and no generated runtime program was invoked. The source status remains source-only and requires a separate grant. No extra36-control suite was executed. Both Engine and Research floors are2624/2304MiB; Root256/256MiB and the current own PDF1184/1792MiB floor remain held. Fresh actual admission and Root scheduling must account every current positive reservation, including the separate Lorvex notice; this source binding cannot release or supersede another hold.

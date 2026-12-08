@@ -1,0 +1,37 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/native-spec.review-bound.json
+@@ -14,7 +14,33 @@
+     "trackedEntries": 1028
+   },
+   "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+-  "executionBinding": null,
++  "executionBinding": {
++    "actualNativeAuthority": "SEPARATE_ROOT_GRANT_REQUIRED",
++    "currentPeerEvidence": [
++      {
++        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
++        "bytes": 1838,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r4-root/root-current-held-peer-envelopes-20261208-0327-r1.json",
++        "sha256": "7b0920fb172b1938a67d2b377c29fb65f10497416133d7ab2e96a4b20642c1b4"
++      },
++      {
++        "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
++        "bytes": 8690,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/root-one-original-baseline40-grant-r4-bound-paths-r1.json",
++        "sha256": "1cf2e600cd3dcb43c0ce0558b1c56c242c9133a4db530fbcb6015458e66f4918"
++      },
++      {
++        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
++        "bytes": 8477,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-source-r1/current-peers-r2/root-one-cold-native-backend-allocation-r3.json",
++        "sha256": "e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409"
++      }
++    ],
++    "qualifiedRootHEAD": "83eac610282470663ef9ae493070ee4576f07d49",
++    "resourceRelease": false,
++    "sourceOnly": true,
++    "state": "BOUND_FOR_SEPARATE_ROOT_ALLOCATION"
++  },
+   "expectedCases": [
+     "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+     "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
