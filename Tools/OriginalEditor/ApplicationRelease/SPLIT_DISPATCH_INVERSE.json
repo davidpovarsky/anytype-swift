@@ -1,0 +1,57 @@
+{
+  "compiler": {
+    "original_main_sha256": "a5431c0f685d3cf73fa55897f9887b40b390137102bce748d778a9a77a71d85f",
+    "original_prefix_end": 25976,
+    "prefix_edits": [
+      [
+        "    root, evidence, work = args.root.resolve(), args.evidence.resolve(), args.work.resolve()\n",
+        "    root, evidence, work = args.root.resolve(), args.evidence.resolve(), args.work.resolve()\n    from application_split_admission import admit_local_phase, prepare_compiler_preflight\n    admit_local_phase(args, 'compiler')\n"
+      ],
+      [
+        "    from application_debug_cache import observe_control\n",
+        "    from application_split_admission import observe_control\n"
+      ],
+      [
+        "    from application_debug_cache import select_compiler_input\n",
+        "    from application_split_admission import select_compiler_input\n"
+      ],
+      [
+        "    preflight = json.loads((evidence / 'preflight/preflight.json').read_text())\n",
+        "    prepare_compiler_preflight(args, before, command)\n    preflight = json.loads((evidence / 'preflight/preflight.json').read_text())\n"
+      ]
+    ],
+    "sha256": "9497ac0907a4c0da01010ae0f832ea3552f4f66af4203aad3eb491b1ba1cb6ac"
+  },
+  "consumer": {
+    "retention_dispatch": [
+      "    receipt['retained_signed_consumer'] = retain_built_consumer(app, root, evidence, work, before)\n",
+      "    receipt['retained_signed_consumer'] = retain_split_consumer(app, root, evidence, work, context)\n"
+    ],
+    "sha256": "1bfe210146319226a77224fe69e7341805396b5c65712e52a562479c0c808753",
+    "source_ranges": [
+      [
+        25976,
+        26256
+      ],
+      [
+        26866,
+        33512
+      ]
+    ]
+  },
+  "finalizer": {
+    "original_final_assertions_sha256": "3148dc9fdb469b92d6c3848f2139471b49f61e0df1c69fa4d7b0b9a9ec7a2d4c",
+    "sha256": "2bed7be6c76e2c47f2a305d93747aa1bce307ecd7e40bf4a62071624ad6246da"
+  },
+  "historical_frontends_modified": false,
+  "moved_to_compiler_finalization": "    require(source_observation(root) == before, 'Tracked source closure changed during actual framework execution')\n    require(verify_hanlin(root / 'Dependencies/Hanlin') == hanlin_before, 'Canonical Hanlin source changed')\n    require(inventory(exported) == exported_proof['files'], 'Framework distribution changed during consumer qualification')\n    if args.import_abi_receipt:\n        after_abi = verify_import_abi(root, args.import_abi_receipt, args.import_abi_sha256, before)\n        require(after_abi == installation, 'Original Import ABI changed during SDK build/runtime')\n        write(evidence / 'import-abi-after.json', after_abi)\n    write(evidence / 'source-after.json', source_observation(root))\n    require(observe_control(args.control_root) == control, 'Actual external Debug control changed during execution')\n    receipt.update(status='ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS', phase='COMPLETE',\n                   distribution=str(exported), same_toolchain_only=True, device_framework_build='NOT_RUN',\n                   original_43_component_tests='NOT_RERUN', native_editor_ui_tests=0,\n                   editable_mount='API_COMPILED_NATIVE_UI_NOT_RUN')\n    write(exported / 'QUALIFICATION.json', receipt)\n",
+  "original_compiler_assertions_removed": false,
+  "original_consumer_runtime_assertions_removed": false,
+  "original_execute_sha256": "ed0af28e7e49f5c851ef16bc7886e320ce0b91b7223a1c921ae652e929d7337a",
+  "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py",
+  "original_runtime_suffix_sha256": "69800e9c6242b2a879d7dd7544613244db70579471de1bbac75c49de13cf4d71",
+  "original_sha256": "6e1119dac579cdb96c60892c8087d538691f7e369fc3ece7024fdf4b98fbf1b0",
+  "original_source": "4a8049283c41cd72d08f22b66b58f0c2066b0c02",
+  "schema": "otzaria.original-editor.split-dispatch-inverse/1",
+  "unchanged_helper_prefix_sha256": "79606642d0eae8309b10e78faacd29e917b470ff0024a5db03c1e57989eadff1"
+}
