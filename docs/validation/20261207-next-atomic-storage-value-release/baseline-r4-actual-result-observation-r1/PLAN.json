@@ -1,0 +1,56 @@
+{
+  "MacReadInvocations": 0,
+  "NativeInvocations": 0,
+  "actualBaselineCounts": {
+    "failed": 7,
+    "passed": 3,
+    "skipped": 0,
+    "total": 10
+  },
+  "actualNativeExit": 65,
+  "actualOuterReceipt": {
+    "bytes": 134091,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8/receipt.json",
+    "sha256": "40b22f4898113f698a228de2fd763c73f5bcf2d840e434de0c39aa8938ffd52b"
+  },
+  "atUTC": "2026-12-08T04:47:37.975180+00:00",
+  "candidateAuthorized": false,
+  "candidateUnchanged": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "exactMissingNativeReceipt": {
+    "bytes": 4049040,
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/receipt.json",
+    "sha256": "13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294"
+  },
+  "existingFullCustodyReader": {
+    "bytes": 44118,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/read-current-originals-r1.py",
+    "sha256": "71e9c28404d64c8988ff4d0e96836c50f32b508bbaaf317afb40a4ca1442d749"
+  },
+  "fixtureUnchanged": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946",
+  "fullCustodyParentLimit": "Core71e9 matched all8688 archive/live nodes then refused aggregate12MiB raw capture; it is not a successful final acceptance. Atomic input byte totals must be checked from actual raw records before any binding; no limit weakening is authorized.",
+  "gap": "Original outer snapshot retains full10 XCResult cases and hashes of8 original controls/receipts/leases, but omits the4MB native receipt body and its completeCustody archive/manifest tuple. Existing71e9 full archive reader needs those actual tuples for literal binding; inventing them or bypassing its exact guards is prohibited. First read uses unchanged original bounded raw intake; then original full stream/current-metadata read and existing exported attachment bytes qualify custody/witness.",
+  "grant": "UNBOUND",
+  "heldOwnTotalMiB": [
+    2720,
+    2304
+  ],
+  "outputs": [
+    {
+      "bytes": 2840,
+      "gitBlobSHA": "ae14814319c7ad339740b1c26749821a10cd7787",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/actual-failure-mac1-r2.py",
+      "sha256": "85a1bce47bb7fbbc7facd045412be7ebf8b5cacdba9ad7eb95bcf05b6498c0e6"
+    },
+    {
+      "bytes": 4921,
+      "gitBlobSHA": "0f68d6d348ea70818091f70fb67671fd7c72c54a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/launch-actual-failure-read-r1.py",
+      "sha256": "a0445f3c2707ab18a8c5a03eb05e2a60d4b0e09028435bb02c6247541dc4b6e8"
+    }
+  ],
+  "productBaseline": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "proposedOneRead": true,
+  "proposedSentinelSeconds": 90,
+  "resourceRelease": false,
+  "schema": "pinkha.atomic-r4-required-original-raw-intake-before-full-custody-binding/1"
+}

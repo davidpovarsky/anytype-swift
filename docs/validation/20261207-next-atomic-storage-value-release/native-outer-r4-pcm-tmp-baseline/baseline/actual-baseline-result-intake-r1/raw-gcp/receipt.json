@@ -1,0 +1,2498 @@
+{
+  "GCPBudget": {
+    "diskBytes": 67108864,
+    "memoryBytes": 268435456
+  },
+  "actualOwnedAllocatedBytes": 1032192,
+  "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "allLocalProcessesClosed": true,
+  "allRemoteProcessesClosed": true,
+  "attempt": "baseline-r4-pcm-tmp-20261208-f4487ab8",
+  "automaticRetry": false,
+  "closure_pending": false,
+  "commands": [
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=6",
+        "scaleway-mac",
+        "/usr/bin/python3 -c 'import json\nCFG=json.loads('\"'\"'{\"agent\": \"agent-8af61d3d52e94198b2d2a0e250635bbb\", \"agent_id\": \"agent-8af61d3d52e94198b2d2a0e250635bbb\", \"allocationGCPPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/root-allocation.json\", \"allocationRaw\": \"{\\\\n  \\\\\"agent_id\\\\\": \\\\\"agent-8af61d3d52e94198b2d2a0e250635bbb\\\\\",\\\\n  \\\\\"attempt\\\\\": \\\\\"baseline-r4-pcm-tmp-20261208-f4487ab8\\\\\",\\\\n  \\\\\"attempts\\\\\": 1,\\\\n  \\\\\"authorized\\\\\": true,\\\\n  \\\\\"candidateAuthorized\\\\\": false,\\\\n  \\\\\"cohort\\\\\": \\\\\"baseline\\\\\",\\\\n  \\\\\"controllerSHA256\\\\\": \\\\\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\\\\\",\\\\n  \\\\\"conversation_id\\\\\": \\\\\"conv-255b921ab603498188a57fe1ea49dfdb\\\\\",\\\\n  \\\\\"host\\\\\": \\\\\"109bcd84-6a7a-475f-9c53-0cf427912d04\\\\\",\\\\n  \\\\\"methods\\\\\": 10,\\\\n  \\\\\"nativeDiskBytes\\\\\": 2684354560,\\\\n  \\\\\"nativeMemoryBytes\\\\\": 2147483648,\\\\n  \\\\\"rootAuthorizationReference\\\\\": \\\\\"26f71a5f22ad07c4c48ae89cdc0b313aca3209e9e6fe3a513e167cf17d3b8aab\\\\\",\\\\n  \\\\\"rootSourceReviewSHA256\\\\\": \\\\\"24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed\\\\\",\\\\n  \\\\\"root_agent_id\\\\\": \\\\\"agent-47d24eb4e77347f6a89ad79ed46edd17\\\\\",\\\\n  \\\\\"run\\\\\": \\\\\"chat-f4487ab8e6b34c8dabbdda5d676e76ed\\\\\",\\\\n  \\\\\"schema\\\\\": \\\\\"pinkha.atomic-storage-root-native-allocation/1\\\\\",\\\\n  \\\\\"source\\\\\": \\\\\"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\\\\\",\\\\n  \\\\\"specSHA256\\\\\": \\\\\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\\\\\",\\\\n  \\\\\"supervisorSHA256\\\\\": \\\\\"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\\\\\"\\\\n}\\\\n\", \"allocationRecord\": {\"agent_id\": \"agent-8af61d3d52e94198b2d2a0e250635bbb\", \"attempt\": \"baseline-r4-pcm-tmp-20261208-f4487ab8\", \"attempts\": 1, \"authorized\": true, \"candidateAuthorized\": false, \"cohort\": \"baseline\", \"controllerSHA256\": \"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"methods\": 10, \"nativeDiskBytes\": 2684354560, \"nativeMemoryBytes\": 2147483648, \"rootAuthorizationReference\": \"26f71a5f22ad07c4c48ae89cdc0b313aca3209e9e6fe3a513e167cf17d3b8aab\", \"rootSourceReviewSHA256\": \"24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed\", \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"run\": \"chat-f4487ab8e6b34c8dabbdda5d676e76ed\", \"schema\": \"pinkha.atomic-storage-root-native-allocation/1\", \"source\": \"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\", \"specSHA256\": \"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\", \"supervisorSHA256\": \"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\"}, \"allocationSHA256\": \"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\", \"attempt\": \"baseline-r4-pcm-tmp-20261208-f4487ab8\", \"attempts\": 1, \"automaticRetry\": false, \"bootstrapSHA256\": \"2af89afe4452788bdb3f3434c3dc05f156d7eb91fa7e454488d1a532cbae3417\", \"cancelReaderSHA256\": \"46108f9ca44a3a1e33382045b62de7e7c7d26d2d431c51646d7e51114187ac77\", \"candidateAuthorized\": false, \"closureReaderSHA256\": \"487bccf69fd2ad82d77877a2bfe667a73f2561cdca9d9e253799b0579e5a9a0c\", \"cohort\": \"baseline\", \"control\": \"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp\", \"controllerSHA256\": \"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\", \"conversation\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"executionBinding\": {\"actualNativeAuthority\": \"SEPARATE_ROOT_GRANT_REQUIRED\", \"currentPeerEvidence\": [{\"agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"bytes\": 1838, \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r4-root/root-current-held-peer-envelopes-20261208-0327-r1.json\", \"sha256\": \"7b0920fb172b1938a67d2b377c29fb65f10497416133d7ab2e96a4b20642c1b4\"}, {\"agent_id\": \"agent-e5f3e53795564c35a8d9e0db3f7368b4\", \"bytes\": 8690, \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/root-one-original-baseline40-grant-r4-bound-paths-r1.json\", \"sha256\": \"1cf2e600cd3dcb43c0ce0558b1c56c242c9133a4db530fbcb6015458e66f4918\"}, {\"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"bytes\": 8477, \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-source-r1/current-peers-r2/root-one-cold-native-backend-allocation-r3.json\", \"sha256\": \"e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409\"}], \"qualifiedRootHEAD\": \"83eac610282470663ef9ae493070ee4576f07d49\", \"resourceRelease\": false, \"sourceOnly\": true, \"state\": \"BOUND_FOR_SEPARATE_ROOT_ALLOCATION\"}, \"fileIdentities\": {\"inputs/canonical-phase-accounting-r2.py\": {\"bytes\": 6408, \"sha256\": \"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\"}, \"inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json\": {\"bytes\": 7494, \"sha256\": \"736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02\"}, \"inputs/canonical-phase-proof-inputs/legacy-primary.json\": {\"bytes\": 29808, \"sha256\": \"e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448\"}, \"inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json\": {\"bytes\": 11508, \"sha256\": \"5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415\"}, \"inputs/original-App-Package.resolved\": {\"bytes\": 21317, \"sha256\": \"3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9\"}, \"inputs/original-dependency-git-map.json\": {\"bytes\": 216553, \"sha256\": \"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\"}, \"inputs/original-package-inputs.json\": {\"bytes\": 204187, \"sha256\": \"86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30\"}, \"inputs/original-target-membership.json\": {\"bytes\": 6522, \"sha256\": \"c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7\"}, \"inputs/root-native-preparation-source-allocation.json\": {\"bytes\": 1965, \"sha256\": \"c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3\"}, \"inputs/root-product-source-allocation.json\": {\"bytes\": 1649, \"sha256\": \"65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc\"}, \"native-spec.json\": {\"bytes\": 9965, \"sha256\": \"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\"}, \"remote_supervisor.py\": {\"bytes\": 19769, \"sha256\": \"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\"}, \"root-allocation.json\": {\"bytes\": 1094, \"sha256\": \"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\"}, \"run_original_anytypecore_baseline.py\": {\"bytes\": 78557, \"sha256\": \"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\"}}, \"gcpExecutionDirectory\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"launcherSHA256\": \"4adbc0560cab4380778ffa0222b6e03ffbe06abd89442a6ec0f1ee62bb597bb6\", \"methods\": 10, \"nativeAllocation\": true, \"nativeDiskBytes\": 2684354560, \"nativeMemoryBytes\": 2147483648, \"nativeSpecSHA256\": \"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\", \"outerTotalSeconds\": 2640, \"payloadSHA256\": \"5964f8d6b95555985b778894c58413c6e5ab10a9a7a3ff40c81dae8f0601e0cf\", \"peers\": [{\"agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"diskBytes\": 268435456, \"label\": \"root\", \"memoryBytes\": 268435456, \"note\": \"Current source coordination forecast; future dispatch requires fresh actual binding.\"}, {\"agent_id\": \"agent-e5f3e53795564c35a8d9e0db3f7368b4\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"diskBytes\": 2751463424, \"label\": \"engine\", \"memoryBytes\": 2415919104, \"note\": \"Current conservative held envelope 2624MiB disk/2304MiB memory; Root-confirmed unreleased original phase, Engine grant0be85a85 and current Root host observation2ee22d2d. Original live ledger admission still applies; no release or new Native authority.\"}, {\"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\", \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"diskBytes\": 2751463424, \"label\": \"research\", \"memoryBytes\": 2415919104, \"note\": \"Current conservative held envelope 2624MiB disk/2304MiB memory; Root-confirmed unreleased original phase, Engine grant0be85a85 and current Root host observation2ee22d2d. Original live ledger admission still applies; no release or new Native authority.\"}], \"reviewInputs\": {\"atomic-product-fixture\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/root-whole-product-source-review-r1.json\", \"sha256\": \"4c9c9878a0f89c6664683814a643b855f5ccd21c5154b048f066f357d0136bdc\"}, \"controller\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/root-controller-source-review-r1.json\", \"sha256\": \"24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed\"}, \"native-preparation-source-allocation\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-native-preparation-source-allocation-r1.json\", \"sha256\": \"c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3\"}, \"retained-parent-controller\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json\", \"sha256\": \"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f\"}, \"retained-parent-outer\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json\", \"sha256\": \"a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01\"}, \"source-scope-allocation\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-source-allocation-r1.json\", \"sha256\": \"65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc\"}, \"whole-new-outer-review\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/root-whole-outer-source-review-r1.json\", \"sha256\": \"24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed\"}, \"whole-original-package-route\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/whole-original-input-freeze-r1.json\", \"sha256\": \"2c75a8498e1e24dacb19ea7f593161a313f69215df86ee3190cee8a688181b23\"}}, \"rootAuthorizationReference\": \"26f71a5f22ad07c4c48ae89cdc0b313aca3209e9e6fe3a513e167cf17d3b8aab\", \"rootSourceReviewSHA256\": \"24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed\", \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\", \"routeBindingSHA256\": \"5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4\", \"run\": \"chat-f4487ab8e6b34c8dabbdda5d676e76ed\", \"schema\": \"pinkha.atomic-storage-native-launch-spec/1\", \"source\": \"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\", \"sourceDiskBytes\": 167772160, \"sourceMemoryBytes\": 268435456, \"status\": \"ROOT_ALLOCATED_ONE_ORIGINAL_BASELINE\", \"supervisorSHA256\": \"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\", \"templateBoundary\": \"SOURCE ONLY. Exact whole source/current peer binding, Root one-use allocation and public payload readback are required. Candidate additionally requires actual complete baseline disposition; no automatic chaining.\", \"workspace\": \"/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8\"}'\"'\"')\nimport base64,datetime,hashlib,json,os,re,resource,shutil,signal,socket,stat,sys,time,traceback\nfrom pathlib import Path\nMIB=1024**2\nHANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}\nROOT=Path(\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8\")\nWORK=Path(\"/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8\")\nAGENT=\"agent-8af61d3d52e94198b2d2a0e250635bbb\"\nCONVERSATION=\"conv-255b921ab603498188a57fe1ea49dfdb\"\nRUN=\"chat-f4487ab8e6b34c8dabbdda5d676e76ed\"\nHOST=\"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nSOURCE=\"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\"\nCONTROL_SHA=\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\"\nstarted=time.monotonic()\ncancelled=None\ncontrol=None\nr={\"schema\":\"pinkha.atomic-storage-native-bootstrap/1\",\"agent_id\":AGENT,\n   \"conversation_id\":CONVERSATION,\"run\":RUN,\"host\":socket.gethostname(),\n   \"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"files\":{},\"status\":\"PREFLIGHT\",\n   \"source\":SOURCE,\"nativeTestsByBootstrap\":0,\"generatorInvocations\":0,\"compilerCommands\":0,\n   \"deviceActions\":0,\"childrenSpawned\":0,\"handoffStarted\":False,\"allOwnedChildrenClosed\":True}\ndef interrupted(number,frame):\n global cancelled\n cancelled=int(number)\n if number==signal.SIGALRM:raise TimeoutError(\"Finite source-control payload deadline\")\ndef record():\n if control is not None:\n  dest=control/\"bootstrap-receipt.json\"\n  temp=control/(\"bootstrap-receipt.json.next-\"+str(os.getpid()))\n  with temp.open(\"x\") as f:\n   json.dump(r,f,sort_keys=True,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\n  os.replace(temp,dest)\ndef directory(path,create=False):\n if create and not os.path.lexists(path):\n  try:path.mkdir(mode=0o700)\n  except FileExistsError:pass\n st=path.lstat()\n assert stat.S_ISDIR(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501\ndef regular(path,maximum):\n st=path.lstat()\n assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and path.resolve()==path and st.st_uid==501 and st.st_size<=maximum\n data=path.read_bytes();after=path.lstat()\n assert (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n return data\n\ndef disk_admission(files,spec):\n    canonical=files[\"inputs/canonical-phase-accounting-r2.py\"]\n    assert hashlib.sha256(canonical).hexdigest()==\"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\"\n    ns={};exec(compile(canonical,\"exact-canonical-77ffe\",\"exec\"),ns)\n    proofdir=Path(\"/Users/m1/builds/pinkha-next-255b921a/heading-move-native/canonical-phase-proof-inputs\")\n    directory(proofdir)\n    for name,expected in ns[\"PROOF_FILES\"].items():\n        actual=regular(proofdir/name,MIB)\n        assert hashlib.sha256(actual).hexdigest()==expected\n        assert actual==files[\"inputs/canonical-phase-proof-inputs/\"+name]\n    r[\"canonicalProofs\"]=ns[\"validate_proofs\"](proofdir)\n    live=[];closed=[]\n    keys=[\"estimate_incremental_bytes\",\"diskBudgetBytes\",\"incremental_bytes\",\"estimatedIncrementalBytes\",\"estimated_incremental_bytes\"]\n    for path in sorted(Path(\"/Users/m1/.local/state/mac-storage/leases\").glob(\"*.json\")):\n        st=path.lstat();assert stat.S_ISREG(st.st_mode) and not path.is_symlink() and st.st_size<=16*MIB\n        raw=path.read_bytes();value=json.loads(raw);assert isinstance(value,dict)\n        digest=hashlib.sha256(raw).hexdigest()\n        classification=ns[\"classify_resource_phase\"](value,path,digest)\n        row={\"path\":str(path),\"sha256\":digest,\"classification\":classification,\"record\":value}\n        if classification[\"terminal\"]:closed.append(row);continue\n        values=[value[k] for k in keys if k in value and value[k] is not None]\n        assert all(type(x) is int and x>=0 for x in values)\n        disk=max(values) if values else None\n        device=(value.get(\"schema\")==\"cherri-app109-owned-device-reservation/1\" and value.get(\"exclusiveDeviceScope\") is True\n            and value.get(\"uuid\")==\"FA7778D8-CC73-45AA-9385-C31E2073E312\"\n            and value.get(\"runtime\")==\"com.apple.CoreSimulator.SimRuntime.iOS-27-2\"\n            and value.get(\"workspace\")==\"/Users/m1/builds/cherri-complete202-final-20261202-01/source\")\n        row.update(disk=disk,deviceOnly=device,ownerAndUIObligationsReleased=False)\n        live.append(row)\n        assert disk is not None or device, \"Unknown original live disk allocation\"\n    total=sum(x[\"disk\"] or 0 for x in live)\n    peer_rows=[]\n    for peer in spec[\"peers\"]:\n        matched=sum(x[\"disk\"] or 0 for x in live if x[\"record\"].get(\"agent_id\")==peer[\"agent_id\"]\n                    and x[\"record\"].get(\"conversation_id\")==peer[\"conversation_id\"])\n        additional=max(0,peer[\"diskBytes\"]-matched);total+=additional\n        peer_rows.append({**peer,\"additionalDisk\":additional})\n    own_matched=sum(x[\"disk\"] or 0 for x in live if x[\"record\"].get(\"agent_id\")==AGENT\n                    and x[\"record\"].get(\"conversation_id\")==CONVERSATION)\n    own_source=max(0,160*MIB-own_matched)\n    required=(5*1024**3//2)+4*1024**3+own_source+total\n    free=shutil.disk_usage(\"/System/Volumes/Data\").free\n    r[\"bootstrapDiskAdmission\"]={\"free\":free,\"required\":required,\"live\":live,\"terminalFinitePhases\":closed,\n        \"peers\":peer_rows,\"ownSourceAdditional\":own_source,\"nativeFutureDisk\":5*1024**3//2,\n        \"OSFloor\":4*1024**3,\"memoryBoundary\":\"This bounded controls-only copy uses existing source memory; full current RAM/native/owner gate runs inside controller before package/cache mutation.\"}\n    assert free>required, \"NO_DISPATCH: actual original package plus source/disk holds do not fit\"\n\nfor number in HANDLED:signal.signal(number,interrupted)\nsignal.setitimer(signal.ITIMER_REAL,30)\ncode=125\ntry:\n    assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501\n    if os.getpgrp()!=os.getpid():os.setsid()\n    r[\"pgid\"]=os.getpgrp();assert r[\"pgid\"]==r[\"pid\"]\n    for path in (Path(\"/Users/m1\"),Path(\"/Users/m1/builds\")):directory(path)\n    policy=regular(Path(\"/Users/m1/AGENTS.md\"),MIB)\n    assert hashlib.sha256(policy).hexdigest()==\"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc\"\n    assert not os.path.lexists(WORK), \"No native workspace replay\"\n    payload=sys.stdin.buffer.read(2*MIB+1)\n    assert len(payload)<=2*MIB and hashlib.sha256(payload).hexdigest()==CFG[\"payloadSHA256\"]\n    obj=json.loads(payload)\n    assert obj[\"schema\"]==\"pinkha.atomic-storage-native-control-payload/1\"\n    assert obj[\"agent_id\"]==AGENT and obj[\"conversation_id\"]==CONVERSATION and obj[\"run\"]==RUN\n    assert obj[\"source\"]==SOURCE and obj[\"attempt\"]==CFG[\"attempt\"]\n    assert re.fullmatch(\"baseline-r4-pcm-tmp-20261208-f4487ab8\",obj[\"attempt\"])\n    expected=set(CFG[\"fileIdentities\"])\n    assert len(expected)==14 and set(obj[\"files\"])==expected\n    files={}\n    for name,item in obj[\"files\"].items():\n        rel=Path(name)\n        assert not rel.is_absolute() and \"..\" not in rel.parts\n        assert all(re.fullmatch(\"[a-zA-Z0-9._-]+\",p) for p in rel.parts) and len(rel.parts)<=3\n        data=base64.b64decode(item[\"base64\"],validate=True)\n        identity={\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\n        assert identity==CFG[\"fileIdentities\"][name]\n        assert item[\"bytes\"]==identity[\"bytes\"] and item[\"sha256\"]==identity[\"sha256\"]\n        files[name]=data\n    assert sum(map(len,files.values()))<=MIB\n    allocation=json.loads(files[\"root-allocation.json\"])\n    assert hashlib.sha256(files[\"root-allocation.json\"]).hexdigest()==CFG[\"allocationSHA256\"]\n    assert allocation[\"schema\"]==\"pinkha.atomic-storage-root-native-allocation/1\"\n    assert allocation[\"authorized\"] is True and allocation[\"attempts\"]==1\n    assert allocation[\"root_agent_id\"]==\"agent-47d24eb4e77347f6a89ad79ed46edd17\"\n    for key,expected_value in {\"agent_id\":AGENT,\"conversation_id\":CONVERSATION,\"run\":RUN,\"source\":SOURCE,\n            \"host\":HOST,\"attempt\":obj[\"attempt\"],\"controllerSHA256\":CONTROL_SHA,\"specSHA256\":CFG[\"nativeSpecSHA256\"],\n            \"supervisorSHA256\":CFG[\"supervisorSHA256\"],\"rootAuthorizationReference\":CFG[\"rootAuthorizationReference\"],\n            \"nativeDiskBytes\":5*1024**3//2,\"nativeMemoryBytes\":2*1024**3,\"cohort\":\"baseline\",\"methods\":10,\n            \"rootSourceReviewSHA256\":CFG[\"rootSourceReviewSHA256\"]}.items():\n        assert allocation[key]==expected_value\n    assert allocation[\"candidateAuthorized\"] is False\n    assert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootAuthorizationReference\"])\n    assert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootSourceReviewSHA256\"])\n    assert hashlib.sha256(files[\"run_original_anytypecore_baseline.py\"]).hexdigest()==CONTROL_SHA\n    assert hashlib.sha256(files[\"native-spec.json\"]).hexdigest()==CFG[\"nativeSpecSHA256\"]\n    assert hashlib.sha256(files[\"remote_supervisor.py\"]).hexdigest()==CFG[\"supervisorSHA256\"]\n    native_spec=json.loads(files[\"native-spec.json\"])\n    assert native_spec[\"attempt\"]==obj[\"attempt\"] and native_spec[\"controllerSHA256\"]==CONTROL_SHA\n    assert native_spec[\"source\"]==SOURCE and native_spec[\"methods\"]==10\n    assert isinstance(native_spec.get(\"executionBinding\"),dict), \"UNBOUND native source proposal\"\n    assert set(files)=={\"run_original_anytypecore_baseline.py\",\"native-spec.json\",\"root-allocation.json\",\"remote_supervisor.py\"}|{\"inputs/\"+x[\"path\"] for x in native_spec[\"inputs\"]}\n    for row in native_spec[\"inputs\"]:\n        assert hashlib.sha256(files[\"inputs/\"+row[\"path\"]]).hexdigest()==row[\"sha256\"]\n        assert len(files[\"inputs/\"+row[\"path\"]])==row[\"bytes\"]\n    r.update(attempt=obj[\"attempt\"],payloadSHA256=CFG[\"payloadSHA256\"],controllerSHA256=CONTROL_SHA,\n        nativeSpecSHA256=CFG[\"nativeSpecSHA256\"],supervisorSHA256=CFG[\"supervisorSHA256\"],\n        allocationSHA256=CFG[\"allocationSHA256\"],rootAuthorizationReference=CFG[\"rootAuthorizationReference\"])\n    disk_admission(files,native_spec)\n    assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB\n    directory(ROOT,True)\n    target=ROOT/\"native-baseline-r4-pcm-tmp\";assert not os.path.lexists(target),\"No repeated or ambiguous controls\"\n    target.mkdir(mode=0o700);control=target;directory(control)\n    r.update(control=str(control),status=\"OWN_CONTROLS_STAGING\");record()\n    for name,data in files.items():\n        path=control/name\n        ancestor=control\n        for part in Path(name).parent.parts:\n            if part!=\".\":ancestor=ancestor/part;directory(ancestor,True)\n        with path.open(\"xb\") as handle:handle.write(data);handle.flush();os.fsync(handle.fileno())\n        path.chmod(0o644)\n        assert regular(path,MIB)==data\n        r[\"files\"][name]={\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\n    assert {str(p.relative_to(control)) for p in control.rglob(\"*\") if p.is_file()}==set(files)|{\"bootstrap-receipt.json\"}\n    assert all(not p.is_symlink() for p in control.rglob(\"*\"))\n    r.update(status=\"EXACT_CONTROLS_READY_FOR_NATIVE_ADMISSION\",metadataOnly=True,\n        sourceWorkspaceCreated=False,kernelSelfMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))\n    assert r[\"kernelSelfMaxRSSBytes\"]<=24*MIB\n    record()\n    cancel=ROOT/(obj[\"attempt\"]+\".cancel.json\")\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        if cancelled is not None or os.path.lexists(cancel):\n            r.update(status=\"CANCELLED_BEFORE_NATIVE_CONTROLLER\",cancelled=cancelled,exitCode=2);record();code=2\n        else:\n            assert time.monotonic()-started<30\n            r[\"handoffStarted\"]=True;r[\"status\"]=\"SAME_PID_SUPERVISOR_EXEC_INTENT\";record()\n            signal.setitimer(signal.ITIMER_REAL,0)\n            env=dict(os.environ);env[\"SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK\"]=json.dumps(sorted(int(x) for x in previous))\n            argv=[\"/usr/bin/python3\",str(control/\"remote_supervisor.py\"),\"--source\",SOURCE,\n                  \"--attempt\",obj[\"attempt\"],\"--allocation-plan\",str(control/\"root-allocation.json\"),\n                  \"--allocation-plan-sha256\",CFG[\"allocationSHA256\"],\"--spec-sha256\",CFG[\"nativeSpecSHA256\"],\n                  \"--expected-supervisor-sha256\",CFG[\"supervisorSHA256\"]]\n            try:os.execve(\"/usr/bin/python3\",argv,env)\n            except BaseException as error:r[\"handoffExecError\"]=repr(error);raise\n    finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\nexcept BaseException as error:\n    code=2\n    r.update(status=\"CONTROL_STAGING_FAILED_RETAINED\",error={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()},exitCode=code)\n    record()\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\nr.update(exitCode=code,finished=datetime.datetime.now(datetime.timezone.utc).isoformat(),\n         kernelSelfMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))\nrecord()\nprint(json.dumps({\"bootstrap\":r},sort_keys=True),flush=True)\nsys.exit(code)\n'"
+      ],
+      "childMaxRSSBytes": 22728704,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 65,
+      "finished": "2026-12-08T04:38:43.754557+00:00",
+      "groupAbsent": true,
+      "inheritedMask": [],
+      "label": "one-native-launch",
+      "launchStarted": true,
+      "outputCloseErrors": [],
+      "outputHandlesClosed": true,
+      "parentReaped": true,
+      "pgid": 2556488,
+      "pid": 2556488,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T04:38:43.754196+00:00",
+      "samePIDExecEnvelope": true,
+      "signalAuthorityRetired": true,
+      "started": "2026-12-08T04:35:50.521657+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 25983,
+      "stdoutSHA256": "0a411b6c0d4d4a371c922c7d38be6329d22cc28a6df52b386de09eba920f76ce",
+      "waitStatus": 16640
+    },
+    {
+      "argv": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=6",
+        "scaleway-mac",
+        "/usr/bin/python3 -c 'import sys,hashlib,signal;signal.alarm(20);b=sys.stdin.buffer.read(2097153);assert len(b)==22357 and hashlib.sha256(b).hexdigest()=='\"'\"'5a84119db7743189a78922e367b19d097f6095aa123888a8436e95177f81d445'\"'\"';exec(compile(b,'\"'\"'<atomic-storage-file-backed-actual-remote-closure>'\"'\"','\"'\"'exec'\"'\"'))'"
+      ],
+      "childMaxRSSBytes": 22728704,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 0,
+      "finished": "2026-12-08T04:38:45.685270+00:00",
+      "groupAbsent": true,
+      "inheritedMask": [],
+      "label": "actual-remote-closure",
+      "launchStarted": true,
+      "outputCloseErrors": [],
+      "outputHandlesClosed": true,
+      "parentReaped": true,
+      "pgid": 2557489,
+      "pid": 2557489,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T04:38:45.685113+00:00",
+      "samePIDExecEnvelope": true,
+      "signalAuthorityRetired": true,
+      "started": "2026-12-08T04:38:43.768496+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 48362,
+      "stdoutSHA256": "995dabc53cdf8ffff37fa05ebe73f795ebae9789a484c5ccde97e9ed89108a08",
+      "waitStatus": 0
+    }
+  ],
+  "compilerCommands": 0,
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "deviceActions": 0,
+  "exitCode": 65,
+  "fileBackedInputs": {
+    "actual-remote-closure": {
+      "bytes": 22357,
+      "deadlineSeconds": 20,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8/actual-remote-closure-input.py",
+      "remoteArgumentBytes": 321,
+      "sha256": "5a84119db7743189a78922e367b19d097f6095aa123888a8436e95177f81d445"
+    }
+  },
+  "finalReceiptAllowanceBytes": 1048576,
+  "finished": "2026-12-08T04:38:45.700160+00:00",
+  "generatorInvocations": 0,
+  "inputIdentities": {
+    "inputs/canonical-phase-accounting-r2.py": {
+      "bytes": 6408,
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    "inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json": {
+      "bytes": 7494,
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    "inputs/canonical-phase-proof-inputs/legacy-primary.json": {
+      "bytes": 29808,
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    "inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json": {
+      "bytes": 11508,
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    "inputs/original-App-Package.resolved": {
+      "bytes": 21317,
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    "inputs/original-dependency-git-map.json": {
+      "bytes": 216553,
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    "inputs/original-package-inputs.json": {
+      "bytes": 204187,
+      "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+    },
+    "inputs/original-target-membership.json": {
+      "bytes": 6522,
+      "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+    },
+    "inputs/root-native-preparation-source-allocation.json": {
+      "bytes": 1965,
+      "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+    },
+    "inputs/root-product-source-allocation.json": {
+      "bytes": 1649,
+      "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+    },
+    "native-spec.json": {
+      "bytes": 9965,
+      "sha256": "ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+    },
+    "remote_supervisor.py": {
+      "bytes": 19769,
+      "sha256": "df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa"
+    },
+    "root-allocation.json": {
+      "bytes": 1094,
+      "sha256": "c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82"
+    },
+    "run_original_anytypecore_baseline.py": {
+      "bytes": 78557,
+      "sha256": "d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+    }
+  },
+  "kernelLargestReapedChildMaxRSSBytes": 22728704,
+  "kernelSelfMaxRSSBytes": 22728704,
+  "launcherSHA256": "4adbc0560cab4380778ffa0222b6e03ffbe06abd89442a6ec0f1ee62bb597bb6",
+  "localClosure": [
+    {
+      "childMaxRSSBytes": 22728704,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 65,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 2556488,
+      "pid": 2556488,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T04:38:43.754196+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 16640
+    },
+    {
+      "childMaxRSSBytes": 22728704,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 0,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 2557489,
+      "pid": 2557489,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T04:38:45.685113+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 0
+    }
+  ],
+  "nativeResult": {
+    "actualCases": {
+      "actualNativeCaseNodes": 10,
+      "attachmentExport": {
+        ".": {
+          "gid": 20,
+          "mode": 493,
+          "mtime_ns": 1796704680083578915,
+          "size": 0,
+          "type": "directory",
+          "uid": 501
+        },
+        "02E230DA-0071-44FB-9525-D1171137F70C.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680077526645,
+          "sha256": "9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041",
+          "size": 534,
+          "type": "file",
+          "uid": 501
+        },
+        "0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680079494971,
+          "sha256": "d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e",
+          "size": 897,
+          "type": "file",
+          "uid": 501
+        },
+        "20589F8A-D848-4C8F-A637-538D69005717.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680083118291,
+          "sha256": "94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5",
+          "size": 485,
+          "type": "file",
+          "uid": 501
+        },
+        "27CC079E-14A8-4042-9CEC-CCCA205188DA.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680081752754,
+          "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf",
+          "size": 352,
+          "type": "file",
+          "uid": 501
+        },
+        "3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680080250468,
+          "sha256": "839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d",
+          "size": 593,
+          "type": "file",
+          "uid": 501
+        },
+        "56A73A7B-9885-4864-A3C0-412F00E5317F.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680081480422,
+          "sha256": "479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44",
+          "size": 489,
+          "type": "file",
+          "uid": 501
+        },
+        "5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680078899473,
+          "sha256": "6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f",
+          "size": 453,
+          "type": "file",
+          "uid": 501
+        },
+        "65EAB262-EAEC-4D4E-92FA-801799B909F7.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680082292794,
+          "sha256": "f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a",
+          "size": 491,
+          "type": "file",
+          "uid": 501
+        },
+        "67F81916-592A-4152-9960-AAAED21B3C2E.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680082872959,
+          "sha256": "527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22",
+          "size": 752,
+          "type": "file",
+          "uid": 501
+        },
+        "6DF51741-A224-48D7-89E3-7C8F0D327F83.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680080064261,
+          "sha256": "1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a",
+          "size": 553,
+          "type": "file",
+          "uid": 501
+        },
+        "8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680078016226,
+          "sha256": "9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d",
+          "size": 303,
+          "type": "file",
+          "uid": 501
+        },
+        "899871A0-B36B-44AC-A826-9E8B689F7F04.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680078536474,
+          "sha256": "ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2",
+          "size": 494,
+          "type": "file",
+          "uid": 501
+        },
+        "929C43DF-5324-4746-8170-BED310573093.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680080969549,
+          "sha256": "3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1",
+          "size": 488,
+          "type": "file",
+          "uid": 501
+        },
+        "9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680079692304,
+          "sha256": "2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df",
+          "size": 919,
+          "type": "file",
+          "uid": 501
+        },
+        "A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680077809519,
+          "sha256": "5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a",
+          "size": 575,
+          "type": "file",
+          "uid": 501
+        },
+        "A7C432C3-7E25-4D2D-AB31-D11591C33952.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680080780883,
+          "sha256": "f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c",
+          "size": 447,
+          "type": "file",
+          "uid": 501
+        },
+        "B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680081308631,
+          "sha256": "c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267",
+          "size": 449,
+          "type": "file",
+          "uid": 501
+        },
+        "CB536182-58EB-4B55-8E7E-8F71C305850F.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680082100170,
+          "sha256": "f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77",
+          "size": 453,
+          "type": "file",
+          "uid": 501
+        },
+        "CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680082684043,
+          "sha256": "619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d",
+          "size": 732,
+          "type": "file",
+          "uid": 501
+        },
+        "E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680079086931,
+          "sha256": "b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f",
+          "size": 491,
+          "type": "file",
+          "uid": 501
+        },
+        "EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680080430343,
+          "sha256": "d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9",
+          "size": 279,
+          "type": "file",
+          "uid": 501
+        },
+        "manifest.json": {
+          "gid": 20,
+          "mode": 420,
+          "mtime_ns": 1796704680083653581,
+          "sha256": "c8be9daeb10abbf148761ada24bef9c3bba2250ed40179d83a070dcd186c088e",
+          "size": 11803,
+          "type": "file",
+          "uid": 501
+        }
+      },
+      "attachmentExportExit": 0,
+      "baselineFailureAssumed": false,
+      "cases": [
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 98
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"7\") is not less than (\"5\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 98
+                }
+              }
+            ],
+            "duration": "2s",
+            "durationInSeconds": 2.5228859186172485,
+            "name": "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+          "nativeNode": {
+            "duration": "0,0015s",
+            "durationInSeconds": 0.0015419721603393555,
+            "name": "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference",
+            "nodeType": "Test Case",
+            "result": "Passed"
+          },
+          "result": "Passed",
+          "sourceCase": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 114
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 114
+                }
+              }
+            ],
+            "duration": "2s",
+            "durationInSeconds": 2.0131850242614746,
+            "name": "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"12\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              },
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"13\") is not less than (\"6\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              },
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 3 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 63
+                }
+              }
+            ],
+            "duration": "6s",
+            "durationInSeconds": 6.0474549531936646,
+            "name": "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+          "nativeNode": {
+            "duration": "0,0064s",
+            "durationInSeconds": 0.006376028060913086,
+            "name": "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+            "nodeType": "Test Case",
+            "result": "Passed"
+          },
+          "result": "Passed",
+          "sourceCase": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 29
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 29
+                }
+              }
+            ],
+            "duration": "2s",
+            "durationInSeconds": 2.018885016441345,
+            "name": "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 39
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 39
+                }
+              }
+            ],
+            "duration": "2s",
+            "durationInSeconds": 2.0083340406417847,
+            "name": "testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+          "nativeNode": {
+            "duration": "0,11s",
+            "durationInSeconds": 0.11360394954681396,
+            "name": "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+            "nodeType": "Test Case",
+            "result": "Passed"
+          },
+          "result": "Passed",
+          "sourceCase": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 51
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 51
+                }
+              }
+            ],
+            "duration": "2s",
+            "durationInSeconds": 2.0171419382095337,
+            "name": "testReferenceInsideAValueIsReleasedAfterUnlock()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()"
+        },
+        {
+          "nativeIdentifier": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+          "nativeNode": {
+            "children": [
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 17
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 17
+                }
+              },
+              {
+                "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 17
+                }
+              },
+              {
+                "name": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+                "nodeType": "Failure Message",
+                "sourceLocation": {
+                  "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                  "lineNumber": 17
+                }
+              }
+            ],
+            "duration": "4s",
+            "durationInSeconds": 4.0251829624176025,
+            "name": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+            "nodeIdentifier": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+            "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+            "nodeType": "Test Case",
+            "result": "Failed"
+          },
+          "result": "Failed",
+          "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+        }
+      ],
+      "complete10": true,
+      "counts": {
+        "failedTests": 7,
+        "passedTests": 3,
+        "skippedTests": 0,
+        "totalTestCount": 10
+      },
+      "currentApplicationCallerClaim": false,
+      "expected": [
+        "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+      ],
+      "exportedWitnessContentQualified": false,
+      "nativeAcceptance": false,
+      "originalXCResultRetainedForWitnessReadback": true,
+      "rawIssueDescriptions": [
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 1,
+          "testIdentifierString": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+          "testName": "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 3,
+          "testIdentifierString": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+          "testName": "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 4,
+          "testIdentifierString": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+          "testName": "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 6,
+          "testIdentifierString": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+          "testName": "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 7,
+          "testIdentifierString": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+          "testName": "testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 9,
+          "testIdentifierString": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock",
+          "testName": "testReferenceInsideAValueIsReleasedAfterUnlock()"
+        },
+        {
+          "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+          "targetName": "AnytypeCoreTests",
+          "testIdentifier": 10,
+          "testIdentifierString": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+          "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+          "testName": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+        }
+      ],
+      "rawNativeExit": 65,
+      "resultBundlePresent": true,
+      "summaryExit": 0,
+      "testsExit": 0,
+      "unexpectedCases": [],
+      "wholeAppAcceptance": false,
+      "wholeOriginalTestTargetCompiledClaim": true
+    },
+    "cacheReuseSafe": true,
+    "custodyComplete": true,
+    "dependenciesStable": true,
+    "error": null,
+    "exit": 65,
+    "nativeAcceptance": false,
+    "nativeDispatched": true,
+    "nativeExit": 65,
+    "originalPinStable": true,
+    "resolveDispatched": true,
+    "resolveExit": 0,
+    "resolverOutputsStable": true,
+    "sourceAndDependencyProofComplete": true,
+    "sourceStable": true,
+    "status": "ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED",
+    "tests_run": 10
+  },
+  "nativeTestsByGCP": 0,
+  "payload": {
+    "bytes": 824901,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8/control-payload.json",
+    "sha256": "5964f8d6b95555985b778894c58413c6e5ab10a9a7a3ff40c81dae8f0601e0cf"
+  },
+  "phase": "original-baseline10",
+  "rawSSHExit": 65,
+  "remoteSignalsFromReceiptIDs": false,
+  "remoteSnapshot": {
+    "allOriginalProcessesClosed": true,
+    "files": {
+      "control-native-spec.json": {
+        "bytes": 9965,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/native-spec.json",
+        "sha256": "ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+      },
+      "control-remote_supervisor.py": {
+        "bytes": 19769,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/remote_supervisor.py",
+        "sha256": "df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa"
+      },
+      "control-root-allocation.json": {
+        "bytes": 1094,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/root-allocation.json",
+        "sha256": "c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82"
+      },
+      "control-run_original_anytypecore_baseline.py": {
+        "bytes": 78557,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/run_original_anytypecore_baseline.py",
+        "sha256": "d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+      },
+      "nativeLease": {
+        "bytes": 59270,
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json",
+        "sha256": "ce68de9e9a72206577aa5a16345234e1941e5c8b804c4079e9ea18709183b6e1"
+      },
+      "nativeReceipt": {
+        "bytes": 4049040,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/receipt.json",
+        "sha256": "13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294"
+      },
+      "supervisorLease": {
+        "bytes": 1363,
+        "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json",
+        "sha256": "57607d7aabbf26de0addb4bc380a00d6e26db69cc452d4a9ebb5febeccba297c"
+      },
+      "supervisorReceipt": {
+        "bytes": 36324,
+        "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json",
+        "sha256": "bd27ed9f1e7da2227aab1805871029c9fd8c53f46c81814dad45ad8327f59e68"
+      }
+    },
+    "nativeQualified": false,
+    "nativeResult": {
+      "actualCases": {
+        "actualNativeCaseNodes": 10,
+        "attachmentExport": {
+          ".": {
+            "gid": 20,
+            "mode": 493,
+            "mtime_ns": 1796704680083578915,
+            "size": 0,
+            "type": "directory",
+            "uid": 501
+          },
+          "02E230DA-0071-44FB-9525-D1171137F70C.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680077526645,
+            "sha256": "9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041",
+            "size": 534,
+            "type": "file",
+            "uid": 501
+          },
+          "0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680079494971,
+            "sha256": "d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e",
+            "size": 897,
+            "type": "file",
+            "uid": 501
+          },
+          "20589F8A-D848-4C8F-A637-538D69005717.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680083118291,
+            "sha256": "94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5",
+            "size": 485,
+            "type": "file",
+            "uid": 501
+          },
+          "27CC079E-14A8-4042-9CEC-CCCA205188DA.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680081752754,
+            "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf",
+            "size": 352,
+            "type": "file",
+            "uid": 501
+          },
+          "3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680080250468,
+            "sha256": "839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d",
+            "size": 593,
+            "type": "file",
+            "uid": 501
+          },
+          "56A73A7B-9885-4864-A3C0-412F00E5317F.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680081480422,
+            "sha256": "479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44",
+            "size": 489,
+            "type": "file",
+            "uid": 501
+          },
+          "5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680078899473,
+            "sha256": "6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f",
+            "size": 453,
+            "type": "file",
+            "uid": 501
+          },
+          "65EAB262-EAEC-4D4E-92FA-801799B909F7.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680082292794,
+            "sha256": "f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a",
+            "size": 491,
+            "type": "file",
+            "uid": 501
+          },
+          "67F81916-592A-4152-9960-AAAED21B3C2E.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680082872959,
+            "sha256": "527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22",
+            "size": 752,
+            "type": "file",
+            "uid": 501
+          },
+          "6DF51741-A224-48D7-89E3-7C8F0D327F83.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680080064261,
+            "sha256": "1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a",
+            "size": 553,
+            "type": "file",
+            "uid": 501
+          },
+          "8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680078016226,
+            "sha256": "9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d",
+            "size": 303,
+            "type": "file",
+            "uid": 501
+          },
+          "899871A0-B36B-44AC-A826-9E8B689F7F04.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680078536474,
+            "sha256": "ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2",
+            "size": 494,
+            "type": "file",
+            "uid": 501
+          },
+          "929C43DF-5324-4746-8170-BED310573093.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680080969549,
+            "sha256": "3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1",
+            "size": 488,
+            "type": "file",
+            "uid": 501
+          },
+          "9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680079692304,
+            "sha256": "2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df",
+            "size": 919,
+            "type": "file",
+            "uid": 501
+          },
+          "A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680077809519,
+            "sha256": "5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a",
+            "size": 575,
+            "type": "file",
+            "uid": 501
+          },
+          "A7C432C3-7E25-4D2D-AB31-D11591C33952.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680080780883,
+            "sha256": "f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c",
+            "size": 447,
+            "type": "file",
+            "uid": 501
+          },
+          "B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680081308631,
+            "sha256": "c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267",
+            "size": 449,
+            "type": "file",
+            "uid": 501
+          },
+          "CB536182-58EB-4B55-8E7E-8F71C305850F.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680082100170,
+            "sha256": "f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77",
+            "size": 453,
+            "type": "file",
+            "uid": 501
+          },
+          "CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680082684043,
+            "sha256": "619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d",
+            "size": 732,
+            "type": "file",
+            "uid": 501
+          },
+          "E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680079086931,
+            "sha256": "b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f",
+            "size": 491,
+            "type": "file",
+            "uid": 501
+          },
+          "EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680080430343,
+            "sha256": "d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9",
+            "size": 279,
+            "type": "file",
+            "uid": 501
+          },
+          "manifest.json": {
+            "gid": 20,
+            "mode": 420,
+            "mtime_ns": 1796704680083653581,
+            "sha256": "c8be9daeb10abbf148761ada24bef9c3bba2250ed40179d83a070dcd186c088e",
+            "size": 11803,
+            "type": "file",
+            "uid": 501
+          }
+        },
+        "attachmentExportExit": 0,
+        "baselineFailureAssumed": false,
+        "cases": [
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 98
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"7\") is not less than (\"5\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 98
+                  }
+                }
+              ],
+              "duration": "2s",
+              "durationInSeconds": 2.5228859186172485,
+              "name": "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+            "nativeNode": {
+              "duration": "0,0015s",
+              "durationInSeconds": 0.0015419721603393555,
+              "name": "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference",
+              "nodeType": "Test Case",
+              "result": "Passed"
+            },
+            "result": "Passed",
+            "sourceCase": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 114
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 114
+                  }
+                }
+              ],
+              "duration": "2s",
+              "durationInSeconds": 2.0131850242614746,
+              "name": "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"12\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                },
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"13\") is not less than (\"6\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                },
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 3 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 63
+                  }
+                }
+              ],
+              "duration": "6s",
+              "durationInSeconds": 6.0474549531936646,
+              "name": "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+            "nativeNode": {
+              "duration": "0,0064s",
+              "durationInSeconds": 0.006376028060913086,
+              "name": "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+              "nodeType": "Test Case",
+              "result": "Passed"
+            },
+            "result": "Passed",
+            "sourceCase": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 29
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 29
+                  }
+                }
+              ],
+              "duration": "2s",
+              "durationInSeconds": 2.018885016441345,
+              "name": "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 39
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 39
+                  }
+                }
+              ],
+              "duration": "2s",
+              "durationInSeconds": 2.0083340406417847,
+              "name": "testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+            "nativeNode": {
+              "duration": "0,11s",
+              "durationInSeconds": 0.11360394954681396,
+              "name": "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+              "nodeType": "Test Case",
+              "result": "Passed"
+            },
+            "result": "Passed",
+            "sourceCase": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 51
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 51
+                  }
+                }
+              ],
+              "duration": "2s",
+              "durationInSeconds": 2.0171419382095337,
+              "name": "testReferenceInsideAValueIsReleasedAfterUnlock()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()"
+          },
+          {
+            "nativeIdentifier": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+            "nativeNode": {
+              "children": [
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 17
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"5\") is not less than (\"3\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 17
+                  }
+                },
+                {
+                  "name": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 2 was active. A later drain does not erase this timeout.",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 17
+                  }
+                },
+                {
+                  "name": "XCTAssertLessThan failed: (\"11\") is not less than (\"9\")",
+                  "nodeType": "Failure Message",
+                  "sourceLocation": {
+                    "filePath": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8/source/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+                    "lineNumber": 17
+                  }
+                }
+              ],
+              "duration": "4s",
+              "durationInSeconds": 4.0251829624176025,
+              "name": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+              "nodeIdentifier": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+              "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+              "nodeType": "Test Case",
+              "result": "Failed"
+            },
+            "result": "Failed",
+            "sourceCase": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+          }
+        ],
+        "complete10": true,
+        "counts": {
+          "failedTests": 7,
+          "passedTests": 3,
+          "skippedTests": 0,
+          "totalTestCount": 10
+        },
+        "currentApplicationCallerClaim": false,
+        "expected": [
+          "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+          "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+          "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+          "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+          "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+          "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+          "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+          "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+          "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+          "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+        ],
+        "exportedWitnessContentQualified": false,
+        "nativeAcceptance": false,
+        "originalXCResultRetainedForWitnessReadback": true,
+        "rawIssueDescriptions": [
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 1,
+            "testIdentifierString": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+            "testName": "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 3,
+            "testIdentifierString": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+            "testName": "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 4,
+            "testIdentifierString": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+            "testName": "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 6,
+            "testIdentifierString": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+            "testName": "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 7,
+            "testIdentifierString": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+            "testName": "testNonoptionalReferenceSetterPermitsReentryDuringDeinit()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 9,
+            "testIdentifierString": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock",
+            "testName": "testReferenceInsideAValueIsReleasedAfterUnlock()"
+          },
+          {
+            "failureText": "XCTAssertTrue failed - Actual original storage reentry did not complete while deinit 1 was active. A later drain does not erase this timeout.",
+            "targetName": "AnytypeCoreTests",
+            "testIdentifier": 10,
+            "testIdentifierString": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+            "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+            "testName": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+          }
+        ],
+        "rawNativeExit": 65,
+        "resultBundlePresent": true,
+        "summaryExit": 0,
+        "testsExit": 0,
+        "unexpectedCases": [],
+        "wholeAppAcceptance": false,
+        "wholeOriginalTestTargetCompiledClaim": true
+      },
+      "cacheReuseSafe": true,
+      "custodyComplete": true,
+      "dependenciesStable": true,
+      "error": null,
+      "exit": 65,
+      "nativeAcceptance": false,
+      "nativeDispatched": true,
+      "nativeExit": 65,
+      "originalPinStable": true,
+      "resolveDispatched": true,
+      "resolveExit": 0,
+      "resolverOutputsStable": true,
+      "sourceAndDependencyProofComplete": true,
+      "sourceStable": true,
+      "status": "ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED",
+      "tests_run": 10
+    },
+    "processes": [
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": false,
+        "label": "actual-supervisor",
+        "pgid": 90585,
+        "pid": 90585,
+        "pidAbsent": true,
+        "requiredCurrentClosure": true,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": false,
+        "label": "actual-native-controller",
+        "pgid": 90598,
+        "pid": 90598,
+        "pidAbsent": true,
+        "requiredCurrentClosure": true,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-1",
+        "pgid": 90599,
+        "pid": 90599,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-2",
+        "pgid": 90600,
+        "pid": 90600,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-3",
+        "pgid": 90602,
+        "pid": 90602,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-4",
+        "pgid": 90604,
+        "pid": 90604,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-5",
+        "pgid": 90605,
+        "pid": 90605,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-6",
+        "pgid": 90607,
+        "pid": 90607,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-xcode-help",
+        "pgid": 90611,
+        "pid": 90611,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-resolve",
+        "pgid": 90618,
+        "pid": 90618,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-7",
+        "pgid": 90893,
+        "pid": 90893,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-8",
+        "pgid": 90895,
+        "pid": 90895,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-9",
+        "pgid": 90898,
+        "pid": 90898,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-10",
+        "pgid": 90903,
+        "pid": 90903,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-11",
+        "pgid": 90905,
+        "pid": 90905,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-12",
+        "pgid": 90906,
+        "pid": 90906,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-13",
+        "pgid": 90907,
+        "pid": 90907,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-14",
+        "pgid": 90909,
+        "pid": 90909,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-15",
+        "pgid": 90912,
+        "pid": 90912,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-16",
+        "pgid": 90922,
+        "pid": 90922,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-17",
+        "pgid": 90925,
+        "pid": 90925,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-before-native-pulse-git-tree",
+        "pgid": 90926,
+        "pid": 90926,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-18",
+        "pgid": 90927,
+        "pid": 90927,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-19",
+        "pgid": 90928,
+        "pid": 90928,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-20",
+        "pgid": 90929,
+        "pid": 90929,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-21",
+        "pgid": 90932,
+        "pid": 90932,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-22",
+        "pgid": 90936,
+        "pid": 90936,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-23",
+        "pgid": 90937,
+        "pid": 90937,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-24",
+        "pgid": 90939,
+        "pid": 90939,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-25",
+        "pgid": 90942,
+        "pid": 90942,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-26",
+        "pgid": 90945,
+        "pid": 90945,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-27",
+        "pgid": 90947,
+        "pid": 90947,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-28",
+        "pgid": 90950,
+        "pid": 90950,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-before-native-swift-log-git-tree",
+        "pgid": 90952,
+        "pid": 90952,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-29",
+        "pgid": 90953,
+        "pid": 90953,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-30",
+        "pgid": 90954,
+        "pid": 90954,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-31",
+        "pgid": 90961,
+        "pid": 90961,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-32",
+        "pgid": 90968,
+        "pid": 90968,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-33",
+        "pgid": 90973,
+        "pid": 90973,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-34",
+        "pgid": 90975,
+        "pid": 90975,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-35",
+        "pgid": 90976,
+        "pid": 90976,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-36",
+        "pgid": 90979,
+        "pid": 90979,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-37",
+        "pgid": 90981,
+        "pid": 90981,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-38",
+        "pgid": 90983,
+        "pid": 90983,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-39",
+        "pgid": 90987,
+        "pid": 90987,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-before-native-swift-protobuf-git-tree",
+        "pgid": 90988,
+        "pid": 90988,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-schemes",
+        "pgid": 90990,
+        "pid": 90990,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-destinations",
+        "pgid": 91000,
+        "pid": 91000,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-40",
+        "pgid": 91008,
+        "pid": 91008,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-41",
+        "pgid": 91009,
+        "pid": 91009,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-original-native10",
+        "pgid": 91010,
+        "pid": 91010,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-xcresult-summary",
+        "pgid": 91734,
+        "pid": 91734,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-xcresult-tests",
+        "pgid": 91737,
+        "pid": 91737,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-xcresult-attachments",
+        "pgid": 91739,
+        "pid": 91739,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-42",
+        "pgid": 91740,
+        "pid": 91740,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-43",
+        "pgid": 91742,
+        "pid": 91742,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-44",
+        "pgid": 91743,
+        "pid": 91743,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-45",
+        "pgid": 91746,
+        "pid": 91746,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-46",
+        "pgid": 91751,
+        "pid": 91751,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-47",
+        "pgid": 91752,
+        "pid": 91752,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-48",
+        "pgid": 91754,
+        "pid": 91754,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-49",
+        "pgid": 91756,
+        "pid": 91756,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-50",
+        "pgid": 91758,
+        "pid": 91758,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-51",
+        "pgid": 91759,
+        "pid": 91759,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-52",
+        "pgid": 91761,
+        "pid": 91761,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-after-native-pulse-git-tree",
+        "pgid": 91762,
+        "pid": 91762,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-53",
+        "pgid": 91763,
+        "pid": 91763,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-54",
+        "pgid": 91765,
+        "pid": 91765,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-55",
+        "pgid": 91769,
+        "pid": 91769,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-56",
+        "pgid": 91771,
+        "pid": 91771,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-57",
+        "pgid": 91772,
+        "pid": 91772,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-58",
+        "pgid": 91776,
+        "pid": 91776,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-59",
+        "pgid": 91777,
+        "pid": 91777,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-60",
+        "pgid": 91778,
+        "pid": 91778,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-61",
+        "pgid": 91781,
+        "pid": 91781,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-62",
+        "pgid": 91782,
+        "pid": 91782,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-63",
+        "pgid": 91784,
+        "pid": 91784,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-after-native-swift-log-git-tree",
+        "pgid": 91785,
+        "pid": 91785,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-64",
+        "pgid": 91787,
+        "pid": 91787,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-65",
+        "pgid": 91788,
+        "pid": 91788,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-66",
+        "pgid": 91790,
+        "pid": 91790,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-67",
+        "pgid": 91791,
+        "pid": 91791,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-68",
+        "pgid": 91793,
+        "pid": 91793,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-69",
+        "pgid": 91796,
+        "pid": 91796,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-70",
+        "pgid": 91797,
+        "pid": 91797,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-71",
+        "pgid": 91799,
+        "pid": 91799,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-72",
+        "pgid": 91800,
+        "pid": 91800,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-73",
+        "pgid": 91802,
+        "pid": 91802,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-read-74",
+        "pgid": 91809,
+        "pid": 91809,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      },
+      {
+        "groupAbsent": true,
+        "historicalClosedIdentityDoesNotReacquireOwnership": true,
+        "label": "historically-closed-after-native-swift-protobuf-git-tree",
+        "pgid": 91811,
+        "pid": 91811,
+        "pidAbsent": true,
+        "requiredCurrentClosure": false,
+        "signalsSent": false
+      }
+    ],
+    "schema": "pinkha.atomic-storage-native-remote-closure-snapshot/1",
+    "signalsSent": false,
+    "supervisorExit": 65
+  },
+  "reviewInputs": {
+    "atomic-product-fixture": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/root-whole-product-source-review-r1.json",
+      "sha256": "4c9c9878a0f89c6664683814a643b855f5ccd21c5154b048f066f357d0136bdc"
+    },
+    "controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/root-controller-source-review-r1.json",
+      "sha256": "24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed"
+    },
+    "native-preparation-source-allocation": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-native-preparation-source-allocation-r1.json",
+      "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+    },
+    "retained-parent-controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json",
+      "sha256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+    },
+    "retained-parent-outer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json",
+      "sha256": "a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01"
+    },
+    "source-scope-allocation": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-source-allocation-r1.json",
+      "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+    },
+    "whole-new-outer-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/root-whole-outer-source-review-r1.json",
+      "sha256": "24a403c69ce51a8c1cca806b74c4f50a62d4299e22555cc5ec56c88864fb7fed"
+    },
+    "whole-original-package-route": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r1/whole-original-input-freeze-r1.json",
+      "sha256": "2c75a8498e1e24dacb19ea7f593161a313f69215df86ee3190cee8a688181b23"
+    }
+  },
+  "routeBindingSHA256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4",
+  "rssBoundary": "Linux kernel high-water observations; conservative sum is not a sampled simultaneous physical peak",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "pinkha.atomic-storage-native-gcp-launch/1",
+  "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "specSHA256": "0f896d9ae6f1c849633452edbe91fb260bbcaf08836db6cbd6d2e8ff4fdced56",
+  "started": "2026-12-08T04:35:50.512783+00:00",
+  "state": "finished",
+  "status": "ACTUAL_BASELINE_RESULT_AND_BOTH_HOST_CLOSURES_RETAINED",
+  "supervisorExit": 65
+}
