@@ -283,8 +283,7 @@ def reused_compiler_evidence(args, receipt):
     from application_split_release_package_cache import clone_file
     original, evidence = args.build_evidence, args.evidence
     names = ('framework-build.command.json', 'framework-build.stdout.log', 'framework-build.stderr.log',
-             'compiler-symbolgraph-collection.json', 'actual-public-surface.json',
-             'actual-framework-source-inputs.json', 'dependency-checkouts.json')
+             'compiler-symbolgraph-collection.json', 'actual-public-surface.json')
     for name in names:
         source, target = original / name, evidence / name
         require(not target.exists(), 'Original compiler evidence destination already exists')

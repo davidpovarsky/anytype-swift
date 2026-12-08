@@ -249,6 +249,13 @@ def execute(args, receipt, execution, descriptor, control):
     checked = preflight(root, evidence, execution, args.platform)
     receipt.update(preflight=checked, xcode=checked['xcode'], swift=checked['swift'], sdk=checked['sdk'])
     from application_release_device_postbuild import enter, reused_compiler_evidence
+    derived = work / 'producer-derived'
+    require(source_file_proof(root, derived, before, evidence) ==
+            args._postbuild_previous['actual_source_closure'],
+            'Retained original compiler input lists/accessors changed')
+    require(dependency_proof(root, derived, profile, evidence) ==
+            args._postbuild_previous['dependencies'],
+            'Retained actual dependency checkouts changed')
     derived = enter(args, receipt, before, checked)
     destination = 'generic/platform=iOS'
     products = derived / ('Build/Products/' + CONFIGURATION + '-' + args.platform)
