@@ -1,0 +1,82 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T04:10:29.059794+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 180,
+  "pgid": 2536075,
+  "pid": 2536075,
+  "registeredBeforeUnmask": true,
+  "remoteDeadlineSeconds": 150,
+  "remoteSourceSHA256": "227ebe78f977ba64db1d7affa6ca4e0d216ce51183749a9fbccda7b8c50cdbfd",
+  "remoteSummary": {
+    "admission": {
+      "availableMemory": 12541304504,
+      "freeDisk": 34532950016,
+      "requiredDisk": 10775166976,
+      "requiredMemory": 6467616768
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheCopy": false,
+    "cacheMutation": false,
+    "cacheReuse": false,
+    "children": 10,
+    "compilerDispatched": false,
+    "controllerPGID": 78629,
+    "controllerPID": 78629,
+    "error": null,
+    "historicalCacheReadOnlyHashing": true,
+    "nativeControlDirectory": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r3-native-backend-control-inputs",
+    "nativeDispatched": false,
+    "receiptBytes": 2597644,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r3-native-backend.json",
+    "receiptSHA256": "89071bebf015ea0d559d738fc719bbb411819f3ea083345357bfe4df17463d5e",
+    "sourceBytes": 3628921,
+    "sourceCount": 301,
+    "sourcePrepared": true,
+    "stagedControlBytes": 924018,
+    "stagedControlFiles": 21,
+    "status": "SOURCE_PREPARED"
+  },
+  "schema": "pinkha-heading-destination-cold-control-stage-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "stagedControlBytes": 924018,
+  "stagedControlFiles": 21,
+  "started": "2026-12-08T04:09:44.358529+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/cold-controller-stage-r3-native-backend-stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 930,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/cold-controller-stage-r3-native-backend-stdout.bin",
+    "sha256": "d2d3107faae37855e60d0b527ccb27c8c37d7210538803cc58a503f5b41fa2a3"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2536075,
+    "pid": 2536075,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
