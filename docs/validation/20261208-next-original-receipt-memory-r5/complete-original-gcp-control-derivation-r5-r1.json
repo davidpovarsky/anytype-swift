@@ -1,0 +1,141 @@
+{
+  "Mac": 0,
+  "Native": 0,
+  "addedNestedMalformedProfiles": 8,
+  "addedNestedPositiveProfiles": 8,
+  "additionalOperations": [
+    {
+      "count": 1,
+      "new": "root-supervisor-receipt-allocation-source-r5",
+      "old": "root-supervisor-receipt-allocation-source-r4"
+    },
+    {
+      "count": 1,
+      "new": "control-original-supervisor-nested-framing-r5-r1.py",
+      "old": "control-original-supervisor-member-framing-r4-r3.py"
+    },
+    {
+      "count": 1,
+      "new": "f76f2a16fd78fa5a2022b7358320d4af83751bfd208a81a59f77864b702c8ddd",
+      "old": "0ed5d8582ce742799ff25e0961f13ba0e02ec7e127d491ef7dd7b9034c2547bc"
+    },
+    {
+      "count": 1,
+      "new": "run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+      "old": "receipt-producer-r1/run_original_revision_bookmarks.receipt-member-framing.py"
+    },
+    {
+      "count": 2,
+      "new": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f",
+      "old": "0800a6802eea99cbe3b8418c838153c5bd93834002158efbb4463e7393d6700c"
+    },
+    {
+      "count": 1,
+      "new": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6",
+      "old": "b65a0e693013870ddefd80c0dc57411dc5b3c3cc1f0230c29394d8599c3adb52"
+    },
+    {
+      "count": 11,
+      "new": "b'{  \\n",
+      "old": "b'{ \\n"
+    },
+    {
+      "count": 1,
+      "new": "\n# Nested framing controls exercise new state transitions against the unchanged\n# complete standard decoder, including duplicate and legacy fallback semantics.\nvalid_profiles.extend([\n (\"nested-empty-containers\",b'{  \\n\"root\":{\\n\"array\":[],\\n\"object\":{}\\n}\\n}\\n'),\n (\"nested-duplicate-object\",b'{  \\n\"root\":{\\n\"dup\":{\\n\"old\":1\\n},\\n\"dup\":{\\n\"new\":2\\n}\\n}\\n}\\n'),\n (\"nested-duplicate-array\",b'{  \\n\"root\":{\\n\"dup\":[\\n1,\\n2\\n],\\n\"dup\":[\\n3\\n]\\n}\\n}\\n'),\n (\"nested-array-of-objects\",b'{  \\n\"root\":[\\n{\\n\"k\":\"same\"\\n},\\n{\\n\"k\":\"same\"\\n}\\n]\\n}\\n'),\n (\"mixed-inline-and-framed\",b'{  \\n\"root\":[\\n{\"k\":[1,2]},\\n[true,null],\\n{\\n\"k\":3\\n}\\n]\\n}\\n'),\n (\"duplicate-root-container\",b'{  \\n\"root\":[\\n1\\n],\\n\"root\":{\\n\"k\":2\\n}\\n}\\n'),\n (\"non-ascii-framing-fallback\",'{  \\n\"עברית\":{\\n\"טקסט\":\"שלום 😀\"\\n}\\n}\\n'.encode(\"utf-8\")),\n])\ndeep={\"kept\":\"original\"}\nfor _ in range(132):deep={\"level\":deep}\nvalid_profiles.append((\"deep-framing-original-decoder-fallback\",emitted(deep)))\n\nfor label,raw in valid_profiles:",
+      "old": "for label,raw in valid_profiles:"
+    },
+    {
+      "count": 1,
+      "new": "\nmalformed.extend([\n (\"nested-object-missing-comma\",b'{  \\n\"root\":{\\n\"a\":1\\n\"b\":2\\n}\\n}\\n'),\n (\"nested-array-missing-comma\",b'{  \\n\"root\":[\\n1\\n2\\n]\\n}\\n'),\n (\"nested-object-trailing-comma\",b'{  \\n\"root\":{\\n\"a\":1,\\n}\\n}\\n'),\n (\"nested-array-trailing-comma\",b'{  \\n\"root\":[\\n1,\\n]\\n}\\n'),\n (\"nested-object-wrong-close\",b'{  \\n\"root\":{\\n\"a\":1\\n]\\n}\\n'),\n (\"nested-array-wrong-close\",b'{  \\n\"root\":[\\n1\\n}\\n}\\n'),\n (\"closed-child-missing-parent-comma\",b'{  \\n\"root\":[\\n1\\n]\\n\"next\":2\\n}\\n'),\n (\"extra-root-container\",b'{  \\n\"root\":{\\n\"a\":1\\n}\\n}\\n{}\\n'),\n])\n\nrefusals=[]",
+      "old": "refusals=[]"
+    },
+    {
+      "count": 1,
+      "new": "actual-nested-framed-receipt-additional-gcp-controls-r5-r1.json",
+      "old": "actual-framed-receipt-additional-gcp-controls-r1.json"
+    }
+  ],
+  "atUTC": "2026-12-08T18:23:25.447689+00:00",
+  "controlOperations": [
+    {
+      "count": 3,
+      "new": "root-supervisor-receipt-allocation-source-r5",
+      "old": "root-supervisor-receipt-allocation-source-r4"
+    },
+    {
+      "count": 2,
+      "new": "remote_supervisor.receipt-nested-framing-r1.py",
+      "old": "remote_supervisor.receipt-member-framing-r2.py"
+    },
+    {
+      "count": 1,
+      "new": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6",
+      "old": "b65a0e693013870ddefd80c0dc57411dc5b3c3cc1f0230c29394d8599c3adb52"
+    },
+    {
+      "count": 2,
+      "new": "private-original-r3-receipt-nested-framed-r1.json",
+      "old": "private-original-r3-receipt-member-framed-r1.json"
+    },
+    {
+      "count": 1,
+      "new": "4bc2ecc939470c7bac1ac644cbf9feb20c8c176d36eb2db70a8d249d7394d580",
+      "old": "50023656c19254ba6a17e49117bffde4ac2f9d06b54c13fc889736f9940a95bb"
+    },
+    {
+      "count": 1,
+      "new": "actual-original-nested-framing-controls-r5-r1.json",
+      "old": "actual-original-member-framing-controls-r4-r3.json"
+    },
+    {
+      "count": 1,
+      "new": "pinkha.bookmark-original-supervisor-nested-framing-controls/1",
+      "old": "pinkha.bookmark-original-supervisor-member-framing-controls/1"
+    },
+    {
+      "count": 1,
+      "new": "original R3 and new R5",
+      "old": "original R3 and new R4"
+    },
+    {
+      "count": 1,
+      "new": "R5 releases each nested framed entry before reading the next",
+      "old": "R4 releases each full member text before reading the next"
+    }
+  ],
+  "controls": "NOT_RUN",
+  "currentAdditional": {
+    "bytes": 11297,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/control-complete-nested-framed-receipt-additional-r5-r1.py",
+    "sha256": "02487ada83dd056e71e3ba48a1cad43f0b31b2eee29c35426b936a25066eb2cd"
+  },
+  "currentControl": {
+    "bytes": 15329,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/control-original-supervisor-nested-framing-r5-r1.py",
+    "sha256": "f76f2a16fd78fa5a2022b7358320d4af83751bfd208a81a59f77864b702c8ddd"
+  },
+  "fullValueSHA256": "5332c629a857b4df68b8d19dba91f89d31d6f44e2c6b203182b8150b993fc68c",
+  "original11Negative11Encoding5SharingInputsExact": true,
+  "originalAdditional40CasesRetainedWithCurrentFramingPrefix": true,
+  "originalAdditionalSHA256": "9b433cd16a66e5ed3c20aaa52c71828bd3f325cc65cdcdb16f63a61ab43c3fb3",
+  "originalControlSHA256": "0ed5d8582ce742799ff25e0961f13ba0e02ec7e127d491ef7dd7b9034c2547bc",
+  "privateNestedCompleteInput": {
+    "bytes": 2732244,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/private-original-r3-receipt-nested-framed-r1.json",
+    "sha256": "4bc2ecc939470c7bac1ac644cbf9feb20c8c176d36eb2db70a8d249d7394d580"
+  },
+  "privateOriginalInputReference": {
+    "bytes": 2623473,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/decoded-private-originals-r1/026-receipt.json",
+    "sha256": "987b059c15b805304871695ec6d196c67dc8a046abf0513985f6e11bd5dec375"
+  },
+  "runtimeModulesExecuted": 0,
+  "schema": "pinkha.original-gcp-receipt-control-r5-whole-inverse/1",
+  "sourceProducerExact": {
+    "bytes": 53736,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+    "sha256": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f"
+  },
+  "sourcePutOnlyExecuted": true,
+  "wholeForwardAndReverseExact": true
+}

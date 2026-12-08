@@ -1,0 +1,121 @@
+{
+  "Mac": 0,
+  "Native": 0,
+  "allHistoricalOutcomesRetained": true,
+  "atUTC": "2026-12-08T18:17:38.644833+00:00",
+  "cacheEntryAndByteBounds": [
+    8192,
+    524288
+  ],
+  "completeReconcileValidationTailExact": true,
+  "controls": "NOT_RUN",
+  "freshSourceOnly": true,
+  "limits24MiBSitesExact": true,
+  "originalProducer": {
+    "bytes": 53723,
+    "sha256": "0800a6802eea99cbe3b8418c838153c5bd93834002158efbb4463e7393d6700c"
+  },
+  "originalSupervisor": {
+    "bytes": 25883,
+    "sha256": "b65a0e693013870ddefd80c0dc57411dc5b3c3cc1f0230c29394d8599c3adb52"
+  },
+  "previousSourceCommit": "28d613e6debcd45a47ab7868b4749b1862747d26",
+  "producer": {
+    "bytes": 53736,
+    "gitBlobSHA": "2fc13a41b73160a18f5feea7b6981cf7da79f637",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+    "sha256": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f"
+  },
+  "producerOperations": [
+    {
+      "count": 1,
+      "new": "            # JSON whitespace only: nested entries occupy separate ASCII lines\n            # so the original supervisor releases each input before the next.\n",
+      "old": "            # JSON whitespace only: every complete member stays on one ASCII\n            # line so the original supervisor can release its input promptly.\n"
+    },
+    {
+      "count": 1,
+      "new": "            f.write(\"{  \\n\")",
+      "old": "            f.write(\"{ \\n\")"
+    },
+    {
+      "count": 1,
+      "new": "                json.dump(value[key], f, separators=(\",\", \":\"), sort_keys=True, indent=0)",
+      "old": "                json.dump(value[key], f, separators=(\",\", \":\"), sort_keys=True)"
+    }
+  ],
+  "schema": "pinkha.complete-original-nested-receipt-source-inverse/1",
+  "supervisor": {
+    "bytes": 27706,
+    "gitBlobSHA": "f4f5c13c7ae15bc2af073fb2b4163a1ff3846f66",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/remote_supervisor.receipt-nested-framing-r1.py",
+    "sha256": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6"
+  },
+  "supervisorOperations": [
+    {
+      "count": 1,
+      "new": "    def share_string(value):\n        nonlocal shared_string_bytes\n        shared=shared_strings.get(value)\n        if shared is not None:\n            return shared\n        if len(shared_strings)<8192:\n            size=sys.getsizeof(value)\n            if shared_string_bytes+size<=512*1024:\n                shared_strings[value]=value\n                shared_string_bytes+=size\n        return value\n    def share_strings(record):\n        pending=[record]\n        while pending:\n            container=pending.pop()\n            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n                if isinstance(value,str):\n                    container[key]=share_string(value)\n                elif isinstance(value,list):\n                    pending.append(value)\n        return record\n",
+      "old": "    def share_strings(record):\n        nonlocal shared_string_bytes\n        pending=[record]\n        while pending:\n            container=pending.pop()\n            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n                if isinstance(value,str):\n                    shared=shared_strings.get(value)\n                    if shared is not None:\n                        container[key]=shared\n                    elif len(shared_strings)<8192:\n                        size=sys.getsizeof(value)\n                        if shared_string_bytes+size<=512*1024:\n                            shared_strings[value]=value\n                            shared_string_bytes+=size\n                elif isinstance(value,list):\n                    pending.append(value)\n        return record\n"
+    },
+    {
+      "count": 1,
+      "new": "    # Whitespace framing keeps each nested container entry bounded. Standard\n    # JSONDecoder still decodes every key, scalar and inline complete value.\n    # Every mutable container is independently allocated, and every input byte\n    # remains covered by the original path/descriptor identity and full hash.\n    decoder=json.JSONDecoder(object_hook=share_strings)\n    def read_framed_receipt():\n        with receipt_path.open(\"rb\") as receipt_file:\n            opened=os.fstat(receipt_file.fileno())\n            assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n            prefix=receipt_file.read(4)\n            if prefix!=b\"{  \\n\":\n                return None\n            digest=hashlib.sha256(prefix)\n            consumed=len(prefix)\n            value={}\n            # Frames contain only an independent container and comma state.\n            stack=[[value,False,True]]\n            while True:\n                raw_line=receipt_file.readline(before.st_size-consumed+1)\n                if not raw_line:\n                    raise ValueError(\"Incomplete framed original receipt\")\n                consumed+=len(raw_line)\n                assert consumed<=before.st_size, \"Original receipt grew during framed read\"\n                digest.update(raw_line)\n                member=raw_line.decode(\"ascii\")\n                del raw_line\n                frame=stack[-1]\n                container=frame[0]\n                closing=member[:1]\n                if closing in (\"}\",\"]\"):\n                    expected=\"}\" if isinstance(container,dict) else \"]\"\n                    delimiter=member[1:]\n                    if closing!=expected or delimiter not in (\",\\n\",\"\\n\"):\n                        raise ValueError(\"Invalid framed container close\")\n                    if frame[1] and frame[2]:\n                        raise ValueError(\"Trailing framed member comma\")\n                    stack.pop()\n                    if not stack:\n                        if delimiter!=\"\\n\" or receipt_file.read(1):\n                            raise ValueError(\"Trailing framed receipt bytes\")\n                        assert consumed==before.st_size\n                        after=receipt_path.lstat()\n                        after_open=os.fstat(receipt_file.fileno())\n                        assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                        assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n                        return share_strings(value),{\"path\":str(receipt_path),\"bytes\":consumed,\"sha256\":digest.hexdigest()}\n                    stack[-1][2]=delimiter==\",\\n\"\n                    del member\n                    continue\n                if frame[1] and not frame[2]:\n                    raise ValueError(\"Missing framed member comma\")\n                start=0\n                if isinstance(container,dict):\n                    key,key_end=decoder.raw_decode(member)\n                    if not isinstance(key,str) or member[key_end:key_end+1]!=\":\":\n                        raise ValueError(\"Invalid framed original member key\")\n                    key=share_string(key)\n                    start=key_end+1\n                opening=member[start:start+1]\n                if opening in (\"{\",\"[\") and member[start+1:]==\"\\n\":\n                    # Deep or differently spaced legacy JSON retains the\n                    # original full standard-decoder fallback.\n                    if len(stack)>=128:\n                        raise ValueError(\"Use original decoder for deep framing\")\n                    item={} if opening==\"{\" else []\n                    if isinstance(container,dict):\n                        container[key]=item\n                    else:\n                        container.append(item)\n                    frame[1]=True\n                    frame[2]=False\n                    stack.append([item,False,True])\n                else:\n                    item,item_end=decoder.raw_decode(member,start)\n                    delimiter=member[item_end:]\n                    if delimiter not in (\",\\n\",\"\\n\"):\n                        raise ValueError(\"Incomplete framed original member\")\n                    if isinstance(item,str):\n                        item=share_string(item)\n                    elif isinstance(item,list):\n                        item=share_strings(item)\n                    # Last duplicate key wins, exactly as in the original decoder.\n                    if isinstance(container,dict):\n                        container[key]=item\n                    else:\n                        container.append(item)\n                    frame[1]=True\n                    frame[2]=delimiter==\",\\n\"\n                    del item\n                del member\n",
+      "old": "    # The original producer may frame each complete top-level member on one\n    # ASCII line using JSON whitespace only. Decode each full value with the\n    # standard decoder, retaining every member and independent mutable container.\n    # The hash covers exactly the bytes consumed; both path and open descriptor\n    # must retain the original identity until the entire stream has been read.\n    decoder=json.JSONDecoder(object_hook=share_strings)\n    def read_framed_receipt():\n        with receipt_path.open(\"rb\") as receipt_file:\n            opened=os.fstat(receipt_file.fileno())\n            assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)\n            prefix=receipt_file.read(3)\n            if prefix!=b\"{ \\n\":\n                return None\n            digest=hashlib.sha256(prefix)\n            consumed=len(prefix)\n            value={}\n            seen_member=False\n            previous_comma=True\n            while True:\n                raw_line=receipt_file.readline(before.st_size-consumed+1)\n                if not raw_line:\n                    raise ValueError(\"Incomplete framed original receipt\")\n                consumed+=len(raw_line)\n                assert consumed<=before.st_size, \"Original receipt grew during framed read\"\n                digest.update(raw_line)\n                if raw_line==b\"}\\n\":\n                    if seen_member and previous_comma:\n                        raise ValueError(\"Trailing framed member comma\")\n                    if receipt_file.read(1):\n                        raise ValueError(\"Trailing framed receipt bytes\")\n                    assert consumed==before.st_size\n                    after=receipt_path.lstat()\n                    after_open=os.fstat(receipt_file.fileno())\n                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)\n                    return share_strings(value),{\"path\":str(receipt_path),\"bytes\":consumed,\"sha256\":digest.hexdigest()}\n                if seen_member and not previous_comma:\n                    raise ValueError(\"Missing framed member comma\")\n                member=raw_line.decode(\"ascii\")\n                del raw_line\n                key,key_end=decoder.raw_decode(member)\n                if not isinstance(key,str) or member[key_end:key_end+1]!=\":\":\n                    raise ValueError(\"Invalid framed original member key\")\n                item,item_end=decoder.raw_decode(member,key_end+1)\n                delimiter=member[item_end:]\n                if delimiter not in (\",\\n\",\"\\n\"):\n                    raise ValueError(\"Incomplete framed original member\")\n                # Last duplicate key wins, exactly as in the original decoder.\n                value[key]=item\n                seen_member=True\n                previous_comma=delimiter==\",\\n\"\n                del member,item\n"
+    },
+    {
+      "count": 1,
+      "new": "    del framed, decoder, read_framed_receipt, shared_strings, share_strings, share_string\n",
+      "old": "    del framed, decoder, read_framed_receipt, shared_strings, share_strings\n"
+    }
+  ],
+  "unchangedProducerFunctions": [
+    "absent",
+    "acquire",
+    "actual_cases",
+    "allocated_owned_bytes",
+    "amount",
+    "capacity",
+    "close_phase",
+    "command",
+    "current_child_closure",
+    "exact_input",
+    "execute_baseline",
+    "interrupted",
+    "lease_save",
+    "load_accounting",
+    "main",
+    "materialize_package",
+    "normalized_content",
+    "now",
+    "observe_budget",
+    "package_rows",
+    "policy_and_toolchain",
+    "policy_inputs",
+    "protected_original_route_snapshot",
+    "reap_owned",
+    "regular",
+    "remaining",
+    "run",
+    "save",
+    "seal_complete_phase",
+    "sha",
+    "source_snapshot",
+    "stable_identity",
+    "stop_owned",
+    "tree",
+    "validate_controls"
+  ],
+  "unchangedSupervisorFunctions": [
+    "absent",
+    "forward_cancel",
+    "now",
+    "observe",
+    "observe_cancel",
+    "on_signal",
+    "put",
+    "reap",
+    "regular",
+    "save",
+    "sha"
+  ],
+  "wholeForwardAndReverseExact": true
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "pinkha.engine-independent-original-r4-allocation-diagnosis/1",
+  "atUTC": "2026-12-08T18:16:26.790832+00:00",
+  "owner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "scope": "Own read-only allocation diagnosis evidence; Root source/producer ownership unchanged",
+    "Native": 0,
+    "MacActions": 0,
+    "newControlExecutions": 0,
+    "sourceDiskMiB": 64,
+    "sourceMemoryMiB": 256
+  },
+  "status": "SOURCE_LIFETIME_FINDING_NO_NEW_RUNTIME_MEASUREMENT",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/remote_supervisor.receipt-member-framing-r2.py",
+      "bytes": 25883,
+      "sha256": "b65a0e693013870ddefd80c0dc57411dc5b3c3cc1f0230c29394d8599c3adb52"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/receipt-producer-r1/run_original_revision_bookmarks.receipt-member-framing.py",
+      "bytes": 53723,
+      "sha256": "0800a6802eea99cbe3b8418c838153c5bd93834002158efbb4463e7393d6700c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/private-original-r3-receipt-member-framed-r1.json",
+      "bytes": 2623539,
+      "sha256": "50023656c19254ba6a17e49117bffde4ac2f9d06b54c13fc889736f9940a95bb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/mac-function-control-r1/actual-read-complete-original-member-framed-mac-control-r4-r1.json",
+      "bytes": 3965,
+      "sha256": "60f884d8a7c8e5293f957147a7f7cd2efe4b48276aa4bfe01b6a6d1810531771"
+    }
+  ],
+  "readScope": "Full current supervisor including reconcile, complete producer put/save, full source entry and actual Mac control receipt. Complete private JSON consumed only for structural byte counts; no raw lease bodies or values included.",
+  "actualStructuralCounts": [
+    {
+      "field": "admission",
+      "type": "dict",
+      "compactValueBytes": 1294364,
+      "terminalFinitePhases": {
+        "rows": 600,
+        "compactValueBytes": 1280298,
+        "smallestCompleteRowBytes": 803,
+        "largestCompleteRowBytes": 41958,
+        "sumCompleteRowBytes": 1279697
+      }
+    },
+    {
+      "field": "preNativeAdmission",
+      "type": "dict",
+      "compactValueBytes": 1294364,
+      "terminalFinitePhases": {
+        "rows": 600,
+        "compactValueBytes": 1280298,
+        "smallestCompleteRowBytes": 803,
+        "largestCompleteRowBytes": 41958,
+        "sumCompleteRowBytes": 1279697
+      }
+    }
+  ],
+  "largestWholeFramedPhysicalLineBytes": 1294387,
+  "sourceSites": [
+    {
+      "line": 190,
+      "code": "shared_strings={}"
+    },
+    {
+      "line": 199,
+      "code": "shared=shared_strings.get(value)"
+    },
+    {
+      "line": 202,
+      "code": "elif len(shared_strings)<8192:"
+    },
+    {
+      "line": 205,
+      "code": "shared_strings[value]=value"
+    },
+    {
+      "line": 229,
+      "code": "raw_line=receipt_file.readline(before.st_size-consumed+1)"
+    },
+    {
+      "line": 248,
+      "code": "member=raw_line.decode(\"ascii\")"
+    },
+    {
+      "line": 249,
+      "code": "del raw_line"
+    },
+    {
+      "line": 253,
+      "code": "item,item_end=decoder.raw_decode(member,key_end+1)"
+    },
+    {
+      "line": 258,
+      "code": "value[key]=item"
+    },
+    {
+      "line": 269,
+      "code": "shared_strings.clear()"
+    },
+    {
+      "line": 297,
+      "code": "del framed, decoder, read_framed_receipt, shared_strings, share_strings"
+    },
+    {
+      "line": 349,
+      "code": "return v"
+    }
+  ],
+  "actualRootObservation": {
+    "proof": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r4/mac-function-control-r1/actual-read-complete-original-member-framed-mac-control-r4-r1.json",
+      "bytes": 3965,
+      "sha256": "60f884d8a7c8e5293f957147a7f7cd2efe4b48276aa4bfe01b6a6d1810531771"
+    },
+    "afterImportsBytes": 14254080,
+    "beforeReconcileBytes": 15024128,
+    "afterReconcileBytes": 26640384,
+    "limitBytes": 25165824,
+    "memoryAccepted": false,
+    "newNative": 0,
+    "allOriginalGuardsPassed": true,
+    "sourceControlExitDoesNotQualifyMemory": true
+  },
+  "concreteSourceFinding": "readline allocates the complete raw member bytes; raw_line.decode(ascii) allocates a second complete string while raw_line remains live. del raw_line occurs afterward. During the later preNativeAdmission member the earlier admission value graph is already retained in the complete value dictionary. Deleting bytes before raw_decode does not remove the earlier simultaneous bytes/string lifetime or reset a kernel high-water measurement.",
+  "inferenceBoundary": "The allocation overlap follows directly from the complete source. The individual contribution to the observed Mac high-water, allocator retention and net benefit of a new layout are not measured by this read-only diagnosis. No promised MiB reduction or whole-supervisor acceptance.",
+  "recommendedNarrowOriginalContinuation": "Extend only original receipt whitespace framing to nested containers, using standard JSON encoding for complete keys/scalars/inline values and standard JSONDecoder for each decoded value. Construct fresh independent dict/list instances for every syntactic container, including equal admission snapshots. Keep every complete value and preserve the full original returned graph and unchanged validation tail. This is Root implementation scope, not Engine code authority.",
+  "requiredConservation": [
+    "Strict object/array delimiter and trailing-data handling; last duplicate object key wins exactly as original JSON decoder; empty and nested containers preserved.",
+    "String escapes, arbitrary JSON key text, Unicode/surrogates, supported numeric forms and original non-finite-number behavior retain standard decoder semantics.",
+    "Entire exact consumed-byte hash, path/open-FD identity, UID, regular-file and size/deadline guards remain. Never map a mutable source file.",
+    "Legacy encodings and unrecognized whitespace retain the complete original decoder fallback; identity failures must not enter fallback.",
+    "Only immutable equal strings may share storage under existing8192-entry/512KiB value-object bounds. No shared mutable dict/list, dropped canonical rows, filtered receipts or deduplicated admission graphs.",
+    "Original complete schema/source/controller/spec/allocation/command/lease/custody/15-method predicates and 24MiB remain unchanged.",
+    "Any new source must be validated with original full semantic, alias, encoding, malformed delimiter and identity-change controls before actual Mac or full supervisor qualification."
+  ],
+  "rejectedShortcuts": [
+    "Dropping or replacing terminalFinitePhases with a count/hash would change complete receipt values.",
+    "Aliasing equal admission dicts/lists would change independent mutable-container behavior.",
+    "Increasing24MiB or claiming that GCP traced reduction proves Mac acceptance is outside scope."
+  ],
+  "originalFilesUnchanged": true,
+  "testsRun": 0,
+  "MacActions": 0,
+  "Native": 0,
+  "publishClassification": "Safe own source findings and aggregate sizes plus private original path/hash references only; no original foreign registry/lease body"
+}
