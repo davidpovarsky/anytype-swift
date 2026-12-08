@@ -1,0 +1,59 @@
+{
+  "actualAdmissionAndMethodOutcome": "PENDING_ORIGINAL_RESULT",
+  "atUTC": "2026-12-08T09:03:30.252790+00:00",
+  "automaticRetry": false,
+  "maximumNativeInvocations": 1,
+  "originalInvoker": {
+    "bytes": 4855,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r6-current-roles-transport-final/invoke-one-native-r6-current-roles.py",
+    "sha256": "9580c8d9fefc260c0f2fcf4758597d1aa82e6c5f2ff127b0f8d6cdbc74ece1cd"
+  },
+  "originalMarker": {
+    "bytes": 519,
+    "content": {
+      "activationSHA256": "f87ae96c0a3acd99b0c580a9386d932073f9d7f39cc82072312395162635a889",
+      "at": "2026-12-08T09:02:33.539424+00:00",
+      "conditionalGrantSHA256": "106541c4ca24c79df27d4f85099ef6cf6a8e12d29f3df58564955e17a487a3b5",
+      "count": 1,
+      "intentSHA256": "d57393fa21f36d6406fa6f599672786a82975b46d57b056c1612fef8feeaad4c",
+      "pgid": 2765663,
+      "pid": 2765670,
+      "researchTotalMiB": [
+        2624,
+        2304
+      ],
+      "schema": "pinkha-heading-one-cold-native-started/1",
+      "state": "ONE_ORIGINAL_LAUNCHER_EXEC_NOW"
+    },
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r6-current-roles-transport-final/native-invocation-started-r6-current-roles.json",
+    "sha256": "55362e25173befb8aa28f49e9e201c3a22c4de04c7f45b6e6e63d25367aa81fa"
+  },
+  "researchTotalMiB": [
+    2624,
+    2304
+  ],
+  "schema": "pinkha-original-heading-r6-single-native-submission/1",
+  "separateGCPMiB": [
+    256,
+    512
+  ],
+  "submission": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"job_id\":\"job_7b4a3b280d7e\",\"status\":\"running\",\"tool\":\"exec\",\"host\":\"host_d9371d7904a92eba\",\"message\":\"Task started in background as job_7b4a3b280d7e. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\\\"job_7b4a3b280d7e\\\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.\",\"poll_hint\":\"notifications_check\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "host": "host_d9371d7904a92eba",
+      "job_id": "job_7b4a3b280d7e",
+      "message": "Task started in background as job_7b4a3b280d7e. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_7b4a3b280d7e\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+      "ok": true,
+      "poll_hint": "notifications_check",
+      "status": "running",
+      "tool": "exec"
+    }
+  },
+  "toolSubmissions": 1
+}
