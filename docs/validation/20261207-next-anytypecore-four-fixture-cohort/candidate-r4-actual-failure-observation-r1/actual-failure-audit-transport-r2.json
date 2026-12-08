@@ -1,0 +1,74 @@
+{
+  "allOwnedGroupsClosed": true,
+  "elapsed": 2.5937126730568707,
+  "endedUTC": "2026-12-08T06:01:14.034868+00:00",
+  "error": null,
+  "nativeInvocationCount": 0,
+  "ownerReleaseInferred": false,
+  "peakSelfRSSBytes": 34246656,
+  "rows": [
+    {
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "ServerAliveInterval=10",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "python3 -"
+      ],
+      "exitCode": 0,
+      "groupState": "ESRCH",
+      "host": "mac1",
+      "pgid": 2616259,
+      "pid": 2616259,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "sourceSHA256": "08ad97a7b3e2c0919ccf454fd561d431080c00f71adab9b793e1f0afed40eaaf",
+      "startedUTC": "2026-12-08T06:01:11.441641+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1/actual-failure-mac1-r2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5693442,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1/actual-failure-mac1-r2.stdout",
+        "sha256": "15e07420c642ffdf6d958599aece05b258e8662826996ef0d87dc662f46df955"
+      },
+      "verified": true
+    }
+  ],
+  "schema": "pinkha-anytypecore-cohort40-actual-failure-readonly-transport/1",
+  "sourceWritesPerformed": false,
+  "startedMonotonic": 649158.203959515,
+  "summaries": [
+    {
+      "absent": 0,
+      "allOwnedCommandGroupsClosed": true,
+      "bare": 0,
+      "bytes": 5693442,
+      "dirty": [],
+      "elapsed": 0.017048708999999995,
+      "errors": 0,
+      "host": "mac1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r4-actual-failure-observation-r1/actual-failure-mac1-r2.json",
+      "peakSelfRSSBytes": 23494656,
+      "registrations": 0,
+      "rows": 0,
+      "sha256": "15e07420c642ffdf6d958599aece05b258e8662826996ef0d87dc662f46df955",
+      "unvisited": 0
+    }
+  ]
+}

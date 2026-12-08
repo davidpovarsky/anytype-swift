@@ -1,0 +1,94 @@
+--- original-a909-allocated_owned_bytes
++++ source-only-protoc-extraction-allocated_owned_bytes
+@@ -5,6 +5,7 @@
+     volatile = WORK/"cache/derived-data/Build/Intermediates.noindex"
+     module_cache = WORK/"cache/swift-modules"
+     derived_module_cache = WORK/"cache/derived-data/ModuleCache.noindex"
++    protoc_extract = WORK/"cache/source-packages/artifacts/extract/swift-protobuf/protoc"
+     active = [(label,p) for label,p in children
+               if id(p) not in retired_popen_identities and p.returncode is None]
+     native = active[0][1] if (not finalizing and r.get("nativeDispatched") is True
+@@ -33,6 +34,83 @@
+                     try:
+                         st = p.lstat()
+                     except FileNotFoundError as missing:
++                        # SwiftPM retires only its UUID extraction workspace while
++                        # this retained original resolver is alive. Permanent
++                        # artifacts, checkouts, pins and post-resolve trees stay strict.
++                        extract_parts = (p.relative_to(protoc_extract).parts
++                                         if resolver is not None and p.is_relative_to(protoc_extract) else ())
++                        resolver_extract = (len(extract_parts)>=1
++                            and re.fullmatch(r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}",
++                                             extract_parts[0]) is not None)
++                        if resolver_extract:
++                            if (missing.errno!=errno.ENOENT or finalizing
++                                    or id(resolver) in retired_popen_identities
++                                    or resolver.returncode is not None
++                                    or not (p==P(directory) or (p.parent==P(directory) and p.name in fs))):
++                                raise
++                            owner=json.loads(regular(WORK/".anytypecore-cohort40-owner.json"))
++                            assert (owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
++                                    and owner["attempt"]==spec["attempt"] and owner["source"]==spec["source"])
++                            extraction_root=protoc_extract/extract_parts[0]
++                            retired_ancestors=[]
++                            ancestor=p.parent
++                            while True:
++                                try:
++                                    parent_stat=ancestor.lstat()
++                                except FileNotFoundError as retired:
++                                    if (retired.errno!=errno.ENOENT
++                                            or not ancestor.is_relative_to(extraction_root)):
++                                        raise
++                                    retired_ancestors.append(str(ancestor))
++                                else:
++                                    assert (stat.S_ISDIR(parent_stat.st_mode) and parent_stat.st_uid==501
++                                            and not ancestor.is_symlink() and ancestor.resolve()==ancestor)
++                                if ancestor==WORK: break
++                                assert WORK in ancestor.parents
++                                ancestor=ancestor.parent
++                            assert len(races)<256, "Finite generated-cache race evidence bound"
++                            event={"path":str(p),"at":now(),"sweep":sweep,
++                                   "childLabel":live_label,"observedErrno":missing.errno,
++                                   "originalInputsExcluded":True,"missingOnImmediateReread":None,
++                                   "generatedScope":"swiftpm-protoc-uuid-extraction",
++                                   "extractionRoot":str(extraction_root),
++                                   "retiredTemporaryAncestors":retired_ancestors,
++                                   "sampledWalkEntryKind":"directory" if p==P(directory) else "file",
++                                   "prunedRetiredWalkDirectory":False}
++                            races.append(event); raced += 1
++                            try:
++                                st=p.lstat()
++                            except FileNotFoundError as again:
++                                if again.errno!=errno.ENOENT: raise
++                                event["missingOnImmediateReread"]=True
++                                if p==P(directory) or retired_ancestors:
++                                    # A retired directory cannot contribute later
++                                    # siblings from the stale walk enumeration.
++                                    ds[:]=[]
++                                    event["prunedRetiredWalkDirectory"]=True
++                                    break
++                                continue
++                            event["missingOnImmediateReread"]=False
++                            assert st.st_uid==501 and not p.is_symlink() and p.resolve()==p
++                            assert stat.S_ISDIR(st.st_mode) if p==P(directory) else stat.S_ISREG(st.st_mode)
++                            # A reappearing node must have a wholly present, owned
++                            # ordinary ancestry; retirement permission is not reused.
++                            ancestor=p.parent
++                            while True:
++                                parent_stat=ancestor.lstat()
++                                assert (stat.S_ISDIR(parent_stat.st_mode) and parent_stat.st_uid==501
++                                        and not ancestor.is_symlink() and ancestor.resolve()==ancestor)
++                                if ancestor==WORK: break
++                                assert WORK in ancestor.parents
++                                ancestor=ancestor.parent
++                            key=(st.st_dev,st.st_ino)
++                            if key not in seen:
++                                total+=st.st_blocks*512; seen.add(key)
++                            if p==P(directory) or retired_ancestors:
++                                ds[:]=[]
++                                event["prunedRetiredWalkDirectory"]=True
++                                break
++                            continue
+                         # Permission follows the retained process object, never a
+                         # read-back PID. Both validated Xcode phases may retire this
+                         # exact two-level module-cache lock, never cache content.

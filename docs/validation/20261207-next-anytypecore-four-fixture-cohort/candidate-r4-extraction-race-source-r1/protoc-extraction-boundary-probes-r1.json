@@ -1,0 +1,1026 @@
+{
+  "MacActions": 0,
+  "actualOwnedGCPProcessClosure": [
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-live-control-child",
+      "parentReaped": true,
+      "pgid": 2621886,
+      "pid": 2621886,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "second-live-control-child",
+      "parentReaped": true,
+      "pgid": 2621887,
+      "pid": 2621887,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-exited-control-child",
+      "parentReaped": true,
+      "pgid": 2621888,
+      "pid": 2621888,
+      "pidAbsent": true,
+      "signals": []
+    }
+  ],
+  "atUTC": "2026-12-08T06:10:09.820913+00:00",
+  "failed": 0,
+  "limits": {
+    "noNative": true,
+    "ownProbeDeadlineSeconds": 45,
+    "productionNativeNodeBoundUnchanged": 150000,
+    "productionRaceBoundUnchanged": 256
+  },
+  "method": "Exact frozen original helper/function bodies, real isolated UID501 filesystem entries and actual retained Python Popen objects. Deterministic os.walk interleave removes or moves actual isolated SwiftPM-shaped UUID temporary files/directories after enumeration; current directory and300 stale siblings, permanent destination, revived regular/directory/symlink/FIFO types, foreign ownership and aliases are exercised. EACCES and ESTALE are explicitly injected. Existing36 PCM controls are retained evidence and are not rerun. Runtime phase labels are modeled. This proves control boundaries only and gives zero Swift/XCTest/App credit.",
+  "observations": [
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/01-original-resolver-file-reproduces-extraction-race/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "original-resolver-file-reproduces-extraction-race",
+      "originalUnfixedNegativeControl": true,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/02-original-resolver-directory-reproduces-observed-extraction-race/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 36864,
+      "expected": "FileNotFoundError",
+      "name": "original-resolver-directory-reproduces-observed-extraction-race",
+      "originalUnfixedNegativeControl": true,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-extraction-file-retired",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 57344,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 29,
+        "largestObservedAllocatedBytes": 57344,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 57344,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 57344,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 53248,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-extraction-directory-retired",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 53248,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 27,
+        "largestObservedAllocatedBytes": 53248,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 53248,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 53248,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 36864,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-entire-UUID-extraction-retired",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 53248,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 23,
+        "largestObservedAllocatedBytes": 53248,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 53248,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 36864,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/06-live-resolver-UUID-moved-permanent-content-counted/work/cache/source-packages/artifacts/swift-protobuf/protoc/settled-artifact"
+      },
+      "currentActualFilesystemAllocatedBytes": 73728,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-UUID-moved-permanent-content-counted",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 73728,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 32,
+        "largestObservedAllocatedBytes": 73728,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 53248,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 73728,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 118784,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-extraction-file-reappears-counted",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 118784,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 30,
+        "largestObservedAllocatedBytes": 118784,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 118784,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 118784,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 118784,
+      "expected": "bounded-live-sampling",
+      "name": "live-resolver-extraction-directory-reappears-counted",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 118784,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 29,
+        "largestObservedAllocatedBytes": 118784,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 57344,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 118784,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 36864,
+      "expected": "bounded-live-sampling",
+      "name": "retired-directory-prunes-three-hundred-stale-siblings",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 53248,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 23,
+        "largestObservedAllocatedBytes": 53248,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 53248,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 36864,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/10-native-phase-cannot-forgive-resolver-extraction/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "native-phase-cannot-forgive-resolver-extraction",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/11-resolver-not-dispatched-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "resolver-not-dispatched-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/12-finished-resolve-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "finished-resolve-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/13-no-live-child-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "no-live-child-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/14-retired-retained-process-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "retired-retained-process-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/15-actually-exited-retained-process-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "actually-exited-retained-process-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/16-finalization-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "finalization-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/17-two-live-children-are-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "two-live-children-are-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/18-scheme-discovery-phase-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "scheme-discovery-phase-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/19-malformed-extraction-UUID-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/not-a-UUID/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "malformed-extraction-UUID-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/20-different-package-extraction-is-strict/work/cache/source-packages/artifacts/extract/different-package/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "different-package-extraction-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/21-different-target-extraction-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/different-target/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "FileNotFoundError",
+      "name": "different-target-extraction-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/22-permanent-artifact-is-strict/work/cache/source-packages/artifacts/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 53248,
+      "expected": "FileNotFoundError",
+      "name": "permanent-artifact-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/23-dependency-checkout-is-strict/work/cache/source-packages/checkouts/swift-protobuf/Sources/protected.swift'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "FileNotFoundError",
+      "name": "dependency-checkout-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/24-original-source-is-strict/work/source/Modules/AnytypeCore/protected.swift'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 24576,
+      "expected": "FileNotFoundError",
+      "name": "original-source-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/25-original-control-input-is-strict/control/inputs/protected.json'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 16384,
+      "expected": "FileNotFoundError",
+      "name": "original-control-input-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "different-owner-record-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "different-source-binding-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "foreign-temporary-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "foreign-fixed-extraction-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/30-missing-fixed-extraction-root-is-strict/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "FileNotFoundError",
+      "name": "missing-fixed-extraction-root-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": true,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 61440,
+      "expected": "AssertionError",
+      "name": "aliased-temporary-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 13] Injected lstat permission boundary: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/32-permission-denial-is-not-forgiven/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "PermissionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": true,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 61440,
+      "expected": "PermissionError",
+      "name": "permission-denial-is-not-forgiven",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 116] Injected non-ENOENT filesystem boundary: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1/33-non-ENOENT-filesystem-error-is-not-forgiven/work/cache/source-packages/artifacts/extract/swift-protobuf/protoc/5EA3DC6E-DDDA-4940-BB8A-11BA04E55F72/protoc-32.1.artifactbundle/protoc-32.1-linux-aarch_64/include/google/descriptor.proto'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": true,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 61440,
+      "expected": "FileNotFoundError",
+      "name": "non-ENOENT-filesystem-error-is-not-forgiven",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "Finite generated-cache race evidence bound",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "finite-256-race-limit-is-retained",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 256,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 65536,
+      "expected": "AssertionError",
+      "name": "symlink-revival-is-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 61440,
+      "expected": "AssertionError",
+      "name": "file-to-directory-revival-is-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 57344,
+      "expected": "AssertionError",
+      "name": "FIFO-revival-is-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 114688,
+      "expected": "AssertionError",
+      "name": "directory-to-file-revival-is-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 118784,
+      "expected": "AssertionError",
+      "name": "revived-file-with-foreign-owner-is-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    }
+  ],
+  "originalFixturesOrControllerMutated": false,
+  "passed": 39,
+  "runtimeProductAcceptance": false,
+  "schema": "pinkha.original-protoc-extraction-budget-controlled-filesystem-probes/1",
+  "source": {
+    "functionSHA256": "e7844429694391b08945c7b30ca91c7a96ee506068a93c05e3ee4b08aececc86",
+    "originalFunctionSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+    "prototypeSHA256": "93bf9ddd8ba69d9a203e73c007660cd49352d75bada268654dca4822ae96f2bb"
+  },
+  "testCount": 39
+}
