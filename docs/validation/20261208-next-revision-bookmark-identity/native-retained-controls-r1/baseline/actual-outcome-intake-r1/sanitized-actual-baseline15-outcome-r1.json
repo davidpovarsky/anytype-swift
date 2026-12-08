@@ -1,0 +1,151 @@
+{
+  "actualExits": {
+    "native": 1,
+    "outer": 1,
+    "supervisor": 1
+  },
+  "actualFinishedUTC": "2026-12-08T11:32:54.111483+00:00",
+  "actualJob": "job_02b99b6412d8",
+  "actualNativeReceiptPrivateReference": {
+    "bytes": 3883719,
+    "path": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/baseline-r1/evidence/bookmark-baseline-r1-20261208/receipt.json",
+    "sha256": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf"
+  },
+  "actualRemoteIdentityClosures": 13,
+  "actualSSHChildClosures": 2,
+  "atUTC": "2026-12-08T11:39:09.122921+00:00",
+  "automaticRetry": false,
+  "baselineFailureRemainsFailure": true,
+  "candidateAuthorized": false,
+  "classification": "Explicitly sanitized derivative: only own outcome fields and exact private-original metadata; no raw foreign lease bodies, command envelopes, wire/base64 payloads or archives.",
+  "counts": {
+    "capturedAssertionLines": 4,
+    "failed": 2,
+    "passed": 13,
+    "skipped": 0,
+    "started": 15,
+    "suiteReportedFailures": 8,
+    "suiteReportedUnexpectedFailures": 2,
+    "terminal": 15
+  },
+  "exactMethods": {
+    "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testConcurrentMetadataMutationIsNotOverwritten": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testDuplicateNativeBlockIDsAreRejected": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite": {
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0,
+      "started": 1
+    },
+    "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes": {
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0,
+      "started": 1
+    },
+    "testMergeRejectsUnreadableMetadataBudgetWithoutMutation": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testNativeRevisionNamesSurviveStoreRecreation": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testRevisionComparisonDetectsByteDistinctCanonicalText": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testRevisionComparisonPreservesEmptyAndMovedNativeChanges": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testSaveRejectsUnreadableMetadataBudgetWithoutMutation": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    },
+    "testUnknownMetadataRemainsUntouched": {
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0,
+      "started": 1
+    }
+  },
+  "freshGCPOwnerAndSSHAbsences": 3,
+  "independentArchiveReadPending": true,
+  "nativeAcceptance": false,
+  "newEmptyIDCasesFailed": true,
+  "newOpaqueNonemptyIDCasePassed": true,
+  "original12Passed": true,
+  "original15Complete": true,
+  "originalPrivateReceipt": {
+    "bytes": 64702,
+    "gitBlobSHA": "dba0f6ab29fcd9cd1fc007c80d63539d079b5158",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/revision-bookmark-native-execution/bookmark-baseline-r1-20261208/receipt.json",
+    "sha256": "46cf5432f8028d7ac4cc1ca4b97d73a3b88d10257b8816e976d95f20f92d9d50"
+  },
+  "privateSevenBodyIntake": {
+    "bytes": 20631,
+    "gitBlobSHA": "158f93ad3201039d9daf5420f89c6ebb77ed34d2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-original-seven-gcp-body-intake-r1.json",
+    "sha256": "8e537f843538da54e678b6a9e1313db410214518d23901cd60e6bd3c669270c1"
+  },
+  "producerCustodyCompleteReported": true,
+  "rawEightFailureDetailsReadPending": true,
+  "resourceReleased": false,
+  "retainedEngineHoldMiB": [
+    2624,
+    2304
+  ],
+  "schema": "pinkha.bookmark15.sanitized-actual-baseline-outcome/1",
+  "sourceAndDependenciesStableReported": true
+}
