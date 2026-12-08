@@ -1,0 +1,1834 @@
+{
+  "MacActions": 0,
+  "NativeActions": 0,
+  "acceptedSampler": {
+    "bytes": 6599,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/allocated_owned_bytes.pcm-tmp-r1.py",
+    "sha256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d"
+  },
+  "acceptedSamplerReview": {
+    "bytes": 3506,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/root-focused-sampler-source-acceptance-r1.json",
+    "sha256": "5d317a3fdf56dee1eb6da2c882cf0e8ec447712693507b24b3fccadb8239bace"
+  },
+  "actualAllocationAndExecutionPathsAbsent": true,
+  "actualCases": null,
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "all18LauncherHelpersUnchanged": true,
+  "allBudgetAndTimeoutFieldsUnchanged": true,
+  "allOther42NativeFunctionsUnchanged": true,
+  "atUTC": "2026-12-08T03:23:13.795043+00:00",
+  "baselineOnly": true,
+  "candidateAuthorized": false,
+  "currentReviews": "UNBOUND; Root concise current literal derivative acceptance required",
+  "freshScope": {
+    "MacActions": 0,
+    "NativeActions": 0,
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "atUTC": "2026-12-08T03:23:13.795043+00:00",
+    "currentRootAdmissionReference": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r4-root/actual-root-mac1-ownership-and-capacity-read-r4.json",
+    "matchingProcesses": [],
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "scopePathsPreviouslyAbsent": [
+      "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline",
+      "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline"
+    ],
+    "sourceGrant": {
+      "bytes": 2591,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/root-original-r4-source-continuation-r1.json",
+      "sha256": "627484eb2f2202bc2a7015ebb0ad8a0dac784a7b598b01b5695dcae94188b9d9"
+    },
+    "task": "1221258390677659"
+  },
+  "fullForwardReverseChains": [
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "317aecba4f46fea7f8abc2de42c592c0ae403d23d6b7599cadffa5553968427b",
+          "beforeSHA256": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "count": 1,
+          "new": "def allocated_owned_bytes():\n    # Only one retained live original Xcode child may retire known generated\n    # nodes. Source, input, foreign and closed trees keep strict lstat behavior.\n    import errno\n    volatile = WORK/\"cache/derived-data/Build/Intermediates.noindex\"\n    module_cache = WORK/\"cache/swift-modules\"\n    derived_module_cache = WORK/\"cache/derived-data/ModuleCache.noindex\"\n    active = [(label,p) for label,p in children\n              if id(p) not in retired_popen_identities and p.returncode is None]\n    native = active[0][1] if (not finalizing and r.get(\"nativeDispatched\") is True\n                             and len(active)==1 and active[0][0]==\"original-native40\") else None\n    resolver = active[0][1] if (not finalizing and r.get(\"resolveDispatched\") is True\n                               and r.get(\"resolveExit\") is None and len(active)==1\n                               and active[0][0]==\"original-resolve\") else None\n    live = native if native is not None else resolver\n    live_label = active[0][0] if live is not None else None\n    inspected = 0\n    samples = []\n    races = r.setdefault(\"generatedCacheBudgetRaces\",[])\n    for sweep in range(2 if live is not None else 1):\n        total = 0; seen = set(); raced = 0\n        for root in [control,WORK]:\n            if not os.path.lexists(root):\n                assert live is None, \"A live original build root disappeared\"\n                continue\n            assert root.is_dir() and not root.is_symlink() and root.resolve()==root\n            for directory,ds,fs in os.walk(root,followlinks=False):\n                for p in [P(directory),*[P(directory)/n for n in fs],\n                          *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:\n                    remaining()\n                    inspected += 1\n                    assert inspected<=150000, \"Private input/cache/output node bound\"\n                    try:\n                        st = p.lstat()\n                    except FileNotFoundError as missing:\n                        # Permission follows the retained process object, never a\n                        # read-back PID. Both validated Xcode phases may retire this\n                        # exact two-level module-cache lock, never cache content.\n                        module_lock = (live is not None\n                            and p.is_relative_to(module_cache)\n                            and len(p.relative_to(module_cache).parts)==2\n                            and re.fullmatch(r\"[A-Z0-9]{1,64}\",p.parent.name) is not None\n                            and re.fullmatch(r\"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\\.pcm\\.lock\",p.name) is not None)\n                        # The actual native build may rename only this generated\n                        # two-level PCM temporary leaf. Permanent PCM content and\n                        # resolver/other phases retain their original strictness.\n                        native_pcm_tmp = (native is not None\n                            and p.is_relative_to(derived_module_cache)\n                            and len(p.relative_to(derived_module_cache).parts)==2\n                            and re.fullmatch(r\"[A-Z0-9]{1,64}\",p.parent.name) is not None\n                            and re.fullmatch(r\"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\\.pcm\\.tmp\",p.name) is not None)\n                        native_intermediate = native is not None and p.is_relative_to(volatile)\n                        if (missing.errno!=errno.ENOENT or live is None or finalizing\n                                or id(live) in retired_popen_identities\n                                or live.returncode is not None\n                                or p.parent!=P(directory) or p.name not in fs\n                                or not (native_intermediate or module_lock or native_pcm_tmp)):\n                            raise\n                        owner=json.loads(regular(WORK/\".anytypecore-cohort40-owner.json\"))\n                        assert (owner[\"agent_id\"]==AGENT and owner[\"conversation_id\"]==CONVERSATION\n                                and owner[\"attempt\"]==spec[\"attempt\"] and owner[\"source\"]==spec[\"source\"])\n                        # Every ancestor remains an owned ordinary directory.\n                        ancestor=p.parent\n                        while True:\n                            parent_stat=ancestor.lstat()\n                            assert (stat.S_ISDIR(parent_stat.st_mode) and parent_stat.st_uid==501\n                                    and not ancestor.is_symlink() and ancestor.resolve()==ancestor)\n                            if ancestor==WORK: break\n                            assert WORK in ancestor.parents\n                            ancestor=ancestor.parent\n                        assert len(races)<256, \"Finite generated-cache race evidence bound\"\n                        event={\"path\":str(p),\"at\":now(),\"sweep\":sweep,\n                               \"childLabel\":live_label,\"observedErrno\":missing.errno,\n                               \"originalInputsExcluded\":True,\"missingOnImmediateReread\":None,\n                               \"generatedScope\":(\"derived-module-pcm-temporary\" if native_pcm_tmp\n                                                 else \"swift-module-lock\" if module_lock else \"build-intermediate\")}\n                        races.append(event); raced += 1\n                        try:\n                            st=p.lstat()\n                        except FileNotFoundError as again:\n                            if again.errno!=errno.ENOENT: raise\n                            event[\"missingOnImmediateReread\"]=True\n                            continue\n                        event[\"missingOnImmediateReread\"]=False\n                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or (not native_pcm_tmp and stat.S_ISLNK(st.st_mode)))\n                    key=(st.st_dev,st.st_ino)\n                    if key not in seen:\n                        total+=st.st_blocks*512; seen.add(key)\n        samples.append({\"sweep\":sweep,\"allocatedBytes\":total,\"racedEntries\":raced})\n        if not raced: break\n    # Re-enumerate once after a race and retain the larger sample. This remains\n    # a bounded live usage observation, never an exact in-flight snapshot.\n    result=max(row[\"allocatedBytes\"] for row in samples)\n    r[\"allocatedOwnedSampling\"]={\"samples\":samples,\"inspectedNodes\":inspected,\n        \"largestObservedAllocatedBytes\":result,\"atomicSnapshot\":False,\n        \"strictWhenNoLiveOriginalBuild\":live is None,\"recordedRaces\":len(races),\n        \"liveOriginalCommand\":live_label}\n    return result\n",
+          "newPositions": [
+            17006
+          ],
+          "old": "def allocated_owned_bytes():\n    # Only one retained live original Xcode child may retire known generated\n    # nodes. Source, input, foreign and closed trees keep strict lstat behavior.\n    import errno\n    volatile = WORK/\"cache/derived-data/Build/Intermediates.noindex\"\n    module_cache = WORK/\"cache/swift-modules\"\n    active = [(label,p) for label,p in children\n              if id(p) not in retired_popen_identities and p.returncode is None]\n    native = active[0][1] if (not finalizing and r.get(\"nativeDispatched\") is True\n                             and len(active)==1 and active[0][0]==\"original-native40\") else None\n    resolver = active[0][1] if (not finalizing and r.get(\"resolveDispatched\") is True\n                               and r.get(\"resolveExit\") is None and len(active)==1\n                               and active[0][0]==\"original-resolve\") else None\n    live = native if native is not None else resolver\n    live_label = active[0][0] if live is not None else None\n    inspected = 0\n    samples = []\n    races = r.setdefault(\"generatedCacheBudgetRaces\",[])\n    for sweep in range(2 if live is not None else 1):\n        total = 0; seen = set(); raced = 0\n        for root in [control,WORK]:\n            if not os.path.lexists(root):\n                assert live is None, \"A live original build root disappeared\"\n                continue\n            assert root.is_dir() and not root.is_symlink() and root.resolve()==root\n            for directory,ds,fs in os.walk(root,followlinks=False):\n                for p in [P(directory),*[P(directory)/n for n in fs],\n                          *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:\n                    remaining()\n                    inspected += 1\n                    assert inspected<=150000, \"Private input/cache/output node bound\"\n                    try:\n                        st = p.lstat()\n                    except FileNotFoundError as missing:\n                        # Permission follows the retained process object, never a\n                        # read-back PID. Both validated Xcode phases may retire this\n                        # exact two-level module-cache lock, never cache content.\n                        module_lock = (live is not None\n                            and p.is_relative_to(module_cache)\n                            and len(p.relative_to(module_cache).parts)==2\n                            and re.fullmatch(r\"[A-Z0-9]{1,64}\",p.parent.name) is not None\n                            and re.fullmatch(r\"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\\.pcm\\.lock\",p.name) is not None)\n                        native_intermediate = native is not None and p.is_relative_to(volatile)\n                        if (missing.errno!=errno.ENOENT or live is None or finalizing\n                                or id(live) in retired_popen_identities\n                                or live.returncode is not None\n                                or p.parent!=P(directory) or p.name not in fs\n                                or not (native_intermediate or module_lock)):\n                            raise\n                        owner=json.loads(regular(WORK/\".anytypecore-cohort40-owner.json\"))\n                        assert (owner[\"agent_id\"]==AGENT and owner[\"conversation_id\"]==CONVERSATION\n                                and owner[\"attempt\"]==spec[\"attempt\"] and owner[\"source\"]==spec[\"source\"])\n                        # Every ancestor remains an owned ordinary directory.\n                        ancestor=p.parent\n                        while True:\n                            parent_stat=ancestor.lstat()\n                            assert (stat.S_ISDIR(parent_stat.st_mode) and parent_stat.st_uid==501\n                                    and not ancestor.is_symlink() and ancestor.resolve()==ancestor)\n                            if ancestor==WORK: break\n                            assert WORK in ancestor.parents\n                            ancestor=ancestor.parent\n                        assert len(races)<256, \"Finite generated-cache race evidence bound\"\n                        event={\"path\":str(p),\"at\":now(),\"sweep\":sweep,\n                               \"childLabel\":live_label,\"observedErrno\":missing.errno,\n                               \"originalInputsExcluded\":True,\"missingOnImmediateReread\":None,\n                               \"generatedScope\":\"swift-module-lock\" if module_lock else \"build-intermediate\"}\n                        races.append(event); raced += 1\n                        try:\n                            st=p.lstat()\n                        except FileNotFoundError as again:\n                            if again.errno!=errno.ENOENT: raise\n                            event[\"missingOnImmediateReread\"]=True\n                            continue\n                        event[\"missingOnImmediateReread\"]=False\n                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode))\n                    key=(st.st_dev,st.st_ino)\n                    if key not in seen:\n                        total+=st.st_blocks*512; seen.add(key)\n        samples.append({\"sweep\":sweep,\"allocatedBytes\":total,\"racedEntries\":raced})\n        if not raced: break\n    # Re-enumerate once after a race and retain the larger sample. This remains\n    # a bounded live usage observation, never an exact in-flight snapshot.\n    result=max(row[\"allocatedBytes\"] for row in samples)\n    r[\"allocatedOwnedSampling\"]={\"samples\":samples,\"inspectedNodes\":inspected,\n        \"largestObservedAllocatedBytes\":result,\"atomicSnapshot\":False,\n        \"strictWhenNoLiveOriginalBuild\":live is None,\"recordedRaces\":len(races),\n        \"liveOriginalCommand\":live_label}\n    return result\n",
+          "oldPositions": [
+            17006
+          ]
+        },
+        {
+          "afterSHA256": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "beforeSHA256": "317aecba4f46fea7f8abc2de42c592c0ae403d23d6b7599cadffa5553968427b",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            908,
+            990,
+            1094
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            908,
+            990,
+            1094
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 81890,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/run_original_anytypecore_cohort.py",
+        "sha256": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5"
+      },
+      "output": {
+        "bytes": 82774,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/baseline/run_original_anytypecore_cohort.py",
+        "sha256": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "91f76e31f99f78041c3ad8b3418b6d1ce4214bc83e4cac1630c1670e7ba0e007",
+          "beforeSHA256": "7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            434,
+            1814,
+            2166
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            434,
+            1814,
+            2166
+          ]
+        },
+        {
+          "afterSHA256": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103",
+          "beforeSHA256": "91f76e31f99f78041c3ad8b3418b6d1ce4214bc83e4cac1630c1670e7ba0e007",
+          "count": 1,
+          "new": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "newPositions": [
+            618
+          ],
+          "old": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "oldPositions": [
+            618
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 19775,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/remote_supervisor.py",
+        "sha256": "7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792"
+      },
+      "output": {
+        "bytes": 19775,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/remote_supervisor.py",
+        "sha256": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "8378ef995921771ad85331ea0a417bf2009012478130972b67dbb1d65d21c7e1",
+          "beforeSHA256": "a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            343,
+            6653,
+            9889
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            343,
+            6653,
+            9889
+          ]
+        },
+        {
+          "afterSHA256": "7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf",
+          "beforeSHA256": "8378ef995921771ad85331ea0a417bf2009012478130972b67dbb1d65d21c7e1",
+          "count": 1,
+          "new": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "newPositions": [
+            617
+          ],
+          "old": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "oldPositions": [
+            617
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 12742,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/control_bootstrap.py",
+        "sha256": "a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6"
+      },
+      "output": {
+        "bytes": 12742,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/control_bootstrap.py",
+        "sha256": "7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2",
+          "beforeSHA256": "5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da",
+          "count": 2,
+          "new": "baseline-r4",
+          "newPositions": [
+            250,
+            295
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            250,
+            295
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 2774,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/cancel_native.py",
+        "sha256": "5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da"
+      },
+      "output": {
+        "bytes": 2774,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/cancel_native.py",
+        "sha256": "3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916",
+          "beforeSHA256": "6cb42a34bf5eaecb75acb2ceca386b64ac55d6ef30640dd2bc4070ad9ec90a3e",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            302,
+            415,
+            460
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            302,
+            415,
+            460
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 10552,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/read_native_closure.py",
+        "sha256": "6cb42a34bf5eaecb75acb2ceca386b64ac55d6ef30640dd2bc4070ad9ec90a3e"
+      },
+      "output": {
+        "bytes": 10552,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/read_native_closure.py",
+        "sha256": "78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "1732b00dcaa470c4aaacec3f256d012f08f0575378bd474a4d92fbcb7ede64ce",
+          "beforeSHA256": "57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            23,
+            492,
+            16170
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            23,
+            492,
+            16170
+          ]
+        },
+        {
+          "afterSHA256": "4c2c92775eb7c8bbec1d2e22b3b70e966f44cac72d2882698d476ef609ea5838",
+          "beforeSHA256": "1732b00dcaa470c4aaacec3f256d012f08f0575378bd474a4d92fbcb7ede64ce",
+          "count": 1,
+          "new": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "newPositions": [
+            529
+          ],
+          "old": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "oldPositions": [
+            529
+          ]
+        },
+        {
+          "afterSHA256": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e",
+          "beforeSHA256": "4c2c92775eb7c8bbec1d2e22b3b70e966f44cac72d2882698d476ef609ea5838",
+          "count": 1,
+          "new": "UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW",
+          "newPositions": [
+            15533
+          ],
+          "old": "bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556",
+          "oldPositions": [
+            15533
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 16194,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/native-spec.execution-bound.json",
+        "sha256": "57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad"
+      },
+      "output": {
+        "bytes": 16166,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/native-spec.json",
+        "sha256": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "768942dd59123638473ddc68aa24c765aaa81f8c15ab615011691531f2c64dd8",
+          "beforeSHA256": "b0427609bbcce473e391e0416e28e4c37a91071e0993871559209d6ffdc709c0",
+          "count": 1,
+          "new": "anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline",
+          "newPositions": [
+            360
+          ],
+          "old": "anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline",
+          "oldPositions": [
+            360
+          ]
+        },
+        {
+          "afterSHA256": "64e872bf01168613eab71e86f5ba05a63ec7883fbedff4f43a6073edaa0ef7da",
+          "beforeSHA256": "768942dd59123638473ddc68aa24c765aaa81f8c15ab615011691531f2c64dd8",
+          "count": 1,
+          "new": "SOURCE_ROOT=BASE/\"anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline\"",
+          "newPositions": [
+            444
+          ],
+          "old": "SOURCE_ROOT=BASE/\"anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity\"",
+          "oldPositions": [
+            444
+          ]
+        },
+        {
+          "afterSHA256": "7bccdc80dd414e41373172df9ff595cc09850dba683122d96c167c566fb9127f",
+          "beforeSHA256": "64e872bf01168613eab71e86f5ba05a63ec7883fbedff4f43a6073edaa0ef7da",
+          "count": 3,
+          "new": "baseline-r4",
+          "newPositions": [
+            681,
+            12498,
+            12560
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            681,
+            12498,
+            12560
+          ]
+        },
+        {
+          "afterSHA256": "30aa9a5a7866166332b07cd2b055a9049c75d7a967a131168b3f08364b67adb5",
+          "beforeSHA256": "7bccdc80dd414e41373172df9ff595cc09850dba683122d96c167c566fb9127f",
+          "count": 1,
+          "new": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "newPositions": [
+            1009
+          ],
+          "old": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "oldPositions": [
+            1009
+          ]
+        },
+        {
+          "afterSHA256": "43af8397437b06840dc4e75dba0ec019a1331e7f6344830bb93dc5c7f1c3faf3",
+          "beforeSHA256": "30aa9a5a7866166332b07cd2b055a9049c75d7a967a131168b3f08364b67adb5",
+          "count": 1,
+          "new": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e",
+          "newPositions": [
+            1092
+          ],
+          "old": "57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad",
+          "oldPositions": [
+            1092
+          ]
+        },
+        {
+          "afterSHA256": "2227e0bdb0d32032f7cee78808df33299e2e3d3d8f91dcc5071cd140fc6ea8de",
+          "beforeSHA256": "43af8397437b06840dc4e75dba0ec019a1331e7f6344830bb93dc5c7f1c3faf3",
+          "count": 1,
+          "new": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103",
+          "newPositions": [
+            1174
+          ],
+          "old": "7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792",
+          "oldPositions": [
+            1174
+          ]
+        },
+        {
+          "afterSHA256": "d78767ec1e4d46c629ac49131067351e53d1acd22ab25a5a8e178fb3adcd4195",
+          "beforeSHA256": "2227e0bdb0d32032f7cee78808df33299e2e3d3d8f91dcc5071cd140fc6ea8de",
+          "count": 1,
+          "new": "7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf",
+          "newPositions": [
+            1255
+          ],
+          "old": "a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6",
+          "oldPositions": [
+            1255
+          ]
+        },
+        {
+          "afterSHA256": "003261a739c3d6584eb9b3c54b046fc8ff38d7c01b34bf226567a6eea09253ee",
+          "beforeSHA256": "d78767ec1e4d46c629ac49131067351e53d1acd22ab25a5a8e178fb3adcd4195",
+          "count": 1,
+          "new": "3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2",
+          "newPositions": [
+            1333
+          ],
+          "old": "5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da",
+          "oldPositions": [
+            1333
+          ]
+        },
+        {
+          "afterSHA256": "cfef5d7886564d5b4183d57d050d4288fb4841e29c0dfbee46314c91abd80ef4",
+          "beforeSHA256": "003261a739c3d6584eb9b3c54b046fc8ff38d7c01b34bf226567a6eea09253ee",
+          "count": 1,
+          "new": "78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916",
+          "newPositions": [
+            1413
+          ],
+          "old": "6cb42a34bf5eaecb75acb2ceca386b64ac55d6ef30640dd2bc4070ad9ec90a3e",
+          "oldPositions": [
+            1413
+          ]
+        },
+        {
+          "afterSHA256": "5664f73f188e0dea56b499fea208447485f83258aa25eb38dd158b7d248ee890",
+          "beforeSHA256": "cfef5d7886564d5b4183d57d050d4288fb4841e29c0dfbee46314c91abd80ef4",
+          "count": 2,
+          "new": "native-spec.json",
+          "newPositions": [
+            23164,
+            23494
+          ],
+          "old": "native-spec.execution-bound.json",
+          "oldPositions": [
+            23164,
+            23510
+          ]
+        },
+        {
+          "afterSHA256": "cee0ccabb87109fc67de771d3aed89b41a109c44b796a0bf0fb682054852d5fb",
+          "beforeSHA256": "5664f73f188e0dea56b499fea208447485f83258aa25eb38dd158b7d248ee890",
+          "count": 1,
+          "new": "expected_reviews={\"controller\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/root-controller-source-review-r1.json\",\"sha256\":\"UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW\"},\"core40-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e\"},\"core40-evidence-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json\",\"sha256\":\"93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25\"},\"core40-modelled-boundaries\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json\",\"sha256\":\"bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180\"},\"core40-package-parser-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json\",\"sha256\":\"17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a\"},\"core40-parent-controller-root\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json\",\"sha256\":\"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f\"},\"core40-parent-outer-root\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json\",\"sha256\":\"a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01\"},\"core40-source-claim\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json\",\"sha256\":\"15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683\"},\"core40-source-materialization\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json\",\"sha256\":\"407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991\"},\"core40-source-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json\",\"sha256\":\"fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893\"},\"current-pdf-ended-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\"sha256\":\"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"},\"current-research-ended-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json\",\"sha256\":\"264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db\"},\"historical-dictionary-source-scope-allocation\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json\",\"sha256\":\"dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805\"},\"historical-r3-controller\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json\",\"sha256\":\"bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556\"},\"historical-r3-whole-outer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json\",\"sha256\":\"be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883\"},\"narrow-live-generated-sampler-root-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json\",\"sha256\":\"7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4\"},\"native-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json\",\"sha256\":\"530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07\"},\"original-consumed-controller-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19\"},\"original-consumed-controller-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\"sha256\":\"1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702\"},\"original-fixture-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json\",\"sha256\":\"b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9\"},\"original-product-fixture\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json\",\"sha256\":\"c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac\"},\"parent-outer-lifecycle\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json\",\"sha256\":\"48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f\"},\"prior-complete-actual-custody-handoff\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json\",\"sha256\":\"5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed\"},\"prior-complete-actual-custody-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json\",\"sha256\":\"053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c\"},\"prior-ended-native-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json\",\"sha256\":\"357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1\"},\"six-source-boundary-probe-root-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json\",\"sha256\":\"d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82\"},\"whole-new-outer-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/root-whole-outer-source-review-r1.json\",\"sha256\":\"UNBOUND_ROOT_CORE40_R4_OUTER_REVIEW\"},\"whole-original-package-route\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json\",\"sha256\":\"aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb\"}}",
+          "newPositions": [
+            13955
+          ],
+          "old": "expected_reviews={\"controller\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json\",\"sha256\":\"bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556\"},\"core40-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e\"},\"core40-evidence-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json\",\"sha256\":\"93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25\"},\"core40-modelled-boundaries\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json\",\"sha256\":\"bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180\"},\"core40-package-parser-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json\",\"sha256\":\"17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a\"},\"core40-parent-controller-root\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json\",\"sha256\":\"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f\"},\"core40-parent-outer-root\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json\",\"sha256\":\"a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01\"},\"core40-source-claim\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json\",\"sha256\":\"15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683\"},\"core40-source-materialization\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json\",\"sha256\":\"407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991\"},\"core40-source-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json\",\"sha256\":\"fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893\"},\"current-pdf-ended-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\"sha256\":\"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"},\"current-research-ended-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json\",\"sha256\":\"264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db\"},\"historical-dictionary-source-scope-allocation\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json\",\"sha256\":\"dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805\"},\"narrow-live-generated-sampler-root-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json\",\"sha256\":\"7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4\"},\"native-controller-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json\",\"sha256\":\"530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07\"},\"original-consumed-controller-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json\",\"sha256\":\"f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19\"},\"original-consumed-controller-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\"sha256\":\"1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702\"},\"original-fixture-peer\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json\",\"sha256\":\"b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9\"},\"original-product-fixture\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json\",\"sha256\":\"c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac\"},\"parent-outer-lifecycle\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json\",\"sha256\":\"48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f\"},\"prior-complete-actual-custody-handoff\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json\",\"sha256\":\"5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed\"},\"prior-complete-actual-custody-public-readback\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json\",\"sha256\":\"053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c\"},\"prior-ended-native-disposition\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json\",\"sha256\":\"357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1\"},\"six-source-boundary-probe-root-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json\",\"sha256\":\"d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82\"},\"whole-new-outer-review\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json\",\"sha256\":\"be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883\"},\"whole-original-package-route\":{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json\",\"sha256\":\"aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb\"}}",
+          "oldPositions": [
+            13955
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 31334,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.execution-bound.py",
+        "sha256": "b0427609bbcce473e391e0416e28e4c37a91071e0993871559209d6ffdc709c0"
+      },
+      "output": {
+        "bytes": 31808,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/gcp_launcher.template.py",
+        "sha256": "cee0ccabb87109fc67de771d3aed89b41a109c44b796a0bf0fb682054852d5fb"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "d3d783ee956a2f359db6d7f39da1937115538bb88cd093cccc6b0cdd2ec944b5",
+          "beforeSHA256": "4f116447d3a6612b4ca0797077f71e5619984c8103ab93de773e6a22fbe289e1",
+          "count": 1,
+          "new": "baseline-r4",
+          "newPositions": [
+            79
+          ],
+          "old": "baseline-r3",
+          "oldPositions": [
+            79
+          ]
+        },
+        {
+          "afterSHA256": "0f776af6199b7cf516fbb012a60c5e4e83ea152281b41a4655d113f42922bc1a",
+          "beforeSHA256": "d3d783ee956a2f359db6d7f39da1937115538bb88cd093cccc6b0cdd2ec944b5",
+          "count": 1,
+          "new": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+          "newPositions": [
+            294
+          ],
+          "old": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+          "oldPositions": [
+            294
+          ]
+        },
+        {
+          "afterSHA256": "41d8957271c0855eed564ea5d9756ab136d25dfb5efcc7671e4f8e67bc172aba",
+          "beforeSHA256": "0f776af6199b7cf516fbb012a60c5e4e83ea152281b41a4655d113f42922bc1a",
+          "count": 1,
+          "new": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e",
+          "newPositions": [
+            1010
+          ],
+          "old": "57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad",
+          "oldPositions": [
+            1010
+          ]
+        },
+        {
+          "afterSHA256": "8ee468b2761ea1eb1c6de9fc57ee12d5e7e58e38726ac554ceed285320549b73",
+          "beforeSHA256": "41d8957271c0855eed564ea5d9756ab136d25dfb5efcc7671e4f8e67bc172aba",
+          "count": 1,
+          "new": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103",
+          "newPositions": [
+            1100
+          ],
+          "old": "7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792",
+          "oldPositions": [
+            1100
+          ]
+        },
+        {
+          "afterSHA256": "88f522c83c7bba7b3ec4e45dcba042078c763570f6d4fd481385a3b5f2bc7cdb",
+          "beforeSHA256": "8ee468b2761ea1eb1c6de9fc57ee12d5e7e58e38726ac554ceed285320549b73",
+          "count": 1,
+          "new": "UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW",
+          "newPositions": [
+            691
+          ],
+          "old": "bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556",
+          "oldPositions": [
+            691
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 1168,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.execution-bound.template.json",
+        "sha256": "4f116447d3a6612b4ca0797077f71e5619984c8103ab93de773e6a22fbe289e1"
+      },
+      "output": {
+        "bytes": 1140,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/root-allocation.template.json",
+        "sha256": "88f522c83c7bba7b3ec4e45dcba042078c763570f6d4fd481385a3b5f2bc7cdb"
+      }
+    },
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "cf3d1e4f8d0029acf77e3cd55f863179d8532dd2d452cb108b0d4eab057fc50a",
+          "beforeSHA256": "eca9265c8a751ef05beabe23972242d1b1f6c1653cb8916a881c971c3d36014e",
+          "count": 1,
+          "new": "{\n  \"agent_id\": \"agent-e5f3e53795564c35a8d9e0db3f7368b4\",\n  \"allocationGCPPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/root-allocation.json\",\n  \"allocationSHA256\": \"88f522c83c7bba7b3ec4e45dcba042078c763570f6d4fd481385a3b5f2bc7cdb\",\n  \"attempt\": \"core40-baseline-r4-20261208\",\n  \"attempts\": 1,\n  \"automaticRetry\": false,\n  \"baselineOutcomeDispositionSHA256\": \"NOT_REQUIRED_FOR_FIRST_BASELINE\",\n  \"bootstrapSHA256\": \"7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf\",\n  \"cancelReaderSHA256\": \"3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2\",\n  \"candidateAuthorized\": false,\n  \"closureReaderSHA256\": \"78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916\",\n  \"cohort\": \"baseline\",\n  \"control\": \"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4\",\n  \"controllerSHA256\": \"2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d\",\n  \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n  \"gcpExecutionDirectory\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-cohort40-native-execution/core40-baseline-r4-20261208\",\n  \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\",\n  \"launcherSHA256\": \"cee0ccabb87109fc67de771d3aed89b41a109c44b796a0bf0fb682054852d5fb\",\n  \"methods\": 40,\n  \"nativeAllocation\": false,\n  \"nativeDiskBytes\": 2684354560,\n  \"nativeMemoryBytes\": 2147483648,\n  \"nativeSpecSHA256\": \"3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e\",\n  \"outerTotalSeconds\": 2640,\n  \"peers\": [\n    {\n      \"agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 268435456,\n      \"label\": \"root\",\n      \"memoryBytes\": 268435456,\n      \"note\": \"Current Root source/read forecast; original owners remain held.\"\n    },\n    {\n      \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 2751463424,\n      \"label\": \"research\",\n      \"memoryBytes\": 2415919104,\n      \"note\": \"Research Mac source64/256 plus original Native2560/2048 remains held as2624/2304 through actual current-state custody and independent Root disposition. Custody grant bacc032b715795a4470946a11fd2d52f529cea11e1368dcfe2299702b8df04bf and recovery d73b803e7b0ea39fc6b29d63519919e36dc0d8e46a48cb506550de61d94b8f50 authorize no new Native or resource release. Separate GCP256/512 is not a Mac allocation.\"\n    },\n    {\n      \"agent_id\": \"agent-8af61d3d52e94198b2d2a0e250635bbb\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 1241513984,\n      \"label\": \"pdf\",\n      \"memoryBytes\": 1879048192,\n      \"note\": \"Inherited conservative PDF1184/1792 floor retained. Actual ended-only release bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf leaves current Mac source160/256; this higher proposed floor grants no native authority.\"\n    }\n  ],\n  \"reviewInputs\": {\n    \"controller\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/root-controller-source-review-r1.json\",\n      \"sha256\": \"UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW\"\n    },\n    \"core40-controller-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json\",\n      \"sha256\": \"f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e\"\n    },\n    \"core40-evidence-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json\",\n      \"sha256\": \"93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25\"\n    },\n    \"core40-modelled-boundaries\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json\",\n      \"sha256\": \"bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180\"\n    },\n    \"core40-package-parser-peer\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json\",\n      \"sha256\": \"17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a\"\n    },\n    \"core40-parent-controller-root\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json\",\n      \"sha256\": \"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f\"\n    },\n    \"core40-parent-outer-root\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01\"\n    },\n    \"core40-source-claim\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json\",\n      \"sha256\": \"15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683\"\n    },\n    \"core40-source-materialization\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json\",\n      \"sha256\": \"407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991\"\n    },\n    \"core40-source-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json\",\n      \"sha256\": \"fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893\"\n    },\n    \"current-pdf-ended-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\n      \"sha256\": \"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"\n    },\n    \"current-research-ended-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json\",\n      \"sha256\": \"264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db\"\n    },\n    \"historical-dictionary-source-scope-allocation\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json\",\n      \"sha256\": \"dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805\"\n    },\n    \"historical-r3-controller\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json\",\n      \"sha256\": \"bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556\"\n    },\n    \"historical-r3-whole-outer\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883\"\n    },\n    \"narrow-live-generated-sampler-root-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json\",\n      \"sha256\": \"7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4\"\n    },\n    \"native-controller-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json\",\n      \"sha256\": \"530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07\"\n    },\n    \"original-consumed-controller-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json\",\n      \"sha256\": \"f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19\"\n    },\n    \"original-consumed-controller-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\n      \"sha256\": \"1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702\"\n    },\n    \"original-fixture-peer\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json\",\n      \"sha256\": \"b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9\"\n    },\n    \"original-product-fixture\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json\",\n      \"sha256\": \"c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac\"\n    },\n    \"parent-outer-lifecycle\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f\"\n    },\n    \"prior-complete-actual-custody-handoff\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json\",\n      \"sha256\": \"5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed\"\n    },\n    \"prior-complete-actual-custody-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json\",\n      \"sha256\": \"053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c\"\n    },\n    \"prior-ended-native-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json\",\n      \"sha256\": \"357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1\"\n    },\n    \"six-source-boundary-probe-root-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json\",\n      \"sha256\": \"d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82\"\n    },\n    \"whole-new-outer-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"UNBOUND_ROOT_CORE40_R4_OUTER_REVIEW\"\n    },\n    \"whole-original-package-route\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json\",\n      \"sha256\": \"aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb\"\n    }\n  },\n  \"rootAuthorizationReference\": \"UNBOUND_SEPARATE_ROOT_NATIVE_GRANT\",\n  \"rootSourceReviewSHA256\": \"UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW\",\n  \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\",\n  \"routeBindingSHA256\": \"5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4\",\n  \"run\": \"chat-3c33b21eeb3f4aae90058dc1f3074308\",\n  \"schema\": \"pinkha.anytypecore-cohort40-native-launch-spec/1\",\n  \"source\": \"b766e38a3f84b359d59e992eb513fbce54ee0e54\",\n  \"sourceDiskBytes\": 67108864,\n  \"sourceMemoryBytes\": 268435456,\n  \"status\": \"SOURCE_ONLY_UNBOUND_NO_NATIVE_AUTHORIZATION\",\n  \"supervisorSHA256\": \"fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103\",\n  \"templateBoundary\": \"Source-only Core40 baseline profile; no automatic other cohort, no consumed-state reuse, complete exact Root reviews/grant and current actual payload/public readback required.\",\n  \"workspace\": \"/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a\"\n}\n",
+          "newPositions": [
+            0
+          ],
+          "old": "{\n  \"agent_id\": \"agent-e5f3e53795564c35a8d9e0db3f7368b4\",\n  \"allocationGCPPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.json\",\n  \"allocationSHA256\": \"4f116447d3a6612b4ca0797077f71e5619984c8103ab93de773e6a22fbe289e1\",\n  \"attempt\": \"core40-baseline-r3-20261208\",\n  \"attempts\": 1,\n  \"automaticRetry\": false,\n  \"baselineOutcomeDispositionSHA256\": \"NOT_REQUIRED_FOR_FIRST_BASELINE\",\n  \"bootstrapSHA256\": \"a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6\",\n  \"cancelReaderSHA256\": \"5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da\",\n  \"candidateAuthorized\": false,\n  \"closureReaderSHA256\": \"6cb42a34bf5eaecb75acb2ceca386b64ac55d6ef30640dd2bc4070ad9ec90a3e\",\n  \"cohort\": \"baseline\",\n  \"control\": \"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r3\",\n  \"controllerSHA256\": \"6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5\",\n  \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n  \"gcpExecutionDirectory\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-cohort40-native-execution/core40-baseline-r3-20261208\",\n  \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\",\n  \"launcherSHA256\": \"b0427609bbcce473e391e0416e28e4c37a91071e0993871559209d6ffdc709c0\",\n  \"methods\": 40,\n  \"nativeAllocation\": false,\n  \"nativeDiskBytes\": 2684354560,\n  \"nativeMemoryBytes\": 2147483648,\n  \"nativeSpecSHA256\": \"57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad\",\n  \"outerTotalSeconds\": 2640,\n  \"peers\": [\n    {\n      \"agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 268435456,\n      \"label\": \"root\",\n      \"memoryBytes\": 268435456,\n      \"note\": \"Current Root source/read forecast; original owners remain held.\"\n    },\n    {\n      \"agent_id\": \"agent-30674a23edc04dc3b3771c6d255c64dd\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 2751463424,\n      \"label\": \"research\",\n      \"memoryBytes\": 2415919104,\n      \"note\": \"Research Mac source64/256 plus original Native2560/2048 remains held as2624/2304 through actual current-state custody and independent Root disposition. Custody grant bacc032b715795a4470946a11fd2d52f529cea11e1368dcfe2299702b8df04bf and recovery d73b803e7b0ea39fc6b29d63519919e36dc0d8e46a48cb506550de61d94b8f50 authorize no new Native or resource release. Separate GCP256/512 is not a Mac allocation.\"\n    },\n    {\n      \"agent_id\": \"agent-8af61d3d52e94198b2d2a0e250635bbb\",\n      \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\",\n      \"diskBytes\": 1241513984,\n      \"label\": \"pdf\",\n      \"memoryBytes\": 1879048192,\n      \"note\": \"Inherited conservative PDF1184/1792 floor retained. Actual ended-only release bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf leaves current Mac source160/256; this higher proposed floor grants no native authority.\"\n    }\n  ],\n  \"reviewInputs\": {\n    \"controller\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json\",\n      \"sha256\": \"bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556\"\n    },\n    \"core40-controller-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json\",\n      \"sha256\": \"f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e\"\n    },\n    \"core40-evidence-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json\",\n      \"sha256\": \"93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25\"\n    },\n    \"core40-modelled-boundaries\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json\",\n      \"sha256\": \"bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180\"\n    },\n    \"core40-package-parser-peer\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json\",\n      \"sha256\": \"17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a\"\n    },\n    \"core40-parent-controller-root\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json\",\n      \"sha256\": \"474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f\"\n    },\n    \"core40-parent-outer-root\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01\"\n    },\n    \"core40-source-claim\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json\",\n      \"sha256\": \"15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683\"\n    },\n    \"core40-source-materialization\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json\",\n      \"sha256\": \"407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991\"\n    },\n    \"core40-source-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json\",\n      \"sha256\": \"fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893\"\n    },\n    \"current-pdf-ended-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json\",\n      \"sha256\": \"bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf\"\n    },\n    \"current-research-ended-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json\",\n      \"sha256\": \"264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db\"\n    },\n    \"historical-dictionary-source-scope-allocation\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json\",\n      \"sha256\": \"dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805\"\n    },\n    \"narrow-live-generated-sampler-root-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json\",\n      \"sha256\": \"7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4\"\n    },\n    \"native-controller-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json\",\n      \"sha256\": \"530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07\"\n    },\n    \"original-consumed-controller-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json\",\n      \"sha256\": \"f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19\"\n    },\n    \"original-consumed-controller-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json\",\n      \"sha256\": \"1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702\"\n    },\n    \"original-fixture-peer\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json\",\n      \"sha256\": \"b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9\"\n    },\n    \"original-product-fixture\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json\",\n      \"sha256\": \"c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac\"\n    },\n    \"parent-outer-lifecycle\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f\"\n    },\n    \"prior-complete-actual-custody-handoff\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json\",\n      \"sha256\": \"5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed\"\n    },\n    \"prior-complete-actual-custody-public-readback\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json\",\n      \"sha256\": \"053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c\"\n    },\n    \"prior-ended-native-disposition\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json\",\n      \"sha256\": \"357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1\"\n    },\n    \"six-source-boundary-probe-root-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json\",\n      \"sha256\": \"d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82\"\n    },\n    \"whole-new-outer-review\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json\",\n      \"sha256\": \"be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883\"\n    },\n    \"whole-original-package-route\": {\n      \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json\",\n      \"sha256\": \"aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb\"\n    }\n  },\n  \"rootAuthorizationReference\": \"UNBOUND_SEPARATE_ROOT_NATIVE_GRANT\",\n  \"rootSourceReviewSHA256\": \"bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556\",\n  \"root_agent_id\": \"agent-47d24eb4e77347f6a89ad79ed46edd17\",\n  \"routeBindingSHA256\": \"5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4\",\n  \"run\": \"chat-3c33b21eeb3f4aae90058dc1f3074308\",\n  \"schema\": \"pinkha.anytypecore-cohort40-native-launch-spec/1\",\n  \"source\": \"b766e38a3f84b359d59e992eb513fbce54ee0e54\",\n  \"sourceDiskBytes\": 67108864,\n  \"sourceMemoryBytes\": 268435456,\n  \"status\": \"SOURCE_ONLY_UNBOUND_NO_NATIVE_AUTHORIZATION\",\n  \"supervisorSHA256\": \"7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792\",\n  \"templateBoundary\": \"Source-only Core40 baseline profile; no automatic other cohort, no consumed-state reuse, complete exact Root reviews/grant and current actual payload/public readback required.\",\n  \"workspace\": \"/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r3-255b921a\"\n}\n",
+          "oldPositions": [
+            0
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 12059,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.execution-bound.template.json",
+        "sha256": "eca9265c8a751ef05beabe23972242d1b1f6c1653cb8916a881c971c3d36014e"
+      },
+      "output": {
+        "bytes": 12595,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/launch-spec.template.json",
+        "sha256": "cf3d1e4f8d0029acf77e3cd55f863179d8532dd2d452cb108b0d4eab057fc50a"
+      }
+    }
+  ],
+  "functionGroups": [
+    {
+      "changedFunctions": [
+        "allocated_owned_bytes"
+      ],
+      "functionCount": 43,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/run_original_anytypecore_cohort.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/baseline/run_original_anytypecore_cohort.py",
+      "unchangedCount": 42,
+      "unchangedFunctionHashes": {
+        "absent": "d4445f4bc251516bc269914492b27a6aa0a1b7bfd4898fe2e6d7e3ca8fcbdf14",
+        "acquire": "2bf6c057e9694be0517e6ffd32ef8478ac27f9145e01c2a83a2c4febe9bbc291",
+        "actual_cases": "864e78d372e94698e291090cca0c1fb81d55f0fa715c7b911714f14e35a9773f",
+        "amount": "e0b3a3c64cef87760f3e2a7b79a09642c8f7f2a097622ec8b2549fb19a4c22c1",
+        "capacity": "415a62a53eae2b27c92234a571b3d263aaa366071aadbeb538b413bf8aa14e88",
+        "checkout_provenance": "8b6d29ea335220074b3c5408face6f0642960bbc9a73fbeb8e52f3f8d77e2c5b",
+        "close_phase": "5d5f27c39c7df8f3d52f8c33092e7f3471cbe3a3ed235730d17b6fb0c705ad8e",
+        "command": "74dcb243bae58397184ff9ecfc5a9d9dec647251f0560a6d0e583b82fab07300",
+        "current_child_closure": "260f0e8686ce075977a2098e2dfe8e555dca6560fc5d1d89f0e782d8b4eb2b54",
+        "dependency_snapshot": "c072d207bf175250a7a1e8715bebf74bf7e7d6971fbe362a42b5c10790450e95",
+        "exact_input": "c325d4faa43d90b67cca94e0cef91cc463c62577c1d7dabf5729a7eea23d7c41",
+        "execute_cohort": "77ebe662e60fe375e0a317691ba31dc7ea86ca6dcfba68c35330da19e7f7009d",
+        "interrupted": "2146adaa7151922bb21a13da60b56613bc9dd15b0b0ffda34fe493bdad6d94d1",
+        "lease_save": "ca09ae1e891602df8fe9d2047a555db43a6138b41d89e3f917f03017b0674b1a",
+        "load_accounting": "390567c70184b043dbda115185ba815aac53fb221a265c84afe91384cd855c54",
+        "main": "d281203a22cc307c93a6843c1ae492c781359448e288d742648c91507a033f76",
+        "materialize_package": "53445b79602546c412225d61ae5178fb6c623ac1a566784706fe1c8dc5d204a5",
+        "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+        "observe_budget": "35862aff37c4c32504e3fa65e09e700398c5d43ca839697ad83ca4cd0cc4613b",
+        "original_dependency_map": "fbbbac85acabc726975583837ec953bfc7b51ec38eaf5ae578db51332b7ecd82",
+        "original_xcode_command": "e5ae6ad903b439b93c46a0a6dc6f62c864cb450a49a8dbd036f950f49a15b733",
+        "owned_directory": "bc61aeff53d31774918fa553dcb66ee5287aa4e8f7ebab069bdaef3b4972c6c0",
+        "package_rows": "3125c9332309c97c6fb35b5973acd67cb7606ce6721a4c5176e51817a73b6935",
+        "policy_and_toolchain": "a8e613cc5be9f3c759abeca7f08499f5b50e6a56400faa3901d312d145f2231d",
+        "policy_inputs": "0b882c9cdd77b8470b1e7abee1f1b149d06509b51e095d15203361f0f7406ee4",
+        "put": "7c11b4a6d37a3baad0dcb4becd45e054941c9213ddc771fcd71b0fbd6d550046",
+        "readonly_git": "cac626046d02ac439a29a965e3582c78baf344333748c4504415febbf668dc4c",
+        "reap_owned": "fa9fc3feab19ec4c22e8ee929bd5672939c4c5e8e3f6ae6c9ffe7f0564695611",
+        "regular": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1",
+        "remaining": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612",
+        "resolved_pin": "cf773c9aa9339d05123eb14267e6442f2064ed16dbb804472ad1f8736bb84469",
+        "resolver_outputs": "667f6f66d742efb814e49f78e3afb03b294ff7036ce5381b672e26cd7934ff41",
+        "run": "35798eaa27ee053e7e1134dfb6e27932331a724c3834e728a2343b423d470a52",
+        "save": "9aa7ac889fb584295793a10237a86d67904435d62cb461ad79c3cba67cbf0fd9",
+        "seal_complete_phase": "1e0b5acc3b377092745c14850f01b97b55ede4fbab7bb207e5d4770e8b4ee281",
+        "sha": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4",
+        "source_snapshot": "d89c478a6d42b4463f8a181264bb4c34e163d92f257a5f97ffb037de2f7e3902",
+        "stable_identity": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e",
+        "stop_owned": "e46dd939b08fcea7d1799f8c835c5b0401a8c4065a01bc4b6e3ecbfbd3ba10e6",
+        "tree": "a4559814ac311b187e33538c2004126281910b05dbb4d6a2ef18c67843246410",
+        "validate_controls": "13e323bf5fe835fb72cc8d1c60d42e45baf0894a4807fe8f066499dff777fe87",
+        "xcode_arguments": "ee0338cdfe94603c5295116641d176cae3bd49fc26344fa41f627ebb823e5d61"
+      }
+    },
+    {
+      "changedFunctions": [],
+      "functionCount": 12,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/remote_supervisor.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/remote_supervisor.py",
+      "unchangedCount": 12,
+      "unchangedFunctionHashes": {
+        "absent": "a5f4632891118f29aaf439ba7c1e39a08cc6d4c40030b3b6958e5cf1ac8a84cb",
+        "forward_cancel": "ab353efe93e97ad92e27a8bd89090bc709f904335853613a2421f0138bf4bcf0",
+        "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+        "observe": "3b0b3318523b119c88e10c8fd26d3a769a3d38a23b3b96da4859a808c0733404",
+        "observe_cancel": "943d720bef2a8eb5923613814e6df5e55e2d073d79d95b550f87ac18d8306eed",
+        "on_signal": "2abb7c9556d60d17f1aea80b1ef0086877913a8346be2200b5c8605eccc1ed0b",
+        "put": "e49bc3145ac6b1c53fbeee260f3b87278325582c64ab5f86816183f0d819d6dd",
+        "reap": "89d7e2adcae5e7d23f82b390d2881d0282b9fc258bd3abb3820c90d3481e56eb",
+        "reconcile": "45bd3f903e8b08955647b93dab7a69c1b6cdef84f08e01ceee9baa2a3aff1f9d",
+        "regular": "c228cbf4e239c5a6366aa8bd44e7e302837f4731cae541383196183ddd5f5ac6",
+        "save": "fa5acd445b0758d18bfaa901f6eff5b618f28e1098f352f5c2fe87ea22225031",
+        "sha": "326c610547d0e77bf443c04b2d9e0876c547d1ea874482d38a325ce9a2ee7e7f"
+      }
+    },
+    {
+      "changedFunctions": [],
+      "functionCount": 5,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/control_bootstrap.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/control_bootstrap.py",
+      "unchangedCount": 5,
+      "unchangedFunctionHashes": {
+        "directory": "5417382d41b568c78147f16c2ef38d404f5277dc98114f99b020d547ed62fa36",
+        "disk_admission": "d047ac35093ef79bd85b8d8f449b77db98f1670c1627b207b035c478bfb5fdca",
+        "interrupted": "1cc22fde2b0fcb462eadb32edec7ba9d44109b3ba9267283387b352e09706e20",
+        "record": "b85553b4a7e42009c307e3d19a4c0f41d3d2226e3f90e3edad3d87186e793edc",
+        "regular": "1ef31e43b76877fbaea2d8d73304ccb83d31ce50bc31e7f2a093369018fe61db"
+      }
+    },
+    {
+      "changedFunctions": [],
+      "functionCount": 0,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/cancel_native.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/cancel_native.py",
+      "unchangedCount": 0,
+      "unchangedFunctionHashes": {}
+    },
+    {
+      "changedFunctions": [],
+      "functionCount": 5,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/read_native_closure.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/read_native_closure.py",
+      "unchangedCount": 5,
+      "unchangedFunctionHashes": {
+        "absent": "0d5d81eb15e8686bb3be730fe3a3d7721dd617246c3d0e8419c10e76e7d29602",
+        "control_hash": "5f0aa501890abd5410f74e4d84d47ca1e3a2c115f9f4d807983228e3f311a697",
+        "identity": "34108aee399f3cbad70cf49529fb334a6ade3125b210dfa5ff0ffe06fa81befd",
+        "probe": "f8908c5d6502541cafb15400fede77abfb41f07bc82cd02c9817f3201dfe7b21",
+        "take": "30d1251253c180871fc4a71cda34617da48a1fbcf0fc3bc78136b168cf5a6f02"
+      }
+    },
+    {
+      "changedFunctions": [],
+      "functionCount": 18,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.execution-bound.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/gcp_launcher.template.py",
+      "unchangedCount": 18,
+      "unchangedFunctionHashes": {
+        "absent": "aca476a1d76d68d09b78f63058a949fd1cc3568e9cb0b04faaf05b43aa026c14",
+        "digest": "884bb01e185f2d9d9430301d9fae0ad420aa9c9ab5ec6be9c82587a6bf0ed525",
+        "finish_local": "f6f13978dc55b783ef971611abac9651ceb8a439eaae8bd496c773eda0f381d5",
+        "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+        "observe": "08ca2d854fffed7f857e0355a2d26b27164c6d51047e1e6930c28725885bf66a",
+        "on_signal": "cde7b6af397648dd0a6e080be67578a81b5e7f41073f2e979d4b6588410b979c",
+        "plain": "ab41568b7667e6387ae343fc3aeb6fa9efad952ed22c0c060be60ef0adf22202",
+        "put": "296f3218bd91a1cd7a9c194dd820291da858a61f8572be2b79a773cb956f8f92",
+        "read_snapshot": "b973ec0d605afca89e30a8665db7346e83ad12c5f3bc5ce3fb73e31df5bd869e",
+        "reap": "a9e436308294e5c8ad2e05a903834d79592f3c6568f16579a15eac661b038c71",
+        "remote": "a6f59acd29756a868adf5b0352cb414484f4397919b3dee71613a259457704fa",
+        "request_cancel": "efb07049b528e043fc5108710dc4a04d1b8ae0ae4ffee6e5fa203ff514364593",
+        "run_small": "f8ee69c5f27862af9c99fd013b1e1d1b34947cd7825f0e2be26a1809988ceb5d",
+        "save": "c05e457e8a88cf2ed91c1c0baffcb38a24bc2a38214a644d5c0a0ad0d73f31d0",
+        "ssh_argv": "e942861ab897ba5a4d32366eb2d4d6f758c33a08b3ccf8a4c6bd2662dc522abf",
+        "start": "af5b1e11e6871f8a23e43b08a1754581134d504a08592198a29d27e3dde50b52",
+        "stop_local": "7294365f386fe19dde14a82e87c67302658139961b1c5694fe4c1129a4ac8c73",
+        "wait_until": "5d8ddd4ae1f3f5da46514126d066843f2c75210a038ff71eb1b5b7d60987a689"
+      }
+    }
+  ],
+  "futureMacPaths": {
+    "attempt": "core40-baseline-r4-20261208",
+    "control": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4",
+    "nativeLease": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json",
+    "work": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a"
+  },
+  "heldPeers": [
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "label": "root",
+      "memoryBytes": 268435456,
+      "note": "Current Root source/read forecast; original owners remain held."
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 2751463424,
+      "label": "research",
+      "memoryBytes": 2415919104,
+      "note": "Research Mac source64/256 plus original Native2560/2048 remains held as2624/2304 through actual current-state custody and independent Root disposition. Custody grant bacc032b715795a4470946a11fd2d52f529cea11e1368dcfe2299702b8df04bf and recovery d73b803e7b0ea39fc6b29d63519919e36dc0d8e46a48cb506550de61d94b8f50 authorize no new Native or resource release. Separate GCP256/512 is not a Mac allocation."
+    },
+    {
+      "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 1241513984,
+      "label": "pdf",
+      "memoryBytes": 1879048192,
+      "note": "Inherited conservative PDF1184/1792 floor retained. Actual ended-only release bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf leaves current Mac source160/256; this higher proposed floor grants no native authority."
+    }
+  ],
+  "historical26ReviewInputs": [
+    {
+      "bytes": 17801,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json",
+      "sha256": "bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556"
+    },
+    {
+      "bytes": 20508,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json",
+      "sha256": "f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e"
+    },
+    {
+      "bytes": 3630,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json",
+      "sha256": "93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25"
+    },
+    {
+      "bytes": 14885,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json",
+      "sha256": "bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180"
+    },
+    {
+      "bytes": 73034,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json",
+      "sha256": "17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a"
+    },
+    {
+      "bytes": 10810,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json",
+      "sha256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+    },
+    {
+      "bytes": 15149,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json",
+      "sha256": "a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01"
+    },
+    {
+      "bytes": 12005,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json",
+      "sha256": "15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683"
+    },
+    {
+      "bytes": 19411,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    {
+      "bytes": 61078,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    {
+      "bytes": 1224,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json",
+      "sha256": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf"
+    },
+    {
+      "bytes": 1205,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json",
+      "sha256": "264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db"
+    },
+    {
+      "bytes": 5620,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+      "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+    },
+    {
+      "bytes": 8470,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json",
+      "sha256": "7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4"
+    },
+    {
+      "bytes": 12791,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json",
+      "sha256": "530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07"
+    },
+    {
+      "bytes": 14294,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json",
+      "sha256": "f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19"
+    },
+    {
+      "bytes": 11881,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+      "sha256": "1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702"
+    },
+    {
+      "bytes": 6079,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    {
+      "bytes": 4718,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    },
+    {
+      "bytes": 10720,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json",
+      "sha256": "48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f"
+    },
+    {
+      "bytes": 3122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json",
+      "sha256": "5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed"
+    },
+    {
+      "bytes": 15702,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json",
+      "sha256": "053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c"
+    },
+    {
+      "bytes": 2663,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json",
+      "sha256": "357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1"
+    },
+    {
+      "bytes": 4798,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json",
+      "sha256": "d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82"
+    },
+    {
+      "bytes": 17811,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json",
+      "sha256": "be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883"
+    },
+    {
+      "bytes": 12452,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json",
+      "sha256": "aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb"
+    }
+  ],
+  "newProbeProcesses": 0,
+  "newRuntimeAuthorized": false,
+  "original15Inputs": [
+    {
+      "bytes": 6408,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 25826,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-compatibility-r1.json",
+      "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+    },
+    {
+      "bytes": 25383,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-pdf-array-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+    },
+    {
+      "bytes": 61078,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-public-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    {
+      "bytes": 19411,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    {
+      "bytes": 6459,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/historical-dictionary-target-membership.json",
+      "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+    },
+    {
+      "bytes": 21317,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 265863,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-package-inputs.json",
+      "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+    },
+    {
+      "bytes": 14861,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-target-membership.json",
+      "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+    },
+    {
+      "bytes": 6079,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/research-fixture-source-review.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    {
+      "bytes": 4718,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/root-product-fixture-source-review.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    }
+  ],
+  "original3Pins1028Dependencies80AppPinsUnchanged": true,
+  "original72FilesAnd40CasesUnchanged": true,
+  "originalInputBytes": 722766,
+  "outputHashes": {
+    "allocationTemplate": "88f522c83c7bba7b3ec4e45dcba042078c763570f6d4fd481385a3b5f2bc7cdb",
+    "bootstrap": "7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf",
+    "cancel": "3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2",
+    "closure": "78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916",
+    "controller": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d",
+    "launchTemplate": "cf3d1e4f8d0029acf77e3cd55f863179d8532dd2d452cb108b0d4eab057fc50a",
+    "launcher": "cee0ccabb87109fc67de771d3aed89b41a109c44b796a0bf0fb682054852d5fb",
+    "spec": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e",
+    "supervisor": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103"
+  },
+  "outputs": [
+    {
+      "bytes": 82774,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/baseline/run_original_anytypecore_cohort.py",
+      "sha256": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d"
+    },
+    {
+      "bytes": 19775,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/remote_supervisor.py",
+      "sha256": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103"
+    },
+    {
+      "bytes": 12742,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/control_bootstrap.py",
+      "sha256": "7546edbc59d4cf4dbb145655b4d2a23ae273f8e18b6df57a6cf097ac33ac99bf"
+    },
+    {
+      "bytes": 2774,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/cancel_native.py",
+      "sha256": "3f189779cc0435948e1ebc7afa36d13d07680bef6388753fcda49b3ad5f307c2"
+    },
+    {
+      "bytes": 10552,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/read_native_closure.py",
+      "sha256": "78fc1c3af93110b7f796b77aabc61f2b4823273d2f19e6d11c010b30963b5916"
+    },
+    {
+      "bytes": 16166,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/native-spec.json",
+      "sha256": "3141cfa3362a39dc29df9e01c3795f416085d2b1b3d88a2243422795fc8d1e6e"
+    },
+    {
+      "bytes": 31808,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/gcp_launcher.template.py",
+      "sha256": "cee0ccabb87109fc67de771d3aed89b41a109c44b796a0bf0fb682054852d5fb"
+    },
+    {
+      "bytes": 1140,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/root-allocation.template.json",
+      "sha256": "88f522c83c7bba7b3ec4e45dcba042078c763570f6d4fd481385a3b5f2bc7cdb"
+    },
+    {
+      "bytes": 12595,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/launch-spec.template.json",
+      "sha256": "cf3d1e4f8d0029acf77e3cd55f863179d8532dd2d452cb108b0d4eab057fc50a"
+    },
+    {
+      "bytes": 2401,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/baseline/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 6408,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 25826,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/cohort-compatibility-r1.json",
+      "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+    },
+    {
+      "bytes": 25383,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/cohort-pdf-array-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+    },
+    {
+      "bytes": 61078,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/cohort-public-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    {
+      "bytes": 19411,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/cohort-source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    {
+      "bytes": 6459,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/historical-dictionary-target-membership.json",
+      "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+    },
+    {
+      "bytes": 21317,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 265863,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/original-package-inputs.json",
+      "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+    },
+    {
+      "bytes": 14861,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/original-target-membership.json",
+      "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+    },
+    {
+      "bytes": 6079,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/research-fixture-source-review.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    {
+      "bytes": 4718,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/root-product-fixture-source-review.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    }
+  ],
+  "physicalFailureCachePreserved": true,
+  "protectedOriginals": [
+    {
+      "bytes": 11241,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/DELIVERY.json",
+      "sha256": "0d010edb2e91e056b2bdfaf7ab9aa8e060aecd4f425ba147ad8f4874352a75e5"
+    },
+    {
+      "bytes": 17820,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/PLAN.json",
+      "sha256": "ab49d3572d3e7b94290963893810f9fc62efc1e9ba3075599dab0ed85bad9eed"
+    },
+    {
+      "bytes": 2644,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/README.md",
+      "sha256": "b1e217db6da46d95f2eaca67786eefba5b0b496479f84bd57fc286c5f0b017bf"
+    },
+    {
+      "bytes": 19296,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/author-current-pdf-source-r1.py",
+      "sha256": "aff1403efa3579bc155b1516124bb23d4cd9e279f72672ca18c819c29e3255ed"
+    },
+    {
+      "bytes": 5689,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/authority/root-current-real-pdf-identity-source-allocation-r1.json",
+      "sha256": "98177cd327e637341c898419b7ac113bd8acf63db4f9ac4d7695aebee247dc5a"
+    },
+    {
+      "bytes": 13898,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/native-spec.json",
+      "sha256": "bcca4ae12badeae98a6a124060689e296883a15e38a0e3c56a01e461efa715b5"
+    },
+    {
+      "bytes": 1141,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/root-allocation.template.json",
+      "sha256": "14b90487f16987452b6a6b2a334fcb49e18addc3ba5e44e7b267f4563d2ba9ff"
+    },
+    {
+      "bytes": 81890,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/run_original_anytypecore_cohort.py",
+      "sha256": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5"
+    },
+    {
+      "bytes": 1765,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/run_original_anytypecore_cohort.py.diff",
+      "sha256": "b7e5dc7c990e5f4ee55c3a491c4a1cd1610f57b0b0afe1b6ea6b4e1b4c3b1f18"
+    },
+    {
+      "bytes": 13912,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/native-spec.json",
+      "sha256": "698c6af3dba855fcf265ffaa44c9cadf99683b823b95fca48d154b0ca569fdb1"
+    },
+    {
+      "bytes": 1152,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/root-allocation.template.json",
+      "sha256": "3efe1b3fec0e4ab6c76a86e57437e731836505c586b2beefd740ac4c8ab16d8a"
+    },
+    {
+      "bytes": 81894,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/run_original_anytypecore_cohort.py",
+      "sha256": "eb3b73f406e95f1edb3b368e4c4e4a1d3bf5b1a520423700dcb1c3f42a946dc7"
+    },
+    {
+      "bytes": 1774,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/run_original_anytypecore_cohort.py.diff",
+      "sha256": "53ac43b006cfa22d531ef34b365809dba9c779abb404a050a18d10d7b9b385bd"
+    },
+    {
+      "bytes": 43680,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/complete-public-source-readback-r1.json",
+      "sha256": "a223bc12fc1d917773e4a17ad51ed7c70947764f136a502017cd4811eecb4ab1"
+    },
+    {
+      "bytes": 9542,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/initial-ownership-intake-r1.json",
+      "sha256": "278b80fb8aae19a588eda8b77e7a3343abdcce478e8277b8be5578779f0a66c4"
+    },
+    {
+      "bytes": 6408,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 25826,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-compatibility-r1.json",
+      "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+    },
+    {
+      "bytes": 25383,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-pdf-array-source-review-r1.json",
+      "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+    },
+    {
+      "bytes": 61078,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-public-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    {
+      "bytes": 19411,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/cohort-source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    {
+      "bytes": 6459,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/historical-dictionary-target-membership.json",
+      "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+    },
+    {
+      "bytes": 21317,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 265863,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-package-inputs.json",
+      "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+    },
+    {
+      "bytes": 14861,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/original-target-membership.json",
+      "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+    },
+    {
+      "bytes": 6079,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/research-fixture-source-review.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    {
+      "bytes": 4718,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/inputs/root-product-fixture-source-review.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    },
+    {
+      "bytes": 35815,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/publication-input-r1.json",
+      "sha256": "dc56d72e149abf419252d1114c7b11c378908b5436057bd4b813dd448485355f"
+    },
+    {
+      "bytes": 17801,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json",
+      "sha256": "bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556"
+    },
+    {
+      "bytes": 36333,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-reviewed-source-binding-allocation-r1.json",
+      "sha256": "5a5af58b938206aa9c59639f1041de8a3ff74726ed2db62e7effb5c27db513d5"
+    },
+    {
+      "bytes": 835,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-source-binding-original-filenames-clarification-r1.json",
+      "sha256": "59e2d8a4d9ee9c21f08c76d38e78a1813ee1f59ce0112e589eede0eed86ab585"
+    },
+    {
+      "bytes": 766,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/source-owner.json",
+      "sha256": "50bed1ef8ee0656fa7cf1cff99057f51c6b802d468d114d075d8b6d04234c295"
+    },
+    {
+      "bytes": 416149,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/whole-source-inverse-and-control-freeze-r1.json",
+      "sha256": "dea91f559786babb4dd73f579de5f58742ee98a2a4fcfdd48a5e26109455187f"
+    },
+    {
+      "bytes": 2236,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/BASELINE_EXECUTION_BINDING.md",
+      "sha256": "506f7d1c751ec39a04dd69da7a1872b85c4cb9a8973855d01408abf2aa7220e1"
+    },
+    {
+      "bytes": 15027,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/BASELINE_EXECUTION_BINDING_DELIVERY.json",
+      "sha256": "3fa91ed3792c8de9ea9c08ca19f2d4dbddf99bb22ca1bd8785f7c6ce334df858"
+    },
+    {
+      "bytes": 17820,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/PLAN.json",
+      "sha256": "ab49d3572d3e7b94290963893810f9fc62efc1e9ba3075599dab0ed85bad9eed"
+    },
+    {
+      "bytes": 1980,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/ROOT_REVIEW_BINDING.md",
+      "sha256": "dc739a97f0348a1ddc0dbeded913c5565acf0b2538a36d89d0e9e8cd87f1b9cd"
+    },
+    {
+      "bytes": 14976,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/ROOT_REVIEW_BINDING_DELIVERY.json",
+      "sha256": "496361616dc6347b744f4e4cab9f4b8727931fe159046cd92b8e1f1ea90bb159"
+    },
+    {
+      "bytes": 1125718,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-control-payload-r3.json",
+      "sha256": "88178208a90f08b713d326762bcd8de9fc4f89320655448e02d2de11136f9a35"
+    },
+    {
+      "bytes": 2666,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-first-terminal-notification-r3.json",
+      "sha256": "65725800802dc108de4b7bcd563517cb6ce2647a9c8d1952f84b39545c5a903a"
+    },
+    {
+      "bytes": 48808,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-native-public-full-readback-r3.json",
+      "sha256": "9d5db3337b58c22de9cea76b7fe73a9a6323f38af55e8ff38afd5cad2db01741"
+    },
+    {
+      "bytes": 11279,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-native-publication-input-r3.json",
+      "sha256": "611e619bbc0e90ab6f98196227d912b70081a678e17b79a01d359d696dd8668b"
+    },
+    {
+      "bytes": 3698,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-native-submission-r3.json",
+      "sha256": "7c85fdb834b775574c0902d27161b15bda3fd955d0110cd14f7280053a2f3f7e"
+    },
+    {
+      "bytes": 110540,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-payload-double-read-r3.json",
+      "sha256": "87c019293b68cc9f1339829cd7a92e59be613fe428779e11cbe80ffa92da8e1e"
+    },
+    {
+      "bytes": 21826,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-preparation-ownership-r3.json",
+      "sha256": "a35c0d1aca8e875fab0773f093f3dea5eb546d36da1a5efa30ccf97c7e2cb2c7"
+    },
+    {
+      "bytes": 6045,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-root-binding-inverse-r3.json",
+      "sha256": "830d60407d0cf6c55390f78cf256ce7ec0e2b16d87c817a7b137d54393431532"
+    },
+    {
+      "bytes": 3413,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/actual-sentinel-one-use-invoker-r3.py",
+      "sha256": "819c81de36a2c92b0f8b5a8ae68bb7f03a4f5fcbf2813f4743b288a146e9f156"
+    },
+    {
+      "bytes": 2774,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/cancel_native.py",
+      "sha256": "5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da"
+    },
+    {
+      "bytes": 988,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/cancel_native.py.diff",
+      "sha256": "c16a8402cb1d8c95d5e6c4e78e1a67ffdac0675719bba462217fac1847f74932"
+    },
+    {
+      "bytes": 12742,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/control_bootstrap.py",
+      "sha256": "a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6"
+    },
+    {
+      "bytes": 2217,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/control_bootstrap.py.diff",
+      "sha256": "973525f73900c0488b456358962b018dcd7ce33afcb6faf80d2739b949418a1a"
+    },
+    {
+      "bytes": 32700,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/create-actual-one-baseline-binding-r3.py",
+      "sha256": "1da4a930dc4bbced7f7d021cdc704d8fa038d2838199eab33e4a31bd865f833f"
+    },
+    {
+      "bytes": 2401,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 31334,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.execution-bound.py",
+      "sha256": "b0427609bbcce473e391e0416e28e4c37a91071e0993871559209d6ffdc709c0"
+    },
+    {
+      "bytes": 2009,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.execution-bound.py.diff",
+      "sha256": "d54fc6cec1a6840b34caf087e0fc764883568bf0c9d62bb816381c39072188bd"
+    },
+    {
+      "bytes": 31302,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.review-bound.py",
+      "sha256": "d5f4d8bbd283fc6d5ed930ca8c13f248a9eaa40d887eb608af36b06428066aba"
+    },
+    {
+      "bytes": 15284,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.review-bound.py.diff",
+      "sha256": "8a7186e4f1b17d8151cbd3b4b89225b954b7e3090876a0af9b3db1de3d46c7ec"
+    },
+    {
+      "bytes": 31243,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.template.py",
+      "sha256": "085b8820b4743689127713a1cc9c63481913c4c4e35b99d7d6bdd61ecad5d159"
+    },
+    {
+      "bytes": 18276,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.template.py.diff",
+      "sha256": "a773bf0125093759b81dda33d8f4b8c169fadfb2f2bb82890cc1ebc8ef8d8982"
+    },
+    {
+      "bytes": 12059,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.execution-bound.template.json",
+      "sha256": "eca9265c8a751ef05beabe23972242d1b1f6c1653cb8916a881c971c3d36014e"
+    },
+    {
+      "bytes": 2785,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.execution-bound.template.json.diff",
+      "sha256": "fb0055a189ab642dd31335e8e771dcf4a3fa525fa5f1932fbb500a9ec1d48464"
+    },
+    {
+      "bytes": 12088,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.json",
+      "sha256": "207037d9795504d74c31c8fa3bb36ae8a9e64bd8430502ad2edc0ec5f7cfa6d2"
+    },
+    {
+      "bytes": 11890,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.review-bound.template.json",
+      "sha256": "04d3751475bfa9dc7446faf6f8ec8922955c6c538e16d1c85b69416514e8fbb2"
+    },
+    {
+      "bytes": 3137,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.review-bound.template.json.diff",
+      "sha256": "8122128c9137576a96997486799eaf3ee003d722bdaf9e1d3e9c9cd1de5db4e0"
+    },
+    {
+      "bytes": 11804,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/launch-spec.template.json",
+      "sha256": "bb00f594bcfc74a6fc850568525a4094567e32556af2570c2040d783027b61db"
+    },
+    {
+      "bytes": 16194,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/native-spec.execution-bound.json",
+      "sha256": "57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad"
+    },
+    {
+      "bytes": 4613,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/native-spec.execution-bound.json.diff",
+      "sha256": "12212907ad9e54fd0b060d4ed00d0e90d7f94b43ec9e615176e699e980589aa0"
+    },
+    {
+      "bytes": 13898,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/native-spec.json",
+      "sha256": "bcca4ae12badeae98a6a124060689e296883a15e38a0e3c56a01e461efa715b5"
+    },
+    {
+      "bytes": 1225,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/one-use-dispatch-start-r3.json",
+      "sha256": "973af32cec40b069d8c74d72849f6737d1ee7f12eb555635f53279c04c67e082"
+    },
+    {
+      "bytes": 2217,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/one-use-invocation-intent-r3.json",
+      "sha256": "6021cbdd9f4554129fe884810d277cf2344bc80613726f6f7334fa103209779e"
+    },
+    {
+      "bytes": 7963,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/one-use-invoker-whole-inverse-r3.json",
+      "sha256": "3b602adc50cf44522ad47e1c6ba8bb37dcd7225e6297a49ba11f2aa0f6a35e27"
+    },
+    {
+      "bytes": 10552,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/read_native_closure.py",
+      "sha256": "6cb42a34bf5eaecb75acb2ceca386b64ac55d6ef30640dd2bc4070ad9ec90a3e"
+    },
+    {
+      "bytes": 1312,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/read_native_closure.py.diff",
+      "sha256": "3c40c67e304b8d60e4cec8ba5a16e9e357d5a3ffaca867cd01ea47789f859018"
+    },
+    {
+      "bytes": 19775,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/remote_supervisor.py",
+      "sha256": "7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792"
+    },
+    {
+      "bytes": 1881,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/remote_supervisor.py.diff",
+      "sha256": "a24a499f9164bdafb8455b202e3f4c3e0bd5d5aa92a87122708a80ddb65a00c7"
+    },
+    {
+      "bytes": 1168,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.execution-bound.template.json",
+      "sha256": "4f116447d3a6612b4ca0797077f71e5619984c8103ab93de773e6a22fbe289e1"
+    },
+    {
+      "bytes": 841,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.execution-bound.template.json.diff",
+      "sha256": "960dcf554a555508630b1ea122d8d7c9a0fe7d21380bf9eb63b06aa68da2a799"
+    },
+    {
+      "bytes": 1197,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.json",
+      "sha256": "80ae13a41336a9ae5fa6961c681695da447c34a56e6907329fa941108e704557"
+    },
+    {
+      "bytes": 1168,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.review-bound.template.json",
+      "sha256": "9506856bd2f68c189d2073da6242f688306b04155823816114038870cc3e07ff"
+    },
+    {
+      "bytes": 876,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.review-bound.template.json.diff",
+      "sha256": "6752363c824521d7f2d06fce1e29861d02067633d011601f9c32acca716dce0c"
+    },
+    {
+      "bytes": 1141,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-allocation.template.json",
+      "sha256": "14b90487f16987452b6a6b2a334fcb49e18addc3ba5e44e7b267f4563d2ba9ff"
+    },
+    {
+      "bytes": 5175,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/root-one-original-baseline40-grant-r3.json",
+      "sha256": "0be85a855fe1f075f60dcfb2adb25f2197cabfb03e43d060e5b80cd3748c253d"
+    },
+    {
+      "bytes": 3413,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/sentinel-one-use-invoker-r3.template.py",
+      "sha256": "819c81de36a2c92b0f8b5a8ae68bb7f03a4f5fcbf2813f4743b288a146e9f156"
+    },
+    {
+      "bytes": 1770,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline-execution-binding-inbox-receipt-r1.json",
+      "sha256": "4241bc5d1a586a29ae835e0d625a6dcd45a70d99345e9f0dac944266a90b18e0"
+    },
+    {
+      "bytes": 30241,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline-execution-binding-ownership-intake-r1.json",
+      "sha256": "06fbce3b3c622b0f51e1ee710ba9ac15b8c4d8fb919ee159a7d787a1ede92b16"
+    },
+    {
+      "bytes": 41397,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline-execution-binding-public-full-readback-r1.json",
+      "sha256": "4bbd1c2492121ea7dcba7033696dc9bbbfc77dd55838c9415406311fbb32ab5c"
+    },
+    {
+      "bytes": 15570,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline-execution-binding-publication-input-r1.json",
+      "sha256": "87322fa4d7f28e2faad817ccab5ef1f25d58003c7b2e8b09a33002d3cc73ee5b"
+    },
+    {
+      "bytes": 168760,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline-execution-binding-r1.json",
+      "sha256": "624c4226f1270e63832d1e044933c9619a2969dba058cadf3a572f78d6e27e6b"
+    },
+    {
+      "bytes": 2775,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/cancel_native.py",
+      "sha256": "5a6ef90e2a4b1d02029fc63cd4f4ef8fc4fa39f5a44f5a15bd4ab03bfe3e125a"
+    },
+    {
+      "bytes": 994,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/cancel_native.py.diff",
+      "sha256": "e6a13726f41e6eeaab5ce1b78322dca34624dcd289a4ce5b2cf96a132a83dd87"
+    },
+    {
+      "bytes": 12745,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/control_bootstrap.py",
+      "sha256": "8ba30dbc73f8b8a9a1e2c0baae715d1829f99bb0d9ca39b4524d2874db5241e8"
+    },
+    {
+      "bytes": 2225,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/control_bootstrap.py.diff",
+      "sha256": "6554353fe71081cc6c8989c7db6677cb96284f5134b6def474611f8e0005f229"
+    },
+    {
+      "bytes": 2401,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/existing-ubuntu-mac1-route-r3.json",
+      "sha256": "5ba9690482f939e520bf5a03bb172ff6c5772441ad7aaa91d5035a6c8a0ad3b4"
+    },
+    {
+      "bytes": 31484,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/gcp_launcher.review-bound.py",
+      "sha256": "ab9e68a3e8f79320aa98ffabaff6cf33710dd079eedabb9801da64dc8ce703e1"
+    },
+    {
+      "bytes": 15351,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/gcp_launcher.review-bound.py.diff",
+      "sha256": "10a3a97c908d4eb14cbfb7e154ffeb112dbb66b40306addb8ff718f5d260c344"
+    },
+    {
+      "bytes": 31425,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/gcp_launcher.template.py",
+      "sha256": "bb150ba0a9e7c16bb425d266f97f0aa14b1636ca92f32310e37c2704c4ad15b1"
+    },
+    {
+      "bytes": 18350,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/gcp_launcher.template.py.diff",
+      "sha256": "ed939c89feee1717c7c9e44d5aab091e9c1b3b6757059a8b01646c4df99ddb9b"
+    },
+    {
+      "bytes": 11906,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/launch-spec.review-bound.template.json",
+      "sha256": "17caa9b7461520b9d3df0a1e70d479060c852bdfb2b23b94ac265cfec7655264"
+    },
+    {
+      "bytes": 3142,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/launch-spec.review-bound.template.json.diff",
+      "sha256": "93d7a4a99be5832ed7a34483a102d87767db81cdfb4046a286f49265d6ac7d72"
+    },
+    {
+      "bytes": 11820,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/launch-spec.template.json",
+      "sha256": "f94791784150dec98868c313199d5f5851d0253312a2ddbc0b9eb09283359222"
+    },
+    {
+      "bytes": 13912,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/native-spec.json",
+      "sha256": "698c6af3dba855fcf265ffaa44c9cadf99683b823b95fca48d154b0ca569fdb1"
+    },
+    {
+      "bytes": 10556,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/read_native_closure.py",
+      "sha256": "c04a572a6af10f857cd903ebacf16d87a6941fdaa89514616443566f53b9e4cb"
+    },
+    {
+      "bytes": 1320,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/read_native_closure.py.diff",
+      "sha256": "09a1d61ba379d00e19755b6bdf37e46fa649c37fdeff84b94a33e8352a5b65f7"
+    },
+    {
+      "bytes": 19782,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/remote_supervisor.py",
+      "sha256": "c1b9772e35559039a320766f0a67479eaf1c6b88250e86adddacee5b9aeb75e4"
+    },
+    {
+      "bytes": 1889,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/remote_supervisor.py.diff",
+      "sha256": "4babaca9ac0ea50313bc21ccf83ea16fb27390eb6b20fca1d00322bcbfcce860"
+    },
+    {
+      "bytes": 1179,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/root-allocation.review-bound.template.json",
+      "sha256": "c64443948b492342d37f973c3b20f1e40def84e7ba5a379467f5ce2a0d4df866"
+    },
+    {
+      "bytes": 878,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/root-allocation.review-bound.template.json.diff",
+      "sha256": "b9bf219cc6ab609ea87bb20858eb798d19cfe2fadadc228c4baa06ee515d725d"
+    },
+    {
+      "bytes": 1152,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/root-allocation.template.json",
+      "sha256": "3efe1b3fec0e4ab6c76a86e57437e731836505c586b2beefd740ac4c8ab16d8a"
+    },
+    {
+      "bytes": 49449,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/create-baseline-execution-binding-r1.py",
+      "sha256": "629544a4584c32f698603d3e36db80f6cc87876dab074184f28e721ad1d8a866"
+    },
+    {
+      "bytes": 34558,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/create-root-review-binding-r1.py",
+      "sha256": "2df99ca2e1142366d2bf4cb517b9d2c1dc1f8afddf64680a5695d743317e238b"
+    },
+    {
+      "bytes": 5734,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-baseline-current-held-peer-binding-allocation-r1.json",
+      "sha256": "1d06355b41b8cc491680be38f05b37c0b93974d6ab00b0b4da29209f3869ee60"
+    },
+    {
+      "bytes": 596,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-inbox-receipt-r1.json",
+      "sha256": "b7321b7f9549f3a0f2f0ea63a595ec27f2ba1b89184fdbd2458628b18c432cc5"
+    },
+    {
+      "bytes": 947,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-inbox-receipt-r2.json",
+      "sha256": "78b3f2fe7015319de030eaee29cd7eb820fe053bddceea717b88b05c6fa09f14"
+    },
+    {
+      "bytes": 14971,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-ownership-intake-r1.json",
+      "sha256": "330f4108c7bcf1a2ab7087d153885ee2edd1ed6d26d3f27a7e8d2e4c2fe1394c"
+    },
+    {
+      "bytes": 41741,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-public-full-readback-r1.json",
+      "sha256": "706aeaf8b15edacb82cb5fc6e239fd12243145567554c707a8fd1df254795b01"
+    },
+    {
+      "bytes": 18279,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-publication-input-r1.json",
+      "sha256": "bab9b42d87aed3ef5126297323c383396120cf30e9136ef0b37c77d39b7c4d94"
+    },
+    {
+      "bytes": 119510,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-review-binding-r1.json",
+      "sha256": "4385b2e441050cb0685d7437cbf8ba7eafeaf78a24b147c94a3906de57c043cb"
+    },
+    {
+      "bytes": 17811,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json",
+      "sha256": "be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883"
+    },
+    {
+      "bytes": 766,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/source-owner.json",
+      "sha256": "50bed1ef8ee0656fa7cf1cff99057f51c6b802d468d114d075d8b6d04234c295"
+    }
+  ],
+  "reusedActualGCPControls": {
+    "bytes": 37159,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1.json",
+    "sha256": "f7ff767cdc8bb08359d177bd062fcfbaa3204b874bc3a98a2a1c010f4e2ac9f2"
+  },
+  "reviewInputs": {
+    "controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/root-controller-source-review-r1.json",
+      "sha256": "UNBOUND_ROOT_CORE40_R4_SOURCE_REVIEW"
+    },
+    "core40-controller-public-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json",
+      "sha256": "f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e"
+    },
+    "core40-evidence-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-evidence-readback-r1.json",
+      "sha256": "93d54a59d0b567c0c83ec4a6acc95b59e1d96df94ef0dd565603ec0be3da4c25"
+    },
+    "core40-modelled-boundaries": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/gcp-boundary-probe-r2/source-boundary-proof-r1.json",
+      "sha256": "bc9994ca540330ff9caaec095031e2bcd3c57084982db70ead136f84e18cf180"
+    },
+    "core40-package-parser-peer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json",
+      "sha256": "17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a"
+    },
+    "core40-parent-controller-root": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/root-controller-source-review-r1.json",
+      "sha256": "474e3f2379969807f8dee2c527cc6bfeff4cc6b9ff6382f5a52aa10aa56b691f"
+    },
+    "core40-parent-outer-root": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-outer-r2-isolated-baseline-r2/root-whole-outer-source-review-r1.json",
+      "sha256": "a4232073d31b8c9a4ad31ac0ce4119a0bff3c471010562758bf62552d8049e01"
+    },
+    "core40-source-claim": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json",
+      "sha256": "15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683"
+    },
+    "core40-source-materialization": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-materialization-r1.json",
+      "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+    },
+    "core40-source-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/public-full-source-readback-r1.json",
+      "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+    },
+    "current-pdf-ended-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json",
+      "sha256": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf"
+    },
+    "current-research-ended-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-preflight-refusal-r1/independent-read-r2-envelope/root-ended-cold-r1-native-forecast-disposition-r1.json",
+      "sha256": "264ccef6c373b9a36bba4d7ed37c5f0e14253ceacee114c3451294f468a260db"
+    },
+    "historical-dictionary-source-scope-allocation": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+      "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805"
+    },
+    "historical-r3-controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/root-controller-source-review-r1.json",
+      "sha256": "bee8b7de6b43ba60cf8fa8803877078b4514a461c88375522fc32628f1bd5556"
+    },
+    "historical-r3-whole-outer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/root-whole-outer-source-review-r1.json",
+      "sha256": "be14ff0037c8644bbd4ddcbac2703168e3bb64afb6cc194a1e2c6b428141c883"
+    },
+    "narrow-live-generated-sampler-root-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-whole-sampler-source-review-r1.json",
+      "sha256": "7c3a55ec7f756080a5ee6b0c16fee72b68a00250ef7bc64fb23ef1990ae1a8f4"
+    },
+    "native-controller-public-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/public-full-readback-r1.json",
+      "sha256": "530260bd988060c7231d811c16a674df4ada9119d0cb2bb9e9b8501d37a87b07"
+    },
+    "original-consumed-controller-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/public-full-readback-r1.json",
+      "sha256": "f23c9ece8a385fdbf8148c8504bc1547b6094de1887fee1528175d3137806f19"
+    },
+    "original-consumed-controller-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/root-controller-source-review-r1.json",
+      "sha256": "1c9909adbba687edfb41bcf9337718ac8b98db0a989bf113d5f9ec379d148702"
+    },
+    "original-fixture-peer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-synchronized-dictionary-release-ten-fixture-source-review-r1.json",
+      "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+    },
+    "original-product-fixture": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json",
+      "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+    },
+    "parent-outer-lifecycle": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json",
+      "sha256": "48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f"
+    },
+    "prior-complete-actual-custody-handoff": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-custody-handoff-r1.json",
+      "sha256": "5dfae3bc7126010c179d9350953921a51cc0af06c78cbf166f31fdb62d552eed"
+    },
+    "prior-complete-actual-custody-public-readback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/complete-actual-delivery-public-readback-r1.json",
+      "sha256": "053c041ac932a16d5aa0998cb956ee6d8cfe7c300802d9c58aab8f707d0e463c"
+    },
+    "prior-ended-native-disposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/independent-closure-r1/root-ended-r1-native-forecast-disposition-r1.json",
+      "sha256": "357a6f77337def47ec3d7c27c5fae492c9ef73323fe47f9b1eb37696dac118f1"
+    },
+    "six-source-boundary-probe-root-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r2-volatile-build-budget/root-six-source-boundary-probe-review-r1.json",
+      "sha256": "d2fdf53c64bcf245f065d0d275a2a0fd0152a05ff852eff4b1f941f166749b82"
+    },
+    "whole-new-outer-review": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r5-pcm-tmp-baseline/root-whole-outer-source-review-r1.json",
+      "sha256": "UNBOUND_ROOT_CORE40_R4_OUTER_REVIEW"
+    },
+    "whole-original-package-route": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/whole-original-route-r1/public-full-readback-r1.json",
+      "sha256": "aedc766bc6a66e2843d7f3c078ba70697af175ed61a471e3a74d22d1bc42fefb"
+    }
+  },
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40.original-r4-pcm-temporary-successor-source/1",
+  "sourceGrant": {
+    "bytes": 2591,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/root-original-r4-source-continuation-r1.json",
+    "sha256": "627484eb2f2202bc2a7015ebb0ad8a0dac784a7b598b01b5695dcae94188b9d9"
+  }
+}

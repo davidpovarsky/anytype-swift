@@ -1,0 +1,516 @@
+{
+  "anytypePins": {
+    "pulse": {
+      "identity": "pulse",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/kean/Pulse",
+      "state": {
+        "branch": "5.1.2",
+        "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+      }
+    },
+    "swift-log": {
+      "identity": "swift-log",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-log",
+      "state": {
+        "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+      }
+    },
+    "swift-protobuf": {
+      "identity": "swift-protobuf",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-protobuf",
+      "state": {
+        "branch": "1.32.0",
+        "revision": "c6fe6442e6a64250495669325044052e113e990c"
+      }
+    }
+  },
+  "arrayComposition": {
+    "allOtherArrayBytesExact": true,
+    "applyEitherOrderExact": true,
+    "base": {
+      "bytes": 2066,
+      "gitBlob": "75843993db5779252edeeaabfc8860a5071c256a",
+      "sha256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0"
+    },
+    "combinedInMemoryOnly": {
+      "bytes": 2429,
+      "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+      "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337"
+    },
+    "forEachReplacement": {
+      "new": "        lock.lock()\n        defer { lock.unlock() }\n        try storage.forEach(body)",
+      "old": "        lock.lock()\n        try storage.forEach(body)\n        lock.unlock()"
+    },
+    "frozenThrowingCandidate": {
+      "bytes": 2076,
+      "gitBlob": "0e672df577e4924cf520369990210d1351990a20",
+      "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8"
+    },
+    "frozenValueReleaseCandidate": {
+      "bytes": 2419,
+      "gitBlob": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+      "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+    },
+    "noCombinedSwiftFileOrBranchWritten": true,
+    "valueReleaseReplacements": [
+      {
+        "new": "            let removed = storage[index]\n            storage[index] = newValue\n            lock.unlock()\n            withExtendedLifetime(removed) {}",
+        "old": "            storage[index] = newValue\n            lock.unlock()"
+      },
+      {
+        "new": "        let removed = storage\n        storage.removeAll()\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+        "old": "        storage.removeAll()\n        lock.unlock()"
+      },
+      {
+        "new": "        var removed: [T] = []\n        storage.removeAll { element in\n            let remove = shouldBeRemoved(element)\n            if remove { removed.append(element) }\n            return remove\n        }\n        lock.unlock()\n        withExtendedLifetime(removed) {}",
+        "old": "        storage.removeAll(where: shouldBeRemoved)\n        lock.unlock()"
+      }
+    ],
+    "wholeFourBlockReverseExact": true
+  },
+  "asyncToolsPins": [
+    {
+      "identity": "swift-async-algorithms",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-async-algorithms",
+      "state": {
+        "branch": "1.0.3",
+        "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+      }
+    },
+    {
+      "identity": "swift-collections",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-collections.git",
+      "state": {
+        "revision": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "version": "1.7.7"
+      }
+    }
+  ],
+  "atUTC": "2026-12-07T20:23:22.896812+00:00",
+  "compile": "NOT_RUN",
+  "counts": {
+    "AnytypeCore": {
+      "allCompiledTestFiles": 10,
+      "dependencyEntries": 1028,
+      "dependencyPins": 3,
+      "distinctProductPathsChanged": 3,
+      "framework": "XCTest",
+      "newFixtureFiles": 4,
+      "originalBytes": 123330,
+      "originalLocalPackageFiles": 68,
+      "originalManifestDifferencesAcrossFourLanes": 0,
+      "originalSourceDifferencesAcrossFourLanes": 0,
+      "originalTestDifferencesAcrossFourLanes": 0,
+      "originalTestFiles": 6,
+      "packageBreakdown": {
+        "AnytypeCore": 58,
+        "AppTarget": 2,
+        "Logger": 8
+      },
+      "pinsetDifferencesAcrossFourLanes": 0,
+      "productionSwiftFiles": 54,
+      "proposedBaselineBytes": 188829,
+      "proposedCandidateBytes": 189552,
+      "proposedCompletePackageFiles": 72,
+      "selectedNewMethods": 40
+    },
+    "AsyncTools": {
+      "allCompiledTestFiles": 5,
+      "baselineBytes": 54669,
+      "candidateBytes": 54717,
+      "completePackageFiles": 15,
+      "dependencyEntries": 1067,
+      "dependencyPins": 2,
+      "distinctProductPathsChanged": 1,
+      "newFixtureFiles": 1,
+      "originalPackageFiles": 14,
+      "originalTestFiles": 4,
+      "productionSwiftFiles": 9,
+      "selectedNewMethods": 13,
+      "target": "AsyncToolsTests"
+    },
+    "crossPackage": {
+      "arithmeticCombinedDependencyEntries": 2095,
+      "dependencyIdentityOverlap": 0,
+      "distinctOriginalTestTargets": 2,
+      "distinctPinIdentities": 5,
+      "originalLocalPathOverlap": 0,
+      "selectedNewMethodsAcrossBoth": 53,
+      "sharedBuildThroughUnmodifiedAnytypeCoreManifest": false
+    }
+  },
+  "currentApplicationFailureClaim": false,
+  "fixedPublicSourceReadback": [
+    {
+      "bytes": 2076,
+      "fullPublicBytesExact": true,
+      "gitBlob": "0e672df577e4924cf520369990210d1351990a20",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "ref": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+      "sha256": "1216082e31df73f7c96a485fd9998cf42b800313dc43c545e3eed50192dffcb8"
+    },
+    {
+      "bytes": 630,
+      "fullPublicBytesExact": true,
+      "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "ref": "daddfeee71849ec7511f344c71b672ae57595056",
+      "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6"
+    },
+    {
+      "bytes": 1784,
+      "fullPublicBytesExact": true,
+      "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "ref": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531"
+    },
+    {
+      "bytes": 2419,
+      "fullPublicBytesExact": true,
+      "gitBlob": "820174da2ec2a46a93806b43ec89ce2fa1aa4316",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "ref": "a5c30698943056ca609791a2b269dbf549bae369",
+      "sha256": "22805b315311f0d15d33361de7719e17d8677338c93f97e96743f3bdea671f68"
+    },
+    {
+      "bytes": 13464,
+      "fullPublicBytesExact": true,
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "ref": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e"
+    },
+    {
+      "bytes": 16423,
+      "fullPublicBytesExact": true,
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "ref": "daddfeee71849ec7511f344c71b672ae57595056",
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483"
+    },
+    {
+      "bytes": 16619,
+      "fullPublicBytesExact": true,
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "ref": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4"
+    },
+    {
+      "bytes": 18993,
+      "fullPublicBytesExact": true,
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "ref": "a5c30698943056ca609791a2b269dbf549bae369",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72"
+    },
+    {
+      "bytes": 19642,
+      "fullPublicBytesExact": true,
+      "gitBlob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+      "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb"
+    },
+    {
+      "bytes": 631,
+      "fullPublicBytesExact": true,
+      "gitBlob": "1066477df6395743ac8e101785a02a0bd3037a81",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "sha256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b"
+    }
+  ],
+  "fixtures": [
+    {
+      "baseline": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+      "bytes": 13464,
+      "candidate": "8685b943d07f9ec6ea67b72dec0cddd4bef79582",
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "lane": "arrayThrowing",
+      "methods": [
+        "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+        "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+        "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+        "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+        "testThrowAtLastElementStillReleasesLock",
+        "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+        "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+        "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+        "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+        "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "sameFrozenBytesInBaselineCandidate": true,
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+      "testClass": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "baseline": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+      "bytes": 16423,
+      "candidate": "daddfeee71849ec7511f344c71b672ae57595056",
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "lane": "handler",
+      "methods": [
+        "testUnknownKeysHaveNoHandlers",
+        "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+        "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+        "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+        "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+        "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+        "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+        "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+        "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+        "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "sameFrozenBytesInBaselineCandidate": true,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "testClass": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "baseline": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+      "bytes": 16619,
+      "candidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "lane": "dictionary",
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+        "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+        "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+        "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+        "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sameFrozenBytesInBaselineCandidate": true,
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "testClass": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "baseline": "e12f972e05aeacfa9cff3eb57e745d04c31792b3",
+      "bytes": 18993,
+      "candidate": "a5c30698943056ca609791a2b269dbf549bae369",
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "lane": "arrayValueRelease",
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testReplacementRetainsReferenceInsideOriginalValueType",
+        "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+        "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+        "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+        "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+        "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+        "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+        "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+        "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sameFrozenBytesInBaselineCandidate": true,
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+      "testClass": "SynchronizedArrayReleaseTests"
+    }
+  ],
+  "freshPublicTrees": {
+    "bytes": 40038,
+    "gitBlob": "fa1f9862c8230363674051948549208a0b33585e",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r2/fixed-83e-full-git-trees.json",
+    "sha256": "c2fce3b5e52a7acedf8eb4a75080263a57319cda954bcc48fbf62be1294ecf07"
+  },
+  "inputs": [
+    {
+      "bytes": 47171,
+      "gitBlob": "99b152a90096e0a4fcee26326e8805097655530b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/cohort-assessment-r2/source-checker-r2.py",
+      "sha256": "3632ba95daf24108571bdd950d063413e0b72c5a84297191752c1f151a031e32"
+    },
+    {
+      "bytes": 189045,
+      "gitBlob": "8de093f4eb5be509fe2d604dbc01945655902552",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-route-r1/original-package-inputs.json",
+      "sha256": "3afa6d42a18b8aa22106278ab5f769c6c682753c27410846d29ff31cb709e679"
+    },
+    {
+      "bytes": 193493,
+      "gitBlob": "6f6ce881bd55f236904eb971bccd938f2f5fff74",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/inputs/original-package-inputs.json",
+      "sha256": "2cb023e96aa87cb60554c6946ad696b9efe8c8ad0942ad2cd0600a587798aba8"
+    },
+    {
+      "bytes": 195619,
+      "gitBlob": "bb05cb47d59116dfed4874e3841ca6d94447d440",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/inputs/original-package-inputs.json",
+      "sha256": "fbb5d1d7ab4fc898231d6f3284e9c58880edf51ed351adbf643286ae2411e7e1"
+    },
+    {
+      "bytes": 1860,
+      "gitBlob": "f808ff588ede21e83fdd0936fa8aa62815bfe384",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/product-whole-inverse-r1.json",
+      "sha256": "34c9f26b6e0765a8a7bad82c1cd922de5c35f9909b9e04d3f3b5128aa848cb7a"
+    },
+    {
+      "bytes": 216553,
+      "gitBlob": "ed24383084d717a838fe30e039fece2ecf619040",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-route-r1/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 216553,
+      "gitBlob": "ed24383084d717a838fe30e039fece2ecf619040",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/inputs/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 216553,
+      "gitBlob": "ed24383084d717a838fe30e039fece2ecf619040",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r1/inputs/original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 8910,
+      "gitBlob": "1c70da82b1c61f62fd062f37c315fb494f8f86dd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r2/inputs/whole-original-package.json",
+      "sha256": "40a7511763bd571023532eb65db8f84483290818ce1c2ba4c2a1e5961dca3255"
+    },
+    {
+      "bytes": 146493,
+      "gitBlob": "0b79bde986cbc107d268b41674ab64d18f152597",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r2/inputs/original-dependency-manifest.json",
+      "sha256": "a923380033cf801c9b66fecab0c4f13e1ee34e22f432d0430c01bf7c8736da40"
+    },
+    {
+      "bytes": 685,
+      "gitBlob": "9da8a0fc5045ea19f5a47389b88b7f3317ee127f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r2/inputs/original-Package.resolved",
+      "sha256": "8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba"
+    }
+  ],
+  "native": "NOT_RUN",
+  "preparationDiagnostics": [
+    {
+      "kind": "TaskStream-method-parser-premise",
+      "result": "First source checker expected XCTest test-prefixed functions but exact frozen TaskStream fixture uses thirteen @Test methods, including two @MainActor methods. Failed before final proof/public source reads; complete failed source/result and first fixed-tree input retained in cohort-assessment-r1. Corrected parser only; no product, fixture, controller or native changed."
+    },
+    {
+      "kind": "functions-JS-parenthesis",
+      "result": "SyntaxError missing ) before any nested tool or GCP call; corrected wrapper only."
+    },
+    {
+      "kind": "compare-output-display",
+      "result": "Initial display printed all baseline patches and was truncated; full returned compare object retained separately and full14-body source readback completed independently."
+    }
+  ],
+  "preservedControllers": [
+    {
+      "bytes": 71947,
+      "gitBlob": "d205e0cbdf23ba6d3c5c048490da9a71b4d6f6d2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+      "sha256": "096e6a54c32bec4156092d1796015fbbbf068c3cd834a558ae2da74c0499664d"
+    },
+    {
+      "bytes": 71795,
+      "gitBlob": "3274746396ab5f315e511c9ab4fe39e3e9d6d390",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/run_original_anytypecore_baseline.py",
+      "sha256": "7013acb27c9d6e9773372fd7087a58b934bfbf151a403b3d8b38790a90881ea4"
+    },
+    {
+      "bytes": 75910,
+      "gitBlob": "f67050127f1e6e8f9608124df5fe1a848382365f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/run_original_anytypecore_baseline.py",
+      "sha256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f"
+    },
+    {
+      "bytes": 78399,
+      "gitBlob": "0d786932073e7ae9151afe6dbfae9fc407afaf51",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/run_original_task_stream_baseline.py",
+      "sha256": "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f"
+    }
+  ],
+  "preservedSpecs": [
+    {
+      "bytes": 7921,
+      "gitBlob": "cc2bdfdaf388434eb1540878e76c1afd45ba711d",
+      "methods": 10,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-throwing-iteration-preclaim/native-controller-r1/native-spec.json",
+      "sha256": "81ce761650b9e843ff2d6f06dcd2d1b5054eb731954531d606baace2a0d8b607",
+      "source": "93c11ac3bd0ca85e9abb212d2a4c94791fe39834",
+      "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+      "work": "/Users/m1/builds/pinkha-next-synchronized-array-baseline-r1-255b921a"
+    },
+    {
+      "bytes": 7987,
+      "gitBlob": "36be346ede2b361b68f3ebee13a82280e793d206",
+      "methods": 10,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-controller-r1/native-spec.json",
+      "sha256": "295c5acabe80663a953c795a04b427921434ca68192b0eb12901e2bcf26c6dd1",
+      "source": "0aa56a45ff22c29f0d46b93d88aec23df071aad1",
+      "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+      "work": "/Users/m1/builds/pinkha-next-keyed-handler-baseline-r1-255b921a"
+    },
+    {
+      "bytes": 8146,
+      "gitBlob": "9a5aa1c51b03f863dee2bd086b52f6212061adad",
+      "methods": 10,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/native-controller-r3-isolated-baseline-r2/native-spec.json",
+      "sha256": "c36cd41211f0f2c99e7b146a83ee693f6e8e7a9d663f1cac13bc7550bda13203",
+      "source": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+      "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+      "work": "/Users/m1/builds/pinkha-next-synchronized-dictionary-baseline-r2-255b921a"
+    },
+    {
+      "bytes": 13537,
+      "gitBlob": "ae170770287179da0815907a294b24b07dbf9d32",
+      "methods": 13,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/native-spec.json",
+      "sha256": "2ae7466442fdf73aaf8e4d06b60f2cb6918f15f1ea6dd3d3ba35571ca0121a01",
+      "source": "808c5075ab260a57844ba2c5127c7e1299ec9ffe",
+      "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+      "work": "/Users/m1/builds/pinkha-next-task-stream-completion-r4-255b921a"
+    }
+  ],
+  "proposal": {
+    "AnytypeCore": "A new reviewed whole-original baseline/candidate cohort may carry all four byte-identical new fixtures and compose exactly three changed product paths. Retain all six old test files for whole target compilation; select forty new methods with per-case actual outcomes. This reduces four separate baseline/candidate package build pairs to one pair, without changing the package or dependencies.",
+    "TaskStream": "Keep the existing original AsyncTools package, its fourteen originals plus unchanged thirteen-case fixture, its two original pins, and its own test target. It is not in the original AnytypeCore dependency graph. A later single scheduling reservation could serialize two original package routes, but one AnytypeCore build cannot validate AsyncTools. Do not synthesize an umbrella manifest or drop either dependency graph.",
+    "cache": "No reuse of any consumed workspace/cache. Existing controllers and guards remain unchanged. Any future aggregate controller, exact source map, selectors, whole-source custody, current owners/resources, native allocation and baseline/candidate invocations require a distinct concrete review and grant.",
+    "current": "Engine source64MiB/256MiB Native0. All raw prior failures, immutable source refs, current foreign holds and physical original caches remain protected."
+  },
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "schema": "pinkha-original-anytypecore-and-async-tools-cohort-compatibility/1",
+  "status": "SOURCE_ASSESSMENT_ONLY_NO_AGGREGATE_BRANCH_OR_CONTROLLER",
+  "taskStreamFixture": {
+    "bytes": 19642,
+    "framework": "Swift Testing",
+    "gitBlob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+    "methods": [
+      "emptyOperationFinishesWithoutCancellingTheConsumer",
+      "finiteOperationPreservesEveryOrderedUTF8ValueAndDuplicate",
+      "completedProducerKeepsBufferedValuesForALateConsumer",
+      "heldProducerMayYieldAgainBeforeItsFinalCompletion",
+      "consumerCancellationReachesTheOriginalHeldProducerTask",
+      "earlyLoopExitAndLastStreamReleaseCancelTheOriginalProducer",
+      "cancellingOneTaskStreamPreservesTheIndependentFiniteStream",
+      "finiteOperationKeepsItsOriginalInheritedActorContext",
+      "completedOperationReleasesItsCaptureWhileTheStreamIsRetained",
+      "originalConvertDataFinishesAfterFiniteInputAndSkipsNilValues",
+      "originalConvertDataFinishesEmptyInputWithoutCallingItsTransform",
+      "originalConvertDataFinishesWhenItsOriginalTypeEraserConsumesAnInputError",
+      "rapidFiniteProducersKeepTheirIndependentBufferedCompletion"
+    ],
+    "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+    "ref": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+    "serialized": true,
+    "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb",
+    "suite": "TaskStreamCompletionTests",
+    "suiteTimeLimitMinutes": 1
+  }
+}
