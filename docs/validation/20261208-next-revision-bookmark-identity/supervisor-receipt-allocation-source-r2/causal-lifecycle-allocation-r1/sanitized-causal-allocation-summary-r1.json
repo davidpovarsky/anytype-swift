@@ -1,0 +1,90 @@
+{
+  "actualGCPChildrenReapedAndAbsent": 5,
+  "actualMacOvershootBytes": 6520832,
+  "allCompleteReceiptValuesEqual": true,
+  "atUTC": "2026-12-08T13:01:12.977569+00:00",
+  "bestObservedGCPCompleteReconcileBytes": 26619904,
+  "classification": "SANITIZED_OWN_GCP_ALLOCATION_SUMMARY_WITH_PRIVATE_HASH_REFERENCES; not a runtime receipt. Full foreign canonical lease values are retained privately, never filtered from controller input.",
+  "completeSupervisorResultsDifferOnlyInExpectedByteIdentity": true,
+  "completeValueSHA256": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+  "currentOwnNativeMiB": [
+    0,
+    0
+  ],
+  "currentOwnSourceMiB": [
+    64,
+    256
+  ],
+  "importSummary": {
+    "baselineBytes": 16830464,
+    "elapsed": 0.04853590298444033,
+    "originalParserAfterBytes": 18415616,
+    "originalParserBeforeBytes": 18022400
+  },
+  "kernelOnlyMeasurements": [
+    {
+      "elapsedSeconds": 0.12414452899247408,
+      "encoding": "pretty",
+      "kernelAfterContextBytes": 22331392,
+      "kernelBeforeContextBytes": 22331392,
+      "linuxKernelMaxRSSBytes": 29548544,
+      "mode": "original"
+    },
+    {
+      "elapsedSeconds": 0.15668708505108953,
+      "encoding": "pretty",
+      "kernelAfterContextBytes": 22331392,
+      "kernelBeforeContextBytes": 22331392,
+      "linuxKernelMaxRSSBytes": 28139520,
+      "mode": "derivative"
+    },
+    {
+      "elapsedSeconds": 0.06948351999744773,
+      "encoding": "compact",
+      "kernelAfterContextBytes": 22331392,
+      "kernelBeforeContextBytes": 22331392,
+      "linuxKernelMaxRSSBytes": 28119040,
+      "mode": "original"
+    },
+    {
+      "elapsedSeconds": 0.13633913395460695,
+      "encoding": "compact",
+      "kernelAfterContextBytes": 22331392,
+      "kernelBeforeContextBytes": 22331392,
+      "linuxKernelMaxRSSBytes": 26619904,
+      "mode": "derivative"
+    }
+  ],
+  "mac24Qualification": "UNQUALIFIED",
+  "macActions": 0,
+  "measurementLimits": "Linux kernel high-water values include the control process setup and do not equal the actual Mac supervisor measurement. Zero per-import high-water deltas do not prove zero allocated bytes below the existing high-water mark.",
+  "nativeActions": 0,
+  "newNativeProposed": false,
+  "noTraceAllocationInstrumentation": true,
+  "original15ImportsAndParserUnchanged": true,
+  "originalImportEvidence": {
+    "bytes": 3891,
+    "gitBlobSHA": "4335e52b0d7f435c202b9eec523aca4a728c5142",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/causal-lifecycle-allocation-r1/actual-original-import-allocation-r1.json",
+    "sha256": "7f73521eb39586046b29afa4ad51b1670d4c6c2bc89434966b8e815e6aec0c22"
+  },
+  "originalMacGuardBytes": 25165824,
+  "originalMacPeakBytes": 31686656,
+  "originalRuntimeAndAllFrozenControlsUnchanged": true,
+  "privateCompleteCompactInput": {
+    "bytes": 2461327,
+    "gitBlobSHA": "56428e8a4911fc77398d1c07944cf82ceda9ec8e",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/causal-lifecycle-allocation-r1/original-full-receipt-compact.private.json",
+    "sha256": "f0a1f343085250065581f863b1b3f126a93eff0630ecfdb19808f981c3992ea4"
+  },
+  "privateCompleteKernelEvidence": {
+    "bytes": 63584,
+    "gitBlobSHA": "f9ca30a8ddcc6e9bf781e5dda1c264ec0fd6e8f1",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/causal-lifecycle-allocation-r1/actual-original-kernel-encoding-allocation-r1.private.json",
+    "sha256": "682d71863f4f485be32fa381ba34f9580b7390be26b555b3b27ec3a6f385ab4e"
+  },
+  "removedOnlyWhitespaceBytes": 1422392,
+  "schema": "pinkha.bookmark.public-safe-causal-allocation-summary/1",
+  "sourceConclusion": "The accepted bounded sharing correction reduces allocations. Compact serialization preserves complete values and removes another 1,422,392 formatting bytes, but these measurements do not establish coverage of the actual 6,520,832-byte Mac overshoot. No additional runtime correction or changed hash backend is justified by the import observations alone.",
+  "sourceControllerSerializationEdited": false
+}
