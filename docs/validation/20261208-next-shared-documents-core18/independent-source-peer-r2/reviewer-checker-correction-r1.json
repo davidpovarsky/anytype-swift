@@ -1,0 +1,21 @@
+{
+  "cause": "The checker compared AST node object identities from two separate parses. Compare their already verified assignment line numbers instead. Remove an unused vacuous draft assert; the adjacent unconditional exact triple-binding predicate is retained. No producer source or actual evidence changed.",
+  "changes": [
+    [
+      "t=ast.parse(code);n=assignment(code,name);j=t.body.index(n);assert isinstance(t.body[j+1],ast.Assert)",
+      "t=ast.parse(code);n=assignment(code,name);j=next(i for i,x in enumerate(t.body) if isinstance(x,ast.Assign) and x.lineno==n.lineno);assert isinstance(t.body[j+1],ast.Assert)"
+    ],
+    [
+      " assert closure['sourceFreeze']==binds['freeze'] and closure['receipt']==binds['receipt']==receipt['frozenSource'] if False else True\n",
+      ""
+    ],
+    [
+      "reviewer-checker-diagnostic-r1.txt",
+      "reviewer-checker-diagnostic-r2.txt"
+    ]
+  ],
+  "correctedCheckerSHA256": "3070b9b22eda89a9bafc12e18fb1db69cfd908b5a7911a5b82d3cf416c529992",
+  "originalCheckerSHA256": "2510c3c6f600cd382ba2f1d2666a8776b801a1aa8e0acd62609f081fe086953d",
+  "retainedDiagnosticSHA256": "7ced530d8be7352c277ccb96151c85512b13156cebf9d51e33d3037b77a39a86",
+  "schema": "research-reviewer-only-checker-correction/1"
+}
