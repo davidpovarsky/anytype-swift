@@ -1,0 +1,32 @@
+{
+  "schema": "pinkha-original-independent-read-recovery-submission/1",
+  "atUTC": "2026-12-08T08:43:42.712089+00:00",
+  "recoveryGrant": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/root-one-fenced-transport-recovery-after-unknown-r6.json",
+    "bytes": 5641,
+    "sha256": "d9695acbcbf79545c4faefdc60a1d8f2ee775390a00593ea549c6a7093097b14"
+  },
+  "submission": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"job_id\":\"job_7e169a838fcf\",\"status\":\"running\",\"tool\":\"exec\",\"host\":\"host_d9371d7904a92eba\",\"message\":\"Task started in background as job_7e169a838fcf. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\\\"job_7e169a838fcf\\\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.\",\"poll_hint\":\"notifications_check\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "job_id": "job_7e169a838fcf",
+      "status": "running",
+      "tool": "exec",
+      "host": "host_d9371d7904a92eba",
+      "message": "Task started in background as job_7e169a838fcf. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_7e169a838fcf\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+      "poll_hint": "notifications_check"
+    },
+    "isError": false
+  },
+  "originalInvokerSHA256": "24e157cf8c910de939d8052fdf6656f25274e07f878bbb607a925874fe2b32dd",
+  "toolSubmissions": 2,
+  "actualMacReadMaximum": 1,
+  "NativeAuthorized": false,
+  "markerRemoved": false
+}

@@ -1,0 +1,103 @@
+{
+  "NativeInvocations": 0,
+  "actualMacInvocationKnown": false,
+  "additionalSubmissionAuthorized": false,
+  "atUTC": "2026-12-08T08:36:55.243523+00:00",
+  "fiveImmutableInputsExact": [
+    {
+      "bytes": 19425,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles.py",
+      "sha256": "c0e74f2e836e78cbb4d6523b2e6effa271e19cbef6fc6058bdb7fb5dc58be9df"
+    },
+    {
+      "bytes": 7662,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/launch-cold-control-independent-read-r6-current-roles.py",
+      "sha256": "3039cff02af8b458ffad54b4451578f4513354fe75c634691cc8510e30ccdc47"
+    },
+    {
+      "bytes": 20260,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/root-one-original-stage-independent-read-grant-r6.json",
+      "sha256": "4c22dfb349551e1ab4ee69afaacf4a2f7026238047bffce5eac484a3884c7d6a"
+    },
+    {
+      "bytes": 9504,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/full-public-source-and-actual-readback-r6.json",
+      "sha256": "9944d01b6d76c0909e5ed68ea0fb1708d2cdbc1fac65b5e51d85010ad04a9451"
+    },
+    {
+      "bytes": 4016,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/exclusive-independent-read-intent-r6.json",
+      "sha256": "3698909ec789aab139208b53002b3697f1bcfbc85ca9b902eddff49c1618ac45"
+    }
+  ],
+  "freshExactOutputObservations": [
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-transport.json"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-stdout.bin"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-stderr.bin"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-closure-r6-current-roles.json"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-controller-stage-r6-current-roles.json"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/independent-read-started-r6-current-roles.json"
+    }
+  ],
+  "invoker": {
+    "bytes": 2162,
+    "content": "import pathlib,hashlib,json,os,datetime,stat\nD=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1')\nexpected={'cold-control-independent-read-r6-current-roles.py': (19425, 'c0e74f2e836e78cbb4d6523b2e6effa271e19cbef6fc6058bdb7fb5dc58be9df'), 'launch-cold-control-independent-read-r6-current-roles.py': (7662, '3039cff02af8b458ffad54b4451578f4513354fe75c634691cc8510e30ccdc47'), 'root-one-original-stage-independent-read-grant-r6.json': (20260, '4c22dfb349551e1ab4ee69afaacf4a2f7026238047bffce5eac484a3884c7d6a'), 'full-public-source-and-actual-readback-r6.json': (9504, '9944d01b6d76c0909e5ed68ea0fb1708d2cdbc1fac65b5e51d85010ad04a9451'), 'exclusive-independent-read-intent-r6.json': (4016, '3698909ec789aab139208b53002b3697f1bcfbc85ca9b902eddff49c1618ac45')}\nfor name,(size,digest) in expected.items():\n p=D/name;s=p.lstat();b=p.read_bytes()\n assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and len(b)==s.st_size==size and hashlib.sha256(b).hexdigest()==digest\nfor name in ['cold-control-independent-read-r6-current-roles-transport.json', 'cold-control-independent-read-r6-current-roles-stdout.bin', 'cold-control-independent-read-r6-current-roles-stderr.bin', 'cold-control-independent-closure-r6-current-roles.json', 'cold-controller-stage-r6-current-roles.json', 'independent-read-started-r6-current-roles.json']:\n assert not os.path.lexists(D/name),name\nif os.getpgrp()!=os.getpid():os.setsid()\nrecord={'schema':'pinkha-heading-cold-independent-read-started/2','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-original-stage-independent-read-grant-r6.json'][1],'intentSHA256':expected['exclusive-independent-read-intent-r6.json'][1],'count':1,'nativeInvocations':0,'state':'ONE_ORIGINAL_LAUNCHER_EXEC_NOW'}\nwith (D/'independent-read-started-r6-current-roles.json').open('x') as f:json.dump(record,f,sort_keys=True,indent=2);f.write('\\n')\nos.execv('/usr/bin/python3',['/usr/bin/python3',str(D/'launch-cold-control-independent-read-r6-current-roles.py')])\n",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/invoke-one-independent-read-r6-current-roles.py",
+    "sha256": "24e157cf8c910de939d8052fdf6656f25274e07f878bbb607a925874fe2b32dd"
+  },
+  "mechanism": "Original never-removed atomic open(x) started marker occurs before every execv. At most one actual SSH can pass even if a separately authorized transport recovery races with a delayed first submission. No recovery submission has been made.",
+  "retained": {
+    "notifications": {
+      "answered_reports": [],
+      "broadcasts": [],
+      "completed": [],
+      "message": "No completed jobs yet. 1 still running: job_e9b8885e40b2 (~104.8s on development-server (host_d9371d7904a92eba)). No need to check again until the user asks or you need the result.",
+      "ok": true,
+      "orphaned": [],
+      "running": [
+        {
+          "elapsed_s": 104.8,
+          "host": "host_d9371d7904a92eba",
+          "host_name": "development-server",
+          "job_id": "job_e9b8885e40b2",
+          "tool": "script_run"
+        }
+      ]
+    },
+    "originalReconciliation": {
+      "duration": 0.08,
+      "ok": true,
+      "output": "{\"atUTC\": \"2026-12-08T08:36:09.809463+00:00\", \"outputs\": [{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-transport.json\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-stdout.bin\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-read-r6-current-roles-stderr.bin\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-control-independent-closure-r6-current-roles.json\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/cold-controller-stage-r6-current-roles.json\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/independent-r1/independent-read-started-r6-current-roles.json\", \"exists\": false}], \"readOnly\": true, \"MacQueries\": 0}",
+      "returncode": 0
+    },
+    "submissionError": {
+      "content": [
+        {
+          "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+          "type": "text"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "schema": "pinkha-original-r6-single-read-uncertain-submission-reconciliation/1",
+  "submissionState": "UNKNOWN_TOOL_TRANSPORT_ERROR_NO_JOB_ID",
+  "toolSubmissions": 1
+}
