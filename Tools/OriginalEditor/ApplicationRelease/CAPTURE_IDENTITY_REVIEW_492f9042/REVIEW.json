@@ -1,0 +1,66 @@
+{
+  "acting_agent": "/root/product_native_backlog",
+  "base_commit": "0c25ab96396bb37e9b362d68fc36a2003b2cbcb5",
+  "capture_controls": {
+    "evidence": "controls02",
+    "original_reader_sha256": "b80a1daf79430be3ebed711757886c982cd384b3ebd68f99137eaa231c72856a",
+    "passed": 16
+  },
+  "finished_at": "2026-12-08T18:59:40.405840+00:00",
+  "generated_native_outputs": 21,
+  "historical_helpers_modified": false,
+  "initial_fixture_failure": {
+    "native_acceptance_claimed": false,
+    "preserved": "controls01",
+    "reason": "Test PYTHONPATH selected older controller-parent source instead of the actual qualified source917 application-local reader; no predicate was weakened."
+  },
+  "native_and_cache_controls": {
+    "evidence": "controls01",
+    "passed": 26,
+    "replayed_after_pass": false
+  },
+  "native_compile_executed": false,
+  "native_runtime_executed": false,
+  "native_seal_predicates_modified": false,
+  "original_native_binding_inverse": "PASS",
+  "original_release_inverses": 39,
+  "original_split_dispatch_inverse": "PASS",
+  "parent_conversation": "conv-492f9042dcb94bc081e99d97a1aba144",
+  "qualified_application_source": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+  "source_changes_outside_downstream_release_controls": false,
+  "source_files": {
+    "Tools/OriginalEditor/ApplicationRelease/SPLIT_NATIVE_PROFILE_INVERSE.json": {
+      "bytes": 21539,
+      "sha256": "96a5d6b2d548562038b807447913b99316ecda67490e2f4fadf2dc8ab400a69c"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_release_capture_identity.py": {
+      "bytes": 5882,
+      "sha256": "1897b6838c6a6628fa02f33c6140ec6aa4f2b18ea01fe1b2d2cf72e335f4c7f5"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_split_release_consumer_failure_capture.py": {
+      "bytes": 17159,
+      "sha256": "bca5bbe9e7683f990262c0876c6e09c2579786111e4c09ce4c7c850891c9af66"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/application_split_release_launch_services.py": {
+      "bytes": 5661,
+      "sha256": "18ce1be6f5e9bb734c8d73cbbb2036e81f397aaa214b8de8ef406d1ac9d3114b"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/generate_split_native_profile.py": {
+      "bytes": 24721,
+      "sha256": "3a3446e9bd150fb0284d21777966626cf20a44d40ca6e905e3873f996bb30a1d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/run_application_split_release.py": {
+      "bytes": 39176,
+      "sha256": "f99f95e04df620004c083eb0a3f441da56d3d07490be4bb720ca3a9548b513e9"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_application_release_capture_identity.py": {
+      "bytes": 12520,
+      "sha256": "783e8a0ef5818edb78f1182ad30251e460dd5e73308a87027ae7945864ad6744"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/test_split_native_profile.py": {
+      "bytes": 12490,
+      "sha256": "3c505d67fac4d166086adbef917f445772b3e1c4f857ed4a243763537a0115e9"
+    }
+  },
+  "status": "PASS_FOCUSED_IDENTITY_AND_ORIGINAL_INVERSE_CONTROLS_NATIVE_NOT_RUN"
+}
