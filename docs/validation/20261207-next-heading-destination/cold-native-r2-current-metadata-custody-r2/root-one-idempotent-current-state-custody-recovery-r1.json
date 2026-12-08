@@ -1,0 +1,50 @@
+{
+  "schema": "pinkha-root-one-idempotent-custody-tool-recovery/1",
+  "atUTC": "2026-12-08T01:47:39.890202+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "ownerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "ownerRun": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "originalGrantSHA256": "bacc032b715795a4470946a11fd2d52f529cea11e1368dcfe2299702b8df04bf",
+  "originalDelivery": "UNKNOWN_MCP_INTERNAL_ERROR_NO_JOB_ID",
+  "reconciliation": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/first-submission-reconciliation-r1.json",
+    "bytes": 4284,
+    "sha256": "2fbca7595d525b0262b5a4d6766e704570cde952e06f951fe07e98d189ffbec3"
+  },
+  "RootFullInvokerReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/invoke-one-heading-current-state-custody-r2.py",
+    "bytes": 3488,
+    "sha256": "a9f1f909c4b987f29aa231331ff922f477f217bb459c96458547f288b11889f8",
+    "allSevenChecksRehashed": true,
+    "oneExecvOnly": true,
+    "exclusiveIntentOpenBeforeExecv": true,
+    "noIntentRemovalCode": true
+  },
+  "rootFreshIntentAndExecutionObservation": "ABSENT_AT_THIS_OBSERVATION_NOT_A_NONDELIVERY_CLAIM",
+  "authorizedAdditionalToolSubmissions": 1,
+  "maximumTotalCustodyToolSubmissions": 2,
+  "maximumActualCustodySSHInvocations": 1,
+  "onlyCommand": "/usr/bin/python3 /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/invoke-one-heading-current-state-custody-r2.py",
+  "exactSameInvokerRequired": true,
+  "doNotInvokeLauncherDirectly": true,
+  "reason": "The unchanged atomic exclusive intent creation precedes the only execv; a late original delivery and the one recovery therefore race through a single exclusive marker and at most one can launch custody. A loser must preserve the refusal.",
+  "freshInvokerGCPFloorStillRequired": true,
+  "noMarkerOrOutputDeletion": true,
+  "noThirdToolSubmission": true,
+  "noAutomaticRetry": true,
+  "onUnknownOrExistingIntent": "Preserve exact tool error/refusal and reconcile GCP evidence; do not resubmit again.",
+  "allOriginalScopeAndBoundsUnchanged": true,
+  "heldMacMiB": [
+    2624,
+    2304
+  ],
+  "separateGCPMiB": [
+    256,
+    512
+  ],
+  "historicalContinuity": "FAILED",
+  "cause": "UNATTRIBUTED",
+  "originalSealerPID": null,
+  "NativeAuthorized": false,
+  "resourceReleaseAuthorized": false
+}
