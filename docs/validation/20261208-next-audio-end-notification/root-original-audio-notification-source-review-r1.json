@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha.root-original-audio-notification-source-review/1",
+  "atUTC": "2026-12-08T12:27:43.950698+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "task": "1221277065297211",
+  "verdict": "SOURCE_CLEAR_FOR_ORIGINAL_APP_OWNER_HANDOFF_ONLY",
+  "baseline": "7a20d919ca856e161261a2e0d59cd360801afb9a",
+  "candidate": "9a34ec11052fb05689b9c67d41474736e25f3cc9",
+  "originalSharedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "wholeProductForwardReverseOperations": 3,
+  "sourceInverse": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source-r1/complete-original-source-and-fixture-inverse-r1.json",
+    "bytes": 15457,
+    "sha256": "c8f063793a81e5620e97b15da8e7eff1fdf75aaf5bc58185aa9b9ae2d5854d9b",
+    "gitBlob": "ef121de00f11797c4c1109b5263c2de96f831f91"
+  },
+  "originalPlayer": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayer.swift",
+    "bytes": 6061,
+    "sha256": "cfd4926fbc749c73c81b328f670baf88d655f39bc2c6b60179a52beec91841df",
+    "gitBlob": "436d31bc005643731892929fd170dc0242de5f92"
+  },
+  "candidatePlayer": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayer.swift",
+    "bytes": 6362,
+    "sha256": "17063cacc69de87e40fbbb84b767d67e64c586ef4ebac573960c5efac138ba19",
+    "gitBlob": "6848844ca755e5033e19a80214d97db25d822af9"
+  },
+  "sameFullFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source-r1/candidate/AnytypeTests/AnytypeAudioPlayerNotificationOwnershipTests.swift",
+    "bytes": 14526,
+    "sha256": "c5e4a7ade5608365e8919e14f713a045bce3aab8f4be35301966550afa8195b3",
+    "gitBlob": "5cae9da751e500815eda4c6e9677630e2b63b910"
+  },
+  "fullReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source-r1/full-public-source-readback-r1.json",
+    "bytes": 5777,
+    "sha256": "4043361bc3a92ba3601fff41db44f57d22f78d41a3d08cde29ac67b06c3ab919",
+    "gitBlob": "005cb50df106b07d4964941f89d35c49b538401f"
+  },
+  "fullVerifiedPublicBodies": 7,
+  "fullVerifiedPublicBytes": 61328,
+  "actualGitAncestryAndExactScope": true,
+  "unchangedOriginalDeclarations": [
+    "var isPlaying: Bool {",
+    "func duration() async -> Double? {",
+    "var currentTime: Double {",
+    "init() {",
+    "deinit {",
+    "private func setupMPCommandCenter() {",
+    "private func updatePlayingInfo() {",
+    "func setAudio(playerItem: AVPlayerItem?, name: String, delegate: some AnytypeAudioPlayerDelegate) {",
+    "func play() {",
+    "func pause() {",
+    "func setTrackTime(value: Double, completion: @escaping @MainActor () -> Void) {",
+    "@objc func playerItemDidPlayToEndTime() {",
+    "@objc func handleInterruption(notification: Notification) {"
+  ],
+  "protectedOriginalInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayerProtocol.swift",
+      "bytes": 606,
+      "sha256": "bbf7584a8c28a75904856b350be345216edcaa81cb9b59ec8dd32609c692f410",
+      "gitBlob": "0bfdb773a1f25cb853717b5896fd0efe86c0a524"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/PlayerItemStateObservation.swift",
+      "bytes": 1725,
+      "sha256": "61c13dbcd9fd7226488bd4f62ead62dcfeb6390267f89d884f71eaa975598844",
+      "gitBlob": "08c30b34b3774d2ce7bed2b4dc43434bd9bf5224"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeSharedAudioplayer.swift",
+      "bytes": 1824,
+      "sha256": "179a648e6d075ddf2b7ba3059ab2614e73d26f0e879e2b1229c217efba511a6a",
+      "gitBlob": "ae3367ef6a3a206072201d3ce3029c45d8ec31af"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockPlayerDelegate.swift",
+      "bytes": 2294,
+      "sha256": "7ed94a49c131767efe2df853de8addfcc6e561c0788f814dd9b9110efec92489",
+      "gitBlob": "52244e8d5c07550a576137f96f898ab617cc97a7"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockViewModel.swift",
+      "bytes": 4504,
+      "sha256": "80147f2dada242cff8f4c9bfb7f59d328cf74f5319d72c6b143fdf13b5838504",
+      "gitBlob": "92aa5badea25f89fd2fe0693ff3b2be6b21972de"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockContentView.swift",
+      "bytes": 2279,
+      "sha256": "96cc38a7500c0026f3918f9ce5a26b4106fbea6c0b4df4115e615d9f4a809c37",
+      "gitBlob": "39ce8bae4d02993e7f6f20efc494085c00a9f595"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Video/VideoBlockContentView.swift",
+      "bytes": 1882,
+      "sha256": "e99a555b882b8ef38736097bb004352ca7a63e8019cdd903e3c32bc4c3f4e2b8",
+      "gitBlob": "0afa0e896aa5ee9314f5cc348550cc2d9d9491ef"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Video/VideoBlockViewModel.swift",
+      "bytes": 2933,
+      "sha256": "f6a3f4f12f73fa144e0ded9522546b83c1e95264288dbf9bd709187575482946",
+      "gitBlob": "beb267827634d20940fd012661f527282de6d535"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/FrameworkExtensions/Combine/CombineExtension.swift",
+      "bytes": 2392,
+      "sha256": "824bb30ecad16a1ee5bc05856033a113ea98f8532e05826033c6e9ef8d1bf941",
+      "gitBlob": "bd4174db18647d08e2f92ab9a5a147f710676f43"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/FrameworkExtensions/Combine/Publisher+Sink.swift",
+      "bytes": 470,
+      "sha256": "c0e4607232fb12bbd34fd9273f1ffdcee73f45c1c1fcf6fbf42a757ee5828759",
+      "gitBlob": "731ca28cfc13050018f14e2a2938184c31e8b998"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/next-original-media-ui-read-r1/source/Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/AudioPlaybackConfigurator.swift",
+      "bytes": 371,
+      "sha256": "fd17f9fb40e3993ce8babc25b243ce72bfa8360dca877385336f05441c714b48",
+      "gitBlob": "dd8e9c7e6415a7bd3462130683f0bb8e7ba4e655"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source/Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    }
+  ],
+  "semanticFindings": [
+    "The original object:nil selector accepted end notifications from unrelated and retired AVPlayerItems and invoked the current seek/delegate handler.",
+    "The candidate retains one cancellable in the same original player and uses weak self; no replacement player, editor, renderer, repository or target is introduced.",
+    "Actual original receiveOnMain returns receive(on: DispatchQueue.main); candidate filters identical current AVPlayerItem at actual main delivery, not earlier posting time.",
+    "Actual original sinkOnMain chooses a branch at subscription time; it is correctly not used as a guarantee for later background emissions.",
+    "The original seek(to: .zero), current delegate invocation, interruption behavior, periodic observer, remote controls and current item replacement stay byte-exact.",
+    "All eight real original AnytypeTests fixtures were read in full: same-local-WAV distinct identities, retired/replacement delegate, nil/nonitem/current-nil, actual background post and queued stale item, and valid completion after rejected foreign events.",
+    "The queued replacement fixture occupies main only until the finite real background NotificationCenter post completes, changes the item, then drains original main delivery.",
+    "Both refs retain the identical full fixture; finite real AVPlayer status/seek waits and delegate/time assertions remain. No fixture assertion was relaxed."
+  ],
+  "native": "NOT_RUN",
+  "SwiftCompile": "NOT_RUN",
+  "App8": "NOT_RUN",
+  "devices": "NOT_RUN",
+  "newNativeAllocation": false,
+  "resourceRole": "PDF160MiBdisk/256MiBRAM source only under Rootd418; original App owners remain held.",
+  "nextAction": "Publish this own source review normally with complete readback and hand off exact baseline/candidate plus unchanged fixture to original App owners. Execute only through their existing original AnytypeTests/Anytype.app ownership window; no alternate host or acceptance claim.",
+  "classification": "Own source/fixture analysis and source hashes only; raw foreign ownership and lease records remain private."
+}
