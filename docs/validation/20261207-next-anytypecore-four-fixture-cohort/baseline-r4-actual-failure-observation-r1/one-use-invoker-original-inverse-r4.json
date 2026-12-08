@@ -1,0 +1,88 @@
+{
+  "actualOutputPathsAbsent": true,
+  "at": "2026-12-08T04:33:45.070887+00:00",
+  "derivative": {
+    "bytes": 1947,
+    "gitBlobSHA": "6cf414f8439c9c41e871d7931bac14c039907d91",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/authorized-one-raw-read-invocation-r4.template.py",
+    "sha256": "9f476cb0da009c4e520fc987279e64fded66787da8937f816e6c214a78a4d407"
+  },
+  "grant": {
+    "bytes": 7065,
+    "gitBlobSHA": "ace1164bd3260bae5f3a91dbda59f778744d846d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/root-one-original-complete-raw-read-r4.json",
+    "sha256": "8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f"
+  },
+  "newBody": "import pathlib,hashlib,json,os,sys,datetime\nP=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1\")\nSELF=P/\"authorized-one-raw-read-invocation-r1.py\"\nactual=pathlib.Path(__file__).read_bytes()\nassert not os.path.lexists(SELF)\nwith SELF.open(\"xb\") as f:f.write(actual)\nfor n,h in ((\"actual-failure-mac1-r2.py\",\"bbb3763336bbd23e6a8aeaba905643a95cbe0f6d44169313c2dfeb3f19f00b58\"),(\"launch-actual-failure-read-r1.py\",\"a0997df63f37039fa1354135212ec7707904550b0714af19634315fa343e7ccf\"),(\"whole-original-reader-inverse-r1.json\",\"370a0e59e14a3576a015af2a0d5afe372d59eb655b583c1058a0fae33fa88294\"),(\"root-one-original-complete-raw-read-r4.json\",\"8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f\")):\n assert hashlib.sha256((P/n).read_bytes()).hexdigest()==h\nfor n in (\"actual-failure-mac1-r2.stdout\",\"actual-failure-mac1-r2.stderr\",\"actual-failure-mac1-r2.json\",\"actual-failure-audit-transport-r2.json\",\"root-one-read-invocation-intent-r1.json\"):\n assert not os.path.lexists(P/n),n\nrecord={\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"ppid\":os.getppid(),\"kind\":\"AUTHORIZED_ORIGINAL_FAILURE_READ_ONLY\",\"originalNativeJob\":\"job_8d12acd3e1c8\",\"nativeInvocationCount\":0,\"sourceSHA256\":hashlib.sha256(actual).hexdigest(),\"authorization\":\"Root 8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f one original bounded raw read; no native replay\"}\nrecord.update(agent_id=\"agent-e5f3e53795564c35a8d9e0db3f7368b4\",run=\"chat-3c33b21eeb3f4aae90058dc1f3074308\",grantSHA256=\"8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f\",automaticRetry=False,resourceRelease=False)\nwith (P/\"root-one-read-invocation-intent-r1.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True);f.write(\"\\n\")\nos.execv(sys.executable,[sys.executable,str(P/\"launch-actual-failure-read-r1.py\")])\n",
+  "noAddedHelpersOrObservationMechanism": true,
+  "oneUseSelfFileAndIntentAbsent": true,
+  "operations": [
+    {
+      "afterSHA256": "d9b04332dbfa69ce4c7bcced9b6a8e3f2ad8a06743751f46ff788cd227158703",
+      "beforeSHA256": "3a4984548f2d8e24013bcb951c55bef7111939b582997db99a49620bf4e7beb4",
+      "exactOccurrences": 1,
+      "new": "baseline-r4-actual-failure-observation-r1",
+      "old": "baseline-r3-actual-failure-observation-r1"
+    },
+    {
+      "afterSHA256": "4724b19ec8355cfa9dac01809df9e14fda3466d6151f5ec59f0b631e13c4948a",
+      "beforeSHA256": "d9b04332dbfa69ce4c7bcced9b6a8e3f2ad8a06743751f46ff788cd227158703",
+      "exactOccurrences": 1,
+      "new": "bbb3763336bbd23e6a8aeaba905643a95cbe0f6d44169313c2dfeb3f19f00b58",
+      "old": "d9e8d8c8b409b30a837e88a80e9a21c1160e2321ef59de01799d7855ab8f2f7b"
+    },
+    {
+      "afterSHA256": "963ac65ee4a03a7190fca357480faa8971af30c10698e85b90eadae519ba7392",
+      "beforeSHA256": "4724b19ec8355cfa9dac01809df9e14fda3466d6151f5ec59f0b631e13c4948a",
+      "exactOccurrences": 1,
+      "new": "a0997df63f37039fa1354135212ec7707904550b0714af19634315fa343e7ccf",
+      "old": "dd6385d470fe75f88c9ba05a0b0b2035225bbb578a41bead3fac5a2181262efa"
+    },
+    {
+      "afterSHA256": "ca542c65545b05b70b02f27b7bb0d78558fbb64a15d49f29afba960fa0f91c73",
+      "beforeSHA256": "963ac65ee4a03a7190fca357480faa8971af30c10698e85b90eadae519ba7392",
+      "exactOccurrences": 1,
+      "new": "whole-original-reader-inverse-r1.json",
+      "old": "whole-reader-source-inverse-r1.json"
+    },
+    {
+      "afterSHA256": "5eac2d25d42284683390ba561857ff58a508bb0daef8725b99eecc6e3f64c4e4",
+      "beforeSHA256": "ca542c65545b05b70b02f27b7bb0d78558fbb64a15d49f29afba960fa0f91c73",
+      "exactOccurrences": 1,
+      "new": "370a0e59e14a3576a015af2a0d5afe372d59eb655b583c1058a0fae33fa88294",
+      "old": "9065b14709167cf332e4c36f0028d8c2a724b35a78a5ec9ed094089d08e51739"
+    },
+    {
+      "afterSHA256": "57b8c3dd4d0151003618ae521cce7bfa112a335a1f40abdf30e9a60033086f12",
+      "beforeSHA256": "5eac2d25d42284683390ba561857ff58a508bb0daef8725b99eecc6e3f64c4e4",
+      "exactOccurrences": 1,
+      "new": "root-one-original-complete-raw-read-r4.json",
+      "old": "root-one-original-raw-read-grant-r1.json"
+    },
+    {
+      "afterSHA256": "366c7793d9df4d8832abf71f0d9543d4672b2d1ca58aa22a4e64608f110c2599",
+      "beforeSHA256": "57b8c3dd4d0151003618ae521cce7bfa112a335a1f40abdf30e9a60033086f12",
+      "exactOccurrences": 3,
+      "new": "8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f",
+      "old": "d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b"
+    },
+    {
+      "afterSHA256": "9f476cb0da009c4e520fc987279e64fded66787da8937f816e6c214a78a4d407",
+      "beforeSHA256": "366c7793d9df4d8832abf71f0d9543d4672b2d1ca58aa22a4e64608f110c2599",
+      "exactOccurrences": 1,
+      "new": "job_8d12acd3e1c8",
+      "old": "job_b33cbbcdaf89"
+    }
+  ],
+  "original": {
+    "bytes": 1942,
+    "gitBlobSHA": "aa008e6d933efabb995ca868a135dd964fd68254",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-actual-failure-observation-r1/authorized-one-raw-read-invocation-r1.py",
+    "sha256": "3a4984548f2d8e24013bcb951c55bef7111939b582997db99a49620bf4e7beb4"
+  },
+  "originalBody": "import pathlib,hashlib,json,os,sys,datetime\nP=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-actual-failure-observation-r1\")\nSELF=P/\"authorized-one-raw-read-invocation-r1.py\"\nactual=pathlib.Path(__file__).read_bytes()\nassert not os.path.lexists(SELF)\nwith SELF.open(\"xb\") as f:f.write(actual)\nfor n,h in ((\"actual-failure-mac1-r2.py\",\"d9e8d8c8b409b30a837e88a80e9a21c1160e2321ef59de01799d7855ab8f2f7b\"),(\"launch-actual-failure-read-r1.py\",\"dd6385d470fe75f88c9ba05a0b0b2035225bbb578a41bead3fac5a2181262efa\"),(\"whole-reader-source-inverse-r1.json\",\"9065b14709167cf332e4c36f0028d8c2a724b35a78a5ec9ed094089d08e51739\"),(\"root-one-original-raw-read-grant-r1.json\",\"d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b\")):\n assert hashlib.sha256((P/n).read_bytes()).hexdigest()==h\nfor n in (\"actual-failure-mac1-r2.stdout\",\"actual-failure-mac1-r2.stderr\",\"actual-failure-mac1-r2.json\",\"actual-failure-audit-transport-r2.json\",\"root-one-read-invocation-intent-r1.json\"):\n assert not os.path.lexists(P/n),n\nrecord={\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"ppid\":os.getppid(),\"kind\":\"AUTHORIZED_ORIGINAL_FAILURE_READ_ONLY\",\"originalNativeJob\":\"job_b33cbbcdaf89\",\"nativeInvocationCount\":0,\"sourceSHA256\":hashlib.sha256(actual).hexdigest(),\"authorization\":\"Root d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b one original bounded raw read; no native replay\"}\nrecord.update(agent_id=\"agent-e5f3e53795564c35a8d9e0db3f7368b4\",run=\"chat-3c33b21eeb3f4aae90058dc1f3074308\",grantSHA256=\"d0e79cbb0297842405e699e66e7d0aeafb2c8893f54d2102cf840bd7b6930d5b\",automaticRetry=False,resourceRelease=False)\nwith (P/\"root-one-read-invocation-intent-r1.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True);f.write(\"\\n\")\nos.execv(sys.executable,[sys.executable,str(P/\"launch-actual-failure-read-r1.py\")])\n",
+  "preservedOriginalSequence": "create-exclusive actual source; validate exact source/grant hashes; require all outputs absent; create-exclusive intent; same-PID exec original launcher",
+  "runtimeNotExecuted": true,
+  "schema": "pinkha.original-one-use-raw-reader-invoker-inverse/1",
+  "wholeForwardAndReverseExact": true
+}
