@@ -13,6 +13,7 @@ final class PinkhaResearchQuestionStudySession {
     private(set) var state: PinkhaResearchQuestionStudy
     private(set) var error: Error?
     private var task: Task<Void, Never>?
+    private var taskID: UUID?
     private var closedReviewID: UUID?
 
     init(model: PinkhaResearchWorkspaceModel, state: PinkhaResearchQuestionStudy) {
@@ -30,15 +31,18 @@ final class PinkhaResearchQuestionStudySession {
 
     func hideReview(_ presentationID: UUID) {
         state.hideReview(presentationID)
-        if state.phase == .retired { task?.cancel(); task = nil }
+        if state.phase == .retired { task?.cancel(); task = nil; taskID = nil }
     }
 
     func perform(_ kind: PinkhaResearchQuestionStudy.ActionKind) {
         guard isCurrent, kind != .edit || model.canEdit(),
               let request = state.begin(kind) else { return }
         error = nil
+        taskID = request.id
         task = Task {
-            defer { task = nil }
+            defer {
+                if taskID == request.id { task = nil; taskID = nil }
+            }
             do {
                 try await model.validateQuestionStudyAction(request)
                 try Task.checkCancellation()
@@ -54,6 +58,54 @@ final class PinkhaResearchQuestionStudySession {
         }
     }
 
+    // Each card callback retains its own content identity. Returning from an
+    // index to the same UUID/snapshot cannot revive the old card's callbacks.
+    func performFromReview(_ kind: PinkhaResearchQuestionStudy.ActionKind, contentID: UUID) {
+        guard acceptsReviewCallback(contentID) else { return }
+        perform(kind)
+    }
+
+    func refreshFromReview(contentID: UUID) {
+        guard acceptsReviewCallback(contentID) else { return }
+        refresh()
+    }
+
+    func showIndex(from contentID: UUID) {
+        guard acceptsReviewCallback(contentID), isCurrent,
+              state.beginNavigationIndex() != nil else { return }
+        error = nil
+    }
+
+    func select(_ questionID: UUID, from ticket: PinkhaResearchQuestionStudy.NavigationIndex) {
+        guard state.navigationIndex?.id == ticket.id else { return }
+        guard isCurrent else {
+            if state.invalidateNavigationIndex(ticket) { error = PinkhaResearchError.missingItem }
+            return
+        }
+        guard let request = state.beginSelection(questionID, from: ticket) else { return }
+        error = nil
+        taskID = request.id
+        task = Task {
+            defer {
+                if taskID == request.id { task = nil; taskID = nil }
+            }
+            do {
+                // The unchanged WorkspaceModel checks the same captured current
+                // authority before and after its original authorized native read.
+                try await model.validateQuestionStudyAction(request)
+                try Task.checkCancellation()
+                _ = state.accept(request)
+            } catch {
+                if state.fail(request) { self.error = error }
+            }
+        }
+    }
+
+    private func acceptsReviewCallback(_ contentID: UUID) -> Bool {
+        contentID == state.reviewContentID && state.navigationIndex == nil
+            && state.reviewIsVisible && state.phase == .reviewing
+    }
+
     /// This is invoked by WorkspaceView's actual sheet onDismiss, not by
     /// onDisappear, a delay, a binding write or the original editor's save Task.
     func reviewDidDismiss(_ presentationID: UUID,
@@ -61,11 +113,14 @@ final class PinkhaResearchQuestionStudySession {
         guard presentationID == state.reviewID else { return }
         closedReviewID = presentationID
         guard let request = state.reviewDidDismiss(presentationID) else {
-            if state.phase == .retired { task?.cancel(); task = nil }
+            if state.phase == .retired { task?.cancel(); task = nil; taskID = nil }
             return
         }
+        taskID = request.id
         task = Task {
-            defer { task = nil }
+            defer {
+                if taskID == request.id { task = nil; taskID = nil }
+            }
             do {
                 try await model.validateQuestionStudyAction(request)
                 try Task.checkCancellation()
@@ -93,8 +148,11 @@ final class PinkhaResearchQuestionStudySession {
 
     private func reload(_ request: PinkhaResearchQuestionStudy.Refresh) {
         error = nil
+        taskID = request.id
         task = Task {
-            defer { task = nil }
+            defer {
+                if taskID == request.id { task = nil; taskID = nil }
+            }
             // Cancel and Save are deliberately indistinguishable here. Only this
             // fresh original read supplies the accepted values for continued study.
             await model.reload()
@@ -114,6 +172,7 @@ final class PinkhaResearchQuestionStudySession {
         state.retire()
         task?.cancel()
         task = nil
+        taskID = nil
     }
 }
 
@@ -133,6 +192,7 @@ struct PinkhaResearchQuestionStudyControls {
     let open: () -> Void
     let edit: () -> Void
     let refresh: () -> Void
+    var showIndex: (() -> Void)? = nil
 }
 
 struct PinkhaResearchQuestionStudyView: View {
@@ -141,19 +201,129 @@ struct PinkhaResearchQuestionStudyView: View {
     private struct ContentID: Hashable {
         let question: UUID
         let snapshot: UUID
+        let reviewContent: UUID
     }
 
     var body: some View {
         let state = session.state
-        PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,
-            study: .init(position: state.index + 1, count: state.entries.count,
-                         missingCount: state.missingCount, isMissing: state.current.isMissing,
-                         isCurrent: session.isCurrent, isBusy: session.isBusy,
-                         hasPrevious: state.hasPrevious, hasNext: state.hasNext, error: session.error,
-                         previous: { session.perform(.previous) }, next: { session.perform(.next) },
-                         open: { session.perform(.open) }, edit: { session.perform(.edit) },
-                         refresh: { session.refresh() }))
-            .id(ContentID(question: state.current.id, snapshot: state.snapshotID))
-            .accessibilityIdentifier("pinkha-question-study")
+        let contentID = state.reviewContentID
+        Group {
+            if let ticket = state.navigationIndex {
+                PinkhaResearchQuestionStudyIndexView(session: session, ticket: ticket)
+            } else {
+                PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,
+                    study: .init(position: state.index + 1, count: state.entries.count,
+                                 missingCount: state.missingCount, isMissing: state.current.isMissing,
+                                 isCurrent: session.isCurrent, isBusy: session.isBusy,
+                                 hasPrevious: state.hasPrevious, hasNext: state.hasNext, error: session.error,
+                                 previous: { session.performFromReview(.previous, contentID: contentID) },
+                                 next: { session.performFromReview(.next, contentID: contentID) },
+                                 open: { session.performFromReview(.open, contentID: contentID) },
+                                 edit: { session.performFromReview(.edit, contentID: contentID) },
+                                 refresh: { session.refreshFromReview(contentID: contentID) },
+                                 showIndex: { session.showIndex(from: contentID) }))
+                    .id(ContentID(question: state.current.id, snapshot: state.snapshotID,
+                                  reviewContent: contentID))
+            }
+        }
+        .accessibilityIdentifier("pinkha-question-study")
+    }
+}
+
+/// Replaces only the inner card while the same original outer review sheet stays
+/// alive. List instantiates visible rows lazily; stable UUIDs remain the identity.
+private struct PinkhaResearchQuestionStudyIndexView: View {
+    let session: PinkhaResearchQuestionStudySession
+    let ticket: PinkhaResearchQuestionStudy.NavigationIndex
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    private var he: Bool { locale.language.languageCode?.identifier == "he" }
+    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+
+    var body: some View {
+        let state = session.state
+        let canSelect = state.phase == .selecting
+        NavigationStack {
+            List {
+                Section {
+                    AnytypeText(tr("\(state.entries.count) קושיות בסבב הנוכחי",
+                                   "\(state.entries.count) questions in this working set"),
+                                style: .bodyRegular)
+                    if !session.isCurrent {
+                        AnytypeText(tr("הרשימה השתנתה או אינה זמינה. חזור לקושיה ורענן את הסבב.",
+                                       "The snapshot changed or is unavailable. Return to the question and refresh the working set."),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-question-study-index-stale")
+                    }
+                    if !canSelect {
+                        ProgressView(tr("בודק את הקושיות…", "Checking questions…"))
+                            .accessibilityIdentifier("pinkha-question-study-index-checking")
+                    }
+                } footer: {
+                    Text(tr("מופיעות כאן רק הקושיות שנכללו בפתיחת הסבב, בסדר המקורי שלהן.",
+                            "Only the questions captured when this working set opened appear here, in their original order."))
+                }
+                Section {
+                    ForEach(state.entries) { entry in
+                        Button {
+                            session.select(entry.id, from: ticket)
+                        } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    if let position = state.position(of: entry.id) {
+                                        AnytypeText(tr("קושיה \(position + 1)", "Question \(position + 1)"),
+                                                    style: .caption1Regular)
+                                            .foregroundStyle(Color.Text.secondary)
+                                    }
+                                    AnytypeText(entry.question.text, style: .bodyRegular)
+                                        .lineLimit(3)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    AnytypeText(PinkhaResearchQuestionKindText.label(entry.question.kind, hebrew: he),
+                                                style: .caption1Regular)
+                                        .foregroundStyle(Color.Text.secondary)
+                                    AnytypeText(entry.isMissing
+                                        ? tr("אינה קיימת בקריאה העדכנית · הטקסט האחרון נשמר לעיון",
+                                             "Absent from the current read · last accepted text retained")
+                                        : entry.question.state == .resolved
+                                            ? tr("נפתר", "Resolved") : tr("פתוח", "Open"),
+                                        style: .caption1Regular)
+                                        .foregroundStyle(Color.Text.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                if entry.id == ticket.originQuestionID {
+                                    Image(systemName: "checkmark")
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!canSelect || !session.isCurrent)
+                        .accessibilityValue(entry.id == ticket.originQuestionID
+                            ? tr("הקושיה הנוכחית", "Current question") : "")
+                        .accessibilityIdentifier("pinkha-question-study-index-row-\(entry.id.uuidString)")
+                    }
+                }
+            }
+            .navigationTitle(tr("בחירת קושיה בסבב", "Choose a question"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("חזרה לקושיה", "Return to question")) {
+                        session.select(ticket.originQuestionID, from: ticket)
+                    }
+                    .disabled(!canSelect)
+                    .accessibilityIdentifier("pinkha-question-study-index-cancel")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(tr("סגירת הסבב", "Close working set")) { dismiss() }
+                        .accessibilityIdentifier("pinkha-question-study-index-close")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .accessibilityIdentifier("pinkha-question-study-index-list")
     }
 }

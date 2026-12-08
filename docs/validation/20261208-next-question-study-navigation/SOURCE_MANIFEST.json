@@ -1,0 +1,93 @@
+{
+  "atUTC": "2026-12-08T11:31:08.880585+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "branch": "codex/chatgpt-wave15-next-question-study-navigation-20261208",
+  "candidateFiles": [
+    {
+      "bytes": 16689,
+      "gitBlob": "f87d58099074d001e8ce9c10a3407d3854d4e6ae",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "sha256": "af0ea14f431a328fa67a7bcb144cbd84ac8ee0b4a60cb3328bc8d5862a3784e9"
+    },
+    {
+      "bytes": 15165,
+      "gitBlob": "416a408621a5a5fd73501cad90a18788049e9b7c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+      "sha256": "84e1780ae35d51890e966716c3130691c86131d488cba4f455ebaa8405c1ffad"
+    },
+    {
+      "bytes": 21279,
+      "gitBlob": "cabcba84b91e116467a781f89dfde668f410d071",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "sha256": "08ada2493503acca7ca9b5cd0d41bb3cf2fee8ce7c52bacf65e01678938bfe15"
+    },
+    {
+      "bytes": 16218,
+      "gitBlob": "bf52c1b884dd0893b554277bc83e41535a9713f0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift",
+      "sha256": "ad14374e578d7787e3052f4f4bcc7b58d54d9fef9798b71fbe4b6178c501e0a6"
+    }
+  ],
+  "changes": {
+    "Core": "Immutable UUID lookup, captured index ticket, one-use direct selection, full captured payload validation and lifecycle retirement",
+    "ReviewView": "Optional Choose question button only; all existing original source navigation/removal/dismissal paths unchanged",
+    "StudyView": "Lazy native List in the original outer review presentation; captured card/index identities; original authorized read; original async handles fenced by request ID",
+    "newTests": "Ten genuine original-type direct UUID/hidden payload/lifetime/8192-row fixtures"
+  },
+  "claim": {
+    "bytes": 4555,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/current-ownership-and-implementation-claim-r1.json",
+    "sha256": "28a20d96648057bf28639ec4795c11badf1e8410a257bdfa4a144715d897ae80"
+  },
+  "newMethods": [
+    "testDirectSelectionUsesCapturedUUIDAndOriginalFilteredOrder",
+    "testIdenticalLabelsAndUnicodePayloadsKeepDistinctOriginalIDs",
+    "testIndexTicketIsConsumedBeforeReadAndCannotAffectReplacement",
+    "testDirectSelectionValidatesEveryHiddenCapturedPayloadAndDuplicate",
+    "testUnknownUUIDCannotBypassIndexOrConsumeValidTicket",
+    "testReturnToOriginUsesSameFreshValidationAndRetainsOuterContext",
+    "testInteractiveCloseRetiresIndexAndPendingReadWithoutLateSelection",
+    "testRefreshKeepsLookupAndMissingRowsButRetiresOldIndexEpoch",
+    "testSelectedQuestionStillUsesOriginalDismissalEditorAndRefreshRoute",
+    "testLargeCapturedGroupHasDirectStableLookupWithoutDeduplicationOrReordering"
+  ],
+  "oldFixture": {
+    "bytes": 16474,
+    "gitBlob": "05b9ff89b44b82839dedc00e50667bc4e1ff7b04",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyTests.swift",
+    "sha256": "44e09b61e5647fff004989ba683952c876626aa4a882770b5de9f2c7e44305df"
+  },
+  "oldMethods": [
+    "testCapturesOnlyOriginalFilteredOrderAndKeepsWholeHebrewText",
+    "testActionUsesOriginalFullPayloadAndRejectsEveryRetargetedField",
+    "testDocumentScopeAndAmbiguousCapturedIDsCannotAlias",
+    "testNavigationRejectsLateCompletionsAndInteractiveCloseCancelsPendingEdit",
+    "testOriginalEditorRequiresRealMatchingDismissalAndSecondReadAdmission",
+    "testEditorDismissalRefreshesActualValuesWithoutAssumingSaveOrChangingMembership",
+    "testDeletedQuestionRetainsTextButCannotOpenOrEditAndMayBeReconciledAgain",
+    "testFailedAndAmbiguousRefreshPreservesLastTextAndRejectsReusedEpoch",
+    "testClosingVisibleRefreshRetiresLateOutcomesButHiddenEditorRefreshSurvives",
+    "testLongWorkingSetNavigatesEveryCapturedQuestionWithoutAddingOrReordering"
+  ],
+  "originalCoreFixtureMethodsTotal": 20,
+  "owner": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "runtime": {
+    "AppGrammar": "NOT_RUN",
+    "AppTypecheck": "NOT_RUN",
+    "MountedApp": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "RTLDevice": "NOT_RUN",
+    "performanceMeasurement": "NOT_RUN; source has immutable O(1) UUID lookup and linear captured validation"
+  },
+  "schema": "question-study-direct-uuid-source-manifest/1",
+  "separateGCPMiB": [
+    256,
+    512
+  ],
+  "sourceBudgetMiB": [
+    64,
+    256
+  ],
+  "task": "1221276193144984"
+}

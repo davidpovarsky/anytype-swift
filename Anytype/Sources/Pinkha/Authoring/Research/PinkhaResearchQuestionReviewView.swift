@@ -171,6 +171,11 @@ struct PinkhaResearchQuestionReviewView: View {
                                "This working set contains the questions displayed when it was opened, in their original order."),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
+                if let showIndex = study.showIndex {
+                    Button(tr("בחירת קושיה בסבב", "Choose a question"), systemImage: "list.number", action: showIndex)
+                        .disabled(!study.isCurrent || study.isBusy)
+                        .accessibilityIdentifier("pinkha-question-study-index")
+                }
                 HStack {
                     Button(tr("הקודמת", "Previous"), systemImage: "chevron.backward", action: study.previous)
                         .disabled(!study.hasPrevious || !study.isCurrent || study.isBusy)
