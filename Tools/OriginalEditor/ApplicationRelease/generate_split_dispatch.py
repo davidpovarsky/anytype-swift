@@ -46,7 +46,21 @@ def generate(original_path, destination):
     compiler_main = main.replace("'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'} else 1",
                                  "'COMPILER_EXPORT_READY_RUNTIME_NOT_RUN'} else 1")
     assert compiler_main != main
-    compiler_text = header + compiler + compiler_main
+    compiler_header_edits = [
+        ('from application_clang_product_closure import ',
+         'from application_split_clang_product_closure import '),
+        ('from application_hanlin_clang import ',
+         'from application_split_hanlin_clang import '),
+        ('from application_native_simulator_signing import ',
+         'from application_split_native_simulator_signing import '),
+        ('from application_additional_native_seals import ',
+         'from application_split_additional_native_seals import '),
+    ]
+    compiler_header = header
+    for before, after in compiler_header_edits:
+        assert compiler_header.count(before) == 1
+        compiler_header = compiler_header.replace(before, after, 1)
+    compiler_text = compiler_header + compiler + compiler_main
 
     consumer_setup = """def execute(args, receipt):
     root, evidence, work = args.root.resolve(), args.evidence.resolve(), args.work.resolve()
@@ -164,6 +178,7 @@ if __name__ == '__main__':
         'original_consumer_runtime_assertions_removed': False,
         'moved_to_compiler_finalization': body[final_at:],
         'compiler': {'sha256': sha(compiler_text.encode()), 'prefix_edits': [list(x) for x in replacements],
+                     'native_profile_import_edits': [list(x) for x in compiler_header_edits],
                      'original_prefix_end': consumer_at, 'original_main_sha256': sha(main.encode())},
         'consumer': {'sha256': sha(consumer_text.encode()), 'retention_dispatch': [old_retain, new_retain],
                      'source_ranges': [[consumer_at, quarantine_at], [build_at, final_at]]},

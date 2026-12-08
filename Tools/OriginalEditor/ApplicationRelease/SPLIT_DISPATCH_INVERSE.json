@@ -1,5 +1,23 @@
 {
   "compiler": {
+    "native_profile_import_edits": [
+      [
+        "from application_clang_product_closure import ",
+        "from application_split_clang_product_closure import "
+      ],
+      [
+        "from application_hanlin_clang import ",
+        "from application_split_hanlin_clang import "
+      ],
+      [
+        "from application_native_simulator_signing import ",
+        "from application_split_native_simulator_signing import "
+      ],
+      [
+        "from application_additional_native_seals import ",
+        "from application_split_additional_native_seals import "
+      ]
+    ],
     "original_main_sha256": "a5431c0f685d3cf73fa55897f9887b40b390137102bce748d778a9a77a71d85f",
     "original_prefix_end": 25976,
     "prefix_edits": [
@@ -20,7 +38,7 @@
         "    prepare_compiler_preflight(args, before, command)\n    preflight = json.loads((evidence / 'preflight/preflight.json').read_text())\n"
       ]
     ],
-    "sha256": "9497ac0907a4c0da01010ae0f832ea3552f4f66af4203aad3eb491b1ba1cb6ac"
+    "sha256": "53d4a6bb981fe5fefad44504522714e078e3ecd5e2fbed2b78309811a42fb8b0"
   },
   "consumer": {
     "retention_dispatch": [

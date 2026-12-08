@@ -32,8 +32,10 @@ def contract_input():
 def control_observation(root, contract):
     from release_contract import controller_observation
     from application_split_inverse import verify
+    from application_split_native_inverse import verify as verify_native_profile
     result = controller_observation(root)
     verify(root)
+    verify_native_profile(root, contract)
     expected = contract['controller']
     require({k: result[k] for k in ('sha', 'tree', 'files')} == expected,
             'Actual split-host controller differs from the reviewed complete closure')
@@ -553,6 +555,62 @@ def verify_retained_consumer(directory, expected):
     return receipt
 
 
+def materialize_consumer_for_ownership(directory, retained, work, evidence, contract):
+    """Restore exact signed bytes solely for the unchanged local nm/owner gate.
+
+    This is a new inspection copy. Its receipt retains the actual remote build
+    and runtime owner; no compiler or runtime is executed or attributed here.
+    """
+    from application_framework_products import inventory
+    from application_split_transport import safe_name
+    directory, work, evidence = map(Path, (directory, work, evidence))
+    require(str(work) == contract['compiler']['work']
+            and work.resolve(strict=True) == work and not work.is_symlink(),
+            'Unowned consumer inspection copy')
+    branch = work / 'consumer-derived'
+    require(not branch.exists() and not branch.is_symlink(), 'Consumer inspection output already exists')
+    consumer = branch / 'Build/Products/Debug-iphonesimulator/OriginalEditorConsumer.app'
+    expected = json.loads((directory / 'consumer-app-inventory.json').read_bytes())
+    require(digest(directory / retained['archive_name']) == retained['archive_sha256']
+            and digest(directory / 'consumer-app-inventory.json') == retained['consumer_inventory_sha256'],
+            'Authentic retained consumer changed before local inspection')
+    directories, modes = retained['directories'], retained['file_modes']
+    require('.' in directories and set(modes) == set(expected), 'Incomplete consumer inspection membership')
+    for relative in set(directories) - {'.'} | set(expected):
+        safe_name(relative)
+    require(all(not int(mode) & ~0o777 for mode in [*directories.values(), *modes.values()]),
+            'Special consumer inspection permission bits')
+    consumer.mkdir(parents=True, exist_ok=False)
+    with zipfile.ZipFile(directory / retained['archive_name']) as archive:
+        for relative, mode in sorted(directories.items(), key=lambda item: (len(Path(item[0]).parts), item[0])):
+            if relative != '.':
+                (consumer / relative).mkdir(exist_ok=False)
+        for relative, row in expected.items():
+            output = consumer / relative
+            require(output.parent.is_dir() and output.parent.resolve(strict=True).is_relative_to(consumer),
+                    'Consumer inspection parent is absent or aliased')
+            with archive.open('OriginalEditorConsumer.app/' + relative) as source, output.open('xb') as target:
+                shutil.copyfileobj(source, target, 1024 * 1024)
+            os.chmod(output, modes[relative])
+            require(output.stat().st_size == row['bytes'] and digest(output) == row['sha256'],
+                    'Restored signed consumer byte identity differs')
+    for relative, mode in directories.items():
+        os.chmod(consumer / relative, mode)
+    require(inventory(consumer) == expected
+            and all(stat.S_IMODE((consumer / path).stat().st_mode) == mode for path, mode in modes.items())
+            and all(stat.S_IMODE((consumer / path).stat().st_mode) == mode for path, mode in directories.items()),
+            'Signed inspection copy differs from the authentic remote consumer')
+    value = {'schema': SCHEMA, 'status': 'TRANSPORTED_CONSUMER_FOR_LOCAL_INSPECTION_ONLY',
+        'path': str(consumer), 'actual_consumer_owner': contract['consumer'],
+        'actual_compiler_owner': contract['compiler'], 'inspecting_host': machine_identity(),
+        'source_archive_sha256': retained['archive_sha256'],
+        'consumer_inventory_sha256': retained['consumer_inventory_sha256'],
+        'compiled_on_inspection_host': False, 'runtime_on_inspection_host': False,
+        'runtime_identity_transferred': False, 'sdk_qualification_granted': False}
+    write_new(evidence / 'transported-consumer-local-inspection.json', value)
+    return value
+
+
 def prepare_finalization(args, receipt):
     from application_framework_profile import source_observation
     from application_framework_products import verify_observation, inventory
@@ -658,6 +716,8 @@ def prepare_finalization(args, receipt):
             and retained['consumer_producer'] == executed['execution_identity']
             and executed['execution_identity']['run_id'] == contract['consumer']['execution_id'],
             'Signed consumer retention replaced either genuine producer owner')
+    inspection = materialize_consumer_for_ownership(returned / 'retained-consumer', retained,
+        args.work, args.evidence, contract)
     exported = args.work / 'distribution'
     require(tree_inventory(exported) == handoff['distribution_inventory']
             and inventory(exported) == handoff['original_distribution']['files']
@@ -666,7 +726,8 @@ def prepare_finalization(args, receipt):
     receipt.update(status='FAIL', phase='ORIGINAL_COMPILER_FINALIZATION', external_consumer_build='PASS',
         verified_runtime_observations=observations, actual_consumer_install_names=executed['actual_consumer_install_names'],
         public_host_api=executed['public_host_api'], compiled_consumer_api_probe_sha256=executed['compiled_consumer_api_probe_sha256'],
-        retained_signed_consumer=retained, split_host_execution={'schema': SCHEMA,
+        retained_signed_consumer=retained, transported_consumer_local_inspection=inspection,
+        split_host_execution={'schema': SCHEMA,
             'contract': contract, 'contract_raw_sha256': os.environ[CONTRACT_DIGEST_ENV],
             'compiler_handoff_sha256': args.handoff_sha256, 'consumer_result_sha256': args.result_sha256,
             'compiler': contract['compiler'], 'consumer': contract['consumer'],
@@ -676,6 +737,11 @@ def prepare_finalization(args, receipt):
             'finalization_host': machine_identity(), 'finalization_evidence': str(args.evidence.resolve()),
             'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'})
     write_new(args.evidence / 'original-compiler-source-before.json', before)
+    # The unchanged standalone ownership verifier reads this exact original
+    # snapshot. Its producer identity remains the compiler's original identity.
+    shutil.copyfile(original / 'original-hanlin-snapshot.json', args.evidence / 'original-hanlin-snapshot.json')
+    require(digest(args.evidence / 'original-hanlin-snapshot.json') == digest(original / 'original-hanlin-snapshot.json'),
+            'Original compiler Hanlin snapshot changed during ownership transport')
     verify_physical_inputs(handoff['compiler_physical_inputs'])
     return {'before': before, 'control': handoff['controller'], 'installation': installation,
             'hanlin_before': hanlin_before, 'exported': exported, 'exported_proof': handoff['original_distribution']}

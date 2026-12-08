@@ -22,18 +22,18 @@ import sys
 import time
 import uuid
 
-from application_clang_product_closure import export_clang_declarations
-from application_hanlin_clang import retain_actual_clang_inputs
+from application_split_clang_product_closure import export_clang_declarations
+from application_split_hanlin_clang import retain_actual_clang_inputs
 from application_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation
 from application_framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
-from application_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
+from application_split_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
                                               prepare_native_simulator_export)
 from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,
                                         diagnose_generated_package_exports, prepare_anycrypto_simulator_export)
 from hosted_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,
                                                prepare_observed_package_simulator_export)
-from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,
+from application_split_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,
     prepare_native_simulator_export as prepare_additional_native_export)
 from pbx_source import require
 from framework_install_names import verify_framework_install_name, verify_consumer_install_name
