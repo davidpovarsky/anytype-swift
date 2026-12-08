@@ -1,0 +1,92 @@
+{
+  "atUTC": "2026-12-08T17:09:25.817408+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "cancellationCommitBoundary": "A previously committed event can survive cancellation until explicit stop or a pending registration refuses installation. No universal rollback or retroactive completed-start cancellation is claimed.",
+  "fixtureHash": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a",
+  "fixtureMethods": [
+    "testDefaultRegistrationReceivesImmediateOriginalDispatcherEvent",
+    "testStartWaitsAndAcceptsEventsRegisteredBeforeReturn",
+    "testCurrentGenerationPreservesSpacesAndLatestOriginalPayload",
+    "testStopClearsStoreAndRejectsAlreadyCapturedOldCallback",
+    "testReplacementCancelsOnlyPreviousHandleAndRejectsItsEvents",
+    "testStopDuringRegistrationCancelsLateHandleWithoutRestoringData",
+    "testLaterStartWinsWhenEarlierRegistrationReturnsLast",
+    "testCancelledOldStartCannotClearNewRegistration",
+    "testCancellationDuringRegistrationRejectsEventsAndCancelsReturnedHandle",
+    "testAlreadyCancelledStartLeavesExistingSubscriptionUntouched",
+    "testSynchronousPublicationCancellationRejectsRemainingBunchEvents",
+    "testCleanupBeforeStartAndRepeatedCleanupAreEmptyAndSafe",
+    "testStoreDeallocationCancelsWithoutCycleThroughCapturedHandler",
+    "testUnrelatedAndLocalEventsPreserveCurrentSnapshot",
+    "testCancellingCompletedStartDoesNotRetroactivelyStopSubscription"
+  ],
+  "fixtureStatus": "NOT_RUN",
+  "nativeInvocations": 0,
+  "newFixture": "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+  "originalEventCaseAndSpaceKeyPreserved": true,
+  "originalProtocolAndImports": {
+    "bytes": 286,
+    "fullBytesEqual": true,
+    "sha256": "38256b618f1a85e274ff1a26762b4d33bdaefaf7b385b4796173ebbc78996507"
+  },
+  "originalProviderDispatcherLoginDIAndSDKChanges": [],
+  "originalPublisher": {
+    "bytes": 201,
+    "fullBytesEqual": true,
+    "sha256": "d29ae393ef173c594f918e816821d8620e252951a1725616e2e6388ed3c9ff7d"
+  },
+  "originalRegistrationDriver": {
+    "bytes": 3675,
+    "fullBytesEqual": true,
+    "sha256": "edebc82dd4df28a94680d9c1d5b4472244c48b401fafd1ad16751f86ccd737d1"
+  },
+  "privateOwnershipProof": {
+    "bytes": 1671131,
+    "gitBlobSHA": "1b583caf04edb0bd24ac77f7b4597c64aa28d146",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/complete-exact-p2p-source-ownership-r1.private.json",
+    "sha256": "69b6abebf1d89a3aaa3cbdd5413f823e2eaf72e57bfcc32d5e217653b8fffd9e"
+  },
+  "productionChanges": [
+    "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift"
+  ],
+  "reusedAcceptedSyncLifetimeMethods": {
+    "    func startSubscription() async {": {
+      "bytes": 1345,
+      "fullBytesEqual": true,
+      "sha256": "945de7586740020d216e16c0fa2d7ae9ddd6554b93cfaac069262b37c8fdeca7"
+    },
+    "    func stopSubscriptionAndClean() async {": {
+      "bytes": 379,
+      "fullBytesEqual": true,
+      "sha256": "7061ab8ceb17b7e99477de6b79545e88643847d02940a3504b6a35876efaddf4"
+    },
+    "    nonisolated private static func cancel(": {
+      "bytes": 486,
+      "fullBytesEqual": true,
+      "sha256": "58e8509d083782507950921321439b3a0b6a30f1f061997e591f43dad640160f"
+    }
+  },
+  "schema": "pinkha.original-p2p-lifecycle-source-conservation/1",
+  "scopeOwner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "atUTC": "2026-12-08T17:08:03.765325+00:00",
+    "base": "83eac610282470663ef9ae493070ee4576f07d49",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "nativeGrantedForThisProduct": false,
+    "originalOwnerReleaseInferred": false,
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "schema": "pinkha.current-original-p2p-product-source-owner/1",
+    "scope": [
+      "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+      "docs/validation/20261208-next-p2p-status-lifecycle/"
+    ],
+    "sourceMiB": [
+      64,
+      256
+    ],
+    "task": "1221288447145234"
+  },
+  "sourceHash": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0",
+  "swiftCompilePerformed": false
+}
