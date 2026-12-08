@@ -49,7 +49,8 @@ public final class PinkhaRevisionBookmarkStore {
         let raw = try await metadata.read(blockID: objectID, key: Self.metadataKey)
         var entries = try decode(raw)
         for item in additions {
-            guard !item.nativeRevisionID.isEmpty, !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            // Preserve the original decoder's nonempty identity contract before any write.
+            guard !item.id.isEmpty, !item.nativeRevisionID.isEmpty, !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                   item.name.count <= 120 else { throw PinkhaRevisionError.invalidRevision }
             if let existing = entries.first(where: { $0.id == item.id }) {
                 guard existing == item else { throw PinkhaRevisionError.unsupportedMetadata }

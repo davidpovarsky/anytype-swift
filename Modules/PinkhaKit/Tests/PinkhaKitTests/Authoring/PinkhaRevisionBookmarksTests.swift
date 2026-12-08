@@ -184,6 +184,92 @@ final class PinkhaRevisionBookmarksTests: XCTestCase {
         XCTAssertFalse(changes.contains { $0.id == "unchanged-empty" })
     }
 
+    func testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite() async throws {
+        let metadata = RevisionMetadataFixture()
+        let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o")
+        let invalid = PinkhaRevisionBookmark(
+            id: "", nativeRevisionID: "native-revision-recovery", name: "לפני שחזור",
+            createdAt: Date(timeIntervalSinceReferenceDate: 17))
+
+        do {
+            try await store.merge([invalid])
+            XCTFail("A successful merge must never make the original metadata unreadable")
+        } catch {
+            XCTAssertEqual(error as? PinkhaRevisionError, .invalidRevision)
+        }
+
+        XCTAssertEqual(metadata.writes, 0)
+        XCTAssertNil(metadata.value, "Refusing an invalid recovery identity must not create metadata")
+        let reopened = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o").list()
+        XCTAssertTrue(reopened.isEmpty)
+    }
+
+    func testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes() async throws {
+        let original = PinkhaRevisionBookmark(
+            id: "recovery-existing", nativeRevisionID: "native-before-restore",
+            name: "שָׁלוֹם — מקור 📖", createdAt: Date(timeIntervalSinceReferenceDate: 23))
+        let accepted = PinkhaRevisionBookmark(
+            id: "recovery-new", nativeRevisionID: "native-current",
+            name: "אחרי שינוי", createdAt: Date(timeIntervalSinceReferenceDate: 29))
+        let invalid = PinkhaRevisionBookmark(
+            id: "", nativeRevisionID: "native-current",
+            name: "שם תקין", createdAt: Date(timeIntervalSinceReferenceDate: 31))
+        let originalBytes = try metadataWire([original])
+
+        // Neither an earlier nor a later valid addition may be partially persisted.
+        for additions in [[invalid, accepted], [accepted, invalid]] {
+            let metadata = RevisionMetadataFixture(value: originalBytes)
+            let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o")
+            let before = try await store.list()
+            XCTAssertEqual(before, [original])
+
+            do {
+                try await store.merge(additions)
+                XCTFail("The complete recovery merge must be refused before the original CAS")
+            } catch {
+                XCTAssertEqual(error as? PinkhaRevisionError, .invalidRevision)
+            }
+
+            XCTAssertEqual(metadata.writes, 0)
+            XCTAssertTrue(metadata.value?.utf8.elementsEqual(originalBytes.utf8) == true)
+            let reopened = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o").list()
+            XCTAssertEqual(reopened, [original])
+            XCTAssertTrue(try XCTUnwrap(reopened.first).name.utf8.elementsEqual(original.name.utf8))
+        }
+    }
+
+    func testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove() async throws {
+        let metadata = RevisionMetadataFixture()
+        let first = PinkhaRevisionBookmark(
+            id: "legacy:מהדורה/א", nativeRevisionID: "native-revision-before",
+            name: "מָקוֹר 📖", createdAt: Date(timeIntervalSinceReferenceDate: 41))
+        let recovery = PinkhaRevisionBookmark(
+            id: "recovery/ב:42", nativeRevisionID: "native-revision-current",
+            name: "לפני השחזור", createdAt: Date(timeIntervalSinceReferenceDate: 43))
+        let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o")
+
+        try await store.merge([first, recovery])
+        let acknowledgedBytes = try XCTUnwrap(metadata.value)
+        let reopened = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o")
+        let initialEntries = try await reopened.list()
+        XCTAssertEqual(initialEntries, [first, recovery])
+        XCTAssertEqual(metadata.writes, 1)
+
+        // Keep original opaque IDs and retry semantics; do not impose a UUID format.
+        try await reopened.merge([first, recovery])
+        XCTAssertTrue(metadata.value?.utf8.elementsEqual(acknowledgedBytes.utf8) == true)
+        let retriedEntries = try await reopened.list()
+        XCTAssertEqual(retriedEntries, [first, recovery])
+        XCTAssertEqual(metadata.writes, 2)
+
+        try await reopened.remove(id: recovery.id)
+        let remaining = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: "o").list()
+        XCTAssertEqual(remaining, [first])
+        XCTAssertTrue(try XCTUnwrap(remaining.first).id.utf8.elementsEqual(first.id.utf8))
+        XCTAssertTrue(try XCTUnwrap(remaining.first).name.utf8.elementsEqual(first.name.utf8))
+        XCTAssertEqual(metadata.writes, 3)
+    }
+
     private struct MetadataBudgetFixture {
         let bookmarks: [PinkhaRevisionBookmark]
         let addition: PinkhaRevisionBookmark
