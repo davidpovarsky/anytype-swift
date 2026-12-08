@@ -1,0 +1,58 @@
+{
+  "actualBaselineReceipt": {
+    "bytes": 4049040,
+    "gid": 20,
+    "mode": 420,
+    "mtime_ns": 1796704723470662424,
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/receipt.json",
+    "sha256": "13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294",
+    "uid": 501
+  },
+  "actualCandidateMemoryStillRequiresMeasurementAndOriginalGuard": true,
+  "actualWrapperAllowanceBytes": 25165824,
+  "actualWrapperKernelMaxRSSBytes": 33161216,
+  "actualWrapperMemoryBudgetExceeded": true,
+  "aggregateSourceEnvelopeChangeBytes": 0,
+  "atUTC": "2026-12-08T05:15:11.471429+00:00",
+  "candidateAll12HelperBodiesUnchangedProposed": true,
+  "candidateOriginalSupervisor": {
+    "bytes": 19815,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/remote_supervisor.py",
+    "sha256": "9c3dafc0565f04df934bef08de749ef22d09fb20b06237925daf9514b9ee6092"
+  },
+  "exactExistingBudgetSites": [
+    {
+      "line": 75,
+      "text": "     \"resourceBudget\":{\"diskBytes\":4*MIB,\"memoryBytes\":24*MIB},"
+    },
+    {
+      "line": 274,
+      "text": "           \"estimate_incremental_bytes\":4*MIB,\"estimate_memory_bytes\":24*MIB,"
+    },
+    {
+      "line": 360,
+      "text": "    if r[\"wrapperKernelMaxRSSBytes\"]>24*MIB:"
+    }
+  ],
+  "failedBaselineBudgetRemainsFailed": true,
+  "fullReceiptProcessing": {
+    "causalScope": "The code demonstrates simultaneous full receipt processing; the exact allocation causing the kernel peak was not instrumented and is not claimed.",
+    "decodedAdmissionJSONBytes": 1073812,
+    "decodedDependencyJSONBytes": 447758,
+    "decodedPreNativeAdmissionJSONBytes": 1073812,
+    "mechanism": "The original reconcile() keeps the full regular() bytes while json.loads() decodes and materializes the complete native receipt, then reads/parses the complete lease and retains required result fields. The original high-water check runs after reconciliation.",
+    "observedReceiptBytes": 4049040,
+    "regularReadMaximumBytes": 16777216
+  },
+  "headroomAboveObservedBytes": 17170432,
+  "nativeInvocationMade": false,
+  "originalReconcileBodySHA256": "4224e0e44441511d1e466f82176f2df40e9492dce4b00d355c1c181ec1fd1e3a",
+  "proposedCandidateOnlyAllowanceBytes": 50331648,
+  "proposedTotalDiskMiB": 2720,
+  "proposedTotalMemoryMiB": 2304,
+  "requestedNarrowChange": "Only the candidate successor supervisor resourceBudget.memoryBytes, lease estimate_memory_bytes and the existing high-water threshold change from 24*MIB to 48*MIB, plus exact dependent source hashes. No helper logic, product assertion, timeout, pin or prior baseline source/lease changes.",
+  "rootApprovalPending": true,
+  "schema": "pinkha.atomic-candidate-original-wrapper-budget-proposal/1",
+  "sourceChangeMade": false,
+  "sourceEnvelopeBytes": 268435456
+}
