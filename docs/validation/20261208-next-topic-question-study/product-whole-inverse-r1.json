@@ -1,0 +1,250 @@
+{
+  "coordinateConvention": "Unicode character positions within each sequential before/after text; full UTF-8 bytes and Git blobs verified",
+  "existingFileOperations": [
+    2,
+    13
+  ],
+  "files": [
+    {
+      "baseline": {
+        "bytes": 15067,
+        "gitBlob": "af8ad3559bae33d8f168f1b2eabe5c0c6936bc17",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-study-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "sha256": "c82d1b9845b4d54b19732c9f2d80ba2cf2669e721473656bb76d3cd05dff619d"
+      },
+      "candidate": {
+        "bytes": 18450,
+        "gitBlob": "ee7b1160eb892318da93a90cb014f82c4eea1d7f",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-study-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "sha256": "62d8eba4c89dc3ba7e04115a01bd00d3456127c0d578d1b62723537f8aef0ba7"
+      },
+      "forwardFullBytesEqual": true,
+      "operations": [
+        {
+          "afterOffsets": [
+            7018
+          ],
+          "beforeOffsets": [
+            7018
+          ],
+          "new": "    /// A filtered question selection with the complete original group authority.\n    /// Captures and editions remain separate witnesses even when they support\n    /// the same question. This request alone does not authorize presentation.\n    public struct StudyRequest: Sendable {\n        public let input: Input\n        public let questionIDs: [UUID]\n        public let startingQuestionID: UUID\n        fileprivate let allRows: [Row]\n        fileprivate let coverage: [Coverage]\n    }\n\n    public let id = UUID()\n",
+          "occurrences": 1,
+          "old": "    public let id = UUID()\n"
+        },
+        {
+          "afterOffsets": [
+            10553
+          ],
+          "beforeOffsets": [
+            10553
+          ],
+          "new": "    /// Capture the current local list in its original order, including the exact\n    /// capture facet. The original authorized supplier must be read again before\n    /// this selection can enter the existing QuestionStudy working set.\n    public func prepareStudy(query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                             includesResolved: Bool = true, sourceID: UUID? = nil,\n                             startingAt questionID: UUID? = nil) throws -> StudyRequest {\n        try Task.checkCancellation()\n        let selected = filteredRows(query: query, questionKind: questionKind,\n                                    includesResolved: includesResolved, sourceID: sourceID)\n        guard let first = selected.first else { throw PinkhaResearchError.missingItem }\n        let startingID = questionID ?? first.id\n        guard selected.contains(where: { $0.id == startingID }) else {\n            throw PinkhaResearchError.missingItem\n        }\n        return StudyRequest(input: input, questionIDs: selected.map(\\.id),\n                            startingQuestionID: startingID, allRows: rows, coverage: coverage)\n    }\n\n    /// Resolve on the fresh authorized projection. Compare the complete ordered\n    /// canonical witness once, then every unfiltered row, match and coverage entry.\n    /// A visible subset never narrows admission to only its displayed questions.\n    public func study(for request: StudyRequest) throws -> PinkhaResearchQuestionStudy {\n        try Task.checkCancellation()\n        guard input == request.input, let expectedFirst = request.allRows.first,\n              records.matches(expectedFirst.records), rows.count == request.allRows.count,\n              coverage.count == request.coverage.count,\n              zip(rows, request.allRows).allSatisfy({ current, expected in\n                  current.id == expected.id && current.matches == expected.matches\n              }),\n              zip(coverage, request.coverage).allSatisfy({ current, expected in\n                  current.sourceID == expected.sourceID && current.sourceOrdinal == expected.sourceOrdinal\n                      && current.questionCount == expected.questionCount\n                      && current.unavailableRecordCount == expected.unavailableRecordCount\n              }) else { throw PinkhaResearchError.missingItem }\n        let selectedIDs = Set(request.questionIDs)\n        let questions = rows.filter { selectedIDs.contains($0.id) }.map(\\.question)\n        guard questions.map(\\.id) == request.questionIDs else {\n            throw PinkhaResearchError.missingItem\n        }\n        let study = try PinkhaResearchQuestionStudy(questions: questions, spaceID: input.spaceID,\n            objectID: input.objectID, snapshotID: input.questionSnapshotID,\n            startingAt: request.startingQuestionID)\n        try Task.checkCancellation()\n        return study\n    }\n\n    /// Called on a fresh authorized projection.",
+          "occurrences": 1,
+          "old": "    /// Called on a fresh authorized projection."
+        }
+      ],
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "reverseFullBytesEqual": true
+    },
+    {
+      "baseline": {
+        "bytes": 18003,
+        "gitBlob": "d49564c13e384314ff1af48e1d53cadef653407b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-study-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "sha256": "455866a4d5ad6fd49a492ec58bdb9d48a0639a333bdbca14f1283e0a778b9b4d"
+      },
+      "candidate": {
+        "bytes": 24493,
+        "gitBlob": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-study-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "sha256": "21c676037597c18287ee2b7bff72fca5994819c7e28150b31a5cd1061e8e83ee"
+      },
+      "forwardFullBytesEqual": true,
+      "operations": [
+        {
+          "afterOffsets": [
+            762
+          ],
+          "beforeOffsets": [
+            762
+          ],
+          "new": "    @State private var sourceID: UUID?\n    @State private var questionStudy: PinkhaResearchQuestionStudySession?\n    @State private var questionStudyEditor: PinkhaResearchQuestionStudy.Editor?\n    @State private var showsQuestionEditor = false\n    @State private var editingQuestion: PinkhaOpenQuestion?\n",
+          "occurrences": 1,
+          "old": "    @State private var sourceID: UUID?\n"
+        },
+        {
+          "afterOffsets": [
+            1489
+          ],
+          "beforeOffsets": [
+            1489
+          ],
+          "new": "    private var canPresentQuestion: Bool {\n        reviewingQuestion == nil && !showsQuestionEditor && questionStudyEditor == nil\n            && (questionStudy == nil || questionStudy?.isClosed == true)\n    }\n\n    var body: some View {\n        let projection = activeQuestions\n        let studySession = questionStudy\n        let studyDismissalID = studySession?.state.reviewID\n        let studyEditor = questionStudyEditor\n",
+          "occurrences": 1,
+          "old": "    var body: some View {\n        let projection = activeQuestions\n"
+        },
+        {
+          "afterOffsets": [
+            2815
+          ],
+          "beforeOffsets": [
+            2815
+          ],
+          "new": "|| model.topicSources.isEmpty || !canPresentQuestion)",
+          "occurrences": 1,
+          "old": "|| model.topicSources.isEmpty || reviewingQuestion != nil)"
+        },
+        {
+          "afterOffsets": [
+            5057
+          ],
+          "beforeOffsets": [
+            5057
+          ],
+          "new": "Button(tr(\"סגירה\", \"Close\")) { retire(); questionStudy?.retire(); dismiss() }",
+          "occurrences": 1,
+          "old": "Button(tr(\"סגירה\", \"Close\")) { retire(); dismiss() }"
+        },
+        {
+          "afterOffsets": [
+            5167
+          ],
+          "beforeOffsets": [
+            5167
+          ],
+          "new": "            .sheet(isPresented: $showsQuestionEditor, onDismiss: {\n                questionEditorDidDismiss(studyEditor, session: studySession)\n            }) {\n                PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)\n            }\n            .sheet(item: Binding(\n                get: { questionStudy?.presentation },\n                set: { value in\n                    if case nil = value, let studyDismissalID, questionStudy === studySession {\n                        studySession?.hideReview(studyDismissalID)\n                    }\n                }), onDismiss: {\n                    questionStudyDidDismiss(studyDismissalID, session: studySession)\n                }) { _ in\n                    if let studySession { PinkhaResearchQuestionStudyView(session: studySession) }\n                }\n            .sheet(item: $reviewingQuestion, onDismiss: {",
+          "occurrences": 1,
+          "old": "            .sheet(item: $reviewingQuestion, onDismiss: {"
+        },
+        {
+          "afterOffsets": [
+            7323
+          ],
+          "beforeOffsets": [
+            7323
+          ],
+          "new": "            retire(error: error)\n            questionStudy?.retire()\n        }\n        .onDisappear { retire(); questionStudy?.retire() }",
+          "occurrences": 1,
+          "old": "            retire(error: error)\n        }\n        .onDisappear { retire() }"
+        },
+        {
+          "afterOffsets": [
+            9875,
+            13376
+          ],
+          "beforeOffsets": [
+            9875,
+            13381
+          ],
+          "new": "|| !canPresentQuestion)",
+          "occurrences": 2,
+          "old": "|| reviewingQuestion != nil)"
+        },
+        {
+          "afterOffsets": [
+            10786
+          ],
+          "beforeOffsets": [
+            10786
+          ],
+          "new": "            if !visibleRows.isEmpty {\n                Button(tr(\"לימוד קושיות הקבוצה המוצגות\", \"Study displayed group questions\")) {\n                    startStudy()\n                }\n                .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving\n                          || !canPresentQuestion)\n                .accessibilityIdentifier(\"pinkha-topic-questions-start-study\")\n                AnytypeText(tr(\"הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.\",\n                               \"The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links.\"),\n                            style: .caption1Regular)\n                    .foregroundStyle(Color.Text.secondary)\n                    .accessibilityIdentifier(\"pinkha-topic-questions-study-scope\")\n            }\n            if projection.rows.isEmpty {\n",
+          "occurrences": 1,
+          "old": "            if projection.rows.isEmpty {\n"
+        },
+        {
+          "afterOffsets": [
+            14024
+          ],
+          "beforeOffsets": [
+            14024
+          ],
+          "new": "                    Button(tr(\"לימוד מהקושיה הזאת\", \"Study from this question\")) {\n                        startStudy(at: row.id)\n                    }\n                    .accessibilityIdentifier(\"pinkha-topic-question-study-from\")\n                    Button(tr(\"מעבר למקום במסמך\", \"Go to location in document\")) {",
+          "occurrences": 1,
+          "old": "                    Button(tr(\"מעבר למקום במסמך\", \"Go to location in document\")) {"
+        },
+        {
+          "afterOffsets": [
+            18137
+          ],
+          "beforeOffsets": [
+            18137
+          ],
+          "new": "guard !state.isOpening, !state.isLoading, canPresentQuestion,",
+          "occurrences": 1,
+          "old": "guard !state.isOpening, !state.isLoading, reviewingQuestion == nil,"
+        },
+        {
+          "afterOffsets": [
+            18791
+          ],
+          "beforeOffsets": [
+            18791
+          ],
+          "new": "guard workID == operation, canPresentQuestion, state.accepts(request) else { return }",
+          "occurrences": 1,
+          "old": "guard workID == operation, reviewingQuestion == nil, state.accepts(request) else { return }"
+        },
+        {
+          "afterOffsets": [
+            19513
+          ],
+          "beforeOffsets": [
+            19513
+          ],
+          "new": "    private func startStudy(at questionID: UUID? = nil) {\n        guard !state.isOpening, !state.isLoading, canPresentQuestion,\n              let visible = activeQuestions else { return }\n        let selection: PinkhaResearchTopicQuestions.StudyRequest\n        let action: PinkhaResearchTopicQuestionsState.ActionRequest\n        do {\n            try model.validateTopicQuestionsInput(visible.input)\n            selection = try visible.prepareStudy(query: query, questionKind: questionKind,\n                includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)\n            guard let row = visible.rows.first(where: { $0.id == selection.startingQuestionID }) else {\n                throw PinkhaResearchError.missingItem\n            }\n            // Reuse the original once-only action and busy state. A replacement\n            // read or retirement invalidates this admission before any await.\n            action = try state.beginAction(row)\n        } catch { retire(error: error); return }\n        let operation = UUID()\n        workID = operation\n        workTask = Task {\n            defer { finishWork(operation) }\n            do {\n                let current = try await model.topicQuestions(for: action.input)\n                try Task.checkCancellation()\n                guard workID == operation, canPresentQuestion, state.accepts(action) else { return }\n                try model.validateTopicQuestionsInput(action.input)\n                let study = try current.study(for: selection)\n                guard try state.completeAction(action, fresh: current) != nil else { return }\n                // No suspension between original action consumption and handing\n                // the captured questions to the unchanged original study owner.\n                questionStudy = PinkhaResearchQuestionStudySession(model: model, state: study)\n            } catch {\n                guard workID == operation else { return }\n                state.failAction(action, error: error is CancellationError ? nil : error)\n            }\n        }\n    }\n\n    /// The original review's actual dismissal and second authorized read admit\n    /// its editor. A binding update or cancellation cannot stand in for that.\n    private func questionStudyDidDismiss(_ presentationID: UUID?,\n                                         session: PinkhaResearchQuestionStudySession?) {\n        guard let presentationID, let session, questionStudy === session else { return }\n        session.reviewDidDismiss(presentationID) { editor in\n            guard questionStudy === session, !showsQuestionEditor, questionStudyEditor == nil,\n                  reviewingQuestion == nil else { return false }\n            editingQuestion = editor.input.question\n            questionStudyEditor = editor\n            showsQuestionEditor = true\n            return true\n        }\n    }\n\n    private func questionEditorDidDismiss(_ editor: PinkhaResearchQuestionStudy.Editor?,\n                                          session: PinkhaResearchQuestionStudySession?) {\n        guard let editor, let session, questionStudy === session,\n              questionStudyEditor?.id == editor.id else { return }\n        questionStudyEditor = nil\n        editingQuestion = nil\n        session.editorDidDismiss(editor.id)\n    }\n\n    private func finishWork(_ operation: UUID) {",
+          "occurrences": 1,
+          "old": "    private func finishWork(_ operation: UUID) {"
+        },
+        {
+          "afterOffsets": [
+            22955
+          ],
+          "beforeOffsets": [
+            22955
+          ],
+          "new": "    /// Retire only this list's pending entry/read. The existing Study session\n    /// owns its captured refresh and acknowledged writes; model reload/save\n    /// notifications must not cancel that original continuation.\n    private func retire(error: (any Error)? = nil) {\n",
+          "occurrences": 1,
+          "old": "    private func retire(error: (any Error)? = nil) {\n"
+        }
+      ],
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "reverseFullBytesEqual": true
+    },
+    {
+      "baseline": {
+        "exists": false
+      },
+      "candidate": {
+        "bytes": 27242,
+        "gitBlob": "9e23ea2cbcefb29902008b4427592454f475a23d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-study-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+        "sha256": "85255dc6ca085d523d50a80a7f4512e3580389b3e5585b63bd64c646cdf09b36"
+      },
+      "methodNames": [
+        "testGroupStudyKeepsOriginalQuestionOrderAndRepeatedCaptureEditions",
+        "testEntryUsesAllOriginalLocalFiltersAndUnicodeQuestionIdentity",
+        "testEmptySelectionAndNonDisplayedStartCannotAdmitStudy",
+        "testUnselectedCapturePayloadOrderMembershipAndBothGenerationsRemainAuthority",
+        "testHiddenQuestionPayloadAndOrderCannotBeNarrowedByVisibleSelection",
+        "testFullOrderedCanonicalRecordsAndPartialCoverageSurviveCaptureFacet",
+        "testOriginalActionLifetimeRejectsLateEntryAndCancelledConstruction",
+        "testGroupEntryUsesOriginalIndexAndActualEditorDismissalProtocol",
+        "testGroupWorkingSetKeepsMembershipThroughOriginalStateAndRemovalRefresh",
+        "testLargeGroupStudyRetainsFilteredOrderAllCaptureWitnessesAndExplicitStart"
+      ],
+      "operations": [
+        {
+          "kind": "add-file",
+          "newFullBody": "import Foundation\nimport XCTest\nimport TorahInspectorCore\n@testable import PinkhaKit\n\nfinal class PinkhaResearchTopicQuestionStudyTests: XCTestCase {\n    private typealias Review = PinkhaResearchTopicQuestions\n    private typealias State = PinkhaResearchTopicQuestionsState\n    private let date = Date(timeIntervalSince1970: 123)\n    private let group = \"סוגיה\"\n\n    private func item(id: String = UUID().uuidString,\n                      reference: String = \"Genesis 1:1\") -> TorahAssociationItem {\n        var value = TorahAssociationItem(kind: .ref, role: .context, providerID: \"sefaria\",\n            externalID: reference, canonicalKey: reference, labelHe: \"מקור מקורי\",\n            labelEn: \"Original source\", createdAt: date)\n        value.id = id\n        return value\n    }\n\n    private func source(_ reference: String = \"Genesis 1:1\", id: UUID = UUID(),\n                        group: String = \"סוגיה\", edition: String? = nil) throws -> PinkhaCollectedSource {\n        let context = edition.map {\n            TorahSourceReference(providerID: \"sefaria\", stableBookID: \"Genesis\", editionID: $0,\n                profileID: \"original-profile\", generationID: \"original-installation\",\n                canonicalRef: reference, sectionRef: \"Genesis 1\", startLine: 7, endLine: 9)\n        }\n        return try .init(id: id, association: item(reference: reference),\n                         group: group, collectedAt: date, sourceContext: context)\n    }\n\n    private func replacing(_ source: PinkhaCollectedSource, item: TorahAssociationItem? = nil,\n                           collectedAt: Date? = nil) throws -> PinkhaCollectedSource {\n        try .init(id: source.id, association: item ?? source.association,\n                  group: source.group, collectedAt: collectedAt ?? source.collectedAt,\n                  sourceContext: source.sourceContext)\n    }\n\n    private func question(_ text: String, block: String = UUID().uuidString,\n                          kind: PinkhaQuestionKind = .question, state: PinkhaQuestionState = .open,\n                          resolution: String = \"\") throws -> PinkhaOpenQuestion {\n        try .init(spaceID: \"space\", objectID: \"document\", blockID: block,\n                  text: text, kind: kind, state: state, resolution: resolution,\n                  createdAt: date, updatedAt: date)\n    }\n\n    private func record(_ item: TorahAssociationItem, block: String? = nil) -> TorahStoredAssociationRecord {\n        .init(location: .init(spaceId: \"space\", target: block.map {\n            .block(objectId: \"document\", blockId: $0)\n        } ?? .object(objectId: \"document\")), item: item,\n              unknownFields: [\"future-record\": .string(\"retained\")])\n    }\n\n    private func input(_ sources: [PinkhaCollectedSource], _ questions: [PinkhaOpenQuestion],\n                       preserving generations: Review.Input? = nil,\n                       sourceSnapshotID: UUID? = nil,\n                       questionSnapshotID: UUID? = nil) throws -> Review.Input {\n        try .init(sources: sources, questions: questions, group: group,\n                  spaceID: \"space\", objectID: \"document\",\n                  sourceSnapshotID: sourceSnapshotID ?? generations?.sourceSnapshotID ?? UUID(),\n                  questionSnapshotID: questionSnapshotID ?? generations?.questionSnapshotID ?? UUID())\n    }\n\n    func testGroupStudyKeepsOriginalQuestionOrderAndRepeatedCaptureEditions() throws {\n        let first = try source(edition: \"first-edition\")\n        let outside = try source(\"Genesis 1:3\", group: \"outside\")\n        let repeated = try source(edition: \"second-edition\")\n        let other = try source(\"Genesis 1:2\")\n        let firstQuestion = try question(\"same text\")\n        let secondQuestion = try question(\"same text\", kind: .needsStudy)\n        let otherQuestion = try question(\"other source\")\n        let hidden = try question(\"not linked\")\n        let questions = [otherQuestion, secondQuestion, hidden, firstQuestion]\n        let accepted = try input([first, outside, repeated, other], questions)\n        let records = [record(item(id: \"first\"), block: firstQuestion.blockID),\n                       record(item(id: \"second\"), block: secondQuestion.blockID),\n                       record(item(id: \"other\", reference: \"Genesis 1:2\"), block: otherQuestion.blockID)]\n        let review = try Review(input: accepted, records: records)\n        let request = try review.prepareStudy(sourceID: repeated.id, startingAt: firstQuestion.id)\n        let fresh = try Review(input: accepted, records: records)\n        let study = try fresh.study(for: request)\n\n        XCTAssertEqual(request.questionIDs, [secondQuestion.id, firstQuestion.id])\n        XCTAssertEqual(request.startingQuestionID, firstQuestion.id)\n        XCTAssertEqual(request.input, accepted)\n        XCTAssertEqual(request.input.sources.map(\\.id), [first.id, repeated.id, other.id])\n        XCTAssertEqual(request.input.sources.map { $0.sourceContext?.editionID },\n                       [\"first-edition\", \"second-edition\", nil])\n        XCTAssertEqual(study.entries.map(\\.question), [secondQuestion, firstQuestion])\n        XCTAssertEqual(study.index, 1)\n        XCTAssertEqual(study.current.id, firstQuestion.id)\n        XCTAssertEqual(study.scope, .init(spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(study.snapshotID, accepted.questionSnapshotID)\n        XCTAssertEqual(review.rows.map(\\.id), [otherQuestion.id, secondQuestion.id, firstQuestion.id])\n        XCTAssertEqual(review.coverage.map(\\.questionCount), [2, 2, 1])\n        let selected = try XCTUnwrap(review.filteredRows(sourceID: repeated.id).first)\n        XCTAssertEqual(selected.matches.map(\\.sourceID), [first.id, repeated.id])\n        XCTAssertEqual(selected.matches.map(\\.sourceOrdinal), [0, 1])\n        XCTAssertEqual(selected.matches.map(\\.scopes), [[.block], [.block]])\n    }\n\n    func testEntryUsesAllOriginalLocalFiltersAndUnicodeQuestionIdentity() throws {\n        let captured = try source(edition: \"edition\")\n        let other = try source(\"Genesis 1:2\")\n        var questions: [PinkhaOpenQuestion] = []\n        for kind in PinkhaQuestionKind.allCases {\n            questions.append(try question(\"Café הוכחה\", kind: kind, resolution: \"second term\"))\n            questions.append(try question(\"cafe\\u{0301} הוכחה\", kind: kind,\n                                          state: .resolved, resolution: \"SECOND TERM\"))\n        }\n        let outsideFacet = try question(\"CAFÉ second term\", kind: .question)\n        questions.insert(outsideFacet, at: 1)\n        let accepted = try input([captured, other], questions)\n        let records = questions.map { q in\n            record(item(reference: q.id == outsideFacet.id ? \"Genesis 1:2\" : \"Genesis 1:1\"),\n                   block: q.blockID)\n        }\n        let review = try Review(input: accepted, records: records)\n        for kind in PinkhaQuestionKind.allCases {\n            for includesResolved in [false, true] {\n                let selected = review.filteredRows(query: \"\\tCAFE\\nsecond term \",\n                    questionKind: kind, includesResolved: includesResolved, sourceID: captured.id)\n                let request = try review.prepareStudy(query: \"\\tCAFE\\nsecond term \",\n                    questionKind: kind, includesResolved: includesResolved, sourceID: captured.id)\n                let study = try Review(input: accepted, records: records).study(for: request)\n                let board = PinkhaResearchBoardProjection(spaceID: \"space\", sources: [],\n                    questions: questions.filter { $0.id != outsideFacet.id }, related: nil,\n                    query: \"\\tCAFE\\nsecond term \", includesResolved: includesResolved, questionKind: kind)\n                XCTAssertEqual(study.entries.map(\\.question), board.questions)\n                XCTAssertEqual(study.entries.map(\\.id), selected.map(\\.id))\n                XCTAssertEqual(study.entries.count, includesResolved ? 2 : 1)\n                XCTAssertEqual(request.input.questions, questions)\n            }\n        }\n        let whitespace = try review.prepareStudy(query: \" \\n\\t \")\n        XCTAssertEqual(whitespace.questionIDs, questions.map(\\.id))\n        XCTAssertEqual(review.input, accepted)\n    }\n\n    func testEmptySelectionAndNonDisplayedStartCannotAdmitStudy() throws {\n        let captured = try source()\n        let chosen = try question(\"chosen\", kind: .needsStudy)\n        let resolved = try question(\"resolved\", state: .resolved)\n        let unlinked = try question(\"not linked\")\n        let accepted = try input([captured], [resolved, unlinked, chosen])\n        let records = [record(item(id: \"chosen\"), block: chosen.blockID),\n                       record(item(id: \"resolved\"), block: resolved.blockID)]\n        let review = try Review(input: accepted, records: records)\n\n        XCTAssertThrowsError(try review.prepareStudy(query: \"no match\"))\n        XCTAssertThrowsError(try review.prepareStudy(sourceID: UUID()))\n        XCTAssertThrowsError(try review.prepareStudy(startingAt: unlinked.id))\n        XCTAssertThrowsError(try review.prepareStudy(startingAt: UUID()))\n        XCTAssertThrowsError(try review.prepareStudy(includesResolved: false, startingAt: resolved.id))\n        XCTAssertThrowsError(try review.prepareStudy(questionKind: .needsStudy, startingAt: resolved.id))\n        XCTAssertThrowsError(try Review(input: accepted, records: []).prepareStudy())\n        let request = try review.prepareStudy(includesResolved: false)\n        XCTAssertEqual(request.questionIDs, [chosen.id])\n        XCTAssertEqual(try Review(input: accepted, records: records).study(for: request).current.question, chosen)\n        XCTAssertEqual(review.rows.map(\\.id), [resolved.id, chosen.id])\n    }\n\n    func testUnselectedCapturePayloadOrderMembershipAndBothGenerationsRemainAuthority() throws {\n        let first = try source(edition: \"first\")\n        let hiddenCapture = try source(\"Genesis 1:2\", edition: \"second\")\n        let visible = try question(\"visible\")\n        let accepted = try input([first, hiddenCapture], [visible])\n        let records = [record(item(id: \"first\"), block: visible.blockID)]\n        let review = try Review(input: accepted, records: records)\n        let request = try review.prepareStudy(sourceID: first.id)\n        var unknown = hiddenCapture.association\n        unknown.unknownFields[\"id\"] = .string(\"hidden capture shadow\")\n        let changedUnknown = try replacing(hiddenCapture, item: unknown)\n        let changedDate = try replacing(hiddenCapture, collectedAt: date.addingTimeInterval(1))\n        let changedEdition = try PinkhaCollectedSource(id: hiddenCapture.id,\n            association: hiddenCapture.association, group: hiddenCapture.group,\n            collectedAt: hiddenCapture.collectedAt,\n            sourceContext: TorahSourceReference(providerID: \"sefaria\", stableBookID: \"Genesis\",\n                editionID: \"different\", profileID: \"original-profile\", generationID: \"original-installation\",\n                canonicalRef: \"Genesis 1:2\", sectionRef: \"Genesis 1\", startLine: 7, endLine: 9))\n        let recaptured = try source(\"Genesis 1:2\", edition: \"second\")\n        for captures in [[first, changedUnknown], [first, changedDate], [first, changedEdition],\n                         [first, recaptured], [hiddenCapture, first], [first]] {\n            let currentInput = try input(captures, [visible], preserving: accepted)\n            let current = try Review(input: currentInput, records: records)\n            XCTAssertEqual(current.rows.map(\\.id), [visible.id])\n            XCTAssertThrowsError(try current.study(for: request))\n        }\n        let changedSources = try input([first, hiddenCapture], [visible], preserving: accepted,\n                                       sourceSnapshotID: UUID())\n        let changedQuestions = try input([first, hiddenCapture], [visible], preserving: accepted,\n                                         questionSnapshotID: UUID())\n        for currentInput in [changedSources, changedQuestions] {\n            XCTAssertThrowsError(try Review(input: currentInput, records: records).study(for: request))\n        }\n        XCTAssertEqual(try Review(input: accepted, records: records).study(for: request).current.id, visible.id)\n    }\n\n    func testHiddenQuestionPayloadAndOrderCannotBeNarrowedByVisibleSelection() throws {\n        let captured = try source()\n        let chosen = try question(\"visible\")\n        var hidden = try question(\"hidden\", kind: .proofToCheck, state: .resolved)\n        hidden.updatedAt = Date(timeIntervalSinceReferenceDate: 0.0)\n        let accepted = try input([captured], [hidden, chosen])\n        let records = [record(item(id: \"all\"))]\n        let review = try Review(input: accepted, records: records)\n        let request = try review.prepareStudy(query: \"visible\", includesResolved: false)\n        var text = hidden; text.text = \"changed outside filter\"\n        var answer = hidden; answer.resolution = \"changed\"\n        var kind = hidden; kind.kind = .needsStudy\n        var state = hidden; state.state = .open\n        var dateBits = hidden; dateBits.updatedAt = Date(timeIntervalSinceReferenceDate: -0.0)\n        XCTAssertNotEqual(hidden.updatedAt.timeIntervalSinceReferenceDate.bitPattern,\n                          dateBits.updatedAt.timeIntervalSinceReferenceDate.bitPattern)\n        for changed in [text, answer, kind, state, dateBits] {\n            let currentInput = try input([captured], [changed, chosen], preserving: accepted)\n            let current = try Review(input: currentInput, records: records)\n            XCTAssertEqual(current.filteredRows(query: \"visible\").map(\\.id), [chosen.id])\n            XCTAssertThrowsError(try current.study(for: request))\n        }\n        for questions in [[chosen, hidden], [chosen], [hidden, chosen, try question(\"new\")]] {\n            let current = try Review(input: input([captured], questions, preserving: accepted), records: records)\n            XCTAssertThrowsError(try current.study(for: request))\n        }\n        XCTAssertEqual(try Review(input: accepted, records: records).study(for: request).entries.map(\\.id),\n                       [chosen.id])\n    }\n\n    func testFullOrderedCanonicalRecordsAndPartialCoverageSurviveCaptureFacet() throws {\n        let captured = try source()\n        let repeated = try source(edition: \"repeated\")\n        let chosen = try question(\"chosen\")\n        let accepted = try input([captured, repeated], [chosen])\n        let matching = record(item(id: \"healthy\"), block: chosen.blockID)\n        var malformed = item(id: \"malformed\")\n        malformed.customMetadata = [TorahSemanticAnchorAssociation.metadataKey: \"{broken\"]\n        let bad = record(malformed)\n        var hidden = record(item(id: \"hidden\", reference: \"Genesis 1:2\"))\n        hidden.item.createdAt = Date(timeIntervalSinceReferenceDate: 0.0)\n        let collision = item(id: \"collision\")\n        var otherKind = collision; otherKind.kind = .topic\n        let records = [matching, bad, hidden, record(collision), record(otherKind)]\n        let review = try Review(input: accepted, records: records)\n        let request = try review.prepareStudy(sourceID: repeated.id)\n        XCTAssertEqual(review.rows.map(\\.id), [chosen.id])\n        XCTAssertEqual(review.coverage.map(\\.unavailableRecordCount), [2, 2])\n        XCTAssertEqual(try Review(input: accepted, records: records).study(for: request).entries.map(\\.id),\n                       [chosen.id])\n\n        var itemShadow = hidden; itemShadow.item.unknownFields[\"id\"] = .string(\"shadow\")\n        var recordShadow = hidden; recordShadow.unknownFields[\"spaceId\"] = .string(\"shadow\")\n        var metadata = hidden; metadata.item.customMetadata = [\"future\": \"different\"]\n        var dateBits = hidden; dateBits.item.createdAt = Date(timeIntervalSinceReferenceDate: -0.0)\n        for changed in [itemShadow, recordShadow, metadata, dateBits] {\n            let current = try Review(input: accepted, records: [matching, bad, changed, record(collision), record(otherKind)])\n            XCTAssertEqual(current.rows.map(\\.id), [chosen.id])\n            XCTAssertEqual(current.coverage.map(\\.unavailableRecordCount), [2, 2])\n            XCTAssertThrowsError(try current.study(for: request))\n        }\n        var changedMalformed = bad\n        changedMalformed.item.customMetadata = [TorahSemanticAnchorAssociation.metadataKey: \"{different\"]\n        XCTAssertThrowsError(try Review(input: accepted,\n            records: [matching, changedMalformed, hidden, record(collision), record(otherKind)]).study(for: request))\n        XCTAssertThrowsError(try Review(input: accepted, records: Array(records.reversed())).study(for: request))\n        XCTAssertThrowsError(try Review(input: accepted, records: [matching, hidden]).study(for: request))\n        XCTAssertEqual(review.input.sources.map(\\.id), [captured.id, repeated.id])\n    }\n\n    func testOriginalActionLifetimeRejectsLateEntryAndCancelledConstruction() async throws {\n        let captured = try source()\n        let first = try question(\"first\")\n        let second = try question(\"second\")\n        let accepted = try input([captured], [first, second])\n        let records = [record(item(id: \"all\"))]\n        let review = try Review(input: accepted, records: records)\n        let selection = try review.prepareStudy(startingAt: second.id)\n        let row = try XCTUnwrap(review.rows.last)\n        var state = State()\n        let firstRead = state.begin(accepted)\n        XCTAssertTrue(state.complete(firstRead, projection: review))\n        let action = try state.beginAction(row)\n        XCTAssertTrue(state.accepts(action))\n        XCTAssertThrowsError(try state.beginAction(row))\n        let fresh = try Review(input: accepted, records: records)\n        let admitted = try fresh.study(for: selection)\n        XCTAssertEqual(try state.completeAction(action, fresh: fresh), second)\n        XCTAssertNil(try state.completeAction(action, fresh: fresh))\n        XCTAssertEqual(admitted.current.id, second.id)\n\n        let retired = try state.beginAction(row)\n        state.discard()\n        XCTAssertFalse(state.accepts(retired))\n        XCTAssertNil(try state.completeAction(retired, fresh: fresh))\n        XCTAssertFalse(state.failAction(retired, error: TorahAssociationRepositoryError.permissionDenied))\n        let next = state.begin(accepted)\n        XCTAssertTrue(state.complete(next, projection: review))\n        let replacement = try state.beginAction(row)\n        XCTAssertFalse(state.accepts(retired))\n        XCTAssertTrue(state.accepts(replacement))\n        XCTAssertNil(try state.completeAction(retired, fresh: fresh))\n        XCTAssertTrue(state.accepts(replacement))\n        state.discard()\n\n        let gate = EntryGate()\n        let task = Task {\n            await gate.hold()\n            return try fresh.study(for: selection)\n        }\n        await gate.waitUntilHeld()\n        task.cancel()\n        await gate.release()\n        do {\n            _ = try await task.value\n            XCTFail(\"A cancelled original entry must not construct a study.\")\n        } catch is CancellationError {\n            // Joined, deliberately suspended work; no wall-clock or scheduler assumption.\n        }\n        XCTAssertNil(state.projection)\n        XCTAssertFalse(state.isOpening)\n    }\n\n    func testGroupEntryUsesOriginalIndexAndActualEditorDismissalProtocol() throws {\n        let captured = try source()\n        let first = try question(\"first\")\n        let second = try question(\"second\", kind: .needsStudy)\n        let accepted = try input([captured], [first, second])\n        let records = [record(item(id: \"all\"))]\n        let projection = try Review(input: accepted, records: records)\n        var study = try Review(input: accepted, records: records).study(\n            for: projection.prepareStudy(startingAt: second.id))\n        let originalIDs = study.entries.map(\\.id)\n        let navigation = try XCTUnwrap(study.beginNavigationIndex())\n        let select = try XCTUnwrap(study.beginSelection(first.id, from: navigation))\n        try select.validate(questions: accepted.questions, spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(study.accept(select))\n        XCTAssertFalse(study.accept(select))\n        XCTAssertEqual(study.current.id, first.id)\n        XCTAssertEqual(study.entries.map(\\.id), originalIDs)\n\n        let edit = try XCTUnwrap(study.begin(.edit))\n        try edit.validate(questions: accepted.questions, spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(study.accept(edit))\n        XCTAssertEqual(study.phase, .dismissingReview)\n        let presentationID = study.reviewID\n        study.hideReview(presentationID)\n        XCTAssertNil(study.admitEditor(edit), \"A binding write is not actual dismissal.\")\n        let secondRead = try XCTUnwrap(study.reviewDidDismiss(presentationID))\n        try secondRead.validate(questions: accepted.questions, spaceID: \"space\", objectID: \"document\")\n        let editor = try XCTUnwrap(study.admitEditor(secondRead))\n        XCTAssertEqual(editor.input.question, first)\n        let refresh = try XCTUnwrap(study.editorDidDismiss(editor.id))\n        var changed = first; changed.resolution = \"original editor's accepted value\"\n        let added = try question(\"not captured\")\n        XCTAssertTrue(try study.complete(refresh, questions: [second, added, changed],\n            snapshotID: UUID(), spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(study.entries.map(\\.id), originalIDs)\n        XCTAssertEqual(study.current.question, changed)\n        XCTAssertTrue(study.reviewIsVisible)\n        XCTAssertNil(study.editorDidDismiss(editor.id))\n    }\n\n    func testGroupWorkingSetKeepsMembershipThroughOriginalStateAndRemovalRefresh() throws {\n        let captured = try source()\n        let first = try question(\"first\", resolution: \"retained answer\")\n        let second = try question(\"second\")\n        let accepted = try input([captured], [first, second])\n        let records = [record(item(id: \"all\"))]\n        let projection = try Review(input: accepted, records: records)\n        var study = try Review(input: accepted, records: records).study(for: projection.prepareStudy())\n        let originalIDs = study.entries.map(\\.id)\n        var currentQuestions = accepted.questions\n        for step in 1...2 {\n            let contentID = study.reviewContentID\n            let action = try XCTUnwrap(study.beginStateChange(from: contentID))\n            try action.validate(questions: currentQuestions, spaceID: \"space\", objectID: \"document\")\n            let updated = try XCTUnwrap(study.beginStateWrite(action, at: date.addingTimeInterval(Double(step))))\n            XCTAssertEqual(updated.state, step == 1 ? .resolved : .open)\n            XCTAssertEqual(updated.resolution, first.resolution)\n            XCTAssertEqual(study.current.question, currentQuestions[0], \"Write admission is not acknowledgement.\")\n            let refresh = try XCTUnwrap(study.completeStateWrite(action))\n            currentQuestions[0] = updated\n            XCTAssertTrue(try study.complete(refresh, questions: currentQuestions + [try question(\"not captured\")],\n                snapshotID: UUID(), spaceID: \"space\", objectID: \"document\"))\n            XCTAssertNil(study.completeStateWrite(action))\n            XCTAssertEqual(study.entries.map(\\.id), originalIDs)\n            XCTAssertNotEqual(study.reviewContentID, contentID)\n        }\n        let entry = study.current\n        let contentID = study.reviewContentID\n        let removal = try XCTUnwrap(study.beginRefreshAfterRemoval(of: entry, from: contentID))\n        XCTAssertEqual(study.current.question, entry.question)\n        XCTAssertTrue(try study.complete(removal, questions: [second], snapshotID: UUID(),\n            spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(study.entries.map(\\.id), originalIDs)\n        XCTAssertTrue(study.current.isMissing)\n        XCTAssertEqual(study.current.question, entry.question)\n        XCTAssertEqual(study.missingCount, 1)\n        XCTAssertNil(study.beginRefreshAfterRemoval(of: entry, from: contentID))\n        XCTAssertNil(study.begin(.edit))\n        let ticket = try XCTUnwrap(study.beginNavigationIndex())\n        let select = try XCTUnwrap(study.beginSelection(second.id, from: ticket))\n        try select.validate(questions: [second], spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(study.accept(select))\n        XCTAssertEqual(study.current.question, second)\n    }\n\n    func testLargeGroupStudyRetainsFilteredOrderAllCaptureWitnessesAndExplicitStart() throws {\n        let captures = try (0..<64).map { try source(edition: \"edition-\\($0)\") }\n        let questions = try (0..<128).map { index in\n            try question(index.isMultiple(of: 5) ? \"needle\" : \"other\", block: \"block-\\(index)\",\n                kind: index.isMultiple(of: 2) ? .question : .proofToCheck,\n                state: index.isMultiple(of: 3) ? .resolved : .open)\n        }\n        let accepted = try input(captures, questions)\n        let records = [record(item(id: \"all\"))]\n        let projection = try Review(input: accepted, records: records)\n        let request = try projection.prepareStudy(query: \"needle\", questionKind: .question,\n            includesResolved: false, sourceID: captures[63].id, startingAt: questions[110].id)\n        let fresh = try Review(input: accepted, records: records)\n        let study = try fresh.study(for: request)\n        let expected = [10, 20, 40, 50, 70, 80, 100, 110].map { questions[$0] }\n\n        XCTAssertEqual(study.entries.map(\\.question), expected)\n        XCTAssertEqual(study.current.id, questions[110].id)\n        XCTAssertEqual(study.index, 7)\n        XCTAssertEqual(study.position(of: questions[10].id), 0)\n        XCTAssertNil(study.position(of: questions[0].id))\n        XCTAssertEqual(request.input, accepted)\n        XCTAssertEqual(request.input.sources.map(\\.id), captures.map(\\.id))\n        XCTAssertEqual(projection.rows.reduce(0) { $0 + $1.matches.count }, 8192)\n        XCTAssertEqual(fresh.coverage.map(\\.questionCount), Array(repeating: 128, count: 64))\n        XCTAssertEqual(fresh.coverage.map(\\.sourceOrdinal), Array(0..<64))\n        for row in fresh.filteredRows(sourceID: captures[63].id) {\n            XCTAssertEqual(row.matches.map(\\.sourceID), captures.map(\\.id))\n        }\n        // Finite genuine-object correctness assertions, not a performance claim.\n    }\n\n    private actor EntryGate {\n        private var continuation: CheckedContinuation<Void, Never>?\n        private var entryWaiters: [CheckedContinuation<Void, Never>] = []\n        private var held = false\n\n        func hold() async {\n            await withCheckedContinuation { continuation in\n                self.continuation = continuation\n                held = true\n                let waiting = entryWaiters\n                entryWaiters.removeAll()\n                waiting.forEach { $0.resume() }\n            }\n        }\n\n        func waitUntilHeld() async {\n            if held { return }\n            await withCheckedContinuation { entryWaiters.append($0) }\n        }\n\n        func release() {\n            let pending = continuation\n            continuation = nil\n            pending?.resume()\n        }\n    }\n}\n",
+          "oldFullBody": null
+        }
+      ],
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "newFiles": 1,
+  "sourceOnly": true,
+  "version": "topic-question-study-whole-inverse-r1",
+  "wholeForwardReverse": true
+}
