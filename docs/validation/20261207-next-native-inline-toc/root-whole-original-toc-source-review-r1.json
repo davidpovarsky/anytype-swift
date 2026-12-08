@@ -1,0 +1,66 @@
+{
+  "NativeAuthorization": false,
+  "acceptance": {
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "baseline14": "NOT_RUN",
+    "candidate14": "NOT_RUN",
+    "fullApp": "NOT_RUN",
+    "iPad": "NOT_RUN",
+    "iPhone": "NOT_RUN",
+    "staticWholeSource": true
+  },
+  "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "atUTC": "2026-12-08T00:49:16.598564+00:00",
+  "baseline": "5e46e7b9d243d5a91b282bbbadcb3f379a04feaa",
+  "candidate": "d4b33cde06f576468acc6274f926888af21102a0",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "evidenceHead": "da4919da4be4d5b6225cfd92979c81eaf42bc79c",
+  "existingOwnersReleased": false,
+  "fixedPublicFullIntake": {
+    "bytes": 61212,
+    "gitBlob": "7ab28052b3742374652f5f6415aa06982ef3683f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-inline-toc-preclaim-r1/root-original-provider-review-r1/complete-fixed-git-product-intake-r1.json",
+    "sha256": "5639508ec7ec4da34a6f6cbb05a52d2cc7b26e1db4843eea92d01f998f142d5f"
+  },
+  "fixtureTests": [
+    "initialHeadingHierarchyAndIDs",
+    "generalRefreshPromotesSameIDParagraph",
+    "generalRefreshDemotesSameIDHeading",
+    "generalRefreshRelevelsFollowingHeadings",
+    "generalRefreshRemovesLastHeading",
+    "blockStyleChangesRemainObservable",
+    "childIDChangesRemainObservable",
+    "paragraphEditPreservesHeadingIdentity",
+    "mixedBlockBatchRetainsHeadingChanges",
+    "headingTextBlockUpdateRemainsObservable",
+    "unhandledTitleKeepsOriginalHeadingItem",
+    "longDocumentParagraphBurstPreservesSubscriptions",
+    "firstGeneralRefreshLoadsAnEmptyDocument",
+    "providerReleaseCancelsAllSubscriptions"
+  ],
+  "requiredNext": "Preserve original AnytypeTests host and original App/build ownership. Coordinate a real original-host build and baseline/candidate cases before task completion.",
+  "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+  "same14FixtureBodyBothRevisions": true,
+  "schema": "pinkha.root-original-inline-toc-source-review/1",
+  "sourceModifiedByRoot": false,
+  "substantiveFindings": [
+    "The original general-refresh event now rebuilds heading membership and levels when flattened block IDs are unchanged.",
+    "Filtering original reset events consults existing heading subscriptions first, so demotion/removal remains observable, then current original InfoContainer style for promotion.",
+    "Paragraph reset events with no prior or current heading skip full heading item and subscription replacement; the fixture observes actual reference identity, publisher emissions and subscription/cancellation counts.",
+    "Original H1-H4 hierarchy/order/title subscription and original onTap/renderer outside this file are retained; no alternative editor/provider introduced.",
+    "Tests use real original provider and InfoContainer with a protocol event fixture, not an executed end-to-end BaseDocument engine. Their observer checks are meaningful future acceptance cases, not proof of product runtime success.",
+    "Two explicit main queue turns intend to cover queued provider changes and initial heading values without sleeps. Actual scheduling/typecheck/Swift concurrency behavior remains to be confirmed on the original App host.",
+    "General refresh may also produce flattened-ID notification when IDs change; redundant rebuilds in that case are existing-event composition, not a claimed single-update optimization. No timing improvement is claimed."
+  ],
+  "task": "1221263943046499",
+  "unchangedOriginalFunctions": [
+    "init",
+    "updateContent",
+    "buildTableOfContents",
+    "setupSubsriptionFor"
+  ],
+  "verdict": "SOURCE_REVIEW_ACCEPTED_ORIGINAL_APP_RUNTIME_ACCEPTANCE_PENDING",
+  "wholeProviderReverseByteExact": true
+}
