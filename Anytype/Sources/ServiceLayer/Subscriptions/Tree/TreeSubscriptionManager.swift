@@ -10,8 +10,8 @@ protocol TreeSubscriptionManagerProtocol: AnyObject, Sendable {
 
 actor TreeSubscriptionManager: TreeSubscriptionManagerProtocol {
     
-    private let subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol = Container.shared.treeSubscriptionDataBuilder()
-    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()
+    private let subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol
+    private let subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)?
     private let subscriptionStorage: any SubscriptionStorageProtocol
     
     private var objectIds: [String] = []
@@ -21,7 +21,20 @@ actor TreeSubscriptionManager: TreeSubscriptionManagerProtocol {
     nonisolated let detailsPublisher: AnyPublisher<[ObjectDetails], Never>
     
     init() {
-        subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionDataBuilder.subscriptionId)
+        let builder = Container.shared.treeSubscriptionDataBuilder()
+        let provider = Container.shared.subscriptionStorageProvider()
+        let storage = provider.createSubscriptionStorage(subId: builder.subscriptionId)
+        self.init(subscriptionDataBuilder: builder, subscriptionStorage: storage, subscriptionStorageProvider: provider)
+    }
+    
+    init(
+        subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol,
+        subscriptionStorage: any SubscriptionStorageProtocol,
+        subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)? = nil
+    ) {
+        self.subscriptionDataBuilder = subscriptionDataBuilder
+        self.subscriptionStorageProvider = subscriptionStorageProvider
+        self.subscriptionStorage = subscriptionStorage
         detailsPublisher = subscriptionStorage.statePublisher
             .map { $0.items }
             .merge(with: detailsSubject)
