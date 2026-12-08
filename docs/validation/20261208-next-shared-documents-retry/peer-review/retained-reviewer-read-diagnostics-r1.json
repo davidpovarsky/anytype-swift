@@ -1,0 +1,15 @@
+{
+  "schema": "pinkha.independent-shared-retry-reviewer-read-diagnostic/1",
+  "kind": "REVIEWER_READ_TRUNCATION_ONLY",
+  "originalReadReturnCode": 0,
+  "truncation": {
+    "response_truncated": true,
+    "original_bytes": 229062,
+    "delivered_bytes": 121774,
+    "continuation_available": false,
+    "execution_status": "completed"
+  },
+  "error": "JSON parse rejected the clipped combined 229062-byte output; not treated as a complete source read.",
+  "recovery": "Four bounded complete read-only original-file batches returned no truncation and matched the expected eight full-file SHA256 values. No source/runtime edit, product test, or Mac action.",
+  "producerSourceUnchanged": true
+}
