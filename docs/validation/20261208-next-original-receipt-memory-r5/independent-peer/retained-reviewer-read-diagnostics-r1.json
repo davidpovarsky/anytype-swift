@@ -1,0 +1,19 @@
+{
+  "schema": "pinkha.reviewer-read-preparation-diagnostics/1",
+  "sourceUnchanged": true,
+  "Mac": 0,
+  "Native": 0,
+  "retainedReadOnlyDiagnostics": [
+    {
+      "kind": "Sentinel read uses unprivileged OS identity",
+      "calls": 4,
+      "result": "permission_denied",
+      "resolution": "Read through the pre-existing authorized Sentinel exec/sudo GCP identity; no chmod/ACL/source mutation."
+    },
+    {
+      "kind": "Reviewer inventory size assertion",
+      "result": "AssertionError after a read-only recursive metadata inventory exceeded the arbitrary 100-entry listing bound",
+      "resolution": "Used exact top-level source/control filenames; did not invoke any producer or control and changed no input."
+    }
+  ]
+}

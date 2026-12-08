@@ -1,0 +1,201 @@
+{
+  "schema": "pinkha.independent-original-r5-nested-receipt-source-review/1",
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "task": "1221275045435624",
+  "verdict": "SOURCE_CLEAR_PENDING_ACTUAL_MAC_FUNCTION_AND_WHOLE_SUPERVISOR_ACCEPTANCE",
+  "actionableSourceDefects": [],
+  "requestedSourceCorrections": [],
+  "scope": "Independent complete frozen source, full original byte-inverse, retained-control and unprojected evidence-value review only. No producer/control execution by the reviewer.",
+  "source": {
+    "supervisor": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/remote_supervisor.receipt-nested-framing-r1.py",
+      "bytes": 27706,
+      "sha256": "9ba38ed68b790d56149d214a639f562db46e68371035a2f66066f432dfe74ab6"
+    },
+    "producer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-supervisor-receipt-allocation-source-r5/run_original_revision_bookmarks.receipt-nested-framing-r1.py",
+      "bytes": 53736,
+      "sha256": "f470e41c124a15e8a4df6d5ee010b4034ad665615b9d6e13d3196048948a107f"
+    },
+    "runtimeInverse": {
+      "bytes": 13358,
+      "sha256": "58abad7a5bcb9452ee31934b7aa73ebb9859a93ed5bad5461ebbb8fd9dfb8e36",
+      "operations": [
+        3,
+        3
+      ]
+    },
+    "controlInverse": {
+      "bytes": 7291,
+      "sha256": "529ba90eb2ab01a3b897f6c0f54ac7db69abcfb40b9d4a5be7330ffbcbc27396",
+      "operations": [
+        9,
+        10
+      ]
+    },
+    "fixedOriginalPublicCommit": "28d613e6debcd45a47ab7868b4749b1862747d26",
+    "freshOriginalDocsHEAD": "ce613b068b53b5bd80ec711ac46b213a7f8894ec",
+    "freshSharedHEAD": "83eac610282470663ef9ae493070ee4576f07d49",
+    "newPublicationNotRequiredToInferRuntime": "Review binds complete local frozen bytes above; public R5 delivery is the producer's separate normal publication step."
+  },
+  "freshAuthority": {
+    "taskModifiedAt": "2026-12-08T18:16:00.134Z",
+    "observedAtUTC": "2026-12-08T18:23:00.344900+00:00",
+    "RootHBAt": 1796754100,
+    "RootStage": "R5 nested JSON source controls and peer",
+    "scopeProcessObservation": "Only this bounded source reader matched the exact R5/reviewer scope; this is not a fleet idle or historical ownership release.",
+    "privateReferences": [
+      {
+        "path": "fresh-original-r5-source-ownership.private.json",
+        "bytes": 11439,
+        "sha256": "7d04aafe87abc34a29d9cc90b69d1b53b38947e91f76814a5d55f1cff3bce720"
+      },
+      {
+        "path": "fresh-original-task-r5-source-ownership.private.json",
+        "bytes": 33684,
+        "sha256": "20c1484e4a949b5b198e459f11ff31b7f44d35955c5809866bc89e249e57389b"
+      }
+    ]
+  },
+  "mechanicalEvidence": {
+    "file": "whole-original-r5-source-mechanical-review-r1.json",
+    "bytes": 32011,
+    "sha256": "90bf379fe98b3e93dd721d4e6390afd97972ceb0e0fd36f959d17a0782fe0aec",
+    "checkerFile": "complete-original-r5-source-checker-r1.py",
+    "checkerBytes": 15280,
+    "checkerSHA256": "ba03f94c2a31062eb5e662628ee73cfed79646fb7950dee67a26e0d7798115d8",
+    "job": "job_a74540fb5b27",
+    "exit": 0,
+    "finishedAtUTC": "2026-12-08T18:28:29.789352+00:00",
+    "wholeInputs": 23,
+    "wholeInputBytes": 5723395,
+    "independentlyFetchedFixedOriginalPublicBodies": 4,
+    "independentlyFetchedFixedOriginalPublicBytes": 104693
+  },
+  "reasoning": [
+    {
+      "area": "Original producer and complete values",
+      "finding": "Only put changes; the same complete top-level dictionary is sorted and written with the original JSON encoder, adding a distinct whitespace prefix and indent=0 for each whole nested value. Default serialization, compact non-object serialization, fsync/exclusive temp/replace, all put call sites and receipt-only compact=True remain exact. The original and nested private receipts were independently decoded as data and compared in complete canonical form; all values match SHA5332, without projection.",
+      "evidence": "3 producer operations; 35 other functions exact; original2623473B987b versus nested2732244B4bc2."
+    },
+    {
+      "area": "Nested container state",
+      "finding": "Each framed dict/list creates its own mutable container. A frame tracks whether any member was seen and whether another member is permitted. A child close must match its current container and may carry only comma+LF or LF; its delimiter controls the parent's next-member state. Root close requires LF, no remaining byte and exact consumed size. Missing and trailing commas or wrong closes cannot be silently accepted by the fast path."
+    },
+    {
+      "area": "Keys, scalar types and duplicates",
+      "finding": "Standard JSONDecoder still parses each object key, scalar and inline whole value. Keys must be strings followed by the exact colon. Assignment retains standard last-duplicate-key-wins at root and nested levels, including replacement of previous containers. Numbers, booleans, null, signed zero and standard-library nonfinite values remain decoder/encoder behavior; no custom numeric parser or schema projection is introduced."
+    },
+    {
+      "area": "Encoding, whitespace and depth fallback",
+      "finding": "A nonmatching prefix, alternate whitespace/encoding, or framed stack depth reaching128 uses the complete original decoder path. The full anonymous-buffer snapshot/encoding detection/standard JSON loads section is byte-identical. Partial framed state returns or unwinds before fallback; its string cache is cleared. Malformed input remains refused by the original standard decoder. No blanket exception catches identity assertions."
+    },
+    {
+      "area": "Identity and full stream hash",
+      "finding": "The original regular UID501, non-symlink, canonical-path and16MiB size checks remain. Open descriptor and path device/inode/size/mtime/ctime are compared with the original tuple; every consumed byte, including the4-byte prefix and each delimiter, updates SHA256. Read growth is asserted before further parsing; exact EOF/size and final descriptor/path identities are mandatory. AssertionError remains outside the ValueError/UnicodeError fallback catch."
+    },
+    {
+      "area": "String sharing and mutable isolation",
+      "finding": "Only immutable equal strings are shared. The new helper uses the same8192-entry and512KiB-accounted-string bounds, and also permits parsed keys to use this bounded cache. New framed dictionaries/lists are never interned. Inline dict/list values use the standard object hook and original list traversal; duplicate values cannot create shared mutable containers. The retained independent-container controls mutate one branch and verify the other remains unchanged."
+    },
+    {
+      "area": "Original lifecycle and acceptance",
+      "finding": "All11 other supervisor functions and35 other producer functions, all bytes outside reconcile/put, the entire post-decode validation tail, original Native15 command/parser, three24MiB guard sites, original source/custody/lease/closure checks and timeouts remain byte-exact. This source change neither grants Native nor changes any historical acceptance."
+    }
+  ],
+  "retainedControls": {
+    "status": "Read and independently reconciled; NOT rerun by reviewer",
+    "original27": {
+      "path": "actual-original-nested-framing-controls-r5-r1.json",
+      "bytes": 13153,
+      "sha256": "e0c66d57e6bb25e0b0c4aff1e9624ca8e320f5f34522fe1c5dc7a7b8063a3ffe",
+      "negative": 11,
+      "encoding": 11,
+      "sharing": 5
+    },
+    "additional56": {
+      "path": "actual-nested-framed-receipt-additional-gcp-controls-r5-r1.json",
+      "bytes": 11093,
+      "sha256": "1d60e80bd108a74d204d9792d89380a7d5de533daa65710895c89f1a7513268d",
+      "negative": 11,
+      "validAndFallback": 19,
+      "malformed": 15,
+      "actualPrivateFileIdentityFaultPairs": 4,
+      "producerCompatibility": 7
+    },
+    "total": 83,
+    "allOriginalLabelsAndOutcomesRetained": true,
+    "newNestedPositiveProfiles": 8,
+    "newNestedMalformedProfiles": 8,
+    "measurements": {
+      "originalR3DecodingSameNestedInputTracedPeakBytes": 8141044,
+      "R5TracedPeakBytes": 5525228,
+      "savedBytes": 2615816,
+      "fullReturnedObjectSHA256": "5332c629a857b4df68b8d19dba91f89d31d6f44e2c6b203182b8150b993fc68c",
+      "fullSupervisorResultSHA256": "50133eeebe8269f62ed77dfa9d7d71730aae92a974600d35fe496e2af870c432",
+      "scope": "Linux tracemalloc on the original complete GCP evidence. Not Mac kernel RSS, whole supervisor or Swift acceptance."
+    },
+    "closures": {
+      "measurementChildren": [
+        3114807,
+        3114808
+      ],
+      "parents": [
+        3114806,
+        3114829
+      ],
+      "sourceProofs": [
+        "ac3702c52baf3a3b0ea389b34aaed7314d8089ffc493d5bcc48db71ffd0aa202",
+        "dd1fb3aa38dc4da4409bd20bb8b0186626420448916cdc72579281214d46142d"
+      ],
+      "retainedExit0ReapedAndNumericAbsence": true,
+      "newObservationByReviewer": false
+    }
+  },
+  "qualificationBoundaries": {
+    "MacR5": "NOT_RUN",
+    "wholeSupervisor24MiB": "UNQUALIFIED",
+    "newSwiftOrNative": 0,
+    "originalBookmarkCandidate": "NOT_RUN",
+    "originalBaseline": {
+      "methods": 15,
+      "passed": 13,
+      "failed": 2,
+      "skipped": 0,
+      "allXCTestFailureEvents": 8,
+      "XCTAssertFailureLines": 4,
+      "XCTFailLines": 2,
+      "unsupportedMetadataFailures": 2,
+      "secondInvalidAdditionOrder": "Not reached after original first reopen threw"
+    },
+    "originalWholeSupervisor": {
+      "actualBytes": 26066944,
+      "budgetBytes": 25165824,
+      "result": "FAILED"
+    },
+    "originalR4MacFunction": {
+      "actualBytes": 26640384,
+      "budgetBytes": 25165824,
+      "result": "FAILED"
+    },
+    "futureBinding": "All original templates still carry historical identities and sourceInputBytes79977. Any later authorized integration must bind its own exact controller/spec/supervisor and recompute all5 full input bytes;80725 is conditional only if the other4 original inputs and these exact prototype bytes remain unchanged. No actual grant or executable integration is asserted here.",
+    "originalPhysicalFilesLeasesArchivesAndUnknownOwnerObligations": "Retained unchanged"
+  },
+  "reviewerDiagnostics": {
+    "file": "retained-reviewer-read-diagnostics-r1.json",
+    "bytes": 735,
+    "sha256": "801c974f7389c690e334a9418608afab1ec1b6a15dce310842ed9c41c22c9152",
+    "meaning": "A nonprivileged read permission error and a reviewer-only inventory listing bound were resolved through the existing authorized read identity and exact filenames. No source, guard, producer execution or outcome was changed."
+  },
+  "currentRole": {
+    "authority": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e",
+    "diskMiB": 160,
+    "memoryMiB": 256,
+    "Native": 0,
+    "Mac": 0
+  },
+  "publicationClassification": "This review/checker/mechanical proof contains own source facts and private-original hash references only. Full task/HB/ownership/private receipt and lease bodies remain GCP-only.",
+  "sealedAtUTC": "2026-12-08T18:30:08.770315+00:00"
+}
