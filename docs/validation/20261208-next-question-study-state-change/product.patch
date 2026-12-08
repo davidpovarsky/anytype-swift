@@ -1,0 +1,555 @@
+--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift
++++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift
+@@ -40,8 +40,8 @@
+         }
+     }
+ 
+-    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID) }
+-    public enum Phase: Equatable, Sendable { case reviewing, selecting, checking, dismissingReview, checkingEditor, editing, refreshing, retired }
++    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID), changeState }
++    public enum Phase: Equatable, Sendable { case reviewing, selecting, checking, savingState, dismissingReview, checkingEditor, editing, refreshing, retired }
+ 
+     public struct Action: Identifiable, Sendable {
+         public let id: UUID
+@@ -199,6 +199,43 @@
+         return true
+     }
+ 
++    /// A state change belongs to this visible card and the complete captured set.
++    /// It is neither navigation nor an acknowledgement of a native write.
++    public mutating func beginStateChange(from contentID: UUID) -> Action? {
++        guard phase == .reviewing, !needsRefresh, reviewIsVisible,
++              navigationIndex == nil, reviewContentID == contentID,
++              !current.isMissing else { return nil }
++        let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
++                             scope: scope, kind: .changeState, source: current,
++                             target: current, epoch: epoch, targetIndex: index,
++                             capturedEntries: entries)
++        action = request
++        phase = .checking
++        return request
++    }
++
++    /// Called after the unchanged authorized read. Consume write admission before
++    /// awaiting the original throwing save; preserve the accepted display values.
++    public mutating func beginStateWrite(_ request: Action, at date: Date) -> PinkhaOpenQuestion? {
++        guard phase == .checking, request.kind == .changeState,
++              matches(request) else { return nil }
++        var updated = request.source.question
++        updated.state = updated.state == .resolved ? .open : .resolved
++        updated.updatedAt = date
++        phase = .savingState
++        return updated
++    }
++
++    /// Only the original save acknowledgement admits the existing fresh read.
++    /// The read, not this callback, supplies the state shown in the retained card.
++    public mutating func completeStateWrite(_ request: Action) -> Refresh? {
++        guard phase == .savingState, request.kind == .changeState,
++              matches(request) else { return nil }
++        action = nil
++        reviewContentID = UUID()
++        return startRefresh()
++    }
++
+     public mutating func begin(_ kind: ActionKind) -> Action? {
+         guard phase == .reviewing, !needsRefresh else { return nil }
+         let targetIndex: Int
+@@ -212,8 +249,8 @@
+         case .open, .edit:
+             guard !current.isMissing else { return nil }
+             targetIndex = index
+-        case .select:
+-            // Direct selection requires its once-only captured index ticket.
++        case .select, .changeState:
++            // Selection and state changes require their own captured tickets.
+             return nil
+         }
+         let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
+@@ -228,7 +265,7 @@
+     /// This method fences late, duplicate and superseded read completions.
+     @discardableResult
+     public mutating func accept(_ request: Action) -> Bool {
+-        guard phase == .checking, matches(request) else { return false }
++        guard phase == .checking, request.kind != .changeState, matches(request) else { return false }
+         index = request.targetIndex
+         navigationIndex = nil
+         if request.kind == .edit {
+@@ -243,7 +280,8 @@
+ 
+     @discardableResult
+     public mutating func fail(_ request: Action) -> Bool {
+-        guard phase == .checking || phase == .checkingEditor, matches(request) else { return false }
++        guard phase == .checking || phase == .checkingEditor || phase == .savingState,
++              matches(request) else { return false }
+         action = nil
+         navigationIndex = nil
+         needsRefresh = true
+@@ -256,7 +294,7 @@
+     /// It cannot admit an editor or acknowledge a write.
+     public mutating func hideReview(_ presentationID: UUID) {
+         guard presentationID == reviewID else { return }
+-        if phase == .reviewing || phase == .selecting || phase == .checking
++        if phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
+             || (phase == .refreshing && refresh?.originatingReviewID == presentationID) {
+             // Closing a visible refresh also retires it; its late completion
+             // cannot recreate this presentation. A hidden post-editor refresh
+@@ -273,7 +311,8 @@
+             retire()
+             return nil
+         }
+-        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .dismissingReview else { return nil }
++        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
++            || phase == .dismissingReview else { return nil }
+         reviewIsVisible = false
+         guard phase == .dismissingReview, let action else {
+             retire()
+--- a/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift
++++ b/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift
+@@ -68,6 +68,32 @@
+     func refreshFromReview(contentID: UUID) {
+         guard acceptsReviewCallback(contentID) else { return }
+         refresh()
++    }
++
++    func changeStateFromReview(contentID: UUID) {
++        guard acceptsReviewCallback(contentID), isCurrent, model.canEdit(),
++              let request = state.beginStateChange(from: contentID) else { return }
++        error = nil
++        taskID = request.id
++        task = Task {
++            defer {
++                if taskID == request.id { task = nil; taskID = nil }
++            }
++            do {
++                // Validate every captured question before the original write.
++                try await model.validateQuestionStudyAction(request)
++                try Task.checkCancellation()
++                guard model.canEdit() else { throw PinkhaResearchError.readOnly }
++                guard let updated = state.beginStateWrite(request, at: Date()) else { return }
++                try await model.saveQuestion(updated, expected: request.source.question)
++                // Do not reinterpret a returned acknowledgement as cancellation.
++                // A retired session rejects it; a live session rereads unchanged.
++                guard let refresh = state.completeStateWrite(request) else { return }
++                reload(refresh)
++            } catch {
++                if state.fail(request) { self.error = error }
++            }
++        }
+     }
+ 
+     func removalCompleted(_ entry: PinkhaResearchQuestionStudy.Entry, contentID: UUID) {
+@@ -199,6 +225,8 @@
+     let refresh: () -> Void
+     var showIndex: (() -> Void)? = nil
+     var removalCompleted: (() -> Void)? = nil
++    var changeState: (() -> Void)? = nil
++    var isSavingState = false
+ }
+ 
+ struct PinkhaResearchQuestionStudyView: View {
+@@ -229,7 +257,9 @@
+                                  edit: { session.performFromReview(.edit, contentID: contentID) },
+                                  refresh: { session.refreshFromReview(contentID: contentID) },
+                                  showIndex: { session.showIndex(from: contentID) },
+-                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) }))
++                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) },
++                                 changeState: { session.changeStateFromReview(contentID: contentID) },
++                                 isSavingState: state.phase == .savingState))
+                     .id(ContentID(question: state.current.id, snapshot: state.snapshotID,
+                                   reviewContent: contentID))
+             }
+--- a/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift
++++ b/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift
+@@ -196,12 +196,24 @@
+                 Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution"), action: study.edit)
+                     .disabled(studyInteractionBlocked || !model.canEdit())
+                     .accessibilityIdentifier("pinkha-question-study-edit")
++                if let changeState = study.changeState {
++                    Button(question.state == .resolved
++                        ? tr("פתיחה מחדש", "Reopen")
++                        : tr("סימון כנפתרה", "Resolve")) {
++                        guard !studyInteractionBlocked, model.canEdit(),
++                              !model.isSaving, !model.isLoading else { return }
++                        cancelSourceNavigation()
++                        changeState()
++                    }
++                    .disabled(studyInteractionBlocked || !model.canEdit() || model.isSaving || model.isLoading)
++                    .accessibilityIdentifier("pinkha-question-study-change-state")
++                }
+                 if study.isMissing {
+                     AnytypeText(tr("הקושיה אינה קיימת בקריאה העדכנית. הטקסט האחרון שנקרא נשאר כאן לעיון.",
+                                    "This question is absent from the current read. Its last accepted text remains available here."),
+                                 style: .bodyRegular).foregroundStyle(Color.Text.secondary)
+                         .accessibilityIdentifier("pinkha-question-study-missing")
+-                } else if !study.isCurrent {
++                } else if !study.isCurrent && !study.isSavingState {
+                     AnytypeText(tr("הרשימה השתנתה או אינה זמינה. רענן את הסבב לפני מעבר או עריכה.",
+                                    "The snapshot changed or is unavailable. Refresh this working set before navigating or editing."),
+                                 style: .bodyRegular).foregroundStyle(Color.Text.secondary)
+@@ -217,7 +229,12 @@
+                         .foregroundStyle(Color.Text.secondary)
+                         .accessibilityIdentifier("pinkha-question-study-error")
+                 }
+-                if study.isBusy { ProgressView() }
++                if study.isSavingState {
++                    ProgressView(tr("שומר את מצב הקושיה…", "Saving question status…"))
++                        .accessibilityIdentifier("pinkha-question-study-saving-state")
++                } else if study.isBusy {
++                    ProgressView()
++                }
+                 Button(tr("רענון הקושיות שבסבב", "Refresh this working set"), action: study.refresh)
+                     .disabled(study.isBusy || model.isSaving)
+                     .accessibilityIdentifier("pinkha-question-study-refresh")
+--- a/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift
++++ b/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift
+@@ -0,0 +1,349 @@
++import Foundation
++import XCTest
++@testable import PinkhaKit
++
++/// Exercises the real captured Study state machine and original full-question
++/// witnesses. It does not replace the Workspace/native save or claim App execution.
++final class PinkhaResearchQuestionStudyStateChangeTests: XCTestCase {
++    private typealias Study = PinkhaResearchQuestionStudy
++
++    private func question(_ number: Int, text: String? = nil,
++                          state: PinkhaQuestionState = .open,
++                          resolution: String = "", anchor: PinkhaSemanticTextAnchor? = nil) throws -> PinkhaOpenQuestion {
++        try .init(id: UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", number))!,
++                  spaceID: "space", objectID: "document", blockID: "block-\(number)", anchor: anchor,
++                  text: text ?? "קושיה \(number) — Question", kind: .proofToCheck, state: state,
++                  resolution: resolution, createdAt: Date(timeIntervalSince1970: 100 + Double(number)))
++    }
++
++    private func study(_ questions: [PinkhaOpenQuestion], at id: UUID? = nil) throws -> Study {
++        try .init(questions: questions, spaceID: "space", objectID: "document",
++                  snapshotID: UUID(), startingAt: id)
++    }
++
++    private func payload(_ value: PinkhaOpenQuestion) throws -> Data {
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        return try encoder.encode(value)
++    }
++
++    func testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation() throws {
++        let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "document")
++        let text = String(repeating: "מַדּוּעַ? e\u{0301} — אבג English 123\n", count: 64)
++        let a = try question(1, text: text, resolution: "תירוץ שנשמר\nללא שינוי", anchor: anchor)
++        let b = try question(2)
++        var value = try study([b, a], at: a.id)
++        let before = value.entries, presentation = value.reviewID, card = value.reviewContentID
++        let request = try XCTUnwrap(value.beginStateChange(from: card))
++        XCTAssertEqual(request.kind, .changeState)
++        XCTAssertEqual(request.source, before[1])
++        XCTAssertEqual(request.target, before[1])
++        XCTAssertEqual(value.phase, .checking)
++        XCTAssertNil(value.completeStateWrite(request), "A read or button press is not a save acknowledgement.")
++        XCTAssertFalse(value.accept(request), "Navigation acceptance cannot acknowledge a state write.")
++        try request.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        let date = Date(timeIntervalSince1970: 2000.25)
++        let submitted = try XCTUnwrap(value.beginStateWrite(request, at: date))
++        var expected = a
++        expected.state = .resolved
++        expected.updatedAt = date
++        XCTAssertEqual(try payload(submitted), payload(expected))
++        XCTAssertEqual(Data(submitted.text.utf8), Data(text.utf8))
++        XCTAssertEqual(submitted.anchor, a.anchor)
++        XCTAssertEqual(submitted.resolution, a.resolution)
++        XCTAssertEqual(submitted.createdAt, a.createdAt)
++        XCTAssertEqual(value.phase, .savingState)
++        XCTAssertEqual(value.entries, before)
++        XCTAssertEqual(value.current.question, a)
++        XCTAssertEqual(value.index, 1)
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        XCTAssertEqual(value.reviewContentID, card)
++        XCTAssertNil(value.beginStateWrite(request, at: date.addingTimeInterval(1)))
++        XCTAssertNil(value.begin(.next))
++        XCTAssertNil(value.begin(.edit))
++        XCTAssertNil(value.beginNavigationIndex())
++        XCTAssertNil(value.beginRefreshAfterRemoval(of: value.current, from: card))
++    }
++
++    func testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead() throws {
++        let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "document")
++        let a = try question(1, text: "\u{00e9} קושיה", state: .resolved,
++                             resolution: "e\u{0301} תירוץ מקורי", anchor: anchor)
++        var value = try study([a])
++        let presentation = value.reviewID
++        let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        try request.validate(questions: [a], spaceID: "space", objectID: "document")
++        let date = Date(timeIntervalSince1970: 3000)
++        let submitted = try XCTUnwrap(value.beginStateWrite(request, at: date))
++        var expected = a
++        expected.state = .open
++        expected.updatedAt = date
++        XCTAssertEqual(try payload(submitted), payload(expected))
++        XCTAssertEqual(Data(submitted.resolution.utf8), Data(a.resolution.utf8))
++        let read = try XCTUnwrap(value.completeStateWrite(request))
++        XCTAssertEqual(value.current.question.state, .resolved)
++        XCTAssertEqual(value.phase, .refreshing)
++        XCTAssertTrue(value.needsRefresh)
++        XCTAssertTrue(try value.complete(read, questions: [submitted], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        XCTAssertEqual(try payload(value.current.question), payload(submitted))
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        XCTAssertEqual(value.entries.map(\.id), [a.id])
++        XCTAssertEqual(value.index, 0)
++        XCTAssertFalse(value.needsRefresh)
++    }
++
++    func testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness() throws {
++        let a = try question(1)
++        let hidden = try question(2, text: "\u{00e9} hidden", state: .resolved, resolution: "retained")
++        let extra = try question(3)
++        var value = try study([a, hidden])
++        let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        var changed = hidden
++        changed.text = "e\u{0301} hidden"
++        XCTAssertEqual(changed.text, hidden.text)
++        XCTAssertNotEqual(Data(changed.text.utf8), Data(hidden.text.utf8))
++        XCTAssertThrowsError(try request.validate(questions: [a, changed], spaceID: "space", objectID: "document"))
++        changed = hidden; changed.resolution += " changed"
++        XCTAssertThrowsError(try request.validate(questions: [a, changed], spaceID: "space", objectID: "document"))
++        changed = hidden; changed.state = .open
++        XCTAssertThrowsError(try request.validate(questions: [a, changed], spaceID: "space", objectID: "document"))
++        changed = hidden; changed.updatedAt.addTimeInterval(1)
++        XCTAssertThrowsError(try request.validate(questions: [a, changed], spaceID: "space", objectID: "document"))
++        XCTAssertThrowsError(try request.validate(questions: [a], spaceID: "space", objectID: "document"))
++        XCTAssertThrowsError(try request.validate(questions: [a, hidden, hidden], spaceID: "space", objectID: "document"))
++        XCTAssertThrowsError(try request.validate(questions: [a, hidden], spaceID: "other", objectID: "document"))
++        try request.validate(questions: [extra, hidden, a], spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.fail(request))
++
++        let refresh = try XCTUnwrap(value.beginRefresh())
++        XCTAssertTrue(try value.complete(refresh, questions: [a], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        XCTAssertEqual(value.missingCount, 1)
++        let current = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        try current.validate(questions: [a], spaceID: "space", objectID: "document")
++        XCTAssertThrowsError(try current.validate(questions: [a, hidden], spaceID: "space", objectID: "document"),
++                             "A reappearing hidden row invalidates the captured missing witness.")
++    }
++
++    func testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange() throws {
++        let a = try question(1), b = try question(2)
++        var value = try study([a, b])
++        let oldCard = value.reviewContentID
++        XCTAssertNil(value.begin(.changeState))
++        XCTAssertNil(value.beginStateChange(from: UUID()))
++        XCTAssertEqual(value.phase, .reviewing)
++        let index = try XCTUnwrap(value.beginNavigationIndex())
++        XCTAssertNil(value.beginStateChange(from: oldCard))
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        let selection = try XCTUnwrap(value.beginSelection(a.id, from: index))
++        try selection.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.accept(selection))
++        XCTAssertNil(value.beginStateChange(from: oldCard), "Returning to the same UUID retires its old card.")
++        let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertTrue(value.fail(request))
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        let refresh = try XCTUnwrap(value.beginRefresh())
++        XCTAssertTrue(try value.complete(refresh, questions: [b], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        XCTAssertTrue(value.current.isMissing)
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertEqual(value.current.question, a)
++    }
++
++    func testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead() throws {
++        let a = try question(1), b = try question(2), extra = try question(3)
++        var value = try study([b, a], at: a.id)
++        let original = value.entries, oldCard = value.reviewContentID
++        let presentation = value.reviewID, oldSnapshot = value.snapshotID
++        let request = try XCTUnwrap(value.beginStateChange(from: oldCard))
++        try request.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        _ = try XCTUnwrap(value.beginStateWrite(request, at: Date(timeIntervalSince1970: 3000)))
++        let refresh = try XCTUnwrap(value.completeStateWrite(request))
++        XCTAssertEqual(value.entries, original)
++        XCTAssertEqual(value.snapshotID, oldSnapshot)
++        XCTAssertEqual(value.index, 1)
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        XCTAssertNotEqual(value.reviewContentID, oldCard)
++        XCTAssertNil(value.completeStateWrite(request))
++        XCTAssertFalse(value.fail(request))
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        var actual = a
++        actual.text += " fresh authorized value"
++        actual.resolution += " actual"
++        actual.state = .open
++        actual.updatedAt.addTimeInterval(30)
++        XCTAssertTrue(try value.complete(refresh, questions: [actual, extra, b], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        XCTAssertEqual(value.current.question, actual, "The reread may differ from the submitted value.")
++        XCTAssertEqual(value.entries.map(\.id), [b.id, a.id])
++        XCTAssertEqual(value.index, 1)
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        XCTAssertNil(value.beginStateChange(from: oldCard))
++    }
++
++    func testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries() throws {
++        let a = try question(1), b = try question(2)
++        for writeWasAdmitted in [false, true] {
++            var value = try study([a, b])
++            let original = value.entries, card = value.reviewContentID, presentation = value.reviewID
++            let request = try XCTUnwrap(value.beginStateChange(from: card))
++            try request.validate(questions: [a, b], spaceID: "space", objectID: "document")
++            if writeWasAdmitted {
++                _ = try XCTUnwrap(value.beginStateWrite(request, at: Date(timeIntervalSince1970: 4000)))
++            }
++            XCTAssertTrue(value.fail(request))
++            XCTAssertEqual(value.phase, .reviewing)
++            XCTAssertTrue(value.needsRefresh)
++            XCTAssertEqual(value.entries, original)
++            XCTAssertEqual(value.visibleReviewID, presentation)
++            XCTAssertNil(value.beginStateChange(from: card))
++            XCTAssertNil(value.begin(.next))
++            XCTAssertNil(value.begin(.edit))
++            XCTAssertNil(value.beginStateWrite(request, at: Date()))
++            XCTAssertNil(value.completeStateWrite(request))
++            XCTAssertFalse(value.fail(request))
++            let refresh = try XCTUnwrap(value.beginRefresh())
++            var actual = a
++            actual.state = writeWasAdmitted ? .resolved : .open
++            XCTAssertTrue(try value.complete(refresh, questions: [actual, b], snapshotID: UUID(),
++                                             spaceID: "space", objectID: "document"))
++            XCTAssertEqual(value.current.question.state, actual.state,
++                           "A failed acknowledgement does not decide what is currently stored.")
++            let next = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++            XCTAssertNotEqual(next.id, request.id)
++            XCTAssertNil(value.beginStateWrite(request, at: Date()))
++            XCTAssertFalse(value.fail(request))
++            XCTAssertTrue(value.fail(next))
++        }
++    }
++
++    func testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening() throws {
++        let a = try question(1), b = try question(2)
++        for stage in ["checking", "saving", "refreshing"] {
++            for bindingClosesFirst in [false, true] {
++                var value = try study([a, b])
++                let presentation = value.reviewID, original = value.entries, card = value.reviewContentID
++                let request = try XCTUnwrap(value.beginStateChange(from: card))
++                try request.validate(questions: [a, b], spaceID: "space", objectID: "document")
++                if stage != "checking" {
++                    _ = try XCTUnwrap(value.beginStateWrite(request, at: Date(timeIntervalSince1970: 5000)))
++                }
++                let refresh = stage == "refreshing" ? value.completeStateWrite(request) : nil
++                if bindingClosesFirst { value.hideReview(presentation) }
++                XCTAssertNil(value.reviewDidDismiss(presentation))
++                XCTAssertEqual(value.phase, .retired)
++                XCTAssertNil(value.visibleReviewID)
++                XCTAssertEqual(value.entries, original)
++                XCTAssertNil(value.beginStateWrite(request, at: Date()))
++                XCTAssertNil(value.completeStateWrite(request))
++                XCTAssertFalse(value.fail(request))
++                if let refresh {
++                    XCTAssertFalse(try value.complete(refresh, questions: [a, b], snapshotID: UUID(),
++                                                      spaceID: "space", objectID: "document"))
++                    XCTAssertFalse(value.fail(refresh))
++                }
++                XCTAssertNil(value.beginRefresh())
++                XCTAssertNil(value.beginStateChange(from: card))
++                XCTAssertNil(value.visibleReviewID)
++            }
++        }
++    }
++
++    func testForeignNavigationAndRetiredGenerationTicketsCannotWrite() throws {
++        let a = try question(1), b = try question(2)
++        var value = try study([a, b])
++        var foreign = try study([a, b])
++        let foreignRequest = try XCTUnwrap(foreign.beginStateChange(from: foreign.reviewContentID))
++        let open = try XCTUnwrap(value.begin(.open))
++        XCTAssertNil(value.beginStateWrite(open, at: Date()))
++        XCTAssertNil(value.completeStateWrite(open))
++        try open.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.accept(open))
++        let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertNil(value.beginStateWrite(foreignRequest, at: Date()))
++        XCTAssertNil(value.completeStateWrite(foreignRequest))
++        XCTAssertFalse(value.fail(foreignRequest))
++        XCTAssertTrue(value.fail(request))
++        let refresh = try XCTUnwrap(value.beginRefresh())
++        XCTAssertTrue(try value.complete(refresh, questions: [a, b], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        let next = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertNil(value.beginStateWrite(request, at: Date()))
++        try next.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        _ = try XCTUnwrap(value.beginStateWrite(next, at: Date()))
++        value.retire()
++        XCTAssertNil(value.completeStateWrite(next))
++        XCTAssertFalse(value.fail(next))
++        XCTAssertEqual(value.phase, .retired)
++        XCTAssertEqual(value.current.question, a)
++    }
++
++    func testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite() throws {
++        let a = try question(1), b = try question(2)
++        var value = try study([a, b])
++        let before = value.entries, snapshot = value.snapshotID, presentation = value.reviewID
++        let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++        try request.validate(questions: [a, b], spaceID: "space", objectID: "document")
++        let submitted = try XCTUnwrap(value.beginStateWrite(request, at: Date()))
++        let refresh = try XCTUnwrap(value.completeStateWrite(request))
++        XCTAssertThrowsError(try value.complete(refresh, questions: [submitted, b, b], snapshotID: UUID(),
++                                               spaceID: "space", objectID: "document"))
++        XCTAssertThrowsError(try value.complete(refresh, questions: [submitted, b], snapshotID: snapshot,
++                                               spaceID: "space", objectID: "document"))
++        XCTAssertThrowsError(try value.complete(refresh, questions: [submitted, b], snapshotID: UUID(),
++                                               spaceID: "other", objectID: "document"))
++        XCTAssertEqual(value.entries, before)
++        XCTAssertEqual(value.snapshotID, snapshot)
++        XCTAssertTrue(value.fail(refresh))
++        XCTAssertTrue(value.needsRefresh)
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        let retry = try XCTUnwrap(value.beginRefresh())
++        XCTAssertTrue(try value.complete(retry, questions: [b], snapshotID: UUID(),
++                                         spaceID: "space", objectID: "document"))
++        XCTAssertTrue(value.current.isMissing)
++        XCTAssertEqual(value.current.question, a)
++        XCTAssertNil(value.beginStateChange(from: value.reviewContentID))
++        let next = try XCTUnwrap(value.begin(.next))
++        try next.validate(questions: [b], spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.accept(next))
++        XCTAssertEqual(value.current.id, b.id)
++    }
++
++    func testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation() throws {
++        let questions = try (1...512).map { try question($0, text: "קושיה \($0)", resolution: "תירוץ \($0)") }
++        var value = try study(questions, at: questions[255].id)
++        let captured = questions.map(\.id), presentation = value.reviewID
++        var currentQuestions = questions
++        for round in 0..<2 {
++            let request = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))
++            try request.validate(questions: currentQuestions, spaceID: "space", objectID: "document")
++            let submitted = try XCTUnwrap(value.beginStateWrite(request, at: Date(timeIntervalSince1970: 6000 + Double(round))))
++            XCTAssertEqual(submitted.state, round == 0 ? .resolved : .open)
++            XCTAssertEqual(submitted.resolution, questions[255].resolution)
++            currentQuestions[255] = submitted
++            let refresh = try XCTUnwrap(value.completeStateWrite(request))
++            XCTAssertTrue(try value.complete(refresh, questions: Array(currentQuestions.reversed()) + [question(513)],
++                                             snapshotID: UUID(), spaceID: "space", objectID: "document"))
++            XCTAssertEqual(value.entries.map(\.id), captured)
++            XCTAssertEqual(value.index, 255)
++            XCTAssertEqual(value.visibleReviewID, presentation)
++            XCTAssertEqual(value.current.question, submitted)
++            XCTAssertEqual(value.missingCount, 0)
++        }
++        let index = try XCTUnwrap(value.beginNavigationIndex())
++        let select = try XCTUnwrap(value.beginSelection(questions[511].id, from: index))
++        try select.validate(questions: currentQuestions, spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.accept(select))
++        XCTAssertEqual(value.index, 511)
++        let previous = try XCTUnwrap(value.begin(.previous))
++        try previous.validate(questions: currentQuestions, spaceID: "space", objectID: "document")
++        XCTAssertTrue(value.accept(previous))
++        XCTAssertEqual(value.index, 510)
++        XCTAssertEqual(value.entries.map(\.id), captured)
++        XCTAssertEqual(value.visibleReviewID, presentation)
++        // Values, identity and lifecycle are exercised; no elapsed-time claim.
++    }
++}

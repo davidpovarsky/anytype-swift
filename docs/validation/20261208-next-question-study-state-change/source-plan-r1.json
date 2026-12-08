@@ -1,0 +1,48 @@
+{
+  "acknowledgement": "Existing WorkspaceModel.saveQuestion(updated,expected) is unchanged. Action admission validates every captured entry through existing validateQuestionStudyAction. A returned original save admits refresh; a thrown result requires explicit refresh, never automatic retry.",
+  "atUTC": "2026-12-08T20:28:44.650405+00:00",
+  "branch": "codex/chatgpt-wave15-next-question-study-state-change-20261208",
+  "exactScope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift"
+  ],
+  "ownership": {
+    "bytes": 3057,
+    "gitBlob": "61e4f853171ce932aefa7a6d8a580f858a59f8b1",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-state-change-preclaim-r1/safe-original-exact-ownership-summary-r1.json",
+    "sha256": "a539bcd6e8b8d9355b7c4dc485378e35846f545b1ff4e38b517f39e9ab15a326"
+  },
+  "parentCommit": "ad2fe856ae9a20092d117caf5657a52c8bfabd24",
+  "parentIDEA": "1219878944126260",
+  "presentation": "Keep captured UUID/order/index and last accepted text until fresh original metadata is accepted. Preserve resolution/anchor/text/kind/createdAt; modify only state and updatedAt. Closing/retiring rejects late callbacks. Standalone Review remains unchanged.",
+  "privateForeignAuditBodiesExcluded": true,
+  "qualification": {
+    "AppTypecheck": "NOT_RUN",
+    "NativeInvocations": 0,
+    "RTL": "NOT_RUN",
+    "Swift": "NOT_RUN",
+    "device": "NOT_RUN",
+    "focusedCore40": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "new10": "NOT_RUN",
+    "original30": "NOT_RUN",
+    "performance": "NOT_MEASURED"
+  },
+  "runtimeCases": [
+    "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation",
+    "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead",
+    "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness",
+    "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange",
+    "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead",
+    "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries",
+    "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening",
+    "testForeignNavigationAndRetiredGenerationTicketsCannotWrite",
+    "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite",
+    "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation"
+  ],
+  "schema": "original-question-study-state-change-source/1",
+  "task": "1221299975830155",
+  "unknownOriginalOwnersRetained": true
+}
